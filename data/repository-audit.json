@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-18T11:56:10+00:00",
+  "checked_at": "2026-12-18T18:38:16+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 452,
-  "public_repositories": 459,
+  "catalogue_tools": 456,
+  "public_repositories": 467,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 443,
+  "listed_source_repositories": 447,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -22,6 +22,7 @@
     "anycastcompass",
     "apiarchaeology",
     "applianceplate",
+    "arcadechronicle",
     "arttimeline",
     "asn-canada",
     "atip",
@@ -85,6 +86,7 @@
     "chartwatch",
     "chirproom",
     "chordsteps",
+    "cinematrail",
     "circuitbench",
     "cityglow",
     "civiclookup",
@@ -116,6 +118,7 @@
     "datasetexplorer",
     "dawnchorus",
     "dayincanada",
+    "decadebox",
     "dependencyxray",
     "depotfinder",
     "deviceledger",
@@ -136,6 +139,7 @@
     "donairafterdark",
     "donationradar",
     "drawledger",
+    "drifttracks",
     "drivecohort",
     "dutycheck",
     "eclipseatlas",
@@ -194,6 +198,7 @@
     "halifaxtimelens",
     "hansardlines",
     "harbournow",
+    "hardwarebench",
     "harvestcompare",
     "hauntatlas",
     "headerautopsy",
@@ -264,6 +269,7 @@
     "ministersays",
     "mintmarks",
     "missionmedia",
+    "moneyplayground",
     "movebench",
     "municipalballot",
     "museumatlas",
@@ -315,6 +321,7 @@
     "planehere",
     "planetpapers",
     "plantatlas",
+    "plaskettplates",
     "platesolvelab",
     "plumediary",
     "podcastroute",
@@ -344,6 +351,7 @@
     "radioid",
     "radonregions",
     "railcrossings",
+    "rainbarrel",
     "rangeledger",
     "rebateroutes",
     "recallradar",
@@ -483,6 +491,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "cinematrail",
+      "status": "template",
+      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
+      "reviewed_at": "2026-12-18"
+    },
+    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -493,6 +507,12 @@
       "status": "template",
       "reason": "Unused template. Data Drawer already animates daily activities by age and day of week.",
       "reviewed_at": "2026-12-13"
+    },
+    {
+      "repo": "decadebox",
+      "status": "template",
+      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
+      "reviewed_at": "2026-12-18"
     },
     {
       "repo": "donair-pizza",
@@ -519,6 +539,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "hardwarebench",
+      "status": "template",
+      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
+      "reviewed_at": "2026-12-18"
+    },
+    {
       "repo": "jeffrey-dyer",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -541,6 +567,12 @@
       "status": "personal-or-business-site",
       "reason": "GitHub account profile README for the site author.",
       "reviewed_at": "2026-11-28"
+    },
+    {
+      "repo": "moneyplayground",
+      "status": "template",
+      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
+      "reviewed_at": "2026-12-18"
     },
     {
       "repo": "nethush-com",

@@ -30,6 +30,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
+| arcadechronicle | - | - | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
@@ -66,6 +67,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | dnslens | - | Google, Cloudflare, RDAP | DNS and registration records |
 | dockdiary | - | CityBikes | Bike station status |
 | domain-biography | domain-biography | RDAP, crt.sh | Worker handles archive lookup |
+| drifttracks | - | - | Replays archived buoy positions on a local coastline map and computes distances in the browser. |
 | drivecohort | - | - | Saved Backblaze records and local imports |
 | edge-map | - | Cloudflare | Connection measurements |
 | eventradar | - | Has Things | City feeds alongside saved listings |
@@ -126,6 +128,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | pinballyears | - | - | Curated collection lists and an optional local CSV power the timeline and quiz. No Pinball Map connection. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
+| plaskettplates | - | - | Compares the published plate table with a trial orbital period in the browser. |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
 | powerreturn | - | - | Saved Hydro-Québec observations and nearby labels. Entered restoration times stay in the tab. |
@@ -136,6 +139,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | quakeecho | - | Earthquakes Canada FDSN dataselect | Visitor-initiated requests load station recordings from NRCan. No stored copies. |
 | rackexpiry | - | - | Saved release history and local inventory |
 | radarscenes | radarscenes | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public scene search, image layers and place lookup. The Worker queries Digital Earth Africa for water bodies, outlines and observations on demand. |
+| rainbarrel | - | - | Replays a local copy of daily rain. Roof area and water demand are calculated in the browser. |
 | rebateroutes | - | - | Saved RebateHub directory checked weekly alongside separately reviewed program guides. Links open official program pages. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |

@@ -257,3 +257,14 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | beachsheet-compare | 1040 | `#plot` | 62 | −10 | 916 × 572.5 | Compare Ottawa’s two Petrie Island sites on August 11, 2026. |
 | spectrumatlas | 1110 | `#compare` | 25 | +5 | 1060 × 662.5 | Compare terrestrial sites within 25 km of Langley. |
 | committeereceipt | 1080 | `#count` | 40 | −5 | 1000 × 625 | Search the hearing directory for artificial intelligence. |
+
+## Rainfall, stellar velocities, Atlantic drift and arcade cabinets
+
+Use each card’s saved link from `data/visual-gallery.json` and the project build under its own path with the shared layout. In Chromium, set the viewport to 1160 × 960 CSS pixels and scale factor 1. Wait for the selected records and chart to load. Round the selector’s top-left coordinates, add the offsets below, and capture with Page.captureScreenshot at 720 divided by the crop width, WebP quality 92. The fact strip above each example can change height.
+
+| ID | Selector | x offset | y offset | Crop in CSS pixels | What to verify |
+| --- | --- | ---: | ---: | --- | --- |
+| rainbarrel | `#calc` | −18 | −11 | 1144 × 715 | The two July 2025 station cards show 200 L and 0 L extra. |
+| plaskettplates | `#lab` | −22 | −2 | 1152 × 720 | Published phases, plate 7282, helium, +200.8 km/s. |
+| drifttracks | `.board` | −14 | −11 | 1088 × 680 | February 8, 1990 at 18:00 UTC, buoy 0358188. Keep the track legend. Coastlines from Natural Earth. |
+| arcadechronicle | `#matches` | −12 | 65 | 752 × 470 | Centipede and Millipede side by side with the original manual links. |

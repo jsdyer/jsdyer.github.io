@@ -789,5 +789,15 @@
     "action": "Check the DOL-101 model and its composite video cable. Open Analog Bench to see what has to happen between the yellow video plug and an HDMI display.",
     "example": "Trace composite video to HDMI",
     "topics": "GameCube console retro video TV analog cable composite HDMI converter"
+  },
+  {
+    "id": "barrel-rain",
+    "label": "Rain at two stations",
+    "question": "Why did extra storage help one garden more than the other?",
+    "from": "/rainbarrel/",
+    "to": "/weatherarchive/?a=1102912&b=8202251&from=2025-07-01&through=2025-07-31&metric=TOTAL_RAIN#results",
+    "action": "Replay July 2025 with the same roof area and daily watering in Fort Langley and at Halifax Stanfield. Open the two stations in Weather Archive. Weather Archive compares 28 numeric days. Rain Barrel counts three Halifax trace days as zero litres. Only the public stations, dates and weather measurement carry over.",
+    "example": "Compare daily rain",
+    "topics": "garden roof water rain barrel rainfall Halifax Stanfield Fort Langley ECCC"
   }
 ]

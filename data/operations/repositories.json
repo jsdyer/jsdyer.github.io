@@ -181,6 +181,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/arcadechronicle",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/arttimeline",
     "branch": "main",
     "workflows": [],
@@ -1655,6 +1661,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/drifttracks",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/drivecohort",
@@ -4185,6 +4197,12 @@
     ]
   },
   {
+    "repo": "jsdyer/plaskettplates",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/platesolvelab",
     "branch": "main",
     "workflows": [],
@@ -4540,6 +4558,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/rainbarrel",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/rangeledger",

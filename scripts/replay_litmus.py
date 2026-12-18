@@ -9,6 +9,92 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def rainbarrel(page, expect):
+    """Replay July 2025 in Fort Langley and Halifax, then raise nightly demand to 25 litres."""
+    demand = page.locator("#draw")
+    expect(page.locator("#month")).to_have_value("2025-07")
+    expect(demand).to_have_value("20")
+    for panel, station, first, both, gain in (("A", "1102912", 268, 468, 200), ("B", "8202251", 600, 600, 0)):
+        expect(page.locator("#source" + panel)).to_have_attribute(
+            "href", re.compile(r"^https://api\.weather\.gc\.ca/.*" + station))
+        expect(page.locator("#one" + panel)).to_have_text(f"{first} L")
+        expect(page.locator("#two" + panel)).to_have_text(f"{both} L")
+        expect(page.locator("#extra" + panel)).to_have_text(f"{gain} L")
+    for _ in range(5):
+        demand.press("ArrowRight")
+    expect(demand).to_have_value("25")
+    expect(page.locator("#oneB")).to_have_text("703 L")
+    expect(page.locator("#twoB")).to_have_text("750 L")
+    expect(page.locator("#extraB")).to_have_text("47 L")
+    page.locator("#day").press("End")
+    page.click("#prev")
+    expect(page.locator("#day")).to_have_value("30")
+    expect(page.locator("#readings .B .line .fine")).to_have_text(
+        ["3 L used · 0 L spilled", "25 L used · 0 L spilled"])
+    # The other tool receives weather selections only. The roof and demand stay local.
+    expect(page.locator("#archive")).to_have_attribute(
+        "href", "https://coolcode.ca/weatherarchive/?a=1102912&b=8202251"
+        "&from=2025-07-01&through=2025-07-31&metric=TOTAL_RAIN#results")
+
+
+def plaskettplates(page, expect):
+    """Follow two March 1922 plates through a velocity reversal, then check hydrogen on the same exposure."""
+    selected = page.locator("#selected")
+    velocity = page.locator("#velocity")
+    phase = page.locator("#paper")
+    expect(selected).to_have_value("7282")
+    expect(velocity).to_have_text("+200.8")
+    expect(phase).to_have_text("0.219")
+    page.click("#next")
+    expect(selected).to_have_value("7301")
+    expect(velocity).to_have_text("−182.6")
+    expect(page.locator("#trial")).to_have_text("0.713")
+    page.fill("#period", "14.4")
+    expect(page.locator("#trial")).to_have_text("0.769")
+    expect(phase).to_have_text("0.771")
+    page.click('[data-view="published"]')
+    page.select_option("#line", "h")
+    expect(velocity).to_have_text("−221.8")
+    expect(phase).to_have_text("0.771")
+    settings = parse_qs(urlsplit(page.locator("#permalink").get_attribute("href")).query)
+    assert settings["plate"] == ["7301"] and settings["line"] == ["h"] and settings["view"] == ["published"]
+
+
+def drifttracks(page, expect):
+    """Follow buoy 0358188 through a day when its track length grew as it moved closer to its start."""
+    along = page.locator("#along")
+    away = page.locator("#away")
+    expect(page.locator("#buoy")).to_have_value("0358188")
+    expect(along).to_have_text("3,792 km")
+    expect(away).to_have_text("2,189 km")
+    page.click("#prompt button")
+    expect(page.locator("#stamp")).to_contain_text("8 Feb 1990")
+    expect(along).to_have_text("1,799 km")
+    expect(away).to_have_text("1,271 km")
+    page.click("#nextDay")
+    expect(along).to_have_text("1,837 km")
+    expect(away).to_have_text("1,239 km")
+    expect(page.locator("#point")).to_have_attribute("href", "/drifttracks/?buoy=0358188&at=1990-02-09T18")
+    expect(page.locator("#coords")).to_contain_text("42.092° W")
+
+
+def arcadechronicle(page, expect):
+    """Identify vertical trackball machines, then try a horizontal screen for two simultaneous players."""
+    matches = page.locator("#pair h3:visible")
+    expect(page.locator("#control")).to_have_value("trackball")
+    expect(page.locator("#screen")).to_have_value("vertical")
+    expect(matches).to_have_text(["Centipede", "Millipede"])
+    page.select_option("#screen", "horizontal")
+    page.select_option("#players", "2")
+    expect(matches).to_have_text(["Atari Football", "Marble Madness"])
+    page.fill("#query", "side by side")
+    expect(matches).to_have_text(["Marble Madness"])
+    expect(page.locator('#left a[href*="/Marble_Madness_TM-276_"]')).to_be_visible()
+    expect(page.locator("#bookmark")).to_have_attribute("href", "#control=trackball&screen=horizontal&players=2&a=marble")
+    page.click("#reset")
+    expect(page.locator("#roster")).to_contain_text("Centipede")
+
+
 def roadplanhistory(page, expect):
     """Follow Highway 103 at Argyle to the plan’s status table, find Aerotech and return by county."""
     title = page.locator("#project-title")
@@ -1011,7 +1097,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "campcalendar": campcalendar, "auroratrace": auroratrace, "satpasses": satpasses,
          "welllayers": welllayers, "roadplanhistory": roadplanhistory,
          "repairreceipt": repairreceipt, "consolechronicle": consolechronicle,
-         "illusionlab": illusionlab, "hauntatlas": hauntatlas, "applianceplate": applianceplate}
+         "illusionlab": illusionlab, "hauntatlas": hauntatlas, "applianceplate": applianceplate,
+         "rainbarrel": rainbarrel, "plaskettplates": plaskettplates,
+         "drifttracks": drifttracks, "arcadechronicle": arcadechronicle}
 
 
 def public_file(route):

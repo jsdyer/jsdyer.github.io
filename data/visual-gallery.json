@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-13",
+  "modified": "2026-12-18",
   "featured": [
     "canadian78s",
     "riversection",
@@ -31,6 +31,18 @@
       "alt": "A Victor label turns beside the catalogue entry for a 1927 release."
     },
     {
+      "id": "arcadechronicle",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/arcadechronicle/#control=trackball&screen=vertical",
+      "image": "arcadechronicle.webp",
+      "project": "Arcade Chronicle",
+      "title": "Which arcade machine had a trackball?",
+      "description": "Start with a vertical screen and a trackball. Compare two Atari cabinets and see which one you remember. Change the screen orientation for more possibilities.",
+      "action": "Compare cabinets",
+      "alt": "Centipede and Millipede appear side by side with control descriptions and clues for telling the games apart."
+    },
+    {
       "id": "labnextdoor",
       "group": "arts",
       "kind": "model",
@@ -41,6 +53,18 @@
       "description": "Put a truck in a wind tunnel, scan a faded portrait, listen for a tagged crab or count particles. Follow each experiment to a real study.",
       "action": "Try a lab",
       "alt": "Air lines bend over a truck model in the Ottawa wind tunnel illustration. A gold arrow shows drag."
+    },
+    {
+      "id": "drifttracks",
+      "group": "coasts",
+      "kind": "map",
+      "href": "/drifttracks/?buoy=0358188&at=1990-02-08T18",
+      "image": "drifttracks.webp",
+      "project": "Drift Tracks",
+      "title": "Can a buoy travel farther and get closer to home?",
+      "description": "Start on February 8, 1990. Advance one day and compare the winding path through the Atlantic with the distance from the first observation.",
+      "action": "Follow the buoy",
+      "alt": "Buoy 0358188 has travelled 1,799 km along the recorded track and is 1,271 km from its first position."
     },
     {
       "id": "measuredhere",
@@ -101,6 +125,30 @@
       "description": "Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium.",
       "action": "Try Appliance Plate",
       "alt": "Two illustrated fridges show their capacity, annual energy use and cost at the selected rate."
+    },
+    {
+      "id": "rainbarrel",
+      "group": "sky",
+      "kind": "model",
+      "href": "/rainbarrel/#edition=2026-12-18&a=1102912&b=8202251&month=2025-07&day=8&roof=50&draw=20&capacity=200&rate=80",
+      "image": "rainbarrel.webp",
+      "project": "Rain Barrel",
+      "title": "Would a second rain barrel help?",
+      "description": "Replay July 2025 at Fort Langley and Halifax Stanfield. Give both gardens the same roof and change how much water they need each evening.",
+      "action": "Change the garden",
+      "alt": "At a demand of 20 litres a day, doubling storage adds 200 litres of watering in Fort Langley and none at Halifax Stanfield."
+    },
+    {
+      "id": "plaskettplates",
+      "group": "sky",
+      "kind": "time",
+      "href": "/plaskettplates/?view=published&plate=7282&line=he&period=14.40000",
+      "image": "plaskettplates.webp",
+      "project": "Plaskett Plates",
+      "title": "How fast was the star moving?",
+      "description": "Compare helium measurements on two Victoria plates from March 1922. Change the trial period to see how the later observations line up.",
+      "action": "Inspect a plate",
+      "alt": "Nineteen measured velocities plotted against published orbital phase. The selected plate shows a velocity of +200.8 km/s."
     },
     {
       "id": "rinkweather",

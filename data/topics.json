@@ -1629,6 +1629,12 @@
         }
       },
       {
+        "tool": "drifttracks",
+        "label": "Can a buoy travel farther and end up closer to home?",
+        "help": "Find buoy 0358188 on 8 February 1990. Advance one day. Compare the extra kilometres along its track with the change in distance from the first recorded position.",
+        "selection": "?buoy=0358188&at=1990-02-08T18"
+      },
+      {
         "tool": "lightkeeper",
         "label": "What does Loon Bay Breakwater Light look like at night?",
         "help": "Play one cycle and compare the time lit with the time dark. Open the section chart to see which nearby records share its published signal. Use official navigation publications for travel.",
@@ -1822,6 +1828,11 @@
         "label": "Which coast had more rain?",
         "help": "Compare rainfall at Halifax and St. John’s in the same saved example. Change the dates to explore a different season.",
         "example": "comparisons/halifax-st-johns-rainfall/"
+      },
+      {
+        "tool": "rainbarrel",
+        "label": "Would a second rain barrel help?",
+        "help": "Replay July 2025 in Fort Langley and at Halifax Stanfield. Give each garden the same roof and watering demand. Check which rainy days fill both barrels and how much spills over."
       },
       {
         "tool": "forecastreceipt",
@@ -2380,6 +2391,74 @@
         "label": "Where do Canadian networks meet today?",
         "help": "Compare the networks listed at exchanges in Vancouver and Halifax. An exchange listing shows where a network reports a presence. A particular connection between two homes may take a different route.",
         "fact": "exchanges-coasts"
+      }
+    ]
+  },
+  "canadian-observatories-and-stars": {
+    "title": "Canadian observatories and the motion of stars",
+    "intro": "Start with two photographs taken eight days apart in Victoria. Compare the velocities measured on them, find the telescope site and plan your own night of observing.",
+    "tasks": [
+      {
+        "tool": "plaskettplates",
+        "label": "What changed in eight days in March 1922?",
+        "help": "Read the helium velocity on plate 7282. Choose 7301 and check the sign. Follow the two observations around the published orbit, then try changing the period.",
+        "selection": "?view=published&plate=7282&line=he&period=14.40000"
+      },
+      {
+        "tool": "plaskettplates",
+        "label": "Do two lines on the same plate agree?",
+        "help": "On plate 7213, switch between hydrogen and helium. The two velocities differ by more than 100 km/s. Read the notes on how the lines were measured before interpreting the difference.",
+        "selection": "?view=time&plate=7213&line=h&period=14.40000"
+      },
+      {
+        "tool": "observatoryatlas",
+        "label": "Where were the plates exposed?",
+        "help": "Find the Dominion Astrophysical Observatory near Victoria. Look up the current public programme and follow the site link to check dates and booking.",
+        "selection": "#site-dominion"
+      },
+      {
+        "tool": "skygeometry",
+        "label": "Where would you look tonight?",
+        "help": "Set an observing place and time, then move the star wheel. See how the altitude and compass bearing of a target change during the night."
+      },
+      {
+        "tool": "labnextdoor",
+        "label": "How do other Canadian instruments make measurements?",
+        "help": "Try an instrument and follow the links to the research facility and the original study."
+      }
+    ]
+  },
+  "vintage-arcade-and-console-guide": {
+    "title": "Identify vintage arcade machines and home consoles",
+    "intro": "Remember the shape of the controls, a tall screen or a mysterious socket? Start with one clue, compare the matches and open the original documentation.",
+    "tasks": [
+      {
+        "tool": "arcadechronicle",
+        "label": "Which upright arcade machine had a trackball?",
+        "help": "Start with a vertical screen and a trackball. Compare Centipede and Millipede, then remove one clue to see which other machines fit. Check the control panel in the operator manual.",
+        "selection": "#control=trackball&screen=vertical"
+      },
+      {
+        "tool": "pinballyears",
+        "label": "Can you date a pinball machine?",
+        "help": "Pick a decade and a manufacturer. Compare the dates of machines in the collection before testing your memory."
+      },
+      {
+        "tool": "consolechronicle",
+        "label": "Which version of the console do you have?",
+        "help": "Compare the DOL-001 and DOL-101. Check for the Digital AV Out socket before choosing a component cable.",
+        "selection": "#model=gc-us-101&display=component"
+      },
+      {
+        "tool": "analogbench",
+        "label": "Can a yellow video plug connect to HDMI?",
+        "help": "Follow the composite signal through the converter. Check the direction of the conversion and the inputs on the display.",
+        "selection": "#mode=connect&source=game&output=composite&target=hdmi"
+      },
+      {
+        "tool": "retrocomputerstore",
+        "label": "What could you buy for a home computer budget?",
+        "help": "Try a dated price from a Newfoundland newspaper ad. Check the currency, add the extras and compare the original price with an inflation adjustment."
       }
     ]
   }

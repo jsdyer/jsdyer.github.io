@@ -31857,5 +31857,205 @@
     "readme": {
       "note": "Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things."
     }
+  },
+  {
+    "id": "rainbarrel",
+    "title": "Rain Barrel",
+    "description": "Replay Canadian rainfall on your roof and see how much extra water a second barrel could have supplied to your garden.",
+    "category": "places",
+    "tags": [
+      "rainwater harvesting",
+      "rain barrel calculator",
+      "garden",
+      "watering",
+      "irrigation",
+      "roof runoff",
+      "rainfall",
+      "overflow",
+      "water storage",
+      "ECCC",
+      "Climate Daily",
+      "Fort Langley",
+      "Halifax Stanfield",
+      "Calgary",
+      "Toronto",
+      "Vancouver"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/rainbarrel/",
+    "source": "https://github.com/jsdyer/rainbarrel",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Environment and Climate Change Canada daily rainfall at selected stations drives a garden watering model with adjustable collection and storage.",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/rainbarrel/rain-2026-12-18.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "stations"
+            ],
+            "unit": "weather stations",
+            "measure": "length"
+          },
+          "value": "2026-12-18",
+          "count": 20
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Rain Barrel Sizes with Canadian Rainfall",
+    "dataset": {
+      "title": "Daily rain at Canadian stations for the garden watering model",
+      "section": "sources",
+      "file": "rain-2026-12-18.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive."
+    }
+  },
+  {
+    "id": "plaskettplates",
+    "title": "Plaskett Plates",
+    "description": "Find the rhythm of Plaskett’s Star with photographic plates from Victoria, BC. Change the orbital period and compare hydrogen and helium velocities.",
+    "category": "field-kit",
+    "tags": [
+      "astronomy",
+      "Canadian observatories",
+      "Victoria",
+      "Dominion Astrophysical Observatory",
+      "HD 47129",
+      "V640 Monocerotis",
+      "spectroscopic binary",
+      "radial velocity",
+      "orbital phase",
+      "photographic plates",
+      "Doppler shift",
+      "helium",
+      "hydrogen"
+    ],
+    "icon": "telescope",
+    "url": "/plaskettplates/",
+    "source": "https://github.com/jsdyer/plaskettplates",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "T. J. Davidge’s 2025 study of Plaskett’s Star supplies plate dates and line velocities from 1921 to 1939."
+    },
+    "sync_manifest": true,
+    "task_label": "Explore the Orbit of Plaskett’s Star on Historic Victoria Plates",
+    "dataset": {
+      "title": "Hydrogen and helium velocities from Victoria photographic plates, 1921–39",
+      "section": "sources",
+      "file": "plates.csv",
+      "format": "CSV"
+    },
+    "readme": {
+      "note": "Select Published phases and inspect plate 7282. Eight calendar days later, plate 7301 shows a change from +200.8 to −182.6 km/s in the helium line. Try 14.4 days on the last plate, then 14.39625 days. A small difference in period shifts that observation noticeably after more than 400 cycles."
+    }
+  },
+  {
+    "id": "drifttracks",
+    "title": "Drift Tracks",
+    "description": "Replay a drifting buoy across the Atlantic and see how far it travelled compared with where it started.",
+    "category": "explorers",
+    "tags": [
+      "drifting buoys",
+      "Atlantic Ocean",
+      "Kiel",
+      "DFO",
+      "ocean currents",
+      "Labrador Sea",
+      "oceanography",
+      "1990",
+      "ARGOS",
+      "trajectory",
+      "ocean drifters",
+      "displacement"
+    ],
+    "icon": "map",
+    "url": "/drifttracks/",
+    "source": "https://github.com/jsdyer/drifttracks",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Fisheries and Oceans Canada publishes the University of Kiel’s 1990 buoy positions. Coastlines come from Natural Earth.",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/drifttracks/data/status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "positions"
+            ],
+            "unit": "positions"
+          },
+          "value": "2026-12-18",
+          "count": 43198
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Follow Atlantic Buoy Tracks and Measure Distance Travelled",
+    "dataset": {
+      "title": "Atlantic drifting buoy positions from the 1990 Kiel archive",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Choose Labrador Sea and jump to 8 February 1990 at 18:00 UTC. Advance one day. Buoy 0358188 travelled another 38 km but ended up 32 km closer to its starting point. Select North Sea to see how two gaps interrupt a track. The CSV export ends at the selected time."
+    }
+  },
+  {
+    "id": "arcadechronicle",
+    "title": "Arcade Chronicle",
+    "description": "Identify an arcade machine by its controls, screen and player count. Compare possible matches with original operator manuals.",
+    "category": "media",
+    "tags": [
+      "arcade machines",
+      "retro gaming",
+      "cabinet identification",
+      "trackball",
+      "joystick",
+      "coin-op",
+      "spinner",
+      "Atari",
+      "Nintendo",
+      "Midway",
+      "Williams",
+      "MAME",
+      "operators manuals",
+      "Centipede",
+      "Millipede",
+      "Gauntlet"
+    ],
+    "icon": "gamepad-2",
+    "url": "/arcadechronicle/",
+    "source": "https://github.com/jsdyer/arcadechronicle",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years."
+    },
+    "sync_manifest": true,
+    "task_label": "Identify Vintage Arcade Machines by Their Controls",
+    "dataset": {
+      "title": "Arcade cabinets, controls and display orientations",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness."
+    }
   }
 ]
