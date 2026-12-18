@@ -1089,6 +1089,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/cinematrail",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/circuitbench",
     "branch": "main",
     "workflows": [],
@@ -1426,6 +1432,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/decadebox",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/dependencyxray",
@@ -2544,6 +2556,12 @@
     ]
   },
   {
+    "repo": "jsdyer/hardwarebench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/harvestcompare",
     "branch": "main",
     "workflows": [
@@ -3508,6 +3526,12 @@
   },
   {
     "repo": "jsdyer/missionmedia",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/moneyplayground",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

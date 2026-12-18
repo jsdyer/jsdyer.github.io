@@ -31,6 +31,30 @@
       "alt": "A Victor label turns beside the catalogue entry for a 1927 release."
     },
     {
+      "id": "decadebox",
+      "group": "arts",
+      "kind": "time",
+      "href": "/decadebox/#date=1995-07-01&station=8202250",
+      "image": "decadebox.webp",
+      "project": "Decade Box",
+      "title": "What was on the radio on Canada Day in 1995?",
+      "description": "Start in Halifax. Check the chart date on the cassette, spend $10 on groceries and time a dial-up download. Try another day or weather station.",
+      "action": "Revisit 1995",
+      "alt": "The June 26 RPM chart, a high of 16 °C at Halifax Stanfield on July 1, a $5.59 basket at July prices and a simulated dial-up transfer."
+    },
+    {
+      "id": "cinematrail",
+      "group": "arts",
+      "kind": "time",
+      "href": "/cinematrail/?a=twilight&b=starlight",
+      "image": "cinematrail.webp",
+      "project": "Cinema Trail",
+      "title": "Which BC drive-in still has a programme?",
+      "description": "Compare Langley’s Twilight with Enderby’s Starlight. Trace their histories and check the venue’s seasonal listings before planning a visit.",
+      "action": "Compare drive-ins",
+      "alt": "Cinema Trail compares the former Twilight Drive-In in Langley with the seasonal Starlight Drive-In in Enderby."
+    },
+    {
       "id": "arcadechronicle",
       "group": "arts",
       "kind": "compare",
@@ -79,6 +103,18 @@
       "alt": "A Halifax gauge shows the observed water level and a second reference line beside a boat."
     },
     {
+      "id": "moneyplayground",
+      "group": "money",
+      "kind": "model",
+      "href": "/moneyplayground/?scene=bike",
+      "image": "moneyplayground.webp",
+      "project": "Money Playground",
+      "title": "Can you pay for a bike repair in May?",
+      "description": "A $420 repair leaves a gap even though the year ends in the black. Move one monthly bill and watch the twelve balances change.",
+      "action": "Try the budget",
+      "alt": "The fictional budget falls $120 short in May, recovers over the following months and ends December with $160."
+    },
+    {
       "id": "marginlab",
       "group": "money",
       "kind": "model",
@@ -101,6 +137,18 @@
       "description": "Cut across a river, change its channel and watch the flow arrows from above. Work out the discharge one strip at a time.",
       "action": "Try River Section",
       "alt": "A river cross-section shows two shallow banks and a deeper channel. Arrows below show one second of travel."
+    },
+    {
+      "id": "hardwarebench",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/hardwarebench/#example=render",
+      "image": "hardwarebench.webp",
+      "project": "Hardware Bench",
+      "title": "Does a faster computer use less energy?",
+      "description": "Slide the power control for the faster machine. Find the point where both machines use the same energy to finish one render.",
+      "action": "Compare two runs",
+      "alt": "A fictional render takes 12 seconds at 80 watts on A and 8 seconds at 150 watts on B. B finishes 50% more jobs per hour but 20% fewer per watt-hour."
     },
     {
       "id": "fibrefloor",

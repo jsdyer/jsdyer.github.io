@@ -64,7 +64,9 @@ def write_layout(stage, root, tools):
                 questions.setdefault(tool, []).append([row["permalink"], row["prompt"], row["fact"]])
             if tool in ids and row["topicSlug"] in groups:
                 subjects.setdefault(ids.index(tool), set()).add(list(groups).index(row["topicSlug"]))
-    settings["subjects"] = {key: sorted(values) for key, values in subjects.items()}
+    # Use the same sorted browser IDs for every lookup. Empty slots compress
+    # better than repeating numeric keys as the catalogue grows.
+    settings["subjects"] = [sorted(subjects[i]) if i in subjects else None for i in range(len(ids))]
     stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
                for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
     changes = update_display.load_changes(root)
@@ -95,7 +97,7 @@ def write_layout(stage, root, tools):
     for row in connections.handoffs(root, tools):
         for side in ('from_id', 'to_id'):
             handoffs.setdefault(ids.index(row[side]), row['id'])
-    settings["handoffs"] = handoffs
+    settings["handoffs"] = [handoffs.get(i) for i in range(len(ids))]
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
     # Send only the current tool's examples. Never include visitor input in the URL.
     examples = stage / "assets/examples"
@@ -126,9 +128,9 @@ def write_layout(stage, root, tools):
     if rules:
         css = (root / "assets/tool-layout.css").read_text()
         (stage / "assets/tool-layout.css").write_text(css + "\n".join(rules) + "\n")
-    # Parallel flags use the same ID order as dates. Each visit needs just two bits.
+    # Each feature uses one character per tool, in the same order as dates.
     owners = set(questions) | {row["owner"] for row in public_questions.explorations(root, tools)}
-    settings["questions"] = [i for i, key in enumerate(ids) if key in owners]
+    settings["questions"] = "".join("1" if key in owners else "0" for key in ids)
     settings["examples"] = "".join("1" if key in examples_by_id else "0" for key in ids)
     settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))

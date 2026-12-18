@@ -32057,5 +32057,190 @@
     "readme": {
       "note": "A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness."
     }
+  },
+  {
+    "id": "decadebox",
+    "title": "Decade Box",
+    "description": "Pick a day in 1995. Check the weather and Canada’s number one song, spend $10 on groceries and time a dial-up download.",
+    "category": "media",
+    "tags": [
+      "1995",
+      "Canadian history",
+      "1990s",
+      "birthday",
+      "RPM singles",
+      "nostalgia",
+      "groceries",
+      "historical weather",
+      "modems",
+      "dial-up internet",
+      "Vancouver",
+      "Halifax"
+    ],
+    "icon": "cassette-tape",
+    "url": "/decadebox/",
+    "source": "https://github.com/jsdyer/decadebox",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Saved 1995 station observations, Canadian food prices and RPM number ones accompany a dial-up time estimate.",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/decadebox/desk-2026-12-18.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "stations"
+            ],
+            "measure": "length",
+            "unit": "weather stations"
+          },
+          "value": "2026-12-18",
+          "count": 17
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Explore a Day in Canada in 1995",
+    "dataset": {
+      "title": "Canadian weather stations, grocery prices and RPM chart dates for 1995",
+      "section": "sources",
+      "file": "desk-2026-12-18.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The sample grocery basket still costs $5.59 because prices are monthly national averages."
+    }
+  },
+  {
+    "id": "hardwarebench",
+    "title": "Hardware Bench",
+    "description": "Compare two benchmark files on your device. Find out which machine finishes sooner and how much energy each job takes.",
+    "category": "projects",
+    "tags": [
+      "benchmark comparison",
+      "performance per watt",
+      "Hyperfine JSON",
+      "CPU",
+      "homelab",
+      "power consumption",
+      "efficiency",
+      "joules per job",
+      "elapsed time",
+      "CSV",
+      "wall power",
+      "Linux"
+    ],
+    "icon": "cpu",
+    "url": "/hardwarebench/",
+    "source": "https://github.com/jsdyer/hardwarebench",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your Hyperfine JSON or timing CSV files and optional measured power readings stay in this tab. Built-in examples are fictional."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Two Benchmark Runs and Energy per Job",
+    "readme": {
+      "note": "Try the fictional render. Machine B completes a frame in 8 seconds at 150 W and machine A takes 12 seconds at 80 W. B delivers 50% more frames per hour but 20% fewer per watt-hour. Move B to 120 W to tie on energy. Choose Thread mismatch to see why the comparison stops. With your own files, check that both jobs did the same work and supply measured wall power only if available."
+    }
+  },
+  {
+    "id": "cinematrail",
+    "title": "Cinema Trail",
+    "description": "Compare Canadian cinemas and drive-ins, trace former movie houses and find screening calendars for your next trip.",
+    "category": "media",
+    "tags": [
+      "Canada",
+      "independent cinema",
+      "repertory cinema",
+      "theatre history",
+      "drive-in movies",
+      "movie listings",
+      "film screenings",
+      "heritage",
+      "Langley",
+      "Halifax",
+      "Toronto",
+      "Montréal",
+      "Shediac"
+    ],
+    "icon": "film",
+    "url": "/cinematrail/",
+    "source": "https://github.com/jsdyer/cinematrail",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Venue calendars, heritage registers and reporting document selected Canadian cinemas, drive-ins and former movie houses.",
+      "probes": [
+        {
+          "label": "Sources reviewed",
+          "url": "https://coolcode.ca/cinematrail/venues.json",
+          "path": [
+            "reviewed"
+          ],
+          "count_at": {
+            "path": [
+              "venues"
+            ],
+            "measure": "length",
+            "unit": "venues"
+          },
+          "value": "2026-12-18",
+          "count": 16
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Find Canadian Cinema Schedules and Compare Theatre Histories",
+    "dataset": {
+      "title": "Canadian cinemas, drive-ins and former venues with dated sources",
+      "section": "sources",
+      "file": "venues.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Compare Langley’s Twilight Drive-In with Enderby’s Starlight. Twilight held its last screenings in September 2024. Starlight posts a seasonal return notice. Try the Class of 1937 pair to see how two cinemas that opened the same year took different paths in Montréal and Halifax."
+    }
+  },
+  {
+    "id": "moneyplayground",
+    "title": "Money Playground",
+    "description": "Try a fictional first paycheque. Change one monthly bill and see whether you can cover a surprise expense.",
+    "category": "money",
+    "tags": [
+      "budget simulator",
+      "first job",
+      "first paycheque",
+      "cash flow",
+      "financial literacy",
+      "monthly bills",
+      "subscriptions",
+      "compound interest",
+      "savings",
+      "inflation",
+      "purchasing power",
+      "classroom"
+    ],
+    "icon": "wallet",
+    "url": "/moneyplayground/",
+    "source": "https://github.com/jsdyer/moneyplayground",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Fictional budgets and adjustable assumptions power both experiments in your browser."
+    },
+    "sync_manifest": true,
+    "task_label": "Try a First Paycheque and Find the First Short Month",
+    "readme": {
+      "note": "Start with the bike repair. The year ends with $160 but May comes up $120 short. Lower subscriptions from $100 to $76 a month and check May again. Then try depositing the $24 difference each month and compare the result with its purchasing power."
+    }
   }
 ]

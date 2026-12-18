@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-18T18:38:16+00:00",
+  "checked_at": "2026-12-18T19:20:08+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 456,
+  "catalogue_tools": 460,
   "public_repositories": 467,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 447,
+  "listed_source_repositories": 451,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -491,12 +491,6 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "cinematrail",
-      "status": "template",
-      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -507,12 +501,6 @@
       "status": "template",
       "reason": "Unused template. Data Drawer already animates daily activities by age and day of week.",
       "reviewed_at": "2026-12-13"
-    },
-    {
-      "repo": "decadebox",
-      "status": "template",
-      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
-      "reviewed_at": "2026-12-18"
     },
     {
       "repo": "donair-pizza",
@@ -539,12 +527,6 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "hardwarebench",
-      "status": "template",
-      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
       "repo": "jeffrey-dyer",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -567,12 +549,6 @@
       "status": "personal-or-business-site",
       "reason": "GitHub account profile README for the site author.",
       "reviewed_at": "2026-11-28"
-    },
-    {
-      "repo": "moneyplayground",
-      "status": "template",
-      "reason": "The repository still contains the uninitialized browser tool starter. Review again when the application is published.",
-      "reviewed_at": "2026-12-18"
     },
     {
       "repo": "nethush-com",

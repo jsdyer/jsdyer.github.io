@@ -173,7 +173,7 @@
       const slug = Object.keys(groups)[index];
       nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));
     }
-    if (settings.questions?.includes(tools.indexOf(tool))) {
+    if (settings.questions[tools.indexOf(tool)] === '1') {
       nav.append(link({href:'/facts/questions/?tool='+encodeURIComponent(tool), label:'Questions about this tool'}));
     }
     nav.append(link({href:'/link/#tool='+tool,label:'Share or link to this tool'}), ...settings.footer.map(link));

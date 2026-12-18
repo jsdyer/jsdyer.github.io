@@ -9,6 +9,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from tool_layout import write_layout
+import connections
+import public_questions
 from fact_pages import discovery_feed, read_collections, record_paths, write_fact_pages
 
 
@@ -166,10 +168,33 @@ class FactPagesTest(unittest.TestCase):
         assets.mkdir(exist_ok=True)
         script = assets / "tool-metrics.js"
         script.write_bytes((root / "assets/tool-metrics.js").read_bytes())
-        write_layout(stage, root, json.loads((root / "data/tools.json").read_text()))
+        catalogue = json.loads((root / "data/tools.json").read_text())
+        write_layout(stage, root, catalogue)
         self.assertLess(len(gzip.compress(script.read_bytes())), 26 * 1024)
         embedded = script.read_text().split("const {settings, groups, tools, stories} = ", 1)[1]
-        groups = json.JSONDecoder().raw_decode(embedded)[0]["groups"]
+        layout = json.JSONDecoder().raw_decode(embedded)[0]
+        groups, ids, settings = layout["groups"], layout["tools"], layout["settings"]
+        self.assertEqual(ids, sorted(t["id"] for t in catalogue if t["access"] == "browser"))
+        for field in ("subjects", "handoffs", "questions"):
+            self.assertEqual(len(settings[field]), len(ids))
+        handoffs = {}
+        for row in connections.handoffs(root, catalogue):
+            for side in ("from_id", "to_id"):
+                handoffs.setdefault(row[side], row["id"])
+        owners = {tool for row in public_questions.load(root, catalogue) for tool in row["tools"]}
+        owners.update(row["owner"] for row in public_questions.explorations(root, catalogue))
+        self.assertEqual(settings["handoffs"], [handoffs.get(key) for key in ids])
+        subjects = {}
+        for row in json.loads((stage / "facts/bank.json").read_text()):
+            key = row["record"].removeprefix("https://coolcode.ca/").split("/")[0]
+            if row.get("prompt"):
+                owners.add(key)
+            if row["topicSlug"] in groups:
+                subjects.setdefault(key, set()).add(row["topicSlug"])
+        self.assertEqual(settings["questions"], "".join("1" if key in owners else "0" for key in ids))
+        slugs = list(groups)
+        for key, positions in zip(ids, settings["subjects"]):
+            self.assertEqual({slugs[i] for i in positions or []}, subjects.get(key, set()), key)
         rebuilt = [dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}")
                    for slug, (topic, cards) in groups.items() for key, fact in cards]
         feed = json.loads(payload)

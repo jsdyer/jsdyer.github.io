@@ -799,5 +799,35 @@
     "action": "Replay July 2025 with the same roof area and daily watering in Fort Langley and at Halifax Stanfield. Open the two stations in Weather Archive. Weather Archive compares 28 numeric days. Rain Barrel counts three Halifax trace days as zero litres. Only the public stations, dates and weather measurement carry over.",
     "example": "Compare daily rain",
     "topics": "garden roof water rain barrel rainfall Halifax Stanfield Fort Langley ECCC"
+  },
+  {
+    "id": "desk-song",
+    "label": "An RPM chart date",
+    "question": "Which song was number one in Canada on July 1, 1995?",
+    "from": "/decadebox/#date=1995-07-01&station=8202250",
+    "to": "/charttimemachine/#date=1995-07-01",
+    "action": "Follow the date from the desk into the singles chart. Check the June 26 issue to see which Bryan Adams song held the top spot. Only the date travels.",
+    "example": "Open the chart",
+    "topics": "Canada Day 1995 birthday music RPM singles"
+  },
+  {
+    "id": "desk-basket",
+    "label": "A 1995 shopping list",
+    "question": "Did the same four groceries cost less by December?",
+    "from": "/decadebox/#date=1995-07-01&station=8202250",
+    "to": "/yesterdaysgroceries/#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1",
+    "action": "Take milk, bread, eggs and bananas to the grocery counter. The July basket cost $5.59 at national average prices. Compare it with December. Only the product codes, quantities and dates travel.",
+    "example": "Compare receipts",
+    "topics": "Canada historical price milk groceries food shopping basket inflation 1995"
+  },
+  {
+    "id": "drive-in-town",
+    "label": "A cinema’s hometown",
+    "question": "Was a television show filmed near a drive-in you remember?",
+    "from": "/cinematrail/?a=twilight&b=starlight",
+    "to": "/screenplaces/?region=vancouver&record=Q117210102%40Q923243",
+    "action": "Follow the Twilight Drive-In to the Langley entry for Dead Boy Detectives. The filming statement identifies the city. It gives no evidence of filming at the drive-in itself.",
+    "example": "Check the location",
+    "topics": "cinema film movies Langley theatre BC production television"
   }
 ]

@@ -51,6 +51,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | channelqueue | channelqueue | - | YouTube |
 | chartwatch | chartwatch | - | Current Apple storefront, TMDB and Open Library charts. Canada Pulse and ListenBrainz weeks load from saved files. |
 | chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
+| cinematrail | - | - | Filters an edited list of cinemas. Visitors open external screening calendars directly. |
 | circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
@@ -61,6 +62,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare two of 27 open data catalogues in the browser. Data.gov search uses the Worker. |
+| decadebox | - | - | Looks up the day in a saved Canadian edition and runs a dial-up transfer estimate locally. |
 | dependencyxray | - | Package metadata, OSV | Package details |
 | dincompare | - | Health Canada | Drug records |
 | distropilot | distropilot | - | Repology project lookup |
@@ -85,6 +87,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | halifaxnext | halifaxnext | - | Halifax Transit realtime |
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
+| hardwarebench | - | - | Parses benchmark files and compares job times and measured power on this device. |
 | harvestcompare | - | NRCan GeoNames, Agriculture and Agri-Food Canada Annual Crop Inventory | Search a Canadian location and read annual crop pixels. Regional trends and sample fields use saved editions. |
 | hauntatlas | - | - | Reviewed stories and historical evidence are included locally. Open archival links on request. |
 | headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
@@ -110,6 +113,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | midwayatlas | - | - | The planner uses a saved park directory and visitor-entered prices. Operators publish dates and admission rules. |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
+| moneyplayground | - | - | Uses fictional paycheques and adjustable bills to calculate a monthly balance in the browser. |
 | movebench | - | - | Published spending tables |
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |

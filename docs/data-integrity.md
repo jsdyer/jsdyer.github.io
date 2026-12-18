@@ -24,7 +24,7 @@ A companion index on CoolCode may get one more download after a timeout, connect
 
 In [Admin → Data integrity](https://coolcode.ca/admin/#integrity), select **Visitor checks** to see the last run, task and separate phone and desktop results. **Needs review** includes a tool if its task fails on either screen. The [second review of popular tools](audits/visitor-paths-2026-12-17.md) explains what we verified manually and what repeats.
 
-The hourly service observer runs 52 selected tasks in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
+The hourly service observer runs the [selected tasks](../scripts/replay_litmus.py) in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
 
 The [six checks for new tools and connected labels](audits/plan-repair-and-explore-2026-12-18.md) follow a highway project, reverse a repair decision, carry two energy ratings into a quote, match a vintage video cable, plan a photograph and compare a ghost story with historical evidence.
 
@@ -37,6 +37,10 @@ The [field tool checks](audits/field-tools-2026-12-18.md) test a gap in two glac
 The [five interactive tool checks](audits/interactive-tools-2026-12-18.md) cover archival comparisons, a loaded voltage divider, a water park visit, a printable puzzle and a change in credit card costs after the first year.
 
 The [six everyday tool checks](audits/everyday-tools-2026-12-18.md) cover tape playback, a missed fee waiver, a 13-inning game, instant film costs, a sports subscription and public observatory access.
+
+The [four experiments](audits/four-experiments-2026-12-18.md) compare two rain barrels, two stellar velocities, a drifting buoy’s path and displacement, and two arcade cabinets.
+
+The [four comparisons](audits/four-comparisons-2026-12-18.md) test a week in 1995, measured power and job times, two Canadian drive-ins and the last cent a fictional budget can cover.
 
 The [December 18 review](audits/road-and-records-2026-12-18.md) adds the DriveBC annual comparison, municipal request exports, a project shortlist, a provincial CPI round trip and a tide challenge. It also records checks on the coverage of four child-care directories, three port sources, bus observations and two spectrum editions.
 

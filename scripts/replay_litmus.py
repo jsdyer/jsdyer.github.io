@@ -9,6 +9,115 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def decadebox(page, expect):
+    """Compare Canada Day 1995 at Vancouver and Halifax airports, then turn the calendar to the next Saturday."""
+    high = page.locator("#high")
+    artist = page.locator("#artist")
+    expect(artist).to_contain_text("Bryan Adams")
+    expect(high).to_have_text("24.6 °C")
+    expect(page.locator("#total")).to_have_text("$5.59")
+    page.select_option("#station", "8202250")
+    expect(page.locator("#chartlink")).to_have_attribute(
+        "href", "https://coolcode.ca/charttimemachine/#date=1995-07-01")
+    expect(page.locator("#basketlink")).to_have_attribute(
+        "href", "https://coolcode.ca/yesterdaysgroceries/#s=survey&p=1995-07&c=1995-12"
+        "&q=v735169.1,v735175.1,v735174.1,v735182.1")
+    expect(high).to_have_text("16.0 °C")
+    expect(page.locator("#precip")).to_have_text("2.8 mm")
+    expect(artist).to_contain_text("Bryan Adams")
+    page.click("#next")
+    expect(artist).to_contain_text("Rod Stewart")
+    expect(page.locator("#song")).to_contain_text("Leave Virginia Alone")
+    expect(high).to_have_text("25.3 °C")
+    expect(page.locator("#original")).to_have_attribute(
+        "href", "https://api.weather.gc.ca/collections/climate-daily/items/8202250.1995.7.8?f=json")
+    expect(page.locator("#chartlink")).to_have_attribute(
+        "href", "https://coolcode.ca/charttimemachine/#date=1995-07-08")
+    expect(page.locator("#total")).to_have_text("$5.59")
+    expect(page.locator("#timer")).to_have_text("6 min 40 s")
+    page.select_option("#rate", "14400")
+    expect(page.locator("#timer")).to_have_text("13 min 20 s")
+    expect(page.locator("#bookmark")).to_have_attribute(
+        "href", re.compile(r"#date=1995-07-08&station=8202250&kb=1440&bps=14400&"))
+
+
+def hardwarebench(page, expect):
+    """Compare render speed and jobs per watt-hour, then change the thread count to break the match."""
+    summary = page.locator("#summary")
+    energy = page.locator("#energy")
+    page.click("#example-render")
+    expect(summary).to_contain_text("50% more jobs per hour")
+    expect(summary).to_contain_text("20% fewer jobs per watt-hour")
+    expect(energy).to_be_visible()
+    expect(page.locator("#threshold")).to_contain_text("120 W")
+    page.fill("#power", "120")
+    expect(summary).to_contain_text("same efficiency")
+    page.click("#example-threads")
+    expect(summary).to_contain_text("Different settings")
+    expect(energy).to_be_hidden()
+    # A pair of in-memory files has times only. Keep the efficiency chart hidden.
+    page.click("#own")
+    for side, seconds in (("a", 10), ("b", 8)):
+        data = f"workload,settings,seconds\nFrame 42,8 threads,{seconds}\n"
+        page.set_input_files("#file-" + side, {
+            "name": side + ".csv", "mimeType": "text/csv", "buffer": data.encode()})
+        expect(page.locator("#job-" + side)).to_be_enabled()
+    page.check("#matched")
+    expect(summary).to_contain_text("25% more jobs per hour")
+    expect(energy).to_be_hidden()
+    expect(page.locator("#missing")).to_be_visible()
+
+
+def cinematrail(page, expect):
+    """Compare two B.C. drive-ins, then find the closing year for Halifax’s Oxford Theatre."""
+    left = page.locator("#left")
+    right = page.locator("#right")
+    expect(left.locator("h3")).to_contain_text("Twilight Drive-In")
+    expect(left.locator(".badge")).to_have_text("Former cinema")
+    expect(left.locator("ol")).to_contain_text("2024")
+    expect(left.locator(".schedule")).to_have_count(0)
+    expect(left.locator('a[href*="/screenplaces/"]')).to_have_attribute(
+        "href", "https://coolcode.ca/screenplaces/?region=vancouver&record=Q117210102%40Q923243")
+    expect(right.locator("h3")).to_contain_text("Starlight Drive-In")
+    expect(right.locator('a[href="https://www.starlightdrivein.ca/index.html"]')).to_be_visible()
+    page.fill("#search", "Halifax")
+    page.get_by_role("button", name="Show Oxford Theatre in slot A").click()
+    expect(left.locator("h3")).to_contain_text("Oxford Theatre")
+    expect(left.locator("ol")).to_contain_text("2017")
+    expect(left.locator(".schedule")).to_have_count(0)
+    page.select_option("#b", "valley")
+    expect(right.locator("h3")).to_contain_text("Valley Drive-In")
+    expect(right).to_contain_text("Cambridge")
+    expect(right.locator(".schedule")).to_have_attribute("href", "https://www.valleydrivein.com/")
+    expect(page.locator("#bookmark")).to_have_attribute("href", "./?a=oxford&b=valley")
+
+
+def moneyplayground(page, expect):
+    """Find the monthly bill that covers May’s bike repair, then raise it by one cent."""
+    short = page.locator("#short")
+    finish = page.locator("#finish")
+    expect(short).to_have_text("May")
+    expect(page.locator("#gap")).to_have_text("$120 short")
+    expect(finish).to_have_text("$160")
+    original = page.url
+    page.click("#solve")
+    page.click("#apply")
+    expect(page.locator("#cost")).to_have_value("76")
+    expect(short).to_have_text("None")
+    expect(finish).to_have_text("$448")
+    page.click("#month-5")
+    expect(page.locator("#equation")).to_contain_text("= $0")
+    page.fill("#deposit", "0")
+    page.click("#transfer")
+    expect(page.locator("#deposit")).to_have_value("24")
+    expect(page.locator("#nominal")).to_have_text("$3,534.00")
+    expect(page.locator("#purchasing")).to_have_text("$2,899.11")
+    page.fill("#cost", "76.01")
+    expect(short).to_have_text("May")
+    expect(page.locator("#gap")).to_have_text("$0.05 short")
+    expect(page).to_have_url(original)
+
+
 def rainbarrel(page, expect):
     """Replay July 2025 in Fort Langley and Halifax, then raise nightly demand to 25 litres."""
     demand = page.locator("#draw")
@@ -1099,7 +1208,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "repairreceipt": repairreceipt, "consolechronicle": consolechronicle,
          "illusionlab": illusionlab, "hauntatlas": hauntatlas, "applianceplate": applianceplate,
          "rainbarrel": rainbarrel, "plaskettplates": plaskettplates,
-         "drifttracks": drifttracks, "arcadechronicle": arcadechronicle}
+         "drifttracks": drifttracks, "arcadechronicle": arcadechronicle,
+         "decadebox": decadebox, "hardwarebench": hardwarebench,
+         "cinematrail": cinematrail, "moneyplayground": moneyplayground}
 
 
 def public_file(route):

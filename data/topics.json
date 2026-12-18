@@ -4,6 +4,12 @@
     "intro": "Check a foreign card charge, compare mortgage offers or see how inflation changed the value of your money. Each calculator shows the assumptions behind its answer.",
     "tasks": [
       {
+        "tool": "moneyplayground",
+        "label": "Could you finish the year with money and still come up short in May?",
+        "help": "Run the bike repair example. Check the balance in May and December. Lower the monthly bill by $24 and see how much of the repair you can cover by May.",
+        "selection": "?scene=bike"
+      },
+      {
         "tool": "fxreceipt",
         "label": "Check a foreign-currency purchase",
         "help": "Use the purchase currency and the amount on your statement to compare your effective rate with a dated reference rate."
@@ -1532,6 +1538,12 @@
     "intro": "Inspect a configuration or response before changing your setup. Start with a completed example, then replace its inputs with your own files or values.",
     "tasks": [
       {
+        "tool": "hardwarebench",
+        "label": "Which computer finishes more jobs on the same energy?",
+        "help": "Try a 12-second render at 80 W and an 8-second render at 150 W. Compare jobs per hour with joules per job. Try changing the thread count to see why matching the test matters.",
+        "selection": "#example=render"
+      },
+      {
         "tool": "distropilot",
         "label": "Which Linux installer should I download?",
         "help": "Compare the initial image sizes, change your connection speed and inspect the package versions and support dates for each release. A network installer may download more during setup.",
@@ -2459,6 +2471,70 @@
         "tool": "retrocomputerstore",
         "label": "What could you buy for a home computer budget?",
         "help": "Try a dated price from a Newfoundland newspaper ad. Check the currency, add the extras and compare the original price with an inflation adjustment."
+      }
+    ]
+  },
+  "canada-in-1995": {
+    "title": "Canada Day in 1995, from the radio to the grocery counter",
+    "intro": "Set the date to July 1, 1995. A weather station has a reading for that day, the singles chart comes from Monday and the grocery prices cover the whole month. See what each record can tell you.",
+    "tasks": [
+      {
+        "tool": "decadebox",
+        "label": "What would you have noticed in Halifax that Saturday?",
+        "help": "Start at Halifax Stanfield. Read the high temperature and check the song at the top of the chart. Switch to Vancouver and see which details stay the same.",
+        "selection": "#date=1995-07-01&station=8202250"
+      },
+      {
+        "tool": "weatherarchive",
+        "label": "Which airport was warmer the next day?",
+        "help": "On July 1 the high at Vancouver airport was 8.6 °C above Halifax Stanfield. Step forward one day in the table. The two stations have traded places.",
+        "selection": "?a=1108447&b=8202250&from=1995-07-01&through=1995-07-07&metric=MAX_TEMPERATURE#results"
+      },
+      {
+        "tool": "charttimemachine",
+        "label": "Why does the chart say June 26?",
+        "help": "July 1 fell between two RPM listings. Open the preceding issue to check Bryan Adams at number one, then compare with a birthday.",
+        "selection": "#date=1995-07-01"
+      },
+      {
+        "tool": "yesterdaysgroceries",
+        "label": "Would $5.50 have covered the four groceries?",
+        "help": "Try a litre of milk, a loaf of bread, a dozen eggs and a kilogram of bananas. Check the total at July and December national average prices.",
+        "selection": "#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1"
+      },
+      {
+        "tool": "slowweb",
+        "label": "How much difference did the size of a page make?",
+        "help": "Pick the Halifax postcard and a 14.4K modem. Time the transfer, then try Yellowknife at the same speed. These are simulated pages."
+      }
+    ]
+  },
+  "canadian-cinema-history": {
+    "title": "Canadian cinemas, drive-ins and filming locations",
+    "intro": "Look up a cinema you remember or find a screening for your next trip. A theatre’s history, its current programme and a filming location each come from different records.",
+    "tasks": [
+      {
+        "tool": "cinematrail",
+        "label": "What became of two BC drive-ins?",
+        "help": "Compare the Twilight in Langley with the Starlight in Enderby. Check the final season at the Twilight and follow the Starlight’s own link before planning a visit.",
+        "selection": "?a=twilight&b=starlight"
+      },
+      {
+        "tool": "cinematrail",
+        "label": "Where could you catch a movie in Nova Scotia?",
+        "help": "Compare the Oxford in Halifax with the Valley Drive-In in Cambridge. Check the history of each venue and look for a current programme before setting out.",
+        "selection": "?a=oxford&b=valley"
+      },
+      {
+        "tool": "screenplaces",
+        "label": "What does a filming credit for Langley actually tell you?",
+        "help": "Find Dead Boy Detectives in the Vancouver and Lower Mainland collection. Read the location statement. It identifies Langley without identifying a particular building.",
+        "selection": "?region=vancouver"
+      },
+      {
+        "tool": "screenradar",
+        "label": "Which Canadian film would you put on a double bill?",
+        "help": "Open the Canadian film shelf. Pick two titles and add them to the watchlist on your device."
       }
     ]
   }

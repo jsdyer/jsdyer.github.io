@@ -268,3 +268,14 @@ Use each card’s saved link from `data/visual-gallery.json` and the project bui
 | plaskettplates | `#lab` | −22 | −2 | 1152 × 720 | Published phases, plate 7282, helium, +200.8 km/s. |
 | drifttracks | `.board` | −14 | −11 | 1088 × 680 | February 8, 1990 at 18:00 UTC, buoy 0358188. Keep the track legend. Coastlines from Natural Earth. |
 | arcadechronicle | `#matches` | −12 | 65 | 752 × 470 | Centipede and Millipede side by side with the original manual links. |
+
+## A 1995 desk, two benchmarks, two drive-ins and a paycheque
+
+Open each saved selection in `data/visual-gallery.json` with the shared layout at scale factor 1 and a viewport height of 960 CSS pixels. Wait for the example to render. Use the same WebP capture settings as above. The offsets are relative to the rounded top-left corner of the indicated element.
+
+| ID | Width | Selector | x offset | y offset | Crop in CSS pixels | What to verify |
+| --- | ---: | --- | ---: | ---: | --- | --- |
+| decadebox | 1320 | `.grid` | −39 | −57 | 1248 × 780 | July 1, 1995 at Halifax Stanfield, 16 °C and a $5.59 basket. |
+| hardwarebench | 1160 | `#results` | −15 | −74 | 1120 × 700 | Fictional render, 300 and 450 jobs per hour, 150 W for B. |
+| cinematrail | 1360 | `.mast` | −115 | 1 | 1320 × 825 | Both BC drive-in tickets with their distinct operating status and dated records. |
+| moneyplayground | 1140 | `.desk` | −14 | −78 | 1100 × 687.5 | Bike repair, $100 monthly bill, $120 gap in May and $160 in December. |
