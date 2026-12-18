@@ -6,10 +6,10 @@ from pathlib import Path
 from urllib.request import urlopen
 import subprocess
 
-REV = '90b6861324ffb08cc2a8eb2df8579d10adc101fd'
+REV = '68d438475f4d76bc3349164af65c29ad948d7ba1'
 FILE = 'web/data/weekends.json'
 URL = f'https://raw.githubusercontent.com/jsdyer/campcalendar/{REV}/{FILE}'
-SHA = '9cb531410cda12cfd2ba02f87a0d6437a556494fb18d6bbafa47f3a4aebd1763'
+SHA = 'f5e95d65db2c7c0c2ef629f7a94a58a20c44df07b2ebac55c77963c282a49b42'
 
 
 def extract(raw):

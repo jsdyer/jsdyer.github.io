@@ -23,7 +23,24 @@ class CabinetTests(unittest.TestCase):
             self.assertGreaterEqual(len(g), 2)
             self.assertNotIn('All parks',g)
             self.assertTrue(all(n>=5 and d>=0 for n,d in g.values()))
-        self.assertIn('147 days ahead',try_camping.render(ROOT))
+        rendered = try_camping.render(ROOT)
+        self.assertIn('147 days ahead', rendered)
+        self.assertIn('api/v3/views/4zt7-x443/export.csv', rendered)
+        self.assertIn('Equipment', rendered)
+        self.assertIn('Open Government Licence – Nova Scotia', rendered)
+
+    def test_reviewed_holiday_edition(self):
+        import importlib.util
+        path = ROOT / 'facts/miners/try_camping.py'
+        spec = importlib.util.spec_from_file_location('camping_miner', path)
+        miner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(miner)
+        saved = json.loads((ROOT/'facts/experiences/camping.json').read_text())
+        self.assertEqual(saved['edition'], miner.REV)
+        self.assertEqual(saved['input'], miner.URL)
+        # The 2024 combined game can pass even with the old equipment split.
+        # Compare the affected group against the corrected holiday sample.
+        self.assertNotIn('Boylston', saved['groups']['2017-09-04/RV'])
 
     def test_cabinet_directory(self):
         self.assertEqual(Counter(chain.from_iterable(curiosity.COLLECTIONS.values())),

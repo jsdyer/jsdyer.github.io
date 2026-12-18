@@ -141,7 +141,17 @@ def homes(page, expect):
 
 
 def drawer(page, expect):
-    """Find an ice core exhibit and Halifax inflation, then open Toronto two-bedroom rent in Housing Pulse."""
+    """Compare DigitalNZ catalogue categories, find an ice core exhibit and Halifax inflation, then open Toronto two-bedroom rent in Housing Pulse."""
+    page.fill("#q", "DigitalNZ")
+    card = page.locator('#prints [data-slug="new-zealand-catalogue-decades"]')
+    expect(card).to_be_visible()
+    expect(card.locator(".byline")).to_contain_text("DigitalNZ")
+    card.locator('input[type="range"]').press("Home")
+    expect(card.locator(".readout")).to_contain_text("1850s")
+    expect(card.get_by_text("Compare saved counts")).to_have_attribute("href", re.compile("period=1850-01"))
+    card.get_by_text("Switch to Newspapers").click()
+    expect(page.locator("#prints .printCard").first.locator(".readout")).to_contain_text("Newspapers")
+    page.goto("https://coolcode.ca/datadrawer/", wait_until="domcontentloaded")
     page.fill("#q", "ice cores")
     exhibit = page.locator("#relatedExhibits a")
     expect(exhibit).to_be_visible()
@@ -680,6 +690,56 @@ def puzzlepress(page, expect):
     expect(page.locator("#status")).to_contain_text("Answer key")
 
 
+def campcalendar(page, expect):
+    """Follow the July RV field note, compare 2024 and weekdays, carry August back from the park guide, then find Kejimkujik’s opening date."""
+    page.locator('#presets a[href*="booking-july-rv-campsites-in-nova-scotia"]').click()
+    article = page.locator(".article-body")
+    expect(article).to_contain_text("97 days")
+    expect(article).to_contain_text("53 days")
+    article.locator('a[href*="/campcalendar/?"][href$="day=weekend"]').first.click()
+    expect(page.locator("#result h2")).to_have_text(["Rissers Beach", "Graves Island"])
+    expect(page.locator("#month")).to_have_value("7")
+    expect(page.locator("#type")).to_have_value("RV")
+    expect(page.locator("#day")).to_have_value("weekend")
+    # The field note describes one archive. A later season can change the pooled medians.
+    coverage = page.locator("#coverage")
+    expect(coverage).to_contain_text(re.compile(r"2011–20\d{2}"))
+    original = "2011–2024" in coverage.inner_text()
+    if original:
+        expect(page.locator("#result .large")).to_have_text(["97 days", "53 days"])
+    page.click("#jump")
+    row = page.locator("#annual-content tbody tr").filter(has=page.get_by_role("rowheader", name="2024"))
+    expect(row.locator("td b")).to_have_text(["93 days", "92 days"])
+    page.click("#weekday")
+    expect(page.locator("#day")).to_have_value("weekday")
+    if original:
+        expect(page.locator("#result .large")).to_have_text(["76 days", "20 days"])
+    page.locator('#result a[href*="rissers-beach/july/"]').click()
+    expect(page.locator("#season-gear")).to_have_value("RV")
+    expect(page.locator("#season-day")).to_have_value("weekday")
+    page.select_option("#season-month", "8")
+    page.click("#season-compare")
+    for key, value in (("left", "Rissers Beach"), ("right", "Graves Island"),
+                       ("type", "RV"), ("day", "weekday"), ("month", "8")):
+        expect(page.locator("#" + key)).to_have_value(value)
+    if original:
+        expect(page.locator("#result .large")).to_have_text(["85 days", "17 days"])
+    page.locator('nav.sections a[href$="booking-dates/"]').click()
+    page.select_option('#launch-filters select[name="region"]', "Nova Scotia")
+    page.fill('#launch-filters input[name="q"]', "Keji")
+    results = page.locator("#dates li:visible")
+    expect(results.locator("h2")).to_contain_text("Kejimkujik")
+    expect(results.locator("h2 a")).to_have_attribute("href", re.compile(r"^https://parks\.canada\.ca/"))
+    expect(results.locator("time")).to_have_attribute("datetime", re.compile(r"^20\d\d-\d\d-\d\d$"))
+    opening = results.locator("time").get_attribute("datetime").replace("-", "")
+    link = results.locator('a[download][href$=".ics"]')
+    expect(link).to_be_visible()
+    # Read the linked file through the browser's origin and request restrictions.
+    note = link.evaluate("a => fetch(a.href, {mode:'same-origin', credentials:'omit'}).then(r => r.text())")
+    note = note.replace("\r\n ", "")
+    assert f"DTSTART;VALUE=DATE:{opening}" in note.splitlines() and "Kejimkujik" in note
+
+
 def cardreceipt(page, expect):
     """Compare a first-year credit card bonus with ongoing rewards, then add a $1,000 balance."""
     expect(page.locator("#net-a")).to_have_text("$270.00")
@@ -709,7 +769,8 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "ballparkdiary": ballparkdiary, "cameracabinet": cameracabinet,
          "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas,
          "unexplainedfiles": unexplainedfiles, "circuitbench": circuitbench,
-         "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt}
+         "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt,
+         "campcalendar": campcalendar}
 
 
 def public_file(route):

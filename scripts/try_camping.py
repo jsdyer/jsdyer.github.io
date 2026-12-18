@@ -60,7 +60,8 @@ def render(root):
       <p><a href="https://data.novascotia.ca/datasets/4zt7-x443">Nova Scotia reservation records</a> ·
       <a href="{escape(edition['source'])}">Provincial CSV</a> ·
       <a href="https://github.com/jsdyer/campcalendar/blob/{edition['edition']}/web/data/weekends.json">Saved summaries, {edition['retrieved']}</a></p>
-      <p>Filter BookingCategory to Campsite, then use Park, TentOrRV, ArrivalDate, CreateDate and LengthOfStay(Nights). Keep stays of at least one night with a booking date on or before arrival. Questions use the holiday weekend medians and counts.</p>
+      <p>Filter BookingCategory to Campsite, then use Park, Equipment, ArrivalDate, CreateDate and LengthOfStay(Nights). Count single and multiple tents as tents. Only the four RV size categories count as RVs. In this edition, the broader TentOrRV flag put 50,081 multi-tent bookings in the RV group. Keep stays of at least one night with a booking date on or before arrival. Questions use the holiday weekend medians and counts.</p>
+      <p>Contains information licensed under the <a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>.</p>
     </details>
     <p class="cmp-more"><a href="/campcalendar/weekends/">Compare long weekends in Camp Calendar</a> · <a href="/datadrawer/new-charts/#camps">Compare nearby weekends in Data Drawer</a></p>
     <script id="cmp-data" type="application/json">{payload}</script></section>'''

@@ -24,7 +24,7 @@ A companion index on CoolCode may get one more download after a timeout, connect
 
 In [Admin → Data integrity](https://coolcode.ca/admin/#integrity), select **Visitor checks** to see the last run, task and separate phone and desktop results. **Needs review** includes a tool if its task fails on either screen. The [second review of popular tools](audits/visitor-paths-2026-12-17.md) explains what we verified manually and what repeats.
 
-The hourly service observer runs 42 selected tasks in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
+The hourly service observer runs 43 selected tasks in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
 
 The [field tool checks](audits/field-tools-2026-12-18.md) test a gap in two glacier records, a Langley survey marker, a Vancouver clock download and the UTC date of a Manitoba sky example.
 
@@ -33,6 +33,8 @@ The [five interactive tool checks](audits/interactive-tools-2026-12-18.md) cover
 The [six everyday tool checks](audits/everyday-tools-2026-12-18.md) cover tape playback, a missed fee waiver, a 13-inning game, instant film costs, a sports subscription and public observatory access.
 
 The [December 18 review](audits/road-and-records-2026-12-18.md) adds the DriveBC annual comparison, municipal request exports, a project shortlist, a provincial CPI round trip and a tide challenge. It also records checks on the coverage of four child-care directories, three port sources, bus observations and two spectrum editions.
+
+The [Camp Calendar review](audits/camp-calendar-2026-12-18.md) reconciles the Nova Scotia export against the grouped results and follows the booking example through to a park guide and back.
 
 The [calendar and hardware checks](audits/calendar-and-hardware.md) use local examples. They verify the calendar file handoff, a clock with a known rate and both weather display downloads. The checks read downloaded files without executing any downloaded code.
 
