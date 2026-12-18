@@ -7304,6 +7304,22 @@
           ],
           "label": "Cityworks data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/streetworkdiary/data/vancouver.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Vancouver 311 data retrieved",
+          "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/streetworkdiary/data/toronto.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Toronto 311 data retrieved",
+          "precision": "date"
         }
       ]
     },

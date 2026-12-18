@@ -659,5 +659,35 @@
     "action": "Export the example deadlines from Return Ledger as an ICS calendar. Open that file in Calendar Repair and check the date for the trail shoes. The deadline is an all-day event. The file stays on your device and you choose when to open it.",
     "example": "Inspect the calendar file",
     "topics": "return policy refund purchase warranty dates calendar ICS all-day events local file"
+  },
+  {
+    "id": "inflation-edition",
+    "label": "A CPI series and month",
+    "question": "Which Nova Scotia inflation figure did the chart use?",
+    "from": "/datadrawer/?drawer=localcpi&id=CA-NS&from=2025-10&to=2026-10#explore",
+    "to": "/releasereceipt/?vectorAt=41691513&period=2026-10&captured=2026-12-13T04%3A35%3A19Z&from=2025-10#observed",
+    "action": "In Data Drawer, check October 2026 in Release Receipt. The link carries the Statistics Canada series, month and time of capture. Compare the two October index values a year apart, then return to the same chart window.",
+    "example": "Trace the Nova Scotia CPI calculation",
+    "topics": "prices inflation revisions Statistics Canada consumer price index Nova Scotia release dates monthly chart"
+  },
+  {
+    "id": "radio-editions",
+    "label": "A frequency range and province",
+    "question": "Which Halifax radio records changed between two ISED editions?",
+    "from": "/spectrumatlas/?province=NS&lowKHz=3500000&highKHz=3650000&city=halifax&km=25#changes",
+    "to": "/spectrum-explorer/?mhz=3500&province=NS&kind=terrestrial#sites",
+    "action": "Select Changed in Spectrum Atlas to inspect a licence and record ID in both editions. Take the 3,500 MHz band to Spectrum Explorer with Nova Scotia selected. A changed coordinate could reflect a record correction.",
+    "example": "Inspect the Nova Scotia band",
+    "topics": "ISED frequency spectrum transmitter Halifax Nova Scotia terrestrial radio licence sites changed coordinates"
+  },
+  {
+    "id": "tide-guess",
+    "label": "A tide gauge",
+    "question": "Can you beat the tide prediction in Vancouver?",
+    "from": "/sciencearcade/field-lab/?gauge=07735#tide",
+    "to": "/tidereceipt/?station=07735",
+    "action": "Use the first 48 hours to guess the highest hourly reading on day three. Reveal the observations and check the two saved files. Follow the Vancouver station into Tide Receipt for other dates. The station carries over, and the challenge keeps its original dates.",
+    "example": "See Vancouver gauge 07735",
+    "topics": "water level tide forecast Vancouver observation harbour hourly gauge British Columbia"
   }
 ]

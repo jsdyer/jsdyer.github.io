@@ -1,11 +1,12 @@
 """Browser checks against public CoolCode deployments. No data collection or user accounts."""
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
 import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 def spectrum(page, expect):
@@ -393,6 +394,100 @@ def stationkit(page, expect):
         assert b"msc_id-value=8202240" in code and b"@@ID@@" not in code
 
 
+def roadpulse(page, expect):
+    """Compare Highway 3 closure mentions in the four recovered DriveBC editions against the published annual CSV."""
+    page.goto("https://coolcode.ca/roadpulse/?view=history&year=2017&road=route%3AHighway+3&kind=closed",
+              wait_until="domcontentloaded")
+    expect(page.locator("#hh-total")).to_contain_text("98 distinct report IDs", timeout=30000)
+    expect(page.locator("#hh-total")).to_contain_text("77 matching dates")
+    with page.expect_download() as saved:
+        page.click("#hh-export")
+    with saved.value.path().open(encoding="utf-8", newline="") as f:
+        rows = {r["year"]: r for r in csv.DictReader(f)}
+    assert rows["2006"]["provincial_dates"] == "231"
+    for year, dates, ids in [("2009","31","36"), ("2010","36","36"), ("2013","45","44"), ("2017","77","98")]:
+        record = rows[year]
+        assert record["filter"] == "closed" and record["area"] == "Highway 3"
+        assert (record["matching_dates"], record["distinct_ids"]) == (dates, ids)
+        assert urlsplit(record["source_csv"]).hostname == "catalogue.data.gov.bc.ca"
+
+
+def sciencearcade(page, expect):
+    """Change a Vancouver tide guess, reveal the 24 hidden readings and check the station link against the selected gauge."""
+    page.goto("https://coolcode.ca/sciencearcade/field-lab/?gauge=07735#tide", wait_until="domcontentloaded")
+    expect(page.locator("#tide-game")).to_be_visible()
+    expect(page.locator("#tide-station")).to_have_value("07735")
+    expect(page.locator("#tide-hours tr")).to_have_count(72)
+    missing = page.locator("#tide-hours td").filter(has_text="Hidden")
+    expect(missing).to_have_count(24)
+    expect(page.locator("#tide-forecast")).to_have_text("4.688 m")
+    page.locator("#tide-slider").press("ArrowRight")
+    expect(page.locator("#tide-guess")).to_have_text("4.698 m")
+    page.click("#tide-reveal")
+    expect(page.locator("#tide-result")).to_contain_text("4.831 m")
+    expect(missing).to_have_count(0)
+    expect(page.locator("#tide-receipt")).to_have_attribute("href", "/tidereceipt/?station=07735")
+
+
+def streetworkdiary(page, expect):
+    """Filter Vancouver potholes to service provided, then Toronto to completed, and verify the two cities’ different CSV fields."""
+    for city, request_type, outcome, column, value in (
+        ("vancouver", "Pothole Case", "reason:Service provided", "closure_reason", "Service provided"),
+        ("toronto", "Road Pothole / Road Damage", "status:Completed", "status", "Completed"),
+    ):
+        page.click("#" + city)
+        expect(page.locator("#type")).to_have_value(request_type, timeout=30000)
+        page.select_option("#outcome", outcome)
+        page.click("#inspect")
+        rows = page.locator("#rows tr")
+        expect(rows.first).to_be_visible()
+        with page.expect_download() as saved:
+            page.click("#csv")
+        with saved.value.path().open(encoding="utf-8-sig", newline="") as f:
+            exported = list(csv.DictReader(f))
+        assert len(exported) == rows.count() > 0
+        assert all(r["city"].lower() == city and r[column] == value for r in exported)
+        assert ("calendar_days_to_close" in exported[0]) == (city == "vancouver")
+
+
+def projectimpact(page, expect):
+    """Save a public assessment in an empty browser, find the same project after a reload and remove it."""
+    item = page.locator(".entry").first
+    expect(item).to_be_visible(timeout=30000)
+    if not item.evaluate("entry => entry.open"):
+        item.locator("summary").click()
+    bookmark = item.locator(".bookmark")
+    number = bookmark.get_attribute("data-id")
+    assert number
+    bookmark.click()
+    expect(page.locator("#savedCount")).to_have_text("1")
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("#savedCount")).to_have_text("1", timeout=30000)
+    shelf = page.locator("#shortlist")
+    if not shelf.evaluate("entry => entry.open"):
+        shelf.locator("summary").click()
+    expect(shelf.locator("#savedRows")).to_contain_text(number)
+    shelf.locator("#savedRows button").click()
+    expect(page.locator("#savedCount")).to_have_text("0")
+
+
+def releasereceipt(page, expect):
+    """Follow Nova Scotia’s October 2026 CPI from Data Drawer to Release Receipt and back with the original chart window."""
+    page.goto("https://coolcode.ca/datadrawer/?drawer=localcpi&id=CA-NS&from=2025-10&to=2026-10#explore",
+              wait_until="domcontentloaded")
+    receipt = page.locator('#exhibitLinks a[href*="/releasereceipt/"]')
+    query = parse_qs(urlsplit(receipt.get_attribute("href")).query)
+    assert query["vectorAt"] == ["41691513"] and query["period"] == ["2026-10"]
+    assert query["captured"][0].endswith("Z")
+    receipt.click()
+    expect(page.locator("#drawer-title")).to_contain_text("Nova Scotia", timeout=30000)
+    expect(page.locator("#observed-body tr[aria-current]")).to_contain_text("2026-10-01")
+    page.click("#drawer-back")
+    expect(page.locator("#series")).to_have_value("CA-NS", timeout=30000)
+    window = parse_qs(urlsplit(page.url).query)
+    assert window["from"] == ["2025-10"] and window["to"] == ["2026-10"]
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
@@ -401,7 +496,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "businessbench": businessbench, "carecompass": carecompass,
          "importtrail": importtrail, "processinghistory": processinghistory,
          "returnledger": returnledger, "calendarrepair": calendarrepair,
-         "clockdrift": clockdrift, "stationkit": stationkit}
+         "clockdrift": clockdrift, "stationkit": stationkit,
+         "roadpulse": roadpulse, "projectimpact": projectimpact, "releasereceipt": releasereceipt,
+         "streetworkdiary": streetworkdiary, "sciencearcade": sciencearcade}
 
 
 def public_file(route):
