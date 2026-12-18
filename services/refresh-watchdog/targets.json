@@ -761,6 +761,28 @@
       ]
     },
     {
+      "repo": "jsdyer/breachledger",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "24 3,15 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/breachledger/data/status.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "Breach tracker CSV checked against published totals"
+        }
+      ],
+      "collection_steps": [
+        "Refresh public notices"
+      ]
+    },
+    {
       "repo": "jsdyer/bridgeledger",
       "branch": "main",
       "workflow": "refresh.yml",

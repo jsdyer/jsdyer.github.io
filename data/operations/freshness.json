@@ -277,6 +277,21 @@
       "Collect public source evidence"
     ]
   },
+  "jsdyer/breachledger/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/breachledger/data/status.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "Breach tracker CSV checked against published totals"
+      }
+    ],
+    "collection_steps": [
+      "Refresh public notices"
+    ]
+  },
   "jsdyer/bridgeledger/refresh.yml": {
     "freshness": [
       {
