@@ -5318,7 +5318,8 @@
       "Nunavut food basket",
       "Nunavut food price history",
       "Nunavut Food Price Survey",
-      "Iqaluit"
+      "Iqaluit",
+      "Iqaluit eggs"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -13100,7 +13101,8 @@
       "CBSA service standards",
       "historical Canadian border waits",
       "Peace Arch",
-      "border office hours"
+      "border office hours",
+      "Q1 2020 hourly waits"
     ],
     "icon": "history",
     "url": "/borderpulse/",
@@ -13109,7 +13111,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CBSA publishes Canada-bound waits and office services. Separate archives cover hourly waits in 2010–2019, monthly service-standard percentages in 2019–2025, Canadian land entries in 2018–2025 and U.S. inbound counts in 1996–2026.",
+      "detail": "CBSA publishes Canada-bound waits and office services. Separate archives cover hourly waits in 2010–2019 and separately in Q1 2020, monthly service-standard percentages in 2019–2025, Canadian land entries in 2018–2025 and U.S. inbound counts in 1996–2026.",
       "cadence": "Border waits every 30 minutes. Historical pattern files use fixed editions. CBSA office directory refreshed manually.",
       "probes": [
         {
@@ -18442,7 +18444,9 @@
       "opening reports",
       "bus stops",
       "child care capacity",
-      "Alberta quarterly inspection comparisons"
+      "Alberta quarterly inspection comparisons",
+      "childcare",
+      "daycare inspections"
     ],
     "icon": "hand-heart",
     "url": "/carecompass/",
@@ -29667,7 +29671,10 @@
       "liquor",
       "brewery",
       "winery",
-      "distillery"
+      "distillery",
+      "Langley breweries",
+      "Kelowna wineries",
+      "distilleries"
     ],
     "icon": "building-2",
     "url": "/licencestreets/",
