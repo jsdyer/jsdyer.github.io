@@ -681,6 +681,16 @@
     "topics": "ISED frequency spectrum transmitter Halifax Nova Scotia terrestrial radio licence sites changed coordinates"
   },
   {
+    "id": "halifax-boarding",
+    "label": "A Halifax boarding stop",
+    "question": "When does the next route 1 bus leave Barrington Street?",
+    "from": "/transitreceipt/?agency=halifax&line=1&stop=6107#bus-guide",
+    "to": "/halifaxnext/?stop=6107&route=1#board",
+    "action": "In Transit Receipt, choose the service date at stop 6107 and open the departures in Halifax Next. The link carries your date, stop and route. Compare the timetable with any available forecast. A nearby GPS reading alone cannot establish when passengers boarded.",
+    "example": "Check Halifax route 1 at stop 6107",
+    "topics": "Halifax bus transit timetable delay estimate boarding trip GPS Barrington Duke stop 6107"
+  },
+  {
     "id": "tide-guess",
     "label": "A tide gauge",
     "question": "Can you beat the tide prediction in Vancouver?",

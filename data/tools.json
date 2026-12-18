@@ -12156,7 +12156,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Search TransLink and Laval buses by route, stop or street. Check scheduled departures and saved GPS readings. Explore service in Halifax, Winnipeg and Edmonton.",
+    "description": "Search Halifax, TransLink and Laval buses by route, stop or street. Compare schedules, saved estimates and GPS readings. Explore Winnipeg and Edmonton on-time results.",
     "category": "places",
     "tags": [
       "transit",
@@ -12218,7 +12218,10 @@
       "Société de transport de Laval",
       "Québec",
       "GTFS-RT",
-      "bus GPS"
+      "bus GPS",
+      "Halifax Transit",
+      "GPS coverage",
+      "Mumford Terminal"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -12227,7 +12230,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "TransLink and Laval schedules and sampled GPS readings, Laval estimates and alerts, historical passenger and on-time results, selected Halifax timetables and saved forecasts.",
+      "detail": "Halifax, TransLink and Laval bus schedules and sampled GPS readings, Halifax and Laval estimates, service alerts, historical passenger and on-time results. Finnish trains on request.",
       "cadence": "Hourly samples. Stop schedules updated daily. Monthly series checked daily during backfill, then weekly. Historical route reports are dated snapshots. Finnish trains on request.",
       "probes": [
         {
@@ -12285,10 +12288,10 @@
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service."
     },
     "sync_manifest": true,
-    "task_label": "Find TransLink Buses and Compare Bus Reliability",
+    "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
     "result_directory": {
       "path": "feeds/",
       "title": "Canadian transit data feeds by provider",
