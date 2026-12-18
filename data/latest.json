@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-18T06:49:05Z",
+  "checked": "2026-12-18T09:34:55Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-18T06:49:05Z",
+      "ok": "2026-12-18T09:34:55Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ab75885f9d4a0eda7d",
+      "tool": "roadpulse",
+      "when": "2026-12-18T08:23:55Z",
+      "kind": "Road reports compared",
+      "title": "Ontario road listings fell from 95 to 84",
+      "detail": "Compare the 18 Dec 05:33 and 18 Dec 08:23 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/ontario/#explorer",
+      "source": "https://511on.ca/",
+      "publisher": "Ontario 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-18T09:34:55Z"
+    },
     {
       "id": "item-a4979bee372d481d27",
       "tool": "dockdiary",
