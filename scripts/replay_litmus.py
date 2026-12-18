@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 def spectrum(page, expect):
-    """Find AM and FM broadcasting records and check the map link."""
+    """Find AM and FM records, compare two 20 m frequencies and play Surrey’s VE7SAR in Morse."""
     page.wait_for_selector("#rows tr")
     for query, value, unit in [("AM radio", "600", "kHz"), ("FM radio", "100", "MHz")]:
         page.fill("#query", query)
@@ -20,6 +20,64 @@ def spectrum(page, expect):
         expect(page.locator("#atlas-open")).to_have_attribute("href", re.compile("kind=broadcast"))
         if unit == "kHz":
             expect(page.locator("#wavelength")).to_contain_text("499.65 m")
+    page.click('[data-mhz="14.2"]')
+    expect(page.locator("#wavelength")).to_contain_text("21.11 m")
+    expect(page.locator("#use")).to_contain_text("AMATEUR-SATELLITE")
+    expect(page.locator("#twenty-edge")).to_have_text("14.250")
+    expect(page.locator("#plan-source")).to_have_attribute("href", re.compile(r"^https://www\.rac\.ca/"))
+    expect(page.locator("#rule-values")).to_contain_text("6 kHz")
+    page.click('[data-mhz="14.300"]')
+    expect(page.locator("#freq")).to_have_value(re.compile(r"^14\.30*$"))
+    expect(page.locator("#use")).to_contain_text("AMATEUR")
+    expect(page.locator("#use")).not_to_contain_text("AMATEUR-SATELLITE")
+    page.locator('#follow a[href*="VE7SAR"]').click()
+    expect(page.locator("#call")).to_have_text("VE7SAR")
+    expect(page.locator("#name")).to_contain_text(re.compile("Surrey Amateur Radio", re.I))
+    expect(page.locator("#code button")).to_have_count(6)
+    expect(page.locator("#timing")).to_contain_text("5.5 s total")
+    expect(page.locator("#beacon")).to_contain_text("50.070 MHz")
+    page.click("#listen")
+    expect(page.locator("#listen")).to_have_text("Stop")
+    page.click("#listen")
+    expect(page.locator("#listen")).to_contain_text("VE7SAR")
+
+
+def auroratrace(page, expect):
+    """Look up 23:29 UTC on 10 October 2024 and check the five-minute means on both coasts."""
+    expect(page.locator("#lookup")).to_be_enabled()
+    page.select_option("#log-date", "2024-10-10")
+    page.fill("#log-time", "23:29")
+    page.click("#lookup")
+    expect(page.locator("#minutes")).to_contain_text("23:25–23:29 UTC")
+    expect(page.locator("#vic-value")).to_have_text("+552 nT")
+    expect(page.locator("#stj-value")).to_have_text("−622 nT")
+    page.click("#hour-view")
+    expect(page.locator("#hour-view")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#selection-note")).to_contain_text("1,174 nT")
+    page.click("#back")
+    expect(page.locator("#minutes")).to_contain_text("23:20–23:24 UTC")
+    page.click("#contrast")
+    expect(page.locator("#minutes")).to_contain_text("23:25–23:29 UTC")
+
+
+def satpasses(page, expect):
+    """Replay an ISS radio pass over Surrey and compare approaching and receding Doppler shifts."""
+    page.locator(".try-radio").click()
+    expect(page.locator("#place")).to_have_value("surrey")
+    expect(page.locator("#radio-mode")).to_be_checked()
+    expect(page.locator("#path-day")).to_contain_text("ISS")
+    expect(page.locator("#curve svg")).to_be_visible()
+    page.click("#play")
+    expect(page.locator("#play")).to_contain_text("Pause")
+    for button, sign in [("#jump-start", "+"), ("#jump-end", "−")]:
+        page.click(button)
+        shifts = []
+        for selector in ("#shift", "#shift-uhf"):
+            value = page.locator(selector)
+            expect(value).to_contain_text("Doppler " + sign)
+            shifts.append(float(value.inner_text().split()[1].replace("−", "-")))
+        # Both readouts round to 0.01 kHz. Use the same range rate at each frequency.
+        assert abs(shifts[1] - shifts[0] * 437.8 / 145.8) < 0.021
 
 
 def breaches(page, expect):
@@ -770,7 +828,7 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas,
          "unexplainedfiles": unexplainedfiles, "circuitbench": circuitbench,
          "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt,
-         "campcalendar": campcalendar}
+         "campcalendar": campcalendar, "auroratrace": auroratrace, "satpasses": satpasses}
 
 
 def public_file(route):

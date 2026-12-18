@@ -4894,7 +4894,13 @@
       "nasa",
       "visible passes",
       "viewing direction",
-      "Canadian capitals"
+      "Canadian capitals",
+      "amateur radio",
+      "Doppler shift",
+      "Surrey",
+      "ARISS",
+      "145.800 MHz",
+      "437.800 MHz"
     ],
     "icon": "satellite",
     "url": "/satpasses/",
@@ -4911,7 +4917,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-18 02:28 UTC",
+          "value": "2026-12-18 10:27 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -4926,7 +4932,7 @@
       "cadence": "Every 4 hours"
     },
     "readme": {
-      "note": "Choose Surrey, BC and the ISS, then select Radio · all passes. Play the path to see when the station approaches and how a 145.800 MHz signal would shift. Reception depends on station activity. Choose Sightings for sunlit windows in a dark enough sky. Recheck forecasts before observing."
+      "note": "Choose Surrey, BC and the ISS, then select Radio · all passes. Choose Highest in 48 h and play the path to compare the predicted shifts at 145.800 and 437.800 MHz. Reception depends on station activity. Choose Sightings for sunlit windows in a dark enough sky. Recheck forecasts before observing."
     },
     "sync_manifest": true,
     "task_label": "ISS and Satellite Pass Calculator",
@@ -8137,7 +8143,12 @@
       "Kp",
       "Victoria",
       "St. John's",
-      "science"
+      "science",
+      "amateur radio",
+      "geomagnetic storms",
+      "QSO logbook",
+      "UTC",
+      "INTERMAGNET"
     ],
     "icon": "activity",
     "url": "/auroratrace/",
@@ -8161,7 +8172,7 @@
             ],
             "unit": "station averages"
           },
-          "value": "2026-12-12",
+          "value": "2026-12-18",
           "count": 2016
         }
       ]
@@ -10238,7 +10249,11 @@
       "RBR-4",
       "146.520 MHz",
       "FM simplex",
-      "APRS"
+      "APRS",
+      "14.2 MHz",
+      "20 m band",
+      "Morse code",
+      "VE7SAR"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -10293,7 +10308,7 @@
             "unit": "geographic groups",
             "measure": "length"
           },
-          "value": "2026-12-16",
+          "value": "2026-12-18",
           "count": 14
         },
         {
@@ -10315,7 +10330,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try AM · 600 kHz or FM · 100 MHz to map broadcasting records, or switch to maritime, aviation, fixed, land mobile or satellite authorizations. Try 146.520 MHz to compare the Canadian allocation, RAC calling convention and ISED operator requirements. Play VE7SAR in Morse code or try 145.800 MHz and follow the ISS example to Satellite Pass. Try 3,550 MHz and choose Nova Scotia to map the band around Halifax in Spectrum Atlas. Select a transmitter there to check its frequency against the Canadian allocation."
+      "note": "Compare 14.200 and 14.300 MHz on the 20 m band. The amateur-satellite allocation ends at 14.250 MHz while ISED’s operator requirements stay the same. Hear VE7SAR in Morse code one character at a time or follow 145.800 MHz to an ISS pass. Try 146.520 MHz for RAC calling guidance, AM or FM to map broadcast records, or 3,550 MHz with Nova Scotia to inspect sites around Halifax in Spectrum Atlas."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
