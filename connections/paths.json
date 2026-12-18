@@ -1017,5 +1017,23 @@
     "violationsheet",
     "dispatchledger",
     "collisionledger"
+  ],
+  "Build a weather display and check its clock": [
+    "stationkit",
+    "clockdrift",
+    "weatherwindow",
+    "measuredhere"
+  ],
+  "Check calendar dates before importing": [
+    "calendarrepair",
+    "returnledger",
+    "eventradar",
+    "clockchanges"
+  ],
+  "Keep track of purchases and renewals": [
+    "returnledger",
+    "basketmath",
+    "subscriptionaudit",
+    "renewalbench"
   ]
 }

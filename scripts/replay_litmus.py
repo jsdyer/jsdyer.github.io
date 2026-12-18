@@ -332,13 +332,76 @@ def processinghistory(page, expect):
         expect(page.locator("#figures .big").nth(i)).to_contain_text(amount.strip() + " persons")
 
 
+def calendarrepair(page, expect):
+    """Open two copies of an all-day appointment, remove one duplicate and verify the repaired calendar keeps its date."""
+    event = ("BEGIN:VEVENT\r\nUID:local-review@example.invalid\r\nDTSTAMP:20261201T000000Z\r\n"
+             "SUMMARY:Test appointment\r\nDTSTART;VALUE=DATE:20270314\r\nEND:VEVENT\r\n")
+    data = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CoolCode//Test//EN\r\n" + 2 * event + "END:VCALENDAR\r\n"
+    page.set_input_files("#file", {"name": "example.ics", "mimeType": "text/calendar", "buffer": data.encode()})
+    expect(page.locator("#events .grid")).to_have_count(2)
+    page.click("#remove")
+    with page.expect_download() as result:
+        page.click("#save")
+    repaired = result.value.path().read_bytes()
+    assert repaired.count(b"BEGIN:VEVENT") == 1 and event.encode() in repaired
+
+
+def returnledger(page, expect):
+    """Check the example refund, export deadlines and inspect all three all-day dates in Calendar Repair."""
+    expect(page.locator("#example")).to_be_visible()
+    expect(page.locator("#pending")).to_contain_text("74.50")
+    with page.expect_download() as result:
+        page.click("#ics")
+    data = result.value.path().read_bytes()
+    dates = re.findall(rb"^DTSTART;VALUE=DATE:([0-9]{8})\r?$", data, re.MULTILINE)
+    assert len(set(dates)) == 3 and data.count(b"BEGIN:VEVENT") == 3
+    assert b"Trail shoes" in data and b"Alder Sporting Goods" not in data
+    page.goto("https://coolcode.ca/calendarrepair/", wait_until="domcontentloaded")
+    page.set_input_files("#file", {"name": "deadlines.ics", "mimeType": "text/calendar", "buffer": data})
+    cards = page.locator("#events .grid")
+    expect(cards).to_have_count(3)
+    expect(cards.filter(has_text="All day")).to_have_count(3)
+    expect(cards.filter(has_text="Trail shoes")).to_have_count(1)
+
+
+def clockdrift(page, expect):
+    """Import three hourly samples, verify a clock gaining two parts per million and inspect its last reading."""
+    rows = ("timestamp,offset_ms,rtt_ms,temperature_c\n"
+            "2026-10-20T08:00:00Z,0,10,29\n"
+            "2026-10-20T09:00:00Z,7.2,12,31\n"
+            "2026-10-20T10:00:00Z,14.4,11,33\n")
+    page.set_input_files("#file", {"name": "test.csv", "mimeType": "text/csv", "buffer": rows.encode()})
+    expect(page.locator("#count")).to_have_text("3")
+    expect(page.locator("#ppm")).to_have_text(re.compile(r"^\+?2(\.0+)?$"))
+    page.locator("#reading").press("End")
+    expect(page.locator("#device")).to_contain_text("14.4")
+    expect(page.locator("#network")).to_contain_text("11")
+
+
+def stationkit(page, expect):
+    """Find Halifax Dockyard by name and verify both board downloads use that weather station without making a live request."""
+    expect(page.locator("#download")).to_be_enabled()
+    page.fill("#search", "Halifax")
+    page.select_option("#station", "8202240")
+    expect(page.locator("#station option:checked")).to_contain_text(re.compile("dockyard", re.I))
+    for platform, suffix in (("pi", ".py"), ("esp", ".ino")):
+        page.select_option("#board", platform)
+        with page.expect_download() as result:
+            page.click("#download")
+        assert result.value.suggested_filename.endswith(suffix)
+        code = result.value.path().read_bytes()
+        assert b"msc_id-value=8202240" in code and b"@@ID@@" not in code
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
          "clamground": habitat, "channelqueue": channel_guide, "programshelf": program_search,
          "portwindow": port_coverage, "breachledger": breaches,
          "businessbench": businessbench, "carecompass": carecompass,
-         "importtrail": importtrail, "processinghistory": processinghistory}
+         "importtrail": importtrail, "processinghistory": processinghistory,
+         "returnledger": returnledger, "calendarrepair": calendarrepair,
+         "clockdrift": clockdrift, "stationkit": stationkit}
 
 
 def public_file(route):

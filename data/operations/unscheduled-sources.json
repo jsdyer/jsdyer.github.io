@@ -223,6 +223,10 @@
     "status": "curated",
     "reason": "A dated historical advertisement. Recheck transcription when adding another edition."
   },
+  "stationkit": {
+    "status": "live",
+    "reason": "The station directory is a reviewed Environment and Climate Change Canada reference. Current observations are requested on demand. The offline example has no scheduled refresh."
+  },
   "streamatlas": {
     "status": "live",
     "reason": "The Radio Browser directory is searched live. A dated collection supplies starting stations."

@@ -744,6 +744,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/calendarrepair",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/campcalendar",
     "branch": "main",
     "workflows": [
@@ -1105,6 +1111,12 @@
   },
   {
     "repo": "jsdyer/clockchanges",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/clockdrift",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -4684,6 +4696,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/returnledger",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/rfctrail",
     "branch": "main",
     "workflows": [
@@ -5325,6 +5343,12 @@
   },
   {
     "repo": "jsdyer/stampshelf",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/stationkit",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

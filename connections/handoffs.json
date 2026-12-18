@@ -649,5 +649,15 @@
     "action": "Choose Check tariff items to carry HS 090111, Brazil, 2025 and the HS 2022 classification into Duty Check. Compare the trade description with the current tariff. The country and trade year alone cannot establish a duty rate.",
     "example": "Review the Brazilian coffee context",
     "topics": "imports trade HS 2022 tariff origin shares coffee Brazil customs classification rates"
+  },
+  {
+    "id": "return-deadlines",
+    "label": "A local calendar file",
+    "question": "Will my return deadline land on the right day?",
+    "from": "/returnledger/",
+    "to": "/calendarrepair/",
+    "action": "Export the example deadlines from Return Ledger as an ICS calendar. Open that file in Calendar Repair and check the date for the trail shoes. The deadline is an all-day event. The file stays on your device and you choose when to open it.",
+    "example": "Inspect the calendar file",
+    "topics": "return policy refund purchase warranty dates calendar ICS all-day events local file"
   }
 ]

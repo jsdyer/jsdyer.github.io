@@ -30850,5 +30850,149 @@
     "readme": {
       "note": "Search for a community, proponent or Registry ID and use the filters to narrow the results. If a matching proposal appears only in the comment list, follow **View comment dates and notices**. The inventory can lag behind the official file. Open **Comment dates** to check the Registry’s separate notice list, including new proposals and extensions. The calendar file marks the listed day. Check the official notice for the cutoff time and submission instructions."
     }
+  },
+  {
+    "id": "clockdrift",
+    "title": "Clock Drift",
+    "description": "Measure how much time a Raspberry Pi or computer gains or loses. Graph clock offset, network delay and temperature from a local CSV log.",
+    "category": "projects",
+    "tags": [
+      "clock drift",
+      "NTP",
+      "SNTP",
+      "Raspberry Pi",
+      "homelab",
+      "time",
+      "ppm",
+      "CSV",
+      "latency",
+      "NRC",
+      "RTC",
+      "temperature",
+      "clock offset"
+    ],
+    "icon": "activity",
+    "url": "/clockdrift/",
+    "source": "https://github.com/jsdyer/clockdrift",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "The browser plots your CSV log or simulated readings. An optional Python logger compares your system clock with NRC time."
+    },
+    "sync_manifest": true,
+    "task_label": "Measure Computer and Raspberry Pi Clock Drift",
+    "readme": {
+      "note": "Try the three-day clock correction example. A jump interrupts the drift estimate. Select the interval after the last jump to measure the new trend, or drop in your own CSV log. Positive offset means the device is ahead of the reference."
+    }
+  },
+  {
+    "id": "stationkit",
+    "title": "Station Kit",
+    "description": "Pick a Canadian weather station, preview a 128 × 64 OLED, then download code for a Raspberry Pi or an ESP32.",
+    "category": "projects",
+    "tags": [
+      "ECCC",
+      "GeoMet",
+      "Canada",
+      "SWOB",
+      "weather station",
+      "OLED",
+      "SSD1306",
+      "Raspberry Pi",
+      "ESP32",
+      "Arduino",
+      "I2C",
+      "Python",
+      "Halifax",
+      "Vancouver",
+      "humidity",
+      "temperature",
+      "electronics"
+    ],
+    "icon": "cpu",
+    "url": "/stationkit/",
+    "source": "https://github.com/jsdyer/stationkit",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Use a saved station directory and sample readings or request a fresh observation from Environment and Climate Change Canada’s GeoMet service."
+    },
+    "sync_manifest": true,
+    "task_label": "Build a Canadian Weather Station Display",
+    "readme": {
+      "note": "Try Sable Island, Halifax Dockyard and Vancouver Harbour. Change the large reading to humidity, simulate a stale report and switch between Python and Arduino. Check latest requests the selected station from ECCC. Search terms and screen labels stay in this tab. The Raspberry Pi script can also run a console demo without a display."
+    }
+  },
+  {
+    "id": "calendarrepair",
+    "title": "Calendar Repair",
+    "description": "Find duplicate events, correct shifted times and download a repaired ICS calendar with a change report. Your file stays in this tab.",
+    "category": "media",
+    "tags": [
+      "calendar",
+      "ICS",
+      "iCalendar",
+      "iCal",
+      "VEVENT",
+      "duplicate events",
+      "time zones",
+      "time shift",
+      "floating time",
+      "recurring events",
+      "Outlook",
+      "Google Calendar",
+      "Apple Calendar",
+      "import",
+      "repair",
+      "offline"
+    ],
+    "icon": "calendar-days",
+    "url": "/calendarrepair/",
+    "source": "https://github.com/jsdyer/calendarrepair",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "The browser compares events in your ICS file and applies only the repairs you choose."
+    },
+    "sync_manifest": true,
+    "task_label": "Repair Duplicate Calendar Events and Shifted ICS Times",
+    "readme": {
+      "note": "Try the Harbour walk example. Remove the second copy, then give Film club a Halifax time zone. A 19:30 start on January 14 becomes 23:30 UTC. Review the new start and end before saving a separate calendar and change report. All-day dates and recurring series keep their original times."
+    }
+  },
+  {
+    "id": "returnledger",
+    "title": "Return Ledger",
+    "description": "Track return windows, expected refunds and warranty dates. Export deadlines to your calendar or keep a private backup.",
+    "category": "money",
+    "tags": [
+      "returns",
+      "refunds",
+      "warranties",
+      "purchases",
+      "receipt photos",
+      "calendar",
+      "ICS",
+      "deadlines",
+      "shopping",
+      "local backup"
+    ],
+    "icon": "receipt-text",
+    "url": "/returnledger/",
+    "source": "https://github.com/jsdyer/returnledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your entries and optional receipt photos are processed locally. Saving on this browser is optional."
+    },
+    "sync_manifest": true,
+    "task_label": "Track Return Deadlines, Refunds and Warranties",
+    "readme": {
+      "note": "Open the example desk lamp, choose Edit entry and change Awaiting refund to Refund received. The pending amount drops from $74.50 to zero. Your first purchase starts a separate ledger. Back up before leaving or opt into browser storage."
+    }
   }
 ]
