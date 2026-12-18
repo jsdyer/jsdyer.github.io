@@ -395,6 +395,14 @@
         }
       },
       {
+        "tool": "postmarkplaces",
+        "example": "archive/",
+        "selection": "#mode=map&decade=1910",
+        "preview": "postmark-openings",
+        "label": "Where did post offices open in the 1910s?",
+        "help": "The archive lists 4,619 openings that decade, including reopenings. Select Saskatchewan to find 1,037 of them. Pick an office and use Trace name on a postmaster entry to look for the surname in other towns. A repeated name alone cannot establish a family connection."
+      },
+      {
         "tool": "schoolhouseledger",
         "record": "langley",
         "label": "Langley school attendance series",

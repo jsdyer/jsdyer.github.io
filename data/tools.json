@@ -7873,7 +7873,7 @@
   {
     "id": "postmarkplaces",
     "title": "Postmark Places",
-    "description": "Search the 1874 postal directory, match an old postmark or trace a BC postal name alongside a geographical naming decision.",
+    "description": "Explore 29,404 Canadian post office records, search postmaster names and mail routes, or match an old postmark.",
     "category": "places",
     "tags": [
       "Langley",
@@ -7884,17 +7884,26 @@
       "Halifax",
       "postmasters",
       "1874",
+      "postal money orders",
       "Yukon",
       "New Brunswick",
       "Cape Breton",
-      "postal money orders",
       "Manitoba",
       "British Columbia",
       "postmarks",
       "Osprey Lake",
       "Bede",
       "BC Geographical Names",
-      "historic communities"
+      "historic communities",
+      "genealogy",
+      "Library and Archives Canada",
+      "RG3-D-3",
+      "Canadian postal history",
+      "historical post offices",
+      "mail routes",
+      "post office closures",
+      "electoral districts",
+      "postmaster directory"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -7903,7 +7912,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The 1874 directory covers seven provinces. Search six Langley-area archival cards by appointment, or trace dates in selected BC, Manitoba, Atlantic and Yukon histories.",
+      "detail": "The December 18, 2026 LAC extract has 29,404 offices and 170,111 personnel entries. Regional histories are checked separately. The 1874 directory covers seven provinces.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7916,7 +7925,7 @@
             "path": [
               "count"
             ],
-            "unit": "post offices"
+            "unit": "regional histories"
           },
           "value": "2026-12-18",
           "count": 312
@@ -7925,14 +7934,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date."
+      "note": "Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown. Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
       "path": "records/",
       "title": "Postal histories by office, place and postmark name",
       "additional_paths": [
-        "postal-directory-1874/"
+        "postal-directory-1874/",
+        "archive/"
       ]
     },
     "dataset": {
@@ -7941,6 +7951,10 @@
       "format": "JSON"
     },
     "use_cases": [
+      {
+        "path": "archive/",
+        "title": "Search Canadian post offices and postmasters by place, name or year"
+      },
       {
         "path": "postal-directory-1874/money-orders/",
         "title": "What did a Canadian postal money order cost in 1876?"

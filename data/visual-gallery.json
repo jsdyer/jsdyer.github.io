@@ -2143,6 +2143,18 @@
       "kind": "model"
     },
     {
+      "id": "postmark-openings",
+      "group": "maps",
+      "kind": "map",
+      "href": "/postmarkplaces/archive/#mode=map&decade=1910",
+      "image": "postmark-openings.webp",
+      "project": "Postmark Places",
+      "title": "Which province recorded the most post office openings in the 1910s?",
+      "description": "Select Saskatchewan, then compare its 1910s figure with the previous decade. Open an entry to see the office’s dates and postmasters.",
+      "action": "Explore the postal map",
+      "alt": "Map and chart show a peak of 4,619 recorded post office openings in the 1910s, including 1,037 in Saskatchewan. Counts include reopenings."
+    },
+    {
       "id": "postmarkplaces",
       "group": "maps",
       "href": "/postmarkplaces/postal-directory-1874/shared-names/#springfield",

@@ -319,3 +319,4 @@ Use each gallery link with the shared layout in Chromium at scale factor 1. Set 
 | stationkit | 1216 | `.bench` | −34 | −12 | 1208 × 755 | Leave Sable Island on the saved temperature sample in Celsius with Raspberry Pi selected. Check the sample date, 4.3 °C and 76% humidity. Refresh the alt text when the sample changes. |
 | tidedial | 1160 | `#clock` | −16 | −12 | 1072 × 670 | Open Vancouver station 07735 at 10:00 UTC on December 18, 2026. Leave it paused at 57.4° and keep the navigation warning and both half-turn durations. |
 | unexplainedfiles | 1332 | `#comparison` | −12 | −89 | 808 × 505 | Open Shag Harbour with Montréal selected for comparison. Keep both witness accounts, both findings and their source numbers. |
+| postmark-openings | 992 | `#map` | −13 | −12 | 936 × 585 | Open `/postmarkplaces/archive/#mode=map&decade=1910` with all regions selected. Keep the 4,619 openings, Saskatchewan’s 1,037, the Natural Earth credit and the note on reopenings. |

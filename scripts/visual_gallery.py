@@ -13,6 +13,10 @@ ROUTE = '/topics/visual-data-tools/'
 ASSETS = '/assets/visual-data-tools/'
 KINDS = {'time':'Changes over time', 'map':'Maps and places', 'compare':'Side-by-side comparisons', 'model':'Interactive models'}
 FULL_NOTICES = {
+    'postmark-openings': ('Source · Library and Archives Canada, <a href="https://www.canada.ca/en/library-archives/'
+                          'collection/research-help/postal-heritage/post-offices-postmasters.html">Post offices and '
+                          'postmasters, 1851 to 1981</a> (RG3-D-3), December 18, 2026 extract. Map from '
+                          '<a href="https://www.naturalearthdata.com/">Natural Earth</a>.'),
     'glacierledger': ('WGMS (2026): <a href="https://doi.org/10.5904/wgms-fog-2026-02-10">Fluctuations '
                       'of Glaciers (FoG) Database</a>. World Glacier Monitoring Service (WGMS), Zurich, Switzerland.'),
     'benchmarkwalk': ('Contains information licensed under the <a href="https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf">'
