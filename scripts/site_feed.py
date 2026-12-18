@@ -12,8 +12,7 @@ import curiosity
 import news_preview
 import sync_feed
 import update_display
-from interactive_canada import OBSERVATION_CREDITS
-from visual_gallery import ASSETS, KINDS
+from visual_gallery import ASSETS, KINDS, PREVIEW_CREDITS
 
 
 def read(path):
@@ -100,7 +99,7 @@ def records(root, stage, tools, categories):
         return dict(
             image=ASSETS + row["image"],
             alt=row["alt"],
-            credits=Credit(OBSERVATION_CREDITS.get(row["id"], "")).parts,
+            credits=Credit(PREVIEW_CREDITS.get(row["id"], "")).parts,
         )
 
     for t in tools:

@@ -52,6 +52,27 @@ def check_gallery(browser, url):
         assert not cards.count() and page.is_disabled('#random')
         page.click('#clear')
         assert cards.count() == total and page.url == path
+        page.check('#guided')
+        guided_count = cards.count()
+        assert 0 < guided_count < total and page.url == path + '?guided=1'
+        assert cards.locator('a.guide-link').count() == guided_count
+        page.fill('#query', 'Glacier Ledger')
+        page.reload()
+        page.wait_for_selector('#filters')
+        assert page.is_checked('#guided') and cards.count() == 1
+        preview_url = cards.locator('.instrument').get_attribute('href')
+        assert preview_url.startswith('/glacierledger/?')
+        cards.locator('.guide-link').click()
+        page.wait_for_url('**/weather-history/#try-glacierledger')
+        picture = page.locator('#try-glacierledger .topic-preview > a')
+        assert picture.get_attribute('href') == preview_url
+        check_image(picture.locator('img'))
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.go_back()
+        page.wait_for_selector('#filters')
+        assert page.is_checked('#guided') and cards.count() == 1
+        page.click('#clear')
+        assert not page.is_checked('#guided') and cards.count() == total and page.url == path
         page.fill('#query', 'Sechelt')
         page.route('**/quakeecho/**', lambda route: route.fulfill(body='Example'))
         page.click('#random')
@@ -64,4 +85,5 @@ def check_gallery(browser, url):
     page.goto(path)
     assert page.is_hidden('#filters')
     assert page.locator('a.instrument:visible').count() == total
+    assert page.locator('.guide-link:visible').count() == guided_count
     page.close()

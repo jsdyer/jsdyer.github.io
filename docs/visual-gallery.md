@@ -279,3 +279,43 @@ Open each saved selection in `data/visual-gallery.json` with the shared layout a
 | hardwarebench | 1160 | `#results` | −15 | −74 | 1120 × 700 | Fictional render, 300 and 450 jobs per hour, 150 W for B. |
 | cinematrail | 1360 | `.mast` | −115 | 1 | 1320 × 825 | Both BC drive-in tickets with their distinct operating status and dated records. |
 | moneyplayground | 1140 | `.desk` | −14 | −78 | 1100 × 687.5 | Bike repair, $100 monthly bill, $120 gap in May and $160 in December. |
+
+## Illustrated topic guides
+
+Open [the guided examples](https://coolcode.ca/topics/visual-data-tools/?guided=1). Choose **Follow the steps** to land on the matching question in a topic guide. A guide and its screenshot also work when scripting is disabled. The filter combines with subject, view and search, and **Surprise me** chooses only from the visible results.
+
+To illustrate an existing task, set its `preview` in [topics.json](../data/topics.json) to the ID of a [gallery card](../data/visual-gallery.json) for that tool. Choose one destination guide per card. The screenshot opens the gallery preset. The question uses that same destination unless it already has a specific selection, record or example. Make different starting points explicit in the instructions. Place required source notices in `scripts/visual_gallery.py`. The gallery, guide and feed share these credits. Keep cards requiring full notices out of the compact homepage picks.
+
+Run the [editorial coverage check](editorial-coverage.md) to review recent additions. Test the question, the preview and the guide link at both phone and desktop widths. Run the build and browser checks above before publishing.
+
+### Captures from December 18, 2026
+
+Use each gallery link with the shared layout in Chromium at scale factor 1. Set the viewport width shown, wait for the example to finish loading and add the offsets to the selector’s rounded top-left coordinates. Capture the specified rectangle with Page.captureScreenshot at 720 divided by the crop width, WebP quality 92, with capture beyond the viewport enabled. Source links in the tool identify each edition. The maps in Midway Atlas, Haunt Atlas and Observatory Atlas use Natural Earth.
+
+| ID | Width | Selector | x offset | y offset | Crop in CSS pixels | What to verify |
+| --- | ---: | --- | ---: | ---: | --- | --- |
+| accountcheck | 1050 | `#main` | −13 | −24 | 992 × 620 | Use the default fee waiver with 12 months waived. Keep the $180 and $120 bars and the $60 difference. |
+| analogbench | 1300 | `#wire-screen` | −19 | −28 | 640 × 400 | Open the Console to HDMI preset. Check the path from Composite out through a converter to TV HDMI in. |
+| ballparkdiary | 1400 | `#workspace` | −83 | −18 | 1336 × 835 | Open game TOR199707020. Keep all 13 innings, Toronto’s 7–6 win and the complete Retrosheet notice. |
+| benchmarkwalk | 888 | `.spread` | −7 | −14 | 848 × 530 | Open GCM 415133 at the default one-kilometre radius. Keep the illustrated disc, location warning, true north and 29 records. Leave the optional street map off. |
+| breachledger | 936 | `.mast` | −9 | 4 | 888 × 555 | Open Protect yourself in a fresh tab. Leave All steps selected and check that all four situations, 0 of 30 checked and the offline copy link are visible. |
+| calendarrepair | 1040 | `.work` | −12 | −8 | 992 × 620 | Open the Halifax weekend example with All events selected. Keep both Harbour walk entries and the Film club row with no time zone visible before edits. |
+| cameracabinet | 1300 | `.answer` | 7 | 10 | 624 × 390 | Open the Sun 660 model link. Check the 600 film, battery in the pack and eight exposures. |
+| cardreceipt | 1160 | `.workspace` | −10 | −10 | 1088 × 680 | Keep the default First year comparison. Include the spending column and both receipts showing $270 and $367. |
+| circuitbench | 1200 | `.bench` | −44 | −10 | 1128 × 705 | Leave the default 5 V indicator selected. Check the 330 Ω resistor, 9.09 mA current and 9.89 mA upper estimate. |
+| clockdrift | 1456 | `.panel` | −164 | −14 | 1448 × 905 | Keep Bench clock at 7 days, Full log and Delay. Wait for reading 169, +0.0531 s per day and both plots. |
+| consolechronicle | 1140 | `#matrix` | −17 | −12 | 1104 × 690 | Open the DOL-001 USA component link. Check DOL-101 USA in the second column and the highlighted Component row. |
+| cordcutbench | 760 | `#results` | −16 | 4 | 720 × 450 | Keep the default six months of sports and Year 1 selected. Show all 12 bar pairs, the January breakdown and the June break-even month. |
+| explainthelight | 1160 | `.figure` | −10 | −72 | 640 × 400 | Open Manitoba flash and wait for the sky compass. Keep the northeast sector, orange peak, 11-second offset and uncertainty statement. |
+| glacierledger | 1072 | `.board` | 4 | 0 | 1000 × 625 | Open the 2014–2023 comparison with 2023 selected. Keep both plots, the estimate label for Peyto, the missing value for Place in 2014 and the slider. |
+| hauntatlas | 1290 | `#explorer` | −21 | −19 | 1232 × 770 | Open Banff Springs Hotel with the answer hidden. Check the Alberta marker on the Natural Earth map and the 1926–28 entry. |
+| illusionlab | 1400 | `#photo` | 3 | 17 | 696 × 435 | Open Lighthouse in Camera view. Keep the tower on the palm and all four white frame corners visible. |
+| midwayatlas | 1024 | `.filters` | −10 | −17 | 960 × 600 | Open World Waterpark with all filters clear. Check the Edmonton ticket and red Alberta marker on the Natural Earth map. |
+| observatoryatlas | 1080 | `figure` | −6 | −11 | 664 × 415 | Open the Dominion Astrophysical Observatory place link. Keep Saanich selected in gold, the other matches and the approximate location note. |
+| puzzlepress | 1216 | `#issue` | −67 | 1 | 1104 × 690 | Open On the midway, Classic issue 1997, before selecting a letter. Keep the 10 × 10 grid, all eight words and both print buttons. |
+| repairreceipt | 1050 | `.workspace` | −13 | −25 | 992 × 620 | Keep the default refrigerator with a $240 repair and four extra years. Show the $120 difference and $360 break-even quote. |
+| returnledger | 1360 | `.stats` | −132 | −10 | 1344 × 840 | Use a fresh browser profile and leave the example ledger untouched. Check all four purchases and the $74.50 pending total. Dates move with the day of capture. |
+| roadplanhistory | 1045 | `.matrix` | −14 | −14 | 640 × 400 | Open `#project=argyle`. Keep the full legend and all five plan rows. The last row starts its listings in 2028. |
+| stationkit | 1216 | `.bench` | −34 | −12 | 1208 × 755 | Leave Sable Island on the saved temperature sample in Celsius with Raspberry Pi selected. Check the sample date, 4.3 °C and 76% humidity. Refresh the alt text when the sample changes. |
+| tidedial | 1160 | `#clock` | −16 | −12 | 1072 × 670 | Open Vancouver station 07735 at 10:00 UTC on December 18, 2026. Leave it paused at 57.4° and keep the navigation warning and both half-turn durations. |
+| unexplainedfiles | 1332 | `#comparison` | −12 | −89 | 808 × 505 | Open Shag Harbour with Montréal selected for comparison. Keep both witness accounts, both findings and their source numbers. |

@@ -14,6 +14,22 @@ import interactive_canada as play
 
 
 class GalleryTests(unittest.TestCase):
+    def test_a_guide_cannot_claim_another_tools_picture(self):
+        tools = [{"access": "browser", "id": "desk", "url": "/desk/",
+                  "use_cases": [{"path": "archive/"}]}]
+        task = {"tool": "desk", "preview": "record"}
+        topics = {"read": {"tasks": [task]}}
+        cards = {"record": {"href": "/desk/archive/?date=1995#song"}}
+        self.assertEqual(gallery.guided_examples(topics, cards, tools), {"record": "/topics/read/#try-record"})
+        for url in ("/other/", "/desk/unregistered/", "//example.com/desk/", "https://example.com/desk/"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                gallery.guided_examples(topics, {"record": {"href": url}}, tools)
+        with self.assertRaises(ValueError):
+            gallery.guided_examples(topics, {}, tools)
+        topics["read"]["tasks"].append(task)
+        with self.assertRaises(ValueError):
+            gallery.guided_examples(topics, cards, tools)
+
     def test_playable_collection(self):
         tools = json.loads((ROOT/'data/tools.json').read_text())
         gallery_data = json.loads((ROOT/'data/visual-gallery.json').read_text())
@@ -72,6 +88,19 @@ class GalleryTests(unittest.TestCase):
             build.write_search_files(stage, tools, info)
             html = (stage/gallery.ROUTE.strip('/')/'index.html').read_text()
             self.assertNotIn('{{', html)
+            topics = json.loads((ROOT/'data/topics.json').read_text())
+            cards = {r["id"]: r for r in json.loads((ROOT/'data/visual-gallery.json').read_text())["cards"]}
+            guides = gallery.guided_examples(topics, cards, tools)
+            self.assertGreaterEqual(len(guides), 25)
+            self.assertEqual(html.count('class="guide-link"'), len(guides))
+            for key, url in guides.items():
+                path, anchor = url.split("#")
+                task = (stage / path.strip('/') / 'index.html').read_text().split(f'id="{anchor}"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'href="{url}"', html)
+                self.assertIn(gallery.topic_preview(cards[key]), task)
+                if key in gallery.PREVIEW_CREDITS:
+                    self.assertIn(gallery.PREVIEW_CREDITS[key], html)
+                    self.assertIn(gallery.PREVIEW_CREDITS[key], task)
             schema = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])
             for credit in play.OBSERVATION_CREDITS.values():
                 self.assertIn(credit, html)

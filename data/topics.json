@@ -10,6 +10,18 @@
         "selection": "?scene=bike"
       },
       {
+        "tool": "accountcheck",
+        "label": "What does missing a fee waiver cost?",
+        "help": "Compare the $180 in annual fees with the interest forgone by keeping an extra $4,000 in chequing. Select Miss one month. How much of the original $60 advantage survives?",
+        "preview": "accountcheck"
+      },
+      {
+        "tool": "cardreceipt",
+        "label": "Does the welcome bonus change which card wins?",
+        "help": "Keep the example spending at $1,500 a month. Switch from the first year to the ongoing year. Check which card takes the lead, then try carrying a balance to see the interest cost.",
+        "preview": "cardreceipt"
+      },
+      {
         "tool": "fxreceipt",
         "label": "Check a foreign-currency purchase",
         "help": "Use the purchase currency and the amount on your statement to compare your effective rate with a dated reference rate."
@@ -142,6 +154,12 @@
         "label": "What will a promotional internet plan cost over two years?",
         "help": "Change the introductory discount and see what happens after it expires. Compare the total with a second offer.",
         "example": "internet-promotion/"
+      },
+      {
+        "tool": "cordcutbench",
+        "label": "What if you kept the sports channels all year?",
+        "help": "Start with the six-month sports pass. Turn on the other six months and check the annual comparison again. Use the month-by-month bills to find the $120 switching charge.",
+        "preview": "cordcutbench"
       },
       {
         "tool": "routearchaeologist",
@@ -485,6 +503,12 @@
         "example": "areas/halifax/"
       },
       {
+        "tool": "roadplanhistory",
+        "label": "What happened to the Aerotech Connector?",
+        "help": "Start with the Argyle interchange on Highway 103 and check what “Moved Out” meant for its dates. Then search for Aerotech on Highway 102 near Halifax and compare the next plan’s status for that project.",
+        "preview": "roadplanhistory"
+      },
+      {
         "tool": "bridgeledger",
         "label": "Find the two Halifax Harbour crossings",
         "help": "Start with the MacKay Bridge. The Barrington Street structure and exit ramp have their own inspection records. Neither rating applies to the harbour span.",
@@ -652,6 +676,12 @@
     "title": "Metro Vancouver transit, history and local data",
     "intro": "Check a SeaBus crossing, trace an address in a Vancouver directory, or compare observations for Langley and neighbouring communities.",
     "tasks": [
+      {
+        "tool": "benchmarkwalk",
+        "label": "How far apart are two survey markers in Langley?",
+        "help": "Start with the stamp 88H4682. Find GCM 41210 in the nearby list, check its distance and direction, then widen the circle. The catalogue coordinates alone cannot confirm public access or the condition of a marker.",
+        "preview": "benchmarkwalk"
+      },
       {
         "tool": "lmiatrail",
         "selection": "#quarter=all&province=British+Columbia&q=Langley",
@@ -911,6 +941,18 @@
         "help": "Pick an answer, check the evidence and try another pair. The place where a drink is made can differ from the place where its ingredients grew.",
         "example": "records/label-quiz/",
         "selection": "#drinks"
+      },
+      {
+        "tool": "returnledger",
+        "label": "How much is still due after a return?",
+        "help": "Open the desk lamp in the example ledger. Compare the return deadline with the expected refund date. Mark the $74.50 refund received and check the pending total.",
+        "preview": "returnledger"
+      },
+      {
+        "tool": "repairreceipt",
+        "label": "How long does the repair have to last?",
+        "help": "Start with the $240 refrigerator repair. Keep four extra years of service and raise the quote to $400. Find the price where the comparison changes, then see what another year of service does.",
+        "preview": "repairreceipt"
       },
       {
         "tool": "basketmath",
@@ -1544,6 +1586,12 @@
         "selection": "#example=render"
       },
       {
+        "tool": "calendarrepair",
+        "label": "Why does a calendar show the same walk twice?",
+        "help": "In the Halifax weekend example, remove the duplicate Harbour walk. Choose Fix time for Film club and select Halifax. Check that the January screening at 19:30 now starts at 23:30 UTC before exporting the corrected calendar.",
+        "preview": "calendarrepair"
+      },
+      {
         "tool": "distropilot",
         "label": "Which Linux installer should I download?",
         "help": "Compare the initial image sizes, change your connection speed and inspect the package versions and support dates for each release. A network installer may download more during setup.",
@@ -1659,6 +1707,12 @@
         "help": "Compare Ottawa sites on a sampling day or follow two Metro Vancouver monitoring areas over time. Check the current local notice before swimming."
       },
       {
+        "tool": "tidedial",
+        "label": "Why does a tide clock change speed?",
+        "help": "At Vancouver on December 18, 2026, compare the predicted fall and rise. Advance the clock by one half-turn. The hand tracks time between predicted extremes. It cannot tell you the water depth.",
+        "preview": "tidedial"
+      },
+      {
         "tool": "tidereceipt",
         "label": "How closely did the water follow the tide prediction in Halifax?",
         "help": "Choose a saved prediction and check whether the station has a corresponding gauge reading. Keep the prediction time and observation time together.",
@@ -1747,6 +1801,12 @@
     "title": "Security advisories, patches and malware history",
     "intro": "Follow a familiar software bug from disclosure to a vendor fix, compare dated vulnerability scores and trace the names publishers use for malware families.",
     "tasks": [
+      {
+        "tool": "breachledger",
+        "label": "What would still work during a digital outage?",
+        "help": "Choose Get ready. Find the steps for an offline backup, paper contacts and a second way to pay. Open the downloaded checklist to see which steps you can read offline.",
+        "preview": "breachledger"
+      },
       {
         "tool": "exploitgraveyard",
         "label": "When did fixes appear for the Linux kernel issue known as Copy Fail?",
@@ -1845,6 +1905,12 @@
         "tool": "rainbarrel",
         "label": "Would a second rain barrel help?",
         "help": "Replay July 2025 in Fort Langley and at Halifax Stanfield. Give each garden the same roof and watering demand. Check which rainy days fill both barrels and how much spills over."
+      },
+      {
+        "tool": "glacierledger",
+        "label": "Why do ten years give only nine pairs of measurements?",
+        "help": "Compare Peyto and Place glaciers from 2014 through 2023. Find the year with a missing balance. Compare the two averages over shared years, then check the note on how the 2023 value was estimated.",
+        "preview": "glacierledger"
       },
       {
         "tool": "forecastreceipt",
@@ -2426,7 +2492,8 @@
         "tool": "observatoryatlas",
         "label": "Where were the plates exposed?",
         "help": "Find the Dominion Astrophysical Observatory near Victoria. Look up the current public programme and follow the site link to check dates and booking.",
-        "selection": "#site-dominion"
+        "selection": "#site-dominion",
+        "preview": "observatoryatlas"
       },
       {
         "tool": "skygeometry",
@@ -2458,14 +2525,16 @@
       {
         "tool": "consolechronicle",
         "label": "Which version of the console do you have?",
-        "help": "Compare the DOL-001 and DOL-101. Check for the Digital AV Out socket before choosing a component cable.",
-        "selection": "#model=gc-us-101&display=component"
+        "help": "Open the DOL-101 from the question above or the DOL-001 from the preview below. Check which console has Digital AV Out, then switch the TV input to composite and trace both audio channels.",
+        "selection": "#model=gc-us-101&display=component",
+        "preview": "consolechronicle"
       },
       {
         "tool": "analogbench",
         "label": "Can a yellow video plug connect to HDMI?",
         "help": "Follow the composite signal through the converter. Check the direction of the conversion and the inputs on the display.",
-        "selection": "#mode=connect&source=game&output=composite&target=hdmi"
+        "selection": "#mode=connect&source=game&output=composite&target=hdmi",
+        "preview": "analogbench"
       },
       {
         "tool": "retrocomputerstore",
@@ -2535,6 +2604,101 @@
         "tool": "screenradar",
         "label": "Which Canadian film would you put on a double bill?",
         "help": "Open the Canadian film shelf. Pick two titles and add them to the watchlist on your device."
+      }
+    ]
+  },
+  "desktop-electronics-projects": {
+    "title": "Three electronics experiments for your desk",
+    "intro": "Try a tiny weather display, a clock that runs fast and an LED circuit. Start with the built-in examples. You can do all three before buying any parts.",
+    "tasks": [
+      {
+        "tool": "stationkit",
+        "label": "How would you spot an old weather reading?",
+        "help": "Load Sable Island on the 128 × 64 display. Make humidity the large reading, then simulate a stale report. Look for the warning before comparing the Raspberry Pi and ESP32 versions.",
+        "preview": "stationkit"
+      },
+      {
+        "tool": "clockdrift",
+        "label": "Is the clock gaining time or did it jump?",
+        "help": "In the seven-day simulation, compare the daily gain with the change over the full week. Switch to Clock correction and measure only the interval after the jump.",
+        "preview": "clockdrift"
+      },
+      {
+        "tool": "circuitbench",
+        "label": "Why is the highest current different from the typical current?",
+        "help": "In the 5 V indicator example, compare both current estimates for 330 Ω. Select 360 Ω and repeat. Check how the resistor tolerance and the LED voltage enter the calculation.",
+        "preview": "circuitbench"
+      }
+    ]
+  },
+  "canadian-sightings-and-stories": {
+    "title": "Canadian sightings, ghost stories and the records behind them",
+    "intro": "What did someone report, what did an instrument measure and what can an archive confirm? Try a flash in Manitoba, compare two investigations and track down a hotel legend.",
+    "tasks": [
+      {
+        "tool": "explainthelight",
+        "label": "Is a close match in time enough?",
+        "help": "Open the Manitoba flash. Compare the observer’s time and direction with the sensor record. Change the direction to southwest and check which part of the match still holds.",
+        "preview": "explainthelight"
+      },
+      {
+        "tool": "unexplainedfiles",
+        "label": "What did the search at Shag Harbour establish?",
+        "help": "Compare the 1967 Nova Scotia report and the 1990 Montréal lights. Open a rescue message and follow the timeline. Look for the difference between evidence of a search and evidence of what caused the lights.",
+        "preview": "unexplainedfiles"
+      },
+      {
+        "tool": "hauntatlas",
+        "label": "Which part of the Banff story has a date?",
+        "help": "Read the story of the bride on the stairs. Check the hotel’s account against the historical record. Then find Lower Fort Garry and follow the footsteps to a particular building.",
+        "preview": "hauntatlas"
+      }
+    ]
+  },
+  "photography-experiments": {
+    "title": "Plan a trick photo and price a pack of instant film",
+    "intro": "Make a lighthouse appear to rest on a palm. Plan the distances, check the film your camera takes and see how one missed exposure changes the price of a photograph.",
+    "tasks": [
+      {
+        "tool": "illusionlab",
+        "label": "Can an 18 cm hand match an 18 m lighthouse?",
+        "help": "Start with the lighthouse 75 m from the camera and the palm 75 cm away. Double the distance to the lighthouse. Use Move prop to find a hand position that restores the illusion.",
+        "preview": "illusionlab"
+      },
+      {
+        "tool": "cameracabinet",
+        "label": "What does a photograph you keep actually cost?",
+        "help": "Check where a Sun 660 gets its power. Compare it with an instax mini 12. At $24 for eight exposures, mark one missed shot and check the cost of the seven you keep.",
+        "preview": "cameracabinet"
+      },
+      {
+        "tool": "photolab",
+        "label": "What information travels with your picture?",
+        "help": "Open a digital photo in the Privacy desk. Inspect its metadata, export a clean copy and open the copy again to check which fields remain."
+      }
+    ]
+  },
+  "canadian-printable-activities": {
+    "title": "Canadian games and activities to print",
+    "intro": "Make a baseball souvenir, plan a day at a water park or print a midway word search with a separate answer key. Each activity starts with an example you can change.",
+    "tasks": [
+      {
+        "tool": "ballparkdiary",
+        "label": "Which inning finally settled the all-Canadian game?",
+        "help": "Start at SkyDome on July 2, 1997. Read across the scoreboard to the 13th inning. Compare the finish with the Canada Day game, then print a souvenir for the game you would have picked.",
+        "preview": "ballparkdiary"
+      },
+      {
+        "tool": "midwayatlas",
+        "label": "How would you divide the cost of a day at the park?",
+        "help": "Start with World Waterpark in Edmonton. Add it to your plan and compare with Galaxyland. Enter ticket prices for your group, include shared costs and check the operator’s current dates before printing.",
+        "preview": "midwayatlas"
+      },
+      {
+        "tool": "puzzlepress",
+        "label": "Can you find CAROUSEL on the midway?",
+        "help": "Open issue 1997 on Classic. Select the first and last letters of a word in a straight line. Print the puzzle after finding a word, then print the key separately and compare the sheets.",
+        "preview": "puzzlepress"
       }
     ]
   }

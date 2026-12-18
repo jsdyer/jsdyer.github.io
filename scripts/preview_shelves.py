@@ -5,6 +5,7 @@ from fact_pages import read_collections, browse_prompt
 import public_questions
 
 import news_preview
+from visual_gallery import FULL_NOTICES
 
 
 def shelves(root, catalogue, tools):
@@ -50,7 +51,9 @@ def gallery_picks(root, save_versioned):
             f'<strong>{escape(card["title"])}</strong></span></a>'
         )
     # Keep the first three usable offline. Fetch the other choices only when requested.
-    order = gallery["featured"] + [key for key in cards if key not in gallery["featured"]]
+    # Keep images requiring a full source notice in the gallery, feed and guides.
+    # The compact homepage rotation has room only for a title and thumbnail.
+    order = gallery["featured"] + [key for key in cards if key not in gallery["featured"] and key not in FULL_NOTICES]
     choices = [{field: cards[key][field] for field in ("href", "project", "title", "image")}
                for key in order]
     index = save_versioned("gallery-picks.json", json.dumps(choices, ensure_ascii=False).encode())

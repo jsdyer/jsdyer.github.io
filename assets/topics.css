@@ -11,3 +11,9 @@ main.wrap.topic-index{width:min(90%,72rem)}
 .topic-question[open] summary::after { content:"Hide answer" }
 .prose .topic-question a { color:#174e45 }
 .prose a.cab-related { display:inline-block; padding:.5rem 0; font-weight:bold }
+.prose section[id^="try-"]{scroll-margin-top:1.5rem}
+.topic-preview{margin:1rem 0 2.25rem;max-width:33rem;break-inside:avoid}
+.topic-preview>a{display:block;font-size:1rem;font-weight:650}
+.topic-preview img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:.3rem;margin-bottom:.45rem}
+.topic-preview a:hover img,.topic-preview a:focus-visible img{outline:3px solid var(--link);outline-offset:2px}
+.topic-preview small{display:block;line-height:1.35;font-size:.85rem;overflow-wrap:anywhere}

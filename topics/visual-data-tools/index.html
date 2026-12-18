@@ -22,7 +22,7 @@
 <header class="opening" id="browse">
 <h1>Visual data tools</h1>
 <p><a href="/topics/interactive-canada/">Play Interactive Canada</a> · Follow Orion, catch a planet, scan groceries or try the internet exchange panel.</p>
-<p>Pick one of {{COUNT}} charts, maps and models to explore. Open a preview to change the dates, choose a place or inspect individual records.</p>
+<p>Explore {{COUNT}} examples. Open a preview to try the tool or follow a guide step by step.</p>
 <div id="filters" hidden>
 <div class="filter-row" role="search" aria-label="Find a visual example">
 <label>Search examples<input type="search" id="query" placeholder="Try Halifax, earthquakes or prices"></label>
@@ -30,7 +30,7 @@
 <label>View<select id="kind"><option value="">All views</option>{{KINDS}}</select></label>
 <button type="button" id="random">Surprise me ↗</button>
 </div>
-<div class="matches"><span role="status" id="count"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+<div class="matches"><label><input type="checkbox" id="guided"> Guided examples only ({{GUIDED}})</label><span role="status" id="count"></span><button type="button" id="clear" hidden>Clear filters</button></div>
 </div>
 <nav class="gallery-jumps" aria-label="Browse tools by subject"><ul>{{JUMPS}}</ul></nav>
 </header>

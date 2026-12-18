@@ -543,6 +543,11 @@ def render_datasets(template, tools):
 
 def write_topics(stage, tools, root):
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
+    previews = {}
+    if any("preview" in t for topic in topics.values() for t in topic["tasks"]):
+        gallery = json.loads((root / "data/visual-gallery.json").read_text(encoding="utf-8"))
+        previews = {card["id"]: card for card in gallery["cards"]}
+        visual_gallery.guided_examples(topics, previews, tools)
     template = (root / "templates/topic.html").read_text(encoding="utf-8")
     by_id = {tool["id"]: tool for tool in tools}
     collections = read_collections(root) if any("fact" in task for topic in topics.values() for task in topic["tasks"]) else {}
@@ -608,8 +613,15 @@ def write_topics(stage, tools, root):
                 remaining = [c for c in tool.get("use_cases", []) if c["path"] not in examples[tool["id"]]]
                 more = use_case_links(dict(tool, use_cases=remaining))
                 shown.add(tool["id"])
-            entries.append(f'<section><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
-                           f'<p>{escape(item["help"])}</p>{reading}{more}</section>')
+            anchor = illustration = ""
+            if "preview" in item:
+                card = previews[item["preview"]]
+                anchor = f' id="try-{escape(card["id"])}"'
+                illustration = visual_gallery.topic_preview(card)
+                if destination == tool["url"]:
+                    destination = card["href"]
+            entries.append(f'<section{anchor}><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
+                           f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
         route = f"/topics/{slug}/"
         layout = template
         if slug == "christmas-in-canada":

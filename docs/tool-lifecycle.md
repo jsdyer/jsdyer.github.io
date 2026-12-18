@@ -62,6 +62,8 @@ For new or changed collectors, follow [Checking downloads and historical compari
    exclusion when a starter becomes a tool. Review the full repository inventory;
    document non-tool sites, forks, starters or retired projects with a reason/date.
    Private identities stay out of the public report. Do not silently ignore an unknown repo.
+   Use the [editorial coverage check](editorial-coverage.md) to find releases missing a
+   preview or worked topic example. Choose placements by hand.
 4. **Reconcile scheduling.** Retain `workflow_dispatch`; provide reviewed defaults
    for required inputs. Some refresh switches default false and must be sent true.
    Update the separate guard on schedule additions, removals or workflow renames.

@@ -82,8 +82,15 @@
 .gallery button{cursor:pointer}
 .gallery button:disabled{opacity:.55;cursor:default}
 .gallery :is(button,select,input):focus-visible{outline:3px solid #ac5219;outline-offset:3px}
-.matches{display:flex;align-items:center;gap:1rem;min-height:2.35rem;color:var(--soft);font-size:.9rem}
+.matches{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1rem;min-height:2.35rem;color:var(--soft);font-size:.9rem}
+.matches label{display:inline-flex;gap:.5rem;align-items:center;min-height:2.75rem;cursor:pointer;color:var(--ink);font-weight:600}
+.matches input{margin:0;width:1.1rem;height:1.1rem;accent-color:var(--link)}
 .matches button{background:none;border:0;text-decoration:underline;color:var(--link);font:inherit}
+.gallery .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.instruments article:has(.guide-link){display:flex;flex-direction:column}
+.instruments article:has(.guide-link) .instrument{flex:1}
+.guide-link{align-self:flex-start;padding:.55rem 0;font-size:.95rem}
+.instruments small{display:block;overflow-wrap:anywhere}
 .gallery-jumps ul{margin-top:0}
 .gallery-jumps li:first-child{display:none}
 .gallery .gallery-group:first-of-type{padding-top:.9rem}

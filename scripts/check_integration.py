@@ -180,5 +180,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         print(f'{check(built=args.built, deployment=args.deployment)} catalogue entries pass integration checks.')
+        if args.built:
+            # Surface gaps in the normal release log without requiring placement.
+            import audit_editorial_coverage
+            audit_editorial_coverage.main([])
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, f'Integration incomplete: {exc}\n')

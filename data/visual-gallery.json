@@ -31,6 +31,42 @@
       "alt": "A Victor label turns beside the catalogue entry for a 1927 release."
     },
     {
+      "id": "illusionlab",
+      "group": "arts",
+      "kind": "model",
+      "href": "/illusionlab/#scene=coast",
+      "image": "illusionlab.webp",
+      "project": "Illusion Lab",
+      "title": "How do you balance a lighthouse on your palm?",
+      "description": "Line up an 18 cm hand with an 18 m tower. Switch to Side view to see why the distances from the lens matter.",
+      "action": "Plan the shot",
+      "alt": "A red and white lighthouse appears to stand on an outstretched hand across a sunlit bay."
+    },
+    {
+      "id": "cameracabinet",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/cameracabinet/#sun-660",
+      "image": "cameracabinet.webp",
+      "project": "Camera Cabinet",
+      "title": "Where does a Polaroid Sun 660 hide its battery?",
+      "description": "Check which film powers the camera, then compare the cost of each photo you keep with an instax mini 12.",
+      "action": "Check the film",
+      "alt": "The Sun 660 takes Polaroid 600 film with a battery inside the pack. A sample print shows the 77 × 79 mm image size."
+    },
+    {
+      "id": "consolechronicle",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/consolechronicle/#model=gc-us-001&display=component",
+      "image": "consolechronicle.webp",
+      "project": "Console Chronicle",
+      "title": "Which GameCube takes a component cable?",
+      "description": "Compare two North American models. Check the sockets on the back, then switch from component to composite to see what both support.",
+      "action": "Compare GameCubes",
+      "alt": "The component row shows a direct cable for the DOL-001 and none for the DOL-101. Both support a direct composite connection."
+    },
+    {
       "id": "decadebox",
       "group": "arts",
       "kind": "time",
@@ -79,6 +115,18 @@
       "alt": "Air lines bend over a truck model in the Ottawa wind tunnel illustration. A gold arrow shows drag."
     },
     {
+      "id": "tidedial",
+      "group": "coasts",
+      "kind": "model",
+      "href": "/tidedial/?station=07735&at=2026-12-18T10:00Z&edition=2026-12-14",
+      "image": "tidedial.webp",
+      "project": "Tide Dial",
+      "title": "Why does the tide clock change speed?",
+      "description": "Play the Vancouver example through low tide. Compare the time each half-turn takes as the hand follows predicted highs and lows.",
+      "action": "Run the tide clock",
+      "alt": "Vancouver’s tide clock points to falling. The current half-turn takes 4 hours 33 minutes and the next takes 6 hours 46 minutes."
+    },
+    {
       "id": "drifttracks",
       "group": "coasts",
       "kind": "map",
@@ -101,6 +149,66 @@
       "description": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation.",
       "action": "Trace a reading",
       "alt": "A Halifax gauge shows the observed water level and a second reference line beside a boat."
+    },
+    {
+      "id": "repairreceipt",
+      "group": "money",
+      "kind": "model",
+      "href": "/repairreceipt/",
+      "image": "repairreceipt.webp",
+      "project": "Repair Receipt",
+      "title": "How long would a fridge repair need to last?",
+      "description": "Compare a $240 repair with a $1,200 replacement. Raise the repair quote to $400, then try five extra years of use.",
+      "action": "Test a repair quote",
+      "alt": "The four-year example puts repair at $600 and replacement at $720 including running costs. The break-even quote is $360."
+    },
+    {
+      "id": "cardreceipt",
+      "group": "money",
+      "kind": "compare",
+      "href": "/cardreceipt/",
+      "image": "cardreceipt.webp",
+      "project": "Card Receipt",
+      "title": "Which card wins once the welcome bonus runs out?",
+      "description": "Compare cash back and points on $1,500 of monthly spending. Switch to “Ongoing year” to see which card pulls ahead.",
+      "action": "Compare card rewards",
+      "alt": "Two first-year receipts show $270 in cash back and $367 in net value for a points card after a $150 bonus and a $99 fee."
+    },
+    {
+      "id": "accountcheck",
+      "group": "money",
+      "kind": "model",
+      "href": "/accountcheck/",
+      "image": "accountcheck.webp",
+      "project": "Account Check",
+      "title": "Is avoiding a $15 monthly fee worth tying up $4,000?",
+      "description": "Compare a year of waived fees with the interest you give up. Choose “Miss one month” to see how the advantage changes.",
+      "action": "Test the fee waiver",
+      "alt": "The sample account saves $180 in fees and gives up $120 in interest, leaving a $60 advantage before tax."
+    },
+    {
+      "id": "cordcutbench",
+      "group": "money",
+      "kind": "compare",
+      "href": "/cordcutbench/",
+      "image": "cordcutbench.webp",
+      "project": "Cord Cut Bench",
+      "title": "When does dropping cable pay off?",
+      "description": "Follow the monthly bills until switching breaks even. Set the sports pass to “All year” and see what happens to the savings.",
+      "action": "Compare monthly bills",
+      "alt": "January costs $255 to switch and $150 to keep the bundle. Switching breaks even in June and saves $300 in year two."
+    },
+    {
+      "id": "returnledger",
+      "group": "money",
+      "kind": "model",
+      "href": "/returnledger/",
+      "image": "returnledger.webp",
+      "project": "Return Ledger",
+      "title": "Which refund is overdue?",
+      "description": "Open the desk lamp in the example ledger. Choose Edit entry, mark the refund received and save. See what happens to the $74.50 pending total.",
+      "action": "Check the refund",
+      "alt": "The desk lamp’s $74.50 refund is one day overdue. The trail shoes have two days left to go back."
     },
     {
       "id": "moneyplayground",
@@ -139,6 +247,78 @@
       "alt": "A river cross-section shows two shallow banks and a deeper channel. Arrows below show one second of travel."
     },
     {
+      "id": "analogbench",
+      "group": "internet",
+      "kind": "model",
+      "href": "/analogbench/#mode=connect&source=game&output=composite&target=hdmi",
+      "image": "analogbench.webp",
+      "project": "Analog Bench",
+      "title": "Can a yellow video plug go straight into HDMI?",
+      "description": "Trace a retro console’s composite signal to a modern TV. Switch the TV input to composite and see which equipment you can leave out.",
+      "action": "Trace the signal",
+      "alt": "The equipment check traces composite video through a powered converter to the TV’s HDMI input."
+    },
+    {
+      "id": "stationkit",
+      "group": "internet",
+      "kind": "model",
+      "href": "/stationkit/",
+      "image": "stationkit.webp",
+      "project": "Station Kit",
+      "title": "How much weather fits on a tiny screen?",
+      "description": "Switch the Sable Island display from temperature to humidity. Simulate a stale report, then inspect the code for a Raspberry Pi or ESP32.",
+      "action": "Set up a display",
+      "alt": "A 128 × 64 pixel display shows a saved Sable Island reading of 4.3 °C and 76% humidity beside the station and display controls."
+    },
+    {
+      "id": "clockdrift",
+      "group": "internet",
+      "kind": "time",
+      "href": "/clockdrift/",
+      "image": "clockdrift.webp",
+      "project": "Clock Drift",
+      "title": "How much time does this clock gain in a week?",
+      "description": "Move the slider from the first hourly reading to the last. Follow the orange line, then switch to the three-day simulation to spot a clock correction.",
+      "action": "Inspect the readings",
+      "alt": "The simulated bench clock gains 0.0531 seconds per day. Its orange offset line rises above a chart of network delay."
+    },
+    {
+      "id": "circuitbench",
+      "group": "internet",
+      "kind": "model",
+      "href": "/circuitbench/",
+      "image": "circuitbench.webp",
+      "project": "Circuit Bench",
+      "title": "Which resistor keeps this LED under 10 mA?",
+      "description": "Start with the 5 V indicator and switch from 330 Ω to 470 Ω. Watch the colour bands change and compare the current estimates.",
+      "action": "Try a resistor",
+      "alt": "The 5 V LED circuit uses a 330 Ω resistor. Its estimated current is 9.09 mA with an upper estimate of 9.89 mA."
+    },
+    {
+      "id": "breachledger",
+      "group": "internet",
+      "kind": "model",
+      "href": "/breachledger/protect/",
+      "image": "breachledger.webp",
+      "project": "Breach Ledger Canada",
+      "title": "What would you need if the internet went down?",
+      "description": "Choose Get ready. Check how to restore a file from an offline backup and plan a second way to pay. Print the steps for your household.",
+      "action": "Try the checklist",
+      "alt": "The digital disruption checklist offers 30 steps, four situations and options to print or download an offline copy."
+    },
+    {
+      "id": "calendarrepair",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/calendarrepair/",
+      "image": "calendarrepair.webp",
+      "project": "Calendar Repair",
+      "title": "Why is the same walk on the calendar twice?",
+      "description": "Remove the extra Harbour walk in the Halifax weekend example. Give Film club the America/Halifax time zone and compare the original with the preview.",
+      "action": "Repair the example",
+      "alt": "Calendar Repair flags two identical Harbour walk entries and a Film club event with no time zone in a five-event sample."
+    },
+    {
       "id": "hardwarebench",
       "group": "internet",
       "kind": "compare",
@@ -173,6 +353,30 @@
       "description": "Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium.",
       "action": "Try Appliance Plate",
       "alt": "Two illustrated fridges show their capacity, annual energy use and cost at the selected rate."
+    },
+    {
+      "id": "glacierledger",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/glacierledger/?site=57&compare=41&from=2014&to=2023&year=2023&edition=2026-02-10",
+      "image": "glacierledger.webp",
+      "project": "Glacier Ledger",
+      "title": "Which glacier lost more in 2023?",
+      "description": "Compare Peyto and Place in metres of water equivalent. Move back to 2014 to see why the chart leaves a gap for Place.",
+      "action": "Compare the glaciers",
+      "alt": "Two annual mass balance charts highlight 2023. Peyto’s estimated balance is −2.760 metres of water equivalent and Place’s is −3.721."
+    },
+    {
+      "id": "explainthelight",
+      "group": "sky",
+      "kind": "model",
+      "href": "/explainthelight/?example=manitoba",
+      "image": "explainthelight.webp",
+      "project": "Explain the Light",
+      "title": "Could a fireball explain this Manitoba flash?",
+      "description": "Try a hypothetical sighting in The Pas. Compare the recorded peak with the northeast view, then switch to southwest and check again.",
+      "action": "Check the sky",
+      "alt": "A compass places a fireball’s peak inside the northeast viewing sector, 20.5° above the horizon. The sensor recorded it 11 seconds after the example sighting."
     },
     {
       "id": "rainbarrel",
@@ -211,6 +415,30 @@
       "alt": "Daily calendar squares distinguish open, closed, mixed, blank and missing reports for two Montréal rinks in 2024–25."
     },
     {
+      "id": "hauntatlas",
+      "group": "maps",
+      "kind": "map",
+      "href": "/hauntatlas/#banff",
+      "image": "hauntatlas.webp",
+      "project": "Haunt Atlas",
+      "title": "What does the Banff Springs Hotel say about the ghost bride?",
+      "description": "Read the legend, then check the hotel’s records. Compare the story with another bride in white at Montmorency Falls in Quebec.",
+      "action": "Check the evidence",
+      "alt": "Alberta is selected on a map of Canada beside the Banff Springs Hotel legend and a timeline of the hotel’s construction and rebuilding."
+    },
+    {
+      "id": "benchmarkwalk",
+      "group": "maps",
+      "kind": "map",
+      "href": "/benchmarkwalk/?gcm=415133&edition=2026-12-18",
+      "image": "benchmarkwalk.webp",
+      "project": "Benchmark Walk",
+      "title": "Which survey marker is closest to 88H4682?",
+      "description": "Start with the stamped disc in Langley Township. Find marker 2 on the plot, then check its straight-line distance and bearing in the list.",
+      "action": "Find nearby markers",
+      "alt": "A drawing of survey tablet 88H4682 beside a plot of 29 records within one kilometre. Marker 2 lies just southwest of the centre."
+    },
+    {
       "id": "maplegarage",
       "group": "maps",
       "kind": "compare",
@@ -233,6 +461,30 @@
       "description": "Step through a rotating wheel one frame at a time. Change the spoke count, wheel speed or frame rate. See the apparent motion and work through the sampling equation.",
       "action": "Try the wheel experiment",
       "alt": "A marked spoke advances 52.5 degrees while the closest identical spoke appears to move backwards 7.5 degrees."
+    },
+    {
+      "id": "unexplainedfiles",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/unexplainedfiles/#shag-harbour/montreal",
+      "image": "unexplainedfiles.webp",
+      "project": "Unexplained Files",
+      "title": "What did investigators learn about the lights?",
+      "description": "Compare witness accounts from Shag Harbour in 1967 and Montréal in 1990. Follow the numbered sources to the search reports and the radar account.",
+      "action": "Compare the reports",
+      "alt": "Two columns pair reported lights over the water and a Montréal rooftop with accounts of a boat search and air traffic control observations."
+    },
+    {
+      "id": "roadplanhistory",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/roadplanhistory/#project=argyle",
+      "image": "roadplanhistory.webp",
+      "project": "Road Plan History",
+      "title": "How did plans for the Argyle interchange change?",
+      "description": "Follow Highway 103 through five Nova Scotia highway plans. Select a dot to read the provincial listing for that year.",
+      "action": "Trace the interchange",
+      "alt": "The 2025–26 plan lists Argyle from 2025–26 through 2028–29. The next plan lists it from 2028–29 through 2030–31."
     },
     {
       "id": "processinghistory",
@@ -377,6 +629,30 @@
       "description": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals.",
       "action": "Browse the store",
       "alt": "A Commodore 64 at its historical US price beside a spending limit in 2025 dollars."
+    },
+    {
+      "id": "puzzlepress",
+      "group": "play",
+      "kind": "model",
+      "href": "/puzzlepress/#theme=midway&seed=1997",
+      "image": "puzzlepress.webp",
+      "project": "Puzzle Press",
+      "title": "Can you find CAROUSEL on the midway?",
+      "description": "Tap the first and last letters of each hidden word in issue 1997. Try a hint or print a fresh puzzle and a separate answer key.",
+      "action": "Play the word search",
+      "alt": "The unsolved On the midway puzzle has a 10 by 10 grid and eight words to find, including CAROUSEL, COASTER and POPCORN."
+    },
+    {
+      "id": "ballparkdiary",
+      "group": "play",
+      "kind": "time",
+      "href": "/ballparkdiary/#game=TOR199707020",
+      "image": "ballparkdiary.webp",
+      "project": "Ballpark Diary",
+      "title": "How long did it take the Jays to beat the Expos?",
+      "description": "Follow the July 2, 1997 game at SkyDome into extra innings. Go back one game to compare the score and the Canada Day crowd.",
+      "action": "Read the scoreboard",
+      "alt": "Toronto beat Montréal 7–6 in 13 innings. The SkyDome scorecard lists 34,176 fans and a playing time of 3 hours and 59 minutes."
     },
     {
       "id": "yesterdaysgroceries",
@@ -557,6 +833,30 @@
       "description": "Zoom in on the urban estimates, switch to gigabit service or compare regional plan prices and the towns behind them.",
       "action": "Compare coverage",
       "alt": "The two urban 50/10 unlimited coverage estimates stay above 99% across ten years. In 2025 Langley Township leads by 0.09 percentage points."
+    },
+    {
+      "id": "midwayatlas",
+      "group": "travel",
+      "kind": "map",
+      "href": "/midwayatlas/#park=world-waterpark",
+      "image": "midwayatlas.webp",
+      "project": "Midway Atlas",
+      "title": "Would rides or a wave pool cost less in Edmonton?",
+      "description": "Add World Waterpark and Galaxyland to your day plan. Enter each park’s ticket prices and extras to compare totals for your group.",
+      "action": "Plan a park visit",
+      "alt": "A World Waterpark ticket describes the indoor wave pool at West Edmonton Mall. A red marker highlights the area on a map of southern Canada."
+    },
+    {
+      "id": "observatoryatlas",
+      "group": "travel",
+      "kind": "map",
+      "href": "/observatoryatlas/#site-dominion",
+      "image": "observatoryatlas.webp",
+      "project": "Observatory Atlas",
+      "title": "Can you tour Observatory Hill near Victoria?",
+      "description": "Find the Dominion Astrophysical Observatory in Saanich. Check the visitor centre’s tour details and follow its calendar for special events.",
+      "action": "Explore observatories",
+      "alt": "A map of southern Canada highlights Saanich on Vancouver Island in gold. Turquoise dots mark other observatories with public programs."
     },
     {
       "id": "metermath",
