@@ -77,6 +77,19 @@ class FactPagesTest(unittest.TestCase):
                 self.selection.write_text(json.dumps(ids))
                 discovery_feed(self.root, bank)
 
+    def test_ballgame_facts_match_the_reviewed_scorecards(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/ballgames.py", "--check"], check=True)
+        rows = read_collections(root)["ballgames"]
+        self.assertEqual([r["answer"] for r in rows], ["13,006", "13", "Las Vegas"])
+        self.assertIn(rows[0]["id"], json.loads((root / "facts/discovery-ids.json").read_text()))
+        self.assertTrue(rows[0]["prompt"].endswith("?"))
+        for row, code in zip(rows, ("TOR199707010", "TOR199707020", "OAK199604010")):
+            self.assertEqual(row["record"], "https://coolcode.ca/ballparkdiary/#game=" + code)
+            self.assertTrue(row["source"].endswith(f"/B{code[7:]}{code[:3]}{code[3:7]}.htm"))
+            self.assertIn("copyrighted by Retrosheet", row["snapshot"])
+            self.assertTrue(all("www.retrosheet.org/" in item["url"] for item in row["evidence"]))
+
     def test_glacier_facts_reproduce_and_open_the_reviewed_reporting_years(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, root / "facts/miners/glaciers.py", "--check"], check=True)

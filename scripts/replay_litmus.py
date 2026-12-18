@@ -556,6 +556,73 @@ def explainthelight(page, expect):
     expect(page.locator("#ledger")).to_have_attribute("href", re.compile(r"/fireballledger/\?day=2026-09-11$"))
 
 
+def analogbench(page, expect):
+    """Check an exception for Hi8 playback, then trace a composite signal to an HDMI input."""
+    expect(page.locator("#player")).to_have_value("trv280")
+    expect(page.locator("#verdict")).to_contain_text("can’t read Hi8")
+    page.select_option("#player", "hi8")
+    expect(page.locator("#verdict")).to_contain_text("format matches")
+    page.click("#connect")
+    page.select_option("#output", "composite")
+    page.select_option("#target", "hdmi")
+    expect(page.locator("#route-title")).to_contain_text("active HDMI converter")
+
+
+def accountcheck(page, expect):
+    """Lose one monthly waiver and compare two hypothetical Canadian bank plans."""
+    expect(page.locator("#quick-result")).to_contain_text("$60.00")
+    page.click("#miss")
+    expect(page.locator("#quick-result")).to_contain_text("$45.00")
+    page.click("#plans-tab")
+    expect(page.locator("#plan-result")).to_contain_text("$30.00")
+    expect(page.locator("#plan-result")).to_contain_text("Plan A")
+
+
+def ballparkdiary(page, expect):
+    """Check the Canada Day score, chart date and the next night’s 13 innings."""
+    expect(page.locator("#attendance")).to_contain_text("50,436")
+    expect(page.locator("#away-runs")).to_have_text("2")
+    expect(page.locator("#home-runs")).to_have_text("1")
+    expect(page.locator("#music")).to_have_attribute("href", re.compile(r"/charttimemachine/#date=1997-07-01$"))
+    page.click("#rivalry")
+    expect(page.locator("#count")).to_contain_text("of 13 games")
+    page.click("#next")
+    expect(page.locator("#attendance")).to_contain_text("34,176")
+    expect(page.locator("#line thead th")).to_have_count(17)
+    expect(page.locator("#box")).to_have_attribute("href", re.compile(r"/1997/B07020TOR1997\.htm$"))
+    page.click("#clear")
+    expect(page.locator("#count")).to_contain_text("3,097 games")
+
+
+def cameracabinet(page, expect):
+    """Match an instax mini 12 to its film and calculate the cost of eight kept prints."""
+    page.select_option("#model", "mini-12")
+    expect(page.locator("#film")).to_contain_text(re.compile("instax mini", re.I))
+    expect(page.locator("#power")).to_contain_text("LR6")
+    page.fill("#price", "25")
+    page.fill("#miss", "2")
+    expect(page.locator("#keeper")).to_contain_text("$3.13")
+
+
+def cordcutbench(page, expect):
+    """Compare six months of sport with a whole year, including first-year costs."""
+    expect(page.locator("#saving")).to_contain_text("$180.00")
+    expect(page.locator("#year-two")).to_contain_text("$300.00")
+    page.click("#stream-1 .all-months")
+    expect(page.locator("#saving")).to_contain_text("$60.00")
+    expect(page.locator("#year-two")).to_contain_text("$180.00")
+
+
+def observatoryatlas(page, expect):
+    """Find SFU’s online option and verify that the visitor link goes to the operator."""
+    expect(page.locator("#site-name")).to_contain_text("Burke-Gaffney Observatory")
+    page.fill("#query", "Burnaby")
+    page.select_option("#program", "online")
+    expect(page.locator("#site-name")).to_contain_text("Trottier Observatory")
+    expect(page.locator("#detail")).to_contain_text("last Friday")
+    expect(page.locator("#operator")).to_have_attribute("href", re.compile(r"^https://(www\.)?sfu\.ca/"))
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
@@ -568,7 +635,10 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "roadpulse": roadpulse, "projectimpact": projectimpact, "releasereceipt": releasereceipt,
          "streetworkdiary": streetworkdiary, "sciencearcade": sciencearcade,
          "glacierledger": glacierledger, "benchmarkwalk": benchmarkwalk,
-         "tidedial": tidedial, "explainthelight": explainthelight}
+         "tidedial": tidedial, "explainthelight": explainthelight,
+         "analogbench": analogbench, "accountcheck": accountcheck,
+         "ballparkdiary": ballparkdiary, "cameracabinet": cameracabinet,
+         "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas}
 
 
 def public_file(route):

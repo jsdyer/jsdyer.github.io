@@ -4,6 +4,14 @@ Search across subjects by tool name, publisher, place or wording on the facts in
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Blue Jays and Expos
+
+[Three baseball questions](https://coolcode.ca/facts/ballgames/) use four games from the [Retrosheet regular-season logs](https://www.retrosheet.org/gamelogs/index.html) and two venue rows from the [ballpark directory](https://www.retrosheet.org/ballparks.zip). Open the game in Ballpark Diary to see the inning scores, attendance and starters. The home club and the city hosting the game can differ.
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+
+Run `python3 facts/miners/ballgames.py --check` to verify the saved extract offline. Add `--archive PATH_TO_GL1990_99_ZIP --parks PATH_TO_BALLPARKS_ZIP` to compare the two original files with their reviewed hashes and selected rows. Omit `--check` to regenerate. Review revised source files alongside the Ballpark Diary edition before changing hashes. Keep the earlier input, date the new extract and check the scores, venue aliases, quiz choices and game links together.
+
 ## Glaciers and ice caps
 
 [Three glacier questions](https://coolcode.ca/facts/glaciers/) use 65 annual balances from the [February 2026 WGMS release](https://doi.org/10.5904/wgms-fog-2026-02-10). Each link opens Glacier Ledger at the cited edition and year. The water equivalent measures mass change per unit area. Different glaciers can have different survey dates. The 2025 Peyto balance is preliminary.

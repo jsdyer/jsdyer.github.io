@@ -1,0 +1,103 @@
+[
+  {
+    "id": "ballgames-crowd",
+    "topic": "Blue Jays and Expos",
+    "title": "Same score, different crowd",
+    "fact": "Montréal beat Toronto 2–1 on both June 30 and July 1, 1997. The Canada Day crowd at SkyDome was 13,006 larger.",
+    "question": "The Expos beat Toronto 2–1 twice in two days in 1997. How much did attendance rise on Canada Day?",
+    "options": [
+      "13,006",
+      "3,006",
+      "10,306",
+      "23,006"
+    ],
+    "answer": "13,006",
+    "method": "Compare MON at TOR on the two dates in gl1997.txt. Subtract June 30 attendance (field 18) from July 1. Fields 10 and 11 give the final scores.",
+    "publisher": "Retrosheet box score",
+    "source": "https://www.retrosheet.org/boxesetc/1997/B07010TOR1997.htm",
+    "record": "https://coolcode.ca/ballparkdiary/#game=TOR199707010",
+    "input": "https://coolcode.ca/facts/inputs/ballgames-2026-12-18.json",
+    "snapshot": "Retrosheet regular-season game logs, 1990–99. Retrieved December 18, 2026. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+    "evidence": [
+      {
+        "label": "June 30 attendance",
+        "value": "37,430",
+        "url": "https://www.retrosheet.org/boxesetc/1997/B06300TOR1997.htm"
+      },
+      {
+        "label": "July 1 attendance",
+        "value": "50,436",
+        "url": "https://www.retrosheet.org/boxesetc/1997/B07010TOR1997.htm"
+      }
+    ]
+  },
+  {
+    "id": "ballgames-innings",
+    "topic": "Blue Jays and Expos",
+    "title": "A long night for the Canadian rivals",
+    "fact": "On July 2, 1997, it took 13 innings for the Blue Jays to beat the Expos 7–6. Toronto scored the winning run in the bottom of the last inning.",
+    "question": "How many innings did the Blue Jays and Expos play at SkyDome on July 2, 1997?",
+    "options": [
+      "13",
+      "9",
+      "11",
+      "15"
+    ],
+    "answer": "13",
+    "method": "Read the MON and TOR line scores in fields 20 and 21 of gl1997.txt for July 2. Each digit here gives one inning’s runs. The clubs were tied after 12.",
+    "publisher": "Retrosheet box score",
+    "source": "https://www.retrosheet.org/boxesetc/1997/B07020TOR1997.htm",
+    "record": "https://coolcode.ca/ballparkdiary/#game=TOR199707020",
+    "input": "https://coolcode.ca/facts/inputs/ballgames-2026-12-18.json",
+    "snapshot": "Retrosheet regular-season game logs, 1990–99. Retrieved December 18, 2026. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+    "evidence": [
+      {
+        "label": "Montréal by inning",
+        "value": "0103002000000",
+        "url": "https://www.retrosheet.org/boxesetc/1997/B07020TOR1997.htm"
+      },
+      {
+        "label": "Toronto by inning",
+        "value": "2000310000001",
+        "url": "https://www.retrosheet.org/boxesetc/1997/B07020TOR1997.htm"
+      }
+    ]
+  },
+  {
+    "id": "ballgames-venue",
+    "topic": "Blue Jays and Expos",
+    "title": "Oakland’s home game in Nevada",
+    "fact": "Oakland was the home team when the Blue Jays won 9–6 on April 1, 1996. The teams played at Cashman Field in Las Vegas.",
+    "question": "Which city hosted the Blue Jays’ April 1, 1996 game against Oakland?",
+    "options": [
+      "Las Vegas",
+      "Oakland",
+      "Toronto",
+      "Phoenix"
+    ],
+    "answer": "Las Vegas",
+    "method": "In gl1996.txt, find TOR at OAK on April 1. Read the park code in field 17 separately from the home club in field 7. Match LAS01 to Cashman Field in the Retrosheet ballpark directory.",
+    "publisher": "Retrosheet box score",
+    "source": "https://www.retrosheet.org/boxesetc/1996/B04010OAK1996.htm",
+    "record": "https://coolcode.ca/ballparkdiary/#game=OAK199604010",
+    "input": "https://coolcode.ca/facts/inputs/ballgames-2026-12-18.json",
+    "snapshot": "Retrosheet regular-season game logs, 1990–99. Retrieved December 18, 2026. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+    "evidence": [
+      {
+        "label": "Home team",
+        "value": "Oakland Athletics",
+        "url": "https://www.retrosheet.org/boxesetc/1996/B04010OAK1996.htm"
+      },
+      {
+        "label": "Ballpark directory · LAS01",
+        "value": "Cashman Field",
+        "url": "https://www.retrosheet.org/ballparks.zip"
+      },
+      {
+        "label": "Reported attendance",
+        "value": "7,294",
+        "url": "https://www.retrosheet.org/boxesetc/1996/B04010OAK1996.htm"
+      }
+    ]
+  }
+]

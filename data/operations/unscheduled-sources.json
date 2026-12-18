@@ -1,4 +1,8 @@
 {
+  "analogbench": {
+    "status": "curated",
+    "reason": "Playback exceptions, signal directions and connector advice require manual review against equipment documentation. The guide runs locally."
+  },
   "applianceplate": {
     "status": "live",
     "reason": "Reads the existing Tariff Bench refrigeration catalogue on demand. Its monthly collection is monitored there. An explicitly dated local sample covers outages."
@@ -7,6 +11,10 @@
     "status": "curated",
     "reason": "Museum searches run live. The Chicago public-domain colour index is an edition from the museum archive. Other selections need image rights and caption reviews."
   },
+  "ballparkdiary": {
+    "status": "edition",
+    "reason": "The selected Retrosheet game logs cover the 1990–99 regular seasons. Check each revised archive and the ballpark directory against the published scorecards before replacing this edition."
+  },
   "benchmarkwalk": {
     "status": "edition",
     "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
@@ -14,6 +22,10 @@
   "businesssurvival": {
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
+  },
+  "cameracabinet": {
+    "status": "curated",
+    "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
   },
   "canadian78s": {
     "status": "curated",
@@ -162,6 +174,10 @@
   "nightfinder": {
     "status": "live",
     "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts."
+  },
+  "observatoryatlas": {
+    "status": "curated",
+    "reason": "A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions."
   },
   "obsiledger": {
     "status": "curated",

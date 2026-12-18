@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "ballgames": "What changed between two identical Expos wins? Check the crowds, read an extra-inning line score and find a surprising home park in the 1990s.",
     "glaciers": "When did Peyto Glacier last gain mass? Compare it with Place Glacier and see how much water a square metre of Meighen Ice Cap lost in a year.",
     "science-arcade": "Guess how much time passes on a spaceship, or how a third filter can let more light through. Change the settings in each experiment to check your answer.",
     "economic-history": "Find a time when the Canadian dollar bought more than a US dollar. Explore jobs, factory hours, coffee prices, industry and interest rates in historical charts.",
@@ -274,6 +275,10 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "ballgames":
+        return ('<p>The information used here was obtained free of charge from and is copyrighted by '
+                'Retrosheet. Interested parties may contact Retrosheet at '
+                '<a href="https://www.retrosheet.org/">"www.retrosheet.org"</a>.</p>')
     if slug == "ip-ranges":
         return ('<p>CoolCode grouped December 2026 City Lite location estimates by network. '
                 '<a href="https://db-ip.com">IP Geolocation by DB-IP</a> · '
@@ -327,7 +332,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("ip-ranges", "inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
+    return "".join(credits(slug) for slug in ("ballgames", "ip-ranges", "inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
 
 
 def evidence_list(row, *, featured=False):

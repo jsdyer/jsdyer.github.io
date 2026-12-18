@@ -31221,5 +31221,226 @@
     "readme": {
       "note": "Try the Manitoba flash at 20:12 on September 10, 2026 in The Pas. A NASA/JPL sensor peak came 11 seconds later, about 99 km northeast. Switch the direction to southwest and check again to see why a time match alone cannot identify a sighting."
     }
+  },
+  {
+    "id": "analogbench",
+    "title": "Analog Bench",
+    "description": "Check which player can read a home video tape, then plan the cables for a camcorder, VCR or retro console.",
+    "category": "media",
+    "tags": [
+      "VHS",
+      "VHS-C",
+      "S-VHS",
+      "8mm",
+      "Video8",
+      "Hi8",
+      "Digital8",
+      "MiniDV",
+      "Sony Handycam",
+      "VCR",
+      "tape transfer",
+      "capture",
+      "CRT",
+      "retro gaming",
+      "HDMI",
+      "composite video",
+      "component video",
+      "S-Video",
+      "RF",
+      "FireWire"
+    ],
+    "icon": "tv-minimal",
+    "url": "/analogbench/",
+    "source": "https://github.com/jsdyer/analogbench",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Playback rules and connection diagrams draw on equipment manuals and Canadian Conservation Institute guidance."
+    },
+    "sync_manifest": true,
+    "task_label": "Check Tape Playback and Connect Vintage Video Gear",
+    "readme": {
+      "note": "A Hi8 cassette can fit a Sony DCR-TRV280 even though that player only reads Digital8 recordings. Try a Hi8 camcorder instead, then choose TV & capture to check the outputs on the working player."
+    }
+  },
+  {
+    "id": "accountcheck",
+    "title": "Account Check",
+    "description": "Compare Canadian bank account fees and interest. See what a minimum balance costs you or test two plans over a year.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "banking",
+      "chequing",
+      "checking",
+      "savings",
+      "fee waiver",
+      "debit transactions",
+      "interest rate",
+      "promotional rate",
+      "minimum balance",
+      "account comparison",
+      "calculator"
+    ],
+    "icon": "wallet",
+    "url": "/accountcheck/",
+    "source": "https://github.com/jsdyer/accountcheck",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "The browser compares your account terms and monthly activity using simple interest before tax. Examples use fictional plans."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Bank Fees, Interest and Minimum Balances",
+    "readme": {
+      "note": "Keeping an extra $4,000 in chequing to waive a $15 monthly fee saves $180 over a year. If savings pays 3 percentage points more, you give up $120 in interest. Select Miss one month to see the waiver advantage fall from $60 to $45, or compare two plans with different debit limits and promotional rates."
+    }
+  },
+  {
+    "id": "ballparkdiary",
+    "title": "Ballpark Diary",
+    "description": "Find a 1990s Toronto Blue Jays or Montréal Expos game from a few clues. See the inning scores, print a souvenir or save games on this device.",
+    "category": "media",
+    "tags": [
+      "baseball",
+      "Toronto Blue Jays",
+      "Montreal Expos",
+      "Retrosheet",
+      "MLB",
+      "sports",
+      "scorecard",
+      "1990s",
+      "SkyDome",
+      "Olympic Stadium",
+      "starting lineups",
+      "attendance"
+    ],
+    "icon": "calendar-days",
+    "url": "/ballparkdiary/",
+    "source": "https://github.com/jsdyer/ballparkdiary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Retrosheet’s 1990–99 regular-season game logs and ballpark directory supply scores, starters and venues."
+    },
+    "sync_manifest": true,
+    "task_label": "Find a 1990s Blue Jays or Expos Game",
+    "readme": {
+      "note": "Choose Jays vs Expos to revisit the 2–1 Canada Day game at SkyDome in 1997. Go forward one game to see Toronto win 7–6 in 13 innings. Try Larry Walker to find starts in either lineup. Mid-game substitutes appear in the linked box scores."
+    }
+  },
+  {
+    "id": "cameracabinet",
+    "title": "Camera Cabinet",
+    "description": "Find film and batteries for Polaroid and Fujifilm instax cameras. Compare image sizes and calculate the cost of each photo you keep.",
+    "category": "field-kit",
+    "tags": [
+      "photography",
+      "instant camera",
+      "Polaroid",
+      "instax",
+      "Fujifilm",
+      "film",
+      "battery",
+      "batteries",
+      "vintage",
+      "SX-70",
+      "600",
+      "cost per photo",
+      "used cameras",
+      "instant film",
+      "i-Type",
+      "SQUARE",
+      "WIDE",
+      "mini"
+    ],
+    "icon": "camera",
+    "url": "/cameracabinet/",
+    "source": "https://github.com/jsdyer/cameracabinet",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Manufacturer guides and manuals identify film and power requirements. Prices and missed shots come from you."
+    },
+    "sync_manifest": true,
+    "task_label": "Find Film and Batteries for an Instant Camera",
+    "readme": {
+      "note": "The Polaroid Sun 660 draws power from its film pack and the instax mini 12 takes two AA alkaline batteries. At $24 for eight shots with one missed, each of the seven photos you keep costs $3.43."
+    }
+  },
+  {
+    "id": "cordcutbench",
+    "title": "Cord Cut Bench",
+    "description": "Compare your cable bundle with internet and streaming. Pick the months you’ll subscribe and see when switching pays off.",
+    "category": "money",
+    "tags": [
+      "cord cutting",
+      "cable TV",
+      "streaming",
+      "subscriptions",
+      "internet",
+      "sports",
+      "season pass",
+      "bundle",
+      "monthly budget",
+      "promotion",
+      "break-even",
+      "Canada"
+    ],
+    "icon": "tv-minimal",
+    "url": "/cordcutbench/",
+    "source": "https://github.com/jsdyer/cordcutbench",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your monthly prices, switching costs and viewing calendar stay in the browser. The starting prices are examples."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Cable and Streaming Costs by Month",
+    "readme": {
+      "note": "Enter the price of your whole TV and internet bundle and a quote for internet alone. Select the months you plan to pay for each streaming service. In the example, keeping sports for six months saves $180 in year one compared with the bundle. Selecting All year on the sports pass lowers that saving to $60. The chart and the bill table show which months change. Print the two-year plan with your viewing checklist or download the bills as CSV."
+    }
+  },
+  {
+    "id": "observatoryatlas",
+    "title": "Observatory Atlas",
+    "description": "Find Canadian observatories with public telescope nights, tours or online viewing. Check admission and booking before you go.",
+    "category": "field-kit",
+    "tags": [
+      "Canada",
+      "observatories",
+      "astronomy",
+      "telescopes",
+      "telescope nights",
+      "stargazing",
+      "public tours",
+      "visitor programs",
+      "observing",
+      "Minor Planet Center",
+      "MPC",
+      "online viewing",
+      "night sky",
+      "planetarium",
+      "radio astronomy"
+    ],
+    "icon": "telescope",
+    "url": "/observatoryatlas/",
+    "source": "https://github.com/jsdyer/observatoryatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Visitor details come from observatory operators. Station codes come from the Minor Planet Center."
+    },
+    "sync_manifest": true,
+    "task_label": "Find Public Telescope Nights Across Canada",
+    "readme": {
+      "note": "Search for Burnaby and choose Online viewing. SFU’s Trottier Observatory holds its last Friday session online only. For Halifax, Burke-Gaffney’s free weekend open houses require an online reservation and the selected night depends on the weather."
+    }
   }
 ]

@@ -1,0 +1,80 @@
+{
+  "notice": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "retrieved": "2026-12-18",
+  "archive": "https://www.retrosheet.org/gamelogs/gl1990_99.zip",
+  "sha256": "ecb10a5813a9dc32384b1750356517e52f5a30174ba2a9d41ee2f51f0664988f",
+  "parks_archive": "https://www.retrosheet.org/ballparks.zip",
+  "parks_sha256": "4588225047e5fa6212f11248fff2d89bf250377e2354ff05cf9cd2222144af16",
+  "sites": {
+    "LAS01": [
+      "Cashman Field",
+      "",
+      "Las Vegas",
+      "NV"
+    ],
+    "TOR02": [
+      "Rogers Centre",
+      "Skydome",
+      "Toronto",
+      "ONT"
+    ]
+  },
+  "games": {
+    "OAK199604010": {
+      "away": "TOR",
+      "home": "OAK",
+      "runs": [
+        9,
+        6
+      ],
+      "park": "LAS01",
+      "attendance": 7294,
+      "lines": [
+        "100140030",
+        "020001030"
+      ]
+    },
+    "TOR199706300": {
+      "away": "MON",
+      "home": "TOR",
+      "runs": [
+        2,
+        1
+      ],
+      "park": "TOR02",
+      "attendance": 37430,
+      "lines": [
+        "010001000",
+        "000000100"
+      ]
+    },
+    "TOR199707010": {
+      "away": "MON",
+      "home": "TOR",
+      "runs": [
+        2,
+        1
+      ],
+      "park": "TOR02",
+      "attendance": 50436,
+      "lines": [
+        "110000000",
+        "000000010"
+      ]
+    },
+    "TOR199707020": {
+      "away": "MON",
+      "home": "TOR",
+      "runs": [
+        6,
+        7
+      ],
+      "park": "TOR02",
+      "attendance": 34176,
+      "lines": [
+        "0103002000000",
+        "2000310000001"
+      ]
+    }
+  }
+}

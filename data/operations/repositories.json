@@ -40,6 +40,12 @@
     ]
   },
   {
+    "repo": "jsdyer/accountcheck",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/addresschronicle",
     "branch": "main",
     "workflows": [
@@ -125,6 +131,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/analogbench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/anycastcompass",
@@ -374,6 +386,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/ballparkdiary",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/bankfamily",
@@ -751,6 +769,12 @@
   },
   {
     "repo": "jsdyer/calendarrepair",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/cameracabinet",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -1258,6 +1282,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/cordcutbench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/corporateghosts",
@@ -3575,6 +3605,12 @@
   },
   {
     "repo": "jsdyer/noticeguide",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/observatoryatlas",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

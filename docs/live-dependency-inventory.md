@@ -25,13 +25,16 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | --- | --- | --- | --- |
 | abuse-kit | - | DNS, RDAP, RIPEstat | Optional enrichment |
 | accessreceipt | - | - | Saved results and local imports |
+| accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
 | airpair | - | Open-Meteo | Air quality and optional ERA5 wind at a public monitor, alongside saved NAPS and Fire M3 records |
+| analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
+| ballparkdiary | - | - | The search and scorecards use saved game logs and ballpark records. Chart Time Machine can open the selected date. |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
@@ -39,6 +42,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | breachledger | - | - | Searches the saved Canadian notice index locally. Official notices and school directories open by choice. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
+| cameracabinet | - | - | Film and power lookups use a saved model list. Prices and rejected exposures stay local. |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | certtrail | - | crt.sh | Certificate records |
@@ -50,6 +54,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | colocheck | - | Cloudflare | Connection measurements |
 | commonslens | - | Wikimedia Commons | Media search |
+| cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare two of 27 open data catalogues in the browser. Data.gov search uses the Worker. |
 | dependencyxray | - | Package metadata, OSV | Package details |
@@ -102,6 +107,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
 | noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
+| observatoryatlas | - | - | Public programs and station codes use a reviewed directory. Operators provide current viewing conditions and booking. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
