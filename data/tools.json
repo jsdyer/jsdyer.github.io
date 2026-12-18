@@ -12284,6 +12284,15 @@
           ],
           "precision": "minute",
           "value": "2026-12-18 03:17 UTC"
+        },
+        {
+          "label": "Halifax bus network forecasts and positions checked",
+          "url": "https://coolcode.ca/transitreceipt/data/world/halifax/index.json",
+          "path": [
+            "snapshot"
+          ],
+          "precision": "minute",
+          "value": "2026-12-18 04:29 UTC"
         }
       ]
     },

@@ -3292,6 +3292,15 @@
         "label": "Laval bus estimates, positions and alerts checked",
         "precision": "timestamp",
         "max_age_seconds": 21600
+      },
+      {
+        "url": "https://coolcode.ca/transitreceipt/data/world/halifax/index.json",
+        "json_path": [
+          "snapshot"
+        ],
+        "label": "Halifax bus network forecasts and positions checked",
+        "precision": "timestamp",
+        "max_age_seconds": 21600
       }
     ],
     "collection_steps": [
