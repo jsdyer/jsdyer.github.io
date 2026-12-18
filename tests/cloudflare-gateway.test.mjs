@@ -511,7 +511,7 @@ test('second label source validates GTIN and origin before sending one server-on
     calls++;
     assert.equal(String(url),'https://api.nutrigraphapi.com/v1/fetch?barcode='+code);
     assert.equal(options.headers['X-API-Key'],env.NUTRIGRAPH_API_KEY);
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     return Response.json({gtin_barcode:code,data_source:'Label',usage:{private:'hidden'},analysed_data:{
       npiFoodPackagesAllergensIntolerances:{dairyQualified:'Yes',fishQualified:'No'},
       nutritionalInformation:{qualified:{backfillNutrientsProcessed:false}},
@@ -546,4 +546,18 @@ test('mismatched or unverified second label cannot replace the first',async t=>{
   stub(t,async()=>Response.json({gtin_barcode:'8000500227848',analysed_data:{generalData:{gtin14:'12345678901231',productTitle:'Other'}}}));
   for(let i=0;i<3;i++) assert.equal((await labelRequest(env,'8000500227848')).status,502);
   assert.equal((await labelRequest(env,'8000500227848')).status,429);
+});
+
+test('label gateway refuses redirects without forwarding credentials or changing Worker compatibility',async t=>{
+  const env={...environment(),NUTRIGRAPH_API_KEY:'test-secret'};
+  let count=0;
+  stub(t,async(url,options)=>{
+    count++;
+    assert.equal(options.redirect,'manual');
+    return new Response('',{status:302,headers:{Location:'https://elsewhere.example/'}})
+  });
+  const r=await labelRequest(env,'8000500227848');
+  assert.equal(r.status,502);
+  assert.equal(count,1);
+  assert.equal(r.headers.get('Location'),null);
 });

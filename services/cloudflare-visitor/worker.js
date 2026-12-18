@@ -855,7 +855,7 @@ async function labelCheck(request,env,url) {
   await apiBudget(env.DB,'label-check-day',now,86400000,25);
   const answer=await fetch('https://api.nutrigraphapi.com/v1/fetch?barcode='+code,{
     headers:{'X-API-Key':env.NUTRIGRAPH_API_KEY,Accept:'application/json'},
-    redirect:'error',signal:AbortSignal.timeout(9000)
+    redirect:'manual',signal:AbortSignal.timeout(9000)
   });
   if(answer.status===404) return apiFailure(404,'missing_label','No second record was found.');
   if(answer.status===429) return apiFailure(429,'provider_limit','The second source is at its limit.',3600);
