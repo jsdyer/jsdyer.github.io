@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-17T22:55:43Z",
+  "checked": "2026-12-18T03:31:23Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-17T22:55:43Z",
+      "ok": "2026-12-18T03:31:23Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-4d9cb5b7523107d122",
+      "tool": "buoybench",
+      "when": "2026-12-18T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.00 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261218/WXO-DD/observations/swob-ml/marine/moored-buoys/20261218/4600131/2026-12-18-0105-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-18T03:31:23Z"
+    },
     {
       "id": "item-a2013892e5a8bd178c",
       "tool": "dockdiary",
@@ -4487,110 +4500,6 @@
       "detail": "Department of National Defence (DND) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-824-86003362#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-271062%2FA",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-5735721987a9bbccda",
-      "tool": "statusledger",
-      "when": "2026-11-18T09:34:15Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Degraded Availability for MAI Code 2 Flash in Copilot",
-      "detail": "GitHub reported minor impact affecting Copilot AI Model Providers. Its recorded start and resolution were 34 min apart.",
-      "url": "/statusledger/?capture=2026-12-17T18%3A27%3A55Z&report=github%3Aincident%3A891rm8181xdf#detail",
-      "source": "https://www.githubstatus.com/incidents/891rm8181xdf",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-bf1320ab731efb6f73",
-      "tool": "patchsignal",
-      "when": "2026-11-18",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in Synology DiskStation Manager (DSM)",
-      "detail": "CISA describes CVE-2024-10441 as “Improper Encoding or Escaping of Output Vulnerability”. CISA added 4 vulnerabilities across 4 vendors that day.",
-      "url": "/patchsignal/#cve=CVE-2024-10441",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2024-10441",
-      "publisher": "US CISA",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a48729a11615e422f7",
-      "tool": "bankrates",
-      "when": "2026-11-18",
-      "kind": "Rate published",
-      "title": "Canadian price of US$1 reaches C$1.4326, its highest in 20 readings",
-      "detail": "The previous reading was C$1.4291. The 20 published observations since 2026-10-21 range from C$1.3960 to C$1.4326.",
-      "url": "/bankrates/?view=fx&series=FXUSDCAD&compare=&from=2026-10-21&through=2026-11-18",
-      "source": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-10-21&end_date=2026-11-18",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-42b5c1717724f66aa1",
-      "tool": "voterecord",
-      "when": "2026-11-18",
-      "kind": "House vote",
-      "title": "Commons vote 195 splits 129 to 189",
-      "detail": "Budgetary policy (amendment) · Negatived. 12 paired. Open the roll to see how each MP voted.",
-      "url": "/voterecord/#q=45-1+%23195",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/195",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e362359433c7f65456",
-      "tool": "recallradar",
-      "when": "2026-11-18",
-      "kind": "Safety notice updated",
-      "title": "Spring-Wire Guide, Pressure Injectable PICC Kit, Arrow PICC With Arrowg+ard Blue Advance® Technology, No Placement Wire",
-      "detail": "The notice lists “Performance”. This was one of 4 notices from Medical devices with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/spring-wire-guide-pressure-injectable-picc-kit-arrow-picc-arrowgard-blue-advancer",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-c1de7cc7dbc0e0c9d0",
-      "tool": "recallradar",
-      "when": "2026-11-18",
-      "kind": "Safety notice updated",
-      "title": "Paras brand Wheat Free Flour recalled due to undeclared wheat",
-      "detail": "The notice lists “Wheat - Gluten”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=CFIA#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-43e7c34ef59f6fff1c",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-18",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 8 notices including an advisory on F5",
-      "detail": "Canada’s Cyber Centre updated AV26-1174 and 7 other notices, including notices on SmarterTools and JetBrains. The US known-exploited catalogue includes 0 of the 2 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1174",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1174",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-11d803b2b14c939cae",
-      "tool": "bidwindow",
-      "when": "2026-11-18",
-      "kind": "Tender published",
-      "title": "Table Top Folder Inserters",
-      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 10 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-228-96192749#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000549828",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
