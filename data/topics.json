@@ -862,6 +862,12 @@
         "record": "vancouver",
         "label": "Does Vancouver list outstanding issues at a licensed rental building?",
         "help": "Check the street address, building size and the number of issues shown in the municipal snapshot."
+      },
+      {
+        "tool": "borderpulse",
+        "label": "How often did Peace Arch meet the border service standard?",
+        "help": "Compare August 2025 with the same month a year earlier. The percentage measures how often the target was met. Use the hourly archive for wait times in minutes.",
+        "selection": "?view=standards&port=douglas-peace-arch&month=2025-08"
       }
     ]
   },
@@ -1124,6 +1130,12 @@
         "tool": "businesssurvival",
         "label": "How many of 100 new businesses last ten years?",
         "help": "Move through the years, compare Canadian sectors and starting sizes, or explore industries in a separate study of 2002 entrants."
+      },
+      {
+        "tool": "licencestreets",
+        "label": "How many winery licences are listed in Langley and Kelowna?",
+        "help": "Compare the two community names in the provincial directory. Switch to breweries and check how many entries could be mapped to a place name. Each dot represents a community.",
+        "example": "bc/"
       }
     ]
   },
@@ -2947,6 +2959,13 @@
         "label": "Can you match the rhythm of a light?",
         "help": "Try the sample pattern or tap along with an observation. Check the ties and timing tolerance. This is a practice exercise only.",
         "example": "tap/"
+      },
+      {
+        "tool": "lightkeeper",
+        "label": "Did the light at Peggy’s Cove Wharf always flash?",
+        "help": "Compare the signal printed for light 486 in 2009 with the later monthly editions. Open the original pages to see how it was described. For historical research only. Never use these records for navigation.",
+        "example": "history/",
+        "selection": "#ll=486"
       }
     ]
   },
@@ -3085,6 +3104,12 @@
         "label": "How often did an estimated reopening change?",
         "help": "Open the Highway 1 history and compare the publication times with each estimated reopening. A revised estimate cannot tell you when a road actually opened.",
         "selection": "?view=history&year=2025#hh-estimates"
+      },
+      {
+        "tool": "roadpulse",
+        "label": "How often did Highway 3 reports mention closures in November?",
+        "help": "Compare dates with closure reports across 20 years. Open a day to read the original wording. An update can repeat an earlier report and cannot tell you how long the road was closed.",
+        "selection": "?view=history&year=2025&road=route:Highway+3&kind=closed&season=11#hh-season"
       }
     ]
   },
@@ -3193,6 +3218,13 @@
         "label": "Which grocery item changed the comparison?",
         "help": "Compare the same basket in two provinces over several months. Remove the leading item and check whether the difference changes direction.",
         "selection": "?areas=BC,NS&from=2026-06&through=2026-10&basket=v1353834291:1,v1353834294:1,v1353834287:1,v1353834290:1,v1353834283:1,v1353834326:1#basket-timeline"
+      },
+      {
+        "tool": "priceatlas",
+        "label": "What did a dozen large eggs cost in Iqaluit in 2013?",
+        "help": "Compare the March survey price with the published Nunavut figure through 2018. Open a price to check its worksheet and cell. Ten communities were named in the first year and 25 in later years.",
+        "example": "nunavut-food-price-survey/2013-to-2018/",
+        "selection": "?a=Iqaluit&b=Nunavut&item=eggs-large#history"
       }
     ]
   },
@@ -3224,6 +3256,13 @@
         "help": "Choose December 2025 and Capacity changed. Open a program to compare matching quarterly releases. The archive separates the licensing periods and flags revised entries.",
         "example": "alberta-history/",
         "selection": "?city=CALGARY&month=2025-12"
+      },
+      {
+        "tool": "carecompass",
+        "label": "How many Alberta inspection dates appear in both quarters?",
+        "help": "Compare September and December 2025. Count repeated program and date pairs before interpreting a change in the rolling 18-month totals.",
+        "example": "alberta-history/",
+        "selection": "?pair=2025-12#overlap"
       }
     ]
   },
@@ -3374,6 +3413,13 @@
         "label": "What did federal departments do after a finding?",
         "help": "Try procurement or a phrase in quotation marks. Narrow the results by institution and open a finding to read the response. The archive covers published disclosures, so counts depend on publication and coverage.",
         "preview": "wrongdoings"
+      },
+      {
+        "tool": "servicepromise",
+        "label": "What share of critical federal IT incidents met the four-hour target?",
+        "help": "Compare October 2026 with the previous October. Switch to the fiscal year to date and check which figure Shared Services Canada reported in its annual results.",
+        "example": "incidents/",
+        "selection": "#metric=ssc&month=2026-10&period=monthly"
       }
     ]
   },
@@ -3488,6 +3534,12 @@
         "label": "Do web requests peak at the same time across countries?",
         "help": "Pick an hour and compare each country with its own busiest hour. Read the IPv4 and IPv6 shares separately. Equal peak percentages can represent very different request counts.",
         "preview": "radarscope"
+      },
+      {
+        "tool": "broadbandatlas",
+        "label": "Where do Eastlink and Rogers both list mobile coverage?",
+        "help": "Compare 50 nearby road segments in Nova Scotia. Check how many list both providers, just one or neither. These listings do not measure signal strength or speed.",
+        "selection": "#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
       }
     ]
   },
