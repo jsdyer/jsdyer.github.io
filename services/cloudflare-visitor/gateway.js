@@ -319,6 +319,7 @@ async function apiHandle(request,env,ctx) {
     const url=new URL(request.url), origin=request.headers.get('Origin');
     if(origin && origin!==ORIGIN) return apiFailure(403,'origin_denied','Origin is not allowed.');
     if(request.method==='OPTIONS') return {status:204};
+    if(url.pathname==='/api/labelcompare/check') return await labelCheck(request,env,url);
     if(url.pathname==='/api/setlistatlas/search') return await setlistApiHandle(request,env,url);
     if(researchPaths.has(url.pathname)) return await researchHandle(request,env,url);
     if(['/api/measurebench/','/api/screenradar/','/api/domain-biography/'].some(prefix=>url.pathname.startsWith(prefix))) return await secondBatchApiHandle(request,env,ctx);
@@ -337,7 +338,7 @@ async function apiHandle(request,env,ctx) {
         http:limited(cf.httpProtocol),tls:limited(cf.tlsVersion)
       }}};
     }
-    if(url.pathname==='/api/status') return {body:{schema:apiVersion,configured:{chartwatch:true,chartwatch_tmdb:Boolean(env.TMDB_READ_ACCESS_TOKEN),setlistatlas:Boolean(env.SETLIST_FM_API_KEY),govgrade:Boolean(env.GOOGLE_WEB_PERF_API_KEY),headlinevault_counts:Boolean(env.MEDIA_CLOUD_API_KEY),podcastroute:Boolean(env.PODCASTINDEX_API_KEY&&env.PODCASTINDEX_API_SECRET),channelqueue:Boolean(env.YOUTUBE_API_KEY),recipemath:Boolean(env.FDC_API_KEY),distropilot:true,feedharbour:true,halifaxnext:true,inspectiontrail:true,parcelbench:Boolean(env.CANADAPOST_CLIENT_ID&&env.CANADAPOST_CLIENT_SECRET),corporateghosts:Boolean(env.ISED_CORPORATIONS_API_KEY),screenplaces:Boolean(env.TMDB_READ_ACCESS_TOKEN),planehere:true,planehere_key:Boolean(env.ADSBLOL_API_KEY),screenradar:Boolean(env.TMDB_READ_ACCESS_TOKEN),measurebench:Boolean(env.WOLFRAM_APP_ID),domain_biography:true,newspapers:Boolean(env.LOC_USER_AGENT)}}};
+    if(url.pathname==='/api/status') return {body:{schema:apiVersion,configured:{labelcompare:Boolean(env.NUTRIGRAPH_API_KEY && env.DB),chartwatch:true,chartwatch_tmdb:Boolean(env.TMDB_READ_ACCESS_TOKEN),setlistatlas:Boolean(env.SETLIST_FM_API_KEY),govgrade:Boolean(env.GOOGLE_WEB_PERF_API_KEY),headlinevault_counts:Boolean(env.MEDIA_CLOUD_API_KEY),podcastroute:Boolean(env.PODCASTINDEX_API_KEY&&env.PODCASTINDEX_API_SECRET),channelqueue:Boolean(env.YOUTUBE_API_KEY),recipemath:Boolean(env.FDC_API_KEY),distropilot:true,feedharbour:true,halifaxnext:true,inspectiontrail:true,parcelbench:Boolean(env.CANADAPOST_CLIENT_ID&&env.CANADAPOST_CLIENT_SECRET),corporateghosts:Boolean(env.ISED_CORPORATIONS_API_KEY),screenplaces:Boolean(env.TMDB_READ_ACCESS_TOKEN),planehere:true,planehere_key:Boolean(env.ADSBLOL_API_KEY),screenradar:Boolean(env.TMDB_READ_ACCESS_TOKEN),measurebench:Boolean(env.WOLFRAM_APP_ID),domain_biography:true,newspapers:Boolean(env.LOC_USER_AGENT)}}};
     if(url.pathname.startsWith('/api/halifaxnext/')) return await halifaxApiHandle(request,env,ctx);
     if(url.pathname.startsWith('/api/screenplaces/')) return await screenplacesApiHandle(request,env,ctx);
     if(url.pathname.startsWith('/api/planehere/')) return await planehereApiHandle(request,env,ctx);
@@ -387,4 +388,77 @@ async function apiHandle(request,env,ctx) {
     if(e.api) return apiFailure(e.status,e.code,e.message,e.retry);
     return apiFailure(503,'temporarily_unavailable','The source or shared request service is temporarily unavailable. Your saved workspace is unchanged.');
   }
+}
+
+// Only a deliberate second look. Do not write barcodes or provider answers to D1.
+async function labelCheck(request,env,url) {
+  const invalid=()=>apiFailure(400,'invalid_parameter','Enter one valid GTIN.');
+  if(request.headers.get('Origin')!==ORIGIN) return apiFailure(403,'origin_denied','Open Label Compare on CoolCode.');
+  if(request.method!=='POST') return apiFailure(405,'method_denied','Use the label check form.');
+  if(url.search || request.headers.get('Content-Type')?.split(';')[0].trim()!=='application/json') return invalid();
+  let input;
+  try { input=await body(request,64); } catch { return invalid(); }
+  const code=input.barcode;
+  if(Object.keys(input).length!==1 || typeof code!=='string' ||
+     !/^(?:\d{8}|\d{12,14})$/.test(code) || /^0+$/.test(code) ||
+     [...code].reverse().reduce((sum,x,i)=>sum+Number(x)*(i%2?3:1),0)%10) return invalid();
+  if(!env.DB || !env.NUTRIGRAPH_API_KEY) return apiFailure(503,'not_configured','The second source is unavailable.');
+  const now=Date.now();
+  if(!await allowed(env.DB,request,new Date(now),'label-check')) return apiFailure(429,'client_wait','Try again later.',3600);
+  await apiSchema(env.DB);
+  // Count every attempted fetch. Even 31 full UTC days stay within the monthly allowance.
+  await apiBudget(env.DB,'label-check-minute',now,60000,3);
+  await apiBudget(env.DB,'label-check-day',now,86400000,25);
+  const answer=await fetch('https://api.nutrigraphapi.com/v1/fetch?barcode='+code,{
+    headers:{'X-API-Key':env.NUTRIGRAPH_API_KEY,Accept:'application/json'},
+    redirect:'error',signal:AbortSignal.timeout(9000)
+  });
+  if(answer.status===404) return apiFailure(404,'missing_label','No second record was found.');
+  if(answer.status===429) return apiFailure(429,'provider_limit','The second source is at its limit.',3600);
+  const fail=()=>apiFailure(502,'unverified_label','A matching second record could not be verified.');
+  if(!answer.ok) return fail();
+  const raw=JSON.parse(await apiRead(answer,1500000));
+  const data=raw?.analysed_data;
+  const product=data?.generalData;
+  // Some listings use left-padded strings. Never fall back to a name match.
+  const identifiers=[raw?.gtin_barcode,data?.gtin_barcode,product?.gtin14,product?.upc12].filter(v=>v!==undefined&&v!==null&&v!=='');
+  if(!identifiers.length || !identifiers.every(v=>typeof v==='string' && /^\d{8,18}$/.test(v) &&
+     v.replace(/^0+/,'')===code.replace(/^0+/,''))) return fail();
+  const safe=(s,n)=>typeof s==='string' && s.length<=n && !s.includes(env.NUTRIGRAPH_API_KEY)?s.trim():'';
+  const title=safe(product?.productTitle,240);
+  if(!title) return fail();
+  const info=data.additionalInfo;
+  const names=['Celery','Crustaceans','Egg','Eggs','Fish','Gluten','Lupin','Milk','Peanuts','Sesame','Shellfish','Soy','TreeNuts','Wheat'];
+  const details=data.npiFoodPackagesAllergensIntolerances || {};
+  const positive=v=>v===true || (typeof v==='string' && /^(yes|true|present|contains( .+)?)$/i.test(v.trim()));
+  const qualified=['egg','dairy','gluten','casein','fish','peanut','treeNut','wheat','shellfish','soy','sesame']
+    .filter(key=>positive(details[key+'Qualified']));
+  // Preserve distinct provenance values at every nesting level. Refuse unexpected
+  // structures rather than silently omitting their origin or leaking arbitrary data.
+  const origins=new Map(), stack=[raw];
+  while(stack.length) {
+    for(const [key,value] of Object.entries(stack.pop())) {
+      if(['data_source','source','backfillNutrientsProcessed'].includes(key)) {
+        if(value!==null && (!['boolean','number','string'].includes(typeof value) ||
+           String(value).length>512 || String(value).includes(env.NUTRIGRAPH_API_KEY))) return fail();
+        origins.set(JSON.stringify([key,value]),{key,value});
+        if(origins.size>100) return fail();
+      } else if(value && typeof value==='object') stack.push(value);
+    }
+  }
+  const provenance=[...origins.values()];
+  const flagged=names.filter(name=>info?.allergens?.[name]===true);
+  // Display positive ingredient flags only. Omit missing, false and non-allergen fields.
+  const ingredients=data.ingredients?.stated?.ingredientList;
+  const evidence=[];
+  if(Array.isArray(ingredients)){
+    for(const entry of ingredients){
+      const ingredient=safe(entry?.text,256);
+      const flags=names.filter(name=>entry?.allergens?.[name]===true);
+      if(ingredient && flags.length) evidence.push({ingredient,flags,source:entry.source??null});
+    }
+  }
+  if(evidence.length>150) return fail();
+  return {headers:{'Cache-Control':'private, no-store'},body:{fetched_at:new Date().toISOString(),
+    data:{barcode:code,title,flagged,qualified,evidence,provenance,traces:safe(info?.traces,1000)}}};
 }

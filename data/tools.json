@@ -5266,7 +5266,9 @@
       "Basket Math",
       "shrinkflation",
       "price per 100 g",
-      "receipt comparison"
+      "receipt comparison",
+      "Nunavut food prices",
+      "Nunavut food basket"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5275,7 +5277,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. A separate March 2025 Government of Nunavut survey covers 25 communities. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. Separate Government of Nunavut surveys cover 25 communities in March 2018 and March 2025. The latter starts a new baseline. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -5421,7 +5423,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -6219,7 +6221,7 @@
   {
     "id": "welllayers",
     "title": "Well Layers",
-    "description": "Explore the B.C. well map, look up Ontario and B.C. well tags and compare drilling logs with Nova Scotia at the same depth.",
+    "description": "Explore Alberta and B.C. well maps, see nearby drilling depths and compare geological logs in Alberta, B.C., Nova Scotia and Ontario.",
     "category": "places",
     "tags": [
       "geology",
@@ -6233,7 +6235,10 @@
       "driller",
       "GWELLS",
       "well map",
-      "BC"
+      "BC",
+      "Alberta",
+      "AWWID",
+      "GIC"
     ],
     "icon": "layers",
     "url": "/welllayers/",
@@ -6242,7 +6247,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC GWELLS, the Nova Scotia 2020 archive and Ontario well records. The B.C. tag map is a dated snapshot.",
+      "detail": "B.C. GWELLS, Nova Scotia 2020 and Ontario well logs. The B.C. locator and Alberta AWWID records are dated snapshots.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6280,7 +6285,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log. On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals."
+      "note": "On the Alberta map, choose a community or enter a GIC well ID. Compare the two example records at 10 m, where both report shale. Within 10 km of GIC 40000, the December 17, 2026 snapshot has 343 records. The 326 with a positive drilled depth have a median of 30.48 m. Locations can be approximations from a legal land description. Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log. On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals."
     },
     "task_label": "BC, Nova Scotia and Ontario Well Logs",
     "result_directory": {
@@ -7828,7 +7833,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The 1874 directory covers seven provinces. The separate date finder includes 292 Manitoba offices, BC place records, local heritage reports and three archival histories.",
+      "detail": "The 1874 directory covers seven provinces. Search six Langley-area archival cards by appointment, or trace dates in selected BC, Manitoba, Atlantic and Yukon histories.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7850,7 +7855,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change."
+      "note": "Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -10138,7 +10143,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Explore Canadian radio frequencies, compare regional transmitter counts and map sites in Spectrum Atlas. Check tower notices, auctions, TV and amateur radio.",
+    "description": "Look up Canadian radio allocations, compare amateur band plans and map transmitter records in Spectrum Atlas. Explore TV, tower notices and auctions.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -10171,7 +10176,12 @@
       "FM radio",
       "broadcasting",
       "aeronautical radio",
-      "maritime radio"
+      "maritime radio",
+      "RAC band plans",
+      "RBR-4",
+      "146.520 MHz",
+      "FM simplex",
+      "APRS"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -10180,7 +10190,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED provides allocation bands, terrestrial and six radio authorization source counts, TV assignments and the 2021 auction. Annual mobile fees use separately reviewed ISED schedules.",
+      "detail": "ISED publishes allocations, licence records, TV data and auction results. Separate reviews cover annual fees, RBR-4 operator requirements and Radio Amateurs of Canada band plans.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -10248,7 +10258,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try AM · 600 kHz or FM · 100 MHz to map broadcasting records, or switch to maritime, aviation, fixed, land mobile or satellite authorizations. Play VE7SAR in Morse code or try 145.800 MHz and follow the ISS example to Satellite Pass. Try 3,550 MHz and choose Nova Scotia to map the band around Halifax in Spectrum Atlas. Select a transmitter there to check its frequency against the Canadian allocation."
+      "note": "Try AM · 600 kHz or FM · 100 MHz to map broadcasting records, or switch to maritime, aviation, fixed, land mobile or satellite authorizations. Try 146.520 MHz to compare the Canadian allocation, RAC calling convention and ISED operator requirements. Play VE7SAR in Morse code or try 145.800 MHz and follow the ISS example to Satellite Pass. Try 3,550 MHz and choose Nova Scotia to map the band around Halifax in Spectrum Atlas. Select a transmitter there to check its frequency against the Canadian allocation."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
@@ -12090,7 +12100,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Search Metro Vancouver’s TransLink buses by route, stop number or street. Check departures, on-time results and crowding. Explore bus service in Halifax, Winnipeg and Edmonton.",
+    "description": "Search TransLink and Laval buses by route, stop or street. Check scheduled departures and saved GPS readings. Explore service in Halifax, Winnipeg and Edmonton.",
     "category": "places",
     "tags": [
       "transit",
@@ -12144,7 +12154,15 @@
       "Surrey",
       "Richmond",
       "North Shore",
-      "Coquitlam"
+      "Coquitlam",
+      "prediction accuracy",
+      "sighting versus timetable",
+      "Laval",
+      "STL",
+      "Société de transport de Laval",
+      "Québec",
+      "GTFS-RT",
+      "bus GPS"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -12153,7 +12171,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "TransLink bus schedules and sampled GPS times across Metro Vancouver, historical passenger counts and on-time results, city reports, selected Halifax timetables and saved forecasts.",
+      "detail": "TransLink and Laval schedules and sampled GPS readings, Laval estimates and alerts, historical passenger and on-time results, selected Halifax timetables and saved forecasts.",
       "cadence": "Hourly samples. Stop schedules updated daily. Monthly series checked daily during backfill, then weekly. Historical route reports are dated snapshots. Finnish trains on request.",
       "probes": [
         {
@@ -12198,11 +12216,20 @@
           ],
           "precision": "minute",
           "value": "2026-12-17 04:05 UTC"
+        },
+        {
+          "label": "Laval bus estimates, positions and alerts checked",
+          "url": "https://coolcode.ca/transitreceipt/data/laval-status.json",
+          "path": [
+            "checked"
+          ],
+          "precision": "minute",
+          "value": "2026-12-18 03:07 UTC"
         }
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service."
     },
     "sync_manifest": true,
     "task_label": "Find TransLink Buses and Compare Bus Reliability",
@@ -14412,7 +14439,10 @@
       "barcodes",
       "nutrition",
       "ingredients",
-      "allergens"
+      "allergens",
+      "GTIN",
+      "check digit",
+      "NutriGraphAPI"
     ],
     "icon": "shopping-basket",
     "url": "/labelcompare/",
@@ -14421,7 +14451,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Open Food Facts barcode lookups, dated starter labels and local receipt comparisons. Optional private receipt history compares dated package quantities and actual prices.",
+      "detail": "Compare live and saved Open Food Facts labels, check GTIN digits locally and follow a NutriGraphAPI example. Optional receipt history stays on your device.",
       "probes": [
         {
           "label": "Starter labels captured",
@@ -14437,14 +14467,14 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-11-23 05:20 UTC",
-          "count": 3
+          "value": "2026-12-18 03:09 UTC",
+          "count": 4
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change."
+      "note": "Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change. Check the barcode on a package locally. Try Nutella B-ready to compare the same GTIN on Open Food Facts and NutriGraphAPI. They can share source data."
     },
     "task_label": "Food Barcode and Nutrition Label Comparison"
   },
@@ -15158,7 +15188,10 @@
       "work zones",
       "Coquihalla",
       "Fraser Canyon",
-      "highway cameras"
+      "highway cameras",
+      "Highway 3",
+      "opening estimates",
+      "mudslides"
     ],
     "icon": "route",
     "url": "/roadpulse/",
@@ -15167,7 +15200,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "DriveBC captures and separate annual files for two BC corridors, four 511 feeds via Esri Canada and WSDOT waits, travel estimates and work zones.",
+      "detail": "DriveBC captures, 2006–25 corridor history, selected province-wide annual files, four 511 feeds via Esri Canada and WSDOT road data.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -15283,7 +15316,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open BC highway history and choose the Coquihalla or Fraser Canyon. Compare days with incident updates, planned work or closure mentions. Choose a month and day, then open the nearest listed camera in Highway Frame for a separate current view. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
+      "note": "Open BC highway history to compare 2006–25 update dates for the Coquihalla and Fraser Canyon. In province-wide editions, compare Highways 1, 3 and 5 or choose a road by name. Search by ID or headline, then follow one report across dates. Try the November 2021 mudslide or the March 2025 Highway 1 opening estimates. An estimate cannot confirm reopening. Camera links open a separate current view in Highway Frame. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
     },
     "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
@@ -20376,7 +20409,10 @@
       "ESP32",
       "Ubiquiti",
       "Wi-Fi",
-      "electronics"
+      "electronics",
+      "6 GHz",
+      "HVIN",
+      "REL CSV"
     ],
     "icon": "radio-tower",
     "url": "/radioid/",
@@ -20385,12 +20421,12 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Radio ID searches selected Canadian certificates, manufacturer labels and historical ISED hardware records from February 2023. Check current status in the official Radio Equipment List."
+      "detail": "Search selected certificates, manufacturer labels and dated ISED equipment records, or open REL export files locally. Check the official Radio Equipment List for current status."
     },
     "sync_manifest": true,
     "task_label": "Read a Canadian IC number",
     "readme": {
-      "note": "Find the IC number on a Canadian wireless product. Try 20953-RPI5 to split the label into its company and product numbers, read the published certificate and explore its listed frequencies. Try NX-5700K to find the hardware version in ISED’s February 2023 model index. Check today’s status separately in the Radio Equipment List. The search runs in your browser."
+      "note": "Try 6545A-E7 to explore a 6 GHz access point and follow a frequency to Spectrum Explorer. Compare NX-5700K across the February 2023 model index and December 2026 terrestrial submissions. You can also open ISED Radio Equipment List CSV exports in your tab and filter by company or approval year. Check current status in the official list."
     },
     "dataset": {
       "title": "Selected Canadian radio certificates",

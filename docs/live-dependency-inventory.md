@@ -1,6 +1,6 @@
 # Where browser tools get their answers
 
-A successful page load can hide a failed lookup. Inspection Trail can still show saved Toronto records when the Nova Scotia search fails. Label Compare can open normally when Open Food Facts fails. Only the Nova Scotia request in those examples passes through the shared visitor Worker.
+A successful page load can hide a failed lookup. Inspection Trail can still show saved Toronto records when the Nova Scotia search fails. Label Compare can open normally when Open Food Facts fails. Open Food Facts runs directly in the browser. The separate optional NutriGraphAPI check uses the shared Worker.
 
 This review covers the main data interactions in the [catalogue](../data/tools.json), including optional lookups. On 4 December 2026 we reviewed the live and mixed entries, plus two exceptions found in other modes. Evidence comes from tool guides, public entry pages, first-party scripts and the [gateway handlers](../services/cloudflare-visitor/). This is a routing inventory. It makes no uptime claim.
 
@@ -79,7 +79,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
-| labelcompare | - | Open Food Facts | Barcode lookup |
+| labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
 | manualshelf | - | Internet Archive | Manual search |
@@ -145,7 +145,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
-| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish train calls and timings on request. Canadian receipts, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
+| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish train calls and timings on request. Canadian receipts, Laval schedules and GPS samples, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |

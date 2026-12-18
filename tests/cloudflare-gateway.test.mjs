@@ -500,3 +500,50 @@ test('African water routes reject malformed fields before requests and validate 
   assert.equal(calls,0);
   assert.equal((await run('/api/radarscenes/observations?id=90561',env)).status,502);
 });
+
+const labelRequest=(env,barcode,originHeader=origin,extra={})=>worker.fetch(new Request('https://worker.example/api/labelcompare/check',{
+  method:'POST',headers:{Origin:originHeader,'Content-Type':'application/json'},body:JSON.stringify({barcode,...extra})
+}),env);
+test('second label source validates GTIN and origin before sending one server-only request',async t=>{
+  const env=environment(),code='08000500227848';
+  let calls=0;
+  stub(t,async(url,options)=>{
+    calls++;
+    assert.equal(String(url),'https://api.nutrigraphapi.com/v1/fetch?barcode='+code);
+    assert.equal(options.headers['X-API-Key'],env.NUTRIGRAPH_API_KEY);
+    assert.equal(options.redirect,'error');
+    return Response.json({gtin_barcode:code,data_source:'Label',usage:{private:'hidden'},analysed_data:{
+      npiFoodPackagesAllergensIntolerances:{dairyQualified:'Yes',fishQualified:'No'},
+      nutritionalInformation:{qualified:{backfillNutrientsProcessed:false}},
+      generalData:{gtin14:code,productTitle:'A label',private:'hidden'},
+      additionalInfo:{allergens:{Milk:true,Peanuts:false,Sugar:true},traces:'Check the wrapper'},
+      ingredients:{stated:{ingredientList:[{text:'whey',allergens:{Milk:true},source:'Package'}]}}
+    }});
+  });
+  assert.equal((await labelRequest(env,code)).status,503);
+  env.NUTRIGRAPH_API_KEY='mock-test-credential';
+  assert.equal((await labelRequest(env,code,'https://other.invalid')).status,403);
+  assert.equal((await run('/api/labelcompare/check',env)).status,405);
+  for(const wrong of ['00000000','123',8000500227848,code.slice(0,-1)+'9']) assert.equal((await labelRequest(env,wrong)).status,400);
+  assert.equal((await labelRequest(env,code,origin,{store:'x'})).status,400);
+  assert.equal(calls,0);
+  const r=await labelRequest(env,code),s=await r.text();
+  assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/no-store/);
+  assert.equal(s.includes('hidden')||s.includes('mock-test-credential'),false);
+  const {provenance,...fields}=JSON.parse(s).data;
+  assert.deepEqual(fields,{barcode:code,title:'A label',flagged:['Milk'],qualified:['dairy'],evidence:[{ingredient:'whey',flags:['Milk'],source:'Package'}],traces:'Check the wrapper'});
+  assert.deepEqual(Object.fromEntries(provenance.map(({key,value})=>[key,value])),
+    {data_source:'Label',source:'Package',backfillNutrientsProcessed:false});
+  assert.equal(env.sql.prepare('SELECT count(*) AS n FROM gateway_cache').get().n,0);
+  assert.ok(!JSON.stringify(env.sql.prepare('SELECT * FROM gateway_budget').all()).includes(code));
+  env.sql.exec("UPDATE gateway_budget SET hits=25 WHERE id LIKE 'label-check-day:%'");
+  assert.equal((await labelRequest(env,code)).status,429);
+  assert.equal(calls,1);
+});
+
+test('mismatched or unverified second label cannot replace the first',async t=>{
+  const env={...environment(),NUTRIGRAPH_API_KEY:'mock-test-credential'};
+  stub(t,async()=>Response.json({gtin_barcode:'8000500227848',analysed_data:{generalData:{gtin14:'12345678901231',productTitle:'Other'}}}));
+  for(let i=0;i<3;i++) assert.equal((await labelRequest(env,'8000500227848')).status,502);
+  assert.equal((await labelRequest(env,'8000500227848')).status,429);
+});

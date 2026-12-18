@@ -105,7 +105,7 @@
   },
   "labelcompare": {
     "status": "live",
-    "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."
+    "reason": "Open Food Facts lookups and optional NutriGraphAPI checks run on demand. Starter labels are dated examples. Receipt history stays local."
   },
   "labnextdoor": {
     "status": "curated",
@@ -189,7 +189,7 @@
   },
   "radioid": {
     "status": "curated",
-    "reason": "Review certificate numbers, hardware versions, frequency rows and manufacturer cross-references before adding labels."
+    "reason": "Review certificate numbers, hardware versions, frequency rows and dated ISED equipment extracts. Visitor REL files are processed locally."
   },
   "radonregions": {
     "status": "edition",

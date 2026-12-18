@@ -58,5 +58,5 @@ class LiveDependencyTests(unittest.TestCase):
             (ROOT / 'services/cloudflare-visitor/worker.template.js').read_text(encoding='utf-8'))
         channels = {r['id']: r['channel'] for r in rows}
         self.assertEqual(channels['inspectiontrail'], 'worker')
-        self.assertEqual(channels['labelcompare'], 'browser')
+        self.assertEqual(channels['labelcompare'], 'both')
         self.assertEqual(channels['corporateghosts'], 'both')

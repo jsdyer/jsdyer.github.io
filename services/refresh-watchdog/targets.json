@@ -7681,6 +7681,15 @@
           "label": "Halifax and TransLink bus schedules checked",
           "precision": "timestamp",
           "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/laval-status.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "Laval bus estimates, positions and alerts checked",
+          "precision": "timestamp",
+          "max_age_seconds": 21600
         }
       ],
       "collection_steps": [
