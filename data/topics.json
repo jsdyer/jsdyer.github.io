@@ -2709,5 +2709,1188 @@
         "preview": "puzzlepress"
       }
     ]
+  },
+  "canadian-street-history": {
+    "title": "What used to be on this street?",
+    "intro": "Start with an address, then compare old maps, directories, business licences and city records to trace the changes on one block.",
+    "tasks": [
+      {
+        "tool": "addresschronicle",
+        "label": "Who did business on Granville Street in 1908?",
+        "help": "Choose Granville Street and narrow the results to 1908. Open the original scan to check the spelling and street number. Try the 1922 directory to see who appears at that address later.",
+        "preview": "addresschronicle"
+      },
+      {
+        "tool": "mapeditions",
+        "label": "How did Toronto Harbour change between 1909 and 1949?",
+        "help": "Choose Toronto and set the left edition to 1909 and the right to 1949. Slide across a familiar landmark and compare the shoreline. Check the original sheets for differences in mapping detail.",
+        "preview": "mapeditions"
+      },
+      {
+        "tool": "licencestreets",
+        "label": "Who held a business licence on West Broadway?",
+        "help": "Choose W Broadway and set 1998 and 2025 as the two years. Open one address to follow intervening trade names. A missing licence row can also reflect a move or a revision.",
+        "preview": "licencestreets"
+      },
+      {
+        "tool": "townheritage",
+        "label": "Which places made the first World Heritage list?",
+        "help": "Choose The first 12 sites, then switch to Canada, all years. Select one bar and check its linked records. Years mark first inscription for sites in the dated list, which excludes delisted places.",
+        "preview": "townheritage"
+      },
+      {
+        "tool": "namesforget",
+        "label": "Which names surround an old place name?",
+        "help": "Try the Sable Island shortcut and compare the feature types in the results. Open a mapped result to check distances from its reference point. Follow the official lookup to confirm historical status.",
+        "preview": "namesforget"
+      },
+      {
+        "tool": "langleychanges",
+        "label": "When did a Langley permit appear on the active list?",
+        "help": "Scroll to Building permit history and search a street. Open one folder and check the observation dates against the start of tracking. Disappearance from the list alone cannot establish completion.",
+        "preview": "langleychanges"
+      },
+      {
+        "tool": "streetworkdiary",
+        "label": "How quickly did Halifax close street requests?",
+        "help": "Choose Halifax, a request type and an intake week. Open Time to closure and move the day marker. A recorded closure can reflect a referral, so check the resolution field before inferring a repair.",
+        "preview": "streetworkdiary"
+      }
+    ]
+  },
+  "planning-a-neighbourhood-walk": {
+    "title": "Build a neighbourhood walk",
+    "intro": "Find public art, historic places and local trails. Check what a map can tell you about the route before you leave.",
+    "tasks": [
+      {
+        "tool": "publicartatlas",
+        "label": "Where can you find public art on a city walk?",
+        "help": "Choose Victoria and search Hands of Time. Open a result for the site details, then load the street map for nearby works with coordinates.",
+        "preview": "publicartatlas"
+      },
+      {
+        "tool": "wikitrails",
+        "label": "What stories are within walking distance?",
+        "help": "Pick a preset, adjust the radius and refresh articles. Save interesting places to your walking list. Check access separately because the distances are straight lines and can cross barriers.",
+        "preview": "wikitrails"
+      },
+      {
+        "tool": "trailglass",
+        "label": "What trees might you spot on the Fort to Fort Trail?",
+        "help": "Open segment 362 and follow Tree hunt in Canopy Census. Try the pine and spruce clues from the signed public trail. Check closures and respect private land even where a tree appears in the inventory.",
+        "preview": "trailglass"
+      },
+      {
+        "tool": "recreationatlas",
+        "label": "Where could you go for a swim or skate?",
+        "help": "Open the Toronto schedule and pick a date. Filter by district and activity, then check the facility’s listing before you travel.",
+        "preview": "recreationatlas"
+      },
+      {
+        "tool": "magneticnorth",
+        "label": "How far is magnetic north from true north?",
+        "help": "Choose Langley and calculate the field. Repeat for Halifax using the same date and compare the direction of the angle. The model covers 2025 through 2029.",
+        "preview": "magneticnorth"
+      },
+      {
+        "tool": "canopycensus",
+        "label": "What trees can you find on the Fort to Fort Trail?",
+        "help": "Open the Langley walk and pick a map distance. Take the four clues with you. The tree inventory describes nearby public records. Check what you can actually see from the trail.",
+        "example": "langley/"
+      }
+    ]
+  },
+  "birds-plants-and-seasons": {
+    "title": "When will the first birds and blooms appear?",
+    "intro": "Compare Canadian observations by month and region, listen for the same bird in two provinces and check the limits of a sightings calendar.",
+    "tasks": [
+      {
+        "tool": "springclock",
+        "label": "Where did observers notice bunchberry blooming first?",
+        "help": "Choose First bloom and Bunchberry, then press Play. Read the dots as median reported dates and compare the number of reports. Only years with enough observations in both regions appear.",
+        "preview": "springclock"
+      },
+      {
+        "tool": "dawnchorus",
+        "label": "Does a Song Sparrow sound different on each coast?",
+        "help": "Pick Song Sparrow and play a recording from each coast. Compare recording dates and try another pair from the same month. Clear the two-coast filter to include birds recorded on just one side.",
+        "preview": "dawnchorus"
+      },
+      {
+        "tool": "hotspotledger",
+        "label": "Which birds turned up on both Canadian coasts?",
+        "help": "Choose Reported at both and open a checklist for one species. Change the window to seven days and compare again. A missing report leaves the bird’s presence unknown.",
+        "preview": "hotspotledger"
+      },
+      {
+        "tool": "plantatlas",
+        "label": "Which red maple varieties are native to Nova Scotia?",
+        "help": "Check the Halifax example, then look up red maple in Nova Scotia. Compare the varieties listed and follow each source link. An unreported status leaves the question open.",
+        "preview": "plantatlas"
+      },
+      {
+        "tool": "mushroomcalendar",
+        "label": "When do observers spot turkey tail on each coast?",
+        "help": "Choose Turkey tail on both coasts. Pick a month, then swap areas to see the second set of records on the map. Counts reflect what observers reported.",
+        "preview": "mushroomcalendar"
+      },
+      {
+        "tool": "museumdrawer",
+        "label": "What did collectors preserve near your city?",
+        "help": "Pick a city and filter both periods to one taxon. Open a specimen card and follow the scientific name into the nature library. Each time period includes up to 300 records, so counts cannot establish population trends.",
+        "preview": "museumdrawer"
+      }
+    ]
+  },
+  "canadian-landscapes-from-space": {
+    "title": "Reading landscapes from space",
+    "intro": "Look for city lights, shifting coastlines, crop patterns and changes in water. Compare observation dates and image sources before drawing conclusions.",
+    "tasks": [
+      {
+        "tool": "cityglow",
+        "label": "How did Langley look from space after dark?",
+        "help": "Drag the divider across the Fraser River and compare the two images. In the regional chart, switch between mean and median radiance. The chart covers a larger area and image processing differs between the two maps.",
+        "preview": "cityglow"
+      },
+      {
+        "tool": "radarscenes",
+        "label": "How much of a lake did Landsat see covered by water?",
+        "help": "Choose two saved water bodies and move the year slider. Check the observation counts, then select the same month for both sites to reduce seasonal differences.",
+        "preview": "radarscenes"
+      },
+      {
+        "tool": "plumediary",
+        "label": "How did the Fraser plume change in a week?",
+        "help": "Pick June 21 and 28, 2021 and look for the coastal band near the delta. Change the assumed travel time and see which upstream readings line up with each image. Check for cloud cover before interpreting a difference.",
+        "preview": "plumediary"
+      },
+      {
+        "tool": "harvestcompare",
+        "label": "How have Canadian and British wheat yields changed?",
+        "help": "On Annual chart, choose World and Wheat. Set Canada and the United Kingdom as the two places, then switch between Yield, Production and Area. Check the units each time.",
+        "preview": "harvestcompare"
+      }
+    ]
+  },
+  "rivers-and-meltwater": {
+    "title": "Where does the water go?",
+    "intro": "Start in the snowpack, check a river gauge and follow streams downstream. Older maps can help explain where an urban creek went.",
+    "tasks": [
+      {
+        "tool": "snowcourses",
+        "label": "How much water was in the snow on Grouse Mountain?",
+        "help": "Choose a manual survey and winter, then switch between snow depth and water equivalent. Check the earlier sample size before interpreting a gap between the lines.",
+        "preview": "snowcourses"
+      },
+      {
+        "tool": "riverpulse",
+        "label": "How did Nicomekl River flow change between years?",
+        "help": "Choose Nicomekl River at 203 Street, Langley. Compare 2023 and 2024 discharge. Check the units and any gaps before comparing the same season.",
+        "preview": "riverpulse"
+      },
+      {
+        "tool": "watershedjourney",
+        "label": "Where do two streams start sharing a path?",
+        "help": "Choose the B.C. network and try Langley creeks. Play each path and compare the distances to the first shared point. An endpoint can mark the edge of the available network.",
+        "preview": "watershedjourney"
+      },
+      {
+        "tool": "hiddenwater",
+        "label": "How much fish habitat did a crossing project reach?",
+        "help": "Scroll to Chilliwack Bench fish passage and open the project records. Compare verified habitat length with the distance the report describes as accessible. The two figures have different definitions.",
+        "preview": "hiddenwater"
+      },
+      {
+        "tool": "welllayers",
+        "label": "How many logs reach a particular depth?",
+        "help": "Choose Langley and move the depth control. Check how many records still describe a layer at that depth before comparing materials.",
+        "selection": "?area=Langley&depth=20#coverage"
+      }
+    ]
+  },
+  "coastal-observations": {
+    "title": "A day on the coast",
+    "intro": "Choose a coastal location and compare light, tide, buoy reports, ships and marine life. Check the observation times before comparing two views.",
+    "tasks": [
+      {
+        "tool": "tide-and-dark",
+        "label": "When does low tide overlap with daylight?",
+        "help": "Choose a photography preset and check which tide station it uses. Adjust the interval around a predicted low and read the overlap with daylight. Check local access and conditions separately.",
+        "preview": "tide-and-dark"
+      },
+      {
+        "tool": "buoybench",
+        "label": "When was the wind stronger at Halifax Harbour?",
+        "help": "Choose Halibut Bank and compare it with Halifax Harbour. Select a dated capture, the last 24 hours and mean wind. Each buoy keeps its own observation times, so check the dots on either side of a crossing.",
+        "preview": "buoybench"
+      },
+      {
+        "tool": "harbournow",
+        "label": "Which vessel types stood out in two Canadian harbours?",
+        "help": "Open the saved December 6 examples under the vessel type question. Expand the category counts and compare each group with its harbour total. A vessel’s type alone cannot show what its crew was doing.",
+        "preview": "harbournow"
+      },
+      {
+        "tool": "marinenames",
+        "label": "What does an octopus have in common with a clam?",
+        "help": "Choose the octopus and clam example and follow each classification down from the shared group. Compare the class names, then try the two salmon species to see where their paths separate.",
+        "preview": "marinenames"
+      },
+      {
+        "tool": "lightkeeper",
+        "label": "Can you match the rhythm of a light?",
+        "help": "Try the sample pattern or tap along with an observation. Check the ties and timing tolerance. This is a practice exercise only.",
+        "example": "tap/"
+      }
+    ]
+  },
+  "storm-and-outage-records": {
+    "title": "Reconstruct a storm or power outage",
+    "intro": "Follow warnings as they changed, compare published restoration estimates and check what later disaster records include.",
+    "tasks": [
+      {
+        "tool": "warningreplay",
+        "label": "How did a weather warning change over time?",
+        "help": "Choose Canada and a seven-day window. Filter by hazard or area and step through the bulletins in order. Archive coverage can be partial. Check current warnings with the official weather service.",
+        "preview": "warningreplay"
+      },
+      {
+        "tool": "powerreturn",
+        "label": "How early or late was the power estimate?",
+        "help": "Select an outage and review the times of the saved checks. Enter the confirmed restoration time to compare each prediction. A missing marker alone cannot establish when power returned.",
+        "preview": "powerreturn"
+      },
+      {
+        "tool": "disasterdiary",
+        "label": "Which floods appear in Manitoba’s disaster history?",
+        "help": "Choose Manitoba and Flood, then select the 1990s bar. Open the Red River flood record to read its account. Reporting varies by decade and the last bar ends in 2022.",
+        "preview": "disasterdiary"
+      },
+      {
+        "tool": "gridreceipt",
+        "label": "How close was Ontario’s electricity forecast?",
+        "help": "Choose Ontario average demand and a receipt with matched points. Compare the hourly rows or download the CSV. A positive signed difference means the forecast was higher.",
+        "preview": "gridreceipt"
+      }
+    ]
+  },
+  "skywatching-from-canada": {
+    "title": "Plan an evening of skywatching",
+    "intro": "Check for eclipses and satellite passes, identify objects in orbit and compare a past geomagnetic storm on opposite coasts.",
+    "tasks": [
+      {
+        "tool": "eclipseatlas",
+        "label": "How different was the 2024 eclipse in Montréal and Halifax?",
+        "help": "Choose Montréal and jump to the start of totality. Switch to Halifax on the same date and check the covered percentage. The simulation gives approximate times in Universal Time.",
+        "preview": "eclipseatlas"
+      },
+      {
+        "tool": "satpasses",
+        "label": "When does the ISS cross your patch of sky?",
+        "help": "Play a Vancouver ISS pass and follow the compass direction. Switch to radio mode for passes outside the viewing window and check the orbital data date before observing.",
+        "preview": "satpasses"
+      },
+      {
+        "tool": "orbitalcensus",
+        "label": "How many orbits fit into one night?",
+        "help": "In Orbit times, choose Compare named objects and try ISS vs Nimiq 2. Set your time interval and compare their orbit counts. Check the date of the catalogue used for each period.",
+        "preview": "orbitalcensus"
+      },
+      {
+        "tool": "auroratrace",
+        "label": "How far apart were the two coasts’ magnetic peaks?",
+        "help": "Choose the full 42 hours, then compare May 11 from 00:00 to 06:00 UTC. The first peak switches coasts. The gap measures the time between local extremes and cannot tell you how fast a disturbance travelled.",
+        "preview": "auroratrace"
+      },
+      {
+        "tool": "launchledger",
+        "label": "Did a launch move since the previous schedule?",
+        "help": "Choose a capture and an earlier comparison. Open a launch and check the precision of each time as well as the date. A target date in the past cannot confirm liftoff.",
+        "preview": "launchledger"
+      }
+    ]
+  },
+  "inside-space-images": {
+    "title": "What can you learn from a space image?",
+    "intro": "Follow a mission image back to its archive, compare instruments and check the orientation of a solved sky photo.",
+    "tasks": [
+      {
+        "tool": "missionmedia",
+        "label": "Where can you find the original Canadarm2 photo?",
+        "help": "Try the Canadarm2 shortcut and open one result to check its caption and files. Save it to a local board and export the credits. Check reuse terms separately.",
+        "preview": "missionmedia"
+      },
+      {
+        "tool": "skyarchive",
+        "label": "Did Hubble and Webb look at the same target?",
+        "help": "Try the Pillars shortcut, then open Details on an observation. Select two records to compare and follow their MAST links for data products. The selection covers a sample of public observations.",
+        "preview": "skyarchive"
+      },
+      {
+        "tool": "platesolvelab",
+        "label": "Which patch of sky is in this photograph?",
+        "help": "Choose Open real example and check the field size and objects identified. Import a second receipt to compare image centres and orientation. Save the receipts before closing the tab.",
+        "preview": "platesolvelab"
+      }
+    ]
+  },
+  "taking-transit-and-getting-around": {
+    "title": "A bus, a ferry or a drive?",
+    "intro": "Compare trip options in Halifax and Vancouver. Look for service changes, traffic cameras and railway crossings before you choose a route.",
+    "tasks": [
+      {
+        "tool": "halifaxnext",
+        "label": "Which Halifax bus can you catch after a short walk?",
+        "help": "Try stop 8330 on Spring Garden Road. For today, enter a seven-minute walk and compare the next departures. Check whether each time is scheduled or updated.",
+        "preview": "halifaxnext"
+      },
+      {
+        "tool": "meetbytime",
+        "label": "Where can two friends meet with less waiting?",
+        "help": "Set a departure time and open both itineraries for the earliest meeting. Choose Fairer journeys and allow a few extra minutes. Check how the wait changes for the person who arrives first.",
+        "preview": "meetbytime"
+      },
+      {
+        "tool": "translink",
+        "label": "How close are the nearest two buses on a route?",
+        "help": "Choose route 99, then compare two capture times. Check the closest pair against the vehicle table and its ping ages. A snapshot can show buses running close together without explaining the cause.",
+        "preview": "translink"
+      },
+      {
+        "tool": "highwayframe",
+        "label": "Where can you find a road camera near Langley?",
+        "help": "Pick Langley or enter a street. Select Only show pictures I can view here to narrow the list. Check each image timestamp before using it.",
+        "preview": "highwayframe"
+      },
+      {
+        "tool": "railcrossings",
+        "label": "How busy is the rail crossing down the road?",
+        "help": "Try Langley and check the selected region. Open a crossing and read the inventory date before using its traffic estimates. The list can include sites without map coordinates.",
+        "preview": "railcrossings"
+      },
+      {
+        "tool": "transitreceipt",
+        "label": "What can the bus records tell you about a gap?",
+        "help": "Check the paired observations for Halifax. Then switch to Toronto to see reported disruptions. The two sources measure different things.",
+        "example": "gaps/"
+      },
+      {
+        "tool": "roadpulse",
+        "label": "How often did an estimated reopening change?",
+        "help": "Open the Highway 1 history and compare the publication times with each estimated reopening. A revised estimate cannot tell you when a road actually opened.",
+        "selection": "?view=history&year=2025#hh-estimates"
+      }
+    ]
+  },
+  "car-costs-and-recalls": {
+    "title": "Before you buy a car",
+    "intro": "Compare fuel costs, public chargers, recall records and driving statistics. Check which model year and region each record describes.",
+    "tasks": [
+      {
+        "tool": "carbench",
+        "label": "How much fuel could a hybrid Civic save you?",
+        "help": "Choose Canadian ratings, select 2026 and search for Civic. Add the hatchback and its hybrid to the comparison. Set annual kilometres, city driving and fuel price to see how the estimated costs change.",
+        "preview": "carbench"
+      },
+      {
+        "tool": "chargegaps",
+        "label": "How far apart are charging options on your route?",
+        "help": "Choose a city and set a search radius. Filter by connector, then repeat at another stop and compare the nearest distances. Check the operator for current availability before travelling.",
+        "preview": "chargegaps"
+      },
+      {
+        "tool": "noticegarage",
+        "label": "Which recalls do two Civic model years share?",
+        "help": "Choose Compare two Civic years and filter the combined list to Shared. Expand one notice to check affected vehicles. Confirm applicability and outstanding repairs with the manufacturer.",
+        "preview": "noticegarage"
+      },
+      {
+        "tool": "collisionledger",
+        "label": "How do road casualty rates compare across Canada?",
+        "help": "Choose 2024 and a province, then compare fatalities per 100,000 residents with the Canada row. Switch to fatalities per billion vehicle-kilometres and compare again. The two rates answer different questions about population and travel.",
+        "preview": "collisionledger"
+      },
+      {
+        "tool": "parkingledger",
+        "label": "When did Toronto’s parking machine fine change?",
+        "help": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change.",
+        "preview": "parkingledger"
+      }
+    ]
+  },
+  "rent-and-home-energy": {
+    "title": "Renting and running a home",
+    "intro": "Check rental rules and estimate power, heating and rooftop solar costs using your own assumptions. Then find the rebate conditions that matter to you.",
+    "tasks": [
+      {
+        "tool": "rentaldesk",
+        "label": "How do rental deposits differ across Canada?",
+        "help": "Choose the two provinces and select deposits. Check the scope, exceptions and review dates, then print a checklist and verify the details with the tenancy office.",
+        "preview": "rentaldesk"
+      },
+      {
+        "tool": "tariffbench",
+        "label": "How much would one more device add to your bill?",
+        "help": "Choose your provider, billing period and household use before adding devices. Enter watts and hours or add a refrigerator’s annual rating. Compare the added amount with the total estimate and check the rate date.",
+        "preview": "tariffbench"
+      },
+      {
+        "tool": "heatbench",
+        "label": "What could a heat pump cost to run for a year?",
+        "help": "Enter a full year of use and the share for space heating. Adjust fuel and electricity prices, then test a range of seasonal performance values. Keep installation costs separate.",
+        "preview": "heatbench"
+      },
+      {
+        "tool": "sunledger",
+        "label": "Which gets more December sun, Langley or Halifax?",
+        "help": "Select two cities and a comparison period. Pick a bar or month and switch the clear-sky benchmark on. The chart measures sunlight on a horizontal surface. Roof angle and shading affect panel output.",
+        "preview": "sunledger"
+      },
+      {
+        "tool": "rebateroutes",
+        "label": "What comes before a home energy retrofit?",
+        "help": "Choose a province, project and applicant role. Open a matching route and confirm the current requirements with its provider before arranging work.",
+        "preview": "rebateroutes"
+      }
+    ]
+  },
+  "food-shopping-and-inspections": {
+    "title": "From the market to the kitchen",
+    "intro": "Check market hours, look up a food business, read a lab result and see how an ingredient swap changes a recipe.",
+    "tasks": [
+      {
+        "tool": "marketweekend",
+        "label": "Which farmers’ markets are scheduled for Saturday?",
+        "help": "Choose Next Saturday and check the status on each market card. Follow the operator’s schedule to confirm seasonal exceptions. Save the visit to your calendar once the date is confirmed.",
+        "preview": "marketweekend"
+      },
+      {
+        "tool": "foodlicence",
+        "label": "Which food business holds the licence on a label?",
+        "help": "Copy the operator’s legal name or licence number from the package. Choose Search CFIA to open the federal register, or search a downloaded CSV for a trade name. Check Nova Scotia premises permits separately.",
+        "preview": "foodlicence"
+      },
+      {
+        "tool": "foodlabledger",
+        "label": "What did Canadian labs test for in pasteurized milk cheese?",
+        "help": "Choose Cheese and select E. coli count to see the results from April 2024 through March 2025. Select an assessment to inspect its rows. One sample can yield several results, so these counts cannot estimate a shopper’s risk.",
+        "preview": "foodlabledger"
+      },
+      {
+        "tool": "recipemath",
+        "label": "What changes when you swap a recipe ingredient?",
+        "help": "Match each food to its preparation, such as cooked or drained. Enter the amount, set the number of servings and compare the result after a swap.",
+        "preview": "recipemath"
+      },
+      {
+        "tool": "priceatlas",
+        "label": "Which grocery item changed the comparison?",
+        "help": "Compare the same basket in two provinces over several months. Remove the leading item and check whether the difference changes direction.",
+        "selection": "?areas=BC,NS&from=2026-06&through=2026-10&basket=v1353834291:1,v1353834294:1,v1353834287:1,v1353834290:1,v1353834283:1,v1353834326:1#basket-timeline"
+      }
+    ]
+  },
+  "health-and-workplace-records": {
+    "title": "Finding health and inspection records",
+    "intro": "Locate primary care resources, check a device licence and explore what public workplace inspections can tell you.",
+    "tasks": [
+      {
+        "tool": "doctorcompass",
+        "label": "Where can you register for primary care after a move?",
+        "help": "Choose Find ongoing primary care and add Nova Scotia as the comparison. Follow the registration link for the province where you will receive care. Use the college directory to verify a doctor and ask the practice about availability.",
+        "preview": "doctorcompass"
+      },
+      {
+        "tool": "deviceledger",
+        "label": "Which licence matches the identifier on a medical device?",
+        "help": "Choose Exact device identifier and copy the code with its spaces and punctuation. Compare the company and licence dates across matches. Confirm the current status and safety notices with Health Canada.",
+        "preview": "deviceledger"
+      },
+      {
+        "tool": "workplacesafety",
+        "label": "How did Ontario stop orders change by industry?",
+        "help": "Choose Construction & manufacturing and select Stop orders. Pick a year to inspect the monthly breakdown. Several records can belong to one visit, and the counts cannot establish a safety ranking.",
+        "preview": "workplacesafety"
+      },
+      {
+        "tool": "carecompass",
+        "label": "How did reported child care capacity change in Calgary?",
+        "help": "Choose December 2025 and Capacity changed. Open a program to compare matching quarterly releases. The archive separates the licensing periods and flags revised entries.",
+        "example": "alberta-history/",
+        "selection": "?city=CALGARY&month=2025-12"
+      }
+    ]
+  },
+  "canadian-economic-indicators": {
+    "title": "What changed in the economy?",
+    "intro": "Check release dates and revisions, compare insolvency trends and look inside company reports and trading statistics.",
+    "tasks": [
+      {
+        "tool": "canadaboard",
+        "label": "Have inflation and unemployment moved together?",
+        "help": "Pin inflation and unemployment, then select Pinned only. Switch from one year to five and open Definition & observations. Check the dates because the latest figures can cover different periods.",
+        "preview": "canadaboard"
+      },
+      {
+        "tool": "datadrawer",
+        "label": "How did vehicle numbers change in Great Britain since 1994?",
+        "help": "Choose Cars under Record to follow and add Light goods vehicles to the chart. Move the date slider to inspect a year, then open its source. The values count licensed vehicles in thousands.",
+        "preview": "datadrawer"
+      },
+      {
+        "tool": "insolvencyatlas",
+        "label": "How did monthly consumer insolvencies change in Canada?",
+        "help": "Select Monthly filings, Consumers and All insolvencies. Choose Canada and Last 3 years, then move the slider to compare months. Use the same measure when adding a second region.",
+        "preview": "insolvencyatlas"
+      },
+      {
+        "tool": "filingdelta",
+        "label": "How did Shopify’s revenue change from 2022 to 2025?",
+        "help": "Choose annual figures in the same currency. Open a year under “When the same figure changes” to compare filings. Check the accounting notes before interpreting a revision.",
+        "preview": "filingdelta"
+      },
+      {
+        "tool": "marketshadows",
+        "label": "How did reported short positions change between dates?",
+        "help": "Follow Find the reports and choose two Consolidated Short Position files with different dates. Open both files and compare the same security. Trading summaries cover activity during a period and use a different measure.",
+        "preview": "marketshadows"
+      }
+    ]
+  },
+  "corporate-ownership-and-disclosures": {
+    "title": "Follow a company through public records",
+    "intro": "Trace bank names, merger decisions, offshore registrations and sanctions lists. Check the identity behind a name before inferring a connection.",
+    "tasks": [
+      {
+        "tool": "bankfamily",
+        "label": "Which institutions use the Oaken Financial name?",
+        "help": "Choose Oaken Financial and open the OSFI source for each result. Check the exact legal name on your agreement before drawing conclusions from a shared brand.",
+        "preview": "bankfamily"
+      },
+      {
+        "tool": "mergerdiary",
+        "label": "How did the Bureau conclude a merger review?",
+        "help": "Search for Rogers and narrow the results to one year or outcome. Open the Bureau record for its conclusion. Confirm separately whether the deal closed.",
+        "preview": "mergerdiary"
+      },
+      {
+        "tool": "offshorerecords",
+        "label": "Where were offshore entities incorporated?",
+        "help": "Choose two investigations and open a jurisdiction to inspect its records. Check each source’s coverage dates and distinguish incorporation from a recorded address. Inclusion alone implies no wrongdoing.",
+        "preview": "offshorerecords"
+      },
+      {
+        "tool": "sanctionsledger",
+        "label": "Which sanctions records appear on two lists?",
+        "help": "In Compare world lists, select Canada and the UK and narrow the view to vessels. Open the source regulation to verify a listing. A missing entry alone cannot establish legal removal.",
+        "preview": "sanctionsledger"
+      }
+    ]
+  },
+  "participating-in-public-decisions": {
+    "title": "Have your say on a public decision",
+    "intro": "Track an election, political contributions and petitions. Find the deadlines for consultations, public hearings and project reviews.",
+    "tasks": [
+      {
+        "tool": "ballothistory",
+        "label": "Which riding came down to four votes?",
+        "help": "Open Windsor–Tecumseh–Lakeshore under Close elections and compare the two highest vote counts. Expand the candidate results to see the rest of the field. Follow the official results to verify the figures.",
+        "preview": "ballothistory"
+      },
+      {
+        "tool": "donationradar",
+        "label": "Why can a single political contribution row show millions?",
+        "help": "Open a party and inspect its grouped entries. Choose a province or territory to narrow the records. Search all Canada to include rows with a missing province or an NA code.",
+        "preview": "donationradar"
+      },
+      {
+        "tool": "petitionpulse",
+        "label": "What happened after a petition closed?",
+        "help": "Open e-7000 and follow the presentation and response dates. Choose a newer petition and compare validated totals across saved checks. The watchlist covers selected petitions.",
+        "preview": "petitionpulse"
+      },
+      {
+        "tool": "consultationwatch",
+        "label": "Which federal consultations are still accepting comments?",
+        "help": "Choose Accepting input and pick a topic with a match. Select the deadlines you want and download the all-day calendar. Confirm the closing time on the department’s participation page.",
+        "preview": "consultationwatch"
+      },
+      {
+        "tool": "crtcfile",
+        "label": "What happened to the TELUS device unlocking request?",
+        "help": "Open the filing to see which rule TELUS wanted changed. Follow the intervention links and compare the submissions with the final decision. Use the annual chart to find other postings by the same company.",
+        "preview": "crtcfile"
+      },
+      {
+        "tool": "projectimpact",
+        "label": "When can you comment on a proposed project?",
+        "help": "Search a community or Registry ID and open Comment dates. Save a project to your shortlist and check for revised notices on your next visit. Confirm deadlines on the official notice.",
+        "preview": "projectimpact"
+      }
+    ]
+  },
+  "how-government-spends-and-delivers": {
+    "title": "What did a department promise and deliver?",
+    "intro": "Look up a contract or aid project, compare a service target with its results and read how public employees described their workplaces.",
+    "tasks": [
+      {
+        "tool": "contractpatterns",
+        "label": "Who sells Adobe licences to federal departments?",
+        "help": "Choose Adobe and open a supplier row to read the original wording. Check the department, award date and amended value. A reseller may appear as the vendor, and older records can lack comments.",
+        "preview": "contractpatterns"
+      },
+      {
+        "tool": "aidatlas",
+        "label": "Where did Canada pay out international aid?",
+        "help": "Choose 2025 and switch between Paid out and Committed. Select a country and read its project list. The map and rankings cover single-place projects, while the total also includes projects spanning several places.",
+        "preview": "aidatlas"
+      },
+      {
+        "tool": "servicepromise",
+        "label": "Did mailed passports meet the service target?",
+        "help": "Select Passports, By mail and 2024–25. Check the number processed within the stated time, then change the year and compare domestic application routes.",
+        "preview": "servicepromise"
+      },
+      {
+        "tool": "publicservicepulse",
+        "label": "Did federal staff feel supported outside work?",
+        "help": "Choose the work-life question and compare the two survey years. Switch to Stress and check what each point on the new answer scale means.",
+        "preview": "publicservicepulse"
+      },
+      {
+        "tool": "algorithmwatch",
+        "label": "Which federal AI systems have an impact assessment?",
+        "help": "Select Show systems with impact assessments and look for overseas visa triage. Read the reported use and follow the assessment link. A missing match leaves the assessment status uncertain.",
+        "preview": "algorithmwatch"
+      },
+      {
+        "tool": "wrongdoings",
+        "label": "What did federal departments do after a finding?",
+        "help": "Try procurement or a phrase in quotation marks. Narrow the results by institution and open a finding to read the response. The archive covers published disclosures, so counts depend on publication and coverage.",
+        "preview": "wrongdoings"
+      }
+    ]
+  },
+  "government-records-over-time": {
+    "title": "Follow a government record through revisions",
+    "intro": "Trace cabinet decisions, compare two documents and see how official sites and public descriptions change over time.",
+    "tasks": [
+      {
+        "tool": "oicdiary",
+        "label": "When did cabinet act on the Yukon cold wave?",
+        "help": "Open the Yukon cold wave example and compare the event date with the approval date. Choose the same legal authority to find decisions on other emergencies.",
+        "preview": "oicdiary"
+      },
+      {
+        "tool": "documenttrail",
+        "label": "What changed in Canada’s weather data licence?",
+        "help": "Select Next change to move between edits. Compare the publisher’s commit date with the date the tool observed the text. If a refresh failed, check the publisher for newer wording.",
+        "preview": "documenttrail"
+      },
+      {
+        "tool": "civicrevision",
+        "label": "When did a Wikipedia edit change the sources?",
+        "help": "Choose a week with a gold bar and select an article from the ranking. Open a matching edit and compare the references with the original revision. The archive covers selected articles.",
+        "preview": "civicrevision"
+      },
+      {
+        "tool": "gc-domain-graveyard",
+        "label": "What did Canada’s federal homepage look like in 1998?",
+        "help": "Choose Canada’s front door and compare the available captures. Search an old address from a report and follow a dated copy. If only a calendar is available, check it for saved dates.",
+        "preview": "gc-domain-graveyard"
+      },
+      {
+        "tool": "gc-subdomain-watch",
+        "label": "Which federal institutions changed their web addresses?",
+        "help": "Choose the earlier and later editions and filter for Hostname changed. Verify the entries in both directories. The change happened between the two observations, and its exact date may be unknown.",
+        "preview": "gc-subdomain-watch"
+      }
+    ]
+  },
+  "working-with-open-data": {
+    "title": "Working with open data",
+    "intro": "Find a dataset, verify its download and compare two files. Inspect the structure of an API and draw the relationship between its fields.",
+    "tasks": [
+      {
+        "tool": "datasetexplorer",
+        "label": "Which government datasets cover groundwater?",
+        "help": "Choose Groundwater and open a title for its publisher, files and licence. Use Check live portal for newer Canadian entries. Choose Compare catalogues to search both countries with the same words.",
+        "preview": "datasetexplorer"
+      },
+      {
+        "tool": "govdatagaps",
+        "label": "Did a federal download stop responding?",
+        "help": "Select CoolCode source and open a dataset. Compare the exact URLs and dates of two checks. An unclear response leaves the file’s availability unresolved.",
+        "preview": "govdatagaps"
+      },
+      {
+        "tool": "datasetdiff",
+        "label": "Which Annapolis County bridges changed inspection rating?",
+        "help": "Choose Compare bridge inspections and confirm record_id as the key. Open the evidence links for ANN002 to check the original rows. Both inspections are historical.",
+        "preview": "datasetdiff"
+      },
+      {
+        "tool": "apiarchaeology",
+        "label": "What does an API promise to return?",
+        "help": "Find GET /system/info in the Apicurio Registry definition. Check how SystemInfo describes the version field. Compare two saved definitions to see which published details changed.",
+        "preview": "apiarchaeology"
+      },
+      {
+        "tool": "diagrambench",
+        "label": "How does a decision change a flowchart?",
+        "help": "Change a branch label and choose Render diagram. If a syntax error appears, the preview keeps the last successful version. Choose Save project to reopen the rendered source later.",
+        "preview": "diagrambench"
+      }
+    ]
+  },
+  "internet-coverage-and-speed": {
+    "title": "Why does a connection feel slower here?",
+    "intro": "Compare road coverage and signal surveys with network routes, download times and the daily pattern of web traffic.",
+    "tasks": [
+      {
+        "tool": "broadbandatlas",
+        "label": "Which internet providers list coverage near you?",
+        "help": "Select Explore Langley and inspect a grid cell. Filter by technology and read the 50/10 Mbps coverage band. A grid covers 25 square kilometres, so confirm service at a particular address with the provider.",
+        "preview": "broadbandatlas"
+      },
+      {
+        "tool": "signalwalk",
+        "label": "Where did the phone switch cells on a walk?",
+        "help": "Pick the garage or tunnel example and move the time slider along the route. Align the same landmark in both walks and check for missing readings before comparing signal levels.",
+        "preview": "signalwalk"
+      },
+      {
+        "tool": "colocheck",
+        "label": "Does IPv6 reach a different city than IPv4?",
+        "help": "Expand a timing bar in the “Vancouver or Seattle?” simulation. Compare the median times for the two cities. The reply identifies a centre but leaves the intermediate route unknown.",
+        "preview": "colocheck"
+      },
+      {
+        "tool": "edge-map",
+        "label": "Did the closest Cloudflare centre answer your browser?",
+        "help": "Select North America and choose a point near Vancouver. Check the airport code and compare the distance with the centres shown for IPv4 and IPv6. Airports give approximate locations, and a check can return only one address family.",
+        "preview": "edge-map"
+      },
+      {
+        "tool": "measurebench",
+        "label": "How long would a 100 GB download take at 100 Mbps?",
+        "help": "Start with the 100 GB example at full efficiency and check the conversion from bytes to bits. Enter a lower efficiency and recalculate. The result assumes a steady transfer rate.",
+        "preview": "measurebench"
+      },
+      {
+        "tool": "radarscope",
+        "label": "Do web requests peak at the same time across countries?",
+        "help": "Pick an hour and compare each country with its own busiest hour. Read the IPv4 and IPv6 shares separately. Equal peak percentages can represent very different request counts.",
+        "preview": "radarscope"
+      }
+    ]
+  },
+  "privacy-and-browsing": {
+    "title": "What does a website learn about me?",
+    "intro": "Use fictional examples and local files to explore shared IP addresses, network requests, browser history and the limits of online privacy.",
+    "tasks": [
+      {
+        "tool": "ipsnapshot",
+        "label": "Can one IP address represent two people?",
+        "help": "Start with Home Wi-Fi and compare the two devices. Choose New subscriber to see how the same address can appear at another time. The examples run without looking up your address.",
+        "preview": "ipsnapshot"
+      },
+      {
+        "tool": "trackerxray",
+        "label": "How many requests did this page make?",
+        "help": "Choose Inspect this page’s load to start without a file. Select a host to filter the request list. The bar measures request count, while the size figure reports recorded response bytes.",
+        "preview": "trackerxray"
+      },
+      {
+        "tool": "packetpocket",
+        "label": "How did traffic change between two captures?",
+        "help": "Open two PCAP or PCAPNG files and compare rates over their recorded durations. Select a conversation in the first file to check each direction. Review the aggregate export before sharing it.",
+        "preview": "packetpocket"
+      },
+      {
+        "tool": "onionpulse",
+        "label": "How long did downloads take over Tor?",
+        "help": "Choose Compare 1 MiB tests and inspect a date with readings for both servers. Switch to timeouts for the same dates. A gap in the chart means there was no reported value.",
+        "preview": "onionpulse"
+      },
+      {
+        "tool": "sessionharbour",
+        "label": "Which browser tabs have you saved twice?",
+        "help": "Open a session export or a bookmark file locally. Filter duplicate URLs by domain and export your selection as bookmarks. Opening a link contacts the destination site.",
+        "preview": "sessionharbour"
+      },
+      {
+        "tool": "mailpath",
+        "label": "Can you share an email timeline without the addresses?",
+        "help": "Start with the sample and compare the relay labels and gaps. Review the redacted timeline before copying it. A distinctive route or timing can still identify a message.",
+        "selection": "#sample-timeline"
+      }
+    ]
+  },
+  "recognising-online-scams": {
+    "title": "Check a suspicious message or domain",
+    "intro": "Compare public warnings and impersonation reports, follow a takedown and see how DNS filtering and breach checks work.",
+    "tasks": [
+      {
+        "tool": "maplephish",
+        "label": "How often did a brand name appear in reported pages?",
+        "help": "Choose View Interac breakdown and inspect the report months. Check the source and sample size before comparing brands. One page can match multiple names, and a name match alone cannot establish impersonation.",
+        "preview": "maplephish"
+      },
+      {
+        "tool": "phishintel",
+        "label": "What did a Canadian phishing study measure?",
+        "help": "Compare two quarterly observations and check the outcome labels. Each point includes earlier observations. Filter the publications by evidence type to find the source.",
+        "preview": "phishintel"
+      },
+      {
+        "tool": "scamtrace",
+        "label": "When did cities start warning about parking scams?",
+        "help": "Search for parking and open a notice from each city. Compare the dates with the tactics described. Release dates alone cannot establish when a scam began.",
+        "preview": "scamtrace"
+      },
+      {
+        "tool": "takedown-watcher",
+        "label": "What happened after a domain seizure?",
+        "help": "Choose Inspect evidence on a saved case. Compare the official announcement date with the later observation. A responding website alone cannot establish who operates it.",
+        "preview": "takedown-watcher"
+      },
+      {
+        "tool": "registrarwatch",
+        "label": "How do phishing reports compare across registrars?",
+        "help": "Select Tucows and easyDNS for the same quarter. Check the domain counts behind each rate, then open a domain ending to compare its share at the two registrars.",
+        "preview": "registrarwatch"
+      },
+      {
+        "tool": "shieldcheck",
+        "label": "Do two DNS filters flag the same sites?",
+        "help": "Choose two filters and a dated sample, then select a bar to inspect the names. Only sites with usable replies from both filters count in that comparison.",
+        "preview": "shieldcheck"
+      },
+      {
+        "tool": "pwncheck-kanon",
+        "label": "How does a password breach check protect your privacy?",
+        "help": "Read what leaves your browser before starting. Check exposure sends the first five characters of a SHA-1 hash to Pwned Passwords. A missing match cannot establish that a password is safe.",
+        "preview": "pwncheck-kanon"
+      }
+    ]
+  },
+  "maintain-a-website": {
+    "title": "Maintain a website or home server",
+    "intro": "Pick software, check support dates and review your dependencies. Track certificate expiry and compare service incident reports.",
+    "tasks": [
+      {
+        "tool": "selfhostfinder",
+        "label": "What could you run on your own server?",
+        "help": "Search for a task and narrow the results by platform and licence. Compare release and activity dates, then check the project documentation for hardware requirements.",
+        "preview": "selfhostfinder"
+      },
+      {
+        "tool": "rackexpiry",
+        "label": "Which server loses support first?",
+        "help": "Load the five-system example and move the planning date forward. Filter the inventory and export support deadlines for the selected releases.",
+        "preview": "rackexpiry"
+      },
+      {
+        "tool": "dependencyxray",
+        "label": "Which packages changed between two pip releases?",
+        "help": "Choose Compare two pip releases and filter Inventory change to New versions. Review the selected packages before an optional OSV check, which shares their names, ecosystems and versions.",
+        "preview": "dependencyxray"
+      },
+      {
+        "tool": "renewalboard",
+        "label": "Which domain needs a renewal first?",
+        "help": "Review the public examples and the live lookup notice. After a check, compare the earliest registration deadline with its certificate date and export a calendar.",
+        "preview": "renewalboard"
+      },
+      {
+        "tool": "certtrail",
+        "label": "What does a certificate log remember?",
+        "help": "Enter your own domain and import a saved crt.sh JSON array to keep the lookup in this tab. Review the issuer and dates. A logged certificate can outlive the service that used it.",
+        "preview": "certtrail"
+      },
+      {
+        "tool": "statusledger",
+        "label": "What changed in the last cloud service report?",
+        "help": "Choose a service and open a recent incident. Compare two collection dates to see which statements changed. Check the provider directly for its current status.",
+        "preview": "statusledger"
+      },
+      {
+        "tool": "govgrade",
+        "label": "How has CoolCode’s own website report changed?",
+        "help": "Choose coolcode.ca under Website reports. Select an earlier capture and compare the header details. A grade describes the web response recorded at that time.",
+        "preview": "govgrade"
+      }
+    ]
+  },
+  "how-web-pages-work": {
+    "title": "Anatomy of a web page",
+    "intro": "Follow a web standard, compare page sizes over time and see how a real accessibility check works.",
+    "tasks": [
+      {
+        "tool": "rfctrail",
+        "label": "Which internet standards replaced HTTP’s old rules?",
+        "help": "Open the first RFC or search by number. Follow the links for updates and replacements separately, then open the original text to see what changed.",
+        "preview": "rfctrail"
+      },
+      {
+        "tool": "webhistory",
+        "label": "How much heavier have web pages become?",
+        "help": "Choose Whole page and Median, then pick start and end crawls. Switch to Images or JavaScript to isolate one component. The transfer estimate excludes browser work and connection setup.",
+        "preview": "webhistory"
+      },
+      {
+        "tool": "accessreceipt",
+        "label": "Which accessibility warnings need a closer look?",
+        "help": "Open the November 23 contrast example and inspect one flagged element. Compare it with the next check, then look at the items that still need a person to review them.",
+        "preview": "accessreceipt"
+      }
+    ]
+  },
+  "file-sharing-and-copyright": {
+    "title": "Files, reuse and copyright notices",
+    "intro": "Check what a file describes, read a fictional provider notice and find images or audio with clear reuse conditions.",
+    "tasks": [
+      {
+        "tool": "torrentlens",
+        "label": "What does a torrent file actually list?",
+        "help": "Choose Try a local example, then expand Identity & metadata. Compare the metadata size with the listed payload. The file list describes what the torrent advertises.",
+        "preview": "torrentlens"
+      },
+      {
+        "tool": "noticeguide",
+        "label": "What is the notice from your ISP asking for?",
+        "help": "Open the example and compare the extracted fields with the original wording. Review any flagged phrases in context. Check the original for any field the tool misses and keep downloaded results private.",
+        "preview": "noticeguide"
+      },
+      {
+        "tool": "commonslens",
+        "label": "Can you reuse a photo of the Halifax waterfront?",
+        "help": "Search Halifax waterfront and choose Inspect & credit on a result. Check the licence on the original record before using the image. Save a receipt before closing the tab to keep your shortlist.",
+        "preview": "commonslens"
+      }
+    ]
+  },
+  "listening-and-viewing-queues": {
+    "title": "Build a listening and viewing queue",
+    "intro": "Explore Canadian radio, check what aired on TV and fit podcasts, videos and reading into your day.",
+    "tasks": [
+      {
+        "tool": "clockchanges",
+        "label": "How did St. John’s get an extra two hours of Saturday?",
+        "help": "Open Newfoundland’s extra Saturday. Choose 1 second before and then At change to watch the date switch. Compare the same instant in the clocks below.",
+        "preview": "clockchanges"
+      },
+      {
+        "tool": "aircheckdiary",
+        "label": "What aired at 8 p.m. in Halifax and Vancouver?",
+        "help": "Set September 1, 2026 and compare CJCH with CIVT at 8 p.m. Check what each logged before and after the show. Expand the source rows to see the entries inside a program.",
+        "preview": "aircheckdiary"
+      },
+      {
+        "tool": "streamatlas",
+        "label": "What’s playing on a radio station across the country?",
+        "help": "Choose a starting station and press Play to connect to the broadcaster. Try a genre and country code in the directory, then switch stations. Some streams may be unavailable.",
+        "preview": "streamatlas"
+      },
+      {
+        "tool": "podcastroute",
+        "label": "Which podcast fits your commute?",
+        "help": "Try a single keyword and open a show. Set a duration limit and decide whether to include episodes with unknown lengths. Save your choices to the queue on this device.",
+        "preview": "podcastroute"
+      },
+      {
+        "tool": "channelqueue",
+        "label": "Which Canadian science videos would you queue up?",
+        "help": "Choose Nature, space & radio, then pick Ocean Networks Canada. Review the channel in the workspace before submitting a lookup to YouTube. Add a video and keep a note about what to revisit.",
+        "preview": "channelqueue"
+      },
+      {
+        "tool": "feedharbour",
+        "label": "Which Canadian feeds cover the topics you follow?",
+        "help": "Choose a community list and inspect its publishers. Add a single feed or the whole list to load headlines. Search Nova Scotia to find a local source to add.",
+        "preview": "feedharbour"
+      }
+    ]
+  },
+  "how-music-travels": {
+    "title": "Follow a song from record to stage",
+    "intro": "Look up an album across formats, compare charts and concert setlists, then try a guitar chord change yourself.",
+    "tasks": [
+      {
+        "tool": "formatshift",
+        "label": "How did Rush’s Moving Pictures change formats?",
+        "help": "Open two Moving Pictures editions and compare their formats and release dates. Use the decade chart to narrow the loaded records. The selection covers eight editions and gives no sales figures.",
+        "preview": "formatshift"
+      },
+      {
+        "tool": "chartwatch",
+        "label": "Did the top Wikipedia article lead all week?",
+        "help": "Open the first article in the October 19 chart and find its lowest-ranked day. Compare the runner-up’s daily bars. Weekly scores reflect daily rank points, so they cannot tell you how many people read a page.",
+        "preview": "chartwatch"
+      },
+      {
+        "tool": "setlistatlas",
+        "label": "Which songs did the Vancouver and Glasgow shows share?",
+        "help": "Choose Shared for the Vancouver and Glasgow example. Switch to two nights in Vancouver and compare the order of the tracks that appear in both shows.",
+        "preview": "setlistatlas"
+      },
+      {
+        "tool": "chordsteps",
+        "label": "Which fingers stay put from C to A minor?",
+        "help": "Select C → Am and keep the open shapes. Check the two fingers marked Keep, then follow the ring finger to its new string. Slow the tempo and loop the change.",
+        "preview": "chordsteps"
+      }
+    ]
+  },
+  "language-and-library-research": {
+    "title": "Words, books and libraries",
+    "intro": "Compare older editions and word usage, examine a translation and see how a public library collection is used.",
+    "tasks": [
+      {
+        "tool": "bookgraveyard",
+        "label": "Which Canadian classic could you read this weekend?",
+        "help": "Choose British Columbia and look for Legends of Vancouver. Set your reading speed and try sorting shortest first. Open a passage before choosing a book.",
+        "preview": "bookgraveyard"
+      },
+      {
+        "tool": "wordtimeline",
+        "label": "Which city name appeared more often in books?",
+        "help": "Start with the saved Montreal and Toronto pair. Turn smoothing off to see individual years, then compare the peaks. Counts depend on spelling and case and can include other meanings of a place name.",
+        "preview": "wordtimeline"
+      },
+      {
+        "tool": "wordweave",
+        "label": "What sounds like “ocean” or means something similar?",
+        "help": "Enter a word and try Similar sound, then Similar meaning. Pin one search to compare the overlap with the next. Word searches send the query to Datamuse, so keep private text in the local utilities.",
+        "preview": "wordweave"
+      },
+      {
+        "tool": "translationdesk",
+        "label": "How does a translation read beside the original?",
+        "help": "Load An everyday question and paste your own translation in the other pane. Check paragraph breaks and glossary terms before exporting paired CSV. Local review works even when browser translation is unavailable.",
+        "preview": "translationdesk"
+      },
+      {
+        "tool": "libraryworkbench",
+        "label": "Where can you digitize an old VHS tape?",
+        "help": "Choose Find equipment, set the project to VHS tape and leave all locations visible. Compare the supported tape formats. Check the library booking page and what storage to bring before visiting.",
+        "preview": "libraryworkbench"
+      }
+    ]
+  },
+  "technology-and-invention-history": {
+    "title": "Inside old inventions",
+    "intro": "Start with a patent, look inside a device, read its manual and trace the equipment that connected Canadian homes.",
+    "tasks": [
+      {
+        "tool": "patentattic",
+        "label": "What invention is behind a stamped patent number?",
+        "help": "Enter CA 116463 in the stamped-number finder to read the Robertson screw grant. For a modern comparison, choose Patent families and look up 3016489 across patent offices.",
+        "preview": "patentattic"
+      },
+      {
+        "tool": "gearautopsy",
+        "label": "What was inside the BlackBerry Passport?",
+        "help": "Choose the BlackBerry Passport card. Check the FCC ID on the label before opening Internal photos. Models sold under one name can have different hardware.",
+        "preview": "gearautopsy"
+      },
+      {
+        "tool": "manualshelf",
+        "label": "Can you find the right manual for an old camera?",
+        "help": "Use the Nikon D70 shortcut and inspect the model and edition on each record. Open the original to verify the title page. Archive metadata can be incomplete.",
+        "preview": "manualshelf"
+      },
+      {
+        "tool": "signalrelics",
+        "label": "Which museum objects tell the story of telephones?",
+        "help": "Search for a telephone or modem and narrow the date range. Compare two objects and open the museum records to check dates and image rights.",
+        "preview": "signalrelics"
+      }
+    ]
+  },
+  "keeping-a-hobby-log": {
+    "title": "Track a hobby by the numbers",
+    "intro": "Compare coin mintages and stamp prices, keep a collection inventory or see how your chess openings changed over time.",
+    "tasks": [
+      {
+        "tool": "mintmarks",
+        "label": "How unusual was the 1991 Canadian quarter?",
+        "help": "Choose the quarter and select 1991. Compare the totals for 1990 and 1992, then look at another denomination in 1991. Production figures alone cannot tell you what a coin is worth.",
+        "preview": "mintmarks"
+      },
+      {
+        "tool": "stampshelf",
+        "label": "Can you spend exactly one dollar on stamps in 1892?",
+        "help": "Start with Try $1 and compare cost per variety. Add three different packets and filter by what is left. Advertised variety totals can include duplicates across packets.",
+        "preview": "stampshelf"
+      },
+      {
+        "tool": "collectorcatalogue",
+        "label": "What did you pay for your collection?",
+        "help": "Enter a name, quantity and total paid for the lot. Leave unknown costs blank and check the totals by currency. Download a JSON backup before clearing browser data.",
+        "preview": "collectorcatalogue"
+      },
+      {
+        "tool": "openingdiary",
+        "label": "How often did the Sicilian Defense win?",
+        "help": "Select the Sicilian Defense and count wins, draws and losses. Open one game to replay its moves. Use Habits to compare the same opening with White and Black.",
+        "preview": "openingdiary"
+      }
+    ]
+  },
+  "collections-and-cultural-history": {
+    "title": "Explore a cultural collection through time",
+    "intro": "Compare artworks, watch older films and see what records survive of games and films in development.",
+    "tasks": [
+      {
+        "tool": "arttimeline",
+        "label": "Which paintings share a colour across decades?",
+        "help": "Choose Slate blue and select Find paintings. Compare dates on the returned works, then try Ochre. The colour comparison uses the dominant hue of each image.",
+        "preview": "arttimeline"
+      },
+      {
+        "tool": "mediaechoes",
+        "label": "What did early films show about life on the rails?",
+        "help": "Select Ride the rails and roads and choose a catalogue decade. Read a description before requesting a preview from the Internet Archive. Check the original item’s date and rights before reuse.",
+        "preview": "mediaechoes"
+      },
+      {
+        "tool": "unreleased",
+        "label": "Can one game appear in two funding years?",
+        "help": "Choose Try a fictional project list and search for Fogbound. Pin both rows and compare their activities and years. Look for separate evidence before drawing conclusions about release or cancellation.",
+        "preview": "unreleased"
+      }
+    ]
+  },
+  "experiments-and-discovery": {
+    "title": "Explore an idea through experiments and evidence",
+    "intro": "Try a science model, investigate a fossil or a coal seam and look up the discoveries behind a Nobel Prize.",
+    "tasks": [
+      {
+        "tool": "sciencearcade",
+        "label": "Can you predict a planet’s third crossing?",
+        "help": "Choose Predict a third dip and measure the spacing between the first two dips. Place your prediction and reveal the observations, then try the planet in the transit simulator.",
+        "preview": "sciencearcade"
+      },
+      {
+        "tool": "fossilneighbours",
+        "label": "Which fossils were found near Joggins, Nova Scotia?",
+        "help": "Choose An early reptile and find Hylonomus in the collection. Open Compare rock maps to check the age range of the mapped unit. A fossil record marks a documented find, and nearby areas may have few collections.",
+        "preview": "fossilneighbours"
+      },
+      {
+        "tool": "coalbelow",
+        "label": "Where did miners work beneath Springhill?",
+        "help": "Choose Springhill and find Barlow Seam in the feature list. Zoom out and toggle Underground workings to compare the layers. A blank area cannot establish ground conditions at a property.",
+        "preview": "coalbelow"
+      },
+      {
+        "tool": "prizepaths",
+        "label": "Which Nobel prizes connect to Canada?",
+        "help": "Try Born in Canada, then At Canadian institutions. Open a shared award and follow it to another recipient. The chart counts each recipient of a shared prize separately.",
+        "preview": "prizepaths"
+      }
+    ]
   }
 }

@@ -320,3 +320,181 @@ Use each gallery link with the shared layout in Chromium at scale factor 1. Set 
 | tidedial | 1160 | `#clock` | −16 | −12 | 1072 × 670 | Open Vancouver station 07735 at 10:00 UTC on December 18, 2026. Leave it paused at 57.4° and keep the navigation warning and both half-turn durations. |
 | unexplainedfiles | 1332 | `#comparison` | −12 | −89 | 808 × 505 | Open Shag Harbour with Montréal selected for comparison. Keep both witness accounts, both findings and their source numbers. |
 | postmark-openings | 992 | `#map` | −13 | −12 | 936 × 585 | Open `/postmarkplaces/archive/#mode=map&decade=1910` with all regions selected. Keep the 4,619 openings, Saskatchewan’s 1,037, the Natural Earth credit and the note on reopenings. |
+
+## December 18 · Six batches of public tool previews
+
+Use the linked example at 1040 CSS pixels wide unless otherwise noted. Keep any credits with the example and resize the final crop to 720 × 450. Avoid personal content and real network identifiers when recapturing. Read the following crops in CSS pixels.
+
+### Batch 1
+
+- Access Receipt — Use the published report and keep the four examples and summary counts in view. Start at y=88 (full width).
+- Address Chronicle — Select Granville Street, wait for the Vancouver results and include the first two excerpts. Start at y=815 (full width).
+- Aid Atlas — Select 2025 and Paid out with all countries and purposes included. Start at y=201 (full width).
+- Aircheck Diary — Compare CJCH and CIVT at 8 p.m. local time on September 1, 2026. Start at y=199 (x=8, 1,024 × 640).
+- Algorithm Watch — Leave the search open with all institutions and statuses selected. Start at y=114 (full width).
+- API Archaeology — Include the opening Apicurio example and collection counts. Start at y=101 (full width).
+- Art Timeline — Show the colour presets and museum search, omitting the image above them. Start at y=630 (full width).
+- Aurora Trace — Open the full May storm and include both peak charts, their licence credit and the timing note. Start at y=1326 (full width).
+- Ballot History — Keep the Federal 2025 search and the three close elections visible. Start at y=42 (full width).
+- Bank Family — Use Oaken Financial and show both matching institution cards. Start at y=452 (full width).
+- Book Graveyard — Keep the illustrated books and the introduction to Canadian reading shelves. Start at y=141 (x=8, 1,024 × 640).
+- Broadband Atlas — Frame the Langley and Halifax example controls above the map. Start at y=110 (full width).
+- Buoy Bench — Use Halibut Bank and Halifax Harbour, mean wind and a 24-hour window ending December 18, 2026. Start at y=1040 (x=20, 1,000 × 625).
+- Canada Board — Select one year and show the first row of indicator cards. Start at y=525 (full width).
+- Car Bench — Select 2026 and enter Civic in the Canadian ratings search. Start at y=519 (full width).
+- Certificate Trail — Show the starting form and explanation without running an external lookup. Start at y=57 (full width).
+- Channel Queue — Choose Nature, space & radio and keep the public channel suggestions in view. Start at y=110 (full width).
+- Charge Gaps — Include the introduction and the dated export notice above the map. Start at y=82 (full width).
+- Chart Watch — Open Canada reads and choose October 19–25, 2026. Keep the top article selected. Start at y=279 (full width).
+- Chord Steps — Choose C → Am with open positions and the finger view. Start at y=222 (full width).
+- City Glow — Keep Langley selected and centre the divider between the two NASA composites. Start at y=227 (full width).
+- Civic Revision — Use the last 12 weeks and include the weekly chart and article ranking. Start at y=249 (full width).
+- Clock Changes — Choose Newfoundland’s extra Saturday and pause at the October 1988 change. Start at y=227 (full width).
+- Coal Below — Choose Springhill, turn off Street map, select Barlow Seam and zoom out twice. Start at y=386 (full width).
+- Collector Catalogue — Use an empty browser profile and keep the built-in form examples. Do not enter private details. Start at y=76 (full width).
+- Collision Ledger — Choose Canada, 2024 and fatalities per 100,000 residents. Start at y=308 (full width).
+
+### Batch 2
+
+- Colo Check — Open the Vancouver or Seattle simulation and show the run controls. Crop 1040 × 650 at x=0, y=235.
+- Commons Lens — Show the opening artwork and collection link. Crop 1040 × 650 at x=0, y=16.
+- Consultation Watch — Keep Accepting input selected and show the topic counts. Crop 1040 × 650 at x=0, y=0.
+- Contract Patterns — Frame the procurement introduction with the saved amendment. Crop 1040 × 650 at x=0, y=56.
+- CRTC File — Choose TELUS Part 1 Device unlocking and show the file timeline. Crop 1040 × 650 at x=0, y=591.
+- Data Drawer — Open Licensed vehicles in Great Britain, select all vehicles from 1994 to 2025 and show the line chart. Crop 1040 × 650 at x=0, y=2982.
+- Dataset Diff — Choose Compare bridge inspections, confirm record_id and show the comparison results. Crop 1040 × 650 at x=0, y=1183.
+- The Government Dataset Explorer — Show the Canadian search with topic shortcuts and the US panel. Crop 1040 × 650 at x=0, y=75.
+- Dawn Chorus — Show the coastal illustration and recording counts. Crop 1040 × 650 at x=0, y=70.
+- Dependency X-Ray — Choose Compare two pip releases and show the inventory before any network checks. Crop 1040 × 650 at x=0, y=673.
+- Device Ledger — Keep the contact lens example and both files selected. Crop 1040 × 650 at x=0, y=238.
+- Diagram Bench — Show the starting Mermaid flowchart beside its rendered preview. Crop 1040 × 650 at x=0, y=492.
+- Disaster Diary — Keep all regions and all event types for the decade chart. Crop 1040 × 650 at x=0, y=0.
+- Doctor Compass — Choose British Columbia and Find ongoing primary care. Crop 1040 × 650 at x=0, y=241.
+- Document Trail — Open Weather data licence for March 2024 and August 2026 and include the first change. Crop 1040 × 650 at x=0, y=756.
+- Donation Radar — Show the national summary of the 2023 returns and the two rankings. Crop 1040 × 650 at x=0, y=270.
+- Eclipse Atlas — Open Montréal at the peak of the April 8, 2024 eclipse and include both simulation panels. Crop 1040 × 650 at x=0, y=472.
+- Edge Map — Show the North America map from Langley with endpoint requests blocked. Crop 1040 × 650 at x=0, y=781.
+- Feed Harbour — Show the directory topics and the first two recommendations. Crop 1040 × 650 at x=0, y=395.
+- Filing Delta — Select Shopify and crop the annual revenue chart and period ledger heading. Crop 696 × 435 at x=295, y=1265.
+- Food Lab Ledger — Keep Pasteurized Milk Cheese and show all tests and assessments. Crop 1040 × 650 at x=0, y=449.
+- Food Licence — Show the two federal search options without entering personal information. Crop 1040 × 650 at x=0, y=88.
+- Format Shift — Show the illustrated record sleeve on the opening screen. Crop 1040 × 650 at x=0, y=0.
+- Fossil Neighbours — Show the three featured discoveries and the Coal Mine Point link. Crop 1040 × 650 at x=0, y=10.
+- GC Domain Graveyard — Show the December 1998, January 2003 and February 2010 links. Crop 1040 × 650 at x=0, y=61.
+- GC Subdomain Watch — Compare November 2025 with November 2026 using Changes only. Crop 1040 × 650 at x=0, y=295.
+
+### Batch 3
+
+- **Gear Autopsy** — Use the opening device picker. Capture 1040 × 650 at y=225 px.
+- **Government Data Gap Detector** — Show the unfiltered weekly download checks. Capture 1040 × 650 at y=1140 px.
+- **Gov Grade** — Keep Website reports on its latest saved capture. Capture 1040 × 650 at y=146 px.
+- **Grid Receipt** — Choose the 14-point Ontario receipt saved December 12, 2026 at 14:17 UTC. Capture 1040 × 650 at y=712 px.
+- **Halifax Next** — Show the ferry shortcuts and stop finder without a location request. Capture 1040 × 650 at y=82 px.
+- **Harbour Now** — Expand the saved Halifax and Vancouver examples from December 6, 2026. Capture 1040 × 650 at y=653 px.
+- **Harvest Compare** — Use World wheat yields for Canada and the United Kingdom across all years. Capture 1040 × 650 at y=314 px.
+- **Heat Bench** — Use the initial heating oil example and annual operating cost panel. Capture 1040 × 650 at y=419 px.
+- **Hidden Water** — Show the Chilliwack Bench case study with the provincial licence line. Capture 1040 × 650 at y=1290 px.
+- **Highway Frame** — Show the Langley camera finder above the map and photographs. Capture 1040 × 650 at y=55 px.
+- **Hotspot Ledger** — Keep Iona Beach and Hartlen Point on the full 30-day view. Capture 1040 × 650 at y=290 px.
+- **Insolvency Atlas** — Use the three-year Canada consumer filing chart with the latest month selected. Capture 1040 × 650 at y=700 px.
+- **IP Snapshot** — Open the privacy guide and leave Home Wi-Fi selected. Run no lookup. Capture 1040 × 650 at y=0 px.
+- **Langley Changes** — Show the Township building permit history with all folders selected. Capture 1040 × 650 at y=1790 px.
+- **Launch Ledger** — Show the opening illustration and most recent successful capture. Capture 1040 × 650 at y=115 px.
+- **Library Workbench** — Show VHS tape listings across all locations. Capture 1040 × 650 at y=249 px.
+- **Licence Streets** — Use W Broadway with 1998 and 2025 selected. Capture 1040 × 650 at y=248 px.
+- **Magnetic North** — Show the opening compass and bearing explanation. Capture 1040 × 650 at y=0 px.
+- **Manual Shelf** — Keep the model search and manual filters visible without running a query. Capture 1040 × 650 at y=68 px.
+- **Map Editions** — Use the default Toronto sheets from 1909 and 1949 with the divider centred. Capture 1040 × 650 at y=346 px.
+- **Maple Phish** — Show the dated Interac example and derived brand totals. Capture 1040 × 650 at y=0 px.
+- **Marine Names** — Use Compare names with the octopus and clam example. Capture 1040 × 650 at y=305 px.
+- **Market Shadows** — Show the empty local report workspace without opening any files. Capture 1040 × 650 at y=96 px.
+- **Market Weekend** — Show all cities for Saturday, December 19, 2026. Capture 1040 × 650 at y=305 px.
+- **Measure Bench** — Use 100 GB at 100 Mbps with 100 percent efficiency. Capture 1040 × 650 at y=745 px.
+- **Media Echoes** — Show the Public Reels controls with all films selected and no stills loaded. Capture 1040 × 650 at y=389 px.
+
+### Batch 4
+
+- Meet by Time — Keep Mumford + Alderney and capture both itineraries at Scotia Square. Crop 1040 × 650 at x=0, y=611.
+- Merger Diary — Choose Rogers and check Only concluded reviews. Crop 1040 × 650 at x=0, y=281.
+- Mint Marks — Keep the 1991 quarter and the smallest-run quiz. Crop 976 × 610 at x=32, y=273.
+- Mission Media — Keep the opening view with Explore the library selected. Crop 1040 × 650 at x=0, y=88.
+- Museum Drawer — Show Local specimens with the opening herbarium illustration. Crop 1040 × 650 at x=0, y=45.
+- Mushroom Calendar — Select Turkey tail on both coasts and keep monthly shares. Crop 1040 × 650 at x=0, y=525.
+- Names That Time Forgot — Choose Sable Island and keep the four Nova Scotia name records. Crop 720 × 450 at x=0, y=682.
+- Notice Garage — Choose Compare two Civic years and keep both vehicles above the combined list. Crop 1040 × 650 at x=0, y=718.
+- Notice Guide — Choose Try a fictional example and capture the four highlighted phrases. Crop 1040 × 650 at x=0, y=2293.
+- Offshore Records Atlas — Compare the Panama and Paradise Papers by share of each investigation. Crop 976 × 610 at x=32, y=226.
+- Order in Council Diary — Show the three starting decisions beneath the cabinet diary heading. Crop 1040 × 650 at x=0, y=80.
+- Onion Pulse — Choose Compare 1 MiB tests for June 18 to December 14, 2026. Crop 1040 × 650 at x=0, y=748.
+- Opening Diary — Keep the fictional example with Openings sorted by most played. Crop 1040 × 650 at x=0, y=553.
+- Orbital Census — Choose Orbit times, Compare named objects and ISS vs Nimiq 2 at eight hours. Crop 1040 × 650 at x=0, y=335.
+- Packet Pocket — Capture the opening file controls before choosing a local file. Crop 1040 × 650 at x=0, y=0.
+- Parking Ledger — Select Unpaid parking machine and compare 2023 with 2025. Crop 1040 × 650 at x=0, y=244.
+- Patent Attic — Keep the Canadian patents tab and the stamped-number link. Crop 1040 × 650 at x=0, y=78.
+- Petition Pulse — Enter e-7000 and keep its House timeline in view. Crop 1040 × 650 at x=0, y=388.
+- PhishIntel — Keep the study’s default full session compromise outcome. Crop 1040 × 650 at x=0, y=0.
+- Plant Atlas — Keep the red maple results for Nova Scotia below the plant search. Crop 1040 × 650 at x=0, y=874.
+- Plate Solve Lab — Choose Open real example and capture the Leo Triplet receipt. Crop 1040 × 650 at x=0, y=1190.
+- Plume Diary — Keep June 21 and 28, 2021 with same-day flow at Hope. Crop 1040 × 650 at x=0, y=544.
+- Podcast Route — Keep Discover and the topic shortcuts above the RSS option. Crop 1040 × 650 at x=0, y=155.
+- Power Return — Open the Lac-Mégantic history from December 17 and focus on the forecast durations. Crop 576 × 360 at x=431, y=775.
+- Prize Paths — Choose Born in Canada and open Donna Strickland’s 2018 physics award. Crop 1040 × 650 at x=0, y=608.
+- Project Impact — Keep the opening illustration and assessment filters. Crop 1040 × 650 at x=0, y=0.
+
+### Batch 5
+
+- For Public Art Atlas, choose Victoria and search Hands of Time. At 1040 CSS pixels wide, take 978 × 611 from x=31, y=724 and resize to 720 × 450.
+- For Public Service Pulse, show the default work-life comparison with the Canada Revenue Agency. At 1040 CSS pixels wide, take 984 × 615 from x=28, y=197 and resize to 720 × 450.
+- For Password Exposure Check, keep the privacy explanation visible without entering a password or sending a check. At 1040 CSS pixels wide, take 982 × 614 from x=29, y=88 and resize to 720 × 450.
+- For Rack Expiry, open the PHP 8.5 example. At 1040 CSS pixels wide, take 950 × 594 from x=45, y=336 and resize to 720 × 450.
+- For Radar Scenes, open Africa water and wait for the two saved lakes and their full history. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=914 and resize to 720 × 450.
+- For Canadian Internet Traffic & Outage History, wait for the full Canadian traffic chart. At 1040 CSS pixels wide, take 940 × 588 from x=50, y=612 and resize to 720 × 450.
+- For Rail Crossings, keep the Langley search and show the first two records without street tiles. At 1040 CSS pixels wide, take 1012 × 632 from x=14, y=619 and resize to 720 × 450.
+- For Rebate Routes, select British Columbia, a space-heating heat pump and owner-occupant. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=312 and resize to 720 × 450.
+- For RecipeMath, search for blueberries in the Canadian catalogue and keep four servings. At 1040 CSS pixels wide, take 988 × 618 from x=26, y=350 and resize to 720 × 450.
+- For Recreation Atlas, choose Langley, BC and search for pool without loading street tiles. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=295 and resize to 720 × 450.
+- For RegistrarWatch, compare Tucows and easyDNS for May to July 2026 and show quarterly history. At 1040 CSS pixels wide, take 1004 × 628 from x=18, y=766 and resize to 720 × 450.
+- For Renewal Board, show the public examples before checking any domains. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=0 and resize to 720 × 450.
+- For Rental Desk, keep British Columbia and Nova Scotia on deposits and moving in. At 1040 CSS pixels wide, take 978 × 611 from x=31, y=804 and resize to 720 × 450.
+- For RFC Trail, open the HTTP history at the top of the page. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=0 and resize to 720 × 450.
+- For River Pulse, open the saved Nicomekl River at 203 Street example and show Seasons, side by side. At 1040 CSS pixels wide, take 748 × 468 from x=266, y=1476 and resize to 720 × 450.
+- For Sanctions Ledger, show the Canadian records overview. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=201 and resize to 720 × 450.
+- For Satellite Pass, choose Vancouver, ISS and Sightings with a one-minute minimum. At 1040 CSS pixels wide, take 708 × 442 from x=310, y=332 and resize to 720 × 450.
+- For ScamTrace, use the opening Canadian warning and its register. At 1040 CSS pixels wide, take 1006 × 629 from x=17, y=8 and resize to 720 × 450.
+- For Science Arcade, open Predict a third dip and leave TrES-2 pair 1 unrevealed. At 1040 CSS pixels wide, take 988 × 618 from x=26, y=244 and resize to 720 × 450.
+- For Selfhost Finder, show the directory’s task filters and application count. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=0 and resize to 720 × 450.
+- For Service Promise, choose Passports, By mail and 2024–25. At 1040 CSS pixels wide, take 988 × 618 from x=26, y=360 and resize to 720 × 450.
+- For Session Harbour, choose Try an example and show the sample export controls. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=840 and resize to 720 × 450.
+- For Setlist Atlas, open the built-in Vancouver and Glasgow pair and wait for both show cards. At 1040 CSS pixels wide, take 647 × 404 from x=367, y=298 and resize to 720 × 450.
+- For Shield Check, show the saved CIRA Protected and Quad9 comparison on the URLhaus sample without checking any names. At 1040 CSS pixels wide, take 1010 × 631 from x=15, y=789 and resize to 720 × 450.
+- For Signal Relics, keep the catalogue introduction and collection count above museum previews. At 1040 CSS pixels wide, take 1040 × 650 from x=0, y=0 and resize to 720 × 450.
+- For Signal Walk, choose Into a parking garage and align both walks on Lower level. At 1040 CSS pixels wide, take 1000 × 625 from x=20, y=527 and resize to 720 × 450.
+
+### Batch 6
+
+- `skyarchive` at 1040 px, y=314.
+- `snowcourses` at 1040 px, show the Grouse Mountain winter chart, y=677.
+- `springclock` at 1040 px, use the first bloom comparison, y=206.
+- `stampshelf` at 1040 px, select packet numbers 2, 4 and 5 in the one-dollar challenge, y=263.
+- `statusledger` at 1040 px, show the two provider cards, y=603.
+- `streamatlas` at 1040 px, y=0.
+- `streetworkdiary` at 1040 px, show Halifax Time to closure at seven days, y=1254.
+- `sunledger` at 1040 px, show December in the two-city comparison, y=345.
+- `takedown-watcher` at 1040 px, y=0.
+- `tariffbench` at 1040 px, show the BC Hydro calculator and plan estimates, y=1120.
+- `tide-and-dark` at 1040 px, show the daylight planner controls, y=0.
+- `torrentlens` at 1040 px, try the local example, y=419.
+- `townheritage` at 1040 px, open World Heritage with the 1978 defaults, y=333.
+- `trackerxray` at 1040 px, choose Inspect this page’s load, y=861.
+- `trailglass` at 1040 px, open Langley segment 362 and switch off the street background, y=522.
+- `translationdesk` at 1040 px, load An everyday question with the LibreTranslate option selected and no server connected, y=790.
+- `translink` at 1040 px, show the route 99 capture summary, y=271.
+- `unreleased` at 1040 px, choose Try a fictional project list, y=1008.
+- `warningreplay` at 1040 px, show the first Canadian snowfall replay frame, y=766.
+- `watershedjourney` at 1040 px, show the Langley creeks pair, y=307.
+- `webhistory` at 1040 px, show the median page-size history, y=228.
+- `wikitrails` at 1040 px, show the starting-point controls, y=72.
+- `wordtimeline` at 1040 px, show the saved Montreal and Toronto comparison, y=242.
+- `wordweave` at 1040 px, y=0.
+- `workplacesafety` at 1040 px, show Ontario stop orders for construction and manufacturing, y=991.
+- `wrongdoings` at 1040 px, show search suggestions and institution filters, y=66.

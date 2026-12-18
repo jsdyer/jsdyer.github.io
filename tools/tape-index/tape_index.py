@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make and verify an offline checksum catalog of a directory of files."""
+"""Create, verify or compare offline checksum catalogs of files."""
 
 import argparse
 import hashlib
@@ -66,19 +66,95 @@ def unique_fields(pairs):
     return fields
 
 
+def open_manifest(name, flags):
+    # Check the opened descriptor. A swapped link or FIFO must not redirect or
+    # block a read when the original collection is offline.
+    fd = os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        os.close(fd)
+        raise ValueError("manifest must be a regular file")
+    return fd
+
+
 def read_manifest(path):
-    with path.open(encoding="utf-8") as source:
+    with open(path, encoding="utf-8", opener=open_manifest) as source:
         data = json.load(source, object_pairs_hook=unique_fields)
     if not isinstance(data, dict) or data.get("format") != FORMAT or not isinstance(data.get("files"), dict):
         raise ValueError("expected a Tape Index v1 manifest")
     for name, entry in data["files"].items():
-        if any(part in ("", ".", "..") for part in name.split("/")):
+        if "\0" in name or any(part in ("", ".", "..") for part in name.split("/")):
             raise ValueError("invalid manifest path: " + repr(name))
         if (not isinstance(entry, dict) or type(entry.get("bytes")) is not int
                 or entry["bytes"] < 0 or not isinstance(entry.get("sha256"), str)
                 or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])):
             raise ValueError("invalid manifest entry: " + repr(name))
     return data["files"]
+
+
+def fingerprint(entry):
+    return entry["bytes"], entry["sha256"]
+
+
+def compare(before, after):
+    """Classify path changes using only the two manifest inventories."""
+    common = before.keys() & after.keys()
+    changed = sorted(name for name in common if fingerprint(before[name]) != fingerprint(after[name]))
+    missing = before.keys() - after.keys()
+    added = after.keys() - before.keys()
+    candidates = ({fingerprint(before[name]) for name in missing}
+                  & {fingerprint(after[name]) for name in added})
+
+    # Count *all* occurrences, even at unchanged paths. A retained copy makes
+    # the apparent one-to-one match between removed and added paths uncertain.
+    def occurrences(files):
+        groups = {key: [] for key in candidates}
+        for name, entry in files.items():
+            key = fingerprint(entry)
+            if key in groups:
+                groups[key].append(name)
+        return groups
+
+    old = occurrences(before)
+    new = occurrences(after)
+    moves, ambiguous = [], []
+    for key in sorted(candidates):
+        if len(old[key]) == len(new[key]) == 1:
+            moves.append({"before": old[key][0], "after": new[key][0], "bytes": key[0]})
+        else:
+            ambiguous.append({
+                "missing": sorted(name for name in old[key] if name in missing),
+                "added": sorted(name for name in new[key] if name in added),
+                "other_before": sorted(name for name in old[key] if name in common),
+                "other_after": sorted(name for name in new[key] if name in common),
+                "bytes": key[0],
+            })
+        missing.difference_update(old[key])
+        added.difference_update(new[key])
+    return {"unchanged": len(common) - len(changed), "changed": changed,
+            "missing": sorted(missing), "added": sorted(added),
+            "possible_moves": moves, "ambiguous": ambiguous}
+
+
+def show_comparison(result, as_json):
+    def size(item):
+        return "(1 byte)" if item["bytes"] == 1 else f"({item['bytes']} bytes)"
+
+    if as_json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        for state in ("missing", "added", "changed"):
+            for name in result[state]:
+                print(state.upper(), json.dumps(name))
+        for move in result["possible_moves"]:
+            print("POSSIBLE MOVE", json.dumps(move["before"]), "->", json.dumps(move["after"]),
+                  size(move))
+        for group in result["ambiguous"]:
+            print("AMBIGUOUS", size(group))
+            for key in ("missing", "added", "other_before", "other_after"):
+                if group[key]:
+                    print("  " + key.replace("_", " "), json.dumps(group[key]))
+        print(f"{result['unchanged']} unchanged file(s).")
+    return int(any(result[key] for key in result if key != "unchanged"))
 
 
 def verify(expected, actual):
@@ -103,11 +179,20 @@ def verify(expected, actual):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("create", "verify"))
-    parser.add_argument("collection", type=Path, help="directory to catalog")
-    parser.add_argument("manifest", type=Path, help="manifest outside the collection")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, help_text in (("create", "save a new manifest"), ("verify", "verify a collection")):
+        action = commands.add_parser(name, help=help_text)
+        action.add_argument("collection", type=Path, help="directory to catalog")
+        action.add_argument("manifest", type=Path, help="manifest outside the collection")
+    comparison = commands.add_parser("compare", help="compare two manifests without scanning files")
+    comparison.add_argument("before", type=Path, help="older manifest")
+    comparison.add_argument("after", type=Path, help="newer manifest")
+    comparison.add_argument("--json", action="store_true", help="write the comparison as JSON")
     args = parser.parse_args()
     try:
+        if args.command == "compare":
+            result = compare(read_manifest(args.before), read_manifest(args.after))
+            return show_comparison(result, args.json)
         collection = args.collection.resolve(strict=True)
         if not collection.is_dir():
             raise ValueError("collection must be a directory")

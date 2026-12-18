@@ -21,11 +21,102 @@ class TapeIndexTests(unittest.TestCase):
         self.collection.mkdir()
         self.manifest = self.root / "catalog.json"
 
-    def cli(self, command, collection=None, manifest=None):
+    def cli(self, command, collection=None, manifest=None, *options):
         return subprocess.run(
             [sys.executable, SCRIPT, command, collection or self.collection,
-             manifest or self.manifest], capture_output=True, text=True
+             manifest or self.manifest, *options], capture_output=True, text=True, timeout=10
         )
+
+    def snapshots(self, old, new):
+        recent = self.root / "next.json"
+        for files, path in ((old, self.manifest), (new, recent)):
+            for name, data in files.items():
+                (self.collection / name).write_bytes(data)
+            self.assertEqual(self.cli("create", manifest=path).returncode, 0)
+            for name in files:
+                (self.collection / name).unlink()
+        # Both original directories can be offline for all comparison tests.
+        self.collection.rmdir()
+        return recent
+
+    def test_compare_disjoint_groups_and_offline_files(self):
+        recent = self.snapshots(
+            {"still": b"same", "old": b"one", "edit": b"abc", "gone": b"two"},
+            {"new": b"one", "still": b"same", "edit": b"xyz", "extra": b"new"},
+        )
+        original = [path.read_bytes() for path in (self.manifest, recent)]
+        result = self.cli("compare", self.manifest, recent, "--json")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout), {
+            "unchanged": 1, "changed": ["edit"], "missing": ["gone"], "added": ["extra"],
+            "possible_moves": [{"before": "old", "after": "new", "bytes": 3}],
+            "ambiguous": [],
+        })
+        self.assertEqual(original, [path.read_bytes() for path in (self.manifest, recent)])
+
+    def test_multiple_destination_copies_are_ambiguous_in_both_directions(self):
+        recent = self.snapshots({"old": b"A"}, {"z": b"A", "a": b"A"})
+        for before, after, missing, added in (
+                (self.manifest, recent, ["old"], ["a", "z"]),
+                (recent, self.manifest, ["a", "z"], ["old"])):
+            result = self.cli("compare", before, after, "--json")
+            self.assertEqual(result.returncode, 1)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["possible_moves"], [])
+            self.assertEqual(data["missing"] + data["added"], [])
+            self.assertEqual(data["ambiguous"], [{
+                "bytes": 1, "missing": missing, "added": added,
+                "other_before": [], "other_after": [],
+            }])
+        output = self.cli("compare", self.manifest, recent).stdout
+        self.assertIn("AMBIGUOUS", output)
+        self.assertNotIn("MOVE", output)
+
+    def test_retained_copy_blocks_inference_and_same_path_edits_stay_changed(self):
+        recent = self.snapshots(
+            {"hold": b"", "from": b"", "edit": b"first"},
+            {"hold": b"", "to": b"", "edit": b"second", "copy": b"first"},
+        )
+        data = json.loads(self.cli("compare", self.manifest, recent, "--json").stdout)
+        self.assertEqual(data["possible_moves"], [])
+        self.assertEqual(data["changed"], ["edit"])
+        self.assertEqual(data["added"], ["copy"])
+        self.assertEqual(data["unchanged"], 1)
+        self.assertEqual(data["ambiguous"], [{
+            "bytes": 0, "missing": ["from"], "added": ["to"],
+            "other_before": ["hold"], "other_after": ["hold"],
+        }])
+
+    def test_compare_requires_equal_sizes_and_digests_and_quotes_paths(self):
+        recent = self.snapshots({"one\nline": b"A"}, {"two\x1b": b"A"})
+        result = self.cli("compare", self.manifest, recent)
+        self.assertEqual(result.stdout.splitlines(), [
+            r'POSSIBLE MOVE "one\nline" -> "two\u001b" (1 byte)', "0 unchanged file(s)."
+        ])
+        data = json.loads(recent.read_text())
+        data["files"]["two\x1b"]["bytes"] = 2
+        recent.write_text(json.dumps(data))
+        result = self.cli("compare", self.manifest, recent)
+        self.assertEqual(result.stdout.splitlines(), [
+            r'MISSING "one\nline"', r'ADDED "two\u001b"', "0 unchanged file(s)."
+        ])
+
+    def test_identical_snapshots_and_invalid_inputs(self):
+        recent = self.snapshots({}, {})
+        self.assertEqual(self.cli("compare", self.manifest, recent).returncode, 0)
+        self.assertEqual(self.cli("compare", self.manifest, recent, "--json").returncode, 0)
+        bad = self.root / "bad.json"
+        bad.write_text('{"format":"tape-index-v1","files":{},"files":{}}')
+        pipe = self.root / "fifo"
+        os.mkfifo(pipe)
+        link = self.root / "link"
+        link.symlink_to(self.manifest)
+        for invalid in (self.root / "absent", bad, pipe, link, self.root):
+            for left, right in ((self.manifest, invalid), (invalid, recent)):
+                result = self.cli("compare", left, right, "--json")
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertTrue(result.stderr.startswith("tape-index: "))
 
     def test_copies_and_changes(self):
         photo = self.collection / "prints" / "one.tif"

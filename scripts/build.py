@@ -639,11 +639,26 @@ def write_topics(stage, tools, root):
     guides.insert(0, ("interactive-canada", {"title": "Interactive Canada", "intro": "Turn the night sky, catch a planet, scan groceries or try a Canadian internet exchange panel."}))
     guides.insert(0, ("how-canada-works", {"title": "How Canada Works", "intro": "Follow a pulse through fibre, measure river flow or change a price. Try illustrated experiments with the maths and sources alongside."}))
     guides.extend(sorted(topics.items(), key=lambda pair: pair[1]["title"].casefold()))
-    entries = [f'<section><h2><a href="/topics/{slug}/">{escape(t["title"])}</a></h2><p>{escape(t["intro"])}</p></section>'
-               for slug, t in guides]
+    entries = []
+    for slug, topic in guides:
+        terms = []
+        for task in topic.get("tasks", []):
+            tool = by_id[task["tool"]]
+            terms.extend([task["tool"], tool.get("title", ""), tool.get("brand_name", ""), task["label"]])
+        names = escape(" ".join(terms), quote=True)
+        entries.append(f'<section data-tools="{names}"><h2><a href="/topics/{slug}/">{escape(topic["title"])}</a></h2>'
+                       f'<p>{escape(topic["intro"])}</p></section>')
+    search = (
+        '<div class="topic-filter" hidden><label for="topic-query">Find a guide by subject or tool</label>'
+        '<div><input id="topic-query" type="search" placeholder="Try Calgary or River Pulse" autocomplete="off">'
+        '<button type="button" id="topic-clear">Clear</button></div>'
+        '<output id="topic-total" for="topic-query" aria-live="polite"></output></div>'
+        '<script type="module" src="/assets/topic-filter.js"></script>'
+    )
     index = template.replace("{{TITLE}}", "Explore Canadian public data by topic").replace("{{ROUTE}}", "/topics/")
     index = index.replace("{{INTRO}}", "Pick a subject to start with a question, a worked example and links to the underlying public records.")
     index = index.replace("{{TASKS}}", "\n".join(entries)).replace('class="wrap"', 'class="wrap topic-index"')
+    index = index.replace('</p></header>', '</p>' + search + '</header>')
     index = index.replace('<a href="/topics/">All topics</a>', '<a href="/facts/">Facts</a>')
     (stage / "topics").mkdir(exist_ok=True, parents=True)
     (stage / "topics/index.html").write_text(index, encoding="utf-8")

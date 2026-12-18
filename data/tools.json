@@ -238,7 +238,7 @@
   {
     "id": "tape-index",
     "title": "Tape Index",
-    "description": "Fingerprint and verify scans, web archives and game saves from the terminal.",
+    "description": "Catalog a collection, verify a copy or compare two saved manifests offline. Spot possible moves and review ambiguous duplicates.",
     "category": "projects",
     "tags": [
       "hash",
@@ -258,7 +258,7 @@
       "detail": "The index records a SHA-256 checksum for each file you choose so you can verify it later."
     },
     "readme": {
-      "note": "Create a manifest outside a stable collection, keep a trusted copy, and verify the collection after copying it to another disk. Renamed files appear as missing and added; changed bytes are detected even when file size and timestamps stay the same."
+      "note": "Keep a trusted manifest outside your collection. Use verify to check a copy or compare two saved manifests while both disks are offline. A unique size and digest match suggests a move. Repeated matches are grouped for review."
     },
     "task_label": "File Fingerprint and Integrity Checker"
   },
@@ -334,7 +334,13 @@
       "note": "Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or follow a link to an existing VirusTotal report. IPv4 addresses also have GreyNoise and DShield links. Each site receives the address only when you open its link. Neither missing reports nor exposed services establish whether an address is safe."
     },
     "sync_manifest": true,
-    "task_label": "Public IP Exposure Lookup"
+    "task_label": "Public IP Exposure Lookup",
+    "use_cases": [
+      {
+        "title": "What can a site learn from a shared IP address?",
+        "path": "privacy/"
+      }
+    ]
   },
   {
     "id": "certtrail",
@@ -1098,7 +1104,11 @@
       "dkim",
       "dmarc",
       "arc",
-      "privacy"
+      "privacy",
+      "Mail Path",
+      "redacted timeline",
+      "mail delivery delays",
+      "EML"
     ],
     "icon": "mail",
     "url": "/mailpath/",
@@ -3548,7 +3558,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested."
+      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested. In Langley, open Fort to Fort Trail segment 362 and try the Canopy Census tree hunt. Look from the signed public trail and check current closures. The inventory does not grant access to adjacent land."
     },
     "sync_manifest": true,
     "task_label": "Canadian Trail and Cycling Maps and GPX Route Viewer",
@@ -4701,7 +4711,7 @@
       ]
     },
     "readme": {
-      "note": "Compare Peggy’s Point with Peggy’s Cove Wharf on one clock. In 15 seconds three red flashes start at the Point and five green ones at the wharf. Drag the time marker to check both lights. Open Tide & Dark from the Point to plan a photograph using the same coordinates. Halifax supplies the regional tide reference. Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison."
+      "note": "Compare Peggy’s Point with Peggy’s Cove Wharf on one clock. In 15 seconds three red flashes start at the Point and five green ones at the wharf. Drag the time marker to check both lights. Open Tide & Dark from the Point to plan a photograph using the same coordinates. Halifax supplies the regional tide reference. Tap a light pattern or enter 1, 2. The wharf shares its first flash and dark interval with longer cycles. Add 1, 8 and look for Black Rock. Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison."
     },
     "sync_manifest": true,
     "task_label": "Canadian Coastal Lights and Signals",
@@ -4720,6 +4730,10 @@
       "section": "dataset"
     },
     "use_cases": [
+      {
+        "title": "Tap a lighthouse flash pattern and compare possible matches",
+        "path": "tap/"
+      },
       {
         "path": "keepers/",
         "title": "Compare the flashes at Peggy’s Point and Carmanah Point and see what keepers do today"
@@ -5437,7 +5451,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Try **Which item flipped the total?** for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -12269,7 +12283,10 @@
       "bus GPS",
       "Halifax Transit",
       "GPS coverage",
-      "Mumford Terminal"
+      "Mumford Terminal",
+      "missed bus",
+      "Toronto",
+      "TTC bus delays"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -12278,7 +12295,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Halifax, TransLink and Laval bus schedules and sampled GPS readings, Halifax and Laval estimates, service alerts, historical passenger and on-time results. Finnish trains on request.",
+      "detail": "Halifax, TransLink and Laval schedules, GPS and alerts. Historical passenger counts, on-time results, Halifax bus gaps and TTC delay reports. Finnish trains on request.",
       "cadence": "Hourly samples. Stop schedules updated daily. Monthly series checked daily during backfill, then weekly. Historical route reports are dated snapshots. Finnish trains on request.",
       "probes": [
         {
@@ -12345,7 +12362,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts."
     },
     "sync_manifest": true,
     "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
@@ -12357,6 +12374,10 @@
       ]
     },
     "use_cases": [
+      {
+        "title": "Check the evidence for Halifax bus gaps and explore Toronto delay reports",
+        "path": "gaps/"
+      },
       {
         "path": "development-charges/",
         "title": "How much do new buildings contribute to TransLink?"
@@ -15435,7 +15456,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open BC highway history and select Highway 3 across BC. Choose Closure mentions, then download the 2006–25 annual counts. In 2017, 98 different report IDs mentioned closures on 77 dates. A closure mention alone cannot tell you how long traffic stopped. Search by ID to follow a report. Camera links for the Coquihalla and Fraser Canyon open a separate current view in Highway Frame. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
+      "note": "In BC highway history choose Highway 1 under Province-wide road labels, then 2025. Open “Which opening estimates kept moving?” and choose DBC-73417. Read the four updates in order. The 1 pm PST estimate appeared twice before moving to 2 pm and then 6 pm. Click any timestamp for that date’s report. The actual reopening remains unknown. Open BC highway history and select Highway 3 across BC. Choose Closure mentions, then download the 2006–25 annual counts. In 2017, 98 different report IDs mentioned closures on 77 dates. A closure mention alone cannot tell you how long traffic stopped. Search by ID to follow a report. Camera links for the Coquihalla and Fraser Canyon open a separate current view in Highway Frame. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
     },
     "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
@@ -18360,7 +18381,7 @@
   {
     "id": "carecompass",
     "title": "Care Compass",
-    "description": "Find child care across Canada. Compare saved providers, review Alberta inspections, track B.C. opening reports and check nearby buses at eligible centres.",
+    "description": "Find child care across Canada. Compare saved providers, explore Alberta inspection history, track B.C. openings and check nearby transit.",
     "category": "places",
     "tags": [
       "child care",
@@ -18387,7 +18408,8 @@
       "Alberta inspection history",
       "licensed capacity",
       "opening reports",
-      "bus stops"
+      "bus stops",
+      "child care capacity"
     ],
     "icon": "hand-heart",
     "url": "/carecompass/",
@@ -18396,7 +18418,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed. Other directories are checked daily. Ontario finder phones are checked separately each week. Openings require confirmation. Vancouver bus stops are checked against Transit Receipt daily. B.C. funding examples use a separately reviewed 2026–27 guide.",
+      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed. Other directories are checked daily. Ontario finder phones are checked separately each week. Openings require confirmation. Vancouver bus stops are checked against Transit Receipt daily. B.C. funding examples use a separately reviewed 2026–27 guide. A separate Alberta archive compares 42 manually reviewed editions from 2015 to 2026.",
       "probes": [
         {
           "url": "https://coolcode.ca/carecompass/data/status.json",
@@ -18451,7 +18473,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Manitoba and expand **Compare earlier listings by type** when the latest directory is unusually short. See how many centre, nursery school and home IDs still match. In the Northwest Territories, expand **Check the new NWT directory counts** to see why repeated links can make a directory look complete. Check the date before calling. A missing listing alone cannot establish a closure. Type Langley. Choose Langley, BC to limit results to that published community. Pressing Enter instead searches provider names and addresses too, so you can also find places such as Fort Langley. You can narrow those wider results to just Langley. Free text stays on this device. Selecting a community adds its public name and province to the page address. Try Richmond, BC or Richmond ON to search a specific community without including Richmond Hill. Halifax, NS and Halifax Nova Scotia both use the Nova Scotia directory. Select the suggested community to keep it in the page address. Where the school directory has the same place, choose Find schools to carry that community to School Compass. Try a postal code such as V3A 4G4. The three- and six-character searches match the start of the provider’s published postal code. Search postal area V3A broadens to the three-character postal area while keeping your filters. Results can include mailing addresses and do not measure distance. The directory flags regions whose listings lack postal codes, including when you reopen an older capture. Choose Search by community instead to remove the postal code. Choose a province to see how many listings report an age group when coverage is incomplete. Choose Under 3 years in the main search. Age listed shows providers that name this group. Providers to ask shows those with missing age details, keeping your other filters. Past opening reports for this age shows the newest matching B.C. reports first. Check the report date even if the directory was checked today. Call to confirm availability. In B.C., save a centre and check Compare all saved providers on your next visit. When the directory has a newer opening report, compare both dates and the age groups marked. Call before making plans. Choose Mark reviewed to use the latest record next time. For eligible Metro Vancouver centres, Find nearby bus stops shows straight-line distances and opens the bus timetable in Transit Receipt. In Alberta, open Inspection history to see what prompted a visit and what the province recorded. Save two programs and choose Compare saved listings to check changes in licensed places and review findings by date. Ask about openings and the current status of any finding. Use the counts above the results to narrow a search to phone numbers, email addresses or marked openings. Compare all saved providers in one call sheet, including those outside the current filters. Try saving several Langley listings and prioritizing your age group. Identical phones with the same extension appear together. Keep a separate reply and follow-up date per listing. Private notes, recorded outcomes and reminders stay off the printed sheet. Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. Need to call? Open the filters and choose Phone listed. Email listed is useful in Manitoba, where some providers publish only an email. Ontario’s licence list leaves out phones. We check the province’s separate finder and show numbers when the provider and location match uniquely. If a number is missing, search the official finder by name and check the street. Contact providers directly to ask about openings. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. The site leaves out malformed Manitoba area codes and keeps the email when available. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees. Choosing Langley brings up its community guide and a fee comparison set to Fraser Valley. The comparison uses regional examples. For a single matching community or an exact town search, Find schools opens SchoolCompass with the same province and community. The link leaves out names, postal codes, service filters and saved lists."
+      "note": "Choose Manitoba and expand **Compare earlier listings by type** when the latest directory is unusually short. See how many centre, nursery school and home IDs still match. In the Northwest Territories, expand **Check the new NWT directory counts** to see why repeated links can make a directory look complete. Check the date before calling. A missing listing alone cannot establish a closure. Type Langley. Choose Langley, BC to limit results to that published community. Pressing Enter instead searches provider names and addresses too, so you can also find places such as Fort Langley. You can narrow those wider results to just Langley. Free text stays on this device. Selecting a community adds its public name and province to the page address. Try Richmond, BC or Richmond ON to search a specific community without including Richmond Hill. Halifax, NS and Halifax Nova Scotia both use the Nova Scotia directory. Select the suggested community to keep it in the page address. Where the school directory has the same place, choose Find schools to carry that community to School Compass. Try a postal code such as V3A 4G4. The three- and six-character searches match the start of the provider’s published postal code. Search postal area V3A broadens to the three-character postal area while keeping your filters. Results can include mailing addresses and do not measure distance. The directory flags regions whose listings lack postal codes, including when you reopen an older capture. Choose Search by community instead to remove the postal code. Choose a province to see how many listings report an age group when coverage is incomplete. Choose Under 3 years in the main search. Age listed shows providers that name this group. Providers to ask shows those with missing age details, keeping your other filters. Past opening reports for this age shows the newest matching B.C. reports first. Check the report date even if the directory was checked today. Call to confirm availability. In B.C., save a centre and check Compare all saved providers on your next visit. When the directory has a newer opening report, compare both dates and the age groups marked. Call before making plans. Choose Mark reviewed to use the latest record next time. For eligible Metro Vancouver centres, Find nearby bus stops shows straight-line distances and opens the bus timetable in Transit Receipt. Try Alberta inspections and capacity since 2015. Choose Calgary and December 2025, then filter for Capacity changed. Open a listing to see its licensed places by edition. Expand a revised date to compare the entries. A missing listing cannot confirm closure. In Alberta, open Inspection history to see what prompted a visit and what the province recorded. Save two programs and choose Compare saved listings to check changes in licensed places and review findings by date. Ask about openings and the current status of any finding. Use the counts above the results to narrow a search to phone numbers, email addresses or marked openings. Compare all saved providers in one call sheet, including those outside the current filters. Try saving several Langley listings and prioritizing your age group. Identical phones with the same extension appear together. Keep a separate reply and follow-up date per listing. Private notes, recorded outcomes and reminders stay off the printed sheet. Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. Need to call? Open the filters and choose Phone listed. Email listed is useful in Manitoba, where some providers publish only an email. Ontario’s licence list leaves out phones. We check the province’s separate finder and show numbers when the provider and location match uniquely. If a number is missing, search the official finder by name and check the street. Contact providers directly to ask about openings. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. The site leaves out malformed Manitoba area codes and keeps the email when available. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees. Choosing Langley brings up its community guide and a fee comparison set to Fraser Valley. The comparison uses regional examples. For a single matching community or an exact town search, Find schools opens SchoolCompass with the same province and community. The link leaves out names, postal codes, service filters and saved lists."
     },
     "task_label": "Canadian Child Care Finder by Province, Territory and Community",
     "result_directory": {
@@ -18463,6 +18485,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "title": "Compare Alberta child care inspections and capacity by quarter since 2015",
+        "path": "alberta-history/"
+      },
       {
         "path": "bc-child-care-funding/",
         "title": "Who pays a B.C. daycare’s monthly fees?"
@@ -24710,7 +24736,7 @@
   {
     "id": "canopycensus",
     "title": "Canopy Census",
-    "description": "Search public-tree inventories in four Canadian cities and compare species, neighbourhoods and Edmonton’s edible-fruit records.",
+    "description": "Search four Canadian city tree inventories, compare Edmonton’s edible-fruit records or try a tree hunt in Fort Langley.",
     "category": "places",
     "tags": [
       "public trees",
@@ -24725,7 +24751,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal inventories from Vancouver, Edmonton, Montréal and Halifax. Edmonton supplies the edible-fruit flag and recorded fruit types.",
+      "detail": "Vancouver, Edmonton, Montréal and Halifax inventories. A separate dated Township of Langley snapshot supports the trail walk.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -24751,6 +24777,10 @@
     },
     "use_cases": [
       {
+        "title": "Fort to Fort tree hunt in Langley",
+        "path": "langley/"
+      },
+      {
         "title": "Kwanzan cherry trees in Dunbar-Southlands",
         "path": "results/kwanzan-cherries-dunbar-southlands/"
       },
@@ -24769,7 +24799,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety."
+      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety. In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures."
     }
   },
   {
