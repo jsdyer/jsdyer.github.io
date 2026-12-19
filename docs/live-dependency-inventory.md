@@ -35,7 +35,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
-| ballparkdiary | - | - | The search and scorecards use saved game logs and ballpark records. Chart Time Machine can open the selected date. |
+| ballparkdiary | - | - | Game searches and scorecards use saved Retrosheet logs and ballpark records. Division standings use a second static file of regular-season results. Eligible game dates link to Chart Time Machine. |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |

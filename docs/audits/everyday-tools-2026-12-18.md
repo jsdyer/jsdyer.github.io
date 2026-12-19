@@ -12,7 +12,9 @@ The [browser checks](../../scripts/replay_litmus.py) use editable examples and p
 
 ## When did the Jays and Expos play 13 innings?
 
-In [Ballpark Diary](https://coolcode.ca/ballparkdiary/#game=TOR199707010), check the Canada Day crowd of 50,436, then select **Jays vs Expos** and go forward one game. The [July 2 scorecard](https://coolcode.ca/ballparkdiary/#game=TOR199707020) shows a 7–6 Toronto win in 13 innings with attendance of 34,176. Clearing the filters gives 3,097 regular-season games. The [July 1 music link](https://coolcode.ca/charttimemachine/#date=1997-07-01) uses the preceding chart listing, dated June 23. See [the questions and original box scores](https://coolcode.ca/facts/ballgames/) for the four-game extract.
+In [Ballpark Diary](https://coolcode.ca/ballparkdiary/#game=TOR199707010), check the Canada Day crowd of 50,436, then select **Jays vs Expos** and go forward one game. The [July 2 scorecard](https://coolcode.ca/ballparkdiary/#game=TOR199707020) shows a 7–6 Toronto win in 13 innings with attendance of 34,176. The December 18 edition contained 3,097 regular-season games from the 1990s. The [July 1 music link](https://coolcode.ca/charttimemachine/#date=1997-07-01) uses the preceding chart listing, dated June 23. See [the questions and original box scores](https://coolcode.ca/facts/ballgames/) for the four-game extract.
+
+With the expanded archive, **Jays vs Expos** finds all 43 meetings. Clear the filters to restore the original match count. Open [Game 6 of the 1993 World Series](https://coolcode.ca/ballparkdiary/#game=TOR199310230) to check Toronto’s 8–6 win. Then check the [Montréal standings on August 11, 1994](https://coolcode.ca/ballparkdiary/#standings=MON-1994-0811) for 74 wins and 40 losses.
 
 The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 

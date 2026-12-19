@@ -2693,6 +2693,12 @@
         "selection": "?a=1108447&b=8202250&from=1995-07-01&through=1995-07-07&metric=MAX_TEMPERATURE#results"
       },
       {
+        "tool": "ballparkdiary",
+        "label": "How many runs did the Expos score in the fourth inning?",
+        "help": "Open Montréal’s Canada Day game in Florida. Read the fourth inning on the visitors’ line, then follow the Canadian chart link to see which single topped the chart.",
+        "selection": "#game=FLO199507010"
+      },
+      {
         "tool": "charttimemachine",
         "label": "Why does the chart say June 26?",
         "help": "July 1 fell between two RPM listings. Open the preceding issue to check Bryan Adams at number one, then compare with a birthday.",

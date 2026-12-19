@@ -31482,7 +31482,7 @@
   {
     "id": "ballparkdiary",
     "title": "Ballpark Diary",
-    "description": "Find a 1990s Toronto Blue Jays or Montréal Expos game from a few clues. See the inning scores, print a souvenir or save games on this device.",
+    "description": "Find a Blue Jays or Expos game by score, date or player. Replay a playoff series, check the division standings that day or print a souvenir.",
     "category": "media",
     "tags": [
       "baseball",
@@ -31496,7 +31496,14 @@
       "SkyDome",
       "Olympic Stadium",
       "starting lineups",
-      "attendance"
+      "attendance",
+      "World Series",
+      "playoffs",
+      "postseason",
+      "division standings",
+      "Canada",
+      "Rogers Centre",
+      "Jarry Park"
     ],
     "icon": "calendar-days",
     "url": "/ballparkdiary/",
@@ -31505,12 +31512,12 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Retrosheet’s 1990–99 regular-season game logs and ballpark directory supply scores, starters and venues."
+      "detail": "Retrosheet game logs and ballpark records cover Montréal in 1969–2004 and Toronto in 1977–2026. Regular-season results supply the East division standings."
     },
     "sync_manifest": true,
-    "task_label": "Find a 1990s Blue Jays or Expos Game",
+    "task_label": "Find Blue Jays and Expos Games and Standings",
     "readme": {
-      "note": "Choose Jays vs Expos to revisit the 2–1 Canada Day game at SkyDome in 1997. Go forward one game to see Toronto win 7–6 in 13 innings. Try Larry Walker to find starts in either lineup. Mid-game substitutes appear in the linked box scores."
+      "note": "Choose Playoffs to open Toronto’s 1993 World Series win. Use the numbered links to work back through the series. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard."
     }
   },
   {

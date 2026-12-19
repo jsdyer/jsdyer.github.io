@@ -1075,19 +1075,29 @@ def accountcheck(page, expect):
 
 
 def ballparkdiary(page, expect):
-    """Check the Canada Day score, chart date and the next night’s 13 innings."""
+    """Check the Canadian rivalry, a World Series finish and the 1994 NL East race."""
     expect(page.locator("#attendance")).to_contain_text("50,436")
     expect(page.locator("#away-runs")).to_have_text("2")
     expect(page.locator("#home-runs")).to_have_text("1")
     expect(page.locator("#music")).to_have_attribute("href", re.compile(r"/charttimemachine/#date=1997-07-01$"))
+    count = page.locator("#count")
+    archive = count.inner_text().split(" of ")[-1]
     page.click("#rivalry")
-    expect(page.locator("#count")).to_contain_text("of 13 games")
+    expect(count).to_contain_text("of 43 games")
     page.click("#next")
     expect(page.locator("#attendance")).to_contain_text("34,176")
     expect(page.locator("#line thead th")).to_have_count(17)
     expect(page.locator("#box")).to_have_attribute("href", re.compile(r"/1997/B07020TOR1997\.htm$"))
     page.click("#clear")
-    expect(page.locator("#count")).to_contain_text("3,097 games")
+    expect(count).to_contain_text(archive)
+    page.goto("https://coolcode.ca/ballparkdiary/#game=TOR199310230", wait_until="domcontentloaded")
+    expect(page.locator("#phase-label")).to_have_text("World Series · Game 6")
+    expect(page.locator("#away-runs")).to_have_text("6")
+    expect(page.locator("#home-runs")).to_have_text("8")
+    page.goto("https://coolcode.ca/ballparkdiary/#standings=MON-1994-0811", wait_until="domcontentloaded")
+    record = page.locator("#standings-body tr.focus-club td")
+    expect(record.nth(0)).to_have_text("74")
+    expect(record.nth(1)).to_have_text("40")
 
 
 def cameracabinet(page, expect):
