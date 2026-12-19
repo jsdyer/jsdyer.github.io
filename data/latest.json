@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-19T21:28:38Z",
+  "checked": "2026-12-19T22:23:32Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-19T21:28:38Z",
+      "ok": "2026-12-19T22:23:32Z",
       "failed": false
     }
   },
@@ -1112,6 +1112,19 @@
       "first": "2026-12-15T14:45:04Z"
     },
     {
+      "id": "item-ead07cbc2a90a477c7",
+      "tool": "dockdiary",
+      "when": "2026-12-13T21:50:05Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · St-Dominique / Rachel went from 0 to 20 available bikes",
+      "detail": "Dec 13 at 15:26 EST · 0 bikes, 23 return spaces. Dec 13 at 16:50 EST · 20 bikes, 3 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=38b98e717ad09ebd996affd8b8c6e233#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-13T09:32:52Z"
+    },
+    {
       "id": "item-262abb810847e6bbdf",
       "tool": "hotspotledger",
       "when": "2026-12-13T21:08:00Z",
@@ -1149,19 +1162,6 @@
       "publisher": "DriveBC",
       "weight": 3,
       "first": "2026-12-13T15:29:47Z"
-    },
-    {
-      "id": "item-ead07cbc2a90a477c7",
-      "tool": "dockdiary",
-      "when": "2026-12-13T07:46:42Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Aylwin / Ontario went from 0 to 23 available return spaces",
-      "detail": "Dec 13 at 01:46 EST · 27 bikes, 0 return spaces. Dec 13 at 02:46 EST · 4 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=342e368b0cb0d387f922fa6fec40b0f3#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-13T09:32:52Z"
     },
     {
       "id": "item-38abf4a3c7b8c4fdae",
