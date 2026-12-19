@@ -47,3 +47,66 @@ def check_verification(browser,base,screenshots):
         expect(page.locator('#v-path [data-stage=collect]')).to_be_focused()
         assert not errors, errors
         context.close()
+
+
+def check_api_keys(browser, base):
+    """Exercise the actual panel without signing in or calling a provider."""
+    from datetime import timedelta
+    from pathlib import Path
+    import json
+    specs=json.loads((Path(__file__).resolve().parents[1]/'admin/provider-keys.json').read_text())
+    now=datetime.now(timezone.utc)
+    def ago(days):
+        return (now-timedelta(days=days)).isoformat()
+    key=specs[0][2]
+    valid=[dict(key=k,checkedAt=ago(0),lastSuccessAt=ago(0),status='ok') for _,_,k,_,_ in specs]
+    failed=[dict(key=key,checkedAt=ago(3),lastSuccessAt=ago(4),status='rejected',blocked='rejected'),*valid[1:]]
+    report=dict(checked_at=ago(0),verification=dict(version=1,checked_at=ago(0),credentials=failed))
+    for width in (360,1280):
+        context=browser.new_context(viewport={'width':width,'height':900},service_workers='block')
+        page=context.new_page()
+        requests=[]
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        def receipts(route):
+            requests.append(route.request)
+            route.fulfill(json=payload,headers={'Access-Control-Allow-Origin':'*'})
+        page.route('**/api-health.json',receipts)
+        page.goto(base+'/admin/#api-keys')
+        await_panel="""async report=>{
+            const src=document.querySelector('script[type=module]').src;
+            const {initializeProviders}=await import(src.replace('sign-in.mjs','provider-health.mjs'));
+            const {initializeOverview,openSection}=await import(src.replace('sign-in.mjs','overview.mjs'));
+            document.querySelector('#gate').hidden=true;
+            const root=document.querySelector('#dashboard');
+            root.replaceChildren(document.querySelector('#dashboard-layout').content.cloneNode(true));
+            root.hidden=false;
+            const session={signal:new AbortController().signal};
+            const overview=initializeOverview(session);
+            const providers=initializeProviders(session,[],overview.observe('credentials'));
+            await providers.update(report);
+            openSection(location.hash);
+        }"""
+        page.evaluate(await_panel,report)
+        expect(page.locator('#api-key-panel')).to_have_attribute('open','')
+        expect(page.locator('#api-results article')).to_have_count(len(specs))
+        expect(page.locator('#attention-list li[data-level=urgent]')).to_contain_text(key)
+        page.select_option('#api-filter','credentials')
+        row=page.locator('#api-results article')
+        expect(row).to_have_count(1)
+        expect(row).to_contain_text('Access rejected')
+        expect(row).to_contain_text('Check also overdue')
+        expect(row).to_contain_text(ago(4)[:10])
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        for payload in ([],valid):
+            page.click('#api-latest')
+            expect(page.locator('#api-latest')).to_be_enabled()
+            expect(row).to_have_count(0 if payload else 1)
+        expect(page.locator('#api-alert')).to_be_empty()
+        page.select_option('#api-filter','pass')
+        page.fill('#api-search','swedavia')
+        expect(row).to_have_count(3)
+        assert len(requests)==16 and not errors,(len(requests),errors)
+        for req in requests:
+            assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
+        context.close()

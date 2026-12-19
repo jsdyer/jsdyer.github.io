@@ -46,6 +46,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/achievementatlas",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/addresschronicle",
     "branch": "main",
     "workflows": [
@@ -2286,6 +2292,12 @@
     ]
   },
   {
+    "repo": "jsdyer/gateclock",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/gc-domain-graveyard",
     "branch": "main",
     "workflows": [
@@ -2957,6 +2969,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "api-refresh.yml",
+        "crons": [
+          "24 10 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "38 9 * * 3"
@@ -2965,6 +2984,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/api-refresh.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -5388,6 +5408,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/skilloverlap",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/skyarchive",
     "branch": "main",
     "workflows": [
@@ -5775,6 +5801,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/tickercheck",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/tide-and-dark",
     "branch": "main",
     "workflows": [
@@ -5940,7 +5972,9 @@
         "crons": [
           "13 * * * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "recheck_networks": "false"
+        }
       }
     ],
     "guarded_paths": [
@@ -6036,8 +6070,19 @@
   {
     "repo": "jsdyer/unexplainedfiles",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "api-refresh.yml",
+        "crons": [
+          "47 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/api-refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/unreleased",

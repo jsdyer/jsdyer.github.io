@@ -1,0 +1,18 @@
+[
+  ["transitreceipt", "Metrolinx GO Transit", "METROLINX_API_KEY", 4, "github"],
+  ["transitreceipt", "OC Transpo", "OC_TRANSPO_API_KEY", 4, "github"],
+  ["transitreceipt", "511 SF Bay", "SF511_API_KEY", 42, "github"],
+  ["transitreceipt", "Trafiklab KoDa", "TRAFIKLAB_KODA_KEY", 42, "github"],
+  ["lakeprofiles", "DataStream", "DATASTREAM_API_KEY", 42, "github"],
+  ["unexplainedfiles", "NARA Catalog", "NARA_API_KEY", 42, "github"],
+  ["weatherarchive", "AEMET", "AEMET_API_KEY", 36, "github"],
+  ["weatherarchive", "MET Norway Frost", "FROST_CLIENT_ID", 36, "github"],
+  ["riverpulse", "NVE HydAPI", "NVE_HYDAPI_KEY", 42, "github"],
+  ["gridpulse", "Fingrid", "FINGRID_API_KEY", 42, "github"],
+  ["gateclock", "Swedavia AirportInfo", "SWEDAVIA_AIRPORTINFO_KEY", 14, "mobility"],
+  ["gateclock", "Swedavia FlightInfo", "SWEDAVIA_FLIGHTINFO_KEY", 14, "mobility"],
+  ["gateclock", "Swedavia WaitTime", "SWEDAVIA_WAITTIME_KEY", 14, "mobility"],
+  ["skilloverlap", "O*NET", "ONET_API_KEY", 14, "reference"],
+  ["achievementatlas", "RetroAchievements", "RETROACHIEVEMENTS_API_KEY", 14, "reference"],
+  ["tickercheck", "OpenFIGI", "OPENFIGI_API_KEY", 14, "reference"]
+]

@@ -26,6 +26,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | abuse-kit | - | DNS, RDAP, RIPEstat | Optional enrichment |
 | accessreceipt | - | - | Saved results and local imports |
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
+| achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
 | airpair | - | Open-Meteo | Air quality and optional ERA5 wind at a public monitor, alongside saved NAPS and Fire M3 records |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
@@ -82,6 +83,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | formatshift | - | MusicBrainz | Release search |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
+| gateclock | - | - | Manual boarding estimates work locally. Swedavia airport, departure and security checks for Stockholm are optional. |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
@@ -166,11 +168,13 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
+| skilloverlap | - | - | Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
+| tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
 | tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |

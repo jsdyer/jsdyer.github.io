@@ -10,6 +10,42 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def tickercheck(page, expect):
+    """Check RY's share class across two markets and compare IBM's depositary receipt with common stock."""
+    expect(page.locator("#conclusion")).to_contain_text("Same share class")
+    page.click("[data-ticker=IBM]")
+    expect(page.locator("#conclusion")).to_contain_text("Different share classes")
+    expect(page.locator("#company")).to_contain_text("Canadian DR")
+    page.click("[data-ticker=BCE]")
+    expect(page.locator("#company")).to_contain_text("BEACON ENERGY")
+
+
+def gateclock(page, expect):
+    """Start with a checked bag, switch to an overnight flight and allow 75 minutes for security."""
+    expect(page.locator("#gate")).to_contain_text("09:25")
+    page.click("[data-sample=night]")
+    expect(page.locator("#gate")).to_contain_text("00:10 +1d")
+    page.fill("#queue","75")
+    expect(page.locator("#result")).to_contain_text("35 min late")
+
+
+def skilloverlap(page, expect):
+    """Check the common skills of web developers and system administrators, then filter the matrix."""
+    expect(page.locator("#score")).to_contain_text("15 of 35")
+    expect(page.locator("#matrix details")).to_have_count(35)
+    page.click("#common")
+    expect(page.locator("#matrix details")).to_have_count(15)
+
+
+def achievementatlas(page, expect):
+    """Compare two versions of Tetris, then record five earned achievements on Game Boy."""
+    expect(page.locator("#totalA")).to_have_text("13")
+    expect(page.locator("#totalB")).to_have_text("37")
+    expect(page.locator("#delta")).to_contain_text("B has 24 more")
+    page.fill("#earnedA","5")
+    expect(page.locator("#restA")).to_contain_text("8 left")
+
+
 def mealreceipt(page, expect):
     """Check five and six rice bowls at October 2026 Canadian prices, then use 150 g of vegetables from the pantry."""
     page.select_option("#meal", "rice")
@@ -1521,7 +1557,9 @@ CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryr
          "drifttracks": drifttracks, "arcadechronicle": arcadechronicle,
          "decadebox": decadebox, "hardwarebench": hardwarebench,
          "cinematrail": cinematrail, "moneyplayground": moneyplayground,
-         "mealreceipt": mealreceipt, "cardchronicle": cardchronicle, "bricktimeline": bricktimeline}
+         "mealreceipt": mealreceipt, "cardchronicle": cardchronicle, "bricktimeline": bricktimeline,
+         "gateclock": gateclock, "tickercheck": tickercheck, "skilloverlap": skilloverlap,
+         "achievementatlas": achievementatlas}
 
 
 def public_file(route):

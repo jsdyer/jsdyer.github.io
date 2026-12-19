@@ -1202,6 +1202,12 @@
         }
       },
       {
+        "tool": "skilloverlap",
+        "label": "Which skills could you take to another job?",
+        "help": "Compare web development and network administration. Move the cutoff to see which skills matter most in both. O*NET ratings describe US occupations. Canadian hiring requirements can differ.",
+        "preview": "skilloverlap"
+      },
+      {
         "tool": "carecompass",
         "label": "Which licensed Halifax child-care programs serve my child’s age?",
         "help": "Review the services each facility reports and open the local directory to shortlist providers and confirm spaces.",
@@ -2130,6 +2136,12 @@
         "selection": "?group=Annual+passenger+movements&q=YVR#traffic"
       },
       {
+        "tool": "gateclock",
+        "label": "How much time is left before boarding?",
+        "help": "Set your own airport arrival and boarding times. Increase the security queue or add a checked bag to see how much time you have at the gate. Live lookups cover Stockholm Arlanda only.",
+        "preview": "gateclock"
+      },
+      {
         "tool": "terminalpulse",
         "label": "Which airports screened the most passengers in a given month?",
         "help": "Choose a month from the saved rankings. These counts cover passengers going through security. Annual airport traffic also includes arriving passengers.",
@@ -2647,6 +2659,12 @@
         "label": "Which upright arcade machine had a trackball?",
         "help": "Start with a vertical screen and a trackball. Compare Centipede and Millipede, then remove one clue to see which other machines fit. Check the control panel in the operator manual.",
         "selection": "#control=trackball&screen=vertical"
+      },
+      {
+        "tool": "achievementatlas",
+        "label": "Which version of Tetris has the shorter achievement list?",
+        "help": "Compare the Game Boy and NES sets, then enter how many achievements you have earned on each. Check what remains without linking a gaming account.",
+        "preview": "achievementatlas"
       },
       {
         "tool": "pinballyears",
@@ -3544,6 +3562,13 @@
         "label": "Which institutions use the Oaken Financial name?",
         "help": "Choose Oaken Financial and open the OSFI source for each result. Check the exact legal name on your agreement before drawing conclusions from a shared brand.",
         "preview": "bankfamily"
+      },
+      {
+        "tool": "tickercheck",
+        "label": "Do two listings with the same ticker represent the same shares?",
+        "help": "Compare the Canadian and US entries for IBM. Look at the instrument type and share class identifiers. Switch to RY for a different result.",
+        "preview": "tickercheck",
+        "selection": "#example=IBM"
       },
       {
         "tool": "mergerdiary",

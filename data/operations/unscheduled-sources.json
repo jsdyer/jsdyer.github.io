@@ -1,4 +1,8 @@
 {
+  "achievementatlas": {
+    "status": "live",
+    "reason": "Local examples and progress work without an account. Load a console list from RetroAchievements on request."
+  },
   "analogbench": {
     "status": "curated",
     "reason": "Playback exceptions, signal directions and connector advice require manual review against equipment documentation. The guide runs locally."
@@ -134,6 +138,10 @@
   "formatshift": {
     "status": "live",
     "reason": "On-demand MusicBrainz searches complement the retained introductory comparison."
+  },
+  "gateclock": {
+    "status": "live",
+    "reason": "Manual boarding estimates work locally. Swedavia airport, departure and security checks for Stockholm are optional."
   },
   "gearautopsy": {
     "status": "curated",
@@ -291,6 +299,10 @@
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
   },
+  "skilloverlap": {
+    "status": "live",
+    "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
+  },
   "springclock": {
     "status": "edition",
     "reason": "Archived PlantWatch, FrogWatch and IceWatch editions closed August 31, 2026. Seasonal comparisons use saved records."
@@ -311,6 +323,10 @@
     "status": "curated",
     "reason": "Selected CRTC orders and tariff sheets are interpreted into comparable rate entries."
   },
+  "tickercheck": {
+    "status": "live",
+    "reason": "Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices."
+  },
   "tidedial": {
     "status": "live",
     "reason": "The dial requests Canadian Hydrographic Service predictions on demand. Saved plans cover fixed demonstration windows and stop at their final turn."
@@ -326,10 +342,6 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
-  },
-  "unexplainedfiles": {
-    "status": "curated",
-    "reason": "Each case distinguishes witness accounts from documentary findings. Review the linked reports and archival scans before updating the timeline or the status of a claim."
   },
   "watershedjourney": {
     "status": "edition",

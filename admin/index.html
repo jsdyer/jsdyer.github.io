@@ -32,7 +32,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -40,6 +40,15 @@
 <p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
 <h2>Investigate</h2>
+<section id="api-keys"><details id="api-key-panel"><summary>API keys <small>Credential failures, provider outages and overdue checks</small></summary>
+<div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
+<p id="api-alert" role="alert"></p>
+<p class="desk-note">A tool may still show an older result after collection fails. Times below describe provider checks. A delayed report, an older receipt or a working page cannot clear a rejected key.</p>
+<div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>
+<label>Provider, tool or secret name <input type="search" autocomplete="off" id="api-search"></label></div>
+<div id="api-results"></div>
+<p>After replacing a GitHub secret, run the linked collector. Cloudflare checks configured keys every six hours. Read latest receipts loads published results without making a new provider call. <a href="#outcomes">Check GitHub now</a> updates the saved verification history. Never paste a credential into this page.</p>
+</details></section>
 <section id="verification"><details id="verification-panel"><summary>Verification map <small>Follow each tool from publisher to visitor</small></summary>
 <div id="v-health" role="status">Reading the saved verification report…</div>
 <div id="v-board" hidden>

@@ -42,7 +42,7 @@ jobs:
         run: python3 scripts/check_integration.py --built
       - name: Test admin reporting and service checks
         # The gateway tests exercise its SQL against Node's real SQLite engine.
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs services/provider-apis/providers.test.mjs
       - name: Check dashboard Worker against Cloudflare types
         run: |
           npm ci --prefix services/cloudflare-visitor --ignore-scripts --no-audit --no-fund

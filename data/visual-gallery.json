@@ -31,6 +31,18 @@
       "alt": "Manitoba is selected on a map beside the three-step ghost story and two dates from the fort’s history."
     },
     {
+      "id": "tickercheck",
+      "group": "money",
+      "kind": "compare",
+      "href": "/tickercheck/#example=IBM",
+      "image": "tickercheck.webp",
+      "project": "Ticker Check",
+      "title": "Does IBM mean the same thing in two markets?",
+      "description": "Compare a Canadian depositary receipt with the US common stock. Follow the share class identifiers, then switch to Royal Bank to see where they match.",
+      "action": "Compare the records",
+      "alt": "IBM’s Canadian receipt and US common stock have different instrument, composite and share class identifiers."
+    },
+    {
       "id": "mealreceipt",
       "group": "money",
       "kind": "model",
@@ -89,6 +101,18 @@
       "action": "Compare the two crossings",
       "alt": "Little Narrows recorded 295,573 passengers and Englishtown recorded 295,263 in 2019–20.",
       "image": "ns-ferries.webp"
+    },
+    {
+      "id": "gateclock",
+      "group": "travel",
+      "kind": "model",
+      "href": "/gateclock/",
+      "image": "gateclock.webp",
+      "project": "Gate Clock",
+      "title": "How long can the security line get?",
+      "description": "Start with a checked bag and a 10:00 gate deadline. Raise the queue estimate from 25 to 45 minutes and see how much time you still have to spare.",
+      "action": "Try a longer wait",
+      "alt": "The example shows an 08:15 arrival and 09:25 at the gate, with 20 minutes to spare beyond a 15-minute reserve."
     },
     {
       "id": "highway3-november",
@@ -245,6 +269,30 @@
       "description": "Follow the weekly prime lending rate dots alongside the Bank of Canada’s daily policy target. Choose a Wednesday to read both values.",
       "action": "Inspect the rates",
       "alt": "The weekly prime observations sit above the policy target. Both series rise near the end of the chart."
+    },
+    {
+      "id": "skilloverlap",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/skilloverlap/#a=15-1254.00&b=15-1244.00&cut=50&sort=shared",
+      "image": "skilloverlap.webp",
+      "project": "Skill Overlap",
+      "title": "Where do web developers and system administrators overlap?",
+      "description": "Compare the importance of programming and active listening in the two US occupations. Raise the cutoff to see which skills still make both lists.",
+      "action": "Find shared skills",
+      "alt": "Paired bars show 15 of 35 O*NET skills scoring at least 50 in both jobs. Active listening scores 63 and 75."
+    },
+    {
+      "id": "achievementatlas",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/achievementatlas/#a=508&b=2022",
+      "image": "achievementatlas.webp",
+      "project": "Achievement Atlas",
+      "title": "How much longer is the Tetris list on NES?",
+      "description": "Compare the Game Boy and NES achievement sets, then enter five earned achievements for each game. See how many you have left on each console.",
+      "action": "Compare Tetris sets",
+      "alt": "The saved RetroAchievements lists show 13 achievements for Game Boy and 37 for NES, a difference of 24."
     },
     {
       "id": "bricktimeline",

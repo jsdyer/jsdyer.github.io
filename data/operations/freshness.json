@@ -5897,5 +5897,35 @@
     "collection_steps": [
       "Collect assessment records and deadlines"
     ]
+  },
+  "jsdyer/unexplainedfiles/api-refresh.yml": {
+    "collection_steps": [
+      "Refresh the API sample"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/unexplainedfiles/api-sample.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "NARA catalogue check"
+      }
+    ]
+  },
+  "jsdyer/lakeprofiles/api-refresh.yml": {
+    "collection_steps": [
+      "Refresh the API sample"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lakeprofiles/api-sample.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "DataStream comparison"
+      }
+    ]
   }
 }

@@ -9,6 +9,7 @@ import {initializeCanadaChecks} from './canada-panel.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
 import {initializeHomepage,initializeV2} from './homepage.mjs';
 import {initializeErrors} from './errors.mjs';
+import {initializeProviders} from './provider-health.mjs';
 import {initializeVerification} from './verification.mjs';
 import {initializeIntegrity} from './integrity.mjs';
 import {initializeOutcomes} from './tool-outcomes.mjs';
@@ -113,11 +114,13 @@ export async function openDashboard(session, initialMetrics) {
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);
   const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
   const verification=initializeVerification(session,catalog,overview.observe('verification'));
+  const providers=initializeProviders(session,catalog,overview.observe('credentials'));
   const observeOutcomes=overview.observe('outcomes');
   const outcomes=initializeOutcomes(session,report=>{
     observeOutcomes(report);
     integrity.update(report);
     verification.update(report);
+    providers.update(report);
   },()=>Promise.allSettled([samples(true),errors()]),catalog,refreshNames);
   integrity.bind(outcomes);
   errors();

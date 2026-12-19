@@ -97,6 +97,12 @@ function evidence(container, stage, entry, data, report, guide) {
   container.replaceChildren(heading);
   if(stage==='source'){
     if(guide?.detail)container.append(node('p',guide.detail));
+    const providers=(Array.isArray(data.credentials)?data.credentials:[]).filter(k=>k.tool===id);
+    for(const check of providers){
+      const row=line(container,check.label+' · '+check.key,
+        check.detail+' Last attempt '+when(check.checkedAt)+' · Last success '+when(check.lastSuccessAt));
+      const action=node('a','Review API keys →'); action.href='#api-keys'; row.append(action);
+    }
     for (const check of data.editions[id]||[]) {
       line(container,check.label,'Publisher '+(check.current||'unknown')+' · CoolCode '+(check.published||'unknown')+
         ' · '+when(check.checked_at)+(check.state==='behind'?' · Newer edition available.':' · '+check.detail),check.url,'Original ↗');
@@ -190,6 +196,7 @@ function makeEntries(data, report, catalog) {
     const steps=data.tools[tool.id], findings=data.open.filter(i=>i.tool===tool.id);
     const workflows=report.rows.filter(r=>r.tool_ids?.includes(tool.id));
     const query=plain([tool.title,tool.id,tool.genre,...findings.map(i=>i.detail),
+      ...(Array.isArray(data.credentials)?data.credentials:[]).filter(i=>i.tool===tool.id).map(i=>i.key+' '+i.label),
       ...(data.editions[tool.id]||[]).map(i=>i.label),...workflows.map(w=>w.reasons.join(' '))].join(' '));
     return {tool,steps,findings,workflows,query,reading:readings.get(tool.id)};
   }).sort((a,b)=>(b.findings[0]?.tier??-1)-(a.findings[0]?.tier??-1)||

@@ -19,6 +19,11 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'skilloverlap': ('Adapted by Jeffrey Dyer from the <a href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</a>, '
+                     'U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under '
+                     '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CoolCode selected tasks, '
+                     'converted ratings and calculated comparisons independently. USDOL/ETA has not reviewed or endorsed '
+                     'this work. O*NET® is a trademark of USDOL/ETA.'),
     'mealreceipt': ('Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">'
                     'Table 18-10-0245-01</a>, October 2026. This does not constitute an endorsement by Statistics Canada of this product. '
                     'Rice bowl example from <a href="https://lumomeals.com/resources/meal-cost-calculator/">Lumo Meals</a>.'),
@@ -162,6 +167,12 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'tickercheck': ('Selected <a href="https://www.openfigi.com/api/documentation">OpenFIGI</a> ticker mappings, '
+                    'December 19, 2026.'),
+    'achievementatlas': ('Selected base sets from <a href="https://retroachievements.org/game/508">RetroAchievements '
+                         'for Game Boy</a> and <a href="https://retroachievements.org/game/2022">NES</a>, '
+                         'reviewed December 19, 2026.'),
+    'gateclock': 'Illustrative times entered in the CoolCode calculator.',
     'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
     'garry-footsteps': ('Story and historical account from <a href="https://parks.canada.ca/lhn-nhs/mb/fortgarry/'

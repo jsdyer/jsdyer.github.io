@@ -3684,7 +3684,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Match Canadian 1991–2020 ECCC climate normals, chart daily freeze–thaw runs, replay NASA GISTEMP departures since 1880 and compare weather with IPMA, NOAA, ERA5 and Met Office data.",
+      "detail": "Match Canadian ECCC climate normals, chart freeze–thaw runs, replay NASA GISTEMP since 1880 and compare IPMA, NOAA, ERA5, Met Office, AEMET and MET Norway weather.",
       "probes": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -3791,10 +3791,10 @@
           "count": 920
         }
       ],
-      "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps, daily UK stations and rain forecasts, weekly global checks"
+      "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps and station days, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast."
+      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast. Open Madrid & Oslo to compare daily mean temperatures at both stations. Select Closest or Largest gap to inspect a date, then use the arrows to see the surrounding days."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -8075,7 +8075,7 @@
     "data_info": {
       "mode": "snapshot",
       "detail": "Halifax LakeWatchers depth measurements and separately dated Ontario and Manitoba fish-stocking histories.",
-      "cadence": "Weekly Halifax profiles; fish-stocking histories refreshed manually",
+      "cadence": "Weekly Halifax profiles, daily DataStream check, manual stocking updates",
       "probes": [
         {
           "label": "Municipal profiles retrieved",
@@ -8102,12 +8102,27 @@
             "end"
           ],
           "value": "2022-04-25–2024-09-12"
+        },
+        {
+          "label": "DataStream cross-check",
+          "url": "https://coolcode.ca/lakeprofiles/api-sample.json",
+          "path": [
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "measurements"
+          },
+          "value": "2026-12-19",
+          "count": 474
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
+      "note": "Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
     },
     "task_label": "Halifax Lake Oxygen and Temperature Profiles",
     "result_directory": {
@@ -12407,7 +12422,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week."
     },
     "sync_manifest": true,
     "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
@@ -15550,7 +15565,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Search ECCC's station catalogue, explore retained Canadian gauge observations, or fetch recent readings and historical daily means for any station.",
+      "detail": "Explore ECCC gauges in Canada and compare daily discharge at the NVE Urula station in Norway by calendar date.",
       "cadence": "Daily",
       "probes": [
         {
@@ -15578,7 +15593,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data."
+      "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data."
     },
     "task_label": "Canadian River Water Levels and Flow"
   },
@@ -22216,7 +22231,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Statistics Canada publishes monthly production, receipts and deliveries. NB Power reports hourly exchanges with three provinces and two US grids. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares.",
+      "detail": "Statistics Canada publishes monthly production, receipts and deliveries. NB Power reports hourly exchanges with three provinces and two US grids. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares. Fingrid supplies Finnish wind and consumption by quarter-hour.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -22353,13 +22368,29 @@
             "checked_at"
           ],
           "value": "2026-12-10"
+        },
+        {
+          "label": "Generation mix in Canada, Denmark, Germany, Spain and Brazil",
+          "url": "https://coolcode.ca/gridpulse/generation-mix/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "shared months"
+          },
+          "value": "2026-12-13 02:51 UTC",
+          "count": 130
         }
       ],
-      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly alongside Danish, German, Spanish and Brazilian generation. Alberta covers 2025. BC and Ontario billing examples are dated captures. GB carbon forecasts load on request beside a dated example."
+      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly alongside Danish, German, Spanish and Brazilian generation. Alberta covers 2025. BC and Ontario billing examples are dated captures. GB carbon forecasts load on request beside a dated example. Finnish wind and consumption checked daily."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open **Power flows** to replay a day on five New Brunswick connections. Try the ISO New England link on November 30, 2026 at 08:00 Atlantic time. Step one hour ahead to watch the arrow reverse. Switch to Generation, Between provinces or Canada–US to replay a year and choose a region for exact monthly figures. Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
+      "note": "Open **Power flows** to replay a day on five New Brunswick connections. Try the ISO New England link on November 30, 2026 at 08:00 Atlantic time. Step one hour ahead to watch the arrow reverse. Switch to Generation, Between provinces or Canada–US to replay a year and choose a region for exact monthly figures. Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example. Choose Finland wind. Compare Peak wind with Highest ratio to find out how much the timing of electricity consumption changes the comparison. Use the slider to inspect each 15-minute interval in UTC."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -31650,13 +31681,31 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Read Canadian archival files and compare them with later accounts and the 2025 Sky Canada report."
+      "mode": "mixed",
+      "detail": "Compare Canadian archival files with later reports. Search U.S. Project Blue Book catalogue titles checked daily.",
+      "cadence": "Daily catalogue title check, curated case timelines reviewed manually",
+      "probes": [
+        {
+          "label": "Project Blue Book titles checked",
+          "url": "https://coolcode.ca/unexplainedfiles/api-sample.json",
+          "path": [
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "files"
+          },
+          "value": "2026-12-19",
+          "count": 74
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian UFO Reports and Investigation Records",
     "readme": {
-      "note": "Open Shag Harbour and follow the numbered links from the rescue report to the final diving message. Compare a second case, then save both timelines and their citations in a text file."
+      "note": "Open Shag Harbour and follow the numbered links from the rescue report to the final diving message. Compare a second case, then save both timelines and their citations in a text file. Search Project Blue Book for Halifax and open the March 1965 file."
     }
   },
   {
@@ -32535,6 +32584,132 @@
     "task_label": "Calculate Meal Costs and Grocery Checkout Totals",
     "readme": {
       "note": "Try five egg and rice bowls with Canadian prices for October 2026. The ingredients you use cost $9.95, but buying whole packs costs $18.50. One more portion needs a second bag of vegetables, bringing checkout to $22.68. Enter 150 g of vegetables in the pantry to bring it back to $18.50. Compare how many portions $50 buys in two different months."
+    }
+  },
+  {
+    "id": "gateclock",
+    "title": "Gate Clock",
+    "description": "Compare the time you have before boarding with check-in, security and walking time. Change a queue estimate and see when you would reach the gate.",
+    "category": "places",
+    "tags": [
+      "airport",
+      "security queue",
+      "boarding",
+      "travel",
+      "Stockholm",
+      "Arlanda",
+      "Swedavia",
+      "check-in",
+      "flight",
+      "ARN"
+    ],
+    "icon": "plane",
+    "url": "/gateclock/",
+    "source": "https://github.com/jsdyer/gateclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Manual time estimates and optional Swedavia departure and checkpoint lookups at Stockholm Arlanda."
+    },
+    "sync_manifest": true,
+    "task_label": "Estimate Time to Your Airport Gate",
+    "readme": {
+      "note": "Start with a checked bag and change the security queue from 25 to 45 minutes. That uses the remaining 20 minutes beyond your reserve. Switch to Past midnight to see the clock roll over. For Stockholm Arlanda, use the optional departure board to find your scheduled departure, then enter the number of minutes your airline requires you at the gate beforehand."
+    }
+  },
+  {
+    "id": "tickercheck",
+    "title": "Ticker Check",
+    "description": "Compare Canadian and US ticker symbols by market and share class. Look up a symbol with OpenFIGI and see which identifiers change across listings.",
+    "category": "money",
+    "tags": [
+      "stocks",
+      "FIGI",
+      "OpenFIGI",
+      "tickers",
+      "share class",
+      "symbols",
+      "exchange",
+      "Canadian equities",
+      "cross-listed",
+      "CDR"
+    ],
+    "icon": "chart-candlestick",
+    "url": "/tickercheck/",
+    "source": "https://github.com/jsdyer/tickercheck",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Selected dated OpenFIGI records and on-demand identifier lookups."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Stock Tickers and Share Classes",
+    "readme": {
+      "note": "Compare the Canadian and US records for RY. They have different composite identifiers and the same share class. Try IBM to see a Canadian depositary receipt and a US common share. BCE shows two companies sharing a ticker. Select another pair or request a new symbol using OpenFIGI exchange and currency filters."
+    }
+  },
+  {
+    "id": "skilloverlap",
+    "title": "Skill Overlap",
+    "description": "Compare the skills and everyday tasks of two jobs. Explore U.S. O*NET occupations and see which skills matter most in both.",
+    "category": "money",
+    "tags": [
+      "career",
+      "occupation",
+      "job skills",
+      "O*NET",
+      "skills comparison",
+      "SOC",
+      "career change",
+      "work",
+      "transferable skills"
+    ],
+    "icon": "workflow",
+    "url": "/skilloverlap/",
+    "source": "https://github.com/jsdyer/skilloverlap",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "O*NET 31.1 importance ratings and sample tasks cover 910 U.S. occupations. Compare the saved edition locally or request a separate Web Services check."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Skills Between Two Occupations",
+    "readme": {
+      "note": "Compare Web Developers with Network and Computer Systems Administrators. At 50 points, 15 of the 35 skills meet the cutoff for both jobs. Select a skill to read its definition, or choose a similar job to try another comparison."
+    }
+  },
+  {
+    "id": "achievementatlas",
+    "title": "Achievement Atlas",
+    "description": "Compare RetroAchievements sets by game and console. Find a short list to try and track your progress privately.",
+    "category": "media",
+    "tags": [
+      "RetroAchievements",
+      "games",
+      "achievements",
+      "retro gaming",
+      "consoles",
+      "Game Boy",
+      "Sega",
+      "Nintendo",
+      "sets"
+    ],
+    "icon": "gamepad-2",
+    "url": "/achievementatlas/",
+    "source": "https://github.com/jsdyer/achievementatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Browse a dated selection of base sets from RetroAchievements. A separate console lookup requests game names and counts. Progress stays in this tab."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Retro Game Achievement Sets",
+    "readme": {
+      "note": "Compare Tetris on Game Boy and NES. The saved sets have 13 and 37 achievements. Enter 5 earned in A to see 8 left, or choose a different pair from the collection."
     }
   }
 ]
