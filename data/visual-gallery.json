@@ -67,6 +67,18 @@
       "alt": "Atlantic light 486 is listed as steady green in 2009 and flashing green every three seconds in January 2026."
     },
     {
+      "id": "ns-ferries",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/ferryrecord/nova-scotia/?route=little-narrows&year=2019&metric=passengers",
+      "project": "Ferry Record",
+      "title": "Two Cape Breton ferries, just 310 passengers apart",
+      "description": "Compare Little Narrows and Englishtown in 2019–20. Switch from passengers to vehicles and see which crossing moves ahead.",
+      "action": "Compare the two crossings",
+      "alt": "Little Narrows recorded 295,573 passengers and Englishtown recorded 295,263 in 2019–20.",
+      "image": "ns-ferries.webp"
+    },
+    {
       "id": "highway3-november",
       "group": "travel",
       "kind": "time",

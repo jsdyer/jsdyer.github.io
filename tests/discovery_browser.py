@@ -54,6 +54,12 @@ def check_discovery(browser, base):
             expect(first.locator(f'a[href$="/breachledger/{path}/"]')).to_be_visible()
         page.locator("#directory-reset").click()
 
+        for query in ("Little Narrows", "Englishtown ferry", "Tancook Island"):
+            page.locator("#directory-query").fill(query)
+            expect(panel.locator('a[href="/ferryrecord/nova-scotia/"]').first).to_be_visible()
+            expect(page.locator('#directory-results h3 a[href$="/ferryrecord/"]').first).to_be_visible()
+        page.locator("#directory-reset").click()
+
         # A missing index must leave tool results usable and retryable.
         page.route("**/assets/discovery.*.json", lambda route: route.abort(), times=1)
         page.goto(base + "/orbit/")

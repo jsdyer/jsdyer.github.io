@@ -154,6 +154,7 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
     'garry-footsteps': ('Story and historical account from <a href="https://parks.canada.ca/lhn-nhs/mb/fortgarry/'
                         'culture/blog/effrayante-spooky">Parks Canada</a>. Map from '

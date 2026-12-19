@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ns-ferry-gap",
+    "topic": "Nova Scotia ferries",
+    "title": "A narrow lead at Little Narrows",
+    "fact": "In 2019–20, Little Narrows recorded 310 more passenger trips than Englishtown. Englishtown carried 25,157 more vehicles.",
+    "question": "How far apart were the 2019–20 passenger counts at Little Narrows and Englishtown?",
+    "options": [
+      "31",
+      "310",
+      "3,100",
+      "25,157"
+    ],
+    "answer": "310",
+    "method": "Subtract 295,263 from 295,573, then compare the vehicle counts. The order reverses. A person can ride more than once.",
+    "publisher": "Government of Nova Scotia",
+    "source": "https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2",
+    "record": "https://coolcode.ca/ferryrecord/nova-scotia/?route=little-narrows&year=2019&metric=passengers",
+    "input": "https://github.com/jsdyer/ferryrecord/blob/864cc8b8e05fca1b91f49ea9303bc9c361dc9259/web/data/ns-operations.json",
+    "snapshot": "Public Works, 2022-01607-DPW, page 2, 2019–20. Crown copyright © Government of Nova Scotia. Independent analysis by CoolCode.",
+    "evidence": [
+      {
+        "label": "Little Narrows passengers",
+        "value": "295,573",
+        "url": "https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2"
+      },
+      {
+        "label": "Englishtown passengers",
+        "value": "295,263",
+        "url": "https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2"
+      },
+      {
+        "label": "Little Narrows vehicles",
+        "value": "125,564",
+        "url": "https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2"
+      },
+      {
+        "label": "Englishtown vehicles",
+        "value": "150,721",
+        "url": "https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "ns-ferry-rates",
+    "topic": "Nova Scotia ferries",
+    "title": "The unit changed at Petit Passage",
+    "fact": "The printed provincial contribution at Petit Passage works out to $15.86 per passenger in 2018–19 and $29.48 per vehicle the next year.",
+    "question": "Which count reproduces the $29.48 provincial contribution at Petit Passage in 2019–20?",
+    "options": [
+      "Vehicles",
+      "Passengers",
+      "Voyages",
+      "Days of service"
+    ],
+    "answer": "Vehicles",
+    "method": "Divide the $2,200,587 net cost by 74,655 vehicles. Only that count reproduces the printed rate to the cent. The preceding rate matches the passenger count. Both units are inferred from the operations tables.",
+    "publisher": "Government of Nova Scotia",
+    "source": "https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf#page=4",
+    "record": "https://coolcode.ca/ferryrecord/nova-scotia/?route=petit-passage&year=2019",
+    "input": "https://github.com/jsdyer/ferryrecord/blob/864cc8b8e05fca1b91f49ea9303bc9c361dc9259/web/data/ns-operations.json",
+    "snapshot": "Public Works, 2022-01604-DPW, pages 4 and 7. Crown copyright © Government of Nova Scotia. Independent analysis by CoolCode.",
+    "evidence": [
+      {
+        "label": "2018–19 net cost",
+        "value": "$2,523,494",
+        "url": "https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf#page=4"
+      },
+      {
+        "label": "2018–19 passengers",
+        "value": "159,105",
+        "url": "https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf#page=4"
+      },
+      {
+        "label": "2019–20 net cost",
+        "value": "$2,200,587",
+        "url": "https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf#page=7"
+      },
+      {
+        "label": "2019–20 vehicles",
+        "value": "74,655",
+        "url": "https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "ns-ferry-plan",
+    "topic": "Nova Scotia ferries",
+    "title": "A revised outlook for ferry spending",
+    "fact": "Nova Scotia budgeted $9,261,000 for Ferry Enterprises in 2025–26. Its later forecast for that year was $12 million.",
+    "question": "How much higher was the 2025–26 Ferry Enterprises forecast than the original estimate?",
+    "options": [
+      "$274,000",
+      "$945,000",
+      "$2,739,000",
+      "$12,000,000"
+    ],
+    "answer": "$2,739,000",
+    "method": "Compare the 2025–26 estimate and forecast in the two budget books. The totals include the Provincial Relief Ferry. A forecast can still differ from final expenses.",
+    "publisher": "Government of Nova Scotia",
+    "source": "https://www.novascotia.ca/sites/default/files/documents/7-3890/budget-estimates-2025-26-en.pdf#page=187",
+    "record": "https://coolcode.ca/ferryrecord/nova-scotia/#budgets",
+    "input": "https://github.com/jsdyer/ferryrecord/blob/864cc8b8e05fca1b91f49ea9303bc9c361dc9259/web/data/ns-budgets.json",
+    "snapshot": "Public Works, Ferry Enterprises, 2025–26 and 2026–27 budgets. Figures converted from thousands of dollars. Crown copyright © Government of Nova Scotia. Independent analysis by CoolCode.",
+    "evidence": [
+      {
+        "label": "Original estimate",
+        "value": "$9,261,000",
+        "url": "https://www.novascotia.ca/sites/default/files/documents/7-3890/budget-estimates-2025-26-en.pdf#page=187"
+      },
+      {
+        "label": "Later forecast",
+        "value": "$12,000,000",
+        "url": "https://www.novascotia.ca/sites/default/files/documents/7-4172/budget-estimates-2026-27-en.pdf#page=188"
+      }
+    ]
+  }
+]

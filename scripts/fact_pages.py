@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "nova-scotia-ferries": "Compare two Cape Breton crossings, check the unit at Petit Passage and see what changed between a ferry budget and its forecast.",
     "five-comparisons": "Compare a second rain barrel, two stellar spectra, two Canada Day temperatures, a rendering job and a budget with a surprise bill.",
     "five-to-try": "Fit a lighthouse on your palm, track a highway project, price a fridge repair, check a GameCube cable and follow a ghost story to its setting.",
     "public-snapshots": "Count BC winery licences, find repeated dates in Alberta child care reports and check whether federal IT incident figures add up.",
@@ -291,6 +292,10 @@ def credits(slug):
         return ('<p>Nunavut Food Price Survey. Copyright © Government of Nunavut. Independent, '
                 'non-commercial comparisons by CoolCode. No affiliation or endorsement is implied. '
                 '<a href="https://www.gov.nu.ca/en/copyright">Reproduction terms</a>.</p>')
+    if slug == "nova-scotia-ferries":
+        return ('<p>Crown copyright © Government of Nova Scotia. Independent, unofficial comparisons '
+                'by CoolCode. No affiliation or endorsement is implied. '
+                '<a href="https://www.novascotia.ca/copyright">Source terms</a>.</p>')
     if slug == "travel-records":
         return COAST_GUARD_CREDIT + '<p>Historical light descriptions must never be used for navigation.</p>'
     if slug == "ballgames":
@@ -350,7 +355,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    sources = ("five-comparisons", "nunavut-basket", "ballgames", "ip-ranges", "inspections", "offshore",
+    sources = ("nova-scotia-ferries", "five-comparisons", "nunavut-basket", "ballgames", "ip-ranges", "inspections", "offshore",
                "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations",
                "recycling", "copy-requests", "gravitational-waves")
     # The same Coast Guard credit covers all three light collections.
@@ -561,7 +566,8 @@ def discovery_feed(root, bank):
         row = by_id[key]
         if len(row["fact"]) > 160:
             raise ValueError(f"Discovery fact exceeds 160 characters: {key}")
-        feed.append({"topic": row["topic"], "fact": row["fact"], "href": row["permalink"]})
+        # Keep each repeated subject and its URL prefix adjacent for compression.
+        feed.append({"topic": row["topic"], "href": row["permalink"], "fact": row["fact"]})
     return feed
 
 

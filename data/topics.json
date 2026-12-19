@@ -3244,6 +3244,15 @@
         "preview": "halifaxnext"
       },
       {
+        "tool": "ferryrecord",
+        "label": "Which Cape Breton ferry carried more vehicles?",
+        "help": "Compare Little Narrows and Englishtown in 2019–20. Their passenger counts were almost identical. Switch the measure to vehicles and see which crossing led by more than 25,000.",
+        "example": "nova-scotia/",
+        "selection": "?route=little-narrows&year=2019&metric=passengers",
+        "preview": "ns-ferries",
+        "fact": "ns-ferry-gap"
+      },
+      {
         "tool": "meetbytime",
         "label": "Where can two friends meet with less waiting?",
         "help": "Set a departure time and open both itineraries for the earliest meeting. Choose Fairer journeys and allow a few extra minutes. Check how the wait changes for the person who arrives first.",

@@ -6765,7 +6765,7 @@
   {
     "id": "ferryrecord",
     "title": "Ferry Record",
-    "description": "Compare BC Ferries traffic, route earnings, public funding and cancellation fees. Find sailing schedules and operator updates in eight Canadian provinces.",
+    "description": "Compare BC Ferries traffic and finances, explore Nova Scotia ferry ridership, budgets and repairs, and find schedules across eight provinces.",
     "category": "places",
     "tags": [
       "BC Ferries",
@@ -6787,7 +6787,20 @@
       "route earnings",
       "ferry subsidies",
       "cancellation penalties",
-      "operating expenses"
+      "operating expenses",
+      "Nova Scotia",
+      "ferry ridership",
+      "ferry maintenance",
+      "Tancook Island",
+      "Petit Passage",
+      "LaHave",
+      "Country Harbour",
+      "Englishtown",
+      "Little Narrows",
+      "Pictou Island",
+      "Grand Passage",
+      "Petite Passage",
+      "NS ferries"
     ],
     "icon": "route",
     "url": "/ferryrecord/",
@@ -6796,7 +6809,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC Ferries reports supply quarterly traffic, annual route statements and the contract fee reduction schedule. The optional sailing lookup uses an unofficial feed. Crossing guides link to operators.",
+      "detail": "BC Ferries reports cover traffic, route finances and contract fees. Nova Scotia releases and budgets cover historical ferry service and maintenance. Sailing guides link to operators. Optional BC lookup uses an unofficial feed.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -6829,14 +6842,18 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island. Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions."
+      "note": "Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island. Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions. In Nova Scotia ferries, compare Petit Passage in 2018–19 and 2019–20. The contribution changes from $15.86 per passenger to $29.48 per vehicle. Open a year to check the units, then compare the original budget with the later forecast."
     },
-    "task_label": "B.C. ferry traffic history and Canadian sailing status",
+    "task_label": "B.C. and Nova Scotia ferry records and Canadian sailing information",
     "result_directory": {
       "path": "routes/",
       "title": "B.C. ferry traffic histories and ferry operator sailing information"
     },
     "use_cases": [
+      {
+        "path": "nova-scotia/",
+        "title": "Nova Scotia ferry ridership, costs and budgets from Tancook Island to Little Narrows"
+      },
       {
         "path": "route-finances/",
         "title": "Which BC Ferries routes make money? Compare earnings and cancellation fees"
