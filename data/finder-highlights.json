@@ -5283,5 +5283,35 @@
       "Trafiklab Regional",
       "departure forecasts"
     ]
+  },
+  {
+    "href": "/transitreceipt/forecasts/?city=portland",
+    "title": "How did Portland arrival estimates compare with the timetable?",
+    "aliases": [
+      "Portland Oregon",
+      "TriMet",
+      "Portland transit forecasts",
+      "arrival times"
+    ]
+  },
+  {
+    "href": "/transitreceipt/forecasts/?city=helsinki",
+    "title": "Which Helsinki departures were forecast earlier or later than scheduled?",
+    "aliases": [
+      "Helsinki Finland",
+      "HSL",
+      "Digitransit",
+      "Helsinki departures"
+    ]
+  },
+  {
+    "href": "/transitreceipt/forecasts/?city=stockholm",
+    "title": "How far apart were Stockholm departure forecasts and scheduled times?",
+    "aliases": [
+      "Stockholm Sweden",
+      "SL",
+      "GTFS Sweden 3",
+      "Trafiklab Stockholm"
+    ]
   }
 ]

@@ -92,6 +92,10 @@ function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
   if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_STATIC_KEY')return 'Check the GTFS Regional Static key. This check uses the regional timetable product.';
   if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_RT_KEY')return 'Check the GTFS Regional Realtime key and operator access. The KoDa and Sweden 3 products use separate subscriptions.';
+  if(s==='rejected'&&row.key==='TRIMET_APP_ID')return 'Check the Portland developer appID and access to the Arrivals web service.';
+  if(s==='rejected'&&row.key==='DIGITRANSIT_SUBSCRIPTION_KEY')return 'Check that the Digitransit subscription key is active for HSL routing queries.';
+  if(s==='rejected'&&row.key==='TRAFIKLAB_SWEDEN3_STATIC_KEY')return 'Use the GTFS Sweden 3 Static subscription for the national timetable. GTFS Regional and KoDa use different keys.';
+  if(s==='rejected'&&row.key==='TRAFIKLAB_SWEDEN3_RT_KEY')return 'Check the GTFS Sweden 3 Realtime subscription for SL trip updates. The Regional subscription covers a different feed.';
   if(s!=='rejected'||!row.missing)return states[s][1];
   if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
   if(row.key.includes('NSW_FUEL_API_KEY'))return 'Use the API key and secret from the same NSW Fuel application. Leave out the combined Authorization Header and WaterInsights credentials.';

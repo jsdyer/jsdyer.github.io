@@ -1530,7 +1530,7 @@ def ferryrecord(page, expect):
 
 
 def transitreceipt(page, expect):
-    """Check Halifax bus gaps and a Hamburg station plan, then compare Uppsala departures with the saved forecasts."""
+    """Check Halifax bus gaps and a Hamburg station plan, then compare four cities’ forecasts against the saved trips."""
     home = page.url
     page.click("#more-tools > summary")
     page.click('#world-tabs a[href="./gaps/"]')
@@ -1583,6 +1583,47 @@ def transitreceipt(page, expect):
     bars.nth(bucket).click()
     expect(bars.nth(bucket)).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#shown")).to_contain_text(f"of {totals[bucket]:,} matched trip")
+    page.goto(home, wait_until="domcontentloaded")
+    page.click("#more-tools > summary")
+    for city, zone in (("portland", "America/Los_Angeles"), ("helsinki", "Europe/Helsinki"),
+                       ("stockholm", "Europe/Stockholm")):
+        path = f"/transitreceipt/data/world/{city}.json"
+        with page.expect_response(lambda response: urlsplit(response.url).path == path) as fetch:
+            if city == "portland":
+                page.click('#world-tabs a[href="./forecasts/"]')
+            else:
+                page.click(f'#cities [data-city="{city}"]')
+        doc = fetch.value.json()
+        assert doc["city"] == city
+        expect(page.locator(f'#cities [data-city="{city}"]')).to_have_attribute("aria-current", "page")
+        expect(page.locator("#checks li")).to_have_count(len(doc["sources"]))
+        sample = doc["sample"]
+        if doc["issue"] or any(r["status"] != "ok" for r in doc["sources"].values()):
+            expect(page.locator("#notice.alert")).to_be_visible()
+        if not sample:
+            assert doc["issue"] or any(r["status"] != "ok" for r in doc["sources"].values())
+            expect(page.locator("#board")).to_be_hidden()
+            continue
+        trips = sample["rows"]
+        assert len(trips) == min(sample["total"], 100) > 0
+        expect(page.locator("#rows li")).to_have_count(len(trips))
+        if len(trips) < sample["total"]:
+            expect(page.locator("#notice")).to_contain_text(f'100 of {sample["total"]}')
+        page.select_option("#sort", "gap")
+        first = min(trips, key=lambda r: (-abs(r["forecast"] - r["scheduled"]), r["forecast"]))
+        page.select_option("#route", first["route"])
+        times = [r for r in trips if r["route"] == first["route"]]
+        gaps = [r["forecast"] - r["scheduled"] for r in times]
+        counts = [sum(d < 0 for d in gaps), gaps.count(0), sum(d > 0 for d in gaps)]
+        expect(page.locator("#bins b")).to_have_text(list(map(str, counts)))
+        top = page.locator("#rows li").first
+        expect(top.locator(".identity strong")).to_have_text(first["stop"])
+        expect(top.locator(".time b")).to_have_text([
+            datetime.fromtimestamp(first[k], ZoneInfo(zone)).strftime("%H:%M:%S")
+            for k in ("scheduled", "forecast")])
+        page.locator("#bins button").nth(counts.index(max(counts))).click()
+        expect(page.locator("#rows li")).to_have_count(max(counts))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def fuelwindow(page, expect):

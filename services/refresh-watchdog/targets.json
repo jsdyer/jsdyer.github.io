@@ -7889,12 +7889,41 @@
           "precision": "timestamp",
           "max_age_seconds": 151200,
           "cache_max_age_seconds": 86400
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/portland.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Portland arrival forecasts checked",
+          "precision": "timestamp",
+          "max_age_seconds": 14400
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Helsinki HSL departure forecasts checked",
+          "precision": "timestamp",
+          "max_age_seconds": 14400
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/stockholm.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Stockholm SL timetable and departure forecasts checked",
+          "precision": "timestamp",
+          "max_age_seconds": 151200,
+          "cache_max_age_seconds": 86400
         }
       ],
       "collection_steps": [
         "Collect and preserve source receipts",
         "Collect transit route snapshots and directories",
-        "Match Uppsala forecasts to the Regional timetable"
+        "Match Uppsala forecasts to the Regional timetable",
+        "Compare Portland, Helsinki and Stockholm forecasts with schedules"
       ]
     },
     {

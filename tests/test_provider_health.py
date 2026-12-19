@@ -28,7 +28,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),34)
+        self.assertEqual(len(h.MANIFEST),38)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
         self.assertEqual(len(set(paths)),14)
@@ -56,6 +56,24 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(complete[name]['hours'],42)
         self.assertEqual(complete[key]['label'],complete[secret]['label'])
         self.assertNotEqual(complete[static]['label'],complete[realtime]['label'])
+
+    def test_transit_forecasts_fail_independently_and_age_on_their_own_cadences(self):
+        products={'TRIMET_APP_ID':4, 'DIGITRANSIT_SUBSCRIPTION_KEY':4,
+                  'TRAFIKLAB_SWEDEN3_STATIC_KEY':42, 'TRAFIKLAB_SWEDEN3_RT_KEY':42}
+        specs={s[2]:s for s in h.MANIFEST if s[2] in products}
+        self.assertEqual(set(specs),set(products))
+        self.assertEqual({h.endpoint(s[0],s[4]) for s in specs.values()},
+                         {'https://coolcode.ca/transitreceipt/api-health.json'})
+        self.assertEqual(len({s[1] for s in specs.values()}),4)
+        for key,hours in products.items():
+            self.assertEqual(specs[key][3],hours)
+            self.assertEqual(self.sample(spec=specs[key],delta=-hours)['status'],'ok')
+            self.assertEqual(self.sample(spec=specs[key],delta=-hours-1)['status'],'stale')
+            rows=[self.sample('rejected' if k==key else 'ok',spec=s) for k,s in specs.items()]
+            checks=list(v.provider_checks(rows))
+            self.assertEqual(len(checks),4)
+            self.assertEqual([r['key'] for r in checks if r['state']=='failed'],[key])
+            self.assertEqual(sum(r['state']=='pass' for r in checks),3)
 
     def test_unavailable_does_not_suppress_rejection(self):
         good=self.sample(delta=-3)

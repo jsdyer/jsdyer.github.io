@@ -71,15 +71,24 @@ class OperationsTests(unittest.TestCase):
         transit = next(item for item in targets if item['repo'] == 'jsdyer/transitreceipt'
                        and item['workflow'] == 'pages.yml')
         probes = {p['url'].split('/data/')[-1]: p for p in transit['freshness']}
-        # Only the daily Swedish match, local-day boards and performance
+        # Only the daily Swedish products, local-day boards and performance
         # history can predate an hourly collection by up to one day.
         self.assertEqual({key: p['cache_max_age_seconds'] for key, p in probes.items()
                           if 'cache_max_age_seconds' in p},
-                         {'world/sweden.json': 86400, 'world/performance.json': 86400,
+                         {'world/sweden.json': 86400, 'world/stockholm.json': 86400,
+                          'world/performance.json': 86400,
                           'schedule-status.json': 86400})
         # A failed attempt must not make a retained forecast appear fresher.
         self.assertEqual(probes['world/sweden.json']['json_path'], ['sample', 'checkedAt'])
         self.assertEqual(probes['world/sweden.json']['max_age_seconds'], 42 * 3600)
+        # No service can be a valid result. Probe collection cadence; Admin
+        # reads each product's status independently of saved forecasts.
+        for city, hours in [('portland', 4), ('helsinki', 4), ('stockholm', 42)]:
+            probe = probes[f'world/{city}.json']
+            self.assertEqual(probe['json_path'], ['checkedAt'])
+            self.assertEqual(probe['max_age_seconds'], hours * 3600)
+        self.assertIn('Compare Portland, Helsinki and Stockholm forecasts with schedules',
+                      transit['collection_steps'])
 
     def test_new_repository_cannot_be_forgotten(self):
         self.tools.append({'id': 'another-real-tool', 'source': 'https://github.com/jsdyer/another-real-tool'})
