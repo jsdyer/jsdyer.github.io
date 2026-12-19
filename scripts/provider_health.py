@@ -62,6 +62,21 @@ def date(s):
     return None
 
 
+def consistent_pair(spec, rows, at):
+    """A rotating client ID and its secret must pass in the same request."""
+    slug,label,key,_,host=spec
+    for tool,product,peer,_,source in MANIFEST:
+        if (tool,product,source)!=(slug,label,host) or key==peer:
+            continue
+        matches=[r for r in rows or [] if isinstance(r,dict) and r.get('key')==peer]
+        if len(matches)!=1:
+            return False
+        r=matches[0]
+        if r.get('status')!='ok' or date(r.get('checkedAt'))!=at or date(r.get('lastSuccessAt'))!=at:
+            return False
+    return True
+
+
 def normalize(spec, rows, old, now):
     slug,label,key,hours,host=spec
     found=[r for r in rows or [] if isinstance(r,dict) and r.get('key')==key]
@@ -76,7 +91,7 @@ def normalize(spec, rows, old, now):
         (at is None and (r.get('checkedAt') is not None or status not in ('missing','pending'))) or
         (good is None and r.get('lastSuccessAt') is not None) or
         (good and (good>now or (at and good>at))) or (at and at>now) or
-        (status=='ok' and (not good or at!=good))):
+        (status=='ok' and (not good or at!=good or not consistent_pair(spec,rows,at)))):
         status='unreadable'
     elif prior and at and (at<prior or (status=='ok' and old.get('blocked') and at<=prior)):
         status='rollback'

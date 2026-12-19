@@ -18,10 +18,12 @@ class ProviderTests(unittest.TestCase):
         return h.normalize(spec,[r],old or {},self.now)
 
     def test_dedicated_destinations(self):
-        self.assertEqual(len(set(s[2] for s in h.MANIFEST)),16)
+        self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
+        self.assertEqual(len(h.MANIFEST),22)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),8)
+        self.assertEqual(len(set(paths)),10)
+        self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
 
     def test_unavailable_does_not_suppress_rejection(self):
@@ -50,11 +52,11 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(self.sample(delta=-5)['status'],'stale')
 
     def test_initial_setup_differs_from_regression(self):
-        spec=h.MANIFEST[10]
+        spec=next(row for row in h.MANIFEST if row[2]=='SWEDAVIA_FLIGHTINFO_KEY')
         self.assertEqual(self.sample('missing',spec=spec,checkedAt=None)['status'],'setup')
         old=self.sample(spec=spec,delta=-2)
         self.assertEqual(self.sample('missing',spec=spec,old=old,checkedAt=None)['state'],'failed')
-        self.assertEqual(self.sample('missing',spec=h.MANIFEST[-1])['status'],'optional')
+        self.assertEqual(self.sample('missing',spec=next(row for row in h.MANIFEST if row[2]=='OPENFIGI_API_KEY'))['status'],'optional')
         self.assertEqual(self.sample('missing')['state'],'failed')
         pending=self.sample('pending',spec=spec,checkedAt=None)
         later=h.normalize(spec,[pending],pending,self.now+timedelta(hours=20))
@@ -72,3 +74,33 @@ class ProviderTests(unittest.TestCase):
                 self.assertEqual(old['tools'][self.spec[0]]['source'],'failed')
         self.assertFalse(old['open'])
         self.assertEqual(old['recovered'][0]['key'],'api/'+self.spec[2])
+
+    def test_one_incident_requires_two_matching_successes_to_clear(self):
+        pair=[s for s in h.MANIFEST if s[2].startswith('RTE_')]
+        self.assertEqual(len(pair),2)
+        def at(hours):
+            return (self.now+timedelta(hours=hours)).isoformat()
+        def receipt(i,hours,status='ok'):
+            return dict(key=pair[i][2],status=status,checkedAt=at(hours),
+                        lastSuccessAt=at(hours if status=='ok' else -6))
+        def check(rows,old=None):
+            return [h.normalize(s,rows,(old or [{},{}])[i],self.now) for i,s in enumerate(pair)]
+        def assess(rows,hours,previous=None):
+            return v.assess([dict(id='gridpulse',access='browser',url='/gridpulse/')],
+                     dict(checked_at=at(hours)),h.date(at(hours)),{},{},{},previous,credentials=rows)
+        bad=check([receipt(i,-5,'rejected') for i in range(2)])
+        report=assess(bad,-5)
+        self.assertEqual(len(report['open']),1)
+        self.assertIn('RTE_CLIENT_ID + RTE_CLIENT_SECRET',report['open'][0]['key'])
+        for rows in [[receipt(0,-4)],[receipt(0,-4),receipt(1,-3)],
+                     [receipt(0,-4),receipt(1,-4),receipt(1,-4)]]:
+            failed=check(rows,bad)
+            self.assertEqual([row['blocked'] for row in failed],['rejected']*2)
+            self.assertEqual(len(assess(failed,-2,report)['open']),1)
+        incomplete=check([receipt(0,-2,'pending'),receipt(1,-2,'missing')],bad)
+        self.assertIn('Missing RTE_CLIENT_SECRET.',next(v.provider_checks(incomplete))['detail'])
+        good=check([receipt(i,0) for i in range(2)],incomplete)
+        final=assess(good,0,report)
+        self.assertFalse(final['open'])
+        self.assertEqual(len(final['recovered']),1)
+        self.assertEqual(len(final['credentials']),2)

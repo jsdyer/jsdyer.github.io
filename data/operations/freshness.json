@@ -5927,5 +5927,36 @@
         "label": "DataStream comparison"
       }
     ]
+  },
+  "jsdyer/census-lens/api-refresh.yml": {
+    "collection_steps": [
+      "Retrieve and validate municipal population"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/census-lens/data/poland.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "Statistics Poland municipal population"
+      }
+    ]
+  },
+  "jsdyer/exportneighbours/wto.yml": {
+    "collection_steps": [
+      "Check WTO time series",
+      "Refresh independent OECD–WTO comparison"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/exportneighbours/mirror/edition.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "OECD–WTO services"
+      }
+    ]
   }
 }

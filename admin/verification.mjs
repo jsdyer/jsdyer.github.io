@@ -1,3 +1,4 @@
+import {providerRows} from './provider-health.mjs';
 import {catalogueLink} from './tool-link.mjs';
 
 const stages = {
@@ -98,7 +99,7 @@ function evidence(container, stage, entry, data, report, guide) {
   if(stage==='source'){
     if(guide?.detail)container.append(node('p',guide.detail));
     const providers=(Array.isArray(data.credentials)?data.credentials:[]).filter(k=>k.tool===id);
-    for(const check of providers){
+    for(const check of providerRows(providers, Date.parse(data.checked_at))){
       const row=line(container,check.label+' · '+check.key,
         check.detail+' Last attempt '+when(check.checkedAt)+' · Last success '+when(check.lastSuccessAt));
       const action=node('a','Review API keys →'); action.href='#api-keys'; row.append(action);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {providerSummary,readReceipt} from '../admin/provider-health.mjs';
+import {providerRows,providerSummary,readReceipt} from '../admin/provider-health.mjs';
 const now=Date.UTC(2026,11,19,8);
 const spec=['transitreceipt','GO Transit','METROLINX_API_KEY',4,'github'];
 const at=d=>new Date(now+d*3600000).toISOString();
@@ -32,4 +32,21 @@ test('Untrusted fields are not copied into the diagnostic result',()=>{
     assert.equal(receipt.status,'unreadable');
     assert.doesNotMatch(JSON.stringify(receipt),/private/);
   }
+});
+test('A credential pair has one alert and needs a simultaneous successful response to recover',()=>{
+  const specs=['ID','SECRET'].map(s=>['gridpulse','RTE','RTE_CLIENT_'+s,42,'github']);
+  const read=(receipts,old=[])=>specs.map((s,i)=>readReceipt(s,receipts,old[i],now,false,specs));
+  const failed=read(specs.map(s=>row('rejected',-4,s)));
+  assert.equal(providerSummary({rows:failed,at:at(0)},now).label,'1 failed');
+  const [a,b]=specs.map(s=>row('ok',0,s));
+  for(const incoming of [[a],[a,b,b],[a,row('ok',-2,specs[1])],[a,{...b,lastSuccessAt:null}]]){
+    const rows=read(incoming,failed);
+    assert.ok(rows.every(r=>r.blocked==='rejected'));
+    assert.equal(providerSummary({rows,at:at(0)},now).level,'urgent');
+  }
+  const partial=read([row('pending',-1,specs[0]),row('missing',-1,specs[1])],failed);
+  assert.deepEqual(providerRows(partial,now)[0].missing,['RTE_CLIENT_SECRET']);
+  const summary=providerSummary({rows:read([a,b],partial),at:at(0)},now);
+  assert.equal(summary.level,'quiet');
+  assert.match(summary.note,/2 credentials · 1 provider check/);
 });

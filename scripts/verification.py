@@ -100,6 +100,28 @@ def inspect_workflow(row, signal, previous, now):
                confirmed_at=verified)
 
 
+def provider_checks(receipts):
+    """Retain individual credential evidence but count one incident per provider product."""
+    groups=defaultdict(list)
+    for row in receipts or ():
+        groups[(row['tool'],row['label'],row['host'])].append(row)
+    for group in groups.values():
+        if len(group)==1:
+            yield group[0]
+            continue
+        worst=min(group,key=lambda r:(ORDER.index(r['state']),
+                     r['status']!='missing',r.get('blocked')!='missing',r.get('blocked')!='rejected'))
+        missing=[r['key'] for r in group if r['status']=='missing']
+        keys=' + '.join(r['key'] for r in group)
+        if missing:
+            detail='Missing '+', '.join(missing)+'. Check the repository secrets.'
+        elif worst['status']=='rejected':
+            detail='Access refused for the pair. Check both credentials and the product subscription.'
+        else:
+            detail=worst['detail']
+        yield dict(worst,key=keys,detail=detail)
+
+
 def assess(tools, report, now, delivery, editions, samples, previous=None, renders=None, credentials=None):
     """One record per tool, one independent incident per failing check, regardless of display order."""
     checked = report['checked_at']
@@ -116,6 +138,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None, rende
     visits = report.get('visitor_checks') or {}
     renders = renders or {}
     active, resolved, results = [], [], {}
+    checks=list(provider_checks(credentials))
     for tool in tools:
         slug = tool['id']
         mode = tool.get('data_info', {}).get('mode')
@@ -138,7 +161,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None, rende
                    0 <= age(now, confirmed_at) < age(now, earlier['last'])))):
                 resolved.append({**earlier, 'cleared': at})
                 before.pop((stage, key))
-        for receipt in credentials or []:
+        for receipt in checks:
             if receipt['tool'] == slug:
                 signal('source', 'api/'+receipt['key'], receipt['state'],
                        receipt['label']+' · '+receipt['key']+' · '+receipt['detail'])
@@ -271,7 +294,7 @@ def record(tools, report, previous, page_future, edition_future, directory, now,
             # Use only catalogue IDs, fixed stages and thresholds in workflow annotations.
             level = ('first flag','24 hours','72 hours','7 days')[tier]
             print(f"::warning title=Verification ({level})::{issue['tool']} · {issue['stage']} · https://coolcode.ca/admin/?tool={issue['tool']}#verification")
-    for check in data['credentials']:
+    for check in provider_checks(data['credentials']):
         if check['state']=='failed':
-            print(f"::error title=API check failed::{check['key']} · {check['status']} · https://coolcode.ca/admin/#api-keys")
+            print(f"::error title=API check failed::{check['key']} · {check['blocked'] or check['status']} · https://coolcode.ca/admin/#api-keys")
     report_summary(data)

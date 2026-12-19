@@ -59,9 +59,11 @@ def check_api_keys(browser, base):
     def ago(days):
         return (now-timedelta(days=days)).isoformat()
     key=specs[0][2]
-    valid=[dict(key=k,checkedAt=ago(0),lastSuccessAt=ago(0),status='ok') for _,_,k,_,_ in specs]
+    valid=[dict(key=k,checkedAt=ago(.025),lastSuccessAt=ago(.025),status='ok') for _,_,k,_,_ in specs]
     failed=[dict(key=key,checkedAt=ago(3),lastSuccessAt=ago(4),status='rejected',blocked='rejected'),*valid[1:]]
     report=dict(checked_at=ago(0),verification=dict(version=1,checked_at=ago(0),credentials=failed))
+    count=len({(t,label,h) for t,label,_,_,h in specs})
+    paths=len({(h,t if h=='github' else '') for t,_,_,_,h in specs})
     for width in (360,1280):
         context=browser.new_context(viewport={'width':width,'height':900},service_workers='block')
         page=context.new_page()
@@ -89,7 +91,7 @@ def check_api_keys(browser, base):
         }"""
         page.evaluate(await_panel,report)
         expect(page.locator('#api-key-panel')).to_have_attribute('open','')
-        expect(page.locator('#api-results article')).to_have_count(len(specs))
+        expect(page.locator('#api-results article')).to_have_count(count)
         expect(page.locator('#attention-list li[data-level=urgent]')).to_contain_text(key)
         page.select_option('#api-filter','credentials')
         row=page.locator('#api-results article')
@@ -103,10 +105,41 @@ def check_api_keys(browser, base):
             expect(page.locator('#api-latest')).to_be_enabled()
             expect(row).to_have_count(0 if payload else 1)
         expect(page.locator('#api-alert')).to_be_empty()
+        payload=[dict(r,checkedAt=ago(.01),status='missing' if r['key']=='NSW_WATER_API_KEY' else 'pending')
+                 if r['key'].startswith('NSW_WATER_') else r for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(row).to_have_count(1)
+        expect(row).to_contain_text('Missing NSW_WATER_API_KEY.')
+        expect(row.locator('code')).to_contain_text('NSW_WATER_API_SECRET')
+        expect(row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/riverpulse/settings/secrets/actions')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        payload=[dict(r,checkedAt=ago(.005),status='rejected') if r['key'].startswith('RTE_CLIENT_')
+                 else dict(r,checkedAt=ago(.005),status='upstream') if r['key']=='WTO_API_KEY'
+                 else dict(r,checkedAt=ago(.005),lastSuccessAt=ago(.005)) for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(page.locator('#api-alert')).to_contain_text('2 provider checks failed.')
+        expect(row).to_have_count(1)
+        expect(row).to_contain_text('RTE_CLIENT_ID + RTE_CLIENT_SECRET')
+        expect(row).to_contain_text('Check its Actual Generation subscription')
+        page.select_option('#api-filter','attention')
+        expect(row).to_have_count(2)
+        outage=row.filter(has_text='WTO_API_KEY')
+        expect(outage).to_contain_text('Provider unavailable')
+        expect(outage.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/exportneighbours/actions/workflows/wto.yml')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        payload=[dict(r,checkedAt=ago(0),lastSuccessAt=ago(0)) for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(row).to_have_count(0)
+        expect(page.locator('#api-alert')).to_be_empty()
         page.select_option('#api-filter','pass')
+        page.fill('#api-search','PL_BDL')
+        expect(row.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/census-lens/actions/workflows/api-refresh.yml')
         page.fill('#api-search','swedavia')
         expect(row).to_have_count(3)
-        assert len(requests)==16 and not errors,(len(requests),errors)
+        assert len(requests)==5*paths and not errors,(len(requests),errors)
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
         context.close()

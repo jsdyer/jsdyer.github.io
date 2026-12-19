@@ -10,6 +10,77 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def riverpulse(page, expect):
+    """Open WaterNSW, choose a month and check a dam’s percentage and megalitres against the saved observation."""
+    page.locator('a[href$="nsw/"]').first.click()
+    expect(page.locator('#month option')).to_have_count(12)
+    sample = page.evaluate("() => fetch('../nsw.json',{mode:'same-origin',credentials:'omit'}).then(r=>r.json())")
+    # Pick an observed month, never turn a gap in a rolling window into zero.
+    start = date.fromisoformat(sample["start"])
+    periods = [date(start.year + m // 12, m % 12 + 1, 1).isoformat()
+               for m in range(start.month-1, start.month+23)]
+    site, month, ml, pct = next(r for r in sample["rows"] if r[1] in periods[12:] and None not in r)
+    page.select_option("#month", str(periods.index(month)-12))
+    card = page.locator("#sites article").filter(has_text="ID "+site)
+    expect(card.locator("strong")).to_have_text(f"{pct:,.2f}".rstrip("0").rstrip(".")+"%")
+    page.click("#volume")
+    expect(card.locator("strong")).to_have_text(f"{ml:,.2f}".rstrip("0").rstrip(".")+" ML")
+
+
+def census_lens(page, expect):
+    """Switch two Polish municipalities from population totals to the share aged 70 and over for the same year."""
+    page.locator('a[href$="poland/"]').first.click()
+    expect(page.locator("#cards .big")).to_have_count(2)
+    page.select_option("#metric","total")
+    totals = [int(x.replace(",","")) for x in page.locator("#cards .big").all_text_contents()]
+    row = page.locator("#series tr.selected td")
+    expect(row).to_have_text([f"{n:,}" for n in totals])
+    page.select_option("#metric","olderCount")
+    aged = [int(x.replace(",","")) for x in row.all_text_contents()]
+    page.select_option("#metric","older")
+    assert len(aged)==len(totals)==2 and len(set(totals))==2
+    for i, (over, total) in enumerate(zip(aged, totals)):
+        assert 0 < over < total
+        assert abs(float(row.nth(i).inner_text().rstrip("%"))-100*over/total) <= 0.050001
+
+
+def gridpulse(page, expect):
+    """Open France, jump to peak solar production and check the reading against all intervals of that Paris day."""
+    page.locator('a[href$="france/"]').first.click()
+    expect(page.locator("#panel")).to_be_visible()
+    # The fallback and the authenticated feed can have different resolutions.
+    page.select_option("#first", "SOLAR")
+    page.click("#latest")
+    page.click("#peak")
+    cells = page.locator("tbody tr td:nth-child(2)").all_text_contents()
+    values = [float(s.replace(",", "")) for s in cells if s and s != "—"]
+    assert len(values) >= 21
+    peak = page.locator("#values strong").first.inner_text()
+    assert peak.endswith(" MW") and float(peak[:-3].replace(",", "")) == max(values)
+    chosen = int(page.input_value("#cursor"))
+    expect(page.locator("#when")).to_have_text(page.locator("tbody tr").nth(chosen).locator("td").first.text_content())
+
+
+def exportneighbours(page, expect):
+    """Switch from travel to transport with the UK and select a year in the published services comparison."""
+    page.locator('a[href$="mirror/"]').first.click()
+    page.select_option("#partner", "GBR")
+    page.select_option("#service", "SC")
+    years = page.locator("#year option")
+    assert years.count() > 1
+    page.select_option("#year", index=1)
+    year = int(page.input_value("#year"))
+    expect(page.locator("#history tr.active th")).to_have_text(str(year))
+    sample = page.evaluate("() => fetch('./edition.json',{mode:'same-origin',credentials:'omit'}).then(r=>r.json())")
+    values = [r[3:] for r in sample["rows"] if r[:3]==["GBR","SC",year]]
+    assert len(values) == 1
+    exports, imports = values[0]
+    for name, value in [("exports", exports), ("imports", imports), ("gap", imports-exports)]:
+        text = page.locator("#"+name).inner_text()
+        assert text.endswith(" million USD") and abs(float(text.split()[0].replace(",", ""))-value) <= .005001
+    expect(page.locator("#source-note")).to_contain_text("WTO")
+
+
 def tickercheck(page, expect):
     """Check RY's share class across two markets and compare IBM's depositary receipt with common stock."""
     expect(page.locator("#conclusion")).to_contain_text("Same share class")
@@ -1559,7 +1630,8 @@ CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryr
          "cinematrail": cinematrail, "moneyplayground": moneyplayground,
          "mealreceipt": mealreceipt, "cardchronicle": cardchronicle, "bricktimeline": bricktimeline,
          "gateclock": gateclock, "tickercheck": tickercheck, "skilloverlap": skilloverlap,
-         "achievementatlas": achievementatlas}
+         "achievementatlas": achievementatlas, "riverpulse": riverpulse, "census-lens": census_lens,
+         "gridpulse": gridpulse, "exportneighbours": exportneighbours}
 
 
 def public_file(route):

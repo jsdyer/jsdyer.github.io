@@ -998,16 +998,25 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "api-refresh.yml",
+        "crons": [
+          "37 11 * * 1"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "pages.yml",
         "crons": [
           "18 9 20 2,5,8,11 *"
         ],
         "inputs": {
+          "bdl_only": "false",
           "full_bulk_download": "false"
         }
       }
     ],
     "guarded_paths": [
+      ".github/workflows/api-refresh.yml",
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -1876,11 +1885,19 @@
           "36 12 * * 2"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "wto.yml",
+        "crons": [
+          "37 10 * * 2"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
-      ".github/workflows/schedule-guard.yml"
+      ".github/workflows/schedule-guard.yml",
+      ".github/workflows/wto.yml"
     ]
   },
   {

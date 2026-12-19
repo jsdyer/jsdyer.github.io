@@ -25,7 +25,7 @@ const stamp=t=>typeof t==='string'&&/^\d{4}-\d\d-\d\dT.+(Z|[+-]\d\d:\d\d)$/.test
 const category=s=>['missing','rejected'].includes(s)?'credentials':s==='setup'||s==='pending'?'setup':s==='ok'?'pass':'other';
 const src=['ok','missing','rejected','quota','upstream','invalid','pending'];
 
-export function readReceipt(spec,received,prior,now=Date.now(),saved=false){
+export function readReceipt(spec,received,prior,now=Date.now(),saved=false,specs=[spec]){
   const [tool,label,key,hours,location]=spec;
   const matches=Array.isArray(received)?received.filter(r=>r?.key===key):[];
   const raw=matches.length===1?matches[0]:{};
@@ -38,6 +38,15 @@ export function readReceipt(spec,received,prior,now=Date.now(),saved=false){
   if(bad||!(saved?Object.hasOwn(states,status):src.includes(status)))status='unreadable';
   else if(Date.parse(checked)<Date.parse(prior?.checkedAt)||
     (blocked&&status==='ok'&&Date.parse(checked)<=Date.parse(prior?.checkedAt)))status='rollback';
+  if(status==='ok'){
+    // A partial or mismatched response cannot clear a failed pair.
+    for(const [id,product,peer,,where] of specs){
+      if(id!==tool||product!==label||where!==location||peer===key)continue;
+      const other=received.filter(r=>r?.key===peer);
+      if(other.length!==1||other[0].status!=='ok'||stamp(other[0].checkedAt)!==checked||
+          stamp(other[0].lastSuccessAt)!==checked)status='unreadable';
+    }
+  }
   const ignored=['rollback','unreadable'].includes(status);
   const checkedAt=(!ignored&&checked)||prior?.checkedAt||(saved?checked:null);
   const lastSuccessAt=((!ignored||saved)&&last&&!(Date.parse(last)<Date.parse(prior?.lastSuccessAt)))?last:prior?.lastSuccessAt||null;
@@ -49,9 +58,37 @@ export function readReceipt(spec,received,prior,now=Date.now(),saved=false){
   return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked};
 }
 
+// Each pair authenticates one request. Keep every name searchable without counting the error twice.
+export function providerRows(rows,now=Date.now()){
+  const grouped=new Map();
+  for(const row of rows){
+    const id=JSON.stringify([row.tool,row.label,row.location??row.host]);
+    if(!grouped.has(id))grouped.set(id,[]);
+    grouped.get(id).push(row);
+  }
+  return [...grouped.values()].map(group=>{
+    if(group.length===1)return group[0];
+    const missing=group.filter(r=>r.status==='missing').map(r=>r.key);
+    const first=group.slice().sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)))[0];
+    const row=group.find(r=>r.status==='missing')||first;
+    const last=group[0].lastSuccessAt;
+    const detail=missing.length?'Missing '+missing.join(', ')+'. Check the repository secrets.':row.detail;
+    return {...row,key:group.map(r=>r.key).join(' + '),missing,detail,
+      lastSuccessAt:group.every(r=>r.lastSuccessAt===last)?last:null};
+  });
+}
+
+function guidance(row,s){
+  if(row.missing?.length)return 'Missing '+row.missing.join(', ')+'. Check the repository secrets.';
+  if(s!=='rejected'||!row.missing)return states[s][1];
+  if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
+  if(row.key.includes('NSW_WATER_API_KEY'))return 'Use the API key and secret from the same WaterInsights application. Leave out the combined Authorization Header.';
+  return 'Access refused for the pair. Check both credentials and the product subscription.';
+}
+
 export function providerSummary(data,now=Date.now()){
   const {rows,at}=data, late=!stamp(at)||now-Date.parse(at)>7200000||Date.parse(at)>now+300000;
-  const ordered=rows.slice().sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
+  const ordered=providerRows(rows,now).sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
   const failures=ordered.filter(r=>fail(statusOf(r,now)));
   const waiting=ordered.filter(r=>needs(statusOf(r,now)));
   const warning=late?'Monitor overdue or unavailable. Last recorded results are shown.':'';
@@ -59,7 +96,7 @@ export function providerSummary(data,now=Date.now()){
     label:failures.length?failures.length+' failed':late?'Unknown':waiting.length?waiting.length+' to review':'Clear',
     text:waiting.slice(0,3).map(r=>r.label+' · '+states[statusOf(r,now)][0]+' · '+r.key).join('\n')||
       (late?'No current verification.':'No credential failures in the recorded checks.'),
-    note:rows.length+' credentials · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning};
+    note:rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning};
 }
 
 function child(tag,txt,cls=''){
@@ -93,10 +130,11 @@ export function initializeProviders(session,catalog,notify){
     }
     const now=Date.now(),summary=providerSummary(data,now);
     el('summary').textContent=(data.direct?'Read directly · ':'Saved monitor · ')+summary.note;
-    const failures=data.rows.filter(r=>fail(statusOf(r,now))).length;
+    const checks=providerRows(data.rows,now);
+    const failures=checks.filter(r=>fail(statusOf(r,now))).length;
     el('alert').textContent=[summary.warning,failures?failures+(failures===1?' provider check failed.':' provider checks failed.')+' Review the cause below before replacing a key.':''].filter(Boolean).join(' ');
     const list=document.createDocumentFragment(),q=search.value.trim().toLowerCase();
-    const rows=data.rows.slice().sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
+    const rows=checks.sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
     for(const r of rows){
       const s=statusOf(r,now),github=r.location==='github';
       if(filter.value!=='all'&&!(filter.value==='attention'&&needs(s))&&filter.value!==category(s))continue;
@@ -106,12 +144,13 @@ export function initializeProviders(session,catalog,notify){
       row.dataset.level=fail(s)?'urgent':needs(s)?'review':'quiet';
       identity.append(child('strong',states[s][0]),child('b',r.label+' · '+title),child('code',r.key),child('small',location));
       const extra=s!==r.status?' Latest receipt · '+states[r.status][0]+'.':'';
-      message.append(child('div',states[s][1]+extra),
+      const help=guidance(r,s);
+      message.append(child('div',help+extra),
         child('small','Last attempt · '+when(r.checkedAt)),child('small','Last success · '+when(r.lastSuccessAt)));
       if(r.checkedAt&&now-Date.parse(r.checkedAt)>r.hours*3600000&&s!=='stale')message.append(child('b','Check also overdue'));
       const repo='https://github.com/jsdyer/'+r.tool;
       if(github){
-        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh'})[r.tool]||'pages';
+        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto'})[r.tool]||'pages';
         actions.append(link('Secret settings',repo+'/settings/secrets/actions'),link('Collector runs',repo+'/actions/workflows/'+flow+'.yml'));
       }else actions.append(link('Worker settings','https://dash.cloudflare.com/?to=/:account/workers/services/view/'+host(r.location)+'/production/settings'));
       actions.append(link('Status file',url(r.tool,r.location)));
@@ -139,7 +178,7 @@ export function initializeProviders(session,catalog,notify){
     const rows=specs.map(spec=>{
       const [tool,,key,,h]=spec;
       const old=data?.rows.find(r=>r.key===key);
-      return readReceipt(spec,direct?docs.get(url(tool,h)):saved?v.credentials:null,old,now,!direct);
+      return readReceipt(spec,direct?docs.get(url(tool,h)):saved?v.credentials:null,old,now,!direct,specs);
     });
     data={rows,at,direct};notify(data);paint();
   }

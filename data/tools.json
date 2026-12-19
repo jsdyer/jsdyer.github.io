@@ -10730,14 +10730,20 @@
   {
     "id": "census-lens",
     "title": "Census Lens",
-    "description": "Compare 2021 Census community profiles or see how the numbers of children and seniors changed across Canadian metropolitan areas.",
+    "description": "Compare Canadian 2021 Census profiles, follow metropolitan age trends or compare age groups across Polish municipalities.",
     "category": "explorers",
     "tags": [
       "census",
       "housing",
       "population",
       "income",
-      "municipalities"
+      "municipalities",
+      "Poland",
+      "age",
+      "Statistics Poland",
+      "BDL",
+      "gmina",
+      "municipal population"
     ],
     "icon": "building-2",
     "url": "/census-lens/",
@@ -10746,7 +10752,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s 2021 Census Profile supplies community indicators. Table 17-10-0148-01 supplies annual July 1 age estimates for metropolitan areas and agglomerations.",
+      "detail": "Statistics Canada provides 2021 Census profiles and July 1 metropolitan estimates. Statistics Poland’s Local Data Bank supplies annual municipal age counts, checked weekly.",
       "cadence": "Quarterly",
       "probes": [
         {
@@ -10790,12 +10796,28 @@
           },
           "value": "2026-12-10",
           "count": 152
+        },
+        {
+          "url": "https://coolcode.ca/census-lens/data/poland.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Polish municipal age counts checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "municipal IDs"
+          },
+          "precision": "minute",
+          "value": "2026-12-19 07:52 UTC",
+          "count": 2555
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar."
+      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar. In Poland, compare the town of Bochnia with the rural municipality of the same name. Switch from the share of residents aged 0–14 to the number of residents aged 70 or more, then download both histories."
     },
     "task_label": "Canadian Community Census Comparison",
     "result_directory": {
@@ -10806,6 +10828,10 @@
       {
         "title": "2026 Census release dates by topic",
         "path": "2026-release-calendar.html"
+      },
+      {
+        "path": "poland/",
+        "title": "Compare population by age in Polish municipalities"
       }
     ]
   },
@@ -12104,7 +12130,19 @@
       "imports",
       "Michigan",
       "cross-border trade",
-      "customs"
+      "customs",
+      "WTO",
+      "OECD",
+      "trade in services",
+      "travel",
+      "transport",
+      "World Trade Organization",
+      "mirror trade",
+      "reported exports",
+      "reported imports",
+      "BaTIS",
+      "transport services",
+      "travel services"
     ],
     "icon": "chart-candlestick",
     "url": "/exportneighbours/",
@@ -12114,7 +12152,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Statistics Canada reports monthly domestic exports and imports by U.S. state, export destinations worldwide and annual interprovincial trade.",
+      "detail": "Statistics Canada reports merchandise and interprovincial trade. OECD–WTO data pair Canadian travel and transport exports with annual partner import figures.",
       "probes": [
         {
           "label": "Trade data retrieved",
@@ -12176,6 +12214,21 @@
             "end"
           ],
           "value": "1990-01–2026-10"
+        },
+        {
+          "label": "OECD–WTO services checked",
+          "url": "https://coolcode.ca/exportneighbours/mirror/edition.json",
+          "path": [
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "annual services pairs"
+          },
+          "value": "2026-12-19",
+          "count": 237
         }
       ]
     },
@@ -12186,7 +12239,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history."
+      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history. Open Services mirror to see what U.S. visitors spent in Canada from both countries’ perspectives. Choose transport to see a different sector. A gap is a reporting difference for one flow of services."
     },
     "task_label": "Canadian Provincial Exports by Destination",
     "result_directory": {
@@ -12201,6 +12254,10 @@
       {
         "title": "Trade between Canadian provinces and territories",
         "path": "interprovincial/"
+      },
+      {
+        "path": "mirror/",
+        "title": "Compare Canadian travel and transport services with partner reports"
       }
     ]
   },
@@ -15564,7 +15621,19 @@
       "Canada",
       "ECCC",
       "water",
-      "history"
+      "history",
+      "Norway",
+      "NVE",
+      "Urula",
+      "daily discharge",
+      "Australia",
+      "NSW",
+      "reservoirs",
+      "WaterNSW",
+      "NSW dams",
+      "Burrendong",
+      "Burrinjuck",
+      "Carcoar"
     ],
     "icon": "map",
     "url": "/riverpulse/",
@@ -15573,7 +15642,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Explore ECCC gauges in Canada and compare daily discharge at the NVE Urula station in Norway by calendar date.",
+      "detail": "Compare Canadian ECCC gauges, daily discharge at Norway’s Urula station and monthly storage at three WaterNSW dams in Australia.",
       "cadence": "Daily",
       "probes": [
         {
@@ -15596,18 +15665,39 @@
           },
           "value": "2026-12-18 15:56 UTC",
           "count": 3
+        },
+        {
+          "url": "https://coolcode.ca/riverpulse/nsw.json",
+          "path": [
+            "captured"
+          ],
+          "label": "WaterNSW monthly storage checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "monthly observations",
+            "measure": "length"
+          },
+          "value": "2026-12-19 07:44 UTC",
+          "count": 72
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data."
+      "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data. In New South Wales, select a month to compare storage at Carcoar, Burrendong and Burrinjuck with the same month a year earlier. Switch between the percentage of accessible capacity and megalitres to see how dam size changes the comparison."
     },
     "task_label": "Canadian River Water Levels and Flow",
     "use_cases": [
       {
         "path": "norway/",
         "title": "Explore daily discharge on the Urula River in Norway"
+      },
+      {
+        "path": "nsw/",
+        "title": "Compare monthly storage at three New South Wales dams"
       }
     ]
   },
@@ -22236,7 +22326,16 @@
       "cross border electricity",
       "net electricity imports",
       "electricity replay",
-      "AESO Alberta wholesale electricity pool price history"
+      "AESO Alberta wholesale electricity pool price history",
+      "Finland",
+      "Fingrid",
+      "wind production",
+      "France",
+      "RTE",
+      "éCO2mix",
+      "nuclear power",
+      "French electricity",
+      "actual generation"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -22245,7 +22344,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Statistics Canada publishes monthly production, receipts and deliveries. NB Power reports hourly exchanges with three provinces and two US grids. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares. Fingrid supplies Finnish wind and consumption by quarter-hour.",
+      "detail": "Statistics Canada publishes monthly production, receipts and deliveries. NB Power reports hourly exchanges with three provinces and two US grids. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares. Fingrid supplies Finnish wind and consumption by quarter-hour. RTE publishes French power by source in Actual Generation and éCO2mix.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -22400,11 +22499,11 @@
           "count": 130
         }
       ],
-      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly alongside Danish, German, Spanish and Brazilian generation. Alberta covers 2025. BC and Ontario billing examples are dated captures. GB carbon forecasts load on request beside a dated example. Finnish wind and consumption checked daily."
+      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly alongside Danish, German, Spanish and Brazilian generation. Alberta covers 2025. BC and Ontario billing examples are dated captures. GB carbon forecasts load on request beside a dated example. Finnish wind and consumption and French generation checked daily."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open **Power flows** to replay a day on five New Brunswick connections. Try the ISO New England link on November 30, 2026 at 08:00 Atlantic time. Step one hour ahead to watch the arrow reverse. Switch to Generation, Between provinces or Canada–US to replay a year and choose a region for exact monthly figures. Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example. Choose Finland wind. Compare Peak wind with Highest ratio to find out how much the timing of electricity consumption changes the comparison. Use the slider to inspect each 15-minute interval in UTC."
+      "note": "Open **Power flows** to replay a day on five New Brunswick connections. Try the ISO New England link on November 30, 2026 at 08:00 Atlantic time. Step one hour ahead to watch the arrow reverse. Switch to Generation, Between provinces or Canada–US to replay a year and choose a region for exact monthly figures. Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example. Choose Finland wind. Compare Peak wind with Highest ratio to find out how much the timing of electricity consumption changes the comparison. Use the slider to inspect each 15-minute interval in UTC. Choose France generation to compare the daily peaks of solar and onshore wind. Switch to nuclear or another source, then use the slider for a reading in Paris time. The chart identifies the RTE dataset and saved day."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -22506,6 +22605,10 @@
       {
         "path": "finland/",
         "title": "Compare Finnish wind generation with electricity use every 15 minutes"
+      },
+      {
+        "path": "france/",
+        "title": "Compare French electricity generation by source"
       }
     ]
   },

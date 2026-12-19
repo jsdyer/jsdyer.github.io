@@ -1274,11 +1274,34 @@
     {
       "repo": "jsdyer/census-lens",
       "branch": "main",
+      "workflow": "api-refresh.yml",
+      "crons": [
+        "37 11 * * 1"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Retrieve and validate municipal population"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/census-lens/data/poland.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "Statistics Poland municipal population"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/census-lens",
+      "branch": "main",
       "workflow": "pages.yml",
       "crons": [
         "18 9 20 2,5,8,11 *"
       ],
       "inputs": {
+        "bdl_only": "false",
         "full_bulk_download": "false"
       },
       "freshness": [
@@ -2239,6 +2262,29 @@
       "collection_steps": [
         "Refresh the published trade edition",
         "Check provincial trade with U.S. states"
+      ]
+    },
+    {
+      "repo": "jsdyer/exportneighbours",
+      "branch": "main",
+      "workflow": "wto.yml",
+      "crons": [
+        "37 10 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check WTO time series",
+        "Refresh independent OECD–WTO comparison"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/exportneighbours/mirror/edition.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "OECD–WTO services"
+        }
       ]
     },
     {
