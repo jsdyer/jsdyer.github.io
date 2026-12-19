@@ -5896,6 +5896,15 @@
       ]
     },
     {
+      "repo": "jsdyer/radarscenes",
+      "branch": "main",
+      "workflow": "earthdata-expiry.yml",
+      "crons": [
+        "41 7 * * *"
+      ],
+      "inputs": {}
+    },
+    {
       "repo": "jsdyer/radarscope",
       "branch": "main",
       "workflow": "pages.yml",

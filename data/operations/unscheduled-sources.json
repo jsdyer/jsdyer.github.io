@@ -261,7 +261,7 @@
   },
   "radarscenes": {
     "status": "live",
-    "reason": "Place and date searches request Sentinel-1 scenes, NASA imagery and Digital Earth Africa water observations on demand. The Red River sequence, two terrain studies and five waterbody examples are dated snapshots."
+    "reason": "Place and date searches request Sentinel-1 scenes, NASA imagery and Digital Earth Africa water observations on demand. The Red River sequence, two terrain studies and five waterbody examples are dated snapshots. The scheduled Earthdata expiry check only reviews the credential window. Terrain updates remain manual."
   },
   "radioid": {
     "status": "curated",

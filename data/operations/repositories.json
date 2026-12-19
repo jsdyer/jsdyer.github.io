@@ -4589,8 +4589,19 @@
   {
     "repo": "jsdyer/radarscenes",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "earthdata-expiry.yml",
+        "crons": [
+          "41 7 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/earthdata-expiry.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/radarscope",

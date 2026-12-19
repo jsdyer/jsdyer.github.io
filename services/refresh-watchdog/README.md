@@ -28,6 +28,12 @@ A newly added repository must also be accessible to the existing GitHub App inst
 
 The GitHub observer also runs a [daily sample of public visitor tasks](../../docs/data-integrity.md#checking-the-answer-a-visitor-sees). It installs the pinned browser client in a temporary directory and uses the hosted runner's Chrome. A missing browser or interrupted test gets its own warning. Look in **Admin → Data integrity → Visitor checks** for the timestamp and the two screen results. The local watchdog does not launch a browser or require a new installation. Check the VPS heartbeat separately.
 
+## Radar Scenes credential advisory · December 19
+
+The registry now includes `jsdyer/radarscenes/earthdata-expiry.yml`. The daily check examines a local expiry hint without contacting NASA or updating terrain. An expired, missing or nearly expired credential needs a renewal in [Radar Scenes secrets](https://github.com/jsdyer/radarscenes/settings/secrets/actions) and a new successful run. The schedule guard protects only the advisory and itself.
+
+The existing watchdog receives this target automatically. If the GitHub App uses selected repositories, include `radarscenes` in the installation. After the next pass check access with `sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 radarscenes`. The runtime is unchanged.
+
 ## December 10 update for stuck GitHub queues
 
 [Install the runtime once](#install-this-runtime-update) to get version `2026-12-10-queued-runs`. Registry sync alone cannot install this change.
@@ -157,7 +163,7 @@ outcomes. Notice Guide and Measure Bench have no scheduled collection.
 - It recovers workflows disabled specifically for inactivity. Manually disabled workflows stay disabled.
 - It dispatches missed or failed refreshes, avoiding jobs already queued or running. It attempts at most ten dispatches per pass. Unresolved refreshes keep receiving recovery attempts at least six hours apart by default (up to four per day), without a lifetime attempt limit.
 - A successful dispatch request is **not** reported as a successful refresh. Later passes check the completed run and, where configured, the actual published data timestamp.
-- Published freshness checks use reviewed collection/check timestamps from `data/operations/freshness.json` in the hub. Old upstream observations and intentionally retained captures are not silently treated as fresh. Every scheduled data-publishing workflow has a reviewed probe; the five workflow-only exceptions are listed below. The generated `targets.json` is the current inventory.
+- Published freshness checks use reviewed collection/check timestamps from `data/operations/freshness.json` in the hub. Old upstream observations and intentionally retained captures are not silently treated as fresh. Every scheduled data-publishing workflow has a reviewed probe; the six workflow-only exceptions are listed below. The generated `targets.json` is the current inventory.
 - An optional Healthchecks-compatible heartbeat monitors watchdog execution: completing checks, requesting eligible recovery and saving the report. Collector failures and stale data stay in reports without failing this heartbeat. Without that URL, reporting is local through the JSON report and systemd journal.
 
 The separate weekly GitHub schedule guards are an immediate mitigation, not a documented exemption from GitHub's inactivity policy. This server provides the independent scheduling backstop. **Execution and publication still depend on GitHub Actions**; migrating the collectors themselves to your server would be a separate step.
@@ -165,8 +171,8 @@ The separate weekly GitHub schedule guards are an immediate mitigation, not a do
 ## Published timestamp coverage
 
 Every scheduled data-publishing workflow has a published timestamp check. The catalogue refresh publishes the highlights check time at `/latest/status.json`.
-The remaining five jobs monitor or audit existing material and do not publish a
-source-data snapshot:
+The remaining six jobs monitor credentials or audit existing material without publishing a
+source-data snapshot.
 
 | Repository | Workflow | Purpose |
 | --- | --- | --- |
@@ -175,6 +181,7 @@ source-data snapshot:
 | `jsdyer.github.io` | `canada-probes.yml` | Check Canadian source access |
 | `jsdyer.github.io` | `catalogue-audit.yml` | Audit repository and deployment integration |
 | `jsdyer.github.io` | `service-monitor.yml` | Monitor services |
+| `radarscenes` | `earthdata-expiry.yml` | Check the local Earthdata expiry window |
 
 Checks use the date of a successful source retrieval or validation, including an
 unchanged response. Source edition dates, historical observations and manual
