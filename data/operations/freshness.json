@@ -3295,7 +3295,8 @@
         ],
         "label": "Edmonton and Winnipeg bus performance checked",
         "precision": "timestamp",
-        "max_age_seconds": 950400
+        "max_age_seconds": 950400,
+        "cache_max_age_seconds": 86400
       },
       {
         "url": "https://coolcode.ca/transitreceipt/data/schedule-status.json",
@@ -3304,7 +3305,8 @@
         ],
         "label": "Halifax and TransLink bus schedules checked",
         "precision": "timestamp",
-        "max_age_seconds": 259200
+        "max_age_seconds": 259200,
+        "cache_max_age_seconds": 86400
       },
       {
         "url": "https://coolcode.ca/transitreceipt/data/laval-status.json",
@@ -3332,7 +3334,8 @@
         ],
         "label": "Uppsala Regional timetable and matched forecasts",
         "precision": "timestamp",
-        "max_age_seconds": 151200
+        "max_age_seconds": 151200,
+        "cache_max_age_seconds": 86400
       }
     ],
     "collection_steps": [

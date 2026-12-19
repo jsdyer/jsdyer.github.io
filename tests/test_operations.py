@@ -65,6 +65,22 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(missing, workflow_only,
                          'Add reviewed published timestamp probes for new data workflows.')
 
+    def test_hourly_transit_checks_keep_daily_samples_separate(self):
+        registry = outputs(ROOT, self.tools, self.registry, self.overrides)
+        targets = json.loads(registry['services/refresh-watchdog/targets.json'])['targets']
+        transit = next(item for item in targets if item['repo'] == 'jsdyer/transitreceipt'
+                       and item['workflow'] == 'pages.yml')
+        probes = {p['url'].split('/data/')[-1]: p for p in transit['freshness']}
+        # Only the daily Swedish match, local-day boards and performance
+        # history can predate an hourly collection by up to one day.
+        self.assertEqual({key: p['cache_max_age_seconds'] for key, p in probes.items()
+                          if 'cache_max_age_seconds' in p},
+                         {'world/sweden.json': 86400, 'world/performance.json': 86400,
+                          'schedule-status.json': 86400})
+        # A failed attempt must not make a retained forecast appear fresher.
+        self.assertEqual(probes['world/sweden.json']['json_path'], ['sample', 'checkedAt'])
+        self.assertEqual(probes['world/sweden.json']['max_age_seconds'], 42 * 3600)
+
     def test_new_repository_cannot_be_forgotten(self):
         self.tools.append({'id': 'another-real-tool', 'source': 'https://github.com/jsdyer/another-real-tool'})
         with self.assertRaisesRegex(ValueError, 'Repository coverage'):
