@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-19T09:32:03Z",
+  "checked": "2026-12-19T13:25:41Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-19T09:32:03Z",
+      "ok": "2026-12-19T13:25:41Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-add7a0a4d9c079b58b",
+      "tool": "dockdiary",
+      "when": "2026-12-19T10:50:28Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Huron St / Harbord St went from 0 to 17 available bikes",
+      "detail": "Dec 19 at 04:52 EST · 0 bikes, 39 return spaces. Dec 19 at 05:50 EST · 17 bikes, 22 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=8facbe8d87dc7f1fd7ea00321ba78b50#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-19T13:25:41Z"
+    },
     {
       "id": "item-51809112c92d0d3faf",
       "tool": "dockdiary",
@@ -90,7 +103,7 @@
       "when": "2026-12-19T04:40:00Z",
       "kind": "Border wait reported",
       "title": "Peace Bridge reported a 70-minute traveller wait",
-      "detail": "At 2026-12-18 23:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 56 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-18 23:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 78 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=peace-bridge&day=2026-12-18#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -98,17 +111,17 @@
       "first": "2026-12-19T03:26:46Z"
     },
     {
-      "id": "item-da246cf27016018eb4",
-      "tool": "dockdiary",
-      "when": "2026-12-19T00:03:52Z",
-      "kind": "Bike-share availability",
-      "title": "Hamilton, ON · Athletic Centre Bike Racks went from 10 to 0 available return spaces",
-      "detail": "Dec 18 at 18:21 EST · 2 bikes, 10 return spaces. Dec 18 at 19:03 EST · 13 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=c69415f5cf37a8a62db54c80ec72eebf#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-19T03:26:46Z"
+      "id": "item-c0013fd717c51e19fc",
+      "tool": "consultationwatch",
+      "when": "2026-12-19",
+      "kind": "Consultation opened",
+      "title": "Consulting Canadians on a potential free trade agreement with Qatar",
+      "detail": "Global Affairs Canada listed 2027-01-18 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C000600",
+      "source": "https://international.canada.ca/en/global-affairs/consultations/trade/2026-12-11-qatar",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-19T13:25:41Z"
     },
     {
       "id": "item-a4979bee372d481d27",
@@ -163,17 +176,30 @@
       "first": "2026-12-18T21:35:22Z"
     },
     {
-      "id": "item-67d892ac6663cd07a0",
+      "id": "item-7983b6e027822e65dc",
       "tool": "hotspotledger",
-      "when": "2026-12-18T15:08:00Z",
+      "when": "2026-12-18T16:03:00Z",
       "kind": "Bird checklist",
-      "title": "Wascana Lake · Canada Goose count of 550",
-      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=sk&b=west",
-      "source": "https://ebird.org/checklist/S417853418",
+      "title": "Victoria Park · Canada Goose count of 500",
+      "detail": "An eBird checklist in Charlottetown reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=pe&b=west",
+      "source": "https://ebird.org/checklist/S417867663",
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 4,
-      "first": "2026-12-18T21:35:22Z"
+      "first": "2026-12-19T13:25:41Z"
+    },
+    {
+      "id": "item-df0fb6c87c73a9528a",
+      "tool": "hotspotledger",
+      "when": "2026-12-18T16:01:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Mallard count of 750",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S417891447",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-19T13:25:41Z"
     },
     {
       "id": "item-039ce1801f7c1b2d2a",
@@ -213,6 +239,19 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-18T03:31:23Z"
+    },
+    {
+      "id": "item-1d6e4b52bcea285dca",
+      "tool": "consultationwatch",
+      "when": "2026-12-18",
+      "kind": "Consultation opened",
+      "title": "Consultation on trifludimoxazin and Cilexis, Proposed Registration Decision PRD2026-16",
+      "detail": "Health Canada listed 2027-01-17 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0001199",
+      "source": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/consultations/proposed-registration-decisions/2026/trifludimoxazin-cilexis.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-19T13:25:41Z"
     },
     {
       "id": "item-87fa4d22c4a85f5ddf",
