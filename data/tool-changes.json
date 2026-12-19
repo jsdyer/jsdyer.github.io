@@ -263,6 +263,7 @@
   "buoybench": {
     "date": "2026-12-13",
     "path": "scripts/refresh.py",
+    "through": "660232ea527d16e22950dfb91c336603017b1eaa",
     "url": "https://github.com/jsdyer/buoybench/commit/a88dcba5c5b87202ea81c2e100785f2f3a7f16b5"
   },
   "burstboard": {
@@ -535,6 +536,7 @@
   "datadrawer": {
     "date": "2026-12-19",
     "path": "scripts/digest.py",
+    "through": "b618eaeec6b9220c781d0025a97414853d9ce624",
     "url": "https://github.com/jsdyer/datadrawer/commit/8d6a3349b06ec9d683f74db4f594ae32f22b604b"
   },
   "datasetdiff": {
@@ -836,8 +838,8 @@
   },
   "fuelwindow": {
     "date": "2026-12-19",
-    "url": "https://github.com/jsdyer/fuelwindow/commit/fbfee7c28d307a691cfffb443a63ed2c5f896696",
-    "path": "scripts/atlantic_results.py"
+    "path": "scripts/atlantic_results.py",
+    "url": "https://github.com/jsdyer/fuelwindow/commit/fbfee7c28d307a691cfffb443a63ed2c5f896696"
   },
   "fxreceipt": {
     "date": "2026-12-06",
@@ -1459,7 +1461,7 @@
   "parkready": {
     "date": "2026-12-02",
     "path": "scripts/alberta.py",
-    "through": "e86b5614aebcaaa2b6da7a220b3235283e85885f",
+    "through": "4a34a9daaff9ff8b2fa65b3f2736ba6fa994ab1d",
     "url": "https://github.com/jsdyer/parkready/commit/20ef51068c504d43dbca3b673987659790d67b18"
   },
   "parkvisits": {
@@ -2210,8 +2212,8 @@
   },
   "transitreceipt": {
     "date": "2026-12-19",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/10829a3b8ad75dbd823978a672cce1e8565d2083",
-    "path": "scripts/sweden.py"
+    "path": "scripts/sweden.py",
+    "url": "https://github.com/jsdyer/transitreceipt/commit/10829a3b8ad75dbd823978a672cce1e8565d2083"
   },
   "translationdesk": {
     "date": "2026-11-26",
