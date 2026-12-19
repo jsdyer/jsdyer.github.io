@@ -28,7 +28,7 @@ def riverpulse(page, expect):
 
 
 def census_lens(page, expect):
-    """Switch two Polish municipalities from population totals to the share aged 70 and over for the same year."""
+    """Check the age share in two Polish municipalities, then verify Yokohama’s population and household changes against Japan’s census."""
     page.locator('a[href$="poland/"]').first.click()
     expect(page.locator("#cards .big")).to_have_count(2)
     page.select_option("#metric","total")
@@ -42,6 +42,77 @@ def census_lens(page, expect):
     for i, (over, total) in enumerate(zip(aged, totals)):
         assert 0 < over < total
         assert abs(float(row.nth(i).inner_text().rstrip("%"))-100*over/total) <= 0.050001
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.go_back(wait_until="domcontentloaded")
+    page.locator('a[href$="japan/"]').first.click()
+    expect(page.locator("#cards")).to_contain_text("Fukuoka-shi")
+    page.fill("#find-a", "14100")
+    expect(page.locator("#a")).to_have_value("14100")
+    expect(page.locator("#cards")).to_contain_text("Yokohama-shi")
+    sample = page.evaluate("() => fetch('../data/japan.json',{mode:'same-origin',credentials:'omit'}).then(r=>r.json())")
+    city = next(p for p in sample["places"] if p["id"] == "14100")
+    assert city["populationChange"] < 0 < city["householdsChange"]
+    figures = [f'{city[key] + city[key + "Change"]:,}' for key in ("population", "households")]
+    expect(page.locator("#cards article").first.locator(".big")).to_have_text(figures)
+    assert parse_qs(urlsplit(page.url).query)["a"] == ["14100"]
+
+
+def chargegaps(page, expect):
+    """Count unique Open Charge Map IDs within 5 km of Walnut Grove and check the overlap between the two dated editions."""
+    page.locator('a[href="#langley"]').first.click()
+    expect(page.locator("#langley-details")).to_be_visible(timeout=15000)
+    page.select_option("#langley-point", "2")
+    page.select_option("#langley-radius", "5")
+    expect(page.locator("#langley-centre")).to_contain_text("49.1750")
+    expect(page.locator("#langley-status")).to_contain_text("OCM IDs in both circles", timeout=15000)
+    expect(page.locator("#langley-afdc")).to_have_text(re.compile(r"^\d+$"), timeout=15000)
+    api, country = (int(page.inner_text("#langley-" + key)) for key in ("api", "country"))
+    links = page.locator("#langley-results a")
+    ids = links.evaluate_all("rows => rows.map(a => a.href)")
+    assert len(ids) == len(set(ids)) > 0
+    assert all(re.fullmatch(r"https://openchargemap.org/site/poi/details/\d+", link) for link in ids)
+    overlap = api + country - len(ids)
+    assert 0 <= overlap <= min(api, country)
+    page.select_option("#langley-match", "both")
+    expect(links).to_have_count(overlap)
+    expect(page.locator("#langley-status")).to_contain_text(f"{overlap} OCM IDs in both circles")
+
+
+def inflation_basket(page, expect):
+    """Compare Canadian and Mexican price changes over the same twelve months and then just one month, using each country’s own index."""
+    page.locator('a[href$="mexico/"]').first.click()
+    page.select_option("#to", "2026-11")
+    for start, size in (("2025-11", 13), ("2026-10", 2)):
+        page.select_option("#from", start)
+        rows = page.locator("#history tbody tr")
+        expect(rows).to_have_count(size)
+        first, last = (row.locator("th, td").all_text_contents() for row in (rows.first, rows.last))
+        assert first[0] == start and last[0] == "2026-11"
+        for i, country in enumerate(("ca", "mx"), 1):
+            change = 100 * (float(last[i]) / float(first[i]) - 1)
+            displayed = float(page.inner_text(f"#{country}-rate").rstrip("%"))
+            assert abs(displayed - change) <= 0.005001
+
+
+def airpair(page, expect):
+    """Compare Zuoying and Langley for one UTC day. Count only hours with a PM2.5 reading at both monitors."""
+    page.locator('a[href$="taiwan/"]').first.click()
+    page.select_option("#tw-site", "kaohsiung")
+    expect(page.locator("#tw-heading")).to_contain_text("Zuoying")
+    table = page.locator("#tw-rows tr")
+    expect(table).to_have_count(72)
+    page.select_option("#tw-day", "2")
+    expect(table).to_have_count(24)
+    rows = table.evaluate_all("rows => rows.map(row => [...row.cells].map(c => c.textContent))")
+    assert len({row[0] for row in rows}) == 24
+    paired = [r for r in rows if r[2] != "—" and r[4] != "—"]
+    expect(page.locator("#tw-count")).to_have_text(f"{len(paired)} of 24")
+    for column, target in ((2, "#tw-mean"), (4, "#bc-mean")):
+        if paired:
+            mean = sum(float(r[column]) for r in paired) / len(paired)
+            assert abs(float(page.inner_text(target).split()[0]) - mean) <= 0.100001
+        else:
+            expect(page.locator(target)).to_have_text("—")
 
 
 def gridpulse(page, expect):
@@ -1652,6 +1723,9 @@ CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryr
          "mealreceipt": mealreceipt, "cardchronicle": cardchronicle, "bricktimeline": bricktimeline,
          "gateclock": gateclock, "tickercheck": tickercheck, "skilloverlap": skilloverlap,
          "achievementatlas": achievementatlas, "riverpulse": riverpulse, "census-lens": census_lens,
+         "chargegaps": chargegaps,
+         "inflation-basket": inflation_basket,
+         "airpair": airpair,
          "gridpulse": gridpulse, "exportneighbours": exportneighbours}
 
 

@@ -27,7 +27,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | accessreceipt | - | - | Saved results and local imports |
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
 | achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
-| airpair | - | Open-Meteo | Air quality and optional ERA5 wind at a public monitor, alongside saved NAPS and Fire M3 records |
+| airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3 and the Taiwan MOENV comparison with Langley use saved files. |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
@@ -50,8 +50,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cardchronicle | - | - | Compares a saved set list on the device. Links to MTGJSON open on request. |
 | cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons. |
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
+| census-lens | - | - | Canadian profiles, Statistics Poland municipal age counts and Japanese e-Stat census figures use saved editions. Official records open on request. |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
+| chargegaps | - | - | Langley compares saved Open Charge Map API and country editions by ID. AFDC counts stay separate. Distances and filters run locally. |
 | chartwatch | chartwatch | - | Current Apple storefront, TMDB and Open Library charts. Canada Pulse and ListenBrainz weeks load from saved files. |
 | chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
 | cinematrail | - | - | Filters an edited list of cinemas. Visitors open external screening calendars directly. |
@@ -99,6 +101,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | hosted-where | - | - | Dated hosting records |
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
 | illusionlab | - | - | Subject heights, distances and camera geometry are calculated in the browser. |
+| inflation-basket | - | - | Saved Statistics Canada and INEGI monthly indexes. Spending inputs and comparisons stay in the browser. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |

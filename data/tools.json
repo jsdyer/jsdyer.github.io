@@ -8875,7 +8875,7 @@
   {
     "id": "airpair",
     "title": "Air Pair",
-    "description": "Compare air monitors with models, explore smoke calendars with satellite hotspots and wind, or check forecasts and local files.",
+    "description": "Compare PM2.5 across Taiwan and Langley, check models against monitors, or explore smoke, forecasts and local files.",
     "category": "places",
     "tags": [
       "air quality",
@@ -8891,7 +8891,14 @@
       "wildfire",
       "wind",
       "NAPS",
-      "satellite hotspots"
+      "satellite hotspots",
+      "Taiwan",
+      "Taipei",
+      "MOENV",
+      "Hualien",
+      "Kaohsiung",
+      "Taiwan MOENV",
+      "Langley air quality"
     ],
     "icon": "activity",
     "url": "/airpair/",
@@ -8900,7 +8907,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian monitors, NAPS particle records and Fire M3 hotspots, with ERA5 winds, worldwide CAMS forecasts and local CSV comparisons.",
+      "detail": "Canadian and Taiwan MOENV monitors, NAPS particles, Fire M3 hotspots, ERA5 winds, CAMS forecasts and local CSV comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -8937,14 +8944,36 @@
             "lakeMajorLatest"
           ],
           "value": "2026-01-01"
+        },
+        {
+          "url": "https://coolcode.ca/airpair/data/taiwan.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Taiwan comparison retrieved",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "matchedStationHours"
+            ],
+            "unit": "matched station-hours"
+          },
+          "value": "2026-12-19 18:20 UTC",
+          "count": 204
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons."
+      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons. Compare Zhongshan in Taipei with Langley Central for three days of PM2.5. Move through the hourly chart to see how the two local date labels line up in UTC."
     },
-    "task_label": "Air Quality Monitor and Model Comparison"
+    "task_label": "Air Quality Monitor and Model Comparison",
+    "use_cases": [
+      {
+        "path": "taiwan/",
+        "title": "Compare hourly PM2.5 in Taiwan and Langley"
+      }
+    ]
   },
   {
     "id": "flybyfiles",
@@ -10225,7 +10254,7 @@
   {
     "id": "inflation-basket",
     "title": "Inflation Basket",
-    "description": "Compare rental inflation across Canada, convert historical dollars by province or city, and see how your spending mix changes your inflation rate.",
+    "description": "Compare inflation in Canada and Mexico, explore Canadian rental prices, convert historical dollars and see how your spending mix changes your inflation rate.",
     "category": "money",
     "tags": [
       "inflation",
@@ -10244,7 +10273,13 @@
       "Montréal",
       "Whitehorse",
       "Yellowknife",
-      "Iqaluit"
+      "Iqaluit",
+      "Mexico",
+      "INPC",
+      "INEGI",
+      "México",
+      "Canada vs Mexico",
+      "consumer price index"
     ],
     "icon": "shopping-basket",
     "url": "/inflation-basket/",
@@ -10253,7 +10288,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada supplies monthly CPI for 30 places, rental indexes for 27 places and eight-category basket weights for 13 places.",
+      "detail": "Statistics Canada supplies CPI for 30 places, rental indexes for 27 and basket weights for 13. INEGI supplies monthly national CPI for Mexico.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -10305,18 +10340,39 @@
             "last_complete_year"
           ],
           "value": "1914–2025"
+        },
+        {
+          "url": "https://coolcode.ca/inflation-basket/data/inpc.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "INEGI retrieved",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "values"
+            ],
+            "unit": "monthly index values",
+            "measure": "length"
+          },
+          "value": "2026-12-19 18:17 UTC",
+          "count": 299
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser. Open the Year Book basket from Yesterday’s Groceries to see what $3.15 in 1935 would buy in 2008 dollars. The calculation uses annual Canadian all-items CPI."
+      "note": "Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser. Open the Year Book basket from Yesterday’s Groceries to see what $3.15 in 1935 would buy in 2008 dollars. The calculation uses annual Canadian all-items CPI. Compare national inflation in Canada and Mexico from January 2002, plot both indexes from 100 and download the monthly values."
     },
     "task_label": "Canadian Inflation Calculator",
     "use_cases": [
       {
         "title": "What Was $100 in 1970 Worth in Canada?",
         "path": "1970-dollars.html"
+      },
+      {
+        "path": "mexico/",
+        "title": "Compare inflation in Canada and Mexico"
       }
     ]
   },
@@ -10735,7 +10791,7 @@
   {
     "id": "census-lens",
     "title": "Census Lens",
-    "description": "Compare Canadian 2021 Census profiles, follow metropolitan age trends or compare age groups across Polish municipalities.",
+    "description": "Compare Canadian census profiles and metropolitan age trends, Polish municipal age groups or Japan’s 2020–2025 population and household changes.",
     "category": "explorers",
     "tags": [
       "census",
@@ -10748,7 +10804,15 @@
       "Statistics Poland",
       "BDL",
       "gmina",
-      "municipal population"
+      "municipal population",
+      "Japan",
+      "households",
+      "e-Stat",
+      "Japan census",
+      "Japanese households",
+      "Yokohama",
+      "Fukuoka",
+      "Kitakyushu"
     ],
     "icon": "building-2",
     "url": "/census-lens/",
@@ -10757,7 +10821,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada provides 2021 Census profiles and July 1 metropolitan estimates. Statistics Poland’s Local Data Bank supplies annual municipal age counts, checked weekly.",
+      "detail": "Statistics Canada provides 2021 profiles and July 1 metropolitan estimates. Weekly checks cover Polish BDL age counts and Japan’s 2025 census with adjusted 2020 counts.",
       "cadence": "Quarterly",
       "probes": [
         {
@@ -10817,12 +10881,28 @@
           "precision": "minute",
           "value": "2026-12-19 07:52 UTC",
           "count": 2555
+        },
+        {
+          "url": "https://coolcode.ca/census-lens/data/japan.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Japanese municipal census checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "municipalities"
+          },
+          "value": "2026-12-19 18:16 UTC",
+          "count": 1741
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar. In Poland, compare the town of Bochnia with the rural municipality of the same name. Switch from the share of residents aged 0–14 to the number of residents aged 70 or more, then download both histories."
+      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar. In Poland, compare the town of Bochnia with the rural municipality of the same name. Switch from the share of residents aged 0–14 to the number of residents aged 70 or more, then download both histories. In Japan, compare Fukuoka and Kitakyushu. Both added households between the 2020 and 2025 censuses, but Kitakyushu lost 35,437 residents. Search in Japanese or English and export both places."
     },
     "task_label": "Canadian Community Census Comparison",
     "result_directory": {
@@ -10837,6 +10917,10 @@
       {
         "path": "poland/",
         "title": "Compare population by age in Polish municipalities"
+      },
+      {
+        "path": "japan/",
+        "title": "Compare population and household counts in Japanese municipalities"
       }
     ]
   },
@@ -16246,7 +16330,12 @@
       "electric vehicles",
       "coverage",
       "Canada",
-      "Open Charge Map"
+      "Open Charge Map",
+      "AFDC",
+      "Langley",
+      "Willoughby",
+      "Walnut Grove",
+      "EV chargers"
     ],
     "icon": "map-pin",
     "url": "/chargegaps/",
@@ -16255,7 +16344,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated Open Charge Map exports and a separate Canadian AFDC catalogue, with local distance calculations and source dates.",
+      "detail": "Compare dated Open Charge Map exports and Canadian AFDC records, with a weekly Open Charge Map API sample for Langley, BC.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -16303,12 +16392,28 @@
           },
           "value": "2026-12-15 05:37 UTC",
           "count": 15387
+        },
+        {
+          "url": "https://coolcode.ca/chargegaps/data/langley.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Langley Open Charge Map sample checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "recordCount"
+            ],
+            "unit": "locations in sample"
+          },
+          "value": "2026-12-19 18:16 UTC",
+          "count": 158
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with **Langley**, select a connector and minimum power, then compare the nearest matching record and the number inside your radius. Enter any valid coordinates to investigate another point; the shortcuts are optional. Distances are straight lines, not driving routes, and an empty result means no matching record in this capture—not proof that no charger exists. **Recorded access** and **Recorded status** include private, restricted and planned locations unless filtered. The source export date is prominent because these downloads can be much older than their retrieval date. Use the separate **Cross-check Canadian coverage with AFDC** section for the same point and radius; its filters and counts are independent, and overlapping directory counts must not be added. Save capture JSON to keep a portable record; imports and coordinate calculations stay in this tab."
+      "note": "Start with **Langley**, select a connector and minimum power, then compare the nearest matching record and the number inside your radius. Enter any valid coordinates to investigate another point; the shortcuts are optional. Distances are straight lines, not driving routes, and an empty result means no matching record in this capture—not proof that no charger exists. **Recorded access** and **Recorded status** include private, restricted and planned locations unless filtered. The source export date is prominent because these downloads can be much older than their retrieval date. Use the separate **Cross-check Canadian coverage with AFDC** section for the same point and radius; its filters and counts are independent, and overlapping directory counts must not be added. In **Compare Langley records**, choose Walnut Grove and 5 km to see which Open Charge Map IDs appear in the API sample, the Canadian export or both. The fixed comparison is independent of your map search and imports. Save capture JSON to keep a portable record. Imports and coordinate calculations stay in this tab."
     },
     "task_label": "EV Charging Station Coverage Map"
   },

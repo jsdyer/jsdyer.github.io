@@ -210,3 +210,23 @@ test('saved dashboard restricts every upstream action to its intended destinatio
   assert.equal(body.branch, 'main');
   assert.deepEqual(JSON.parse(atob(body.content)), lineup);
 });
+
+test('credential inventory reads one private summary with a validated owner session only', async (t) => {
+  const { request, login, calls } = setup(t);
+  const path = 'saved/credential-inventory';
+  assert.equal((await request(path)).status, 401);
+  const cookie = await login();
+  const res = await request(path, cookie);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Cache-Control'), 'no-store');
+  const { url, init } = calls.at(-1);
+  assert.equal(url, github + 'repos/jsdyer/coolcode-admin/contents/reports/inventory.json?ref=main');
+  assert.equal(init.method, 'GET');
+  assert.equal(init.cache, 'no-store');
+  assert.equal(init.redirect, 'manual');
+  assert.equal(init.headers.Accept, 'application/vnd.github.raw+json');
+  assert.equal(init.headers.Authorization, auth);
+  assert.equal((await request(path + '/register.json', cookie)).status, 404);
+  assert.ok([404,405].includes((await request(path, cookie, 'POST')).status));
+  assert.equal(calls.filter(c => c.url.includes('coolcode-admin/contents/')).length, 1);
+});

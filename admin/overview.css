@@ -128,3 +128,23 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
 #api-results [data-level=urgent] strong{background:#8d2716;color:white}
 #api-results [data-level=review] strong{background:#ffe7bb;color:#653712}
 @media(max-width:740px){#api-results article{grid-template-columns:1fr;gap:.65rem}#api-results article>div:last-child{display:flex;flex-wrap:wrap;gap:.35rem 1rem}}
+
+#inventory{margin:1.2rem 0 1.6rem;padding:clamp(.7rem,2vw,1.25rem);border:1px solid #c4d3cc;border-radius:.55rem;background:#f6f9f7;overflow-wrap:anywhere}
+#inventory h3{margin:.25rem 0}
+#inventory :is(input,select){max-width:100%;min-width:0}
+#inventory-status{font-size:.94rem}
+#inventory-status[data-warning=true]{padding:.6rem .8rem;border-left:4px solid #a36108;background:#fff1d5;color:#643e0b}
+#inventory-hosts,.inventory-pages{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.9rem 0}
+#inventory-hosts button[aria-pressed=false]{background:white;color:#174c39;border:1px solid #abc4b8}
+#inventory-hosts button[aria-pressed=true]{background:#174c39;color:white}
+#inventory-count{margin-right:auto;font-variant-numeric:tabular-nums}
+#inventory-rows article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 12rem;gap:1rem;padding:.8rem 0;border-top:1px solid #c4d3cc}
+#inventory-rows article>div{display:grid;align-content:start;gap:.22rem;min-width:0}
+#inventory-rows small{color:#415b51}
+#inventory-rows strong{width:fit-content;font-size:.89rem;color:#325144;background:#e3ede7;padding:.1rem .45rem;border-radius:.25rem}
+#inventory-rows [data-level=urgent] strong{background:#8d2716;color:white}
+#inventory-rows [data-level=review] strong{background:#ffe7bb;color:#653712}
+#inventory-help{background:transparent;box-shadow:none;margin:.65rem 0 0;padding:0;border:0}
+#inventory-help summary{font-size:1rem;padding:.4rem 0}
+#inventory .stats-toolbar label{min-width:0}
+@media(max-width:760px){#inventory-rows article{grid-template-columns:1fr;gap:.45rem}#inventory-rows article>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem}#inventory-hosts{display:grid;grid-template-columns:1fr 1fr}#inventory-hosts button{font-size:.91rem;padding:.62rem .25rem}}

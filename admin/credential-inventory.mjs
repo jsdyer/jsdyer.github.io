@@ -1,0 +1,162 @@
+// Data lives only in the private report. No credential input or persistent cache.
+import {ownerFetch} from './session.mjs';
+
+const origin='https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/inventory.json?ref=main';
+const locations=['All','GitHub','Cloudflare','VPS'];
+const platform=scope=>scope==='vps'?'VPS':scope==='worker'?'Cloudflare':'GitHub';
+const day=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
+const messages=a=>Array.isArray(a)&&a.length<=24&&a.every(t=>typeof t==='string'&&t.length<=180&&!/[<>\r\n]/.test(t));
+const sizeLimit=512*1024;
+
+export function readInventory(value,now=Date.now()){
+  const invalid=()=>{throw Error('Invalid inventory');};
+  if(value?.schema!==1||!day(value.asOf)||typeof value.gaps!=='boolean'||
+    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value.checkedAt)||!Number.isFinite(Date.parse(value.checkedAt))||
+    Date.parse(value.checkedAt)>now+300000||value.asOf>value.checkedAt.slice(0,10)||
+    !Array.isArray(value.bindings)||!value.bindings.length||value.bindings.length>1500)invalid();
+  const seen=new Set();
+  const rows=value.bindings.map(row=>{
+    const {scope,name,service,confirmed,saved,review,alerts,facts,urgent}=row;
+    const id=JSON.stringify([service,scope,name]);
+    if(seen.has(id)||!['service','scope','name','review','confirmed','urgent','alerts','facts'].every(k=>Object.hasOwn(row,k))||
+      Object.keys(row).some(k=>!['service','scope','name','review','confirmed','urgent','alerts','facts','saved'].includes(k))||
+      typeof service!=='string'||typeof name!=='string'||typeof scope!=='string'||
+      !/^(repository|environment:[\w.-]+|workflow-reference|worker|vps)$/.test(scope)||
+      !(platform(scope)==='GitHub'?/^jsdyer\/[a-zA-Z0-9_][\w.-]{0,99}$/:/^[a-zA-Z0-9_][\w.-]{0,99}$/).test(service)||
+      !/^[a-zA-Z_][\w-]{0,254}$/.test(name)||!day(review)||(saved!==undefined&&!day(saved))||
+      typeof confirmed!=='boolean'||(scope==='workflow-reference'&&confirmed)||
+      typeof urgent!=='boolean'||!messages(facts)||!messages(alerts))invalid();
+    seen.add(id);
+    return {scope,name,service,confirmed,saved,review,alerts,facts,urgent,platform:platform(scope)};
+  });
+  return {checkedAt:value.checkedAt,asOf:value.asOf,gaps:value.gaps,rows};
+}
+
+export function matchCheck(row,checks){
+  if(!row.confirmed||!['repository','worker'].includes(row.scope))return;
+  return checks.find(c=>c.key===row.name&&(row.scope==='repository'
+    ?c.location==='github'&&row.service==='jsdyer/'+c.tool
+    :c.location!=='github'&&row.service==='coolcode-'+c.location+'-api'));
+}
+
+function settings(r){
+  if(r.scope==='vps')return r.service==='harbournow'
+    ?['Deployment guide','https://github.com/jsdyer/harbournow/blob/main/docs/VPS.md']
+    :['Watchdog guide','https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog#readme'];
+  if(r.scope==='worker')return ['Worker settings','https://dash.cloudflare.com/?to=/:account/workers/services/view/'+r.service+'/production/settings'];
+  return ['GitHub settings','https://github.com/'+r.service+'/settings/'+(r.scope.startsWith('environment:')?'environments':'secrets/actions')];
+}
+
+function node(tag,text){
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  return el;
+}
+
+export function initializeInventory(session,titles,notify=()=>{}){
+  const el=id=>document.getElementById('inventory-'+id);
+  const refresh=el('refresh'),file=el('file'),query=el('query'),filter=el('filter');
+  let active='All',index=0,checks=[],snapshot=null,version=0,local=false;
+  const pageSize=6;
+  const chips=locations.map(host=>{
+    const button=node('button',host);
+    button.type='button';
+    button.onclick=()=>{active=host;reset();};
+    el('hosts').append(button);
+    return button;
+  });
+  function reset(){index=0;render();}
+  function render(){
+    if(!snapshot||session.signal.aborted)return;
+    const {checkedAt,asOf,gaps,rows}=snapshot;
+    const confirmed=rows.filter(r=>r.confirmed);
+    const late=Date.now()-Date.parse(checkedAt)>48*3600000;
+    el('status').textContent=(local?'Local snapshot · ':'')+confirmed.length+' confirmed locations · '+(rows.length-confirmed.length)+' unconfirmed · Names checked '+asOf+' · Renewals checked '+checkedAt.slice(0,16).replace('T',' ')+' UTC.'+
+      (late?' Renewal report over 48 hours old. Check the daily workflow.':'')+(gaps?' Some locations still need checking.':'');
+    el('status').dataset.warning=String(late||gaps);
+    chips.forEach((button,i)=>{
+      const label=locations[i];
+      button.textContent=label+' '+rows.filter(r=>i===0||r.platform===label).length;
+      button.setAttribute('aria-pressed',String(label===active));
+    });
+    const search=query.value.trim().toLowerCase();
+    const entries=[];
+    for(const r of rows){
+      if(active!=='All'&&active!==r.platform)continue;
+      const check=matchCheck(r,checks);
+      const title=titles.get(check?.tool||r.service.replace(/^jsdyer\//,''))||'';
+      const score=r.urgent||check?.failed?3:r.alerts.length||check?.attention?2:!r.confirmed?1:0;
+      if(!({all:true,attention:score>0,monitored:!!check,other:!check&&r.confirmed,unknown:!r.confirmed})[filter.value])continue;
+      if(![r.name,r.platform,r.service,r.scope,title,check?.label,check?.display,...r.facts,...r.alerts].join(' ').toLowerCase().includes(search))continue;
+      entries.push({r,check,score,title});
+    }
+    entries.sort((a,b)=>b.score-a.score||a.r.review.localeCompare(b.r.review)||a.r.service.localeCompare(b.r.service)||a.r.name.localeCompare(b.r.name));
+    if(index>=entries.length)index=0;
+    el('prev').disabled=!index;
+    el('next').disabled=index+pageSize>=entries.length;
+    el('count').textContent=entries.length?(index+1)+'–'+Math.min(index+pageSize,entries.length)+' of '+entries.length+' entries':'No matches';
+    const list=document.createDocumentFragment();
+    for(const {r,check,score,title} of entries.slice(index,index+pageSize)){
+      const card=node('article'),identity=node('div'),status=node('div'),deadline=node('div');
+      card.dataset.level=score===3?'urgent':score?'review':'quiet';
+      const [label,href]=settings(r),link=node('a',label);
+      Object.assign(link,{href,target:'_blank',rel:'noopener noreferrer'});
+      identity.append(node('b',r.name),node('small',r.platform+' · '+r.service+(r.platform==='GitHub'?' · '+r.scope:'')));
+      if(title||check)identity.append(node('small',[title,check?.label].filter(Boolean).join(' · ')));
+      const summary=!r.confirmed?'Unconfirmed':check?check.display:r.scope==='vps'?'Feed health only':'Inventory only';
+      status.append(node('strong',summary));
+      for(const msg of r.alerts)status.append(node('b',msg));
+      for(const msg of r.facts)if(!r.alerts.includes(msg))status.append(node('small',msg));
+      deadline.append(node('span','Review by '+r.review),node('small',r.saved?'Saved '+r.saved:'Save date unknown'),link);
+      card.append(identity,status,deadline);list.append(card);
+    }
+    el('rows').replaceChildren(list);
+  }
+  async function load(selected){
+    const seq=++version;
+    refresh.disabled=true;
+    el('status').textContent='Reading private inventory…';
+    try{
+      let raw;
+      if(selected){
+        if(selected.size>sizeLimit)throw Error();
+        raw=await selected.text();
+      }else{
+        if(!session.saved&&!session.token)throw Error();
+        const res=await ownerFetch(session,'/admin/saved/credential-inventory',origin,{
+          method:'GET',headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+session.token},
+          credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
+          signal:AbortSignal.any([session.signal,AbortSignal.timeout(20000)])
+        });
+        if(!res.ok)throw Error();
+        raw=await res.text();
+      }
+      if(raw.length>sizeLimit)throw Error();
+      const report=readInventory(JSON.parse(raw));
+      if(seq!==version||session.signal.aborted)return;
+      snapshot=report;local=!!selected;
+      el('help').open=false;el('body').hidden=false;reset();
+      notify({confirmed:report.rows.filter(r=>r.confirmed).length,
+        alerts:report.rows.filter(r=>r.alerts.length||r.urgent).length,
+        urgent:report.rows.some(r=>r.urgent),at:report.checkedAt,gaps:report.gaps});
+    }catch{
+      if(seq!==version||session.signal.aborted)return;
+      snapshot=null;el('body').hidden=true;el('rows').replaceChildren();el('help').open=true;
+      el('status').dataset.warning='true';
+      el('status').textContent=selected?'Invalid inventory. Choose the private inventory.json report.':'Private inventory unavailable. Check repository access or open the downloaded report. Provider checks remain available below.';
+      notify({unavailable:true});
+    }finally{if(seq===version&&!session.signal.aborted)refresh.disabled=false;}
+  }
+  query.oninput=filter.onchange=reset;
+  el('prev').onclick=()=>{index=Math.max(0,index-pageSize);render();};
+  el('next').onclick=()=>{index+=pageSize;render();};
+  refresh.onclick=()=>load();
+  file.onchange=()=>{const selected=file.files[0];file.value='';if(selected)void load(selected);};
+  session.signal.addEventListener('abort',()=>{
+    version++;snapshot=null;checks=[];query.value='';file.value='';
+    document.getElementById('inventory')?.replaceChildren();
+  },{once:true});
+  if(session.saved||session.token)void load();
+  else el('status').textContent='Sign in to load the inventory.';
+  return {refresh:()=>load(),setChecks(rows){checks=rows;render();}};
+}

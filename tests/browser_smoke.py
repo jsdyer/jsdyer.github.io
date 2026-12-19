@@ -65,7 +65,7 @@ from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
 from rack_recipes_browser import check_rack_recipes
 from admin_outcomes_browser import check_outcomes
-from admin_verification_browser import check_verification, check_api_keys
+from admin_verification_browser import check_verification, check_api_keys, check_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -400,6 +400,7 @@ def main():
             check_outcomes(browser, url, screenshots)
             check_verification(browser, url, screenshots)
             check_api_keys(browser, url)
+            check_inventory(browser, url)
             check_records(browser, url)
             check_report(browser, url)
             check_owner_session(browser)

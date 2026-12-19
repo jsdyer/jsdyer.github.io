@@ -28,10 +28,10 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),26)
+        self.assertEqual(len(h.MANIFEST),30)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),10)
+        self.assertEqual(len(set(paths)),13)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
 

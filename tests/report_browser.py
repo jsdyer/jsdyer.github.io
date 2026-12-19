@@ -60,6 +60,8 @@ def check_admin_traffic(browser, url):
     """Exercise daily and rolling reporting periods with private statistics served locally."""
     page = browser.new_page()
     try:
+        page.route("https://api.github.com/repos/jsdyer/coolcode-admin/**",
+                   lambda route: route.fulfill(status=404, headers={"Access-Control-Allow-Origin": "*"}))
         # Use a dedicated HTTPS origin so the test never reaches the collector.
         page.route("**/assets/service.mjs", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))

@@ -22,6 +22,15 @@ An overdue warning describes the age of the saved evidence. It leaves the last c
 
 A build key keeps the dashboard styles and modules together. When the dashboard detects a newer edition, save unfinished work and follow its reload link. On older tabs without this hint, reload the page and sign in again.
 
+## API keys
+
+[Open API keys](https://coolcode.ca/admin/#api-keys) to search the private inventory by tool, service or credential name. Choose GitHub, Cloudflare or VPS. The location buttons count all references including unconfirmed ones. The header counts confirmed locations separately. The same name in two repositories counts twice. A provider status applies only to its exact service, scope and name.
+
+- **Private inventory** reads the [daily snapshot](https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json) from main. Automatic loading needs Contents read access to the private admin repository. This also works with a saved session. If the token lacks access, open **Access and coverage** and load a downloaded inventory.json locally. Closing the session clears the inventory. Never load a file containing credentials.
+- **Needs attention** shows checks requiring follow-up, provider dates, pending reviews and unconfirmed locations. The names check date records the last reconciliation. The daily renewal check recalculates deadlines and flags service evidence. A report over 48 hours old needs investigation. After changing credentials, update the private register and compare the next report with the settings.
+- **Inventory only** means the binding has no matching provider check. A VPS health observation describes configuration or feed freshness. A quiet feed does not establish an authentication failure. **Review by** is a reminder to verify the issuer’s policy. Expirations, bounds, estimates, advisory windows and scheduled regenerations are labelled separately in the [private report](https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md).
+- **Provider checks** reads saved results or public receipts. Reading receipts uses no provider quota. A credential pair authenticating a single request is grouped here. Run the listed collector after replacing a GitHub secret, then check its published receipt. Older data may still be available during a failure.
+
 ## Homepage and polls
 
 Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V1. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.

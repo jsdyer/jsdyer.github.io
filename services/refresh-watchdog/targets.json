@@ -144,7 +144,19 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/airpair/data/taiwan.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Taiwan and Langley matched PM2.5 readings",
+          "precision": "timestamp",
+          "max_age_seconds": 151200
         }
+      ],
+      "collection_steps": [
+        "Pair Taiwan MOENV and Langley particle readings"
       ]
     },
     {
@@ -1278,9 +1290,12 @@
       "crons": [
         "37 11 * * 1"
       ],
-      "inputs": {},
+      "inputs": {
+        "japan_only": "false"
+      },
       "collection_steps": [
-        "Retrieve and validate municipal population"
+        "Retrieve and validate municipal population",
+        "Retrieve and reconcile the Japanese census"
       ],
       "freshness": [
         {
@@ -1290,6 +1305,15 @@
           ],
           "precision": "timestamp",
           "label": "Statistics Poland municipal population"
+        },
+        {
+          "url": "https://coolcode.ca/census-lens/data/japan.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Japan e-Stat municipal census",
+          "precision": "timestamp",
+          "max_age_seconds": 691200
         }
       ]
     },
@@ -1336,7 +1360,8 @@
         "37 8 * * 1"
       ],
       "inputs": {
-        "refresh": "true"
+        "refresh": "true",
+        "refresh_langley": "false"
       },
       "freshness": [
         {
@@ -1355,10 +1380,20 @@
           "label": "AFDC Canadian directory checked",
           "precision": "timestamp",
           "max_age_seconds": 1209600
+        },
+        {
+          "url": "https://coolcode.ca/chargegaps/data/langley.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Open Charge Map Langley inventory",
+          "precision": "timestamp",
+          "max_age_seconds": 691200
         }
       ],
       "collection_steps": [
-        "Capture the Canadian AFDC directory"
+        "Capture the Canadian AFDC directory",
+        "Check Langley open data"
       ]
     },
     {
@@ -3656,6 +3691,29 @@
       ],
       "collection_steps": [
         "Check Canadian Importers Database editions"
+      ]
+    },
+    {
+      "repo": "jsdyer/inflation-basket",
+      "branch": "main",
+      "workflow": "inegi.yml",
+      "crons": [
+        "47 12 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Verify national monthly INPC"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/inflation-basket/data/inpc.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Mexico INEGI consumer price index",
+          "precision": "timestamp",
+          "max_age_seconds": 691200
+        }
       ]
     },
     {

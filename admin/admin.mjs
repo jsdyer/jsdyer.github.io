@@ -125,7 +125,7 @@ export async function openDashboard(session, initialMetrics) {
   integrity.bind(outcomes);
   errors();
   samples();
-  overview.bind([reports,outcomes,errors,()=>samples(true)]);
+  overview.bind([reports,outcomes,errors,providers.refreshInventory,()=>samples(true)]);
   $('dashboard').addEventListener('click',event=>{
     const link=event.target.closest('a[href^="#"],a[data-verify-tool]');
     if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;

@@ -23,7 +23,7 @@
 <button id="unlock" type="submit" disabled>Unlock admin</button>
 <p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
 <details><summary>Token permissions and where it goes</summary><p>The collector checks the GitHub owner on each private request. Without a saved session the token stays in this tab. With one, Cloudflare holds an encrypted copy and the browser holds the separate key in a protected cookie. The dashboard stores only a sign-in preference in local storage. Your browser must allow partitioned cookies for the collector.</p>
-<p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and homepage selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. The Linux watchdog uses a separate GitHub App.</p></details>
+<p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and homepage selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. For the full API key inventory, include jsdyer/coolcode-admin with Contents read access, or open a downloaded inventory in this tab. The Linux watchdog uses a separate GitHub App.</p></details>
 <button type="button" id="forget-owner" hidden>Finish signing out</button>
 <p id="sign-in-status" role="status"></p>
 </form>
@@ -40,10 +40,25 @@
 <p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
 <h2>Investigate</h2>
-<section id="api-keys"><details id="api-key-panel"><summary>API keys <small>Credential failures, provider outages and overdue checks</small></summary>
-<div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
+<section id="api-keys"><details id="api-key-panel"><summary>API keys <small>GitHub, Cloudflare and VPS credentials</small></summary>
 <p id="api-alert" role="alert"></p>
-<p class="desk-note"><strong>Expiry and rotation</strong> · <a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private GitHub and Cloudflare register</a> · <a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/credential-watch.yml" target="_blank" rel="noopener noreferrer">Daily checks</a><br>Access checks below cover selected integrations. The register also tracks older credentials, provider deadlines and review reminders for unknown dates. A passing check only confirms access at the time shown.</p>
+<div class="inventory" id="inventory">
+<div class="desk-heading"><h3>Private inventory</h3><button type="button" id="inventory-refresh">Refresh inventory</button></div>
+<p id="inventory-status" role="status">Reading private inventory…</p>
+<div id="inventory-body" hidden>
+<div id="inventory-hosts" role="group" aria-label="Credential locations"></div>
+<div class="stats-toolbar"><label>Find a key, service or tool <input type="search" id="inventory-query" autocomplete="off" spellcheck="false"></label>
+<label>Show <select id="inventory-filter"><option value="all">All entries</option><option value="attention">Needs attention</option><option value="monitored">With provider checks</option><option value="other">Without provider checks</option><option value="unknown">Unconfirmed locations</option></select></label></div>
+<div class="inventory-pages"><span id="inventory-count" role="status"></span><button type="button" id="inventory-prev">Previous</button><button type="button" id="inventory-next">Next</button></div>
+<div id="inventory-rows"></div>
+</div>
+<p class="desk-note"><a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private renewal report</a> · <a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/credential-watch.yml" target="_blank" rel="noopener noreferrer">Daily checks</a> · <a href="#api-checks">Provider checks below</a></p>
+<details id="inventory-help"><summary>Access and coverage</summary>
+<p>Each location counts separately. A private snapshot records names and dates. A review is a reminder. A save date or a working connection cannot establish expiry. Daily checks recalculate deadlines from the latest inventory.</p>
+<p>Automatic loading needs Contents read access to jsdyer/coolcode-admin. You can also <a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json" target="_blank" rel="noopener noreferrer">download inventory.json from GitHub</a> and open it here for this tab only. Never select a credentials file.</p>
+<label>Open private inventory.json <input type="file" accept=".json,application/json" id="inventory-file"></label></details></div>
+<h3 id="api-checks">Provider checks</h3>
+<div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
 <p class="desk-note">A tool may still show an older result after collection fails. Times below describe provider checks. A delayed report, an older receipt or a working page cannot clear a rejected key.</p>
 <div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>
 <label>Provider, tool or secret name <input type="search" autocomplete="off" id="api-search"></label></div>

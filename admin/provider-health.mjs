@@ -1,3 +1,4 @@
+import {initializeInventory} from './credential-inventory.mjs';
 // Fixed first-party receipts only. Never attach the owner's token to a probe.
 const states={
   rejected:['Access rejected','Check the key, product subscription and permissions.'],
@@ -102,12 +103,16 @@ export function providerSummary(data,now=Date.now()){
   const ordered=providerRows(rows,now).sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
   const failures=ordered.filter(r=>fail(statusOf(r,now)));
   const waiting=ordered.filter(r=>needs(statusOf(r,now))||expiring(r));
+  const info=data.inventory;
+  const renewal=info?.unavailable?'Private inventory unavailable.':info?.gaps?'Inventory incomplete.':
+    info&&now-Date.parse(info.at)>48*3600000?'Private renewal report overdue.':
+    info?.alerts?info.alerts+' inventory entries flagged.':'';
   const warning=late?'Monitor overdue or unavailable. Last recorded results are shown.':'';
-  return {level:failures.length||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||waiting.length?'review':'quiet',
-    label:failures.length?failures.length+' failed':late?'Unknown':waiting.length?waiting.length+' to review':'Clear',
+  return {level:info?.urgent||failures.length||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||renewal||waiting.length?'review':'quiet',
+    label:failures.length?failures.length+' failed':late?'Unknown':waiting.length?waiting.length+' to review':renewal?'Check inventory':'Clear',
     text:waiting.slice(0,3).map(r=>r.label+' · '+(expiring(r)&&!needs(statusOf(r,now))?'Expiry '+expiryLabels[r.expiryWindow]:states[statusOf(r,now)][0])+' · '+r.key).join('\n')||
       (late?'No current verification.':'No credential failures in the recorded checks.'),
-    note:rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning};
+    note:(info?.confirmed?info.confirmed+' confirmed locations · ':'')+rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning:[warning,renewal].filter(Boolean).join(' ')};
 }
 
 function child(tag,txt,cls=''){
@@ -130,10 +135,18 @@ export function initializeProviders(session,catalog,notify){
   const el=id=>document.getElementById('api-'+id);
   const latest=el('latest'),search=el('search'),filter=el('filter');
   const titles=new Map(catalog.map(t=>[t.id,t.title]));
+  let data=null,seq=0,register;
+  const inventory=initializeInventory(session,titles,info=>{
+    register=info;
+    if(data)notify({...data,inventory:info});
+  });
   const manifest=request('./provider-keys.json',session);
-  let data=null,seq=0;
   function paint(){
     if(session.signal.aborted)return;
+    inventory.setChecks((data?.rows||[]).map(row=>{
+      const state=statusOf(row,Date.now());
+      return {...row,state,display:states[state][0],failed:fail(state),attention:needs(state)};
+    }));
     if(!data){
       el('summary').textContent='No usable API monitor results.';
       el('alert').textContent='API health is unknown. Check the monitor or read the latest receipts.';
@@ -163,7 +176,7 @@ export function initializeProviders(session,catalog,notify){
       if(r.checkedAt&&now-Date.parse(r.checkedAt)>r.hours*3600000&&s!=='stale')message.append(child('b','Check also overdue'));
       const repo='https://github.com/jsdyer/'+r.tool;
       if(github){
-        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto'})[r.tool]||'pages';
+        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto','inflation-basket':'inegi'})[r.tool]||'pages';
         actions.append(link('Secret settings',repo+'/settings/secrets/actions'),link('Collector runs',repo+'/actions/workflows/'+flow+'.yml'));
       }else actions.append(link('Worker settings','https://dash.cloudflare.com/?to=/:account/workers/services/view/'+host(r.location)+'/production/settings'));
       actions.append(link('Status file',url(r.tool,r.location)));
@@ -193,11 +206,11 @@ export function initializeProviders(session,catalog,notify){
       const old=data?.rows.find(r=>r.key===key);
       return readReceipt(spec,direct?docs.get(url(tool,h)):saved?v.credentials:null,old,now,!direct,specs);
     });
-    data={rows,at,direct};notify(data);paint();
+    data={rows,at,direct};notify({...data,inventory:register});paint();
   }
   latest.onclick=async()=>{latest.disabled=true;try{await update(null,true);}finally{latest.disabled=false;}};
   filter.onchange=paint;search.oninput=paint;
   const timer=setInterval(()=>{if(data&&el('key-panel').open)paint();},60000);
   session.signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
-  return {update};
+  return {update,refreshInventory:inventory.refresh};
 }

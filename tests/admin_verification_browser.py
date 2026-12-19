@@ -158,3 +158,97 @@ def check_api_keys(browser, base):
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
         context.close()
+
+
+def check_inventory(browser, base):
+    """Use a stub owner session and controlled report shapes. Never contact GitHub."""
+    import json
+    import re
+    from pathlib import Path
+    specs=json.loads((Path(__file__).resolve().parents[1]/'admin/provider-keys.json').read_text())
+    now=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    key=specs[0][2]
+    binding=dict(name=key,service='jsdyer/'+specs[0][0],scope='repository',review=now[:10],
+                 facts=['Expiry unknown'],alerts=[],urgent=False,confirmed=True)
+    rows=[binding,dict(binding,service='jsdyer/another'),dict(binding,service='jsdyer/another',scope='environment:production'),
+          dict(binding,service='demo-worker',scope='worker',name='EXAMPLE_LONG_NAME_'+'A'*52),
+          dict(binding,service='example',scope='vps',name='PRIVATE_VPS_EXAMPLE',alerts=['Feed needs review']),
+          dict(binding,service='jsdyer/example',scope='workflow-reference',confirmed=False),
+          dict(binding,service='jsdyer/demo')]
+    snapshot=dict(schema=1,checkedAt=now,asOf=now[:10],gaps=False,bindings=rows)
+    checks=[dict(key=k,checkedAt=now,lastSuccessAt=now,status='ok') for _,_,k,_,_ in specs]
+    report=dict(checked_at=now,verification=dict(version=1,checked_at=now,credentials=checks))
+    for width in (360,1280):
+        context=browser.new_context(viewport={'width':width,'height':900},service_workers='block')
+        page=context.new_page()
+        errors=[]
+        calls=[]
+        unavailable=False
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        def intercept(route):
+            req=route.request
+            headers={'Access-Control-Allow-Origin':base,'Access-Control-Allow-Credentials':'true',
+                     'Access-Control-Allow-Methods':'GET','Access-Control-Allow-Headers':'Authorization,X-CoolCode-Session'}
+            if req.method=='OPTIONS':
+                route.fulfill(status=204,headers=headers)
+                return
+            calls.append(req)
+            route.fulfill(json={'message':'hidden detail'} if unavailable else snapshot,
+                          status=404 if unavailable else 200,headers=headers)
+        page.route(re.compile(r'^https://(api\.github\.com|coolcode-visitor-api\.[^/]+)/'),intercept)
+        page.goto(base+'/admin/#api-keys')
+        assert not calls
+        page.evaluate("""async ([saved,report])=>{
+            document.querySelector('#gate').hidden=true;
+            const root=document.querySelector('#dashboard');
+            root.replaceChildren(document.querySelector('#dashboard-layout').content.cloneNode(true));
+            root.hidden=false;
+            document.querySelector('#api-key-panel').open=true;
+            const src=document.querySelector('script[type=module]').src;
+            const {initializeProviders}=await import(src.replace('sign-in.mjs','provider-health.mjs'));
+            const control=new AbortController();
+            window.endInventory=()=>control.abort();
+            const session={saved,signal:control.signal,token:saved?'':'fixture'};
+            const provider=initializeProviders(session,[],()=>{});
+            await provider.update(report);
+        }""",[width==360,report])
+        expect(page.locator('#inventory-status')).to_contain_text('6 confirmed locations')
+        assert len(calls)==1 and calls[0].method=='GET'
+        if width==360:
+            assert calls[0].url.endswith('/admin/saved/credential-inventory')
+            assert 'authorization' not in calls[0].all_headers()
+        else:
+            assert calls[0].url=='https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/inventory.json?ref=main'
+            assert calls[0].all_headers()['authorization']=='Bearer fixture'
+        cards=page.locator('#inventory-rows article')
+        expect(cards).to_have_count(6)
+        page.click('#inventory-next')
+        expect(cards).to_have_count(1)
+        page.select_option('#inventory-filter','monitored')
+        expect(cards).to_have_count(1)
+        expect(cards).to_contain_text('Passed')
+        page.select_option('#inventory-filter','all')
+        page.get_by_role('button',name='Cloudflare 1').click()
+        expect(cards).to_have_count(1)
+        expect(cards).to_contain_text('Inventory only')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        page.get_by_role('button',name='VPS 1').click()
+        expect(cards).to_contain_text('Feed needs review')
+        page.get_by_role('button',name='All 7').click()
+        page.fill('#inventory-query','PRIVATE_VPS_EXAMPLE')
+        expect(cards).to_have_count(1)
+        assert page.url.endswith('#api-keys') and not page.evaluate('JSON.stringify(localStorage).includes("PRIVATE_VPS_EXAMPLE")')
+        unavailable=True
+        page.click('#inventory-refresh')
+        expect(page.locator('#inventory-status')).to_contain_text('unavailable')
+        expect(cards).to_have_count(0)
+        assert 'hidden detail' not in page.locator('#inventory').inner_text()
+        expect(page.locator('#api-results article').first).to_be_visible()
+        page.locator('#inventory-file').set_input_files(dict(name='inventory.json',mimeType='application/json',buffer=json.dumps(snapshot).encode()))
+        expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
+        expect(cards).to_have_count(1)
+        assert len(calls)==2
+        page.evaluate('endInventory()')
+        expect(page.locator('#inventory')).to_be_empty()
+        assert not errors,errors
+        context.close()
