@@ -72,6 +72,7 @@
   "archive-shelf": {
     "date": "2026-12-17",
     "path": "archive-shelf/shelf.js",
+    "through": "abc6108e496ef04f4a960c00c95660362d54c387",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/44e0e59b94482447155a46fa191a3d53f469db9a"
   },
   "arttimeline": {
@@ -216,8 +217,8 @@
   },
   "breachledger": {
     "date": "2026-12-18",
-    "path": "scripts/pages.py",
-    "url": "https://github.com/jsdyer/breachledger/commit/788c003e6ea6c1c56d8d14ce221860b8ce4c7245"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/breachledger/commit/c7b289fb9f592c7ee2661ff3499bfb828679a2d0"
   },
   "bridgeledger": {
     "date": "2026-12-16",
@@ -292,6 +293,7 @@
   "canadaboard": {
     "date": "2026-11-26",
     "path": "web/index.html",
+    "through": "d3d6278d17e26a1ac8a1a354d3c0b1b4b08ec833",
     "url": "https://github.com/jsdyer/canadaboard/commit/2b4f6e227a7d81b6830353df468e1c8f5a7cd069"
   },
   "canadapulse": {
@@ -516,9 +518,9 @@
     "url": "https://github.com/jsdyer/crtcfile/commit/bf64283b5bcf5737aba5c722f4471dbcdb48255e"
   },
   "datadrawer": {
-    "date": "2026-12-18",
-    "path": "scripts/drawers/catalogue_decades.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/7543d090ddf6771a21798cb4879985824c6061fc"
+    "date": "2026-12-19",
+    "path": "scripts/digest.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/8d6a3349b06ec9d683f74db4f594ae32f22b604b"
   },
   "datasetdiff": {
     "date": "2026-12-16",
@@ -732,9 +734,9 @@
     "url": "https://github.com/jsdyer/ferrycountss/commit/86ba74e7707b48c4d3725bdc9c7aa79411797a75"
   },
   "ferryrecord": {
-    "date": "2026-12-07",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/ferryrecord/commit/c776c4fcfb1faf8f9ad7a70b377ea80294239da3"
+    "date": "2026-12-19",
+    "path": "scripts/ns_reports.py",
+    "url": "https://github.com/jsdyer/ferryrecord/commit/847772c8c156bd0773153a77659a3d28f7c47f80"
   },
   "filingdelta": {
     "date": "2026-12-07",
@@ -759,6 +761,7 @@
   "flightweather": {
     "date": "2026-12-17",
     "path": "web/app.mjs",
+    "through": "cadc4eb84cfaa011342a88aeb45a29a221372097",
     "url": "https://github.com/jsdyer/flightweather/commit/d43e16f57b11733ea92e743bef16a0f5a357c84e"
   },
   "flybyfiles": {
@@ -999,9 +1002,9 @@
     "url": "https://github.com/jsdyer/importtrail/commit/daf6d2bf7323f0338f08e8aa42497f11a555aa48"
   },
   "inflation-basket": {
-    "date": "2026-12-17",
-    "path": "web/dollars.mjs",
-    "url": "https://github.com/jsdyer/inflation-basket/commit/e15abbd086d6d64e13cb5037fc1192f8b9d7d060"
+    "date": "2026-12-19",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/inflation-basket/commit/8b2a9bb79141be9092595b7d58bf2b3cb10506c1"
   },
   "insolvencyatlas": {
     "date": "2026-12-06",
@@ -1563,7 +1566,7 @@
   "powerreturn": {
     "date": "2026-12-08",
     "path": "web/app.mjs",
-    "through": "9bdee4a0f0cc62e7fe2b629d62b79e99116ca926",
+    "through": "2b16e8c5d66d58b9b9657e16e47df2869fb426c4",
     "url": "https://github.com/jsdyer/powerreturn/commit/a4ea4cdd2bd7b1b112d86a3c0c3e60cae23a4d93"
   },
   "prairiegrain": {
@@ -2077,10 +2080,9 @@
     "url": "https://github.com/jsdyer/takedown-watcher/commit/36ef58bc7b6dad70e4e9bd369c29c3ca8c241d23"
   },
   "tape-index": {
-    "date": "2026-11-12",
+    "date": "2026-12-18",
     "path": "tools/tape-index/tape_index.py",
-    "through": "c7ad63ab10dd3fd9335f7f178ccf1f6102529e61",
-    "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
+    "url": "https://github.com/jsdyer/jsdyer.github.io/commit/f97ae34ea728e549035c06965ef0b49d11d98adc"
   },
   "tariffbench": {
     "date": "2026-12-17",
@@ -2164,9 +2166,9 @@
     "url": "https://github.com/jsdyer/trademarktrail/commit/ff7ac6a5c69f24f60d64113a4b9a516d102da3a3"
   },
   "trailglass": {
-    "date": "2026-12-06",
-    "path": "scripts/areas.py",
-    "url": "https://github.com/jsdyer/trailglass/commit/9b3e52b68c3ceec5db498b7df09f22dc2c26accb"
+    "date": "2026-12-18",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/trailglass/commit/2dc9bbba408295b2c51938fdf601f56ed08a1d09"
   },
   "transferwindow": {
     "date": "2026-12-17",
@@ -2175,8 +2177,8 @@
   },
   "transitreceipt": {
     "date": "2026-12-18",
-    "path": "web/gps-coverage.mjs",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/ce90405e42c822f8bd6f9cf55de76ee037685eda"
+    "path": "scripts/feed_pages.py",
+    "url": "https://github.com/jsdyer/transitreceipt/commit/00ad321ea11f844057633fb96927570f4c4d54ca"
   },
   "translationdesk": {
     "date": "2026-11-26",
