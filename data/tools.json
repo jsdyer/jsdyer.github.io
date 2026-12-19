@@ -18874,7 +18874,9 @@
       "Alderney",
       "Woodside",
       "marine pilotage fees",
-      "Prince Rupert"
+      "Prince Rupert",
+      "Open Waters",
+      "AIS reception"
     ],
     "icon": "map",
     "url": "/harbournow/",
@@ -18883,8 +18885,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A VPS collector records timestamped AIS observations. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules. The pilotage calculator uses the Pacific Pilotage Authority guide effective April 1, 2026, reviewed manually.",
-      "cadence": "Continuous AIS observations and daily cruise schedule checks",
+      "detail": "The collector identifies its AIS source and shows the latest position time for each harbour. Open Waters uses volunteer receivers, so coverage varies. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules. The pilotage calculator uses the Pacific Pilotage Authority guide effective April 1, 2026, reviewed manually.",
+      "cadence": "AIS observations as received and daily cruise schedule checks",
       "probes": [
         {
           "url": "https://coolcode.ca/portwindow/data/status.json",
@@ -18962,7 +18964,7 @@
       ]
     },
     "readme": {
-      "note": "Open Halifax and check **Scheduled cruise calls**. If the access check stopped before a download, the number of calls is unknown. Open the port’s own schedule. The vessel map uses a separate observation feed. Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip. Select a local hour to compare historical passenger ferry traffic in both directions, or choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
+      "note": "Choose Halifax or Vancouver and compare the local time of the last reported position with the time you visit. Open **Reception by harbour** on an Open Waters collector to compare areas. A map without recent positions can mean a gap in receiver coverage. **Show older positions** reveals retained sightings with their original times. Search by vessel name or MMSI and select a ship to inspect its recorded track. The movement diary needs consecutive reports across a boundary. First sightings and sightings after a long gap do not establish arrivals. Time observed at anchor starts after compatible reports in an approximate anchorage zone and resets after a long gap. The source and licence appear below the map and beside the diary. The earlier December 2026 vessel type examples use AISStream. Use this tool for exploration only. Compare passenger ferry boardings by local hour or open **Scheduled cruise calls**. When the access check stops before a schedule download, the number of calls is unknown. Check the port’s own schedule. A registry port is an administrative designation. The small-vessel extract omits names and IMO numbers. A live vessel links to a registry record only when its IMO number has one matching entry."
     },
     "sync_manifest": true,
     "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
