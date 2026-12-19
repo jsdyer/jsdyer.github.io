@@ -251,7 +251,7 @@ class DirectOnly(HTTPRedirectHandler):
         return None
 
 
-def fetch(url, deadline):
+def fetch(url, deadline, *, retry=True):
     # URLs are code constants. No links discovered in a publisher response are fetched.
     require(url in URLS and url.startswith('https://'))
     limit = WDS_LIMIT if url == WDS else LIMIT
@@ -273,12 +273,14 @@ def fetch(url, deadline):
                 body.extend(part)
                 require(len(body) <= limit)
     except HTTPError as error:
-        if url in CSV_URLS or url == WDS:
-            print(f'Statistics Canada metadata · HTTP {error.code} · {url}')
         error.close()
+        if retry and error.code in (408, 500, 502, 503, 504) and deadline - monotonic() >= 2:
+            return fetch(url, deadline, retry=False)
+        print(f'Edition check · HTTP {error.code} · {url}')
     except (OSError, HTTPException, ValueError) as error:
-        if url in CSV_URLS or url == WDS:
-            print(f'Statistics Canada metadata · {type(error).__name__} · {url}')
+        if retry and not isinstance(error, ValueError) and deadline - monotonic() >= 2:
+            return fetch(url, deadline, retry=False)
+        print(f'Edition check · {type(error).__name__} · {url}')
     return None
 
 

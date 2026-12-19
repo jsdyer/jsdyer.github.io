@@ -36,6 +36,19 @@ class RenderChecks(unittest.TestCase):
         self.assertEqual(saved[queue[rc.BATCH]]['checked_at'], (NOW + timedelta(hours=1)).isoformat())
 
     @patch.object(rc, 'browser_results')
+    def test_transport_rechecks_leave_room_for_unseen_routes(self, launch):
+        tools = [dict(TOOL,id=f'tool{i}',url=f'/tool{i}/') for i in range(80)]
+        old = {t['id']:dict(checked_at=NOW.isoformat(), screens={'360':'load','1280':'pass'})
+               for t in tools[:30]}
+        launch.side_effect = lambda selected:{k:SCREEN for k in selected}
+        saved = rc.observe(tools,old,NOW+timedelta(hours=1))
+        selected = launch.call_args.args[0]
+        self.assertEqual(len(set(selected)),24)
+        self.assertEqual(len(set(selected) & set(old)),4)
+        self.assertEqual(len(saved),50)
+        self.assertEqual(sum(v['screens']==SCREEN for v in saved.values()),24)
+
+    @patch.object(rc, 'browser_results')
     def test_selection_skips_private_paths_untrusted_hosts_and_installers(self, launch):
         for changes in ({'access':'install'}, {'hosting':'external'}, {'url':'/demo/?private=1'},
                         {'id':'..','url':'/../'}, {'url':'https://coolcode.ca.example/demo/'},
@@ -130,6 +143,13 @@ class RenderSamples(unittest.IsolatedAsyncioTestCase):
             return SimpleNamespace(status=200)
         page.goto.side_effect = startup_error
         self.assertEqual(await rc.screen(browser, 'demo', 1280), 'task')
+
+    async def test_one_retry_remains_distinct_from_first_try_success(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(rc,'screen',
+                side_effect=['load','pass','layout']) as screen:
+            results = await rc.sample(None, ['demo'], Path(temp)/'screens.json')
+            self.assertEqual(screen.await_count,3)
+            self.assertEqual(results['demo'],{'360':'retry','1280':'layout'})
 
     async def test_bad_screen_does_not_erase_another_observation(self):
         async def screen(browser, slug, width):

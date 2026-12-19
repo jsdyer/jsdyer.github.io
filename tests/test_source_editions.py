@@ -164,6 +164,20 @@ class SourceEditions(unittest.TestCase):
                 self.assertEqual(request.get_method(), 'GET')
                 self.assertEqual(set(request.headers), {'User-agent'})
 
+    def test_retry_is_bounded_and_never_retries_a_refusal_or_rate_limit(self):
+        with patch.object(se, 'build_opener') as opener:
+            read = opener.return_value.open
+            for status, attempts in ((403,1),(429,1),(302,1),(503,2)):
+                read.reset_mock()
+                read.side_effect = [se.HTTPError(se.CGA,status,'test',{},io.BytesIO(b'')) for _ in range(2)]
+                self.assertIsNone(se.fetch(se.CGA,se.monotonic()+5))
+                self.assertEqual(read.call_count,attempts)
+            page=io.BytesIO(b'ok')
+            page.status=200
+            page.headers=Message()
+            read.side_effect=[TimeoutError(),page]
+            self.assertEqual(se.fetch(se.CGA,se.monotonic()+5),'ok')
+
     def test_one_inventory_read_replaces_per_cube_requests(self):
         rows = [dict(productId=int(p.id[8:]), archived='2',
                      frequencyCode=9 if p.frequency == 'Quarterly' else 6,

@@ -25,6 +25,7 @@ from replay_litmus import WIDTHS, save_progress
 from visitor_checks import ROOT, command, complete
 
 BATCH = 24
+RECHECKS = 4
 BUDGET = 105
 WORKERS = 3
 SLUG = re.compile(r'[a-z0-9][a-z0-9-]*')
@@ -71,7 +72,12 @@ def observe(tools, previous, now):
             except (KeyError, ValueError, TypeError, OverflowError):
                 pass
         order.append((checked, slug))
-    selected = [slug for _, slug in sorted(order)[:BATCH]]
+    # A brief network or browser outage should not cost an entire rotation.
+    # Keep at least 20 oldest slots even if all known pages had trouble.
+    ordered = [slug for _, slug in sorted(order)]
+    retry = [slug for slug in ordered if slug in results and
+             {'timeout', 'load', 'retry', 'unavailable'}.intersection(results[slug]['screens'].values())]
+    selected = list(dict.fromkeys(retry[:RECHECKS] + ordered))[:BATCH]
     if selected:
         try:
             updates = browser_results(selected)
@@ -202,19 +208,27 @@ async def sample(browser, selected, output):
     results = {}
     queue = iter(selected)
 
+    async def attempt(slug, width):
+        try:
+            return await asyncio.wait_for(screen(browser, slug, width), timeout=13)
+        except asyncio.TimeoutError:
+            return 'timeout'
+        except Exception:
+            return 'unavailable'
+
     async def worker():
         for slug in queue:
             screens = results[slug] = {str(w): 'unavailable' for w in WIDTHS}
             save_progress(output, results)
             for width in WIDTHS:
-                try:
-                    result = await asyncio.wait_for(screen(browser, slug, width), timeout=13)
-                except asyncio.TimeoutError:
-                    result = 'timeout'
-                except Exception:
-                    result = 'unavailable'
+                result = await attempt(slug, width)
                 screens[str(width)] = result
                 save_progress(output, results)
+                if result in ('load', 'timeout'):
+                    again = await attempt(slug, width)
+                    if again != 'unavailable':
+                        screens[str(width)] = 'retry' if again == 'pass' else again
+                        save_progress(output, results)
 
     await asyncio.gather(*(worker() for _ in range(WORKERS)))
     return results

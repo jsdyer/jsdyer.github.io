@@ -843,11 +843,14 @@ def main():
         if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io':
             prior = (previous or {}).get('verification') or {}
             started_at = dt.datetime.now(wd.UTC)
-            pages = independent.submit(delivery_checks.observe, tools, prior.get('delivery'), started_at, args.fresh)
-            editions = independent.submit(verification.compare_editions, prior, started_at, args.fresh)
+            # Push triggers are restricted to monitoring changes. Confirm the new
+            # rules on current evidence before trusting results from older code.
+            repeat = args.fresh or os.getenv('GITHUB_EVENT_NAME') == 'push'
+            pages = independent.submit(delivery_checks.observe, tools, prior.get('delivery'), started_at, repeat)
+            editions = independent.submit(verification.compare_editions, prior, started_at, repeat)
             renders = independent.submit(render_checks.observe, tools, prior.get('renders'), started_at)
             browser = independent.submit(visitor_checks.observe, (previous or {}).get('visitor_checks'),
-                                         dt.datetime.now(wd.UTC), args.fresh)
+                                         dt.datetime.now(wd.UTC), repeat)
         with ThreadPoolExecutor(max_workers=4) as pool:
             rows = list(pool.map(check, config['targets']))
         if stopped.is_set():
