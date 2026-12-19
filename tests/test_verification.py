@@ -20,13 +20,14 @@ class VerificationTest(unittest.TestCase):
         self.pages, self.editions, self.samples = {}, {}, {}
         self.previous = {}
         self.visits = {}
+        self.renders = {}
 
     def run_report(self, hours=0):
         self.now += timedelta(hours=hours)
         stamp = self.now.isoformat()
         report = dict(checked_at=stamp, integrity=dict(checked_at=stamp,tools=[self.reading]),
                       rows=[self.workflow],visitor_checks=self.visits)
-        self.previous = v.assess([self.tool],report,self.now,self.pages,self.editions,self.samples,self.previous)
+        self.previous = v.assess([self.tool],report,self.now,self.pages,self.editions,self.samples,self.previous,self.renders)
         return self.previous['tools']['tool']
 
     def test_gambling_shape_deployed_with_retained_area_and_healthy_html(self):
@@ -36,7 +37,7 @@ class VerificationTest(unittest.TestCase):
         self.pages['tool']=dict(state='pass',checked_at=self.now.isoformat(),detail='OK')
         actual=self.run_report()
         self.assertEqual(actual,dict(source='unknown',collect='failed', **{'import':'pass'},
-                                     publish='failed',page='pass',visitor='unknown'))
+                                     publish='failed',page='pass',render='unknown',visitor='unknown'))
         self.assertEqual(len(self.previous['open']),2)
         self.assertFalse(any(i['key'].endswith('/job') for i in self.previous['open']))
 
@@ -80,6 +81,25 @@ class VerificationTest(unittest.TestCase):
         self.assertTrue(self.previous['recovered'])
         self.assertEqual(self.run_report(31)['visitor'],'unknown')
 
+    def test_rendering_cannot_stand_in_for_a_task_or_clear_an_old_failure(self):
+        screens = {'360':'layout', '1280':'pass'}
+        self.renders['tool'] = dict(checked_at=self.now.isoformat(), screens=screens)
+        self.assertEqual(self.run_report()['render'], 'failed')
+        self.assertEqual(self.run_report(1)['visitor'], 'unknown')
+        self.assertEqual(self.previous['open'][0]['observations'], 1)
+        screens['360'] = 'pass'
+        self.assertEqual(self.run_report(1)['render'], 'review')
+        self.renders['tool']['checked_at'] = self.now.isoformat()
+        self.assertEqual(self.run_report(1)['render'], 'pass')
+        self.assertEqual(self.previous['recovered'][0]['stage'], 'render')
+        self.ex['latest']['at'] = self.now.isoformat()
+        self.assertEqual(self.run_report(1)['render'], 'limited')
+        self.assertEqual(self.run_report(31)['render'], 'unknown')
+
+    def test_catalogue_alone_cannot_confirm_publication(self):
+        self.workflow['tool_ids'] = []
+        self.assertEqual(self.run_report()['publish'], 'limited')
+
     def test_older_observation_does_not_verify_later_release(self):
         self.pages['tool']=dict(state='pass',checked_at=(self.now-timedelta(hours=1)).isoformat(),detail='OK')
         self.assertEqual(self.run_report()['page'],'limited')
@@ -96,13 +116,30 @@ class VerificationTest(unittest.TestCase):
         self.assertFalse(self.previous['open'])
         self.assertEqual(len(self.previous['recovered']),1)
 
+    def test_receipt_or_job_recovery_needs_a_new_observation_of_that_check(self):
+        self.ex.pop('collection_result')
+        self.ex['latest'] = {'conclusion':'failure', 'at':self.now.isoformat()}
+        self.out.update(status='stale',run_alignment='date_only')
+        self.run_report()
+        self.assertEqual(len(self.previous['open']),2)
+        self.ex['latest'] = {'conclusion':'success','event':'push','at':self.now.isoformat()}
+        self.ex['latest_refresh'] = dict(conclusion='success',at=self.now.isoformat())
+        self.out.update(status='recent', checks=[dict(status='fresh',timestamp=self.now.isoformat())])
+        self.run_report(2)
+        self.assertEqual(len(self.previous['open']),2)
+        self.ex['latest_refresh']['at'] = self.now.isoformat()
+        self.out['checks'][0]['timestamp'] = self.now.isoformat()
+        result = self.run_report(1)
+        self.assertEqual(len(self.previous['recovered']),2)
+        self.assertEqual([result['collect'],result['publish']],['limited','limited'])
+
     def test_local_installed_and_catalogue_gaps(self):
         self.tool.update(access='install',data_info={'mode':'installed'})
         self.workflow['tool_ids']=[]
         self.reading.update(checks=[],directory='Missing route')
         row=self.run_report()
         self.assertEqual(row['publish'],'failed')
-        for k in ('source','visitor','collect','import','page'):
+        for k in ('source','render','visitor','collect','import','page'):
             self.assertEqual(row[k],'na')
 
     def test_failed_sample_does_not_export_request(self):

@@ -27,10 +27,10 @@ def check_verification(browser,base,screenshots):
                 samples:{},delivery:{},editions:{},recovered:[],open:[{tool:subject,stage:'collect',state:'failed',
                 tier:3,detail:'Earlier copy · Curaçao',observations:3,since:at,last:at}]}});
         }""",datetime.now(timezone.utc).isoformat())
-        expect(page.locator('#v-path button')).to_have_count(6)
+        expect(page.locator('#v-path button')).to_have_count(7)
         expect(page.locator('#v-heading')).to_contain_text('Gambling Regulator Watch')
         expect(page.locator('#v-findings')).to_contain_text('Earlier copy · Curaçao')
-        for step in ('source','collect','import','publish','page','visitor'):
+        for step in ('source','collect','import','publish','page','render','visitor'):
             b=page.locator('#v-path [data-stage='+step+']')
             b.click()
             expect(b).to_have_attribute('aria-pressed','true')

@@ -6,6 +6,7 @@ const stages = {
   import:['Import','Reconcile the selected fields with the original records before accepting a new baseline.'],
   publish:['Publication','Compare the published dates with the last successful collection and the deployment.'],
   page:['Page load','Open the exact route and check its title, content and destination.'],
+  render:['Rendering','Check startup, visible content and horizontal scrolling on both screens. Repeat with external resources enabled if a dependency was blocked.'],
   visitor:['Visitor task','Repeat the example on phone and desktop. Check the answer against the original evidence.']
 };
 const states = {failed:['×','Failed'], review:['!','Review'], limited:['◐','Partial'],
@@ -33,11 +34,22 @@ function evidenceLink(url) {
   return /^https:\/\/(?:coolcode\.ca|raw\.githubusercontent\.com\/jsdyer|www\.cga\.cw|www150\.statcan\.gc\.ca|open\.alberta\.ca|open\.canada\.ca)\/[a-zA-Z0-9_./?&=%-]+$/.test(url);
 }
 export function verificationData(report,catalog) {
-  const data=report?.verification;
+  let data=report?.verification;
   if(data?.version!==1 || !data.checked_at || data.checked_at!==report.checked_at ||
     !Number.isFinite(Date.parse(data.checked_at)) || !data.tools || !data.samples || !data.editions || !data.delivery ||
     !Array.isArray(data.open) || !Array.isArray(data.recovered) || !Array.isArray(report.integrity?.tools) ||
     !Array.isArray(report.rows)) return null;
+  // The first reports predate the render rotation. Do not infer a pass.
+  if(!Object.hasOwn(data,'renders')){
+    const tools={...data.tools};
+    for(const t of catalog)if(tools[t.id] && !Object.hasOwn(tools[t.id],'render'))
+      tools[t.id]={...tools[t.id],render:t.access==='install'?'na':'unknown'};
+    data={...data,tools,renders:{}};
+  }
+  if(!data.renders || typeof data.renders!=='object' || Array.isArray(data.renders) ||
+    !Object.values(data.renders).every(item=>item && Number.isFinite(Date.parse(item.checked_at)) &&
+      typeof item.detail==='string' && ['360','1280'].every(w=>
+      ['load','task','layout','timeout','unavailable','retry','pass'].includes(item.screens?.[w]))))return null;
   const index=new Map(catalog.map(t=>[t.id,t]));
   if(!index.size || Object.keys(data.tools).length!==index.size || !catalog.every(t=>
     keys.every(k=>Object.hasOwn(states,data.tools[t.id]?.[k])) &&
@@ -141,6 +153,16 @@ function evidence(container, stage, entry, data, report, guide) {
     line(container,'Public route',p?p.detail+' · '+when(p.checked_at):'No reading available.');
     container.append(node('p','The page check reads the initial HTML. It cannot confirm a calculation or an interactive result.'));
   }
+  if(stage==='render'){
+    const sample=data.renders[id];
+    if(sample){
+      container.append(node('p',sample.detail));
+      for(const [width,label] of [['360','Phone'],['1280','Desktop']])
+        line(container,label+' · '+width+' px',sample.screens[width]+' · '+when(sample.checked_at));
+      if(status==='unknown')container.append(node('p','This sample is incomplete or older than 30 hours.'));
+    }else container.append(node('p',status==='na'?'This project has no first-party tool page.':'Waiting for a browser sample. Each report checks up to 24 tools, oldest first.'));
+    if(status!=='na')container.append(node('p','Chromium requests only first-party resources. This check does not exercise controls or verify results.'));
+  }
   if(stage==='visitor'){
     const test=report.visitor_checks?.cases?.[id];
     if(test){
@@ -151,7 +173,7 @@ function evidence(container, stage, entry, data, report, guide) {
     if(guide?.review)line(container,'Earlier review · '+guide.review.date+' · '+guide.review.result,
       guide.review.task+' '+guide.review.observed);
   }
-  if(['visitor','page'].includes(stage) && status==='limited')container.append(node('p','The observation predates a later workflow or required a retry. Recheck the current page.'));
+  if(['visitor','page','render'].includes(stage) && status==='limited')container.append(node('p','The observation predates a later workflow or required a retry. Recheck the current page.'));
   if(status!=='na')container.append(node('p',stages[stage][1],'v-action'));
   const history=data.recovered.filter(i=>i.tool===id && i.stage===stage);
   for(const h of history.slice(0,4))line(container,'Cleared '+when(h.cleared),h.detail);
@@ -182,6 +204,7 @@ export function initializeVerification(session,catalog,notify) {
     ['day','At least 24 hours',r=>r.findings.some(i=>i.tier>=1)],
     ...keys.map(k=>[k,stages[k][0]+' findings',r=>r.findings.some(i=>i.stage===k)]),
     ['gaps','Missing evidence',r=>Object.values(r.steps).includes('unknown')],
+    ['unrendered','No current render check',r=>r.steps.render==='unknown'],
     ['unverified','No visitor evidence',r=>r.steps.visitor==='unknown'],
     ['cleared','Recently cleared',r=>data.recovered.some(i=>i.tool===r.tool.id)]
   ];
@@ -266,7 +289,10 @@ export function initializeVerification(session,catalog,notify) {
   };
   fetch('./verification-guide.json',{signal:session.signal,credentials:'omit',cache:'no-store',redirect:'error'})
     .then(r=>r.ok?r.json():{}).then(g=>{guide=g;draw();}).catch(()=>{});
-  return {update(next){
+  return {choose(id){
+    if(!catalog.some(t=>t.id===id))return;
+    current=id;stage=null;search.value='';filter.value='all';render();
+  },update(next){
     report=next;
     try {data=verificationData(next,catalog);}catch{data=null;}
     notify(data);

@@ -9,6 +9,13 @@ on:
     paths:
       - '.github/workflows/service-monitor.yml'
       - 'admin/tool-outcomes.mjs'
+      - 'admin/verification.mjs'
+      - 'scripts/verification*.py'
+      - 'scripts/source_editions.py'
+      - 'scripts/delivery_checks.py'
+      - 'scripts/render_checks.py'
+      - 'scripts/replay_litmus.py'
+      - 'scripts/visitor_checks.py'
       - 'admin/service-checks.mjs'
       - 'admin/scheduled-checks.mjs'
       - 'assets/service.mjs'

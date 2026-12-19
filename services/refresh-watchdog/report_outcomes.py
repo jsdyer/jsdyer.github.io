@@ -27,6 +27,7 @@ from refresh_dates import record_count, fetch_metadata, parse_metadata
 import integrity_monitor
 import visitor_checks
 import delivery_checks
+import render_checks
 import verification
 
 ACTIVE = wd.ACTIVE
@@ -834,12 +835,13 @@ def main():
     # Run the browser in parallel with the normal read-only observations.
     # Never launch from a local watchdog install or during an offline replay.
     browser = None
-    with ThreadPoolExecutor(max_workers=3) as independent:
+    with ThreadPoolExecutor(max_workers=4) as independent:
         if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io':
             prior = (previous or {}).get('verification') or {}
             started_at = dt.datetime.now(wd.UTC)
             pages = independent.submit(delivery_checks.observe, tools, prior.get('delivery'), started_at, args.fresh)
             editions = independent.submit(verification.compare_editions, prior, started_at, args.fresh)
+            renders = independent.submit(render_checks.observe, tools, prior.get('renders'), started_at)
             browser = independent.submit(visitor_checks.observe, (previous or {}).get('visitor_checks'),
                                          dt.datetime.now(wd.UTC), args.fresh)
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -859,7 +861,7 @@ def main():
     integrity_monitor.publish_summary(integrity)
     if browser:
         verification.record(tools, report, previous, pages, editions, args.output.parent,
-                            dt.datetime.now(wd.UTC))
+                            dt.datetime.now(wd.UTC), renders.result())
     wd.atomic_json(args.output, report)
     print(json.dumps(report['summary']))
     # Observed failures belong in the report; failure to produce/save the report

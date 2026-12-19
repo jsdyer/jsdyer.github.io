@@ -1,4 +1,4 @@
-import {catalogueLink} from './tool-link.mjs';
+import {catalogueLink,verificationLink} from './tool-link.mjs';
 import {elapsed} from './report-time.mjs';
 
 const dateOK = value => typeof value==='string' && Number.isFinite(Date.parse(value));
@@ -159,7 +159,8 @@ function toolCard(row) {
     row.reconciled?'Import checks':row.pending?'No import check':'';
   const what=[modes[row.mode],row.scheduled?'Scheduled':'',imports,row.counts?'Record counts':'',
     row.checks.some(c=>!c.undated)?'Dates':'',!row.checks.length?'Directory entry only':''].filter(Boolean);
-  box.append(title,node('small',what.join(' · ')));
+  const map=node('div');map.append(verificationLink(row.tool));
+  box.append(title,node('small',what.join(' · ')),map);
   if(row.directory)box.append(node('strong',row.directory),node('p','Compare the published directory with the latest Pages deployment.'));
   if(row.visitor) {
     const {task,screens,at,stale,failed}=row.visitor;

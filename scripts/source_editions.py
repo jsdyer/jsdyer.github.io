@@ -25,6 +25,8 @@ CGA = 'https://www.cga.cw/en/133i348441001'
 REGISTER = SITE + 'gamblingregulatorwatch/regulators/cga/'
 PDF = 'https://gamingcontrol.spin-cdn.com/media/license_registry/'
 STAT = 'https://www150.statcan.gc.ca/t1/tbl1/en/'
+WDS = 'https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite'
+WDS_LIMIT = 8 * 1024 * 1024  # One catalogue of all tables, currently about 5 MB.
 AB = 'e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0'
 SSC = '62f76982-ee86-43f5-90d5-146d9eeeded1'
 SSC_CSV = '63ad98ed-d163-4834-a532-29307e99da24'
@@ -43,6 +45,7 @@ class Probe:
     live: str
     saved: Callable[[str], str]
     scope: str
+    frequency: str = ''
 
 
 def require(condition):
@@ -184,7 +187,7 @@ def cube(tool, pid, label, path, read, quarterly=False):
     frequency = 'Quarterly' if quarterly else 'Monthly'
     scope = 'Quarter starting month' if quarterly else 'Latest reference month'
     return Probe(tool, 'statcan-' + pid, label, url, partial(statcan, pid=pid, frequency=frequency),
-                 SITE + tool + '/' + path, read, scope)
+                 SITE + tool + '/' + path, read, scope, frequency)
 
 
 PROBES = (
@@ -214,7 +217,33 @@ PROBES = (
     cube('vacancywindow', '14100441', 'Quarterly vacancies', 'data/index.json',
          partial(saved_month, path=['groups', 'quarterly', 'latest']), quarterly=True),
 )
-URLS = tuple(dict.fromkeys(url for probe in PROBES for url in (probe.official, probe.live)))
+URLS = (WDS,) + tuple(dict.fromkeys(url for probe in PROBES for url in (probe.official, probe.live)))
+CSV_URLS = {p.official for p in PROBES if p.frequency}
+
+
+def inventory(text):
+    """Index the official table list once. Keep duplicates so the affected table fails closed."""
+    rows = parse_metadata(text)
+    require(isinstance(rows, list))
+    index = {}
+    for row in rows:
+        require(type(row['productId']) is int)
+        index.setdefault('statcan-' + str(row['productId']), []).append(row)
+    return index
+
+
+def wds_period(rows, *, probe, now):
+    # WDS frequencyCode 6 monthly and 9 quarterly. The current table list
+    # encodes active cubes as "2". Never infer a period from the release date.
+    row, = rows
+    require(row['productId'] == int(probe.id.removeprefix('statcan-'))
+            and row['frequencyCode'] == {'Monthly': 6, 'Quarterly': 9}[probe.frequency]
+            and row['archived'] == '2')
+    release = datetime.fromisoformat(row['releaseTime'])
+    end = datetime.fromisoformat(row['cubeEndDate'])
+    require(end.day == 1 and (probe.frequency != 'Quarterly' or end.month in (1, 4, 7, 10)))
+    require(end.date() <= release.date() and release <= now)
+    return month(end.strftime('%Y-%m'))
 
 
 class DirectOnly(HTTPRedirectHandler):
@@ -225,6 +254,7 @@ class DirectOnly(HTTPRedirectHandler):
 def fetch(url, deadline):
     # URLs are code constants. No links discovered in a publisher response are fetched.
     require(url in URLS and url.startswith('https://'))
+    limit = WDS_LIMIT if url == WDS else LIMIT
     remaining = min(TIMEOUT, deadline - monotonic())
     if remaining <= 0:
         return None
@@ -233,19 +263,22 @@ def fetch(url, deadline):
         with build_opener(DirectOnly()).open(request, timeout=remaining) as response:
             require(response.status == 200 and response.headers.get('Content-Range') is None)
             sizes = response.headers.get_all('Content-Length', [])
-            require(not sizes or (len(sizes) == 1 and sizes[0].isdecimal() and int(sizes[0]) <= LIMIT))
+            require(not sizes or (len(sizes) == 1 and sizes[0].isdecimal() and int(sizes[0]) <= limit))
             body = bytearray()
             while monotonic() < deadline:
-                part = response.read1(min(65536, LIMIT + 1 - len(body)))
+                part = response.read1(min(65536, limit + 1 - len(body)))
                 if not part:
                     require(not sizes or int(sizes[0]) == len(body))
                     return body.decode('utf-8-sig')
                 body.extend(part)
-                require(len(body) <= LIMIT)
+                require(len(body) <= limit)
     except HTTPError as error:
+        if url in CSV_URLS or url == WDS:
+            print(f'Statistics Canada metadata · HTTP {error.code} · {url}')
         error.close()
-    except (OSError, HTTPException, ValueError):
-        pass
+    except (OSError, HTTPException, ValueError) as error:
+        if url in CSV_URLS or url == WDS:
+            print(f'Statistics Canada metadata · {type(error).__name__} · {url}')
     return None
 
 
@@ -259,8 +292,12 @@ def parse(reader, text):
     return None
 
 
-def compare(probe, responses, now):
-    current = parse(probe.upstream, responses.get(probe.official))
+def compare(probe, responses, now, cubes=None):
+    rows = (cubes or {}).get(probe.id) if probe.frequency else None
+    if rows is not None:
+        current = parse(partial(wds_period, probe=probe, now=now), rows)
+    else:
+        current = parse(probe.upstream, responses.get(probe.official))
     published = parse(probe.saved, responses.get(probe.live))
     if current is None or published is None:
         missing = 'both editions' if current == published else 'publisher edition' if not current else 'CoolCode edition'
@@ -271,8 +308,15 @@ def compare(probe, responses, now):
         state, detail = 'behind', f'Publisher lists {current}. CoolCode shows {published}. Review the difference.'
     else:
         state, detail = 'match', f'{probe.scope} agrees. Values and revisions need separate checks.'
-    return dict(id=probe.id, label=probe.label, url=probe.official, current=current, published=published,
-                state=state, detail=detail, checked_at=now.isoformat())
+    result = dict(id=probe.id, label=probe.label, url=probe.official, current=current, published=published,
+                  state=state, detail=detail, checked_at=now.isoformat())
+    if probe.frequency:
+        result['url'] = table(probe.id.removeprefix('statcan-'))
+        result['metadata_url'] = WDS if rows is not None else probe.official
+        if current is None:
+            result['detail'] = ('Statistics Canada table identity, frequency or period could not be verified.'
+                                if rows is not None else 'No usable Statistics Canada inventory or table metadata.')
+    return result
 
 
 def observe(now):
@@ -280,8 +324,15 @@ def observe(now):
     now = now.astimezone(timezone.utc)
     deadline = monotonic() + BUDGET
     with ThreadPoolExecutor(max_workers=8) as pool:
-        responses = dict(zip(URLS, pool.map(partial(fetch, deadline=deadline), URLS)))
+        read = partial(fetch, deadline=deadline)
+        initial = [url for url in URLS if url not in CSV_URLS]
+        responses = dict(zip(initial, pool.map(read, initial)))
+        cubes = parse(inventory, responses.pop(WDS)) or {}
+        # If the public catalogue is inaccessible or lacks an entry, use the
+        # original fixed metadata URL. Never override conflicting table data.
+        missing = [p.official for p in PROBES if p.frequency and p.id not in cubes]
+        responses.update(zip(missing, pool.map(read, missing)))
     result = {}
     for probe in PROBES:
-        result.setdefault(probe.tool, []).append(compare(probe, responses, now))
+        result.setdefault(probe.tool, []).append(compare(probe, responses, now, cubes))
     return result

@@ -17,6 +17,16 @@ test('missing, misleading or mismatched maps cannot give the all clear',()=>{
     const r=fixture();mutate(r.verification);assert.equal(verificationData(r,[tool]),null);
   }
 });
+test('a report saved before rollout can only supply unknown render evidence',()=>{
+  const r=fixture();
+  assert.equal(verificationData(r,[tool]).tools.example.render,'unknown');
+  assert.equal(r.verification.tools.example.render,undefined);
+  r.verification.renders={example:{screens:{'360':'pass'},checked_at:at,detail:'Test'}};
+  r.verification.tools.example.render='pass';
+  assert.equal(verificationData(r,[tool]),null);
+  r.verification.renders.example.screens['1280']='pass';
+  assert.equal(verificationData(r,[tool]).tools.example.render,'pass');
+});
 test('overview separates week-old issues, incomplete coverage and stale reports',()=>{
   const d=verificationData(fixture(),[tool]);
   assert.equal(verificationSummary(d,Date.parse(at)).level,'urgent');

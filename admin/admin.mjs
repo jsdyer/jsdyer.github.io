@@ -124,7 +124,7 @@ export async function openDashboard(session, initialMetrics) {
   samples();
   overview.bind([reports,outcomes,errors,()=>samples(true)]);
   $('dashboard').addEventListener('click',event=>{
-    const link=event.target.closest('a[href^="#"]');
+    const link=event.target.closest('a[href^="#"],a[data-verify-tool]');
     if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
     if(link.dataset.source==='worker'){
       $('errors-find').value='';
@@ -133,7 +133,13 @@ export async function openDashboard(session, initialMetrics) {
     }
     if(!openSection(link.hash))return;
     event.preventDefault();
-    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+    if(link.dataset.verifyTool){
+      history.pushState(null,'',link.href);
+      verification.choose(link.dataset.verifyTool);
+    }else if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  },{signal:session.signal});
+  window.addEventListener('popstate',()=>{
+    if(location.hash==='#verification')verification.choose(new URL(location.href).searchParams.get('tool'));
   },{signal:session.signal});
   window.addEventListener('hashchange',()=>openSection(location.hash || '#overview'),{signal:session.signal});
   initializeServiceStatus(session.signal, samples);

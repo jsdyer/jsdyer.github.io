@@ -146,3 +146,40 @@ class SourceEditions(unittest.TestCase):
                 request = opener.return_value.open.call_args.args[0]
                 self.assertEqual(request.get_method(), 'GET')
                 self.assertEqual(set(request.headers), {'User-agent'})
+
+    def test_one_inventory_read_replaces_per_cube_requests(self):
+        rows = [dict(productId=int(p.id[8:]), archived='2',
+                     frequencyCode=9 if p.frequency == 'Quarterly' else 6,
+                     cubeEndDate='2026-07-01T04:00:00Z' if p.frequency == 'Quarterly' else '2026-11-01T04:00:00Z',
+                     releaseTime='2026-12-14T13:30:00Z') for p in se.PROBES if p.frequency]
+        responses = {se.WDS:json.dumps(rows), PROBES['statcan-18100004'].live:'{"end":"2026-10"}'}
+        with patch.object(se, 'fetch', side_effect=lambda url, deadline: responses.get(url)) as mocked:
+            result = se.observe(NOW)
+        self.assertCountEqual([c.args[0] for c in mocked.call_args_list], set(se.URLS) - se.CSV_URLS)
+        row, = result['inflation-basket']
+        self.assertEqual((row['state'], row['current'], row['metadata_url'], row['url']),
+                         ('behind', '2026-11', se.WDS, se.table('18100004')))
+        self.assertEqual(result['vacancywindow'][1]['current'], '2026-07')
+
+    def test_ambiguous_or_changed_table_cannot_turn_green(self):
+        probe = PROBES['statcan-18100004']
+        row = dict(productId=18100004, archived='2', frequencyCode=6,
+                   cubeEndDate='2026-11-01T04:00:00Z', releaseTime='2026-12-14T13:30:00Z')
+        responses = {probe.official:table('18100004','2026-11'), probe.live:'{"end":"2026-11"}'}
+        for rows in [[row, row], [dict(row, archived='1')], [dict(row, frequencyCode=9)],
+                     [dict(row, productId=18100001)], [dict(row, cubeEndDate='2026-11-02')],
+                     [dict(row, releaseTime='2027-01-14T13:00:00Z')]]:
+            result = se.compare(probe, responses, NOW, {probe.id:rows})
+            self.assertEqual(result['state'], 'unknown')
+        quarter = PROBES['statcan-14100441']
+        with self.assertRaises(ValueError):
+            se.wds_period([dict(row, productId=14100441, frequencyCode=9)], probe=quarter, now=NOW)
+
+    def test_missing_wds_inventory_uses_table_metadata_or_reports_unknown(self):
+        probe = PROBES['statcan-18100004']
+        responses = {probe.official:table('18100004','2026-11'), probe.live:'{"end":"2026-11"}'}
+        with patch.object(se, 'fetch', side_effect=lambda url, deadline: responses.get(url)):
+            row, = se.observe(NOW)['inflation-basket']
+            self.assertEqual((row['state'], row['metadata_url']), ('match', probe.official))
+            del responses[probe.official]
+            self.assertEqual(se.observe(NOW)['inflation-basket'][0]['state'], 'unknown')

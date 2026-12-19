@@ -124,6 +124,15 @@ class CommunityImports(unittest.TestCase):
         self.check('gamblingregulatorwatch/data/status.json', d, dict(d, failed_sources=['b']),
                    dict(d, source_checks={'a': NOW, 'b': NOW}, failed_sources=[]))
 
+    def test_only_matching_direct_checks_can_advance_one_source(self):
+        direct = dict(kind='direct', checked_at=NOW)
+        d = dict(last_attempt=PREV, checked_at=PREV, source_checks={'a':PREV,'b':NOW}, regulators=2,
+                 independent_checks={'b':direct},failed_sources=['a'],failed_notice_indexes=[],failed_warning_lists=[])
+        self.check('gamblingregulatorwatch/data/status.json', d, dict(d, independent_checks={}),
+                   dict(d, independent_checks={'b':dict(direct, kind='partial')}),
+                   dict(d, independent_checks={'b':dict(direct, checked_at=PREV)}),
+                   dict(d, source_checks={'a':NOW,'b':NOW}))
+
     def test_oldest_offshore_component_and_sitemap(self):
         d = dict(checked_at='2026-12-01', archive_checked_at='2026-12-03', investment_checked_at='2026-12-02',
                  oecd_checked_at='2026-12-03', trails_checked_at='2026-12-01', source_edition='2026-12-01',

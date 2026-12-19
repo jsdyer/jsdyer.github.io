@@ -1,5 +1,14 @@
 // Only the local catalogue supplies destinations. Historical IDs and imported
 // CSV values must never become arbitrary URLs in the signed-in dashboard.
+export function verificationLink(tool) {
+  if (!tool || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) return '';
+  const a = document.createElement('a');
+  a.href = '?tool=' + tool.id + '#verification';
+  a.dataset.verifyTool = tool.id;
+  a.textContent = 'Verification map';
+  a.title = 'Inspect checks for ' + tool.title;
+  return a;
+}
 export function catalogueLink(tool, fallback) {
   if (!tool) return fallback;
   const id = tool.id;

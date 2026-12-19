@@ -1,4 +1,4 @@
-import {catalogueLink} from './tool-link.mjs';
+import {catalogueLink,verificationLink} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
 import {elapsed} from './report-time.mjs';
 const reportUrl = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json';
@@ -172,6 +172,13 @@ export function renderOutcome(row, catalog=[]) {
     names.append(catalogueLink(entry,title));
   });
   tool.append(names,node('p',row.repo));
+  for(const entry of matches)if(row.tool_ids?.includes(entry.id)){
+    const map=verificationLink(entry);
+    if(map){
+      if(matches.length>1)map.textContent+=' · '+entry.title;
+      const p=node('p');p.append(map);tool.append(p);
+    }
+  }
   const execution=node('td');
   execution.append(link(row.workflow,workflowURL(row)));
   if (row.execution.state && row.execution.state !== 'active') execution.append(node('p', 'Workflow ' + readable(row.execution.state)));

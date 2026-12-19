@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = ('source', 'collect', 'import', 'publish', 'page', 'visitor')
+STAGES = ('source', 'collect', 'import', 'publish', 'page', 'render', 'visitor')
 ORDER = ('failed', 'review', 'unknown', 'limited', 'pass', 'na')
 ESCALATION_HOURS = (24, 72, 168)
 
@@ -34,7 +34,7 @@ def service_samples(doc):
     return dict(samples)
 
 
-def inspect_workflow(row, signal, previous):
+def inspect_workflow(row, signal, previous, now):
     repo, flow = row['repo'], row['workflow']
     prefix = repo + '/' + flow + '/'
     ex, out = row['execution'], row['output']
@@ -80,17 +80,27 @@ def inspect_workflow(row, signal, previous):
     elif row['status'] == 'running' or not latest or not complete:
         signal('collect', prefix + 'job', 'unknown')
     else:
-        signal('collect', prefix + 'job', 'pass' if ex.get('collection_result') == 'success' else 'limited')
+        # A later verified scheduled run can close a workflow failure even
+        # when there is no separate download step. Keep that limitation visible.
+        refresh = latest if row['status'] == 'workflow_only' else (ex.get('latest_refresh') or {})
+        workflow_ok = (row['status'] in ('checked', 'workflow_only') and refresh.get('conclusion') == 'success'
+                       and not ex.get('collection_result') and refresh.get('at'))
+        signal('collect', prefix + 'job', 'pass' if ex.get('collection_result') == 'success' else 'limited',
+               confirmed_at=workflow_ok)
     if stale or any(v.get('error') for v in row.get('counts', [])):
         signal('publish', prefix + 'receipt', 'failed', flow + ' · ' +
                ('Published check ' + out['status'] if stale else 'Published count unavailable'))
     elif mixed:
         signal('publish', prefix + 'receipt', 'review', flow + ' · Some published checks predate collection')
     elif out.get('status') == 'recent':
-        signal('publish', prefix + 'receipt', 'limited' if aligned in (None, 'date_only', 'permitted_cache') else 'pass')
+        checks = out.get('checks', [])
+        verified = (checks and all(c.get('timestamp') and c.get('status') == 'fresh' for c in checks)
+                    and max((c['timestamp'] for c in checks), key=lambda t: age(now, t)))
+        signal('publish', prefix + 'receipt', 'limited' if aligned in (None, 'date_only', 'permitted_cache') else 'pass',
+               confirmed_at=verified)
 
 
-def assess(tools, report, now, delivery, editions, samples, previous=None):
+def assess(tools, report, now, delivery, editions, samples, previous=None, renders=None):
     """One record per tool, one independent incident per failing check, regardless of display order."""
     checked = report['checked_at']
     history = previous or {}
@@ -104,6 +114,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
         for slug in row.get('tool_ids', []):
             workflows[slug].append(row)
     visits = report.get('visitor_checks') or {}
+    renders = renders or {}
     active, resolved, results = [], [], {}
     for tool in tools:
         slug = tool['id']
@@ -111,7 +122,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
         before = {(i['stage'], i['key']):i for i in old[slug]}
         states = defaultdict(list)
 
-        def signal(stage, key, state, detail='', at=checked, since=None):
+        def signal(stage, key, state, detail='', at=checked, since=None, confirmed_at=None):
             states[stage].append(state)
             earlier = before.get((stage, key))
             if state in ('failed', 'review'):
@@ -122,7 +133,9 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
                 active.append(dict(tool=slug, stage=stage, key=key, state=state, detail=detail[:350],
                                    since=first, last=at, observations=seen))
                 before.pop((stage, key), None)
-            elif earlier and state == 'pass' and age(datetime.fromisoformat(at), earlier['last']) > 0:
+            elif (earlier and age(datetime.fromisoformat(at), earlier['last']) > 0 and
+                  (state == 'pass' or (state == 'limited' and confirmed_at and
+                   0 <= age(now, confirmed_at) < age(now, earlier['last'])))):
                 resolved.append({**earlier, 'cleared': at})
                 before.pop((stage, key))
         for item in editions.get(slug, []):
@@ -136,13 +149,16 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
             state = ('pass' if item['ok'] else 'failed') if recent(now, at, 3) else 'unknown'
             signal('source', 'sample/' + item['id'], state, item['name'] + ' · Lookup failed', at)
         for row in workflows[slug]:
-            inspect_workflow(row, signal, old[slug])
+            inspect_workflow(row, signal, old[slug], now)
         record = readings.get(slug)
         if record is not None and integrity.get('checked_at') == checked:
             if record.get('directory'):
                 signal('publish', 'catalogue', 'failed', record['directory'])
             else:
                 signal('publish', 'catalogue', 'unknown' if integrity.get('directory_warning') else 'pass')
+                if not any(row['output'].get('status') in ('recent','stale','unavailable','invalid')
+                           for row in workflows[slug]):
+                    states['publish'].append('limited')
             for check in record.get('checks', []):
                 if check.get('issues'):
                     signal('import', check['key'], 'failed', check['label'] + ' · ' + ' '.join(check['issues']),
@@ -160,13 +176,18 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
         latest = [(r['execution'].get('latest') or {}).get('at') for r in workflows[slug]
                   if (r['execution'].get('latest') or {}).get('conclusion') == 'success'
                   or r['execution'].get('passed_deploy_job')]
-        case = visits.get('cases', {}).get(slug)
-        if case and recent(now, visits.get('checked_at'), 30):
-            for width in ('360','1280'):
-                value = case.get('screens', {}).get(width)
+        case = visits.get('cases', {}).get(slug) or {}
+        render = renders.get(slug) or {}
+        for stage, item, at, key in [('visitor', case, visits.get('checked_at'), case.get('task')),
+                                      ('render', render, render.get('checked_at'), tool['url'])]:
+            if not item or not recent(now, at, 30):
+                continue
+            for width in ('360', '1280'):
+                value = item.get('screens', {}).get(width)
                 state = {'pass':'pass', 'retry':'limited', 'unavailable':'unknown', None:'unknown'}.get(value, 'failed')
-                signal('visitor', width + '/' + case['task'], state, str(width) + ' px · ' + str(value), visits['checked_at'])
-        for stage, at in [('page', (page or {}).get('checked_at')), ('visitor', visits.get('checked_at'))]:
+                signal(stage, width + '/' + key, state, width + ' px · ' + str(value), at)
+        for stage, at in [('page', (page or {}).get('checked_at')), ('render', render.get('checked_at')),
+                          ('visitor', visits.get('checked_at'))]:
             if at and 'pass' in states[stage] and any(age(now, t) < age(now, at) for t in latest):
                 states[stage].append('limited')
         # Missing evidence, renamed checks and cached samples never certify a recovery.
@@ -178,6 +199,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
         defaults = {'source':'na' if mode in ('installed','local') else 'unknown',
                     'collect':'na', 'import':'na' if mode in ('local','installed','live') else 'unknown',
                     'publish':'unknown','page':'na' if tool.get('access')=='install' else 'unknown',
+                    'render':'na' if tool.get('access')=='install' or tool.get('hosting')=='external' else 'unknown',
                     'visitor':'na' if tool.get('access')=='install' else 'unknown'}
         results[slug] = {stage:min(states[stage], key=ORDER.index) if states[stage] else defaults[stage] for stage in STAGES}
     for incident in active:
@@ -185,7 +207,7 @@ def assess(tools, report, now, delivery, editions, samples, previous=None):
     active.sort(key=lambda row:(-row['tier'],row['state']!='failed',row['since'],row['tool']))
     return dict(version=1, checked_at=checked, tools=results, open=active,
                 recovered=(resolved + history.get('recovered', []))[:100],
-                delivery=delivery, editions=editions, samples=samples)
+                delivery=delivery, editions=editions, samples=samples, renders=renders)
 
 
 def report_summary(data):
@@ -225,12 +247,12 @@ def bootstrap(prior, now):
     return {'open':replay['open']}
 
 
-def record(tools, report, previous, page_future, edition_future, directory, now):
+def record(tools, report, previous, page_future, edition_future, directory, now, renders=None):
     services = directory / 'service-checks.json'
     samples = service_samples(json.loads(services.read_text())) if services.is_file() else {}
     history = (previous or {}).get('verification')
     data = assess(tools, report, now, page_future.result(), edition_future.result(), samples,
-                  bootstrap(history, now))
+                  bootstrap(history, now), renders)
     # Backfill establishes the age of a continuing problem, never a new recovery.
     if not history:
         data['recovered'] = []

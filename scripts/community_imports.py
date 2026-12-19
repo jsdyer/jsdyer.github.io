@@ -1,6 +1,6 @@
 """Check published identifiers, dates and totals using only existing response bodies."""
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 import math
 import re
@@ -197,6 +197,20 @@ def licences(d):
     attempted, complete = instant(d['last_attempt']), instant(d['checked_at'])
     failed = unique(d['failed_sources'])
     checks = {k: instant(v) for k, v in d['source_checks'].items()}
+    # A later direct check can update one source without changing the last
+    # all-register attempt. A partial review cannot advance the source date.
+    reviews = d.get('independent_checks', {})
+    if not isinstance(reviews, dict) or not reviews.keys() <= checks.keys():
+        return False
+    latest = datetime.now(timezone.utc) + timedelta(minutes=5)
+    def confirmed(key, stamp):
+        if key in failed:
+            return stamp <= attempted
+        if stamp == attempted:
+            return True
+        review = reviews.get(key)
+        return (attempted < stamp <= latest and isinstance(review, dict) and
+                review.get('kind') == 'direct' and instant(review['checked_at']) == stamp)
     # A regulator's earlier successful capture remains usable on failure.
     # Separate notice or warning checks can also prevent a complete refresh.
     certificates = d.get('certificate_checks', [])
@@ -207,14 +221,14 @@ def licences(d):
         for c in certificates:
             day = date.fromisoformat(c['attempted'])
             last = date.fromisoformat(c['last_verified']) if c.get('last_verified') else None
-            if (c['state'] not in ('invalid', 'unavailable', 'verified') or day > attempted.date()
+            if (c['state'] not in ('invalid', 'unavailable', 'verified') or day > max(attempted, checks.get('cga', attempted)).date()
                     or (last and last > day) or (c['state'] == 'verified' and last != day)):
                 return False
         if sorted(c['licence_id'] for c in certificates if c['state'] != 'verified') != sorted(d['failed_certificate_checks']):
             return False
     incomplete = bool(failed or d['failed_notice_indexes'] or d['failed_warning_lists'] or d.get('failed_certificate_checks'))
     return (0 < count(d['regulators']) == len(checks) and failed <= checks.keys()
-            and all(v <= attempted if k in failed else v == attempted for k, v in checks.items())
+            and all(confirmed(k, v) for k, v in checks.items())
             and complete <= attempted and (incomplete or complete == attempted))
 
 
