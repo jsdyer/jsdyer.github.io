@@ -38,6 +38,23 @@ def package(key, resources):
 
 
 class SourceEditions(unittest.TestCase):
+    @patch.object(se,'observe')
+    def test_changed_source_links_and_failed_checks_are_rechecked(self,observe):
+        from verification import compare_editions
+        from datetime import timedelta
+        data = {}
+        for probe in se.PROBES:
+            url = se.table(probe.id.removeprefix('statcan-')) if probe.frequency else probe.official
+            data.setdefault(probe.tool,[]).append(dict(id=probe.id,url=url,checked_at=NOW.isoformat(),state='match'))
+        previous = dict(editions=data)
+        later = NOW + timedelta(hours=2)
+        self.assertIs(compare_editions(previous,later),data)
+        row = data['inflation-basket'][0]
+        row['state'] = 'behind'
+        self.assertIs(compare_editions(previous,later),observe.return_value)
+        row.update(state='match',url=PROBES[row['id']].official)
+        self.assertIs(compare_editions(previous,NOW),observe.return_value)
+
     def test_newer_roster_does_not_implicate_unchanged_enforcement_or_certificate_dates(self):
         roster = compare('cga-licences', INDEX, PROFILE)
         self.assertEqual((roster['state'], roster['current'], roster['published']),

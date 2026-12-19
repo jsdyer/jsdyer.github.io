@@ -40,6 +40,17 @@ class VisitorChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_register_disclosure(receipt, '2026-12-18', '2026-12-16', True, True)
 
+    def test_verified_direct_capture_can_postdate_a_full_attempt(self):
+        at = '2025-12-19T01:00:00Z'
+        review = {'kind':'direct','checked_at':at}
+        receipt = {'source_checks':{'cga':at},'last_attempt':'2025-12-18T23:00:00Z',
+                   'failed_sources':['acma'], 'independent_checks':{'cga':review}}
+        check_register_disclosure(receipt,'2025-12-19','2025-12-16',False,False)
+        for change in ({'kind':'partial'}, {'checked_at':receipt['last_attempt']}):
+            receipt['independent_checks']['cga'] = dict(review,**change)
+            with self.assertRaises(ValueError):
+                check_register_disclosure(receipt,'2025-12-19','2025-12-16',False,False)
+
     @patch.object(monitor.shutil, 'which', return_value='/bin/example')
     @patch.object(monitor, 'command')
     def test_timeout_keeps_only_completed_screens_from_this_run(self, command, _):

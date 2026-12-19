@@ -124,8 +124,13 @@ function evidence(container, stage, entry, data, report, guide) {
         if(ex.latest_collection && ex.latest_collection.id!==last?.id)row.append(link('Collection ↗',base+ex.latest_collection.id));
         if(last)for(const job of ex.failed_jobs||[])row.append(link('Failed job ↗',base+last.id+'/job/'+job.id));
         for(const reason of r.reasons)container.append(node('p',reason));
-        for(const check of out.retained_checks||[])line(container,check.area,'Last full check '+when(check.checked_at)+
-          (check.partial_review_at?' · Partial review '+when(check.partial_review_at):''));
+        for(const check of out.retained_checks||[]){
+          const direct=check.independent_checked_at;
+          line(container,check.area,(direct===check.checked_at&&direct?'Independent full check ':'Last full check ')+when(check.checked_at)+
+            (direct&&direct!==check.checked_at?' · Independent check '+when(direct):'')+
+            (check.partial_review_at?' · Partial review '+when(check.partial_review_at):'')+
+            (check.indexed_review_at?' · Indexed copy reviewed '+when(check.indexed_review_at):''));
+        }
         for(const s of out.sources||[])line(container,s.name,s.detail);
         for(const s of ex.failed_steps||[])line(container,'Failed step',s);
       }else{

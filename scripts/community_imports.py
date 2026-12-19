@@ -214,7 +214,11 @@ def licences(d):
     # A regulator's earlier successful capture remains usable on failure.
     # Separate notice or warning checks can also prevent a complete refresh.
     certificates = d.get('certificate_checks', [])
-    if 'certificate_checks' in d:
+    if any(field in d for field in ('certificate_checks', 'failed_certificate_checks', 'cga_register')):
+        register = d['cga_register']
+        if ('cga' not in checks or not 0 < count(register['distinct']) <= count(register['rows']) <= count(d['licences'])
+                or date.fromisoformat(register['edition']) > checks['cga'].date()):
+            return False
         identifiers = unique(c['licence_id'] for c in certificates)
         if not identifiers or not all(re.fullmatch(r'(OGL|CGA)/[0-9]{4}/[0-9]{1,8}/[0-9]{1,8}', i) for i in identifiers):
             return False

@@ -1,7 +1,7 @@
 """Browser checks against public CoolCode deployments. No data collection or user accounts."""
 import argparse
 import csv
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -1194,15 +1194,18 @@ def check_register_disclosure(receipt, checked, edition, picker_warning, profile
     if not isinstance(failed, list) or any(not isinstance(key, str) for key in failed):
         raise ValueError("Invalid source failure list")
     retained = "cga" in failed
+    review = receipt.get('independent_checks', {}).get('cga', {})
+    direct = (review.get('kind') == 'direct' and datetime.fromisoformat(review['checked_at']) == observed)
     if not (observed.tzinfo and attempted.tzinfo and date.fromisoformat(edition)
-            <= date.fromisoformat(checked) == observed.date() <= attempted.date()
-            and observed <= attempted and (retained or observed == attempted)
+            <= date.fromisoformat(checked) == observed.date()
+            and (observed <= attempted if retained else (observed == attempted or
+                 (direct and attempted < observed <= datetime.now(timezone.utc) + timedelta(minutes=5))))
             and retained == picker_warning == profile_warning):
         raise ValueError("Curaçao register dates or refresh warnings disagree")
 
 
 def gamblingregulatorwatch(page, expect):
-    """Follow Curaçao from the operator filter to the register. Match the roster date, all expiry groups and both fallback warnings to the published evidence."""
+    """Follow Curaçao from the operator filter to the register. Match roster dates, all expiry groups, register warnings and individual certificate results to the published evidence."""
     panel = page.locator('[data-source-panel="cga"]')
     expect(page.locator("#operator-workspace")).to_be_visible()
     page.click('[data-source="cga"]')
@@ -1222,11 +1225,35 @@ def gamblingregulatorwatch(page, expect):
     expect(picker).to_contain_text(receipt["source_checks"]["cga"][:10])
     assert sorted((picker.get_attribute("data-retained") or "").split()) == sorted(receipt["failed_sources"])
     picker_warning = "Earlier records retained" in picker.inner_text()
+    register = receipt["cga_register"]
+    assert register["rows"] == rows and register["edition"] == edition
+    assert 0 < register["distinct"] <= rows
+    checks = receipt["certificate_checks"]
+    assert checks and len({c["licence_id"] for c in checks}) == len(checks)
+    failures = sorted(c["licence_id"] for c in checks if c["state"] != "verified")
+    assert failures == sorted(receipt["failed_certificate_checks"])
+    link = picker.get_by_role("link", name="Individual certificate checks incomplete")
+    expect(link).to_have_count(int(bool(failures)))
+    if failures:
+        expect(link).to_have_attribute("href", "./regulators/cga/#certificates")
     picker.get_by_role("link", name="Scope and official sources").click()
     expect(page.locator("h1")).to_have_text("Curaçao Gaming Authority")
     checked = page.locator("h1 + p").inner_text().split("Snapshot dated ")[-1]
     warning = page.get_by_text("The latest automated register check failed", exact=False)
     check_register_disclosure(receipt, checked, edition, picker_warning, warning.is_visible())
+    items = page.locator("#certificates li")
+    expect(items).to_have_count(len(checks))
+    for check in checks:
+        row = items.filter(has_text=check["licence_id"])
+        expect(row).to_have_count(1)
+        expect(row).to_contain_text(check["attempted"])
+        if check["state"] == "verified":
+            expect(row).to_contain_text("Certificate showed")
+        else:
+            expect(row).to_contain_text("Current certificate status unknown")
+            if check["last_verified"]:
+                expect(row).to_contain_text("Historical observation only")
+                expect(row).to_contain_text(check["last_verified"])
     chart = page.locator("#licence-dates")
     expect(chart).to_contain_text("Register dated " + edition)
     expect(chart.locator("details li")).to_have_count(rows)

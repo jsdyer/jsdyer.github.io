@@ -133,6 +133,20 @@ class OutcomeTests(unittest.TestCase):
         self.assertTrue(observe(target, [], NOW, http, current)['output']['source_status_error'])
 
 
+    def test_direct_register_check_does_not_clear_automated_failure(self):
+        from report_outcomes import regulator_coverage
+        stamp = '2026-11-24T10:00:00Z'
+        note = dict(kind='direct', checked_at=stamp, note='private diagnostic')
+        doc = dict(source_checks={'mgcb':stamp}, failed_sources=['mgcb'], failed_notice_indexes=[],
+                   failed_warning_lists=[], independent_checks={'mgcb':note})
+        row = regulator_coverage(doc, NOW)
+        self.assertEqual(row['retained_areas'], ['Michigan'])
+        self.assertEqual(row['retained_checks'][0]['independent_checked_at'],stamp)
+        self.assertNotIn('private diagnostic',str(row))
+        note['checked_at'] = '2026-11-24T09:00:00Z'
+        with self.assertRaises(ValueError):
+            regulator_coverage(doc, NOW)
+
     def test_certificate_gap_does_not_discredit_the_roster(self):
         from report_outcomes import regulator_coverage
         item=dict(licence_id='OGL/2023/174/0082', state='unavailable', attempted='2026-11-24', reason='private text')

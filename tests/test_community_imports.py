@@ -133,6 +133,18 @@ class CommunityImports(unittest.TestCase):
                    dict(d, independent_checks={'b':dict(direct, checked_at=PREV)}),
                    dict(d, source_checks={'a':NOW,'b':NOW}))
 
+    def test_cga_counts_and_failed_certificate_receipts_are_consistent(self):
+        item = dict(licence_id='OGL/2023/174/0082', attempted=NOW[:10],
+                    last_verified=PREV[:10], state='unavailable')
+        roster = dict(edition=NOW[:10], rows=671, distinct=670)
+        d = dict(last_attempt=NOW, checked_at=PREV, source_checks={'cga':NOW}, regulators=1,
+                 failed_sources=[], failed_notice_indexes=[], failed_warning_lists=[], licences=684,
+                 cga_register=roster, certificate_checks=[item], failed_certificate_checks=[item['licence_id']])
+        self.check('gamblingregulatorwatch/data/status.json', d, dict(d, failed_certificate_checks=[]),
+                   dict(d, cga_register=dict(roster,distinct=672)),dict(d, licences=669),
+                   dict(d, cga_register=dict(roster,edition='2027-01-01')),
+                   dict(d, certificate_checks=[dict(item,state='verified')],failed_certificate_checks=[]))
+
     def test_oldest_offshore_component_and_sitemap(self):
         d = dict(checked_at='2026-12-01', archive_checked_at='2026-12-03', investment_checked_at='2026-12-02',
                  oecd_checked_at='2026-12-03', trails_checked_at='2026-12-01', source_edition='2026-12-01',

@@ -227,8 +227,10 @@ def compare_editions(previous, now, fresh=False):
     import source_editions
     saved = (previous or {}).get('editions') or {}
     if (saved and not fresh and
-        {(slug, r['id']) for slug, rows in saved.items() for r in rows} == {(p.tool, p.id) for p in source_editions.PROBES}
-        and all(rows and all(recent(now, row.get('checked_at'), 1 if row['state']=='unknown' else 6)
+        {(slug, r['id'], r.get('url')) for slug, rows in saved.items() for r in rows} ==
+        {(p.tool, p.id, source_editions.table(p.id.removeprefix('statcan-')) if p.frequency else p.official)
+         for p in source_editions.PROBES}
+        and all(rows and all(recent(now, row.get('checked_at'), 6 if row['state']=='match' else 1)
                                                  for row in rows) for rows in saved.values())):
         return saved
     return source_editions.observe(now)

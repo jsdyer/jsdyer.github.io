@@ -261,6 +261,10 @@ def regulator_coverage(doc, now):
         if not isinstance(reviews, dict):
             raise ValueError('Invalid independent checks')
         review = reviews.get(key)
+        if isinstance(review, dict) and review.get('kind') == 'direct':
+            if wd.timestamp(review['checked_at']) != checked:
+                raise ValueError('Independent download and retained register dates differ')
+            item['independent_checked_at'] = wd.stamp(checked)
         if isinstance(review, dict) and review.get('kind') == 'partial':
             reviewed = wd.timestamp(review['checked_at'])
             if reviewed > now + dt.timedelta(minutes=5):
