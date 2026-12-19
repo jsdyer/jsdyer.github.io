@@ -19,6 +19,14 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'mealreceipt': ('Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">'
+                    'Table 18-10-0245-01</a>, October 2026. This does not constitute an endorsement by Statistics Canada of this product. '
+                    'Rice bowl example from <a href="https://lumomeals.com/resources/meal-cost-calculator/">Lumo Meals</a>.'),
+    'cardchronicle': ('Set information from <a href="https://mtgjson.com/downloads/all-files/#setlist">MTGJSON SetList</a>, '
+                      'December 18, 2026. Unofficial fan project.'),
+    'bricktimeline': ('Selected LEGO building instructions · <a href="https://www.lego.com/en-ca/service/buildinginstructions/10182">'
+                      'Café Corner</a> and <a href="https://www.lego.com/en-ca/service/buildinginstructions/10255">'
+                      'Assembly Square</a>. Independent comparison.'),
     'namewaves': ('Nova Scotia Vital Statistics, Top Twenty Baby Names. Contains information licensed under the '
                   '<a href="https://novascotia.ca/opendata/licence.asp">Open Government Licence – Nova Scotia</a>.'),
     'bikecounts': ('Bicycle counts from Halifax Regional Municipality, used under the '

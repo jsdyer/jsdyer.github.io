@@ -191,7 +191,7 @@
     {
       "id": "developers",
       "name": "Developers & makers",
-      "description": "Find local user groups, meet other developers or visit a community workshop. Check the group’s own calendar for current events.",
+      "description": "Find a local group, visit a community workshop or pick up a practical reference for building a tool.",
       "related": [
         {
           "label": "Distro Pilot",
@@ -614,12 +614,16 @@
       "id": "alberta-water-wells",
       "category": "regional-data",
       "name": "Alberta Water Well Information Database",
-      "url": "https://www.alberta.ca/alberta-water-well-information-database",
+      "url": "https://groundwater.alberta.ca/WaterWells/d/",
       "description": "Find provincial well records and water-well drilling reports for locations in Alberta.",
       "related": [
         {
           "label": "Well Layers",
           "url": "/welllayers/"
+        },
+        {
+          "label": "Well Layers · Compare two logs at 10 metres",
+          "url": "/welllayers/?view=ab&wells=40000,257312&metres=10"
         }
       ]
     },
@@ -2644,12 +2648,12 @@
       "description": "Search historical office cards by place or postmaster. An office could change names, and another office could take its old name.",
       "related": [
         {
-          "label": "Postmark Places · Search national postal cards",
-          "url": "/postmarkplaces/#national"
+          "label": "Postmark Places · Search the national archive",
+          "url": "/postmarkplaces/archive/"
         },
         {
           "label": "Postmark Places · Two offices named Langley Prairie",
-          "url": "/postmarkplaces/records/names/langley-prairie/"
+          "url": "/postmarkplaces/archive/#mode=offices&q=Langley+Prairie&province=BC&category=title"
         }
       ]
     },
@@ -2786,6 +2790,144 @@
         {
           "label": "Explore Canadian datasets",
           "url": "/datasetexplorer/"
+        }
+      ]
+    },
+    {
+      "id": "lumo-meals",
+      "category": "industry",
+      "name": "Lumo Meals — Meal Cost Calculator",
+      "url": "https://lumomeals.com/resources/meal-cost-calculator/",
+      "description": "How much does one more rice bowl add to the grocery bill? Change the number of servings or local prices, then download the figures. Available in English and French.",
+      "related": [
+        {
+          "label": "Meal Receipt · Try five bowls and then six",
+          "url": "/mealreceipt/?meal=rice&portions=5&area=CA&month=2026-10"
+        },
+        {
+          "label": "Price Atlas · Check Canadian grocery prices",
+          "url": "/priceatlas/"
+        }
+      ]
+    },
+    {
+      "id": "statcan-grocery-prices",
+      "category": "industry",
+      "name": "Statistics Canada — Monthly average retail prices",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+      "description": "Look up the price of a dozen eggs, a bag of rice or another item by month and region in table 18-10-0245-01. Check the package size beside the product name.",
+      "related": [
+        {
+          "label": "Meal Receipt",
+          "url": "/mealreceipt/"
+        },
+        {
+          "label": "Price Atlas",
+          "url": "/priceatlas/"
+        }
+      ]
+    },
+    {
+      "id": "toronto-bicycle-parking",
+      "category": "regional-data",
+      "name": "City of Toronto — Bicycle parking",
+      "url": "https://open.toronto.ca/dataset/street-furniture-bicycle-parking/",
+      "description": "Download the city’s street furniture bicycle parking inventory. Check the asset ID before comparing the same rack across exports.",
+      "related": [
+        {
+          "label": "Dataset Diff · Try the row number trap",
+          "url": "/datasetdiff/?example=bike-racks"
+        }
+      ]
+    },
+    {
+      "id": "toronto-asset-ids",
+      "category": "regional-data",
+      "name": "Spreadsheet to App — Matching Toronto bike racks",
+      "url": "https://spreadsheettoapp.ai/case-studies/toronto-bike-parking-status#verify-asset-id-joins",
+      "description": "Try joining two Toronto bicycle parking extracts by _id and then by ID. This independent example includes both identifier files and a reproducible comparison.",
+      "related": [
+        {
+          "label": "Dataset Diff · Practise with four fictional racks",
+          "url": "/datasetdiff/?example=bike-racks"
+        }
+      ]
+    },
+    {
+      "id": "accessible-tables",
+      "category": "developers",
+      "name": "W3C Web Accessibility Initiative — Tables tutorial",
+      "url": "https://www.w3.org/WAI/tutorials/tables/",
+      "description": "See how captions and row and column headings help someone using a screen reader follow a value back to its labels.",
+      "related": [
+        {
+          "label": "Access Receipt · Review accessibility findings",
+          "url": "/accessreceipt/"
+        }
+      ]
+    },
+    {
+      "id": "accessibilitywiki",
+      "category": "developers",
+      "name": "AccessibilityWiki — Website Check",
+      "url": "https://accessibilitywiki.com/website-check/?lang=en&market=CA",
+      "description": "Run a free automated check on one public page. The address goes to an external service. A longer report costs extra. Check keyboard navigation and screen reader output separately.",
+      "related": [
+        {
+          "label": "Access Receipt · Explore sample reports",
+          "url": "/accessreceipt/"
+        }
+      ]
+    },
+    {
+      "id": "rac-band-plans",
+      "category": "science",
+      "name": "Radio Amateurs of Canada — Band plans",
+      "url": "https://www.rac.ca/operating/bandplans/",
+      "description": "Find recommended uses of Canadian amateur bands. Compare the plan for 20 metres with ISED’s operating requirements.",
+      "related": [
+        {
+          "label": "Spectrum Explorer · Try 14.2 MHz",
+          "url": "/spectrum-explorer/"
+        }
+      ]
+    },
+    {
+      "id": "alberta-child-care",
+      "category": "regional-data",
+      "name": "Alberta — Child Care Information",
+      "url": "https://open.alberta.ca/opendata/childcareinformation",
+      "description": "Find quarterly files from 2021 onward. A program and inspection date can appear in several editions. Check for overlap before counting inspections.",
+      "related": [
+        {
+          "label": "Care Compass · Compare Alberta editions since 2015",
+          "url": "/carecompass/alberta-history/"
+        }
+      ]
+    },
+    {
+      "id": "ised-isp-roads",
+      "category": "internet",
+      "name": "ISED — National Broadband Data, ISP Roads",
+      "url": "https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44",
+      "description": "Look up the providers listed for a road segment. The mobile listings describe reported coverage and cannot tell you what speed you’ll get at home.",
+      "related": [
+        {
+          "label": "Broadband Atlas · Compare two providers in Margaretsville",
+          "url": "/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
+        }
+      ]
+    },
+    {
+      "id": "mtgjson-set-list",
+      "category": "developers",
+      "name": "MTGJSON — Magic set list",
+      "url": "https://mtgjson.com/downloads/all-files/#setlist",
+      "description": "Download release dates, codes and set sizes for Magic: The Gathering. Check whether an entry is an expansion, a digital release or a preview.",
+      "related": [
+        {
+          "label": "Card Chronicle · Compare 1993 and 2023",
+          "url": "/cardchronicle/#year=1993&compare=2023"
         }
       ]
     }

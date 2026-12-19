@@ -32388,5 +32388,146 @@
     "readme": {
       "note": "Start with the bike repair. The year ends with $160 but May comes up $120 short. Lower subscriptions from $100 to $76 a month and check May again. Then try depositing the $24 difference each month and compare the result with its purchasing power."
     }
+  },
+  {
+    "id": "bricktimeline",
+    "title": "Brick Timeline",
+    "description": "Compare LEGO set sizes by year and theme. Explore selected builds or open your own Rebrickable CSV files in this tab.",
+    "category": "media",
+    "tags": [
+      "LEGO",
+      "Rebrickable",
+      "building sets",
+      "collections",
+      "pieces",
+      "themes",
+      "history",
+      "CSV",
+      "toy catalogue"
+    ],
+    "icon": "brick-wall",
+    "url": "/bricktimeline/",
+    "source": "https://github.com/jsdyer/bricktimeline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Explore a small example or load your own sets and optional themes files locally."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare LEGO Set Sizes by Year and Theme",
+    "readme": {
+      "note": "Compare Café Corner in 2007 with Assembly Square in 2017. The second build has 1,944 more pieces. Choose another year, compare themes or open your own Rebrickable sets and themes files locally."
+    }
+  },
+  {
+    "id": "cardchronicle",
+    "title": "Card Chronicle",
+    "description": "Find the Magic sets from the year you started playing. Compare release calendars and set sizes across two years.",
+    "category": "media",
+    "tags": [
+      "Magic the Gathering",
+      "MTG",
+      "MTGJSON",
+      "trading cards",
+      "collection",
+      "release dates",
+      "timeline",
+      "MTG set codes",
+      "expansions",
+      "1993",
+      "Alpha",
+      "Arabian Nights"
+    ],
+    "icon": "layers",
+    "url": "/cardchronicle/",
+    "source": "https://github.com/jsdyer/cardchronicle",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "A dated MTGJSON SetList supplies release dates, set codes, types and sizes. Partial previews stay separate.",
+      "probes": [
+        {
+          "label": "MTGJSON edition",
+          "url": "https://coolcode.ca/cardchronicle/data/sets.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "sets"
+            ],
+            "measure": "length",
+            "unit": "set codes"
+          },
+          "value": "2026-12-18",
+          "count": 885
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Magic Set Releases by Year",
+    "dataset": {
+      "title": "Magic set codes, release dates and sizes from MTGJSON",
+      "section": "sources",
+      "file": "data/sets.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Compare 1993 with 2023. MTGJSON lists four core or expansion codes in 1993 and five in 2023. Choose All types to see why two collectors’ editions raise the 1993 count to six. Search for ARN to see why Arabian Nights has a base size of 78 and a total size of 92."
+    }
+  },
+  {
+    "id": "mealreceipt",
+    "title": "Meal Receipt",
+    "description": "Plan a meal, use up pantry staples and compare whole-pack checkout costs with the cost per serving across Canada.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "meal planning",
+      "recipe cost",
+      "grocery budget",
+      "servings",
+      "portions",
+      "Statistics Canada",
+      "pantry",
+      "leftovers",
+      "food prices",
+      "pack sizes"
+    ],
+    "icon": "shopping-basket",
+    "url": "/mealreceipt/",
+    "source": "https://github.com/jsdyer/mealreceipt",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Meal Receipt loads Statistics Canada monthly prices from Canadian Price Atlas, with a dated backup. Portions, pantry amounts and custom prices stay in your tab.",
+      "probes": [
+        {
+          "label": "Backup prices through",
+          "url": "https://coolcode.ca/mealreceipt/backup.json",
+          "path": [
+            "integrity",
+            "latestMonth"
+          ],
+          "count_at": {
+            "path": [
+              "integrity",
+              "observedRows"
+            ],
+            "unit": "backup prices"
+          },
+          "value": "2026-10",
+          "count": 144008
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Calculate Meal Costs and Grocery Checkout Totals",
+    "readme": {
+      "note": "Try five egg and rice bowls with Canadian prices for October 2026. The ingredients you use cost $9.95, but buying whole packs costs $18.50. One more portion needs a second bag of vegetables, bringing checkout to $22.68. Enter 150 g of vegetables in the pantry to bring it back to $18.50. Compare how many portions $50 buys in two different months."
+    }
   }
 ]

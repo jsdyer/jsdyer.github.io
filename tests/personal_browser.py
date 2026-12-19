@@ -41,5 +41,13 @@ def check_personal(browser, base):
         expect(page.locator('#jeffrey summary')).to_have_text("Why I build these tools")
         page.goto(base + "/thanks/")
         expect(page.get_by_role("heading", name="City of Vancouver Archives")).to_be_visible()
+        page.locator('.credit-nav a[href="#tips"]').click()
+        expect(page.locator('#tips')).to_be_in_viewport()
+        assert page.locator('.credits [href*="utm_"], .credits [href^="mailto:"]').count() == 0
+        expect(page.locator('#lumo-meals a[href^="/mealreceipt/"]')).to_have_attribute(
+            'href', '/mealreceipt/?meal=rice&portions=5&area=CA&month=2026-10')
+        expect(page.locator('#register-checks a[href^="https://www.cga.cw/"]')).to_be_visible()
+        page.locator('#steingraf-labs a[href^="/directory/"]').click()
+        expect(page.locator('#accessibilitywiki:target')).to_be_visible()
     finally:
         page.close()

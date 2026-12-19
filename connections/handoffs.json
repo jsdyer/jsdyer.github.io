@@ -829,5 +829,15 @@
     "action": "Follow the Twilight Drive-In to the Langley entry for Dead Boy Detectives. The filming statement identifies the city. It gives no evidence of filming at the drive-in itself.",
     "example": "Check the location",
     "topics": "cinema film movies Langley theatre BC production television"
+  },
+  {
+    "id": "meal-price",
+    "label": "A grocery price",
+    "question": "Which package makes the sixth bowl cost more?",
+    "from": "/mealreceipt/?meal=rice&portions=5&area=CA&month=2026-10",
+    "to": "/priceatlas/?product=v1353834324&areas=CA&from=2026-10&through=2026-10&month=2026-10#plot",
+    "action": "Add one portion. Choose Check prices, then open the Canadian average for frozen mixed vegetables in October 2026. Only the product, region and dates travel. The pantry quantities and local prices stay behind.",
+    "example": "Check the price of the 750 g bag",
+    "topics": "rice bowls StatCan recipe budget groceries serving Canada"
   }
 ]

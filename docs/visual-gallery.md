@@ -543,3 +543,13 @@ Open each card’s saved URL in a 1030 × 1020 CSS pixel browser at 1×. Use lig
 | `benefitcalendar` | 15, 417, 1000 | CPP payment calendar |
 | `fxreceipt` | 83, 403, 864 | Disable external requests for the saved Bank of Canada example dated December 3 |
 | `salestax` | 15, 47, 1000 | Reverse HST example for a $114 total in Nova Scotia |
+
+## December 19 · A recipe and two collections
+
+Use a 1160 × 960 viewport at 1× and the saved gallery URLs. Capture a 1120 × 700 rectangle relative to the indicated element and export at 720 × 450 WebP. Wait for the shared navigation, data and fonts to settle first.
+
+| Preview | Element | Left, top offset | Check |
+| --- | --- | --- | --- |
+| `mealreceipt` | `#app` | −15, −14 | Canada in October 2026, five portions, $18.50 at checkout |
+| `bricktimeline` | `#workspace` | −15, 0 | Modular streets in 2007 and 2017, a difference of 1,944 pieces |
+| `cardchronicle` | `#workspace` | −20, −31 | Core and expansion set codes in 1993 and 2023, all formats |

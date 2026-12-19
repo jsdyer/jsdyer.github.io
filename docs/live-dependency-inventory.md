@@ -41,10 +41,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
 | breachledger | - | - | Searches the saved Canadian notice index locally. Official notices and school directories open by choice. |
+| bricktimeline | - | - | Charts a selection of LEGO sets and processes optional local CSV or gzip files in this tab. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
 | cameracabinet | - | - | Film and power lookups use a saved model list. Prices and rejected exposures stay local. |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
+| cardchronicle | - | - | Compares a saved set list on the device. Links to MTGJSON open on request. |
 | cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons. |
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | certtrail | - | crt.sh | Certificate records |
@@ -106,6 +108,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
+| mealreceipt | - | - | Loads Price Atlas or a dated local backup. Custom prices and pantry quantities stay in the browser. |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |

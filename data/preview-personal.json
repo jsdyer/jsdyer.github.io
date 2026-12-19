@@ -10,6 +10,19 @@
   ],
   "notes": [
     {
+      "date": "2026-12-19",
+      "heading": "Why does the sixth bowl cost $4.18?",
+      "teaser": "Five portions use the whole bag of frozen vegetables. Try making one more.",
+      "body": "Lumo Meals sent me a grocery puzzle. At October 2026 Canadian average prices, I’d pay $18.50 for the packages to make five egg and rice bowls. Make six and it’s $22.68. Each serving still uses about $1.99 in ingredients. In Meal Receipt, try putting 150 grams of frozen vegetables in the pantry first. How many bags do you have to buy now?",
+      "links": [["Try five bowls", "/mealreceipt/?meal=rice&portions=5&area=CA&month=2026-10"], ["See the original example", "/directory/#lumo-meals"]]
+    },
+    {
+      "date": "2026-12-19",
+      "heading": "The row numbers matched. The bike racks moved on paper.",
+      "body": "A developer sent me two sets of identifiers from Toronto’s bicycle parking inventory. All 17,137 row numbers lined up. Only 193 of those pairs had the same asset ID. I got a full match when I used the city’s ID instead. Try the four fictional racks in Dataset Diff before looking at the Toronto files.",
+      "links": [["Try the small example", "/datasetdiff/?example=bike-racks"], ["Check the two Toronto files", "/directory/#toronto-asset-ids"]]
+    },
+    {
       "date": "2026-12-04",
       "heading": "Where did the rest of the salmon go?",
       "teaser": "You could only browse the first 45 matches in Salmon Lines. The rest were there all along.",

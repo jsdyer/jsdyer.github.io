@@ -35,6 +35,10 @@
     "status": "curated",
     "reason": "Check each selected recording, catalogue entry, format and archive player before adding it to the cabinet."
   },
+  "cardchronicle": {
+    "status": "edition",
+    "reason": "This fixed MTGJSON SetList edition separates preview dates from the release calendar. Review types, flags and incomplete sizes before switching editions."
+  },
   "certtrail": {
     "status": "live",
     "reason": "Certificate results come from the live crt.sh query or an imported local file."
@@ -174,6 +178,10 @@
   "marketweekend": {
     "status": "curated",
     "reason": "Market schedules and holiday closures are checked against each operator before extending the calendar."
+  },
+  "mealreceipt": {
+    "status": "live",
+    "reason": "Reads the Canadian Price Atlas snapshot on demand. That project monitors price releases. Meal Receipt includes a dated backup if the main file is unavailable."
   },
   "measurebench": {
     "status": "live",

@@ -3,6 +3,11 @@ main { max-width:62rem; margin:auto; padding-bottom:2rem; line-height:1.6; overf
 .letter p { max-width:62ch; font-size:1.12rem }
 .letter .eyebrow { font:650 .76rem/1.5 var(--mono); color:var(--muted); letter-spacing:.06em; text-transform:uppercase }
 .post { width:100%; height:auto }
+.credit-nav { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; padding:.75rem 0 1.4rem }
+.credit-nav a { padding:.35rem 0; font-weight:650 }
+main :is(h2, article)[id] { scroll-margin-top:1.5rem }
+.credits article:target { outline:2px solid currentColor; outline-offset:.55rem }
+.credits p a { font-weight:inherit; text-decoration:underline; text-underline-offset:.14em }
 h1 { margin:.18em 0 .33em; font:650 clamp(2.7rem,6vw,5.2rem)/1.02 var(--body); letter-spacing:-.06em }
 h1 em,.letter .signature { font:italic 400 1.1em/1.06 var(--display); color:var(--accent,#356047); letter-spacing:-.015em }
 .letter .signature { font-size:2rem; margin:.7em 0 }
@@ -28,7 +33,7 @@ footer { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; justify-content:space-b
   .mast { flex-wrap:wrap }
 }
 @media print {
-  .post,.eyebrow { display:none }
+  .post,.eyebrow,.credit-nav { display:none }
   .letter { display:block; padding:0 }
   .letter p,.letter .signature { font:inherit; margin:.25em 0 }
   h1,h1 em { font:bold 18pt/1.1 Arial,sans-serif; color:inherit; letter-spacing:normal }

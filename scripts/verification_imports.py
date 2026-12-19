@@ -12,7 +12,9 @@ from zoneinfo import ZoneInfo
 
 
 # Pins cover canonical JSON, independent of object key order. Reconcile
-# changed assets against the official source before updating either value.
+# changed assets against the official source before updating a value.
+CARD_EDITION = 'dd375c63bf5da2edbadef2bb2427632eb85edf48b7d4802d87c17646901892e4'
+MEAL_BACKUP = '2f39c6888b850f5ddf90ade304f327d2cda9f366932d007ef548e8538678af25'
 MATERIAL_CODES = '60468c0477fe5a123230d915a7cdcc7538f7ddeadd3d11b64f145f5605f3dc0c'
 NS_CROSSINGS = '9b5e622e2591a9251635502ba2b910b901139720ec34ffc155a06b99c55f587d'
 
@@ -216,7 +218,13 @@ def translink(status, book):
     return network(book, 'translink') and instant(status['translink']) == instant(book['checked'])
 
 
+# A one-cell revision can change a historical answer with no change to
+# counts, date range or filenames. These files are deliberate fixed editions.
 CHECKS = {
+    'cardchronicle/data/sets.json': ('MTGJSON set dates, sizes and previews against the reviewed edition',
+        lambda d: fingerprint(d) == CARD_EDITION),
+    'mealreceipt/backup.json': ('saved Statistics Canada prices and package units against the reviewed backup',
+        lambda d: fingerprint(d) == MEAL_BACKUP),
     'welllayers/data/ab/edition.json': ('Alberta log exclusions, material codes and chunk manifest', alberta_wells),
     'transitreceipt/data/world/halifax/index.json': ('Halifax timetable, route links and GPS window', lambda d: network(d, 'halifax')),
 }

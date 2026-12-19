@@ -10,6 +10,58 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def mealreceipt(page, expect):
+    """Check five and six rice bowls at October 2026 Canadian prices, then use 150 g of vegetables from the pantry."""
+    page.select_option("#meal", "rice")
+    page.select_option("#area", "CA")
+    page.select_option("#month", "2026-10")
+    page.fill("#portions", "5")
+    checkout = page.locator("#checkout")
+    expect(checkout).to_have_text("$18.50")
+    expect(page.locator("#used")).to_have_text("$9.95")
+    page.click("#plus")
+    expect(checkout).to_have_text("$22.68")
+    expect(page.locator("#per")).to_have_text("$1.99")
+    vegetables = page.locator("#rows fieldset").filter(has_text="Frozen mixed vegetables")
+    stock = vegetables.get_by_label("In pantry (g)")
+    stock.fill("149.99")
+    expect(checkout).to_have_text("$22.68")
+    stock.fill("150")
+    expect(checkout).to_have_text("$18.50")
+    expect(page.locator("#used")).to_have_text("$11.94")
+    expect(page.locator('#references a[href*="product=v1353834324&areas=CA&from=2026-10"]')).to_have_count(1)
+
+
+def cardchronicle(page, expect):
+    """Compare 1993 and 2023 Magic core sets and expansions. Open Arabian Nights and check its two published sizes."""
+    expect(page.locator("#year")).to_have_value("1993")
+    expect(page.locator("#compare")).to_have_value("2023")
+    expect(page.locator("#first .record")).to_have_count(4)
+    expect(page.locator("#second .record")).to_have_count(5)
+    page.select_option("#type", "expansion")
+    expect(page.locator("#first .record")).to_have_count(1)
+    page.locator("#set-ARN summary").click()
+    expect(page.locator("#set-ARN .body")).to_contain_text("Base size 78 · Total size 92")
+    expect(page.locator("#set-ARN time")).to_have_attribute("datetime", "1993-12-17")
+
+
+def bricktimeline(page, expect):
+    """Compare Café Corner with Assembly Square, inspect both years, then check a two-row local building set file."""
+    expect(page.locator("#difference")).to_have_text("+1,944 pieces")
+    expect(page.locator("#relative")).to_contain_text("+94.5%")
+    page.click("#inspect")
+    expect(page.locator("#rows")).to_contain_text("Café Corner")
+    expect(page.locator("#rows")).to_contain_text("Assembly Square")
+    page.click("#open")
+    sample = b"set_num,name,year,theme_id,num_parts\n11-1,City,2007,1,24\n12-1,Park,2017,1,48\n"
+    page.set_input_files("#files", {"name":"sets.csv", "mimeType":"text/csv", "buffer":sample})
+    page.click("#load")
+    expect(page.locator("#difference")).to_have_text("+24 pieces")
+    expect(page.locator("#rows")).to_contain_text("Park")
+    page.click("#restore")
+    expect(page.locator("#difference")).to_have_text("+1,944 pieces")
+
+
 def decadebox(page, expect):
     """Compare Canada Day 1995 at Vancouver and Halifax airports, then turn the calendar to the next Saturday."""
     high = page.locator("#high")
@@ -1458,7 +1510,8 @@ CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryr
          "rainbarrel": rainbarrel, "plaskettplates": plaskettplates,
          "drifttracks": drifttracks, "arcadechronicle": arcadechronicle,
          "decadebox": decadebox, "hardwarebench": hardwarebench,
-         "cinematrail": cinematrail, "moneyplayground": moneyplayground}
+         "cinematrail": cinematrail, "moneyplayground": moneyplayground,
+         "mealreceipt": mealreceipt, "cardchronicle": cardchronicle, "bricktimeline": bricktimeline}
 
 
 def public_file(route):

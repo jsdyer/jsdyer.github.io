@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-18",
+  "modified": "2026-12-19",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -29,6 +29,18 @@
       "description": "Follow a ghost story at Lower Fort Garry in Manitoba. Check the Parks Canada tour to find the blacksmith’s bedroom and the reconstructed workshop.",
       "action": "Follow the footsteps",
       "alt": "Manitoba is selected on a map beside the three-step ghost story and two dates from the fort’s history."
+    },
+    {
+      "id": "mealreceipt",
+      "group": "money",
+      "kind": "model",
+      "href": "/mealreceipt/?meal=rice&portions=5&area=CA&month=2026-10",
+      "image": "mealreceipt.webp",
+      "project": "Meal Receipt",
+      "title": "What does one more rice bowl cost?",
+      "description": "Start with five portions at Canadian average prices for October 2026. Add one. The sixth bowl uses the same ingredients, but the bill jumps by a whole bag of vegetables.",
+      "action": "Try another portion",
+      "alt": "The five-bowl grocery receipt shows $18.50 at checkout, $9.95 of food used and $1.99 per serving."
     },
     {
       "id": "iqaluit-eggs",
@@ -233,6 +245,30 @@
       "description": "Follow the weekly prime lending rate dots alongside the Bank of Canada’s daily policy target. Choose a Wednesday to read both values.",
       "action": "Inspect the rates",
       "alt": "The weekly prime observations sit above the policy target. Both series rise near the end of the chart."
+    },
+    {
+      "id": "bricktimeline",
+      "group": "arts",
+      "kind": "time",
+      "href": "/bricktimeline/",
+      "image": "bricktimeline.webp",
+      "project": "Brick Timeline",
+      "title": "How many pieces built that street?",
+      "description": "Compare Café Corner in 2007 with Assembly Square in 2017. Pick another year on the chart, or open a Rebrickable file to explore more sets.",
+      "action": "Inspect both sets",
+      "alt": "The selected LEGO sets have 2,058 and 4,002 pieces respectively, a difference of 1,944 pieces."
+    },
+    {
+      "id": "cardchronicle",
+      "group": "arts",
+      "kind": "time",
+      "href": "/cardchronicle/#year=1993&compare=2023",
+      "image": "cardchronicle.webp",
+      "project": "Card Chronicle",
+      "title": "How often did new Magic sets arrive?",
+      "description": "Compare Magic core sets and expansions in 1993 and 2023. Find the busiest month in each year, then broaden the search to other release types.",
+      "action": "Compare releases",
+      "alt": "The MTGJSON calendar shows four matching set codes in 1993 and five in 2023. The bars count sets by year."
     },
     {
       "id": "oldnews-oddities",

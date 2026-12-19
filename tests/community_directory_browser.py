@@ -32,6 +32,19 @@ def check_community_directory(browser, url):
             page.goto(base + '#halifax-municipal-archives')
             page.locator('#halifax-municipal-archives').wait_for()
             assert not field.input_value()
+            for term, anchor, dest in (
+                ('Lumo', 'lumo-meals', '/mealreceipt/'),
+                ('Toronto racks', 'toronto-asset-ids', '/datasetdiff/?example=bike-racks'),
+                ('W3C', 'accessible-tables', '/accessreceipt/'),
+                ('MTGJSON', 'mtgjson-set-list', '/cardchronicle/'),
+            ):
+                field.fill(term)
+                item = page.locator('#'+anchor)
+                assert item.is_visible() and item.locator(f'.related a[href^="{dest}"]').count() == 1
+                item.locator('a.permalink').click()
+                page.wait_for_selector('#'+anchor+':target')
+                page.wait_for_function("() => !document.getElementById('directory-search').value")
+                assert visible.count() == total
             field.fill('Québec')
             assert visible.count() > 0
             page.locator('#clear-search').click()

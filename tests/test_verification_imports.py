@@ -46,6 +46,20 @@ class VerificationImports(unittest.TestCase):
         for path, check in v.CHECKS.items():
             self.assertEqual(import_checks.import_rule(path.split('/')[0], ROOT+path), check)
 
+    def test_same_counts_but_changed_payloads_require_a_new_review(self):
+        for path, pin, payload, change in (
+            ('cardchronicle/data/sets.json', 'CARD_EDITION',
+             dict(count=1, sets=[dict(code='ARN', baseSetSize=78)]),
+             dict(sets=[dict(code='ARN', baseSetSize=92)])),
+            ('mealreceipt/backup.json', 'MEAL_BACKUP',
+             dict(count=1, prices=[4.18]), dict(prices=[4.81])),
+        ):
+            slug = path.split('/')[0]
+            with patch.object(v, pin, v.fingerprint(payload)):
+                reordered = dict(reversed(list(payload.items())))
+                self.assertEqual(import_checks.check_import(slug, ROOT+path, reordered), [])
+                self.assertTrue(import_checks.check_import(slug, ROOT+path, dict(payload, **change)))
+
     def test_camping_bins_reconcile_with_park_gear_and_days(self):
         tents = [10, 0, 0, 0, 10, 0, 0, 0, 0]
         rv = [5, 1, 1, 1, 0, 5, 0, 0, 0]

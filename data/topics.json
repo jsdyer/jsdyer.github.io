@@ -3394,6 +3394,13 @@
     "intro": "Check market hours, look up a food business, read a lab result and see how an ingredient swap changes a recipe.",
     "tasks": [
       {
+        "tool": "mealreceipt",
+        "label": "Why does the sixth rice bowl cost an extra $4.18 at checkout?",
+        "help": "Start with five servings at October 2026 Canadian prices. Add one and see which package runs out. Check the cost per serving against the amount you pay at the till.",
+        "selection": "?meal=rice&portions=5&area=CA&month=2026-10",
+        "preview": "mealreceipt"
+      },
+      {
         "tool": "marketweekend",
         "label": "Which farmers’ markets are scheduled for Saturday?",
         "help": "Choose Next Saturday and check the status on each market card. Follow the operator’s schedule to confirm seasonal exceptions. Save the visit to your calendar once the date is confirmed.",
@@ -3708,6 +3715,12 @@
         "label": "Did a federal download stop responding?",
         "help": "Select CoolCode source and open a dataset. Compare the exact URLs and dates of two checks. An unclear response leaves the file’s availability unresolved.",
         "preview": "govdatagaps"
+      },
+      {
+        "tool": "datasetdiff",
+        "label": "How can every row match the wrong bike rack?",
+        "help": "Try the four fictional bicycle racks. Switch from the export row number (_id) to the asset identifier (ID). Exclude row number changes to find the one status change.",
+        "selection": "?example=bike-racks"
       },
       {
         "tool": "datasetdiff",
@@ -4154,8 +4167,21 @@
   },
   "keeping-a-hobby-log": {
     "title": "Track a hobby by the numbers",
-    "intro": "Compare coin mintages and stamp prices, keep a collection inventory or see how your chess openings changed over time.",
+    "intro": "Compare LEGO sets, trading cards, coins and stamps, keep an inventory or see how your chess openings changed over time.",
     "tasks": [
+      {
+        "tool": "bricktimeline",
+        "label": "Does Assembly Square have twice as many pieces as Café Corner?",
+        "help": "Compare the piece counts for Café Corner in 2007 and Assembly Square in 2017. Inspect both years. These examples cover selected LEGO sets, and you can load a larger Rebrickable file.",
+        "preview": "bricktimeline"
+      },
+      {
+        "tool": "cardchronicle",
+        "label": "How many Magic expansions came out in 1993?",
+        "help": "Compare the core sets and expansions for 1993 and 2023. Find Arabian Nights, then check how its base size differs from the total size.",
+        "selection": "#year=1993&compare=2023",
+        "preview": "cardchronicle"
+      },
       {
         "tool": "mintmarks",
         "label": "How unusual was the 1991 Canadian quarter?",

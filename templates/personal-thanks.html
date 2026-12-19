@@ -43,8 +43,72 @@
         </g>
       </svg>
     </div>
+    <nav class="credit-nav" aria-label="On this page">
+      <a href="#tips">Reader tips</a><a href="#records-help">Finding records</a>
+      <a href="#replies">Earlier replies</a><a href="#records">Field work</a><a href="#built">How it’s made</a>
+    </nav>
+    <section aria-labelledby="tips">
+      <h2 id="tips">A few things readers spotted</h2>
+      <div class="credits">
+        <article id="lumo-meals">
+          <h3>Lumo Meals</h3>
+          <p>Five rice bowls leave enough rice and eggs for one more. So why does making a sixth bowl add $4.18 to the bill? The <a href="https://lumomeals.com/resources/meal-cost-calculator/">Lumo Meals calculator</a> gave me a good test for Meal Receipt. At October 2026 Canadian prices, that’s the cost of a second bag of vegetables.</p>
+          <a href="/mealreceipt/?meal=rice&amp;portions=5&amp;area=CA&amp;month=2026-10">Add the sixth bowl</a>
+        </article>
+        <article id="toronto-asset-ids">
+          <h3>Spreadsheet to App</h3>
+          <p>I checked the <a href="https://spreadsheettoapp.ai/case-studies/toronto-bike-parking-status#verify-asset-id-joins">two Toronto bike parking files</a> the developer shared. Every row number matched, yet 16,944 of the 17,137 pairs pointed to different racks. The city’s asset ID matched across both files.</p>
+          <a href="/datasetdiff/?example=bike-racks">Try the same mistake with four fictional racks</a>
+        </article>
+        <article id="register-checks">
+          <h3>CasinoBriefly editors</h3>
+          <p>The editors spotted a stale Curaçao register and pointed me to the <a href="https://www.cga.cw/en/133i348441001">authority’s register</a>. The December 16, 2026 edition had 671 rows and 670 distinct licence numbers. I now show the register check and individual certificate checks separately.</p>
+          <a href="/gamblingregulatorwatch/regulators/cga/">See the separate checks for Curaçao</a>
+        </article>
+        <article id="steingraf-labs">
+          <h3>Steingraf Labs</h3>
+          <p>The team behind <a href="/directory/#accessibilitywiki">AccessibilityWiki</a> suggested a useful question for a data table. If you land on a single number with a screen reader, can you tell which row and column it belongs to?</p>
+          <a href="https://www.w3.org/WAI/tutorials/tables/">Try the W3C table examples</a>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="records-help">
+      <h2 id="records-help">Help finding and reading the records</h2>
+      <div class="credits">
+        <article id="groundwater">
+          <h3>Alberta Groundwater Information Centre</h3>
+          <p>The team pointed me to the <a href="https://groundwater.alberta.ca/WaterWells/d/">provincial well reports</a> and explained why a dot on the map might mark the centre of a quarter-section. In Well Layers you can compare the rock at the same depth in two wells.</p>
+          <a href="/welllayers/?view=ab&amp;wells=40000,257312&amp;metres=10">Look for shale at 10 metres</a>
+        </article>
+        <article id="postal-cards">
+          <h3>Library and Archives Canada</h3>
+          <p>Thanks for supplying the <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">post office records</a> with their original identifiers. They let me follow two different offices that used the name Langley Prairie. The name changed hands on May 16, 1911.</p>
+          <a href="/postmarkplaces/archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Compare the two office histories</a>
+        </article>
+        <article id="radio">
+          <h3>Radio Amateurs of Canada</h3>
+          <p>Thanks for the advice on Spectrum Explorer. Try 14.2 MHz to see how the <a href="https://www.rac.ca/operating/bandplans/">amateur band plan</a> fits alongside the government’s operating requirements.</p>
+          <a href="/spectrum-explorer/">Explore the 20-metre band</a>
+        </article>
+        <article id="crtc">
+          <h3>CRTC</h3>
+          <p>The Commission pointed me to <a href="https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44">ISED’s road data</a>. It lets me compare which providers list a stretch of road. You’ll still need a speed test to see what a phone gets there.</p>
+          <a href="/broadbandatlas/#region=NS&amp;lat=45.04708&amp;lon=-65.06342&amp;mobile=606760&amp;first=Eastlink&amp;second=Rogers">Compare providers in Margaretsville, Nova Scotia</a>
+        </article>
+        <article id="childcare-connect">
+          <h3>Alberta Childcare Connect</h3>
+          <p>The team helped clarify which child care records are public. Looking across the <a href="https://open.alberta.ca/opendata/childcareinformation">quarterly files</a>, I found that the same inspection date can turn up in several editions.</p>
+          <a href="/carecompass/alberta-history/">Check for overlap in Care Compass</a>
+        </article>
+        <article id="nutrigraph">
+          <h3>NutriGraphAPI</h3>
+          <p>Thanks to the <a href="https://www.nutrigraphapi.com/">NutriGraphAPI team</a> for helping me add a second way to look up a packaged food by barcode. If the records differ, check the label on the package in front of you.</p>
+          <a href="/labelcompare/">Explore the example in Label Compare</a>
+        </article>
+      </div>
+    </section>
     <section aria-labelledby="replies">
-      <h2 id="replies">A few replies that helped</h2>
+      <h2 id="replies">Earlier replies that helped</h2>
       <div class="credits">
         <article>
           <h3>City of Vancouver Archives</h3>
@@ -117,7 +181,7 @@
     </section>
     <aside class="note">
       <h2>Did I miss someone?</h2>
-      <p>CoolCode is independent. I’m responsible for what appears here. If a credit is missing or I’ve misunderstood a record, <a href="/report/">send me the page and what needs fixing</a>.</p>
+      <p>CoolCode is independent. I’m responsible for what appears here. A thank-you doesn’t imply an endorsement by either side. If a credit is missing or I’ve misunderstood a record, <a href="/report/">send me the page and what needs fixing</a>.</p>
     </aside>
   </main>
   <footer><a href="/">Back to CoolCode</a><a href="/directory/">Canadian Data &amp; Community Directory</a><a href="#main">Back to top ↑</a></footer>

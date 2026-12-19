@@ -220,6 +220,11 @@
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/breachledger/commit/c7b289fb9f592c7ee2661ff3499bfb828679a2d0"
   },
+  "bricktimeline": {
+    "date": "2026-12-19",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/bricktimeline/commit/14354a91c1c4bb0f1fc8a3f9d0f1a18b73b23a7c"
+  },
   "bridgeledger": {
     "date": "2026-12-16",
     "path": "scripts/refresh.py",
@@ -320,6 +325,11 @@
     "date": "2026-12-14",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/carbench/commit/ab15a2bbe6c4deb39003d36575ead14830eafddf"
+  },
+  "cardchronicle": {
+    "date": "2026-12-19",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/cardchronicle/commit/e9e6d38e334b7cdffebdc5f9b12f3acc28755af8"
   },
   "cardreceipt": {
     "date": "2026-12-18",
@@ -1200,6 +1210,11 @@
     "date": "2026-12-04",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/masspeaks/commit/30cc10095d36fd773193ffe1fd00ae3d16dc806a"
+  },
+  "mealreceipt": {
+    "date": "2026-12-19",
+    "path": "scripts/backup.mjs",
+    "url": "https://github.com/jsdyer/mealreceipt/commit/a1fef3c033f7978a4414e6875b2cf4854e17ec27"
   },
   "measurebench": {
     "date": "2026-12-14",
