@@ -1,84 +1,97 @@
 {
-  "checked": "2026-12-19T03:26:46Z",
+  "checked": "2026-12-19T06:32:32Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-19T03:26:46Z",
+      "ok": "2026-12-19T06:32:32Z",
       "failed": false
     }
   },
   "items": [
     {
+      "id": "item-51809112c92d0d3faf",
+      "tool": "dockdiary",
+      "when": "2026-12-19T06:13:45Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Métro Frontenac (Ontario / du Havre) went from 0 to 16 available return spaces",
+      "detail": "Dec 18 at 23:50 EST · 23 bikes, 0 return spaces. Dec 19 at 01:13 EST · 7 bikes, 16 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=04f6eaaa0d7993020973687c13f41663#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-19T06:32:32Z"
+    },
+    {
       "id": "item-cdaf7f60a04234a22e",
       "tool": "borderpulse",
-      "when": "2026-12-19T03:00:00Z",
+      "when": "2026-12-19T04:40:00Z",
       "kind": "Border wait reported",
-      "title": "Pacific Highway reported a 60-minute traveller wait",
-      "detail": "At 2026-12-18 20:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 42 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-18#quick",
+      "title": "Peace Bridge reported a 70-minute traveller wait",
+      "detail": "At 2026-12-18 23:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 56 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=peace-bridge&day=2026-12-18#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
@@ -4559,6 +4572,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-19",
+      "title": "Pinhole Panorama Solargraph",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+      "credit": "Anna Milovanova",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg"
+    },
+    {
       "date": "2026-12-18",
       "title": "Candidate GRB Lens Pair",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
@@ -4661,14 +4682,6 @@
       "credit": "NASA, JHUAPL, Naval Research Lab, Parker Solar Probe; Processing: Avi Solomon",
       "video": true,
       "photo": ""
-    },
-    {
-      "date": "2026-12-05",
-      "title": "MESSENGER's First Day",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-5-messengers-first-day/",
-      "credit": "NASA/JHU APL/CIW",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg"
     }
   ]
 }
