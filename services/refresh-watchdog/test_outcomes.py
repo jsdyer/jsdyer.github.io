@@ -704,6 +704,19 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(recent['status'],'checked')
         old=observe(target,TOOLS,NOW,HTTP(stamp='2026-11-20T11:00:00Z'))
         self.assertEqual(old['status'],'attention')
+
+    def test_close_retry_can_reuse_a_forecast_but_only_inside_the_collection_gate(self):
+        # The fixture collection starts at 11:30, with the report at noon.
+        target = copy.deepcopy(TARGET)
+        target['freshness'][0].update(cache_max_age_seconds=45*60, max_age_seconds=4*3600)
+        for stamp, status in [('11:14:00', 'checked'), ('10:45:01', 'checked'),
+                              ('10:44:59', 'limited'), ('07:59:59', 'attention')]:
+            with self.subTest(stamp=stamp):
+                row = observe(target, TOOLS, NOW, HTTP(stamp=f'2026-11-24T{stamp}Z'))
+                self.assertEqual(row['status'], status)
+                if status == 'checked':
+                    self.assertEqual(row['output']['run_alignment'], 'permitted_cache')
+
     def test_unreadable_intervening_job_cannot_be_replaced_by_an_older_success(self):
         class MissingJobs(StepEvidence):
             def request(self, method, path, **kwargs):

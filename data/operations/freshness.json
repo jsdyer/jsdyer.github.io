@@ -3344,7 +3344,8 @@
         ],
         "label": "Portland arrival forecasts checked",
         "precision": "timestamp",
-        "max_age_seconds": 14400
+        "max_age_seconds": 14400,
+        "cache_max_age_seconds": 2700
       },
       {
         "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
@@ -3353,7 +3354,8 @@
         ],
         "label": "Helsinki HSL departure forecasts checked",
         "precision": "timestamp",
-        "max_age_seconds": 14400
+        "max_age_seconds": 14400,
+        "cache_max_age_seconds": 2700
       },
       {
         "url": "https://coolcode.ca/transitreceipt/data/world/stockholm.json",

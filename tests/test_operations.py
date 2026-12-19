@@ -71,11 +71,12 @@ class OperationsTests(unittest.TestCase):
         transit = next(item for item in targets if item['repo'] == 'jsdyer/transitreceipt'
                        and item['workflow'] == 'pages.yml')
         probes = {p['url'].split('/data/')[-1]: p for p in transit['freshness']}
-        # Only the daily Swedish products, local-day boards and performance
-        # history can predate an hourly collection by up to one day.
+        # A close retry can reuse the last Portland/Helsinki check for 45 minutes.
+        # Only the daily products can predate a collection by up to one day.
         self.assertEqual({key: p['cache_max_age_seconds'] for key, p in probes.items()
                           if 'cache_max_age_seconds' in p},
-                         {'world/sweden.json': 86400, 'world/stockholm.json': 86400,
+                         {'world/portland.json': 2700, 'world/helsinki.json': 2700,
+                          'world/sweden.json': 86400, 'world/stockholm.json': 86400,
                           'world/performance.json': 86400,
                           'schedule-status.json': 86400})
         # A failed attempt must not make a retained forecast appear fresher.
