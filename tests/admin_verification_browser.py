@@ -254,6 +254,32 @@ def check_inventory(browser, base):
         page.locator('#inventory-file').set_input_files(dict(name='inventory.json',mimeType='application/json',buffer=json.dumps(snapshot).encode()))
         expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
         expect(cards).to_have_count(1)
+        # Same key name at three locations, only the production binding was checked.
+        project=dict(binding,service='example-pages',scope='pages:production',
+                     facts=['Pages production check failed'],alerts=['Example access rejected'])
+        preview=dict(binding,service='example-pages',scope='pages:preview')
+        def open_project_snapshot():
+            doc=dict(snapshot,bindings=[binding,project,preview])
+            page.locator('#inventory-file').set_input_files(dict(name='inventory.json',mimeType='application/json',
+                buffer=json.dumps(doc).encode()))
+        page.fill('#inventory-query','')
+        open_project_snapshot()
+        expect(page.locator('#api-alert')).to_contain_text('A Pages production check failed.')
+        page.get_by_role('button',name='Cloudflare 2').click()
+        expect(cards).to_have_count(2)
+        expect(cards.filter(has_text='Cloudflare Pages · example-pages · preview')).to_contain_text('Inventory only')
+        page.select_option('#inventory-filter','monitored')
+        expect(cards).to_have_count(1)
+        expect(cards).to_have_attribute('data-level','urgent')
+        expect(cards).to_contain_text('Production check failed')
+        expect(cards).to_contain_text('Example access rejected')
+        expect(cards.get_by_text('Pages settings')).to_have_attribute('href','https://dash.cloudflare.com/?to=/:account/pages/view/example-pages/settings/environment-variables')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        project.update(facts=['Pages production check passed'],alerts=[])
+        open_project_snapshot()
+        expect(cards).to_contain_text('Passed at last check')
+        expect(cards).to_have_attribute('data-level','quiet')
+        expect(page.locator('#api-alert')).to_be_empty()
         assert len(calls)==2
         page.evaluate('endInventory()')
         expect(page.locator('#inventory')).to_be_empty()

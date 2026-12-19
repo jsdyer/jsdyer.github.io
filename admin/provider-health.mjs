@@ -107,15 +107,17 @@ export function providerSummary(data,now=Date.now()){
   const failures=ordered.filter(r=>fail(statusOf(r,now)));
   const waiting=ordered.filter(r=>needs(statusOf(r,now))||expiring(r));
   const info=data.inventory;
+  const pagesWarning=info?.pagesFailed?(info.pagesFailed===1?'A Pages production check failed.':info.pagesFailed+' Pages production checks failed.')+' Review the Cloudflare entries in the private inventory.':'';
   const renewal=info?.unavailable?'Private inventory unavailable.':info?.gaps?'Inventory incomplete.':
     info&&now-Date.parse(info.at)>48*3600000?'Private renewal report overdue.':
     info?.alerts?info.alerts+' inventory entries flagged.':'';
   const warning=late?'Monitor overdue or unavailable. Last recorded results are shown.':'';
-  return {level:info?.urgent||failures.length||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||renewal||waiting.length?'review':'quiet',
-    label:failures.length?failures.length+' failed':late?'Unknown':waiting.length?waiting.length+' to review':renewal?'Check inventory':'Clear',
+  const failed=failures.length+(info?.pagesFailed||0);
+  return {level:info?.urgent||failed||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||renewal||waiting.length?'review':'quiet',
+    label:failed?failed+' failed':late?'Unknown':waiting.length?waiting.length+' to review':renewal?'Check inventory':'Clear',
     text:waiting.slice(0,3).map(r=>r.label+' · '+(expiring(r)&&!needs(statusOf(r,now))?'Expiry '+expiryLabels[r.expiryWindow]:states[statusOf(r,now)][0])+' · '+r.key).join('\n')||
-      (late?'No current verification.':'No credential failures in the recorded checks.'),
-    note:(info?.confirmed?info.confirmed+' confirmed locations · ':'')+rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning:[warning,renewal].filter(Boolean).join(' ')};
+      (pagesWarning?'Check the production deployment and reported cause.':late?'No current verification.':'No credential failures in the recorded checks.'),
+    note:(info?.confirmed?info.confirmed+' confirmed locations · ':'')+rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning:[pagesWarning,warning,renewal].filter(Boolean).join(' ')};
 }
 
 function child(tag,txt,cls=''){
@@ -141,7 +143,7 @@ export function initializeProviders(session,catalog,notify){
   let data=null,seq=0,register;
   const inventory=initializeInventory(session,titles,info=>{
     register=info;
-    if(data)notify({...data,inventory:info});
+    if(data){notify({...data,inventory:info});paint();}
   });
   const manifest=request('./provider-keys.json',session);
   function paint(){
@@ -155,7 +157,7 @@ export function initializeProviders(session,catalog,notify){
       el('alert').textContent='API health is unknown. Check the monitor or read the latest receipts.';
       el('results').replaceChildren();return;
     }
-    const now=Date.now(),summary=providerSummary(data,now);
+    const now=Date.now(),summary=providerSummary({...data,inventory:register},now);
     el('summary').textContent=(data.direct?'Read directly · ':'Saved monitor · ')+summary.note;
     const checks=providerRows(data.rows,now);
     const failures=checks.filter(r=>fail(statusOf(r,now))).length;

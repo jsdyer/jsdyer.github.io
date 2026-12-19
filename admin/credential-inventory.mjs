@@ -3,7 +3,9 @@ import {ownerFetch} from './session.mjs';
 
 const origin='https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/inventory.json?ref=main';
 const locations=['All','GitHub','Cloudflare','VPS'];
-const platform=scope=>scope==='vps'?'VPS':scope==='worker'?'Cloudflare':'GitHub';
+const pages=scope=>scope==='pages:production'||scope==='pages:preview';
+const platform=scope=>scope==='vps'?'VPS':scope==='worker'||pages(scope)?'Cloudflare':'GitHub';
+const project=/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const day=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
 const messages=a=>Array.isArray(a)&&a.length<=24&&a.every(t=>typeof t==='string'&&t.length<=180&&!/[<>\r\n]/.test(t));
 const sizeLimit=512*1024;
@@ -21,8 +23,8 @@ export function readInventory(value,now=Date.now()){
     if(seen.has(id)||!['service','scope','name','review','confirmed','urgent','alerts','facts'].every(k=>Object.hasOwn(row,k))||
       Object.keys(row).some(k=>!['service','scope','name','review','confirmed','urgent','alerts','facts','saved'].includes(k))||
       typeof service!=='string'||typeof name!=='string'||typeof scope!=='string'||
-      !/^(repository|environment:[\w.-]+|workflow-reference|worker|vps)$/.test(scope)||
-      !(platform(scope)==='GitHub'?/^jsdyer\/[a-zA-Z0-9_][\w.-]{0,99}$/:/^[a-zA-Z0-9_][\w.-]{0,99}$/).test(service)||
+      (!pages(scope)&&!/^(repository|environment:[\w.-]+|workflow-reference|worker|vps)$/.test(scope))||
+      !(pages(scope)?project:platform(scope)==='GitHub'?/^jsdyer\/[a-zA-Z0-9_][\w.-]{0,99}$/:/^[a-zA-Z0-9_][\w.-]{0,99}$/).test(service)||
       !/^[a-zA-Z_][\w-]{0,254}$/.test(name)||!day(review)||(saved!==undefined&&!day(saved))||
       typeof confirmed!=='boolean'||(scope==='workflow-reference'&&confirmed)||
       typeof urgent!=='boolean'||!messages(facts)||!messages(alerts))invalid();
@@ -32,7 +34,16 @@ export function readInventory(value,now=Date.now()){
   return {checkedAt:value.checkedAt,asOf:value.asOf,gaps:value.gaps,rows};
 }
 
-export function matchCheck(row,checks){
+export function matchCheck(row,checks,late=false){
+  // Only the private production report can attest to a Pages deployment.
+  // Never infer preview health from production or a same-named GitHub key.
+  if(row.confirmed&&row.scope==='pages:production'){
+    const failed=row.facts.includes('Pages production check failed');
+    if(failed||row.facts.includes('Pages production check passed')){
+      return {label:'Daily production check',failed,attention:failed||late,
+        display:failed?'Production check failed':late?'Check overdue':'Passed at last check'};
+    }
+  }
   if(!row.confirmed||!['repository','worker'].includes(row.scope))return;
   return checks.find(c=>c.key===row.name&&(row.scope==='repository'
     ?c.location==='github'&&row.service==='jsdyer/'+c.tool
@@ -40,6 +51,7 @@ export function matchCheck(row,checks){
 }
 
 function settings(r){
+  if(pages(r.scope))return ['Pages settings','https://dash.cloudflare.com/?to=/:account/pages/view/'+r.service+'/settings/environment-variables'];
   if(r.scope==='vps')return r.service==='harbournow'
     ?['Deployment guide','https://github.com/jsdyer/harbournow/blob/main/docs/VPS.md']
     :['Watchdog guide','https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog#readme'];
@@ -83,7 +95,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
     const entries=[];
     for(const r of rows){
       if(active!=='All'&&active!==r.platform)continue;
-      const check=matchCheck(r,checks);
+      const check=matchCheck(r,checks,late);
       const title=titles.get(check?.tool||r.service.replace(/^jsdyer\//,''))||'';
       const score=r.urgent||check?.failed?3:r.alerts.length||check?.attention?2:!r.confirmed?1:0;
       if(!({all:true,attention:score>0,monitored:!!check,other:!check&&r.confirmed,unknown:!r.confirmed})[filter.value])continue;
@@ -101,12 +113,17 @@ export function initializeInventory(session,titles,notify=()=>{}){
       card.dataset.level=score===3?'urgent':score?'review':'quiet';
       const [label,href]=settings(r),link=node('a',label);
       Object.assign(link,{href,target:'_blank',rel:'noopener noreferrer'});
-      identity.append(node('b',r.name),node('small',r.platform+' · '+r.service+(r.platform==='GitHub'?' · '+r.scope:'')));
+      const location=pages(r.scope)?'Cloudflare Pages · '+r.service+' · '+r.scope.slice(6):
+        r.scope==='worker'?'Cloudflare Worker · '+r.service:r.platform+' · '+r.service+(r.platform==='GitHub'?' · '+r.scope:'');
+      identity.append(node('b',r.name),node('small',location));
       if(title||check)identity.append(node('small',[title,check?.label].filter(Boolean).join(' · ')));
       const summary=!r.confirmed?'Unconfirmed':check?check.display:r.scope==='vps'?'Feed health only':'Inventory only';
       status.append(node('strong',summary));
       for(const msg of r.alerts)status.append(node('b',msg));
-      for(const msg of r.facts)if(!r.alerts.includes(msg))status.append(node('small',msg));
+      for(const msg of r.facts){
+        if(check&&pages(r.scope)&&/^Pages production check (passed|failed)$/.test(msg))continue;
+        if(!r.alerts.includes(msg))status.append(node('small',msg));
+      }
       deadline.append(node('span','Review by '+r.review),node('small',r.saved?'Saved '+r.saved:'Save date unknown'),link);
       card.append(identity,status,deadline);list.append(card);
     }
@@ -137,6 +154,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
       snapshot=report;local=!!selected;
       el('help').open=false;el('body').hidden=false;reset();
       notify({confirmed:report.rows.filter(r=>r.confirmed).length,
+        pagesFailed:report.rows.filter(r=>r.scope==='pages:production'&&matchCheck(r,[])?.failed).length,
         alerts:report.rows.filter(r=>r.alerts.length||r.urgent).length,
         urgent:report.rows.some(r=>r.urgent),at:report.checkedAt,gaps:report.gaps});
     }catch{
