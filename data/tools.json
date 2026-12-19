@@ -3862,6 +3862,10 @@
       {
         "title": "Find the closest weather match in Portugal for a Canadian station",
         "path": "portugal/"
+      },
+      {
+        "path": "station-days/",
+        "title": "Compare daily station temperatures in Madrid and Oslo"
       }
     ],
     "project_sitemap": true
@@ -12461,6 +12465,10 @@
       {
         "title": "TransLink arrival estimates at Carvolth Exchange Bay 6",
         "path": "stops/translink-11810/"
+      },
+      {
+        "path": "networks/",
+        "title": "Check trip ID matches in Ontario and compare published timetable editions"
       }
     ]
   },
@@ -15595,7 +15603,13 @@
     "readme": {
       "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data."
     },
-    "task_label": "Canadian River Water Levels and Flow"
+    "task_label": "Canadian River Water Levels and Flow",
+    "use_cases": [
+      {
+        "path": "norway/",
+        "title": "Explore daily discharge on the Urula River in Norway"
+      }
+    ]
   },
   {
     "id": "accessreceipt",
@@ -22488,6 +22502,10 @@
       {
         "title": "Compare Canadian wind generation with onshore and offshore wind in Denmark and Germany",
         "path": "generation-mix/"
+      },
+      {
+        "path": "finland/",
+        "title": "Compare Finnish wind generation with electricity use every 15 minutes"
       }
     ]
   },
