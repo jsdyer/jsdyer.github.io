@@ -92,11 +92,22 @@ def tickercheck(page, expect):
 
 
 def gateclock(page, expect):
-    """Start with a checked bag, switch to an overnight flight and allow 75 minutes for security."""
+    """Allow 75 minutes for security on an overnight trip and check Schiphol’s flight number validation."""
     expect(page.locator("#gate")).to_contain_text("09:25")
     page.click("[data-sample=night]")
     expect(page.locator("#gate")).to_contain_text("00:10 +1d")
     page.fill("#queue","75")
+    expect(page.locator("#result")).to_contain_text("35 min late")
+    page.click('a[href="#schiphol"]')
+    expect(page.locator("#amsDay option")).to_have_count(4)
+    expect(page.locator("#amsDay option:checked")).to_contain_text("today")
+    # A missing flight number is handled locally. Never submit a real lookup.
+    page.fill("#amsFlight", "KL")
+    page.click("#amsCheck")
+    expect(page.locator("#amsStatus")).to_contain_text("two-character airline code and flight number")
+    expect(page.locator("#amsResults")).to_be_empty()
+    page.select_option("#amsDay", index=2)
+    expect(page.locator("#amsStatus")).to_be_empty()
     expect(page.locator("#result")).to_contain_text("35 min late")
 
 
@@ -1448,7 +1459,8 @@ def ferryrecord(page, expect):
 
 
 def transitreceipt(page, expect):
-    """Compare a Halifax bus gap to its scheduled interval, then select an unmatched trip and verify that no observed gap is claimed."""
+    """Compare Halifax gaps, check an unmatched trip and find Hamburg’s station plan without requesting live equipment status."""
+    home = page.url
     page.click("#more-tools > summary")
     page.click('#world-tabs a[href="./gaps/"]')
     expect(page.locator("#timeline strong")).to_have_text(["10 min", "6 min 56 sec"])
@@ -1458,6 +1470,15 @@ def transitreceipt(page, expect):
     page.check("#unmatched")
     page.locator("#trips button").first.click()
     expect(page.locator("#timeline")).to_contain_text("No comparison")
+    page.goto(home, wait_until="domcontentloaded")
+    page.click("#more-tools > summary")
+    page.click('#world-tabs a[href="./facilities/"]')
+    expect(page.locator("#station option")).to_have_count(12)
+    page.select_option("#station", "2514")
+    expect(page.locator("#plan")).to_contain_text("Hamburg Hbf")
+    expect(page.locator("#plan")).to_have_attribute(
+        "href", "https://www.bahnhof.de/downloads/station-plans/2514.pdf")
+    expect(page.locator("#report")).to_be_hidden()
 
 
 def borderpulse(page, expect):

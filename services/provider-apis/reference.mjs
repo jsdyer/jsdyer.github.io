@@ -63,23 +63,28 @@ const iso = n => Number.isSafeInteger(n) && n>0 ? new Date(n).toISOString() : nu
 async function diagnostics(env) {
   const db = await database(env);
   const rows = (await db.prepare('SELECT id,status,checked,success FROM provider_health').all()).results;
-  return Object.values(routes).map(({key})=>{
+  return Object.values(routes).flatMap(({key,second})=>{
     const last = rows.find(x=>x.id===key);
-    const configured = Boolean(credential(env,key));
-    const status = !configured ? 'missing'
-      : (!last || last.status==='missing') ? 'pending'
-      : statusCodes.has(last.status) ? last.status : 'invalid';
-    const checkedAt = status===last?.status ? iso(last.checked) : null;
-    return {key,status,checkedAt,lastSuccessAt:iso(last?.success)};
+    // A pair is one authenticated request. Never count a configured half as a success.
+    const keys=second?[key,second]:[key];
+    const complete=keys.every(name=>credential(env,name));
+    return keys.map(name=>{
+      const status = !credential(env,name) ? 'missing'
+        : !complete || !last || last.status==='missing' ? 'pending'
+        : statusCodes.has(last.status) ? last.status : 'invalid';
+      const checkedAt = status===last?.status ? iso(last.checked) : null;
+      return {key:name,status,checkedAt,lastSuccessAt:iso(last?.success)};
+    });
   });
 }
 
-async function readJSON(url, init={}, maxBytes=1_000_000) {
+async function readJSON(url, init={}, maxBytes=1_000_000, allowNoContent=false) {
   const response = await fetch(url,{
     ...init, headers:{Accept:'application/json', ...init.headers},
     redirect:'manual', cache:'no-store', signal:AbortSignal.timeout(12000)
   });
   const status = response.status;
+  if (allowNoContent && status===204) return null;
   if (!response.ok || !response.body || Number(response.headers.get('Content-Length'))>maxBytes) {
     await response.body?.cancel().catch(()=>{});
     if ([401,403].includes(status)) fail('rejected');
@@ -118,16 +123,18 @@ async function cacheId(key, input, keyed) {
 }
 
 async function lookup(route, input, env, probe=false) {
-  const secret = credential(env,route.key);
+  const values = [credential(env,route.key)];
+  if (route.second) values.push(credential(env,route.second));
+  const secret = values.every(Boolean) ? (route.second ? values : values[0]) : '';
   const db = await database(env);
   const now = Date.now();
   if (!secret && (probe || !route.optional)) {
     if (probe) await persist(db,route,'missing',now);
     fail('missing');
   }
-  const cache = await cacheId(route.key,input,!!secret);
+  const cache = probe || route.noStore ? null : await cacheId(route.key,input,!!secret);
   if (!probe) {
-    const cached = await db.prepare('SELECT payload FROM provider_cache WHERE id=? AND expiry>?').bind(cache,now).first('payload');
+    const cached = cache && await db.prepare('SELECT payload FROM provider_cache WHERE id=? AND expiry>?').bind(cache,now).first('payload');
     if (cached) return JSON.parse(cached);
     // Cached output must never advance a check timestamp or clear a rejection.
     const last = await db.prepare('SELECT status,checked FROM provider_health WHERE id=?').bind(route.key).first();
@@ -147,7 +154,7 @@ async function lookup(route, input, env, probe=false) {
     // Fail closed even if a provider echoes the credential in a public field.
     if (secret) {
       const clean = JSON.stringify(result);
-      valid(!clean.includes(secret) && !clean.includes(encodeURIComponent(secret)));
+      for (const value of values) valid(!clean.includes(value) && !clean.includes(encodeURIComponent(value)));
     }
   } catch(error) {
     let state = error instanceof Failure ? error.message : 'upstream';
@@ -156,9 +163,9 @@ async function lookup(route, input, env, probe=false) {
     if (secret) await persist(db,route,state,now);
     fail(state);
   }
-  if (secret) await persist(db,route,'ok',now);
+  if (secret && (!route.second || result.results.length)) await persist(db,route,'ok',now);
   const output = {fetchedAt:iso(now),truncated:false,...result};
-  if (!probe) {
+  if (cache) {
     const payload = JSON.stringify(output);
     if (new TextEncoder().encode(payload).byteLength<600000) {
       await db.prepare('INSERT INTO provider_cache(id,expiry,payload) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET expiry=excluded.expiry,payload=excluded.payload WHERE excluded.expiry>provider_cache.expiry')

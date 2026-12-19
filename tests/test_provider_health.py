@@ -17,9 +17,18 @@ class ProviderTests(unittest.TestCase):
         r.update(extra)
         return h.normalize(spec,[r],old or {},self.now)
 
+    def test_coarse_advisories_only(self):
+        aemet=next(s for s in h.MANIFEST if s[2]=='AEMET_API_KEY')
+        self.assertNotIn('expiryWindow',self.sample(expiryWindow='within7'))
+        for value in ('2027-02-05','private',{},[]):
+            self.assertNotIn('expiryWindow',self.sample(spec=aemet,expiryWindow=value))
+        old=self.sample(spec=aemet,expiryWindow='within30')
+        self.assertEqual(old['expiryWindow'],'within30')
+        self.assertEqual(h.normalize(aemet,[],old,self.now)['expiryWindow'],'within30')
+
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),22)
+        self.assertEqual(len(h.MANIFEST),26)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
         self.assertEqual(len(set(paths)),10)

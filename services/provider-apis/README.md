@@ -9,7 +9,7 @@ Run from the repository root with Python 3 and Node 24.
 ```sh
 python3 services/provider-apis/build.py
 python3 services/provider-apis/build.py --check
-node --test services/provider-apis/providers.test.mjs
+node --test services/provider-apis/*.test.mjs
 ```
 
 Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/reference.mjs` or `src/mobility.mjs` for provider behaviour. Build **before** uploading. Each output is a complete Workers ES module.
@@ -32,9 +32,13 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 | Mobility | `SWEDAVIA_AIRPORTINFO_KEY` | Gate Clock airport details | `/airports?airport=ARN` |
 | Mobility | `SWEDAVIA_FLIGHTINFO_KEY` | Gate Clock departure list | `/departures?airport=ARN&date=YYYY-MM-DD` with a current UTC day |
 | Mobility | `SWEDAVIA_WAITTIME_KEY` | Gate Clock security estimates | `/wait?airport=ARN` |
+| Mobility | `DB_CLIENT_ID` and `DB_CLIENT_SECRET` | Transit Receipt station lifts and escalators | `/facilities?station=1071` |
+| Mobility | `SCHIPHOL_CLIENT_ID` and `SCHIPHOL_CLIENT_SECRET` | Gate Clock trip or pickup | `/schiphol?flight=KL1001&date=YYYY-MM-DD` with an Amsterdam calendar date |
 | Reference | `OPENFIGI_API_KEY` | Ticker Check, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
 | Reference | `ONET_API_KEY` | Skill Overlap, once the CoolCode URL is registered | `/skills?code=15-1254.00` |
 | Reference | `RETROACHIEVEMENTS_API_KEY` | Achievement Atlas, use a Web API key | `/achievements?console=1` |
+
+Deutsche Bahn requires FaSta access and an allowed station number. Schiphol requires the Public Flight API with OAuth client credentials. Keep the two raw fields of each application together. Each pair makes one provider check, with two matching health records. Schiphol access tokens live only in Worker memory. Flight lookups bypass result storage and a valid empty match cannot resolve a previous rejection. The scheduled diagnostic uses a fixed public schedule query without a traveller's flight number. Check the private renewal report from Admin → API keys for review dates and rotation notices.
 
 Only configure active products. Additional subscriptions need separately reviewed routes before enabling them. A key for another product from the same provider can be rejected.
 
@@ -82,4 +86,4 @@ Open [API keys](https://coolcode.ca/admin/#api-keys) and filter by **Key or acce
 
 **Read latest receipts** reads the public status files without sending a sign-in token or spending provider quota. It does not rerun a collector or rewrite the saved report. For repository credentials, use **Collector runs** and run the workflow on main after changing a secret. For Transit Receipt, select the network recheck option to include the daily feeds. For Workers, perform an uncached lookup or wait for the next scheduled probe. **Check GitHub now** in Tool outcomes requests an updated monitor report. The dashboard never needs secret values.
 
-The manifest in `admin/provider-keys.json` lists the tool, provider label, secret name, maximum age in hours and deployment target. Add only monitored integrations. Entries with identical tool, label and deployment form a single check. RTE and WaterNSW each publish two rows with matching successful check times. A partial or inconsistent pair cannot clear a failure. The overview counts one incident per product and identifies missing fields individually. Run `python3 scripts/provider_health.py` for a public read-only snapshot. To test failure handling without affecting deployed secrets, run `python3 -m unittest discover -s tests -p test_provider_health.py` and `node --test tests/provider-health.test.mjs services/provider-apis/providers.test.mjs`.
+The manifest in `admin/provider-keys.json` lists the tool, provider label, secret name, maximum age in hours and deployment target. Add only monitored integrations. Entries with identical tool, label and deployment form a single check. RTE and WaterNSW each publish two rows with matching successful check times. A partial or inconsistent pair cannot clear a failure. The overview counts one incident per product and identifies missing fields individually. Run `python3 scripts/provider_health.py` for a public read-only snapshot. To test failure handling without affecting deployed secrets, run `python3 -m unittest discover -s tests -p test_provider_health.py` and `node --test tests/provider-health.test.mjs services/provider-apis/*.test.mjs`.

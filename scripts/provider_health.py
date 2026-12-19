@@ -122,7 +122,12 @@ def normalize(spec, rows, old, now):
         detail+=' Check also overdue.'
     state=('failed' if blocked else 'pass' if status=='ok' else
            'limited' if status=='optional' else 'review')
-    return dict(tool=slug,label=label,key=key,host=host,hours=hours,status=status,state=state,
+    extra={}
+    if key=='AEMET_API_KEY':
+        hint=(old if status in ('unreadable','rollback') else r).get('expiryWindow')
+        if hint in ('over60','within60','within30','within14','within7','expired','unknown'):
+            extra['expiryWindow']=hint
+    return dict(**extra,tool=slug,label=label,key=key,host=host,hours=hours,status=status,state=state,
                 detail=detail,blocked=blocked,checkedAt=(at or prior).isoformat() if at or prior else None,
                 lastSuccessAt=good.isoformat() if good else None,
                 pendingSince=pending.isoformat() if pending else None)

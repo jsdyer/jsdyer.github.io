@@ -141,7 +141,7 @@
   },
   "gateclock": {
     "status": "live",
-    "reason": "Manual boarding estimates work locally. Swedavia airport, departure and security checks for Stockholm are optional."
+    "reason": "Gate estimates run locally. The mobility Worker checks Arlanda queues, Arlanda departures or a single Schiphol flight on request."
   },
   "gearautopsy": {
     "status": "curated",

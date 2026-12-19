@@ -43,11 +43,12 @@
 <section id="api-keys"><details id="api-key-panel"><summary>API keys <small>Credential failures, provider outages and overdue checks</small></summary>
 <div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
 <p id="api-alert" role="alert"></p>
+<p class="desk-note"><strong>Expiry and rotation</strong> · <a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private GitHub and Cloudflare register</a> · <a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/credential-watch.yml" target="_blank" rel="noopener noreferrer">Daily checks</a><br>Access checks below cover selected integrations. The register also tracks older credentials, provider deadlines and review reminders for unknown dates. A passing check only confirms access at the time shown.</p>
 <p class="desk-note">A tool may still show an older result after collection fails. Times below describe provider checks. A delayed report, an older receipt or a working page cannot clear a rejected key.</p>
 <div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>
 <label>Provider, tool or secret name <input type="search" autocomplete="off" id="api-search"></label></div>
 <div id="api-results"></div>
-<p>After replacing a GitHub secret, run the linked collector. Cloudflare checks configured keys every six hours. Read latest receipts loads published results without making a new provider call. <a href="#outcomes">Check GitHub now</a> updates the saved verification history. Never paste a credential into this page.</p>
+<p>After replacing a GitHub secret, run the linked collector. The mobility and reference Workers check their configured keys every six hours. Read latest receipts loads published results without making a new provider call. <a href="#outcomes">Check GitHub now</a> updates the saved verification history. Never paste a credential into this page.</p>
 </details></section>
 <section id="verification"><details id="verification-panel"><summary>Verification map <small>Follow each tool from publisher to visitor</small></summary>
 <div id="v-health" role="status">Reading the saved verification report…</div>

@@ -851,8 +851,8 @@
   },
   "gateclock": {
     "date": "2026-12-19",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/gateclock/commit/d4ac9e3b785e241ed011ed10fdfe0ba888568274"
+    "path": "web/ams.mjs",
+    "url": "https://github.com/jsdyer/gateclock/commit/2d7f612b1c73e6a42f3d5a547a0eaa414f75799f"
   },
   "gc-domain-graveyard": {
     "date": "2026-12-06",
@@ -2211,7 +2211,7 @@
   "transitreceipt": {
     "date": "2026-12-19",
     "path": "scripts/feed_pages.py",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/1d0b3bf66b85e8dd378bcf8509c31efa573b9435"
+    "url": "https://github.com/jsdyer/transitreceipt/commit/14d4f50c0e4affc4672c8417d5364c0722ee912d"
   },
   "translationdesk": {
     "date": "2026-11-26",
@@ -2304,8 +2304,8 @@
   },
   "weatherarchive": {
     "date": "2026-12-19",
-    "path": "index.html",
-    "url": "https://github.com/jsdyer/weatherarchive/commit/396a1bdd7f796f7fc4dc06b3e642049dad1bf447"
+    "path": "scripts/provider.py",
+    "url": "https://github.com/jsdyer/weatherarchive/commit/50574ed9a5b384430e799a18a1e11162e47a3fcd"
   },
   "weatherwindow": {
     "date": "2026-12-12",

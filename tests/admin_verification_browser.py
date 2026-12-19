@@ -129,6 +129,21 @@ def check_api_keys(browser, base):
         expect(outage).to_contain_text('Provider unavailable')
         expect(outage.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/exportneighbours/actions/workflows/wto.yml')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        payload=[dict(r,checkedAt=ago(.002),status='rejected') if r['key'].startswith(('DB_CLIENT_', 'SCHIPHOL_CLIENT_'))
+                 else dict(r,checkedAt=ago(.002),lastSuccessAt=ago(.002),expiryWindow='within30' if r['key']=='AEMET_API_KEY' else None)
+                 for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(row).to_have_count(3)
+        expect(page.locator('#api-alert')).to_contain_text('2 provider checks failed.')
+        expect(row.filter(has_text='AEMET_API_KEY')).to_contain_text('within 30 days')
+        expect(row.filter(has_text='AEMET_API_KEY')).to_have_attribute('data-level','review')
+        for stem in ('DB','SCHIPHOL'):
+            paired=row.filter(has_text=f'{stem}_CLIENT_ID + {stem}_CLIENT_SECRET')
+            expect(paired).to_have_attribute('data-level','urgent')
+            expect(paired.get_by_text('Worker settings')).to_have_attribute('href','https://dash.cloudflare.com/?to=/:account/workers/services/view/coolcode-mobility-api/production/settings')
+        expect(page.locator('#api-keys a[href$="/reports/latest.md"]')).to_have_count(1)
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         payload=[dict(r,checkedAt=ago(0),lastSuccessAt=ago(0)) for r in valid]
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
@@ -139,7 +154,7 @@ def check_api_keys(browser, base):
         expect(row.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/census-lens/actions/workflows/api-refresh.yml')
         page.fill('#api-search','swedavia')
         expect(row).to_have_count(3)
-        assert len(requests)==5*paths and not errors,(len(requests),errors)
+        assert len(requests)==6*paths and not errors,(len(requests),errors)
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
         context.close()

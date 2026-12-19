@@ -25,6 +25,13 @@ const stamp=t=>typeof t==='string'&&/^\d{4}-\d\d-\d\dT.+(Z|[+-]\d\d:\d\d)$/.test
 const category=s=>['missing','rejected'].includes(s)?'credentials':s==='setup'||s==='pending'?'setup':s==='ok'?'pass':'other';
 const src=['ok','missing','rejected','quota','upstream','invalid','pending'];
 
+const expiryLabels={
+  within60:'within 60 days',within30:'within 30 days',within14:'within 14 days',
+  within7:'within 7 days',expired:'expired',over60:'more than 60 days remaining',unknown:'unknown'
+};
+const expiring=r=>r.key==='AEMET_API_KEY' && ['within60','within30','within14','within7','expired'].includes(r.expiryWindow);
+const missingText=(row,keys)=>'Missing '+keys.join(', ')+'. Check the '+((row.location??row.host)==='github'?'repository':'Worker')+' secrets.';
+
 export function readReceipt(spec,received,prior,now=Date.now(),saved=false,specs=[spec]){
   const [tool,label,key,hours,location]=spec;
   const matches=Array.isArray(received)?received.filter(r=>r?.key===key):[];
@@ -55,7 +62,9 @@ export function readReceipt(spec,received,prior,now=Date.now(),saved=false,specs
   else if(saved&&faults.includes(raw.blocked))blocked=raw.blocked;
   if(status==='missing'&&location!=='github'&&!lastSuccessAt&&!blocked)status=key==='OPENFIGI_API_KEY'?'optional':'setup';
   if(fail(status)&&(category(blocked)!=='credentials'||category(status)==='credentials'))blocked=status;
-  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked};
+  const hint=(ignored&&prior?prior:raw).expiryWindow;
+  const expiryWindow=key==='AEMET_API_KEY'&&typeof hint==='string'&&Object.hasOwn(expiryLabels,hint)?hint:null;
+  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked,expiryWindow};
 }
 
 // Each pair authenticates one request. Keep every name searchable without counting the error twice.
@@ -72,17 +81,19 @@ export function providerRows(rows,now=Date.now()){
     const first=group.slice().sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)))[0];
     const row=group.find(r=>r.status==='missing')||first;
     const last=group[0].lastSuccessAt;
-    const detail=missing.length?'Missing '+missing.join(', ')+'. Check the repository secrets.':row.detail;
+    const detail=missing.length?missingText(row,missing):row.detail;
     return {...row,key:group.map(r=>r.key).join(' + '),missing,detail,
       lastSuccessAt:group.every(r=>r.lastSuccessAt===last)?last:null};
   });
 }
 
 function guidance(row,s){
-  if(row.missing?.length)return 'Missing '+row.missing.join(', ')+'. Check the repository secrets.';
+  if(row.missing?.length)return missingText(row,row.missing);
   if(s!=='rejected'||!row.missing)return states[s][1];
   if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
   if(row.key.includes('NSW_WATER_API_KEY'))return 'Use the API key and secret from the same WaterInsights application. Leave out the combined Authorization Header.';
+  if(row.key.includes('DB_CLIENT_ID'))return 'Check both Deutsche Bahn application fields and the FaSta subscription in the mobility Worker.';
+  if(row.key.includes('SCHIPHOL_CLIENT_ID'))return 'Check both Schiphol OAuth application fields and Public Flight API access in the mobility Worker.';
   return 'Access refused for the pair. Check both credentials and the product subscription.';
 }
 
@@ -90,11 +101,11 @@ export function providerSummary(data,now=Date.now()){
   const {rows,at}=data, late=!stamp(at)||now-Date.parse(at)>7200000||Date.parse(at)>now+300000;
   const ordered=providerRows(rows,now).sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
   const failures=ordered.filter(r=>fail(statusOf(r,now)));
-  const waiting=ordered.filter(r=>needs(statusOf(r,now)));
+  const waiting=ordered.filter(r=>needs(statusOf(r,now))||expiring(r));
   const warning=late?'Monitor overdue or unavailable. Last recorded results are shown.':'';
-  return {level:failures.length?'urgent':late||waiting.length?'review':'quiet',
+  return {level:failures.length||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||waiting.length?'review':'quiet',
     label:failures.length?failures.length+' failed':late?'Unknown':waiting.length?waiting.length+' to review':'Clear',
-    text:waiting.slice(0,3).map(r=>r.label+' · '+states[statusOf(r,now)][0]+' · '+r.key).join('\n')||
+    text:waiting.slice(0,3).map(r=>r.label+' · '+(expiring(r)&&!needs(statusOf(r,now))?'Expiry '+expiryLabels[r.expiryWindow]:states[statusOf(r,now)][0])+' · '+r.key).join('\n')||
       (late?'No current verification.':'No credential failures in the recorded checks.'),
     note:rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning};
 }
@@ -132,21 +143,23 @@ export function initializeProviders(session,catalog,notify){
     el('summary').textContent=(data.direct?'Read directly · ':'Saved monitor · ')+summary.note;
     const checks=providerRows(data.rows,now);
     const failures=checks.filter(r=>fail(statusOf(r,now))).length;
-    el('alert').textContent=[summary.warning,failures?failures+(failures===1?' provider check failed.':' provider checks failed.')+' Review the cause below before replacing a key.':''].filter(Boolean).join(' ');
+    const renewal=checks.find(expiring);
+    el('alert').textContent=[summary.warning,renewal?'Review AEMET renewal. Last expiry estimate · '+expiryLabels[renewal.expiryWindow]+'.':'',failures?failures+(failures===1?' provider check failed.':' provider checks failed.')+' Review the cause below before replacing a key.':''].filter(Boolean).join(' ');
     const list=document.createDocumentFragment(),q=search.value.trim().toLowerCase();
     const rows=checks.sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
     for(const r of rows){
       const s=statusOf(r,now),github=r.location==='github';
-      if(filter.value!=='all'&&!(filter.value==='attention'&&needs(s))&&filter.value!==category(s))continue;
+      if(filter.value!=='all'&&!(filter.value==='attention'&&(needs(s)||expiring(r)))&&filter.value!==category(s))continue;
       const title=titles.get(r.tool)||r.tool,location=github?'jsdyer/'+r.tool:host(r.location);
       if(![title,r.key,location,r.label,s].join(' ').toLowerCase().includes(q))continue;
       const row=child('article',''),identity=child('div',''),message=child('div',''),actions=child('div','');
-      row.dataset.level=fail(s)?'urgent':needs(s)?'review':'quiet';
+      row.dataset.level=fail(s)||r.expiryWindow==='expired'?'urgent':needs(s)||expiring(r)?'review':'quiet';
       identity.append(child('strong',states[s][0]),child('b',r.label+' · '+title),child('code',r.key),child('small',location));
       const extra=s!==r.status?' Latest receipt · '+states[r.status][0]+'.':'';
       const help=guidance(r,s);
       message.append(child('div',help+extra),
         child('small','Last attempt · '+when(r.checkedAt)),child('small','Last success · '+when(r.lastSuccessAt)));
+      if(r.expiryWindow)message.append(child(expiring(r)?'b':'small','Expiry estimate at last check · '+expiryLabels[r.expiryWindow]));
       if(r.checkedAt&&now-Date.parse(r.checkedAt)>r.hours*3600000&&s!=='stale')message.append(child('b','Check also overdue'));
       const repo='https://github.com/jsdyer/'+r.tool;
       if(github){

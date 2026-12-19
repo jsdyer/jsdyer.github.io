@@ -105,5 +105,7 @@ const routes={
   '/wait': {
     key:'SWEDAVIA_WAITTIME_KEY',day:280,minute:2,ttl:360,params:['airport'],
     validate:selectAirport,test:airport,load:wait
-  }
+  },
+  ...dbRoutes,
+  ...schipholRoutes
 };

@@ -114,7 +114,7 @@ def provider_checks(receipts):
         missing=[r['key'] for r in group if r['status']=='missing']
         keys=' + '.join(r['key'] for r in group)
         if missing:
-            detail='Missing '+', '.join(missing)+'. Check the repository secrets.'
+            detail='Missing '+', '.join(missing)+'. Check the '+('repository' if worst['host']=='github' else 'Worker')+' secrets.'
         elif worst['status']=='rejected':
             detail='Access refused for the pair. Check both credentials and the product subscription.'
         else:

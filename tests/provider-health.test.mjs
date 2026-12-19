@@ -50,3 +50,21 @@ test('A credential pair has one alert and needs a simultaneous successful respon
   assert.equal(summary.level,'quiet');
   assert.match(summary.note,/2 credentials · 1 provider check/);
 });
+
+test('Expiry windows are an independent warning and accept only coarse AEMET hints',()=>{
+  const a=['weatherarchive','AEMET','AEMET_API_KEY',36,'github'];
+  const get=(expiryWindow,s=a)=>readReceipt(s,[{...row('ok',0,s),expiryWindow}],null,now);
+  const summary=hint=>providerSummary({at:at(0),rows:[get(hint)]},now);
+  assert.equal(summary('expired').level,'urgent');
+  assert.equal(summary('within60').level,'review');
+  assert.match(summary('within14').text,/within 14 days/);
+  assert.equal(summary('over60').level,'quiet');
+  assert.equal(get('private').expiryWindow,null);
+  assert.equal(get('within7',spec).expiryWindow,null);
+  assert.equal(readReceipt(a,[],get('within7'),now).expiryWindow,'within7');
+});
+test('Worker pairs direct missing-field repairs to Cloudflare',()=>{
+  const pair=['DB_CLIENT_ID','DB_CLIENT_SECRET'].map(k=>['transitreceipt','Deutsche Bahn FaSta',k,14,'mobility']);
+  const rows=pair.map(s=>readReceipt(s,[row('missing',0,s)],readReceipt(s,[row('ok',-1,s)],null,now),now));
+  assert.match(providerRows(rows,now)[0].detail,/Worker secrets/);
+});

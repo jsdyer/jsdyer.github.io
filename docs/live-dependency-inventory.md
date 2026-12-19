@@ -83,7 +83,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | formatshift | - | MusicBrainz | Release search |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
-| gateclock | - | - | Manual boarding estimates work locally. Swedavia airport, departure and security checks for Stockholm are optional. |
+| gateclock | - | Swedavia and Schiphol Public Flight API via the mobility Worker | Boarding estimates run locally. Check departures and queues at Stockholm Arlanda or look up one Amsterdam Schiphol flight on request. Schiphol results clear after five minutes. |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
@@ -180,10 +180,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
-| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish train calls and timings on request. Canadian receipts, Laval schedules and GPS samples, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
+| transitreceipt | - | Fintraffic Digitraffic railway API, DB InfraGO FaSta via the mobility Worker | Look up Finnish train times or German station lift and escalator status on request. Selecting a German station updates the plan link locally. Canadian receipts, Laval schedules and GPS samples, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
 | unexplainedfiles | - | - | The case files, timelines and comparisons use a reviewed set of Canadian records. Source documents open on request. |
-| weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
+| weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. Madrid and Oslo use saved AEMET and MET Norway readings and a separate check status for each source. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
 | webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. |
 | welllayers | - | Ontario well records | Well logs |

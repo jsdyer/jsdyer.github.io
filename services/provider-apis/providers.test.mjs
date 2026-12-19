@@ -58,7 +58,7 @@ async function call(worker,env,path,status=200,init) {
 }
 async function health(worker,env,key) {
   const data=await call(worker,env,ep);
-  assert.equal(data.length,3);
+  assert.equal(data.length,worker===mobility?7:3);
   for(const r of data) assert.deepEqual(Object.keys(r),['key','status','checkedAt','lastSuccessAt']);
   return data.find(x=>x.key===key);
 }
