@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 
 from snapshot_imports import CHECKS as SNAPSHOT_CHECKS
+from verification_imports import CHECKS as VERIFICATION_CHECKS
 from curated_imports import CHECKS as CURATED_CHECKS
 from community_imports import CHECKS as COMMUNITY_CHECKS
 from inventory_imports import CHECKS as INVENTORY_CHECKS
@@ -336,6 +337,16 @@ def period_index(label):
     return instant(label).timestamp()
 
 
+def reviewed_camping_gaps(row):
+    # See docs/audits/camp-calendar-2026-12-18.md. Only this exact archive
+    # was reviewed. The seal includes all saved editions and their dates.
+    return (row.get('archive_sha256') == 'bf70fc92aa12da835ffd45935da4bb8d65c39854763977cf2a29cb54a95af386'
+            and row.get('newly_blank') == 12 and row.get('rows') == 1469 and row.get('periods') == 14
+            and (row.get('first'), row.get('last')) == ('2011-01', '2024-01')
+            and row.get('unit') == 'extra days ahead'
+            and row.get('feed') == 'https://coolcode.ca/campcalendar/data/weekends.json')
+
+
 def drawers(d):
     attempted = instant(d['attempted'])
     if not d['drawers'] or not isinstance(d['errors'], list):
@@ -582,7 +593,7 @@ CHECKS = {
     'auroratrace/data/archive.json': ('storm dates, files and measurement counts',
         lambda d: bool(unique(r['date'] for r in d['nights'])) and files(d['nights'], 'count', d['count'])),
 }
-for additions in (POPULAR_CHECKS, EXPANSION_CHECKS, EDITION_CHECKS, LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
+for additions in (VERIFICATION_CHECKS, POPULAR_CHECKS, EXPANSION_CHECKS, EDITION_CHECKS, LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
                   NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS,
                   COMMUNITY_CHECKS, INVENTORY_CHECKS, REFERENCE_CHECKS, REGIONAL_CHECKS,
                   RESOURCE_CHECKS, SERIES_CHECKS, CONTINUITY_CHECKS, CURATED_CHECKS, SNAPSHOT_CHECKS):
@@ -646,7 +657,8 @@ def check_import(tool_id, url, document):
                 issues = []
                 if document['errors']:
                     issues.append(f"Data Drawer collection errors · {len(document['errors'])}")
-                gaps = {k: r['newly_blank'] for k, r in document['drawers'].items() if r.get('newly_blank')}
+                gaps = {k: r['newly_blank'] for k, r in document['drawers'].items()
+                        if r.get('newly_blank') and not (k == 'campdays' and reviewed_camping_gaps(r))}
                 if gaps:
                     examples = ', '.join(sorted(gaps)[:4])
                     issues.append(f"Previously numeric readings now blank ({sum(gaps.values())}) · {examples}")

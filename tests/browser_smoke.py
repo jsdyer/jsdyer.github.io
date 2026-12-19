@@ -65,6 +65,7 @@ from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
 from rack_recipes_browser import check_rack_recipes
 from admin_outcomes_browser import check_outcomes
+from admin_verification_browser import check_verification
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -397,6 +398,7 @@ def main():
             check_quick_lookups(browser, url)
             print("Starting check_outcomes", flush=True)
             check_outcomes(browser, url, screenshots)
+            check_verification(browser, url, screenshots)
             check_records(browser, url)
             check_report(browser, url)
             check_owner_session(browser)

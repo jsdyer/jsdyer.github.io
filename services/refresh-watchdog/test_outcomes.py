@@ -133,6 +133,18 @@ class OutcomeTests(unittest.TestCase):
         self.assertTrue(observe(target, [], NOW, http, current)['output']['source_status_error'])
 
 
+    def test_certificate_gap_does_not_discredit_the_roster(self):
+        from report_outcomes import regulator_coverage
+        item=dict(licence_id='OGL/2023/174/0082', state='unavailable', attempted='2026-11-24', reason='private text')
+        doc=dict(source_checks={'cga':'2026-11-24T10:00:00Z'}, failed_sources=[], failed_notice_indexes=[],
+                 failed_warning_lists=[], certificate_checks=[item])
+        r=regulator_coverage(doc,NOW)
+        self.assertFalse(r['retained_areas'])
+        self.assertEqual(r['sources'][0]['status'],'failed')
+        self.assertNotIn('private text', str(r))
+        item['state']='verified'
+        self.assertFalse(regulator_coverage(doc,NOW)['sources'])
+
     def test_failed_collector_and_recent_snapshot_are_both_visible(self):
         row=observe(TARGET,TOOLS,NOW,HTTP(result='failure'))
         self.assertEqual(row['execution']['latest_refresh']['conclusion'],'failure')

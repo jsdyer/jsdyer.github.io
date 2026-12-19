@@ -20,6 +20,7 @@ from edition_imports import COMPANIONS as EDITIONS
 from popular_imports import COMPANIONS as POPULAR
 from network_imports import HISTORY_COMPANIONS
 from expansion_imports import COMPANIONS as EXPANSIONS
+from verification_imports import COMPANIONS as VERIFICATION
 
 
 def annual(rows, start):
@@ -180,7 +181,7 @@ CHECKS = {
 
 # The read list comes exclusively from reviewed paths, never from remote documents.
 PAIRS = {}
-for group in (HISTORY_COMPANIONS, POPULAR, EXPANSIONS, EDITIONS, COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
+for group in (VERIFICATION, HISTORY_COMPANIONS, POPULAR, EXPANSIONS, EDITIONS, COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
     for path, (related, label, check) in group.items():
         if path in PAIRS or path == related:
             raise ValueError('Duplicate file rule: ' + path)

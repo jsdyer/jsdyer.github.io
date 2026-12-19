@@ -1,6 +1,7 @@
 """Browser checks against public CoolCode deployments. No data collection or user accounts."""
 import argparse
 import csv
+from datetime import date, datetime
 import json
 import os
 from pathlib import Path
@@ -1185,7 +1186,227 @@ def cardreceipt(page, expect):
     expect(page.locator("#net-b")).to_have_text("$97.00")
 
 
-CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
+def check_register_disclosure(receipt, checked, edition, picker_warning, profile_warning):
+    """A correctly disclosed fallback can pass the visitor task while collection is failing."""
+    observed = datetime.fromisoformat(receipt["source_checks"]["cga"])
+    attempted = datetime.fromisoformat(receipt["last_attempt"])
+    failed = receipt["failed_sources"]
+    if not isinstance(failed, list) or any(not isinstance(key, str) for key in failed):
+        raise ValueError("Invalid source failure list")
+    retained = "cga" in failed
+    if not (observed.tzinfo and attempted.tzinfo and date.fromisoformat(edition)
+            <= date.fromisoformat(checked) == observed.date() <= attempted.date()
+            and observed <= attempted and (retained or observed == attempted)
+            and retained == picker_warning == profile_warning):
+        raise ValueError("Curaçao register dates or refresh warnings disagree")
+
+
+def gamblingregulatorwatch(page, expect):
+    """Follow Curaçao from the operator filter to the register. Match the roster date, all expiry groups and both fallback warnings to the published evidence."""
+    panel = page.locator('[data-source-panel="cga"]')
+    expect(page.locator("#operator-workspace")).to_be_visible()
+    page.click('[data-source="cga"]')
+    expect(panel).to_be_visible()
+    rows = int(panel.locator("dt", has_text="Licence entries").locator("+ dd").inner_text().replace(",", ""))
+    assert rows > 0
+    edition = panel.locator(".source-edition").inner_text().removeprefix("Register dated ")
+    receipt = page.evaluate("""async () => {
+        const response = await fetch('./data/status.json', {mode:'same-origin', credentials:'omit'});
+        if (!response.ok) throw new Error('No register receipt');
+        return response.json();
+    }""")
+    panel.get_by_role("button", name="Find operators here").click()
+    picker = page.locator("#authority-counts")
+    expect(picker).to_contain_text("Curaçao · Register checked")
+    expect(picker).to_be_visible()
+    expect(picker).to_contain_text(receipt["source_checks"]["cga"][:10])
+    assert sorted((picker.get_attribute("data-retained") or "").split()) == sorted(receipt["failed_sources"])
+    picker_warning = "Earlier records retained" in picker.inner_text()
+    picker.get_by_role("link", name="Scope and official sources").click()
+    expect(page.locator("h1")).to_have_text("Curaçao Gaming Authority")
+    checked = page.locator("h1 + p").inner_text().split("Snapshot dated ")[-1]
+    warning = page.get_by_text("The latest automated register check failed", exact=False)
+    check_register_disclosure(receipt, checked, edition, picker_warning, warning.is_visible())
+    chart = page.locator("#licence-dates")
+    expect(chart).to_contain_text("Register dated " + edition)
+    expect(chart.locator("details li")).to_have_count(rows)
+    expect(chart.get_by_role("link", name="Official register")).to_have_attribute(
+        "href", re.compile(r"^https://gamingcontrol\.spin-cdn\.com/media/license_registry/\d+_"
+                           + edition.replace("-", "") + r"_ogl_registry\.pdf$"))
+
+
+def ferryrecord(page, expect):
+    """Compare Nova Scotia ferry unit costs per vehicle and passenger, then inspect conflicting Englishtown traffic counts."""
+    page.click('a[href="./nova-scotia/"]')
+    page.select_option("#crossing", "petit-passage")
+    page.select_option("#period", "2019")
+    expect(page.locator("#basis")).to_contain_text("$29.48 per vehicle (inferred)")
+    page.locator("#history button", has_text="2018–19").click()
+    expect(page.locator("#basis")).to_contain_text("$15.86 per passenger (inferred)")
+    page.select_option("#period", "2021")
+    page.click('#ranking [value="englishtown"]')
+    expect(page.locator("#traffic")).to_contain_text("365,962")
+    expect(page.locator("#checks")).to_contain_text("328,983")
+    expect(page.locator("#traffic-pdf")).to_have_attribute(
+        "href", re.compile(r"^https://openinformation\.novascotia\.ca/download/j2cu-gpra/"))
+
+
+def transitreceipt(page, expect):
+    """Compare a Halifax bus gap to its scheduled interval, then select an unmatched trip and verify that no observed gap is claimed."""
+    page.click("#more-tools > summary")
+    page.click('#world-tabs a[href="./gaps/"]')
+    expect(page.locator("#timeline strong")).to_have_text(["10 min", "6 min 56 sec"])
+    expect(page.locator("#difference")).to_contain_text("3 min 4 sec shorter")
+    expect(page.locator("#receipts a")).to_have_count(4)
+    page.click("#manifest > summary")
+    page.check("#unmatched")
+    page.locator("#trips button").first.click()
+    expect(page.locator("#timeline")).to_contain_text("No comparison")
+
+
+def borderpulse(page, expect):
+    """Inspect Coutts in the early 2020 hourly archive and reopen Pacific Highway’s October 2025 monthly service standard."""
+    page.click("#hours-tab")
+    page.locator("#bp-shortcuts a", has_text="Coutts").click()
+    expect(page.locator("#bp-by")).to_have_value("2020")
+    expect(page.locator('#bp-bm option[value="4"]')).to_have_js_property("disabled", True)
+    expect(page.locator("#bp-readout")).to_contain_text("29 usable")
+    expect(page.locator("#bp-files a").last).to_have_attribute("href", re.compile(r"2020-03-31-fr\.csv$"))
+    page.click("#standards-tab")
+    page.select_option("#std-month", "2025-10")
+    page.locator("#std-list button", has_text="Pacific Highway").click()
+    expect(page.locator("#std-answer")).to_contain_text("97.04%")
+    page.reload()
+    expect(page.locator("#std-month")).to_have_value("2025-10")
+    expect(page.locator("#std-answer")).to_contain_text("97.04%")
+
+
+def servicepromise(page, expect):
+    """Reconcile passport mail volumes, then compare the fiscal year and the reported percentage for shared services incidents."""
+    page.select_option("#year", "2024-2025")
+    expect(page.locator("#volume")).to_contain_text("490,138 of 758,062")
+    expect(page.locator("#result")).to_have_text(f"{490138 / 758062:.2%}")
+    page.click('a[href="./incidents/"]')
+    page.select_option("#month", "2026-03")
+    page.select_option("#period", "cumulative")
+    expect(page.locator("#tiles strong").first).to_have_text("57.81%")
+    expect(page.locator("#check")).to_contain_text("54.81%")
+    expect(page.locator("#check a")).to_have_attribute(
+        "href", re.compile(r"^https://www\.canada\.ca/.*2025-26/departmental-results-report-2025-26\.html#fn8-rf$"))
+
+
+def lightkeeper(page, expect):
+    """Find Sambro by H3632, open the light profile and return to its historical comparison with the navigation warning."""
+    page.click('a[href="./history/"]')
+    expect(page.locator("#workbench")).to_be_visible()
+    page.fill("#query", "H3632")
+    expect(page.locator("#name")).to_have_text("Sambro")
+    page.click("#profile")
+    expect(page).to_have_url(re.compile(r"/records/atl-507/$"))
+    page.click('a[href="../../history/#ll=507"]')
+    expect(page.locator("#lights")).to_have_value("507")
+    expect(page.locator("#name")).to_have_text("Sambro")
+    expect(page.locator(".warning")).to_contain_text("Never use for navigation")
+
+
+def postmarkplaces(page, expect):
+    """Follow a Langley Prairie history to its archive identifier, then distinguish an undocumented closing date from confirmed operation in 1756."""
+    page.fill("#archive-query", "Langley Prairie")
+    page.click("#archive-search button")
+    count = page.locator("#resultCount")
+    expect(count).to_have_text("4 offices")
+    page.select_option("#category", "title")
+    expect(count).to_have_text("2 offices")
+    page.locator('#results a[href*="office=20374"]').click()
+    expect(page.locator("#record")).to_contain_text("Murrayville")
+    expect(page.locator("#record .of-tools a")).to_have_attribute("href", re.compile(r"IdNumber=20374\b"))
+    page.locator("#record .of-return").first.click()
+    page.click('[data-mode="time"]')
+    page.fill("#chosenYear", "1755")
+    page.press("#chosenYear", "Enter")
+    expect(count).to_have_text("1 office in 1755")
+    page.click("#later")
+    expect(count).to_have_text("0 offices in 1756")
+    page.check("#uncertain")
+    expect(count).to_have_text("1 office in 1756")
+
+
+def broadbandatlas(page, expect):
+    """Look up Halifax, NS from B.C., inspect a Nova Scotia grid cell, then verify that an invalid place disables export."""
+    page.select_option("#region", "BC")
+    page.fill("#location", "Halifax, NS")
+    page.press("#location", "Enter")
+    expect(page.locator("#region")).to_have_value("NS")
+    expect(page.locator("#status")).to_contain_text("Halifax · NS")
+    result = page.locator("#results .grid-button").first
+    expect(result).to_have_text(re.compile(r"^NS\d+$"))
+    cell = result.inner_text()
+    result.click()
+    expect(page.locator("#detail")).to_contain_text(cell)
+    expect(page.locator("#export")).to_be_enabled()
+    page.fill("#location", "zzzzzz no such location")
+    page.press("#location", "Enter")
+    expect(page.locator("#export")).to_be_disabled()
+
+
+def eclipseatlas(page, expect):
+    """Find Halifax NS by province abbreviation and verify local coverage at the April 2024 eclipse peak."""
+    expect(page.locator("#examples button").first).to_be_visible()
+    page.fill("#find", "Halifax NS")
+    page.get_by_role("button", name="Halifax, NS, CA", exact=True).first.click()
+    expect(page.locator("#place")).to_contain_text("Halifax, NS, CA")
+    expect(page.locator("#type")).to_have_text("2024-04-08 · Partial here")
+    expect(page.locator("#amount")).to_contain_text("98.3%")
+    expect(page.locator("#share")).to_have_attribute("href", re.compile(r"id=6324729&date=2024-04-08&"))
+
+
+def shortagediary(page, expect):
+    """Find DIN 02471469, then distinguish one labelled report number from the full product history and verify its DIN Compare link."""
+    expect(page.locator("#work")).to_be_visible()
+    page.fill("#q", "DIN 02471469")
+    expect(page.locator("#list button")).to_have_count(1)
+    expect(page.locator("#list")).to_contain_text("02471469")
+    page.fill("#q", "report #202216")
+    expect(page.locator("#summary")).to_have_text("1 matching report · 1 product history")
+    expect(page.locator("#history")).to_contain_text("1 matching")
+    expect(page.locator('#history a[href*="/dincompare/"]')).to_have_attribute(
+        "href", "/dincompare/?din=02471469#provincial")
+
+
+def prefixdiary(page, expect):
+    """Compare Halifax exchange matches with names containing Halifax, then restore the exact Nova Scotia results."""
+    expect(page.locator("#rows tr").first).to_be_visible()
+    page.fill("#query", "Halifax")
+    expect(page.locator("#broad")).to_be_visible()
+    summary = page.locator("#summary")
+    expect(summary).to_have_text(re.compile(r"^[1-9][\d,]* matches"))
+    exact = summary.inner_text()
+    assert set(page.locator("#rows td:nth-child(2)").all_inner_texts()) == {"Halifax"}
+    assert set(page.locator("#rows td:nth-child(3)").all_inner_texts()) == {"NS"}
+    page.check("#broad")
+    expect(summary).not_to_have_text(exact)
+    assert int(summary.inner_text().split()[0].replace(",", "")) > int(exact.split()[0].replace(",", ""))
+    page.uncheck("#broad")
+    expect(summary).to_have_text(exact)
+
+
+def rfctrail(page, expect):
+    """Paste RFC-9110 and verify the single HTTP Semantics record and its direct RFC Editor link."""
+    expect(page.locator("#results button").first).to_be_visible()
+    page.fill("#query", "RFC-9110")
+    expect(page.locator("#result-count")).to_have_text("1 matching RFC")
+    expect(page.locator("#record-title")).to_have_text("HTTP Semantics")
+    expect(page.locator("#record-number")).to_have_text("RFC 9110")
+    expect(page.locator("#links a").first).to_have_attribute("href", "https://www.rfc-editor.org/rfc/rfc9110.html")
+
+
+CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
+         "transitreceipt": transitreceipt, "borderpulse": borderpulse,
+         "servicepromise": servicepromise, "lightkeeper": lightkeeper,
+         "postmarkplaces": postmarkplaces, "broadbandatlas": broadbandatlas,
+         "eclipseatlas": eclipseatlas, "shortagediary": shortagediary,
+         "prefixdiary": prefixdiary, "rfctrail": rfctrail,
+         "spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
          "clamground": habitat, "channelqueue": channel_guide, "programshelf": program_search,
@@ -1253,6 +1474,13 @@ def check_screen(browser, expect, slug, width, *, verbose=False):
         context.close()
 
 
+def save_progress(output, results):
+    """Replace this run's checkpoint atomically after each screen. Unrun screens stay unknown."""
+    temp = output.with_suffix(output.suffix + ".tmp")
+    temp.write_text(json.dumps(results), encoding="utf-8")
+    temp.replace(output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", choices=CASES, action="append", help="repeat to select tools")
@@ -1262,11 +1490,11 @@ def main():
     from playwright.sync_api import sync_playwright, expect
     expect.set_options(timeout=20000 if args.report else 30000)
     widths = (args.width,) if args.width else WIDTHS if args.report else (360,)
-    results = {}
+    tools = args.tool or list(CASES)
+    results = {slug: {str(w): "unavailable" for w in widths} for slug in tools}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
-        for slug in args.tool or CASES:
-            results[slug] = {}
+        for slug in tools:
             for width in widths:
                 status = check_screen(browser, expect, slug, width, verbose=not args.report)
                 if args.report and status in ("load", "timeout"):
@@ -1277,11 +1505,11 @@ def main():
                     if status == "pass":
                         status = "retry"
                 results[slug][str(width)] = status
+                if args.report:
+                    save_progress(args.report, results)
                 print(status.upper(), slug, width, flush=True)
                 time.sleep(0.5)
         browser.close()
-    if args.report:
-        args.report.write_text(json.dumps(results), encoding="utf-8")
     if any(v not in PASSED for screens in results.values() for v in screens.values()):
         raise SystemExit(1)
 

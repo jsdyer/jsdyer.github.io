@@ -9,6 +9,7 @@ import {initializeCanadaChecks} from './canada-panel.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
 import {initializeHomepage,initializeV2} from './homepage.mjs';
 import {initializeErrors} from './errors.mjs';
+import {initializeVerification} from './verification.mjs';
 import {initializeIntegrity} from './integrity.mjs';
 import {initializeOutcomes} from './tool-outcomes.mjs';
 const $ = id => document.getElementById(id);
@@ -111,10 +112,12 @@ export async function openDashboard(session, initialMetrics) {
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);
   const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
+  const verification=initializeVerification(session,catalog,overview.observe('verification'));
   const observeOutcomes=overview.observe('outcomes');
   const outcomes=initializeOutcomes(session,report=>{
     observeOutcomes(report);
     integrity.update(report);
+    verification.update(report);
   },()=>Promise.allSettled([samples(true),errors()]),catalog,refreshNames);
   integrity.bind(outcomes);
   errors();

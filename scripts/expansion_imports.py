@@ -581,8 +581,21 @@ def drawer_coverage(revisions, status):
         return False
     for key, entry in revisions['drawers'].items():
         row = drawers[key]
+        rate = row.get('period', 'year' if key == 'licences' else 'month')
+        # DigitalNZ dates are stored as January of the first year of each
+        # decade. The revision index labels the observation, not its key.
+        if key == 'nzdecades':
+            expected = {f'{y}-01' for y in range(1850, 2011, 10)}
+            if (rate != 'year' or row['interval_months'] != 120
+                    or (row['first'], row['last']) != (min(expected), max(expected))
+                    or row['periods'] != len(expected) or row['rows'] != 2 * len(expected)
+                    or row['categories'] != {'images': 'Images', 'newspapers': 'Newspapers'}
+                    or row['feed'] != 'https://api.digitalnz.org/v3/records.json'
+                    or not entry['periods'].keys() <= expected):
+                return False
+            rate = 'decade'
         if (key != row['id'] or len(entry['periods']) > count(row['periods'])
-                or entry['rate'] != row.get('period', 'year' if key == 'licences' else 'month')
+                or entry['rate'] != rate
                 or any(entry[k] != row.get(k, '') for k in ('name', 'publisher', 'url', 'unit', 'default'))):
             return False
         historical = row.get('complete_history') or row.get('adapter') in ('historical', 'profiles', 'experiments')

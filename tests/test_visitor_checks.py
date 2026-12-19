@@ -8,16 +8,65 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import visitor_checks as monitor
-from replay_litmus import CASES, public_file
+from replay_litmus import CASES, check_register_disclosure, public_file, save_progress
 
 NOW = datetime(2026, 12, 17, 8, tzinfo=timezone.utc)
 
 
-def screens():
+def screens(previous=None):
     return {k: {'360': 'pass', '1280': 'pass'} for k in CASES}
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_register_fallback_needs_dates_and_both_warnings(self):
+        receipt = {'source_checks': {'cga': '2026-12-05T12:09:17Z'},
+                   'last_attempt': '2026-12-18T20:54:43Z', 'failed_sources': ['acma', 'cga']}
+        check_register_disclosure(receipt, '2026-12-05', '2026-12-04', True, True)
+        for checked, edition, picker, profile in [
+            ('2026-12-05', '2026-12-04', True, False),
+            ('2026-12-05', '2026-12-04', False, True),
+            ('2026-12-05', '2026-12-04', False, False),
+            ('2026-12-18', '2026-12-04', True, True),
+            ('2026-12-05', '2026-12-16', True, True),
+        ]:
+            with self.subTest(checked=checked, edition=edition, picker=picker, profile=profile):
+                with self.assertRaises(ValueError):
+                    check_register_disclosure(receipt, checked, edition, picker, profile)
+        receipt['failed_sources'] = ['acma']
+        with self.assertRaises(ValueError):
+            check_register_disclosure(receipt, '2026-12-05', '2026-12-04', False, False)
+        receipt['source_checks']['cga'] = receipt['last_attempt']
+        check_register_disclosure(receipt, '2026-12-18', '2026-12-16', False, False)
+        with self.assertRaises(ValueError):
+            check_register_disclosure(receipt, '2026-12-18', '2026-12-16', True, True)
+
+    @patch.object(monitor.shutil, 'which', return_value='/bin/example')
+    @patch.object(monitor, 'command')
+    def test_timeout_keeps_only_completed_screens_from_this_run(self, command, _):
+        partial = screens()
+        partial['priceatlas'] = {'360': 'task', '1280': 'unavailable'}
+        def simulate(args, cwd, env, timeout):
+            if '--report' in args:
+                self.assertEqual(args.count('--tool'), len(CASES))
+                save_progress(Path(args[-1]), partial)
+                raise subprocess.TimeoutExpired(args, timeout)
+            return 0
+        command.side_effect = simulate
+        report = monitor.observe(None, NOW)
+        self.assertEqual(report['cases']['gamblingregulatorwatch']['screens'], partial['gamblingregulatorwatch'])
+        self.assertEqual(report['cases']['priceatlas']['screens'], partial['priceatlas'])
+        self.assertFalse(monitor.reusable(report, NOW + timedelta(hours=4)))
+        report['cases']['--help'] = {}
+        order = monitor.case_order(report)
+        self.assertEqual(order[0], 'priceatlas')
+        self.assertCountEqual(order, CASES)
+        partial.update(screens())
+        with self.assertRaises(ValueError):
+            monitor.browser_results()
+        del partial['priceatlas']
+        with self.assertRaises(ValueError):
+            monitor.browser_results()
+
     def test_cases_are_public_tools_with_a_named_task(self):
         tools = json.loads((monitor.ROOT / 'data/tools.json').read_text())
         routes = {t['id']: t['url'] for t in tools if t['access'] == 'browser'}

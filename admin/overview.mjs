@@ -3,7 +3,10 @@ import {elapsed,sampleDetail} from './report-time.mjs';
 import {lateOnly,reportAge,reviewCounts,diagnosis} from './tool-outcomes.mjs';
 import {integritySummary} from './integrity.mjs';
 
+import {verificationSummary} from './verification.mjs';
+
 const names = {
+  verification:['Verification map','verification','Trace a tool'],
   integrity:['Data integrity','integrity','Review data'],
   samples:['Hourly lookups','errors','Check samples'],
   worker:['Worker requests','worker-log','Inspect log'],
@@ -25,6 +28,7 @@ function warning(age,at,now) {
 export function describe(key,data,now=Date.now()) {
   if (data === undefined) return result('waiting','Checking','Reading the saved report…');
   if (data === null) return result('review','Unknown','Could not read this report. Open the details or refresh.');
+  if (key==='verification') return verificationSummary(data,now);
   if (key==='integrity') return integritySummary(data,now);
   if (key==='samples') {
     const bad=data.checks.filter(x=>!x.ok);

@@ -1,0 +1,538 @@
+{
+  "revision": "f1da8a9b934d66ae63284bdf47ddc3f381ec54ba",
+  "reports": 384,
+  "checked_at": "2026-12-19T02:34:40.435182Z",
+  "open": [
+    {
+      "tool": "carecompass",
+      "stage": "collect",
+      "key": "jsdyer/carecompass/pages.yml/kept/Nunavut",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "carecompass",
+      "stage": "collect",
+      "key": "jsdyer/carecompass/pages.yml/kept/Yukon",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "carecompass",
+      "stage": "publish",
+      "key": "jsdyer/carecompass/pages.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "publish",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "lobbytrail",
+      "stage": "collect",
+      "key": "jsdyer/lobbytrail/refresh.yml/job",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "portwindow",
+      "stage": "collect",
+      "key": "jsdyer/portwindow/pages.yml/unavailable/Halifax",
+      "state": "failed",
+      "since": "2026-12-04T20:13:46.225708Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 383
+    },
+    {
+      "tool": "abusepulse",
+      "stage": "collect",
+      "key": "jsdyer/abusepulse/refresh.yml/job",
+      "state": "failed",
+      "since": "2026-12-05T02:42:42.784394Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 369
+    },
+    {
+      "tool": "surplus-crown",
+      "stage": "collect",
+      "key": "jsdyer/surplus-crown/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-06T01:15:10.759112Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 104
+    },
+    {
+      "tool": "tidereceipt",
+      "stage": "collect",
+      "key": "jsdyer/tidereceipt/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-06T01:15:10.759112Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 36
+    },
+    {
+      "tool": "gridpulse",
+      "stage": "collect",
+      "key": "jsdyer/gridpulse/refresh-feature.yml/job",
+      "state": "failed",
+      "since": "2026-12-06T18:03:29.391394Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 319
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Australia",
+      "state": "failed",
+      "since": "2026-12-06T23:18:32.634213Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 306
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Curaçao",
+      "state": "failed",
+      "since": "2026-12-06T23:18:32.634213Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 306
+    },
+    {
+      "tool": "lawdelta",
+      "stage": "publish",
+      "key": "jsdyer/lawdelta/pages.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-07T23:14:26.661443Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 57
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Michigan",
+      "state": "failed",
+      "since": "2026-12-08T08:33:31.884746Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 277
+    },
+    {
+      "tool": "lawdelta",
+      "stage": "collect",
+      "key": "jsdyer/lawdelta/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-10T10:36:12.399352Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 265
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Ontario",
+      "state": "failed",
+      "since": "2026-12-10T20:14:51.731303Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 254
+    },
+    {
+      "tool": "trawldeck",
+      "stage": "collect",
+      "key": "jsdyer/trawldeck/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-12T21:40:18.347349Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 192
+    },
+    {
+      "tool": "langleychanges",
+      "stage": "publish",
+      "key": "jsdyer/langleychanges/refresh.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-13T11:13:43.793084Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 171
+    },
+    {
+      "tool": "oicdiary",
+      "stage": "collect",
+      "key": "jsdyer/oicdiary/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-15T06:18:35.386221Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 122
+    },
+    {
+      "tool": "beachsheet",
+      "stage": "collect",
+      "key": "jsdyer/beachsheet/refresh.yml/job",
+      "state": "failed",
+      "since": "2026-12-15T10:18:00.789918Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 117
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Netherlands",
+      "state": "failed",
+      "since": "2026-12-15T15:15:01.757264Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 112
+    },
+    {
+      "tool": "gridpulse",
+      "stage": "publish",
+      "key": "jsdyer/gridpulse/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-12T05:03:57.878098Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 202
+    },
+    {
+      "tool": "headlinevault",
+      "stage": "publish",
+      "key": "jsdyer/headlinevault/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-12T05:13:11.348279Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 211
+    },
+    {
+      "tool": "warningreplay",
+      "stage": "publish",
+      "key": "jsdyer/warningreplay/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-12T08:13:56.980375Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 212
+    },
+    {
+      "tool": "housing-pulse",
+      "stage": "collect",
+      "key": "jsdyer/housing-pulse/pages.yml/job",
+      "state": "review",
+      "since": "2026-12-12T08:55:03.778549Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 211
+    },
+    {
+      "tool": "holidayclock",
+      "stage": "collect",
+      "key": "jsdyer/holidayclock/pages.yml/job",
+      "state": "review",
+      "since": "2026-12-12T10:24:16.438119Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 208
+    },
+    {
+      "tool": "carbench",
+      "stage": "collect",
+      "key": "jsdyer/carbench/pages.yml/job",
+      "state": "review",
+      "since": "2026-12-12T12:56:42.782192Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 203
+    },
+    {
+      "tool": "bidwindow",
+      "stage": "publish",
+      "key": "jsdyer/bidwindow/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-13T06:14:29.101624Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 170
+    },
+    {
+      "tool": "bookgraveyard",
+      "stage": "collect",
+      "key": "jsdyer/bookgraveyard/pages.yml/job",
+      "state": "review",
+      "since": "2026-12-13T11:13:43.793084Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 171
+    },
+    {
+      "tool": "transitreceipt",
+      "stage": "publish",
+      "key": "jsdyer/transitreceipt/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-13T12:13:35.703281Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 169
+    },
+    {
+      "tool": "govgrade",
+      "stage": "publish",
+      "key": "jsdyer/govgrade/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-13T23:15:35.247990Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 157
+    },
+    {
+      "tool": "researchledger",
+      "stage": "publish",
+      "key": "jsdyer/researchledger/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-14T08:14:30.862681Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 145
+    },
+    {
+      "tool": "dincompare",
+      "stage": "collect",
+      "key": "jsdyer/dincompare/refresh.yml/job",
+      "state": "failed",
+      "since": "2026-12-16T05:19:23.620151Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 97
+    },
+    {
+      "tool": "waitatlas",
+      "stage": "collect",
+      "key": "jsdyer/waitatlas/refresh.yml/kept/New Brunswick",
+      "state": "failed",
+      "since": "2026-12-16T23:18:30.317405Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 78
+    },
+    {
+      "tool": "bikecounts",
+      "stage": "publish",
+      "key": "jsdyer/bikecounts/refresh.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-17T00:24:08.423169Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 77
+    },
+    {
+      "tool": "carecompass",
+      "stage": "collect",
+      "key": "jsdyer/carecompass/pages.yml/kept/Manitoba",
+      "state": "failed",
+      "since": "2026-12-17T01:13:12.971607Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 76
+    },
+    {
+      "tool": "harbournow",
+      "stage": "import",
+      "key": "225867dc5f46b7b59af7c923",
+      "state": "failed",
+      "since": "2026-12-17T02:36:39.191144Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 74
+    },
+    {
+      "tool": "carecompass",
+      "stage": "import",
+      "key": "9adaea20064909481763769f",
+      "state": "failed",
+      "since": "2026-12-17T03:22:13.201782Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 70
+    },
+    {
+      "tool": "strikewatch",
+      "stage": "import",
+      "key": "01de711dff985d700ead8aea",
+      "state": "failed",
+      "since": "2026-12-17T04:55:14.382403Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 65
+    },
+    {
+      "tool": "portwindow",
+      "stage": "import",
+      "key": "2691a00fcd5f495d898a2954",
+      "state": "failed",
+      "since": "2026-12-17T05:41:48.142806Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 62
+    },
+    {
+      "tool": "carecompass",
+      "stage": "collect",
+      "key": "jsdyer/carecompass/pages.yml/kept/Northwest Territories",
+      "state": "failed",
+      "since": "2026-12-17T15:57:17.171547Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 46
+    },
+    {
+      "tool": "recallradar",
+      "stage": "collect",
+      "key": "jsdyer/recallradar/seat-check.yml/job",
+      "state": "failed",
+      "since": "2026-12-17T15:57:17.171547Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 46
+    },
+    {
+      "tool": "planehere",
+      "stage": "collect",
+      "key": "jsdyer/planehere/refresh-register.yml/job",
+      "state": "failed",
+      "since": "2026-12-17T16:54:19.770666Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 44
+    },
+    {
+      "tool": "documenttrail",
+      "stage": "publish",
+      "key": "jsdyer/documenttrail/pages.yml/receipt",
+      "state": "review",
+      "since": "2026-12-18T00:13:35.830026Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 35
+    },
+    {
+      "tool": "datadrawer",
+      "stage": "import",
+      "key": "aae5e315351455a6096b834a",
+      "state": "failed",
+      "since": "2026-12-18T10:19:28.926811Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 21
+    },
+    {
+      "tool": "datadrawer",
+      "stage": "import",
+      "key": "27934a3f82d53156278f7f19",
+      "state": "failed",
+      "since": "2026-12-18T10:19:28.926811Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 21
+    },
+    {
+      "tool": "weatherarchive",
+      "stage": "collect",
+      "key": "jsdyer/weatherarchive/uk.yml/job",
+      "state": "failed",
+      "since": "2026-12-18T10:19:28.926811Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 21
+    },
+    {
+      "tool": "documenttrail",
+      "stage": "collect",
+      "key": "jsdyer/documenttrail/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-18T12:22:35.953971Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 19
+    },
+    {
+      "tool": "documenttrail",
+      "stage": "import",
+      "key": "ab35b4065291962372c6bd72",
+      "state": "failed",
+      "since": "2026-12-18T12:22:35.953971Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 19
+    },
+    {
+      "tool": "distropilot",
+      "stage": "collect",
+      "key": "jsdyer/distropilot/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-18T15:21:39.204738Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 15
+    },
+    {
+      "tool": "weatherwindow",
+      "stage": "collect",
+      "key": "jsdyer/weatherwindow/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-18T16:18:15.865529Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 14
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/kept/Tobique",
+      "state": "failed",
+      "since": "2026-12-18T21:15:11.282251Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 8
+    },
+    {
+      "tool": "gamblingregulatorwatch",
+      "stage": "collect",
+      "key": "jsdyer/gamblingregulatorwatch/pages.yml/source/Warning lists",
+      "state": "failed",
+      "since": "2026-12-18T21:15:11.282251Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 8
+    },
+    {
+      "tool": "lastrefill",
+      "stage": "publish",
+      "key": "jsdyer/lastrefill/refresh.yml/receipt",
+      "state": "failed",
+      "since": "2026-12-19T00:20:48.780781Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 4
+    },
+    {
+      "tool": "priceatlas",
+      "stage": "import",
+      "key": "5457e5c79d010af9a2a2873c",
+      "state": "failed",
+      "since": "2026-12-19T00:20:48.780781Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 4
+    },
+    {
+      "tool": "tripbrief",
+      "stage": "collect",
+      "key": "jsdyer/tripbrief/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-19T00:20:48.780781Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 4
+    },
+    {
+      "tool": "gridpulse",
+      "stage": "collect",
+      "key": "jsdyer/gridpulse/refresh-ns.yml/job",
+      "state": "failed",
+      "since": "2026-12-19T02:17:15.878568Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 2
+    },
+    {
+      "tool": "datadrawer",
+      "stage": "collect",
+      "key": "jsdyer/datadrawer/pages.yml/job",
+      "state": "failed",
+      "since": "2026-12-19T02:34:40.435182Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 1
+    },
+    {
+      "tool": "gridpulse",
+      "stage": "publish",
+      "key": "jsdyer/gridpulse/refresh-ns.yml/receipt",
+      "state": "review",
+      "since": "2026-12-19T02:17:15.878568Z",
+      "last": "2026-12-19T02:34:40.435182Z",
+      "observations": 2
+    }
+  ]
+}

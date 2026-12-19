@@ -199,7 +199,20 @@ def licences(d):
     checks = {k: instant(v) for k, v in d['source_checks'].items()}
     # A regulator's earlier successful capture remains usable on failure.
     # Separate notice or warning checks can also prevent a complete refresh.
-    incomplete = bool(failed or d['failed_notice_indexes'] or d['failed_warning_lists'])
+    certificates = d.get('certificate_checks', [])
+    if 'certificate_checks' in d:
+        identifiers = unique(c['licence_id'] for c in certificates)
+        if not identifiers or not all(re.fullmatch(r'(OGL|CGA)/[0-9]{4}/[0-9]{1,8}/[0-9]{1,8}', i) for i in identifiers):
+            return False
+        for c in certificates:
+            day = date.fromisoformat(c['attempted'])
+            last = date.fromisoformat(c['last_verified']) if c.get('last_verified') else None
+            if (c['state'] not in ('invalid', 'unavailable', 'verified') or day > attempted.date()
+                    or (last and last > day) or (c['state'] == 'verified' and last != day)):
+                return False
+        if sorted(c['licence_id'] for c in certificates if c['state'] != 'verified') != sorted(d['failed_certificate_checks']):
+            return False
+    incomplete = bool(failed or d['failed_notice_indexes'] or d['failed_warning_lists'] or d.get('failed_certificate_checks'))
     return (0 < count(d['regulators']) == len(checks) and failed <= checks.keys()
             and all(v <= attempted if k in failed else v == attempted for k, v in checks.items())
             and complete <= attempted and (incomplete or complete == attempted))

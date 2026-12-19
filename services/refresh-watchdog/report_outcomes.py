@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from refresh_dates import record_count, fetch_metadata, parse_metadata
 import integrity_monitor
 import visitor_checks
+import delivery_checks
+import verification
 
 ACTIVE = wd.ACTIVE
 FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure'}
@@ -268,6 +270,18 @@ def regulator_coverage(doc, now):
     for field, label in [('failed_notice_indexes', 'Notice indexes'), ('failed_warning_lists', 'Warning lists')]:
         if doc[field]:
             issues.append(dict(name=label, status='failed', detail='Latest collection was incomplete'))
+    # Individual CGA certificates can fail even when both PDF editions advanced.
+    certificates = doc.get('certificate_checks', [])
+    if not isinstance(certificates, list) or len(certificates) > 40:
+        raise ValueError('Invalid certificate receipt')
+    for check in certificates:
+        permit = check['licence_id']
+        if not re.fullmatch(r'(OGL|CGA)/[0-9]{4}/[0-9]{1,8}/[0-9]{1,8}', permit) or check['state'] not in ('verified','invalid','unavailable'):
+            raise ValueError('Unrecognized certificate check')
+        if check['state'] != 'verified':
+            day = dt.date.fromisoformat(check['attempted'])
+            issues.append(dict(name='Curaçao certificate ' + permit, status='failed',
+                               detail=f"Separate check {check['state']} on {day}. See the dated roster."))
     return dict(retained_areas=kept, retained_checks=dates, sources=issues)
 
 
@@ -820,8 +834,12 @@ def main():
     # Run the browser in parallel with the normal read-only observations.
     # Never launch from a local watchdog install or during an offline replay.
     browser = None
-    with ThreadPoolExecutor(max_workers=1) as independent:
+    with ThreadPoolExecutor(max_workers=3) as independent:
         if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io':
+            prior = (previous or {}).get('verification') or {}
+            started_at = dt.datetime.now(wd.UTC)
+            pages = independent.submit(delivery_checks.observe, tools, prior.get('delivery'), started_at, args.fresh)
+            editions = independent.submit(verification.compare_editions, prior, started_at, args.fresh)
             browser = independent.submit(visitor_checks.observe, (previous or {}).get('visitor_checks'),
                                          dt.datetime.now(wd.UTC), args.fresh)
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -839,6 +857,9 @@ def main():
         visitor_checks.summary(report['visitor_checks'])
     report['integrity'] = integrity
     integrity_monitor.publish_summary(integrity)
+    if browser:
+        verification.record(tools, report, previous, pages, editions, args.output.parent,
+                            dt.datetime.now(wd.UTC))
     wd.atomic_json(args.output, report)
     print(json.dumps(report['summary']))
     # Observed failures belong in the report; failure to produce/save the report

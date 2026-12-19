@@ -52,7 +52,19 @@ def command(args, directory, env, timeout):
             raise
 
 
-def browser_results():
+def case_order(previous):
+    """Give unfinished tools the next opportunity without trusting saved command arguments."""
+    rows = previous.get('cases') if isinstance(previous, dict) else None
+    if not isinstance(rows, dict):
+        return list(CASES)
+    def tested(slug):
+        item = rows.get(slug)
+        pair = item.get('screens') if isinstance(item, dict) else None
+        return complete(pair) and 'unavailable' not in pair.values()
+    return sorted(CASES, key=tested)
+
+
+def browser_results(previous=None):
     """Hosted runner only. Keep the VPS environment and its dependencies unchanged."""
     chrome = shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
@@ -69,14 +81,25 @@ def browser_results():
             raise OSError('Browser dependency unavailable')
         env.update(PYTHONPATH=str(packages), CHROMIUM_PATH=chrome, PYTHONNOUSERSITE='1')
         output = Path(temp) / 'results.json'
-        code = command([sys.executable, str(ROOT / 'scripts/replay_litmus.py'),
-                        '--report', str(output)], temp, env, 420)
-        if code not in (0, 1) or output.stat().st_size > 65536:
+        selection = [value for slug in case_order(previous) for value in ('--tool', slug)]
+        try:
+            code = command([sys.executable, str(ROOT / 'scripts/replay_litmus.py'),
+                            *selection, '--report', str(output)], temp, env, 420)
+        except subprocess.TimeoutExpired:
+            # The file belongs to this run's private temporary directory. Trust
+            # only a complete, bounded checkpoint with an interrupted screen.
+            print('::warning::Browser time limit reached. Unfinished checks are unavailable.')
+            code = None
+        if code not in (0, 1, None) or output.stat().st_size > 65536:
             raise ValueError('Invalid browser results')
         results = json.loads(output.read_text(encoding='utf-8'))
         if not isinstance(results, dict) or set(results) != set(CASES) or not all(map(complete, results.values())):
             raise ValueError('Incomplete browser results')
-        if bool(code) != any(v not in PASSED for states in results.values() for v in states.values()):
+        states = {v for pair in results.values() for v in pair.values()}
+        if code is None:
+            if 'unavailable' not in states:
+                raise ValueError('Missing interruption status')
+        elif bool(code) != bool(states - PASSED):
             raise ValueError('Conflicting browser status')
         return results
 
@@ -85,7 +108,7 @@ def observe(previous, now, fresh=False):
     if not fresh and reusable(previous, now):
         return previous
     try:
-        screens = browser_results()
+        screens = browser_results(previous)
     except (OSError, subprocess.SubprocessError, ValueError, RecursionError) as exc:
         # A runner failure must not erase the data report or turn into a pass.
         print('::warning::Visitor checks unavailable (' + type(exc).__name__ + ')')

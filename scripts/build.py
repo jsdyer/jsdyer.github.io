@@ -829,6 +829,23 @@ def build(root=ROOT):
         } for tool in tools]
         (stage / "admin/activity-tools.json").write_text(json.dumps(activity_tools, ensure_ascii=False), encoding="utf-8")
         shutil.copyfile(root / "data/featured.json", stage / "admin/featured.json")
+        audit_path = root / "docs/audits/litmus-2026-12-17.json"
+        audit = json.loads(audit_path.read_text()) if audit_path.is_file() else {"tools":[]}
+        reviewed = {item["id"]:item for item in audit["tools"]}
+        policy_path = root / "data/operations/unscheduled-sources.json"
+        policy = json.loads(policy_path.read_text()) if policy_path.exists() else {}
+        guide = {}
+        for tool in tools:
+            slug = tool["id"]
+            source = tool["data_info"]
+            guide[slug] = {k:source[k] for k in ("mode", "detail", "cadence") if k in source}
+            if slug in policy:
+                guide[slug]["policy"] = policy[slug]["reason"]
+            case = reviewed.get(slug)
+            if case and case["url"] == tool["url"] and case.get("test_case"):
+                guide[slug]["review"] = dict(date=audit["date"], task=case["test_case"],
+                                              result=case["practical_review"], observed=case["observed"])
+        (stage / "admin/verification-guide.json").write_text(json.dumps(guide, ensure_ascii=False), encoding="utf-8")
         version_admin(stage / "admin")
         if (stage / "sources/index.html").exists():
             (stage / "sources/registry.json").write_text(json.dumps(source_registry(tools), ensure_ascii=False), encoding="utf-8")
