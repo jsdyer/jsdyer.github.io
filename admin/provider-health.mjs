@@ -90,8 +90,11 @@ export function providerRows(rows,now=Date.now()){
 
 function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
+  if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_STATIC_KEY')return 'Check the GTFS Regional Static key. This check uses the regional timetable product.';
+  if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_RT_KEY')return 'Check the GTFS Regional Realtime key and operator access. The KoDa and Sweden 3 products use separate subscriptions.';
   if(s!=='rejected'||!row.missing)return states[s][1];
   if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
+  if(row.key.includes('NSW_FUEL_API_KEY'))return 'Use the API key and secret from the same NSW Fuel application. Leave out the combined Authorization Header and WaterInsights credentials.';
   if(row.key.includes('NSW_WATER_API_KEY'))return 'Use the API key and secret from the same WaterInsights application. Leave out the combined Authorization Header.';
   if(row.key.includes('DB_CLIENT_ID'))return 'Check both Deutsche Bahn application fields and the FaSta subscription in the mobility Worker.';
   if(row.key.includes('SCHIPHOL_CLIENT_ID'))return 'Check both Schiphol OAuth application fields and Public Flight API access in the mobility Worker.';
@@ -176,7 +179,7 @@ export function initializeProviders(session,catalog,notify){
       if(r.checkedAt&&now-Date.parse(r.checkedAt)>r.hours*3600000&&s!=='stale')message.append(child('b','Check also overdue'));
       const repo='https://github.com/jsdyer/'+r.tool;
       if(github){
-        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto','inflation-basket':'inegi'})[r.tool]||'pages';
+        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto',fuelwindow:'fuelcheck','inflation-basket':'inegi'})[r.tool]||'pages';
         actions.append(link('Secret settings',repo+'/settings/secrets/actions'),link('Collector runs',repo+'/actions/workflows/'+flow+'.yml'));
       }else actions.append(link('Worker settings','https://dash.cloudflare.com/?to=/:account/workers/services/view/'+host(r.location)+'/production/settings'));
       actions.append(link('Status file',url(r.tool,r.location)));

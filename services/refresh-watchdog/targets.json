@@ -2775,6 +2775,29 @@
     {
       "repo": "jsdyer/fuelwindow",
       "branch": "main",
+      "workflow": "fuelcheck.yml",
+      "crons": [
+        "11 20 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check NSW FuelCheck prices"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/fuelwindow/data/nsw.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "NSW FuelCheck price directory",
+          "precision": "timestamp",
+          "max_age_seconds": 151200
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/fuelwindow",
+      "branch": "main",
       "workflow": "pages.yml",
       "crons": [
         "19 7,19 * * *"
@@ -7796,6 +7819,7 @@
         "13 * * * *"
       ],
       "inputs": {
+        "recheck_sweden": "false",
         "recheck_networks": "false"
       },
       "freshness": [
@@ -7852,11 +7876,22 @@
           "label": "Halifax bus network forecasts and positions checked",
           "precision": "timestamp",
           "max_age_seconds": 21600
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
+          "json_path": [
+            "sample",
+            "checkedAt"
+          ],
+          "label": "Uppsala Regional timetable and matched forecasts",
+          "precision": "timestamp",
+          "max_age_seconds": 151200
         }
       ],
       "collection_steps": [
         "Collect and preserve source receipts",
-        "Collect transit route snapshots and directories"
+        "Collect transit route snapshots and directories",
+        "Match Uppsala forecasts to the Regional timetable"
       ]
     },
     {

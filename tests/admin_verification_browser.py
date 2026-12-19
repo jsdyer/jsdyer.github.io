@@ -154,6 +154,13 @@ def check_api_keys(browser, base):
         expect(row.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/census-lens/actions/workflows/api-refresh.yml')
         page.fill('#api-search','swedavia')
         expect(row).to_have_count(3)
+        page.fill('#api-search','NSW_FUEL')
+        expect(row).to_have_count(1)
+        expect(row.locator('code')).to_contain_text('NSW_FUEL_API_KEY + NSW_FUEL_API_SECRET')
+        expect(row.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/fuelwindow/actions/workflows/fuelcheck.yml')
+        page.fill('#api-search','TRAFIKLAB_REGIONAL')
+        expect(row).to_have_count(2)
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         assert len(requests)==6*paths and not errors,(len(requests),errors)
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())

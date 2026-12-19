@@ -28,12 +28,34 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),30)
+        self.assertEqual(len(h.MANIFEST),34)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),13)
+        self.assertEqual(len(set(paths)),14)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
+
+    def test_fuel_pair_and_separate_regional_products(self):
+        now=self.now.isoformat()
+        def healthy(key):
+            return dict(key=key,checkedAt=now,lastSuccessAt=now,status='ok')
+        def observe(keys):
+            rows=h.observe(fetch=lambda url:[healthy(k) for k in keys],now=self.now)
+            return {row['key']:row for row in rows}
+        static='TRAFIKLAB_REGIONAL_STATIC_KEY'
+        realtime='TRAFIKLAB_REGIONAL_RT_KEY'
+        key='NSW_FUEL_API_KEY'
+        secret='NSW_FUEL_API_SECRET'
+        partial=observe([static,key])
+        self.assertEqual(partial[static]['state'],'pass')
+        for name in [realtime,key,secret]:
+            self.assertNotEqual(partial[name]['state'],'pass')
+        complete=observe([static,realtime,key,secret])
+        for name in [static,realtime,key,secret]:
+            self.assertEqual(complete[name]['state'],'pass')
+            self.assertEqual(complete[name]['hours'],42)
+        self.assertEqual(complete[key]['label'],complete[secret]['label'])
+        self.assertNotEqual(complete[static]['label'],complete[realtime]['label'])
 
     def test_unavailable_does_not_suppress_rejection(self):
         good=self.sample(delta=-3)

@@ -3323,11 +3323,22 @@
         "label": "Halifax bus network forecasts and positions checked",
         "precision": "timestamp",
         "max_age_seconds": 21600
+      },
+      {
+        "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
+        "json_path": [
+          "sample",
+          "checkedAt"
+        ],
+        "label": "Uppsala Regional timetable and matched forecasts",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
       }
     ],
     "collection_steps": [
       "Collect and preserve source receipts",
-      "Collect transit route snapshots and directories"
+      "Collect transit route snapshots and directories",
+      "Match Uppsala forecasts to the Regional timetable"
     ]
   },
   "jsdyer/translink/refresh.yml": {
@@ -6004,6 +6015,22 @@
         "label": "Mexico INEGI consumer price index",
         "precision": "timestamp",
         "max_age_seconds": 691200
+      }
+    ]
+  },
+  "jsdyer/fuelwindow/fuelcheck.yml": {
+    "collection_steps": [
+      "Check NSW FuelCheck prices"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/fuelwindow/data/nsw.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "label": "NSW FuelCheck price directory",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
       }
     ]
   }

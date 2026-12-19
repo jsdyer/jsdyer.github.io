@@ -1530,7 +1530,7 @@ def ferryrecord(page, expect):
 
 
 def transitreceipt(page, expect):
-    """Compare Halifax gaps, check an unmatched trip and find Hamburg’s station plan without requesting live equipment status."""
+    """Check Halifax bus gaps and a Hamburg station plan, then compare Uppsala departures with the saved forecasts."""
     home = page.url
     page.click("#more-tools > summary")
     page.click('#world-tabs a[href="./gaps/"]')
@@ -1550,6 +1550,67 @@ def transitreceipt(page, expect):
     expect(page.locator("#plan")).to_have_attribute(
         "href", "https://www.bahnhof.de/downloads/station-plans/2514.pdf")
     expect(page.locator("#report")).to_be_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(home, wait_until="domcontentloaded")
+    page.click("#more-tools > summary")
+    with page.expect_response(lambda response: urlsplit(response.url).path == "/transitreceipt/data/world/sweden.json") as capture:
+        page.click('#world-tabs a[href="./sweden/"]')
+    expect(page.locator("#report")).to_be_visible()
+    sample = capture.value.json()["sample"]
+    rows = sample["rows"]
+    assert len(rows) == sample["matched"] > 0
+    issued = datetime.fromisoformat(sample["issuedAt"].replace('Z', '+00:00')).timestamp()
+    assert all(r["forecast"] - r["scheduled"] == r["delay"] and
+               issued <= r["forecast"] <= issued + 3600 for r in rows)
+    page.select_option("#sort", "change")
+    first = min(rows, key=lambda r: (-abs(r["delay"]), r["forecast"]))
+    page.select_option("#route", first["route"])
+    trips = [r for r in rows if r["route"] == first["route"]]
+    bars = page.locator("#histogram button")
+    expect(bars).to_have_count(5)
+    totals = [0] * 5
+    for trip in trips:
+        shift = trip["delay"]
+        totals[sum((shift > -300, shift > -60, shift >= 60, shift >= 300))] += 1
+    expect(bars.locator("strong")).to_have_text([f"{n:,}" for n in totals])
+    from zoneinfo import ZoneInfo
+    card = page.locator("#trips li").first
+    expect(card.locator(".identity strong")).to_have_text(first["stop"])
+    expect(card.locator(".time b")).to_have_text([
+        datetime.fromtimestamp(first[k], ZoneInfo("Europe/Stockholm")).strftime("%H:%M:%S")
+        for k in ("scheduled", "forecast")])
+    bucket = totals.index(max(totals))
+    bars.nth(bucket).click()
+    expect(bars.nth(bucket)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#shown")).to_contain_text(f"of {totals[bucket]:,} matched trip")
+
+
+def fuelwindow(page, expect):
+    """Compare two NSW U91 prices and independently calculate the Australian-dollar gap for two fill amounts."""
+    from decimal import Decimal, ROUND_HALF_UP
+    with page.expect_response(lambda response: urlsplit(response.url).path == "/fuelwindow/data/nsw.json") as capture:
+        page.locator('a[href$="nsw/"]').first.click()
+    expect(page.locator("#workspace")).to_be_visible()
+    edition = capture.value.json()
+    prices = {row["code"]: offer for row in edition["stations"]
+              for offer in row["prices"] if offer["fuel"] == "U91"}
+    assert len(prices) >= 2
+    page.select_option("#fuel", "U91")
+    page.fill("#q", "2150")
+    if page.locator("#station-a option").count() < 2:
+        page.click("#all")
+    stations = [page.input_value("#station-" + side) for side in ("a", "b")]
+    assert len(set(stations)) == 2 and all(code in prices for code in stations)
+    for litres in (37, 50):
+        page.fill("#litres", str(litres))
+        totals = []
+        for side, code in zip(("a", "b"), stations):
+            offer = prices[code]
+            cents = (Decimal(str(offer["cents"])) * litres).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+            totals.append(cents)
+            expect(page.locator("#updated-" + side)).to_contain_text(offer["updated"])
+            expect(page.locator("#fill-" + side)).to_have_text(f"A${cents / 100:,.2f}")
+        expect(page.locator("#gap")).to_have_text(f"A${abs(totals[0] - totals[1]) / 100:,.2f}")
 
 
 def borderpulse(page, expect):
@@ -1689,7 +1750,7 @@ def rfctrail(page, expect):
 
 
 CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
-         "transitreceipt": transitreceipt, "borderpulse": borderpulse,
+         "transitreceipt": transitreceipt, "borderpulse": borderpulse, "fuelwindow": fuelwindow,
          "servicepromise": servicepromise, "lightkeeper": lightkeeper,
          "postmarkplaces": postmarkplaces, "broadbandatlas": broadbandatlas,
          "eclipseatlas": eclipseatlas, "shortagediary": shortagediary,
