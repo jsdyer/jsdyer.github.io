@@ -55,14 +55,23 @@ test('federal detail dispatch is authenticated server-side and caches each corpo
 
 test('parcel rates pass through the complete handler without persisting quotes or postal inputs',async t=>{
   const env={...environment(),CANADAPOST_CLIENT_ID:'parcel-key',CANADAPOST_CLIENT_SECRET:'parcel-secret'};let quotes=0;
+  // Advance a test clock by each requested delay. A real timer can wake just
+  // before the SQL lease expires and cause a spurious 429 on the first quote.
+  const start=Date.now(), calls=[], delays=[];
+  let now=start;
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(globalThis,'setTimeout',(done,ms)=>{delays.push(ms);now+=ms;queueMicrotask(done);});
   stub(t,async(target,options)=>{
+    calls.push(Date.now()-start);
     if(String(target).endsWith('/token'))return Response.json({token_type:'Bearer',access_token:'test-bearer',expires_in:3600});
     quotes++;assert.equal(options.headers.Authorization,'Bearer test-bearer');assert.equal(JSON.parse(options.body).quoteType,'counter');
     return Response.json([{serviceCode:'DOM.RP',serviceName:'Regular Parcel',priceDetails:{due:12+quotes,base:12}}]);});
-  const path='/api/parcelbench/rates?origin=B3J1S9&destination=K1A0B1&weight=1&length=30&width=20&height=10&mailingDate='+new Date().toISOString().slice(0,10);
+  const path='/api/parcelbench/rates?origin=B3J1S9&destination=K1A0B1&weight=1&length=30&width=20&height=10&mailingDate='+new Date(start).toISOString().slice(0,10);
   const first=await run(path,env);assert.equal(first.status,200);assert.match(first.headers.get('Cache-Control'),/no-store/);assert.equal((await first.json()).data.quotes[0].total,13);
-  env.sql.prepare("DELETE FROM gateway_budget WHERE id='canadapost-lease'").run();
-  assert.equal((await(await run(path,env)).json()).data.quotes[0].total,14);assert.equal(quotes,2);
+  const second=await run(path,env);assert.equal(second.status,200);
+  assert.equal((await second.json()).data.quotes[0].total,14);assert.equal(quotes,2);
+  assert.deepEqual(delays,[300,300]);
+  assert.deepEqual(calls,[0,300,600]); // Token, first quote, second quote, with the real SQL lease intact.
   assert.equal(env.sql.prepare('SELECT COUNT(*) AS n FROM gateway_cache').get().n,0);
   const stored=JSON.stringify(env.sql.prepare('SELECT * FROM gateway_budget').all());
   for(const value of ['B3J1S9','K1A0B1','parcel-secret','test-bearer'])assert.equal(stored.includes(value),false);
