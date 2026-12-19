@@ -129,6 +129,14 @@ class Feed(unittest.TestCase):
             all(r["url"].startswith("https://") for r in listed if r["install"])
         )
         self.assertEqual(len(rows), len({r["id"] for r in rows}))
+        releases = [r for r in read(ROOT / "data/preview-news.json") if r.get("series")]
+        news = {r["id"]: r for r in rows if r["kind"] == "news"}
+        for release in releases:
+            item = news["news-" + release["id"]]
+            self.assertEqual(item["series"], release["series"])
+            self.assertIn(item["series"], item["label"])
+            self.assertEqual(item["url"], release["path"])
+            self.assertFalse(item.get("publicSource"))
         self.assertTrue(any(r.get("play") == "lake" for r in rows))
         for r in rows:
             if r["kind"] == "space" and r["image"]:

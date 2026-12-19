@@ -15,7 +15,7 @@ def check_discovery(browser, base):
         panel = page.locator("#discovery")
         expect(panel).to_be_visible()
         assert len(requests) == 1 and "?" not in requests[0]
-        assert panel.locator("h4").count() == 3
+        assert panel.locator("h4").count() == 5
         page.locator("#discovery-jump a").click()
         expect(panel).to_be_in_viewport()
         panel.locator("summary").first.click()
@@ -23,6 +23,11 @@ def check_discovery(browser, base):
         for mode in ("light", "dark", "classic"):
             page.locator(f'.mode-picker button[value="{mode}"]').click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for query, url in [("Lighthouse trick", "/perspective/"),
+                           ("roof runoff litres", "/rainbarrel/#"),
+                           ("Iqaluit egg price chart", "/datadrawer/?card=iqaluit-eggs")]:
+            page.locator("#directory-query").fill(query)
+            expect(panel.locator(f'a[href^="{url}"]').first).to_be_visible()
         page.locator("#directory-query").fill("Hálifax Municipal Archives")
         expect(panel.locator('a[href="/directory/#halifax-municipal-archives"]')).to_be_visible()
         page.locator("#directory-query").fill("Spryfield Williams Lake")

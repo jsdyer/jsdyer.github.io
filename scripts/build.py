@@ -12,7 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from xml.etree import ElementTree
 from community_directory import write_community_directory
 from fact_pages import read_collections, write_fact_pages
@@ -541,6 +541,28 @@ def render_datasets(template, tools):
     return template.replace("{{DATASET_ENTRIES}}", "\n".join(entries))
 
 
+def topic_schema(route, title, intro, links):
+    """Use the same labels and final destinations as the visible guide headings."""
+    origin = "https://coolcode.ca"
+    trail = [("CoolCode", "/"), ("Topics", "/topics/")]
+    if route != "/topics/":
+        trail.append((title, route))
+    schema = {
+        "@context": "https://schema.org", "@type": "CollectionPage", "url": origin + route,
+        "name": title, "description": intro, "inLanguage": "en-CA",
+        "isPartOf": {"@id": origin + "/#website"},
+        "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": origin + path}
+            for i, (name, path) in enumerate(trail, 1)
+        ]},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(links), "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "url": urljoin(origin + route, href)}
+            for i, (name, href) in enumerate(links, 1)
+        ]},
+    }
+    return json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
 def write_topics(stage, tools, root):
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     previews = {}
@@ -558,6 +580,7 @@ def write_topics(stage, tools, root):
         require(SLUG.fullmatch(slug) and nonempty(topic["title"]) and nonempty(topic["intro"]),
                 "Invalid topic definition")
         entries = []
+        links = []
         examples = {}
         for task in topic["tasks"]:
             examples.setdefault(task["tool"], set()).add(task.get("example"))
@@ -620,6 +643,7 @@ def write_topics(stage, tools, root):
                 illustration = visual_gallery.topic_preview(card)
                 if destination == tool["url"]:
                     destination = card["href"]
+            links.append((item["label"], destination))
             entries.append(f'<section{anchor}><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
                            f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
         route = f"/topics/{slug}/"
@@ -630,6 +654,7 @@ def write_topics(stage, tools, root):
             layout = layout.replace("{{GIFT_TAGS}}", tags)
         content = layout.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
         content = content.replace("{{ROUTE}}", route).replace("{{TASKS}}", "\n".join(entries))
+        content = content.replace("{{TOPIC_SCHEMA}}", topic_schema(route, topic["title"], topic["intro"], links))
         directory = stage / route.strip("/")
         directory.mkdir(parents=True)
         (directory / "index.html").write_text(content, encoding="utf-8")
@@ -655,8 +680,11 @@ def write_topics(stage, tools, root):
         '<output id="topic-total" for="topic-query" aria-live="polite"></output></div>'
         '<script type="module" src="/assets/topic-filter.js"></script>'
     )
-    index = template.replace("{{TITLE}}", "Explore Canadian public data by topic").replace("{{ROUTE}}", "/topics/")
-    index = index.replace("{{INTRO}}", "Pick a subject to start with a question, a worked example and links to the underlying public records.")
+    title = "Explore Canadian public data by topic"
+    intro = "Pick a subject to start with a question, a worked example and links to the underlying public records."
+    links = [(topic["title"], f"/topics/{slug}/") for slug, topic in guides]
+    index = template.replace("{{TITLE}}", title).replace("{{ROUTE}}", "/topics/")
+    index = index.replace("{{INTRO}}", intro).replace("{{TOPIC_SCHEMA}}", topic_schema("/topics/", title, intro, links))
     index = index.replace("{{TASKS}}", "\n".join(entries)).replace('class="wrap"', 'class="wrap topic-index"')
     index = index.replace('</p></header>', '</p>' + search + '</header>')
     index = index.replace('<a href="/topics/">All topics</a>', '<a href="/facts/">Facts</a>')

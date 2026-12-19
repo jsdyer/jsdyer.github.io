@@ -21,6 +21,7 @@ const fields = {
   project: ["Project", r => r.label?.split(" · ").slice(1).join(" · ")],
   tool: ["Tool", r => r.action],
   month: ["Month", r => r.date?.slice(0, 7)],
+  series: ["News series", r => r.series || "Other news"],
   media: ["Media", r => r.image ? "Image" : "Link to NASA"],
   credit: ["Credit", r => r.credit],
   origin: ["Source selection", r => r.publicSource ? "Included in Public sources only" : "Other cards"],
@@ -36,7 +37,7 @@ export const byKind = {
   facts: ["subject", "publisher", "tool", "website", "origin"],
   space: ["month", "media", "credit"],
   latest: ["subject", "publisher", "month", "website", "origin"],
-  news: ["subject", "month"],
+  news: ["subject", "month", "series"],
 };
 export const fieldName = key => fields[key][0];
 const value = (r, key) => fields[key][1](r) || "Unspecified";

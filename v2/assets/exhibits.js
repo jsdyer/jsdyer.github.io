@@ -181,6 +181,10 @@
     activePanel().scrollTop = 0;
     updateControls();
     chooser.value = tab.dataset.deskTab;
+    for (const link of copy.querySelectorAll('.fresh-visuals a')) {
+      if (link.pathname === tab.pathname) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
     const discussion = document.getElementById('discuss-view');
     if (discussion) discussion.href = new URL('community/?view=' + tab.dataset.deskTab, visualRoot);
     openVisual(tab);
@@ -228,7 +232,7 @@
 
   // Also handle shortcuts added by the homepage editor after initial load.
   copy.addEventListener('click', event => {
-    const link = event.target.closest('.new-exhibits a');
+    const link = event.target.closest('.new-exhibits a, .fresh-visuals a');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
         event.metaKey || event.shiftKey || event.altKey) return;
     const tab = tabs.find(item => item.origin === link.origin && item.pathname === link.pathname);

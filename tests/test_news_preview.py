@@ -62,6 +62,20 @@ class NewsPreviewTests(unittest.TestCase):
                 self.assertTrue({n.findtext("guid") for n in notes} <= {i.findtext("guid") for i in items})
                 self.assertIn(items[0].findtext("title"), unescape(headlines))
 
+    def test_series_links_keep_the_original_news_and_rss_destination(self):
+        row = self.releases[0]
+        row["series"] = "Cameras & light"
+        self.build()
+        page = (self.out / "index.html").read_text()
+        self.assertIn('/feed/?kind=news&amp;series=Cameras+%26+light', page)
+        self.assertIn('Cameras &amp; light →', page)
+        guid = "coolcode.ca:release:" + row["id"]
+        for name in ("feed.xml", "releases.xml"):
+            items = ET.parse(self.out / name).findall("channel/item")
+            entry, = [i for i in items if i.findtext("guid") == guid]
+            self.assertEqual(entry.findtext("link"), "https://coolcode.ca" + row["path"])
+            self.assertEqual([c.text for c in entry.findall("category")], ["Update", row["series"]])
+
     def test_new_notes_and_releases_propagate_without_changing_old_guids(self):
         self.build()
         feed = self.out / "feed.xml"
@@ -98,3 +112,9 @@ class NewsPreviewTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 self.build()
             self.releases[0][field] = old
+
+    def test_reject_ambiguous_series(self):
+        for name in ("", " Leading space", 42, "Other news"):
+            self.releases[0]["series"] = name
+            with self.subTest(series=name), self.assertRaises(ValueError):
+                self.build()

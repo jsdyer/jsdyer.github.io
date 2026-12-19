@@ -1,0 +1,121 @@
+<section id="dd-downpour" role="tabpanel" aria-labelledby="dd-tab-downpour" hidden>
+  <div class="dp-layout">
+    <div class="dp-picture">
+      <svg id="dp-scene" viewBox="0 0 580 366" role="img" aria-labelledby="dp-alt">
+        <title id="dp-alt">Rain runs off a cottage roof into an empty 200 L barrel. It fills and spills 312 L.</title>
+        <defs>
+          <linearGradient id="dp-sky" x2="0" y2="1">
+            <stop stop-color="#4d7891"/><stop offset=".55" stop-color="#c3ded2"/><stop offset="1" stop-color="#ffd389"/>
+          </linearGradient>
+          <linearGradient id="dp-lake" x2=".18" y2="1">
+            <stop stop-color="#62f1e6"/><stop offset="1" stop-color="#2780ba"/>
+          </linearGradient>
+          <pattern id="dp-shower" width="75" height="96" patternUnits="userSpaceOnUse">
+            <path d="M23 4l-6 17M51 32l-3 9M10 53l-4 11M65 66l-7 18M33 72l-3 9" stroke="#e1ffff" stroke-width="2.4" stroke-linecap="round"/>
+          </pattern>
+          <pattern id="dp-boards" width="17" height="42" patternUnits="userSpaceOnUse">
+            <rect width="17" height="42" fill="#bc7846"/><path d="M0 0v42" stroke="#935133" stroke-width="4"/><path d="M4 0v42" stroke="#e79e5a" stroke-width="2"/>
+          </pattern>
+          <g id="dp-cedar">
+            <path d="M0 0l-14 37 7-3-17 38 11-5-18 39 26-7v22h10V99l26 7-19-41 12 7L7 34l8 4Z"/>
+          </g>
+          <g id="dp-leaf">
+            <path d="M0 0Q-38-6-43-36Q-12-35 0 0M-1-4Q-25-44-1-67Q17-48-1-4M0-2Q5-31 32-40Q34-15 0-2" fill="#83b862"/>
+            <path d="M-32-26L0 0l24-28M0 0l-2-50" fill="none" stroke="#397151" stroke-width="3"/>
+          </g>
+          <path id="dp-pipe" d="M256 123v19q0 12 12 12h62q15 0 15 14v5"/>
+          <clipPath id="dp-cutaway"><rect x="300" y="188" width="170" height="132" rx="10"/></clipPath>
+        </defs>
+        <rect width="580" height="366" fill="url(#dp-sky)"/>
+        <path d="M139 194L346 51l30 19 69-44 110 85 25-19v132H139" fill="#74929b"/>
+        <path d="M326 66l20-15 30 19 69-44 55 43-48-20-14 11-11-8-47 29-33-17Z" fill="#d2e0dc"/>
+        <path d="M145 184Q295 63 395 123T580 82V266H145" fill="#578181"/>
+        <g fill="#326464">
+          <use href="#dp-cedar" x="292" y="79"/><use href="#dp-cedar" x="335" y="111"/><use href="#dp-cedar" x="423" y="132"/><use href="#dp-cedar" x="467" y="100"/>
+          <use href="#dp-cedar" x="497" y="115"/><use href="#dp-cedar" x="553" y="64"/>
+        </g>
+        <g fill="#224c4a">
+          <use href="#dp-cedar" transform="translate(390 76) scale(1.5)"/><use href="#dp-cedar" transform="translate(526 105) scale(1.4)"/>
+          <use href="#dp-cedar" transform="translate(575 89) scale(1.5)"/>
+        </g>
+        <path d="M0 232Q260 264 580 208V366H0" fill="#548751"/>
+        <path d="M0 272q363-54 580-29v123H0" fill="#275e45"/>
+        <!-- Cedar siding, a lit window and a standing seam roof -->
+        <path d="M0 112H240V310H0" fill="url(#dp-boards)"/>
+        <path d="M0 129H240v38L0 150" fill="#442d29" opacity=".45"/>
+        <path d="M0 315h243M221 313V135" stroke="#734637" stroke-width="13"/>
+        <rect x="34" y="176" width="125" height="97" fill="#343d42" stroke="#ffe4ae" stroke-width="8"/>
+        <rect x="42" y="184" width="109" height="81" fill="#ffc162"/>
+        <path d="M42 184h109L42 250" fill="#ffe59d"/>
+        <path d="M96 181v86M41 224h113" stroke="#443b35" stroke-width="7"/>
+        <path d="M19 277h155" stroke="#ffe4ae" stroke-width="9"/>
+        <path d="M0 27H172l112 98H0" fill="#bd4936"/>
+        <path d="M0 27h172l112 98H0" stroke="#752f2a" stroke-width="10" fill="none"/>
+        <path d="M-70 27l112 98M-25 27l112 98M20 27l112 98M65 27l112 98M110 27l112 98M155 27l112 98" stroke="#873629" stroke-width="8"/>
+        <path d="M-65 27l112 98M-20 27l112 98M25 27l112 98M70 27l112 98M115 27l112 98M160 27l112 98M0 26h174l112 98" stroke="#f48554" stroke-width="4" fill="none"/>
+        <g fill="none">
+          <use href="#dp-pipe" stroke="#172f35" stroke-width="24"/>
+          <use href="#dp-pipe" stroke="#89a8a6" stroke-width="17"/>
+          <use href="#dp-pipe" stroke="#dae4d6" stroke-width="5"/>
+          <path d="M0 128H276" stroke="#203c42" stroke-width="22"/><path d="M0 124H276" stroke="#d8ded3" stroke-width="10"/>
+          <path d="M0 132h276" stroke="#6c9095" stroke-width="5"/>
+        </g>
+        <path id="dp-rain" d="M0 0H580V255H240V124H0Z" fill="url(#dp-shower)" opacity=".66"/>
+        <path d="M0 335q264-51 580-16v47H0" fill="#407655"/>
+        <use href="#dp-leaf" transform="translate(67 338) scale(1.18)"/>
+        <use href="#dp-leaf" transform="translate(159 344) scale(.75)"/>
+        <use href="#dp-leaf" transform="translate(559 295) scale(.62)"/>
+        <ellipse cx="385" cy="340" rx="146" ry="15" fill="#174844"/>
+        <!-- The water level moves through a constant-area tank. -->
+        <rect x="286" y="176" width="198" height="163" rx="22" fill="#476968" stroke="#132e36" stroke-width="7"/>
+        <path d="M474 188h28q13 0 13 13v10M288 296h-32v15" fill="none" stroke="#142b32" stroke-width="20"/>
+        <path d="M474 188h28q13 0 13 13v10M288 296h-32v15" fill="none" stroke="#d7d4aa" stroke-width="11"/>
+        <path d="M266 293v-17m-12 0h24" stroke="#ffc560" stroke-width="7" stroke-linecap="round"/>
+        <g clip-path="url(#dp-cutaway)">
+          <rect x="300" y="188" width="170" height="132" fill="#102e3b"/>
+          <g id="dp-water" transform="translate(0 188)">
+            <rect x="300" width="170" height="132" fill="url(#dp-lake)"/>
+            <path d="M300 2H470M311 15h32m12 0h8m60 4h28" stroke="#c9ffff" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path d="M300 221h16m-16 33h23m-23 33h16m154-66h-16m16 33h-23m23 33h-16" stroke="#fff" stroke-width="4"/>
+        </g>
+        <rect x="331" y="230" width="108" height="48" rx="8" fill="#102e3b"/>
+        <text id="dp-percent" x="385" y="264" text-anchor="middle" fill="#fff" font-size="30" font-weight="700" font-family="sans-serif">100%</text>
+        <rect x="277" y="168" width="216" height="15" rx="6" fill="#b2cac1" stroke="#1c3637" stroke-width="5"/>
+        <g id="dp-overflow">
+          <ellipse cx="522" cy="338" rx="53" ry="9" fill="#51c3cb"/>
+          <path d="M515 211v127" stroke="#69dceb" stroke-width="13"/>
+          <path d="M518 218v44m0 9v6m-4 61q-6-16-21-21m28 21q7-19 23-20M487 340h61" stroke="#c3ffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="dp-summary" aria-live="polite" aria-atomic="true">
+        <span>In the barrel <strong id="dp-kept">200 L</strong></span>
+        <span>Spilled <strong id="dp-spilled">312 L</strong></span>
+      </div>
+    </div>
+    <div id="dp-controls" hidden>
+      <p id="dp-mode">Fort Langley · July 8, 2025</p>
+      <label for="dp-rainfall">Daily rain <b id="dp-mm">12.8 mm</b></label>
+      <input id="dp-rainfall" type="range" min="0" max="30" step="0.1" value="12.8">
+      <label for="dp-roof">Roof area <b id="dp-area">50 m²</b></label>
+      <input id="dp-roof" type="range" min="5" max="150" step="5" value="50">
+      <label for="dp-capacity">Barrel size <b id="dp-size">200 L</b></label>
+      <input id="dp-capacity" type="range" min="50" max="500" step="25" value="200">
+      <div class="dp-buttons">
+        <button type="button" id="dp-light">Try 2 mm</button>
+        <button type="button" id="dp-reset">Reset example</button>
+      </div>
+    </div>
+  </div>
+  <section class="dd-proof" aria-label="Rain barrel calculation">
+    <h3>How much reaches the barrel?</h3>
+    <p id="dp-equation">12.8 mm × 50 m² × 80% = 512 L. It takes 5 mm of rain to fill this empty barrel.</p>
+    <p>One millimetre of rain on one square metre gives one litre. Use the horizontal area draining into this downspout. This simulation collects 80% and shows the water before evening use. Actual losses vary with the roof and gutters.</p>
+    <p>Fort Langley Telegraph Trail, B.C. (1102912) recorded 12.8 mm on July 8, 2025 after seven dry days. Rain Barrel uses the observed rain for the whole month with your roof and barrel settings and 20 L of daily demand.</p>
+    <div class="dd-proof-links">
+      <a id="dp-tool" href="https://coolcode.ca/rainbarrel/#a=1102912&amp;b=8202251&amp;month=2025-07&amp;day=8&amp;roof=50&amp;capacity=200&amp;draw=20&amp;rate=80&amp;edition=2026-12-18">Replay July in Rain Barrel</a>
+      <a href="https://api.weather.gc.ca/collections/climate-daily/items?f=json&amp;CLIMATE_IDENTIFIER=1102912&amp;LOCAL_YEAR=2025&amp;LOCAL_MONTH=7&amp;limit=31">July station records (JSON)</a>
+    </div>
+    <p>Data Source: Environment and Climate Change Canada. Contains information licenced under the <a href="https://github.com/ECCC-MSC/open-data/blob/master/docs/licence/readme_en.md">Data Server End-use Licence of Environment and Climate Change Canada</a>. Retrieved December 18, 2026.</p>
+  </section>
+</section>

@@ -53,6 +53,53 @@ def coverage(catalogue, gallery, topics, previous=()):
     }
 
 
+def built_discovery(report, catalogue, root):
+    """Add optional editorial paths without counting incidental text mentions."""
+    site = root / 'dist'
+    rows = report['tools']
+    paths = {t['url']: t['id'] for t in catalogue if t['id'] in rows}
+    prompts = read(root / 'facts/prompts.json')
+
+    def owner(url):
+        url = urlsplit(url)
+        if (url.scheme or url.netloc) and (url.scheme, url.netloc) != ('https', 'coolcode.ca'):
+            return None
+        # Use the longest matching tool route so nested tools keep their own credit.
+        path = url.path
+        while path:
+            if path in paths:
+                return paths[path]
+            path = path.rstrip('/').rpartition('/')[0]
+            if path:
+                path += '/'
+        return None
+
+    for row in rows.values():
+        row.update(facts=[], questions=[], highlights=[], news=[], feed=False)
+    for fact in read(site / 'facts/bank.json'):
+        key = owner(fact['record'])
+        if key:
+            rows[key]['facts'].append(fact['id'])
+            if fact['id'] in prompts:
+                rows[key]['questions'].append(fact['id'])
+    for pick in read(root / 'data/finder-highlights.json'):
+        key = owner(pick['href'])
+        if key:
+            rows[key]['highlights'].append(pick['href'])
+    for card in read(site / 'feed/cards.json'):
+        if card['kind'] == 'tools' and card['owner'] in rows:
+            rows[card['owner']]['feed'] = True
+        if card['kind'] == 'news':
+            key = owner(card['url'])
+            if key:
+                rows[key]['news'].append(card['id'])
+    report['missing_feed'] = [key for key, row in rows.items() if not row['feed']]
+    report['discovery'] = {field: sum(bool(row[field]) for row in rows.values())
+                           for field in ('gallery', 'topics', 'feed', 'news', 'facts', 'questions', 'highlights')}
+    report['review_examples'] = [key for key, row in rows.items()
+                                 if not (row['facts'] or row['news'] or row['highlights'])]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
@@ -60,11 +107,15 @@ def main(argv=None):
     scope.add_argument("--baseline", type=Path, metavar="FILE",
                        help=f"Compare IDs against a visitor review or catalogue (default {BASELINE})")
     parser.add_argument("--json", action="store_true", help="Include each tool’s preview links and topic slugs")
+    parser.add_argument("--built", action="store_true", help="Check feed, news, facts, questions and search highlights after building")
     args = parser.parse_args(argv)
     try:
         previous = set() if args.all else baseline_ids(read(args.baseline or ROOT / BASELINE))
-        report = coverage(read(ROOT / "data/tools.json"), read(ROOT / "data/visual-gallery.json"),
+        catalogue = read(ROOT / "data/tools.json")
+        report = coverage(catalogue, read(ROOT / "data/visual-gallery.json"),
                           read(ROOT / "data/topics.json"), previous)
+        if args.built:
+            built_discovery(report, catalogue, ROOT)
     except (OSError, KeyError, TypeError, ValueError) as exc:
         parser.exit(1, f"Cannot read editorial coverage. {exc}\n")
 
@@ -77,6 +128,11 @@ def main(argv=None):
         for field, heading in (("neither", "Neither placement"), ("missing_gallery", "Missing gallery preview"),
                                ("missing_topic", "Missing topic task")):
             print(f"{heading} ({len(report[field])})  {', '.join(report[field])}".rstrip())
+        if args.built:
+            print("Tools reached · " + " · ".join(f"{key} {n}" for key, n in report['discovery'].items()))
+            print("Missing feed cards", len(report['missing_feed']), ", ".join(report['missing_feed']))
+            print("Consider an example in facts, news or search", len(report['review_examples']),
+                  ", ".join(report['review_examples']))
     return 0
 
 

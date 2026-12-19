@@ -5,7 +5,7 @@
   if (!panel || !search) return;
   // Resolve before switching exhibits changes the document URL.
   const source = new URL(panel.dataset.index, document.baseURI);
-  const groups = { facts: "Facts", notes: "Field Notes", sites: "Community directory" };
+  const groups = { visuals: "CoolCode Explorer", examples: "Worked examples", facts: "Facts", notes: "Field Notes", sites: "Community directory" };
   const clean = value => value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   function node(tag, text) {
@@ -41,7 +41,7 @@
     if (!phrase) return;
     if (!index) {
       jump.hidden = false;
-      jump.textContent = "Checking facts, Field Notes and community listings…";
+      jump.textContent = "Checking examples, visuals, facts and other pages…";
       if (!loading) load();
       return;
     }
@@ -83,13 +83,13 @@
       if (!response.ok) throw new Error("Search index unavailable");
       const data = await response.json();
       index = Object.fromEntries(Object.keys(groups).map(key => [key,
-        data[key].map(([title, url, context, description]) => ({
+        (data[key] || []).map(([title, url, context, description]) => ({
           title, url, context, name: clean(title), text: clean([title, context, description].join(" "))
         }))
       ]));
     } catch {
       jump.hidden = !clean(search.value);
-      jump.textContent = "Couldn’t load facts, Field Notes or community listings. Tool search still works.";
+      jump.textContent = "Couldn’t load other pages. Tool search still works.";
       return;
     } finally {
       loading = false;

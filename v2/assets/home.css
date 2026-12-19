@@ -169,3 +169,8 @@ footer a{white-space:nowrap}
 @media(max-width:355px){.mast .project-git span {display:none}}
 
 .frame .mast[data-project-header]:has(#why-coolcode[open]) :is(.brand,.project-git) {align-self:start}
+
+.fresh-visuals { display:grid; width:fit-content; grid-template-columns:repeat(2,auto); gap:.4rem; margin-top:.9rem; font-size:.88rem; }
+.fresh-visuals a { display:inline-flex; justify-content:center; align-items:center; border:1px solid currentColor; padding:.32rem .63rem; border-radius:2rem; font-weight:600; text-decoration:none; }
+.fresh-visuals a:hover, .fresh-visuals a[aria-current] { background:#c6efd1; color:#102e28; }
+.fresh-visuals[hidden], .fresh-visuals a[hidden] { display:none; }

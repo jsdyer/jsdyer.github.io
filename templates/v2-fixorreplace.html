@@ -1,0 +1,56 @@
+<section id="dd-fixorreplace" role="tabpanel" aria-labelledby="dd-tab-fixorreplace" hidden>
+  <div class="fr-board">
+    <svg viewBox="0 0 156 208" aria-hidden="true">
+      <defs>
+        <linearGradient id="fr-enamel"><stop stop-color="#9ac9bf"/><stop offset=".12" stop-color="#eaf4db"/><stop offset=".75" stop-color="#c3e3ce"/><stop offset="1" stop-color="#80b7ab"/></linearGradient>
+      </defs>
+      <ellipse cx="75" cy="194" rx="71" ry="8" fill="#081f23"/>
+      <path d="M24 179h85v15H24z" fill="#386360"/>
+      <rect x="22" y="10" width="106" height="177" rx="15" fill="#468685"/>
+      <rect x="11" y="10" width="103" height="178" rx="12" fill="url(#fr-enamel)"/>
+      <path d="M11 68h103l14-3" stroke="#346460" stroke-width="4" fill="none"/>
+      <g stroke="#476665" stroke-width="5" stroke-linecap="round"><path d="M24 38v18m0 28v36"/></g>
+      <path d="M23 38v17m0 28v36" stroke="#faf5d8" stroke-width="3"/>
+      <g transform="rotate(8 71 44)">
+        <path fill="#f9f5d7" d="M52 23h42v34H52z"/>
+        <path fill="#83b9c3" d="M55 26h36v24H55z"/>
+        <path fill="#316a61" d="M55 46l12-12 11 11 5-5 8 6v4H55Z"/>
+        <circle cx="83" cy="32" r="4" fill="#ffdd83"/>
+        <circle cx="70" cy="25" r="5" fill="#b83e33"/>
+      </g>
+      <g transform="rotate(-6 78 112)">
+        <path fill="#82ad99" d="M42 89h73v56H42Z"/>
+        <path fill="#ffe39b" d="M40 86h73v56H40Z"/>
+        <circle cx="76" cy="87" r="5" fill="#396377"/>
+        <g text-anchor="middle" fill="#122f2d" font-family="system-ui"><text x="76" y="106" font-size="10" letter-spacing="1.2">REPAIR</text><text id="fr-note" x="76" y="130" font-size="21" font-weight="750">$400</text></g>
+      </g>
+      <path fill="#dc754c" d="M0 166h54l-5 25H6z"/>
+      <path d="M23 166v-31" stroke="#b0d7b9" stroke-width="2"/>
+      <path fill="#72a475" d="M24 162Q1 161 1 141q21 1 23 21m-1-9q1-24 22-26 0 20-22 26"/>
+      <path fill="#abd69a" d="M23 143Q8 138 14 119q17 6 9 24m1 22q9-14 24-11-6 13-24 11"/>
+      <rect y="164" width="55" height="7" rx="2" fill="#f2ab71"/>
+    </svg>
+    <div>
+      <p class="fr-kicker" id="fr-period">Cost of 4 years of use</p>
+      <p id="fr-result" role="status">Replacing costs $40 less.</p>
+      <div class="fr-legend">Repair <b id="fr-old">$760</b></div>
+      <div class="fr-track"><i id="fr-old-bar" style="width:100%"></i></div>
+      <div class="fr-legend">Replace <b id="fr-new">$720</b></div>
+      <div class="fr-track"><i id="fr-new-bar" style="width:94.74%"></i></div>
+      <p class="dd-detail">Break-even repair quote <b id="fr-even">$360</b></p>
+    </div>
+  </div>
+  <div class="dd-controls">
+    <label class="dd-range"><span>Repair quote <output id="fr-quote-out" for="fr-quote">$400</output></span><input type="range" id="fr-quote" min="0" max="900" step="10" value="400" disabled></label>
+    <label class="dd-range"><span>Extra life <output id="fr-life-out" for="fr-life">4 years</output></span><input type="range" id="fr-life" min="1" max="10" value="4" disabled></label>
+    <label class="dd-range"><span>Power saved <output id="fr-power-out" for="fr-power">$30/yr</output></span><input type="range" id="fr-power" min="0" max="90" step="5" value="30" disabled></label>
+  </div>
+  <div class="dd-bottom"><button type="button" class="dd-play" id="fr-reset" disabled>Reset</button><span>Example · Canadian dollars</span><a href="https://coolcode.ca/repairreceipt/">Run your own numbers ↗</a></div>
+  <div class="dd-proof">
+    <h3>Same number of years, different costs</h3>
+    <p>The old fridge uses $90 of electricity a year. A new one costs $1,200 up front, lasts ten years and saves the amount you choose each year. We count $120 of its purchase price for each year of use. Unused life has no cash refund.</p>
+    <p id="fr-sum">Repair costs $400 + 4 × $90. Replacement costs 4 × ($120 + $60).</p>
+    <p>Try the refrigerator in <a href="https://coolcode.ca/repairreceipt/">Repair Receipt</a>. Change its $240 quote to $400 for this example. Both tools assume steady costs and leave out financing and future breakdowns.</p>
+    <div class="dd-proof-links"><a href="https://github.com/jsdyer/repairreceipt#how-the-calculation-works">Repair Receipt calculations</a><a href="/facts/five-to-try/">Five things to try</a></div>
+  </div>
+</section>

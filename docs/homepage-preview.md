@@ -404,3 +404,12 @@ the corresponding sibling checkouts and run `python scripts/render_related_previ
 Both commands use Playwright Chromium. Rebuild and check the cards at desktop
 and phone widths before publishing. Keep the source aspect ratio and leave
 room for all labels. The wider social sharing images are separate.
+
+## New to explore
+
+The four short links beside the question use the “New to explore” picker group. They work as regular links without scripts, and switch the open panel in place when scripts load. The existing Admin shortcuts and opening selection remain separate. When rotating examples, move each outgoing slug to another picker group so it remains available by name and bookmark.
+
+- **Lighthouse trick** uses the Illusion Lab projection model. The scene hands both distances to the full tool through its reviewed setup fragment.
+- **Rain barrel** starts with ECCC station 1102912 on July 8, 2025. The companion link keeps the selected barrel and roof settings. A custom amount is a simulation.
+- **Fridge repair** starts with Repair Receipt’s refrigerator example with the quote changed to $400. The full calculator opens with its own $240 default.
+- **Border standards** uses a byte-for-byte copy of [Border Pulse’s monthly file](https://github.com/jsdyer/borderpulse/blob/main/web/patterns/standards.json), 26 ports × 79 months from April 2019 through October 2025. Values are hundredths of a percentage point. [Source ID, licence, publication and checksum](https://github.com/jsdyer/borderpulse/blob/main/web/patterns/wait-sources.json) are under `standards.csv`. Replace `data/v2-crossingclock.json` only after reviewing the corresponding Border Pulse revision, coverage dates, units and fallback example. No live waits are fetched.

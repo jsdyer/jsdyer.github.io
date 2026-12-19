@@ -1,5 +1,116 @@
 [
   {
+    "id": "explorer-four-experiments",
+    "published": "2026-12-18T21:17:58-04:00",
+    "title": "Four new experiments on the homepage",
+    "summary": "Catch a downpour in a rain barrel, balance a lighthouse on your palm, price a fridge repair or compare months at a border crossing. Start with the barrel and change the size of the roof.",
+    "path": "/downpour/"
+  },
+  {
+    "id": "coutts-four-pm",
+    "published": "2026-12-18T19:55:39-04:00",
+    "title": "How long was the wait at Coutts at 4 p.m.?",
+    "summary": "Compare Canada-bound traveller waits in February 2019 and February 2020. At 4 p.m. local time, the 90th percentile rose from 5 minutes to 25. Move the hour to see whether the gap holds.",
+    "path": "/borderpulse/?view=hours&place=coutts&ay=2019&by=2020&am=2&bm=2&aw=all&bw=all&hour=16",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "bc-brewery-licences",
+    "published": "2026-12-18T19:45:44-04:00",
+    "title": "How many brewery licences did Langley and Kelowna have?",
+    "summary": "B.C.’s December 16, 2026 directory lists 9 brewery licences in Langley and 21 in Kelowna. Switch to wineries to compare the cities again. A single venue can hold more than one licence.",
+    "path": "/licencestreets/bc/#date=2026-12-16&city=LANGLEY&compare=KELOWNA&type=Brewery",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "highway-three-november",
+    "published": "2026-12-18T19:44:00-04:00",
+    "title": "Two Novembers on B.C.’s Highway 3",
+    "summary": "DriveBC updates mentioned closures on 13 dates in November 2021 and four in November 2025. Open a date to read its reports. A closure mention alone can’t tell you how long traffic stopped.",
+    "path": "/roadpulse/?view=history&year=2025&road=route:Highway+3&kind=closed&season=11#hh-season",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "nova-scotia-mobile-segments",
+    "published": "2026-12-18T19:43:39-04:00",
+    "title": "Do Eastlink and Rogers cover the same stretches of road?",
+    "summary": "Of 50 road segments near Margaretsville, N.S., five listed both providers and 16 listed neither in ISED’s December 3, 2026 export. Pick another stretch to compare the listings. Reception on the road may vary.",
+    "path": "/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "iqaluit-eggs-survey",
+    "published": "2026-12-18T19:43:05-04:00",
+    "title": "What did a dozen eggs cost in Iqaluit?",
+    "summary": "Nunavut’s March surveys put a dozen large eggs at $4.16 in Iqaluit in 2013 and $5.22 in 2018. Follow a point back to its spreadsheet cell or compare a different community.",
+    "path": "/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Iqaluit&b=Nunavut&item=eggs-large#history",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "peggys-cove-wharf-light",
+    "published": "2026-12-18T19:42:18-04:00",
+    "title": "When did the light at Peggy’s Cove Wharf start flashing?",
+    "summary": "The Coast Guard listed a steady green light in 2009 and a green flash every three seconds in August 2023. Compare the editions to narrow the interval. The date of the change is unknown. For historical research only. Never use for navigation.",
+    "path": "/lightkeeper/history/#ll=486",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "ssc-restoration-october",
+    "published": "2026-12-18T19:40:50-04:00",
+    "title": "How often did federal IT service return within four hours?",
+    "summary": "In October 2026, Shared Services Canada met its four-hour restoration standard for 44.44% of critical incidents under its control. Compare the monthly result with the 60% target and the fiscal year to date.",
+    "path": "/servicepromise/incidents/#metric=ssc&month=2026-10&period=monthly",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "alberta-inspection-overlap",
+    "published": "2026-12-18T19:37:39-04:00",
+    "title": "Why does the same inspection appear in two quarters?",
+    "summary": "Of 12,546 program and inspection date pairs in Alberta’s December 2025 child care file, 10,181 also appear in September. Compare adjacent editions before counting a repeated date as a new visit.",
+    "path": "/carecompass/alberta-history/?pair=2025-12#overlap",
+    "series": "Canadian data in action"
+  },
+  {
+    "id": "garry-gravel",
+    "published": "2026-12-18T07:55:14-04:00",
+    "title": "Where do the footsteps at Lower Fort Garry lead?",
+    "summary": "In a Manitoba ghost story, staff hear footsteps on gravel but nobody arrives. Choose “Check the evidence” to compare the Men’s House with the reconstructed blacksmith shop. Which details can a Parks Canada tour settle?",
+    "path": "/hauntatlas/",
+    "series": "Five things to try"
+  },
+  {
+    "id": "gamecube-output",
+    "published": "2026-12-18T07:54:29-04:00",
+    "title": "Two GameCubes, one component cable",
+    "summary": "Look at the back of Nintendo’s North American DOL-001. Keep the TV on component and switch to DOL-101. The later console lacks Digital AV Out. Try composite to find the port both models share.",
+    "path": "/consolechronicle/#model=gc-us-001&display=component",
+    "series": "Five things to try"
+  },
+  {
+    "id": "argyle-interchange",
+    "published": "2026-12-18T07:54:21-04:00",
+    "title": "Did the Argyle interchange disappear from Nova Scotia’s plans?",
+    "summary": "The Highway 103 project is marked “Moved Out” in the 2025–26 status report. Look along the 2026–27 plan row to find it again in three later years. Each dot links to the page that lists the planned work.",
+    "path": "/roadplanhistory/#project=argyle",
+    "series": "Five things to try"
+  },
+  {
+    "id": "palm-lighthouse",
+    "published": "2026-12-18T07:53:41-04:00",
+    "title": "Can an 18 cm palm hold an 18 m lighthouse?",
+    "summary": "Move the lighthouse from 75 m to 150 m away. It looks half as tall. Choose “Move prop”, then open the side view to see why the palm moved from 75 cm to 1.5 m from the lens.",
+    "path": "/illusionlab/#scene=coast",
+    "series": "Five things to try"
+  },
+  {
+    "id": "fridge-repair-life",
+    "published": "2026-12-18T07:52:47-04:00",
+    "title": "When does a $400 fridge repair pay off?",
+    "summary": "Enter a $400 quote in the fictional fridge example. Over four years a replacement comes out $40 ahead. Give the repair one more year of life and it saves $50 instead.",
+    "path": "/repairreceipt/",
+    "series": "Five things to try"
+  },
+  {
     "id": "arcade-what-to-watch",
     "published": "2026-12-09T04:12:23-07:00",
     "title": "If your spaceship clock slows down, would you feel it?",

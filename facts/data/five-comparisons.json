@@ -1,0 +1,167 @@
+[
+  {
+    "id": "compare-barrels",
+    "topic": "Five comparisons",
+    "title": "A second barrel on two coasts",
+    "fact": "In Rain Barrel’s July 2025 simulation, a second 200 L barrel supplied 200 L more in Fort Langley and no extra water at Halifax Stanfield.",
+    "question": "With Rain Barrel’s default July 2025 garden, how much extra water did a second 200 L barrel supply at Fort Langley?",
+    "options": [
+      "0 L",
+      "200 L",
+      "268 L",
+      "468 L"
+    ],
+    "answer": "200 L",
+    "method": "Start empty, collect 80% of the daily rain from 50 m² of roof, cap storage at 200 or 400 L, then take up to 20 L each evening. Treat traces as zero. Subtract the one-barrel supply at each station from the two-barrel supply.",
+    "publisher": "Environment and Climate Change Canada",
+    "source": "https://api.weather.gc.ca/collections/climate-daily?f=html",
+    "record": "https://coolcode.ca/rainbarrel/#a=1102912&b=8202251&month=2025-07&day=8&roof=50&rate=80&capacity=200&draw=20&edition=2026-12-18",
+    "input": "https://github.com/jsdyer/rainbarrel/blob/0370c4ad8d35835934ccc9ac193c429da508c01d/web/rain-2026-12-18.json",
+    "snapshot": "July 2025 GeoMet daily rain, retrieved December 18, 2026. Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.",
+    "evidence": [
+      {
+        "label": "Fort Langley · 1 → 2",
+        "value": "268 → 468 L",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1102912&LOCAL_YEAR=2025&LOCAL_MONTH=7&limit=31"
+      },
+      {
+        "label": "Halifax · 1 → 2",
+        "value": "600 → 600 L",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2025&LOCAL_MONTH=7&limit=31"
+      }
+    ]
+  },
+  {
+    "id": "compare-plates",
+    "topic": "Five comparisons",
+    "title": "A star reverses direction along our line of sight",
+    "fact": "The helium line of Plaskett’s brighter star gave radial velocities of +200.8 and −182.6 km/s on March 10 and 18, 1922.",
+    "question": "How far apart were the helium radial velocities of Plaskett’s brighter star on plates 7282 and 7301?",
+    "options": [
+      "18.2 km/s",
+      "182.6 km/s",
+      "200.8 km/s",
+      "383.4 km/s"
+    ],
+    "answer": "383.4 km/s",
+    "method": "Subtract the negative reading from the positive one. Both measurements concern the same component of this binary system. The paper estimates uncertainty at ±10 km/s for each velocity.",
+    "publisher": "T. J. Davidge · The Astronomical Journal",
+    "source": "https://nrc-publications.canada.ca/eng/view/ft/?id=a38f0dcb-b0fd-45cd-a3f8-34470ec1a8f2#page=23",
+    "record": "https://coolcode.ca/plaskettplates/?view=published&plate=7301&line=he&period=14.40000",
+    "input": "https://github.com/jsdyer/plaskettplates/blob/27836f5afa0756cdbf5b809be4816cccaed7cbf7/web/plates.csv",
+    "snapshot": "© 2024 T. J. Davidge, The Astronomical Journal 169, 46 (2025). Adapted dates and velocities from Tables 1 and A2 under CC BY 4.0.",
+    "evidence": [
+      {
+        "label": "March 10 · 7282",
+        "value": "+200.8 km/s",
+        "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=a38f0dcb-b0fd-45cd-a3f8-34470ec1a8f2#page=23"
+      },
+      {
+        "label": "March 18 · 7301",
+        "value": "−182.6 km/s",
+        "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=a38f0dcb-b0fd-45cd-a3f8-34470ec1a8f2#page=23"
+      }
+    ]
+  },
+  {
+    "id": "compare-airports",
+    "topic": "Five comparisons",
+    "title": "Canada Day on two coasts",
+    "fact": "On Canada Day 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C.",
+    "question": "How much higher was the daily maximum at Vancouver airport than at Halifax airport on July 1, 1995?",
+    "options": [
+      "4.6 °C",
+      "6.8 °C",
+      "8.6 °C",
+      "10.6 °C"
+    ],
+    "answer": "8.6 °C",
+    "method": "Select July 1 in Decade Box and switch between the two airport stations. Compare each local day’s maximum temperature. The highs can occur at different times.",
+    "publisher": "Environment and Climate Change Canada",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items/8202250.1995.7.1?f=json",
+    "record": "https://coolcode.ca/decadebox/#date=1995-07-01&station=8202250",
+    "input": "https://github.com/jsdyer/decadebox/blob/708332777a6c123bd869afabd7c1bcd64a3a0a67/web/desk-2026-12-18.json",
+    "snapshot": "GeoMet daily observations, retrieved December 18, 2026. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Vancouver · 1108447",
+        "value": "24.6 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items/1108447.1995.7.1?f=json"
+      },
+      {
+        "label": "Halifax · 8202250",
+        "value": "16.0 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items/8202250.1995.7.1?f=json"
+      }
+    ]
+  },
+  {
+    "id": "compare-render",
+    "topic": "Five comparisons",
+    "title": "The faster machine uses more energy",
+    "fact": "In Hardware Bench’s fictional render, machine B finishes 50% more frames per hour but uses 25% more energy per frame.",
+    "question": "Machine A takes 12 seconds at 80 W per frame. What power would let machine B take 8 seconds for the same energy?",
+    "options": [
+      "80 W",
+      "100 W",
+      "120 W",
+      "150 W"
+    ],
+    "answer": "120 W",
+    "method": "Multiply mean time in seconds by power in watts. A uses 960 joules per frame. At the example’s 150 W, B uses 1,200 joules in eight seconds. Divide 960 by eight to find the power that ties.",
+    "publisher": "CoolCode · Hardware Bench method",
+    "source": "https://github.com/jsdyer/hardwarebench/blob/66f4610326ed8aec2ce916a1b3e8426fc1562c9a/README.md",
+    "record": "https://coolcode.ca/hardwarebench/",
+    "input": "https://github.com/jsdyer/hardwarebench/blob/66f4610326ed8aec2ce916a1b3e8426fc1562c9a/web/config.mjs",
+    "snapshot": "Render a frame example, reviewed December 18, 2026. Fictional mean times and wall power for the same rendering job.",
+    "evidence": [
+      {
+        "label": "A · 12 s at 80 W",
+        "value": "960 J",
+        "url": "https://github.com/jsdyer/hardwarebench/blob/66f4610326ed8aec2ce916a1b3e8426fc1562c9a/web/config.mjs"
+      },
+      {
+        "label": "B · 8 s at 150 W",
+        "value": "1,200 J",
+        "url": "https://github.com/jsdyer/hardwarebench/blob/66f4610326ed8aec2ce916a1b3e8426fc1562c9a/web/config.mjs"
+      }
+    ]
+  },
+  {
+    "id": "compare-bike",
+    "topic": "Five comparisons",
+    "title": "A surplus hides a short month",
+    "fact": "In Money Playground’s fictional bike repair budget, the year ends $160 ahead even though May falls $120 short.",
+    "question": "What monthly subscription bill makes May end at exactly zero in Money Playground’s bike repair example?",
+    "options": [
+      "$24",
+      "$76",
+      "$76.01",
+      "$100"
+    ],
+    "answer": "$76",
+    "method": "Start with $100. Two $1,125 cheques minus $2,110 of other bills and $100 of subscriptions leave $40 a month. The $420 repair in May leaves a $120 gap after five months. Saving $24 each month closes it.",
+    "publisher": "CoolCode · Money Playground method",
+    "source": "https://github.com/jsdyer/moneyplayground/blob/7e839c952f6c78d021a8b353e7ccabe9bfbce370/README.md",
+    "record": "https://coolcode.ca/moneyplayground/?scene=bike",
+    "input": "https://github.com/jsdyer/moneyplayground/blob/7e839c952f6c78d021a8b353e7ccabe9bfbce370/web/config.mjs",
+    "snapshot": "Bike repair example, reviewed December 18, 2026. Fictional Canadian dollars. The model carries monthly balances forward.",
+    "evidence": [
+      {
+        "label": "May at $100 a month",
+        "value": "−$120",
+        "url": "https://github.com/jsdyer/moneyplayground/blob/7e839c952f6c78d021a8b353e7ccabe9bfbce370/web/config.mjs"
+      },
+      {
+        "label": "May at $76 a month",
+        "value": "$0",
+        "url": "https://github.com/jsdyer/moneyplayground/blob/7e839c952f6c78d021a8b353e7ccabe9bfbce370/web/config.mjs"
+      },
+      {
+        "label": "December at $100 a month",
+        "value": "+$160",
+        "url": "https://github.com/jsdyer/moneyplayground/blob/7e839c952f6c78d021a8b353e7ccabe9bfbce370/web/config.mjs"
+      }
+    ]
+  }
+]

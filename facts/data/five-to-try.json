@@ -1,0 +1,172 @@
+[
+  {
+    "id": "try-lighthouse",
+    "topic": "Five things to try",
+    "title": "A lighthouse on your palm",
+    "fact": "In a forced perspective photo, an 18 cm hand 1.5 m from the lens can look as long as an 18 m lighthouse 150 m away looks tall.",
+    "question": "How far from the camera must an 18 cm hand be to match the apparent size of an 18 m lighthouse 150 m away?",
+    "options": [
+      "15 cm",
+      "75 cm",
+      "1.5 m",
+      "15 m"
+    ],
+    "answer": "1.5 m",
+    "method": "The hand is one hundredth the tower’s height, so use one hundredth its distance. In Illusion Lab, double the tower distance from 75 to 150 m, then choose Move prop and Side view.",
+    "publisher": "CoolCode · Illusion Lab method",
+    "source": "https://github.com/jsdyer/illusionlab/blob/5ab71ddc8ecad2775b0e78deb3e9a061c6829d3d/README.md",
+    "record": "https://coolcode.ca/illusionlab/",
+    "input": "https://github.com/jsdyer/illusionlab/blob/5ab71ddc8ecad2775b0e78deb3e9a061c6829d3d/web/model.mjs#L42-L74",
+    "snapshot": "Illusion Lab lighthouse setup, December 18, 2026. Pinhole projection with both spans parallel to the image plane.",
+    "evidence": [
+      {
+        "label": "Tower distance",
+        "value": "75 m → 150 m",
+        "url": "https://coolcode.ca/illusionlab/"
+      },
+      {
+        "label": "Hand distance",
+        "value": "75 cm → 1.5 m",
+        "url": "https://github.com/jsdyer/illusionlab/blob/5ab71ddc8ecad2775b0e78deb3e9a061c6829d3d/web/model.mjs#L42-L74"
+      }
+    ]
+  },
+  {
+    "id": "try-argyle",
+    "topic": "Five things to try",
+    "title": "A project returns to the plan",
+    "fact": "Nova Scotia marked the Argyle interchange “Moved Out” for 2025–26, then listed it for three later years starting in 2028–29.",
+    "question": "After the “Moved Out” entry for 2025–26, which year first lists the Highway 103 Argyle interchange in Nova Scotia’s 2026–27 plan?",
+    "options": [
+      "2026–27",
+      "2027–28",
+      "2028–29",
+      "2030–31"
+    ],
+    "answer": "2028–29",
+    "method": "Open Argyle in the 2026–27 edition. Compare the status on PDF page 33 with page 24 and the following two fiscal years. These listings describe plans. They do not confirm construction.",
+    "publisher": "Nova Scotia Department of Public Works",
+    "source": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=33",
+    "record": "https://coolcode.ca/roadplanhistory/#project=argyle",
+    "input": "https://github.com/jsdyer/roadplanhistory/blob/62e6b439dff693349146502ca8ae49dcf31e57a5/README.md",
+    "snapshot": "Nova Scotia highway plans for 2025–26 and 2026–27. © Province of Nova Scotia.",
+    "evidence": [
+      {
+        "label": "Earlier plan · p. 7",
+        "value": "2025–26",
+        "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2025-26.pdf#page=7"
+      },
+      {
+        "label": "Status · p. 33",
+        "value": "Moved Out",
+        "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=33"
+      },
+      {
+        "label": "Later plan · p. 24",
+        "value": "2028–29",
+        "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=24"
+      }
+    ]
+  },
+  {
+    "id": "try-fridge",
+    "topic": "Five things to try",
+    "title": "One extra year changes the answer",
+    "fact": "With a $400 fridge repair in Repair Receipt’s example, replacement wins by $40 over four years. Give the repair five years and it wins by $50.",
+    "question": "For a $400 repair lasting five years, what is the saving if replacement costs $1,200 for ten years and saves $30 a year in electricity?",
+    "options": [
+      "Repair saves $40",
+      "Replacement saves $40",
+      "Repair saves $50",
+      "Replacement saves $50"
+    ],
+    "answer": "Repair saves $50",
+    "method": "Spread $1,200 over ten years and subtract $30 in annual power savings. Each year of service is worth $90 in the comparison. Five years gives $450 against the $400 quote. Cash due today differs.",
+    "publisher": "CoolCode · Repair Receipt method",
+    "source": "https://github.com/jsdyer/repairreceipt/blob/e0af342c52da8c3480b2cde3dc205b1c4d263811/README.md",
+    "record": "https://coolcode.ca/repairreceipt/",
+    "input": "https://github.com/jsdyer/repairreceipt/blob/e0af342c52da8c3480b2cde3dc205b1c4d263811/web/model.mjs#L55-L76",
+    "snapshot": "Repair Receipt’s fictional refrigerator example, December 18, 2026. Canadian dollars. No price forecast.",
+    "evidence": [
+      {
+        "label": "Four-year break-even quote",
+        "value": "$360",
+        "url": "https://coolcode.ca/repairreceipt/"
+      },
+      {
+        "label": "Five-year break-even quote",
+        "value": "$450",
+        "url": "https://github.com/jsdyer/repairreceipt/blob/e0af342c52da8c3480b2cde3dc205b1c4d263811/web/model.mjs#L55-L76"
+      }
+    ]
+  },
+  {
+    "id": "try-gamecube",
+    "topic": "Five things to try",
+    "title": "The missing socket",
+    "fact": "The North American GameCube DOL-001 has a Digital AV Out socket for Nintendo’s component cable. The DOL-101 lacks that socket.",
+    "question": "Which connection for Nintendo’s component cable disappeared from the North American GameCube DOL-101?",
+    "options": [
+      "Analog AV Out",
+      "Digital AV Out",
+      "HDMI",
+      "RF Out"
+    ],
+    "answer": "Digital AV Out",
+    "method": "Compare the rear connectors on the two stock models with the TV set to component. Switch to composite to see the connection both support. The comparison excludes modifications and external conversion.",
+    "publisher": "Nintendo",
+    "source": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/gcn101_manual_english#page=8",
+    "record": "https://coolcode.ca/consolechronicle/#model=gc-us-001&display=component&compare=gc-us-101",
+    "input": "https://github.com/jsdyer/consolechronicle/blob/2f06a7c766f7dd10ee65ffa4f9c87da435af51b7/README.md",
+    "snapshot": "North American stock hardware. Nintendo GameCube manual, printed pages 8–9. Checked December 18, 2026.",
+    "evidence": [
+      {
+        "label": "DOL-001",
+        "value": "Digital AV Out",
+        "url": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/gcn101_manual_english#page=8"
+      },
+      {
+        "label": "DOL-101",
+        "value": "Analog AV Out only",
+        "url": "https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/gcn101_manual_english#page=8"
+      }
+    ]
+  },
+  {
+    "id": "try-garry",
+    "topic": "Five things to try",
+    "title": "Three footsteps at Lower Fort Garry",
+    "fact": "The blacksmith’s bedroom in Lower Fort Garry’s ghost story points to the Men’s House, stop 13 on the tour. The workshop is stop 6.",
+    "question": "Which stop on the Lower Fort Garry tour identifies the residence connected with the blacksmith’s bedroom in the ghost story?",
+    "options": [
+      "Stop 3",
+      "Stop 6",
+      "Stop 10",
+      "Stop 13"
+    ],
+    "answer": "Stop 13",
+    "method": "Read the setting in the Three-step Ghost, then locate the residence and the workshop in the tour guide. The guide identifies the buildings. It cannot establish a supernatural cause.",
+    "publisher": "Parks Canada",
+    "source": "https://parks.canada.ca/lhn-nhs/mb/fortgarry/activ/interpretation/autoguide-selfguided",
+    "record": "https://coolcode.ca/hauntatlas/#garry",
+    "input": "https://github.com/jsdyer/hauntatlas/blob/cec35649fd0d857dbe1280b8940167f6c1ed07e2/README.md",
+    "snapshot": "Parks Canada’s Three-step Ghost and self-guided tour of Lower Fort Garry. Checked December 18, 2026.",
+    "evidence": [
+      {
+        "label": "Story clue",
+        "value": "Blacksmith’s bedroom",
+        "url": "https://parks.canada.ca/lhn-nhs/mb/fortgarry/culture/blog/effrayante-spooky"
+      },
+      {
+        "label": "Men’s House",
+        "value": "Stop 13",
+        "url": "https://parks.canada.ca/lhn-nhs/mb/fortgarry/activ/interpretation/autoguide-selfguided"
+      },
+      {
+        "label": "Workshop",
+        "value": "Stop 6",
+        "url": "https://parks.canada.ca/lhn-nhs/mb/fortgarry/activ/interpretation/autoguide-selfguided"
+      }
+    ]
+  }
+]

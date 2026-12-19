@@ -11,9 +11,26 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build
 import visual_gallery as gallery
 import interactive_canada as play
+import preview_shelves
 
 
 class GalleryTests(unittest.TestCase):
+    def test_compact_homepage_picks_can_appear_without_full_notices(self):
+        # The three initial choices bypass the filter for the rest of the rotation.
+        assets = {}
+
+        def save(name, data):
+            assets[name] = data
+            return name
+
+        preview_shelves.gallery_picks(ROOT, save)
+        picks = json.loads(assets['gallery-picks.json'])
+        data = json.loads((ROOT / 'data/visual-gallery.json').read_text())
+        ids = {card['href']: card['id'] for card in data['cards']}
+        keys = [ids[pick['href']] for pick in picks]
+        self.assertEqual(keys[:3], data['featured'])
+        self.assertFalse(set(keys).intersection(gallery.FULL_NOTICES))
+
     def test_a_guide_cannot_claim_another_tools_picture(self):
         tools = [{"access": "browser", "id": "desk", "url": "/desk/",
                   "use_cases": [{"path": "archive/"}]}]

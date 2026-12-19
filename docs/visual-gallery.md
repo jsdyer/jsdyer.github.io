@@ -502,3 +502,44 @@ Use the linked example at 1040 CSS pixels wide unless otherwise noted. Keep any 
 - `wordweave` at 1040 px, y=0.
 - `workplacesafety` at 1040 px, show Ontario stop orders for construction and manufacturing, y=991.
 - `wrongdoings` at 1040 px, show search suggestions and institution filters, y=66.
+
+## December 18 · Comparing editions and exploring individual records
+
+Use each card’s saved URL from `data/visual-gallery.json`. Wait for the indicated result and the page fonts. These captures used Chromium in light mode with reduced motion, 1× resolution and a 1020 px high viewport unless specified. The clip starts at document coordinates (x, y) in CSS pixels. Keep the 8:5 ratio and export at 720 × 450.
+
+| Preview | Viewport width | Clip x, y, width | What to check |
+| --- | ---: | --- | --- |
+| `garry-footsteps` | 1030 | 47, 248, 936 | Manitoba and the Men’s House account |
+| `iqaluit-eggs` | 1030 | 115, 547, 800 | Six paired March surveys with 2017 reversed |
+| `welllayers` | 1100 | 34, 1534, 1032 | Two Alberta logs with the marker at 10 m |
+| `lightkeeper-history` | 1030 | 15, 429, 1000 | Atlantic LL 486, 2009 and January 2026 |
+| `highway3-november` | 1300 | 18, 1179, 1264 | Highway 3 closure mentions by date in November |
+| `mailpath` | 1030 | 18, 963, 992 | Only the built-in fictional sample, redacted view open |
+| `bc-wineries` | 1030 | 51, 737, 928 | Winery by address city, including unmapped places in the ranking |
+| `border-standards` | 1300 | 2, 355, 1296 | August 2025 at Douglas, 86.83% |
+| `canopycensus` | 1030 | 3, 278, 1024 | Fort to Fort Trail, 30 m, 47 records |
+| `carecompass-overlap` | 1030 | 15, 1256, 1000 | Alberta totals only, December 2025 compared with September |
+| `mobile-overlap` | 1030 | 11, 963, 1008 | Street tiles off, road 606760, five segments shared by both providers |
+| `coutts-february` | 1300 | 30, 933, 1240 | February 2019 and 2020 at 16:00 local time |
+
+For `federal-it-incidents`, use a 1450 × 1160 viewport at 2× resolution and wait for the monthly calendar. Capture the October 2026 result panel starting 119 px to its left and 6 px above, with the panel width plus 238 px.
+
+Keep examples requiring a full source notice in `FULL_NOTICES` in `scripts/visual_gallery.py`. The compact homepage has no room for these notices. Choose featured examples that can appear there and run `python3 -m unittest discover -s tests -p 'test_visual_gallery.py'` after changing the selection.
+
+## December 18 · Eleven more illustrated topic tasks
+
+Open each card’s saved URL in a 1030 × 1020 CSS pixel browser at 1×. Use light mode and reduced motion. Capture at the document coordinates below, then export the same 8:5 WebP as above. The examples reflect December 18, 2026. Check the dates on a fresh capture before updating the image text, especially for the ferry, payment calendar and partial months.
+
+| Preview | Clip x, y, width | Selection |
+| --- | --- | --- |
+| `namewaves` | 11, 310, 1008 | Nova Scotia’s published ranks for Jeffrey |
+| `basketmath` | 13, 293, 1000 | Invented detergent prices for 30 loads |
+| `seabusclock` | 27, 51, 976 | Lonsdale Quay morning schedule |
+| `bankrates` | 15, 1228, 1000 | Weekly prime dots and the policy target |
+| `oldnews-oddities` | 115, 368, 800 | Citation list only, starting with the Franklin newspaper |
+| `subscriptionaudit` | 15, 522, 1000 | Built-in four-week fitness example |
+| `bikecounts` | 15, 425, 1000 | Macdonald Bridge inbound monthly counts and reporting days |
+| `splittab` | 3, 1280, 1024 | Fictional weekend example with a $240 group total |
+| `benefitcalendar` | 15, 417, 1000 | CPP payment calendar |
+| `fxreceipt` | 83, 403, 864 | Disable external requests for the saved Bank of Canada example dated December 3 |
+| `salestax` | 15, 47, 1000 | Reverse HST example for a $114 total in Nova Scotia |

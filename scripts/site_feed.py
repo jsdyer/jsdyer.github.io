@@ -224,6 +224,16 @@ def records(root, stage, tools, categories):
             ],
         )
     for r in news_preview.entries(root):
+        # Keep the exact deep link. A release may show a different example
+        # from the gallery or the project's latest public-source question.
+        url = local(r["url"])
+        slug = urlsplit(url).path.split("/")[1]
+        extra = {}
+        if slug in names:
+            extra.update(owner=slug, label=names[slug])
+        if series := r.get("series"):
+            extra["series"] = series
+            extra["label"] = " · ".join(filter(None, [extra.get("label"), series]))
         yield dict(
             id="news-" + r["key"],
             kind="news",
@@ -231,11 +241,12 @@ def records(root, stage, tools, categories):
             date=r["date"].date().isoformat(),
             title=r["title"],
             text=r["summary"],
-            url=local(r["url"]),
+            url=url,
             action=(
                 "Read Field Note" if r["kind"] == "Field Note" else "Explore the update"
             ),
             links=[["Site news", "/news/#" + r["key"]]],
+            **extra,
         )
     for r in read(stage / "latest/items.json")["items"]:
         yield dict(

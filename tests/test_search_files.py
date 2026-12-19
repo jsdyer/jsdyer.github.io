@@ -7,9 +7,55 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import render_datasets, source_check_time, write_search_files, write_topics
+from render_guide_previews import card_for, with_card
 
 
 class SearchFilesTests(unittest.TestCase):
+    def test_topic_lists_match_public_tasks_and_keep_presets_out_of_page_urls(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            (root / "templates").mkdir()
+            (root / "templates/topic.html").write_text("{{TOPIC_SCHEMA}}")
+            label = 'Try "east" & </script>'
+            selection = "?place=ns&time=12:30#history"
+            task = {"tool": "sample", "label": label, "help": "Select a year.", "selection": selection}
+            (root / "data/topics.json").write_text(json.dumps({"local": {
+                "title": "Local", "intro": "Explore.", "tasks": [task]}}))
+            write_topics(root, [{"id": "sample", "url": "/sample/", "access": "browser"}], root)
+            source = (root / "topics/local/index.html").read_text()
+            self.assertNotIn("</script>", source)
+            schema = json.loads(source)
+            self.assertEqual(schema["url"], "https://coolcode.ca/topics/local/")
+            self.assertEqual([entry["name"] for entry in schema["breadcrumb"]["itemListElement"]],
+                             ["CoolCode", "Topics", "Local"])
+            self.assertEqual(schema["mainEntity"]["itemListElement"], [
+                {"@type": "ListItem", "position": 1, "name": label,
+                 "url": "https://coolcode.ca/sample/" + selection}])
+            index = json.loads((root / "topics/index.html").read_text())
+            self.assertEqual(index["mainEntity"]["itemListElement"][-1]["url"], schema["url"])
+            self.assertEqual(len(index["breadcrumb"]["itemListElement"]), 2)
+
+    def test_discovery_previews_keep_curated_images_and_existing_summaries(self):
+        row = {"title": "Fish & birds", "group": "Topics", "path": "/topics/nature/"}
+        base = ('<meta name="description" content="Nature">'
+                '<meta property="og:description" content="A walk outside">'
+                '<meta name="twitter:card" content="summary">')
+        self.assertIsNone(card_for(base + '<meta name="robots" content="noindex">', "", row))
+        self.assertIsNone(card_for(base + '<meta property="og:image" content="/custom.png">', "", row))
+        self.assertIsNone(card_for(base + '<meta\n property="og:image"\n content="/custom.png">', "", row))
+        head = base + '<meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">'
+        card = card_for(head, '<h2><a href="/fish/">Catch &amp; release</a></h2>', row)
+        self.assertIn("Catch & release", card["detail"])
+        result = with_card(head, row, card, "https://coolcode.ca/assets/card.jpg")
+        self.assertNotIn("coolcode-share.png", result)
+        self.assertIn("Fish &amp; birds", result)
+        self.assertIn("Catch &amp; release", result)
+        self.assertIn("A walk outside", result)
+        for name in ("og:image", "twitter:card", "og:description", "og:image:alt"):
+            self.assertEqual(result.count(f'"{name}"'), 1)
+        self.assertIsNone(card_for(result, "", row))
+
     def test_topic_guide_must_resolve_to_a_real_article(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

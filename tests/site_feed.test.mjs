@@ -147,6 +147,18 @@ test("reviewed independent charts stay in the full mix and reopen there", () => 
 
 import { breakdown, narrow, selections, byKind } from "../assets/feed/breakdown.mjs";
 
+test("news series share the same cards and combine with month filters", () => {
+  const rows = make("news", 4);
+  rows[0].series = rows[1].series = "Five things to try";
+  rows[1].date = "2025-02-01";
+  rows[2].series = "Canadian data in action";
+  const params = new URLSearchParams("series=Five+things+to+try&month=2025-01");
+  const filters = selections("news", params);
+  assert.deepEqual(narrow(rows, filters), [rows[0]]);
+  assert.deepEqual(narrow(rows, { series: "Other news" }), [rows[3]]);
+  assert.deepEqual(selections("charts", params), {});
+});
+
 test("breakdowns count actual cards and intersect collection, source and subject", () => {
   const rows = charts({
     groups: {

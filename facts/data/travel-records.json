@@ -1,0 +1,175 @@
+[
+  {
+    "id": "travel-wharf",
+    "topic": "Roads, signals and crossings",
+    "title": "The green light that changed its rhythm",
+    "fact": "At Peggy’s Cove Wharf, the Coast Guard listed a steady green light in 2009 and a green flash every three seconds in August 2023. Historical only.",
+    "question": "How often did the August 2023 List of Lights show a green flash at Peggy’s Cove Wharf?",
+    "options": [
+      "Every second",
+      "Every 3 seconds",
+      "Every 7 seconds",
+      "Steady green"
+    ],
+    "answer": "Every 3 seconds",
+    "method": "Follow Atlantic light 486, the wharf light, across both editions. F means fixed and Fl means flashing. The gap leaves the date of the change unknown. Never use this history for navigation.",
+    "publisher": "Canadian Coast Guard",
+    "source": "https://www.publications.gc.ca/site/eng/9.507432/publication.html",
+    "record": "https://coolcode.ca/lightkeeper/history/#ll=486",
+    "input": "https://github.com/jsdyer/lightkeeper/blob/7eab7b3290f4c484fc73cb0ebf27aa703e9dcee0/web/history/atlantic.json",
+    "snapshot": "Atlantic Coast List of Lights, LL 486. Historical excerpts only. Never use for navigation. Contains information published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the Canadian Coast Guard Open Information Licence. This Information is available in its original format for free download on the Canadian Coast Guard website and the Monthly Edition of the Notices to Mariners (NOTMAR) website.",
+    "evidence": [
+      {
+        "label": "2009 · PDF p. 68",
+        "value": "F G",
+        "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2009-eng.pdf#page=68"
+      },
+      {
+        "label": "August 2023 · PDF p. 82",
+        "value": "Fl G 3s",
+        "url": "https://publications.gc.ca/collections/collection_2023/mpo-dfo/Fs151-9-2023-08-eng.pdf#page=82"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "travel-highway-three",
+    "topic": "Roads, signals and crossings",
+    "title": "A calendar of closure mentions",
+    "fact": "DriveBC updates mentioned closures on BC Highway 3 on 13 dates in November 2021 and four in November 2025.",
+    "question": "On how many fewer dates did DriveBC updates mention closures on Highway 3 in November 2025 than in November 2021?",
+    "options": [
+      "4",
+      "9",
+      "13",
+      "17"
+    ],
+    "answer": "9",
+    "method": "Count each November date once across every section of Highway 3 if an update mentioned a closure. Repeated updates on a date add no extra days. Closure duration remains unknown.",
+    "publisher": "Government of British Columbia",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/historical-drivebc-events",
+    "record": "https://coolcode.ca/roadpulse/?view=history&year=2025&road=route:Highway+3&kind=closed&season=11#hh-season",
+    "input": "https://github.com/jsdyer/roadpulse/blob/04fb13238dee1c8d768cd55ae5738f1253401445/web/data/highways/months.json",
+    "snapshot": "Historical DriveBC Events, 2021 and 2025 CSVs. Contains information licensed under the Open Government Licence – British Columbia.",
+    "evidence": [
+      {
+        "label": "November 2021",
+        "value": "13 dates",
+        "url": "https://catalogue.data.gov.bc.ca/dataset/cdf6ab31-fa03-479a-b6e0-f9a0c71edf91/resource/f5b630b6-e1d3-4368-973a-248c3ca26175/download/drivebc_events_hist_2021.csv"
+      },
+      {
+        "label": "November 2025",
+        "value": "4 dates",
+        "url": "https://catalogue.data.gov.bc.ca/dataset/cdf6ab31-fa03-479a-b6e0-f9a0c71edf91/resource/e402a618-8368-4f2d-a376-88cfddbe0d2a/download/drivebc_events_hist_2025.csv"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "travel-peace-arch",
+    "topic": "Roads, signals and crossings",
+    "title": "An August at Peace Arch",
+    "fact": "At Douglas (Peace Arch), the CBSA reported meeting its service standard 86.83% of the time in August 2025, up from 85.75% in August 2024.",
+    "question": "By how many percentage points did the share of time meeting the service standard at Douglas (Peace Arch) rise from August 2024 to August 2025?",
+    "options": [
+      "0.08",
+      "1.08",
+      "1.80",
+      "10.80"
+    ],
+    "answer": "1.08",
+    "method": "Subtract the earlier August percentage from the later one for this crossing. These values measure the share of time meeting the standard. They cannot tell you how many minutes an individual waited.",
+    "publisher": "Canada Border Services Agency",
+    "source": "https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+    "record": "https://coolcode.ca/borderpulse/?view=standards&port=douglas-peace-arch&month=2025-08",
+    "input": "https://github.com/jsdyer/borderpulse/blob/430f55eb51970fc5ed38ad0195c7b0fdeb8d0de0/web/patterns/standards.json",
+    "snapshot": "CBSA historical border wait times, April 2019 to October 2025. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "August 2024",
+        "value": "85.75%",
+        "url": "https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/2b5853e4-41b4-4858-86dd-38012e30d5b8/download/land-bwt-opengov-en.csv"
+      },
+      {
+        "label": "August 2025",
+        "value": "86.83%",
+        "url": "https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/2b5853e4-41b4-4858-86dd-38012e30d5b8/download/land-bwt-opengov-en.csv"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "travel-margaretsville",
+    "topic": "Roads, signals and crossings",
+    "title": "Where the two providers overlap",
+    "fact": "Of 50 road segments with mobile listings near Margaretsville, NS, five listed both Eastlink and Rogers in ISED’s December 3, 2026 file.",
+    "question": "How many of the 50 segments with a mobile listing within 1.5 km of the Margaretsville example listed both Eastlink and Rogers on December 3, 2026?",
+    "options": [
+      "5",
+      "12",
+      "16",
+      "17"
+    ],
+    "answer": "5",
+    "method": "Use 45.04708, −65.06342 as the centre. Count each listed segment within 1.5 km once. Subtract the three groups missing one or both companies from 50. Other providers may serve any group.",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "source": "https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44",
+    "record": "https://coolcode.ca/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers",
+    "input": "https://github.com/jsdyer/broadbandatlas/blob/169c7d385682e90467a2f2d3c40d0995ab2bbbec/README.md",
+    "snapshot": "ISED ISP Roads, Nova Scotia file dated December 3, 2026. Provider listings alone cannot establish signal strength or speed. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Eastlink without Rogers",
+        "value": "12",
+        "url": "https://coolcode.ca/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
+      },
+      {
+        "label": "Rogers without Eastlink",
+        "value": "17",
+        "url": "https://coolcode.ca/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
+      },
+      {
+        "label": "Neither of these two",
+        "value": "16",
+        "url": "https://coolcode.ca/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
+      },
+      {
+        "label": "All listed segments",
+        "value": "50",
+        "url": "https://ised-isde.canada.ca/app/scr/sittibc/web/api/openData/ISProads_routesFSI.zip"
+      }
+    ]
+  },
+  {
+    "id": "travel-mobile-rows",
+    "topic": "Roads, signals and crossings",
+    "title": "One road, several listings",
+    "fact": "ISED’s December 3, 2026 Nova Scotia mobile file had 598,595 provider rows for 172,928 distinct road segments.",
+    "question": "How many distinct Nova Scotia road segments appeared in ISED’s 598,595 Mobile Wireless rows dated December 3, 2026?",
+    "options": [
+      "106,300",
+      "157,265",
+      "172,928",
+      "598,595"
+    ],
+    "answer": "172,928",
+    "method": "Filter the Nova Scotia ISP Roads layer to Mobile Wireless. Count distinct road_id_route values. Several providers can list the same segment. The file omits roads with no such listing from this count.",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "source": "https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9/resource/49dbc541-227e-4462-9bf9-b50f60053e44",
+    "record": "https://coolcode.ca/broadbandatlas/#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers",
+    "input": "https://github.com/jsdyer/broadbandatlas/blob/169c7d385682e90467a2f2d3c40d0995ab2bbbec/history/mobile.json",
+    "snapshot": "ISED ISP Roads, Nova Scotia file dated December 3, 2026. Provider listings alone cannot establish signal strength or speed. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Mobile Wireless rows",
+        "value": "598,595",
+        "url": "https://ised-isde.canada.ca/app/scr/sittibc/web/api/openData/ISProads_routesFSI.zip"
+      },
+      {
+        "label": "Distinct segment IDs",
+        "value": "172,928",
+        "url": "https://github.com/jsdyer/broadbandatlas/blob/169c7d385682e90467a2f2d3c40d0995ab2bbbec/history/mobile.json"
+      }
+    ]
+  }
+]

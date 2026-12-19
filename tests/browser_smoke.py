@@ -42,6 +42,8 @@ from network_replies_browser import check_network_replies
 from copies_browser import check_copies
 from orion_browser import check_orion
 from oil_browser import check_oil
+from fresh_visuals_browser import check_fresh_visuals
+from downpour_browser import check_downpour
 from home_preview_browser import check_home_preview
 from v2_opening_browser import check_v2_opening
 from v2_picks_browser import check_v2_picks
@@ -357,6 +359,8 @@ def main():
                 check(browser, url)
             print("Starting check_home_preview", flush=True)
             check_home_preview(browser, url)
+            check_fresh_visuals(browser, url)
+            check_downpour(browser, url)
             check_v2_opening(browser, url)
             check_v2_picks(browser, url)
             check_personal(browser, url)

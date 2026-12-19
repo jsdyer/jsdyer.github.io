@@ -1,0 +1,183 @@
+[
+  {
+    "id": "basket-eggs",
+    "topic": "Nunavut food prices",
+    "title": "A price that came back",
+    "fact": "A dozen large eggs in Iqaluit cost $4.12 in both the March 2014 and March 2017 surveys. In between, the March 2015 figure reached $5.51.",
+    "question": "Which two March surveys had the same price for a dozen large eggs in Iqaluit?",
+    "options": [
+      "2013 and 2018",
+      "2014 and 2017",
+      "2015 and 2016",
+      "2016 and 2018"
+    ],
+    "answer": "2014 and 2017",
+    "method": "Read the Iqaluit column for 12 large eggs in all six March surveys. Only $4.12 occurs twice. These snapshots leave prices between surveys unknown.",
+    "publisher": "Nunavut Bureau of Statistics",
+    "source": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx",
+    "record": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Iqaluit&b=Nunavut&item=eggs-large#history",
+    "input": "https://github.com/jsdyer/priceatlas/blob/ef4f5a64d1b18618b6865d13c1671f94d645c257/data/nunavut-archive.json",
+    "snapshot": "Nunavut Food Price Survey, March snapshots in Canadian dollars, 2013–18. Copyright © Government of Nunavut. Independent non-commercial use. No endorsement implied.",
+    "evidence": [
+      {
+        "label": "Iqaluit 2013 · F7",
+        "value": "$4.16",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2014-2013_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_5.xlsx"
+      },
+      {
+        "label": "Iqaluit 2014 · J7",
+        "value": "$4.12",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2015-2014_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_5.xlsx"
+      },
+      {
+        "label": "Iqaluit 2015 · J7",
+        "value": "$5.51",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2016-2015_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_1.xlsx"
+      },
+      {
+        "label": "Iqaluit 2016 · I7",
+        "value": "$4.74",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2016-2015_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_1.xlsx"
+      },
+      {
+        "label": "Iqaluit 2017 · I7",
+        "value": "$4.12",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      },
+      {
+        "label": "Iqaluit 2018 · J7",
+        "value": "$5.22",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "basket-milk",
+    "topic": "Nunavut food prices",
+    "title": "Two litres, two communities",
+    "fact": "In March 2015, Nunavut’s survey put two litres of 2% milk at $7.81 in Iqaluit and $3.37 in Rankin Inlet, a gap of $4.44.",
+    "question": "What was the gap between Iqaluit and Rankin Inlet for two litres of 2% milk in the March 2015 survey?",
+    "options": [
+      "$2.22",
+      "$3.37",
+      "$4.44",
+      "$7.81"
+    ],
+    "answer": "$4.44",
+    "method": "Subtract Rankin Inlet’s price from Iqaluit’s for the same size and month. Check the Kivalliq and Baffin worksheets separately. These figures do not explain the difference.",
+    "publisher": "Nunavut Bureau of Statistics",
+    "source": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2016-2015_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_1.xlsx",
+    "record": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Iqaluit&b=Rankin+Inlet&item=milk-2#history",
+    "input": "https://github.com/jsdyer/priceatlas/blob/ef4f5a64d1b18618b6865d13c1671f94d645c257/data/nunavut-archive.json",
+    "snapshot": "Nunavut Food Price Survey, March snapshots in Canadian dollars, 2013–18. Copyright © Government of Nunavut. Independent non-commercial use. No endorsement implied.",
+    "evidence": [
+      {
+        "label": "Iqaluit 2015 · J5",
+        "value": "$7.81",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2016-2015_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_1.xlsx"
+      },
+      {
+        "label": "Rankin Inlet 2015 · L5",
+        "value": "$3.37",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2016-2015_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_1.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "basket-bread",
+    "topic": "Nunavut food prices",
+    "title": "A cheaper loaf in Arctic Bay",
+    "fact": "Nunavut’s March survey recorded a 570 g loaf of white bread at $3.99 in Arctic Bay in 2013 and $2.49 there in 2018.",
+    "question": "How much less did a 570 g loaf of white bread cost in Arctic Bay in the March 2018 survey than in March 2013?",
+    "options": [
+      "$0.50",
+      "$1.00",
+      "$1.50",
+      "$2.49"
+    ],
+    "answer": "$1.50",
+    "method": "Subtract the 2018 price from the 2013 price for the same loaf. This compares the two endpoints in dollars of the day. The intervening prices moved in both directions.",
+    "publisher": "Nunavut Bureau of Statistics",
+    "source": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx",
+    "record": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Arctic+Bay&b=Nunavut&item=white-bread#history",
+    "input": "https://github.com/jsdyer/priceatlas/blob/ef4f5a64d1b18618b6865d13c1671f94d645c257/data/nunavut-archive.json",
+    "snapshot": "Nunavut Food Price Survey, March snapshots in Canadian dollars, 2013–18. Copyright © Government of Nunavut. Independent non-commercial use. No endorsement implied.",
+    "evidence": [
+      {
+        "label": "Arctic Bay 2013 · J21",
+        "value": "$3.99",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2014-2013_nunavut_food_price_survey_comparison_of_24_select_food_items_basket_5.xlsx"
+      },
+      {
+        "label": "Arctic Bay 2018 · T21",
+        "value": "$2.49",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "basket-apples",
+    "topic": "Nunavut food prices",
+    "title": "Apples by the kilogram",
+    "fact": "The March 2018 survey put apples at $9.61 per kilogram in Iqaluit, $1.20 above the published Nunavut average.",
+    "question": "What was the published Nunavut average per kilogram for apples in March 2018?",
+    "options": [
+      "$7.41",
+      "$8.41",
+      "$9.61",
+      "$10.81"
+    ],
+    "answer": "$8.41",
+    "method": "Read the Nunavut Average column on the Qikiqtaaluk sheet and subtract it from Iqaluit’s price per kilogram. Use the published average directly. No new weighting is applied.",
+    "publisher": "Nunavut Bureau of Statistics",
+    "source": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx",
+    "record": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Iqaluit&b=Nunavut&item=apples#history",
+    "input": "https://github.com/jsdyer/priceatlas/blob/ef4f5a64d1b18618b6865d13c1671f94d645c257/data/nunavut-archive.json",
+    "snapshot": "Nunavut Food Price Survey, March snapshots in Canadian dollars, 2013–18. Copyright © Government of Nunavut. Independent non-commercial use. No endorsement implied.",
+    "evidence": [
+      {
+        "label": "Iqaluit 2018 · J22",
+        "value": "$9.61",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      },
+      {
+        "label": "Nunavut 2018 · AF22",
+        "value": "$8.41",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "basket-potatoes",
+    "topic": "Nunavut food prices",
+    "title": "One bag of potatoes",
+    "fact": "In March 2018, the survey price for 2.27 kg of potatoes was $5.19 in Arctic Bay and $8.79 in Rankin Inlet.",
+    "question": "Which community had the lower March 2018 survey price for 2.27 kg of potatoes, and by how much?",
+    "options": [
+      "Rankin Inlet by $3.60",
+      "Arctic Bay by $3.60",
+      "Rankin Inlet by $2.60",
+      "Arctic Bay by $2.60"
+    ],
+    "answer": "Arctic Bay by $3.60",
+    "method": "Compare the 2.27 kg bags on the Qikiqtaaluk and Kivalliq sheets. Subtract $5.19 from $8.79. The difference concerns a single item in this survey.",
+    "publisher": "Nunavut Bureau of Statistics",
+    "source": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx",
+    "record": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/?a=Arctic+Bay&b=Rankin+Inlet&item=potatoes#history",
+    "input": "https://github.com/jsdyer/priceatlas/blob/ef4f5a64d1b18618b6865d13c1671f94d645c257/data/nunavut-archive.json",
+    "snapshot": "Nunavut Food Price Survey, March snapshots in Canadian dollars, 2013–18. Copyright © Government of Nunavut. Independent non-commercial use. No endorsement implied.",
+    "evidence": [
+      {
+        "label": "Arctic Bay 2018 · T25",
+        "value": "$5.19",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      },
+      {
+        "label": "Rankin Inlet 2018 · L25",
+        "value": "$8.79",
+        "url": "https://www.gov.nu.ca/sites/default/files/documents/2022-11/2018-2017_nunavut_food_price_survey_-_comparison_of_24_select_food_items_basket.xlsx"
+      }
+    ]
+  }
+]

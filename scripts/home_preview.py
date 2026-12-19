@@ -20,6 +20,14 @@ FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
+    ("perspective", "Lighthouse trick", "Can you hold", "a lighthouse?",
+     "Line up an 18-metre tower with an 18-centimetre hand. Double the distance to the lighthouse, then try to make them match again."),
+    ("downpour", "Rain barrel", "How much rain", "fills a barrel?",
+     "Try a July downpour in Fort Langley, B.C. Change the roof area or tank size to see how many litres spill."),
+    ("fixorreplace", "Fridge repair", "Is one extra year", "worth the repair?",
+     "A fridge needs a $400 fix. Compare four more years of use with five, then try a different quote. Watch when the cheaper option changes."),
+    ("crossingclock", "Border standards", "How often did the border", "meet its wait standard?",
+     "Start at Peace Arch in August 2025. Compare the share of time within the service standard a year earlier, or choose another Canadian crossing."),
     ("holidays", "Holiday calendars", "Same Monday,", "different holiday?",
      "Flip between two Canadian calendars. Find the days they share, the ones only one lists and the holidays that change names across a border."),
     ("oil", "100 barrels", "How do 100 barrels", "leave Canada?",
@@ -93,6 +101,7 @@ PLAY_IDS = tuple(row[0] for row in interactive_canada.EXHIBITS)
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
+    "New to explore": ("perspective", "downpour", "fixorreplace", "crossingclock"),
     "Interactive Canada": PLAY_IDS,
     "Places & journeys": ("shopfronts", "harbour", "wrecks", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
@@ -203,7 +212,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         return filename
 
     page = page.replace("{{GALLERY_PICKS}}", preview_shelves.gallery_picks(root, save_versioned))
-    page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root)))
+    page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root, EXHIBITS)))
     page = page.replace("{{FACT_BAR}}", preview_factbar.build(root, save_versioned))
     covers = []
     for key, item in curiosity.featured():
@@ -271,6 +280,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
                 "CoolCode.ca is an independent Canadian project. Explore public data with free tools, maps and calculators. Check the original sources and read the code on GitHub.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else home_title,
+            "NEW_VISUALS": " ".join(f'<a href="/{slug}/">{escape(label)}</a>'
+                                    for slug, label, *_ in EXHIBITS if slug in PICKER_GROUPS["New to explore"]),
             "ROOT_PREFIX": prefix, "DISCUSSION_VIEW": selected, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }
         view_tokens["VISUAL_PANELS"] = "\n".join(

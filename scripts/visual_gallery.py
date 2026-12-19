@@ -12,7 +12,49 @@ ORIGIN = 'https://coolcode.ca'
 ROUTE = '/topics/visual-data-tools/'
 ASSETS = '/assets/visual-data-tools/'
 KINDS = {'time':'Changes over time', 'map':'Maps and places', 'compare':'Side-by-side comparisons', 'model':'Interactive models'}
+OGL_CANADA = ('Contains information licensed under the '
+              '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.')
+OGL_BC = ('Contains information licensed under the '
+          '<a href="https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf">Open Government Licence – British Columbia</a>.')
+OGL_ALBERTA = ('Contains information licensed under the '
+               '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'namewaves': ('Nova Scotia Vital Statistics, Top Twenty Baby Names. Contains information licensed under the '
+                  '<a href="https://novascotia.ca/opendata/licence.asp">Open Government Licence – Nova Scotia</a>.'),
+    'bikecounts': ('Bicycle counts from Halifax Regional Municipality, used under the '
+                   '<a href="https://www.halifax.ca/home/open-data/open-data-licence">Open Data Licence</a>.'),
+    'seabusclock': ('Route and arrival data used in this product or service is provided by permission of TransLink. '
+                    'TransLink assumes no responsibility for the accuracy or currency of the Data used in this product '
+                    'or service. <a href="https://www.translink.ca/about-us/doing-business-with-translink/'
+                    'app-developer-resources/gtfs/gtfs-data">Schedule and terms</a>.'),
+    'oldnews-oddities': ('Historic newspaper citations from the Library of Congress, '
+                         '<a href="https://www.loc.gov/collections/chronicling-america/">Chronicling America</a>.'),
+    'bankrates': ('Bank of Canada, Valet series. Chart by CoolCode. '
+                  '<a href="https://www.bankofcanada.ca/terms/">Bank of Canada terms of use</a>.'),
+    'fxreceipt': ('Bank of Canada exchange rate observations. Calculation by CoolCode. '
+                  '<a href="https://www.bankofcanada.ca/terms/">Bank of Canada terms of use</a>.'),
+    'benefitcalendar': ('Source · Government of Canada '
+                        '<a href="https://www.canada.ca/en/services/benefits/calendar.html">benefit payment dates</a>.'),
+    'iqaluit-eggs': ('Nunavut Food Price Survey. <a href="https://www.gov.nu.ca/en/copyright">'
+                     'Copyright © Government of Nunavut</a>. Independent, non-commercial comparison by CoolCode.'),
+    'welllayers': 'Alberta Water Well Information Database. ' + OGL_ALBERTA,
+    'lightkeeper-history': ('Contains information published by the Canadian Coast Guard and Department of Fisheries '
+                            'and Oceans licensed under the <a href="https://www.canada.ca/en/canadian-coast-guard/'
+                            'corporate/publications/open-information-licence.html">Canadian Coast Guard Open '
+                            'Information Licence</a>. This Information is available in its original format for free '
+                            'download on the Canadian Coast Guard website and the Monthly Edition of the Notices to '
+                            'Mariners (NOTMAR) website.'),
+    'highway3-november': 'Historical DriveBC events. ' + OGL_BC,
+    'bc-wineries': ('Licensed Establishments in B.C. and BC Gazetteer. Outline from '
+                    '<a href="https://www.naturalearthdata.com/">Natural Earth</a>. ') + OGL_BC,
+    'federal-it-incidents': 'Shared Services Canada, Critical Incidents. ' + OGL_CANADA,
+    'border-standards': 'Canada Border Services Agency, monthly service standards. ' + OGL_CANADA,
+    'canopycensus': ('Township Tree Inventory. Contains information licensed under the '
+                     '<a href="https://www.tol.ca/connect/freedom-of-information-and-data-use/open-data-licence">'
+                     'Open Government License – Township of Langley</a>.'),
+    'carecompass-overlap': 'Alberta Child Care Information, quarterly releases. ' + OGL_ALBERTA,
+    'mobile-overlap': 'Adapted from ISED ISP Roads. ' + OGL_CANADA,
+    'coutts-february': 'Canada Border Services Agency, historical border wait times. ' + OGL_CANADA,
     'opc-receipts': 'Office of the Privacy Commissioner of Canada · Access to Information release A-2026-00044, December 18, 2026. Counts by CoolCode.',
     'insolvencyatlas': ('Office of the Superintendent of Bankruptcy, Innovation, Science and Economic '
                         'Development Canada. Contains information licensed under the '
@@ -113,6 +155,10 @@ FULL_NOTICES = {
 }
 PREVIEW_CREDITS = {
     **OBSERVATION_CREDITS, **FULL_NOTICES,
+    'garry-footsteps': ('Story and historical account from <a href="https://parks.canada.ca/lhn-nhs/mb/fortgarry/'
+                        'culture/blog/effrayante-spooky">Parks Canada</a>. Map from '
+                        '<a href="https://www.naturalearthdata.com/">Natural Earth</a>.'),
+    'mailpath': 'Fictional sample message supplied by CoolCode.',
     'explainthelight': 'Fireball record from <a href="https://cneos.jpl.nasa.gov/fireballs/">NASA/JPL CNEOS</a>.',
     'observatoryatlas': 'Map from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.',
     'roadplanhistory': 'Source data © Province of Nova Scotia, Department of Public Works.',

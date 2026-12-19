@@ -183,6 +183,6 @@ if __name__ == '__main__':
         if args.built:
             # Surface gaps in the normal release log without requiring placement.
             import audit_editorial_coverage
-            audit_editorial_coverage.main([])
+            audit_editorial_coverage.main(["--built"])
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, f'Integration incomplete: {exc}\n')

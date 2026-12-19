@@ -1,0 +1,173 @@
+[
+  {
+    "id": "snap-wineries",
+    "topic": "Counting public records",
+    "title": "Two wine regions by address",
+    "fact": "BC’s December 16, 2026 directory listed 24 winery licences with a Kelowna address and 16 with a Langley address.",
+    "question": "How many more winery licences listed Kelowna than Langley in BC’s December 16, 2026 directory?",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "24"
+    ],
+    "answer": "8",
+    "method": "Choose Winery and count distinct licence numbers in each address city. Subtract 16 from 24. A business can hold several licences and an address label can span municipalities.",
+    "publisher": "Government of British Columbia",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/licensed-establishments-in-b-c",
+    "record": "https://coolcode.ca/licencestreets/bc/#date=2026-12-16&city=LANGLEY&compare=KELOWNA&type=Winery",
+    "input": "https://github.com/jsdyer/licencestreets/blob/19595754aedc2a2460182d80d17870a0800bfc1d/web/data/bc/2026-12-16.json",
+    "snapshot": "BC liquor licences, December 16, 2026. Contains information licensed under the Open Government Licence – British Columbia.",
+    "evidence": [
+      {
+        "label": "Kelowna",
+        "value": "24",
+        "url": "https://coolcode.ca/licencestreets/bc/#date=2026-12-16&city=LANGLEY&compare=KELOWNA&type=Winery"
+      },
+      {
+        "label": "Langley",
+        "value": "16",
+        "url": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "snap-manufacturers",
+    "topic": "Counting public records",
+    "title": "What else did BC manufacturers make?",
+    "fact": "In BC’s December 16, 2026 directory, 16 of 829 manufacturer licences fell outside the winery, brewery and distillery categories.",
+    "question": "How many BC manufacturer licences remained after counting wineries, breweries and distilleries on December 16, 2026?",
+    "options": [
+      "0",
+      "13",
+      "16",
+      "42"
+    ],
+    "answer": "16",
+    "method": "Count each licence number once. Subtract the three subcategories from Manufacturer. Adding those subcategories to the parent total would count the same numbers twice.",
+    "publisher": "Government of British Columbia",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/licensed-establishments-in-b-c",
+    "record": "https://coolcode.ca/licencestreets/bc/#date=2026-12-16&type=Manufacturer",
+    "input": "https://github.com/jsdyer/licencestreets/blob/19595754aedc2a2460182d80d17870a0800bfc1d/web/data/bc/2026-12-16.json",
+    "snapshot": "BC liquor licences, December 16, 2026. Contains information licensed under the Open Government Licence – British Columbia.",
+    "evidence": [
+      {
+        "label": "Manufacturer",
+        "value": "829",
+        "url": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx"
+      },
+      {
+        "label": "Winery",
+        "value": "428",
+        "url": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx"
+      },
+      {
+        "label": "Brewery",
+        "value": "253",
+        "url": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx"
+      },
+      {
+        "label": "Distillery",
+        "value": "132",
+        "url": "https://www2.gov.bc.ca/assets/gov/employment-business-and-economic-development/business-management/liquor-regulation-licensing/reports/all_liquor_licensed_establishments_in_bc.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "snap-overlap",
+    "topic": "Counting public records",
+    "title": "The same date in two editions",
+    "fact": "Of 12,546 program and inspection date pairs in Alberta’s December 2025 child care data, 10,181 also appeared in September.",
+    "question": "How many of Alberta’s 12,546 December 2025 child care program and inspection date pairs also appeared in September?",
+    "options": [
+      "2,240",
+      "10,181",
+      "12,546",
+      "120"
+    ],
+    "answer": "10,181",
+    "method": "Match the program identifier, name, address and inspection date across adjacent editions. A pair may cover several entries. Adding the two editions would double-count these matches.",
+    "publisher": "Government of Alberta",
+    "source": "https://open.canada.ca/data/en/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0",
+    "record": "https://coolcode.ca/carecompass/alberta-history/?pair=2025-12#overlap",
+    "input": "https://github.com/jsdyer/carecompass/blob/169130fb3475512a01191403be36c7a9bf147396/web/alberta-history/data/manifest.json",
+    "snapshot": "Alberta Child Care Information, September and December 2025. Province-wide totals only. Contains information licensed under the Open Government Licence – Alberta.",
+    "evidence": [
+      {
+        "label": "December pairs",
+        "value": "12,546",
+        "url": "https://open.alberta.ca/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0/resource/96b84aa9-6d95-4156-ab1d-16a6025836b6/download/child-care-open-data-202512.csv"
+      },
+      {
+        "label": "Also in September",
+        "value": "10,181",
+        "url": "https://open.alberta.ca/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0/resource/b39ca787-a1dd-4544-bce3-b71086b14dab/download/child-care-open-data-202509.csv"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "snap-four-hours",
+    "topic": "Counting public records",
+    "title": "Four hours on the clock",
+    "fact": "Shared Services Canada reported resolving 44.44% of critical incidents under its control within four hours in October 2026, down from 81.82% in October 2025.",
+    "question": "How far did the monthly four-hour resolution rate for critical incidents under Shared Services Canada control fall from October 2025 to October 2026?",
+    "options": [
+      "8.75 points",
+      "15.56 points",
+      "37.38 points",
+      "44.44 points"
+    ],
+    "answer": "37.38 points",
+    "method": "Subtract the two published monthly percentages to get the change in percentage points. Keep the fiscal year-to-date column separate. The percentages do not give incident counts.",
+    "publisher": "Shared Services Canada",
+    "source": "https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1",
+    "record": "https://coolcode.ca/servicepromise/incidents/#metric=ssc&month=2026-10&period=monthly",
+    "input": "https://github.com/jsdyer/servicepromise/blob/8bfb679a3ae1207ec312ecfe30b0022bdfd5dfaa/web/editions/ssc-2026-10.csv",
+    "snapshot": "Shared Services Canada, Critical Incidents, October 2026 English CSV, revised November 25, 2026. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "October 2025",
+        "value": "81.82%",
+        "url": "https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv"
+      },
+      {
+        "label": "October 2026",
+        "value": "44.44%",
+        "url": "https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv"
+      }
+    ]
+  },
+  {
+    "id": "snap-centres",
+    "topic": "Counting public records",
+    "title": "When the columns disagree",
+    "fact": "Shared Services Canada’s monthly counts of critical incidents at legacy data centres totalled zero from April to October 2026. Its cumulative count was one.",
+    "question": "What cumulative count did Shared Services Canada publish for critical incidents affecting legacy data centres through October 2026?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "7"
+    ],
+    "answer": "1",
+    "method": "Add the seven monthly values, then read the October fiscal year-to-date value separately. The source does not explain the difference. Both figures belong in the comparison.",
+    "publisher": "Shared Services Canada",
+    "source": "https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1",
+    "record": "https://coolcode.ca/servicepromise/incidents/#metric=centres&month=2026-10&period=cumulative",
+    "input": "https://github.com/jsdyer/servicepromise/blob/8bfb679a3ae1207ec312ecfe30b0022bdfd5dfaa/web/editions/ssc-2026-10.csv",
+    "snapshot": "Shared Services Canada, Critical Incidents, October 2026 English CSV, revised November 25, 2026. Contains information licensed under the Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Seven months added",
+        "value": "0",
+        "url": "https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv"
+      },
+      {
+        "label": "October year to date",
+        "value": "1",
+        "url": "https://open.canada.ca/data/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1/resource/63ad98ed-d163-4834-a532-29307e99da24/download/critical-incident-report-en-october-2026.csv"
+      }
+    ]
+  }
+]

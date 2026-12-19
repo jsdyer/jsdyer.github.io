@@ -232,3 +232,11 @@ each program. Each application location counts once regardless of application vo
 ## Science Arcade and economic history
 
 The December 9 collection adds four worked demonstrations and four historical comparisons. Each card links a pinned input revision and a live experiment or chart. For a new edition, replay the two linked settings or open the two monthly observations, recompute the stated result, and check the model assumptions and attribution. Keep a small selection in discovery-ids.json to limit the shared download. All eight cards remain in the full quiz and topic pages.
+
+## December 18 field examples
+
+[Five things to try](https://coolcode.ca/facts/five-to-try/) follows the lighthouse photograph, Argyle interchange, refrigerator, GameCube and Lower Fort Garry examples. Check those against the linked model settings, handbook and source pages when a revision changes. The repair is fictional and the guide to the fort establishes a location only.
+
+[Counting public records](https://coolcode.ca/facts/public-snapshots/), [Roads, signals and crossings](https://coolcode.ca/facts/travel-records/) and [Nunavut food prices](https://coolcode.ca/facts/nunavut-basket/) use dated editions. Each evidence panel links its pinned tool input. Keep Alberta inspection overlap at province level, retain differences in published and summed figures and never use the historical light descriptions for navigation.
+
+[Five comparisons](https://coolcode.ca/facts/five-comparisons/) uses rain observations, stellar spectra, Canada Day temperatures and two fictional exercises. Run `python3 tests/test_december_fact_sets.py` for the answer checks. To check the pinned data and examples against the linked Git revisions, add `--workspace ..` with sibling checkouts of rainbarrel, plaskettplates, decadebox, hardwarebench, moneyplayground, carecompass, licencestreets, servicepromise, roadpulse, borderpulse, lightkeeper, broadbandatlas and priceatlas. The Margaretsville comparison checks the documented 1.5 km example. Its full road geometry remains in Broadband Atlas. Nunavut evidence links go directly to the original workbooks. Copyright © Government of Nunavut. [Reproduction terms](https://www.gov.nu.ca/en/copyright) apply.

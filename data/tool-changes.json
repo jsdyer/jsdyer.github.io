@@ -210,10 +210,9 @@
     "url": "https://github.com/jsdyer/boomerang-meter/commit/33a492040c5e391360533f73d379a45461efc354"
   },
   "borderpulse": {
-    "date": "2026-12-17",
-    "path": "scripts/reconcile.py",
-    "through": "94ad75ca8a650eb9d36eccf6490ab6b60640464c",
-    "url": "https://github.com/jsdyer/borderpulse/commit/8aa770edf06e3e4fc45b54a8bd0caea7b8ff1248"
+    "date": "2026-12-18",
+    "path": "scripts/historical_waits.py",
+    "url": "https://github.com/jsdyer/borderpulse/commit/430f55eb51970fc5ed38ad0195c7b0fdeb8d0de0"
   },
   "breachledger": {
     "date": "2026-12-18",
@@ -231,9 +230,9 @@
     "url": "https://github.com/jsdyer/briefings/commit/1a88371065c45705dc8a47788c0f9d830b823269"
   },
   "broadbandatlas": {
-    "date": "2026-12-17",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/broadbandatlas/commit/2af306ccdb93560e4dd325b83dcf25839af1abb0"
+    "date": "2026-12-18",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/broadbandatlas/commit/169c7d385682e90467a2f2d3c40d0995ab2bbbec"
   },
   "browserreceipt": {
     "date": "2026-12-02",
@@ -327,8 +326,8 @@
   },
   "carecompass": {
     "date": "2026-12-18",
-    "path": "scripts/manitoba.py",
-    "url": "https://github.com/jsdyer/carecompass/commit/f25014193879387a49e633662701b2ae5269ac8e"
+    "path": "scripts/alberta_archive.py",
+    "url": "https://github.com/jsdyer/carecompass/commit/169130fb3475512a01191403be36c7a9bf147396"
   },
   "carehomeatlas": {
     "date": "2026-12-17",
@@ -1092,14 +1091,14 @@
     "url": "https://github.com/jsdyer/libraryworkbench/commit/31edc597e606c26592746e40e57e5e675853b2a0"
   },
   "licencestreets": {
-    "date": "2026-12-08",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/licencestreets/commit/7ee07d6b4f0ebf32f7b17373ec8d39761d1ee6f5"
+    "date": "2026-12-18",
+    "path": "common-pages/bc.html",
+    "url": "https://github.com/jsdyer/licencestreets/commit/19595754aedc2a2460182d80d17870a0800bfc1d"
   },
   "lightkeeper": {
-    "date": "2026-12-14",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/lightkeeper/commit/c164a958ffd9460e75de56f19e6908de67c43737"
+    "date": "2026-12-18",
+    "path": "scripts/history_checks.py",
+    "url": "https://github.com/jsdyer/lightkeeper/commit/7eab7b3290f4c484fc73cb0ebf27aa703e9dcee0"
   },
   "lmiatrail": {
     "date": "2026-12-06",
@@ -1585,7 +1584,7 @@
   "priceatlas": {
     "date": "2026-12-18",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/priceatlas/commit/eedc0b2fbd2a85051b6b340192b7131e8b460414"
+    "url": "https://github.com/jsdyer/priceatlas/commit/ef4f5a64d1b18618b6865d13c1671f94d645c257"
   },
   "prizepaths": {
     "date": "2026-12-13",
@@ -1802,8 +1801,8 @@
   },
   "roadpulse": {
     "date": "2026-12-18",
-    "path": "scripts/highway_history.py",
-    "url": "https://github.com/jsdyer/roadpulse/commit/180d175518699ba6db42e302db288933786b2565"
+    "path": "web/highway-model.mjs",
+    "url": "https://github.com/jsdyer/roadpulse/commit/04fb13238dee1c8d768cd55ae5738f1253401445"
   },
   "routearchaeologist": {
     "date": "2026-12-12",
@@ -1906,9 +1905,9 @@
     "url": "https://github.com/jsdyer/selfhostfinder/commit/a407ee56cf39c3a7c7c655b32c7b15def532673e"
   },
   "servicepromise": {
-    "date": "2026-12-14",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/servicepromise/commit/d23ceb3ea0bd51887b4dc101755fd4187bf418de"
+    "date": "2026-12-18",
+    "path": "common-pages/incidents.html",
+    "url": "https://github.com/jsdyer/servicepromise/commit/8bfb679a3ae1207ec312ecfe30b0022bdfd5dfaa"
   },
   "sessionharbour": {
     "date": "2026-11-26",

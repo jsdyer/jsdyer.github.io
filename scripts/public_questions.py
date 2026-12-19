@@ -7,11 +7,11 @@ from urllib.parse import urljoin, urlsplit
 BASE = "/facts/questions/"
 TOPICS = {
     "Immigration and citizenship": "lmia",
-    "Costs, education and careers": "tuition research-awards fees-and-thresholds rental-inflation importers export-markets msb schools product-origins",
+    "Costs, education and careers": "nunavut-basket tuition research-awards fees-and-thresholds rental-inflation importers export-markets msb schools product-origins",
     "Internet and infrastructure": "broadband early-internet early-web exchanges fediverse internet-paths linux-images npm-releases power route-history storm-internet locks",
     "Space, weather and the ground": "felt fire-perimeters fireballs flybys forecast gravitational-waves impact-structures orion snow sunlight",
-    "Maps and movement": "airports aviation-reports border-waits bridges buses flight-decisions harbour lightkeepers postmarks road-reports toronto-maps transit-timing winterroads wrecks",
-    "How statistics work": "ages canada-ca homepage-requests virus-peaks",
+    "Maps and movement": "travel-records airports aviation-reports border-waits bridges buses flight-decisions harbour lightkeepers postmarks road-reports toronto-maps transit-timing winterroads wrecks",
+    "How statistics work": "public-snapshots ages canada-ca homepage-requests virus-peaks",
     "Nature and local history": "heritage-photos beach-stations fountains fungi grain herring lakes langley museums names parks publicart salmon species-ranges",
 }
 GROUPS = {slug: group for group, slugs in TOPICS.items() for slug in slugs.split()}

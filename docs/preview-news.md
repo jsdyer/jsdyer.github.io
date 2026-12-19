@@ -9,6 +9,11 @@ headlines are built from two sources.
   summary and a site path beginning with one slash. Use the public destination
   readers should open. Keep the ID and timestamp when correcting a typo. Two
   announcements can point to the same tool if each has its own ID.
+* Use the optional `series` field to group a small set of related releases.
+  The archive links the group to The Feed, which can filter by series and month.
+  RSS adds a second category. Keep each item's link pointed at the working
+  example. The group creates no extra posts. The December 18 series use the
+  completion times of the individual Pages deployments in Halifax time.
 * Continue publishing new guides in [the existing Field Notes feed](../field-notes/feed.xml).
   The next site build picks them up automatically with their original dates,
   links and identifiers. There is no extra scheduler or database.

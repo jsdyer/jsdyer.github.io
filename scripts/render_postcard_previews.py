@@ -2,7 +2,8 @@
 
 Run python3 scripts/render_postcard_previews.py before packaging dist/. The maker
 keeps its direct editor links until every preview has been produced successfully.
-Only published facts and the four public scenes enter these files.
+Postcards use only published facts and the four public scenes. Discovery cards
+use public page headings, descriptions and guide examples.
 """
 import argparse
 import base64
@@ -13,6 +14,7 @@ import re
 from urllib.parse import quote, urlsplit
 
 from home_routes import keep_bookmark
+from render_guide_previews import render_guide_previews
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://coolcode.ca"
@@ -184,4 +186,5 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.chromium)
         render(args.site.resolve(), browser)
+        render_guide_previews(args.site.resolve(), browser)
         browser.close()

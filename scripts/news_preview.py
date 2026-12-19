@@ -4,7 +4,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from html import escape
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import quote_plus, urlsplit
 from xml.etree import ElementTree as ET
 
 ORIGIN = "https://coolcode.ca"
@@ -18,9 +18,13 @@ def entries(root):
         key = item["id"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ValueError(f"Invalid release ID {key}")
+        series = item.get("series")
+        if series is not None and (not isinstance(series, str) or not series
+                                   or series.strip() != series or series == "Other news"):
+            raise ValueError(f"Invalid news series for {key}")
         rows.append(dict(kind="Update", key=key, guid="coolcode.ca:release:" + key,
                          date=datetime.fromisoformat(item["published"]), title=item["title"],
-                         summary=item["summary"], url=ORIGIN + item["path"]))
+                         summary=item["summary"], url=ORIGIN + item["path"], series=series))
     for item in ET.parse(root / "field-notes/feed.xml").findall("channel/item"):
         url = item.findtext("link", "")
         if not url.startswith(NOTES):
@@ -59,6 +63,8 @@ def write_feed(folder, filename, title, description, rows):
         ET.SubElement(node, "guid", isPermaLink=str(permalink).lower()).text = row["guid"]
         ET.SubElement(node, "pubDate").text = format_datetime(row["date"])
         ET.SubElement(node, "category").text = row["kind"]
+        if row.get("series"):
+            ET.SubElement(node, "category").text = row["series"]
         # Readers may interpret descriptions as HTML after parsing the XML.
         ET.SubElement(node, "description").text = escape(row["summary"], quote=False)
     ET.indent(rss)
@@ -117,10 +123,14 @@ def write_news_preview(stage, root):
         slug = urlsplit(row["url"]).path.split("/")[1]
         group = {"field-notes": "field-note", "facts": "fact", "topics": "topic"}.get(slug, "site")
         mark = f'data-tool-id="{slug}"' if slug in marks else f'data-finder-kind="{group}"'
+        more = ""
+        if series := row.get("series"):
+            more = (f'<p><a href="/feed/?kind=news&amp;series={quote_plus(series)}">'
+                    f'{escape(series)} →</a></p>')
         cards.append(f'<article id="{escape(row["key"])}" data-kind="{kind}">'
                      f'<div class="news-meta"><i class="dir-mark" {mark} aria-hidden="true"></i>'
                      f'<div>{stamp(row)}<span>{kind}</span></div></div>'
-                     f'<div><h3>{link(row, relative=True)}</h3><p>{escape(row["summary"])}</p></div></article>')
+                     f'<div><h3>{link(row, relative=True)}</h3><p>{escape(row["summary"])}</p>{more}</div></article>')
     page = (root / "templates/news-preview.html").read_text().replace("{{NEWS_ITEMS}}", "\n".join(cards))
     page = page.replace("{{NEWS_SCHEMA}}", archive_schema(rows))
     (folder / "index.html").write_text(page)

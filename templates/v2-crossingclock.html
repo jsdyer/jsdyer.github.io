@@ -1,0 +1,53 @@
+<section id="dd-crossingclock" role="tabpanel" aria-labelledby="dd-tab-crossingclock" hidden>
+  <script type="application/json" id="ccr-data">{{EXAMPLE_DATA}}</script>
+  <div class="ccr-pick">
+    <label class="dd-field">Canadian port of entry<select id="ccr-port" disabled><option>Douglas (Peace Arch)</option></select></label>
+    <label class="dd-field">Month reported<select id="ccr-month" disabled><option>August 2025</option></select></label>
+  </div>
+  <div class="ccr-main">
+    <div class="ccr-wheel">
+      <svg viewBox="0 0 222 172" aria-hidden="true">
+        <circle cx="111" cy="86" r="74" fill="#0a2727" stroke="#b36647" stroke-width="13"/>
+        <circle id="ccr-dial" cx="111" cy="86" r="74" fill="none" stroke="#ace7c0" stroke-width="13" pathLength="10000" stroke-dasharray="8683 10000" transform="rotate(-90 111 86)"/>
+        <circle cx="111" cy="86" r="64" fill="none" stroke="#72958b" stroke-width="3" pathLength="100" stroke-dasharray=".2 4.8"/>
+        <path d="M0 167l54-35h112l56 35" fill="#365958"/>
+        <path d="M10 162h202M43 139h136" fill="none" stroke="#f4db9e" stroke-dasharray="14 9" stroke-width="2"/>
+        <path fill="#f8d9a5" d="M49 94h38v54H49z"/>
+        <path fill="#3c6571" d="M54 101h15v17H54zM74 101h9v43h-9z"/>
+        <path fill="#203938" d="M87 94h13v50H87z"/>
+        <path fill="#c75738" d="M42 86h60v10H42z"/>
+        <path fill="#ef8253" d="M42 86l10-7h59l-9 7z"/>
+        <path fill="#fbeed2" d="M43 145h52v7H43z"/>
+        <g transform="rotate(-24 89 125)">
+          <path d="M89 125h100" stroke="#f9ecd0" stroke-width="6"/>
+          <path d="M89 125h100" stroke="#df5539" stroke-width="6" stroke-dasharray="8 8"/>
+        </g>
+        <circle cx="90" cy="125" r="5" fill="#ffb76d" stroke="#163835" stroke-width="2"/>
+        <g fill="#192f30"><rect x="135" y="141" width="9" height="13" rx="2"/><rect x="178" y="141" width="9" height="13" rx="2"/></g>
+        <path d="M132 147v-15l6-6 6-13h32l7 13 6 6v15z" fill="#efac54"/>
+        <path d="M142 126l5-10h26l6 10Z" fill="#326574"/>
+        <path d="M136 135h10m30 0h9" stroke="#fff3c8" stroke-width="5"/>
+        <path d="M152 139h16" stroke="#193938" stroke-width="3"/>
+      </svg>
+      <strong id="ccr-percent">86.83%</strong>
+    </div>
+    <div role="status">
+      <p id="ccr-caption">Time within the service standard at Douglas (Peace Arch) in August 2025</p>
+      <p class="dd-detail" id="ccr-prior">August 2024 · 85.75%</p>
+      <p id="ccr-change">Up 1.08 percentage points</p>
+    </div>
+  </div>
+  <div id="ccr-strip" role="group" aria-label="Choose a month in the selected year"></div>
+  <div class="dd-bottom"><span>CBSA archive · April 2019 to October 2025</span><a href="https://coolcode.ca/borderpulse/?view=standards&amp;port=douglas-peace-arch&amp;month=2025-08" id="ccr-link">See all ports in Border Pulse ↗</a></div>
+  <div class="dd-proof">
+    <h3>What the clock measures</h3>
+    <p>Green shows the percentage of time the port met the Canada Border Services Agency’s wait standard. Orange shows the rest. The standard can vary by season, day and service. This file gives neither traveller counts nor individual waits.</p>
+    <p>Each bar runs from 0 to 100%. A dash marks months outside the release. The change compares the same calendar month a year earlier. These historical percentages cannot tell you the wait today.</p>
+    <p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+    <div class="dd-proof-links">
+      <a href="https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef">CBSA catalogue</a>
+      <a href="https://open.canada.ca/data/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef/resource/2b5853e4-41b4-4858-86dd-38012e30d5b8/download/land-bwt-opengov-en.csv">Monthly results (CSV)</a>
+      <a href="https://coolcode.ca/datadrawer/?card=peace-arch-standard">Compare Peace Arch and Pacific Highway</a>
+    </div>
+  </div>
+</section>

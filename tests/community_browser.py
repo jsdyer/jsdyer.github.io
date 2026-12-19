@@ -290,7 +290,11 @@ def check_polls(browser, base):
         assert not errors, errors
 
         if not page.locator("#discuss-view").count():
-            expect(page.locator('a[href*="/community/"]')).to_have_count(0)
+            # Quake Echo has valid /quakeecho/community/<town>/ pages. Only
+            # the forum route (including queries and relative links) is paused.
+            forum = page.locator("a[href]").evaluate_all(
+                'links => links.filter(a => /^\\/community(?:\\/|$)/.test(a.pathname)).map(a => a.href)')
+            assert not forum, forum
             return False
         href = featured.get_by_role("link", name="Discuss this poll").get_attribute("href")
         board = context.new_page()

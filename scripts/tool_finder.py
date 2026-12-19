@@ -232,6 +232,13 @@ def write_index(stage, root, tools):
         add(row["href"], row["title"], "Question", row["answer"][0], *row["names"],
             aliases=row.get("aliases", ()), tags=[row["group"]], kind="fact", owner=row["tools"][0])
         contexts[row["href"]].extend(row["tools"])
+    # Index the published Explorer routes on site search only. Each also
+    # contains the full homepage, so keep these variants out of the sitemap.
+    for visual in read(stage / "visuals.json", []):
+        slug = visual["id"]
+        if (stage / slug / "index.html").is_file():
+            add("/" + slug + "/", visual["title"], "CoolCode Explorer",
+                "homepage interactive visual", aliases=["Explorer " + visual["title"]], kind="interactive")
     for slug, exhibit in curiosity.EXHIBITS.items():
         if exhibit.tool in browser:
             add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation, owner=exhibit.tool)

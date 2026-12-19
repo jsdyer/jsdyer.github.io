@@ -7,7 +7,8 @@
         "tool": "moneyplayground",
         "label": "Could you finish the year with money and still come up short in May?",
         "help": "Run the bike repair example. Check the balance in May and December. Lower the monthly bill by $24 and see how much of the repair you can cover by May.",
-        "selection": "?scene=bike"
+        "selection": "?scene=bike",
+        "fact": "compare-bike"
       },
       {
         "tool": "accountcheck",
@@ -24,12 +25,14 @@
       {
         "tool": "fxreceipt",
         "label": "Check a foreign-currency purchase",
-        "help": "Use the purchase currency and the amount on your statement to compare your effective rate with a dated reference rate."
+        "help": "Use the purchase currency and the amount on your statement to compare your effective rate with a dated reference rate.",
+        "preview": "fxreceipt"
       },
       {
         "tool": "salestax",
         "label": "Find the tax in a Canadian receipt",
-        "help": "Enter a total including tax, select the province and receipt date and see the pre-tax amount and each tax component."
+        "help": "Enter a total including tax, select the province and receipt date and see the pre-tax amount and each tax component.",
+        "preview": "salestax"
       },
       {
         "tool": "plancost",
@@ -75,12 +78,14 @@
       {
         "tool": "benefitcalendar",
         "label": "Find the next published benefit payment date",
-        "help": "Select your programs and subscribe to their calendars. Each date links to its official publication."
+        "help": "Select your programs and subscribe to their calendars. Each date links to its official publication.",
+        "preview": "benefitcalendar"
       },
       {
         "tool": "bankrates",
         "label": "How has prime moved alongside the Bank of Canada’s policy rate?",
-        "help": "Compare the weekly published prime rate with the daily policy target. Use your lender’s contract to find the rate that applies to your loan."
+        "help": "Compare the weekly published prime rate with the daily policy target. Use your lender’s contract to find the rate that applies to your loan.",
+        "preview": "bankrates"
       },
       {
         "tool": "fuelwindow",
@@ -91,13 +96,15 @@
         "tool": "subscriptionaudit",
         "label": "How much does a four-week subscription cost in a year?",
         "help": "Compare four-week and calendar-month billing, then enter the charges from your own statements.",
-        "record": "four-week-billing"
+        "record": "four-week-billing",
+        "preview": "subscriptionaudit"
       },
       {
         "tool": "splittab",
         "label": "Who owes whom after a weekend trip?",
         "help": "Follow the shared-expense example and try a different payer or split. Names and amounts stay in the browser.",
-        "record": "weekend-away"
+        "record": "weekend-away",
+        "preview": "splittab"
       },
       {
         "tool": "budgetmirror",
@@ -336,6 +343,12 @@
         "tool": "mimecabinet",
         "label": "Find the media type for a file or Content-Type value",
         "help": "Try the DOCX lookup or JSON declaration example, then replace the input with your own value."
+      },
+      {
+        "tool": "maplehosting",
+        "label": "What did Iqaluit and the University of Toronto share online?",
+        "help": "Compare the saved DNS answers from December 4, 2026. Follow one shared address to find other sites. Sharing an address does not establish who owns the sites or where they store data.",
+        "preview": "maplehosting"
       }
     ]
   },
@@ -377,7 +390,8 @@
       {
         "tool": "oldnews-oddities",
         "label": "Trace an unusual story through the newspapers",
-        "help": "Choose a saved topic and read the original pages. Compare the papers, towns and publication dates to follow how the account spread."
+        "help": "Choose a saved topic and read the original pages. Compare the papers, towns and publication dates to follow how the account spread.",
+        "preview": "oldnews-oddities"
       },
       {
         "tool": "freenet-echo",
@@ -439,7 +453,8 @@
         "field_note": {
           "slug": "jeffrey-nova-scotia-baby-name",
           "label": "Read the example from 1967 and 1976"
-        }
+        },
+        "preview": "namewaves"
       },
       {
         "tool": "streetnamesakes",
@@ -514,7 +529,8 @@
         "tool": "roadplanhistory",
         "label": "What happened to the Aerotech Connector?",
         "help": "Start with the Argyle interchange on Highway 103 and check what “Moved Out” meant for its dates. Then search for Aerotech on Highway 102 near Halifax and compare the next plan’s status for that project.",
-        "preview": "roadplanhistory"
+        "preview": "roadplanhistory",
+        "fact": "try-argyle"
       },
       {
         "tool": "bridgeledger",
@@ -642,7 +658,8 @@
         "tool": "bikecounts",
         "record": "macdonald-bridge-bicycle-counts",
         "label": "How many bicycles did the Macdonald Bridge counter record?",
-        "help": "Compare the inbound counter across months and inspect how many days contributed observations."
+        "help": "Compare the inbound counter across months and inspect how many days contributed observations.",
+        "preview": "bikecounts"
       },
       {
         "tool": "beachsheet",
@@ -677,6 +694,12 @@
         "record": "halifax",
         "label": "Has Halifax published a residential standards order for this address?",
         "help": "Read the status and dates reported for the address, then open the municipal rows to see the sections cited."
+      },
+      {
+        "tool": "dispatchledger",
+        "label": "Which police service accounted for most of the extra traffic tickets?",
+        "help": "Compare January to June in 2025 and 2026. Switch from percentages to counts and open the tickets row. How many of the 3,971 additional tickets came from the RCMP?",
+        "preview": "dispatchledger"
       }
     ]
   },
@@ -739,7 +762,8 @@
       {
         "tool": "seabusclock",
         "label": "How long is the wait after a missed SeaBus?",
-        "help": "Open a direction to see scheduled crossings and the next departure. The separate historical counts describe seasonal ridership."
+        "help": "Open a direction to see scheduled crossings and the next departure. The separate historical counts describe seasonal ridership.",
+        "preview": "seabusclock"
       },
       {
         "tool": "transferwindow",
@@ -867,7 +891,9 @@
         "tool": "borderpulse",
         "label": "How often did Peace Arch meet the border service standard?",
         "help": "Compare August 2025 with the same month a year earlier. The percentage measures how often the target was met. Use the hourly archive for wait times in minutes.",
-        "selection": "?view=standards&port=douglas-peace-arch&month=2025-08"
+        "selection": "?view=standards&port=douglas-peace-arch&month=2025-08",
+        "preview": "border-standards",
+        "fact": "travel-peace-arch"
       }
     ]
   },
@@ -966,12 +992,14 @@
         "tool": "repairreceipt",
         "label": "How long does the repair have to last?",
         "help": "Start with the $240 refrigerator repair. Keep four extra years of service and raise the quote to $400. Find the price where the comparison changes, then see what another year of service does.",
-        "preview": "repairreceipt"
+        "preview": "repairreceipt",
+        "fact": "try-fridge"
       },
       {
         "tool": "basketmath",
         "label": "Which package costs less per use?",
-        "help": "Use the prices on the shelf and the amounts on the labels to compare a load of laundry or a day of pet food. Change the example to match your purchases."
+        "help": "Use the prices on the shelf and the amounts on the labels to compare a load of laundry or a day of pet food. Change the example to match your purchases.",
+        "preview": "basketmath"
       },
       {
         "tool": "maplelabel",
@@ -1135,7 +1163,27 @@
         "tool": "licencestreets",
         "label": "How many winery licences are listed in Langley and Kelowna?",
         "help": "Compare the two community names in the provincial directory. Switch to breweries and check how many entries could be mapped to a place name. Each dot represents a community.",
-        "example": "bc/"
+        "example": "bc/",
+        "preview": "bc-wineries",
+        "fact": "snap-wineries"
+      },
+      {
+        "tool": "gridpulse",
+        "label": "Can a factory cut its transmission bill by changing one shift?",
+        "help": "Move the Ontario furnace run from 4 p.m. to midnight. Compare the demand readings used for the network charge. How much does the bill change for the same energy use?",
+        "preview": "gridpulse-rates"
+      },
+      {
+        "tool": "portwindow",
+        "label": "What does a harbour pilot cost at four Maritime ports?",
+        "help": "Bring the same 300-metre cruise ship into each port. Add the departure and open a bar to inspect the charges. The examples exclude extra fees.",
+        "preview": "portwindow-fees"
+      },
+      {
+        "tool": "prairiegrain",
+        "label": "Which grain matters most at a smaller shipping point?",
+        "help": "Choose two stations in the same crop year. Compare tonnes delivered, then switch the bins to crop shares. Which crop makes up more of the smaller station’s deliveries?",
+        "preview": "prairiegrain"
       }
     ]
   },
@@ -1167,7 +1215,7 @@
       {
         "tool": "welllayers",
         "label": "What do nearby well records show at the same depth?",
-        "help": "Explore the available samples in BC, Nova Scotia and Ontario. Check each well’s drilling record and location before drawing conclusions about a property."
+        "help": "Check a well’s drilling record and the precision of its location before drawing conclusions about a property. Compare the depth and material recorded in nearby wells."
       },
       {
         "tool": "waternotice",
@@ -1414,6 +1462,12 @@
         "tool": "elevatordiary",
         "label": "How long was the elevator out?",
         "help": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators."
+      },
+      {
+        "tool": "holidayclock",
+        "label": "Which provinces mark the same Monday with different holidays?",
+        "help": "Pick the February Monday on the holiday map. Find Louis Riel Day and Islander Day, then open your province’s calendar to check whether it lists a holiday that day.",
+        "preview": "holidayclock"
       }
     ]
   },
@@ -1603,7 +1657,8 @@
         "tool": "hardwarebench",
         "label": "Which computer finishes more jobs on the same energy?",
         "help": "Try a 12-second render at 80 W and an 8-second render at 150 W. Compare jobs per hour with joules per job. Try changing the thread count to see why matching the test matters.",
-        "selection": "#example=render"
+        "selection": "#example=render",
+        "fact": "compare-render"
       },
       {
         "tool": "calendarrepair",
@@ -1685,6 +1740,12 @@
         "tool": "radioid",
         "label": "What does the IC number on my device mean?",
         "help": "Split a Canadian label into company and product numbers, match a model and follow the evidence back to a certificate or manufacturer table."
+      },
+      {
+        "tool": "drivecohort",
+        "label": "How much did the failure rate vary for one hard drive model?",
+        "help": "Pick the highest and lowest quarters for ST12000NM0007. Check both the failure count and days of observation behind each annualized rate in the Backblaze fleet.",
+        "preview": "drivecohort"
       }
     ]
   },
@@ -1771,6 +1832,12 @@
         "tool": "measuredhere",
         "label": "What does zero mean on a tide gauge?",
         "help": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation."
+      },
+      {
+        "tool": "oceanobservatory",
+        "label": "When did oxygen peak at Endeavour South?",
+        "help": "Compare the highest and lowest readings on May 1, 2026. Switch to dots alone to see the spacing between the 36 observations.",
+        "preview": "oceanobservatory"
       }
     ]
   },
@@ -1814,6 +1881,12 @@
         "label": "Does a marine claim name the same place as a cleanup site?",
         "help": "Look up Lunenburg and compare the dates for Primo and Railway Wharf. A shared place name can lead to unrelated events.",
         "example": "shared-places/"
+      },
+      {
+        "tool": "contaminatedplaces",
+        "label": "Which northern mine recorded more cleanup spending?",
+        "help": "Compare Giant and Faro in the same inventory year. Move back a year and check again. Keep the annual spending figures separate from estimates for the entire cleanup.",
+        "preview": "mine-costs"
       }
     ]
   },
@@ -1930,7 +2003,8 @@
       {
         "tool": "rainbarrel",
         "label": "Would a second rain barrel help?",
-        "help": "Replay July 2025 in Fort Langley and at Halifax Stanfield. Give each garden the same roof and watering demand. Check which rainy days fill both barrels and how much spills over."
+        "help": "Replay July 2025 in Fort Langley and at Halifax Stanfield. Give each garden the same roof and watering demand. Check which rainy days fill both barrels and how much spills over.",
+        "fact": "compare-barrels"
       },
       {
         "tool": "glacierledger",
@@ -2090,6 +2164,18 @@
         "label": "What happened on approach to Halifax in March 2015?",
         "help": "Read the Transportation Safety Board record and follow the link to its investigation.",
         "example": "records/a15h0002/"
+      },
+      {
+        "tool": "planehere",
+        "label": "What does an airline pay for navigation on a Calgary–Vancouver trip?",
+        "help": "Try a 70-tonne A319 in both directions and find the departure charge on each leg. Change the jet’s weight and see which charges move.",
+        "preview": "planehere-fees"
+      },
+      {
+        "tool": "tripbrief",
+        "label": "Does Canada’s travel advice change between stops on your trip?",
+        "help": "Pick a striped destination on the map. Check the regional warnings against your stops, then follow the official link for current advice before flying.",
+        "preview": "tripbrief"
       }
     ]
   },
@@ -2198,6 +2284,18 @@
         "label": "Do two starting points give the same path?",
         "help": "Compare saved routes towards the same root DNS service. You can explore the examples without running a command.",
         "example": "canadian-k-root-routes/"
+      },
+      {
+        "tool": "anycastcompass",
+        "label": "Why did one IP address give Manitoba two different cities?",
+        "help": "Switch between the two Manitoba devices and compare all 15 replies from each. The codes identify which K-root sites replied. The map cannot show the actual routes.",
+        "preview": "play-manitoba"
+      },
+      {
+        "tool": "boomerang-meter",
+        "label": "Was there evidence of a U.S. exchange in both directions?",
+        "help": "Compare Toronto to Vancouver with the return trip on December 2, 2026. Open a trace to find the New York exchange match. The physical route remains uncertain.",
+        "preview": "boomerang-meter"
       }
     ]
   },
@@ -2506,7 +2604,8 @@
         "tool": "plaskettplates",
         "label": "What changed in eight days in March 1922?",
         "help": "Read the helium velocity on plate 7282. Choose 7301 and check the sign. Follow the two observations around the published orbit, then try changing the period.",
-        "selection": "?view=published&plate=7282&line=he&period=14.40000"
+        "selection": "?view=published&plate=7282&line=he&period=14.40000",
+        "fact": "compare-plates"
       },
       {
         "tool": "plaskettplates",
@@ -2530,6 +2629,12 @@
         "tool": "labnextdoor",
         "label": "How do other Canadian instruments make measurements?",
         "help": "Try an instrument and follow the links to the research facility and the original study."
+      },
+      {
+        "tool": "burstboard",
+        "label": "How close together were two flashes in the CHIME records?",
+        "help": "Read the arrival times for the highlighted pair. Compare the shortest and longest gaps from the same source. The telescope can miss bursts while that part of the sky is out of view.",
+        "preview": "burstboard"
       }
     ]
   },
@@ -2553,7 +2658,8 @@
         "label": "Which version of the console do you have?",
         "help": "Open the DOL-101 from the question above or the DOL-001 from the preview below. Check which console has Digital AV Out, then switch the TV input to composite and trace both audio channels.",
         "selection": "#model=gc-us-101&display=component",
-        "preview": "consolechronicle"
+        "preview": "consolechronicle",
+        "fact": "try-gamecube"
       },
       {
         "tool": "analogbench",
@@ -2577,7 +2683,8 @@
         "tool": "decadebox",
         "label": "What would you have noticed in Halifax that Saturday?",
         "help": "Start at Halifax Stanfield. Read the high temperature and check the song at the top of the chart. Switch to Vancouver and see which details stay the same.",
-        "selection": "#date=1995-07-01&station=8202250"
+        "selection": "#date=1995-07-01&station=8202250",
+        "fact": "compare-airports"
       },
       {
         "tool": "weatherarchive",
@@ -2676,8 +2783,16 @@
       {
         "tool": "hauntatlas",
         "label": "Which part of the Banff story has a date?",
-        "help": "Read the story of the bride on the stairs. Check the hotel’s account against the historical record. Then find Lower Fort Garry and follow the footsteps to a particular building.",
+        "help": "Read the story of the bride on the stairs. Compare the hotel’s account with the dates you can check in the historical record.",
         "preview": "hauntatlas"
+      },
+      {
+        "tool": "hauntatlas",
+        "label": "Which building does the Lower Fort Garry story lead to?",
+        "help": "Follow the account of footsteps to the building on the map. Check what Parks Canada documents about the place and what remains a story.",
+        "selection": "#garry",
+        "preview": "garry-footsteps",
+        "fact": "try-garry"
       }
     ]
   },
@@ -2689,7 +2804,8 @@
         "tool": "illusionlab",
         "label": "Can an 18 cm hand match an 18 m lighthouse?",
         "help": "Start with the lighthouse 75 m from the camera and the palm 75 cm away. Double the distance to the lighthouse. Use Move prop to find a hand position that restores the illusion.",
-        "preview": "illusionlab"
+        "preview": "illusionlab",
+        "fact": "try-lighthouse"
       },
       {
         "tool": "cameracabinet",
@@ -2773,6 +2889,18 @@
         "label": "How quickly did Halifax close street requests?",
         "help": "Choose Halifax, a request type and an intake week. Open Time to closure and move the day marker. A recorded closure can reflect a referral, so check the resolution field before inferring a repair.",
         "preview": "streetworkdiary"
+      },
+      {
+        "tool": "forgottenplaces",
+        "label": "What happened to Barkerville after this 1865 photograph?",
+        "help": "Look closely at the buildings along the muddy street. Try the question about 1868, then follow the photograph to the historic place record.",
+        "preview": "forgottenplaces"
+      },
+      {
+        "tool": "torontofireplates",
+        "label": "What changed at Toronto’s Front Street rail yards?",
+        "help": "Find the freight shed on the 1884 insurance map. Slide the divider to the 1890 edition, then zoom both maps together to compare the building footprints and tracks.",
+        "preview": "torontofireplates"
       }
     ]
   },
@@ -2814,7 +2942,20 @@
         "tool": "canopycensus",
         "label": "What trees can you find on the Fort to Fort Trail?",
         "help": "Open the Langley walk and pick a map distance. Take the four clues with you. The tree inventory describes nearby public records. Check what you can actually see from the trail.",
-        "example": "langley/"
+        "example": "langley/",
+        "preview": "canopycensus"
+      },
+      {
+        "tool": "lastrefill",
+        "label": "Where is the longest gap between drinking fountains?",
+        "help": "Follow the walk from English Bay to Second Beach. Switch to year-round fountains and find the stretch that gets longer when seasonal stops drop out.",
+        "preview": "lastrefill"
+      },
+      {
+        "tool": "sightlines",
+        "label": "Which harbour views does the city protect?",
+        "help": "Choose a public view in Halifax or Dartmouth. Trace its protected area across the shoreline and open the city’s planning record to find the viewpoint.",
+        "preview": "sightlines"
       }
     ]
   },
@@ -2923,6 +3064,13 @@
         "label": "How many logs reach a particular depth?",
         "help": "Choose Langley and move the depth control. Check how many records still describe a layer at that depth before comparing materials.",
         "selection": "?area=Langley&depth=20#coverage"
+      },
+      {
+        "tool": "welllayers",
+        "label": "What did two Alberta drillers report at ten metres?",
+        "help": "Compare GIC 40000 and 257312 at the same depth. Move the depth marker to see where the two logs change. Locations can be approximate.",
+        "selection": "?view=ab&wells=40000,257312&metres=10",
+        "preview": "welllayers"
       }
     ]
   },
@@ -2965,7 +3113,21 @@
         "label": "Did the light at Peggy’s Cove Wharf always flash?",
         "help": "Compare the signal printed for light 486 in 2009 with the later monthly editions. Open the original pages to see how it was described. For historical research only. Never use these records for navigation.",
         "example": "history/",
-        "selection": "#ll=486"
+        "selection": "#ll=486",
+        "preview": "lightkeeper-history",
+        "fact": "travel-wharf"
+      },
+      {
+        "tool": "herringshore",
+        "label": "Did herring spawn at the same time in two B.C. inlets?",
+        "help": "Choose two inlets with surveys in the same year. Open a mark on each calendar and compare the dates, methods and lengths of shoreline surveyed.",
+        "preview": "herringshore"
+      },
+      {
+        "tool": "shipwrecks",
+        "label": "Which vessel histories lie behind a number on the wreck map?",
+        "help": "Zoom in near Sable Island. Pick a numbered group and open two vessel records to compare their dates. The map shows approximate locations.",
+        "preview": "shipwrecks"
       }
     ]
   },
@@ -3032,6 +3194,12 @@
         "label": "Did a launch move since the previous schedule?",
         "help": "Choose a capture and an earlier comparison. Open a launch and check the precision of each time as well as the date. A target date in the past cannot confirm liftoff.",
         "preview": "launchledger"
+      },
+      {
+        "tool": "nightfinder",
+        "label": "Will the Moon be up when Andromeda is highest?",
+        "help": "Follow Andromeda over Halifax on the night of December 19, 2026. Jump to its highest plotted point and check the Moon’s altitude and the shading for astronomical darkness.",
+        "preview": "nightfinder"
       }
     ]
   },
@@ -3056,6 +3224,12 @@
         "label": "Which patch of sky is in this photograph?",
         "help": "Choose Open real example and check the field size and objects identified. Import a second receipt to compare image centres and orientation. Save the receipts before closing the tab.",
         "preview": "platesolvelab"
+      },
+      {
+        "tool": "planetpapers",
+        "label": "Can you see a planet in the glare of its star?",
+        "help": "Reduce the simulated glare on the infrared image of PDS 70. Look just outside the dark central mask, then turn on the marker to check where you placed the planet.",
+        "preview": "play-imaging"
       }
     ]
   },
@@ -3109,7 +3283,28 @@
         "tool": "roadpulse",
         "label": "How often did Highway 3 reports mention closures in November?",
         "help": "Compare dates with closure reports across 20 years. Open a day to read the original wording. An update can repeat an earlier report and cannot tell you how long the road was closed.",
-        "selection": "?view=history&year=2025&road=route:Highway+3&kind=closed&season=11#hh-season"
+        "selection": "?view=history&year=2025&road=route:Highway+3&kind=closed&season=11#hh-season",
+        "preview": "highway3-november",
+        "fact": "travel-highway-three"
+      },
+      {
+        "tool": "metermath",
+        "label": "What does a 90-minute Saturday parking stop cost?",
+        "help": "Start in Halifax at 11 a.m. Check which zones require registration during the free first hour. Keep the same times and compare the prices in Vancouver.",
+        "preview": "metermath"
+      },
+      {
+        "tool": "winterroadcalendar",
+        "label": "When did an ice crossing open in different winters?",
+        "help": "Select a Northwest Territories crossing and compare its recorded seasons. Open two years to check the opening and closing dates. Use current road reports before travelling.",
+        "preview": "winterroadcalendar"
+      },
+      {
+        "tool": "borderpulse",
+        "label": "Did the long waits at Coutts change from one February to the next?",
+        "help": "Compare the 4 p.m. local reports for February 2019 and 2020. Check the 90th percentile beside the median and count how many hours had usable reports each year.",
+        "selection": "?view=hours&place=coutts&ay=2019&by=2020&am=2&bm=2&aw=all&bw=all&hour=16",
+        "preview": "coutts-february"
       }
     ]
   },
@@ -3224,7 +3419,9 @@
         "label": "What did a dozen large eggs cost in Iqaluit in 2013?",
         "help": "Compare the March survey price with the published Nunavut figure through 2018. Open a price to check its worksheet and cell. Ten communities were named in the first year and 25 in later years.",
         "example": "nunavut-food-price-survey/2013-to-2018/",
-        "selection": "?a=Iqaluit&b=Nunavut&item=eggs-large#history"
+        "selection": "?a=Iqaluit&b=Nunavut&item=eggs-large#history",
+        "preview": "iqaluit-eggs",
+        "fact": "basket-eggs"
       }
     ]
   },
@@ -3262,7 +3459,9 @@
         "label": "How many Alberta inspection dates appear in both quarters?",
         "help": "Compare September and December 2025. Count repeated program and date pairs before interpreting a change in the rolling 18-month totals.",
         "example": "alberta-history/",
-        "selection": "?pair=2025-12#overlap"
+        "selection": "?pair=2025-12#overlap",
+        "preview": "carecompass-overlap",
+        "fact": "snap-overlap"
       }
     ]
   },
@@ -3299,6 +3498,18 @@
         "label": "How did reported short positions change between dates?",
         "help": "Follow Find the reports and choose two Consolidated Short Position files with different dates. Open both files and compare the same security. Trading summaries cover activity during a period and use a different measure.",
         "preview": "marketshadows"
+      },
+      {
+        "tool": "releasereceipt",
+        "label": "Did weekly earnings keep pace with prices in Nova Scotia?",
+        "help": "Select September 2026 and compare both annual changes. Find the gap in percentage points, then switch provinces and check which grew faster.",
+        "preview": "releasereceipt"
+      },
+      {
+        "tool": "scorecard",
+        "label": "Did forecasters beat a simple guess of no rate change?",
+        "help": "Compare the last published survey with the Bank of Canada’s decisions in 2024. Open December and see how the median forecast changed as the meeting drew closer.",
+        "preview": "scorecard"
       }
     ]
   },
@@ -3419,7 +3630,21 @@
         "label": "What share of critical federal IT incidents met the four-hour target?",
         "help": "Compare October 2026 with the previous October. Switch to the fiscal year to date and check which figure Shared Services Canada reported in its annual results.",
         "example": "incidents/",
-        "selection": "#metric=ssc&month=2026-10&period=monthly"
+        "selection": "#metric=ssc&month=2026-10&period=monthly",
+        "preview": "federal-it-incidents",
+        "fact": "snap-four-hours"
+      },
+      {
+        "tool": "canadaanalytics",
+        "label": "Did the Linux share of Canada.ca visits change?",
+        "help": "Compare one month with the same month a year earlier. Check whether the two full years tell the same story. Each person can account for many visits.",
+        "preview": "canadaanalytics"
+      },
+      {
+        "tool": "cloud-ledger",
+        "label": "Does every contract mentioning Copilot buy software?",
+        "help": "Pick a supplier and read the filing in both languages. Look for the Australian music event, then follow a software contract through its amendments.",
+        "preview": "cloud-ledger"
       }
     ]
   },
@@ -3539,7 +3764,15 @@
         "tool": "broadbandatlas",
         "label": "Where do Eastlink and Rogers both list mobile coverage?",
         "help": "Compare 50 nearby road segments in Nova Scotia. Check how many list both providers, just one or neither. These listings do not measure signal strength or speed.",
-        "selection": "#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers"
+        "selection": "#region=NS&lat=45.04708&lon=-65.06342&mobile=606760&first=Eastlink&second=Rogers",
+        "preview": "mobile-overlap",
+        "fact": "travel-margaretsville"
+      },
+      {
+        "tool": "telecompulse",
+        "label": "How close are Halifax and Langley Township to full broadband coverage?",
+        "help": "Zoom in on the urban estimates for unlimited 50/10 Mbps service. Switch to gigabit coverage and check whether the same place leads. These estimates describe availability.",
+        "preview": "telecompulse"
       }
     ]
   },
@@ -3581,7 +3814,8 @@
         "tool": "mailpath",
         "label": "Can you share an email timeline without the addresses?",
         "help": "Start with the sample and compare the relay labels and gaps. Review the redacted timeline before copying it. A distinctive route or timing can still identify a message.",
-        "selection": "#sample-timeline"
+        "selection": "#sample-timeline",
+        "preview": "mailpath"
       }
     ]
   },
@@ -3630,6 +3864,18 @@
         "label": "How does a password breach check protect your privacy?",
         "help": "Read what leaves your browser before starting. Check exposure sends the first five characters of a SHA-1 hash to Pwned Passwords. A missing match cannot establish that a password is safe.",
         "preview": "pwncheck-kanon"
+      },
+      {
+        "tool": "abusepulse",
+        "label": "Which months have a published spam count?",
+        "help": "Find the last month with a count in the CRTC calendar. Open the next six-month report to see which reasons people gave for complaining. A missing count cannot be read as zero.",
+        "preview": "abusepulse"
+      },
+      {
+        "tool": "fraudpulse",
+        "label": "Did the most reported scams cost people the most money?",
+        "help": "Choose a province in the 2024 calendar. Compare the number of reports with the losses people reported for two fraud types. The calendar shows when reports arrived.",
+        "preview": "fraudpulse"
       }
     ]
   },
@@ -3702,6 +3948,12 @@
         "label": "Which accessibility warnings need a closer look?",
         "help": "Open the November 23 contrast example and inspect one flagged element. Compare it with the next check, then look at the items that still need a person to review them.",
         "preview": "accessreceipt"
+      },
+      {
+        "tool": "protocol-cabinet",
+        "label": "Why can two people see different sites at the same address?",
+        "help": "Move the website to a new IP address. Advance the clock ten minutes and compare the two DNS replies. How long does the first resolver keep its old answer?",
+        "preview": "protocol-cabinet"
       }
     ]
   },
@@ -3768,6 +4020,12 @@
         "label": "Which Canadian feeds cover the topics you follow?",
         "help": "Choose a community list and inspect its publishers. Add a single feed or the whole list to load headlines. Search Nova Scotia to find a local source to add.",
         "preview": "feedharbour"
+      },
+      {
+        "tool": "atlanticdial",
+        "label": "What’s on the radio in Labrador?",
+        "help": "Search for Nain, tune to a station and look up its next listed show in your time zone. Open the broadcaster’s player to see which programmes you can hear.",
+        "preview": "play-radio"
       }
     ]
   },
@@ -3798,6 +4056,12 @@
         "label": "Which fingers stay put from C to A minor?",
         "help": "Select C → Am and keep the open shapes. Check the two fingers marked Keep, then follow the ring finger to its new string. Slow the tempo and loop the change.",
         "preview": "chordsteps"
+      },
+      {
+        "tool": "cancon-atlas",
+        "label": "Which decade had the longest typical recording?",
+        "help": "Compare the median playing times in the CRTC index. Choose one language and check how many recordings have a duration in each decade. Did the order change?",
+        "preview": "cancon-playing-time"
       }
     ]
   },
@@ -3864,6 +4128,18 @@
         "label": "Which museum objects tell the story of telephones?",
         "help": "Search for a telephone or modem and narrow the date range. Compare two objects and open the museum records to check dates and image rights.",
         "preview": "signalrelics"
+      },
+      {
+        "tool": "lockprofile",
+        "label": "What moves when a boat goes uphill at Peterborough?",
+        "help": "Step through the lift and watch the tank under the boat. Repeat the crossing at Trenton to see how the water level changes in a fixed chamber. Try the railway at Big Chute.",
+        "preview": "lockprofile"
+      },
+      {
+        "tool": "lostcode",
+        "label": "Did Apollo 11’s computers share identical files?",
+        "help": "Select the striped section of the chart to find filenames common to the command and lunar modules. Open both copies of one file and look for a difference.",
+        "preview": "lostcode"
       }
     ]
   },
@@ -3948,6 +4224,18 @@
         "label": "Which Nobel prizes connect to Canada?",
         "help": "Try Born in Canada, then At Canadian institutions. Open a shared award and follow it to another recipient. The chart counts each recipient of a shared prize separately.",
         "preview": "prizepaths"
+      },
+      {
+        "tool": "chirproom",
+        "label": "Can you hear the pitch rise as two black holes merge?",
+        "help": "Play the chirp and watch the bright curve on the frequency map. Listen to Hanford and Livingston separately, then try lining up their signals.",
+        "preview": "chirproom"
+      },
+      {
+        "tool": "masspeaks",
+        "label": "Can you spot the J/ψ particle in CERN’s collision data?",
+        "help": "Compare the bars on either side of 3.00 GeV/c² for muon pairs with opposite charges. Try the same two bars with matching charges. Does the spike survive?",
+        "preview": "masspeaks"
       }
     ]
   }

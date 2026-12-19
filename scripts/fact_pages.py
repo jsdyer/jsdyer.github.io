@@ -11,6 +11,11 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "five-comparisons": "Compare a second rain barrel, two stellar spectra, two Canada Day temperatures, a rendering job and a budget with a surprise bill.",
+    "five-to-try": "Fit a lighthouse on your palm, track a highway project, price a fridge repair, check a GameCube cable and follow a ghost story to its setting.",
+    "public-snapshots": "Count BC winery licences, find repeated dates in Alberta child care reports and check whether federal IT incident figures add up.",
+    "travel-records": "Follow a wharf light through two editions, compare Highway 3 reports and Peace Arch standards, and see where two mobile providers overlap.",
+    "nunavut-basket": "Compare survey prices for eggs, bread, milk, apples and potatoes in Iqaluit, Arctic Bay and Rankin Inlet across six March surveys from 2013 to 2018.",
     "ballgames": "What changed between two identical Expos wins? Check the crowds, read an extra-inning line score and find a surprising home park in the 1990s.",
     "glaciers": "When did Peyto Glacier last gain mass? Compare it with Place Glacier and see how much water a square metre of Meighen Ice Cap lost in a year.",
     "science-arcade": "Guess how much time passes on a spaceship, or how a third filter can let more light through. Change the settings in each experiment to check your answer.",
@@ -119,7 +124,7 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
+SPOTLIGHT = ("five-to-try", "travel-records", "nunavut-basket", "public-snapshots", "data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
 TOPIC_STARTERS = {
     "lightkeepers": "keepers-work",
     "transit-timing": "transit-timing-bridge",
@@ -275,6 +280,19 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "five-comparisons":
+        return ('<p>Rainfall data from Environment and Climate Change Canada. Contains information licenced under the '
+                '<a href="https://github.com/ECCC-MSC/open-data/blob/master/docs/licence/readme_en.md">Data Server '
+                'End-use Licence of Environment and Climate Change Canada</a>.</p>'
+                '<p>Stellar dates and velocities adapted from Tables 1 and A2, © 2024 T. J. Davidge, '
+                '<a href="https://doi.org/10.3847/1538-3881/ad9389">Old Dogs, New Tricks</a>, '
+                'under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
+    if slug == "nunavut-basket":
+        return ('<p>Nunavut Food Price Survey. Copyright © Government of Nunavut. Independent, '
+                'non-commercial comparisons by CoolCode. No affiliation or endorsement is implied. '
+                '<a href="https://www.gov.nu.ca/en/copyright">Reproduction terms</a>.</p>')
+    if slug == "travel-records":
+        return COAST_GUARD_CREDIT + '<p>Historical light descriptions must never be used for navigation.</p>'
     if slug == "ballgames":
         return ('<p>The information used here was obtained free of charge from and is copyrighted by '
                 'Retrosheet. Interested parties may contact Retrosheet at '
@@ -332,7 +350,14 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("ballgames", "ip-ranges", "inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
+    sources = ("five-comparisons", "nunavut-basket", "ballgames", "ip-ranges", "inspections", "offshore",
+               "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations",
+               "recycling", "copy-requests", "gravitational-waves")
+    # The same Coast Guard credit covers all three light collections.
+    active = set(collections)
+    if active.intersection({"lightkeepers", "travel-records"}):
+        active.add("lights")
+    return "".join(credits(slug) for slug in sources if slug in active)
 
 
 def evidence_list(row, *, featured=False):

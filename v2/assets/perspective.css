@@ -1,0 +1,13 @@
+#fp-frame { display:block; width:100%; border-radius:8px; }
+#dd-perspective .fp-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:.4rem; margin-top:.8rem; }
+#dd-perspective .fp-actions :is(button,label) { min-width:0; font-size:.8rem; padding:.35rem .15rem; min-height:36px; line-height:1.2; }
+#dd-perspective input { accent-color:var(--dd-amber); }
+#dd-perspective .dd-range output { white-space:nowrap; }
+@container(max-width:555px){
+  #dd-perspective .dd-face { grid-template-columns:1fr; }
+  #fp-frame { max-width:390px; margin:auto; }
+  #dd-perspective .dd-reading { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:.5rem; }
+  #dd-perspective .dd-big { margin:0; }
+  #dd-perspective .fp-actions { grid-column:1/-1; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; }
+  #dd-perspective .dd-range span { display:grid; gap:.1rem; }
+}

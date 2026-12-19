@@ -64,6 +64,21 @@ Maintain the [visual gallery](visual-gallery.md) in `data/visual-gallery.json`. 
 
 A topic task can also link to a worked Field Note using `field_note` with a `slug` and descriptive `label`. The build checks that the article exists. Link the article to the particular record or prefilled calculator that reproduces its example.
 
+## Topic lists and sharing previews
+
+The topic directory and regular guides use the visible headings and links for their
+structured lists. A guide's breadcrumb ends at its canonical page. An individual
+task link can still take a reader to a selected example or a specific record.
+
+After a fresh `python3 scripts/build.py`, the Pages job runs
+`python3 scripts/render_postcard_previews.py` with its existing Chromium install.
+This step also adds 1200 × 630 share cards to public facts, questions, quizzes,
+topic guides, connections and The Feed. The renderer reads the built page inventory
+and skips custom artwork. For guides, check the first linked example as well as
+the title. For questions, check that the card leaves the answer for the reader.
+These images have content-based filenames under `dist/assets/guide-previews/`.
+Keep them out of source control.
+
 ## Review production search metadata
 
 The [November 30 popular-tool review](audits/popular-tools-2026-11-30.md) covers 32 public tool homepages, their existing examples and the new saved-result pages.

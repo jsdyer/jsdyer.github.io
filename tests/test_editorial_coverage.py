@@ -67,3 +67,32 @@ class EditorialCoverageTests(unittest.TestCase):
             self.assertEqual(report["reviewed"], 5)
             self.assertEqual(report["neither"], ["gap", "older"])
             self.assertIsNone(report["baseline"])
+
+    def test_built_report_credits_only_direct_links_and_keeps_optional_paths_separate(self):
+        catalogue = self.catalogue + [{"id": "sub", "title": "Sub", "url": "/both/sub/", "access": "browser"}]
+        report = audit.coverage(catalogue, self.gallery, self.topics)
+        files = {
+            "facts/prompts.json": {"match": "Which entry?"},
+            "dist/facts/bank.json": [
+                {"record": "https://coolcode.ca/both/sub/?x=1", "id": "match"},
+                {"record": "https://example.org/older/", "id": "external"},
+                {"record": "/both/#item", "id": "other"},
+            ],
+            "data/finder-highlights.json": [{"href": "/preview/compare/?x=2"}],
+            "dist/feed/cards.json": [
+                {"kind": "tools", "owner": "older"},
+                {"kind": "news", "id": "launch", "url": "/topic/"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, value in files.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(json.dumps(value))
+            audit.built_discovery(report, catalogue, root)
+        self.assertEqual(report["tools"]["sub"]["questions"], ["match"])
+        self.assertEqual(report["tools"]["both"]["facts"], ["other"])
+        self.assertEqual(report["tools"]["older"]["facts"], [])
+        self.assertEqual(report["review_examples"], ["gap", "older"])
+        self.assertNotIn("older", report["missing_feed"])
+        self.assertEqual(report["discovery"]["news"], 1)

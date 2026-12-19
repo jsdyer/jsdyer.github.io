@@ -45,6 +45,14 @@
       const tab = tabs.get(id);
       if (tab) links.push(link(tab.textContent, "/" + id + "/"));
     }
+    // A saved pick should appear just once while it is also in the new group.
+    const fresh = document.querySelector(".fresh-visuals");
+    if (fresh) {
+      for (const pick of fresh.querySelectorAll("a")) {
+        pick.hidden = links.some(link => link.pathname === pick.pathname);
+      }
+      fresh.hidden = !fresh.querySelector("a:not([hidden])");
+    }
     shortcuts.replaceChildren(element("span", "Try a visual"), ...links);
     shortcuts.hidden = !links.length;
     const cards = [];

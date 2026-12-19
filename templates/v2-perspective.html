@@ -1,0 +1,67 @@
+<section id="dd-perspective" role="tabpanel" aria-labelledby="dd-tab-perspective" hidden>
+  <div class="dd-face">
+    <svg viewBox="0 0 360 222" id="fp-frame" role="img" aria-label="The tower appears as tall as the hand is long.">
+      <defs>
+        <linearGradient id="fp-sky" x2="0" y2="1">
+          <stop stop-color="#427c91"/><stop offset=".6" stop-color="#fee1a4"/><stop offset=".78" stop-color="#f49b65"/>
+        </linearGradient>
+        <linearGradient id="fp-sea" x2="0" y2="1"><stop stop-color="#5f9f9c"/><stop offset="1" stop-color="#194653"/></linearGradient>
+        <linearGradient id="fp-skin" x2=".3" y2="1"><stop stop-color="#ffcf98"/><stop offset="1" stop-color="#bb624c"/></linearGradient>
+      </defs>
+      <path d="M0 0H360V222H0Z" fill="url(#fp-sky)"/>
+      <circle cx="273" cy="115" r="32" fill="#fff1bd"/>
+      <path d="M0 119l14 4 33-15 18 6 17-3 65 34H0ZM360 103l-19-4-44 30-47 15h110" fill="#6c8891"/>
+      <path d="M0 83l15 2 7 8 14-1 7 8 27 8 19 30 34 5H0ZM360 117l-22 7-4 8-14 1-12 11h52" fill="#355864"/>
+      <path fill="url(#fp-sea)" d="M0 143h360v79H0z"/>
+      <g fill="none" stroke="#ffe5aa" stroke-linecap="round">
+        <path d="M245 144h51m-28 3h15m-30 2h18m-11 5h37m-27 3h14m-36 3h22m-3 9h26m-33 4h8m-4 4h24m-34 8h20m10 0h12m-58 4h25" stroke-width="2"/>
+        <path d="M14 153h33m24 3h17m-69 24h30m22-13h36m219-12h18m-40 40h20M37 67h70m-90-6h53m147-15h44m-17 4h62" opacity=".65"/>
+      </g>
+      <path d="M76 82q7-4 13 2 2-7 12-8m-2-17q7-1 11 4 2-5 9-7m99 39q6-2 10 2 1-5 9-6" fill="none" stroke="#1f4348" stroke-width="2"/>
+      <g transform="translate(180 166)">
+        <g id="fp-lamp">
+          <path fill="#fcf4cd" stroke="#374852" stroke-width="1.6" d="M-17-1l7-69h20l7 69Z"/>
+          <path fill="#c6bc9e" d="M-16-2l7-67h6l-2 67Z"/>
+          <path fill="#bf4232" d="M-14-31l2-17h24l2 17Z"/>
+          <path fill="#213947" d="M-4 0v-13a4 4 0 018 0V0ZM-2-58h4v6h-4ZM-2-40h4v6h-4ZM-18-74h36l-5 6h-26z"/>
+          <rect x="-10" y="-88" width="20" height="14" fill="#ffd56a" stroke="#243d45" stroke-width="2"/>
+          <circle cx="2" cy="-80" r="4" fill="#fff8b5"/>
+          <path fill="#bc4532" stroke="#263c41" stroke-width="1.4" d="M-14-88l14-8 14 8Z"/>
+          <path d="M0-100v5M-17-73v-7h34v7m-22-14v12m10-12v12M-20-1h40" fill="none" stroke="#1c3744" stroke-width="1.5"/>
+        </g>
+        <g id="fp-hand">
+          <path d="M-260 58l210-58h97q7 3-2 7l-30 9q-17 14-39 15L-84 82h-176" fill="url(#fp-skin)" stroke="#854132" stroke-width="1.5"/>
+          <path d="M-28 13q19-5 25 1l27-2M17 6l29-3" fill="none" stroke="#b56648" stroke-width="1.4"/>
+          <path d="M-390 80L-68 2l29 47-85 72h-266" fill="#153f49"/>
+          <path d="M-72 4l24 45" stroke="#2e6372" stroke-width="9"/>
+        </g>
+        <g id="fp-guides" stroke="#0a353d" fill="none" stroke-width="1.8">
+          <path id="fp-height" d="M-34-100h9m-4.5 0V0M-34 0h9"/>
+          <path id="fp-width" d="M-50 31v10m0-5H50m0-5v10" stroke="#fff7cf"/>
+        </g>
+      </g>
+      <path d="M12 31V12h19m298 0h19v19m0 160v19h-19m-298 0H12v-19" stroke="#fff9de" fill="none" stroke-width="2"/>
+    </svg>
+    <div class="dd-reading">
+      <p class="dd-big"><span>Tower ÷ hand in frame</span><strong id="fp-ratio">1×</strong></p>
+      <p class="dd-detail" role="status" id="fp-tip">A match. The tower looks as tall as the hand is long.</p>
+      <div class="fp-actions">
+        <button class="dd-play" id="fp-match" type="button" disabled>Move hand</button>
+        <button class="dd-play" id="fp-double" type="button" disabled>Try 150 m</button>
+        <label><input id="fp-show" type="checkbox" checked disabled> Guides</label>
+        <button class="dd-play" id="fp-reset" type="button" disabled>Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="dd-controls">
+    <label class="dd-range"><span>Tower distance <output id="fp-far-value" for="fp-far">75 m</output></span><input id="fp-far" type="range" min="50" max="200" step="5" value="75" disabled></label>
+    <label class="dd-range"><span>Hand distance <output id="fp-near-value" for="fp-near">75 cm</output></span><input id="fp-near" type="range" min="50" max="200" step="5" value="75" disabled></label>
+  </div>
+  <div class="dd-bottom"><span>Illustrated viewfinder · fixed zoom</span><a id="fp-link" href="https://coolcode.ca/illusionlab/#scene=coast">Use this setup in Illusion Lab ↗</a></div>
+  <div class="dd-proof">
+    <h3>How to line up the shot</h3>
+    <p>The tower is 100 times the length of the hand. Put it 100 times farther from the lens and the two lengths match in the photo. Double just the tower distance and its image shrinks by half.</p>
+    <p>In this pinhole model the ratio is (18 m × hand distance) ÷ (0.18 m × tower distance), with both distances in metres. The drawing keeps the base on the hand. Use <a href="https://coolcode.ca/illusionlab/">Illusion Lab</a> to set the camera height and check your framing.</p>
+    <div class="dd-proof-links"><a href="https://github.com/jsdyer/illusionlab#calculation-and-limits">Geometry and limits</a><a href="/topics/photography-experiments/">Try another photography experiment</a></div>
+  </div>
+</section>
