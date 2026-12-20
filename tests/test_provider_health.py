@@ -28,7 +28,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),46)
+        self.assertEqual(len(h.MANIFEST),50)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
         self.assertEqual(len(set(paths)),21)
@@ -56,6 +56,19 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(complete[name]['hours'],42)
         self.assertEqual(complete[key]['label'],complete[secret]['label'])
         self.assertNotEqual(complete[static]['label'],complete[realtime]['label'])
+
+    def test_position_checks_use_separate_keys_and_expire_individually(self):
+        keys={'AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY'}
+        specs={s[2]:s for s in h.MANIFEST if s[2] in keys}
+        self.assertEqual(set(specs),keys)
+        self.assertEqual(len({s[1] for s in specs.values()}),4)
+        for key,spec in specs.items():
+            self.assertEqual(spec[0],'transitreceipt')
+            self.assertEqual(spec[3:],[4,'github'])
+            self.assertEqual(self.sample(spec=spec,delta=-4)['status'],'ok')
+            self.assertEqual(self.sample(spec=spec,delta=-5)['status'],'stale')
+            rows=[self.sample('rejected' if k==key else 'ok',spec=s) for k,s in specs.items()]
+            self.assertEqual([r['key'] for r in v.provider_checks(rows) if r['state']=='failed'],[key])
 
     def test_transit_forecasts_fail_independently_and_age_on_their_own_cadences(self):
         products={'TRIMET_APP_ID':4, 'DIGITRANSIT_SUBSCRIPTION_KEY':4,

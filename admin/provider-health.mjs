@@ -90,6 +90,11 @@ export function providerRows(rows,now=Date.now()){
 
 function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
+  if(s==='ok'&&row.key==='GOLEMIO_API_TOKEN')return 'The Prague request included the token. This public feed can also work anonymously, so the response alone cannot confirm token validity.';
+  if(s==='rejected'&&row.key==='AT_NZ_API_KEY')return 'Check the Auckland Transport Realtime subscription. Use one raw key without the header name.';
+  if(s==='rejected'&&row.key==='GOLEMIO_API_TOKEN')return 'Check the Golemio PID token for public transport. Use the token without X-Access-Token.';
+  if(s==='rejected'&&row.key==='WMATA_API_KEY')return 'Check the Washington Metrobus GTFS Realtime subscription and use one WMATA key.';
+  if(s==='rejected'&&row.key==='TFNSW_API_KEY')return 'Check the Transport for NSW bus position subscription. The collector adds apikey. Water and fuel use separate services.';
   if(s==='ok'&&row.key==='DATA_GOV_SG_API_KEY')return 'The request included a key and returned valid metadata. Check the API Keys dashboard for the tier and expiry in Singapore time.';
   if(s==='ok'&&row.key==='IFIXIT_API_KEY')return 'The request included a key and the appliance checks passed. Public reads may also work without authentication until 1 January 2027.';
   if(s==='rejected'&&row.key==='AIRNOW_API_KEY')return 'Check the AirNow web service key in Air Pair. Taiwan MOENV uses a separate key.';

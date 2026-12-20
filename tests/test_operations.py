@@ -71,11 +71,12 @@ class OperationsTests(unittest.TestCase):
         transit = next(item for item in targets if item['repo'] == 'jsdyer/transitreceipt'
                        and item['workflow'] == 'pages.yml')
         probes = {p['url'].split('/data/')[-1]: p for p in transit['freshness']}
-        # A close retry can reuse the last Portland/Helsinki check for 45 minutes.
+        # A close retry can reuse the last forecast or position check for 45 minutes.
         # Only the daily products can predate a collection by up to one day.
         self.assertEqual({key: p['cache_max_age_seconds'] for key, p in probes.items()
                           if 'cache_max_age_seconds' in p},
                          {'world/portland.json': 2700, 'world/helsinki.json': 2700,
+                          'signals-status.json': 2700,
                           'world/sweden.json': 86400, 'world/stockholm.json': 86400,
                           'world/performance.json': 86400,
                           'schedule-status.json': 86400})
@@ -88,6 +89,10 @@ class OperationsTests(unittest.TestCase):
             probe = probes[f'world/{city}.json']
             self.assertEqual(probe['json_path'], ['checkedAt'])
             self.assertEqual(probe['max_age_seconds'], hours * 3600)
+        self.assertEqual(probes['signals-status.json']['max_age_seconds'], 4 * 3600)
+        self.assertEqual(probes['signals-status.json']['json_path'], ['checkedAt'])
+        self.assertIn('Check Auckland, Prague, Washington and NSW position reports',
+                      transit['collection_steps'])
         self.assertIn('Compare Portland, Helsinki and Stockholm forecasts with schedules',
                       transit['collection_steps'])
 

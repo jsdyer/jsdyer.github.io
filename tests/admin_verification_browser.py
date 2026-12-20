@@ -185,6 +185,9 @@ def check_api_keys(browser, base):
         page.fill('#api-search','TRAFIKLAB_REGIONAL')
         expect(row).to_have_count(2)
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        page.fill('#api-search','GOLEMIO_API_TOKEN')
+        expect(row).to_have_count(1)
+        expect(row).to_contain_text('cannot confirm token validity')
         page.fill('#api-search','TRAFIKLAB_SWEDEN3')
         expect(row).to_have_count(2)
         for city in ('Helsinki', 'Portland'):
@@ -192,13 +195,15 @@ def check_api_keys(browser, base):
             expect(row).to_have_count(1)
             expect(row.get_by_text('Status file')).to_have_attribute('href','https://coolcode.ca/transitreceipt/api-health.json')
         forecast_keys=['TRIMET_APP_ID','DIGITRANSIT_SUBSCRIPTION_KEY','TRAFIKLAB_SWEDEN3_STATIC_KEY','TRAFIKLAB_SWEDEN3_RT_KEY']
+        forecast_keys+=['AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY']
         payload=[dict(r,checkedAt=ago(0),status='rejected') if r['key'] in forecast_keys else r for r in payload]
         page.fill('#api-search','')
         page.select_option('#api-filter','credentials')
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
-        expect(row).to_have_count(4)
-        for key_name,remedy in zip(forecast_keys,['developer appID','Digitransit subscription','Sweden 3 Static','Sweden 3 Realtime']):
+        expect(row).to_have_count(len(forecast_keys))
+        for key_name,remedy in zip(forecast_keys,['developer appID','Digitransit subscription','Sweden 3 Static','Sweden 3 Realtime',
+                                                  'Auckland Transport Realtime','Golemio PID token','Washington Metrobus','Transport for NSW']):
             failed_row=row.filter(has_text=key_name)
             expect(failed_row).to_have_attribute('data-level','urgent')
             expect(failed_row).to_contain_text(remedy)

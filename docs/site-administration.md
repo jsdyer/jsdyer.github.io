@@ -45,6 +45,19 @@ Each row uses a separate GitHub Actions repository secret. Choose **Secret setti
 
 After a change, choose **Collector runs**, run the workflow on main and wait for publication. Use **Status file** to verify the new check timestamp and result. The windows above measure time since a provider check. The source edition and any credential expiry can have different dates. A failed check stays visible until a newer successful check for that product arrives.
 
+### Vehicle position reports
+
+[Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks the four feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.
+
+| GitHub Actions secret | Source | What to verify |
+|---|---|---|
+| `AT_NZ_API_KEY` | Auckland Transport | One active Realtime subscription key |
+| `GOLEMIO_API_TOKEN` | Prague PID | The raw Golemio token. This endpoint also supports public reads, so a good response alone cannot verify token validity. |
+| `WMATA_API_KEY` | Washington Metrobus | One Default key with GTFS Realtime access |
+| `TFNSW_API_KEY` | Transport for NSW | Bus vehicle position access. The collector sets the authorization header. |
+
+After replacing a secret, run **Receipts** on main and select only the four position feeds. Confirm all four dates on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+
 ### Repair guides, air quality, open data and research
 
 | Repository | Actions secret | Check overdue after | What to verify |

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import visitor_checks as monitor
-from replay_litmus import CASES, check_register_disclosure, public_file, save_progress
+from replay_litmus import CASES, check_register_disclosure, position_share, public_file, save_progress
 
 NOW = datetime(2026, 12, 17, 8, tzinfo=timezone.utc)
 
@@ -18,6 +18,14 @@ def screens(previous=None):
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_position_share_distinguishes_missing_zero_and_rounding_limits(self):
+        for recent, base, expected in (
+            (0, 0, "—"), (0, 5, "0%"), (1, 3000, "<0.1%"), (1, 2000, "0.1%"),
+            (1, 16, "6.3%"), (2, 3, "66.7%"), (1999, 2000, ">99.9%"), (8, 8, "100%"),
+        ):
+            with self.subTest(recent=recent, base=base):
+                self.assertEqual(position_share(recent, base), expected)
+
     def test_register_fallback_needs_dates_and_both_warnings(self):
         receipt = {'source_checks': {'cga': '2026-12-05T12:09:17Z'},
                    'last_attempt': '2026-12-18T20:54:43Z', 'failed_sources': ['acma', 'cga']}

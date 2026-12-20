@@ -5393,5 +5393,45 @@
       "Singapore datasets",
       "Singapore data"
     ]
+  },
+  {
+    "href": "/transitreceipt/signals/?city=auckland",
+    "title": "Check the age of GPS reports for Auckland public transport",
+    "aliases": [
+      "Auckland Transport",
+      "Auckland GPS",
+      "Auckland bus reports",
+      "New Zealand transit"
+    ]
+  },
+  {
+    "href": "/transitreceipt/signals/?city=prague",
+    "title": "Check the age of GPS reports for Prague Integrated Transport",
+    "aliases": [
+      "Golemio",
+      "Prague transit",
+      "Prague PID",
+      "Prague GPS"
+    ]
+  },
+  {
+    "href": "/transitreceipt/signals/?city=washington",
+    "title": "Check the age of GPS reports for Washington DC Metrobus",
+    "aliases": [
+      "WMATA",
+      "Washington Metrobus",
+      "Washington DC buses",
+      "Metrobus GPS"
+    ]
+  },
+  {
+    "href": "/transitreceipt/signals/?city=sydney",
+    "title": "Check the age of GPS reports for New South Wales buses",
+    "aliases": [
+      "Transport for NSW",
+      "TfNSW",
+      "Sydney buses",
+      "NSW bus GPS"
+    ]
   }
 ]

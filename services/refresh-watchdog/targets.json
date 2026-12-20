@@ -7944,6 +7944,7 @@
         "13 * * * *"
       ],
       "inputs": {
+        "recheck_signals": "false",
         "recheck_sweden": "false",
         "recheck_networks": "false"
       },
@@ -8044,13 +8045,24 @@
           "precision": "timestamp",
           "max_age_seconds": 151200,
           "cache_max_age_seconds": 86400
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/signals-status.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Vehicle positions checked across four networks",
+          "precision": "timestamp",
+          "max_age_seconds": 14400,
+          "cache_max_age_seconds": 2700
         }
       ],
       "collection_steps": [
         "Collect and preserve source receipts",
         "Collect transit route snapshots and directories",
         "Match Uppsala forecasts to the Regional timetable",
-        "Compare Portland, Helsinki and Stockholm forecasts with schedules"
+        "Compare Portland, Helsinki and Stockholm forecasts with schedules",
+        "Check Auckland, Prague, Washington and NSW position reports"
       ]
     },
     {

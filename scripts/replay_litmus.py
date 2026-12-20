@@ -1756,10 +1756,73 @@ def ferryrecord(page, expect):
         "href", re.compile(r"^https://openinformation\.novascotia\.ca/download/j2cu-gpra/"))
 
 
+def position_share(recent, denominator):
+    """Recalculate the displayed percentage, including zero and near-boundary shares."""
+    from decimal import Decimal, ROUND_HALF_UP
+    assert 0 <= recent <= denominator
+    if not denominator:
+        return "—"
+    percent = 100 * recent / denominator
+    if 0 < percent < 0.05:
+        return "<0.1%"
+    if 99.95 <= percent < 100:
+        return ">99.9%"
+    rounded = Decimal(percent).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return str(rounded).removesuffix(".0") + "%"
+
+
+def transit_signals(page, expect, home):
+    page.goto(home + "signals/?city=auckland", wait_until="domcontentloaded")
+    cities = ("auckland", "prague", "washington", "sydney")
+    reports = json.loads(page.locator("#signals-data").text_content())
+    assert set(cities) <= reports.keys()
+    assert any(reports[c]["status"] == "ok" and reports[c]["sample"] for c in cities)
+    expect(page.locator("#base")).to_have_value("all")
+    for metric in ("total", "timed"):
+        if metric == "timed":
+            page.select_option("#base", "timed")
+            expect(page.locator("#base")).to_have_value("timed")
+        for city in cities:
+            card = page.locator(f'#cities a[data-city="{city}"]')
+            row = reports[city]
+            sample = row["sample"]
+            share = position_share(sample["recent"], sample[metric]) if sample else "—"
+            expect(card.locator(".share")).to_have_text(share)
+            if metric == "total":
+                if city == "auckland" and sample:
+                    expect(page.locator("#stages .base #total")).to_be_visible()
+                continue
+            if city != "auckland":
+                card.click()
+            expect(card).to_have_attribute("aria-current", "true")
+            assert parse_qs(urlsplit(page.url).query)["city"] == [city]
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            if not sample:
+                assert row["status"] != "ok"
+                expect(page.locator("#stages")).to_be_hidden()
+                expect(page.locator("#status.warn")).to_contain_text("No verified snapshot")
+                continue
+            expect(page.locator("#stages")).to_be_visible()
+            expect(page.locator("#stages .base #timed")).to_be_visible()
+            assert 0 <= sample["recent"] <= sample["timed"] <= sample["located"] <= sample["total"]
+            for key in ("total", "located", "timed", "recent"):
+                expect(page.locator("#" + key)).to_have_text(f"{sample[key]:,}")
+            if sample["timed"]:
+                expect(page.locator("#summary")).to_contain_text(
+                    f'{sample["recent"]:,} of {sample["timed"]:,} timed position')
+                expect(page.locator("#summary")).to_contain_text(share)
+            if row["status"] != "ok":
+                expect(page.locator("#status.warn")).to_contain_text("last successful snapshot")
+            captured = datetime.fromisoformat(sample["checkedAt"].replace("Z", "+00:00"))
+            if datetime.now(timezone.utc) - captured > timedelta(hours=4, seconds=5):
+                expect(page.locator("#status.warn")).to_contain_text("over four hours old")
+
+
 def transitreceipt(page, expect):
-    """Check Halifax bus gaps and a Hamburg station plan, then compare four cities’ forecasts against the saved trips."""
+    """Check Halifax bus gaps, a Hamburg station plan and four forecast boards. Recalculate recent vehicle position shares in Auckland, Prague, Washington and NSW using two denominators."""
     home = page.url
     page.click("#more-tools > summary")
+    expect(page.locator('#world-tabs a[href^="./signals/"]')).to_be_visible()
     page.click('#world-tabs a[href="./gaps/"]')
     expect(page.locator("#timeline strong")).to_have_text(["10 min", "6 min 56 sec"])
     expect(page.locator("#difference")).to_contain_text("3 min 4 sec shorter")
@@ -1851,6 +1914,7 @@ def transitreceipt(page, expect):
         page.locator("#bins button").nth(counts.index(max(counts))).click()
         expect(page.locator("#rows li")).to_have_count(max(counts))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    transit_signals(page, expect, home)
 
 
 def fuelwindow(page, expect):
