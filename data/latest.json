@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-20T06:42:11Z",
+  "checked": "2026-12-20T09:30:32Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-20T06:42:11Z",
+      "ok": "2026-12-20T09:30:32Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-dd0b826b8363bbd3d4",
+      "tool": "dockdiary",
+      "when": "2026-12-20T07:26:17Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · St-Hubert / du Mont-Royal went from 0 to 16 available bikes",
+      "detail": "Dec 20 at 01:25 EST · 0 bikes, 20 return spaces. Dec 20 at 02:26 EST · 16 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=317fd3aeb7140af35ab301aca4cb6075#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-20T09:30:32Z"
+    },
     {
       "id": "item-ce95be762b9e7302c2",
       "tool": "dockdiary",
@@ -80,19 +93,6 @@
       "detail": "Dec 19 at 23:49 EST · 18 bikes, 3 return spaces. Dec 20 at 00:51 EST · 0 bikes, 21 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
       "url": "/dockdiary/?network=bixi-toronto&station=f897c08ea341fc832b7ca756cb0982ae#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-20T06:42:11Z"
-    },
-    {
-      "id": "item-0ca35977419d58d128",
-      "tool": "dockdiary",
-      "when": "2026-12-20T02:21:50Z",
-      "kind": "Bike-share availability",
-      "title": "Hamilton, ON · Athletic Centre Bike Racks went from 0 to 11 available return spaces",
-      "detail": "Dec 19 at 20:20 EST · 14 bikes, 0 return spaces. Dec 19 at 21:21 EST · 1 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=c69415f5cf37a8a62db54c80ec72eebf#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-20T06:42:11Z"
