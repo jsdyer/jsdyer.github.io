@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-20T21:45:57.728Z",
-  "run_id": "50680485396",
+  "checked_at": "2026-12-20T22:14:17.195Z",
+  "run_id": "50687086564",
   "ok": true,
   "checks": [
     {
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 469,
+      "ms": 342,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 378,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 379,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 360,
+      "ms": 207,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 355,
+      "ms": 196,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 391,
+      "ms": 284,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 2636,
+      "ms": 778,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 369,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 370,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1988,
+      "ms": 1563,
       "since": "2026-12-20T06:39:40.444Z",
-      "consecutive": 18,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 19,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-20T05:31:59.635Z"
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1010,
+      "ms": 926,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 317,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 318,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1005,
+      "ms": 855,
       "since": "2026-12-14T01:21:13.615Z",
-      "consecutive": 228,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 229,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-14T00:15:32.223Z"
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 635,
+      "ms": 4580,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 453,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 454,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -137,11 +137,11 @@
       "url": "https://api.weather.gc.ca/collections/citypageweather-realtime/items/ns-19?f=json",
       "ok": true,
       "status": 200,
-      "detail": "Connection timed out on first attempt. Retry · Passed",
-      "ms": 33259,
+      "detail": "Passed",
+      "ms": 12834,
       "since": "2026-12-20T19:11:44.783Z",
-      "consecutive": 3,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 4,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-20T18:46:28.511Z"
     },
     {
@@ -151,11 +151,11 @@
       "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=31&f=json",
       "ok": true,
       "status": 200,
-      "detail": "Connection timed out on first attempt. Retry · Passed",
-      "ms": 33237,
+      "detail": "Passed",
+      "ms": 12820,
       "since": "2026-12-20T19:11:44.783Z",
-      "consecutive": 3,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 4,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-20T18:46:28.511Z"
     },
     {
@@ -165,11 +165,11 @@
       "url": "https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?STATION_NUMBER=08MF005&datetime=2020-01-01%2F2020-01-07&limit=10&f=json",
       "ok": true,
       "status": 200,
-      "detail": "Connection timed out on first attempt. Retry · Passed",
-      "ms": 33247,
+      "detail": "Passed",
+      "ms": 12842,
       "since": "2026-12-20T19:11:44.783Z",
-      "consecutive": 3,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 4,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-20T18:46:28.511Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 389,
+      "ms": 479,
       "since": "2026-12-20T18:18:54.948Z",
-      "consecutive": 5,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 6,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": "2026-12-20T17:15:17.682Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 464,
+      "ms": 671,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 827,
+      "ms": 795,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 802,
+      "ms": 1156,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     },
     {
@@ -236,10 +236,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 886,
+      "ms": 786,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 469,
-      "last_ok": "2026-12-20T21:45:57.728Z",
+      "consecutive": 470,
+      "last_ok": "2026-12-20T22:14:17.195Z",
       "last_failure": null
     }
   ],
