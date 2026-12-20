@@ -12646,7 +12646,20 @@
       "Sydney",
       "Transport for NSW",
       "vehicle position reports",
-      "GPS report age"
+      "GPS report age",
+      "São Paulo",
+      "Brazil",
+      "SPTrans",
+      "Olho Vivo",
+      "Châtelet",
+      "Paris",
+      "PRIM",
+      "Île-de-France Mobilités",
+      "Gothenburg",
+      "Göteborg",
+      "Swiss trip updates",
+      "Switzerland",
+      "Trafiklab Realtime"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -12655,8 +12668,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Halifax, TransLink and Laval schedules, GPS and alerts. Forecasts in Portland, Helsinki, Stockholm and Uppsala. GPS report age in Auckland, Prague, Washington DC and NSW. Historical passenger counts, on-time results, Halifax bus gaps and TTC delays. Finnish trains and German station equipment on request.",
-      "cadence": "Hourly samples including Portland and Helsinki. Daily stop schedules and Stockholm and Uppsala forecasts. Monthly series checked daily during backfill, then weekly. Historical route reports are dated snapshots. Finnish trains and German station equipment on request. Equipment checks may be cached for three minutes.",
+      "detail": "Bus schedules, GPS and alerts in Halifax, Vancouver and Laval. Dated forecasts and departures in six cities, including Paris and Gothenburg. GPS report age across five networks including São Paulo. Swiss trip updates, Finnish trains and German station equipment on request.",
+      "cadence": "Hourly GPS samples and selected departures. Daily stop schedules and Stockholm and Uppsala forecasts. Historical route reports are dated snapshots. Swiss trip updates on request with a 30-second cache. German equipment checks may be cached for three minutes.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -12793,17 +12806,37 @@
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/signals-status.json",
-          "label": "Vehicle positions checked across four networks",
+          "label": "Vehicle positions checked across five networks",
           "path": [
             "checkedAt"
           ],
           "precision": "minute",
           "value": "2026-12-20 08:51 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
+          "label": "Paris Métro departures checked",
+          "path": [
+            "paris",
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 09:33 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
+          "label": "Gothenburg departures checked",
+          "path": [
+            "sweden",
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 09:33 UTC"
         }
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, select Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, select São Paulo, Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes. Compare Paris Châtelet with Göteborg Centralstation. Filter departures by whether they have an estimate or only a timetable. A gap requires both times. Check the Swiss feed on demand to see how many trip updates include stop information."
     },
     "sync_manifest": true,
     "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
@@ -12860,8 +12893,16 @@
         "title": "Compare forecasts with timetables in Portland, Helsinki and Stockholm"
       },
       {
-        "title": "Compare the age of vehicle position reports in Auckland, Prague, Washington DC and NSW",
+        "title": "Compare the age of vehicle position reports in Auckland, Prague, Washington DC, NSW and São Paulo",
         "path": "signals/"
+      },
+      {
+        "title": "See which departures had estimates at Châtelet and Göteborg Centralstation",
+        "path": "boards/"
+      },
+      {
+        "title": "Check Swiss trip updates and cancellations",
+        "path": "swiss/"
       }
     ]
   },

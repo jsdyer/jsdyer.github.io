@@ -6044,6 +6044,7 @@
           "13 * * * *"
         ],
         "inputs": {
+          "recheck_boards": "false",
           "recheck_signals": "false",
           "recheck_sweden": "false",
           "recheck_networks": "false"

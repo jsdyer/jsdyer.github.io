@@ -32,6 +32,7 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 | Mobility | `SWEDAVIA_AIRPORTINFO_KEY` | Gate Clock airport details | `/airports?airport=ARN` |
 | Mobility | `SWEDAVIA_FLIGHTINFO_KEY` | Gate Clock departure list | `/departures?airport=ARN&date=YYYY-MM-DD` with a current UTC day |
 | Mobility | `SWEDAVIA_WAITTIME_KEY` | Gate Clock security estimates | `/wait?airport=ARN` |
+| Mobility | `SWISS_GTFS_RT_TOKEN` | Transit Receipt trip update summary | `/swiss` |
 | Mobility | `DB_CLIENT_ID` and `DB_CLIENT_SECRET` | Transit Receipt station lifts and escalators | `/facilities?station=1071` |
 | Mobility | `SCHIPHOL_CLIENT_ID` and `SCHIPHOL_CLIENT_SECRET` | Gate Clock trip or pickup | `/schiphol?flight=KL1001&date=YYYY-MM-DD` with an Amsterdam calendar date |
 | Reference | `OPENFIGI_API_KEY` | Ticker Check, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
@@ -72,6 +73,12 @@ Scheduled checks bypass the response cache and exercise one fixed sample for eac
 | OpenFIGI | 10 | 1,200 | 1 hour |
 | O*NET | 4 | 500 | 6 hours |
 | RetroAchievements | 2 | 45 | 24 hours |
+
+## Swiss trip updates
+
+CoolCode calculates aggregate counts from the [opentransportdata.swiss GTFS-RT source](https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/gtfs-rt/). This endpoint uses the raw trip update token from tedp_gtfs_rt_plan. Only the initial API request carries authorization. A single HTTPS redirect to a data host receives a fresh set of headers. Protobuf is the production format. The parser skips vehicle and trip identifiers and counts trip update messages, messages with stop information and cancelled trips. A full feed may be empty. No timetable joins are made.
+
+The route shares one atomic minimum interval of 30.5 seconds across ordinary calls and scheduled probes to stay within two requests per rolling minute. It caps ordinary calls at 2,400 per UTC day. The aggregate expires after 30 seconds and is removed from display. A header over five minutes old or more than one minute ahead fails the check. [Terms of use](https://opentransportdata.swiss/en/terms-of-use/)
 
 ## Public data contracts
 

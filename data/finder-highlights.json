@@ -5433,5 +5433,45 @@
       "Sydney buses",
       "NSW bus GPS"
     ]
+  },
+  {
+    "href": "/transitreceipt/signals/?city=saopaulo",
+    "title": "Check the age of GPS reports for São Paulo buses",
+    "aliases": [
+      "SPTrans",
+      "São Paulo buses",
+      "Olho Vivo",
+      "Sao Paulo bus GPS"
+    ]
+  },
+  {
+    "href": "/transitreceipt/boards/?city=paris",
+    "title": "Compare departures on Paris Métro line 4 at Châtelet",
+    "aliases": [
+      "Paris Châtelet",
+      "PRIM departures",
+      "Paris Metro 4",
+      "Île-de-France Mobilités"
+    ]
+  },
+  {
+    "href": "/transitreceipt/boards/?city=sweden",
+    "title": "Compare departures at Göteborg Centralstation",
+    "aliases": [
+      "Göteborg Centralstation",
+      "Gothenburg departures",
+      "Gothenburg Central",
+      "Trafiklab Realtime"
+    ]
+  },
+  {
+    "href": "/transitreceipt/swiss/",
+    "title": "Check Swiss public transport trip updates and cancellations",
+    "aliases": [
+      "Swiss trip updates",
+      "Swiss GTFS",
+      "Swiss trains",
+      "Switzerland transit"
+    ]
   }
 ]

@@ -58,7 +58,7 @@ async function call(worker,env,path,status=200,init) {
 }
 async function health(worker,env,key) {
   const data=await call(worker,env,ep);
-  assert.equal(data.length,worker===mobility?7:3);
+  assert.equal(data.length,worker===mobility?8:3);
   for(const r of data) assert.deepEqual(Object.keys(r),['key','status','checkedAt','lastSuccessAt']);
   return data.find(x=>x.key===key);
 }
@@ -297,4 +297,67 @@ test('the next UTC window can check fresh data after a missed or exhausted day',
   now+=60_000;
   await call(reference,ctx.env,'/figi?ticker=BCE');
   assert.equal(ctx.calls.length,2);
+});
+
+const swissKey='SWISS_GTFS_RT_TOKEN';
+function swissFixture(now, count=2) {
+  const number=n=>n<128?[n]:[(n%128)|128,...number(Math.floor(n/128))];
+  const str=s=>[...new TextEncoder().encode(s)];
+  const msg=(id,val)=>[id*8+2,...number(val.length),...val];
+  const header=msg(1,[...msg(1,str('2.0')),24,...number(Math.floor(now/1000)),...msg(4,str('20261217'))]);
+  const rows=Array.from({length:count},(_,n)=>msg(2,[...msg(1,str('test-id-'+n)),
+    ...msg(3,[...msg(1,[...msg(1,str('not-returned')),32,n?3:0]),...(n?[]:msg(2,[8,1]))])]));
+  return new Uint8Array([...header,...rows.flat()]);
+}
+test('Swiss feed aggregates fields and strips auth on official redirects',async t=>{
+  const c=context(t,swissKey);
+  const now=Date.now();
+  c.respond=url=>url.hostname==='api.opentransportdata.swiss'?
+    Response.redirect('https://data.opentransportdata.swiss/feed.pb?signature=private',302):
+    new Response(swissFixture(now));
+  const out=await call(mobility,c.env,'/swiss');
+  assert.deepEqual(out.results,[{issuedAt:new Date(Math.floor(now/1000)*1000).toISOString(),edition:'20261217',
+    updates:2,withStops:1,cancelled:1}]);
+  assert.equal(c.calls[0].init.headers.Authorization,'Bearer '+secret);
+  assert.equal(c.calls[0].url.href,'https://api.opentransportdata.swiss/la/gtfs-rt');
+  assert.ok(c.calls[1].init.headers['User-Agent']);
+  assert.ok(!('Authorization' in c.calls[1].init.headers));
+  for(const {init} of c.calls) assert.equal(init.redirect,'manual');
+  assert.equal((await health(mobility,c.env,swissKey)).status,'ok');
+  assert.deepEqual(await call(mobility,c.env,'/swiss'),out);
+  await call(mobility,c.env,'/swiss?url=x',400);
+  assert.equal(c.calls.length,2);
+  await mobility.scheduled({},c.env);
+  assert.equal(c.calls.length,2);
+});
+test('Swiss switches between time windows without allowing bursts, including scheduled checks',async t=>{
+  const c=context(t,swissKey);
+  let time=Date.parse('2026-12-19T04:01:59Z');
+  t.mock.method(Date,'now',()=>time);
+  c.respond=()=>new Response(swissFixture(time,0));
+  await mobility.scheduled({},c.env);
+  time+=1100;
+  assert.equal((await call(mobility,c.env,'/swiss',429)).error.code,'limited');
+  time+=30000;
+  const out=await call(mobility,c.env,'/swiss');
+  assert.equal(out.results[0].updates,0);
+  time+=29500;
+  assert.deepEqual(await call(mobility,c.env,'/swiss'),out);
+  time+=1500;
+  assert.notEqual((await call(mobility,c.env,'/swiss')).fetchedAt,out.fetchedAt);
+  assert.equal(c.calls.length,3);
+});
+test('Swiss rejected, throttled, stale, malformed and wrong-host results leave safe diagnostics',async t=>{
+  const now=Date.now();
+  const bytes=swissFixture(now);
+  for (const [response,status] of [[new Response('',{status:401}),'rejected'],
+    [new Response('',{status:429}),'quota'],[new Response(swissFixture(now-360000)),'upstream'],
+    [new Response(swissFixture(now+90000)),'upstream'],[new Response(bytes.slice(0,-1)),'invalid'],
+    [new Response('not protobuf'),'invalid'],[Response.redirect('https://example.com/file'),'invalid']]){
+    const c=context(t,swissKey);
+    c.respond=()=>response;
+    assert.equal((await call(mobility,c.env,'/swiss',status==='quota'?503:502)).error.code,status);
+    assert.equal((await health(mobility,c.env,swissKey)).status,status);
+    assert.equal(c.calls.length,1);
+  }
 });

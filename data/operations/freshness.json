@@ -3428,7 +3428,29 @@
         "json_path": [
           "checkedAt"
         ],
-        "label": "Vehicle positions checked across four networks",
+        "label": "Vehicle positions checked across five networks",
+        "precision": "timestamp",
+        "max_age_seconds": 14400,
+        "cache_max_age_seconds": 2700
+      },
+      {
+        "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
+        "json_path": [
+          "paris",
+          "checkedAt"
+        ],
+        "label": "Paris Métro departures checked",
+        "precision": "timestamp",
+        "max_age_seconds": 14400,
+        "cache_max_age_seconds": 2700
+      },
+      {
+        "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
+        "json_path": [
+          "sweden",
+          "checkedAt"
+        ],
+        "label": "Gothenburg departures checked",
         "precision": "timestamp",
         "max_age_seconds": 14400,
         "cache_max_age_seconds": 2700
@@ -3439,7 +3461,8 @@
       "Collect transit route snapshots and directories",
       "Match Uppsala forecasts to the Regional timetable",
       "Compare Portland, Helsinki and Stockholm forecasts with schedules",
-      "Check Auckland, Prague, Washington and NSW position reports"
+      "Check Auckland, Prague, Washington, NSW and São Paulo position reports",
+      "Check Paris and Gothenburg departures"
     ]
   },
   "jsdyer/translink/refresh.yml": {

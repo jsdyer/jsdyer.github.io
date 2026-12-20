@@ -196,6 +196,7 @@ def check_api_keys(browser, base):
             expect(row.get_by_text('Status file')).to_have_attribute('href','https://coolcode.ca/transitreceipt/api-health.json')
         forecast_keys=['TRIMET_APP_ID','DIGITRANSIT_SUBSCRIPTION_KEY','TRAFIKLAB_SWEDEN3_STATIC_KEY','TRAFIKLAB_SWEDEN3_RT_KEY']
         forecast_keys+=['AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY']
+        forecast_keys+=['SPTRANS_API_TOKEN','IDFM_PRIM_API_KEY','TRAFIKLAB_REALTIME_API_KEY','SWISS_GTFS_RT_TOKEN']
         payload=[dict(r,checkedAt=ago(0),status='rejected') if r['key'] in forecast_keys else r for r in payload]
         page.fill('#api-search','')
         page.select_option('#api-filter','credentials')
@@ -203,11 +204,15 @@ def check_api_keys(browser, base):
         expect(page.locator('#api-latest')).to_be_enabled()
         expect(row).to_have_count(len(forecast_keys))
         for key_name,remedy in zip(forecast_keys,['developer appID','Digitransit subscription','Sweden 3 Static','Sweden 3 Realtime',
-                                                  'Auckland Transport Realtime','Golemio PID token','Washington Metrobus','Transport for NSW']):
+                                                  'Auckland Transport Realtime','Golemio PID token','Washington Metrobus','Transport for NSW',
+                                                  'Olho Vivo application','PRIM dynamic API','Trafiklab Realtime APIs','tedp_gtfs_rt_plan']):
             failed_row=row.filter(has_text=key_name)
             expect(failed_row).to_have_attribute('data-level','urgent')
             expect(failed_row).to_contain_text(remedy)
-            expect(failed_row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/transitreceipt/settings/secrets/actions')
+            if key_name=='SWISS_GTFS_RT_TOKEN':
+                expect(failed_row.get_by_text('Worker settings')).to_have_attribute('href','https://dash.cloudflare.com/?to=/:account/workers/services/view/coolcode-mobility-api/production/settings')
+            else:
+                expect(failed_row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/transitreceipt/settings/secrets/actions')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         assert len(requests)==8*paths and not errors,(len(requests),errors)
         for req in requests:

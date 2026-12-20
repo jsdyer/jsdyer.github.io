@@ -107,5 +107,6 @@ const routes={
     validate:selectAirport,test:airport,load:wait
   },
   ...dbRoutes,
+  ...swissRoutes,
   ...schipholRoutes
 };

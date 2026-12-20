@@ -28,7 +28,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),50)
+        self.assertEqual(len(h.MANIFEST),54)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
         self.assertEqual(len(set(paths)),21)
@@ -58,10 +58,15 @@ class ProviderTests(unittest.TestCase):
         self.assertNotEqual(complete[static]['label'],complete[realtime]['label'])
 
     def test_position_checks_use_separate_keys_and_expire_individually(self):
-        keys={'AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY'}
+        keys={'AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY',
+              'SPTRANS_API_TOKEN','TRAFIKLAB_REALTIME_API_KEY','IDFM_PRIM_API_KEY'}
         specs={s[2]:s for s in h.MANIFEST if s[2] in keys}
         self.assertEqual(set(specs),keys)
-        self.assertEqual(len({s[1] for s in specs.values()}),4)
+        self.assertEqual(len({s[1] for s in specs.values()}),len(keys))
+        swiss=next(s for s in h.MANIFEST if s[2]=='SWISS_GTFS_RT_TOKEN')
+        self.assertEqual(swiss[3:],[14,'mobility'])
+        self.assertEqual(self.sample(spec=swiss,delta=-15)['status'],'stale')
+        self.assertEqual(self.sample('rejected',spec=swiss)['status'],'rejected')
         for key,spec in specs.items():
             self.assertEqual(spec[0],'transitreceipt')
             self.assertEqual(spec[3:],[4,'github'])

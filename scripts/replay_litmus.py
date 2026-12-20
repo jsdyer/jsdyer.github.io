@@ -1773,7 +1773,7 @@ def position_share(recent, denominator):
 
 def transit_signals(page, expect, home):
     page.goto(home + "signals/?city=auckland", wait_until="domcontentloaded")
-    cities = ("auckland", "prague", "washington", "sydney")
+    cities = ("auckland", "prague", "washington", "sydney", "saopaulo")
     reports = json.loads(page.locator("#signals-data").text_content())
     assert set(cities) <= reports.keys()
     assert any(reports[c]["status"] == "ok" and reports[c]["sample"] for c in cities)
@@ -1818,11 +1818,85 @@ def transit_signals(page, expect, home):
                 expect(page.locator("#status.warn")).to_contain_text("over four hours old")
 
 
+def departure_counts(sample):
+    """Independently group predictions and timetable-only entries by quarter hour."""
+    issued = datetime.fromisoformat(sample["issuedAt"].replace("Z", "+00:00")).timestamp()
+    total, predicted = [0] * 4, [0] * 4
+    paired = 0
+    for row in sample["rows"]:
+        live = row["expected"] is not None
+        assert row["realtime"] is live
+        elapsed = (row["expected"] if live else row["scheduled"]) - issued
+        assert 0 <= elapsed <= 3600
+        slot = min(3, int(elapsed // 900))
+        total[slot] += 1
+        predicted[slot] += int(live)
+        paired += int(live and row["scheduled"] is not None)
+    return total, predicted, paired
+
+
+def transit_boards(page, expect, home):
+    path = "/transitreceipt/data/world/boards.json"
+    with page.expect_response(lambda response: urlsplit(response.url).path == path) as capture:
+        page.goto(home + "boards/?city=paris", wait_until="domcontentloaded")
+    boards = capture.value.json()
+    for city, host in (("paris", "prim.iledefrance-mobilites.fr"), ("sweden", "www.trafiklab.se")):
+        tab = page.locator(f'#cities a[data-city="{city}"]')
+        if city == "sweden":
+            tab.click()
+        expect(tab).to_have_attribute("aria-current", "page")
+        assert parse_qs(urlsplit(page.url).query)["city"] == [city]
+        assert urlsplit(page.locator("#provider").get_attribute("href")).hostname == host
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        row = boards[city]
+        sample = row["sample"]
+        if not sample:
+            assert row["status"] != "ok"
+            expect(page.locator("#board")).to_be_hidden()
+            expect(page.locator("#status.warn")).to_contain_text("No verified sample")
+            continue
+        if row["status"] != "ok":
+            expect(page.locator("#status.warn")).to_contain_text("last successful sample")
+        saved = datetime.fromisoformat(sample["checkedAt"].replace("Z", "+00:00"))
+        if datetime.now(timezone.utc) - saved > timedelta(hours=4, seconds=5):
+            expect(page.locator("#status.warn")).to_contain_text("over four hours old")
+        total, predictions, paired = departure_counts(sample)
+        count, live = sum(total), sum(predictions)
+        expect(page.locator("#coverage")).to_have_text(f"{live} of {count}" if count else "No departures")
+        expect(page.locator("#timeline b")).to_have_text(
+            [f"{n} of {d}" for n, d in zip(predictions, total)])
+        rows = page.locator("#rows li")
+        expect(rows).to_have_count(count)
+        for kind, expected in (("other", count-live), ("paired", paired), ("realtime", live)):
+            page.select_option("#kind", kind)
+            expect(rows).to_have_count(expected)
+        slot = predictions.index(max(predictions))
+        page.locator("#timeline button").nth(slot).click()
+        expect(rows).to_have_count(predictions[slot])
+        page.click("#clear")
+        expect(rows).to_have_count(count)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def transit_swiss(page, expect, home):
+    # Exercise the local controls only. The context also blocks all provider requests.
+    page.goto(home + "swiss/", wait_until="domcontentloaded")
+    expect(page.locator("#check")).to_be_enabled()
+    expect(page.locator("#check")).to_have_text("Check Swiss feed")
+    expect(page.locator("footer a[href^='https://opentransportdata.swiss/']")).to_have_attribute(
+        "href", "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/gtfs-rt/")
+    page.select_option("#zone", "UTC")
+    expect(page.locator("#zone")).to_have_value("UTC")
+    expect(page.locator("#report")).to_be_hidden()
+    expect(page.locator("#status")).to_contain_text("30 seconds")
+
+
 def transitreceipt(page, expect):
-    """Check Halifax bus gaps, a Hamburg station plan and four forecast boards. Recalculate recent vehicle position shares in Auckland, Prague, Washington and NSW using two denominators."""
+    """Check Halifax bus gaps, a Hamburg station plan and four forecast boards. Verify GPS shares across five networks including São Paulo, filter Paris and Gothenburg departures, and check the Swiss source link."""
     home = page.url
     page.click("#more-tools > summary")
-    expect(page.locator('#world-tabs a[href^="./signals/"]')).to_be_visible()
+    for target in ("signals", "boards", "swiss"):
+        expect(page.locator(f'#world-tabs a[href="./{target}/"]')).to_be_visible()
     page.click('#world-tabs a[href="./gaps/"]')
     expect(page.locator("#timeline strong")).to_have_text(["10 min", "6 min 56 sec"])
     expect(page.locator("#difference")).to_contain_text("3 min 4 sec shorter")
@@ -1915,6 +1989,8 @@ def transitreceipt(page, expect):
         expect(page.locator("#rows li")).to_have_count(max(counts))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     transit_signals(page, expect, home)
+    transit_boards(page, expect, home)
+    transit_swiss(page, expect, home)
 
 
 def fuelwindow(page, expect):

@@ -47,16 +47,23 @@ After a change, choose **Collector runs**, run the workflow on main and wait for
 
 ### Vehicle position reports
 
-[Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks the four feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.
+[Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks the five feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.
 
 | GitHub Actions secret | Source | What to verify |
 |---|---|---|
+| `SPTRANS_API_TOKEN` | SPTrans Olho Vivo | The raw application token for the HTTPS login |
 | `AT_NZ_API_KEY` | Auckland Transport | One active Realtime subscription key |
 | `GOLEMIO_API_TOKEN` | Prague PID | The raw Golemio token. This endpoint also supports public reads, so a good response alone cannot verify token validity. |
 | `WMATA_API_KEY` | Washington Metrobus | One Default key with GTFS Realtime access |
 | `TFNSW_API_KEY` | Transport for NSW | Bus vehicle position access. The collector sets the authorization header. |
 
-After replacing a secret, run **Receipts** on main and select only the four position feeds. Confirm all four dates on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+After replacing a secret, run **Receipts** on main and select only the five position feeds. Confirm all five dates on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+
+### Station departures and Swiss trip updates
+
+The [departure comparison](https://coolcode.ca/transitreceipt/boards/) checks Paris PRIM and Gothenburg hourly. Keep `IDFM_PRIM_API_KEY` (dynamic API) and `TRAFIKLAB_REALTIME_API_KEY` (Realtime APIs product) in Transit Receipt. Select the departure check on main to retest. A failure preserves each earlier sample with its original time. Both checks become overdue after four hours.
+
+The [Swiss feed check](https://coolcode.ca/transitreceipt/swiss/) uses `SWISS_GTFS_RT_TOKEN` on the mobility Worker. Store the raw trip update token. A fresh lookup or the six-hour probe updates its health. Cache hits do not validate a new credential. The check becomes overdue after 14 hours.
 
 ### Repair guides, air quality, open data and research
 

@@ -90,6 +90,10 @@ export function providerRows(rows,now=Date.now()){
 
 function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
+  if(s==='rejected'&&row.key==='SWISS_GTFS_RT_TOKEN')return 'Check the Swiss GTFS-RT trip updates token for tedp_gtfs_rt_plan in the mobility Worker. Use the raw token without its hash or Bearer prefix.';
+  if(s==='rejected'&&row.key==='SPTRANS_API_TOKEN')return 'Check the São Paulo Olho Vivo application token. The collector signs in to SPTrans before fetching positions.';
+  if(s==='rejected'&&row.key==='IDFM_PRIM_API_KEY')return 'Check the Île-de-France Mobilités PRIM dynamic API token. The dataset token is separate.';
+  if(s==='rejected'&&row.key==='TRAFIKLAB_REALTIME_API_KEY')return 'Use the Trafiklab Realtime APIs product for Gothenburg. The GTFS and KoDa keys serve different products.';
   if(s==='ok'&&row.key==='GOLEMIO_API_TOKEN')return 'The Prague request included the token. This public feed can also work anonymously, so the response alone cannot confirm token validity.';
   if(s==='rejected'&&row.key==='AT_NZ_API_KEY')return 'Check the Auckland Transport Realtime subscription. Use one raw key without the header name.';
   if(s==='rejected'&&row.key==='GOLEMIO_API_TOKEN')return 'Check the Golemio PID token for public transport. Use the token without X-Access-Token.';

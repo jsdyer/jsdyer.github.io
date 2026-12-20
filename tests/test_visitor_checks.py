@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import visitor_checks as monitor
-from replay_litmus import CASES, check_register_disclosure, position_share, public_file, save_progress
+from replay_litmus import CASES, check_register_disclosure, departure_counts, position_share, public_file, save_progress
 
 NOW = datetime(2026, 12, 17, 8, tzinfo=timezone.utc)
 
@@ -25,6 +25,21 @@ class VisitorChecks(unittest.TestCase):
         ):
             with self.subTest(recent=recent, base=base):
                 self.assertEqual(position_share(recent, base), expected)
+
+    def test_departure_board_time_buckets_and_unpaired_departures(self):
+        start = int(NOW.timestamp())
+        board = {"issuedAt":NOW.isoformat(), "rows":[]}
+        self.assertEqual(departure_counts(board), ([0]*4, [0]*4, 0))
+        board["rows"] = [
+            dict(expected=start+899, scheduled=None, realtime=True),
+            dict(expected=None, scheduled=start+900, realtime=False),
+            dict(expected=start+1800, scheduled=start+1750, realtime=True),
+            dict(expected=start+3600, scheduled=start+3500, realtime=True),
+        ]
+        self.assertEqual(departure_counts(board), ([1]*4, [1,0,1,1], 2))
+        for invalid in (dict(expected=start+3601), dict(expected=start-1), dict(realtime=False)):
+            with self.subTest(invalid=invalid), self.assertRaises(AssertionError):
+                departure_counts(dict(board, rows=[dict(board["rows"][0], **invalid)]))
 
     def test_register_fallback_needs_dates_and_both_warnings(self):
         receipt = {'source_checks': {'cga': '2026-12-05T12:09:17Z'},

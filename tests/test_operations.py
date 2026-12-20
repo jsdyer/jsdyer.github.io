@@ -76,7 +76,7 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual({key: p['cache_max_age_seconds'] for key, p in probes.items()
                           if 'cache_max_age_seconds' in p},
                          {'world/portland.json': 2700, 'world/helsinki.json': 2700,
-                          'signals-status.json': 2700,
+                          'signals-status.json': 2700, 'world/boards.json': 2700,
                           'world/sweden.json': 86400, 'world/stockholm.json': 86400,
                           'world/performance.json': 86400,
                           'schedule-status.json': 86400})
@@ -91,7 +91,13 @@ class OperationsTests(unittest.TestCase):
             self.assertEqual(probe['max_age_seconds'], hours * 3600)
         self.assertEqual(probes['signals-status.json']['max_age_seconds'], 4 * 3600)
         self.assertEqual(probes['signals-status.json']['json_path'], ['checkedAt'])
-        self.assertIn('Check Auckland, Prague, Washington and NSW position reports',
+        boards = [p for p in transit['freshness'] if p['url'].endswith('/boards.json')]
+        self.assertEqual({tuple(p['json_path']) for p in boards},
+                         {('paris', 'checkedAt'), ('sweden', 'checkedAt')})
+        self.assertTrue(all(p['max_age_seconds'] == 4 * 3600 and
+                            p['cache_max_age_seconds'] == 2700 for p in boards))
+        self.assertIn('Check Paris and Gothenburg departures', transit['collection_steps'])
+        self.assertIn('Check Auckland, Prague, Washington, NSW and São Paulo position reports',
                       transit['collection_steps'])
         self.assertIn('Compare Portland, Helsinki and Stockholm forecasts with schedules',
                       transit['collection_steps'])

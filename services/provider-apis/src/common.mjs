@@ -144,6 +144,15 @@ async function lookup(route, input, env, probe=false) {
     // Even duplicate cron deliveries should not spend the visitor budget.
     await reserve(db,route.key+':probe',Math.floor(now/86400000),8);
   }
+  // The Swiss rolling quota covers scheduled probes and interactive lookups
+  // together, even across UTC minute boundaries and different data centres.
+  if (route.spacing) {
+    const slot = await db.prepare(
+      'INSERT INTO provider_budget (id,period,hits) VALUES (?, ?, 1) ON CONFLICT(id) DO UPDATE SET '+
+      'period=excluded.period WHERE period<=excluded.period-? RETURNING hits'
+    ).bind(route.key+':spacing',Date.now(),route.spacing).first();
+    if (!slot) fail('limited');
+  }
   let result;
   try {
     result = await route.load(input,secret,probe);
