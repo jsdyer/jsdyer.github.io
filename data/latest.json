@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-20T21:31:14Z",
+  "checked": "2026-12-20T22:37:13Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-20T21:31:14Z",
+      "ok": "2026-12-20T22:37:13Z",
       "failed": false
     }
   },
@@ -74,12 +74,12 @@
     {
       "id": "item-e93f076cdb3c1ec0fd",
       "tool": "buoybench",
-      "when": "2026-12-20T19:05:00Z",
+      "when": "2026-12-20T21:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 3.6 m at La Have Bank",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 3.9 m at La Have Bank",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.60 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261220/WXO-DD/observations/swob-ml/marine/moored-buoys/20261220/4400150/2026-12-20-1905-4400150-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261220/WXO-DD/observations/swob-ml/marine/moored-buoys/20261220/4400150/2026-12-20-2105-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-20T21:31:14Z"
