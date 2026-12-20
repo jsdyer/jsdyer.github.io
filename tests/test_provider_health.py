@@ -28,10 +28,10 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),38)
+        self.assertEqual(len(h.MANIFEST),42)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),14)
+        self.assertEqual(len(set(paths)),18)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
 
@@ -74,6 +74,26 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(len(checks),4)
             self.assertEqual([r['key'] for r in checks if r['state']=='failed'],[key])
             self.assertEqual(sum(r['state']=='pass' for r in checks),3)
+
+    def test_independent_github_products_use_their_own_receipt_and_check_window(self):
+        products={'BOT_RATES_TOKEN':('bankrates',96), 'BOT_FX_TOKEN':('fxreceipt',42),
+                  'IATI_API_KEY':('aidatlas',192), 'SOLAR_SYSTEM_API_KEY':('sciencearcade',216)}
+        specs={s[2]:s for s in h.MANIFEST if s[2] in products}
+        self.assertEqual(set(specs),set(products))
+        for key,(tool,hours) in products.items():
+            with self.subTest(key=key):
+                self.assertEqual(specs[key][3:], [hours,'github'])
+                self.assertEqual(self.sample(spec=specs[key],delta=-hours)['status'],'ok')
+                self.assertEqual(self.sample(spec=specs[key],delta=-hours-1)['status'],'stale')
+                at=self.now.isoformat()
+                docs={f'https://coolcode.ca/{slug}/api-health.json':
+                      [dict(key=k,checkedAt=at,lastSuccessAt=None if k==key else at,
+                            status='rejected' if k==key else 'ok')]
+                      for k,(slug,_) in products.items()}
+                rows=h.observe(fetch=docs.get,now=self.now)
+                checks=list(v.provider_checks([r for r in rows if r['key'] in products]))
+                self.assertEqual([(c['tool'],c['key']) for c in checks if c['state']=='failed'],[(tool,key)])
+                self.assertEqual(sum(c['state']=='pass' for c in checks),3)
 
     def test_unavailable_does_not_suppress_rejection(self):
         good=self.sample(delta=-3)

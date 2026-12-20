@@ -32,6 +32,19 @@ A build key keeps the dashboard styles and modules together. When the dashboard 
 - **Inventory only** means the binding has no matching provider check. A VPS health observation describes configuration or feed freshness. A provider shutdown is a service deadline and can require a migration even with valid credentials. A quiet feed does not establish an authentication failure. **Review by** is a reminder to verify the issuer’s policy. Expirations, bounds, estimates, advisory windows and scheduled regenerations are labelled separately in the [private report](https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md).
 - **Provider checks** reads saved results or public receipts. Reading receipts uses no provider quota. A credential pair authenticating a single request is grouped here. Run the listed collector after replacing a GitHub secret, then check its published receipt. NSW FuelCheck checks two fields together. Transit Receipt checks four forecast products separately. Portland arrivals and Helsinki departures are due within four hours. Runs less than 45 minutes apart can reuse a check. The dashboard keeps the original time and still reports access errors. The Stockholm timetable and trip updates each use their own GTFS Sweden 3 key and a 42-hour check window. A failed product remains flagged even when the other three pass. The separate Uppsala check uses GTFS Regional keys, and the historical Gotland sample uses KoDa. Older data may still be available during a failure.
 
+### Bank of Thailand, IATI and Solar System OpenData
+
+Each row uses a separate GitHub Actions repository secret. Choose **Secret settings** in the API keys panel to update the affected repository. Save only the token or subscription key. The collector supplies the authentication headers.
+
+| Repository | Actions secret | Required product | Check overdue after |
+|---|---|---|---|
+| [bankrates](https://github.com/jsdyer/bankrates/actions/workflows/pages.yml) | `BOT_RATES_TOKEN` | Bank of Thailand Interest Rates Plan | 96 hours |
+| [fxreceipt](https://github.com/jsdyer/fxreceipt/actions/workflows/pages.yml) | `BOT_FX_TOKEN` | Bank of Thailand Exchange Rates Plan | 42 hours |
+| [aidatlas](https://github.com/jsdyer/aidatlas/actions/workflows/pages.yml) | `IATI_API_KEY` | IATI Datastore subscription | 192 hours |
+| [sciencearcade](https://github.com/jsdyer/sciencearcade/actions/workflows/pages.yml) | `SOLAR_SYSTEM_API_KEY` | Solar System OpenData | 216 hours |
+
+After a change, choose **Collector runs**, run the workflow on main and wait for publication. Use **Status file** to verify the new check timestamp and result. The windows above measure time since a provider check. The source edition and any credential expiry can have different dates. A failed check stays visible until a newer successful check for that product arrives.
+
 ## Homepage and polls
 
 Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V1. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.

@@ -90,6 +90,10 @@ export function providerRows(rows,now=Date.now()){
 
 function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
+  if(s==='rejected'&&row.key==='BOT_RATES_TOKEN')return 'Check the Interest Rates Plan token in bankrates. The Exchange Rates Plan uses a separate token.';
+  if(s==='rejected'&&row.key==='BOT_FX_TOKEN')return 'Check the Exchange Rates Plan token in fxreceipt. The Interest Rates Plan uses a separate token.';
+  if(s==='rejected'&&row.key==='IATI_API_KEY')return 'Confirm the IATI Datastore subscription is active and use one subscription key from the API Gateway.';
+  if(s==='rejected'&&row.key==='SOLAR_SYSTEM_API_KEY')return 'Use the Solar System OpenData token alone. The collector adds the Bearer prefix.';
   if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_STATIC_KEY')return 'Check the GTFS Regional Static key. This check uses the regional timetable product.';
   if(s==='rejected'&&row.key==='TRAFIKLAB_REGIONAL_RT_KEY')return 'Check the GTFS Regional Realtime key and operator access. The KoDa and Sweden 3 products use separate subscriptions.';
   if(s==='rejected'&&row.key==='TRIMET_APP_ID')return 'Check the Portland developer appID and access to the Arrivals web service.';

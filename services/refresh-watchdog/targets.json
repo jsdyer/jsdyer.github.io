@@ -99,10 +99,20 @@
           "precision": "timestamp",
           "label": "Canadian aid projects checked",
           "max_age_seconds": 691200
+        },
+        {
+          "url": "https://coolcode.ca/aidatlas/data/coverage.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "IATI Datastore activity coverage checked",
+          "precision": "timestamp",
+          "max_age_seconds": 691200
         }
       ],
       "collection_steps": [
-        "Collect Canadian aid releases"
+        "Collect Canadian aid releases",
+        "Check IATI Datastore coverage"
       ]
     },
     {
@@ -501,7 +511,20 @@
           "precision": "timestamp",
           "label": "Bank rate snapshot (weekdays, with the weekend gap allowed)",
           "max_age_seconds": 266400
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/thailand.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Bank of Thailand interest rates checked",
+          "precision": "timestamp",
+          "max_age_seconds": 345600
         }
+      ],
+      "collection_steps": [
+        "Build the static application",
+        "Check Bank of Thailand policy and commercial bank rates"
       ]
     },
     {
@@ -2856,9 +2879,11 @@
       "branch": "main",
       "workflow": "pages.yml",
       "crons": [
-        "27 10 1 * *"
+        "27 12 * * *"
       ],
-      "inputs": {},
+      "inputs": {
+        "refresh_canada": "false"
+      },
       "freshness": [
         {
           "url": "https://coolcode.ca/fxreceipt/annual-status.json",
@@ -2867,11 +2892,22 @@
           ],
           "precision": "timestamp",
           "label": "Official annual rates checked",
-          "max_age_seconds": 3024000
+          "max_age_seconds": 3024000,
+          "cache_max_age_seconds": 2764800
+        },
+        {
+          "url": "https://coolcode.ca/fxreceipt/baht.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Bank of Thailand exchange rates checked",
+          "precision": "timestamp",
+          "max_age_seconds": 151200
         }
       ],
       "collection_steps": [
-        "Refresh Bank of Canada annual rates"
+        "Refresh Bank of Canada annual rates",
+        "Check Bank of Thailand exchange rates"
       ]
     },
     {
@@ -6928,6 +6964,29 @@
           "label": "Data retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/sciencearcade",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "41 8 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/sciencearcade/planet-years/check.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Solar System OpenData orbital periods checked",
+          "precision": "timestamp",
+          "max_age_seconds": 777600
+        }
+      ],
+      "collection_steps": [
+        "Check planet years against Solar System OpenData"
       ]
     },
     {

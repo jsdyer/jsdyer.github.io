@@ -144,6 +144,26 @@ def check_api_keys(browser, base):
             expect(paired.get_by_text('Worker settings')).to_have_attribute('href','https://dash.cloudflare.com/?to=/:account/workers/services/view/coolcode-mobility-api/production/settings')
         expect(page.locator('#api-keys a[href$="/reports/latest.md"]')).to_have_count(1)
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        products={
+            'BOT_RATES_TOKEN':('bankrates','Check the Interest Rates Plan token'),
+            'BOT_FX_TOKEN':('fxreceipt','Check the Exchange Rates Plan token'),
+            'IATI_API_KEY':('aidatlas','IATI Datastore subscription'),
+            'SOLAR_SYSTEM_API_KEY':('sciencearcade','adds the Bearer prefix'),
+        }
+        payload=[dict(r,checkedAt=ago(.001),status='rejected') if r['key'] in products
+                 else dict(r,checkedAt=ago(.001),lastSuccessAt=ago(.001)) for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(page.locator('#api-alert')).to_contain_text('4 provider checks failed.')
+        expect(row).to_have_count(4)
+        for name,(repo,remedy) in products.items():
+            article=row.filter(has_text=name)
+            expect(article).to_have_attribute('data-level','urgent')
+            expect(article).to_contain_text(remedy)
+            expect(article.get_by_text('Secret settings')).to_have_attribute('href',f'https://github.com/jsdyer/{repo}/settings/secrets/actions')
+            expect(article.get_by_text('Collector runs')).to_have_attribute('href',f'https://github.com/jsdyer/{repo}/actions/workflows/pages.yml')
+            expect(article.get_by_text('Status file')).to_have_attribute('href',f'https://coolcode.ca/{repo}/api-health.json')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         payload=[dict(r,checkedAt=ago(0),lastSuccessAt=ago(0)) for r in valid]
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
@@ -180,7 +200,7 @@ def check_api_keys(browser, base):
             expect(failed_row).to_contain_text(remedy)
             expect(failed_row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/transitreceipt/settings/secrets/actions')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
-        assert len(requests)==7*paths and not errors,(len(requests),errors)
+        assert len(requests)==8*paths and not errors,(len(requests),errors)
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
         context.close()

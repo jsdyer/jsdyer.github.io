@@ -5213,7 +5213,7 @@
   {
     "id": "bankrates",
     "title": "BankRate Lab",
-    "description": "Explore Bank of Canada rates and try a Valet API request for USD/CAD. Get JSON without an API key and compare the overnight policy rate, prime rate and bond yields.",
+    "description": "Compare Canadian policy, prime and bond rates, try the Valet API and explore Thai policy, loan and deposit rates.",
     "category": "money",
     "tags": [
       "interest",
@@ -5223,7 +5223,12 @@
       "usd",
       "bonds",
       "mortgage",
-      "prime lending rate"
+      "prime lending rate",
+      "Thailand",
+      "Bank of Thailand",
+      "deposit rates",
+      "lending rates",
+      "Thai baht"
     ],
     "icon": "percent",
     "url": "/bankrates/",
@@ -5232,7 +5237,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Bank of Canada publishes weekly prime lending rates and daily observations for the overnight target, government bond yields and Canadian-dollar exchange rates.",
+      "detail": "The Bank of Canada publishes weekly prime lending rates and daily observations for the overnight target, government bond yields and Canadian-dollar exchange rates. The Bank of Thailand supplies policy announcements and commercial bank loan and deposit rates. FX Receipt uses the separate baht sample.",
       "probes": [
         {
           "url": "https://coolcode.ca/bankrates/snapshot.json",
@@ -5262,12 +5267,32 @@
             "dates",
             -1
           ]
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/thailand.json",
+          "label": "Latest Thai policy announcement",
+          "path": [
+            "sample",
+            "policy",
+            "data",
+            "date"
+          ],
+          "value": "2026-10-28"
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/thailand.json",
+          "label": "Bank of Thailand interest rates checked",
+          "path": [
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 02:12 UTC"
         }
       ],
       "cadence": "Weekdays"
     },
     "readme": {
-      "note": "Choose a date range and use the date inspector or data table to compare rates with matching units. Indexed FX starts each series at its first available observation, while CSV exports preserve original exchange rates and blank observations. Compare the weekly prime lending rate with the overnight target, check the next scheduled decision and open Renewal Bench with your own contractual rates."
+      "note": "Choose a date range and use the date inspector or data table to compare rates with matching units. Indexed FX starts each series at its first available observation, while CSV exports preserve original exchange rates and blank observations. Compare the weekly prime lending rate with the overnight target, check the next scheduled decision and open Renewal Bench with your own contractual rates. Open Thai bank rates to compare policy rates on a shared date and inspect lending and deposit ranges by day."
     },
     "sync_manifest": true,
     "task_label": "Canadian Prime Rate, Policy Rate and Bond Yield History",
@@ -8717,7 +8742,13 @@
       "Saint John",
       "water level",
       "tide prediction",
-      "tide challenge"
+      "tide challenge",
+      "planet years",
+      "orbital periods",
+      "Solar System OpenData",
+      "NASA JPL",
+      "Uranus",
+      "planetary years"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -8726,7 +8757,19 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Simulations and saved data from Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges."
+      "detail": "Simulations and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
+      "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/sciencearcade/planet-years/check.json",
+          "label": "Solar System OpenData orbital periods checked",
+          "path": [
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 02:02 UTC"
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Play interactive physics and science experiments",
@@ -8822,7 +8865,7 @@
       }
     ],
     "readme": {
-      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave."
+      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes."
     }
   },
   {
@@ -14680,7 +14723,12 @@
       "exchange rates",
       "receipts",
       "CAD",
-      "reference rates"
+      "reference rates",
+      "Thai baht",
+      "THB",
+      "Thailand",
+      "exchange spread",
+      "transfer rates"
     ],
     "icon": "receipt-text",
     "url": "/fxreceipt/",
@@ -14689,7 +14737,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Bank of Canada observations supply daily conversions and published annual CAD averages. Frankfurter supplies additional reference rates for the card comparison. Entered amounts stay local.",
+      "detail": "Bank of Canada observations supply daily and annual conversions. Frankfurter provides card benchmarks. Bank of Thailand commercial bank averages illustrate the spread on a transfer into baht and back. Amounts stay local.",
       "probes": [
         {
           "label": "Official annual rates checked",
@@ -14706,13 +14754,31 @@
           },
           "value": "2026-12-02 08:06 UTC",
           "count": 216
+        },
+        {
+          "url": "https://coolcode.ca/fxreceipt/baht.json",
+          "label": "Latest published baht rates",
+          "path": [
+            "sample",
+            "through"
+          ],
+          "count_at": {
+            "path": [
+              "sample",
+              "observations"
+            ],
+            "unit": "currency and date pairs",
+            "measure": "length"
+          },
+          "value": "2026-12-18",
+          "count": 102
         }
       ],
-      "cadence": "Daily rates on demand; annual table checked monthly"
+      "cadence": "Canadian daily rates on demand, annual table checked monthly. Thai rates checked daily."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose two currencies and a date. For a pair such as EUR and JPY, FX Receipt uses both Bank of Canada rates from the same business day. Compare a purchase with your posted charge, or use the annual tables to see how one currency changed across years."
+      "note": "Choose two currencies and a date. For a pair such as EUR and JPY, FX Receipt uses both Bank of Canada rates from the same business day. Compare a purchase with your posted charge, or use the annual tables to see how one currency changed across years. Open To baht and back to see how much of a Canadian dollar transfer you would get back after exchanging it twice. Move the date slider to compare the spread on another published day."
     },
     "task_label": "Daily and Annual Exchange Rates and Card Charge Comparison",
     "brand_name": "FX Receipt",
@@ -31204,7 +31270,11 @@
       "humanitarian aid",
       "country",
       "payments",
-      "map"
+      "map",
+      "IATI Datastore",
+      "CA-3",
+      "activity counts",
+      "aid coverage"
     ],
     "icon": "map",
     "url": "/aidatlas/",
@@ -31213,8 +31283,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Global Affairs Canada publishes project commitments and disbursements through the International Aid Transparency Initiative.",
-      "cadence": "Weekly",
+      "detail": "Compare Global Affairs Canada commitments and payments in its IATI files, then check activity counts by country against the IATI Datastore.",
+      "cadence": "Weekly Canadian files and IATI Datastore checks. The Datastore also runs on manual checks and updates to main.",
       "probes": [
         {
           "label": "Canadian aid projects checked",
@@ -31231,6 +31301,24 @@
           "precision": "minute",
           "value": "2026-12-17 21:58 UTC",
           "count": 8928
+        },
+        {
+          "url": "https://coolcode.ca/aidatlas/data/coverage.json",
+          "label": "IATI Datastore activity sample",
+          "path": [
+            "sample",
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sample",
+              "total"
+            ],
+            "unit": "activities"
+          },
+          "value": "2026-12-20 02:01 UTC",
+          "count": 8928
         }
       ]
     },
@@ -31243,7 +31331,7 @@
       "section": "notes"
     },
     "readme": {
-      "note": "Try the Egypt example to see how one commitment in 2024 became two payments in 2025. Choose a country for projects that list it, then open the yearly comparison or download the filtered CSV. Country totals include only projects listing that country alone. Shared projects appear separately so a payment never counts in full for several places."
+      "note": "Try the Egypt example to see how one commitment in 2024 became two payments in 2025. Choose a country for projects that list it, then open the yearly comparison or download the filtered CSV. Country totals include only projects listing that country alone. Shared projects appear separately so a payment never counts in full for several places. Choose Check IATI coverage to compare activity counts for a country across all years, then open the projects behind the Aid Atlas count."
     }
   },
   {

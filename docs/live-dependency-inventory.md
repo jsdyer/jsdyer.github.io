@@ -27,6 +27,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | accessreceipt | - | - | Saved results and local imports |
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
 | achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
+| aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
 | airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3 and the Taiwan MOENV comparison with Langley use saved files. |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
@@ -38,6 +39,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
 | ballparkdiary | - | - | Game searches and scorecards use saved Retrosheet logs and ballpark records. Division standings use a second static file of regular-season results. Eligible game dates link to Chart Time Machine. |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
+| bankrates | - | - | Published Bank of Canada series and three Bank of Thailand checks covering policy, loans and deposits. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
@@ -85,7 +87,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | formatshift | - | MusicBrainz | Release search |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fuelwindow | - | - | The Canadian price series and NSW FuelCheck station prices use saved files. Australian station searches and fill estimates run locally. |
-| fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
+| fxreceipt | - | Bank of Canada, Frankfurter | The separate baht calculator reads a dated Bank of Thailand summary. All round trips run locally. |
 | gateclock | - | Swedavia and Schiphol Public Flight API via the mobility Worker | Boarding estimates run locally. Check departures and queues at Stockholm Arlanda or look up one Amsterdam Schiphol flight on request. Schiphol results clear after five minutes. |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
@@ -167,6 +169,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | saraatlas | - | GBIF | Look up annual totals of public occurrence records. IUCN categories and Canadian assessments are saved separately. |
 | scamtrace | - | - | Saved notices and local timeline |
 | scanreceipt | - | - | Published receipts and imported reports |
+| sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
 | servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |

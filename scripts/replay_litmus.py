@@ -858,12 +858,92 @@ def archive(page, expect):
             raise AssertionError(f"Missing dial-up citation for {date}, page {number}")
 
 
+def bankrates(page, expect):
+    """Compare same-day policy rates and switch the Thai bank ranges between positive and all rates."""
+    page.click('a[href="#thailand"]')
+    expect(page.locator("#thai-status")).to_contain_text("Checked ", timeout=30000)
+    thai, canada = page.evaluate("""() => Promise.all(['thailand.json', 'snapshot.json'].map(
+        path => fetch(path, {mode:'same-origin', credentials:'omit', cache:'force-cache'}).then(r=>r.json())))""")
+    expect(page.locator("#thai-status")).to_contain_text(thai["checkedAt"][:16].replace("T", " "))
+    if thai["status"] != "ok":
+        expect(page.locator("#thai-status.alert")).to_be_visible()
+    sample = thai["sample"]
+    if sample.get("policy"):
+        policy = sample["policy"]["data"]
+        target = dict(zip(canada["dates"], canada["tracks"]["V39079"]["data"])).get(policy["date"])
+        cards = page.locator("#thai-policy")
+        expect(cards).to_contain_text("Announced " + policy["date"])
+        if target is None:
+            expect(cards).to_contain_text("No same-day observation")
+        else:
+            expect(cards).to_contain_text("Observed " + policy["date"])
+            gap = float(cards.locator("strong").last.inner_text().removesuffix(" bp"))
+            assert abs(gap - (policy["rate"] - target) * 100) < 0.0051
+    dates = {}
+    for market in ("loans", "deposits"):
+        for day in (sample.get(market) or {}).get("data", []):
+            dates.setdefault(day["date"], {}).update({k:v for k,v in day.items() if k != "date"})
+    if not dates:
+        assert thai["status"] != "ok"
+        expect(page.locator("#thai-banks")).to_be_hidden()
+        return
+    expect(page.locator("#thai-day option")).to_have_count(len(dates))
+    # Prefer a day with a zero in the published range, if one is available.
+    day = next((d for d in sorted(dates) if any(v[0] <= 0 for v in dates[d].values())), min(dates))
+    page.select_option("#thai-day", day)
+    toggle = page.locator("#thai-positive")
+    expect(toggle).to_be_checked()
+    for positive in (True, False):
+        if not positive:
+            toggle.uncheck()
+        for index, key in enumerate(("term", "mlr", "mrr", "mor")):
+            line = page.locator("#thai-ranges > div").nth(index)
+            span = dates[day].get(key)
+            if not span:
+                expect(line).to_contain_text("No observation")
+                continue
+            if positive and span[0] <= 0:
+                span = span[3] if len(span) == 4 else None
+                if not span:
+                    expect(line).to_contain_text("No positive range available")
+                    continue
+            lo, hi, count = span[:3]
+            actual = [float(v.strip("%")) for v in line.locator("b").inner_text().split(" – ")]
+            assert actual == ([lo] if lo == hi else [lo, hi])
+            expect(line.locator("small")).to_have_text(f"{count} bank" + ("" if count == 1 else "s"))
+
+
+def fxreceipt(page, expect):
+    """Exchange Canadian dollars for baht and back using one published date and both sides of the spread."""
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/fxreceipt/baht.json") as rates:
+        page.click('a[href="./baht/"]')
+    doc = rates.value.json()
+    expect(page.locator("#status")).to_contain_text(doc["checkedAt"][:16].replace("T", " "))
+    if doc["status"] != "ok":
+        expect(page.locator("#status.warn")).to_be_visible()
+    if not doc["sample"]:
+        expect(page.locator("#calculator")).to_be_hidden()
+        return
+    points = [r for r in doc["sample"]["observations"] if r["currency"] == "CAD"]
+    expect(page.locator("#currency")).to_have_value("CAD")
+    expect(page.locator("#selected")).to_have_text(doc["sample"]["through"])
+    point = points[0]
+    page.select_option("#day", point["date"])
+    page.fill("#amount", "1000")
+    expect(page.locator("#history tr.active th")).to_have_text(point["date"])
+    baht = 1000 * float(point["buy"])
+    for selector, amount, unit in (("#baht", baht, "THB"), ("#back", baht / float(point["sell"]), "CAD")):
+        value, currency = page.locator(selector).inner_text().split()
+        assert currency == unit and abs(float(value.replace(",", "")) - amount) <= 0.00501
+
+
 def regional_aid(page, expect):
-    """Open a saved Caribbean aid link and check the selected region and ranking."""
+    """Check a saved Caribbean ranking and compare IATI coverage gaps with distinct activities per country."""
     # Open a saved selection as a first visit. Changing the hash in an open
     # session alone can miss an initial fallback to the worldwide figure.
     page.goto("about:blank")
-    page.goto("https://coolcode.ca/aidatlas/#place=1031&year=2025&rank=regions")
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/aidatlas/data/projects.json") as projects:
+        page.goto("https://coolcode.ca/aidatlas/#place=1031&year=2025&rank=regions")
     expect(page.locator("#workspace")).to_be_visible()
     expect(page.locator("#place")).to_have_value("1031")
     expect(page.locator("#place option:checked")).to_contain_text("Caribbean")
@@ -871,6 +951,33 @@ def regional_aid(page, expect):
     if page.locator("#expand").is_visible():
         page.click("#expand")
     expect(page.locator("#ranks button").filter(has_text="Caribbean, regional")).to_have_count(1)
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/aidatlas/data/coverage.json") as coverage:
+        page.click("#compare-link")
+    doc = coverage.value.json()
+    if doc["status"] != "ok":
+        expect(page.locator("#checkState")).to_be_visible()
+    if not doc["sample"]:
+        expect(page.locator("#country-board")).to_be_hidden()
+        return
+    from collections import Counter
+    activities = projects.value.json()
+    local = Counter(c for p in activities for c in {k for k, _ in p["areas"] if k.isalpha()})
+    local[""] = len(activities)
+    remote = dict(doc["sample"]["countries"])
+    remote[""] = doc["sample"]["total"]
+    expect(page.locator("#country-board")).to_be_visible()
+    expect(page.locator("#file-count")).to_have_text(f'{local[""]:,}')
+    expect(page.locator("#index-count")).to_have_text(f'{remote[""]:,}')
+    page.select_option("#coverage-mode", "gaps")
+    gaps = {c for c in local.keys() | remote.keys() if local[c] != remote.get(c, 0)}
+    assert set(page.locator("#coverage-place option").evaluate_all("opts => opts.map(o=>o.value)")) == gaps
+    if not gaps:
+        expect(page.locator("#coverage-gap")).to_have_text("All reported counts agree.")
+    else:
+        code = max(gaps)
+        page.select_option("#coverage-place", code)
+        delta = remote.get(code, 0) - local[code]
+        expect(page.locator("#coverage-gap")).to_contain_text(f'{abs(delta):,} {"more" if delta > 0 else "fewer"}')
 
 
 def habitat(page, expect):
@@ -1098,7 +1205,23 @@ def roadpulse(page, expect):
 
 
 def sciencearcade(page, expect):
-    """Change a Vancouver tide guess, reveal the 24 hidden readings and check the station link against the selected gauge."""
+    """Compare Mars and Earth orbits against saved periods, then reveal a Vancouver tide guess."""
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/sciencearcade/planet-years/periods.json") as periods, \
+            page.expect_response(lambda r: urlsplit(r.url).path == "/sciencearcade/planet-years/check.json") as checked:
+        page.click('a[href="./planet-years/"]')
+    years = periods.value.json()["periodYears"]
+    report = checked.value.json()
+    page.select_option("#choice", "Mars")
+    page.click('[data-years="12"]')
+    laps = 12 * years["Earth"] / years["Mars"]
+    expect(page.locator("#laps")).to_have_text(f"{int(laps)} complete orbits")
+    expect(page.locator("#part")).to_contain_text(f"{int((laps % 1)*1000)/10:g}% through")
+    if report["status"] != "ok":
+        expect(page.locator("#status.warning")).to_be_visible()
+    if report["matches"]:
+        expect(page.locator("#status")).to_contain_text(report["lastSuccessAt"].replace("T"," ").replace("Z"," UTC"))
+        expected = "Within" if report["matches"]["Mars"] else "Outside"
+        expect(page.locator("#agreement")).to_contain_text(expected + " 0.1%")
     page.goto("https://coolcode.ca/sciencearcade/field-lab/?gauge=07735#tide", wait_until="domcontentloaded")
     expect(page.locator("#tide-game")).to_be_visible()
     expect(page.locator("#tide-station")).to_have_value("07735")
@@ -1791,6 +1914,7 @@ def rfctrail(page, expect):
 
 
 CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
+         "bankrates": bankrates, "fxreceipt": fxreceipt,
          "transitreceipt": transitreceipt, "borderpulse": borderpulse, "fuelwindow": fuelwindow,
          "servicepromise": servicepromise, "lightkeeper": lightkeeper,
          "postmarkplaces": postmarkplaces, "broadbandatlas": broadbandatlas,

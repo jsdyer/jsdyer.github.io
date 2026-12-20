@@ -44,13 +44,17 @@ class Decisions(unittest.TestCase):
         target=next(t for t in registry['targets'] if t['repo']=='jsdyer/bankrates' and t['workflow']=='pages.yml')
         cfg={'version':1,'targets':[target]}
         friday=completed(created='2026-12-04T12:23:00Z')
-        snapshot={'built':'2026-12-04T12:24:00Z'}
+        snapshot={'built':'2026-12-04T12:24:00Z','checkedAt':'2026-12-04T12:23:40Z'}
         def status(at,run=friday):
             return w.run(cfg,{},Fake(runs=[run],public=snapshot),w.timestamp(at),True)['targets'][0]['status']
         self.assertEqual(status('2026-12-06T23:07:00Z'),'current')
         self.assertEqual(status('2026-12-07T14:22:59Z'),'current')
         self.assertEqual(status('2026-12-07T14:23:01Z'),'dispatch_requested')
         monday=completed(created='2026-12-07T14:24:00Z')
+        self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale')
+        snapshot['built']='2026-12-07T14:24:30Z'
+        self.assertEqual(status('2026-12-07T14:25:00Z',monday),'current')
+        snapshot['checkedAt']='2026-12-03T12:23:40Z'
         self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale')
 
     def test_prefixdiary_date_only_snapshot_survives_its_scheduled_weekend_gap(self):
