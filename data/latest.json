@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-19T22:23:32Z",
+  "checked": "2026-12-20T06:42:11Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-19T22:23:32Z",
+      "ok": "2026-12-20T06:42:11Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ce95be762b9e7302c2",
+      "tool": "dockdiary",
+      "when": "2026-12-20T05:51:43Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Ripley Ave / Ormskirk Ave went from 18 to 0 available bikes",
+      "detail": "Dec 19 at 23:49 EST · 18 bikes, 3 return spaces. Dec 20 at 00:51 EST · 0 bikes, 21 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=f897c08ea341fc832b7ca756cb0982ae#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-20T06:42:11Z"
+    },
+    {
+      "id": "item-0ca35977419d58d128",
+      "tool": "dockdiary",
+      "when": "2026-12-20T02:21:50Z",
+      "kind": "Bike-share availability",
+      "title": "Hamilton, ON · Athletic Centre Bike Racks went from 0 to 11 available return spaces",
+      "detail": "Dec 19 at 20:20 EST · 14 bikes, 0 return spaces. Dec 19 at 21:21 EST · 1 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=sobi-hamilton&station=c69415f5cf37a8a62db54c80ec72eebf#station-name",
+      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-20T06:42:11Z"
+    },
     {
       "id": "item-1731b9dfb85f555292",
       "tool": "dockdiary",
@@ -116,7 +142,7 @@
       "when": "2026-12-19T04:40:00Z",
       "kind": "Border wait reported",
       "title": "Peace Bridge reported a 70-minute traveller wait",
-      "detail": "At 2026-12-18 23:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 163 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-18 23:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 164 saved numeric reports for 2026-12-19 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=peace-bridge&day=2026-12-18#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -4633,87 +4659,17 @@
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-6c1528048b511e4464",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-20",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 4 notices including an advisory on VMware",
-      "detail": "Canada’s Cyber Centre updated AV26-1185 and 3 other notices, including notices on [Control Systems] Moxa and Cisco. The US known-exploited catalogue includes 3 of the 11 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1185",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1185",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-0e2d72a07f4da22886",
-      "tool": "oicdiary",
-      "when": "2026-11-20",
-      "kind": "Order approved",
-      "title": "Regulations Repealing the C.N.R. Company Exemption Order (Miscellaneous Program) to repeal a spent Order…",
-      "detail": "Cabinet approved P.C. 2026-1098, one of 15 orders in this collection approved that day. The listed authority is the An Act for the Substantive Equality of Canada's Official Languages.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1098",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49303&lang=en&pc-number=2026-1098",
-      "publisher": "Privy Council Office",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ed2e9984180208f44b",
-      "tool": "patchsignal",
-      "when": "2026-11-20",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in Cisco Expressway Series",
-      "detail": "CISA describes CVE-2026-76466 as “Use of Hard-coded Credentials Vulnerability”. CISA added 4 vulnerabilities across 4 vendors that day.",
-      "url": "/patchsignal/#cve=CVE-2026-76466",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-76466",
-      "publisher": "US CISA",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ea1db9a3d8279ebc5c",
-      "tool": "recallradar",
-      "when": "2026-11-20",
-      "kind": "Safety notice updated",
-      "title": "Transport Canada Recall - 2026541 - BMW",
-      "detail": "The notice lists “Electrical”. This was one of 3 notices from TC with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=TC#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2026541-bmw",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-6b5226e6aa5bfea342",
-      "tool": "recallradar",
-      "when": "2026-11-20",
-      "kind": "Safety notice updated",
-      "title": "C.A.M.P. Mountain Ice Axes recalled due to fall hazard",
-      "detail": "The notice lists “Fall hazard”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/camp-mountain-ice-axes-recalled-due-fall-hazard",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-877d66fa6374ba7f7c",
-      "tool": "bidwindow",
-      "when": "2026-11-20",
-      "kind": "Tender published",
-      "title": "Office Furniture",
-      "detail": "Shared Services Canada (SSC) listed this opportunity among 12 notices in the open file with this publication date. The file gives a closing time of 2026-12-28 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-381-8731821#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=R-217085",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
     }
   ],
   "apod": [
+    {
+      "date": "2026-12-20",
+      "title": "Solstice: A Year of California Sunsets",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "credit": "Aaron Wilhelm",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SunsetsCal_Wilhelm_2211.jpg"
+    },
     {
       "date": "2026-12-19",
       "title": "Pinhole Panorama Solargraph",
@@ -4817,14 +4773,6 @@
       "credit": "Kay Ogetay",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg"
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Parker: Sounds of the Solar Wind",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
-      "credit": "NASA, JHUAPL, Naval Research Lab, Parker Solar Probe; Processing: Avi Solomon",
-      "video": true,
-      "photo": ""
     }
   ]
 }

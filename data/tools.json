@@ -1482,7 +1482,7 @@
             ],
             "unit": "public records"
           },
-          "value": "2026-12-19 09:29 UTC",
+          "value": "2026-12-20 05:28 UTC",
           "count": 458
         },
         {
@@ -1741,13 +1741,13 @@
             "measure": "length",
             "unit": "case files"
           },
-          "value": "2026-12-08",
-          "count": 16
+          "value": "2026-12-20",
+          "count": 20
         }
       ]
     },
     "readme": {
-      "note": "Try parking to compare Toronto and Vancouver, or search 2001 for an early Nova Scotia email warning. The RCMP’s Maple Disruption totals include several kinds of action. Open the dated notices to see what each source counted. Export your own observations before leaving the tab."
+      "note": "Open Capilano to see why a browser warning can appear even when a server responds. Select Compare cases in Toronto Green P to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab."
     },
     "sync_manifest": true,
     "task_label": "Canadian Scam Warnings and Takedown Records",
@@ -2384,7 +2384,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-15",
+          "value": "2026-12-20",
           "count_at": {
             "path": [
               "records"
@@ -2460,7 +2460,7 @@
             ],
             "unit": "catalogue entries"
           },
-          "value": "2026-12-19",
+          "value": "2026-12-20",
           "count": 48596
         },
         {
@@ -3732,7 +3732,7 @@
             "unit": "reporting stations"
           },
           "precision": "minute",
-          "value": "2026-12-19 05:59 UTC",
+          "value": "2026-12-20 05:58 UTC",
           "count": 137
         },
         {
@@ -3784,7 +3784,7 @@
             "unit": "forecast frames"
           },
           "precision": "minute",
-          "value": "2026-12-19 19:17 UTC",
+          "value": "2026-12-20 05:58 UTC",
           "count": 73
         },
         {
@@ -3803,7 +3803,7 @@
             "unit": "atmospheric models"
           },
           "precision": "minute",
-          "value": "2026-12-19 19:17 UTC",
+          "value": "2026-12-20 05:58 UTC",
           "count": 5
         },
         {
@@ -3820,7 +3820,7 @@
             "measure": "length",
             "unit": "towns and cities"
           },
-          "value": "2026-12-19 06:01 UTC",
+          "value": "2026-12-20 06:00 UTC",
           "count": 920
         }
       ],
@@ -4987,7 +4987,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-19 18:25 UTC",
+          "value": "2026-12-20 04:59 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -5273,7 +5273,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-18",
+          "value": "2026-12-20",
           "count_at": {
             "path": [
               "tracks"
@@ -5290,7 +5290,7 @@
             0
           ],
           "label": "Observation dates",
-          "value": "2017-01-02–2026-12-17",
+          "value": "2017-01-02–2026-12-18",
           "end_path": [
             "dates",
             -1
@@ -8242,8 +8242,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-19 20:24 UTC",
-          "count": 1729
+          "value": "2026-12-20 02:35 UTC",
+          "count": 1768
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -8258,7 +8258,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 55848
+          "count": 56992
         }
       ]
     },
@@ -8795,7 +8795,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-20 02:02 UTC"
+          "value": "2026-12-20 02:15 UTC"
         }
       ]
     },
@@ -9006,7 +9006,7 @@
             ],
             "unit": "paired station-hours"
           },
-          "value": "2026-12-19",
+          "value": "2026-12-20",
           "count": 501
         },
         {
@@ -9016,7 +9016,7 @@
             "catalog",
             "langleyLatest"
           ],
-          "value": "2026-12-19"
+          "value": "2026-12-20"
         },
         {
           "url": "https://coolcode.ca/airpair/data/pairs.json",
@@ -9040,8 +9040,8 @@
             ],
             "unit": "matched station-hours"
           },
-          "value": "2026-12-19 18:20 UTC",
-          "count": 204
+          "value": "2026-12-20 03:56 UTC",
+          "count": 205
         },
         {
           "url": "https://coolcode.ca/airpair/data/airnow.json",
@@ -9058,7 +9058,7 @@
             ],
             "unit": "ZIP codes"
           },
-          "value": "2026-12-20 03:54 UTC",
+          "value": "2026-12-20 03:56 UTC",
           "count": 580
         }
       ]
@@ -9752,7 +9752,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-19 22:17 UTC"
+          "value": "2026-12-20 05:57 UTC"
         },
         {
           "label": "Major settlement coverage through",
@@ -12353,7 +12353,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-19",
+          "value": "2026-12-20",
           "count_at": {
             "path": [
               "count"
@@ -12395,7 +12395,7 @@
           "path": [
             "checked"
           ],
-          "value": "2026-12-19"
+          "value": "2026-12-20"
         },
         {
           "label": "U.S. state trade months",
@@ -12420,7 +12420,7 @@
             ],
             "unit": "annual services pairs"
           },
-          "value": "2026-12-19",
+          "value": "2026-12-20",
           "count": 237
         }
       ]
@@ -12668,8 +12668,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-19 22:06 UTC",
-          "count": 49330
+          "value": "2026-12-20 06:21 UTC",
+          "count": 49925
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -12678,7 +12678,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-19 21:56 UTC"
+          "value": "2026-12-20 06:11 UTC"
         },
         {
           "label": "Edmonton and Winnipeg bus performance checked",
@@ -12695,7 +12695,7 @@
             "oldest"
           ],
           "precision": "minute",
-          "value": "2026-12-19 04:04 UTC"
+          "value": "2026-12-19 07:18 UTC"
         },
         {
           "label": "Laval bus estimates, positions and alerts checked",
@@ -12704,7 +12704,7 @@
             "checked"
           ],
           "precision": "minute",
-          "value": "2026-12-19 21:56 UTC"
+          "value": "2026-12-20 05:51 UTC"
         },
         {
           "label": "Halifax bus network forecasts and positions checked",
@@ -12713,7 +12713,7 @@
             "snapshot"
           ],
           "precision": "minute",
-          "value": "2026-12-19 22:06 UTC"
+          "value": "2026-12-20 06:20 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
@@ -12749,7 +12749,8 @@
             "unit": "matched trips"
           },
           "value": "2026-12-19 22:48 UTC",
-          "count": 46
+          "count": 46,
+          "unavailable": true
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
@@ -12766,8 +12767,8 @@
             ],
             "unit": "matched trips"
           },
-          "value": "2026-12-19 22:48 UTC",
-          "count": 3
+          "value": "2026-12-20 05:50 UTC",
+          "count": 1
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/stockholm.json",
@@ -12794,7 +12795,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-20 05:12 UTC"
+          "value": "2026-12-20 06:11 UTC"
         }
       ]
     },
@@ -12912,8 +12913,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-19 21:31 UTC",
-          "count": 1342
+          "value": "2026-12-20 05:24 UTC",
+          "count": 1368
         }
       ]
     },
@@ -12973,8 +12974,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-19 19:15 UTC",
-          "count": 862
+          "value": "2026-12-20 05:35 UTC",
+          "count": 877
         }
       ]
     },
@@ -13126,7 +13127,7 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats. Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients. Filter by Shared Services Canada to see this buyer’s notices in Bid Window, or choose Canadian Heritage to open Sport Support disclosures in Grant Trail. These links follow the department, without assuming that a particular supplier received a grant or won a tender. Open Lobbying records and search for a company or university. Pick a shared name and select a month to inspect separate procurement and in-house communication records. Follow any reference back to the government registers."
+      "note": "Search for Adobe or Microsoft to find products bought through resellers, including mentions in French and English comments where available. Select a contract month to filter Records, Repeat awards and Increases. The chart keeps the other months in view for comparison. Recent months may be incomplete and amendment filings can retain the original award date. Select a column heading to sort. Open a supplier for the original disclosure, separate financial amounts and a link to any matching contract history. The CSV includes every matching disclosure across pages. Award value excludes amendments and standing offers. In Repeat awards, choose a 7-, 30- or 90-day window and an amount range. Each supplier and department pair shows its busiest window first. Turn on all windows to see overlapping periods. Expand a window to check the awards behind it. Patterns alone cannot establish contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats. Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients. Filter by Shared Services Canada to see this buyer’s notices in Bid Window, or choose Canadian Heritage to open Sport Support disclosures in Grant Trail. These links follow the department, without assuming that a particular supplier received a grant or won a tender. Open Lobbying records and search for a company or university. Pick a shared name and select a month to inspect separate procurement and in-house communication records. Follow any reference back to the government registers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments",
@@ -13557,8 +13558,8 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-19 21:25 UTC",
-          "count": 30
+          "value": "2026-12-20 06:26 UTC",
+          "count": 29
         }
       ]
     },
@@ -13770,8 +13771,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-19 21:29 UTC",
-          "count": 252
+          "value": "2026-12-20 05:19 UTC",
+          "count": 253
         }
       ]
     },
@@ -14547,7 +14548,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter the board to CoolCode sources or related topics. Grant Trail uses the federal grants dataset, while Terminal Pulse uses different airport statistics. Weekly samples may check different files from a tool’s imports. Start with rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion."
+      "note": "Choose a dated result to inspect a capture. Each light counts one sampled URL across the entire watchlist at that time. The fraction shows how many of the checked URLs responded successfully. The lights group outcomes and do not track individual files between captures. Use the search and filters to narrow the list and CSV. Under Compare checks, filter the full board to CoolCode sources or related topics. Grant Trail uses the federal grants dataset, while Terminal Pulse uses different airport statistics. Weekly samples may check different files from a tool’s imports. Start with rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion."
     },
     "task_label": "Check Federal Dataset Downloads and Changes",
     "project_sitemap": true,
@@ -14629,8 +14630,8 @@
             ],
             "unit": "distinct works"
           },
-          "value": "2026-12-14 23:28 UTC",
-          "count": 435
+          "value": "2026-12-20 03:56 UTC",
+          "count": 434
         },
         {
           "label": "Open-copy locations checked",
@@ -14644,7 +14645,7 @@
             ],
             "unit": "reviewed DOIs"
           },
-          "value": "2026-12-14",
+          "value": "2026-12-20",
           "count": 5
         },
         {
@@ -14660,7 +14661,7 @@
             "unit": "distinct references"
           },
           "precision": "minute",
-          "value": "2026-12-12 06:39 UTC",
+          "value": "2026-12-20 03:56 UTC",
           "count": 1433
         },
         {
@@ -14670,7 +14671,7 @@
           ],
           "label": "DataCite comparison checked",
           "precision": "minute",
-          "value": "2026-12-14 23:28 UTC"
+          "value": "2026-12-20 03:56 UTC"
         },
         {
           "url": "https://coolcode.ca/researchledger/data/cinii.json",
@@ -14679,7 +14680,7 @@
             "lastSuccessAt"
           ],
           "precision": "minute",
-          "value": "2026-12-20 03:53 UTC"
+          "value": "2026-12-20 03:55 UTC"
         }
       ]
     },
@@ -15798,7 +15799,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open **Open real example** to explore a genuine Leo Triplet solve. Use **Import receipt JSON** to load one or more receipts; **Save receipts JSON** downloads your session. Receipts stay only in the tab until saved. Comparison reports centre separation, orientation change and pixel-scale change. To solve your own image, follow the owner upload link to https://platesolve-api.hackme.ca/, which opens in a separate tab. Sign in as the allowed owner, choose a local JPEG, PNG or FITS sky photo (up to 10 MB), confirm your permission to send it to Astrometry.net, then upload and solve. Download the completed JSON receipt, return to Plate Solve Lab and choose **Import receipt JSON**. If solving is still queued, keep the submission ID and use **Check submission** in the portal later. The portal also reads existing Astrometry job IDs. The public viewer stays open to everyone; the linked upload portal requires the owner's Access sign-in. The **Owner solve workflow** remains an alternative for public HTTPS image URLs and existing jobs. Choose **Run workflow**, supply exactly one input, then download the **plate-solve-receipt** artifact, unzip it and import `receipt.json`. Use **submission_id** to resume a queued submission without uploading again. The repository secret `ASTROMETRY_API_KEY` is used only by Actions; the portal has its own Worker Secret. The public page never asks for your API key. Its owner link is configurable through `web/config.json` → `ownerPortalUrl`; this simply opens the protected page. The separate `adapterUrl` setting remains empty because inline cross-origin upload is not enabled. Visitors can also upload through Astrometry.net using their own account and inspect its native results. The real example works immediately with no service setup."
+      "note": "Start with two recorded Leo Triplet fields. The centres are just 2.10 arcminutes apart. Switch to **My camera**, try the APS-C preset at 1,250 mm and rotate the camera 90°. The third galaxy centre moves inside the field. Allow extra room for the actual galaxy. The map compares nominal north-up field dimensions and marks approximate J2000 reference centres. It is a planning diagram rather than a WCS registration. Public visitors can import Plate Solve Lab v1 receipts and native Astrometry.net job info or calibration JSON. For native JSON, enter the job ID or a job result URL, choose **Get links**, then paste the response or select one or both files. Both responses need to belong to the same job. Calibration supplies dimensions when available. Info supplies the object labels. A bare job number only creates links. **Try sample data** reconstructs the two responses for public M63 job 2646067. Check the ID against your source, since the files may omit it. Local imports stay in this tab. Use **Save receipts JSON** before leaving. The exported session includes the three reference fields and filenames. To solve your own image, follow the owner upload link to https://platesolve-api.hackme.ca/, which opens in a separate tab. Sign in as the allowed owner, choose a local JPEG, PNG or FITS sky photo (up to 10 MB), confirm your permission to send it to Astrometry.net, then upload and solve. Download the completed JSON receipt, return to Plate Solve Lab and choose **Import receipt JSON**. If solving is still queued, keep the submission ID and use **Check submission** in the portal later. The portal also reads existing Astrometry job IDs. The public viewer stays open to everyone; the linked upload portal requires the owner's Access sign-in. The **Owner solve workflow** remains an alternative for public HTTPS image URLs and existing jobs. Choose **Run workflow**, supply exactly one input, then download the **plate-solve-receipt** artifact, unzip it and import `receipt.json`. Use **submission_id** to resume a queued submission without uploading again. The repository secret `ASTROMETRY_API_KEY` is used only by Actions; the portal has its own Worker Secret. The public page never asks for your API key. Its owner link is configurable through `web/config.json` → `ownerPortalUrl`; this simply opens the protected page. The separate `adapterUrl` setting remains empty because inline cross-origin upload is not enabled. Visitors can also upload through Astrometry.net using their own account and inspect its native results. The real example works immediately with no service setup."
     },
     "task_label": "Astrophotography Plate Solve Result Viewer"
   },
@@ -15864,8 +15865,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-19 21:27 UTC",
-          "count": 353
+          "value": "2026-12-20 05:14 UTC",
+          "count": 313
         },
         {
           "label": "Manitoba capture",
@@ -15884,8 +15885,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-19 21:27 UTC",
-          "count": 75
+          "value": "2026-12-20 05:14 UTC",
+          "count": 74
         },
         {
           "label": "Ontario capture",
@@ -15904,8 +15905,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-19 21:27 UTC",
-          "count": 85
+          "value": "2026-12-20 05:14 UTC",
+          "count": 84
         },
         {
           "label": "Alberta capture",
@@ -15924,8 +15925,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-19 21:27 UTC",
-          "count": 116
+          "value": "2026-12-20 05:14 UTC",
+          "count": 115
         },
         {
           "label": "New Brunswick capture",
@@ -15944,7 +15945,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-19 21:27 UTC",
+          "value": "2026-12-20 05:14 UTC",
           "count": 88
         },
         {
@@ -15954,7 +15955,7 @@
           ],
           "label": "Washington border and route readings checked",
           "precision": "minute",
-          "value": "2026-12-19 21:27 UTC"
+          "value": "2026-12-20 05:14 UTC"
         }
       ]
     },
@@ -16178,7 +16179,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-19 22:15 UTC",
+          "value": "2026-12-20 06:31 UTC",
           "count": 1812
         }
       ]
@@ -16254,8 +16255,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-19 20:20 UTC",
-          "count": 2668
+          "value": "2026-12-20 05:03 UTC",
+          "count": 2700
         }
       ]
     },
@@ -16339,8 +16340,8 @@
             "unit": "grouped objects"
           },
           "precision": "minute",
-          "value": "2026-12-18 23:51 UTC",
-          "count": 32712
+          "value": "2026-12-19 22:41 UTC",
+          "count": 32710
         }
       ]
     },
@@ -16407,8 +16408,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-19 22:14 UTC",
-          "count": 18824
+          "value": "2026-12-20 06:28 UTC",
+          "count": 19138
         }
       ]
     },
@@ -17274,8 +17275,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-19 22:14 UTC",
-          "count": 867
+          "value": "2026-12-20 06:29 UTC",
+          "count": 380
         },
         {
           "label": "Network",
@@ -17283,7 +17284,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-19"
+          "value": "2026-12-20"
         }
       ]
     },
@@ -17392,7 +17393,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-19 21:30 UTC",
+          "value": "2026-12-20 05:21 UTC",
           "count": 8
         }
       ]
@@ -17649,7 +17650,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-19 21:53 UTC",
+          "value": "2026-12-20 06:15 UTC",
           "count": 1037
         },
         {
@@ -18429,7 +18430,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-19 22:12 UTC",
+          "value": "2026-12-20 03:15 UTC",
           "count": 230
         },
         {
@@ -19635,7 +19636,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-18 00:56 UTC"
+          "value": "2026-12-19 23:58 UTC"
         },
         {
           "label": "Canadian Wikipedia chart",
@@ -19822,7 +19823,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-19 21:38 UTC",
+          "value": "2026-12-20 05:33 UTC",
           "count": 158
         }
       ]
@@ -20915,7 +20916,7 @@
             ],
             "unit": "named entities"
           },
-          "value": "2026-12-19",
+          "value": "2026-12-20",
           "count": 4397
         }
       ]
@@ -22783,8 +22784,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-19 22:15 UTC",
-          "count": 324
+          "value": "2026-12-20 06:30 UTC",
+          "count": 333
         },
         {
           "label": "PEI gauge archive",
@@ -22895,8 +22896,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-19 22:15 UTC",
-          "count": 243
+          "value": "2026-12-20 06:30 UTC",
+          "count": 250
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -29442,7 +29443,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-19 22:08 UTC",
+          "value": "2026-12-20 03:06 UTC",
           "count": 326
         },
         {
@@ -29458,8 +29459,8 @@
             "unit": "periods with multiple editions"
           },
           "precision": "minute",
-          "value": "2026-12-19 22:08 UTC",
-          "count": 3186
+          "value": "2026-12-20 03:06 UTC",
+          "count": 3355
         },
         {
           "url": "https://coolcode.ca/datadrawer/deep-climate/records.json",
@@ -29490,8 +29491,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-19 22:08 UTC",
-          "count": 354
+          "value": "2026-12-20 03:06 UTC",
+          "count": 523
         }
       ]
     },
@@ -29634,7 +29635,7 @@
             "unit": "publication changes"
           },
           "precision": "minute",
-          "value": "2026-12-19 22:15 UTC",
+          "value": "2026-12-20 06:31 UTC",
           "count": 2
         },
         {
@@ -30428,8 +30429,8 @@
             ],
             "unit": "matched outages in the latest sample"
           },
-          "value": "2026-12-19 21:21 UTC",
-          "count": 9
+          "value": "2026-12-20 06:24 UTC",
+          "count": 4
         }
       ]
     },
@@ -31408,7 +31409,7 @@
             "unit": "IATI activities"
           },
           "precision": "minute",
-          "value": "2026-12-17 21:58 UTC",
+          "value": "2026-12-20 02:18 UTC",
           "count": 8928
         },
         {
@@ -31426,7 +31427,7 @@
             ],
             "unit": "activities"
           },
-          "value": "2026-12-20 02:01 UTC",
+          "value": "2026-12-20 02:18 UTC",
           "count": 8928
         }
       ]
@@ -32497,7 +32498,7 @@
             "lastSuccessAt"
           ],
           "precision": "minute",
-          "value": "2026-12-20 03:54 UTC"
+          "value": "2026-12-20 04:04 UTC"
         }
       ],
       "cadence": "Daily iFixit category checks. Appliance prices and lifetimes are examples."

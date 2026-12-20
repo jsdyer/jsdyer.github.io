@@ -161,9 +161,9 @@
     "url": "https://github.com/jsdyer/bankrates/commit/23ff2f68b915df0c4931b56ef0097fd3fb29b798"
   },
   "basketmath": {
-    "date": "2026-12-17",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/basketmath/commit/a1d7a26429f8d85792a0993c30531dd25dcf5312"
+    "date": "2026-12-20",
+    "path": "scripts/household_pages.py",
+    "url": "https://github.com/jsdyer/basketmath/commit/6b2eaa6b0eb4087af351337b63e8c5747f98b06b"
   },
   "bcplacenames": {
     "date": "2026-12-17",
@@ -218,6 +218,7 @@
   "borderpulse": {
     "date": "2026-12-18",
     "path": "scripts/historical_waits.py",
+    "through": "dfbce9e7e90178d4694cd0efe94ed93cafb3f271",
     "url": "https://github.com/jsdyer/borderpulse/commit/430f55eb51970fc5ed38ad0195c7b0fdeb8d0de0"
   },
   "breachledger": {
@@ -504,9 +505,9 @@
     "url": "https://github.com/jsdyer/contaminatedplaces/commit/c8a276ef972cdee4efbd9395602069d605cc9fae"
   },
   "contractpatterns": {
-    "date": "2026-12-17",
-    "path": "scripts/collect.py",
-    "url": "https://github.com/jsdyer/contractpatterns/commit/5e28eedd585e390c02ee914d2adaf2f407f5336d"
+    "date": "2026-12-20",
+    "path": "scripts/example.py",
+    "url": "https://github.com/jsdyer/contractpatterns/commit/122c7393c46c27dda4ac88fe247f88af0d8e40bb"
   },
   "cordcutbench": {
     "date": "2026-12-18",
@@ -1177,9 +1178,9 @@
     "url": "https://github.com/jsdyer/manualshelf/commit/a31198dbbabb6307c8aa0810782cd5bd76b8b4f9"
   },
   "mapeditions": {
-    "date": "2026-12-13",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/mapeditions/commit/0b379ac7690f3a547ffa941e880fd4682c57e56e"
+    "date": "2026-12-20",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/mapeditions/commit/b1e490a293c0d3431242dedd203dd31cf3ce8c2b"
   },
   "maplegarage": {
     "date": "2026-12-12",
@@ -2223,7 +2224,7 @@
   "translink": {
     "date": "2026-12-17",
     "path": "scripts/build.py",
-    "through": "96235cb4000b9a7bcd89bf9cfd243038e1545945",
+    "through": "86548f7aa86eb1465927c4c9e3089a0ceb622ac3",
     "url": "https://github.com/jsdyer/translink/commit/91fc1f3d38d1b8122a13b461c7dad4e9611aa620"
   },
   "trawldeck": {
