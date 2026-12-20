@@ -73,10 +73,30 @@
         "label": "Taiwan and Langley matched PM2.5 readings",
         "precision": "timestamp",
         "max_age_seconds": 151200
+      },
+      {
+        "url": "https://coolcode.ca/airpair/data/airnow.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "label": "AirNow coverage checked",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
+      },
+      {
+        "url": "https://coolcode.ca/airpair/data/airnow.json",
+        "json_path": [
+          "sample",
+          "checkedAt"
+        ],
+        "label": "Washington ZIP directory saved",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
       }
     ],
     "collection_steps": [
-      "Pair Taiwan MOENV and Langley particle readings"
+      "Pair Taiwan MOENV and Langley particle readings",
+      "Check Washington AirNow coverage"
     ]
   },
   "jsdyer/algorithmwatch/pages.yml": {
@@ -768,7 +788,20 @@
         ],
         "precision": "date",
         "label": "Source snapshot generated"
+      },
+      {
+        "url": "https://coolcode.ca/datasetexplorer/singapore.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "label": "Singapore dataset metadata checked",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
       }
+    ],
+    "collection_steps": [
+      "Build the static application",
+      "Check Singapore dataset metadata"
     ]
   },
   "jsdyer/dawnchorus/pages.yml": {
@@ -2663,12 +2696,22 @@
         "precision": "timestamp",
         "label": "DataCite comparison checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/researchledger/data/cinii.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "label": "CiNii Research title queries checked",
+        "precision": "timestamp",
+        "max_age_seconds": 777600
       }
     ],
     "collection_steps": [
       "Capture the Crossref sample",
       "Check publication trends and citation trails",
-      "Refresh the saved DataCite comparison"
+      "Refresh the saved DataCite comparison",
+      "Check CiNii Research title searches"
     ]
   },
   "jsdyer/restroomreach/pages.yml": {
@@ -6116,6 +6159,22 @@
     ],
     "collection_steps": [
       "Check planet years against Solar System OpenData"
+    ]
+  },
+  "jsdyer/repairreceipt/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/repairreceipt/guide-check.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "label": "iFixit appliance links checked",
+        "precision": "timestamp",
+        "max_age_seconds": 151200
+      }
+    ],
+    "collection_steps": [
+      "Check iFixit appliance links"
     ]
   }
 }

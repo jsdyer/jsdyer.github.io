@@ -95,7 +95,7 @@ def inflation_basket(page, expect):
 
 
 def airpair(page, expect):
-    """Compare Zuoying and Langley for one UTC day. Count only hours with a PM2.5 reading at both monitors."""
+    """Count paired PM2.5 hours for Zuoying and Langley, then match a Washington ZIP to its saved AirNow reporting area."""
     page.locator('a[href$="taiwan/"]').first.click()
     page.select_option("#tw-site", "kaohsiung")
     expect(page.locator("#tw-heading")).to_contain_text("Zuoying")
@@ -113,6 +113,94 @@ def airpair(page, expect):
             assert abs(float(page.inner_text(target).split()[0]) - mean) <= 0.100001
         else:
             expect(page.locator(target)).to_have_text("—")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.go_back(wait_until="domcontentloaded")
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/airpair/data/airnow.json") as response:
+        page.locator('a[href$="airnow/"]').first.click()
+    doc = response.value.json()
+    field = page.locator("#an-zip")
+    if doc["status"] != "ok" or doc["directoryStatus"] != "ok":
+        expect(page.locator("#an-status.alert")).to_be_visible()
+    if not doc["sample"]:
+        assert doc["directoryStatus"] != "ok"
+        expect(field).to_be_disabled()
+        expect(page.locator("#an-area")).to_have_text("Directory unavailable")
+        return
+    areas = doc["sample"]["areas"]
+    expect(page.locator("#an-status")).to_contain_text(f"{len(areas)} ZIP codes")
+    expect(field).to_be_enabled()
+    field.fill("00000")
+    expect(page.locator("#an-open")).to_be_hidden()
+    for code in dict.fromkeys((min(areas), max(areas))):
+        field.fill(code)
+        expect(page.locator("#an-area")).to_have_text(areas[code])
+        neighbours = sorted(z for z, name in areas.items() if name == areas[code])
+        expect(page.locator("#an-codes")).to_have_text(" · ".join(neighbours))
+        link = page.locator("#an-open")
+        expect(link).to_be_visible()
+        target = urlsplit(link.get_attribute("href"))
+        assert target.scheme == "https" and target.netloc == "www.airnow.gov"
+        assert parse_qs(target.query) == {"city": [areas[code]], "state": ["WA"], "country": ["USA"]}
+
+
+def datasetexplorer(page, expect):
+    """Find a Singapore dataset by its public ID, verify its source link and clear the filter to restore the catalogue."""
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/datasetexplorer/singapore.json") as response:
+        page.locator('a[href$="singapore/"]').first.click()
+    doc = response.value.json()
+    expect(page.locator("#sg-status")).to_contain_text(doc["checkedAt"][:16].replace("T", " "))
+    if doc["status"] != "ok":
+        expect(page.locator("#sg-status.alert")).to_be_visible()
+    if not doc["sample"]:
+        assert doc["status"] != "ok"
+        expect(page.locator("#sg-results article")).to_have_count(0)
+        return
+    rows = doc["sample"]["datasets"]
+    count = len(rows)
+    row = rows[-1]
+    page.fill("#sg-query", row["id"])
+    expect(page.locator("#sg-count")).to_have_text(f"1 of {count} datasets")
+    result = page.locator("#sg-results article")
+    expect(result).to_have_count(1)
+    expect(result.locator(".sg-id")).to_have_text(row["id"])
+    link = result.locator("a.sg-title")
+    expect(link).to_have_text(row["title"] + " ↗")
+    expect(link).to_have_attribute("href", f'https://data.gov.sg/datasets/{row["id"]}/view')
+    expect(result.locator("summary")).to_contain_text(row["updated"][:10])
+    assert parse_qs(urlsplit(page.locator("#sg-share").get_attribute("href")).fragment) == {"q": [row["id"]]}
+    page.click("#sg-clear")
+    expect(page.locator("#sg-query")).to_have_value("")
+    expect(page.locator("#sg-count")).to_have_text(f"{count} of {count} datasets")
+
+
+def researchledger(page, expect):
+    """Compare two saved CiNii Research searches by record ID and verify the links for records shared by both."""
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/researchledger/data/cinii.json") as response:
+        page.click("#cinii-show")
+    doc = response.value.json()
+    expect(page.locator("#cinii-status")).to_contain_text(doc["checkedAt"][:16].replace("T", " "))
+    if doc["status"] != "ok":
+        expect(page.locator("#cinii-status.warning")).to_be_visible()
+    if not doc["sample"]:
+        assert doc["status"] != "ok"
+        expect(page.locator("#cinii-board")).to_be_hidden()
+        return
+    first, second = ([row["id"] for row in group["rows"]] for group in doc["sample"]["groups"])
+    either = list(dict.fromkeys(first + second))
+    both = [key for key in first if key in second]
+    links = page.locator("#cinii-results a")
+    for mode, ids in (("all", either), ("0", first), ("1", second), ("both", both)):
+        page.select_option("#cinii-set", mode)
+        expect(page.locator("#cinii-count")).to_have_text(f'{len(ids)} record' + ('' if len(ids) == 1 else 's'))
+        more = page.locator("#cinii-more")
+        shown = links.count()
+        assert (0 < shown <= len(ids)) if ids else shown == 0
+        assert more.is_visible() == (shown < len(ids))
+        if mode == "all" and shown < len(ids):
+            more.click()
+            assert shown < links.count() <= len(ids)
+        destinations = links.evaluate_all("items => items.map(item => item.href)")
+        assert destinations == [f"https://cir.nii.ac.jp/crid/{key}?lang=en" for key in ids[:len(destinations)]]
 
 
 def gridpulse(page, expect):
@@ -504,7 +592,7 @@ def applianceplate(page, expect):
 
 
 def repairreceipt(page, expect):
-    """Find the fridge repair break-even quote and see whether a fifth year changes the decision."""
+    """Find the fridge break-even price, add a fifth year and preview an iFixit dishwasher query without changing the receipt."""
     expect(page.locator("#appliance")).to_have_value("fridge")
     limit = page.locator("#limit")
     verdict = page.locator("#verdict")
@@ -519,6 +607,22 @@ def repairreceipt(page, expect):
     page.fill("#years", "5")
     expect(limit).to_have_text("$450.00")
     expect(verdict).to_contain_text("Repair saves $50.00")
+    page.click("#find-guide")
+    expect(page.locator("#guides")).to_be_focused()
+    doc = page.evaluate("""() => fetch('./guide-check.json',
+        {mode:'same-origin', credentials:'omit', cache:'force-cache'}).then(r=>r.json())""")
+    expect(page.locator("#guide-status")).to_contain_text(doc["checkedAt"][:16].replace("T", " ") + " UTC")
+    if doc["status"] != "ok":
+        expect(page.locator("#guide-status.alert")).to_be_visible()
+    page.select_option("#guide-category", "dishwasher")
+    page.fill("#guide-model", "TEST-42")
+    page.fill("#guide-issue", "leaks")
+    expect(page.locator("#guide-preview")).to_have_text("Dishwasher TEST-42 leaks")
+    expect(page.locator("#guide-search")).to_be_enabled()
+    expect(page.locator("#guide-browse")).to_have_attribute("href", "https://www.ifixit.com/Device/Dishwasher")
+    expect(page.locator("#appliance")).to_have_value("fridge")
+    expect(verdict).to_contain_text("Repair saves $50.00")
+    assert "TEST-42" not in page.url
 
 
 def consolechronicle(page, expect):
@@ -1951,7 +2055,7 @@ CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryr
          "achievementatlas": achievementatlas, "riverpulse": riverpulse, "census-lens": census_lens,
          "chargegaps": chargegaps,
          "inflation-basket": inflation_basket,
-         "airpair": airpair,
+         "airpair": airpair, "datasetexplorer": datasetexplorer, "researchledger": researchledger,
          "gridpulse": gridpulse, "exportneighbours": exportneighbours}
 
 

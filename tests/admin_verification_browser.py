@@ -149,13 +149,17 @@ def check_api_keys(browser, base):
             'BOT_FX_TOKEN':('fxreceipt','Check the Exchange Rates Plan token'),
             'IATI_API_KEY':('aidatlas','IATI Datastore subscription'),
             'SOLAR_SYSTEM_API_KEY':('sciencearcade','adds the Bearer prefix'),
+            'AIRNOW_API_KEY':('airpair','AirNow web service key'),
+            'DATA_GOV_SG_API_KEY':('datasetexplorer','data.gov.sg API Keys dashboard'),
+            'IFIXIT_API_KEY':('repairreceipt','iFixit API key'),
+            'CINII_APP_ID':('researchledger','CiNii Research application ID'),
         }
         payload=[dict(r,checkedAt=ago(.001),status='rejected') if r['key'] in products
                  else dict(r,checkedAt=ago(.001),lastSuccessAt=ago(.001)) for r in valid]
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
-        expect(page.locator('#api-alert')).to_contain_text('4 provider checks failed.')
-        expect(row).to_have_count(4)
+        expect(page.locator('#api-alert')).to_contain_text(f'{len(products)} provider checks failed.')
+        expect(row).to_have_count(len(products))
         for name,(repo,remedy) in products.items():
             article=row.filter(has_text=name)
             expect(article).to_have_attribute('data-level','urgent')

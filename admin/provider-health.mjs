@@ -90,6 +90,12 @@ export function providerRows(rows,now=Date.now()){
 
 function guidance(row,s){
   if(row.missing?.length)return missingText(row,row.missing);
+  if(s==='ok'&&row.key==='DATA_GOV_SG_API_KEY')return 'The request included a key and returned valid metadata. Check the API Keys dashboard for the tier and expiry in Singapore time.';
+  if(s==='ok'&&row.key==='IFIXIT_API_KEY')return 'The request included a key and the appliance checks passed. Public reads may also work without authentication until 1 January 2027.';
+  if(s==='rejected'&&row.key==='AIRNOW_API_KEY')return 'Check the AirNow web service key in Air Pair. Taiwan MOENV uses a separate key.';
+  if(s==='rejected'&&row.key==='DATA_GOV_SG_API_KEY')return 'Check the data.gov.sg API Keys dashboard for expiry and the selected key. Enter the key without a header name.';
+  if(s==='rejected'&&row.key==='IFIXIT_API_KEY')return 'Check the iFixit API key in your profile. Store only the key. The collector adds the Bearer prefix.';
+  if(s==='rejected'&&row.key==='CINII_APP_ID')return 'Check the CiNii Research application ID. Store only the ID, without appid= or the request URL.';
   if(s==='rejected'&&row.key==='BOT_RATES_TOKEN')return 'Check the Interest Rates Plan token in bankrates. The Exchange Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='BOT_FX_TOKEN')return 'Check the Exchange Rates Plan token in fxreceipt. The Interest Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='IATI_API_KEY')return 'Confirm the IATI Datastore subscription is active and use one subscription key from the API Gateway.';

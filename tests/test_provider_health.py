@@ -28,10 +28,10 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),42)
+        self.assertEqual(len(h.MANIFEST),46)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),18)
+        self.assertEqual(len(set(paths)),21)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
 
@@ -77,7 +77,9 @@ class ProviderTests(unittest.TestCase):
 
     def test_independent_github_products_use_their_own_receipt_and_check_window(self):
         products={'BOT_RATES_TOKEN':('bankrates',96), 'BOT_FX_TOKEN':('fxreceipt',42),
-                  'IATI_API_KEY':('aidatlas',192), 'SOLAR_SYSTEM_API_KEY':('sciencearcade',216)}
+                  'IATI_API_KEY':('aidatlas',192), 'SOLAR_SYSTEM_API_KEY':('sciencearcade',216),
+                  'AIRNOW_API_KEY':('airpair',42),'DATA_GOV_SG_API_KEY':('datasetexplorer',42),
+                  'IFIXIT_API_KEY':('repairreceipt',42),'CINII_APP_ID':('researchledger',216)}
         specs={s[2]:s for s in h.MANIFEST if s[2] in products}
         self.assertEqual(set(specs),set(products))
         for key,(tool,hours) in products.items():
@@ -93,7 +95,23 @@ class ProviderTests(unittest.TestCase):
                 rows=h.observe(fetch=docs.get,now=self.now)
                 checks=list(v.provider_checks([r for r in rows if r['key'] in products]))
                 self.assertEqual([(c['tool'],c['key']) for c in checks if c['state']=='failed'],[(tool,key)])
-                self.assertEqual(sum(c['state']=='pass' for c in checks),3)
+                self.assertEqual(sum(c['state']=='pass' for c in checks),len(products)-1)
+
+    def test_air_pair_checks_remain_independent(self):
+        keys={'AIRNOW_API_KEY','MOENV_API_KEY'}
+        for failed in keys:
+            payload=[dict(key=k,checkedAt=self.now.isoformat(),
+                          lastSuccessAt=None if k==failed else self.now.isoformat(),
+                          status='rejected' if k==failed else 'ok') for k in keys]
+            paths=[]
+            def fetch(path):
+                if path=='https://coolcode.ca/airpair/api-health.json':
+                    paths.append(path)
+                    return payload
+            rows=h.observe(fetch=fetch,now=self.now)
+            self.assertEqual(len(paths),1)
+            self.assertEqual({r['key']:r['status'] for r in rows if r['key'] in keys},
+                             {k:'rejected' if k==failed else 'ok' for k in keys})
 
     def test_unavailable_does_not_suppress_rejection(self):
         good=self.sample(delta=-3)

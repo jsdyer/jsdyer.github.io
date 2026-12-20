@@ -45,6 +45,17 @@ Each row uses a separate GitHub Actions repository secret. Choose **Secret setti
 
 After a change, choose **Collector runs**, run the workflow on main and wait for publication. Use **Status file** to verify the new check timestamp and result. The windows above measure time since a provider check. The source edition and any credential expiry can have different dates. A failed check stays visible until a newer successful check for that product arrives.
 
+### Repair guides, air quality, open data and research
+
+| Repository | Actions secret | Check overdue after | What to verify |
+|---|---|---|---|
+| [repairreceipt](https://github.com/jsdyer/repairreceipt/actions/workflows/pages.yml) | `IFIXIT_API_KEY` | 42 hours | Check appliance links using the iFixit API. Public reads may still succeed anonymously before 1 January 2027. Only the check results are saved. |
+| [airpair](https://github.com/jsdyer/airpair/actions/workflows/pages.yml) | `AIRNOW_API_KEY` | 42 hours | Washington coverage and a sample AirNow request. Taiwan MOENV has a separate check in the same status file. |
+| [datasetexplorer](https://github.com/jsdyer/datasetexplorer/actions/workflows/pages.yml) | `DATA_GOV_SG_API_KEY` | 42 hours | The selected Singapore records must validate. Anonymous access is also possible. Check the tier and expiry in the [provider dashboard](https://guide.data.gov.sg/developer-guide/api-overview/deleting-and-expiring-api-keys). |
+| [researchledger](https://github.com/jsdyer/researchledger/actions/workflows/pages.yml) | `CINII_APP_ID` | 216 hours | Check the two CiNii Research title queries independently of the existing research sources. |
+
+Use the raw provider value in the named repository. A pass records a successful request and response validation. It does not establish the expiry date. A missing or rejected credential, a quota response, a provider outage and an unexpected payload have separate messages. Dates on retained results can be older than the most recent check.
+
 ## Homepage and polls
 
 Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V1. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.

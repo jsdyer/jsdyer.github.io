@@ -1,4 +1,4 @@
-/* The build supplies public sections and eligible tool IDs. Never send a page URL. */
+// The build supplies public sections and eligible tool IDs. Never send a page URL.
 (function start() {
   if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
   if (document.readyState === 'loading') {
@@ -23,7 +23,9 @@
   // Diagnostics are an explicit, per-tab choice on the About page.
   try {
     if (window.sessionStorage.getItem('coolcode:diagnostics-consent') === 'enabled') monitorPublicErrors();
-  } catch { /* A storage-restricted tab keeps diagnostics disabled. */ }
+  } catch {
+    // A storage-restricted tab keeps diagnostics disabled.
+  }
 
   const frame = document.createElement('iframe');
   frame.hidden = true;
@@ -35,7 +37,9 @@
       if (typeof frame.contentWindow?.countToolEvent === 'function') {
         frame.contentWindow.countToolEvent(event);
       } else if (queue.length < 12) queue.push(event);
-    } catch { /* Browser privacy controls can prevent measurement. */ }
+    } catch {
+      // Browser privacy controls can prevent measurement.
+    }
   }
   frame.addEventListener('load', () => {
     const pending = queue;

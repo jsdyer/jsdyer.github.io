@@ -135,7 +135,7 @@ def write_layout(stage, root, tools):
     settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     # Place the large facts block first so repeated tool IDs and paths in the
     # scripts remain close enough to the catalogue for gzip to reuse them.
-    payload = json.dumps(dict(groups=groups, stories=stories, settings=settings, tools=ids), ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(dict(groups=groups, tools=ids, stories=stories, settings=settings), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:
         raise ValueError("Missing shared layout placeholder")

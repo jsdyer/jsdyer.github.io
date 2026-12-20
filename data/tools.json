@@ -2414,7 +2414,7 @@
   {
     "id": "datasetexplorer",
     "title": "The Government Dataset Explorer",
-    "description": "Search Canada’s open data in English or French, preview small files and compare two public catalogues around the world.",
+    "description": "Search Canadian open data, find Singapore datasets by year of coverage and compare public catalogues worldwide.",
     "category": "explorers",
     "tags": [
       "catalogue",
@@ -2432,7 +2432,12 @@
       "Socrata",
       "Vancouver",
       "British Columbia",
-      "Données Québec"
+      "Données Québec",
+      "Singapore",
+      "data.gov.sg",
+      "Singapore Open Data Licence",
+      "housing resale prices",
+      "rainfall"
     ],
     "icon": "database",
     "url": "/datasetexplorer/",
@@ -2441,7 +2446,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A daily federal catalogue plus on-demand searches of Canadian and international portals and U.S. Data.gov. Check reuse terms on each record.",
+      "detail": "Daily Canadian catalogue and selected Singapore metadata. On-demand searches cover U.S. Data.gov and other international portals.",
       "probes": [
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2465,12 +2470,31 @@
           ],
           "label": "Source updated",
           "value": "2026-12-19"
+        },
+        {
+          "url": "https://coolcode.ca/datasetexplorer/singapore.json",
+          "label": "Singapore metadata saved",
+          "path": [
+            "sample",
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sample",
+              "datasets"
+            ],
+            "unit": "datasets",
+            "measure": "length"
+          },
+          "value": "2026-12-20 03:54 UTC",
+          "count": 23
         }
       ],
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate. Choose Compare catalogues for two live searches. Try water in British Columbia and the UK, or flood in Ontario and inondation in Québec. Pin records to compare their publishers, licences and file formats."
+      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate. Choose Compare catalogues for two live searches. Try water in British Columbia and the UK, or flood in Ontario and inondation in Québec. Pin records to compare their publishers, licences and file formats. Choose Singapore and search resale. Compare the approval-date files with the registration-date files. A year filter checks the reported coverage, while Updated shows a catalogue edit."
     },
     "sync_manifest": true,
     "task_label": "Canadian Open Dataset Search",
@@ -2478,6 +2502,10 @@
       {
         "path": "portals/",
         "title": "Compare open data catalogues around the world"
+      },
+      {
+        "title": "Find Singapore datasets by year of coverage",
+        "path": "singapore/"
       }
     ]
   },
@@ -8922,7 +8950,7 @@
   {
     "id": "airpair",
     "title": "Air Pair",
-    "description": "Compare PM2.5 across Taiwan and Langley, check models against monitors, or explore smoke, forecasts and local files.",
+    "description": "Compare PM2.5 across Taiwan and Langley, find Washington AirNow reports, check models against monitors or explore smoke and forecasts.",
     "category": "places",
     "tags": [
       "air quality",
@@ -8945,7 +8973,14 @@
       "Hualien",
       "Kaohsiung",
       "Taiwan MOENV",
-      "Langley air quality"
+      "Langley air quality",
+      "AirNow",
+      "Washington state",
+      "ZIP code",
+      "Bellingham",
+      "Seattle",
+      "AQI",
+      "AQHI"
     ],
     "icon": "activity",
     "url": "/airpair/",
@@ -8954,7 +8989,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian and Taiwan MOENV monitors, NAPS particles, Fire M3 hotspots, ERA5 winds, CAMS forecasts and local CSV comparisons.",
+      "detail": "Canadian and Taiwan MOENV monitors, U.S. EPA AirNow ZIP assignments, NAPS particles, Fire M3 hotspots, ERA5 winds, CAMS forecasts and local CSV comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -9007,18 +9042,40 @@
           },
           "value": "2026-12-19 18:20 UTC",
           "count": 204
+        },
+        {
+          "url": "https://coolcode.ca/airpair/data/airnow.json",
+          "label": "Washington reporting areas by ZIP code",
+          "path": [
+            "sample",
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sample",
+              "count"
+            ],
+            "unit": "ZIP codes"
+          },
+          "value": "2026-12-20 03:54 UTC",
+          "count": 580
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons. Compare Zhongshan in Taipei with Langley Central for three days of PM2.5. Move through the hourly chart to see how the two local date labels line up in UTC."
+      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons. Compare Zhongshan in Taipei with Langley Central for three days of PM2.5. Move through the hourly chart to see how the two local date labels line up in UTC. Try Blaine and Lynden in the Washington lookup to see whether they share an AirNow reporting area."
     },
     "task_label": "Air Quality Monitor and Model Comparison",
     "use_cases": [
       {
         "path": "taiwan/",
         "title": "Compare hourly PM2.5 in Taiwan and Langley"
+      },
+      {
+        "title": "Find the AirNow reporting area for a Washington ZIP code",
+        "path": "airnow/"
       }
     ]
   },
@@ -14516,7 +14573,12 @@
       "grant connections",
       "research patents",
       "awards",
-      "shared funding"
+      "shared funding",
+      "CiNii Research",
+      "Japan",
+      "Japanese research",
+      "bilingual title search",
+      "CRID"
     ],
     "icon": "library-big",
     "url": "/researchledger/",
@@ -14525,7 +14587,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly research samples and on-demand scholarly searches. A historical edition joins NIH project and publication tables with DataCite dataset awards.",
+      "detail": "Weekly Crossref, DataCite, citation and CiNii title samples, live scholarly searches and a historical NIH grant comparison.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -14583,12 +14645,21 @@
           "label": "DataCite comparison checked",
           "precision": "minute",
           "value": "2026-12-14 23:28 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/researchledger/data/cinii.json",
+          "label": "CiNii Research title queries checked",
+          "path": [
+            "lastSuccessAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 03:53 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Citing papers follows a study forward to papers that cite it or back through its references in Europe PMC. Try Ship noise and orcas. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection. Open Grant connections and try UBC imaging. Switch to Brain interfaces for a project with all three output types. Choose a year to filter publications, or follow a shared record to a second award."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Citing papers follows a study forward to papers that cite it or back through its references in Europe PMC. Try Ship noise and orcas. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection. Open Grant connections and try UBC imaging. Switch to Brain interfaces for a project with all three output types. Choose a year to filter publications, or follow a shared record to a second award. Try CiNii Japan to compare Canada and カナダ in article title searches. Choose Both pages, then follow a matching ID to the original catalogue record."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -32379,7 +32450,10 @@
       "EnerGuide",
       "kWh",
       "water",
-      "cost calculator"
+      "cost calculator",
+      "iFixit",
+      "appliance repair guides",
+      "repair symptoms"
     ],
     "icon": "receipt-text",
     "url": "/repairreceipt/",
@@ -32388,12 +32462,24 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Your quotes, expected lifespans and running costs stay in your browser. The appliance examples use fictional figures in Canadian dollars."
+      "detail": "Fictional examples use Canadian dollars. Your quote stays local. The optional iFixit search sends the previewed model and symptom terms only when opened.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/repairreceipt/guide-check.json",
+          "label": "iFixit appliance links checked",
+          "path": [
+            "lastSuccessAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-20 03:54 UTC"
+        }
+      ],
+      "cadence": "Daily iFixit category checks. Appliance prices and lifetimes are examples."
     },
     "sync_manifest": true,
     "task_label": "Compare Appliance Repair and Replacement Costs",
     "readme": {
-      "note": "Try the refrigerator example. A $240 repair adds four years. A $1,200 replacement lasts ten years and saves $30 in electricity each year. That puts the break-even repair quote at $360. Change the quote to $400, then try five extra years. The cheaper option changes. The receipt shows cash spending separately from the value of the new appliance’s remaining life."
+      "note": "Try the refrigerator example. A $240 repair adds four years. A $1,200 replacement lasts ten years and saves $30 in electricity each year. That puts the break-even repair quote at $360. Change the quote to $400, then try five extra years. The cheaper option changes. Use the guide finder to look up a model and symptom on iFixit without sending your quote."
     }
   },
   {

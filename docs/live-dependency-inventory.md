@@ -28,7 +28,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
 | achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
 | aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
-| airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3 and the Taiwan MOENV comparison with Langley use saved files. |
+| airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
@@ -68,7 +68,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | consolechronicle | - | - | A local guide matches console revisions and display inputs. Manuals open on request. |
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
-| datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare two of 27 open data catalogues in the browser. Data.gov search uses the Worker. |
+| datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
 | decadebox | - | - | Looks up the day in a saved Canadian edition and runs a dial-up transfer estimate locally. |
 | dependencyxray | - | Package metadata, OSV | Package details |
 | dincompare | - | Health Canada | Drug records |
@@ -158,8 +158,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | rebateroutes | - | - | Saved RebateHub directory checked weekly alongside separately reviewed program guides. Links open official program pages. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
-| repairreceipt | - | - | Repair quotes, costs and service life comparisons stay in the browser. A link can prefill two public energy ratings. |
-| researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. |
+| repairreceipt | - | - | Repair quotes, costs and service life comparisons stay in the browser. A link can prefill two public energy ratings. The iFixit finder links to the original site. Only the check results are saved. |
+| researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. The Japanese title comparison reads a separate weekly CiNii Research sample. |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
 | roadplanhistory | - | - | Five fixed provincial highway plan editions. Source links open the relevant PDF pages. |
 | roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times and a historical DriveBC event calendar. |
