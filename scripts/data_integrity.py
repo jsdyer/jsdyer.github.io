@@ -12,7 +12,13 @@ MONITORED = {EXPLORER, ATLAS, DATASETS, PROPERTY}
 
 # These are activity levels rather than inventory sizes. An empty bus feed
 # is still interesting. Zero local outages can be an ordinary observation.
-ACTIVITY = {("translink", "Fleet captured"), ("powerreturn", "Source check")}
+ACTIVITY = {
+    ("translink", "Fleet captured"), ("powerreturn", "Source check"),
+    # A rolling hour of matched trips can shrink overnight. Check its rows
+    # and forecast window in continuity_imports instead of comparing volumes.
+    ("transitreceipt", "Portland arrival forecasts sampled"),
+    ("transitreceipt", "Helsinki departure forecasts sampled"),
+}
 
 
 STAMP = re.compile(r"\d{4}(?:-\d\d(?:-\d\d(?: \d\d:\d\d UTC)?)?)?")

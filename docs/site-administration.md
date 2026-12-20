@@ -45,6 +45,10 @@ Each row uses a separate GitHub Actions repository secret. Choose **Secret setti
 
 After a change, choose **Collector runs**, run the workflow on main and wait for publication. Use **Status file** to verify the new check timestamp and result. The windows above measure time since a provider check. The source edition and any credential expiry can have different dates. A failed check stays visible until a newer successful check for that product arrives.
 
+### Hourly transit forecasts
+
+Portland and Helsinki each sample the next hour. The number of matched trips varies with the timetable. Admin checks the city, time window and published rows against that sample's total, up to the 100-row display limit. A smaller positive count alone is expected. Missing counts, a fall to zero and dates going backwards still trigger review. A quiet hour or a failed check can leave an older sample in place. Check its timestamp and the separate provider status before interpreting it.
+
 ### Vehicle position reports
 
 [Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks the five feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.

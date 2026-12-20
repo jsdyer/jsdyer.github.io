@@ -102,6 +102,16 @@ class IntegrityTests(unittest.TestCase):
         after = {("library", 0): ("Date", "2026", 79, None, False)}
         self.assertIn("Data changes to review", check_summary(before, after, []))
 
+    def test_hourly_forecast_volume_is_activity_but_missing_data_still_matters(self):
+        def flag(label, new, **fields):
+            return review_reason(dict(tool="transitreceipt", label=label, fields=dict(count=[41, new], **fields)))
+        for label in ("Portland arrival forecasts sampled", "Helsinki departure forecasts sampled"):
+            self.assertIsNone(flag(label, 5))
+            self.assertIn("zero", flag(label, 0))
+            self.assertIn("disappeared", flag(label, None))
+            self.assertIn("backwards", flag(label, 5, date=["2026-12-20", "2026-12-19"]))
+        self.assertIn("20%", flag("Sources checked", 5))
+
     def test_annotate_old_runs_without_rewriting_values(self):
         with TemporaryDirectory() as td:
             path = Path(td) / "refresh-history.json"

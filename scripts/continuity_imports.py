@@ -39,6 +39,39 @@ def international(d):
             and max(instant(sources[k]['checked']) for k in live) == instant(d['checked']))
 
 
+def hourly_forecasts(d, city):
+    """Reconcile the published comparison with its own hour and source receipt."""
+    from import_checks import count, instant
+    if d['city'] != city or set(d['sources']) != {city}:
+        return False
+    source = d['sources'][city]
+    checked = instant(d['checkedAt'])
+    if instant(source['checkedAt']) != checked:
+        return False
+    sample = d['sample']
+    captured = instant(sample['checkedAt'])
+    issued = instant(sample['issuedAt']).timestamp()
+    # A quiet hour or a failed check may retain a previous sample. Its date
+    # must stay earlier. Credential health is monitored independently.
+    if source['status'] == 'ok':
+        if instant(source['lastSuccessAt']) != checked or d['issue'] not in (None, 'quiet', 'unmatched'):
+            return False
+        if (captured == checked) != (d['issue'] is None):
+            return False
+    elif (source['status'] not in ('missing', 'rejected', 'upstream', 'quota', 'invalid')
+          or d['issue'] is not None or not captured <= instant(source['lastSuccessAt']) < checked):
+        return False
+    if captured > checked or not -120 <= captured.timestamp() - issued <= 300:
+        return False
+    total, rows = count(sample['total']), sample['rows']
+    if not 0 < total <= 1_000_000 or not isinstance(rows, list) or len(rows) != min(total, 100):
+        return False
+    return all(issued <= count(row['forecast']) <= issued + 3600
+               and abs(count(row['scheduled']) - issued) <= 7200
+               and all(isinstance(row[k], str) and row[k].strip() for k in ('route', 'stop', 'towards'))
+               for row in rows)
+
+
 def transit_feed(d):
     from import_checks import count, digest, instant
     a,b = date.fromisoformat(d['start']),date.fromisoformat(d['through'])
@@ -285,6 +318,10 @@ def budgets(d):
 
 
 CHECKS = {
+    'transitreceipt/data/world/portland.json': ('Portland arrival counts, source time and forecast hour',
+                                               lambda d: hourly_forecasts(d, 'portland')),
+    'transitreceipt/data/world/helsinki.json': ('Helsinki departure counts, source time and forecast hour',
+                                               lambda d: hourly_forecasts(d, 'helsinki')),
     'transitreceipt/data/status.json': ('vehicle samples, provider results and archive check time', transit),
     'transitreceipt/data/world/status.json': ('international transit sources and most recent city checks', international),
     'transitreceipt/data/schedule-status.json': ('oldest local schedule check across both agencies', dates),

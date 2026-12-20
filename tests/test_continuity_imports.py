@@ -23,6 +23,33 @@ class Records(unittest.TestCase):
         self.assertEqual(check_import(slug,url,doc),[],path)
         self.assertTrue(check_import(slug,url,dict(doc,**damage)),path)
 
+    def test_hourly_forecasts_reconcile_the_actual_window(self):
+        from import_checks import instant
+        start = int(instant(T).timestamp())
+        trip = dict(route='40', stop='Central', towards='East', forecast=start+3600, scheduled=start+3590)
+        for city in ('portland', 'helsinki'):
+            path = 'transitreceipt/data/world/'+city+'.json'
+            source = dict(status='ok', checkedAt=T, lastSuccessAt=T)
+            sample = dict(total=1, rows=[trip], checkedAt=T, issuedAt=T)
+            doc = dict(city=city, checkedAt=T, sources={city: source}, issue=None, sample=sample)
+            for change in (dict(total=2), dict(total=True), dict(total=0, rows=[]), dict(issuedAt=OLD),
+                           dict(rows=[dict(trip, forecast=start+3601)]), dict(rows=[dict(trip, stop='')])):
+                self.check(path, doc, sample=dict(sample, **change))
+            self.check(path, dict(doc, sample=dict(sample, rows=[trip]*100, total=101)), city='wrong')
+
+    def test_quiet_and_failed_checks_may_only_retain_older_forecasts(self):
+        from import_checks import instant
+        start = int(instant(OLD).timestamp())
+        trip = dict(route='40', stop='Central', towards='East', forecast=start, scheduled=start)
+        sample = dict(total=1, rows=[trip], checkedAt=OLD, issuedAt=OLD)
+        for state, issue, last in [('ok', 'quiet', T), ('ok', 'unmatched', T), ('rejected', None, OLD)]:
+            receipt = dict(status=state, checkedAt=T, lastSuccessAt=last)
+            doc = dict(city='portland', checkedAt=T, sources={'portland': receipt}, issue=issue, sample=sample)
+            current = int(instant(T).timestamp())
+            relabelled = dict(total=1, checkedAt=T, issuedAt=T,
+                              rows=[dict(trip, forecast=current, scheduled=current)])
+            self.check('transitreceipt/data/world/portland.json', doc, sample=relabelled)
+
     def test_transit_checks(self):
         self.check('transitreceipt/data/schedule-status.json',dict(translink=T,halifax=OLD,oldest=OLD),oldest=T)
         sources={k:dict(checked=OLD,count=22) for k in ('nyc','london','stm','sto','directory','operators','england')}
