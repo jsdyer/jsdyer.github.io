@@ -1,0 +1,9 @@
+body.culture {--accent:#8e2756;--ground:#411c46;--mark:#f4bfee;--hot:#ffde78;--wash:#fbe6ee}
+.plate [data-choice] h3 { margin:1.35rem 0 .45rem; font-size:clamp(1rem,2.7vw,1.18rem); line-height:1.4; }
+.tvrow { display:grid; grid-template-columns:5.8em minmax(2rem,1fr) auto; gap:1em; align-items:center; padding:.35rem 0; font-size:clamp(.85rem,2.3vw,1.12rem); }
+.tvrow b { font-family:var(--mono); font-weight:550; }
+.tvrow i { background:repeating-linear-gradient(to right,var(--mark) 0 1px,transparent 1px 10%); height:.65em; position:relative; border-right:1px solid var(--mark); }
+.tvrow i::before,.tvrow i::after { content:""; position:absolute; top:50%; }
+.tvrow i::before { height:2px; width:100%; background:var(--mark); transform:translateY(-50%); }
+.tvrow i::after { left:var(--pos); height:.9em; width:.9em; border:2px solid var(--ground); border-radius:50%; background:var(--hot); transform:translate(-50%,-50%); }
+@media(max-width:420px) { .tvrow { gap:.55em; } }

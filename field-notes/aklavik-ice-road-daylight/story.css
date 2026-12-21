@@ -1,0 +1,6 @@
+body.ice {--accent:#17569c;--ground:#0b3052;--mark:#95e3ff;--hot:#ffd260;--wash:#e1f1fa}
+.ice-strip{margin:1.1rem 0}
+.ice-strip p,.ice-axis{display:flex;justify-content:space-between;gap:.2rem .7rem;align-items:baseline;flex-wrap:wrap;line-height:1.4;margin:0 0 .35rem}
+.ice-strip span,.ice-axis{font:.88rem/1.4 var(--mono);color:var(--mark)}
+.ice-strip svg{display:block;width:100%;height:clamp(2.5rem,7vw,4.3rem)}
+.ice-axis{font-size:.8rem}

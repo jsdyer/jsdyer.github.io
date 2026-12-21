@@ -1471,7 +1471,11 @@
       {
         "tool": "elevatordiary",
         "label": "How long was the elevator out?",
-        "help": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators."
+        "help": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators.",
+        "field_note": {
+          "slug": "toronto-elevators",
+          "label": "Two top marks and a 50-day elevator outage in between"
+        }
       },
       {
         "tool": "holidayclock",
@@ -2258,7 +2262,11 @@
         "tool": "salmonlines",
         "label": "What do actual population estimates look like?",
         "help": "Compare the annual spawning estimates for Adams River late sockeye and inspect the survey method behind a count.",
-        "example": "series/46239-220/"
+        "example": "series/46239-220/",
+        "field_note": {
+          "slug": "sackville-river-salmon-counts",
+          "label": "A flood, a fish ladder and a missing salmon count"
+        }
       }
     ]
   },
@@ -2627,7 +2635,11 @@
         "tool": "plaskettplates",
         "label": "Do two lines on the same plate agree?",
         "help": "On plate 7213, switch between hydrogen and helium. The two velocities differ by more than 100 km/s. Read the notes on how the lines were measured before interpreting the difference.",
-        "selection": "?view=time&plate=7213&line=h&period=14.40000"
+        "selection": "?view=time&plate=7213&line=h&period=14.40000",
+        "field_note": {
+          "slug": "plaskett-plate-dates",
+          "label": "When did a day begin for Plaskett’s Star?"
+        }
       },
       {
         "tool": "observatoryatlas",
@@ -3350,7 +3362,11 @@
         "tool": "winterroadcalendar",
         "label": "When did an ice crossing open in different winters?",
         "help": "Select a Northwest Territories crossing and compare its recorded seasons. Open two years to check the opening and closing dates. Use current road reports before travelling.",
-        "preview": "winterroadcalendar"
+        "preview": "winterroadcalendar",
+        "field_note": {
+          "slug": "aklavik-ice-road-daylight",
+          "label": "Two 140-day winters on the Aklavik ice road, 286 hours of daylight apart"
+        }
       },
       {
         "tool": "borderpulse",
@@ -4068,7 +4084,11 @@
         "tool": "aircheckdiary",
         "label": "What aired at 8 p.m. in Halifax and Vancouver?",
         "help": "Set September 1, 2026 and compare CJCH with CIVT at 8 p.m. Check what each logged before and after the show. Expand the source rows to see the entries inside a program.",
-        "preview": "aircheckdiary"
+        "preview": "aircheckdiary",
+        "field_note": {
+          "slug": "cbc-kids-halifax-vancouver-tv-clocks",
+          "label": "When did Halifax and Vancouver get the same cartoon at the same time?"
+        }
       },
       {
         "tool": "streamatlas",
