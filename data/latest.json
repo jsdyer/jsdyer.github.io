@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-21T07:26:30Z",
+  "checked": "2026-12-21T15:29:04Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-21T07:26:30Z",
+      "ok": "2026-12-21T15:29:04Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-541701840dee6bb2a8",
+      "tool": "roadpulse",
+      "when": "2026-12-21T14:24:37Z",
+      "kind": "Road reports compared",
+      "title": "British Columbia road listings rose from 321 to 358",
+      "detail": "Compare the 21 Dec 08:32 and 21 Dec 14:24 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/#explorer",
+      "source": "https://www.drivebc.ca/",
+      "publisher": "DriveBC",
+      "weight": 3,
+      "first": "2026-12-21T15:29:04Z"
+    },
+    {
+      "id": "item-23187f174ebd0dd74d",
+      "tool": "dockdiary",
+      "when": "2026-12-21T11:52:53Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Adelaide St W / Bay St went from 0 to 21 available return spaces",
+      "detail": "Dec 21 at 06:01 EST · 23 bikes, 0 return spaces. Dec 21 at 06:52 EST · 2 bikes, 21 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=25ed68a12f51be0066d864c77e780c82#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-21T15:29:04Z"
+    },
+    {
+      "id": "item-6066748098888ac716",
+      "tool": "dockdiary",
+      "when": "2026-12-21T07:34:54Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Métro Université-de-Montréal (Édouard-Montpetit) went from 0 to 18 available bikes",
+      "detail": "Dec 21 at 01:34 EST · 0 bikes, 26 return spaces. Dec 21 at 02:34 EST · 18 bikes, 8 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=11491eb04a13a31dcd7d3849c9e33d32#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-21T15:29:04Z"
+    },
     {
       "id": "item-9a8b272a76c1873ffb",
       "tool": "buoybench",
@@ -90,7 +129,7 @@
       "when": "2026-12-21T01:47:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 30-minute traveller wait",
-      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 22 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 88 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-20#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -109,6 +148,19 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-21T03:35:17Z"
+    },
+    {
+      "id": "item-944300831c54b089e1",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-21",
+      "kind": "Notice updated",
+      "title": "IBM security advisory",
+      "detail": "Canada’s Cyber Centre updated AV26-1290.",
+      "url": "/exploitgraveyard/?ca=AV26-1290",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1290",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 2,
+      "first": "2026-12-21T15:29:04Z"
     },
     {
       "id": "item-ce95be762b9e7302c2",
@@ -163,6 +215,19 @@
       "first": "2026-12-20T21:31:14Z"
     },
     {
+      "id": "item-2a5d6937e824544a0c",
+      "tool": "hotspotledger",
+      "when": "2026-12-20T19:51:00Z",
+      "kind": "Bird checklist",
+      "title": "Wascana Lake · Mallard count of 196",
+      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=sk&b=west",
+      "source": "https://ebird.org/checklist/S418479826",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-21T15:29:04Z"
+    },
+    {
       "id": "item-8155478d03ee98bf15",
       "tool": "dockdiary",
       "when": "2026-12-20T16:19:26Z",
@@ -174,6 +239,19 @@
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-20T21:31:14Z"
+    },
+    {
+      "id": "item-531a2c7f1705a45d34",
+      "tool": "hotspotledger",
+      "when": "2026-12-20T12:17:00Z",
+      "kind": "Bird checklist",
+      "title": "Hartlen Point · European Starling count of 300",
+      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=east&b=west",
+      "source": "https://ebird.org/checklist/S418414812",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-21T15:29:04Z"
     },
     {
       "id": "item-9d2ef5d175494e02f9",
@@ -3935,10 +4013,10 @@
     {
       "id": "item-73e1429d52440accb8",
       "tool": "roadpulse",
-      "when": "2026-11-28T02:28:16Z",
+      "when": "2026-11-28T14:28:55Z",
       "kind": "Road reports compared",
-      "title": "British Columbia road listings fell from 338 to 275",
-      "detail": "Compare the 27 Nov 21:25 and 28 Nov 02:28 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "title": "British Columbia road listings rose from 287 to 346",
+      "detail": "Compare the 28 Nov 07:58 and 28 Nov 14:28 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
       "url": "/roadpulse/#explorer",
       "source": "https://www.drivebc.ca/",
       "publisher": "DriveBC",
