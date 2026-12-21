@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-21T05:13:34.027Z",
-  "run_id": "50733529127",
-  "ok": true,
+  "checked_at": "2026-12-21T06:21:20.848Z",
+  "run_id": "50742135401",
+  "ok": false,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 349,
+      "ms": 270,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 389,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 390,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 247,
+      "ms": 220,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 243,
+      "ms": 224,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 301,
+      "ms": 279,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 700,
+      "ms": 641,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 380,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 381,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -79,14 +79,14 @@
       "tool": "inspectiontrail",
       "name": "Inspection Trail · Nova Scotia listings",
       "url": "https://coolcode-visitor-api.jeffdyer.workers.dev/api/inspectiontrail/search?q=food&mode=search",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 1912,
-      "since": "2026-12-20T06:39:40.444Z",
-      "consecutive": 29,
+      "ok": false,
+      "status": 504,
+      "detail": "HTTP 504",
+      "ms": 30620,
+      "since": "2026-12-21T06:21:20.848Z",
+      "consecutive": 1,
       "last_ok": "2026-12-21T05:13:34.027Z",
-      "last_failure": "2026-12-20T05:31:59.635Z"
+      "last_failure": "2026-12-21T06:21:20.848Z"
     },
     {
       "id": "halifax-vehicles",
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1046,
+      "ms": 804,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 328,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 329,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1015,
+      "ms": 1158,
       "since": "2026-12-14T01:21:13.615Z",
-      "consecutive": 239,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 240,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-14T00:15:32.223Z"
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 287,
+      "ms": 587,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 464,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 465,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 393,
+      "ms": 442,
       "since": "2026-12-21T02:49:23.883Z",
-      "consecutive": 4,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 5,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-21T02:38:13.840Z"
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 86,
+      "ms": 56,
       "since": "2026-12-21T02:49:23.883Z",
-      "consecutive": 4,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 5,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-21T02:38:13.840Z"
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 92,
+      "ms": 55,
       "since": "2026-12-21T02:49:23.883Z",
-      "consecutive": 4,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 5,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-21T02:38:13.840Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 232,
+      "ms": 468,
       "since": "2026-12-20T18:18:54.948Z",
-      "consecutive": 16,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 17,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": "2026-12-20T17:15:17.682Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 284,
+      "ms": 440,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 654,
+      "ms": 722,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 2361,
+      "ms": 2064,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,23 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 502,
+      "ms": 882,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 480,
-      "last_ok": "2026-12-21T05:13:34.027Z",
+      "consecutive": 481,
+      "last_ok": "2026-12-21T06:21:20.848Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "inspection",
+      "name": "Inspection Trail · Nova Scotia listings",
+      "at": "2026-12-21T06:21:20.848Z",
+      "ok": false,
+      "status": 504,
+      "detail": "HTTP 504",
+      "run_id": "50742135401"
+    },
     {
       "id": "weather",
       "name": "Weather Window · Halifax conditions",
@@ -1129,15 +1138,6 @@
     {
       "id": "climate",
       "name": "Weather Archive and Station Weather · daily records",
-      "at": "2026-12-18T11:15:44.633Z",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "run_id": "50283747405"
-    },
-    {
-      "id": "river",
-      "name": "River Pulse · Fraser River at Hope",
       "at": "2026-12-18T11:15:44.633Z",
       "ok": false,
       "status": null,
