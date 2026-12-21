@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-21T15:29:04Z",
+  "checked": "2026-12-21T21:32:35Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-21T15:29:04Z",
+      "ok": "2026-12-21T21:32:35Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-07b7648eb1fd070fee",
+      "tool": "bidwindow",
+      "when": "2026-12-21T17:26:23Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 2 changed deadlines",
+      "detail": "Compared with the 2026-12-20 file, 2 moved later. “Janitorial Services for Saskatoon” moved from 2026-12-21 14:00 to 2027-01-11 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-26-23007556#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58180",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
+      "id": "item-6069ff143173d79461",
+      "tool": "dockdiary",
+      "when": "2026-12-21T16:15:22Z",
+      "kind": "Bike-share availability",
+      "title": "Hamilton, ON · McMaster Arthur Bourns went from 11 to 0 available return spaces",
+      "detail": "Dec 21 at 10:16 EST · 0 bikes, 11 return spaces. Dec 21 at 11:15 EST · 10 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=sobi-hamilton&station=d933c4e54010753b1c85727ba6e203a2#station-name",
+      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
+    },
     {
       "id": "item-541701840dee6bb2a8",
       "tool": "roadpulse",
@@ -83,6 +109,19 @@
       "publisher": "DriveBC",
       "weight": 3,
       "first": "2026-12-21T15:29:04Z"
+    },
+    {
+      "id": "item-06c8781af27ee1b4d2",
+      "tool": "hotspotledger",
+      "when": "2026-12-21T12:26:00Z",
+      "kind": "Bird checklist",
+      "title": "Hartlen Point · European Starling count of 125",
+      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=east&b=west",
+      "source": "https://ebird.org/checklist/S418646808",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
     },
     {
       "id": "item-23187f174ebd0dd74d",
@@ -98,17 +137,17 @@
       "first": "2026-12-21T15:29:04Z"
     },
     {
-      "id": "item-6066748098888ac716",
-      "tool": "dockdiary",
-      "when": "2026-12-21T07:34:54Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Métro Université-de-Montréal (Édouard-Montpetit) went from 0 to 18 available bikes",
-      "detail": "Dec 21 at 01:34 EST · 0 bikes, 26 return spaces. Dec 21 at 02:34 EST · 18 bikes, 8 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=11491eb04a13a31dcd7d3849c9e33d32#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
+      "id": "item-1620d8cfcb28271376",
+      "tool": "nasa",
+      "when": "2026-12-21T08:38:00Z",
+      "kind": "Calculated close approach",
+      "title": "2013 UX2 · 10,054,978 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 26.15 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-21 snapshot.",
+      "url": "/nasa/?capture=2026-12-21#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3653065",
+      "publisher": "NASA JPL",
       "weight": 2,
-      "first": "2026-12-21T15:29:04Z"
+      "first": "2026-12-21T21:32:35Z"
     },
     {
       "id": "item-9a8b272a76c1873ffb",
@@ -129,7 +168,7 @@
       "when": "2026-12-21T01:47:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 30-minute traveller wait",
-      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 88 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 160 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-20#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -154,10 +193,10 @@
       "tool": "exploitgraveyard",
       "when": "2026-12-21",
       "kind": "Notice updated",
-      "title": "IBM security advisory",
-      "detail": "Canada’s Cyber Centre updated AV26-1290.",
-      "url": "/exploitgraveyard/?ca=AV26-1290",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1290",
+      "title": "Cyber Centre updates 3 notices including an advisory on ConnectWise",
+      "detail": "Canada’s Cyber Centre updated AV26-1292 and 2 other notices, including notices on Red Hat and IBM.",
+      "url": "/exploitgraveyard/?ca=AV26-1292",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/connectwise-security-advisory-av26-1292",
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-21T15:29:04Z"
@@ -265,6 +304,19 @@
       "publisher": "NASA JPL",
       "weight": 2,
       "first": "2026-12-20T21:31:14Z"
+    },
+    {
+      "id": "item-bed771a80a5e771e07",
+      "tool": "bidwindow",
+      "when": "2026-12-20",
+      "kind": "Tender published",
+      "title": "H2 Jumbo Tube Trailers",
+      "detail": "National Research Council of Canada (NRC) listed this opportunity. The file gives a closing time of 2027-01-12 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-479-4656665#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58262",
+      "publisher": "CanadaBuys",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
     },
     {
       "id": "item-e305ea9f357709c841",
@@ -527,27 +579,27 @@
       "first": "2026-12-19T21:28:38Z"
     },
     {
+      "id": "item-a56919be8ca1403007",
+      "tool": "recallradar",
+      "when": "2026-12-18",
+      "kind": "Safety notice updated",
+      "title": "Transport Canada Recall - 2026631 - VOLKSWAGEN",
+      "detail": "The notice lists “Steering”. This was one of 10 notices from TC with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=TC#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2026631-volkswagen",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-942675c8398c432f99",
       "tool": "recallradar",
       "when": "2026-12-18",
       "kind": "Safety notice updated",
-      "title": "XQ brand Spicy Chili Sauce recalled due to undeclared sesame",
-      "detail": "The notice lists “Sesame seeds”. This was one of 2 notices from CFIA with this update date. Check the original notice for affected products and instructions.",
+      "title": "État Végétal brand Our Arancinis – Dried Tomatoes and Basil recalled due to undeclared milk",
+      "detail": "The notice lists “Milk”. This was one of 4 notices from CFIA with this update date. Check the original notice for affected products and instructions.",
       "url": "/recallradar/?issuer=CFIA#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/xq-brand-spicy-chili-sauce-recalled-due-undeclared-sesame",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-19T21:28:38Z"
-    },
-    {
-      "id": "item-392c5ce21d18e33ce1",
-      "tool": "recallradar",
-      "when": "2026-12-18",
-      "kind": "Safety notice updated",
-      "title": "Health Canada warns that infant self-feeding devices previously available on Wish.com may pose choking and aspiration hazards",
-      "detail": "The notice lists “Choking hazard - Aspiration hazard”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/etat-vegetal-brand-our-arancinis-dried-tomatoes-and-basil-recalled-due-undeclared-milk",
       "publisher": "Government of Canada recalls",
       "weight": 3,
       "first": "2026-12-19T21:28:38Z"
@@ -696,6 +748,19 @@
       "first": "2026-12-17T03:33:03Z"
     },
     {
+      "id": "item-a409cba6a73f870066",
+      "tool": "oicdiary",
+      "when": "2026-12-17",
+      "kind": "Order approved",
+      "title": "Order Amending the Steel Goods and Aluminum Goods Surtax Order to (1) impose a surtax of 25 percent on…",
+      "detail": "Cabinet approved P.C. 2026-1269. The listed authority is the Customs Tariff.",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1269",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49480&lang=en&pc-number=2026-1269",
+      "publisher": "Privy Council Office",
+      "weight": 4,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-866c3da579feb900bb",
       "tool": "exploitgraveyard",
       "when": "2026-12-17",
@@ -780,7 +845,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services due to Docker outage",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 43 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
       "source": "https://www.githubstatus.com/incidents/d3qyz0m9fr1n",
       "publisher": "GitHub",
       "weight": 2,
@@ -1125,6 +1190,19 @@
       "first": "2026-12-16T15:31:52Z"
     },
     {
+      "id": "item-936f11f5cf754337ee",
+      "tool": "oicdiary",
+      "when": "2026-12-15",
+      "kind": "Order approved",
+      "title": "This Order contains privileged information. The vast majority of Orders in Council are accessible to…",
+      "detail": "Cabinet approved P.C. 2026-1266.",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1266",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49481&lang=en&pc-number=2026-1266",
+      "publisher": "Privy Council Office",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-76704a52f2cc718aed",
       "tool": "exploitgraveyard",
       "when": "2026-12-15",
@@ -1352,7 +1430,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks",
       "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 1 h 47 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
       "source": "https://www.githubstatus.com/incidents/3frb6d8ttxj6",
       "publisher": "GitHub",
       "weight": 2,
@@ -1429,7 +1507,7 @@
       "when": "2026-12-13",
       "kind": "Tender published",
       "title": "Light Head Utility",
-      "detail": "Department of National Defence (DND) listed this opportunity. The file gives a closing time of 2027-01-06 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-579-7268963#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8485-279783%2FA",
       "publisher": "CanadaBuys",
@@ -1749,6 +1827,19 @@
       "first": "2026-12-14T15:33:20Z"
     },
     {
+      "id": "item-8adb8e7b4ae3915ac9",
+      "tool": "oicdiary",
+      "when": "2026-12-11",
+      "kind": "Order approved",
+      "title": "Regulations Amending the Canadian Aviation Regulations (Part II) to (1) to clarify the rules governing the…",
+      "detail": "Cabinet approved P.C. 2026-1257, one of 19 orders in this collection approved that day. The listed authority is the Aeronautics Act.",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1257",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49471&lang=en&pc-number=2026-1257",
+      "publisher": "Privy Council Office",
+      "weight": 4,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-f0be75358697875bbf",
       "tool": "patchsignal",
       "when": "2026-12-11",
@@ -1859,7 +1950,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Issues, Pull Requests, Actions. Its recorded start and resolution were 16 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
       "source": "https://www.githubstatus.com/incidents/07jlls0lbzmr",
       "publisher": "GitHub",
       "weight": 5,
@@ -1898,7 +1989,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · AMS3 Network Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Amsterdam, AMS3, AMS3. Its recorded start and resolution were 6 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
       "source": "https://status.digitalocean.com/incidents/35b72d67n9qw",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -2033,6 +2124,19 @@
       "publisher": "US CISA",
       "weight": 3,
       "first": "2026-12-11T09:31:34Z"
+    },
+    {
+      "id": "item-ec8f008d6bb48a10dc",
+      "tool": "oicdiary",
+      "when": "2026-12-10",
+      "kind": "Order approved",
+      "title": "Agreement between the Government of Canada and the Government of the Republic of India on the Protection…",
+      "detail": "Cabinet approved P.C. 2026-1246. Order authorizing the Prime Minister, the Minister of Foreign Affairs, or a delegate, to sign, on behalf of the Government of Canada, subject to ratification, the Agreement between the Government of Canada and the…",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1246",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49460&lang=en&pc-number=2026-1246",
+      "publisher": "Privy Council Office",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
     },
     {
       "id": "item-2eee21ad048aedd14d",
@@ -2243,6 +2347,19 @@
       "first": "2026-12-15T09:29:00Z"
     },
     {
+      "id": "item-9fe1cfd8c454654b37",
+      "tool": "oicdiary",
+      "when": "2026-12-09",
+      "kind": "Order approved",
+      "title": "Appointment of the High Commissioner for Canada in the Federal Republic of Nigeria and of the Permanent…",
+      "detail": "Cabinet approved P.C. 2026-1245, one of 18 orders in this collection approved that day. Appointment of Behzad Babakhani as High Commissioner for Canada in the Federal Republic of Nigeria and as Permanent Representative of Canada to the Economic…",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1245",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49459&lang=en&pc-number=2026-1245",
+      "publisher": "Privy Council Office",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-5e049ca8690c49010d",
       "tool": "dockdiary",
       "when": "2026-12-08T23:54:41Z",
@@ -2379,7 +2496,7 @@
       "kind": "Order approved",
       "title": "Regulations Amending the Special Economic Measures (Iran) Regulations to add five (5) individuals and two…",
       "detail": "Cabinet approved P.C. 2026-1227. The listed authority is the Special Economic Measures Act.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1227",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1227",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49441&lang=en&pc-number=2026-1227",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -2535,7 +2652,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with GitHub Actions",
       "detail": "GitHub reported critical impact affecting Actions, Pages. Its recorded start and resolution were 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A53t083fsgv4t#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A53t083fsgv4t#detail",
       "source": "https://www.githubstatus.com/incidents/53t083fsgv4t",
       "publisher": "GitHub",
       "weight": 5,
@@ -2600,7 +2717,7 @@
       "kind": "Order approved",
       "title": "Order Amending the Surtax on Imports of Certain Steel Goods Remission Order, 2025 to (1) provide remission…",
       "detail": "Cabinet approved P.C. 2026-1220, one of 11 orders in this collection approved that day. The listed authority is the Customs Tariff.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1220",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1220",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49424&lang=en&pc-number=2026-1220",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -2782,7 +2899,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · Managed Kubernetes Worker Node Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Global, Cloud Firewall. Its recorded start and resolution were 58 h 54 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
       "source": "https://status.digitalocean.com/incidents/xwt4pl9m092s",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -3042,7 +3159,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 1 h 30 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Av78mpshn6902#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Av78mpshn6902#detail",
       "source": "https://www.githubstatus.com/incidents/v78mpshn6902",
       "publisher": "GitHub",
       "weight": 2,
@@ -3140,6 +3257,19 @@
       "first": "2026-12-05T21:22:39Z"
     },
     {
+      "id": "item-b6f4b287f627b3235d",
+      "tool": "oicdiary",
+      "when": "2026-12-04",
+      "kind": "Order approved",
+      "title": "Appointment of the part-time Chairperson of the Board of Directors of Major Projects Infrastructure Canada…",
+      "detail": "Cabinet approved P.C. 2026-1215. Appointment of Dawn Farrell of Calgary, Alberta, to be Chairperson of the Board of Directors of Major Projects Infrastructure Canada Inc., to hold office during pleasure, on a part-time basis, for a term ending on August…",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1215",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49439&lang=en&pc-number=2026-1215",
+      "publisher": "Privy Council Office",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-96dc262c65d98269ad",
       "tool": "buoybench",
       "when": "2026-12-03T22:05:00Z",
@@ -3211,7 +3341,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Copilot AI Model Providers. Its recorded start and resolution were 28 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
       "source": "https://www.githubstatus.com/incidents/1hp0szvgfvx1",
       "publisher": "GitHub",
       "weight": 5,
@@ -3281,6 +3411,19 @@
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-04T21:33:23Z"
+    },
+    {
+      "id": "item-cdc246cd39e058b30c",
+      "tool": "oicdiary",
+      "when": "2026-12-03",
+      "kind": "Order approved",
+      "title": "Order Amending Schedule lll to the Financial Administration Act to add Major Projects Infrastructure…",
+      "detail": "Cabinet approved P.C. 2026-1211, one of 8 orders in this collection approved that day.",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1211",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49435&lang=en&pc-number=2026-1211",
+      "publisher": "Privy Council Office",
+      "weight": 4,
+      "first": "2026-12-21T21:32:35Z"
     },
     {
       "id": "item-681e3ba135cd019fd9",
@@ -3393,7 +3536,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 42 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
       "source": "https://www.githubstatus.com/incidents/fz3np48rbd0h",
       "publisher": "GitHub",
       "weight": 2,
@@ -3432,7 +3575,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks and Actions",
       "detail": "GitHub reported critical impact affecting Webhooks, Issues, Pull Requests. Its recorded start and resolution were 4 h 25 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
       "source": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
       "publisher": "GitHub",
       "weight": 5,
@@ -3588,7 +3731,7 @@
       "kind": "Order approved",
       "title": "Appointment of a Judge of the Superior Court of Justice of Ontario, and a Judge ex officio of the Court of…",
       "detail": "Cabinet approved P.C. 2026-1206, one of 22 orders in this collection approved that day. Appointment of Scott Rollwagen of the City of Toronto, in the Province of Ontario, Barrister-at-law, to be a Judge of the Superior Court of Justice of Ontario, and a…",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1206",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1206",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49419&lang=en&pc-number=2026-1206",
       "publisher": "Privy Council Office",
       "weight": 2,
@@ -3601,7 +3744,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Increased latency for GitHub notifications",
       "detail": "GitHub reported major impact. Its recorded start and resolution were 1 h 46 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
       "source": "https://www.githubstatus.com/incidents/r2ffm5ty5sfc",
       "publisher": "GitHub",
       "weight": 4,
@@ -3614,7 +3757,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Intermittent Issues with Release Downloads",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
       "source": "https://www.githubstatus.com/incidents/6j7gctcffjyj",
       "publisher": "GitHub",
       "weight": 2,
@@ -3952,7 +4095,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 26 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3A0fj57jwq889s#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3A0fj57jwq889s#detail",
       "source": "https://www.githubstatus.com/incidents/0fj57jwq889s",
       "publisher": "GitHub",
       "weight": 2,
@@ -4121,7 +4264,7 @@
       "kind": "Order approved",
       "title": "Order Authorizing to Accept the Amendments to Annex III of the Rotterdam Convention on the Prior Informed…",
       "detail": "Cabinet approved P.C. 2026-1180, one of 18 orders in this collection approved that day. Order authorizing the Minister of Foreign Affairs to take the actions necessary to accept, on behalf of Canada, the Amendments to Annex III of the Rotterdam…",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1180",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1180",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49391&lang=en&pc-number=2026-1180",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -4264,7 +4407,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · LFS degradation for some customers",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
       "source": "https://www.githubstatus.com/incidents/m0wvf9pt3l0l",
       "publisher": "GitHub",
       "weight": 2,
@@ -4394,7 +4537,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Investigating degraded experiences across GitHub products",
       "detail": "GitHub reported critical impact affecting Git Operations, Webhooks, API Requests. Its recorded start and resolution were 57 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
       "source": "https://www.githubstatus.com/incidents/qn8mfv6q5hlx",
       "publisher": "GitHub",
       "weight": 5,
@@ -4420,7 +4563,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with Code Completions and Next Edit Suggestions",
       "detail": "GitHub reported critical impact. Its recorded start and resolution were 1 h 7 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
       "source": "https://www.githubstatus.com/incidents/m0wx9qml7yjh",
       "publisher": "GitHub",
       "weight": 5,
@@ -4446,7 +4589,7 @@
       "kind": "Order approved",
       "title": "Order Amending Schedule 1 to the Building Canada Act to add the Mackenzie Valley Highway project.",
       "detail": "Cabinet approved P.C. 2026-1162, one of 53 orders in this collection approved that day.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1162",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1162",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49322&lang=en&pc-number=2026-1162",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -4563,7 +4706,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Degraded Availability for MAI Code 2 in Copilot",
       "detail": "GitHub reported minor impact affecting Copilot AI Model Providers. Its recorded start and resolution were 30 min apart.",
-      "url": "/statusledger/?capture=2026-12-20T17%3A48%3A03Z&report=github%3Aincident%3Ad56dzxzzlw0b#detail",
+      "url": "/statusledger/?capture=2026-12-21T15%3A29%3A31Z&report=github%3Aincident%3Ad56dzxzzlw0b#detail",
       "source": "https://www.githubstatus.com/incidents/d56dzxzzlw0b",
       "publisher": "GitHub",
       "weight": 2,
@@ -4745,7 +4888,7 @@
       "kind": "Order approved",
       "title": "Regulations Amending the Employment Insurance (Fishing) Regulations to adapt the scheme for self-employed…",
       "detail": "Cabinet approved P.C. 2026-1108, one of 6 orders in this collection approved that day. The listed authority is the Employment Insurance Act.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1108",
+      "url": "/oicdiary/#at=2026-12-21T18%3A20%3A23Z&order=2026-1108",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49312&lang=en&pc-number=2026-1108",
       "publisher": "Privy Council Office",
       "weight": 4,
