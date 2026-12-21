@@ -55,6 +55,42 @@
       "alt": "The five-bowl grocery receipt shows $18.50 at checkout, $9.95 of food used and $1.99 per serving."
     },
     {
+      "id": "gateclock-halifax",
+      "group": "travel",
+      "kind": "model",
+      "href": "/gateclock/canada/#YHZ",
+      "image": "gateclock-halifax.webp",
+      "project": "Gate Clock",
+      "title": "Can you make the gate at YHZ?",
+      "description": "Try a Halifax departure with one checked bag. Change the security line and see whether you still have time for the walk to your gate.",
+      "action": "Try a longer line",
+      "alt": "The Halifax example shows a 09:15 to 09:20 gate arrival for a 09:40 deadline and 10:00 flight."
+    },
+    {
+      "id": "mortgage-switching",
+      "group": "money",
+      "kind": "model",
+      "href": "/renewalbench/switching-costs.html",
+      "image": "mortgage-switching.webp",
+      "project": "Renewal Bench",
+      "title": "When does a mortgage switch pay off?",
+      "description": "Move the sale date from month 23 to 24. The example changes by more than $1,500 when the lender lets you keep the cash back.",
+      "action": "Try both sale dates",
+      "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
+    },
+    {
+      "id": "toronto-rental-orders",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/buildingreport/toronto-rental-orders/",
+      "image": "toronto-rental-orders.webp",
+      "project": "Building Report",
+      "title": "What happened after the inspection?",
+      "description": "Open a Toronto address. Compare the latest building evaluation with the dates of city orders and the status of individual repairs.",
+      "action": "Read the five files",
+      "alt": "Five city files at 10 Glen Everest Rd on December 20, 2026. Three are closed and two are not marked closed."
+    },
+    {
       "id": "federalcompetitions",
       "group": "public-records",
       "kind": "compare",

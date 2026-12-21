@@ -1,0 +1,32 @@
+<noscript>Use the dated example and source links below, or enable JavaScript to compare addresses.</noscript>
+<div class="lobby" id="lobby" hidden>
+  <div class="chooser">
+    <div class="entry">
+      <label for="address">Find a street or civic address</label>
+      <input type="search" id="address" autocomplete="off" placeholder="e.g. Glen Everest" maxlength="100">
+      <p id="suggestions" class="presets"></p>
+      <div class="results" id="results" hidden></div>
+      <p id="feedback" role="status"></p>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 241 175" fill="none">
+      <defs><pattern id="windows" width="22" height="21" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="12" height="13" fill="#a2cecd"/><path d="M6 15 15 6" stroke="#d9edce" stroke-width="2"/></pattern></defs>
+      <circle cx="167" cy="65" r="55" fill="#ffca65"/>
+      <path d="M11 156h225" stroke="#c3ebdf" stroke-width="3"/>
+      <path fill="#e57b55" d="M45 153V42l29-15v126z"/><path fill="#ff9d66" d="M74 27h79v126H74z"/>
+      <path d="M75 33h72v101H75z" fill="url(#windows)"/><path stroke="#183a48" stroke-width="3" d="M73 27h87M69 52h86M69 73h86M69 94h86M69 115h86"/>
+      <path fill="#ffe5ac" d="M125 155V75h74v80"/><path fill="#184253" d="M130 77h65v75h-65z"/><path fill="url(#windows)" d="M134 82h56v48h-56z"/>
+      <path stroke="#ffe5ac" stroke-width="5" d="M121 73h82M121 96h82M121 117h82"/>
+      <path fill="#ff965e" d="M149 154v-22h26v22"/><path stroke="#153542" stroke-width="3" d="M162 132v22"/>
+      <path fill="#94d7b5" d="M39 151C7 152 24 91 38 91s33 57 1 60m168-2c-23 1-8-39 1-39s20 39-1 39"/>
+      <path stroke="#fff6cb" stroke-width="3" d="M40 156v-32m168 32v-20"/>
+    </svg>
+  </div>
+  <div class="actions" id="controls">
+    <button type="button" id="compare">Add a second building</button>
+    <button type="button" id="print">Print viewing sheet</button>
+    <a id="permalink" href="#">Link to these records</a><button type="button" id="copylink" hidden>Copy link</button>
+  </div>
+  <p id="checks" class="checks"></p>
+  <div id="homes"></div>
+</div>
+<p id="loadstate" role="status"></p>

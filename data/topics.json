@@ -4,6 +4,13 @@
     "intro": "Check a foreign card charge, compare mortgage offers or see how inflation changed the value of your money. Each calculator shows the assumptions behind its answer.",
     "tasks": [
       {
+        "tool": "renewalbench",
+        "label": "What if you sell a month before the cash back is yours?",
+        "help": "Try months 23 and 24 on the chart. The sample lender requires repayment before month 24. Replace that rule and both break charges with terms from your own offers.",
+        "example": "switching-costs.html",
+        "preview": "mortgage-switching"
+      },
+      {
         "tool": "sliptoline",
         "label": "Which slip boxes lead to line 43700?",
         "help": "Choose T4 box 22, then open line 43700 to check the other slips. Compare box 22 on a T4FHSA before adding a box to your checklist. You only need the form and box numbers.",
@@ -507,6 +514,13 @@
     "intro": "Follow a Halifax address from an old directory to an aerial photograph, compare posted restaurant prices, or look up what the municipality measured in a nearby lake.",
     "tasks": [
       {
+        "tool": "gateclock",
+        "label": "How early should I reach Halifax Stanfield?",
+        "help": "Open the CATSA board for YHZ and enter the time range at your checkpoint. Allow separately for bags, screening and the walk to your gate. The starting times are examples.",
+        "example": "canada/",
+        "selection": "#YHZ"
+      },
+      {
         "tool": "schoolorbus",
         "label": "Is school delayed, or is it just the bus?",
         "help": "Look up Oxford School and check the school family named in an HRCE announcement. Use your regular stop time to model a delay, then check the specific bus run in BusPlanner.",
@@ -743,6 +757,13 @@
     "title": "Metro Vancouver transit, history and local data",
     "intro": "Check a SeaBus crossing, trace an address in a Vancouver directory, or compare observations for Langley and neighbouring communities.",
     "tasks": [
+      {
+        "tool": "gateclock",
+        "label": "Leaving YVR just after midnight?",
+        "help": "Open the Vancouver example. Check the dates on your ticket and your airport arrival, then change the queue estimate to see when you would reach the gate.",
+        "example": "canada/",
+        "selection": "#YVR"
+      },
       {
         "tool": "benchmarkwalk",
         "label": "How far apart are two survey markers in Langley?",
@@ -1535,7 +1556,7 @@
       {
         "tool": "buildingreport",
         "label": "What does the city’s record say about this rental address?",
-        "help": "Search by street in Toronto or Montréal to read local assessments. Halifax lists residential standards orders and Vancouver lists unresolved issues at covered licensed properties.",
+        "help": "Look up Toronto’s evaluations and later orders or check Montréal’s assessment. Halifax lists residential standards orders and Vancouver lists unresolved issues at covered licensed properties.",
         "field_note": {
           "slug": "reading-halifax-vancouver-rental-records",
           "label": "How to read Halifax and Vancouver rental records"
@@ -2219,8 +2240,23 @@
   },
   "canadian-airport-traffic": {
     "title": "Canadian airport traffic and flight records",
-    "intro": "Graph passenger traffic at Canadian airports, compare screening counts by month and follow an individual flight into a complaint decision or investigation.",
+    "intro": "Plan your walk to the gate, compare Canadian passenger and security screening counts, or follow a flight into a complaint decision or investigation.",
     "tasks": [
+      {
+        "tool": "gateclock",
+        "label": "Does a 20-minute security line leave time for a checked bag?",
+        "help": "Start with the Halifax example. At the long end of the wait, you reach the gate at 09:20 with five minutes beyond your reserve. Change the bag drop time and check both deadlines.",
+        "example": "canada/",
+        "selection": "#YHZ",
+        "preview": "gateclock-halifax"
+      },
+      {
+        "tool": "gateclock",
+        "label": "How much time does US preclearance add at Pearson?",
+        "help": "Try the Toronto example. Enter the CATSA queue for your checkpoint, then vary your separate estimate for US border processing. Watch what happens at the high end of the range.",
+        "example": "canada/",
+        "selection": "#YYZ"
+      },
       {
         "tool": "terminalpulse",
         "label": "When did Vancouver pass its 2019 traffic level?",
@@ -2230,7 +2266,7 @@
       {
         "tool": "gateclock",
         "label": "How much time is left before boarding?",
-        "help": "Set your own airport arrival and boarding times. Increase the security queue or add a checked bag to see how much time you have at the gate. Live lookups cover Stockholm Arlanda only.",
+        "help": "Set your own airport arrival and boarding times. Increase the queue or add a checked bag. You can also check departures and queues at Stockholm Arlanda or look up a flight at Amsterdam Schiphol.",
         "preview": "gateclock"
       },
       {
@@ -3566,6 +3602,19 @@
     "title": "Renting and running a home",
     "intro": "Check rental rules and estimate power, heating and rooftop solar costs using your own assumptions. Then find the rebate conditions that matter to you.",
     "tasks": [
+      {
+        "tool": "buildingreport",
+        "label": "Did the city issue an order after the last apartment evaluation?",
+        "help": "Look up 10 Glen Everest Rd. Compare the July 2026 evaluation with the dates of later Toronto orders. Expand a file and check the status of each issue before your viewing.",
+        "example": "toronto-rental-orders/",
+        "preview": "toronto-rental-orders"
+      },
+      {
+        "tool": "elevatordiary",
+        "label": "Which elevator was reported out of service?",
+        "help": "Check the same street address and find installation 18930. Ask which floors that elevator served and whether there was another accessible route.",
+        "selection": "#q=10+Glen+Everest+Rd"
+      },
       {
         "tool": "rentaldesk",
         "label": "How do rental deposits differ across Canada?",

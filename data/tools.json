@@ -18122,7 +18122,7 @@
   {
     "id": "renewalbench",
     "title": "Renewal Bench",
-    "description": "See how a different fixed rate changes your monthly mortgage payment at renewal in Canada. Compare written offers, interest, fees and the balance owing over the same period.",
+    "description": "Compare Canadian fixed mortgage offers, monthly payments and the cost of switching lenders. Check how an early sale affects fees and cash back.",
     "category": "money",
     "tags": [
       "mortgage",
@@ -18130,7 +18130,13 @@
       "Canada",
       "amortization",
       "prepayment",
-      "calculator"
+      "calculator",
+      "payment change",
+      "switching lenders",
+      "cash back mortgage",
+      "break penalty",
+      "clawback",
+      "mortgage transfer costs"
     ],
     "icon": "wallet",
     "url": "/renewalbench/",
@@ -18139,10 +18145,10 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Your entered fixed-rate mortgage quotes, fees and prepayment plans are calculated privately in the browser. No live lender offers or API keys are used."
+      "detail": "Your fixed-rate quotes, cash back conditions and prepayment charges are calculated in this tab. No live lender rates are used."
     },
     "readme": {
-      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate."
+      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate. Try the switching calculator with a sale after payment 23. Renewing at 4.39% costs $518.06 less than switching to 4.19%. Advance to payment 24, when the fictional $1,500 cash back becomes yours to keep. Switching now costs $1,045.12 less. Replace the example fees with written amounts. Clear a break charge to see which dates need a lender quote."
     },
     "sync_manifest": true,
     "task_label": "Canadian Mortgage Renewal Calculator",
@@ -18150,6 +18156,10 @@
       {
         "title": "What Does an Extra $100 per Mortgage Payment Save?",
         "path": "monthly-prepayments.html"
+      },
+      {
+        "path": "switching-costs.html",
+        "title": "Should I switch mortgage lenders if I might sell?"
       }
     ],
     "project_sitemap": true
@@ -27585,7 +27595,7 @@
     "id": "buildingreport",
     "url": "/buildingreport/",
     "title": "Building Report",
-    "description": "Look up a rental address in Vancouver, Halifax, Toronto or Montréal. See what the city checked, when it checked and how to read the result.",
+    "description": "Find rental inspection records in Toronto, Montréal, Vancouver and Halifax. Compare dated orders with Toronto scores and print questions for a viewing.",
     "category": "places",
     "tags": [
       "Canada",
@@ -27598,7 +27608,11 @@
       "RentSafeTO",
       "apartment evaluations",
       "inspections",
-      "housing conditions"
+      "housing conditions",
+      "rental violations",
+      "property standards",
+      "Toronto rental orders",
+      "apartment viewing"
     ],
     "icon": "building-2",
     "source": "https://github.com/jsdyer/buildingreport",
@@ -27606,7 +27620,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Vancouver lists outstanding issues, Halifax records residential orders, Toronto scores apartment buildings and Montréal reports preventive inspections. Each city has its own coverage and dates.",
+      "detail": "City records cover Vancouver issues, Halifax orders, Montréal inspections and Toronto evaluations matched to dated notices and orders. Coverage and status definitions vary.",
       "cadence": "Daily",
       "probes": [
         {
@@ -27684,7 +27698,7 @@
       ]
     },
     "readme": {
-      "note": "Compare Toronto’s 10 Glen Everest Rd across two visits. The inspection score rose from 91 to 92 in July 2026, but a two-point deduction brought the final score down to 90. Open Questions for a viewing to check the city rows and ask which order or notice affected the score. Higher is better there. In Montréal, try Avenue Atwater and expand the six building parts to see which ones were rated. A 1 is excellent and a 6 is very poor. Vancouver counts outstanding issues and Halifax groups residential orders, including closed ones. Each guide explains what a missing record can mean."
+      "note": "Try 10 Glen Everest Rd in Toronto. The July 22, 2026 inspection scored 92 before a two-point deduction. The December 20 extract shows five dated orders or notices. Two came after that visit, so they cannot explain the deduction. Compare each file’s status with its individual issues, check the city report and copy questions for a viewing. Open Elevator Diary with the same civic address to check older outages. In Montréal, inspect the six building parts on Avenue Atwater. Vancouver counts outstanding issues and Halifax groups orders, including closed ones."
     },
     "sync_manifest": true,
     "task_label": "Look Up Rental Building Records in Vancouver, Halifax, Toronto and Montréal",
@@ -27708,6 +27722,10 @@
       {
         "title": "Halifax residential standards orders by address",
         "path": "cities/halifax/"
+      },
+      {
+        "path": "toronto-rental-orders/",
+        "title": "Toronto rental orders and notices by address"
       }
     ]
   },
@@ -33394,7 +33412,7 @@
   {
     "id": "gateclock",
     "title": "Gate Clock",
-    "description": "Estimate when you’ll reach the gate. Check Stockholm Arlanda security queues or look up a Schiphol arrival or departure by flight number.",
+    "description": "Compare a Canadian airport security wait with your gate deadline. Check Stockholm Arlanda queues and departures or look up a Schiphol flight.",
     "category": "places",
     "tags": [
       "airport",
@@ -33410,7 +33428,19 @@
       "Amsterdam",
       "Schiphol",
       "AMS",
-      "airport pickup"
+      "airport pickup",
+      "Canada",
+      "CATSA",
+      "ACSTA",
+      "airport wait times",
+      "Toronto Pearson",
+      "YYZ",
+      "Halifax",
+      "YHZ",
+      "Vancouver",
+      "YVR",
+      "U.S. preclearance",
+      "bag drop"
     ],
     "icon": "plane",
     "url": "/gateclock/",
@@ -33419,13 +33449,19 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Manual estimates with optional Swedavia departures and queues at Arlanda and personal flight lookups at Amsterdam Schiphol."
+      "detail": "Manually entered airport timing and CATSA waits, with optional Arlanda departures and queues and Schiphol flight lookups."
     },
     "sync_manifest": true,
     "task_label": "Estimate Time to Your Airport Gate",
     "readme": {
-      "note": "Start with a checked bag and change the security queue from 25 to 45 minutes. That uses the remaining 20 minutes beyond your reserve. Switch to Past midnight to see the clock roll over. For Stockholm Arlanda, use the optional departure board to find your scheduled departure, then enter the number of minutes your airline requires you at the gate beforehand. Meeting someone at Amsterdam Schiphol? Look up their flight on its scheduled Amsterdam date. The first bag estimate and landing time describe different steps in the journey."
-    }
+      "note": "Try Halifax in the Canadian checkpoint planner. A sample 15–20 minute wait puts you at the gate at 09:15–09:20. At the long end, a 09:40 deadline leaves five minutes beyond your 15-minute reserve. Test another 15 minutes in line, then replace the example with the wait from your CATSA checkpoint. In the general calculator, start with a checked bag and change the security queue from 25 to 45 minutes. That uses the remaining 20 minutes beyond your reserve. Switch to Past midnight to see the clock roll over. For Stockholm Arlanda, use the optional departure board to find your scheduled departure, then enter the number of minutes your airline requires you at the gate beforehand. Meeting someone at Amsterdam Schiphol? Look up their flight on its scheduled Amsterdam date. The first bag estimate and landing time describe different steps in the journey."
+    },
+    "use_cases": [
+      {
+        "path": "canada/",
+        "title": "Will I make it to the gate at a Canadian airport?"
+      }
+    ]
   },
   {
     "id": "tickercheck",

@@ -909,5 +909,25 @@
     "action": "Choose the data allowance and study area below the phone comparison. Open Internet Bills to compare the before-tax service charge with ISED’s 2025 study. Your prices and credits stay in Plan Cost.",
     "example": "See 50+ GB in Canada",
     "topics": "Canadian mobile plans phone financing BYOD service prices"
+  },
+  {
+    "id": "halifax-gate-weather",
+    "label": "Airport code",
+    "question": "What is the weather at my departure airport?",
+    "from": "/gateclock/canada/#YHZ",
+    "to": "/flightweather/?airport=CYHZ#workspace",
+    "action": "Start with Halifax in Gate Clock. Open Flight Weather for the same airport to check the observation time and conditions. Your flight and bag times stay in Gate Clock.",
+    "example": "Check Halifax Stanfield",
+    "topics": "CATSA Halifax Stanfield YHZ CYHZ airport security weather"
+  },
+  {
+    "id": "toronto-lift-records",
+    "label": "Street address",
+    "question": "Has this Toronto apartment building reported an elevator outage?",
+    "from": "/buildingreport/toronto-rental-orders/",
+    "to": "/elevatordiary/#q=10+Glen+Everest+Rd",
+    "action": "Find 10 Glen Everest Rd in Building Report. Follow the address to Elevator Diary and check the postal code and installation number before comparing dates.",
+    "example": "Check 10 Glen Everest Rd",
+    "topics": "Toronto apartment inspections elevator outages RentSafeTO access"
   }
 ]

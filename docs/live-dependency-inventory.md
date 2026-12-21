@@ -90,7 +90,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fuelwindow | - | - | The Canadian price series and NSW FuelCheck station prices use saved files. Australian station searches and fill estimates run locally. |
 | fxreceipt | - | Bank of Canada, Frankfurter | The separate baht calculator reads a dated Bank of Thailand summary. All round trips run locally. |
-| gateclock | - | Swedavia and Schiphol Public Flight API via the mobility Worker | Boarding estimates run locally. Check departures and queues at Stockholm Arlanda or look up one Amsterdam Schiphol flight on request. Schiphol results clear after five minutes. |
+| gateclock | - | Swedavia and Schiphol Public Flight API via the mobility Worker | Boarding estimates run locally. Canadian checkpoints link to CATSA for travellers to enter their own wait ranges. Check departures and queues at Stockholm Arlanda or look up one Amsterdam Schiphol flight on request. Schiphol results clear after five minutes. |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |

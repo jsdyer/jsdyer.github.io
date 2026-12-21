@@ -1,0 +1,11 @@
+{
+  "title": "Compare Toronto apartment records and elevator outages",
+  "question": "What changed at this Toronto apartment building?",
+  "description": "Compare two Toronto rental addresses before a viewing. Check dated RentSafeTO scores, city notices and orders, and Ontario elevator outage reports.",
+  "intro": "Look up an address, then add a second property to compare. Bring the dates and unanswered questions to your viewing.",
+  "type": "Toronto · Rental viewing checklist",
+  "tools": [["Building Report", "/buildingreport/"], ["Elevator Diary", "/elevatordiary/"]],
+  "link": "Compare Toronto rentals and elevator records",
+  "method_heading": "What counts as a match?",
+  "method": "Start with Toronto apartment evaluations. Keep the street number, suffix, punctuation and direction intact. Compare the full street address ignoring case and extra spaces. Ontario elevator records must also have a Toronto postal code beginning with M. If more than one postal code or registration matches, confirm the location in Elevator Diary. A shared street address can cover several towers. A report for one elevator does not mean every elevator stopped. The city and elevator records cover different periods and cannot establish what caused a score or whether a building is safe today."
+}

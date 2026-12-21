@@ -90,3 +90,9 @@ alone never claims a transfer or permission to share a result.
 Run the catalogue tests, build, and check the tool page and its directory
 selection at mobile width. Check any new transfer by following the link from
 the sending tool and confirming the receiver actually restores the selection.
+
+### Toronto rental history
+
+The viewing sheet reads the public Building Report Toronto capture and Elevator Diary export directly in the browser. The Toronto list supplies civic addresses, site IDs, scores, dated files and their statuses. Filter elevator rows to M postal codes and compare strict civic-address keys. A postal conflict, duplicate ID or ambiguous registration prevents merging. Search is broader and never decides identity. Share links contain one or two public RentSafeTO IDs. Losing the second source must leave the city results readable.
+
+To change the example, verify both underlying records, then update the IDs and street shortcuts in `toronto-rental-history/samples.json` and the dated explanation in `example.html`. Check the day following the latest visit, a same-day case and a missing elevator report. Run `node --test tests/toronto-rental-history.test.mjs`, rebuild, and check the two addresses side by side and on paper. Bump the model import version in `app.js` if the module changes.

@@ -187,6 +187,10 @@ PREVIEW_CREDITS = {
     'achievementatlas': ('Selected base sets from <a href="https://retroachievements.org/game/508">RetroAchievements '
                          'for Game Boy</a> and <a href="https://retroachievements.org/game/2022">NES</a>, '
                          'reviewed December 19, 2026.'),
+    'gateclock-halifax': 'Illustrative times. Check your line at <a href="https://www.catsa-acsta.gc.ca/en/current-wait-times">CATSA</a>.',
+    'mortgage-switching': 'Fictional loan offers and early repayment charges.',
+    'toronto-rental-orders': ('City of Toronto, Municipal Licensing and Standards. Contains information licensed under the '
+                              '<a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.'),
     'gateclock': 'Illustrative times entered in the CoolCode calculator.',
     'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
