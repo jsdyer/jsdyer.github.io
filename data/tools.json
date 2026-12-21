@@ -2233,7 +2233,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Select “Check year-end totals” to compare the reported carryover with open requests plus receipts minus closures. Try Canada Revenue Agency in 2024–25 and compare its opening count with the previous close. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years."
+      "note": "Select “Check year-end totals” to compare the reported carryover with open requests plus receipts minus closures. Try Canada Revenue Agency in 2024–25 and compare its opening count with the previous close. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years. In the ESDC history, compare 63 more access requests closed than received in 2024–25 with a drop of 29 open requests between year-ends. The new workbook starts with 550 open, while the previous one ended with 516."
     },
     "sync_manifest": true,
     "task_label": "Federal ATIP Request Statistics",
@@ -10286,13 +10286,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally."
+      "note": "Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally. Compare the Toshiba MG08ACA16TE and MG08ACA16TEY histories. The 16.95% annualized rate in Q3 2025 belongs to the model ending in TEY. Open the highlighted quarter for its failure count and drive-days."
     },
     "task_label": "Hard Drive Reliability by Model and SMART Comparison",
     "result_directory": {
       "title": "Browse Backblaze drive models and fleet coverage",
-      "path": "models/",
-      "single_page": true
+      "path": "models/"
     }
   },
   {
@@ -21907,7 +21906,10 @@
     },
     "result_directory": {
       "path": "records/",
-      "title": "Canadian importers by product and trade year"
+      "title": "Canadian importers by product and trade year",
+      "additional_paths": [
+        "origin-share/"
+      ]
     },
     "task_label": "Find Canadian importers and compare imports by country of origin",
     "dataset": {
@@ -21917,7 +21919,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Crude oil, then choose United States. A value-only result opens Canadian spending by origin even when ISED has no matching company list. Open Origin shares and try green coffee from Brazil. Compare its share of Canadian import spending with Colombia’s, change the starting year or download the figures. The separate ISED lists identify major importers. Their length tells you how many entries ISED published. Individual company values are confidential."
+      "note": "Try Crude oil, then choose United States. A value-only result opens Canadian spending by origin even when ISED has no matching company list. Open Origin shares and try green coffee from Brazil. Compare its share of Canadian import spending with Colombia’s, change the starting year or download the figures. The separate ISED lists identify major importers. Their length tells you how many entries ISED published. Individual company values are confidential. Open the liquefied natural gas history and compare Peru with the all-origin total. In 2025, the dollar value from Peru rose while its share fell because the total grew faster."
     },
     "project_sitemap": true,
     "use_cases": [
@@ -28678,7 +28680,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript."
+      "note": "Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript. Open the Dawson Creek history to see why the highest tonnage of peas and their largest share of deliveries fell in different years. Select a year to compare Dawson Creek with Fort St John."
     },
     "sync_manifest": true,
     "task_label": "Compare grain deliveries at Canadian shipping points",
@@ -32248,8 +32250,26 @@
     "sync_manifest": true,
     "task_label": "Find Blue Jays and Expos Games and Standings",
     "readme": {
-      "note": "Choose Playoffs to open Toronto’s 1993 World Series win. Use the numbered links to work back through the series. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard."
-    }
+      "note": "Choose Playoffs to open Toronto’s 1993 World Series win. Use the numbered links to work back through the series. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard. In the 1992 season review, compare Toronto’s four one-run World Series wins with Atlanta’s five-run win in Game 5. Open any score for the inning totals."
+    },
+    "use_cases": [
+      {
+        "path": "seasons/montreal-expos-1981/",
+        "title": "1981 Montréal Expos · The split season and playoffs"
+      },
+      {
+        "path": "seasons/montreal-expos-1994/",
+        "title": "1994 Montréal Expos · The road to 74 wins"
+      },
+      {
+        "path": "seasons/toronto-blue-jays-1992/",
+        "title": "1992 Toronto Blue Jays · The first championship season"
+      },
+      {
+        "path": "seasons/toronto-blue-jays-1993/",
+        "title": "1993 Toronto Blue Jays · The return to the World Series"
+      }
+    ]
   },
   {
     "id": "cameracabinet",
@@ -32587,8 +32607,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try Highway 103 at Argyle. The 2025–26 plan lists the interchange in its first year. The 2026–27 edition reports “Moved Out” for that year and lists the interchange for 2028–29 through 2030–31. Open a marker to check the original PDF page. Compare only the fiscal years the two editions share. A repeated listing may represent another phase, and the final listing gives no promised completion date."
-    }
+      "note": "Try Highway 103 at Argyle. The 2025–26 plan lists the interchange in its first year. The 2026–27 edition reports “Moved Out” for that year and lists the interchange for 2028–29 through 2030–31. Open a marker to check the original PDF page. Compare only the fiscal years the two editions share. A repeated listing may represent another phase, and the final listing gives no promised completion date. Open the Tancook ferry timeline and check rows 2 and 8 of PDF page 35 in the 2027–28 plan. The same project has two status labels. A separate provincial notice explains the steps before the car ferry could enter service."
+    },
+    "use_cases": [
+      {
+        "path": "projects/highway-103-argyle-interchange/",
+        "title": "Highway 103 at Argyle · Interchange plans by year"
+      },
+      {
+        "path": "projects/highway-107-burnside-connector/",
+        "title": "Highway 107 · Burnside Connector construction timeline"
+      },
+      {
+        "path": "projects/tancook-ferry-infrastructure/",
+        "title": "Tancook ferry infrastructure · Plans and progress"
+      },
+      {
+        "path": "projects/highway-101-three-mile-plains-falmouth/",
+        "title": "Highway 101 · Three Mile Plains to Falmouth twinning"
+      }
+    ]
   },
   {
     "id": "repairreceipt",

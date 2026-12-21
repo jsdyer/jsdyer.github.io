@@ -533,6 +533,12 @@
         "fact": "try-argyle"
       },
       {
+        "tool": "roadplanhistory",
+        "example": "projects/highway-107-burnside-connector/",
+        "label": "When did the Burnside Connector open?",
+        "help": "Compare the opening announcement with the status tables for Highway 107. Check why a December 2024 opening appears as completed in the 2025–26 plan."
+      },
+      {
         "tool": "bridgeledger",
         "label": "Find the two Halifax Harbour crossings",
         "help": "Start with the MacKay Bridge. The Barrington Street structure and exit ramp have their own inspection records. Neither rating applies to the harbour span.",
@@ -965,6 +971,12 @@
         }
       },
       {
+        "tool": "atipmetrics",
+        "record": "esdc",
+        "label": "Why did ESDC close 63 more requests than it received while its backlog fell by 29?",
+        "help": "Compare the closing count for 2023–24 with the opening count for 2024–25. Those two numbers differ by 34 requests. Check both before calculating how much the backlog changed."
+      },
+      {
         "tool": "lawdelta",
         "label": "How did section 27 of the federal Privacy Act change in June 2019?",
         "help": "Compare the two dated Justice Canada editions and follow each version back to the source text."
@@ -1188,6 +1200,12 @@
           "slug": "alberta-saskatchewan-corn-deliveries-harvest",
           "label": "How did two shipping points each record more corn than Alberta grew?"
         }
+      },
+      {
+        "tool": "prairiegrain",
+        "record": "regina-east-sk",
+        "label": "How did canola become the leading delivery at Regina East?",
+        "help": "Compare the crop mix over 19 years. Check the tonnage alongside each share to see what changed at the shipping point."
       }
     ]
   },
@@ -1760,6 +1778,12 @@
         "label": "How much did the failure rate vary for one hard drive model?",
         "help": "Pick the highest and lowest quarters for ST12000NM0007. Check both the failure count and days of observation behind each annualized rate in the Backblaze fleet.",
         "preview": "drivecohort"
+      },
+      {
+        "tool": "drivecohort",
+        "record": "mg08aca16tey",
+        "label": "Does the final Y on a Toshiba 16 TB model number matter?",
+        "help": "Compare MG08ACA16TEY with MG08ACA16TE in the same Backblaze quarters. Check how a single quarter affects each pooled rate and why a fleet rate cannot predict your drive’s lifespan."
       }
     ]
   },
@@ -2566,6 +2590,13 @@
         "example": "records/hs-847170/",
         "label": "Compare importers across years",
         "help": "Use the storage units report for HS 847170. Keep the code and origin fixed while switching years. Check the coverage of each annual report before interpreting a missing company."
+      },
+      {
+        "tool": "importtrail",
+        "example": "origin-share/",
+        "selection": "?code=271111&origin=Peru&year=2025&from=2024",
+        "label": "Why did Peru’s share of Canadian LNG imports fall as their value rose?",
+        "help": "Compare the value of Canadian imports from Peru with the much larger change in Canada’s total for liquefied natural gas between 2024 and 2025. The comparison uses customs values in Canadian dollars."
       },
       {
         "tool": "dutycheck",
