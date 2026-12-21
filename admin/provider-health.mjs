@@ -23,7 +23,7 @@ const needs=s=>!['ok','optional'].includes(s);
 const host=h=>'coolcode-'+h+'-api';
 const url=(tool,h)=>h==='github'?'https://coolcode.ca/'+tool+'/api-health.json':'https://'+host(h)+'.jeffdyer.workers.dev/api-health.json';
 const stamp=t=>typeof t==='string'&&/^\d{4}-\d\d-\d\dT.+(Z|[+-]\d\d:\d\d)$/.test(t)&&Number.isFinite(Date.parse(t))?new Date(t).toISOString():null;
-const category=s=>['missing','rejected'].includes(s)?'credentials':s==='setup'||s==='pending'?'setup':s==='ok'?'pass':'other';
+const category=s=>['missing','rejected'].includes(s)?'credentials':s==='setup'||s==='pending'?'setup':s==='ok'?'pass':s==='upstream'?'upstream':'other';
 const src=['ok','missing','rejected','quota','upstream','invalid','pending'];
 
 const expiryLabels={
@@ -65,7 +65,8 @@ export function readReceipt(spec,received,prior,now=Date.now(),saved=false,specs
   if(fail(status)&&(category(blocked)!=='credentials'||category(status)==='credentials'))blocked=status;
   const hint=(ignored&&prior?prior:raw).expiryWindow;
   const expiryWindow=key==='AEMET_API_KEY'&&typeof hint==='string'&&Object.hasOwn(expiryLabels,hint)?hint:null;
-  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked,expiryWindow};
+  const httpStatus=fail(status)&&Number.isInteger(raw.httpStatus)&&raw.httpStatus>=400&&raw.httpStatus<=599?raw.httpStatus:null;
+  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked,expiryWindow,httpStatus};
 }
 
 // Each pair authenticates one request. Keep every name searchable without counting the error twice.
@@ -124,6 +125,10 @@ function guidance(row,s){
   return 'Access refused for the pair. Check both credentials and the product subscription.';
 }
 
+function statusLabel(row,state){
+  return states[state][0]+(row.httpStatus&&row.status===state?' (HTTP '+row.httpStatus+')':'');
+}
+
 export function providerSummary(data,now=Date.now()){
   const {rows,at}=data, late=!stamp(at)||now-Date.parse(at)>7200000||Date.parse(at)>now+300000;
   const ordered=providerRows(rows,now).sort((a,b)=>rank(statusOf(a,now))-rank(statusOf(b,now)));
@@ -131,16 +136,18 @@ export function providerSummary(data,now=Date.now()){
   const waiting=ordered.filter(r=>needs(statusOf(r,now))||expiring(r));
   const info=data.inventory;
   const pagesWarning=info?.pagesFailed?(info.pagesFailed===1?'A Pages production check failed.':info.pagesFailed+' Pages production checks failed.')+' Review the Cloudflare entries in the private inventory.':'';
-  const renewal=info?.unavailable?'Private inventory unavailable.':info?.gaps?'Inventory incomplete.':
+  const renewal=info?.unavailable?'Private inventory unavailable.'+(info.reason?' '+info.reason:''):info?.gaps?'Inventory incomplete.':
     info&&now-Date.parse(info.at)>48*3600000?'Private renewal report overdue.':
     info?.alerts?info.alerts+' inventory entries flagged.':'';
   const warning=late?'Monitor overdue or unavailable. Last recorded results are shown.':'';
   const failed=failures.length+(info?.pagesFailed||0);
+  const onlyOutages=failed>0&&!info?.pagesFailed&&failures.every(r=>statusOf(r,now)==='upstream');
+  const breakdown=[failures.length&&failures.length+' failed',waiting.length>failures.length&&(waiting.length-failures.length)+' need setup or review'].filter(Boolean).join(' · ');
   return {level:info?.urgent||failed||ordered.some(r=>expiring(r)&&r.expiryWindow==='expired')?'urgent':late||renewal||waiting.length?'review':'quiet',
-    label:failed?failed+' failed':late?'Unknown':waiting.length?waiting.length+' to review':renewal?'Check inventory':'Clear',
-    text:waiting.slice(0,3).map(r=>r.label+' · '+(expiring(r)&&!needs(statusOf(r,now))?'Expiry '+expiryLabels[r.expiryWindow]:states[statusOf(r,now)][0])+' · '+r.key).join('\n')||
+    label:onlyOutages?failed+(failed===1?' provider issue':' provider issues'):failed?failed+' failed':late?'Unknown':waiting.length?waiting.length+' to review':renewal?'Check inventory':'Clear',
+    text:waiting.slice(0,3).map(r=>r.label+' · '+(expiring(r)&&!needs(statusOf(r,now))?'Expiry '+expiryLabels[r.expiryWindow]:statusLabel(r,statusOf(r,now)))+' · '+r.key).join('\n')||
       (pagesWarning?'Check the production deployment and reported cause.':late?'No current verification.':'No credential failures in the recorded checks.'),
-    note:(info?.confirmed?info.confirmed+' confirmed locations · ':'')+rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+' · '+(waiting.length-failures.length)+' need setup or review · '+when(at),warning:[pagesWarning,warning,renewal].filter(Boolean).join(' ')};
+    note:(info?.confirmed?info.confirmed+' confirmed locations · ':'')+rows.length+' credentials · '+ordered.length+' provider check'+(ordered.length===1?'':'s')+(breakdown?' · '+breakdown:'')+' · '+when(at),warning:[pagesWarning,warning,renewal].filter(Boolean).join(' ')};
 }
 
 function child(tag,txt,cls=''){
@@ -173,7 +180,7 @@ export function initializeProviders(session,catalog,notify){
     if(session.signal.aborted)return;
     inventory.setChecks((data?.rows||[]).map(row=>{
       const state=statusOf(row,Date.now());
-      return {...row,state,display:states[state][0],failed:fail(state),attention:needs(state)};
+      return {...row,state,display:statusLabel(row,state),failed:fail(state),attention:needs(state)};
     }));
     if(!data){
       el('summary').textContent='No usable API monitor results.';
@@ -195,8 +202,8 @@ export function initializeProviders(session,catalog,notify){
       if(![title,r.key,location,r.label,s].join(' ').toLowerCase().includes(q))continue;
       const row=child('article',''),identity=child('div',''),message=child('div',''),actions=child('div','');
       row.dataset.level=fail(s)||r.expiryWindow==='expired'?'urgent':needs(s)||expiring(r)?'review':'quiet';
-      identity.append(child('strong',states[s][0]),child('b',r.label+' · '+title),child('code',r.key),child('small',location));
-      const extra=s!==r.status?' Latest receipt · '+states[r.status][0]+'.':'';
+      identity.append(child('strong',statusLabel(r,s)),child('b',r.label+' · '+title),child('code',r.key),child('small',location));
+      const extra=s!==r.status?' Latest receipt · '+statusLabel(r,r.status)+'.':'';
       const help=guidance(r,s);
       message.append(child('div',help+extra),
         child('small','Last attempt · '+when(r.checkedAt)),child('small','Last success · '+when(r.lastSuccessAt)));

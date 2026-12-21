@@ -68,3 +68,19 @@ test('Worker pairs direct missing-field repairs to Cloudflare',()=>{
   const rows=pair.map(s=>readReceipt(s,[row('missing',0,s)],readReceipt(s,[row('ok',-1,s)],null,now),now));
   assert.match(providerRows(rows,now)[0].detail,/Worker secrets/);
 });
+
+test('upstream faults show a numeric provider error independently from inventory access',()=>{
+  const read=httpStatus=>readReceipt(spec,[{...row('upstream',-1),httpStatus}],null,now);
+  const summary=providerSummary({rows:[read(500)],at:at(0),inventory:{unavailable:true}},now);
+  assert.equal(summary.label,'1 provider issue');
+  assert.match(summary.text,/Provider unavailable \(HTTP 500\)/);
+  assert.match(summary.note,/1 provider check · 1 failed/);
+  assert.doesNotMatch(summary.note,/0 need setup/);
+  assert.match(summary.warning,/Private inventory unavailable/);
+  for(const code of [true,'500 private',399,600,null,{}])assert.equal(read(code).httpStatus,null);
+  const prior=readReceipt(spec,[row('rejected',-2)],null,now);
+  const newer=readReceipt(spec,[{...row('upstream',-1),httpStatus:503}],prior,now);
+  const held=providerSummary({at:at(0),rows:[newer]},now);
+  assert.match(held.text,/Access rejected/);
+  assert.doesNotMatch(held.text,/503/);
+});

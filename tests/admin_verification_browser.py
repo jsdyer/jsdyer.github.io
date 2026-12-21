@@ -115,7 +115,7 @@ def check_api_keys(browser, base):
         expect(row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/riverpulse/settings/secrets/actions')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         payload=[dict(r,checkedAt=ago(.005),status='rejected') if r['key'].startswith('RTE_CLIENT_')
-                 else dict(r,checkedAt=ago(.005),status='upstream') if r['key']=='WTO_API_KEY'
+                 else dict(r,checkedAt=ago(.005),status='upstream',httpStatus=500) if r['key']=='WTO_API_KEY'
                  else dict(r,checkedAt=ago(.005),lastSuccessAt=ago(.005)) for r in valid]
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
@@ -126,7 +126,10 @@ def check_api_keys(browser, base):
         page.select_option('#api-filter','attention')
         expect(row).to_have_count(2)
         outage=row.filter(has_text='WTO_API_KEY')
-        expect(outage).to_contain_text('Provider unavailable')
+        expect(outage).to_contain_text('Provider unavailable (HTTP 500)')
+        page.select_option('#api-filter','upstream')
+        expect(row).to_have_count(1)
+        page.select_option('#api-filter','attention')
         expect(outage.get_by_text('Collector runs')).to_have_attribute('href','https://github.com/jsdyer/exportneighbours/actions/workflows/wto.yml')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         payload=[dict(r,checkedAt=ago(.002),status='rejected') if r['key'].startswith(('DB_CLIENT_', 'SCHIPHOL_CLIENT_'))
@@ -270,6 +273,7 @@ def check_inventory(browser, base):
             window.endInventory=()=>control.abort();
             const session={saved,signal:control.signal,token:saved?'':'fixture'};
             const provider=initializeProviders(session,[],()=>{});
+            window.overviewRefresh=provider.refreshInventory;
             await provider.update(report);
         }""",[width==360,report])
         expect(page.locator('#inventory-status')).to_contain_text('6 confirmed locations')
@@ -300,11 +304,15 @@ def check_inventory(browser, base):
         assert page.url.endswith('#api-keys') and not page.evaluate('JSON.stringify(localStorage).includes("PRIVATE_VPS_EXAMPLE")')
         unavailable=True
         page.click('#inventory-refresh')
-        expect(page.locator('#inventory-status')).to_contain_text('unavailable')
+        expect(page.locator('#inventory-status')).to_contain_text('unavailable. HTTP 404')
+        expect(page.locator('#inventory-status')).to_contain_text('Contents read access')
         expect(cards).to_have_count(0)
         assert 'hidden detail' not in page.locator('#inventory').inner_text()
         expect(page.locator('#api-results article').first).to_be_visible()
         page.locator('#inventory-file').set_input_files(dict(name='inventory.json',mimeType='application/json',buffer=json.dumps(snapshot).encode()))
+        expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
+        page.evaluate('() => window.overviewRefresh()')
+        assert len(calls)==2
         expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
         expect(cards).to_have_count(1)
         # Same key name at three locations, only the production binding was checked.

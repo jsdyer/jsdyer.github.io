@@ -215,6 +215,10 @@ def labour(d):
     for name, states in signals.items():
         if d[name]['state'] not in (*states, 'unavailable', 'changed') or instant(d[name]['checkedAt']) != checked:
             return False
+        if 'httpStatus' in d[name]:
+            code = d[name]['httpStatus']
+            if d[name]['state'] != 'unavailable' or type(code) is not int or not 400 <= code <= 599:
+                return False
     for r in feeds + [d[k] for k in CONTACTS]:
         last = r['lastVerifiedAt']
         if last is not None and instant(last) > checked:
@@ -240,7 +244,9 @@ def labour_issues(d):
         if d[name]['state'] == 'changed':
             problems.append(label + ' · Source wording changed. Review the published update.')
         elif d[name]['state'] == 'unavailable':
-            problems.append(label + ' · Direct source could not be verified.')
+            code = d[name].get('httpStatus')
+            reason = f'Direct source returned HTTP {code}.' if code else 'Direct source could not be verified.'
+            problems.append(label + ' · ' + reason)
     if d['quebec']['state'] != 'ok':
         problems.append('Quebec · Direct tribunal source could not be verified.')
     return problems

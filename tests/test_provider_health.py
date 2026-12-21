@@ -17,6 +17,13 @@ class ProviderTests(unittest.TestCase):
         r.update(extra)
         return h.normalize(spec,[r],old or {},self.now)
 
+    def test_http_codes_only_on_matching_failures(self):
+        self.assertEqual(self.sample('upstream',httpStatus=500)['httpStatus'],500)
+        for code in ('500 token',None,False,399,600,[],{}):
+            self.assertNotIn('httpStatus',self.sample('upstream',httpStatus=code))
+        self.assertNotIn('httpStatus',self.sample('ok',httpStatus=503))
+        self.assertNotIn('httpStatus',self.sample('upstream',delta=-1,old=self.sample(),httpStatus=503))
+
     def test_coarse_advisories_only(self):
         aemet=next(s for s in h.MANIFEST if s[2]=='AEMET_API_KEY')
         self.assertNotIn('expiryWindow',self.sample(expiryWindow='within7'))

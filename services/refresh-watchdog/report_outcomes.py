@@ -17,6 +17,7 @@ import sys
 from time import monotonic
 from threading import Event
 from urllib.parse import quote, urlencode
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import watchdog as wd
 from lobby_receipt import verify_lobby_receipt
@@ -72,6 +73,103 @@ def matches_daily_edition(http, documents, row, check, start):
         return False
 
 
+def reuse_reason(row, probe, check, start, documents):
+    """Match exact collector gates. An allowed reuse never advances the reading."""
+    ex = row['execution']
+    run = ex.get('latest_collection') or ex.get('latest_refresh') or {}
+    if run.get('conclusion') != 'success' or check['status'] != 'fresh':
+        return None
+    repo, workflow = row['repo'], row['workflow']
+    base = 'https://coolcode.ca/' + repo.split('/')[1] + '/'
+    path = check['url'].removeprefix(base)
+    if not check['url'].startswith(base):
+        return None
+    checked = wd.timestamp(check['timestamp'])
+    if ((repo, workflow) == ('jsdyer/fuelwindow', 'fuelcheck.yml') and path == 'data/nsw.json'
+            and run['event'] == 'schedule' and start - checked < dt.timedelta(hours=12)):
+        return 'Scheduled NSW checks reuse a verified edition for less than 12 hours.'
+    if workflow != 'pages.yml':
+        return None
+    if (repo == 'jsdyer/bidwindow' and path in ('sources/chile.json', 'sources/nigeria.json')
+            and (start.date() - checked.date()).days < 7):
+        return 'This comparison refreshes every seventh UTC date.'
+    if (repo == 'jsdyer/govgrade' and path == 'performance/captures/freshness.json'
+            and probe['json_path'] in (['crux'], ['pagespeed'])
+            and checked >= wd.due_at({'crons': ['43 7 * * 0']}, start, 0)):
+        return 'Captured since the latest Sunday 07:43 UTC check was due.'
+    doc = documents.documents.get(check['url'])
+    if not isinstance(doc, dict):
+        return None
+    if (repo == 'jsdyer/gridpulse' and path == 'market-data/captures/aeso.json'
+            and doc.get('source') == 'aeso' and isinstance(doc.get('tables'), list)
+            and len(doc['tables']) == 2 and start.date() == checked.date()):
+        # AESO's settlement date changes at Alberta midnight, after UTC midnight.
+        try:
+            zone = ZoneInfo('America/Edmonton')
+        except ZoneInfoNotFoundError:
+            return None
+        if start.astimezone(zone).date() == checked.astimezone(zone).date():
+            return 'Both AESO tables were checked on the same date as this run in UTC and Alberta.'
+    if (repo == 'jsdyer/bankrates' and path == 'thailand.json' and run['event'] == 'push'
+            and doc.get('status') == 'ok' and doc.get('lastSuccessAt') == doc.get('checkedAt')
+            and ex.get('due_at') and checked >= wd.timestamp(ex['due_at'])
+            and ex.get('latest_refresh') and ex['latest_refresh'].get('conclusion') == 'success'
+            and checked >= wd.timestamp(ex['latest_refresh']['at'])):
+        return 'This push reused successful Thai checks from the current weekday interval.'
+    if (repo == 'jsdyer/headlinevault' and path == 'coverage/captures/freshness.json'
+            and run['event'] == 'schedule' and doc.get('weeks') == 12):
+        # source_views.week_starts leaves out the last three days and the partial week.
+        cutoff = start.date() - dt.timedelta(days=3)
+        through = cutoff - dt.timedelta(days=cutoff.weekday() + 1)
+        if doc.get('through') == through.isoformat() and checked.date() > through:
+            return 'The verified Media Cloud sample already covers all 12 expected weeks.'
+    return None
+
+
+def expected_subset(row, documents):
+    """Explain an intentional skip only with separate, successful full-run evidence."""
+    ex, out = row['execution'], row['output']
+    latest, full = ex.get('latest') or {}, ex.get('latest_collection') or {}
+    reviewed = ex.get('latest_step_check') or {}
+    if (latest.get('conclusion') != 'success' or ex.get('collection_result') != 'success'
+            or full.get('conclusion') != 'success' or full.get('event') not in wd.REFRESH_EVENTS
+            or full == latest or out['status'] != 'recent' or ex.get('due_unobserved')
+            or not ex.get('due_at') or out.get('run_alignment') not in ('at_or_after_start', 'date_only', 'permitted_cache')):
+        return None
+    repo = row['repo']
+    passed = [s['name'] for s in reviewed.get('steps', []) if s['conclusion'] == 'success']
+    skipped = [s['name'] for s in reviewed.get('steps', []) if s['conclusion'] == 'skipped']
+    due = wd.timestamp(ex['due_at'])
+    prior = wd.timestamp(ex.get('collection_started_at') or full['at'])
+    if (row['workflow'] == 'pages.yml' and latest['event'] == 'push' and prior >= due
+            and full == ex.get('latest_refresh') and not ex.get('incomplete_due_check')):
+        if (repo == 'jsdyer/airpair' and reviewed.get('refresh_job_skipped')
+                and reviewed.get('missing_steps') == ['Pair Taiwan MOENV and Langley particle readings']
+                and passed == ['Check Washington AirNow coverage'] and len(reviewed['steps']) == 1):
+            return 'The push ran AirNow. The Taiwan job only runs on scheduled and manual checks.'
+        if reviewed.get('status') == 'partial':
+            if (repo == 'jsdyer/fxreceipt' and passed == ['Check Bank of Thailand exchange rates']
+                    and skipped == ['Refresh Bank of Canada annual rates']):
+                return 'The push ran the Thai rate step. The Canadian step only runs on scheduled and manual checks.'
+            if (repo == 'jsdyer/headlinevault' and passed == ['Collect public source tables']
+                    and skipped == ['Collect a complete GDELT sample']):
+                return 'The push ran the public tables step. GDELT runs on schedule or by request.'
+    if ((repo, row['workflow']) == ('jsdyer/weatherarchive', 'uk.yml') and latest['event'] == 'schedule'
+            and reviewed.get('status') == 'partial' and reviewed.get('rain_gate_passed')
+            and passed == ['Archive UK weather and model runs']
+            and skipped == ['Estimate town precipitation rates from the midnight grid']):
+        start = wd.timestamp(reviewed['models_started_at'])
+        base = 'https://coolcode.ca/weatherarchive/uk/data/'
+        rain = documents.documents.get(base + 'rain.json')
+        models = [wd.timestamp(c['timestamp']) for c in out['checks'] if c['url'] == base + 'models.json']
+        if (start >= due and prior.date() == start.date() and prior < start
+                and isinstance(rain, dict) and rain.get('run') == start.strftime('%Y-%m-%dT00:00:00Z')
+                and len(models) == 2 and min(models) >= start - dt.timedelta(minutes=5)
+                and all(wd.timestamp(c['timestamp']).date() == start.date() for c in out['checks'])):
+            return 'The scheduled run updated both model checks. The midnight rain grid for that UTC day was already saved.'
+    return None
+
+
 def run_record(run, repo):
     if not isinstance(run, dict) or not isinstance(run.get('id'), int):
         return None
@@ -125,6 +223,10 @@ def previous_steps(previous, candidate, names, save_step):
     """Reuse only the same completed attempt and the same reviewed step names."""
     execution = (previous or {}).get('execution', {})
     evidence = execution.get('latest_step_check') or {}
+    if (previous and previous.get('repo') == 'jsdyer/weatherarchive'
+            and previous.get('workflow') == 'uk.yml' and evidence.get('status') == 'partial'
+            and 'rain_gate_passed' not in evidence):
+        return None  # Recheck reports saved before the midnight-grid gate was observed.
     if (not candidate or candidate['status'] != 'completed' or execution.get('latest') != candidate
             or evidence.get('status') not in ('success', 'skipped', 'failure', 'partial')
             or evidence.get('missing_steps') or evidence.get('error')
@@ -191,6 +293,16 @@ def collection_check(http, repo, run, names, save_step=None):
         else:
             status = 'unavailable'
         result = {'status': status, 'steps': [{'name': s['name'], 'conclusion': s.get('conclusion')} for s in steps]}
+        if repo == 'jsdyer/airpair' and run['event'] == 'push' and missing:
+            result['refresh_job_skipped'] = [job.get('conclusion') for job in jobs['jobs']
+                                             if job.get('name') == 'refresh'] == ['skipped']
+        if repo == 'jsdyer/weatherarchive' and status == 'partial' and run['event'] == 'schedule':
+            gates = [s.get('conclusion') for job in jobs['jobs'] for s in (job.get('steps') or [])
+                     if s.get('name') == 'Check for a new UK midnight precipitation file']
+            starts = [s.get('started_at') for s in steps if s['name'] == 'Archive UK weather and model runs']
+            result['rain_gate_passed'] = gates == ['success'] and len(starts) == 1 and bool(starts[0])
+            if result['rain_gate_passed']:
+                result['models_started_at'] = wd.stamp(wd.timestamp(starts[0]))
         if save_step:
             result['save_step'] = save_step
             saves = [step.get('conclusion') for job in jobs['jobs'] for step in (job.get('steps') or [])
@@ -228,6 +340,12 @@ def port_coverage(document, now):
         if status not in ('ok', 'retained', 'unavailable', 'pending'):
             raise ValueError('Invalid port status')
         coverage[status].append(name)
+        if port.get('check_outcome') == 'policy':
+            if status not in ('unavailable', 'retained'):
+                raise ValueError('A port access issue cannot confirm a schedule or release notice')
+            coverage.setdefault('policy', []).append(name)
+        if status == 'retained' and port.get('check_outcome') == 'pending':
+            coverage['pending'].append(name)
         if status == 'retained' and port.get('targeted_checked_at'):
             stamp = wd.timestamp(port['targeted_checked_at'])
             if stamp > now or stamp != wd.timestamp(port['checked_at']):
@@ -340,6 +458,8 @@ def classify(row):
     if output.get('retained_areas'):
         issues.append('Using earlier records for ' + ', '.join(output['retained_areas']))
     ports = output.get('port_coverage', {})
+    policy_note = ('Automated access could not be confirmed for ' + ', '.join(ports['policy'])
+                   + '. The collector stopped before requesting the schedule.') if ports.get('policy') else ''
     if ports.get('retained'):
         issues.append('Using earlier schedules for ' + ', '.join(ports['retained']))
     if output['status'] in ('stale', 'unavailable', 'invalid'):
@@ -369,6 +489,8 @@ def classify(row):
     if issues:
         if ports.get('unavailable'):
             issues.append('No readable schedule for ' + ', '.join(ports['unavailable']) + '.')
+        if policy_note:
+            issues.append(policy_note)
         return 'attention', issues
     if latest and latest['status'] in ACTIVE:
         return 'running', ['Workflow is queued or running; output result is independent']
@@ -379,7 +501,8 @@ def classify(row):
     if output['status'] == 'not_configured':
         return 'workflow_only', ['This registered check does not publish a dataset; inspect its run for check details']
     latest_check = execution.get('incomplete_due_check') or execution.get('latest_step_check', {})
-    if execution.get('collection_unconfirmed') or latest_check.get('status') in ('unavailable', 'partial'):
+    if execution.get('collection_unconfirmed') or (latest_check.get('status') in ('unavailable', 'partial')
+                                                  and not execution.get('expected_subset')):
         if latest_check.get('missing_steps'):
             return 'limited', ['The workflow ran. GitHub has no matching step for ' + ', '.join(latest_check['missing_steps']) +
                                ' in that run. It may predate a new or renamed step. Check the next collection.']
@@ -404,7 +527,12 @@ def classify(row):
     if not refresh:
         return 'limited', ['No scheduled/manual execution found in the latest 20 runs']
     if ports.get('unavailable'):
+        if policy_note:
+            return 'limited', [policy_note, 'No readable schedule for ' + ', '.join(ports['unavailable']) + '.']
         return 'limited', ['The collector could not read the schedule for ' + ', '.join(ports['unavailable']) + '.']
+    if execution.get('expected_subset'):
+        return 'checked', [execution['expected_subset'] + ' All reviewed steps passed together on ' +
+                           refresh['at'][:10] + ' UTC.']
     if output.get('run_alignment') == 'same_day_edition':
         return 'checked', ['Collection passed. The published status matches the repository and keeps an earlier check time from the same UTC day.']
     if latest_check.get('no_sample'):
@@ -415,6 +543,13 @@ def classify(row):
 # Reviewed against the linked public job, keyed to one attempt. Never carry a
 # diagnosis into a rerun. The report publishes fixed prose, never raw log text.
 REVIEWED_FAILURES = {
+    ('jsdyer/abusepulse', 50700047268, 1): (156446578822, 'Both CRTC report indexes returned HTTP 403 to GitHub. The published date can reflect an independent check.'),
+    ('jsdyer/recallradar', 50690697309, 1): (156417074543, 'The Transport Canada seat notice check returned HTTP 403. The earlier review date still applies.'),
+    ('jsdyer/lobbytrail', 50691468479, 1): (156419506562, 'Both GitHub downloads of the federal lobbying export returned HTTP 403.'),
+    ('jsdyer/beachsheet', 50689309765, 1): (156412618286, 'The Metro Vancouver beach site request timed out while retrieving the station list.'),
+    ('jsdyer/lawdelta', 50699478076, 1): (156444796517, 'The source capture returned HTTP 502. The previous edition was retained.'),
+    ('jsdyer/exportneighbours', 50675390450, 1): (156368648571, 'WTO Time Series returned HTTP 500. Check the provider before changing the key.'),
+    ('jsdyer/schoolcompass', 50702926661, 1): (156455752941, 'The directory download returned HTTP 503. The previous publication remains available.'),
     ('jsdyer/gc-domain-graveyard', 48529628291, 1): (149093353640, 'The Library and Archives Canada highlights failed the format check again. Check the response for missing entries or a changed layout.'),
     ('jsdyer/abusepulse', 48521008209, 1): (149063431794, 'The CRTC refused the English and French report requests from GitHub (HTTP 403).'),
     ('jsdyer/lobbytrail', 48509346865, 1): (149023300429, 'The federal lobbying registry refused both download attempts from GitHub (HTTP 403).'),
@@ -575,7 +710,10 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or bool(daily) or repo in ('jsdyer/documenttrail', 'jsdyer/highwayframe', 'jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
+    needs_document = (repo, workflow) in {('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
+                                          ('jsdyer/headlinevault', 'pages.yml'),
+                                          ('jsdyer/weatherarchive', 'uk.yml'), ('jsdyer/fuelwindow', 'pages.yml')}
+    reread = fresh or bool(daily) or needs_document or repo in ('jsdyer/documenttrail', 'jsdyer/highwayframe', 'jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -628,12 +766,32 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'], now)
         except (KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
-    if repo in ('jsdyer/dincompare', 'jsdyer/inspectiontrail') and checks:
+    if (repo in ('jsdyer/beachsheet', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (repo, workflow) == ('jsdyer/fuelwindow', 'pages.yml')) and checks:
         try:
             if repo == 'jsdyer/dincompare':
                 doc = documents.request('GET', 'https://coolcode.ca/dincompare/data/coverage/status.json', public=True)
                 flags = [(name, doc[key + '_retained'], doc[key + '_checked_at'])
                          for key, name in [('sk', 'Saskatchewan'), ('nb', 'New Brunswick')]]
+            elif repo == 'jsdyer/beachsheet':
+                doc = documents.documents['https://coolcode.ca/beachsheet/data/status.json']
+                # Earlier captures have neither metadata field. Verify the
+                # retained date against the separately published archive.
+                flags = []
+                if 'metro_retained' in doc or 'metro_checked_at' in doc:
+                    archive = documents.documents['https://coolcode.ca/beachsheet/data/metro-vancouver.json']
+                    if doc['metro_checked_at'] != archive['checked']:
+                        raise ValueError('Different Metro Vancouver editions')
+                    at = wd.timestamp(doc['metro_checked_at']) if 'T' in doc['metro_checked_at'] else dt.datetime.combine(
+                        dt.date.fromisoformat(doc['metro_checked_at']), dt.time(), tzinfo=wd.UTC)
+                    flags = [('Metro Vancouver', doc['metro_retained'], wd.stamp(at))]
+            elif repo == 'jsdyer/fuelwindow':
+                doc = documents.documents['https://coolcode.ca/fuelwindow/data/prices.json']
+                labels = {'ns': 'Nova Scotia', 'pei': 'Prince Edward Island', 'nb': 'New Brunswick'}
+                # The configured freshness probes read the provincial rows by position.
+                if ([s['id'] for s in doc['sources']] != list(labels)
+                        or any(s['status'] not in ('ok', 'retained') for s in doc['sources'])):
+                    raise ValueError
+                flags = [(labels[s['id']], s['status'] == 'retained', s['checked_at']) for s in doc['sources']]
             else:
                 doc = documents.request('GET', 'https://coolcode.ca/inspectiontrail/data/quebec-status.json', public=True)
                 flags = [('Québec food convictions', doc['retained'], doc['checked_at'])]
@@ -710,7 +868,10 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             matched = [c for c, _ in early if matches_daily_edition(http, documents, row, c, collection_start)]
             if matched:
                 row['output']['same_day_checks'] = [c['label'] for c in matched]
-            older = [c['label'] for c, p in early if c not in matched
+            for c, p in early:
+                if reason := reuse_reason(row, p, c, collection_start, documents):
+                    c['reuse'] = reason
+            older = [c['label'] for c, p in early if c not in matched and not c.get('reuse')
                      if not isinstance(p.get('cache_max_age_seconds'), (int, float))
                      or (collection_start - wd.timestamp(c['timestamp'])).total_seconds() > p['cache_max_age_seconds']]
             if older:
@@ -720,7 +881,9 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                 row['output']['run_alignment'] = 'same_day_edition'
             else:
                 row['output']['run_alignment'] = 'permitted_cache'
-                row['output']['cache_max_age_seconds'] = min(p['cache_max_age_seconds'] for c, p in early)
+                windows = [p['cache_max_age_seconds'] for c, p in early if not c.get('reuse')]
+                if windows:
+                    row['output']['cache_max_age_seconds'] = min(windows)
         elif any(c['precision'] == 'date' for c in checks):
             row['output']['run_alignment'] = 'date_only'
         else:
@@ -771,6 +934,9 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             row['output']['note'] = 'Official catalogue checked; next archive is awaiting publication'
     if checks and all(c.get('cached') for c in checks) and (previous or {}).get('output', {}).get('note'):
         row['output']['note'] = previous['output']['note']
+    if subset := expected_subset(row, documents):
+        row['execution']['expected_subset'] = subset
+        row['execution'].pop('incomplete_due_check', None)
     row['status'], row['reasons'] = classify(row)
     return row
 

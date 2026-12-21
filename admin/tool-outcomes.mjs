@@ -85,7 +85,7 @@ export function diagnosis(row) {
   if(details||job?.http_codes?.length){
     const why=details||'The failed job reported HTTP '+job.http_codes.join(', ')+'. '+(step||'');
     const next=/403/.test(why)?'Check access if denials continue. A separate download can update the site while GitHub remains blocked.':
-      /502|503|504/.test(why)?'Compare the next run and check the reported service if this repeats.':
+      /HTTP 5\d\d|timed out/i.test(why)?'Compare the next run and check the reported service if this repeats.':
       'Check the original file or page if this repeats. Keep validation in place until the source is complete.';
     return issue(details?'source':'inspect',why,next);
   }
@@ -209,6 +209,7 @@ export function renderOutcome(row, catalog=[]) {
     extra.append(node('p',(row.repo==='jsdyer/lastmilepercentile' && row.workflow==='nightly.yml'?'Sample jobs':'Reviewed steps')+' in the latest run · '+readable(reviewed.status)));
     const steps=node('ul');
     for(const step of reviewed.steps || [])steps.append(node('li',step.name+' · '+readable(step.conclusion)));
+    if(reviewed.refresh_job_skipped)steps.append(node('li','Refresh job · skipped'));
     for(const name of reviewed.missing_steps || [])steps.append(node('li',name+' · no matching step'));
     if(steps.children.length)extra.append(steps);
   }
@@ -249,6 +250,7 @@ export function renderOutcome(row, catalog=[]) {
     p.append(url ? link(check.label,url) : node('span',check.label));
     p.append(' · ' + (check.timestamp ? time(check.precision==='date' ? check.timestamp.slice(0,10) : check.timestamp) : readable(check.error || check.status)));
     if (check.precision==='date') p.append(' (date only)');
+    if (check.reuse) p.append(' · '+check.reuse);
     if (check.cached && check.read_at) p.append(' · metadata last read ' + time(check.read_at));
     if (Number.isFinite(check.max_age_seconds)) p.append(' · allowed age ' + (check.max_age_seconds >= 86400 ? Math.round(check.max_age_seconds/86400*10)/10 + ' days' : Math.round(check.max_age_seconds/3600*10)/10 + ' hours'));
     output.append(p);
@@ -256,7 +258,12 @@ export function renderOutcome(row, catalog=[]) {
   for(const source of row.output.sources || [])if(source.status!=='ok')output.append(node('p','Source '+source.name+': '+source.detail));
   if (row.output.same_day_checks?.length) output.append(node('p',
     row.output.same_day_checks.join(', ')+' · The collection and save steps passed. The live status file matches GitHub. This collector keeps the earlier time when records are unchanged on the same UTC day.'));
-  if (row.output.run_alignment==='permitted_cache') output.append(node('p','The saved snapshot was within the permitted '+Math.round(row.output.cache_max_age_seconds/3600*10)/10+'-hour cache window when the run started. This does not claim a new download.'));
+  if (row.output.run_alignment==='permitted_cache') {
+    const window=row.output.cache_max_age_seconds;
+    output.append(node('p',Number.isFinite(window)?
+      'The saved snapshot was within the permitted '+Math.round(window/3600*10)/10+'-hour cache window when the run started. This does not claim a new download.':
+      'The earlier readings fall within the collection rules shown above. Their original check times still apply.'));
+  }
   else if (row.output.run_alignment==='mixed') output.append(node('p','These source checks still carry an earlier timestamp: '+(row.output.older_checks || []).join(', ')+'. Other timestamped checks aligned with the run or its permitted cache.'));
   else if (row.output.run_alignment==='predates_success') {
     const start=row.execution.collection_started_at || row.execution.latest_collection?.at || row.execution.latest_refresh?.at;

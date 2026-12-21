@@ -147,6 +147,8 @@ class ReferenceChecks(unittest.TestCase):
         doc.update(status='error', checked_at=OLDER)
         self.verify(CLAM,doc)
         self.assertEqual(review_issues(CLAM,doc),['Menu or hours checks that failed · 1'])
+        resource.update(error='SourceCheckError: Access wall; no retry: private text')
+        self.assertEqual(review_issues(CLAM,doc)[-1],'Automated access blocked for 1 check across 1 restaurant')
 
     def test_old_port_schedules_still_count_but_do_not_advance_the_date(self):
         loaded = dict(code='A', season=2027, count=8, status='ok', checked_at=NOW, attempted_at=NOW)
@@ -163,6 +165,15 @@ class ReferenceChecks(unittest.TestCase):
                                  dict(absent, code='HAL',status='unavailable')])
         self.assertEqual(review_issues(PORTS,public)[1:], ['Using the last verified schedule · Sydney',
                         'No verified schedule · Halifax', 'Awaiting publication · Saint John'])
+        retained = dict(held, code='SJN', check_outcome='pending')
+        denied = dict(absent, code='HAL', status='unavailable', check_outcome='policy')
+        hybrid = dict(doc, ports=[loaded, retained, denied])
+        self.verify(PORTS, hybrid, dict(hybrid, failed_count=2, pending_count=0),
+                    dict(hybrid, ports=[dict(loaded, check_outcome='policy'), retained, denied]),
+                    dict(hybrid, ports=[loaded, retained, dict(denied, check_outcome='pending')]))
+        self.assertEqual(review_issues(PORTS,hybrid)[1:], ['Using the last verified schedule · Saint John',
+                        'No verified schedule · Halifax', 'Awaiting publication · Saint John',
+                        'Automated access could not be confirmed. No schedule was requested · Halifax'])
 
     def test_failed_checks_cannot_advance_last_success(self):
         doc = dict(checked=2,failed=1,watched=3,last_success=OLDER,last_attempt=NOW)

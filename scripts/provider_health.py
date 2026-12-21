@@ -123,6 +123,10 @@ def normalize(spec, rows, old, now):
     state=('failed' if blocked else 'pass' if status=='ok' else
            'limited' if status=='optional' else 'review')
     extra={}
+    # Only publish the numeric error code for the matching failed receipt.
+    code=r.get('httpStatus')
+    if status in ERR and type(code) is int and 400<=code<=599:
+        extra['httpStatus']=code
     if key=='AEMET_API_KEY':
         hint=(old if status in ('unreadable','rollback') else r).get('expiryWindow')
         if hint in ('over60','within60','within30','within14','within7','expired','unknown'):

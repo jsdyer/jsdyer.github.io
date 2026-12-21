@@ -65,6 +65,17 @@ function node(tag,text){
   return el;
 }
 
+// Keep error bodies, exception strings and credentials out of the dashboard.
+export function inventoryFailure(status, saved=false){
+  if(status===401)return 'The dashboard session was refused. Sign in again.';
+  if(status===403||status===404)return 'HTTP '+status+'. Check Contents read access to jsdyer/coolcode-admin and the daily inventory file.'+
+    (saved?' A saved session uses the permissions of its original token.':'');
+  if(status===429)return 'HTTP 429. Wait for the request limit to reset before refreshing.';
+  if(status>=500&&status<=599)return 'HTTP '+status+'. The inventory request failed. Retry later.';
+  if(status===200)return 'The file did not pass the inventory checks. Verify the latest daily report.';
+  return 'The request did not finish. Retry or open the downloaded report.';
+}
+
 export function initializeInventory(session,titles,notify=()=>{}){
   const el=id=>document.getElementById('inventory-'+id);
   const refresh=el('refresh'),file=el('file'),query=el('query'),filter=el('filter');
@@ -131,6 +142,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
   }
   async function load(selected){
     const seq=++version;
+    let status;
     refresh.disabled=true;
     el('status').textContent='Reading private inventory…';
     try{
@@ -145,8 +157,11 @@ export function initializeInventory(session,titles,notify=()=>{}){
           credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
           signal:AbortSignal.any([session.signal,AbortSignal.timeout(20000)])
         });
+        status=res.status;
         if(!res.ok)throw Error();
+        status=undefined;
         raw=await res.text();
+        status=200;
       }
       if(raw.length>sizeLimit)throw Error();
       const report=readInventory(JSON.parse(raw));
@@ -161,8 +176,9 @@ export function initializeInventory(session,titles,notify=()=>{}){
       if(seq!==version||session.signal.aborted)return;
       snapshot=null;el('body').hidden=true;el('rows').replaceChildren();el('help').open=true;
       el('status').dataset.warning='true';
-      el('status').textContent=selected?'Invalid inventory. Choose the private inventory.json report.':'Private inventory unavailable. Check repository access or open the downloaded report. Provider checks remain available below.';
-      notify({unavailable:true});
+      const reason=selected?'Choose the private inventory.json report.':inventoryFailure(status,session.saved);
+      el('status').textContent=(selected?'Invalid inventory. ':'Private inventory unavailable. ')+reason+' Provider checks remain available below.';
+      notify({unavailable:true,reason});
     }finally{if(seq===version&&!session.signal.aborted)refresh.disabled=false;}
   }
   query.oninput=filter.onchange=reset;
@@ -176,5 +192,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
   },{once:true});
   if(session.saved||session.token)void load();
   else el('status').textContent='Sign in to load the inventory.';
-  return {refresh:()=>load(),setChecks(rows){checks=rows;render();}};
+  // Overview refreshes must not discard a manually opened snapshot in a
+  // session that cannot read the private repo. Refresh inventory still retries.
+  return {refresh:()=>local&&snapshot?render():load(),setChecks(rows){checks=rows;render();}};
 }

@@ -304,8 +304,10 @@ def rail(d):
         return False
     year = re.search(r'/en-grade-crossing-inventory-(20[0-9]{2})(?:-update)?\.csv$',
                      urlsplit(d['download']).path).group(1)
+    # An unchanged inventory keeps its retrieval date when the collector
+    # rechecks the same URL and SHA-256 on a later day.
     if (d['edition'] != f'Transport Canada {year} inventory'
-            or instant(d['checked_at']).date() != date.fromisoformat(d['retrieved'])):
+            or instant(d['checked_at']).date() < date.fromisoformat(d['retrieved'])):
         return False
     mapped, total = 0, 0
     for group in groups:

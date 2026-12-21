@@ -26,7 +26,7 @@ A build key keeps the dashboard styles and modules together. When the dashboard 
 
 [Open API keys](https://coolcode.ca/admin/#api-keys) to search the private inventory by tool, service or credential name. Choose GitHub, Cloudflare or VPS. The location buttons count all references including unconfirmed ones. The header counts confirmed locations separately. The same name in two repositories counts twice. A provider status applies only to its exact service, scope and name.
 
-- **Private inventory** reads the [daily snapshot](https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json) from main. Automatic loading needs Contents read access to the private admin repository. This also works with a saved session. If the token lacks access, open **Access and coverage** and load a downloaded inventory.json locally. Closing the session clears the inventory. Never load a file containing credentials.
+- **Private inventory** reads the [daily snapshot](https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json) from main. Automatic loading needs Contents read access to the private admin repository. A saved sign-in uses the original token permissions. The panel shows the HTTP result separately from provider errors. **Refresh overview** keeps a locally loaded snapshot in the tab. **Refresh inventory** tries GitHub again. Select **Provider unavailable** to isolate upstream failures. HTTP 5xx alone does not establish a credential problem. This also works with a saved session. If the token lacks access, open **Access and coverage** and load a downloaded inventory.json locally. Closing the session clears the inventory. Never load a file containing credentials.
 - **Cloudflare** groups Workers and Pages. Each Pages project lists production and preview bindings separately. **With provider checks** includes production lookups tested by the private daily workflow. After changing a Pages secret, redeploy the affected environment, run [Credential watch](https://github.com/jsdyer/coolcode-admin/actions/workflows/credential-watch.yml) and choose **Refresh inventory**. Preview requires its own verification.
 - **Needs attention** shows checks requiring follow-up, provider dates, pending reviews and unconfirmed locations. The names check date records the last reconciliation. The daily renewal check recalculates deadlines and flags service evidence. A report over 48 hours old needs investigation. After changing credentials, update the private register and compare the next report with the settings.
 - **Inventory only** means the binding has no matching provider check. A VPS health observation describes configuration or feed freshness. A provider shutdown is a service deadline and can require a migration even with valid credentials. A quiet feed does not establish an authentication failure. **Review by** is a reminder to verify the issuer’s policy. Expirations, bounds, estimates, advisory windows and scheduled regenerations are labelled separately in the [private report](https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md).
@@ -178,8 +178,15 @@ unconfirmed. Both run results remain visible.
 Expand **Run details** to distinguish a skipped step from a missing one. A
 partial run shows which steps passed, which were skipped and, when known,
 the date of the earlier run that passed all reviewed collection steps.
-The report keeps partial runs under **Limited verification** unless there
-is a stronger warning. For a missing step, compare the workflow revision
+The report normally keeps partial runs under **Limited verification**.
+Air Pair, FX Receipt and Headline Vault intentionally skip specific work
+on a push. To recognize that pattern the monitor requires the expected
+job or steps, a successful full scheduled or manual run since the due time,
+and current published evidence. A scheduled UK Weather Archive run can
+reuse a midnight grid only when a full run saved that UTC day's grid, the
+grid check passed and both latest model timestamps align with the later run.
+The earlier full run and the latest skipped work remain visible separately.
+For a missing step, compare the workflow revision
 used by that run with the current step names before retrying.
 
 When GitHub records a scheduled or manual run after the due time but the run
@@ -196,6 +203,20 @@ BankRate Lab runs on weekdays. The published snapshot has a 74-hour limit
 to cover Friday through Monday's two-hour grace period. The separate missed-run
 check still follows every weekday deadline. An older snapshot after a successful
 run can still trigger a verification warning.
+
+**Dates, counts and evidence** identifies earlier readings that meet a
+collector's reuse rules. BankRate Lab can reuse a successful Thai reading
+on pushes after a successful weekday check. Bid Window checks Chile and
+Nigeria every seven UTC dates. Gov Grade's performance captures follow
+the Sunday 07:43 UTC interval. Both Grid Pulse AESO tables must match the
+run's date in UTC and Alberta. Headline Vault verifies the expected 12
+complete weeks. Only scheduled NSW FuelCheck runs reuse readings less
+than 12 hours old. The separate Canadian fuel price workflow reports
+each province marked as retained, even if the overall build passed.
+Grid Pulse reuses a two-table AESO capture only within the same UTC and Alberta calendar dates.
+Beach Sheet compares its Metro Vancouver check date to the archived series
+and reports a retained copy even when the other cities refresh.
+These rules keep the original check dates and published age limits.
 
 Gambling Regulator Watch lists the registers that kept earlier records and
 their last successful dates. Missing register dates, incomplete notice indexes

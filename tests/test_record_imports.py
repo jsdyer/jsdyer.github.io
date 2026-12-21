@@ -136,6 +136,13 @@ class RecordChecks(unittest.TestCase):
                       dict(good,postmasters=dict(direct,state='signed')))
         self.examples('strikewatch/data/status.json',good,bad,
                       dict(good,porter=dict(direct,state='changed')),dict(good,porter=dict(direct,state='unavailable')))
+        url = 'https://coolcode.ca/strikewatch/data/status.json'
+        denied = dict(direct, state='unavailable', httpStatus=403, lastVerifiedAt=None)
+        self.assertEqual(check_import('strikewatch', url, dict(good, porter=denied)),
+                         ['Porter pilots · Direct source returned HTTP 403.'])
+        for invalid in [dict(denied, httpStatus='provider message'), dict(denied, httpStatus=200),
+                        dict(denied, httpStatus=600), dict(direct, state='tentative', httpStatus=503)]:
+            self.assertTrue(check_import('strikewatch', url, dict(good, porter=invalid))[0].startswith('Check '))
 
     def test_listing_gap_separate_from_broken_hash(self):
         row=dict(id='oic-75',date='2025-12-01',year='2025',listing_date='2025-12-01',date_basis='listing date')

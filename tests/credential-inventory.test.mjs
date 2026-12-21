@@ -58,3 +58,14 @@ test('overdue, missing and urgent private reports are visible even when provider
   assert.match(failure.warning,/Pages production check failed/);
   assert.doesNotMatch(failure.text,/No credential failures/);
 });
+
+test('private report errors describe the request without exposing any response body',async()=>{
+  const {inventoryFailure}=await import('../admin/credential-inventory.mjs');
+  assert.match(inventoryFailure(401),/Sign in/);
+  assert.match(inventoryFailure(403,true),/original token/);
+  assert.match(inventoryFailure(404),/Contents read/);
+  assert.match(inventoryFailure(429),/limit/);
+  assert.match(inventoryFailure(502),/Retry later/);
+  assert.match(inventoryFailure(200),/inventory checks/);
+  assert.match(inventoryFailure(),/did not finish/);
+});

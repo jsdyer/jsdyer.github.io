@@ -90,6 +90,11 @@ def check_outcomes(browser, base, screenshots):
         page.get_by_label('Outcome results').select_option('')
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(2)
         expect(page.locator('#outcomes-body')).to_contain_text('Date-only evidence cannot identify')
+        good['output']['run_alignment']='permitted_cache'
+        good['output']['checks'][0]['reuse']='Captured since the latest Sunday 07:43 UTC check was due.'
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).to_contain_text('Captured since the latest Sunday')
+        expect(page.locator('#outcomes-body')).not_to_contain_text('NaN-hour')
         page.get_by_label('Find tool outcome').fill('Lobby')
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(1)
         for width in (1440,390):

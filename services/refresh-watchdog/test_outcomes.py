@@ -2,6 +2,7 @@ import base64
 import json
 import copy
 import datetime as dt
+from pathlib import Path
 import unittest
 import watchdog as wd
 from report_outcomes import assemble, classify, observe
@@ -790,12 +791,15 @@ class ReviewedOutcomeTests(unittest.TestCase):
     def test_port_coverage_distinguishes_pending_missing_and_retained(self):
         class Ports(HTTP):
             state = 'pending'
+            outcome = None
             def request(self, method, path, **kwargs):
                 result = super().request(method, path, **kwargs)
                 if kwargs.get('public'):
                     result.update(configured_port_count=3, ports=[
                         dict(code='VAN', status='unavailable' if self.state == 'retained' else 'ok'), dict(code='CHT', status='pending'),
                         dict(code='HAL', status=self.state, checked_at=self.stamp, targeted_checked_at=self.stamp)])
+                    if self.outcome:
+                        result['ports'][-1]['check_outcome'] = self.outcome
                 return result
         target = copy.deepcopy(TARGET)
         target['repo'] = 'jsdyer/portwindow'
@@ -808,12 +812,21 @@ class ReviewedOutcomeTests(unittest.TestCase):
         missing = observe(target, [], NOW, http, pending)
         self.assertEqual(missing['status'], 'limited')
         self.assertIn('Halifax', missing['reasons'][0])
+        http.outcome = 'policy'
+        blocked = observe(target, [], NOW, http, missing)
+        self.assertEqual(blocked['status'], 'limited')
+        self.assertEqual(blocked['output']['port_coverage']['policy'], ['Halifax'])
+        self.assertIn('stopped before requesting the schedule', blocked['reasons'][0])
+        http.state = 'ok'
+        self.assertTrue(observe(target, [], NOW, http, blocked)['output']['source_status_error'])
         http.state = 'retained'
+        http.outcome = 'pending'
         retained = observe(target, [], NOW, http, missing)
         self.assertEqual(retained['status'], 'attention')
         self.assertIn('earlier schedules for Halifax', retained['reasons'][0])
         self.assertIn('No readable schedule for Vancouver.', retained['reasons'])
         self.assertEqual(retained['output']['port_coverage']['targeted'][0]['area'], 'Halifax')
+        self.assertIn('Halifax', retained['output']['port_coverage']['pending'])
         self.assertNotIn('targeted', missing['output']['port_coverage'])
         http.state = 'unexpected'
         invalid = observe(target, [], NOW, http, retained)
@@ -856,6 +869,177 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertFalse(next_row['output']['checks'][0]['cached'])
         self.assertEqual(next_row['counts'][0]['value'],9)
 
+
+
+class CollectorCadenceTests(unittest.TestCase):
+    def setUp(self):
+        self.targets = json.loads(Path(__file__).with_name('targets.json').read_text())['targets']
+
+    def test_reuse_is_scoped_to_each_source_and_date_boundary(self):
+        from report_outcomes import PublicDocuments, reuse_reason
+        documents = PublicDocuments(None)
+        start = wd.timestamp('2026-12-20T19:00:00Z')
+        ex = dict(latest_refresh=dict(conclusion='success', event='schedule', at='2026-12-18T14:00:00Z'),
+                  due_at='2026-12-18T12:23:00Z')
+        def permits(repo, path, checked, event='schedule', field='checked', doc=None, workflow='pages.yml'):
+            ex['latest_collection'] = dict(conclusion='success', event=event)
+            row = dict(repo='jsdyer/' + repo, workflow=workflow, execution=ex)
+            url = f'https://coolcode.ca/{repo}/{path}'
+            documents.documents[url] = doc
+            check = dict(url=url, timestamp=checked, status='fresh')
+            return reuse_reason(row, dict(json_path=[field]), check, start, documents)
+        for country in ('chile', 'nigeria'):
+            self.assertTrue(permits('bidwindow', f'sources/{country}.json', '2026-12-14T00:00:00Z'))
+            self.assertFalse(permits('bidwindow', f'sources/{country}.json', '2026-12-13T23:59:59Z'))
+        self.assertFalse(permits('bidwindow', 'data/status.json', '2026-12-20T18:00:00Z'))
+        for product in ('crux', 'pagespeed'):
+            self.assertTrue(permits('govgrade', 'performance/captures/freshness.json', '2026-12-20T07:43:00Z', field=product))
+            self.assertFalse(permits('govgrade', 'performance/captures/freshness.json', '2026-12-20T07:42:59Z', field=product))
+        def nsw(checked, event):
+            return permits('fuelwindow', 'data/nsw.json', checked, event, workflow='fuelcheck.yml')
+        self.assertTrue(nsw('2026-12-20T07:00:01Z', 'schedule'))
+        self.assertFalse(nsw('2026-12-20T07:00:00Z', 'schedule'))
+        self.assertFalse(nsw('2026-12-20T18:00:00Z', 'workflow_dispatch'))
+        def thai(checked, event, status='ok'):
+            return permits('bankrates', 'thailand.json', checked, event, doc=dict(
+                status=status, checkedAt=checked, lastSuccessAt=checked))
+        self.assertTrue(thai('2026-12-20T02:12:30Z', 'push'))
+        self.assertFalse(thai('2026-12-18T13:59:59Z', 'push'))
+        self.assertFalse(thai('2026-12-20T02:12:30Z', 'schedule'))
+        self.assertFalse(thai('2026-12-20T02:12:30Z', 'push', 'invalid'))
+        def aeso(checked, tables=2):
+            return permits('gridpulse', 'market-data/captures/aeso.json', checked,
+                           doc=dict(source='aeso', tables=[{}] * tables))
+        self.assertTrue(aeso('2026-12-20T07:00:00Z'))
+        self.assertFalse(aeso('2026-12-20T05:59:59Z'))  # Previous date in Alberta.
+        self.assertFalse(aeso('2026-12-20T07:00:00Z', tables=1))
+        self.assertFalse(aeso('2026-12-19T23:59:59Z'))
+        for through in ('2026-12-13', '2026-12-06'):
+            allowed = permits('headlinevault', 'coverage/captures/freshness.json',
+                              '2026-12-17T12:30:25Z', doc=dict(through=through, weeks=12))
+            self.assertEqual(bool(allowed), through == '2026-12-13')
+
+    def test_push_requires_expected_job_or_step_and_successful_full_refresh(self):
+        for slug in ('fxreceipt', 'airpair', 'headlinevault'):
+            with self.subTest(slug=slug):
+                target = next(t for t in self.targets if t['repo'] == 'jsdyer/' + slug and t['workflow'] == 'pages.yml')
+                target = dict(target, freshness=TARGET['freshness'], crons=['0 * * * *'])
+                names = target['collection_steps']
+                class Push(StepEvidence):
+                    event = 'push'
+                    expected = True
+                    def request(self, method, path, **kwargs):
+                        result = super().request(method, path, **kwargs)
+                        if '/runs?' in path:
+                            result['workflow_runs'][0]['event'] = self.event
+                        if '/jobs?' in path:
+                            steps = [dict(name=name, conclusion=self.refresh_step) for name in names]
+                            result['jobs'][0]['steps'] = steps
+                            if '/43/' in path:
+                                for step in steps:
+                                    step['conclusion'] = 'success'
+                                if slug == 'airpair':
+                                    steps.pop(0)
+                                    if self.expected:
+                                        result['jobs'].append(dict(name='refresh', conclusion='skipped'))
+                                else:
+                                    skip = 1 if slug == 'headlinevault' else 0
+                                    steps[skip if self.expected else 1 - skip]['conclusion'] = 'skipped'
+                        return result
+                http = Push(refresh_step='success')
+                row = observe(target, [], NOW, http)
+                self.assertEqual(row['status'], 'checked', row['reasons'])
+                self.assertIn('push', row['reasons'][0])
+                self.assertEqual(row['execution']['latest_collection']['id'], 42)
+                self.assertNotEqual(row['execution']['latest_step_check']['status'], 'success')
+                http.expected = False
+                self.assertEqual(observe(target, [], NOW, http)['status'], 'limited')
+                http.expected, http.event = True, 'schedule'
+                self.assertEqual(observe(target, [], NOW, http)['status'], 'limited')
+                self.assertEqual(observe(target, [], NOW, Push())['status'], 'attention')
+                self.assertEqual(observe(target, [], NOW, Push(refresh_step='success', stamp='2026-11-24T11:03:00Z'))['status'], 'limited')
+
+    def test_second_uk_run_requires_current_grid_and_both_new_model_checks(self):
+        target = next(t for t in self.targets if t['repo'] == 'jsdyer/weatherarchive' and t['workflow'] == 'uk.yml')
+        now = wd.timestamp('2026-12-20T22:00:00Z')
+        class UK(HTTP):
+            grid = '2026-12-20T00:00:00Z'
+            model = '2026-12-20T19:35:24Z'
+            gate = 'success'
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    return dict(checked='2026-12-20T06:00:07Z', run=self.grid,
+                                MAP_IMAGES=dict(checked='2026-12-20T19:35:24Z'), MODELS=dict(checked=self.model))
+                if '/runs?' in path:
+                    return dict(workflow_runs=[dict(id=i, created_at=at, head_branch='main', event='schedule',
+                                                    status='completed', conclusion='success')
+                                               for i, at in [(2, '2026-12-20T19:35:10Z'), (1, '2026-12-20T05:58:11Z')]])
+                if '/jobs?' in path:
+                    steps = [dict(name=name, conclusion='success') for name in target['collection_steps']]
+                    if '/2/' in path:
+                        steps[0]['started_at'] = '2026-12-20T19:35:24Z'
+                        steps[1]['conclusion'] = 'skipped'
+                        steps.append(dict(name='Check for a new UK midnight precipitation file', conclusion=self.gate))
+                    return dict(jobs=[dict(steps=steps)])
+                return super().request(method, path, **kwargs)
+        http = UK()
+        row = observe(target, [], now, http)
+        self.assertEqual(row['status'], 'checked', row['reasons'])
+        self.assertEqual(row['execution']['latest_collection']['id'], 1)
+        self.assertEqual(row['execution']['latest_step_check']['status'], 'partial')
+        previous = copy.deepcopy(row)
+        previous['execution']['latest_step_check'].pop('rain_gate_passed')
+        previous['execution']['latest_step_check'].pop('models_started_at')
+        self.assertEqual(observe(target, [], now, http, previous)['status'], 'checked')
+        for field, value in [('model','2026-12-20T07:00:00Z'), ('grid','2026-12-19T00:00:00Z'), ('gate','skipped')]:
+            http = UK()
+            setattr(http, field, value)
+            self.assertEqual(observe(target, [], now, http)['status'], 'limited', field)
+
+    def test_beach_retention_checks_the_date_in_both_published_files(self):
+        target = next(t for t in self.targets if t['repo'] == 'jsdyer/beachsheet')
+        class Beach(HTTP):
+            metro = '2026-11-23'
+            flag = True
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    if path.endswith('/metro-vancouver.json'):
+                        return dict(checked=self.metro)
+                    status = dict(checked_at=self.stamp)
+                    if self.flag is not None:
+                        status.update(metro_checked_at='2026-11-23',metro_retained=self.flag)
+                    return status
+                if '/jobs?' in path:
+                    return dict(jobs=[dict(steps=[dict(name=target['collection_steps'][0], conclusion='success')])])
+                return super().request(method,path,**kwargs)
+        http = Beach()
+        row = observe(target, [], NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_areas'], ['Metro Vancouver'])
+        http.metro = '2026-11-22'
+        self.assertTrue(observe(target, [], NOW, http)['output']['source_status_error'])
+        http.flag = None
+        self.assertNotIn('source_status_error', observe(target, [], NOW, http)['output'])
+
+    def test_fuel_retention_is_explicit_even_inside_timestamp_tolerance(self):
+        target = next(t for t in self.targets if t['repo'] == 'jsdyer/fuelwindow' and t['workflow'] == 'pages.yml')
+        class Fuel(HTTP):
+            status = 'retained'
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    return dict(checked_at=self.stamp, sources=[dict(id=key, checked_at=self.stamp,
+                                status='ok' if key == 'ns' else self.status) for key in ('ns', 'pei', 'nb')])
+                if '/jobs?' in path:
+                    return dict(jobs=[dict(steps=[dict(name=target['collection_steps'][0], conclusion='success')])])
+                return super().request(method, path, **kwargs)
+        http = Fuel()
+        row = observe(target, [], NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_areas'], ['Prince Edward Island', 'New Brunswick'])
+        http.status = 'unknown'
+        self.assertTrue(observe(target, [], NOW, http)['output']['source_status_error'])
+        http.status = 'ok'
+        self.assertEqual(observe(target, [], NOW, http)['status'], 'checked')
 
 
 class FailedJobEvidenceTests(unittest.TestCase):

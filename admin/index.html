@@ -60,7 +60,7 @@
 <h3 id="api-checks">Provider checks</h3>
 <div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
 <p class="desk-note">A tool may still show an older result after collection fails. Times below describe provider checks. A delayed report, an older receipt or a working page cannot clear a rejected key.</p>
-<div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>
+<div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="upstream">Provider unavailable</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>
 <label>Provider, tool or secret name <input type="search" autocomplete="off" id="api-search"></label></div>
 <div id="api-results"></div>
 <p>After replacing a GitHub secret, run the linked collector. The mobility and reference Workers check their configured keys every six hours. Read latest receipts loads published results without making a new provider call. <a href="#outcomes">Check GitHub now</a> updates the saved verification history. Never paste a credential into this page.</p>

@@ -113,6 +113,7 @@ The hourly monitor reads published files. Keep these checks separate from the mo
 | Care Compass | Inconsistent regional totals, retained source dates or Ontario phone status | Check the affected province and the date on each vacancy report. A successful fetch cannot confirm space today. |
 | Business Bench | Disagreement between the Canada industry count and the regional breakdown | Compare matching NAICS and area codes across ISED files. |
 | Import Trail | Missing trade years or product totals that disagree with the year lists | Reconcile each workbook separately. A firm may be listed in several countries. |
+| Rail Crossings | Inventory year, date order, provincial filenames or mapped totals disagree | Compare the edition with the CSV filename. A later check of the same URL and checksum keeps the original retrieval date. A check before retrieval still needs review. |
 | IRCC Processing Time History | Program totals that disagree with published durations plus unavailable responses | Check country and program together. Preserve an explicit unavailable response separately from a missing row. |
 | Canadian Grocery Price Comparison | Repeated vectors, inconsistent months or observations that disagree with geographic coverage | Compare each product, area, vector and month in the Statistics Canada table, including withheld observations. |
 

@@ -136,6 +136,12 @@ class TransportChecks(unittest.TestCase):
                    dict(doc, groups=[dict(bc, points=on['points']),on]),
                    dict(doc, groups=[dict(bc, mapped=3),dict(on, mapped=1)]),
                    dict(doc, groups=[bc,dict(on, mapped=2)]), dict(doc, edition='Transport Canada 2024 inventory'))
+        rechecked = dict(doc, checked_at='2026-05-16T15:26:27+00:00')
+        self.check('railcrossings/data/index.json', rechecked,
+                   dict(rechecked, retrieved='2026-05-17'),
+                   dict(rechecked, retrieved='invalid'),
+                   dict(rechecked, checked_at='2026-05-16T15:26:27'),
+                   dict(rechecked, source_sha256='bad'))
 
     def test_capture_indexes_allow_unchanged_events_but_reconcile_filename_and_source(self):
         for province, origin in ROADS.items():

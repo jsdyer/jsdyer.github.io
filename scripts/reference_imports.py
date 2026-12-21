@@ -286,8 +286,17 @@ def port_schedules(d):
     if attempts.keys() - {'ok', 'retained', 'unavailable', 'pending'}:
         return False
     seasons, checked = set(), []
+    # A release notice can coexist with a retained schedule. It counts as
+    # pending in the collector totals, while the earlier calls stay visible.
+    outcomes = {'ok': (), 'retained': ('pending', 'policy', 'download', 'validation'),
+                'unavailable': ('policy', 'download', 'validation'), 'pending': ('pending',)}
+    retained_pending = 0
     latest = instant(d['attempted_at'])
     for p in rows:
+        if 'check_outcome' in p and p['check_outcome'] not in outcomes[p['status']]:
+            return False
+        if p['status'] == 'retained' and p.get('check_outcome') == 'pending':
+            retained_pending += 1
         attempted = instant(p['attempted_at'])
         if attempted > latest:
             return False
@@ -301,13 +310,14 @@ def port_schedules(d):
             return False
     # Last-good schedules still contribute their calls to the published
     # tally. Only the oldest available port defines this comparison's age.
-    failed = attempts['retained'] + attempts['unavailable']
+    failed = attempts['retained'] + attempts['unavailable'] - retained_pending
+    pending = attempts['pending'] + retained_pending
     return (bool(checked) and min(checked) == instant(d['checked_at']) and digest(d['sha256'])
             and sorted(seasons) == d['seasons'] and len(checked) == count(d['port_count'])
             and sum(p['count'] for p in rows) == count(d['count'])
             and attempts['ok'] == count(d['successful_count']) and failed == count(d['failed_count'])
-            and attempts['pending'] == count(d['pending_count'])
-            and d['state'] == ('partial' if failed or attempts['pending'] else 'ok'))
+            and pending == count(d['pending_count'])
+            and d['state'] == ('partial' if failed or pending else 'ok'))
 
 
 def review_issues(path, d):
@@ -317,10 +327,20 @@ def review_issues(path, d):
         statuses = Counter(r['status'] for source in d['sources'] for r in source['resources'])
         if statuses['error']:
             issues.append(f"Menu or hours checks that failed · {statuses['error']}")
+            # Count access failures without exposing response titles or URLs.
+            blocked = [sum(r['status'] == 'error' and
+                           str(r.get('error', '')).startswith('SourceCheckError: Access wall; no retry:')
+                           for r in source['resources']) for source in d['sources']]
+            if sum(blocked):
+                sites = sum(bool(n) for n in blocked)
+                issues.append(f"Automated access blocked for {sum(blocked)} check{'s' if sum(blocked) != 1 else ''} across {sites} restaurant" +
+                              ("s" if sites != 1 else ""))
         if statuses['needs_review']:
             issues.append(f"Menu or hours sources awaiting review · {statuses['needs_review']}")
     if path == PORTS and d['state'] == 'partial':
         statuses = Counter(row['status'] for row in d['ports'])
+        statuses['pending'] += sum(row['status'] == 'retained' and row.get('check_outcome') == 'pending'
+                                   for row in d['ports'])
         parts = [f"{statuses[key]} {description}" for key, description in
                  [('retained', 'kept from earlier checks'), ('unavailable', 'unavailable'), ('pending', 'pending')]
                  if statuses[key]]
@@ -329,9 +349,13 @@ def review_issues(path, d):
                  'CHT':'Charlottetown', 'SJN':'Saint John', 'SYD':'Sydney', 'LOU':'Louisbourg'}
         for state, label in [('retained','Using the last verified schedule'), ('unavailable','No verified schedule'),
                              ('pending','Awaiting publication')]:
-            ports = [names[row['code']] for row in d['ports'] if row['status'] == state and row['code'] in names]
+            ports = [names[row['code']] for row in d['ports'] if row['code'] in names and
+                     (row['status'] == state or (state == 'pending' and row.get('check_outcome') == 'pending'))]
             if ports:
                 issues.append(label + ' · ' + ', '.join(ports))
+        policy = [names[row['code']] for row in d['ports'] if row['code'] in names and row.get('check_outcome') == 'policy']
+        if policy:
+            issues.append('Automated access could not be confirmed. No schedule was requested · ' + ', '.join(policy))
     return issues
 
 
