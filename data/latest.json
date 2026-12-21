@@ -1,76 +1,154 @@
 {
-  "checked": "2026-12-20T22:37:13Z",
+  "checked": "2026-12-21T03:35:17Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-20T22:37:13Z",
+      "ok": "2026-12-21T03:35:17Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-9523b26eb575a1eaf9",
+      "tool": "borderpulse",
+      "when": "2026-12-21T01:47:00Z",
+      "kind": "Border wait reported",
+      "title": "Lacolle: Route 221 reported a 30-minute traveller wait",
+      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 22 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-20#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-21T03:35:17Z"
+    },
+    {
+      "id": "item-9a8b272a76c1873ffb",
+      "tool": "buoybench",
+      "when": "2026-12-21T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 3.9 m at La Have Bank",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.90 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261221/WXO-DD/observations/swob-ml/marine/moored-buoys/20261221/4400150/2026-12-21-0105-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-21T03:35:17Z"
+    },
+    {
+      "id": "item-cbd403e9adbcc88bb7",
+      "tool": "buoybench",
+      "when": "2026-12-21T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.3 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.40 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261221/WXO-DD/observations/swob-ml/marine/moored-buoys/20261221/4400258/2026-12-21-0105-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-21T03:35:17Z"
+    },
+    {
+      "id": "item-ce95be762b9e7302c2",
+      "tool": "dockdiary",
+      "when": "2026-12-20T23:50:23Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Isabella St / Church St went from 0 to 24 available bikes",
+      "detail": "Dec 20 at 17:29 EST · 0 bikes, 27 return spaces. Dec 20 at 18:50 EST · 24 bikes, 3 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=26edc0f88e4e012ab0d9930c725d5fba#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-21T03:35:17Z"
+    },
+    {
+      "id": "item-28f6137b429d7a5f9b",
+      "tool": "buoybench",
+      "when": "2026-12-20T22:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.2 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.30 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261220/WXO-DD/observations/swob-ml/marine/moored-buoys/20261220/4400258/2026-12-20-2205-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-20T21:31:14Z"
+    },
+    {
+      "id": "item-81074b17b9cdde272f",
+      "tool": "borderpulse",
+      "when": "2026-12-20T21:14:00Z",
+      "kind": "Border wait reported",
+      "title": "Lacolle: Route 221 reported a 60-minute traveller wait",
+      "detail": "At 2026-12-20 16:14 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 114 saved numeric reports for 2026-12-20 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-20#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 4,
+      "first": "2026-12-21T03:35:17Z"
+    },
     {
       "id": "item-e93f076cdb3c1ec0fd",
       "tool": "buoybench",
@@ -85,19 +163,6 @@
       "first": "2026-12-20T21:31:14Z"
     },
     {
-      "id": "item-28f6137b429d7a5f9b",
-      "tool": "buoybench",
-      "when": "2026-12-20T19:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.1 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.30 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261220/WXO-DD/observations/swob-ml/marine/moored-buoys/20261220/4400258/2026-12-20-1905-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-20T21:31:14Z"
-    },
-    {
       "id": "item-8155478d03ee98bf15",
       "tool": "dockdiary",
       "when": "2026-12-20T16:19:26Z",
@@ -109,19 +174,6 @@
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-20T21:31:14Z"
-    },
-    {
-      "id": "item-dd0b826b8363bbd3d4",
-      "tool": "dockdiary",
-      "when": "2026-12-20T15:49:04Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · St-Urbain / Laurier went from 19 to 0 available return spaces",
-      "detail": "Dec 20 at 09:53 EST · 0 bikes, 19 return spaces. Dec 20 at 10:49 EST · 17 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=f5252d0ea9c2fd8fb6fe88937a212b61#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-20T09:30:32Z"
     },
     {
       "id": "item-9d2ef5d175494e02f9",
@@ -4696,32 +4748,6 @@
       "url": "/hotspotledger/?a=nb&b=west",
       "source": "https://ebird.org/checklist/S412482142",
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f90d7891a0343dc0da",
-      "tool": "hotspotledger",
-      "when": "2026-11-21T16:32:00Z",
-      "kind": "Bird checklist",
-      "title": "Iona Beach · Snow Goose count of 150",
-      "detail": "An eBird checklist in Richmond reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=west&b=east",
-      "source": "https://ebird.org/checklist/S412168204",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3fbcf2a56c4f0cb8c5",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-21",
-      "kind": "Notice updated",
-      "title": "Apache security advisory",
-      "detail": "Canada’s Cyber Centre updated AV26-1188. The US known-exploited catalogue includes 0 of the 1 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1188",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/apache-security-advisory-av26-1188",
-      "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
