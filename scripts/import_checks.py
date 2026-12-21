@@ -347,6 +347,32 @@ def reviewed_camping_gaps(row):
             and row.get('feed') == 'https://coolcode.ca/campcalendar/data/weekends.json')
 
 
+# Review evidence in docs/audits/world-bank-2026-12-21.md. Each checksum
+# covers all dated editions. A later release cannot inherit this decision.
+REVIEWED_WDI = {
+    'annualcpi': (
+        '17a08a350178ab28a4494b0ac41d3a79d11c02bfada0885cdc568e877bee2b13',
+        'https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv',
+        '% per year', '1960-01', '2025-01', 66, 11557, 12),
+    'manufacturing': (
+        '2b5bf68e097e2b123c8f035c90c27dbbe1a7025b00ac80bdc11e783f6ae4dc37',
+        'https://api.worldbank.org/v2/en/indicator/NV.IND.MANF.ZS?downloadformat=csv',
+        '% of GDP', '1960-01', '2025-01', 66, 10159, 86),
+    'remittances': (
+        '05acf969cb4d993dbba40b3157e6d95acb6ccc9553c17c0d2d8b6bb7499fc322',
+        'https://api.worldbank.org/v2/en/indicator/BX.TRF.PWKR.DT.GD.ZS?downloadformat=csv',
+        '% of GDP', '1970-01', '2025-01', 56, 9278, 4),
+}
+
+
+def reviewed_wdi_gaps(key, row):
+    return (key in REVIEWED_WDI and row.get('id') == key and row.get('errors') == []
+            and row.get('publisher') == 'World Bank · World Development Indicators'
+            and tuple(row.get(field) for field in (
+                'archive_sha256', 'feed', 'unit', 'first', 'last', 'periods', 'rows', 'newly_blank'
+            )) == REVIEWED_WDI[key])
+
+
 def drawers(d):
     attempted = instant(d['attempted'])
     if not d['drawers'] or not isinstance(d['errors'], list):
@@ -658,7 +684,8 @@ def check_import(tool_id, url, document):
                 if document['errors']:
                     issues.append(f"Data Drawer collection errors · {len(document['errors'])}")
                 gaps = {k: r['newly_blank'] for k, r in document['drawers'].items()
-                        if r.get('newly_blank') and not (k == 'campdays' and reviewed_camping_gaps(r))}
+                        if r.get('newly_blank') and not (k == 'campdays' and reviewed_camping_gaps(r))
+                        and not reviewed_wdi_gaps(k, r)}
                 if gaps:
                     examples = ', '.join(sorted(gaps)[:4])
                     issues.append(f"Previously numeric readings now blank ({sum(gaps.values())}) · {examples}")

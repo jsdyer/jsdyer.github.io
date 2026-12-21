@@ -12,7 +12,7 @@ from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 
 from data_integrity import ATLAS, EXPLORER, AUTHORIZATIONS, SPECTRUM_KINDS, MONITORED, PROPERTY, review_reason
-from import_checks import import_rule, DRAWERS, check_import, instant, period_index, reviewed_camping_gaps
+from import_checks import import_rule, DRAWERS, check_import, instant, period_index, reviewed_camping_gaps, reviewed_wdi_gaps
 import index_checks
 import static_checks
 from refresh_dates import TIMEOUT, check_url, fetch_metadata, refresh, update_probe
@@ -292,6 +292,11 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                     if reviewed_camping_gaps(responses[url]['drawers'].get('campdays', {})):
                         p['notice'] = (p.get('notice', '') + ' Camp Calendar review · 12 historical RV comparisons '
                                        'withheld after equipment reclassification.').strip()
+                    reviewed = [f"{k} ({r['newly_blank']})" for k, r in sorted(responses[url]['drawers'].items())
+                                if reviewed_wdi_gaps(k, r)]
+                    if reviewed:
+                        p['notice'] = (p.get('notice', '') + ' World Bank blanks confirmed in CSV and JSON · '
+                                       + ', '.join(reviewed) + '. Earlier editions remain available.').strip()
                     if sealed and not all('archive_sha256' in d for d in responses[url]['drawers'].values()):
                         issues.append('Archive checksums disappeared')
             index_keys = accepted_keys = None

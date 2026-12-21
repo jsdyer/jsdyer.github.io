@@ -161,6 +161,36 @@ class VerificationImports(unittest.TestCase):
             drawer['interval_months'] = 12
             self.assertFalse(check(entry))
 
+    def test_world_bank_blank_review_is_bound_to_each_verified_edition(self):
+        rows = {}
+        for key, spec in import_checks.REVIEWED_WDI.items():
+            digest, feed, unit, first, last, periods, entries, gaps = spec
+            rows[key] = dict(id=key, attempted=NOW, checked=NOW, errors=[], feed=feed, unit=unit, first=first,
+                             last=last, periods=periods, rows=entries, newly_blank=gaps, archive_sha256=digest,
+                             publisher='World Bank · World Development Indicators')
+        self.assertEqual({k:r['newly_blank'] for k,r in rows.items()},
+                         {'annualcpi':12,'manufacturing':86,'remittances':4})
+        doc = dict(attempted=NOW, checked_at=NOW, errors=[], drawers=rows)
+        probe = dict(label='Latest attempt', path=['attempted'], url=ROOT+import_checks.DRAWERS)
+        tools = [dict(id='datadrawer', title='Data Drawer', url='/datadrawer/', access='browser',
+                      source='https://github.com/jsdyer/datadrawer', data_info=dict(mode='snapshot', probes=[probe]))]
+        def observe():
+            report = integrity_monitor.run(tools, NOW, fetch=lambda u: tools if u == integrity_monitor.CATALOGUE_URL else doc)
+            return report['tools'][0]['checks'][0]
+        reading = observe()
+        self.assertNotIn('issues', reading)
+        self.assertIn('World Bank blanks confirmed', reading['notice'])
+        for key in list(rows):
+            row = rows[key]
+            self.assertIn(key, reading['notice'])
+            for change in (dict(newly_blank=1), dict(archive_sha256='f'*64), dict(unit='days'),
+                           dict(feed='https://example.org'), dict(rows=row['rows']+1), dict(publisher='Other')):
+                rows[key] = dict(row, **change)
+                self.assertIn('Previously numeric', observe()['issues'][0])
+            rows[key] = row
+        rows['other'] = dict(rows['annualcpi'],id='other')
+        self.assertIn('Previously numeric', observe()['issues'][0])
+
     def test_reviewed_availability_change_is_visible_and_never_applies_to_a_new_archive(self):
         row = dict(id='campdays', periods=14, rows=1469, first='2011-01', last='2024-01', errors=[],
                    feed=ROOT+'campcalendar/data/weekends.json', unit='extra days ahead', newly_blank=12,
