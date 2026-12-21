@@ -632,7 +632,7 @@ def write_topics(stage, tools, root):
                     reading += f'<p><a href="{escape(href)}">{escape(guide["question"])}</a></p>'
                     linked.add(href)
             more = ""
-            if tool["id"] not in shown and slug != "christmas-in-canada":
+            if tool["id"] not in shown and slug not in {"christmas-in-canada", "is-it-worth-it"}:
                 remaining = [c for c in tool.get("use_cases", []) if c["path"] not in examples[tool["id"]]]
                 more = use_case_links(dict(tool, use_cases=remaining))
                 shown.add(tool["id"])
@@ -648,6 +648,8 @@ def write_topics(stage, tools, root):
                            f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
         route = f"/topics/{slug}/"
         layout = template
+        if slug == "is-it-worth-it":
+            layout = (root / "templates/worth-it.html").read_text(encoding="utf-8")
         if slug == "christmas-in-canada":
             layout = (root / "templates/christmas.html").read_text(encoding="utf-8")
             tags = (root / "templates/christmas-tags.html").read_text(encoding="utf-8")

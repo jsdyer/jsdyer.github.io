@@ -18,6 +18,12 @@
       },
       {
         "tool": "accountcheck",
+        "label": "Is it worth moving savings for 120 days?",
+        "help": "Enter the amount that qualifies for the higher rate. Compare the extra interest after a transfer delay and fees, then check what happens 90 days after the offer ends.",
+        "example": "savings-promo/"
+      },
+      {
+        "tool": "accountcheck",
         "label": "What does missing a fee waiver cost?",
         "help": "Compare the $180 in annual fees with the interest forgone by keeping an extra $4,000 in chequing. Select Miss one month. How much of the original $60 advantage survives?",
         "preview": "accountcheck"
@@ -162,6 +168,12 @@
     "title": "Canadian internet and ISP checks",
     "intro": "Compare a speed measurement with other Canadian tests, look up your public IP or investigate a possible outage. Choose the question that matches what you see.",
     "tasks": [
+      {
+        "tool": "plancost",
+        "label": "Would you give up a $35 plan for a phone at $5 a month?",
+        "help": "Try the same phone with and without a store card. Check the highest service price you could accept and see how a higher rate after the term changes the answer.",
+        "example": "phone-deal/"
+      },
       {
         "tool": "plancost",
         "label": "What will a promotional internet plan cost over two years?",
@@ -507,6 +519,12 @@
         "example": "results/dalhousie-engineering/"
       },
       {
+        "tool": "airpair",
+        "label": "Do Halifax and Halifax Downtown have the same air quality reading?",
+        "help": "Select Check AQHI. Compare the two government reports for the same hour, then see the forecast for later in the day. A missing reading is different from a low reading.",
+        "selection": "#aqhi=CBUCG,CAPHL"
+      },
+      {
         "tool": "beachsheet",
         "label": "How much can counts vary across one beach?",
         "help": "Compare the five July 25 samples at Campbell Point. These historical readings cannot tell you whether to swim today.",
@@ -736,6 +754,12 @@
         "label": "What became of the Halloween street safety motion?",
         "help": "Follow the dated council record and compare the referral with the other files reviewed in March 2026.",
         "record": "halloween"
+      },
+      {
+        "tool": "roadpulse",
+        "label": "Is it faster to go around Peace Arch?",
+        "help": "Compare northbound waits in the same lane at Pacific Highway and Peace Arch. Add the extra minutes to drive there. Check the time of the saved readings or request an update from WSDOT.",
+        "selection": "?view=washington&from=I5&to=SR543&extra=10"
       },
       {
         "tool": "lmiatrail",
@@ -2264,6 +2288,12 @@
     "intro": "Find a reporting facility, inspect a cleanup site or look up a species in your province. Each record answers a different question about a place. Sharing a region alone cannot establish exposure or harm.",
     "tasks": [
       {
+        "tool": "airpair",
+        "label": "How does air quality vary across Metro Vancouver?",
+        "help": "Check AQHI for northwest and southeast Metro Vancouver. Look at when each place reported and compare the hourly forecasts separately from the observations.",
+        "selection": "#aqhi=JBRIK,JAZBU"
+      },
+      {
         "tool": "pollutantledger",
         "label": "Which facilities reported releases in Nova Scotia?",
         "help": "Open a map marker and follow the facility’s history. Compare the same substance, release medium and unit. A reported quantity cannot tell you the concentration at your home.",
@@ -3489,6 +3519,12 @@
     "intro": "Compare fuel costs, public chargers, recall records and driving statistics. Check which model year and region each record describes.",
     "tasks": [
       {
+        "tool": "fuelwindow",
+        "label": "How much is a 5¢ gas discount worth?",
+        "help": "Enter the full extra distance there and back. Compare the cash saving on a 50 L fill with the cost of 12 minutes in line.",
+        "example": "gas-detour/"
+      },
+      {
         "tool": "carbench",
         "label": "How much fuel could a hybrid Civic save you?",
         "help": "Choose Canadian ratings, select 2026 and search for Civic. Add the hatchback and its hybrid to the comparison. Set annual kilometres, city driving and fuel price to see how the estimated costs change.",
@@ -3566,6 +3602,12 @@
     "title": "From the market to the kitchen",
     "intro": "Check market hours, look up a food business, read a lab result and see how an ingredient swap changes a recipe.",
     "tasks": [
+      {
+        "tool": "basketmath",
+        "label": "Will two flyer specials justify a second grocery stop?",
+        "help": "Enter the quantities you need and the pack sizes at each store. Compare the cost of buying everything in one place with a split list after travel.",
+        "example": "second-grocery-stop.html"
+      },
       {
         "tool": "mealreceipt",
         "label": "Why does the sixth rice bowl cost an extra $4.18 at checkout?",
@@ -4524,6 +4566,36 @@
         "label": "Where does the tax deducted from a T4 appear?",
         "help": "Follow box 22 to the federal return, then look up the line in reverse. Check the tax year before using the reference.",
         "example": "line-43700/"
+      }
+    ]
+  },
+  "is-it-worth-it": {
+    "title": "Is it worth it?",
+    "intro": "Try four Canadian examples with your own prices. See when a phone deal, cheaper gas, a savings promo or a second grocery stop pays off.",
+    "tasks": [
+      {
+        "tool": "plancost",
+        "label": "Would you give up a $35 plan for a phone at $5 a month?",
+        "help": "A required $55 plan adds $480 over two years. With the fees and buyout, you pay $170 more to own the same phone. Count the whole $200 store card and you come out $30 ahead. Try ignoring the card.",
+        "example": "phone-deal/"
+      },
+      {
+        "tool": "fuelwindow",
+        "label": "Would you drive 10 km farther for 5¢ off a litre?",
+        "help": "You save $2.50 on 50 litres. The extra drive burns 0.8 litres at $1.50, leaving $1.30 in cash savings. Select “Try $20/h” to see how a 12-minute wait changes the answer.",
+        "example": "gas-detour/"
+      },
+      {
+        "tool": "accountcheck",
+        "label": "How long can you leave the money there?",
+        "help": "Moving $10,000 from 3% to 5% for 120 days adds $43.01 after two days in transit and $20 in fees. If the rate drops to 1%, the advantage disappears 79 days after expiry. Change the end date or the regular rate.",
+        "example": "savings-promo/"
+      },
+      {
+        "tool": "basketmath",
+        "label": "Would you add a second stop for groceries?",
+        "help": "Eggs and rice cost less at one store, milk and beans at the other. Splitting the list saves $2.86 on groceries. After a $1.25 trip you keep $1.61. Try putting a price on the extra ten minutes.",
+        "example": "second-grocery-stop.html"
       }
     ]
   }

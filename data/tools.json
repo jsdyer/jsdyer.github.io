@@ -8997,7 +8997,7 @@
   {
     "id": "airpair",
     "title": "Air Pair",
-    "description": "Compare PM2.5 across Taiwan and Langley, find Washington AirNow reports, check models against monitors or explore smoke and forecasts.",
+    "description": "Check Canada’s Air Quality Health Index and the next 12 hours for two places. Compare PM2.5 monitors, smoke and model forecasts.",
     "category": "places",
     "tags": [
       "air quality",
@@ -9027,7 +9027,14 @@
       "Bellingham",
       "Seattle",
       "AQI",
-      "AQHI"
+      "AQHI",
+      "Air Quality Health Index",
+      "smoke forecast",
+      "Environment Canada",
+      "air quality today",
+      "Halifax",
+      "Toronto",
+      "Metro Vancouver"
     ],
     "icon": "activity",
     "url": "/airpair/",
@@ -9036,7 +9043,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian and Taiwan MOENV monitors, U.S. EPA AirNow ZIP assignments, NAPS particles, Fire M3 hotspots, ERA5 winds, CAMS forecasts and local CSV comparisons.",
+      "detail": "Canadian AQHI observations and forecasts from Environment Canada on request. Dated PM2.5, hotspot, Taiwan and U.S. AirNow records, models and local CSV comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -9112,7 +9119,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons. Compare Zhongshan in Taipei with Langley Central for three days of PM2.5. Move through the hourly chart to see how the two local date labels line up in UTC. Try Blaine and Lynden in the Washington lookup to see whether they share an AirNow reporting area."
+      "note": "Try Halifax beside Halifax Downtown. Select **Check AQHI**, check the time on each report and open the hourly forecast to see when a higher reading is expected. Share the two places with a friend using **Link to selection**. They can check for fresh numbers. Canadian AQHI, U.S. AQI and measured PM2.5 use different scales. For a historical example, compare Lake Major on May 29 and 30, 2023 in the smoke calendar."
     },
     "task_label": "Air Quality Monitor and Model Comparison",
     "use_cases": [
@@ -15926,7 +15933,7 @@
   {
     "id": "roadpulse",
     "title": "Road Pulse",
-    "description": "Compare dated Canadian road reports, explore BC highway history, check border waits and map Washington work zones.",
+    "description": "Compare Canadian road reports, explore BC highway history, weigh border detours against waits and map Washington work zones.",
     "category": "places",
     "tags": [
       "roads",
@@ -15956,7 +15963,13 @@
       "annual counts",
       "highway archive",
       "closure mentions",
-      "DriveBC monthly history"
+      "DriveBC monthly history",
+      "Pacific Highway",
+      "border detour",
+      "NEXUS",
+      "Blaine",
+      "Lynden",
+      "Sumas"
     ],
     "icon": "route",
     "url": "/roadpulse/",
@@ -16081,7 +16094,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare November closure mentions for Highway 3 across the province. Open a date to check its reports and compare the same month in 2021 and 2025. In BC highway history choose Highway 1 under Province-wide road labels, then 2025. Open “Which opening estimates kept moving?” and choose DBC-73417. Read the four updates in order. The 1 pm PST estimate appeared twice before moving to 2 pm and then 6 pm. Click any timestamp for that date’s report. The actual reopening remains unknown. Open BC highway history and select Highway 3 across BC. Choose Closure mentions, then download the 2006–25 annual counts. In 2017, 98 different report IDs mentioned closures on 77 dates. A closure mention alone cannot tell you how long traffic stopped. Search by ID to follow a report. Camera links for the Coquihalla and Fraser Canyon open a separate current view in Highway Frame. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
+      "note": "Compare November closure mentions for Highway 3 across the province. Open a date to check its reports and compare the same month in 2021 and 2025. In BC highway history choose Highway 1 under Province-wide road labels, then 2025. Open “Which opening estimates kept moving?” and choose DBC-73417. Read the four updates in order. The 1 pm PST estimate appeared twice before moving to 2 pm and then 6 pm. Click any timestamp for that date’s report. The actual reopening remains unknown. Open BC highway history and select Highway 3 across BC. Choose Closure mentions, then download the 2006–25 annual counts. In 2017, 98 different report IDs mentioned closures on 77 dates. A closure mention alone cannot tell you how long traffic stopped. Search by ID to follow a report. Camera links for the Coquihalla and Fraser Canyon open a separate current view in Highway Frame. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. Heading back to BC? Under Washington & BC border, compare Peace Arch and Pacific Highway in the same lane type. On December 19, 2026 at 1:25 pm Washington time, the general waits were 35 and 15 minutes. With 10 extra minutes of driving, Pacific Highway would have saved about 10 minutes. At 20 extra minutes the trips would tie. Pick a saved check to try your own estimate, or use Check WSDOT now for a new reading. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
     },
     "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
@@ -17876,7 +17889,7 @@
   {
     "id": "basketmath",
     "title": "Basket Math",
-    "description": "Compare up to three packages per 100 g, litre or sheet, or check grocery deals, laundry cost per wash and pet food cost per day.",
+    "description": "Compare a whole grocery list at two stores, check if the extra trip pays off, or compare package prices, laundry cost per wash and pet food per day.",
     "category": "money",
     "tags": [
       "unit price",
@@ -17889,7 +17902,10 @@
       "laundry detergent",
       "pet food",
       "Price Atlas",
-      "flyer comparison"
+      "flyer comparison",
+      "shopping list",
+      "two stores",
+      "grocery savings"
     ],
     "icon": "shopping-basket",
     "url": "/basketmath/",
@@ -17898,11 +17914,11 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Your entered prices, pack sizes, promotion rules and tax assumptions are calculated privately in the browser. Optional private receipt history compares dated package quantities and actual prices."
+      "detail": "Your entered prices, pack sizes, promotion rules, trip costs and tax assumptions are calculated privately in the browser. Optional private receipt history compares dated package quantities and actual prices."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect. From the RecipeMath shopping list, confirm that a pack has the same edible weight basis. For 1,200 g the example compares three 500 g packs at $3.90 each ($11.70 with 300 g left) with three 400 g packs on a buy-two-get-one-free deal ($6 with none left). Replace both example offers with your own. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change."
+      "note": "Is a second grocery stop worth it? Bring prices from two local flyers. Enter each item’s required quantity and both stores’ pack sizes in the same unit. For a three-for-$4.50 special, enter 3 packs and $4.50 total. The planner buys complete deals and compares both single-store totals with a split list including your extra trip and optional time. Check price-match rules directly with the store. Copy or print the grouped checklist before leaving. This list stays separate from receipt history. For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect. From the RecipeMath shopping list, confirm that a pack has the same edible weight basis. For 1,200 g the example compares three 500 g packs at $3.90 each ($11.70 with 300 g left) with three 400 g packs on a buy-two-get-one-free deal ($6 with none left). Replace both example offers with your own. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change."
     },
     "task_label": "Grocery Unit Price and Household Cost Calculator",
     "use_cases": [
@@ -17925,6 +17941,10 @@
       {
         "title": "Compare Package Prices per 100 g, Litre or Sheet",
         "path": "unit-price.html"
+      },
+      {
+        "path": "second-grocery-stop.html",
+        "title": "Is a second grocery stop worth it?"
       }
     ]
   },
@@ -18895,7 +18915,7 @@
   {
     "id": "fuelwindow",
     "title": "Fuel Window",
-    "description": "Compare Atlantic Canadian fuel prices, check Canadian city trip costs and Newfoundland and Labrador history, or price a fill at two New South Wales stations.",
+    "description": "Is cheaper gas worth the drive and wait? Compare Canadian fuel costs, Atlantic price limits, city averages and Newfoundland and Labrador history, or two NSW stations.",
     "category": "money",
     "tags": [
       "fuel",
@@ -18915,7 +18935,10 @@
       "petrol",
       "diesel",
       "Parramatta",
-      "Australian petrol prices"
+      "Australian petrol prices",
+      "gas detour calculator",
+      "pump prices",
+      "break-even distance"
     ],
     "icon": "wallet",
     "url": "/fuelwindow/",
@@ -18998,7 +19021,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning. In **Compare two vehicles**, enter both rates in L/100 km or select saved vehicle plans. Set one trip distance and one price edition. Choose regulated limits, a price from a saved plan, a monthly city average for self-serve regular gasoline or your own CAD per litre. Both vehicles must use the same grade. Car Bench can open a pair with the latest published Canadian combined ratings. The comparison leaves your saved plans unchanged. For New South Wales, search Parramatta by postcode 2150 or type two postcodes such as 2150, 2151. Choose the same fuel for two stations. Change the fill volume to see how much you could save in Australian dollars and how far you could drive before the extra fuel would cost that much. Check the saved date and confirm the pump price with FuelCheck."
+      "note": "Is cheaper gas worth the drive and wait? In the gas detour calculator, compare two pump prices in cents per litre for the same grade. Enter the litres you need, fuel use, extra round-trip distance and total extra minutes including any lineup. Set the hourly value to zero for cash savings or include time to find your break-even drive and wait. Québec drivers can check the official Régie essence Québec map. Canadian city averages and Atlantic maximums are dated examples. Confirm actual pump prices before leaving. The comparison link shares your seven numbers, including the hourly value. The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning. In **Compare two vehicles**, enter both rates in L/100 km or select saved vehicle plans. Set one trip distance and one price edition. Choose regulated limits, a price from a saved plan, a monthly city average for self-serve regular gasoline or your own CAD per litre. Both vehicles must use the same grade. Car Bench can open a pair with the latest published Canadian combined ratings. The comparison leaves your saved plans unchanged. For New South Wales, search Parramatta by postcode 2150 or type two postcodes such as 2150, 2151. Choose the same fuel for two stations. Change the fill volume to see how much you could save in Australian dollars and how far you could drive before the extra fuel would cost that much. Check the saved date and confirm the pump price with FuelCheck."
     },
     "task_label": "Canadian city gas prices and Atlantic regulated fuel prices",
     "use_cases": [
@@ -19021,6 +19044,10 @@
       {
         "path": "nsw/",
         "title": "NSW fuel prices and fill costs by station"
+      },
+      {
+        "path": "gas-detour/",
+        "title": "Is cheaper gas worth the drive and wait?"
       }
     ],
     "result_directory": {
@@ -20794,7 +20821,7 @@
   {
     "id": "plancost",
     "title": "Internet & Mobile Plan Cost Calculator",
-    "description": "See when internet or mobile bills change, which offer costs less over time and what flat monthly price would match it.",
+    "description": "Compare internet and mobile offers over time. Check the cost of keeping a financed phone, losing an old rate or returning the device.",
     "category": "money",
     "tags": [
       "internet",
@@ -20803,7 +20830,13 @@
       "Canada",
       "calculator",
       "bill credits",
-      "break-even"
+      "break-even",
+      "BYOD",
+      "device return",
+      "phone financing",
+      "store card",
+      "phone buyout",
+      "Boxing Day"
     ],
     "icon": "wallet",
     "url": "/plancost/",
@@ -20816,7 +20849,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Replace the sample internet or mobile prices, including any example fees and credits. Try 12, 24 or 36 months to see when bills change and which offer costs less overall. The flat monthly target rounds the lowest total divided by the term down to a whole cent. Keep taxes consistent and adjust any final buyout when changing the term. Expand each offer for installation, device payments, end-of-term buyouts, credits and taxes. Compare up to ten offers and see the cheapest alternative against your baseline. Monthly costs export as CSV. JSON export/import preserves the entered offer terms. Saving is optional and stays in your browser."
+      "note": "Replace the sample internet or mobile prices, including any example fees and credits. Try 12, 24 or 36 months to see when bills change and which offer costs less overall. The flat monthly target rounds the lowest total divided by the term down to a whole cent. Keep taxes consistent and adjust any final buyout when changing the term. Expand each offer for installation, device payments, end-of-term buyouts, credits and taxes. Compare up to ten offers and see the cheapest alternative against your baseline. Monthly costs export as CSV. JSON export/import preserves the entered offer terms. Saving is optional and stays in your browser. For a phone deal, enter the service price the carrier requires and your current price. Slide the share of a gift card you would use. Compare cash paid, the buyout versus the phone’s remaining value and a year of paying a different rate after the offer."
     },
     "use_cases": [
       {
@@ -20826,6 +20859,10 @@
       {
         "title": "Mobile Device Financing vs BYOD Calculator",
         "path": "mobile-device-financing/"
+      },
+      {
+        "path": "phone-deal/",
+        "title": "Buy a phone outright, finance it or return it?"
       }
     ]
   },
@@ -32187,7 +32224,7 @@
   {
     "id": "accountcheck",
     "title": "Account Check",
-    "description": "Compare Canadian bank account fees and interest. See what a minimum balance costs you or test two plans over a year.",
+    "description": "Compare Canadian bank fees and interest. Check a fee waiver, compare two plans or find out what a short savings promo pays after fees.",
     "category": "money",
     "tags": [
       "Canada",
@@ -32201,7 +32238,10 @@
       "promotional rate",
       "minimum balance",
       "account comparison",
-      "calculator"
+      "calculator",
+      "new deposits",
+      "HISA",
+      "transfer delay"
     ],
     "icon": "wallet",
     "url": "/accountcheck/",
@@ -32210,13 +32250,19 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "The browser compares your account terms and monthly activity using simple interest before tax. Examples use fictional plans."
+      "detail": "Your account terms, transfer dates and fees feed a local simple-interest comparison before tax. Examples use fictional plans."
     },
     "sync_manifest": true,
     "task_label": "Compare Bank Fees, Interest and Minimum Balances",
     "readme": {
-      "note": "Keeping an extra $4,000 in chequing to waive a $15 monthly fee saves $180 over a year. If savings pays 3 percentage points more, you give up $120 in interest. Select Miss one month to see the waiver advantage fall from $60 to $45, or compare two plans with different debit limits and promotional rates."
-    }
+      "note": "Compare fee waivers and two plans, or try the savings promo example. Moving $10,000 from 3% to 5% for 120 days earns $43.01 extra after two days in transit and $20 in fees. Leave the money there at 1% after expiry and the gain disappears in 79 days."
+    },
+    "use_cases": [
+      {
+        "path": "savings-promo/",
+        "title": "Is a promotional savings rate worth switching for?"
+      }
+    ]
   },
   {
     "id": "ballparkdiary",

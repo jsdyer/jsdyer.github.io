@@ -29,7 +29,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
 | afterthevote | - | - | Curated Vancouver votes and dated evidence with local search. |
 | aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
-| airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
+| airpair | - | Open-Meteo, Environment and Climate Change Canada (MSC GeoMet) | Optional forecasts and ERA5 wind at a public monitor. Check AQHI requests observations and forecasts by public reporting area from aqhi-observations-realtime and aqhi-forecasts-realtime. The place list, NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |

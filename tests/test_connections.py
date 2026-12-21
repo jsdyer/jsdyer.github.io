@@ -80,11 +80,27 @@ class Connections(unittest.TestCase):
             for path in ('care-types/', 'inspections/ns-care-wllg/', 'communities/'):
                 self.assertEqual(health.count(f'href="/carehomeatlas/{path}"'), 1)
 
+    def test_worth_it_guide_links_directly_to_worked_examples(self):
+        tools = json.loads((ROOT / 'data/tools.json').read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            write_topics(stage, tools, ROOT)
+            guide = (stage / 'topics/is-it-worth-it/index.html').read_text()
+            self.assertIn('<link rel="canonical" href="https://coolcode.ca/topics/is-it-worth-it/">', guide)
+            self.assertIn('href="/assets/worth-it.css"', guide)
+            self.assertNotIn('{{', guide)
+            main = guide.split('<article class="choices">')[1].split('</article>')[0]
+            self.assertCountEqual(re.findall(r'<h2><a href="([^"]+)"', main), [
+                '/plancost/phone-deal/', '/fuelwindow/gas-detour/',
+                '/accountcheck/savings-promo/', '/basketmath/second-grocery-stop.html'])
+            self.assertNotIn('/plancost/internet-promotion/', main)
+
     def test_handoffs_are_direct_local_examples_with_real_tool_ids(self):
         tools = json.loads((ROOT / 'data/tools.json').read_text())
         rows = connections.handoffs(ROOT, tools)
         section = connections.handoff_section(rows)
         self.assertGreaterEqual(len(rows), 7)
+        self.assertIn('/internetbills/#service=mobile&amp;level=4&amp;region=Canada&amp;year=2025', section)
         self.assertIn('/arttimeline/#colour=487189', section)
         self.assertIn('/meetbytime/?stop=8640&amp;b=1074', section)
         self.assertIn('standard=1714', section)

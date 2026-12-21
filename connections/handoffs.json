@@ -899,5 +899,15 @@
     "action": "Try the two-arrow example and follow the street name. Check the street history for that borough. The parking time and any photo stay on your device.",
     "example": "Look up Prince-Arthur",
     "topics": "Montréal Plateau parking street names"
+  },
+  {
+    "id": "phone-service-study",
+    "label": "Data allowance and study area",
+    "question": "How does the plan required for a phone deal compare with Canadian study prices?",
+    "from": "/plancost/phone-deal/",
+    "to": "/internetbills/#service=mobile&level=4&region=Canada&year=2025",
+    "action": "Choose the data allowance and study area below the phone comparison. Open Internet Bills to compare the before-tax service charge with ISED’s 2025 study. Your prices and credits stay in Plan Cost.",
+    "example": "See 50+ GB in Canada",
+    "topics": "Canadian mobile plans phone financing BYOD service prices"
   }
 ]
