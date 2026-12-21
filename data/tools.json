@@ -618,7 +618,7 @@
   {
     "id": "broadbandatlas",
     "title": "Broadband Atlas",
-    "description": "Compare mobile providers on nearby road segments, export matching listings and follow changes in broadband coverage by community.",
+    "description": "Compare two mobile providers along Highway 101 or on nearby roads. Follow changes in broadband coverage by community.",
     "category": "liminal-tools",
     "tags": [
       "ised",
@@ -638,7 +638,10 @@
       "wireless",
       "ISP Roads",
       "mobile provider comparison",
-      "ISP Roads history"
+      "ISP Roads history",
+      "Highway 101",
+      "Nova Scotia",
+      "route comparison"
     ],
     "icon": "network",
     "url": "/broadbandatlas/",
@@ -647,7 +650,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED lists Mobile Wireless providers by road segment, with regional file totals by edition. Grid cells show broadband and project estimates. The U.S. map shows FCC residential availability by state, area, technology and speed.",
+      "detail": "ISED lists Mobile Wireless providers by road segment, with regional file totals by edition. Grid cells show broadband and project estimates. The U.S. map shows FCC residential availability by state, area, technology and speed. Nova Scotia’s road network supplies the Highway 101 route.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -685,10 +688,16 @@
       ]
     },
     "readme": {
-      "note": "Try Margaretsville, NS to compare Eastlink and Rogers within 1.5 km. Choose roads listing both providers or just one of the pair. The ISP Roads file groups mobile generations together and leaves speed blank. Regional totals compare dated exports. Try Halifax, NS or Langley, BC. For coordinates, check the province. If a search returns no cells we offer nearby regions based on the public community list. Build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline. On the U.S. map, compare the percentage of residential units with reported fixed broadband. Choose a speed, technology and state. Switch between rural and urban areas, or inspect the original provider filing counts. Follow the FCC map for availability at an address."
+      "note": "Follow Highway 101 between Lower Sackville and Yarmouth. Swap carriers to see what a second plan would add. Unmatched intervals break every gap. Try Margaretsville, NS to compare Eastlink and Rogers within 1.5 km. Choose roads listing both providers or just one of the pair. The ISP Roads file groups mobile generations together and leaves speed blank. Regional totals compare dated exports. Try Halifax, NS or Langley, BC. For coordinates, check the province. If a search returns no cells we offer nearby regions based on the public community list. Build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline. On the U.S. map, compare the percentage of residential units with reported fixed broadband. Choose a speed, technology and state. Switch between rural and urban areas, or inspect the original provider filing counts. Follow the FCC map for availability at an address."
     },
     "sync_manifest": true,
-    "task_label": "Check mobile providers by road and broadband by community"
+    "task_label": "Check mobile providers by road and broadband by community",
+    "use_cases": [
+      {
+        "path": "highway-101/",
+        "title": "Which mobile providers cover the same stretches of Highway 101?"
+      }
+    ]
   },
   {
     "id": "telecompulse",
@@ -1703,7 +1712,7 @@
   {
     "id": "scamtrace",
     "title": "ScamTrace",
-    "description": "Trace Canadian scam warnings and takedowns through dated public records, then add your own observations.",
+    "description": "Check a website or firm in an investment ad against selected Canadian warnings. Trace public scam notices and takedowns.",
     "category": "security",
     "tags": [
       "impersonation",
@@ -1717,7 +1726,12 @@
       "ICBC",
       "BC Hydro",
       "Canada Post",
-      "fraud warnings"
+      "fraud warnings",
+      "investment ads",
+      "securities alerts",
+      "BCSC",
+      "CSA",
+      "screenshot"
     ],
     "icon": "scan-search",
     "url": "/scamtrace/",
@@ -1726,7 +1740,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Reviewed notices from Canadian venues, regulators and public bodies, with optional timeline entries kept in the current tab.",
+      "detail": "Reviewed Canadian notices include BC Securities Commission and CSA member alerts. Screenshots, searches and notes stay on your device.",
       "probes": [
         {
           "label": "Latest case review",
@@ -1747,7 +1761,7 @@
       ]
     },
     "readme": {
-      "note": "Open Capilano to see why a browser warning can appear even when a server responds. Select Compare cases in Toronto Green P to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab."
+      "note": "Open Capilano to see why a browser warning can appear even when a server responds. Select Compare cases in Toronto Green P to see Vancouver’s parking warning alongside it. Check whether each city documents a referral or just explains where reports go. Select 2001 under Event year for an early Nova Scotia email warning. Export your own observations before leaving the tab. Try the investment ad check with Ositrustees. Compare the exact host names reported by BC and Nova Scotia. An unlisted host may still be unsafe."
     },
     "sync_manifest": true,
     "task_label": "Canadian Scam Warnings and Takedown Records",
@@ -1759,6 +1773,10 @@
       {
         "title": "Toronto Green P Parking Payment Warnings",
         "path": "green-p-payment-warnings.html"
+      },
+      {
+        "path": "investment-ads/",
+        "title": "Check an investment ad against Canadian regulator warnings"
       }
     ]
   },
@@ -3315,7 +3333,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Explore Canadian recalls by model, brand and date. Compare product notices with U.S. incident reports or chart complaints before a vehicle recall.",
+    "description": "Compare a food barcode and lot with selected Canadian recall notices. Search brands or vehicle models, chart issues and compare U.S. reports.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -3344,7 +3362,15 @@
       "NHTSA",
       "vehicle complaints",
       "product incidents",
-      "recall timelines"
+      "recall timelines",
+      "saved search",
+      "revised notices",
+      "UPC",
+      "lot code",
+      "barcode",
+      "food safety",
+      "best before",
+      "CFIA"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -3353,7 +3379,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011.",
+      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011. A limited set of CFIA food notices includes individual package rows and dated stamps. Other non-archived food notices are searchable by title.",
       "probes": [
         {
           "url": "https://coolcode.ca/recallradar/data-status.json",
@@ -3416,10 +3442,10 @@
           "count": 17244
         }
       ],
-      "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history"
+      "cadence": "Daily notices and batches of food tables, weekly child-seat source check and monthly vehicle history"
     },
     "readme": {
-      "note": "Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer. Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
+      "note": "Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety. Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer. Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
@@ -3455,6 +3481,10 @@
       {
         "path": "us/",
         "title": "Search U.S. consumer product recalls and explore incident reports by category"
+      },
+      {
+        "path": "food/",
+        "title": "Compare a food barcode and lot code with Canadian recall notices"
       }
     ],
     "result_directory": {
@@ -5342,7 +5372,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare grocery bills across provinces and months, separate price increases from smaller packages, and check the cost in minutes of work.",
+    "description": "Compare prices across provinces and months, check flyer deals and smaller packages, and measure grocery costs in minutes of work.",
     "category": "money",
     "tags": [
       "statcan",
@@ -5381,7 +5411,8 @@
       "Nunavut food price history",
       "Nunavut Food Price Survey",
       "Iqaluit",
-      "Iqaluit eggs"
+      "Iqaluit eggs",
+      "multi-buy deals"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5536,7 +5567,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try **Which item flipped the total?** for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Open **Compare two flyer deals**. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try **Which item flipped the total?** for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5550,7 +5581,8 @@
         "nutrition-north/",
         "grocery-watch/",
         "work-time/",
-        "shrinkflation/"
+        "shrinkflation/",
+        "flyer-deals/"
       ]
     },
     "dataset": {
@@ -5599,6 +5631,10 @@
       {
         "path": "nunavut-food-price-survey/2013-to-2018/",
         "title": "Compare six Nunavut food price surveys from 2013 to 2018"
+      },
+      {
+        "path": "flyer-deals/",
+        "title": "Compare grocery flyer deals by unit price and whole packs"
       }
     ]
   },
@@ -8297,7 +8333,7 @@
   {
     "id": "auroratrace",
     "title": "Aurora Trace",
-    "description": "See when a 2024 magnetic storm affected Victoria and St. John’s most differently, and inspect the readings on each coast.",
+    "description": "Compare tonight’s sky at two Canadian viewpoints or replay 2024 magnetic storms in Victoria and St. John’s.",
     "category": "explorers",
     "tags": [
       "space weather",
@@ -8312,7 +8348,10 @@
       "geomagnetic storms",
       "QSO logbook",
       "UTC",
-      "INTERMAGNET"
+      "INTERMAGNET",
+      "aurora forecast",
+      "cloud cover",
+      "photography"
     ],
     "icon": "activity",
     "url": "/auroratrace/",
@@ -8321,7 +8360,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NASA DONKI links solar eruptions to two 2024 storms, with Canadian ground measurements from INTERMAGNET.",
+      "detail": "NASA and INTERMAGNET storm archive with optional NOAA aurora and Open-Meteo cloud forecasts on request.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8343,9 +8382,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Replay a storm or enter October 10, 2024 at 23:29 UTC in the radio logbook. The five-minute average starting at 23:25 puts Victoria 552 nT above its reference and St. John’s 622 nT below. The planetary Kp covers three hours. Neither reading establishes whether a radio path was open. Compare the two local peaks in May. St. John’s reached its largest absolute change 6 h 10 min before Victoria. Narrow the window to 00:00–06:00 UTC on May 11 to see the order reverse. The separation alone cannot tell you how fast a disturbance travelled."
+      "note": "Replay a storm or enter October 10, 2024 at 23:29 UTC in the radio logbook. The five-minute average starting at 23:25 puts Victoria 552 nT above its reference and St. John’s 622 nT below. The planetary Kp covers three hours. Neither reading establishes whether a radio path was open. Compare the two local peaks in May. St. John’s reached its largest absolute change 6 h 10 min before Victoria. Narrow the window to 00:00–06:00 UTC on May 11 to see the order reverse. The separation alone cannot tell you how fast a disturbance travelled. Taking a camera out tonight? Compare Halifax and Langley in the camera window, then save an hour. Check back tomorrow for the planetary ground reading at the forecast time. A high reading cannot tell you whether the sky was clear."
     },
-    "task_label": "Canadian Geomagnetic Storm Comparison"
+    "task_label": "Canadian Geomagnetic Storm Comparison",
+    "use_cases": [
+      {
+        "path": "camera/",
+        "title": "Compare aurora forecasts and cloud cover at two Canadian viewpoints"
+      }
+    ]
   },
   {
     "id": "fossilneighbours",
@@ -9809,7 +9854,7 @@
   {
     "id": "lastrefill",
     "title": "Last Refill",
-    "description": "Search drinking fountains and washrooms in Vancouver, Toronto, Hamilton and Ottawa. Compare refill gaps along a private GPX track or try a city example.",
+    "description": "Check Coquihalla washroom exits in both directions. Search drinking fountains and washrooms in Vancouver, Toronto, Hamilton and Ottawa or measure gaps along a GPX track.",
     "category": "places",
     "tags": [
       "Vancouver",
@@ -9823,7 +9868,11 @@
       "bottle filling",
       "Hamilton",
       "Ottawa",
-      "refill gaps"
+      "refill gaps",
+      "Coquihalla",
+      "rest stops",
+      "British Columbia",
+      "Highway 5"
     ],
     "icon": "route",
     "url": "/lastrefill/",
@@ -9832,7 +9881,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Municipal inventories include Vancouver seasons, Toronto park water and washroom postings, Hamilton bottle fillers and Ottawa indoor and outdoor fountains. Ottawa has no washroom layer. Check source dates and local access.",
+      "detail": "Municipal inventories include Vancouver seasons, Toronto park water and washroom postings, Hamilton bottle fillers and Ottawa indoor and outdoor fountains. Ottawa has no washroom layer. Check source dates and local access. Coquihalla exits use a separate BC rest area and road log snapshot. Live status is unconfirmed.",
       "cadence": "Daily",
       "probes": [
         {
@@ -9955,7 +10004,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Hamilton’s Bayfront Park example at 200 metres. Open the ranked refill gaps, then switch to reported bottle fillers and see which stretch grows. In Ottawa compare year-round stops with outdoor fountains. Many indoor stops depend on building hours. Toronto pairs seasonal park water postings with washrooms, and Vancouver’s English Bay example shows how winter schedules change the options. Browse each city by street or park without a file, or open a private GPX to measure covered sections. Washrooms never shorten a refill gap."
+      "note": "On the Coquihalla, compare northbound and southbound washroom exits between Hope and Kamloops. Try flush toilets and toggle direct access to see where Exit 228 matters. Print the sheet before leaving. Try Hamilton’s Bayfront Park example at 200 metres. Open the ranked refill gaps, then switch to reported bottle fillers and see which stretch grows. In Ottawa compare year-round stops with outdoor fountains. Many indoor stops depend on building hours. Toronto pairs seasonal park water postings with washrooms, and Vancouver’s English Bay example shows how winter schedules change the options. Browse each city by street or park without a file, or open a private GPX to measure covered sections. Washrooms never shorten a refill gap."
     },
     "task_label": "Drinking Fountains and Washrooms Along Canadian City Routes",
     "result_directory": {
@@ -9978,6 +10027,10 @@
       {
         "path": "cities/vancouver/",
         "title": "Vancouver municipal water stops"
+      },
+      {
+        "path": "coquihalla/",
+        "title": "Find Coquihalla washroom stops in each direction"
       }
     ]
   },
@@ -11030,7 +11083,7 @@
   {
     "id": "housing-pulse",
     "title": "Housing Pulse",
-    "description": "Compare Canadian rents, construction and BC transfers. Explore UK price trends and individual home sales in England and Wales.",
+    "description": "Compare Canadian rents, construction, BC transfers and Halifax property tax. Explore UK prices and sales in England and Wales.",
     "category": "money",
     "tags": [
       "housing",
@@ -11051,7 +11104,11 @@
       "property sales",
       "street history",
       "postcodes",
-      "England and Wales"
+      "England and Wales",
+      "Halifax",
+      "Nova Scotia",
+      "property tax",
+      "capped assessment"
     ],
     "icon": "building-2",
     "url": "/housing-pulse/",
@@ -11060,7 +11117,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Monthly snapshots cover Canadian housing, BC transfers, UK prices and six postcode examples. Search HM Land Registry live for residential sales in England and Wales from 1995.",
+      "detail": "Monthly Canadian and UK housing snapshots, live England and Wales sales search from 1995 and a fixed Halifax residential tax comparison at 2026/27 rates.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -11157,7 +11214,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files. Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months. In England & Wales sales, choose the York example, inspect an annual price bar and follow one address group through multiple sales. Look up a full postcode or an exact street and postal town to see other transactions."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. For a Halifax home, compare the seller’s capped value and the uncapped assessment at the same 2026/27 rates. Check the area and extra charges against the bill to estimate the monthly difference. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files. Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months. In England & Wales sales, choose the York example, inspect an annual price bar and follow one address group through multiple sales. Look up a full postcode or an exact street and postal town to see other transactions."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -11188,6 +11245,10 @@
       {
         "path": "international/",
         "title": "Compare new home price changes in Canada and the UK"
+      },
+      {
+        "path": "halifax-tax/",
+        "title": "How could property tax change after buying a home in Halifax?"
       }
     ]
   },
@@ -14249,7 +14310,7 @@
   {
     "id": "dawnchorus",
     "title": "Dawn Chorus",
-    "description": "Listen to Canadian bird songs and calls. Choose the same species in British Columbia and Atlantic Canada, then compare recordings by month and sound.",
+    "description": "Compare Canadian bird songs across two coasts and explore population trends by region. Choose a species or open a BirdNET CSV locally.",
     "category": "places",
     "tags": [
       "birds",
@@ -14260,7 +14321,9 @@
       "Common Loon",
       "woodpeckers",
       "chickadees",
-      "xeno-canto"
+      "xeno-canto",
+      "BirdNET",
+      "Breeding Bird Survey"
     ],
     "icon": "mic-vocal",
     "url": "/dawnchorus/",
@@ -14269,7 +14332,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly xeno-canto searches cover 30 bird species in British Columbia and Atlantic Canada. Each recording credits its recordist and licence.",
+      "detail": "Compare xeno-canto recordings and Canadian Breeding Bird Survey estimates for 30 species. Each clip credits its recordist and licence.",
       "probes": [
         {
           "url": "https://coolcode.ca/dawnchorus/data/index.json",
@@ -14288,10 +14351,10 @@
           "count": 1113
         }
       ],
-      "cadence": "Weekly"
+      "cadence": "Weekly recordings. Fixed 2024 survey edition."
     },
     "readme": {
-      "note": "Try the Common Loon, a Song Sparrow or a woodpecker. Pick a bird, play one recording on each coast, then change the recording or month. Clear the two-coast filter to hear birds with matches on just one side. Choose Find in Hotspot Ledger to check recent reports of the selected species. The reports and recordings can be from different places and dates."
+      "note": "Try the Common Loon, a Song Sparrow or a woodpecker. Pick a bird, play one recording on each coast, then change the recording or month. Clear the two-coast filter to hear birds with matches on just one side. Choose Find in Hotspot Ledger to check recent reports of the selected species. The reports and recordings can be from different places and dates. Open Birds over time to compare the Common Loon in British Columbia and Nova Scotia. Change the period and see whether the interval includes zero. You can also open a BirdNET CSV locally and correct a species before choosing Show recordings."
     },
     "sync_manifest": true,
     "task_label": "Listen to Canadian Bird Songs and Calls"
@@ -19536,13 +19599,18 @@
   {
     "id": "movebench",
     "title": "Move Bench",
-    "description": "Compare two places using your rent, job offers and moving costs to see the monthly difference.",
+    "description": "Compare offers, rent and moving costs. Find the BC or Nova Scotia salary that preserves your monthly balance after payroll deductions.",
     "category": "money",
     "tags": [
       "moving",
       "rent",
       "salary",
-      "comparison"
+      "comparison",
+      "take-home pay",
+      "BC",
+      "Nova Scotia",
+      "payroll deductions",
+      "CPP2"
     ],
     "icon": "wallet",
     "url": "/movebench/",
@@ -19551,7 +19619,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees.",
+      "detail": "Your private budget, January 2027 CRA payroll formulas for BC and Nova Scotia, Statistics Canada spending context and dated vehicle renewal fees.",
       "probes": [
         {
           "label": "Statistics Canada spending sources checked",
@@ -19572,7 +19640,7 @@
       ]
     },
     "readme": {
-      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide charts annual registration costs across all ten provinces and three territories. Select a bar to compare two renewal bills and share the comparison link. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
+      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. The main worksheet uses gross pay. A separate BC and Nova Scotia salary comparison estimates the pay needed to keep the same monthly balance after January 2027 payroll deductions, rent and other recurring costs. Provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide charts annual registration costs across all ten provinces and three territories. Select a bar to compare two renewal bills and share the comparison link. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
     },
     "sync_manifest": true,
     "task_label": "Moving Cost and Job Offer Comparison",
@@ -21236,7 +21304,7 @@
   {
     "id": "maplelabel",
     "title": "Maple Label",
-    "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Keep one item while you search for another, try the quiz or look up a meat inspection number.",
+    "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Type or photograph two meat inspection numbers to see which establishment each identifies.",
     "task_label": "Compare Canadian Product Labels and Ingredient Origins",
     "category": "explorers",
     "tags": [
@@ -21256,7 +21324,9 @@
       "Canadian gifts",
       "Canadian groceries",
       "household products",
-      "Made in Canada"
+      "Made in Canada",
+      "same plant",
+      "CFIA inspection marks"
     ],
     "icon": "badge-check",
     "url": "/maplelabel/",
@@ -21307,7 +21377,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available."
+      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Try **Same plant?** to compare two inspection marks from meat packaging. Try 361 and 430 together, then check two matching numbers. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available."
     },
     "use_cases": [
       {
@@ -21341,6 +21411,10 @@
       {
         "path": "records/local-shelves/honey/",
         "title": "Explore Canadian honey by province and territory"
+      },
+      {
+        "path": "same-plant/",
+        "title": "Do two meat packages identify the same establishment?"
       }
     ]
   },
@@ -22330,7 +22404,7 @@
   {
     "id": "drawledger",
     "title": "Draw Ledger",
-    "description": "Look up Canadian Express Entry invitations, compare CRS cut-offs within a round type, and read the original IRCC instructions.",
+    "description": "Replay a hypothetical CRS score against past Canadian Express Entry cut-offs. Compare invitations by round type and read IRCC’s tie-break instructions.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -22384,7 +22458,7 @@
     "task_label": "Express Entry Invitation Rounds and CRS Cut-offs",
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the latest invitation explained in plain language, the largest draw or the first published round. Filter by an exact IRCC category to compare scores and invitation counts. Select a bar to filter by year. The annual bars total invitations for the selected round type across all years in the archive. The newest year can be incomplete. Entering an exact round number hides the annual chart. Paired bars show up to eight recent matches, and the summary covers all matching rounds. Open any draw for its tie-break and ministerial instructions. Search a round number such as 91a to find decisions made on the same date."
+      "note": "Start with the latest invitation explained in plain language, the largest draw or the first published round. Filter by an exact IRCC category to compare scores and invitation counts. Select a bar to filter by year. The annual bars total invitations for the selected round type across all years in the archive. The newest year can be incomplete. Entering an exact round number hides the annual chart. Paired bars show up to eight recent matches, and the summary covers all matching rounds. Open any draw for its tie-break and ministerial instructions. Search a round number such as 91a to find decisions made on the same date. Open **Replay a CRS score** and try 410 against four French-language 2026 Version 2 rounds. Change it to 407 to see the tie-break for round 452. The score stays in the tab. A threshold alone cannot establish eligibility, pool membership or an invitation."
     }
   },
   {
@@ -24192,14 +24266,16 @@
   {
     "id": "plantatlas",
     "title": "Plant Atlas",
-    "description": "Find Canadian planting zones and look up native plant status by province.",
+    "description": "Compare seed maturity dates with past freezes at Canadian weather stations, find planting zones and check native plant status.",
     "category": "places",
     "tags": [
       "gardening",
       "plants",
       "hardiness",
       "native species",
-      "Canada"
+      "Canada",
+      "frost",
+      "seed packets"
     ],
     "icon": "map",
     "url": "/plantatlas/",
@@ -24208,8 +24284,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian hardiness zones from NRCan and provincial plant status from VASCAN.",
-      "cadence": "Monthly for saved data. NRCan map lookups on demand.",
+      "detail": "NRCan hardiness zones, VASCAN regional plant status and ECCC daily lows at 20 stations. Optional seed packet photos are read locally.",
+      "cadence": "Monthly for plants and places. NRCan lookups on demand. Fixed 2006–2025 station history.",
       "probes": [
         {
           "label": "Saved plant and place data checked",
@@ -24252,7 +24328,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records. Try red maple in Nova Scotia. Compare each named variety’s status, then follow the links to the Halifax tree inventory or the recorded first bloom. Choose Newfoundland and Labrador to see separately labelled statements for each area where available."
+      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records. Try red maple in Nova Scotia. Compare each named variety’s status, then follow the links to the Halifax tree inventory or the recorded first bloom. Choose Newfoundland and Labrador to see separately labelled statements for each area where available. In Seed to frost, try the 65-day and 85-day tomatoes in Fort Langley and Halifax. Move the August 1 transplant back one week. Open the year table to see which seasons had missing days. Print the planner or read a packet on your device."
     }
   },
   {
@@ -26700,7 +26776,7 @@
   {
     "id": "voterecord",
     "title": "Vote Record",
-    "description": "Compare two MPs in Canada’s House of Commons or look up one member. Find disagreements by bill and stage, open the official roll call and check recent speeches.",
+    "description": "How would you vote on five House of Commons motions? Compare your choices with an MP, look up a bill or see where two Canadian MPs disagreed.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -26711,7 +26787,8 @@
       "bills",
       "ridings",
       "recorded votes",
-      "how my MP voted"
+      "how my MP voted",
+      "compare MPs"
     ],
     "icon": "landmark",
     "url": "/voterecord/",
@@ -26742,7 +26819,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare **Tako Van Popta** and **Shannon Miedema** on C-5 in session 45-1. Choose **Disagreements** to see three report-stage amendments. They both voted Yea on each part at third reading. The bill code selects 13 divisions. Include the two related procedural votes to see how the count changes. Agreement requires a Yea or Nay from each MP. Pairings and missing entries are separate and cannot establish attendance. Open the roll call to search by riding or caucus, check recent tagged remarks in Hansard Lines or switch to one MP for their Member Ledger expense link. Open **Candidates, turnout and census** below a matched MP for the riding’s April 2025 result. Compare elections on the same map in Ballot History. When two MPs appear in a riding, choose a person before reading the votes."
+      "note": "Compare **Tako Van Popta** and **Shannon Miedema** on C-5 in session 45-1. Choose **Disagreements** to see three report-stage amendments. They both voted Yea on each part at third reading. The bill code selects 13 divisions. Include the two related procedural votes to see how the count changes. Agreement requires a Yea or Nay from each MP. Pairings and missing entries are separate and cannot establish attendance. Open the roll call to search by riding or caucus, check recent tagged remarks in Hansard Lines or switch to one MP for their Member Ledger expense link. Open **Candidates, turnout and census** below a matched MP for the riding’s April 2025 result. Compare elections on the same map in Ballot History. When two MPs appear in a riding, choose a person before reading the votes. Try **You be the MP** in English or French. Answer or skip five motions before seeing party labels. Compare the C-5 amendment about who chairs a review committee with the separate third-reading votes. Your choices stay in this tab."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
