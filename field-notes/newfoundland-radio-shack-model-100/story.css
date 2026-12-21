@@ -1,0 +1,22 @@
+body.note-retro {--accent:#763519;--ground:#3c231a;--mark:#f6d3a5;--hot:#ffbe64;--wash:#f8ecdb}
+.model-ad {margin:1.25rem 0 1rem;font-family:var(--mono);font-size:1rem}
+.model-ad .pair {gap:.5rem;align-items:baseline}
+.model-ad .pair strong {color:white}
+.model-ad .pair span {font-weight:700}
+.ad-key {color:var(--mark);display:flex;flex-wrap:wrap;gap:.45rem 1.6rem;margin-bottom:1.3rem;font-size:.9rem}
+.ad-key span::before {display:inline-block;content:"";width:.74rem;height:.74rem;background:var(--mark);margin-right:.5rem}
+.ad-key span + span::before {background:var(--hot)}
+.model-prices {display:flex;background:#ffffff12;margin:.5rem 0 1.2rem;align-items:stretch}
+.model-prices span {color:var(--ground);display:grid;place-items:center;font-weight:700;background:var(--mark);padding:.5rem 0}
+.model-prices span + span {background:var(--hot);width:21.444%}
+#shopping-test select {padding:.32rem;font:inherit;max-width:100%;background:white;color:var(--ink);border:1px solid var(--accent);border-radius:.25rem}
+#shopping-test label {font-size:.94rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#shopping-test table {margin:.9rem 0 0}
+#shopping-test td {white-space:nowrap}
+@media(max-width:480px){
+ .model-ad,.model-ad .pair {font-size:.82rem}
+ .ad-key {font-size:.77rem}
+ #shopping-test {padding:1rem .75rem}
+ #shopping-test td {font-size:.78rem}
+ #shopping-test table {line-height:1.26}
+}

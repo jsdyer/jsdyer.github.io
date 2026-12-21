@@ -1,0 +1,7 @@
+body.note-music {--accent:#51368a;--ground:#241948;--mark:#c8beff;--hot:#ffd16c;--wash:#efeaf9}
+.rpm-path {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center;gap:3px;margin:.5rem 0 1.35rem}
+.rpm-path i {display:block;position:relative;aspect-ratio:1;border-radius:50%;background:#ffffff20;max-width:3.45rem;width:100%;margin:auto}
+.rpm-path i.playing {background:radial-gradient(circle,var(--ground) 0 5%,var(--hot) 6% 37%,#111624 38% 48%,#414452 49% 51%,#111624 52% 62%,#555768 63% 65%,#111624 66%);border:1px solid var(--mark)}
+.rpm-caption {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem .8rem;font-size:1.03rem}
+.rpm-caption span {font-size:.94rem}
+.rpm-caption a {padding-block:.2rem}

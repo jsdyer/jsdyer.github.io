@@ -1,0 +1,10 @@
+/* Keep the supporting material usable without JavaScript. */
+.author-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.print-activity,.print-list summary {font:600 .94rem/1.5 var(--sans);color:var(--accent,var(--link));cursor:pointer}
+.print-activity {background:var(--wash);padding:.46rem .84rem;border-radius:.35rem;text-decoration:none}
+.print-activity:hover,.print-list summary:hover {text-decoration:underline}
+.print-list {margin:1.35rem 0 0;width:fit-content;background:var(--white);border:1px solid var(--line);border-radius:.35rem}
+.print-list summary {padding:.74rem 1rem}
+.print-list ul {list-style:none;padding:0 1rem .55rem;margin:0}
+.print-list a {display:block;padding:.44rem 0;border-top:1px solid var(--line);font-size:1rem}
+@media print {.print-activity,.print-list{display:none}}

@@ -39,3 +39,28 @@ These five stories are independent of the first set. Preserve each article’s d
 * For Plaskett’s Star run `python3 check-plate-dates.py --paper` with Poppler’s pdftotext installed. This checks the NRC copy as well as the tool records. Omit the flag for the date comparison alone. Compare the 83-row extract before changing either time window.
 
 For this set use `python3 scripts/field_notes/render_comparisons.py` in the catalogue checkout for the share images, then follow the same checks and main-branch publication steps above. The build has no network dependency on these calculations. Run `python3 -m unittest discover -s tests -p test_record_pairs.py` for the local story checks.
+
+## December 21 printable activities
+
+These five stories are dated snapshots. There is no scheduled collection or new watchdog job. The publication build copies reviewed articles, data and print materials. Each project keeps its usual refresh schedule.
+
+Use Python 3.11+ and the standard library. Keep each research script in a separate working directory with network access. They write or check local files. The script headers list the inputs and reuse terms.
+
+* Run `halifax-fungi.py --live` to compare 276 dates with ECCC and recheck the September project matches by observation ID. Keep only aggregate counts and distinguish the month-only record.
+* Place the published `crossing-points.csv` beside `check-crossings.py`. Run it offline first, then with `--live`. Compare both the number of pins per crossing and the number of crossings per pin.
+* Run `check-model100.py --scans` to check monthly CPI values and verify both Newfoundland issues. Inspect PDF pages 41 and 25 respectively for model numbers, prices and fine print.
+* Run `anne-murray.py --sources` to verify the chart scans, CRTC edition and two catalogue codes. Check ranks against the scans by eye. Keep the March 24 and 31 discrepancy visible and retain the CC BY-SA credit for the comparison index.
+* Run `beaubien.py --live` to check the toponym file and map pins. Verify the film notice and address against the linked sources before revising the bilingual quiz.
+
+If a source changes, compare the new output with the published CSV before revising the article and answer key. For new print files install ReportLab and set `FIELD_FONTS` to a directory with static TrueType files `dm-sans/DMSans_400Regular.ttf`, `dm-sans/DMSans_700Bold.ttf` and `lora/Lora_400Regular.ttf`. For cards use Playwright with Chromium. From the repository root run these commands after editorial review.
+
+```sh
+python3 scripts/field_notes/print_activities.py
+python3 scripts/field_notes/render_activities.py
+python3 -m unittest discover -s tests
+python3 scripts/check_integration.py
+python3 scripts/build.py
+python3 scripts/check_integration.py --built
+```
+
+Review both sides at letter size and scan both QR codes for each activity. Check the chart controls on narrow screens. Keep each article’s print link, structured data, CSVs, social card, topic, index and feed in sync. After publishing to main, verify the live files, news and Field Notes feeds, search and sitemap.

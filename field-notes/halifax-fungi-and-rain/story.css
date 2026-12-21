@@ -1,0 +1,18 @@
+body.note-botany {--accent:#146056;--ground:#103d38;--mark:#a0e7c9;--hot:#ffdb84;--wash:#dff1e9}
+.tracks{margin:1rem 0 0}
+.peak-label{display:flex;justify-content:space-between;gap:.2rem .7rem;flex-wrap:wrap;align-items:baseline;font-size:1rem}
+.peak-label strong{font:600 .92rem/1.35 var(--mono)}
+.bars{display:grid;grid-template-columns:repeat(30,1fr);gap:clamp(1px,.25vw,3px);height:clamp(5rem,12vw,8.5rem);align-items:end;margin:.65rem 0 1rem;background:repeating-linear-gradient(to top,#ffffff26 0 1px,transparent 1px 25%);border-bottom:1px solid var(--mark)}
+.bars i{display:block;background:var(--mark)}
+.bars.reporting{margin-bottom:.32rem}
+.reporting i{background:var(--hot)}
+.rainfall + .peak-label{margin-top:1.2rem}
+.ticks{display:grid;grid-template-columns:repeat(30,1fr);font:500 .81rem/1.2 var(--mono);color:var(--mark)}
+.ticks span{grid-row:1;white-space:nowrap;justify-self:center}
+.ticks span:first-child{grid-column:1/7;justify-self:start}
+.ticks span:nth-child(2){grid-column:10}
+.ticks span:nth-child(3){grid-column:20}
+.ticks span:last-child{grid-column:29/31;justify-self:end}
+[data-choice] .caption:first-child{margin:1.2rem 0 .8rem}
+.plate .rail{height:.95rem}
+.plate .rail:after{display:none}

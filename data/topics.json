@@ -2705,7 +2705,11 @@
       {
         "tool": "retrocomputerstore",
         "label": "What could you buy for a home computer budget?",
-        "help": "Try a dated price from a Newfoundland newspaper ad. Check the currency, add the extras and compare the original price with an inflation adjustment."
+        "help": "Try a dated price from a Newfoundland newspaper ad. Check the currency, add the extras and compare the original price with an inflation adjustment.",
+        "field_note": {
+          "slug": "newfoundland-radio-shack-model-100",
+          "label": "One portable in Lewisporte, two in Gander and a dollar left"
+        }
       }
     ]
   },
@@ -2759,7 +2763,11 @@
         "tool": "cinematrail",
         "label": "What became of two BC drive-ins?",
         "help": "Compare the Twilight in Langley with the Starlight in Enderby. Check the final season at the Twilight and follow the Starlight’s own link before planning a visit.",
-        "selection": "?a=twilight&b=starlight"
+        "selection": "?a=twilight&b=starlight",
+        "field_note": {
+          "slug": "montreal-cinema-beaubien-parks",
+          "label": "Meet me at the park across from Cinéma Beaubien"
+        }
       },
       {
         "tool": "cinematrail",
@@ -3039,7 +3047,11 @@
         "tool": "mushroomcalendar",
         "label": "When do observers spot turkey tail on each coast?",
         "help": "Choose Turkey tail on both coasts. Pick a month, then swap areas to see the second set of records on the map. Counts reflect what observers reported.",
-        "preview": "mushroomcalendar"
+        "preview": "mushroomcalendar",
+        "field_note": {
+          "slug": "halifax-fungi-and-rain",
+          "label": "What one Friday did to Halifax’s fungi calendar"
+        }
       },
       {
         "tool": "museumdrawer",
@@ -3330,7 +3342,11 @@
         "tool": "railcrossings",
         "label": "How busy is the rail crossing down the road?",
         "help": "Try Langley and check the selected region. Open a crossing and read the inventory date before using its traffic estimates. The list can include sites without map coordinates.",
-        "preview": "railcrossings"
+        "preview": "railcrossings",
+        "field_note": {
+          "slug": "rail-crossings-one-map-pin",
+          "label": "76 Ontario rail crossings, 76 map pins. Why don’t they line up?"
+        }
       },
       {
         "tool": "transitreceipt",
@@ -4154,7 +4170,11 @@
         "tool": "cancon-atlas",
         "label": "Which decade had the longest typical recording?",
         "help": "Compare the median playing times in the CRTC index. Choose one language and check how many recordings have a duration in each decade. Did the order change?",
-        "preview": "cancon-playing-time"
+        "preview": "cancon-playing-time",
+        "field_note": {
+          "slug": "anne-murray-two-voices",
+          "label": "One Anne Murray single, three charts and a hidden duet"
+        }
       }
     ]
   },

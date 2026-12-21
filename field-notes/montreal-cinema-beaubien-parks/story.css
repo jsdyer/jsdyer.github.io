@@ -1,0 +1,10 @@
+body.note-memorylane {--accent:#84314d;--ground:#46142f;--mark:#ffc3da;--hot:#ffdd7d;--wash:#fae9ed}
+.plate .pair strong {white-space:nowrap}
+.plate h3 {font-size:1.13rem;line-height:1.35;margin:1.25rem 0 .85rem}
+.plate .rail {height:.85rem;margin-bottom:1.15rem}
+.plate .rail i {border-radius:0 .15rem .15rem 0}
+.plate:before,.plate:after {content:"";display:block;height:.48rem;background:repeating-linear-gradient(90deg,var(--mark) 0 .85rem,transparent .85rem 1.65rem);opacity:.58}
+.plate:before {margin-bottom:1.1rem}
+.plate:after {margin-top:1.3rem}
+.exercise [lang="fr"] {border-top:1px solid var(--accent);padding-top:.35rem}
+.exercise h3 {line-height:1.3}
