@@ -8,8 +8,10 @@ Local storage holds only a preference. A secure, HttpOnly, partitioned cookie ho
 
 ## Start with the overview
 
-**What needs attention?** shows five areas on sign-in. Items that need investigation appear first. Follow a row to see its evidence. **Refresh overview** rereads saved results without starting a workflow, running a test or changing the homepage.
+**What needs attention?** shows seven areas on sign-in. Items that need investigation appear first. Follow a row to see its evidence. **Refresh overview** rereads saved results without starting a workflow, running a test or changing the homepage.
 
+- **API keys** separates access to the private inventory from the results of provider checks.
+- **Verification map** links findings to the collection, import, publication and visitor checks for each tool.
 - **[Data integrity](https://coolcode.ca/admin/#integrity)** groups discrepancies by tool. **Review data** shows the latest observation, the comparison when different and the first time a problem appeared. Look under **Recently cleared flags** for later successful readings. Select **Alert me in this tab** to enable desktop alerts for new findings during this unlocked session. See [coverage and investigation steps](data-integrity.md).
 - **Hourly lookups** tests fixed examples on the site, the Worker and selected external services. A failed example is different from a missing or overdue report. Expand recent changes in Live errors for recoveries.
 - **Worker requests** flags failure groups without a later successful response in the selected period. **Inspect log** opens Live errors, including separately retained test records. A test stays visible even when there are no visitor failures.

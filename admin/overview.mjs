@@ -2,6 +2,7 @@ import {explainLookup,groupLookups} from './lookup-diagnosis.mjs';
 import {elapsed,sampleDetail} from './report-time.mjs';
 import {lateOnly,reportAge,reviewCounts,diagnosis} from './tool-outcomes.mjs';
 import {integritySummary} from './integrity.mjs';
+import {sharedConnections} from './scheduled-checks.mjs';
 
 import {providerSummary} from './provider-health.mjs';
 import {verificationSummary} from './verification.mjs';
@@ -39,7 +40,7 @@ export function describe(key,data,now=Date.now()) {
     const alert=warning(age>7200000?'stale':age< -300000?'future':'recent',data.checked_at,now);
     const detail=bad.length ? examples(bad.map(x=>x.name+' ('+sampleDetail(x)+')')) :
       'All examples passed at the last check.';
-    return result(alert?'review':bad.length?'urgent':'quiet',bad.length+' failed',detail,
+    return result(alert?'review':bad.length?'urgent':'quiet',bad.length+' failed',[sharedConnections(bad),detail].filter(Boolean).join('\n'),
       count(data.checks.length,'lookup')+' tested · '+when(data.checked_at),alert);
   }
   if (key==='worker') {

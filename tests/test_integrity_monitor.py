@@ -39,6 +39,48 @@ class Hourly(unittest.TestCase):
     def scan(self, prior=None, **kw):
         return run(self.tools, LATER if prior else AT, prior, self.read, **kw)
 
+    def test_power_return_rechecks_only_split_publications_and_revalidates_both_files(self):
+        status = 'https://coolcode.ca/powerreturn/data/status.json'
+        index = 'https://coolcode.ca/powerreturn/data/index.json'
+        old, new = '20261215190000', '20261215200000'
+        tool = dict(id='powerreturn', title='Power Return', access='browser', url='/powerreturn/',
+                    source='https://github.com/jsdyer/powerreturn', data_info=dict(mode='mixed', probes=[
+                        dict(url=status, path=['checked_at'], label='Source check', precision='minute',
+                             value='2026-12-15 20:00 UTC', count=1, count_at=dict(path=['records'],unit='outages'))]))
+        def page(version):
+            return dict(version=version, events=[dict(id='0123456789abcdef', last=version,
+                        customers=10, history=[[version, None]])])
+        def observe(updated, after, first=new, budget=360):
+            calls = []
+            def fetch(url):
+                calls.append(url)
+                if url == status:
+                    if updated is None:
+                        raise TimeoutError
+                    return updated
+                self.assertEqual(url,index)
+                return page(after)
+            shared = {CATALOGUE_URL:[tool], status:dict(edition=old, records=0, checked_at=AT), index:page(first)}
+            result = run([tool], LATER, fetch=fetch, shared=shared, budget=budget)
+            self.assertEqual(shared[status]['edition'],old)
+            return result['tools'][0]['checks'][0], calls
+        good = dict(edition=new, records=1, checked_at=LATER)
+        reading, calls = observe(good,new)
+        self.assertEqual(calls,[status,index])
+        self.assertNotIn('issues',reading)
+        self.assertIn('second read',reading['notice'])
+        self.assertEqual(reading['baseline'],['2026-12-15 22:00 UTC',1])
+        for data, edition in [(None,new),(good,old),(dict(good,records=2),new),
+                              (dict(good,edition=old),old),(dict(good,checked_at='2026-12-15T19:59:00Z'),new)]:
+            failed, calls = observe(data,edition)
+            self.assertIn('issues',failed)
+            self.assertLessEqual(len(calls),2)
+            self.assertEqual(failed['baseline'],['2026-12-15 20:00 UTC',1])
+        for options in [dict(first=old),dict(budget=0),dict(first='invalid')]:
+            failed, calls = observe(good,new,**options)
+            self.assertIn('issues',failed)
+            self.assertEqual(calls,[])
+
     def test_retained_source_needs_review_only_when_designated(self):
         probes = self.tools[0]['data_info']['probes']
         for i, p in enumerate(probes):

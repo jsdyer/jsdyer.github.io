@@ -55,6 +55,21 @@ export function sampleRoute(row) {
   return 'Tool check';
 }
 
+// Group only failures with no HTTP response. Older samples may omit a URL.
+export function sharedConnections(rows) {
+  const hosts = new Map();
+  for (const row of rows) {
+    if (row.ok || row.status !== null) continue;
+    try {
+      const url = new URL(row.url);
+      if (url.protocol !== 'https:' || url.username || url.password) continue;
+      hosts.set(url.host,(hosts.get(url.host) || 0) + 1);
+    } catch { /* Keep the individual result. */ }
+  }
+  return [...hosts].filter(([,n])=>n>1).map(([host,n])=>
+    n+' checks got no HTTP response from '+host+' on the same run.').join(' ');
+}
+
 function current(row) {
   const item = node('li');
   const title = node('strong', row.ok ? 'Passed · ' : 'Failed · ');
@@ -85,6 +100,8 @@ function render(target, report, compact) {
   if (age > 2 * 3600000) heading.append(node('strong','Overdue · The latest results are more than two hours old.'), node('br'));
   heading.append(link('Last completed sample · ' + time(report.checked_at),runs + report.run_id),
     ' · ' + failed.length + ' of ' + report.checks.length + ' checks failed.');
+  const shared = sharedConnections(failed);
+  if (shared) heading.append(node('br'),shared);
   target.replaceChildren(heading);
   if (failed.length) target.append(list(failed.map(current)));
   if (!compact && passed.length) target.append(fold('Passing samples (' + passed.length + ')',passed.map(current)));

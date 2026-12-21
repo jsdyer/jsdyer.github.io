@@ -2,6 +2,7 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from datetime import datetime
 from hashlib import sha256
 from html import escape
 from http.client import HTTPException
@@ -14,7 +15,7 @@ from data_integrity import ATLAS, EXPLORER, AUTHORIZATIONS, SPECTRUM_KINDS, MONI
 from import_checks import import_rule, DRAWERS, check_import, instant, period_index, reviewed_camping_gaps
 import index_checks
 import static_checks
-from refresh_dates import TIMEOUT, check_url, fetch_metadata, refresh
+from refresh_dates import TIMEOUT, check_url, fetch_metadata, refresh, update_probe
 
 CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
 
@@ -156,6 +157,32 @@ def record(slug, probe, previous, problems, now):
     return result
 
 
+def reconcile_outage_edition(probe, responses, index_url, validate, fetch, deadline):
+    """Re-read a split deployment once, without changing shared workflow evidence."""
+    url = probe['url']
+    status, index = responses[url], responses[index_url]
+    versions = (status['edition'], index['version'])
+    if versions[0] == versions[1] or deadline - monotonic() < 2 * TIMEOUT:
+        return False
+    for version in versions:
+        if len(version) != 14 or not version.isascii() or not version.isdecimal():
+            raise ValueError
+        datetime.strptime(version, '%Y%m%d%H%M%S')
+    check_url(url)
+    check_url(index_url)
+    fresh = fetch(url)
+    if (fresh['edition'] < max(versions) or instant(fresh['checked_at']) < instant(status['checked_at'])
+            or check_import('powerreturn', url, fresh) or deadline - monotonic() < TIMEOUT):
+        raise ValueError
+    companion = fetch(index_url)
+    if not validate(fresh, companion):
+        raise ValueError
+    update_probe(probe, fresh)
+    responses[url], responses[index_url] = fresh, companion
+    probe['notice'] = 'The files showed different editions on the first read. Both passed together on the second read.'
+    return True
+
+
 def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360):
     """Reuse only responses read this run. Never reuse a previous run's HTTP cache."""
     tools = deepcopy(tools)
@@ -275,7 +302,10 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                     try:
                         if index_url not in responses:
                             raise OSError
-                        result = validate(responses[url], responses[index_url])
+                        result = (slug == 'powerreturn' and reconcile_outage_edition(
+                            p, responses, index_url, validate, fetch, deadline))
+                        if not result:
+                            result = validate(responses[url], responses[index_url])
                         if not result:
                             raise ValueError
                         index_keys = index_checks.history(slug, result, responses[index_url])

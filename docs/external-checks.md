@@ -4,6 +4,8 @@ Open [Admin → Service status](https://coolcode.ca/admin/#services) for the lat
 
 [CoolCode service checks](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml) requests one public example per check at minute 37 each hour, on relevant changes to main and on manual runs. GitHub can delay or skip a run. Loading Admin reads the saved report. Its separate browser check repeats only the four site checks, so opening the dashboard does not spend third-party lookup quotas.
 
+The monitor staggers the first requests to the same external host by 1.2 seconds. This spaces out the Halifax weather, climate and river requests to api.weather.gc.ca. Elapsed time excludes this initial delay. If two or more checks on a host get no HTTP response during the same run, the dashboard groups them and keeps each result visible. A shared host alone cannot locate the fault.
+
 If a scheduled request fails before receiving an HTTP response, the runner waits two seconds and retries once. The result shows both attempts and uses the final outcome for the streak. HTTP failures, rate limits and invalid data are reported immediately. A connection failure is specific to the runner’s network until independently confirmed.
 
 ## What the runner tests

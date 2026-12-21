@@ -29,7 +29,7 @@ async function main(args) {
   }
   const path = args[1];
   const previous = path && existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
-  const results = await runChecks(new AbortController().signal, fetch, {includeExternal:true});
+  const results = await runChecks(new AbortController().signal, fetch, {includeExternal:true, originSpacing:1200});
   const report = updateReport(previous, results, new Date().toISOString(), process.env.GITHUB_RUN_ID || '0');
   const summary = [
     '## CoolCode service checks', '',

@@ -20,6 +20,8 @@ To verify a release, inspect the workflow summary and its report on the `collect
 
 A companion index on CoolCode may get one more download after a timeout, connection reset or HTTP 502, 503 or 504 if enough time remains. The reading notes a successful second download. Both attempts require the same data checks. An invalid file, access refusal, rate limit or explicit waiting period stops the check. A failed check preserves the previous baseline and known identifiers.
 
+Power Return can publish between the status and index downloads. When two valid edition IDs differ, the monitor requests both files once more if time permits. The second pair must match, be at least as recent as either original edition and pass all outage checks. A successful recheck updates the observed date and count together and records a note. A bad count within one edition still fails immediately.
+
 ## Checking the answer a visitor sees
 
 In [Admin → Data integrity](https://coolcode.ca/admin/#integrity), select **Visitor checks** to see the last run, task and separate phone and desktop results. **Needs review** includes a tool if its task fails on either screen. The [second review of popular tools](audits/visitor-paths-2026-12-17.md) explains what we verified manually and what repeats.

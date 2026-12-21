@@ -194,7 +194,7 @@ function networkReason(error) {
   return codes.map(code => reasons.get(code)).find(Boolean) || 'Request could not finish';
 }
 
-export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000} = {}) {
+export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000, originSpacing = 0} = {}) {
   const selected = includeExternal ? [...checks, ...lookupChecks] : checks;
   async function attempt({id, tool = null, name, url, valid, expected, binary, seconds = 25}) {
     const start = performance.now();
@@ -238,7 +238,19 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
     }
     return {id, tool, name, url, ok:!detail, status, detail:detail || 'Passed', ms:Math.round(performance.now() - start)};
   }
+  // Spread the scheduled reads of a shared provider without serializing
+  // unrelated hosts or charging the queue time to response latency.
+  const slots = new Map();
   return Promise.all(selected.map(async check => {
+    if (includeExternal && check.tool && originSpacing > 0) {
+      const origin = new URL(check.url).origin;
+      if (origin !== new URL(SERVICE).origin) {
+        const slot = slots.get(origin) || 0;
+        slots.set(origin, slot + 1);
+        if (slot) await new Promise(resolve => setTimeout(resolve, slot * originSpacing));
+        signal.throwIfAborted();
+      }
+    }
     const first = await attempt(check);
     // Retry only scheduled transport failures before an HTTP response. Respect
     // refusals, quotas and bad payloads. Preserve the first reason in the report.

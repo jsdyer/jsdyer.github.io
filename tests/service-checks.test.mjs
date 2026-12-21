@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {updateReport} from '../scripts/check_services.mjs';
 import {SERVICE} from '../assets/service.mjs';
 import {runChecks} from '../admin/service-checks.mjs';
+import {sharedConnections} from '../admin/scheduled-checks.mjs';
 
 test('checks the built site and health payload without event writes or credentials', async () => {
   const paths = {'/':'index.html','/sitemap.xml':'sitemap.xml','/assets/tool-catalog.json':'assets/tool-catalog.json'};
@@ -181,4 +182,28 @@ test('scheduled transport failures retry once with a safe reason, HTTP limits ne
   assert.match(clouds.detail,/Connection timed out.*Retry.*Passed/);
   assert.doesNotMatch(JSON.stringify(rows),/PRIVATE/);
   for (const row of rows) assert.equal(calls.get(row.url),row.status === 429 ? 1 : 2);
+});
+
+test('scheduled samples space out reads of a shared host and preserve the result order', async () => {
+  const started = [];
+  const pending = runChecks(new AbortController().signal, async url => {
+    started.push(new URL(url).hostname);
+    return new Response('',{status:429});
+  },{includeExternal:true,originSpacing:10});
+  assert.equal(started.filter(s=>s==='api.weather.gc.ca').length,1);
+  assert.ok(started.includes('api.crossref.org'));
+  const rows = await pending;
+  assert.equal(started.length,17);
+  assert.deepEqual(rows.filter(r=>new URL(r.url).host==='api.weather.gc.ca').map(r=>r.id),
+    ['weather','climate','river']);
+  assert.ok(rows.every(r=>r.status===429 && !r.ok));
+});
+
+test('only no-response checks for the same host share a connection note', () => {
+  const row = {ok:false,status:null,url:'https://api.weather.gc.ca/one?a=private'};
+  const other = [{...row,url:'https://example.com/one'}, {...row,status:503}, {...row,ok:true},
+    {...row,url:undefined}, {...row,url:'https://name@api.weather.gc.ca'}];
+  assert.equal(sharedConnections([row,...other]),'');
+  assert.equal(sharedConnections([row,{...row,url:'https://api.weather.gc.ca/two'},...other]),
+    '2 checks got no HTTP response from api.weather.gc.ca on the same run.');
 });
