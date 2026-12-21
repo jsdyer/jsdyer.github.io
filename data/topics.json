@@ -4,6 +4,12 @@
     "intro": "Check a foreign card charge, compare mortgage offers or see how inflation changed the value of your money. Each calculator shows the assumptions behind its answer.",
     "tasks": [
       {
+        "tool": "sliptoline",
+        "label": "Which slip boxes lead to line 43700?",
+        "help": "Choose T4 box 22, then open line 43700 to check the other slips. Compare box 22 on a T4FHSA before adding a box to your checklist. You only need the form and box numbers.",
+        "preview": "sliptoline"
+      },
+      {
         "tool": "moneyplayground",
         "label": "Could you finish the year with money and still come up short in May?",
         "help": "Run the bike repair example. Check the balance in May and December. Lower the monthly bill by $24 and see how much of the repair you can cover by May.",
@@ -489,6 +495,12 @@
     "intro": "Follow a Halifax address from an old directory to an aerial photograph, compare posted restaurant prices, or look up what the municipality measured in a nearby lake.",
     "tasks": [
       {
+        "tool": "schoolorbus",
+        "label": "Is school delayed, or is it just the bus?",
+        "help": "Look up Oxford School and check the school family named in an HRCE announcement. Use your regular stop time to model a delay, then check the specific bus run in BusPlanner.",
+        "preview": "schoolorbus"
+      },
+      {
         "tool": "researchgrants",
         "label": "What did four Dalhousie engineering professors work on?",
         "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
@@ -718,6 +730,12 @@
         "label": "How far apart are two survey markers in Langley?",
         "help": "Start with the stamp 88H4682. Find GCM 41210 in the nearby list, check its distance and direction, then widen the circle. The catalogue coordinates alone cannot confirm public access or the condition of a marker.",
         "preview": "benchmarkwalk"
+      },
+      {
+        "tool": "afterthevote",
+        "label": "What became of the Halloween street safety motion?",
+        "help": "Follow the dated council record and compare the referral with the other files reviewed in March 2026.",
+        "record": "halloween"
       },
       {
         "tool": "lmiatrail",
@@ -995,6 +1013,12 @@
         "selection": "#drinks"
       },
       {
+        "tool": "whichbin",
+        "label": "Can the clean part of a pizza box be recycled?",
+        "help": "Split the Toronto pizza box into a clean lid and greasy base, then check each part against the collection rules.",
+        "example": "pizza-box/"
+      },
+      {
         "tool": "returnledger",
         "label": "How much is still due after a return?",
         "help": "Open the desk lamp in the example ledger. Compare the return deadline with the expected refund date. Mark the $74.50 refund received and check the pending total.",
@@ -1213,6 +1237,18 @@
     "title": "Planning a move to Canada or within Canada",
     "intro": "Check the rent a new tenant might face, find child-care contacts and compare moving costs. If you are applying from abroad, look up the published processing estimate for your application type and country.",
     "tasks": [
+      {
+        "tool": "whichbin",
+        "label": "Which parts of a coffee order go in the same bin?",
+        "help": "Try the Toronto coffee order and change the cup material. If a private company collects from your building, switch the collection setting to see which items need confirmation.",
+        "preview": "whichbin"
+      },
+      {
+        "tool": "jobadcompare",
+        "label": "How do cooks’ job ads differ across regions?",
+        "help": "Check hourly starting pay and sample sizes. Use the same pay period in both places.",
+        "record": "63200"
+      },
       {
         "tool": "housing-pulse",
         "label": "What does a two-bedroom apartment cost in Halifax?",
@@ -3249,6 +3285,12 @@
         "preview": "warningreplay"
       },
       {
+        "tool": "schoolorbus",
+        "label": "Did every Halifax school have the same snow day?",
+        "help": "Replay February 2, 2026 and compare a school family that closed with one that opened late.",
+        "example": "february-2-2026/"
+      },
+      {
         "tool": "powerreturn",
         "label": "How early or late was the power estimate?",
         "help": "Select an outage and review the times of the saved checks. Enter the confirmed restoration time to compare each prediction. A missing marker alone cannot establish when power returned.",
@@ -3349,6 +3391,12 @@
     "intro": "Compare trip options in Halifax and Vancouver. Look for service changes, traffic cameras and railway crossings before you choose a route.",
     "tasks": [
       {
+        "tool": "parkingtimeline",
+        "label": "Which Montréal parking restriction starts first?",
+        "help": "Try pole 58613 near Rue Prince-Arthur Ouest. Change from the left side to the right and check which intervals still apply. Confirm the physical signs and temporary notices before parking.",
+        "preview": "parkingtimeline"
+      },
+      {
         "tool": "halifaxnext",
         "label": "Which Halifax bus can you catch after a short walk?",
         "help": "Try stop 8330 on Spring Garden Road. For today, enter a seven-minute walk and compare the next departures. Check whether each time is scheduled or updated.",
@@ -3445,6 +3493,12 @@
         "label": "How much fuel could a hybrid Civic save you?",
         "help": "Choose Canadian ratings, select 2026 and search for Civic. Add the hatchback and its hybrid to the comparison. Set annual kilometres, city driving and fuel price to see how the estimated costs change.",
         "preview": "carbench"
+      },
+      {
+        "tool": "parkingtimeline",
+        "label": "Quels panneaux s’appliquent sur le Plateau ?",
+        "help": "Choisissez un côté du poteau et une heure d’arrivée. Vérifiez aussi les panneaux temporaires sur place.",
+        "example": "fr/"
       },
       {
         "tool": "chargegaps",
@@ -3690,6 +3744,12 @@
     "intro": "Track an election, political contributions and petitions. Find the deadlines for consultations, public hearings and project reviews.",
     "tasks": [
       {
+        "tool": "afterthevote",
+        "label": "What happened after Vancouver voted on speaker updates?",
+        "help": "Open file A47 and check who voted. Compare the request for another way to get speaker updates with the staff response, then follow the link to the City’s own instructions.",
+        "preview": "afterthevote"
+      },
+      {
         "tool": "ballothistory",
         "label": "Which riding came down to four votes?",
         "help": "Open Windsor–Tecumseh–Lakeshore under Close elections and compare the two highest vote counts. Expand the candidate results to see the rest of the field. Follow the official results to verify the figures.",
@@ -3736,6 +3796,12 @@
         "label": "Who sells Adobe licences to federal departments?",
         "help": "Choose Adobe and open a supplier row to read the original wording. Check the department, award date and amended value. A reseller may appear as the vendor, and older records can lack comments.",
         "preview": "contractpatterns"
+      },
+      {
+        "tool": "federalcompetitions",
+        "label": "What does an external IT-02 hiring process attract?",
+        "help": "Compare published application counts for regular advertisements in the same fiscal year. Check whether a count was withheld.",
+        "record": "it-02"
       },
       {
         "tool": "aidatlas",
@@ -4413,6 +4479,51 @@
         "label": "Can you spot the J/ψ particle in CERN’s collision data?",
         "help": "Compare the bars on either side of 3.00 GeV/c² for muon pairs with opposite charges. Try the same two bars with matching charges. Does the spike survive?",
         "preview": "masspeaks"
+      }
+    ]
+  },
+  "canadian-jobs-and-pay": {
+    "title": "Canadian job ads, pay and hiring",
+    "intro": "Compare advertised pay with wage estimates, check how many people applied for a federal job and see what a move might cost. Each source answers a different part of the hiring question.",
+    "tasks": [
+      {
+        "tool": "jobadcompare",
+        "label": "Where did more cooks’ ads flag weekend work?",
+        "help": "Compare the share of hourly cook postings that mention weekends. Then filter for weekend work. Check the new sample size before comparing the advertised minimums.",
+        "preview": "jobadcompare"
+      },
+      {
+        "tool": "wagewindow",
+        "label": "How does the posted rate compare with wages in the region?",
+        "help": "Search for cooks or 63200 in the same region. Compare the wage estimate with the advertised minimum and check which period each figure covers."
+      },
+      {
+        "tool": "movebench",
+        "label": "Would the higher offer cover a move?",
+        "help": "Compare the BC and Nova Scotia offers using the same working hours. Enter expected rent and moving costs to see how much would be left each month."
+      },
+      {
+        "tool": "federalcompetitions",
+        "label": "How many applications made it through the initial filter?",
+        "help": "Pin the RCMP posting and open another IT-02 advertisement. Compare the counts at both stages. Only the initial filter is recorded here. Interviews and offers are separate decisions.",
+        "preview": "federalcompetitions"
+      },
+      {
+        "tool": "paygrid",
+        "label": "How does IT-02 pay progress from step to step?",
+        "help": "Check the date of the federal advertisement. Open the IT-02 pay grid and compare the published salary steps in effect at that time.",
+        "example": "it-02/"
+      },
+      {
+        "tool": "publicservicepulse",
+        "label": "What do employees say about work-life balance?",
+        "help": "Select a department and compare it with the public service for the same survey year. Check the number of responses before interpreting a difference."
+      },
+      {
+        "tool": "sliptoline",
+        "label": "Where does the tax deducted from a T4 appear?",
+        "help": "Follow box 22 to the federal return, then look up the line in reverse. Check the tax year before using the reference.",
+        "example": "line-43700/"
       }
     ]
   }

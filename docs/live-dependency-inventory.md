@@ -27,6 +27,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | accessreceipt | - | - | Saved results and local imports |
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
 | achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
+| afterthevote | - | - | Curated Vancouver votes and dated evidence with local search. |
 | aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
 | airpair | - | Open-Meteo | Optional forecasts and ERA5 wind at a public monitor. NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
 | analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
@@ -81,6 +82,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | edge-map | - | Cloudflare | Connection measurements |
 | eventradar | - | Has Things | City feeds alongside saved listings |
 | explainthelight | - | Fireball Ledger, Satellite Pass, NOAA | Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
+| federalcompetitions | - | - | Saved Public Service Commission files. Comparison runs in the browser. |
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Sailing data |
 | foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
@@ -107,6 +109,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | inflation-basket | - | - | Saved Statistics Canada and INEGI monthly indexes. Spending inputs and comparisons stay in the browser. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
+| jobadcompare | - | - | Saved Job Bank aggregates and local ad parsing. |
 | labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
@@ -138,6 +141,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | packagepulse | - | npm, jsDelivr, Packagist, Hex, NuGet | Find packages and compare release histories by registry. |
 | packet-detour | - | - | Saved traces and local paste |
 | parcelbench | parcelbench | - | Canada Post |
+| parkingtimeline | - | - | Saved sign and street files with local schedule and image processing. |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
 | pinballyears | - | - | Curated collection lists and an optional local CSV power the timeline and quiz. No Pinball Map connection. |
@@ -169,6 +173,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | saraatlas | - | GBIF | Look up annual totals of public occurrence records. IUCN categories and Canadian assessments are saved separately. |
 | scamtrace | - | - | Saved notices and local timeline |
 | scanreceipt | - | - | Published receipts and imported reports |
+| schoolorbus | - | HRCE, Environment and Climate Change Canada | HRCE notices and ECCC City Page Weather on request. A missing or undated announcement leaves the decision unverified. |
 | sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
@@ -176,6 +181,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | skilloverlap | - | - | Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
+| sliptoline | - | - | Saved 2025 directions with links to CRA instructions and benefit calendars. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
@@ -194,6 +200,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
 | webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. |
 | welllayers | - | Ontario well records | Well logs |
+| whichbin | - | - | Saved Toronto item catalogue and local label recognition. |
 | wikitrails | - | Wikipedia | Article search |
 | wordtimeline | - | Google Books Ngram Viewer | Historical examples run locally. A custom comparison opens a Google Books chart only on request. |
 | wordweave | - | Datamuse, FreeDictionaryAPI.com | Word searches, multilingual definitions and pronunciation |

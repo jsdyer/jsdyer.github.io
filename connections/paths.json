@@ -303,7 +303,8 @@
     "paygrid",
     "sunshineledger",
     "publicservicepulse",
-    "wagewindow"
+    "wagewindow",
+    "federalcompetitions"
   ],
   "Trace a federal spending decision": [
     "disclosureatlas",
@@ -357,7 +358,8 @@
     "ballothistory",
     "municipalballot",
     "civiclookup",
-    "donationradar"
+    "donationradar",
+    "afterthevote"
   ],
   "Check travel and office expenses": [
     "memberledger",
@@ -570,7 +572,8 @@
   ],
   "Compare parking rates and fines": [
     "parkingledger",
-    "metermath"
+    "metermath",
+    "parkingtimeline"
   ],
   "Compare bus timings in Metro Vancouver": [
     "transitreceipt",
@@ -913,7 +916,8 @@
     "carecompass",
     "schoolcompass",
     "recreationatlas",
-    "benefitcalendar"
+    "benefitcalendar",
+    "schoolorbus"
   ],
   "Find support for essentials": [
     "benefitcalendar",
@@ -926,7 +930,8 @@
     "skilloverlap",
     "metroeconomy",
     "wagewindow",
-    "lmiatrail"
+    "lmiatrail",
+    "jobadcompare"
   ],
   "Prepare to study in Canada": [
     "tuitiontrail",
@@ -1004,7 +1009,8 @@
   ],
   "Plan waste collection or recycling": [
     "depotfinder",
-    "pickupday"
+    "pickupday",
+    "whichbin"
   ],
   "Look up a phone prefix and review scam reports": [
     "prefixdiary",
@@ -1217,5 +1223,28 @@
     "cardchronicle",
     "collectorcatalogue",
     "stampshelf"
+  ],
+  "Follow a federal job from advertisement to pay": [
+    "federalcompetitions",
+    "jobadcompare",
+    "paygrid",
+    "publicservicepulse"
+  ],
+  "Check Halifax school days and weather": [
+    "schoolorbus",
+    "weatherwindow",
+    "holidayclock",
+    "schoolcompass"
+  ],
+  "Trace income slips and benefit payments": [
+    "sliptoline",
+    "benefitcalendar",
+    "eidesk",
+    "fxreceipt"
+  ],
+  "Read local signs and street names": [
+    "parkingtimeline",
+    "streetnamesakes",
+    "metermath"
   ]
 }

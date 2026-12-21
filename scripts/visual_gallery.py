@@ -167,6 +167,21 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'federalcompetitions': 'Public Service Commission of Canada, GC Jobs advertisements. ' + OGL_CANADA,
+    'jobadcompare': 'Employment and Social Development Canada, direct Job Bank postings. ' + OGL_CANADA,
+    'whichbin': ('City of Toronto, Waste Wizard. Contains information licensed under the '
+                 '<a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.'),
+    'schoolorbus': ('School listings and 2026–27 school calendar from the '
+                    '<a href="https://www.hrce.ca/">Halifax Regional Centre for Education</a>.'),
+    'afterthevote': ('Contains information licensed under the '
+                     '<a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a>. '
+                     'Follow-up reviewed by CoolCode.'),
+    'parkingtimeline': ('Adapted from Ville de Montréal, '
+                        '<a href="https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant">Signalisation</a> '
+                        'and <a href="https://donnees.montreal.ca/dataset/geobase">Géobase</a>, '
+                        '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'),
+    'sliptoline': ('Independent illustration based on the Canada Revenue Agency’s '
+                   '<a href="https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-r/5000-r-25e.pdf">2025 federal return</a>.'),
     'tickercheck': ('Selected <a href="https://www.openfigi.com/api/documentation">OpenFIGI</a> ticker mappings, '
                     'December 19, 2026.'),
     'achievementatlas': ('Selected base sets from <a href="https://retroachievements.org/game/508">RetroAchievements '

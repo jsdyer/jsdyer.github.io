@@ -69,6 +69,12 @@
     ]
   },
   {
+    "repo": "jsdyer/afterthevote",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/aidatlas",
     "branch": "main",
     "workflows": [
@@ -1921,6 +1927,12 @@
     ]
   },
   {
+    "repo": "jsdyer/federalcompetitions",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/fedifootprint",
     "branch": "main",
     "workflows": [
@@ -2946,6 +2958,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/jobadcompare",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/jsdyer.github.io",
@@ -4017,6 +4035,12 @@
   },
   {
     "repo": "jsdyer/parkingledger",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/parkingtimeline",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -5231,6 +5255,12 @@
     ]
   },
   {
+    "repo": "jsdyer/schoolorbus",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/sciencearcade",
     "branch": "main",
     "workflows": [
@@ -5503,6 +5533,12 @@
   },
   {
     "repo": "jsdyer/skygeometry",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/sliptoline",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6374,6 +6410,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/whichbin",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/wikitrails",

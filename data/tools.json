@@ -33468,5 +33468,327 @@
     "readme": {
       "note": "Compare Tetris on Game Boy and NES. The saved sets have 13 and 37 achievements. Enter 5 earned in A to see 8 left, or choose a different pair from the collection."
     }
+  },
+  {
+    "id": "federalcompetitions",
+    "title": "Federal Competitions",
+    "description": "Look up a GC Jobs posting by number, see how many applications passed the initial filter and compare similar federal job advertisements.",
+    "category": "money",
+    "tags": [
+      "GC Jobs",
+      "competition number",
+      "federal public service",
+      "applications",
+      "automated screening",
+      "inventories",
+      "IT-02",
+      "process number",
+      "PSC",
+      "AS-02",
+      "recruitment"
+    ],
+    "icon": "folder-search",
+    "url": "/federalcompetitions/",
+    "source": "https://github.com/jsdyer/federalcompetitions",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Public Service Commission advertisement records for 2024–25 and 2025–26, plus a partial 2026–27 file. Suppressed counts stay hidden."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Federal Job Competitions",
+    "result_directory": {
+      "path": "classifications/",
+      "title": "Compare federal advertisements by job level"
+    },
+    "dataset": {
+      "title": "GC Jobs application and initial filter counts by advertisement",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "The opening IT-02 advertisement received 412 applications and 169 passed the initial filter. Pin it and choose another posting to compare the counts. The files do not show who interviewed or got hired."
+    }
+  },
+  {
+    "id": "whichbin",
+    "title": "Which Bin?",
+    "description": "Sort a Toronto takeout order piece by piece, look up household items and print a list by bin or drop-off.",
+    "category": "places",
+    "tags": [
+      "Toronto",
+      "garbage",
+      "Blue Bin",
+      "recycling",
+      "Green Bin",
+      "compost",
+      "organics",
+      "Waste Wizard",
+      "coffee cup",
+      "pizza box",
+      "takeout",
+      "drop-off",
+      "batteries"
+    ],
+    "icon": "package-open",
+    "url": "/whichbin/",
+    "source": "https://github.com/jsdyer/whichbin",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Toronto Waste Wizard item names matched to a dated city feed, with reviewed City and Circular Materials instructions."
+    },
+    "sync_manifest": true,
+    "task_label": "Sort Waste in Toronto",
+    "use_cases": [
+      {
+        "path": "coffee-cup/",
+        "title": "Sort a coffee cup, lid and sleeve in Toronto"
+      },
+      {
+        "path": "pizza-box/",
+        "title": "Where does a greasy pizza box go in Toronto?"
+      },
+      {
+        "path": "batteries-and-electronics/",
+        "title": "Plan a Toronto drop-off for batteries and electronics"
+      }
+    ],
+    "dataset": {
+      "title": "Toronto Waste Wizard item names and reviewed sorting instructions",
+      "section": "catalogue",
+      "file": "catalogue.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Try Pizza night and choose Clean lid + greasy base to see one box split between recycling and organics. If you use a private collector or are unsure, switch the collection setting to flag the items to confirm with your building."
+    }
+  },
+  {
+    "id": "schoolorbus",
+    "title": "School or Bus?",
+    "description": "Find your Halifax school family, check HRCE notices and see how a delay or early dismissal changes pickup times.",
+    "category": "places",
+    "tags": [
+      "Halifax",
+      "Nova Scotia",
+      "HRCE",
+      "school cancellations",
+      "school bus",
+      "snow day",
+      "delayed opening",
+      "early dismissal",
+      "winter stops",
+      "school calendar",
+      "Bedford",
+      "Dartmouth"
+    ],
+    "icon": "calendar-days",
+    "url": "/schoolorbus/",
+    "source": "https://github.com/jsdyer/schoolorbus",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "HRCE school listings, cancellation guidance and the 2026–27 calendar. Check regional announcements and Environment Canada forecasts on request."
+    },
+    "sync_manifest": true,
+    "task_label": "Check Halifax School and Bus Notices",
+    "use_cases": [
+      {
+        "path": "february-2-2026/",
+        "title": "Compare Halifax school decisions on February 2, 2026"
+      }
+    ],
+    "dataset": {
+      "title": "Halifax school families, significant dates and winter decisions",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Search a school or community to find its HRCE family. Check the regional notice and follow BusPlanner for a specific run. A missing or undated notice leaves the decision unverified. Save a school on this browser to bring it back next time. For a delayed opening, enter the usual morning pickup. For an early dismissal by bus, start with the school dismissal time. The result is pickup at school. The trip home takes additional time. The winter archive lets you compare two families on the same morning."
+    }
+  },
+  {
+    "id": "afterthevote",
+    "title": "After the Vote",
+    "description": "Follow Vancouver council motions from the recorded vote to staff reports, changed priorities and signs of implementation.",
+    "category": "explorers",
+    "tags": [
+      "Vancouver",
+      "City Council",
+      "municipal votes",
+      "councillors",
+      "minutes",
+      "motions",
+      "staff memos",
+      "accountability",
+      "British Columbia"
+    ],
+    "icon": "landmark",
+    "url": "/afterthevote/",
+    "source": "https://github.com/jsdyer/afterthevote",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Selected Vancouver council votes, March 2026 priorities and public memos reviewed December 21, 2026."
+    },
+    "sync_manifest": true,
+    "task_label": "Trace Vancouver Council Decisions",
+    "result_directory": {
+      "path": "motions/",
+      "title": "Follow Vancouver motions from vote to response"
+    },
+    "dataset": {
+      "title": "Vancouver council motions, recorded votes and follow-up evidence",
+      "section": "method",
+      "file": "evidence.csv",
+      "format": "CSV"
+    },
+    "readme": {
+      "note": "Try A47 or vote 11254 to trace the request for speaker updates beyond X. Expand the tally to see how each member voted. Compare A47 with Halloween street safety to see how a second public channel and a postponed referral left different records. Days measure the span of the available evidence. A staff reply alone cannot prove delivery."
+    }
+  },
+  {
+    "id": "jobadcompare",
+    "title": "Job Ad Compare",
+    "description": "Compare the pay and shifts in a job ad with Canadian Job Bank postings for the same occupation and pay period in two regions.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "job ads",
+      "Job Bank",
+      "NOC",
+      "salaries",
+      "hourly wages",
+      "shift work",
+      "weekends",
+      "job postings",
+      "work schedules",
+      "benefits"
+    ],
+    "icon": "wallet",
+    "url": "/jobadcompare/",
+    "source": "https://github.com/jsdyer/jobadcompare",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "August to November 2026 direct Job Bank postings from Employment and Social Development Canada. Pasted ads stay in this tab."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Canadian Job Ads",
+    "result_directory": {
+      "path": "occupations/",
+      "title": "Compare direct Job Bank postings by occupation"
+    },
+    "dataset": {
+      "title": "Direct Job Bank ads by occupation, region, pay period and shift",
+      "section": "sources",
+      "file": "edition.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Try the line cook example and check how many hourly ads in Halifax and BC’s Lower Mainland–Southwest flag weekends. Filter for weekends to see how the sample and median starting pay change."
+    }
+  },
+  {
+    "id": "parkingtimeline",
+    "title": "Parking Timeline",
+    "description": "Compare Montréal parking signs on a timeline for your stay in Le Plateau-Mont-Royal. Check arrows, permit windows and overnight restrictions in English or French.",
+    "category": "places",
+    "tags": [
+      "Montréal",
+      "Montreal parking",
+      "stationnement",
+      "Le Plateau-Mont-Royal",
+      "street signs",
+      "parking restrictions",
+      "panneaux",
+      "S3R",
+      "Québec",
+      "parking signs",
+      "street cleaning"
+    ],
+    "icon": "route",
+    "url": "/parkingtimeline/",
+    "source": "https://github.com/jsdyer/parkingtimeline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Dated Montréal sign and street files for Le Plateau-Mont-Royal. Temporary changes and snow loading require a street check."
+    },
+    "sync_manifest": true,
+    "task_label": "Read Montréal Parking Signs",
+    "use_cases": [
+      {
+        "path": "fr/",
+        "title": "Stationnement sur le Plateau à Montréal"
+      }
+    ],
+    "dataset": {
+      "title": "Montréal parking signs and street schedules in Le Plateau-Mont-Royal",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Try Two arrows at pole 58613 near Rue Prince-Arthur Ouest. In the Wednesday example, a seasonal restriction starts at 08:00 and the permit window starts at 09:00. Switch to the right of the pole to see why the arrow matters."
+    }
+  },
+  {
+    "id": "sliptoline",
+    "title": "Slip to Line",
+    "description": "Find the 2025 Canadian tax return line for a slip box or look up which boxes feed a line.",
+    "category": "money",
+    "tags": [
+      "CRA",
+      "tax return",
+      "income tax",
+      "tax slips",
+      "2025",
+      "T4",
+      "T4A",
+      "T4E",
+      "T4FHSA",
+      "T3",
+      "T5",
+      "T4RSP",
+      "T4RIF",
+      "CPP",
+      "OAS",
+      "box 22",
+      "line 43700"
+    ],
+    "icon": "wallet",
+    "url": "/sliptoline/",
+    "source": "https://github.com/jsdyer/sliptoline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "2025 Canadian federal T1 return and selected Canada Revenue Agency slip instructions. No amounts or uploads."
+    },
+    "sync_manifest": true,
+    "task_label": "Match a Tax Slip to a Return Line",
+    "use_cases": [
+      {
+        "path": "line-43700/",
+        "title": "Which slip boxes show tax deducted for line 43700?"
+      }
+    ],
+    "result_directory": {
+      "path": "slips/",
+      "title": "Browse 2025 tax slips by form"
+    },
+    "dataset": {
+      "title": "Selected 2025 federal slip boxes and return lines",
+      "section": "main",
+      "file": "guide.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Search for box 22. On a T4 it shows tax deducted, while a T4FHSA uses that number for a taxable withdrawal. Look up line 43700 to find the withholding boxes across slips. Add boxes to a printable checklist without entering any personal figures."
+    }
   }
 ]

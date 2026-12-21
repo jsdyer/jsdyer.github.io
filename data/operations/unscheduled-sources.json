@@ -3,6 +3,10 @@
     "status": "live",
     "reason": "Local examples and progress work without an account. Load a console list from RetroAchievements on request."
   },
+  "afterthevote": {
+    "status": "curated",
+    "reason": "Individual motions, recorded divisions and dated evidence of follow-up require editorial matching. The tool makes no inference of completion from a memo alone."
+  },
   "analogbench": {
     "status": "curated",
     "reason": "Playback exceptions, signal directions and connector advice require manual review against equipment documentation. The guide runs locally."
@@ -131,6 +135,10 @@
     "status": "live",
     "reason": "Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
   },
+  "federalcompetitions": {
+    "status": "edition",
+    "reason": "Dated Public Service Commission advertisement files. The partial 2026–27 edition and source suppression rules require review before adding a file."
+  },
   "foodlabledger": {
     "status": "edition",
     "reason": "Six CFIA files for fiscal 2024–25. Review commodity columns, result definitions and missing identifiers before changing the edition."
@@ -162,6 +170,10 @@
   "internetbills": {
     "status": "curated",
     "reason": "Reviewed ISED price tables. Annual editions change service thresholds, samples and geography. Preserve each edition after checking definitions and table labels."
+  },
+  "jobadcompare": {
+    "status": "edition",
+    "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together."
   },
   "labelcompare": {
     "status": "live",
@@ -235,6 +247,10 @@
     "status": "edition",
     "reason": "The 2008–2025 City of Toronto ticket archives use edition-specific file layouts, quoting and control totals. Review each new full year before adding it."
   },
+  "parkingtimeline": {
+    "status": "edition",
+    "reason": "Dated Le Plateau-Mont-Royal sign inventory. Decoding new schedules and verifying arrow direction require review. Temporary restrictions require an on-site check."
+  },
   "phishintel": {
     "status": "curated",
     "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
@@ -291,6 +307,10 @@
     "status": "curated",
     "reason": "Case timelines are manually selected and reviewed against published notices."
   },
+  "schoolorbus": {
+    "status": "live",
+    "reason": "Visitors can request the HRCE regional notice and Environment Canada forecast. School listings, the academic calendar and historical replays are dated local references."
+  },
   "screenradar": {
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
@@ -298,6 +318,10 @@
   "skilloverlap": {
     "status": "live",
     "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
+  },
+  "sliptoline": {
+    "status": "edition",
+    "reason": "The 2025 federal return and slip directions form a single reference edition. New tax years need separate checks against CRA instructions."
   },
   "springclock": {
     "status": "edition",
@@ -346,6 +370,10 @@
   "webhistory": {
     "status": "edition",
     "reason": "A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator."
+  },
+  "whichbin": {
+    "status": "curated",
+    "reason": "Toronto item names and identifiers are reconciled with disposal streams, packaging exceptions and local collection rules by hand."
   },
   "wordtimeline": {
     "status": "live",

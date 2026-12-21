@@ -839,5 +839,65 @@
     "action": "Add one portion. Choose Check prices, then open the Canadian average for frozen mixed vegetables in October 2026. Only the product, region and dates travel. The pantry quantities and local prices stay behind.",
     "example": "Check the price of the 750 g bag",
     "topics": "rice bowls StatCan recipe budget groceries serving Canada"
+  },
+  {
+    "id": "job-level",
+    "label": "A federal job level",
+    "question": "What did this classification pay when the ad closed?",
+    "from": "/federalcompetitions/?ad=2025-2313136",
+    "to": "/paygrid/it-02/",
+    "action": "Open the RCMP file and choose the IT-02 pay grid. Use the closing date to find the salary steps in effect at the time.",
+    "example": "See the IT-02 steps",
+    "topics": "GC Jobs federal salaries Canada"
+  },
+  {
+    "id": "cook-wages",
+    "label": "An occupation and two regions",
+    "question": "How do the advertised minimums compare with regional wages?",
+    "from": "/jobadcompare/",
+    "to": "/wagewindow/?noc=63200&region=ER1250&other=ER5920#wage-compare",
+    "action": "Start with hourly ads for cooks. Take the occupation and the two regions into Wage Window. Check the wage reference period before comparing it with the ad dates. Pasted text stays behind.",
+    "example": "Compare cooks in both regions",
+    "topics": "Halifax BC job ads wages salary"
+  },
+  {
+    "id": "toronto-drop-off",
+    "label": "Two types of waste",
+    "question": "Where can the electronics and batteries go on the same trip?",
+    "from": "/whichbin/batteries-and-electronics/",
+    "to": "/depotfinder/?example=toronto-electronics#overlap",
+    "action": "Open the Toronto trip with electronics and household hazardous waste selected. Check the depot’s accepted items and hours before travelling.",
+    "example": "See the overlapping depots",
+    "topics": "Toronto recycling waste batteries drop off"
+  },
+  {
+    "id": "school-family",
+    "label": "A school and its board",
+    "question": "Which school listing goes with a Halifax announcement?",
+    "from": "/schoolorbus/",
+    "to": "/schoolcompass/?province=NS&board=Halifax+Regional+Centre+for+Education&query=Oxford",
+    "action": "Select Oxford School, then open its directory search. The school name, board and province travel together. Your pickup time stays on the page.",
+    "example": "Look up Oxford School",
+    "topics": "HRCE Halifax education schools buses"
+  },
+  {
+    "id": "speaker-vote",
+    "label": "A councillor and election year",
+    "question": "How did a member of the Vancouver roll call reach council?",
+    "from": "/afterthevote/motions/speaker-updates/",
+    "to": "/municipalballot/?area=BC%3AVancouver&year=2022&q=Pete+Fry",
+    "action": "Find Pete Fry in the recorded division. Open the election record with his name, Vancouver and the 2022 election already selected.",
+    "example": "Find Pete Fry’s result",
+    "topics": "Vancouver votes city council elections"
+  },
+  {
+    "id": "plateau-street",
+    "label": "A street and borough",
+    "question": "Who gave Rue Prince-Arthur its name?",
+    "from": "/parkingtimeline/",
+    "to": "/streetnamesakes/?q=Prince-Arthur&borough=Le+Plateau-Mont-Royal",
+    "action": "Try the two-arrow example and follow the street name. Check the street history for that borough. The parking time and any photo stay on your device.",
+    "example": "Look up Prince-Arthur",
+    "topics": "Montréal Plateau parking street names"
   }
 ]

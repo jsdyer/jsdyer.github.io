@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-19",
+  "modified": "2026-12-21",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -53,6 +53,90 @@
       "description": "Start with five portions at Canadian average prices for October 2026. Add one. The sixth bowl uses the same ingredients, but the bill jumps by a whole bag of vegetables.",
       "action": "Try another portion",
       "alt": "The five-bowl grocery receipt shows $18.50 at checkout, $9.95 of food used and $1.99 per serving."
+    },
+    {
+      "id": "federalcompetitions",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/federalcompetitions/",
+      "image": "federalcompetitions.webp",
+      "project": "Federal Competitions",
+      "title": "How many applications made it through the initial filter?",
+      "description": "Open an RCMP IT-02 advertisement and compare the 412 submissions with other external postings at the same level.",
+      "action": "Compare IT-02 postings",
+      "alt": "The IT-02 file is open beside the list of 12 matching federal advertisements."
+    },
+    {
+      "id": "whichbin",
+      "group": "maps",
+      "kind": "model",
+      "href": "/whichbin/",
+      "image": "whichbin.webp",
+      "project": "Which Bin?",
+      "title": "Which parts of a coffee order go in the same bin?",
+      "description": "Sort a cup, lid, sleeve, napkin and leftover muffin under Toronto’s collection rules. Change the cup material to see what moves.",
+      "action": "Sort a coffee order",
+      "alt": "A raccoon looks over Toronto bins above a five-piece coffee order and its sorting list."
+    },
+    {
+      "id": "schoolorbus",
+      "group": "travel",
+      "kind": "time",
+      "href": "/schoolorbus/",
+      "image": "schoolorbus.webp",
+      "project": "School or Bus?",
+      "title": "Is school delayed, or is it just the bus?",
+      "description": "Find a Halifax school family and work out how a two-hour delay would change a morning pickup. Check an individual route separately.",
+      "action": "Check a school family",
+      "alt": "A school bus crosses a snowy Halifax harbour scene above the HRCE school finder and school calendar."
+    },
+    {
+      "id": "afterthevote",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/afterthevote/",
+      "image": "afterthevote.webp",
+      "project": "After the Vote",
+      "title": "What happened after Vancouver voted on speaker updates?",
+      "description": "Follow the roll call, read the staff response and check which channels the City now lists for council speakers.",
+      "action": "Trace the motion",
+      "alt": "Vancouver City Hall and the mountains above file A47 and the motion comparison menu."
+    },
+    {
+      "id": "jobadcompare",
+      "group": "money",
+      "kind": "compare",
+      "href": "/jobadcompare/",
+      "image": "jobadcompare.webp",
+      "project": "Job Ad Compare",
+      "title": "Where did more cooks’ ads flag weekend work?",
+      "description": "Compare hourly postings in Halifax and the Lower Mainland–Southwest. Filter for weekends and see how the advertised starting pay changes.",
+      "action": "Compare cook postings",
+      "alt": "Cooks’ hourly postings appear beside a sample ad, showing $17.50 and $21.00 median advertised minimums."
+    },
+    {
+      "id": "parkingtimeline",
+      "group": "travel",
+      "kind": "time",
+      "href": "/parkingtimeline/",
+      "image": "parkingtimeline.webp",
+      "project": "Parking Timeline",
+      "title": "Which Montréal parking restriction starts first?",
+      "description": "At one Plateau pole, compare a seasonal restriction with a permit window. Switch sides of the pole to see the effect of the arrows.",
+      "action": "Read the two arrows",
+      "alt": "A Plateau streetscape above the map for pole 58613 and a stay with its first restriction at 08:00."
+    },
+    {
+      "id": "sliptoline",
+      "group": "money",
+      "kind": "model",
+      "href": "/sliptoline/",
+      "image": "sliptoline.webp",
+      "project": "Slip to Line",
+      "title": "Which slip boxes lead to line 43700?",
+      "description": "Start with box 22 on a 2025 T4. Look up the line in reverse to find other places where tax deducted may appear.",
+      "action": "Trace a slip box",
+      "alt": "An illustrated T4 and T1 connect box 22 to line 43700 above a two-way reference for 2025."
     },
     {
       "id": "iqaluit-eggs",

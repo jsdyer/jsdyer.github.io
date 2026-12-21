@@ -46,8 +46,9 @@ class Delivery(unittest.TestCase):
             rows = dc.observe(tools, None, NOW)
         expected = {t['id'] for t in tools if t['access'] == 'browser' and t['hosting'] != 'external'}
         self.assertEqual(set(rows), {t['id'] for t in tools})
-        self.assertEqual({c.args[0] for c in check.call_args_list}, expected)
-        self.assertEqual(check.call_count, len(expected))
+        # Workers call the mock concurrently. Its separate call_count increment
+        # can lose updates. Check every recorded ID and its multiplicity together.
+        self.assertCountEqual([c.args[0] for c in check.call_args_list], expected)
         self.assertTrue(all(row['state'] == 'na' for key, row in rows.items() if key not in expected))
 
     @patch.object(dc, 'build_opener')
