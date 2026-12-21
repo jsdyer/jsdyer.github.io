@@ -1183,7 +1183,11 @@
         "tool": "prairiegrain",
         "label": "Which grain matters most at a smaller shipping point?",
         "help": "Choose two stations in the same crop year. Compare tonnes delivered, then switch the bins to crop shares. Which crop makes up more of the smaller station’s deliveries?",
-        "preview": "prairiegrain"
+        "preview": "prairiegrain",
+        "field_note": {
+          "slug": "alberta-saskatchewan-corn-deliveries-harvest",
+          "label": "How did two shipping points each record more corn than Alberta grew?"
+        }
       }
     ]
   },
@@ -2852,7 +2856,11 @@
         "tool": "ballparkdiary",
         "label": "Which inning finally settled the all-Canadian game?",
         "help": "Start at SkyDome on July 2, 1997. Read across the scoreboard to the 13th inning. Compare the finish with the Canada Day game, then print a souvenir for the game you would have picked.",
-        "preview": "ballparkdiary"
+        "preview": "ballparkdiary",
+        "field_note": {
+          "slug": "toronto-bike-share-world-series-game-7",
+          "label": "Can you spot the last out of Game 7 in Toronto’s bike trips?"
+        }
       },
       {
         "tool": "midwayatlas",
@@ -2900,7 +2908,11 @@
         "tool": "namesforget",
         "label": "Which names surround an old place name?",
         "help": "Try the Sable Island shortcut and compare the feature types in the results. Open a mapped result to check distances from its reference point. Follow the official lookup to confirm historical status.",
-        "preview": "namesforget"
+        "preview": "namesforget",
+        "field_note": {
+          "slug": "lost-villages-st-lawrence-island-names",
+          "label": "Three Lost Villages had island names before their post offices closed"
+        }
       },
       {
         "tool": "langleychanges",
@@ -3151,7 +3163,11 @@
         "tool": "shipwrecks",
         "label": "Which vessel histories lie behind a number on the wreck map?",
         "help": "Zoom in near Sable Island. Pick a numbered group and open two vessel records to compare their dates. The map shows approximate locations.",
-        "preview": "shipwrecks"
+        "preview": "shipwrecks",
+        "field_note": {
+          "slug": "uda-r-corkum-1927-august-gale",
+          "label": "Where did the search for the Uda R. Corkum lead?"
+        }
       }
     ]
   },
@@ -3193,7 +3209,11 @@
         "tool": "eclipseatlas",
         "label": "How different was the 2024 eclipse in Montréal and Halifax?",
         "help": "Choose Montréal and jump to the start of totality. Switch to Halifax on the same date and check the covered percentage. The simulation gives approximate times in Universal Time.",
-        "preview": "eclipseatlas"
+        "preview": "eclipseatlas",
+        "field_note": {
+          "slug": "quebec-electricity-montreal-eclipse",
+          "label": "Can you see Montréal’s eclipse in Québec’s electricity demand?"
+        }
       },
       {
         "tool": "satpasses",
