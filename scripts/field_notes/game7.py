@@ -38,6 +38,14 @@ assert len(days)==365 and all(len(h)==24 for h in days.values())
 sundays = [d for d in sorted(days) if date.fromisoformat(d).weekday()==6 and d!=target]
 nearby = [d for d in sundays if '2025-10-05'<=d<='2025-11-30']
 assert len(sundays)==51 and len(nearby)==8
+ranked = sorted(((v[0],d) for d,v in days.items()),key=lambda item:(-item[0],item[1]))
+assert ranked[:2] == [(2520,'2025-11-02'),(1353,'2025-10-05')]
+with open('midnights.csv','w',newline='') as out:
+    writer = csv.writer(out,lineterminator='\n')
+    writer.writerow(['Toronto_date','weekday','citywide_starts_00_to_0059','rank_descending'])
+    for count,day in ranked:
+        rank = 1 + sum(other > count for other,_ in ranked)
+        writer.writerow([day,date.fromisoformat(day).strftime('%A'),count,rank])
 print('Busiest midnight hours', sorted(((h[0],d) for d,h in days.items()), reverse=True)[:3])
 print('Other Sundays, 8 nearby Sundays, medians',*[statistics.median(days[d][0] for d in subset) for subset in (sundays,nearby)])
 archive = source('toronto.zip',trips['url'])

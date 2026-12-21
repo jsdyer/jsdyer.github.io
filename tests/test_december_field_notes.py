@@ -45,6 +45,12 @@ class PublicRecordStories(unittest.TestCase):
 
     def test_midnight(self):
         data = rows(0,'game7.csv')
+        nights = rows(0,'midnights.csv')
+        self.assertEqual(len({r['Toronto_date'] for r in nights}),365)
+        activity = [int(r['citywide_starts_00_to_0059']) for r in nights]
+        self.assertEqual(activity[:5],[2520,1353,1077,1060,1020])
+        for r, count in zip(nights,activity):
+            self.assertEqual(int(r['rank_descending']),1+sum(v>count for v in activity))
         city = 'citywide_trip_starts'
         station = 'Bremner_Rees_trip_starts'
         def bins(d, field):
