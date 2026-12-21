@@ -1,0 +1,5 @@
+body.note-waterway {--accent:#275b38;--ground:#163629;--mark:#b7e5ca;--hot:#ffe28a;--wash:#e6f1e8}
+.lock-map{display:block;margin:0 0 1.1rem;cursor:zoom-in}
+.lock-map img{width:100%;height:auto;border-radius:.25rem;display:block}
+.lock-total{margin:0;font-size:clamp(1rem,3vw,1.4rem);font-family:var(--mono);display:flex;gap:.45rem 1rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.lock-total strong{font-size:1.1em}

@@ -64,3 +64,28 @@ python3 scripts/check_integration.py --built
 ```
 
 Review both sides at letter size and scan both QR codes for each activity. Check the chart controls on narrow screens. Keep each article’s print link, structured data, CSVs, social card, topic, index and feed in sync. After publishing to main, verify the live files, news and Field Notes feeds, search and sitemap.
+
+## Specialist group activities
+
+By Jeffrey Dyer
+
+These are edited snapshots from December 21, 2026. The five source checks run manually in separate empty directories. They do not add a scheduled job, change the watchdog, or fetch remote data in the publication build. Use Python 3.11+ and an internet connection. Run each script from its own working directory using an absolute script path. Check changes against the dated extracts by hand.
+
+* Run `staebler.py --sources` to compare the two Stamp Shelf and Collector Catalogue editions, price lists and meeting reprint. Confirm packet numbers against the January and March scans. Test the example JSON only in a fresh, empty browser profile.
+* Run `comox-herring.py --sources` to compare the DFO file, Project Watershed lines, BC name records and the sailing directions. Check PAC 201 paragraph 248. The survey signs and DFO start dates describe different observations.
+* Run `wilmot-polaris.py --scans --erfa` with Node 18+ and pyerfa installed. Check the handwritten D bearing on page two of the 1874 report. The model samples bearings across each October 15 and the ERFA check estimates the daily range for the full period. Keep unrounded angles for the published CSV.
+* Run `healey-falls.py --live` for two scanned map sheets and the lock records. Verify the labelled elevations, survey year and print dates by eye. Preserve Department of National Defence and OCUL attribution with the map detail.
+* Run `flippins.py --live` to check the published machine list and manual editions. Compare each part number to the printed pages. Load the eight-game CSV into Pinball Years and check that ties are excluded. The lists document titles and original parts tables.
+
+For PDF and share image revisions use the fonts and Python packages described under December 21 printable activities. Review the text in `specialist_sheets.py` and `render_specialist.py` when updating the CSVs. The former uses the 1933 map crop in the article folder. Run from the repository root.
+
+```sh
+python3 scripts/field_notes/specialist_sheets.py
+python3 scripts/field_notes/render_specialist.py
+python3 -m unittest discover -s tests
+python3 scripts/check_integration.py
+python3 scripts/build.py
+python3 scripts/check_integration.py --built
+```
+
+Review the duplex sheets and QR links, phone layouts, answers and charts. Keep the ten print downloads on the index accessible without scripts. Publish reviewed updates on main, then verify the public articles, PDFs, CSVs, map, sample JSON, share images, search, topics, feeds and dated sitemap.

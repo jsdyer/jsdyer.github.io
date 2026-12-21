@@ -1,0 +1,7 @@
+body.note-coin {--accent:#7b3524;--ground:#3a2019;--mark:#ffdbaf;--hot:#fbb762;--wash:#f9eee2}
+.packet-slip {margin-top:1.35rem}
+.packet-slip>div:first-child {width:fit-content;padding:.52rem 1rem;background:var(--wash);color:var(--ground);border-inline:4px dotted var(--ground);font:600 1rem/1.4 var(--mono)}
+.packet-slip p {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin:1.2rem 0 .38rem}
+.packet-slip div[aria-hidden] {height:1.15rem;background:#ffffff20}
+.packet-slip i {display:block;height:100%;background:var(--mark)}
+.packet-slip div:last-child i {background:var(--hot)}

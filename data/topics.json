@@ -2682,7 +2682,11 @@
       {
         "tool": "skygeometry",
         "label": "Where would you look tonight?",
-        "help": "Set an observing place and time, then move the star wheel. See how the altitude and compass bearing of a target change during the night."
+        "help": "Set an observing place and time, then move the star wheel. See how the altitude and compass bearing of a target change during the night.",
+        "field_note": {
+          "slug": "fredericton-wilmot-polaris",
+          "label": "Could the North Star line up with Wilmot’s pointing finger?"
+        }
       },
       {
         "tool": "labnextdoor",
@@ -2716,7 +2720,11 @@
       {
         "tool": "pinballyears",
         "label": "Can you date a pinball machine?",
-        "help": "Pick a decade and a manufacturer. Compare the dates of machines in the collection before testing your memory."
+        "help": "Pick a decade and a manufacturer. Compare the dates of machines in the collection before testing your memory.",
+        "field_note": {
+          "slug": "fredericton-flippins-trackball",
+          "label": "Which Atari trackball fills a gap in Fredericton’s pinball years?"
+        }
       },
       {
         "tool": "consolechronicle",
@@ -3212,7 +3220,11 @@
         "tool": "herringshore",
         "label": "Did herring spawn at the same time in two B.C. inlets?",
         "help": "Choose two inlets with surveys in the same year. Open a mark on each calendar and compare the dates, methods and lengths of shoreline surveyed.",
-        "preview": "herringshore"
+        "preview": "herringshore",
+        "field_note": {
+          "slug": "comox-herring-three-beaches",
+          "label": "Three Comox herring walks and two ways to date a spawn"
+        }
       },
       {
         "tool": "shipwrecks",
@@ -4277,7 +4289,11 @@
         "tool": "lockprofile",
         "label": "What moves when a boat goes uphill at Peterborough?",
         "help": "Step through the lift and watch the tank under the boat. Repeat the crossing at Trenton to see how the water level changes in a fixed chamber. Try the railway at Big Chute.",
-        "preview": "lockprofile"
+        "preview": "lockprofile",
+        "field_note": {
+          "slug": "healey-falls-lock-map",
+          "label": "The missing 27 feet at Healey Falls"
+        }
       },
       {
         "tool": "lostcode",
@@ -4314,7 +4330,11 @@
         "tool": "stampshelf",
         "label": "Can you spend exactly one dollar on stamps in 1892?",
         "help": "Start with Try $1 and compare cost per variety. Add three different packets and filter by what is left. Advertised variety totals can include duplicates across packets.",
-        "preview": "stampshelf"
+        "preview": "stampshelf",
+        "field_note": {
+          "slug": "london-stamp-packet-2",
+          "label": "What happened to Packet No. 2 in London, Ontario?"
+        }
       },
       {
         "tool": "collectorcatalogue",

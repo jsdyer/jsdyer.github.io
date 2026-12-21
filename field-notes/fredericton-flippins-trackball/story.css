@@ -1,0 +1,17 @@
+body.note-cabinet {--accent:#773876;--ground:#35183f;--mark:#86efdf;--hot:#ffbf72;--wash:#f4e8f6}
+.lamps h3{font:600 .94rem/1.45 var(--mono);color:var(--mark);margin:1.35rem 0 .5rem}
+.lamp-row{display:grid;align-items:center;grid-template-columns:4.4rem 7.2rem 2rem 1fr;gap:1rem;padding:.8rem .4rem;border-top:1px solid #ffffff42}
+.lamp-row strong,.lamp-n{font:650 1.35rem/1.25 var(--mono)}
+.lamp-titles{font-size:1.01rem;line-height:1.5}
+.lamp-rack{display:flex;justify-content:space-between}
+.lamp-rack i{width:1.8rem;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff45;background:#ffffff0c}
+.lamp-rack i.pin,.lamp-rack i.ball{color:var(--mark);background:radial-gradient(circle at 34% 33%,#fff 6%,currentColor 30%,currentColor 56%,#0004 93%);box-shadow:0 0 .65rem -.22rem currentColor;border:2px solid currentColor}
+.lamp-rack i.ball{color:var(--hot)}
+@media(max-width:640px){
+.lamp-row{grid-template-columns:4.4rem 7.2rem 1fr;gap:.45rem 1rem}
+.lamp-titles{grid-column:1/-1}
+.lamp-n{text-align:right}
+.prose table{font-size:.86rem}
+.prose td,.prose th{padding:.55rem .18rem}
+.prose td{white-space:nowrap}
+}
