@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-21T03:35:17Z",
+  "checked": "2026-12-21T07:26:30Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-21T03:35:17Z",
+      "ok": "2026-12-21T07:26:30Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-9a8b272a76c1873ffb",
+      "tool": "buoybench",
+      "when": "2026-12-21T03:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 4 m at La Have Bank",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 2.60 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261221/WXO-DD/observations/swob-ml/marine/moored-buoys/20261221/4400150/2026-12-21-0305-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-21T03:35:17Z"
+    },
     {
       "id": "item-9523b26eb575a1eaf9",
       "tool": "borderpulse",
@@ -82,19 +95,6 @@
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
-      "first": "2026-12-21T03:35:17Z"
-    },
-    {
-      "id": "item-9a8b272a76c1873ffb",
-      "tool": "buoybench",
-      "when": "2026-12-21T01:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 3.9 m at La Have Bank",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.90 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261221/WXO-DD/observations/swob-ml/marine/moored-buoys/20261221/4400150/2026-12-21-0105-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
       "first": "2026-12-21T03:35:17Z"
     },
     {
@@ -1073,6 +1073,19 @@
       "first": "2026-12-15T14:45:04Z"
     },
     {
+      "id": "item-687cbd8326b07897ef",
+      "tool": "dockdiary",
+      "when": "2026-12-14T22:54:09Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Pape Ave / Gamble Ave went from 0 to 19 available bikes",
+      "detail": "Dec 14 at 16:54 EST · 0 bikes, 19 return spaces. Dec 14 at 17:54 EST · 19 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=052763ac927bce9197aa6381f508576f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-14T09:35:07Z"
+    },
+    {
       "id": "item-966dd6cc77ab78605b",
       "tool": "buoybench",
       "when": "2026-12-14T22:05:00Z",
@@ -1112,16 +1125,16 @@
       "first": "2026-12-15T09:29:00Z"
     },
     {
-      "id": "item-687cbd8326b07897ef",
+      "id": "item-f870f282805249f2e8",
       "tool": "dockdiary",
-      "when": "2026-12-14T17:34:58Z",
+      "when": "2026-12-14T19:39:33Z",
       "kind": "Bike-share availability",
-      "title": "Toronto, ON · Yonge St / Dundonald St went from 0 to 20 available bikes",
-      "detail": "Dec 14 at 11:51 EST · 0 bikes, 26 return spaces. Dec 14 at 12:34 EST · 20 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=8f6bb4bc0821ee48d6965e66171ae550#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "title": "Montréal, QC · Stanley / René-Lévesque went from 0 to 14 available bikes",
+      "detail": "Dec 14 at 13:34 EST · 0 bikes, 38 return spaces. Dec 14 at 14:39 EST · 14 bikes, 25 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=ec392c3f1bae708a0c22c5d5074bcfda#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
-      "weight": 3,
+      "weight": 2,
       "first": "2026-12-14T09:35:07Z"
     },
     {
@@ -1136,19 +1149,6 @@
       "publisher": "NASA JPL",
       "weight": 2,
       "first": "2026-12-14T21:28:51Z"
-    },
-    {
-      "id": "item-f870f282805249f2e8",
-      "tool": "dockdiary",
-      "when": "2026-12-14T14:32:45Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Bourbonnière / du Mont-Royal went from 0 to 16 available bikes",
-      "detail": "Dec 14 at 08:48 EST · 0 bikes, 31 return spaces. Dec 14 at 09:32 EST · 16 bikes, 15 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=fe44c03b91712145104141a29d26abea#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-14T09:35:07Z"
     },
     {
       "id": "item-c58a9bdc6647ef8202",
@@ -4754,6 +4754,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-21",
+      "title": "NGC 1365: The Great Barred Spiral Galaxy",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+      "credit": "Michele Hernandez Bayliss",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg"
+    },
+    {
       "date": "2026-12-20",
       "title": "Solstice: A Year of California Sunsets",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
@@ -4856,14 +4864,6 @@
       "credit": "NASA, STScI, Caltech/IPAC; Processing: J. DePasquale (STScI), A. Pagan (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA-GSFC)",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg"
-    },
-    {
-      "date": "2026-12-07",
-      "title": "Deep Andromeda",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
-      "credit": "Kay Ogetay",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg"
     }
   ]
 }
