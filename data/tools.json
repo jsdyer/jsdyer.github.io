@@ -7380,7 +7380,10 @@
     ],
     "result_directory": {
       "path": "provincial-library-statistics/",
-      "title": "Public library board comparisons"
+      "title": "Public library board comparisons",
+      "additional_paths": [
+        "toronto-branches/"
+      ]
     }
   },
   {
@@ -19085,7 +19088,10 @@
     ],
     "result_directory": {
       "path": "places/",
-      "title": "Wages and purchasing power by province and territory"
+      "title": "Wages and purchasing power by province and territory",
+      "additional_paths": [
+        "occupations/"
+      ]
     }
   },
   {
