@@ -506,9 +506,21 @@
         "help": "Compare two names across Toronto licence years. Select a year to see each list and its original city file."
       },
       {
+        "tool": "petnamewaves",
+        "example": "lists/luna-vs-charlie/",
+        "label": "When did Luna pass Charlie among Toronto pets?",
+        "help": "Compare cat and dog licences separately from 2012 to 2025. Select a year to see the city’s ranked lists and check other names."
+      },
+      {
         "tool": "charttimemachine",
         "label": "What was number one on your birthday?",
         "help": "Compare two dates on Canada’s RPM singles chart, look up an artist and save a chart card."
+      },
+      {
+        "tool": "charttimemachine",
+        "example": "rpm/christmas-number-ones/",
+        "label": "Which song topped Canada’s RPM chart at Christmas?",
+        "help": "Look up 1964–1999 by year or artist. Check the actual issue date and follow the available links to Library and Archives Canada."
       },
       {
         "tool": "maplegarage",
@@ -1182,6 +1194,12 @@
         "tool": "applianceplate",
         "label": "Will the more efficient fridge pay for itself?",
         "help": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time."
+      },
+      {
+        "tool": "applianceplate",
+        "example": "compare/frigidaire-ffht1820v/",
+        "label": "Why are there two energy ratings for the Frigidaire FFHT1820V family?",
+        "help": "Match the ice maker and certification ID to the right listing. Compare the cost of 368 and 452 kWh a year at your own electricity price."
       }
     ]
   },
@@ -1978,6 +1996,12 @@
         "help": "Compare hourly passenger patterns in Halifax and on Vancouver’s SeaBus. Check the dates covered by each count."
       },
       {
+        "tool": "ferrycountss",
+        "example": "hours/alderney-weekdays/",
+        "label": "When is the Alderney ferry busiest on weekdays?",
+        "help": "Compare morning trips to Halifax with afternoon returns to Dartmouth. Check how many weekdays contributed to each hourly average."
+      },
+      {
         "tool": "beachsheet",
         "label": "Why are there five readings for one Toronto beach on the same day?",
         "help": "Open the record for Marie Curtis Park East Beach. Match the station identifiers across dates and check for missing results. Follow current local postings for swimming conditions.",
@@ -2171,10 +2195,22 @@
         "fact": "compare-barrels"
       },
       {
+        "tool": "rainbarrel",
+        "example": "gardens/vancouver-roof-area/",
+        "label": "Would a larger roof or a second barrel collect more usable water?",
+        "help": "Replay August 2026 at Vancouver International. Compare garden water delivered and litres lost to overflow, then try your roof size."
+      },
+      {
         "tool": "glacierledger",
         "label": "Why do ten years give only nine pairs of measurements?",
         "help": "Compare Peyto and Place glaciers from 2014 through 2023. Find the year with a missing balance. Compare the two averages over shared years, then check the note on how the 2023 value was estimated.",
         "preview": "glacierledger"
+      },
+      {
+        "tool": "glacierledger",
+        "example": "records/peyto-glacier/",
+        "label": "When did Peyto Glacier last gain mass?",
+        "help": "Read the annual balances since 1966, including the preliminary 2025 result. Open a year to see how missing measurements were handled."
       },
       {
         "tool": "forecastreceipt",
