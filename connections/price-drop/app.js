@@ -44,11 +44,13 @@
     const headline = winners.length > 1 ? 'Same value · ' + winners.map(k => names[k]).join(' or ') :
       winners[0] === 'keep' ? 'Keeping it costs less' : names[winners[0]] + ' · ' + money(best) + ' ahead';
     $('drop-title').textContent = headline;
-    const lead = best - Object.values(net).sort((a,b)=>b-a)[1];
-    const difference = lead > 0 ? 'The next option leaves you ' + money(lead) + ' worse off.' : 'The best options tie.';
+    const lead = (net.adjust ?? 0) - net.rebuy;
     const line = 'Returning and rebuying ' + (net.rebuy === 0 ? 'breaks even.' :
       (net.rebuy > 0 ? 'saves ' : 'costs an extra ') + money(Math.abs(net.rebuy)) + ' including rewards.');
-    window.showComparison(headline, line + ' ' + difference);
+    const difference = offer.checked && lead && winners.length === 1 && best > 0 ?
+      ' ' + (lead > 0 ? 'The credit' : 'Buying again') + ' is worth ' + money(Math.abs(lead)) + ' more than ' +
+      (lead > 0 ? 'buying again.' : 'the credit.') : '';
+    window.showComparison(headline, line + difference);
     const bars = $('drop-bars');
     bars.replaceChildren();
     const scale = Math.max(1,...Object.values(net).map(Math.abs));

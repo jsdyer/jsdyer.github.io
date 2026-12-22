@@ -175,6 +175,22 @@ class FactPagesTest(unittest.TestCase):
         layout = json.JSONDecoder().raw_decode(embedded)[0]
         groups, ids, settings = layout["groups"], layout["tools"], layout["settings"]
         self.assertEqual(ids, sorted(t["id"] for t in catalogue if t["access"] == "browser"))
+        # The low-bandwidth layout must still recover both original dates,
+        # including the ones outside the most common release month.
+        changes = json.loads((root / "data/tool-changes.json").read_text())
+        tools_by_id = {row["id"]: row for row in catalogue}
+
+        def expand(day):
+            return settings["datePrefix"] + day if len(day) == 2 else day
+
+        self.assertEqual(len(ids), len(settings["dates"]))
+        for key, entry in zip(ids, settings["dates"]):
+            day, _, probe = entry.partition("+")
+            self.assertEqual(expand(day), changes.get(key, {}).get("date", ""), key)
+            if probe:
+                first = tools_by_id[key]["data_info"]["probes"][0]
+                self.assertEqual(expand(probe[1:]), first["value"][:10], key)
+                self.assertEqual(settings["dateLabels"][int(probe[0])], first["label"], key)
         for field in ("subjects", "handoffs", "questions"):
             self.assertEqual(len(settings[field]), len(ids))
         handoffs = {}

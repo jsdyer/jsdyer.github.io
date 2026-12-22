@@ -1,4 +1,6 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
+from collections import Counter
+
 import update_display
 import curiosity
 import public_questions
@@ -76,8 +78,14 @@ def write_layout(stage, root, tools):
               "Source checked", "Official sources checked", "Source reviewed", "Sources reviewed"]
     settings["dateLabels"] = labels
 
+    # Most releases share a month. Store its YYYY-MM- prefix once in this
+    # bundle. Leave other dates intact, even across year boundaries.
+    months = Counter(changes[key]["date"][:8] for key in ids if key in changes)
+    prefix = months.most_common(1)[0][0] if months else ""
+    settings["datePrefix"] = prefix
+
     def packed_date(tool):
-        code = changes.get(tool["id"], {}).get("date", "")
+        code = changes.get(tool["id"], {}).get("date", "").removeprefix(prefix)
         probes = tool.get("data_info", {}).get("probes", [])
         if not any(update_display.evidence(p) for p in probes):
             return code
@@ -85,7 +93,7 @@ def write_layout(stage, root, tools):
         value = first.get("value") or ""
         if (first["label"] in labels and re.fullmatch(r"\d{4}-\d\d-\d\d(?: \d\d:\d\d UTC)?", value)
                 and not any(p.get("unavailable") or p.get("notice") for p in probes)):
-            return code + "+" + str(labels.index(first["label"])) + value[:10]
+            return code + "+" + str(labels.index(first["label"])) + value[:10].removeprefix(prefix)
         return code + "+"
 
     by_id = {t["id"]: t for t in tools}

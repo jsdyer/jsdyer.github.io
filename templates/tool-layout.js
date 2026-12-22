@@ -84,8 +84,11 @@
   const dated = settings.dates[tools.indexOf(tool)];
   if (isTool && heading && dated && atRoot) {
     const [day, source] = dated.split('+');
-    const pretty = value => new Date(value).toLocaleDateString('en-GB',
-      {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const pretty = value => {
+      const iso = value.length === 2 ? settings.datePrefix + value : value;
+      return new Date(iso).toLocaleDateString('en-GB',
+        {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    };
     const code = day && 'Tool last updated ' + pretty(day);
     let data = '';
     if (source !== undefined && !document.querySelector('[data-coolcode-data-date]')) {
