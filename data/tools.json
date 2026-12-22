@@ -6866,7 +6866,7 @@
   {
     "id": "ferryrecord",
     "title": "Ferry Record",
-    "description": "Compare BC Ferries traffic and finances, explore Nova Scotia ferry ridership, budgets and repairs, and find schedules across eight provinces.",
+    "description": "Compare Vancouver–Nanaimo ferries door to door. Explore BC and Nova Scotia ferry traffic and finances or find sailing guides across eight provinces.",
     "category": "places",
     "tags": [
       "BC Ferries",
@@ -6901,7 +6901,14 @@
       "Pictou Island",
       "Grand Passage",
       "Petite Passage",
-      "NS ferries"
+      "NS ferries",
+      "Nanaimo",
+      "Departure Bay",
+      "Duke Point",
+      "Tsawwassen",
+      "Vancouver Island",
+      "ferry check-in",
+      "ferry reservations"
     ],
     "icon": "route",
     "url": "/ferryrecord/",
@@ -6910,7 +6917,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC Ferries reports cover traffic, route finances and contract fees. Nova Scotia releases and budgets cover historical ferry service and maintenance. Sailing guides link to operators. Optional BC lookup uses an unofficial feed.",
+      "detail": "BC Ferries reports, terminal rules, Nova Scotia releases and operator links. Journey times are estimates. Optional departure lookups use an unofficial feed.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -6943,7 +6950,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island. Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions. In Nova Scotia ferries, compare Petit Passage in 2018–19 and 2019–20. The contribution changes from $15.86 per passenger to $29.48 per vehicle. Open a year to check the units, then compare the original budget with the later forecast."
+      "note": "Compare Nanaimo ferries with a booking. In the Langley example the Tsawwassen trip arrives 17 minutes earlier. Add 20 minutes of traffic. The Horseshoe Bay booking still fits with five minutes left, while Tsawwassen misses its cutoff. Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island. Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions. In Nova Scotia ferries, compare Petit Passage in 2018–19 and 2019–20. The contribution changes from $15.86 per passenger to $29.48 per vehicle. Open a year to check the units, then compare the original budget with the later forecast."
     },
     "task_label": "B.C. and Nova Scotia ferry records and Canadian sailing information",
     "result_directory": {
@@ -6970,6 +6977,10 @@
       {
         "title": "Wood Islands–Caribou ferry information",
         "path": "routes/sailing-status/prince-edward-island/"
+      },
+      {
+        "path": "nanaimo/",
+        "title": "Vancouver to Nanaimo ferry comparison and booking deadlines"
       }
     ]
   },
@@ -17857,7 +17868,7 @@
   {
     "id": "tariffbench",
     "title": "Tariff Bench",
-    "description": "Estimate the electricity cost of appliances and devices with BC Hydro, Manitoba Hydro, SaskPower or Nova Scotia Power rates.",
+    "description": "Compare Ontario electricity plans using Green Button data or an EV schedule. Check device costs in BC, Manitoba, Saskatchewan and Nova Scotia.",
     "category": "money",
     "tags": [
       "electricity",
@@ -17866,7 +17877,14 @@
       "Nova Scotia",
       "calculator",
       "Manitoba",
-      "Saskatchewan"
+      "Saskatchewan",
+      "Ontario",
+      "TOU",
+      "ULO",
+      "tiered rates",
+      "Green Button XML",
+      "hydro bill",
+      "EV charging"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -17875,7 +17893,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Manually reviewed utility tariffs in four provinces. ENERGY STAR Canadian-market refrigeration ratings are checked monthly. Household inputs stay in the browser.",
+      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly.",
       "cadence": "Monthly appliance checks; tariffs reviewed manually",
       "probes": [
         {
@@ -17898,7 +17916,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Find a similar refrigerator in Appliance Plate and bring both labels back for a side-by-side bill comparison. You can also price a heating range from Heat Bench."
+      "note": "In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
@@ -17909,6 +17927,10 @@
       {
         "path": "saskpower-electricity-cost/",
         "title": "SaskPower residential electricity bill example"
+      },
+      {
+        "path": "ontario/",
+        "title": "Ontario time-of-use, tiered and ultra-low overnight hydro calculator"
       }
     ]
   },
@@ -22775,12 +22797,18 @@
   {
     "id": "tfsaroom",
     "title": "TFSA Room",
-    "description": "Estimate Canadian TFSA contribution room and track your deposits and withdrawals privately.",
+    "description": "Estimate Canadian TFSA contribution room and compare your statements with CRA transactions to find missing deposits, withdrawals or repeated entries.",
     "category": "money",
     "tags": [
       "TFSA",
       "Canada",
-      "contribution room"
+      "contribution room",
+      "CRA transaction summary",
+      "TFSA reconciliation",
+      "missing contributions",
+      "TFSA withdrawal",
+      "direct transfers",
+      "CELI"
     ],
     "icon": "wallet",
     "url": "/tfsaroom/",
@@ -22789,17 +22817,21 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "CRA annual limits and your own figures are combined on this device."
+      "detail": "CRA annual limits and reporting guidance. Your statement and CRA entries stay in this tab."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose 2026 and enter $2,000 of contributions and $1,000 of withdrawals in that year. The deposit reduces the 2026 room immediately. The eligible withdrawal appears as a January 2027 add-back. Use the opening-room option if your older transactions are already reconciled."
+      "note": "Try Compare records. On January 14, 2025, the example statements show two $500 deposits at different institutions. Only Coast appears in the CRA summary. Select Show corrected CRA entry to see the missing Grove deposit bring the contribution totals into agreement. The $3,000 qualifying direct transfer stays out of both totals. In the annual calculator, choose 2026 and enter $2,000 of contributions and $1,000 of withdrawals in that year. The deposit reduces the 2026 room immediately. The eligible withdrawal appears as a January 2027 add-back. Use the opening-room option if your older transactions are already reconciled."
     },
     "task_label": "Canadian TFSA Contribution Room Calculator",
     "use_cases": [
       {
         "path": "tfsa-withdrawal-next-year/",
         "title": "When does a TFSA withdrawal add back contribution room?"
+      },
+      {
+        "path": "reconcile/",
+        "title": "Compare TFSA contributions on your statements with CRA records"
       }
     ]
   },

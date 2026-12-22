@@ -84,7 +84,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | explainthelight | - | Fireball Ledger, Satellite Pass, NOAA | Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | federalcompetitions | - | - | Saved Public Service Commission files. Comparison runs in the browser. |
 | feedharbour | feedharbour | - | Feed retrieval |
-| ferryrecord | - | Community BC Ferries API | Sailing data |
+| ferryrecord | - | Community BC Ferries API | Optional sailing lookup, including the four directions between Metro Vancouver and Nanaimo. Planning uses example or entered times until a visitor selects a departure. |
 | foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
 | formatshift | - | MusicBrainz | Release search |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
@@ -186,7 +186,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
-| tariffbench | - | - | Bundled utility data |
+| tariffbench | - | - | Bundled utility data including Ontario rates and holiday dates. Green Button files, household inputs and EV schedules stay in the browser. |
 | tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
 | tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |

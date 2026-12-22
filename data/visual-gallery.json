@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -53,6 +53,42 @@
       "description": "Start with five portions at Canadian average prices for October 2026. Add one. The sixth bowl uses the same ingredients, but the bill jumps by a whole bag of vegetables.",
       "action": "Try another portion",
       "alt": "The five-bowl grocery receipt shows $18.50 at checkout, $9.95 of food used and $1.99 per serving."
+    },
+    {
+      "id": "ontario-hydro",
+      "group": "money",
+      "kind": "model",
+      "href": "/tariffbench/ontario/#overnight",
+      "image": "ontario-hydro.webp",
+      "project": "Tariff Bench",
+      "title": "When should you plug in?",
+      "description": "Run the same Ontario household through three electricity plans. Compare a weekday EV charge at midnight with the same charge at 5 p.m.",
+      "action": "Move the charge",
+      "alt": "In the overnight example, ultra-low overnight has the lowest energy charge, followed by time-of-use and tiered."
+    },
+    {
+      "id": "nanaimo-ferries",
+      "group": "travel",
+      "kind": "model",
+      "href": "/ferryrecord/nanaimo/#booked",
+      "image": "nanaimo-ferries.webp",
+      "project": "Ferry Record",
+      "title": "Which Nanaimo sailing gets you there first?",
+      "description": "Try two vehicle bookings from Langley. The quicker route has only five minutes to spare before check-in closes. Add 20 minutes of traffic.",
+      "action": "Compare both crossings",
+      "alt": "The example reaches Nanaimo at 10:15 via Tsawwassen or 10:32 via Horseshoe Bay. The check-in margins are 5 and 25 minutes."
+    },
+    {
+      "id": "tfsa-check",
+      "group": "money",
+      "kind": "compare",
+      "href": "/tfsaroom/reconcile/",
+      "image": "tfsa-check.webp",
+      "project": "TFSA Room",
+      "title": "Two deposits, one missing entry",
+      "description": "Both institutions show a $500 deposit on the same day. Check which one is missing on the sample CRA side and see what changes when it appears.",
+      "action": "Find the difference",
+      "alt": "The statements show $1,000 contributed. The CRA example shows $500. Both show the same $200 withdrawal."
     },
     {
       "id": "gateclock-halifax",

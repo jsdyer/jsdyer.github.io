@@ -4,6 +4,13 @@
     "intro": "Check a foreign card charge, compare mortgage offers or see how inflation changed the value of your money. Each calculator shows the assumptions behind its answer.",
     "tasks": [
       {
+        "tool": "tfsaroom",
+        "label": "Which TFSA contribution is missing?",
+        "help": "Two $500 deposits were made on January 14, 2025. Only one is on the example CRA summary. Check the institution, review the unmatched entry and show the corrected summary. The direct transfer stays separate.",
+        "example": "reconcile/",
+        "preview": "tfsa-check"
+      },
+      {
         "tool": "renewalbench",
         "label": "What if you sell a month before the cash back is yours?",
         "help": "Try months 23 and 24 on the chart. The sample lender requires repayment before month 24. Replace that rule and both break charges with terms from your own offers.",
@@ -763,6 +770,14 @@
     "title": "Metro Vancouver transit, history and local data",
     "intro": "Check a SeaBus crossing, trace an address in a Vancouver directory, or compare observations for Langley and neighbouring communities.",
     "tasks": [
+      {
+        "tool": "ferryrecord",
+        "label": "Which Nanaimo booking leaves more time to reach the terminal?",
+        "help": "From Langley, the Tsawwassen example arrives 17 minutes sooner. Try 20 extra minutes of traffic. Compare the vehicle check-in cutoffs and the drive from each island terminal.",
+        "example": "nanaimo/",
+        "selection": "#booked",
+        "preview": "nanaimo-ferries"
+      },
       {
         "tool": "gateclock",
         "label": "Leaving YVR just after midnight?",
@@ -3493,6 +3508,19 @@
     "intro": "Compare trip options in Halifax and Vancouver. Look for service changes, traffic cameras and railway crossings before you choose a route.",
     "tasks": [
       {
+        "tool": "ferryrecord",
+        "label": "Can you drive to Nanaimo without a reservation?",
+        "help": "Start with an unbooked vehicle. Compare the Horseshoe Bay and Tsawwassen boarding rules, then switch to the booked example. Check current conditions with BC Ferries before leaving.",
+        "example": "nanaimo/"
+      },
+      {
+        "tool": "ferryrecord",
+        "label": "Departure Bay or Duke Point on the way back?",
+        "help": "Try a return to the mainland. Enter your drive to the terminal and your final destination, then check what happens if you miss a sailing.",
+        "example": "nanaimo/",
+        "selection": "#return"
+      },
+      {
         "tool": "parkingtimeline",
         "label": "Which Montréal parking restriction starts first?",
         "help": "Try pole 58613 near Rue Prince-Arthur Ouest. Change from the left side to the right and check which intervals still apply. Confirm the physical signs and temporary notices before parking.",
@@ -3591,6 +3619,13 @@
     "intro": "Compare fuel costs, public chargers, recall records and driving statistics. Check which model year and region each record describes.",
     "tasks": [
       {
+        "tool": "tariffbench",
+        "label": "What if you plug in as soon as you get home?",
+        "help": "Start with a weekday charge at 5 p.m. Move it to midnight, keeping the energy the same. Check which plan costs least after including everything else the household uses.",
+        "example": "ontario/",
+        "selection": "#evening"
+      },
+      {
         "tool": "fuelwindow",
         "label": "How much is a 5¢ gas discount worth?",
         "help": "Enter the full extra distance there and back. Compare the cash saving on a 50 L fill with the cost of 12 minutes in line.",
@@ -3638,6 +3673,14 @@
     "title": "Renting and running a home",
     "intro": "Check rental rules and estimate power, heating and rooftop solar costs using your own assumptions. Then find the rebate conditions that matter to you.",
     "tasks": [
+      {
+        "tool": "tariffbench",
+        "label": "Which Ontario rate plan fits your actual hours?",
+        "help": "Compare the same household on time-of-use, tiered and ultra-low overnight prices. Try moving the car charge to midnight. Open a Green Button file to repeat the comparison with your own usage in this tab.",
+        "example": "ontario/",
+        "selection": "#overnight",
+        "preview": "ontario-hydro"
+      },
       {
         "tool": "buildingreport",
         "label": "Did the city issue an order after the last apartment evaluation?",

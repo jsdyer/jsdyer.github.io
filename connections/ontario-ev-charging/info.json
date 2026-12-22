@@ -1,0 +1,11 @@
+{
+  "title": "Ontario EV charging cost by vehicle and time of day",
+  "question": "How much could you save by charging after midnight?",
+  "description": "Choose a Canadian electric vehicle and daily distance. Compare Ontario charging costs after work and overnight, including how they affect the household’s cheapest rate plan.",
+  "intro": "Choose your EV and a round trip. See how the price changes on your plan, then check which plan costs least for the whole household.",
+  "type": "Ontario · Home charging",
+  "tools": [["Car Bench", "/carbench/"], ["Tariff Bench", "/tariffbench/"]],
+  "link": "Compare Ontario charging costs by car and time",
+  "method_heading": "From a test rating to an electricity charge",
+  "method": "Multiply the Canadian combined kWh per 100 km by the distance and divide by 100. Round each session to 0.1 kWh before sending it to Tariff Bench. Add that energy evenly over two hours every Monday to Friday in the example month. Keep all other household use unchanged. The comparison uses electricity charges before delivery, adjustments, taxes and rebates. It assumes that each charge can finish in two hours. The average power shown is a feasibility check. Cold, speed and actual charging conditions can change energy use."
+}

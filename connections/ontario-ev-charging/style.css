@@ -1,0 +1,80 @@
+:root{--ink:#101d41;--blue:#254fa8;--mint:#85f4dc;--plum:#554294}
+body{background:#f3f4fb;color:var(--ink)}
+header{background:var(--ink)}
+main{max-width:64rem}
+main a{color:var(--blue)}
+h1,.worked h2,#ev-title{color:var(--ink)}
+.kind{color:var(--plum)}
+h1{font-weight:800;letter-spacing:-.045em;margin:.6rem 0}
+.lead{margin:.7rem 0}
+#ev-state:empty{display:none}
+#comparison-answer{background:#dde6ff;border:0;border-left:.33rem solid var(--blue);color:var(--ink);padding:1rem 1.25rem}
+#comparison-answer strong{color:#153779}
+#charger{background:white;box-shadow:0 .5rem 2rem #212c5c12;border-radius:1.1rem;overflow:hidden}
+.drive{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;padding:1.55rem;background:var(--ink);color:white;align-items:center}
+.selectors{display:grid;grid-template-columns:minmax(6rem,.62fr) minmax(0,1.38fr);gap:.85rem}
+.field{min-width:0}
+.field label{margin:0 0 .35rem;display:block;color:white;font-size:.94rem}
+.full{grid-column:1/-1}
+.field select,.km input{width:100%;color:#16264b;height:2.85rem;border-radius:.4rem}
+.km{display:flex;gap:.6rem;align-items:center}
+.km input{max-width:10.5rem}
+.distance{display:grid;grid-template-columns:1fr auto;align-items:center}
+.distance label{margin:0}
+#ev-quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.65rem}
+#ev-quick button{background:#243965;color:#fff;border:1px solid #5068a2;font-size:.94rem;padding:.54rem .3rem;flex:1 1 4.3rem;white-space:nowrap}
+#ev-quick button:hover{background:var(--mint);color:var(--ink)}
+#ev-error{color:#ffd5ac}
+#ev-error:empty{display:none}
+#ev-charge{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;letter-spacing:-.02em;color:var(--mint)}
+#ev-recipe{color:#d4e1ff;font-size:.94rem}
+.scene svg{display:block;margin:0 0 .5rem;width:100%}
+#ev-results{padding:clamp(.8rem,3vw,1.8rem)}
+#ev-title{margin:0}
+#ev-month{color:#334773;margin:.5rem 0 1rem}
+.billgrid{border:1px solid #d5def0;border-radius:.6rem;overflow:hidden}
+.billrow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));border-bottom:1px solid #d5def0;font-weight:650;text-align:right;align-items:stretch}
+.billrow>div{padding:.8rem .7rem}
+.billrow>div:first-child{text-align:left}
+.billrow:first-child{background:#e6ebfc;font-size:.91rem}
+.billrow:last-child{border-bottom:none}
+.billrow .low{background:#c7f7eb;color:#063b36}
+.billrow small{display:block}
+.insight{font-weight:600;margin:.9rem 0}
+.fine,.evidence{color:#3f5077;font-size:.95rem}
+.actions a{background:var(--blue);padding:.82rem 1.15rem;color:white;text-decoration:none;border-radius:.5rem;font-weight:700}
+.actions a:last-child{background:var(--plum)}
+.actions a:hover{text-decoration:underline}
+#charger :focus-visible{outline:3px solid #f19628;outline-offset:3px}
+.evidence{margin-top:1.2rem}
+.tools{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.tools button{border:0;background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:.15em;padding:.46rem 0}
+.method{border-color:var(--plum)}
+.worked{background:white;border-color:#d1d8ef;padding:1.2rem}
+@media(max-width:810px){
+ .drive{grid-template-columns:1fr;padding:1.25rem;gap:1rem}
+ .scene{display:grid;grid-template-columns:38% 1fr;column-gap:1rem;align-items:center}
+ .scene svg{grid-row:span 2}
+}
+@media(max-width:560px){
+ .drive{padding:1rem}
+ .distance{grid-template-columns:1fr;row-gap:.45rem}
+ #ev-quick{display:grid;grid-template-columns:1fr 1fr}
+ .scene{display:block}.scene svg{max-width:18rem;margin-inline:auto}
+ .billrow{font-size:.84rem;line-height:1.4;grid-template-columns:1.15fr 1fr 1fr 1.12fr}
+ .billrow:first-child{font-size:.76rem}
+ .billrow>div{padding:.65rem .18rem}
+ .billrow>div:first-child{padding-left:.3rem}
+ #ev-results{padding:.7rem}
+ .actions{gap:.55rem}
+ .actions a{width:100%;text-align:center}
+}
+@media(max-width:360px){.billrow,.billrow:first-child{font-size:.75rem}.billrow>div{padding:.6rem .1rem}.billrow>div:last-child{padding-right:.22rem}}
+@media print{
+ #charger,.drive,.selectors{display:block!important;box-shadow:none;background:white;color:#111;padding:0}
+ #charger[hidden],.scene svg,.tools,.actions,#ev-quick,.fine,#ev-state,nav,header,#ev-reset,#ev-print{display:none!important}
+ .field{display:flex;gap:1rem;align-items:center}.field label{min-width:10rem;color:#333}
+ .field select,.field input{appearance:none;border:0;height:auto}
+ #ev-recipe,#ev-charge{color:#222}
+ #ev-results,.worked{break-inside:avoid}
+}

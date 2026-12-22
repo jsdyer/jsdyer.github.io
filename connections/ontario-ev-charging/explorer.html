@@ -1,0 +1,53 @@
+<noscript>See the worked example below. Enable JavaScript to change the vehicle or distance.</noscript>
+<p id="ev-state" role="status"></p>
+<div id="charger" hidden>
+  <div class="drive">
+    <div class="selectors">
+      <div class="field"><label for="ev-year">Model year</label><select id="ev-year"></select></div>
+      <div class="field"><label for="ev-make">Make</label><select id="ev-make"></select></div>
+      <div class="field full"><label for="ev-model">Battery-electric model</label><select id="ev-model"></select></div>
+      <div class="field full distance"><label for="ev-km">Kilometres per weekday</label>
+        <div class="km"><input type="number" id="ev-km" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="ev-error"><span>km</span></div>
+        <div id="ev-quick"></div>
+      </div>
+      <span id="ev-error" role="alert" class="full"></span>
+    </div>
+    <div class="scene">
+    <svg viewBox="0 0 430 177" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="evening" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ee725e"/><stop offset=".43" stop-color="#6655aa"/><stop offset=".91" stop-color="#152248"/></linearGradient>
+        <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f1faff"/><stop offset="1" stop-color="#82aed1"/></linearGradient>
+        <g id="tire"><circle r="22" fill="#101633" stroke="#263656" stroke-width="4"/><circle r="12" fill="#7286ab" stroke="#d6e6fd" stroke-width="2"/><path d="M-8 0h16M0-8V8" stroke="#152444" stroke-width="3"/></g>
+      </defs>
+      <rect width="430" height="177" rx="15" fill="url(#evening)"/>
+      <circle cx="58" cy="85" r="32" fill="#ffc572"/>
+      <path d="M0 95h20V73h18v22h22v-8h15V70h12v9h21V53h3v-8h5v8h3v19h22v-9h19v13h25V54h28v22h17V60h19v13h42V54h38v30h17V34h30v42h33v-8h21v67H0" fill="#202a54" opacity=".72"/>
+      <path d="M0 123h430v39q0 15-15 15H15Q0 177 0 162" fill="#111b3d"/>
+      <path d="M343 17q-11 17 9 22a14 14 0 0 1-9-22" fill="#f4f3c5"/>
+      <g fill="#ffffff"><circle cx="274" cy="20" r="1.6"/><circle cx="216" cy="36" r="1.6"/><circle cx="197" cy="19" r="1"/><circle cx="386" cy="11" r="1"/><circle cx="399" cy="32" r="1.6"/><circle cx="308" cy="42" r="1.5"/></g>
+      <g stroke="#79efda" stroke-width="3"><path d="M379 89c30 0 23 63-7 62s-25-45-59-45"/><rect x="350" y="61" width="30" height="76" rx="5" fill="#192347"/></g>
+      <path d="M366 72l-9 17h6l-1 12 11-19h-7zM343 137h43v5h-43z" fill="#79efda"/>
+      <path d="M50 131l3-20q6-10 46-16l51-29q8-5 26-5h70l56 25 10 8 4 37-13 5H64z" fill="url(#paint)"/>
+      <path d="M117 94l40-23q4-2 15-2h30v24zm94-25h30l43 21-73 3z" fill="#233257"/>
+      <path d="M155 97h12m48 0h12" stroke="#273a59" stroke-width="3" stroke-linecap="round"/>
+      <path d="M52 111l33-6-9 10H52" fill="#fff9ce"/><path d="M312 98h-21l7 9h16" fill="#e84454"/>
+      <path d="M137 128h92" stroke="#344b73" stroke-width="5"/><use href="#tire" x="103" y="132"/><use href="#tire" x="265" y="132"/>
+      <path d="M41 160h353" stroke="#425685" stroke-width="2"/>
+    </svg>
+    <div id="ev-charge"></div><div id="ev-recipe"></div>
+    </div>
+  </div>
+  <div id="ev-results" hidden>
+    <h2 id="ev-title">One household, two charging times</h2>
+    <p id="ev-month"></p>
+    <div class="billgrid" id="ev-bills" role="table" aria-labelledby="ev-title"></div>
+    <div class="insight" id="ev-context"></div>
+    <p class="fine">Try either schedule in Tariff Bench. Only the time choice and kWh per session travel in the link. You can replace the fictional household there with your own usage file.</p>
+    <div class="actions"><a id="ev-pm">Try 5–7 p.m. →</a><a id="ev-am">Try midnight–2 a.m. →</a></div>
+    <details class="evidence"><summary>Check the ratings and prices</summary>
+      <p id="ev-record"></p><p id="ev-rates"></p>
+      <a id="ev-source">NRCan vehicle table (CSV)</a> · <a id="ev-data">Car Bench records (JSON)</a> · <a href="/tariffbench/ontario/edition.json">Tariff Bench rates (JSON)</a>
+    </details>
+    <div class="tools"><button type="button" id="ev-reset">Restore example</button><button type="button" id="ev-print">Print comparison</button></div>
+  </div>
+</div>

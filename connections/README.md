@@ -96,3 +96,19 @@ the sending tool and confirming the receiver actually restores the selection.
 The viewing sheet reads the public Building Report Toronto capture and Elevator Diary export directly in the browser. The Toronto list supplies civic addresses, site IDs, scores, dated files and their statuses. Filter elevator rows to M postal codes and compare strict civic-address keys. A postal conflict, duplicate ID or ambiguous registration prevents merging. Search is broader and never decides identity. Share links contain one or two public RentSafeTO IDs. Losing the second source must leave the city results readable.
 
 To change the example, verify both underlying records, then update the IDs and street shortcuts in `toronto-rental-history/samples.json` and the dated explanation in `example.html`. Check the day following the latest visit, a same-day case and a missing elevator report. Run `node --test tests/toronto-rental-history.test.mjs`, rebuild, and check the two addresses side by side and on paper. Bump the model import version in `app.js` if the module changes.
+
+## Ontario home EV charging
+
+The browser reads Car Bench’s Canadian year index and one year of NRCan records.
+It uses only battery-electric variants and rounds the session to the same tenth
+of a kWh the Ontario controls accept. Both schedules use Tariff Bench’s public
+`/tariffbench/ontario/edition.json` and `model.mjs` exports. There is no new collector.
+Keep the edition, sample household, profile dates and public presets compatible.
+Only the scenario and amount go in the Tariff Bench link.
+
+To change the starting vehicle or distance, update `ontario-ev-charging/samples.json`.
+Verify both schedules in Tariff Bench, check that the source ID and combined rating
+match Car Bench and retain a dated worked example in `example.html`. Run
+`node --test tests/ontario-ev-charging.test.mjs`, rebuild, and test the handoffs
+with the project pages mounted at their normal paths. During a source outage the
+dated example remains available. Check that a missing rating clears both totals.
