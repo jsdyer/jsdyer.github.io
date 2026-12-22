@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-21T21:45:19Z",
+  "checked": "2026-12-22T03:36:09Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-21T21:45:19Z",
+      "ok": "2026-12-22T03:36:09Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-23187f174ebd0dd74d",
+      "tool": "dockdiary",
+      "when": "2026-12-22T02:48:19Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Leslie Lookout Park went from 23 to 0 available bikes",
+      "detail": "Dec 21 at 20:31 EST · 23 bikes, 0 return spaces. Dec 21 at 21:48 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=1a801142ef540c4f18da6df7428ce45a#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-21T15:29:04Z"
+    },
     {
       "id": "item-07b7648eb1fd070fee",
       "tool": "bidwindow",
@@ -98,6 +111,19 @@
       "first": "2026-12-21T21:32:35Z"
     },
     {
+      "id": "item-2836b6f43962241180",
+      "tool": "dockdiary",
+      "when": "2026-12-21T15:51:33Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Union & Dunlevy went from 0 to 11 available return spaces",
+      "detail": "Dec 21 at 07:53 MST · 16 bikes, 0 return spaces. Dec 21 at 08:51 MST · 5 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=fe0c57d04d6e682d284d501446095fc9#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-22T03:36:09Z"
+    },
+    {
       "id": "item-541701840dee6bb2a8",
       "tool": "roadpulse",
       "when": "2026-12-21T14:24:37Z",
@@ -122,19 +148,6 @@
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 2,
       "first": "2026-12-21T21:32:35Z"
-    },
-    {
-      "id": "item-23187f174ebd0dd74d",
-      "tool": "dockdiary",
-      "when": "2026-12-21T11:52:53Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Adelaide St W / Bay St went from 0 to 21 available return spaces",
-      "detail": "Dec 21 at 06:01 EST · 23 bikes, 0 return spaces. Dec 21 at 06:52 EST · 2 bikes, 21 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=25ed68a12f51be0066d864c77e780c82#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-21T15:29:04Z"
     },
     {
       "id": "item-1620d8cfcb28271376",
@@ -168,7 +181,7 @@
       "when": "2026-12-21T01:47:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 30-minute traveller wait",
-      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 160 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-20 20:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 192 saved numeric reports for 2026-12-21 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-20#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -4956,19 +4969,6 @@
       "url": "/bidwindow/?ref=WS5996973101-Doc5997006965#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5996973101",
       "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-047d6c2d42fa1b68d8",
-      "tool": "hotspotledger",
-      "when": "2026-11-22T20:14:00Z",
-      "kind": "Bird checklist",
-      "title": "Sackville Waterfowl Park · Canada Goose count of 100",
-      "detail": "An eBird checklist in Sackville reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=nb&b=west",
-      "source": "https://ebird.org/checklist/S412482142",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
