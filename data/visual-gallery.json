@@ -55,6 +55,42 @@
       "alt": "The five-bowl grocery receipt shows $18.50 at checkout, $9.95 of food used and $1.99 per serving."
     },
     {
+      "id": "card-monthly",
+      "group": "money",
+      "kind": "model",
+      "href": "/cardreceipt/monthly-cap/",
+      "image": "card-monthly.webp",
+      "project": "Card Receipt",
+      "title": "The same groceries, 8,000 fewer points",
+      "description": "Fit $12,000 of purchases into four months. Then spread them across the year to see how the monthly limit changes which card comes out ahead.",
+      "action": "Shift the spending",
+      "alt": "Four months of purchases cross the monthly cap, leaving part of the spending at the base rate."
+    },
+    {
+      "id": "price-review",
+      "group": "money",
+      "kind": "compare",
+      "href": "/returnledger/price-drop/",
+      "image": "price-review.webp",
+      "project": "Return Ledger",
+      "title": "Same model, lower price?",
+      "description": "A $229.99 purchase appears to cost $50 less today. Change the model number and check what you need to confirm before requesting the difference.",
+      "action": "Check both offers",
+      "alt": "A fictional price review compares a $229.99 receipt with a $179.99 offer."
+    },
+    {
+      "id": "customs-invoice",
+      "group": "money",
+      "kind": "compare",
+      "href": "/dutycheck/invoice/",
+      "image": "customs-invoice.webp",
+      "project": "Duty Check",
+      "title": "What’s the extra $6 on my courier bill?",
+      "description": "The example buyer paid $60 on delivery. Separate the duty and tax from brokerage and see which part of the invoice is still unexplained.",
+      "action": "Check the charges",
+      "alt": "A $60 courier payment with $32 in duty and tax, $22 in carrier fees and $6 left to explain."
+    },
+    {
       "id": "ontario-hydro",
       "group": "money",
       "kind": "model",

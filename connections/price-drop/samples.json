@@ -1,0 +1,17 @@
+[
+  {
+    "id": "parcel", "label": "Mail it back",
+    "refund": "229.99", "checkout": "179.99", "postage": "14.00", "delivery": "7.50",
+    "recovered": "0", "reversed": "4.60", "earned": "3.60", "credit": "50.00", "clawback": "1.00"
+  },
+  {
+    "id": "store", "label": "In store",
+    "refund": "229.99", "checkout": "179.99", "postage": "0", "delivery": "0",
+    "recovered": "0", "reversed": "4.60", "earned": "3.60", "credit": "25.00", "clawback": "0.50"
+  },
+  {
+    "id": "border", "label": "Across the border",
+    "refund": "229.99", "checkout": "179.99", "postage": "24.00", "delivery": "32.00",
+    "recovered": "0", "reversed": "4.60", "earned": "3.60", "credit": null, "clawback": null
+  }
+]

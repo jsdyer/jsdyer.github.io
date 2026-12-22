@@ -1,0 +1,55 @@
+<noscript>Enable JavaScript to change the figures. The mail example and links below work without it.</noscript>
+<p id="drop-state" role="status"></p>
+<div id="drop-desk" hidden>
+  <div id="drop-cover">
+    <div>
+      <p class="kicker">The cost of a second checkout</p>
+      <h2 id="drop-mode">Try a fictional purchase</h2>
+      <div id="drop-examples" role="group" aria-label="Load sample amounts or start fresh"></div>
+    </div>
+    <svg viewBox="0 0 280 158" aria-hidden="true" fill="none">
+      <path d="M14 82h104M49 60h66M6 107h113" stroke="#ffb2a4" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 10 42 11"/>
+      <ellipse cx="163" cy="142" rx="99" ry="9" fill="#250f38" opacity=".6"/>
+      <g transform="rotate(-6 172 85)">
+        <rect x="72" y="33" width="155" height="100" rx="5" fill="#e98253" stroke="#190f32" stroke-width="3"/>
+        <rect x="72" y="33" width="110" height="100" rx="5" fill="#ffbf7b" stroke="#190f32" stroke-width="3"/>
+        <path d="M112 34h30v46l-6-4-5 5-6-5-7 4-6-4z" fill="#ffe9b2"/>
+        <path d="M82 99h22m-22 6h32m-32 6h26" stroke="#412341" stroke-width="3"/>
+        <path d="M192 93v22m9-22v22m-13-16 4-6 4 6m1 0 4-6 4 6" stroke="#783929" stroke-width="2"/>
+      </g>
+      <path d="M138 37C101 8 140-6 174 26s30 41 18 45" stroke="#ffecbe" stroke-width="3"/>
+      <g transform="rotate(17 212 58)">
+        <path d="M158 60V45l27-23h69a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5h-69z" fill="#ff655e" stroke="#211330" stroke-width="3"/>
+        <circle cx="174" cy="52" r="5" fill="#351941"/>
+        <path d="M206 74l27-36" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#fff" stroke-width="4"><circle cx="205" cy="45" r="6"/><circle cx="234" cy="67" r="6"/></g>
+      </g>
+      <path d="M138 37q20 10 40 5" stroke="#ffecbe" stroke-width="3"/>
+      <path d="M32 17q1 13 13 14-12 0-13 13-1-13-13-13 12-1 13-14M247 112q1 11 11 12-10 0-11 12-1-12-11-12 10-1 11-12" fill="#ffe6ac"/>
+    </svg>
+  </div>
+  <div class="desk-body">
+    <div id="drop-form">
+      <p class="drop-note">Use CAD throughout, including tax on both sides. Enter 0 if a cost does not apply. Your figures stay in this tab.</p>
+      <fieldset id="drop-purchase"><legend>Return and buy again</legend></fieldset>
+      <fieldset id="drop-rewards"><legend>Rewards in dollars</legend><p>Use the value you’d actually redeem. Leave points out by entering 0 for both.</p></fieldset>
+      <fieldset id="drop-adjustment"><legend>Ask for a price adjustment</legend>
+        <label class="check"><input type="checkbox" id="offer">Compare a credit for keeping the item</label>
+        <div id="drop-credit"></div>
+      </fieldset>
+    </div>
+    <div class="slip">
+      <div id="drop-output" hidden>
+        <p class="kicker">Compared with keeping it</p>
+        <h2 id="drop-title"></h2>
+        <div id="drop-bars"></div>
+        <h3>What the second purchase leaves you</h3>
+        <dl id="drop-sums"></dl>
+        <p id="break-even"></p>
+        <p id="drop-compare"></p>
+        <button type="button" id="drop-print">Print comparison</button>
+      </div>
+      <p id="drop-warning" hidden></p>
+    </div>
+  </div>
+</div>

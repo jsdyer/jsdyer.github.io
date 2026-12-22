@@ -167,6 +167,9 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'card-monthly': 'Fictional card terms and spending in Canadian dollars.',
+    'price-review': 'Fictional receipt and offer. Check the seller’s conditions before applying.',
+    'customs-invoice': 'Fictional courier charges in Canadian dollars.',
     'ontario-hydro': ('Simulated household. <a href="https://www.oeb.ca/rates-and-your-bill/electricity-rates">'
                       'Ontario Energy Board prices</a> effective November 1, 2026.'),
     'tfsa-check': 'Fictional statements and CRA entries.',

@@ -4,6 +4,13 @@
     "intro": "Check a foreign card charge, compare mortgage offers or see how inflation changed the value of your money. Each calculator shows the assumptions behind its answer.",
     "tasks": [
       {
+        "tool": "cardreceipt",
+        "label": "How can the same $12,000 earn 8,000 fewer points?",
+        "help": "Try the same purchases over four months and twelve. See where the bonus stops each month, then change a store’s eligibility and compare both cards after fees.",
+        "example": "monthly-cap/",
+        "preview": "card-monthly"
+      },
+      {
         "tool": "tfsaroom",
         "label": "Which TFSA contribution is missing?",
         "help": "Two $500 deposits were made on January 14, 2025. Only one is on the example CRA summary. Check the institution, review the unmatched entry and show the corrected summary. The direct transfer stays separate.",
@@ -1077,6 +1084,20 @@
     "title": "Canadian shopping tools for prices, labels and recalls",
     "intro": "Compare what two packages cost to use, check a Canadian origin claim, or look for an official recall before buying a product.",
     "tasks": [
+      {
+        "tool": "returnledger",
+        "label": "The price fell by $50. Do both offers match?",
+        "help": "Check the model on a $229.99 receipt against a $179.99 offer. Try a different model, review the seller and channel, then save a reminder for the price review.",
+        "example": "price-drop/",
+        "preview": "price-review"
+      },
+      {
+        "tool": "dutycheck",
+        "label": "What makes up a $60 courier bill?",
+        "help": "The example shows $32 in duty and tax and $22 in brokerage. Check the remaining $6, then change the brokerage to $28. Look for the line on your own invoice before assigning it a name.",
+        "example": "invoice/",
+        "preview": "customs-invoice"
+      },
       {
         "tool": "maplelabel",
         "label": "Can you tell where the oats and almonds came from?",
@@ -2713,6 +2734,20 @@
     "title": "Canadian imports and exports by product and province",
     "intro": "Find where Canadian goods go, which companies appear in import records and how provinces trade with each other. Try lobster, maple syrup or a customs code.",
     "tasks": [
+      {
+        "tool": "dutycheck",
+        "label": "Why is there a handling fee on my parcel?",
+        "help": "Use the postal example to trace $24 in government charges and a separate $9.95 handling fee. Compare the total collected with the scope of the estimate.",
+        "example": "invoice/",
+        "selection": "#mail"
+      },
+      {
+        "tool": "dutycheck",
+        "label": "Check what you paid at the border",
+        "help": "Open the traveller example. Compare your duty and tax estimate with the receipt for goods you carried across the border. Courier fees stay out of this calculation.",
+        "example": "invoice/",
+        "selection": "#traveller"
+      },
       {
         "tool": "exportneighbours",
         "record": "ns-lobster",

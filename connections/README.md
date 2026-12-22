@@ -127,3 +127,17 @@ See the local README for the source. Both interactions are exercised by
 `tests/tail_browser.py` through `python3 tests/browser_smoke.py` after
 `python3 scripts/build.py`. Publish the source with the main Pages workflow
 and check both comparison routes against the deployed data.
+
+### Price drop comparison
+
+The three fictional purchases in `price-drop/samples.json` are editable CAD
+amounts. Keep the default mail example in `price-drop/example.html` in sync.
+A null credit disables the adjustment. Extra presets follow the same field
+names and render automatically. Use the expected refund after deductions and
+include only amounts still due on the replacement. Enter the redeemable value
+of rewards in CAD. No visitor-entered amounts travel between tools.
+
+Run `node --test tests/price-drop.test.mjs` and the build steps above. Check
+the three presets, cleared amounts, print layout and links to Return Ledger,
+Duty Check and Card Receipt on phone and desktop. This is local arithmetic.
+The policy links provide context and do not supply automatic deadlines or rates.

@@ -28437,7 +28437,7 @@
   {
     "id": "dutycheck",
     "title": "Duty Check",
-    "description": "Find Canadian tariff entries using product names such as computer or laptop, official wording or a code. Check the classification path and published duty rates.",
+    "description": "Find Canadian tariff entries by product or code. Compare duty and tax with courier fees, a postal notice or a traveller receipt.",
     "category": "explorers",
     "tags": [
       "customs",
@@ -28448,7 +28448,13 @@
       "computer",
       "laptop",
       "HS code",
-      "customs duty"
+      "customs duty",
+      "brokerage",
+      "courier fees",
+      "Canada Post",
+      "customs invoice",
+      "handling",
+      "traveller"
     ],
     "icon": "package-search",
     "url": "/dutycheck/",
@@ -28494,11 +28500,15 @@
       {
         "path": "tariff-treatments/",
         "title": "Compare tariff rates and quota conditions"
+      },
+      {
+        "path": "invoice/",
+        "title": "Check a Canadian customs bill"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try the six-digit code 040610. Choose the Canadian tariff item first, then follow the trade link to compare origins. A country from Import Trail never selects a tariff treatment. Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
+      "note": "Try the six-digit code 040610. Choose the Canadian tariff item first, then follow the trade link to compare origins. A country from Import Trail never selects a tariff treatment. Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate. In the customs bill worksheet, a fictional $60 collection includes $8 duty, $24 tax and $22 brokerage. The $32 duty and tax estimate matches, yet $6 is still unexplained. Try $28 brokerage, then switch the estimate to total due. Postal mail and traveller receipts use separate lines."
     },
     "task_label": "Look Up Canadian Customs Tariff Rates",
     "project_sitemap": true,
@@ -32132,7 +32142,7 @@
   {
     "id": "returnledger",
     "title": "Return Ledger",
-    "description": "Track return windows, expected refunds and warranty dates. Export deadlines to your calendar or keep a private backup.",
+    "description": "Compare a price drop with your receipt, track returns, refunds and warranties, and export calendar reminders.",
     "category": "money",
     "tags": [
       "returns",
@@ -32144,7 +32154,13 @@
       "ICS",
       "deadlines",
       "shopping",
-      "local backup"
+      "local backup",
+      "price drop",
+      "price match",
+      "price adjustment",
+      "SKU",
+      "seller policy",
+      "receipt comparison"
     ],
     "icon": "receipt-text",
     "url": "/returnledger/",
@@ -32158,8 +32174,14 @@
     "sync_manifest": true,
     "task_label": "Track Return Deadlines, Refunds and Warranties",
     "readme": {
-      "note": "Open the example desk lamp, choose Edit entry and change Awaiting refund to Refund received. The pending amount drops from $74.50 to zero. Your first purchase starts a separate ledger. Back up before leaving or opt into browser storage."
-    }
+      "note": "Try the price drop check. The same mixer at $229.99 and $179.99 gives a possible $50 difference. Change the offer’s model and the amount disappears. Set a separate review date and print the comparison without adding a refund."
+    },
+    "use_cases": [
+      {
+        "path": "price-drop/",
+        "title": "Check a price drop after purchase"
+      }
+    ]
   },
   {
     "id": "glacierledger",
@@ -32709,7 +32731,7 @@
   {
     "id": "cardreceipt",
     "title": "Card Receipt",
-    "description": "Compare two credit cards in Canadian dollars after rewards, annual fees, welcome bonuses and interest.",
+    "description": "Compare Canadian credit card rewards after fees, bonuses and interest. Test monthly caps and uncertain store eligibility.",
     "category": "money",
     "tags": [
       "Canada",
@@ -32721,7 +32743,10 @@
       "rewards calculator",
       "category caps",
       "welcome bonus",
-      "comparison"
+      "comparison",
+      "monthly cap",
+      "supplementary card fees",
+      "merchant eligibility"
     ],
     "icon": "receipt-text",
     "url": "/cardreceipt/",
@@ -32735,8 +32760,14 @@
     "sync_manifest": true,
     "task_label": "Compare Credit Card Rewards After Fees and Interest",
     "readme": {
-      "note": "At $1,500 a month, the example points card leads by $97 in year one. Select Ongoing year and the cash back card leads by $53. Enter a $1,000 average balance for 12 months to see how the lower example purchase rate changes the result."
-    }
+      "note": "Try the same $12,000 of spending over four months and twelve in the monthly cap calculator. Cash back leads by $29 in the busy months example. Spreading purchases evenly earns 8,000 more points and puts the points card $51 ahead. Try Uncertain store to see both outcomes before assuming a purchase qualifies."
+    },
+    "use_cases": [
+      {
+        "path": "monthly-cap/",
+        "title": "Monthly credit card rewards cap calculator"
+      }
+    ]
   },
   {
     "id": "roadplanhistory",

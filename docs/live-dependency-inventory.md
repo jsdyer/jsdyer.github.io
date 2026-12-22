@@ -51,7 +51,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cameracabinet | - | - | Film and power lookups use a saved model list. Prices and rejected exposures stay local. |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
 | cardchronicle | - | - | Compares a saved set list on the device. Links to MTGJSON open on request. |
-| cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons. |
+| cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons, including the monthly spending calendar. |
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | census-lens | - | - | Canadian profiles, Statistics Poland municipal age counts and Japanese e-Stat census figures use saved editions. Official records open on request. |
 | certtrail | - | crt.sh | Certificate records |
