@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-22T03:36:09Z",
+  "checked": "2026-12-22T05:09:04Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-22T03:36:09Z",
+      "ok": "2026-12-22T05:09:04Z",
       "failed": false
     }
   },
@@ -4975,6 +4975,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-22",
+      "title": "Stars Dance and Sing with Gaia",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "credit": "ESA/Gaia/DPAC; Animation and sonification by Valentin Reichel, background visual created by A. Moitinho.",
+      "video": true,
+      "photo": ""
+    },
+    {
       "date": "2026-12-21",
       "title": "NGC 1365: The Great Barred Spiral Galaxy",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
@@ -5077,14 +5085,6 @@
       "credit": "ESA/Gaia/DPAC; Acknowledgement: Patryk Kropacz (Adam Mickiewicz University, Poznań), Lukasz Wyrzykowski (Astronomical Observatory, University of Warsaw, Poland/NCBJ, Warsaw, Poland)",
       "video": true,
       "photo": ""
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Carina Nebula Complex from Roman Space Telescope",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
-      "credit": "NASA, STScI, Caltech/IPAC; Processing: J. DePasquale (STScI), A. Pagan (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA-GSFC)",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg"
     }
   ]
 }
