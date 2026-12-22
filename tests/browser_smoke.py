@@ -45,6 +45,7 @@ from oil_browser import check_oil
 from fresh_visuals_browser import check_fresh_visuals
 from downpour_browser import check_downpour
 from home_preview_browser import check_home_preview
+from home_search_browser import check_home_search
 from v2_opening_browser import check_v2_opening
 from v2_picks_browser import check_v2_picks
 from home_exhibits_browser import check_new_home_exhibits
@@ -360,6 +361,7 @@ def main():
                 check(browser, url)
             print("Starting check_home_preview", flush=True)
             check_home_preview(browser, url)
+            check_home_search(browser)
             check_fresh_visuals(browser, url)
             check_downpour(browser, url)
             check_v2_opening(browser, url)

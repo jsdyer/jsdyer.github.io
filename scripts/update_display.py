@@ -17,7 +17,7 @@ def pretty(value):
 
 def home_stamp(changes, tools):
     latest = max((changes[t['id']]['date'] for t in tools if t['id'] in changes), default=None)
-    label = f'Last updated <time datetime="{latest}">{pretty(latest)}</time> · Tool changes' if latest else 'Tool and data dates'
+    label = f'Tool updates · <time datetime="{latest}">{pretty(latest)}</time>' if latest else 'Tool and data dates'
     return f'<a class="last-update" href="/updates/">{label}</a>'
 
 

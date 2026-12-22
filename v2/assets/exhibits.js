@@ -132,6 +132,9 @@
   // On phones the changing question sits above the window. Measure the
   // actual wrapping in this font and width, without downloading other panels.
   const copy = document.querySelector('.hero-copy');
+  const links = document.querySelector('.visual-links');
+  const number = copy.querySelector('.visual-number');
+  const shuffle = document.getElementById('shuffle-visual');
   const stacked = matchMedia('(max-width:720px)');
   function reserveHeading() {
     if (!matchMedia('screen').matches) return;
@@ -144,7 +147,7 @@
     for (const {dataset} of tabs) {
       const sample = copy.cloneNode(true);
       for (const node of sample.querySelectorAll('[id]')) node.removeAttribute('id');
-      sample.querySelector('span').textContent = dataset.lead;
+      sample.querySelector('h1 span').textContent = dataset.lead;
       sample.querySelector('em').textContent = dataset.accent;
       sample.querySelector('.intro').textContent = dataset.intro;
       samples.append(sample);
@@ -181,7 +184,8 @@
     activePanel().scrollTop = 0;
     updateControls();
     chooser.value = tab.dataset.deskTab;
-    for (const link of copy.querySelectorAll('.fresh-visuals a')) {
+    number.textContent = String(tabs.indexOf(tab) + 1).padStart(2, '0') + ' / ' + tabs.length;
+    for (const link of links.querySelectorAll('a')) {
       if (link.pathname === tab.pathname) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
@@ -231,7 +235,12 @@
   }
 
   // Also handle shortcuts added by the homepage editor after initial load.
-  copy.addEventListener('click', event => {
+  shuffle.hidden = tabs.length < 2;
+  shuffle.addEventListener('click', () => {
+    const others = tabs.filter(tab => tab !== active);
+    navigate(others[Math.floor(Math.random() * others.length)]);
+  });
+  links.addEventListener('click', event => {
     const link = event.target.closest('.new-exhibits a, .fresh-visuals a');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
         event.metaKey || event.shiftKey || event.altKey) return;
@@ -240,13 +249,8 @@
     event.preventDefault();
     navigate(tab);
     tab.focus({preventScroll:true});
-    desk.scrollIntoView({block:'nearest'});
+    desk.scrollIntoView({block:stacked.matches ? 'start' : 'nearest'});
   });
-  const shortcuts = copy.querySelector('.new-exhibits');
-  if (shortcuts) new MutationObserver(reserveHeading).observe(shortcuts, {
-    childList:true, subtree:true, attributeFilter:['hidden']
-  });
-
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

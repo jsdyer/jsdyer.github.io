@@ -71,13 +71,54 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="frame">
     <header class="mast" data-project-header>
-      <a class="brand" href="/" aria-label="CoolCode.ca homepage"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <a class="project-git" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool" aria-label="Browse CoolCode.ca source code on GitHub"><span aria-hidden="true">&lt;/&gt;</span> GitHub ↗</a>
+      <a class="brand" href="/" aria-label="CoolCode.ca homepage">
+        <span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span>
+        <span>CoolCode<span class="domain">.ca</span><small>Free Canadian data tools</small></span>
+      </a>
+      <form class="finder" id="home-search" role="search" aria-label="Search CoolCode" action="#directory" data-site-finder>
+        <label class="dir-visually-hidden" for="tool-search">Search CoolCode</label>
+        <div class="find-row">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Find tools or places…" aria-keyshortcuts="Control+k Meta+k">
+          <kbd aria-hidden="true" hidden>Ctrl K</kbd>
+          <button type="submit">Search</button>
+        </div>
+        <p id="search-hint" class="dir-visually-hidden">Search tools, examples, visuals, facts, Field Notes and community listings. Use the arrow keys to choose a suggestion or press Search to filter the directory.</p>
+      </form>
+      <a class="project-git" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool" aria-label="Browse CoolCode.ca source code on GitHub"><span aria-hidden="true">&lt;/&gt;</span><b>GitHub ↗</b></a>
+      <nav aria-label="Main navigation">
+        <a href="#directory" class="directory-link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Tools <b>{{COUNT}}</b></a>
+        <a href="#quick-lookups"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 1 3 11h6l-.5 8L17 8h-6z"/></svg><span><span class="quick-prefix">Quick </span>lookups</span></a>
+        <a href="/feed/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v5H2zM2 12h16v5H2z"/></svg>The Feed</a>
+        <a href="#visual-tools" class="wide-link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM2 14l4-4 3 3 4-5 5 6"/><circle cx="6" cy="7" r="1"/></svg>Visual tools</a>
+        <a href="#latest" class="wide-link"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>Latest</a>
+        <details class="more-nav" name="home-nav">
+          <summary>More</summary>
+          <div class="nav-panel">
+            <div><strong>Explore</strong>
+              <a href="#visual-tools" class="narrow-link">Visual tools</a>
+              <a href="#latest" class="narrow-link">Latest in the data</a>
+              <a href="/places/">Look up a place</a><a href="#data-drawer">Shuffle historical charts</a>
+              <a href="/results/#discover">Surprise me with a public record</a>
+              <a href="/topics/interactive-canada/">Play Interactive Canada</a>
+              <a href="/facts/">Browse interesting facts</a><a href="/facts/try/">Try the Curiosity Cabinet</a>
+            </div>
+            <div><strong>CoolCode</strong>
+              <a href="/directory/">Community directory</a><!-- optional:forum --><a href="/community/">Forum</a><!-- endoptional -->
+              <a href="#around">Around the site</a><a href="/sources/">Check source dates</a>
+              <a href="#install">Install yourself</a><a href="/v1/">Original site (V1)</a>
+              <a href="/site-map/">Site map</a>
+              <a class="code-link" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool">GitHub ↗</a>
+            </div>
+          </div>
+        </details>
+      </nav>
       <div class="project-intro">
-        <p>Explore public data with free tools. Check <a href="/datasets/">the sources</a> and read <a href="#directory">the code behind each tool</a>.</p>
-        <details id="why-coolcode">
-          <summary><span>Why CoolCode.ca?</span> Independent Canadian project · No ads · No account needed</summary>
-          <div>
+        <span class="assurance">No ads · No account needed</span>
+        <details id="why-coolcode" name="home-nav">
+          <summary><span>Why CoolCode.ca?</span><b>About</b></summary>
+          <div class="nav-panel">
+            <p>Explore public data with free tools. Check <a href="/datasets/">the sources</a> and read <a href="#directory">the code behind each tool</a>.</p>
             <p>You can follow a number from its source to the code that puts it on your screen. Try the <a href="/planetpapers/canadian-discoveries/#hr-8799">planet experiment</a>, read <a href="https://arxiv.org/abs/0811.2606">the paper</a> and <a href="https://github.com/jsdyer/planetpapers/blob/main/scripts/canada.py">see how the diamonds are drawn</a>.</p>
             <p>CoolCode.ca is an independently operated Canadian public information project.</p>
             {{COMMITMENTS}}
@@ -85,18 +126,21 @@
           </div>
         </details>
       </div>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="/feed/">The Feed</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/community/">Forum</a><!-- endoptional --><a href="#latest">Latest</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
     </header>
-    {{FACT_BAR}}
     <main id="main">
       <aside id="home-notice" aria-label="From Jeffrey" hidden></aside>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}
+          <div class="visual-label" data-no-print>
+            <strong>Interactive</strong> <span class="visual-number">{{POSITION}} / {{EXHIBIT_COUNT}}</span>
+            <button type="button" id="shuffle-visual" aria-controls="hero-title data-desk" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h2c6 0 6 10 12 10h2m-3-3 3 3-3 3M2 15h2q2 0 4-3m4-4q2-3 4-3h2m-3-3 3 3-3 3"/></svg>
+              Shuffle
+            </button>
+          </div>
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
-          <nav class="fresh-visuals" aria-label="New to explore" data-no-print>{{NEW_VISUALS}}</nav>
-          <nav class="new-exhibits" aria-label="Featured visuals" data-no-print><span>Try a visual</span> <a href="/copies/">Popular records</a> <a href="/oil/">100 barrels</a></nav>
+          <div class="credits"><a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}</div>
         </div>
         <div class="instrument-slot"><section id="data-desk" data-home-title="{{HOME_TITLE}}" class="data-desk" aria-label="Interactive data explorer">
   <div class="dd-nav">
@@ -262,24 +306,61 @@
   <noscript><p class="visual-noscript">The working controls use JavaScript. <a href="https://coolcode.ca/topics/visual-data-tools/">Browse the full visual tools</a>.</p></noscript>
 </section>
 </div>
-        <div class="finder">
-          <form id="home-search" role="search" aria-label="Search CoolCode" action="#directory">
-            <label for="tool-search">Search CoolCode</label>
-            <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
-            <p id="search-hint" class="finder-note">Search tools, examples, visuals, facts, Field Notes and community listings.</p>
-          </form>
-          <p><a class="full-index" href="/feed/">Scroll through all of CoolCode →</a> · <a class="full-index" href="#data-drawer">Shuffle historical charts</a> · <a class="full-index" href="/places/">Look up a place</a> · <a class="full-index" href="/sources/">Check source dates</a> · <a class="full-index" href="/topics/interactive-canada/">Play Interactive Canada</a> · <a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
-          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
-          <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+        <div class="visual-links" data-no-print>
+          <nav class="fresh-visuals" aria-label="New to explore">{{NEW_VISUALS}}</nav>
+          <nav class="new-exhibits" aria-label="Featured visuals"><span>Also try</span> <a href="/copies/">Popular records</a> <a href="/oil/">100 barrels</a></nav>
         </div>
+        <nav class="reader-tools" aria-label="Popular tools" data-no-print>
+          <div><strong>Popular tools</strong><a href="#directory">All {{COUNT}} tools →</a></div>
+          {{READER_TOOLS}}
+        </nav>
       </section>
-      <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">—</span> all-time views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/news/">Site news</a><a href="/news/feed.xml" class="rss-chip">RSS</a><a href="/beacons/">Make a lighthouse</a><a href="/indie/">The Picture Club</a><!-- optional:webring --><a href="/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/site-map/">Site map</a></nav></div>
+      {{FACT_BAR}}
       <section class="v2-picks" id="v2-picks" aria-labelledby="v2-picks-title" data-no-print hidden>
         <h2 id="v2-picks-title">Featured tools</h2>
         <div class="v2-picks-grid"></div>
       </section>
       {{CHRISTMAS_STRIP}}
+      <div id="workbench"></div>
+      <section id="directory" class="dir" aria-labelledby="directory-heading">
+  <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
+    <button type="button" data-print="directory">Print these tools</button>
+    <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
+  </div>
+  <div class="dir-controls" id="directory-controls" hidden>
+    <label class="dir-query"><span class="dir-visually-hidden">Search the directory</span><input id="directory-query" type="search" placeholder="Search the directory" autocomplete="off"></label>
+    <div class="dir-mode" role="group" aria-label="How to use the tool">
+      <button type="button" data-mode="all" aria-pressed="true">All tools</button>
+      <button type="button" data-mode="browser" aria-pressed="false">In browser</button>
+      <button type="button" data-mode="install" aria-pressed="false">Install yourself</button>
+    </div>
+    <label class="dir-select"> <span class="dir-visually-hidden">Filter by subject</span>
+      <select id="directory-topic"><option value="">All subjects</option>{{TOPICS}}</select>
+    </label>
+    <label class="dir-select dir-size"><span class="dir-visually-hidden">Tools per page</span>
+      <select id="directory-size"><option value="4">4 per page</option><option value="12">12 per page</option><option value="24">24 per page</option><option value="48">48 per page</option></select>
+    </label>
+    <button type="button" id="directory-reset" class="dir-reset" hidden>Clear filters</button>
+  </div>
+  <ul id="directory-results" class="dir-results" tabindex="-1" aria-label="Tool results">{{INITIAL}}</ul>
+  <p id="directory-empty" class="dir-empty" hidden>No matching tools. Try a broader search or clear the filters.</p>
+  <nav class="dir-pager" id="directory-pager" aria-label="Tool directory pages" hidden>
+    <button type="button" id="directory-prev">Previous</button>
+    <label>Page <select id="directory-page" aria-label="Go to results page"></select> <span id="directory-total-pages"></span></label>
+    <button type="button" id="directory-next">Next</button>
+  </nav>
+  <section id="discovery" data-index="./assets/{{DISCOVERY_INDEX}}" aria-label="More matches across CoolCode" data-no-print hidden></section>
+  <nav id="browser-tools" class="guide-links" aria-label="Ways to explore the catalogue">
+    <a href="/v1/#workbench">Full list in V1</a> <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
+  </nav>
+  <details class="topic-guides">
+    <summary>Browse by topic</summary>
+    <nav aria-label="Topic guides">{{GUIDES}}</nav>
+  </details>
+  <noscript><p><a href="/v1/#workbench">Browse the complete public tool catalogue</a></p></noscript>
+  <script type="application/json" id="directory-data">{{DATA}}</script>
+</section>
+
       {{APOD}}
       {{LATEST}}
       <section id="recent-visuals" class="shelf" aria-labelledby="recent-visuals-title" data-no-print>
@@ -467,6 +548,8 @@
         <div class="latest-stories">{{LATEST_NOTES}}</div>
       </section>
       {{BENCH}}
+      <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">—</span> all-time views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/news/">Site news</a><a href="/news/feed.xml" class="rss-chip">RSS</a><a href="/beacons/">Make a lighthouse</a><a href="/indie/">The Picture Club</a><!-- optional:webring --><a href="/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/site-map/">Site map</a></nav></div>
       <section class="retro-desk" id="around" aria-labelledby="around-title">
         <h2 id="around-title">Around CoolCode</h2>
         <div class="retro-grid">
@@ -532,43 +615,6 @@
         </section>
         <script type="application/json" id="weekly-sites">{{SITES}}</script>
       </section>
-      <div id="workbench"></div>
-      <section id="directory" class="dir" aria-labelledby="directory-heading">
-  <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
-    <button type="button" data-print="directory">Print these tools</button>
-    <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
-  </div>
-  <nav id="browser-tools" class="guide-links" aria-label="Ways to explore the catalogue">
-    <a href="/v1/#workbench">Full list in V1</a> <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
-  </nav>
-  <details class="topic-guides">
-    <summary>Browse by topic</summary>
-    <nav aria-label="Topic guides">{{GUIDES}}</nav>
-  </details>
-  <div class="dir-controls" id="directory-controls" hidden>
-    <label class="dir-query"><span class="dir-visually-hidden">Search the directory</span><input id="directory-query" type="search" placeholder="Search the directory" autocomplete="off"></label>
-    <div class="dir-mode" role="group" aria-label="How to use the tool">
-      <button type="button" data-mode="all" aria-pressed="true">All tools</button>
-      <button type="button" data-mode="browser" aria-pressed="false">In browser</button>
-      <button type="button" data-mode="install" aria-pressed="false">Install yourself</button>
-    </div>
-    <label class="dir-select"> <span class="dir-visually-hidden">Filter by subject</span>
-      <select id="directory-topic"><option value="">All subjects</option>{{TOPICS}}</select>
-    </label>
-    <button type="button" id="directory-reset" class="dir-reset" hidden>Clear filters</button>
-  </div>
-  <ul id="directory-results" class="dir-results">{{INITIAL}}</ul>
-  <p id="directory-empty" class="dir-empty" hidden>No matching tools. Try a broader search or clear the filters.</p>
-  <nav class="dir-pager" id="directory-pager" aria-label="Tool directory pages" hidden>
-    <button type="button" id="directory-prev">Previous</button>
-    <label>Page <select id="directory-page" aria-label="Go to results page"></select> <span id="directory-total-pages"></span></label>
-    <button type="button" id="directory-next">Next</button>
-  </nav>
-  <section id="discovery" data-index="./assets/{{DISCOVERY_INDEX}}" aria-label="More matches across CoolCode" data-no-print hidden></section>
-  <noscript><p><a href="/v1/#workbench">Browse the complete public tool catalogue</a></p></noscript>
-  <script type="application/json" id="directory-data">{{DATA}}</script>
-</section>
-
       <section id="install" class="home-shelf" aria-labelledby="install-title" data-no-print>
         <header><h2 id="install-title">Run it on your own machine</h2><a href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool">GitHub tool guides ↗</a></header>
         <p>These {{INSTALL_TOTAL}} projects include installation instructions and source code. Each lists what you’ll need.</p>
@@ -586,8 +632,9 @@ python3 tape_index.py verify "$work/photos" "$work/index.json"</code></pre>
       </section>
     </main>
     <footer>
+      <p><a href="#top">↑ Back to top</a></p>
       <p><b>CoolCode.ca</b> · {{TAGLINE}}</p>
-      <nav aria-label="Project information"><a href="/about/">About CoolCode</a><a href="https://funapps.ca/">Games on FunApps.ca ↗</a><a href="/workbench/">Workbench</a><a href="/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
+      <nav aria-label="Project information"><a href="/about/">About CoolCode</a><a href="https://funapps.ca/">Games on FunApps.ca ↗</a><a href="/workbench/">Workbench</a><a href="/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
     </footer>
   </div>
 </body>

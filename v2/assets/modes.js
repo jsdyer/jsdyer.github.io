@@ -31,6 +31,7 @@
       button.type = 'button';
       button.value = mode;
       button.textContent = mode[0].toUpperCase() + mode.slice(1);
+      button.title = button.textContent;
       button.addEventListener('click', () => {
         display(mode);
         try { localStorage.setItem(key, mode); }

@@ -1,0 +1,74 @@
+"""Check the combined search field on the production origin without contacting it."""
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect
+
+
+def check_home_search(browser):
+    built = Path(__file__).resolve().parents[1] / "dist"
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    requests = []
+    errors = []
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        requests.append(route.request.url)
+        if url.netloc != "coolcode.ca":
+            return route.abort()
+        path = built / url.path.lstrip("/")
+        if path.is_dir():
+            path = path / "index.html"
+        if not path.is_file():
+            return route.abort()
+        return route.fulfill(path=path)
+
+    page.route("**/*", serve)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto("https://coolcode.ca/")
+        field = page.locator("#tool-search")
+        results = page.locator("#home-search #matches")
+        expect(field).to_be_in_viewport()
+        expect(page.locator("cc-finder")).to_have_count(0)
+        assert not any("tool-finder-index" in url for url in requests)
+        page.keyboard.press("Control+k")
+        expect(field).to_be_focused()
+        expect(results.locator("li")).to_have_count(5)
+        field.fill("charityflwos")
+        first = results.locator("li a").first
+        expect(first).to_have_attribute("href", "https://coolcode.ca/charityflows/")
+        field.press("ArrowDown")
+        expect(first).to_be_focused()
+        first.press("Escape")
+        expect(results).to_be_hidden()
+        expect(field).to_be_focused()
+        assert not any("charityflwos" in url for url in requests)
+        page.locator('#directory [data-mode="install"]').click()
+        field.fill("grocery prices")
+        expect(first).to_have_attribute("href", "https://coolcode.ca/priceatlas/")
+        expect(results.locator('a[href="https://coolcode.ca/prices/"]')).to_be_visible()
+        field.fill("daycare")
+        page.locator("#home-search button").click()
+        expect(results).to_be_hidden()
+        expect(page.locator("#directory-heading")).to_be_focused()
+        expect(page.locator("#directory-query")).to_have_value("daycare")
+        expect(page.locator(".dir-card h3 a").first).to_have_text("Care Compass")
+        page.locator("#directory-reset").click()
+        page.select_option("#directory-size", "12")
+        expect(page.locator(".dir-card")).to_have_count(12)
+        page.locator("#directory-next").click()
+        expect(page.locator("#directory-results")).to_be_focused()
+        expect(page.locator("#directory-status")).to_contain_text("13–24")
+        page.locator(".more-nav summary").click()
+        expect(page.locator('.more-nav [href="/v1/"]')).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator(".more-nav summary")).to_be_focused()
+        initial = page.locator("#visual-choice").input_value()
+        page.locator("#shuffle-visual").click()
+        expect(page.locator("#visual-choice")).not_to_have_value(initial)
+        page.go_back()
+        expect(page.locator("#visual-choice")).to_have_value(initial)
+        assert not errors, errors
+    finally:
+        page.close()

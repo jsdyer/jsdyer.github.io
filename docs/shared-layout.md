@@ -135,6 +135,40 @@ republish that project. It adds no measurement and runs only on CoolCode.
 <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
 ```
 
+### Homepage search and visual shortcuts
+
+The homepage and its visual pages use the same shared suggestions inside
+`form[data-site-finder]`. The Search button submits to the local directory.
+Enter opens the first suggestion when there is a typed match. Escape dismisses
+the list. Ctrl+K or Command+K returns to search from farther down the page.
+The directory keeps its own subject and installation filters. Starting a fresh
+query in the header clears both filters. No search text goes into the URL.
+
+To refresh Popular tools, review `PICKS` in `scripts/tool_finder.py` and the
+short labels in `data/finder-hints.json`. The first four available browser
+tools appear. The catalogue supplies their destinations and artwork. The
+homepage editor still controls the opening visual and the featured links.
+If you change the four new visuals in `scripts/home_preview.py`, update their
+illustrations in `v2/assets/visual-strip.svg` and the matching link selectors
+in `v2/assets/home.css`. Shuffle uses the existing tabs and browser history.
+
+Use Python 3.12 and install `tests/browser-requirements.txt` and Playwright
+Chromium for the browser checks. From the repository root run
+
+```sh
+python3 scripts/check_integration.py
+python3 -m unittest discover -s tests -v
+python3 scripts/build.py
+python3 scripts/check_integration.py --built
+python3 tests/browser_smoke.py
+python3 -m http.server 8000 --directory dist
+```
+
+The shared finder activates on the production origin. The browser suite
+serves the local build at that origin in an isolated test. Publish source
+changes to main and check the Pages run, the root URL, a visual deep link
+and the original directory at `/v1/`. Generated files stay out of Git.
+
 ### Tab and search artwork
 
 Keep a project's existing favicon in its own repository and register its

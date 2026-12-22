@@ -4,6 +4,7 @@ from directory_notes import context, read_notes, static_details
 import interactive_canada
 import latest_preview
 import update_display
+from tool_finder import ALIASES, PICKS
 import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
 import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
@@ -152,6 +153,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     changes = update_display.load_changes(root)
     for item, original in zip(tools, catalogue):
         item['updated'] = update_display.stamps(original, changes)
+        if item['id'] in ALIASES:
+            item['aliases'] = ALIASES[item['id']]
     topics = {item["id"]: item["title"] for item in categories}
     ordered = sorted(tools, key=lambda t: (FIRST.index(t["id"]) if t["id"] in FIRST else len(FIRST),
                                            t["name"].casefold(), t["id"]))
@@ -167,7 +170,15 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         f'<a href="/topics/{escape(slug)}/">{escape(item["title"])}</a>'
         for slug, item in sorted(guides.items(), key=lambda pair: pair[1]["title"].casefold())
     )
-    tokens = {"LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
+    # Share the finder’s editorial choices. Skip installations and retired entries.
+    hints = json.loads((root / "data/finder-hints.json").read_text(encoding="utf-8"))
+    available = {t["id"]: t for t in tools if t["browser"]}
+    popular = [available[key] for key in PICKS if key in available][:4]
+    reader_tools = "".join(
+        f'<a href="{escape(tool["url"])}"><span class="dir-mark" data-tool-id="{escape(tool["id"])}" '
+        f'aria-hidden="true"></span>{escape(hints.get(tool["id"]) or tool["name"])}</a>'
+        for tool in popular)
+    tokens = {"READER_TOOLS": reader_tools, "LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
               "EXHIBIT_KEYS": json.dumps([row[0] for row in EXHIBITS]),
               "EXHIBIT_COUNT": str(len(EXHIBITS)),
@@ -275,7 +286,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                           for group, members in PICKER_GROUPS.items())
         view_tokens = {
             "METADATA": '  <meta name="robots" content="noindex,follow">' if route else metadata,
-            "HOME_TITLE": home_title,
+            "HOME_TITLE": home_title, "POSITION": f"{EXHIBITS.index(route or EXHIBITS[0]) + 1:02}",
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
                 "CoolCode.ca is an independent Canadian project. Explore public data with free tools, maps and calculators. Check the original sources and read the code on GitHub.",

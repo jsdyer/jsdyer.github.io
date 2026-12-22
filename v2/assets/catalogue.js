@@ -15,15 +15,47 @@
   const reset = dir.querySelector("#directory-reset");
   const directorySearch = dir.querySelector("#directory-query");
   const modeButtons = [...dir.querySelectorAll("[data-mode]")];
-  const pageSize = 4;
+  // Keep the masthead usable from any part of this long page.
+  const mast = search.closest(".mast");
+  const hotkey = mast.querySelector("kbd");
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) hotkey.textContent = "⌘ K";
+  hotkey.hidden = false;
+  const menus = mast.querySelectorAll("details[name=home-nav]");
+  function dismissMenus(event) {
+    for (const menu of menus) {
+      if (!menu.open || (menu.contains(event.target) && !event.target.closest("a"))) continue;
+      menu.open = false;
+    }
+  }
+  document.addEventListener("click", dismissMenus);
+  document.addEventListener("focusin", event => {
+    for (const menu of menus) if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing) return;
+    if (event.key === "Escape") {
+      for (const menu of menus) {
+        if (!menu.open) continue;
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    } else if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey &&
+               event.key.toLowerCase() === "k" && !document.querySelector("dialog[open]")) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    }
+  });
+
+  const size = dir.querySelector("#directory-size");
   const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLocaleLowerCase("en-CA")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const entries = tools.map((tool, order) => {
     const name = clean(tool.name);
     const task = clean(tool.task);
-    const terms = clean([tool.id, tool.tags, topics[tool.topic], tool.description, tool.intro,
+    const terms = clean([tool.id, ...(tool.aliases || []), tool.tags, topics[tool.topic], tool.description, tool.intro,
       tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
-    return {tool, order, name, task, id: clean(tool.id), haystack: [name, task, terms].join(" ")};
+    return {tool, order, name, task, aliases: (tool.aliases || []).map(clean), id: clean(tool.id), haystack: [name, task, terms].join(" ")};
   });
   let mode = "all", page = 1;
 
@@ -53,7 +85,12 @@
       }
       fresh.hidden = !fresh.querySelector("a:not([hidden])");
     }
-    shortcuts.replaceChildren(element("span", "Try a visual"), ...links);
+    for (const pick of links) {
+      if (pick.pathname === tabs.get(document.getElementById("visual-choice").value)?.pathname) {
+        pick.setAttribute("aria-current", "page");
+      }
+    }
+    shortcuts.replaceChildren(element("span", "Also try"), ...links);
     shortcuts.hidden = !links.length;
     const cards = [];
     for (const id of new Set(settings.tools.slice(0,4))) {
@@ -145,12 +182,14 @@
     });
     if (words.length) {
       const score = e => (e.name === phrase || e.id === condensed ? 100 : 0)
+        + (e.aliases.includes(phrase) ? 60 : 0)
         + (e.name.includes(phrase) ? 25 : 0) + (e.task.includes(phrase) ? 12 : 0)
         // Prefer a complete term, e.g. Porter over importers, while keeping substring matches.
         + ((" " + e.task + " ").includes(" " + phrase + " ") ? 1 : 0)
         + words.reduce((sum,w) => sum + (e.name.includes(w) ? 3 : 0) + (e.task.includes(w) ? 2 : 0),0);
       matches.sort((a,b) => score(b) - score(a) || a.order - b.order);
     }
+    const pageSize = Number(size.value);
     const pages = Math.ceil(matches.length / pageSize);
     page = Math.min(Math.max(1, page), Math.max(1, pages));
     const start = (page-1) * pageSize;
@@ -175,6 +214,8 @@
 
   for (const field of [search, directorySearch]) {
     field.addEventListener("input", () => {
+      // A new site-wide query must not inherit a filter hidden further down.
+      if (field === search) { subject.value=""; mode="all"; }
       const otherField = field === search ? directorySearch : search;
       otherField.value = field.value;
       page = 1;
@@ -182,7 +223,8 @@
     });
   }
   search.form?.addEventListener("submit", event => {
-    event.preventDefault(); page=1; render();
+    event.preventDefault();
+    subject.value=""; mode="all"; page=1; render();
     dir.querySelector("#directory-heading").focus({preventScroll:true});
     dir.scrollIntoView({block:"start"});
   });
@@ -193,9 +235,16 @@
   reset.addEventListener("click", () => {
     search.value=""; directorySearch.value=""; subject.value=""; page=1; mode="all"; render(); directorySearch.focus();
   });
-  previous.addEventListener("click", () => { page--; render(); if(previous.disabled) next.focus(); });
-  next.addEventListener("click", () => { page++; render(); if(next.disabled) previous.focus(); });
-  pageSelect.addEventListener("change", () => { page=Number(pageSelect.value); render(); });
+  size.addEventListener("change", () => { page=1; render(); });
+  function turn(number) {
+    page=number;
+    render();
+    list.focus({preventScroll:true});
+    list.scrollIntoView({block:"start"});
+  }
+  previous.addEventListener("click", () => turn(page-1));
+  next.addEventListener("click", () => turn(page+1));
+  pageSelect.addEventListener("change", () => turn(Number(pageSelect.value)));
   render();
   dir.querySelector("#directory-controls").hidden = false;
 
@@ -206,7 +255,7 @@
     subject.value = key;
     search.value = directorySearch.value = "";
     mode = "browser";
-    search.dispatchEvent(new Event("input"));
+    directorySearch.dispatchEvent(new Event("input"));
     dir.scrollIntoView({block:"start"});
   }
   addEventListener("hashchange", openCategory);

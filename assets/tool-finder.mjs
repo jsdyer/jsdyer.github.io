@@ -74,7 +74,7 @@ export default function makeFinder(index) {
       (phraseHit ? 8 : 0) - mistakes * 22;
   }
 
-  return (query, limit = 7) => {
+  return (query, limit = 7, toolsFirst = false) => {
     const phrase = clean(query.slice(0, 160));
     const joined = compact(phrase);
     if (!joined.length || limit <= 0) return [];
@@ -82,7 +82,10 @@ export default function makeFinder(index) {
     if (!terms.length) terms.push(phrase);
     const hits = [];
     for (const row of rows) {
-      const score = rank(row, phrase, joined, terms);
+      let score = rank(row, phrase, joined, terms);
+      // At the homepage, an exact tool alias (e.g. "grocery prices") should
+      // win a tie with equally named facts or exhibits. Leave other pages alone.
+      if (toolsFirst && row.tool && row.keys.includes(joined)) score++;
       if (score > 0) hits.push({score, result:row.result});
     }
     hits.sort((a, b) => b.score - a.score || a.result.title.length - b.result.title.length);

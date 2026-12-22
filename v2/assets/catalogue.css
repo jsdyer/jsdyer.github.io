@@ -72,3 +72,47 @@
 @media (max-width: 35rem) { .hero-copy .last-update { display: block; margin-left: 0; } }
 .dir-card .dir-code {display:inline-block;font-size:.89rem;font-weight:650;padding:.45rem 0;text-underline-offset:.2em}
 .dir-card .dir-code+.dir-notes {margin-top:0}
+
+/* Show filters before the results, keeping related resources below them. */
+@media screen {
+  .frame #directory { padding-block:1.65rem 1.25rem }
+  .dir-heading { align-items:center; justify-content:start }
+  .dir-heading [data-print] { order:1; margin-left:auto }
+  .dir-heading .dir-count { font-variant-numeric:tabular-nums }
+  .dir-controls { padding:.8rem; border-block:1px solid var(--dir-line); background:var(--card) }
+  .dir-controls .dir-query { max-width:none; min-width:0 }
+  .dir-controls .dir-select select { background:var(--paper); min-height:2.8rem }
+  .dir-controls .dir-query input { min-height:2.8rem; font-size:1rem }
+  .dir-results { gap:.85rem; margin-bottom:1rem; scroll-margin-top:1rem }
+  .dir-card { padding:1.15rem 1.25rem .85rem; background:var(--card); border:1px solid var(--dir-line); border-radius:.75rem; overflow-wrap:anywhere }
+  .dir-card .dir-topic { color:var(--accent); font-weight:650; letter-spacing:.025em }
+  .dir-card h3 { margin:.45rem 0 }
+  .dir-card h3 a { gap:.65rem }
+  .dir-card h3 a::after { content:"↗"; font:500 1rem/1 var(--body); color:var(--muted) }
+  .dir-card .update-line { font:500 .84rem/1.45 var(--body); margin:.6rem 0 .35rem; color:var(--dir-muted) }
+  .dir-card .dir-code { float:right; margin-left:.65rem; font-size:.84rem }
+  .dir-notes[open] p { clear:both }
+  .dir-pager { padding:0; border:0; margin-bottom:1rem }
+  .dir-pager button { background:var(--card); min-height:2.75rem; padding-inline:1rem }
+  .dir-pager button:disabled { cursor:default }
+  .guide-links { border-top:1px solid var(--dir-line); padding-top:1rem; font-size:.92rem; color:var(--dir-muted) }
+  .topic-guides { margin:0 }
+  [data-mode=classic] .dir-card { border-radius:0; box-shadow:var(--inset) }
+}
+@media(max-width:870px) {
+  .dir-controls .dir-query { flex-basis:100% }
+  .dir-select:not(.dir-size) { flex:1 1 11rem; min-width:0 }
+  .dir-select select { width:100% }
+}
+@media(max-width:680px) {
+  .dir-heading { flex-direction:row; gap:.35rem }
+  .dir-heading .dir-count { order:2; width:100% }
+  .dir-heading [data-print] { font-size:.82rem; padding:.4rem }
+  .dir-controls { padding:.6rem; gap:.45rem }
+  .dir-controls .dir-mode { width:100% }
+  .dir-mode button { flex:auto; padding-inline:.32rem; font-size:.82rem }
+  .dir-controls .dir-select select { padding-inline:.32rem }
+  .dir-card { padding:.95rem .95rem .55rem }
+  .dir-pager { justify-content:space-between; gap:.35rem }
+  .dir-pager button { padding-inline:.65rem }
+}
