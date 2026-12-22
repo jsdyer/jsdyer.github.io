@@ -25,6 +25,8 @@
   <meta property="article:modified_time" content="2026-12-20T22:47:00-04:00">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Can you see Montréal’s eclipse in Québec’s electricity demand?", "mainEntityOfPage": "https://coolcode.ca/field-notes/quebec-electricity-montreal-eclipse/", "url": "https://coolcode.ca/field-notes/quebec-electricity-montreal-eclipse/", "description": "The hourly averages around Montréal’s eclipse differed by only 2.73 MW. Compare 210 April afternoons and try a five-minute classroom exercise in English or French.", "datePublished": "2026-12-20T22:47:00-04:00", "dateModified": "2026-12-20T22:47:00-04:00", "author": {"@type": "Person", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/#jeffrey-dyer"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "image": "https://coolcode.ca/field-notes/quebec-electricity-montreal-eclipse/share.png", "inLanguage": "en-CA", "articleSection": "Québec science", "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CoolCode", "item": "https://coolcode.ca/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://coolcode.ca/field-notes/"}, {"@type": "ListItem", "position": 3, "name": "Montréal’s 2024 eclipse and Québec power demand", "item": "https://coolcode.ca/field-notes/quebec-electricity-montreal-eclipse/"}]}]</script>
   <script defer src="../paired.js"></script>
+  <link rel="stylesheet" href="../experiments.css">
+  <script type="module" src="./experiment.js"></script>
 </head>
 <body class="sky">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +41,7 @@
       <div class="by">By Jeffrey Dyer · <time datetime="2026-12-20">20 December 2026</time></div>
     </header>
 <p class="lead">The Moon covered the Sun over central Montréal for about 82 seconds on April 8, 2024. The two Québec demand averages labelled 3 p.m. and 4 p.m. were almost identical. Their <strong>2.73 MW difference</strong> was the second smallest in seven Aprils at that time of day.</p>
+<p class="lab-jump" hidden><a href="#experiment">Try it · Which afternoon changed least? ↓</a></p>
 <figure class="plate"><div class="eyebrow">8 April 2024 · Eastern daylight time</div><h2>Where does totality fit in an hourly reading?</h2>
 <div class="snap"><div><span>Hour ending at 3 p.m.</span><b>19,421.04</b><span>MW across Québec</span></div><div><span>Hour ending at 4 p.m.</span><b>19,423.77</b><span>MW across Québec</span></div></div>
 <div class="minutes" aria-hidden="true"><em style="left:8.3333%"></em><em style="left:16.6667%"></em><em style="left:25.0000%"></em><em style="left:33.3333%"></em><em style="left:41.6667%"></em><em style="left:50.0000%"></em><em style="left:58.3333%"></em><em style="left:66.6667%"></em><em style="left:75.0000%"></em><em style="left:83.3333%"></em><em style="left:91.6667%"></em><i></i></div><div class="pair"><span>3 p.m.</span><span>3:30</span><span>4 p.m.</span></div>
@@ -47,6 +50,11 @@
 <h2>Which row contains 3:27?</h2>
 <p>Hydro-Québec labels each average at the <strong>end</strong> of its interval. In its description, the 4 p.m. value uses observations from 3:05 through 4:00. That makes 4 p.m. the row to inspect. The partial eclipse was already underway during the preceding hour, so 3 p.m. is a poor baseline for an unaffected afternoon.</p>
 <p>At the <a href="/eclipseatlas/#lat=45.5017&amp;lon=-73.5673&amp;date=2024-04-08">Montréal point in Eclipse Atlas</a>, totality spans about 2.3% of an hour. The provincial average covers many places outside the path of totality, too. It cannot tell us whether demand jumped or fell at that instant in Montréal.</p>
+<section id="experiment" class="lab eclipse" aria-labelledby="lab-title" hidden>
+  <h2 id="lab-title">Which afternoon changed least?</h2>
+  <div class="lab-body"></div>
+  <div class="lab-links"><a href="#sources">Data and credits ↓</a><a href="../?interactive=1">More experiments →</a></div>
+</section>
 <h2>How unusual is a change this small?</h2>
 <p>For every April day from 2019 to 2025, subtract the 3 p.m. average from the 4 p.m. average. Rank the absolute differences so a drop and a rise of the same size count equally. Only April 15, 2025 came closer to zero. Restrict the comparison to Mondays, the weekday of the eclipse, and April 8 comes first.</p>
 <div class="plate"><div data-views><label hidden>Compare against <select></select></label>

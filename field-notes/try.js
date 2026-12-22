@@ -108,6 +108,7 @@
   try{
     await ({stamps,plates,eggs,weather})[box.dataset.tryNote]();
     box.hidden=false;
+    if(location.hash==='#experiment')box.scrollIntoView({block:'start'});
   }catch{
     box.replaceChildren('The interactive example could not load. The original figures are still in the story.');
     box.hidden=false;

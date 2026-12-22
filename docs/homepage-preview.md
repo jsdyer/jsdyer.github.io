@@ -517,3 +517,18 @@ The earlier experiments remain available in the Everyday experiments picker grou
 - **Rain barrel** starts with ECCC station 1102912 on July 8, 2025. The companion link keeps the selected barrel and roof settings. A custom amount is a simulation.
 - **Fridge repair** starts with Repair Receipt’s refrigerator example with the quote changed to $400. The full calculator opens with its own $240 default.
 - **Border standards** uses a byte-for-byte copy of [Border Pulse’s monthly file](https://github.com/jsdyer/borderpulse/blob/main/web/patterns/standards.json), 26 ports × 79 months from April 2019 through October 2025. Values are hundredths of a percentage point. [Source ID, licence, publication and checksum](https://github.com/jsdyer/borderpulse/blob/main/web/patterns/wait-sources.json) are under `standards.csv`. Replace `data/v2-crossingclock.json` only after reviewing the corresponding Border Pulse revision, coverage dates, units and fallback example. No live waits are fetched.
+
+### River Section tracer race
+
+The [ten-metre race](https://coolcode.ca/topics/how-canada-works/riversection/#float-course)
+uses the same `flow` result as the lesson diagram. Each marker travels at
+its strip mean speed until it reaches ten metres. The cumulative volume
+keeps increasing across all strips. A zero centre speed leaves the central
+marker at the line. At 0.4 m/s all three finish in 25 seconds, even when
+changing the centre depth alters the discharge.
+
+Maintain the course in `assets/how-canada-works/drift.mjs` and `drift.css`.
+The controls and shared link stay with the original lesson. Rebuild with
+`python3 scripts/build.py`, check the mobile and desktop race in
+`python3 tests/browser_smoke.py` and publish through main. Verify a tie,
+a stopped centre and the shared experiment after deployment.

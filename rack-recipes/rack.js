@@ -121,6 +121,7 @@ function render() {
     row.append(element("span", service.title), track, element("strong", memoryLabel(service.memory)));
     bars.append(row);
   }
+  drawBurst(active,capacity,used);
   const balance = capacity - used - systemReserve;
   const unit = 100 / capacity;
   byId("system-bar").style.width = (systemReserve * unit) + "%";
@@ -298,3 +299,43 @@ else {
   if (requested) byId("example-note").textContent = "Unknown setup. Choose an example above.";
 }
 byId("bench").hidden = false;
+
+// A local what-if calculation. This never rewrites the selected recipe or its ports.
+function drawBurst(active,capacity,used){
+  const select=byId("burst-service"), factor=byId("burst-pct");
+  const list=active.map(s=>s.id).join(",");
+  if(select.dataset.list!==list){
+    const previous=select.value;
+    select.replaceChildren(new Option("All selected services",""));
+    active.forEach(s=>select.add(new Option(s.title,s.id)));
+    if(active.some(s=>s.id===previous))select.value=previous;
+    select.dataset.list=list;
+  }
+  const sample=active.find(s=>s.id===select.value);
+  const base=sample?sample.memory:used;
+  const extra=Math.ceil(base*Number(factor.value)/100);
+  const required=systemReserve+used+extra;
+  const free=capacity-required;
+  const available=Array.from(ram.options,o=>Number(o.value)*1024);
+  const fit=available.find(size=>size>=required);
+  const pixels=byId("burst-meter");
+  pixels.replaceChildren();
+  for(let i=0;i<24;i++){
+    const part=(i+.5)*capacity/24;
+    const kind=part<systemReserve?"reserved":part<systemReserve+used?"normal":part<required?"spike":"";
+    pixels.append(element("i","",kind));
+  }
+  byId("burst-pct-label").textContent="+"+factor.value+"%";
+  byId("burst-answer").textContent=!active.length?"Select a service to try a spike.":
+    (sample?sample.title:"Combined")+" · "+memoryLabel(extra)+" extra · "+memoryLabel(Math.abs(free))+(free<0?" over":" free");
+  byId("burst-answer").classList.toggle("too-big",free<0);
+  byId("burst-size").textContent=active.length?
+    "Including the host, "+memoryLabel(required)+" needed. "+(fit?"Smallest listed host that fits this estimate · "+memoryLabel(fit)+".":"Larger than every listed host."):"";
+  const edge=byId("burst-edge");
+  edge.disabled=!base || capacity<systemReserve+used;
+  const room=base?Math.floor((capacity-used-systemReserve)*100/base):0;
+  edge.textContent=room>Number(factor.max)?"Try maximum spike":"Go to limit";
+  edge.onclick=()=>{factor.value=Math.min(room,Number(factor.max));drawBurst(active,capacity,used);};
+  byId("burst-normal").onclick=()=>{factor.value=0;drawBurst(active,capacity,used);};
+  select.onchange=factor.oninput=()=>drawBurst(active,capacity,used);
+}

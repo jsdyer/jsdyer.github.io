@@ -12,10 +12,11 @@
   <meta property="og:description" content="Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Statistics Archive Search", "alternateName": "Archive Shelf", "url": "https://coolcode.ca/archive-shelf/", "description": "Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="./shelf.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="shelf.css?v=20261205">
+  <link rel="stylesheet" href="shelf.css?v=20261222">
   <script src="archive-pages.js?v=20261204" defer></script>
   <script src="shelf.js?v=20261205" defer></script>
-<script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
+<script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script><script src="press.js" defer></script>
+</head>
 <body>
   <a class="skip" href="#main">Skip to search</a>
   <header><div class="wrap mast">
@@ -58,6 +59,19 @@
           </div>
         </form>
         <section id="discover">
+          <section id="press" aria-labelledby="press-title" hidden>
+            <h3 id="press-title">Where do two phrases meet?</h3>
+            <p>Look for two phrases across the selected issues of <i>The Daily</i>. Each tile is one issue in date order. Red on top means the first phrase appears. Blue below means the second appears.</p>
+            <form><label>First phrase<input id="phrase-a" value="dial-up" maxlength="48"></label>
+            <label>Second phrase<input id="phrase-b" value="cable" maxlength="48"></label></form>
+            <div class="press-row"><button data-phrases="dial-up|cable">Dial-up and cable</button><button data-phrases="women|men">Women and men</button><button data-phrases="gasoline|prices">Gasoline and prices</button></div>
+            <output id="press-count"></output>
+            <div id="press-strip" role="group" aria-label="Issues by date"></div>
+            <label>Inspect an issue<select id="press-date"></select></label>
+            <div class="press-row"><button id="press-both">First issue with both</button></div>
+            <div id="press-answer"></div>
+            <p>Counts are pages with a match in the extracted text, excluding the standard catalogue line. Phrases may appear on separate pages. Gaps between issues are not measured.</p>
+          </section>
           <h3>Start with a question</h3>
           <div class="trails">
             <a href="records/reading-room/#home"><strong>Who lived with their parents?</strong><span>Follow Canadians aged 20 to 29 across two censuses.</span></a>

@@ -12,9 +12,9 @@
   <meta property="og:description" content="Plan a homelab from 12 self-hosted services, choose ports and storage, and export or reopen the Compose file.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Homelab Docker Compose Planner", "alternateName": "Rack Recipes", "url": "https://coolcode.ca/rack-recipes/", "description": "Plan a homelab from 12 self-hosted services, choose ports and storage, and export or reopen the Compose file.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="rack.css?v=14">
+  <link rel="stylesheet" href="rack.css?v=15">
   <script src="recipe.js?v=14" defer></script>
-  <script src="rack.js?v=15" defer></script>
+  <script src="rack.js?v=16" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <header class="masthead">
@@ -62,6 +62,16 @@
           </ul>
           <div id="breakdown" aria-label="Estimated service memory"></div>
           <p class="hint">Each bar shows a share of the selected services’ estimated RAM. These are <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/rack-recipes/recipe.js">CoolCode planning estimates</a> for light use. Actual usage varies. Compose does not enforce these amounts.</p>
+          <section id="load-test" aria-labelledby="load-title">
+            <h3 id="load-title">Can the rack take a spike?</h3>
+            <p>Try a temporary increase in memory use. Your Compose file stays the same.</p>
+            <label>Extra load on<select id="burst-service"></select></label>
+            <label>Above estimate · <strong id="burst-pct-label"></strong><input type="range" min="0" max="300" step="1" value="50" id="burst-pct"></label>
+            <div id="burst-meter" aria-hidden="true"></div>
+            <output id="burst-answer"></output><p id="burst-size"></p>
+            <div class="load-actions"><button type="button" id="burst-edge">Go to limit</button><button type="button" id="burst-normal">No spike</button></div>
+            <p>Blue reserves the host. Green shows the service estimates. Orange adds the spike, rounded up to whole MiB. Blocks show approximate shares of host RAM.</p>
+          </section>
           <p id="shortage" class="notice" hidden>This plan exceeds your selected RAM. Try a larger host or fewer services.</p>
         </section>
         <fieldset class="panel">

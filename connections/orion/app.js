@@ -29,19 +29,60 @@
       <rect x="42" y="159" width="328" height="51" fill="#191729"/>
       ${ticks}${levels}<polyline points="${points}" stroke-dasharray="4 6"/>
       <polyline points="${points}" clip-path="url(#up${n})"/>
-      <path class="drop"/><circle r="7"/></svg>`;
+      <path class="or-obstacle"/><path class="drop"/><circle r="7"/></svg>`;
   }
   $('or-panels').innerHTML=sites.map((s,n)=>`<article>
     <h2>${s.name}, ${s.province}</h2><p class="local"></p><p class="reading"></p>
     ${plot(s,n)}<p class="bearing"></p><div class="or-row">
     <a class="point">Point with Sky Geometry</a><a class="plan">Plan in Nightfinder</a></div></article>`).join('');
+  const threshold=$('or-limit');
+  const value=query.get('clearance');
+  if(value&&/^\d+$/.test(value)&&+value<=+threshold.max)threshold.value=value;
+  const pointIndex=(s,i)=>mode==='clock'?i:(time(sites[0],i)-Date.parse(s.start))/(step*60000);
+  // Each column corresponds to exactly one selectable sample on the existing slider.
+  const samples=Array.from({length:+slider.max+1},(_,i)=>i);
+  const bands=[...$('or-bands').querySelectorAll('.slots')];
+  const at=i=>sites.map(site=>site.points[pointIndex(site,i)][0]);
+  let first,best;
+  function overlap(i){
+    const floor=+threshold.value;
+    $('or-limit-label').textContent=floor+'°';
+    const heights=samples.map(at);
+    const lower=heights.map(pair=>Math.min(...pair));
+    const open=samples.filter(n=>lower[n]>=floor);
+    first=open[0];
+    best=lower.indexOf(Math.max(...lower));
+    $('or-first').disabled=first===undefined;
+    bands.forEach((band,n)=>{
+      band.innerHTML=samples.map(k=>`<i class="${(n<2?heights[k][n]:lower[k])>=floor?'clear':''}"></i>`).join('');
+    });
+    $('or-bands').style.setProperty('--cursor',100*(i+.5)/samples.length+'%');
+    const label=mode==='instant'?'at the same instant':'at matching clock times';
+    $('or-window').textContent=`${open.length} of ${samples.length} samples clear ${floor}° in both cities ${label}.`;
+    const status=lower[i]>=floor?'Both clear':heights[i][0]>=floor?'Langley only':heights[i][1]>=floor?'Halifax only':'Neither clears';
+    $('or-now').textContent=`${status} · Langley ${heights[i][0].toFixed(1)}° · Halifax ${heights[i][1].toFixed(1)}°`;
+    $('or-scale').textContent=mode==='instant'?'Langley time · Halifax is 3 hours ahead':'Local time on each clock';
+    $('or-panels').querySelectorAll('.or-obstacle').forEach(line=>{
+      line.setAttribute('d',`M42 ${y(floor)}H370`);
+    });
+  }
+  function jump(i){slider.value=i;draw();}
+  for(const band of bands)band.onclick=e=>{
+    const rect=band.getBoundingClientRect();
+    jump(Math.floor((e.clientX-rect.left)*samples.length/rect.width));
+  };
+  threshold.oninput=()=>draw();
+  $('or-first').onclick=()=>jump(first);
+  $('or-best').onclick=()=>jump(best);
+  $('or-clear').onclick=()=>{threshold.value=0;draw();};
+
   function draw(updateURL=true) {
     const i=Number(slider.value);
     $('or-label').textContent=wall(sites[0],i);
     slider.setAttribute('aria-valuetext',wall(sites[0],i));
     for(const b of controls.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',b.dataset.mode===mode);
     const readings=sites.map((s,n)=>{
-      const j=mode==='clock'?i:(time(sites[0],i)-Date.parse(s.start))/(step*60000);
+      const j=pointIndex(s,i);
       const [a,b]=s.points[j], at=iso(time(s,j));
       const panel=$('or-panels').children[n], get=q=>panel.querySelector(q);
       get('.local').textContent=wall(s,j)+' · UTC−'+Math.abs(s.offset);
@@ -60,14 +101,17 @@
     showComparison(readings.join('   /   '),mode==='instant'?
       'Both observers look at the same instant. Halifax clocks are three hours ahead.':
       'Both clocks show the same local time. The Halifax observation happens three hours earlier.');
+    overlap(i);
     const url=new URL(location.href);
+    if(threshold.value===threshold.defaultValue)url.searchParams.delete('clearance');
+    else url.searchParams.set('clearance',threshold.value);
     url.searchParams.set('step',i);url.searchParams.set('mode',mode);
     $('or-link').href=url;
     if(updateURL && location.href!==url.href)history.replaceState(null,'',url);
   }
   controls.addEventListener('click',e=>{
     const b=e.target.closest('button');
-    if(!b)return;
+    if(!b||b.closest('#or-overlap'))return;
     if(b.dataset.mode)mode=b.dataset.mode;
     if(b.dataset.i)slider.value=b.dataset.i;
     draw();

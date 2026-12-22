@@ -25,6 +25,8 @@
   <meta property="article:modified_time" content="2026-12-20T23:04:00-04:00">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Can you spot the last out of Game 7 in Toronto’s bike trips?", "mainEntityOfPage": "https://coolcode.ca/field-notes/toronto-bike-share-world-series-game-7/", "url": "https://coolcode.ca/field-notes/toronto-bike-share-world-series-game-7/", "description": "Toronto recorded 2,520 bike-share starts in the hour the World Series ended. Compare the five-minute counts with eight nearby Sundays and the night before.", "datePublished": "2026-12-20T22:50:00-04:00", "dateModified": "2026-12-20T23:04:00-04:00", "author": {"@type": "Person", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/#jeffrey-dyer"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "image": "https://coolcode.ca/field-notes/toronto-bike-share-world-series-game-7/share.png", "inLanguage": "en-CA", "articleSection": "Toronto cycling", "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CoolCode", "item": "https://coolcode.ca/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://coolcode.ca/field-notes/"}, {"@type": "ListItem", "position": 3, "name": "Toronto Bike Share after World Series Game 7", "item": "https://coolcode.ca/field-notes/toronto-bike-share-world-series-game-7/"}]}]</script>
   <script defer src="../paired.js"></script>
+  <link rel="stylesheet" href="../experiments.css">
+  <script type="module" src="./experiment.js"></script>
 </head>
 <body class="bike">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +41,7 @@
       <div class="by">By Jeffrey Dyer · <time datetime="2026-12-20">20 December 2026</time></div>
     </header>
 <p class="lead">In the five minutes starting at 12:25 a.m. on November 2, 2025, Toronto logged <strong>374 bike-share starts</strong>. The following Sunday, all 60 minutes from midnight to 1 a.m. produced just seven more. The last play of World Series Game 7 ended at 12:17 a.m.</p>
+<p class="lab-jump" hidden><a href="#experiment">Try it · Race the midnight rush ↓</a></p>
 <figure class="plate"><div class="eyebrow">Toronto · November 2025</div><h2>Citywide bike trips starting every five minutes</h2><div data-views><label hidden>Compare November 2 with <select></select></label>
 <div data-choice="Sun Nov 9"><p><small class="key">Nov 2 · 2,520</small><small class="key other">Nov 9 · 381</small></p>
 <div class="plot" aria-hidden="true"><div class="bin"><i style="height:7.25%"><span>29</span></i><i style="height:8.25%"></i><em>00</em></div><div class="bin"><i style="height:11.5%"><span>46</span></i><i style="height:9.5%"></i><em>05</em></div><div class="bin"><i style="height:10.75%"><span>43</span></i><i style="height:9.75%"></i><em>10</em></div><div class="bin"><i style="height:10.0%"><span>40</span></i><i style="height:9.75%"></i><em>15</em></div><div class="bin"><i style="height:63.25%"><span>253</span></i><i style="height:6.0%"></i><em>20</em></div><div class="bin"><i style="height:93.5%"><span>374</span></i><i style="height:8.5%"></i><em>25</em></div><div class="bin"><i style="height:90.25%"><span>361</span></i><i style="height:10.0%"></i><em>30</em></div><div class="bin"><i style="height:81.75%"><span>327</span></i><i style="height:5.25%"></i><em>35</em></div><div class="bin"><i style="height:77.25%"><span>309</span></i><i style="height:7.25%"></i><em>40</em></div><div class="bin"><i style="height:68.5%"><span>274</span></i><i style="height:6.5%"></i><em>45</em></div><div class="bin"><i style="height:65.0%"><span>260</span></i><i style="height:8.0%"></i><em>50</em></div><div class="bin"><i style="height:51.0%"><span>204</span></i><i style="height:6.5%"></i><em>55</em></div></div>
@@ -204,6 +207,11 @@
 </tbody></table></details></div>
 </div><figcaption>Each pair begins at the minute shown. The comparison covers the four Sundays on either side of Game 7 and the preceding Saturday.</figcaption></figure>
 <div class="prose">
+<section id="experiment" class="lab bikes" aria-labelledby="lab-title" hidden>
+  <h2 id="lab-title">Race the midnight rush</h2>
+  <div class="lab-body"></div>
+  <div class="lab-links"><a href="#sources">Data and credits ↓</a><a href="../?interactive=1">More experiments →</a></div>
+</section>
 <h2>Two Sundays start almost alike</h2>
 <p>In the first 20 minutes of November 2, riders started 158 trips across Toronto. A week later the same stretch saw 149. Then the pace changed. Between 12:20 and 12:39, the counts were <strong>1,315 and 119</strong>. November 9 finished the hour with 381 starts, exactly the median for the other 51 Sundays of 2025.</p>
 <p>The previous evening’s <a href="/ballparkdiary/#game=TOR202511010">World Series game at Rogers Centre</a> lasted 247 minutes. MLB’s <a href="https://statsapi.mlb.com/api/v1.1/game/813024/feed/live">play-by-play feed</a> puts the end of the last play at 04:17:19 UTC on November 2. In Toronto that was 12:17:19 a.m., still on daylight time. The <a href="/clockchanges/#zone=America%2FToronto&amp;at=1762063200">clock change</a> repeated the 1 a.m. hour. Midnight happened once.</p>

@@ -50,6 +50,7 @@
       type="module"
       src="../../../assets/how-canada-works/lab.mjs"
     ></script>
+    <link rel="stylesheet" href="../../../assets/how-canada-works/drift.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -125,6 +126,23 @@
           </div>
           <span id="feedback" role="status"></span>
         </div>
+      </section>
+      <section id="float-course" aria-labelledby="race-heading" hidden>
+        <h2 id="race-heading">Which float crosses ten metres first?</h2>
+        <p>Release one marker in each of the three strips. Change the centre speed above to race the banks, then change only the depth. Does the winner change?</p>
+        <div class="float-bank">
+          <div class="marks"><span>Start</span><span>10 m</span></div>
+          <div id="river-tracks" aria-hidden="true">
+            <div><b id="float-0"></b></div><div><b id="float-1"></b></div><div><b id="float-2"></b></div>
+          </div>
+        </div>
+        <div class="marks"><span>Banks ● <b id="river-banks"></b></span><span>Centre ■ <b id="river-mid"></b></span></div>
+        <label>Elapsed time · <output id="river-clock" for="river-sec"></output>
+          <input id="river-sec" type="range" min="0" value="5" step=".1" max="25"></label>
+        <div class="river-buttons"><button id="river-start">Release floats</button><button id="river-zero">Start line</button>
+          <button id="river-bank">Banks finish</button><button id="river-end">End</button></div>
+        <b id="river-race"></b><div id="river-passed"></div>
+        <p>Each marker uses the mean speed of its strip and stops at the line. Water keeps passing. The replay compresses time. Real floating objects can move differently from the depth average.</p>
       </section>
       <div class="notes">
         <section>

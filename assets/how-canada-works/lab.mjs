@@ -10,6 +10,7 @@ const form = $('controls'),
 const fields = [...form.querySelectorAll('select,input')];
 let frame = 0,
   clock = null;
+let updateCourse;
 const modes = {
   applianceplate(v) {
     const m = energy(v),
@@ -93,6 +94,7 @@ const modes = {
   riversection(v) {
     const m = flow(v),
       q = m.strips[1].q;
+    updateCourse?.(m);
     return [
       river(v, m),
       fmt(m.total) + ' m³/s',
@@ -280,3 +282,10 @@ $('share').onclick = async () => {
 };
 addEventListener('hashchange', restore);
 restore();
+
+if (kind === 'riversection' && $('float-course')) {
+  import('./drift.mjs').then(({floatCourse}) => {
+    updateCourse = floatCourse($('float-course'));
+    draw();
+  }).catch(() => { $('float-course').hidden = true; });
+}
