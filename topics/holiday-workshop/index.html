@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Count down to Canadian holidays, light up a Christmas village, make cards, print puzzles and plan a get-together. Choose any activity all year.">
+<title>Holiday Workshop · CoolCode.ca</title>
+<link rel="canonical" href="https://coolcode.ca/topics/holiday-workshop/">
+<link rel="icon" href="stamp.svg" type="image/svg+xml">
+<link rel="stylesheet" href="workshop.css">
+<script defer src="/assets/christmas-season.js"></script>
+<script defer src="art.js"></script>
+<script defer src="activities.js"></script>
+<script defer src="workshop.js"></script>
+</head>
+<body>
+<a class="skip" href="#activity">Skip to the activity</a>
+<header class="top"><a href="/" class="brand"><img src="stamp.svg" width="34" height="34" alt="">CoolCode.ca</a>
+<h1>Holiday Workshop</h1><a href="#calendar">All occasions ↓</a></header>
+<main>
+ <div class="bar" id="workbench">
+  <div class="choose"><button id="prev" type="button" aria-label="Previous occasion">‹</button><select id="pick" aria-label="Choose an occasion"></select><button id="next" type="button" aria-label="Next occasion">›</button></div>
+  <span id="when"></span>
+ </div>
+ <section id="activity" aria-labelledby="title" tabindex="-1">
+  <div class="intro"><div><p id="countdown"></p><h2 id="title">Make something for the next holiday</h2><p id="description"></p></div><svg viewBox="0 0 160 120" aria-hidden="true"><use id="emblem"></use></svg></div>
+  <div id="bench"></div>
+  <noscript><p>Turn on JavaScript for the activities and countdowns. You can also <a href="/topics/christmas-in-canada/">browse the Christmas guide</a> or <a href="/holidayclock/">look up Canadian holiday dates</a>.</p></noscript>
+ </section>
+ <aside class="after"><a id="more" href="/holidayclock/">Compare provincial holidays →</a><a href="#calendar">Pick another occasion ↓</a></aside>
+ <section id="calendar" aria-labelledby="calendar-title">
+  <div class="year"><div><p class="over">Your next twelve months</p><h2 id="calendar-title">Around the year</h2></div><button type="button" id="today">Jump to the next date ↑</button></div>
+  <p>Open any activity today. Dates follow your device’s calendar. This selection mixes holidays, observances and long weekends. Check <a href="/holidayclock/">Holiday Clock</a> for regional differences and observed dates.</p>
+  <div id="dates"></div>
+  <details class="notes"><summary>How the calendar works and where to check dates</summary>
+   <p>Each activity stays available all year. The date shown is its next occurrence, including today. The homepage changes after local midnight. We use the celebration date even when a workplace observes a different day.</p>
+   <p>February’s third Monday has several names, including <a href="https://heritageday.novascotia.ca/">Heritage Day in Nova Scotia</a> and Family Day in B.C. We use the first Monday in August for the August long weekend. Neither weekend is universal.</p>
+   <p>Compare the <a href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays">B.C. calendar</a> and <a href="https://www.timeanddate.com/holidays/canada/">Canadian observances</a>. Easter Sunday follows the <a href="https://aa.usno.navy.mil/faq/easter">Western Gregorian calendar</a>. Mother’s Day and Father’s Day fall on the second Sunday in May and the third Sunday in June. Victoria Day is the Monday before May 25. Labour Day and Thanksgiving are the first Monday in September and second Monday in October.</p>
+  </details>
+ </section>
+</main>
+<footer>By Jeffrey Dyer · <a href="/topics/">All topic guides</a> · <a href="/topics/christmas-in-canada/">Christmas in Canada</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/topics/holiday-workshop">Source code</a></footer>
+</body>
+</html>

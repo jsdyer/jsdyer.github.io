@@ -381,13 +381,45 @@ To review another edition, compare `data/v2-copies.json` with the published ATIP
 
 The three cards after Latest follow `featured` in `data/visual-gallery.json`. The preview build copies versioned images and preserves each example’s query and fragment. Update the two homepage shortcuts in `templates/home-v2.html` when choosing new desk exhibits.
 
+### Year-round Holiday Workshop
+
+The root, visual routes and original directory share the countdown in
+`templates/christmas-strip.html`. Its next occasion comes from the visitor’s
+local date, including today. The banner updates on load, when the tab becomes
+visible and within 30 seconds of local midnight. On December 25 it gives a
+Christmas greeting. On December 26 it offers the Boxing Day comparison. On
+December 27 it counts down to New Year’s Day. This is a selection of Canadian
+occasions. Refer visitors to Holiday Clock for provincial and observed days off.
+
+The [workshop](https://coolcode.ca/topics/holiday-workshop/#calendar) is a
+static topic guide with one activity per occasion. All dates are calculated
+in the browser. No yearly data import, service, credentials or scheduled job
+are needed. A fragment such as `#christmas` opens a specific activity any
+time. Form entries stay in memory as visitors switch activities. Reloading
+starts over. Only the artwork or printable sheet goes into the saved copy.
+
+To add an occasion, give it a stable fragment ID, name, annual date function,
+activity title, introduction and colour in `assets/christmas-season.js`.
+Use calendar dates represented by UTC midnight to avoid clock-change errors.
+Add the corresponding symbol in `assets/holiday-stamps.svg` and a renderer
+under that ID in `topics/holiday-workshop/activities.js` or `art.js`.
+Update the calendar notes, date fixtures in `tests/holiday-workshop.test.mjs`
+and the interaction in `tests/christmas_browser.py`. Check same-day events,
+year rollover, printing and the narrow screen layout.
+
+Run `node --test tests/holiday-workshop.test.mjs` and the catalogue checks,
+including `python3 scripts/check_integration.py`, `python3 scripts/build.py`
+and `python3 scripts/check_integration.py --built`. Preview with
+`python3 -m http.server 8000 --directory dist` and run
+`python3 tests/browser_smoke.py` with Playwright Chromium installed.
+Publish source changes to main using the regular Pages workflow. Check the
+deployed root, `/v1/`, the workshop deep links, Topics and `/sitemap-pages.xml`.
+
 ### Christmas in Canada
 
-The catalogue and preview share the illustrated strip in
-`templates/christmas-strip.html`. It appears from November 1 through December 25
-on the visitor’s local calendar. The guide remains in Topics and the sitemap
-all year. Link to the dedicated calculator at `/parcelbench/christmas/` from
-the guide and homepage. The old `/parcelbench/#christmas` shortcut still works.
+The permanent guide remains in Topics and the sitemap all year. Link to the
+dedicated calculator at `/parcelbench/christmas/` from the guide and the
+Christmas banner. The old `/parcelbench/#christmas` shortcut still works.
 The two WebP sizes use the same AI-generated coastal winter illustration.
 
 Each autumn check Canada Post’s linked holiday sending guide. Review the table in

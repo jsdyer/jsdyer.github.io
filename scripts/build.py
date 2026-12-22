@@ -665,6 +665,9 @@ def write_topics(stage, tools, root):
     guides = [("visual-data-tools", {"title": "Visual data tools", "intro": "Choose a chart, map or interactive model by preview. Search by subject or open a surprise example."})]
     guides.insert(0, ("interactive-canada", {"title": "Interactive Canada", "intro": "Turn the night sky, catch a planet, scan groceries or try a Canadian internet exchange panel."}))
     guides.insert(0, ("how-canada-works", {"title": "How Canada Works", "intro": "Follow a pulse through fibre, measure river flow or change a price. Try illustrated experiments with the maths and sources alongside."}))
+    if (stage / "topics/holiday-workshop/index.html").is_file():
+        guides.insert(0, ("holiday-workshop", {"title": "Holiday Workshop",
+            "intro": "See what’s coming up in Canada, make a Christmas card or try a different activity for each occasion."}))
     guides.extend(sorted(topics.items(), key=lambda pair: pair[1]["title"].casefold()))
     entries = []
     for slug, topic in guides:

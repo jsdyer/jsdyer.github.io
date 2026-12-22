@@ -186,6 +186,13 @@ def write_index(stage, root, tools):
     for key, path, question in read(data / "preview-questions.json", []):
         if key in browser:
             add(browser[key]["url"] + path, question, names[key])
+    if (stage / "topics/holiday-workshop/index.html").is_file():
+        add("/topics/holiday-workshop/", "Holiday Workshop", "Topic",
+            "A year of Canadian holiday countdowns, activities and printable cards.",
+            aliases=["holiday countdown", "holiday activities", "Canadian holiday workshop"])
+        add("/topics/holiday-workshop/#christmas", "Light up a Christmas village", "Topic",
+            "Make a printable Christmas card with a snowy village and coloured lights.",
+            aliases=["Christmas card", "Christmas lights", "Christmas village"])
     for slug, topic in read(data / "topics.json", {}).items():
         add("/topics/" + slug + "/", topic["title"], "Topic", topic["intro"])
         for task in topic["tasks"]:

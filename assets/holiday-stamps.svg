@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <g id="base">
+   <rect x="11" y="11" width="138" height="98" rx="2" fill="#fff1cf" stroke="#fff1cf" stroke-width="8" stroke-dasharray="5 3"/>
+   <rect x="18" y="18" width="124" height="84" rx="1" fill="currentColor"/>
+   <circle cx="80" cy="60" r="36" fill="#fff0c9" opacity=".18"/>
+  </g>
+  <path id="star" d="M0 -12L3-3 11 0 3 3 0 12-3 3-11 0-3-3Z" fill="#ffe292"/>
+  <path id="bud" d="M0 0C-37-27-10-44 0-32 14-45 36-24 0 0" fill="#a6d57c"/>
+  <g id="flower">
+   <g fill="#f0787c"><circle cy="-10" r="9"/><circle cx="10" cy="-2" r="9"/><circle cx="6" cy="9" r="9"/><circle cx="-6" cy="9" r="9"/><circle cx="-10" cy="-2" r="9"/></g><circle r="8" fill="#ffe7a5"/>
+  </g>
+  <path id="pine" d="M0-31L-13-9h6L-18 8h9L-22 26h44L9 8h9L7-9h6Z"/>
+  <g id="night"><use href="#base" color="#283970"/><use href="#star" x="40" y="39"/><use href="#star" x="115" y="78"/><use href="#star" x="121" y="35"/></g>
+ </defs>
+ <symbol id="new-year" viewBox="0 0 160 120">
+  <use href="#night"/><circle cx="80" cy="60" r="31" fill="#fff6dd" stroke="#efaf5f" stroke-width="5"/>
+  <path d="M67 42L80 60V33" fill="none" stroke="#273765" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="60" r="4" fill="#d35b49"/>
+ </symbol>
+ <symbol id="valentine" viewBox="0 0 160 120">
+  <use href="#base" color="#af4763"/><path fill="#fff0cf" d="M35 38h90v49H35z"/><path fill="#ecae9f" d="M36 38l44 35 44-35z"/><path fill="#cd3655" d="M80 76C33 44 73 29 80 47 90 29 126 45 80 76"/>
+ </symbol>
+ <symbol id="february" viewBox="0 0 160 120">
+  <use href="#base" color="#84bdcd"/><path d="M18 89Q80 69 142 88v14H18Z" fill="#fff"/><use href="#pine" x="46" y="65" fill="#245763"/>
+  <path fill="#ecb76a" d="M64 57h52v34H64z"/><path fill="#ac4940" d="M52 60l38-33 37 33Z"/><path fill="#64403b" d="M73 68h13v23H73z"/><path fill="#fffbce" d="M94 68h13v12H94z"/>
+ </symbol>
+ <symbol id="clover" viewBox="0 0 160 120">
+  <use href="#base" color="#276444"/><path d="M78 55q5 24 30 39" stroke="#eada87" stroke-width="4" fill="none"/><g transform="translate(80,56) scale(.84)"><use href="#bud"/><use href="#bud" transform="rotate(90)"/><use href="#bud" transform="rotate(180)"/><use href="#bud" transform="rotate(270)"/></g><circle cx="80" cy="56" r="6" fill="#ffce72"/>
+ </symbol>
+ <symbol id="easter" viewBox="0 0 160 120">
+  <use href="#base" color="#a59acd"/><path d="M80 26C55 26 33 93 80 93 127 93 105 26 80 26" fill="#fff2d5"/><path d="M57 55l11 8 12-9 12 9 11-8M58 75h44" stroke="#e86c89" stroke-width="6" fill="none"/><circle cx="80" cy="42" r="6" fill="#599d98"/>
+ </symbol>
+ <symbol id="earth" viewBox="0 0 160 120">
+  <use href="#base" color="#204c57"/><circle cx="80" cy="60" r="34" fill="#79c4e1"/><path d="M49 48q8-20 34-21L71 48 62 51l15 14-5 8-12-15ZM71 67l22 4-5 13-9 9-8-14ZM100 34l13 23-16 5-11-14Z" fill="#b8d879"/><use href="#star" x="35" y="77"/>
+ </symbol>
+ <symbol id="mothers-day" viewBox="0 0 160 120">
+  <use href="#base" color="#af4265"/><path d="M79 92L56 52H108z" fill="#ffdc99"/><use href="#flower" x="54" y="55"/><use href="#flower" x="105" y="55"/><use href="#flower" x="80" y="40"/><path d="M65 71l15 6 15-6v12L80 77 65 83z" fill="#467969"/>
+ </symbol>
+ <symbol id="victoria" viewBox="0 0 160 120">
+  <use href="#base" color="#74bfcc"/><circle cx="84" cy="53" r="25" fill="#ffe18c"/><path fill="#377472" d="M18 65l39-19 38 26 47-20v50H18z"/><path fill="#194e56" d="M18 95Q89 46 142 85v17H18Z"/>
+ </symbol>
+ <symbol id="fathers-day" viewBox="0 0 160 120">
+  <use href="#base" color="#264264"/><path d="M42 84l-8 3 2-9 50-50 8 9Z" fill="#ffd080"/><path d="M78 80l36-36 13 12-36 36Z" fill="#dc8963"/><path d="M106 52l7 7M96 62l7 7M86 72l7 7" stroke="#223956" stroke-width="3"/>
+ </symbol>
+ <symbol id="canada" viewBox="0 0 160 120">
+  <use href="#base" color="#c94c48"/><path d="M80 25l8 17 8-6-4 23 13-12 1 8 13-3-7 14 6 3-22 15-14-2v13h-4V82l-14 2-22-15 6-3-7-14 13 3 1-8 13 12-4-23 8 6z" fill="#fff8dc"/>
+ </symbol>
+ <symbol id="august" viewBox="0 0 160 120">
+  <use href="#base" color="#67978a"/><path d="M53 58q27-59 54 0" stroke="#ffe2a7" stroke-width="7" fill="none"/><path fill="#ebae50" d="M37 53h86l-12 35H49z"/><path d="M41 62h78M46 76h68M65 53v34M91 53v34" stroke="#aa5336" stroke-width="5"/>
+ </symbol>
+ <symbol id="labour" viewBox="0 0 160 120">
+  <use href="#base" color="#35547b"/><path d="M42 76Q42 35 80 35t38 41h9v9H33v-9Z" fill="#ffbe4e"/><path d="M70 32h20v35H70z" fill="#ffeab1"/><path d="M43 75h74" stroke="#c87e2a" stroke-width="4"/>
+ </symbol>
+ <symbol id="reconciliation" viewBox="0 0 160 120">
+  <use href="#base" color="#743a1c"/><path d="M80 45q-15-11-43-8v42q26-2 43 8 17-10 43-8V37Q95 34 80 45" fill="#fff2d6"/><path d="M80 45v42" stroke="#c37a3e" stroke-width="3"/><path fill="#ef8433" d="M96 32h14v33l-7-7-7 7z"/>
+ </symbol>
+ <symbol id="thanksgiving" viewBox="0 0 160 120">
+  <use href="#base" color="#ad5537"/><path d="M78 45q-2-13 11-18" fill="none" stroke="#537652" stroke-width="8"/><g fill="#ffbd57"><ellipse cx="61" cy="64" rx="22" ry="24"/><ellipse cx="99" cy="64" rx="22" ry="24"/><ellipse cx="80" cy="64" rx="18" ry="28" fill="#f89240"/></g>
+ </symbol>
+ <symbol id="halloween" viewBox="0 0 160 120">
+  <use href="#base" color="#3c2854"/><path d="M80 42l5-16" stroke="#94ac72" stroke-width="7"/><ellipse cx="80" cy="64" rx="42" ry="29" fill="#fa963b"/><path d="M51 61l8-15 12 15zm38 0 12-15 8 15zM54 70l15 4 5-4 6 4 11-1 13-5q-18 30-50 2" fill="#422645"/>
+ </symbol>
+ <symbol id="remembrance" viewBox="0 0 160 120">
+  <use href="#base" color="#3b4340"/><path d="M80 53l-6 38" stroke="#8bac80" stroke-width="4"/><path d="M65 70Q53 59 54 40h52q0 19-12 30H65" fill="#eee1c7"/><path fill="#fff2d6" d="M69 58c-7-19 11-17 12-36 17 23 15 31 5 36Z"/><path d="M79 58q-7-8 3-17l4 17z" fill="#e49b57"/><path d="M61 56h38v35H61z" fill="#c85343"/>
+ </symbol>
+ <symbol id="christmas" viewBox="0 0 160 120">
+  <use href="#base" color="#26605d"/><use href="#pine" transform="translate(80 64) scale(1.24)" fill="#9acf9b"/><use href="#star" x="80" y="31"/><circle cx="75" cy="53" r="4" fill="#ba453b"/><circle cx="89" cy="69" r="4" fill="#ffe999"/><circle cx="67" cy="80" r="4" fill="#bc473e"/>
+ </symbol>
+ <symbol id="boxing-day" viewBox="0 0 160 120">
+  <use href="#base" color="#216478"/><path d="M48 43h64v45H48z" fill="#e67359"/><path d="M44 42h72v13H44z" fill="#ffa585"/><path d="M75 42h10v46H75z" fill="#ffe3a1"/><path d="M80 42q-35 0-23-13t23 13q11-26 23-13t-23 13" stroke="#ffe3a1" stroke-width="5" fill="none"/>
+ </symbol>
+</svg>

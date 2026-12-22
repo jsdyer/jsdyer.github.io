@@ -10,6 +10,11 @@ each tool. See [our commitments](https://coolcode.ca/about/#our-commitments).
 This repository contains the homepage, several browser tools, and the installable
 projects under `tools/`. Most other tools have their own repositories.
 
+The [Holiday Workshop](https://coolcode.ca/topics/holiday-workshop/#calendar)
+keeps each activity available year-round. Try lighting the village in the
+[Christmas card maker](https://coolcode.ca/topics/holiday-workshop/#christmas)
+and saving a printable picture. See [how the homepage calendar works](docs/homepage-preview.md#year-round-holiday-workshop).
+
 See [what a ZIP, clone or fork includes](docs/copying-coolcode.md) and what to back up separately.
 
 The [interactive homepage](https://coolcode.ca/) and [original layout](https://coolcode.ca/v1/) rebuild from the same catalogue. Edit `templates/home-v2.html` for the homepage and `templates/index.html` for V1. Public sections use direct links such as [Site News](https://coolcode.ca/news/), [Link to CoolCode](https://coolcode.ca/link/) and [Tides](https://coolcode.ca/tides/). Earlier bookmarks, subscriptions and embedded buttons still work.
