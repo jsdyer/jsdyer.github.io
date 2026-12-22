@@ -21,8 +21,10 @@
     step.setAttribute('aria-valuetext',at.replace('T',' ')+':00 UTC');
     $('#bt-link').href='https://coolcode.ca/drifttracks/?buoy='+picker.value+'&at='+at;
     const last=points[Math.max(i-8,0)], delta=p.away-last.away;
+    const change=Math.abs(delta)<.05?'about the same distance from':
+      Math.abs(delta).toFixed(1)+' km '+(delta<0?'closer to':'farther from');
     $('#bt-caption').textContent=i<8?'Use the slider to follow the first day.':
-      'Last 24 h · '+(p.along-last.along).toFixed(1)+' km travelled, now '+Math.abs(delta).toFixed(1)+' km '+(delta<0?'closer to':'farther from')+' the start.';
+      'Last 24 h · '+(p.along-last.along).toFixed(1)+' km travelled, now '+change+' the start.';
   }
   function stop(){
     clearInterval(timer);timer=null;

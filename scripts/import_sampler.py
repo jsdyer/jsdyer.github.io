@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-BUOYS = ('0358188', '0012255')
+BUOYS = ('0358188', '0012246')
 GAMES = ('TOR199310230', 'MON198110190', 'ATL199210240', 'TOR197704070', 'NYN196904080')
 ROOT = Path(__file__).resolve().parents[1]
 
