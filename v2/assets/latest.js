@@ -22,22 +22,16 @@
     if (new URL(href,location.href).protocol.match(/^https?:$/)) a.href = href;
     return a;
   }
-  function card(r) {
-    const box = element('article','','ld-card');
+  function headline(r) {
+    const box = element('article','','ld-line');
     box.id = r.id;
     box.dataset.topic = r.topic;
-    const meta = element('div','','ld-meta');
     const date = new Date(r.when).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
-    const time = element('time',date + (r.when.length > 10 ? ' · '+r.when.slice(11,16)+' UTC' : ''));
+    const time = element('time',date);
     time.dateTime = r.when;
-    const permalink = link('', '/latest/#'+r.id);
-    permalink.title = 'Link to this highlight in the rolling 30-day collection';
-    permalink.append(time);
-    meta.append(element('span',r.kind),permalink);
-    const heading = element('h3',''), footer = element('footer','');
-    heading.append(link(r.title,r.url));
-    footer.append(link(r.name+' →',r.url),link(r.publisher+' ↗',r.source));
-    box.append(meta,heading,element('p',r.detail),footer);
+    const heading = element('h3', '');
+    heading.append(link(r.title, '/latest/#'+r.id));
+    box.append(element('span',r.kind),heading,time);
     return box;
   }
   let rows;
@@ -74,6 +68,9 @@
       rows = edition.items;
     } catch { return; }
   }
+  // Rotate subjects between visits. Within each, surface a different source
+  // before going back to another reading from the same feed.
+  const rotation = Math.random();
   function render(initial = false) {
     const now = Date.now();
     const start = days === 1 ? now-day : Math.floor(now/day)*day-(days-1)*day;
@@ -110,17 +107,29 @@
         if (!groups.has(r.topic)) groups.set(r.topic,[]);
         groups.get(r.topic).push(r);
       }
+      const byTopic = [...groups.values()].map(group => {
+        const sources = new Set();
+        const first = [], rest = [];
+        for (const item of group) {
+          (sources.has(item.tool) ? rest : first).push(item);
+          sources.add(item.tool);
+        }
+        return first.concat(rest);
+      });
+      const startTopic = Math.floor(rotation * byTopic.length);
+      const order = byTopic.slice(startTopic).concat(byTopic.slice(0, startTopic));
       const ranked = [];
-      while (ranked.length < count) for (const group of groups.values()) if (group.length) ranked.push(group.shift());
+      while (ranked.length < count) for (const group of order) if (group.length) ranked.push(group.shift());
       if (offset >= count) offset = 0;
       const shown = ranked.slice(offset,offset+3);
-      grid.replaceChildren(...shown.map(card));
+      grid.replaceChildren(...shown.map(headline));
       more.hidden = count <= 3;
       more.textContent = offset+3 >= count ? 'Back to first highlights' : 'More highlights';
       find('.ld-all').href = '/latest/?days='+days;
-      if (count) message = 'Picks '+(offset+1)+'–'+(offset+shown.length)+' of '+count+' highlights across public records and observations.';
+      if (count) message = 'Showing '+(offset+1)+'–'+(offset+shown.length)+' of '+count+' · Checked '+
+        new Date(root.dataset.checked).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+' UTC.';
     }
-    message += days === 1 ? ' Only records with a known time qualify.' : ' Dates without a time are included.';
+    if (full || days === 1) message += days === 1 ? ' Only records with a known time qualify.' : ' Dates without a time are included.';
     if (now-Date.parse(root.dataset.checked) > day/2) message += ' The latest check is overdue. Check the edition date.';
     find('.ld-status').textContent = message;
   }

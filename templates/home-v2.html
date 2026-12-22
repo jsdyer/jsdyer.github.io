@@ -16,7 +16,32 @@
         return;
       }
       const view = address.searchParams.get('view');
-      if (!{{EXHIBIT_KEYS}}.includes(view)) return;
+      const ids = {{EXHIBIT_KEYS}};
+      if (['/', '/index.html'].includes(address.pathname) && !address.search && !address.hash) {
+        // A fresh deck for each tab. Back/Forward can restore a previous visit.
+        const key = 'cc-visuals-seen';
+        let seen = [];
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(key));
+          if (Array.isArray(saved)) seen = saved.filter(id => ids.includes(id));
+        } catch {}
+        let pool = ids.filter(id => !seen.includes(id));
+        if (!pool.length) {
+          pool = ids.filter(id => id !== seen.at(-1));
+          seen = [];
+        }
+        const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        const restored = back && history.state?.ccOpening;
+        const next = ids.includes(restored) ? restored : pool[Math.floor(Math.random() * pool.length)] || ids[0];
+        if (!restored) {
+          try { sessionStorage.setItem(key, JSON.stringify([...seen, next])); } catch {}
+        }
+        document.documentElement.dataset.opening = next;
+        if (next !== ids[0]) document.documentElement.classList.add('choosing-visual');
+        // Uncover the static edition if the deferred router is unavailable.
+        setTimeout(() => document.documentElement.classList.remove('choosing-visual'), 1800);
+      }
+      if (!ids.includes(view)) return;
       const target = new URL('{{ROOT_PREFIX}}' + view + '/', address);
       address.searchParams.delete('view');
       target.search = address.search;
@@ -91,13 +116,12 @@
         <a href="#quick-lookups" aria-label="Quick lookups"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 1 3 11h6l-.5 8L17 8h-6z"/></svg><span><span class="quick-prefix">Quick </span>lookups</span></a>
         <a href="/feed/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v5H2zM2 12h16v5H2z"/></svg>The Feed</a>
         <a href="#visual-tools" class="wide-link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v14H2zM2 14l4-4 3 3 4-5 5 6"/><circle cx="6" cy="7" r="1"/></svg>Visual tools</a>
-        <a href="#latest" class="wide-link"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>Latest</a>
         <details class="more-nav" name="home-nav">
           <summary>More</summary>
           <div class="nav-panel">
             <div><strong>Explore</strong>
               <a href="#visual-tools" class="narrow-link">Visual tools</a>
-              <a href="#latest" class="narrow-link">Latest in the data</a>
+              <a href="#latest">Latest in the data</a>
               <a href="/places/">Look up a place</a><a href="#data-drawer">Shuffle historical charts</a>
               <a href="/results/#discover">Surprise me with a public record</a>
               <a href="/topics/interactive-canada/">Play Interactive Canada</a>
@@ -362,7 +386,6 @@
 </section>
 
       {{APOD}}
-      {{LATEST}}
       <section id="recent-visuals" class="shelf" aria-labelledby="recent-visuals-title" data-no-print>
         <div class="shelf-heading"><h2 id="recent-visuals-title">New in the visual gallery</h2><a href="/topics/visual-data-tools/">Explore all visuals</a></div>
         <div class="recent-figures">{{GALLERY_PICKS}}</div>
@@ -547,6 +570,7 @@
         <header><h2 id="latest-title"><a href="/field-notes/">Latest Field Notes</a></h2><a href="/field-notes/feed.xml">Field Notes RSS</a></header>
         <div class="latest-stories">{{LATEST_NOTES}}</div>
       </section>
+      {{LATEST}}
       {{BENCH}}
       <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
         <a href="#site-stats" class="mini-count"><span id="mini-counter">—</span> all-time views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/news/">Site news</a><a href="/news/feed.xml" class="rss-chip">RSS</a><a href="/beacons/">Make a lighthouse</a><a href="/indie/">The Picture Club</a><!-- optional:webring --><a href="/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/site-map/">Site map</a></nav></div>

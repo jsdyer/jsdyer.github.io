@@ -1,0 +1,44 @@
+<section id="dd-gatewalk" role="tabpanel" aria-labelledby="dd-tab-gatewalk" hidden>
+  <div class="gw-terminal">
+    <div class="gw-board"><span>YHZ · Halifax<small>Sample journey</small></span><span>Gate deadline<b>09:40</b></span><span>At gate<b id="gw-at">09:20</b></span></div>
+    <svg viewBox="0 0 600 174" aria-hidden="true">
+      <defs>
+        <linearGradient id="gw-dawn" x2="0" y2="1"><stop stop-color="#6bb3cb"/><stop offset="1" stop-color="#ffe5ad"/></linearGradient>
+        <pattern id="gw-windows" width="11" height="7" patternUnits="userSpaceOnUse"><rect width="5" height="7" rx="2" fill="#18465b"/></pattern>
+      </defs>
+      <path fill="url(#gw-dawn)" d="M0 0H600V174H0z"/>
+      <circle fill="#ffeb99" cx="116" cy="75" r="39"/>
+      <path fill="#fff6db" d="M43 40q9-13 20-10 12-26 43-3 17-1 26 13zm353-8q16-18 29-11 20-24 41 2 19-1 25 9z"/>
+      <path fill="#658896" d="M0 103l89-13 130 15 130-10 151 5 100-18v52H0z"/>
+      <path fill="#315468" d="M0 102h82v26H0zM53 50h9v26h-9zM48 73h20v45H48zM36 61h43l-6 17H42z"/>
+      <path fill="#c0e6e9" d="M41 64h33l-3 7H44z"/>
+      <path fill="#667b80" d="M0 123H600V174H0z"/><path stroke="#e1b75e" stroke-width="3" d="M0 156H600"/>
+      <ellipse cx="350" cy="140" rx="189" ry="6" fill="#465762"/>
+      <g stroke="#203747" stroke-width="6"><path d="M260 106v26m24-26v26m156-25v25"/><path d="M250 134h18m8 0h17m142 0h9" stroke-width="11" stroke-linecap="round"/></g>
+      <path d="M177 79l-37-59h29l60 60z" fill="#bf442e"/>
+      <path d="M154 75h263q35 0 52 18l14 8q6 14-43 14H252q-40 0-98-32z" fill="#fffdf2"/>
+      <path d="M172 92q38 31 87 31h175q26-2 46-14H241z" fill="#d8e1de"/>
+      <path fill="#1b4353" d="M437 84h18l9 9h-25zM433 84v9h-14v-9z"/>
+      <path fill="url(#gw-windows)" d="M218 85h190v7H218z"/>
+      <path fill="#819eac" d="M320 96l-90 30h-46l89-30z"/>
+      <path d="M274 108h46v22h-46q-19-11 0-22" fill="#d65538"/><ellipse cx="319" cy="119" rx="6" ry="11" fill="#1d3d50" stroke="#fce6c9" stroke-width="3"/>
+      <path d="M501 101h99v31h-99zM532 129h14v22h-14z" fill="#486678"/>
+      <path d="M507 110h93" stroke="#cae5eb" stroke-width="6" stroke-dasharray="16 4"/>
+      <path d="M0 0v174M104 0v174M496 0v174M600 0v174" stroke="#1d3948" stroke-width="7"/>
+    </svg>
+    <div class="gw-track" aria-hidden="true"><i id="gw-bag"></i><i id="gw-line"></i><i class="gw-walk"></i></div>
+    <div class="gw-scale"><span>08:15</span><span>09:40</span></div>
+    <div class="gw-key"><span>Bag drop</span><span>Queue</span><span>Screen &amp; walk</span></div>
+    <div id="gw-controls" hidden>
+      <label class="dd-range"><span>Security queue <output for="gw-wait" id="gw-value">20 min</output></span><input id="gw-wait" type="range" min="0" max="75" value="20"></label>
+      <div class="gw-set"><label><input type="checkbox" id="gw-check" checked> Check a bag</label><button type="button" id="gw-delay" class="dd-play">Add 15 min</button><button type="button" class="dd-play" id="gw-reset">Reset</button></div>
+    </div>
+    <p role="status" id="gw-result">20 min to spare. You keep your 15-minute reserve.</p>
+  </div>
+  <section class="dd-proof" aria-label="Gate Clock example">
+    <h3>How much time can you spend in line?</h3>
+    <p id="gw-limit">Allow 20 minutes for bag drop, 10 for screening and 15 for the walk. That leaves 40 minutes for the line, or 25 with a 15-minute reserve.</p>
+    <p>This example uses a fictional 10:00 flight and a gate deadline 20 minutes before departure. Check your airline’s deadlines and current conditions before travelling.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/gateclock/canada/#YHZ">Edit the Halifax example in Gate Clock</a><a href="https://www.catsa-acsta.gc.ca/en/current-wait-times">CATSA wait times</a></div>
+  </section>
+</section>

@@ -239,7 +239,9 @@ export function initializeV2(session,catalog) {
       select.setCustomValidity(select.value && !available ? 'Replace this unavailable selection.' : '');
       link.hidden=!available;
       if (!available) return link.removeAttribute('href');
-      link.href='/'+encodeURIComponent(select.value)+'/';
+      const opening = group === 'opening';
+      const path = opening && select.value === 'fixed-shopfronts' ? 'shopfronts' : select.value;
+      link.href=opening && select.value === 'shopfronts' ? '/' : '/'+encodeURIComponent(path)+'/';
       link.textContent='Open ↗';
       link.setAttribute('aria-label','Open '+select.selectedOptions[0].text+' in a new tab');
     }
@@ -251,7 +253,10 @@ export function initializeV2(session,catalog) {
   function render(config) {
     if (!config?.opening || !Array.isArray(config.shortcuts) || !Array.isArray(config.tools)) throw Error();
     for (const group of ['opening','shortcuts','tools']) $('v2-'+group).replaceChildren();
-    slot('opening',0,'First visual',visuals,config.opening);
+    // Preserve saved defaults without changing the poll API or shortcut IDs.
+    const options=[{id:'shopfronts',title:'Shuffle all visuals on each visit'},
+      ...visuals.map(item=>item.id==='shopfronts' ? {...item,id:'fixed-shopfronts'} : item)];
+    slot('opening',0,'First visual',options,config.opening);
     for (let i=0;i<4;i++) {
       slot('shortcuts',i,'Shortcut '+(i+1),visuals,config.shortcuts[i]);
       slot('tools',i,'Tool '+(i+1),tools,config.tools[i]);

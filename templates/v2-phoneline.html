@@ -1,0 +1,41 @@
+<section id="dd-phoneline" role="tabpanel" aria-labelledby="dd-tab-phoneline" hidden>
+  <div class="du-room">
+    <div class="du-monitor">
+      <div class="du-screen">
+        <header><span>CoolCode BBS</span><span>1995</span></header>
+        <svg viewBox="0 0 440 106" aria-hidden="true" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="du-stripes" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M0 0h6v4H0z" fill="#46c9ca"/></pattern>
+          </defs>
+          <path d="M23 80H9V23h12V12h55v11h13v57H76V64H61v-8H38v8H23z" fill="#62e9de"/>
+          <path d="M21 39h56v29H21z" fill="#17345a"/>
+          <path d="M4 94V68h90v26zM15 78h37v5H15z" fill="#a5bde0" fill-rule="evenodd"/>
+          <path d="M15 32h13v-7h41v7h14v13H70v-6H28v6H15z" fill="#17345a"/>
+          <path d="M114 52h205" stroke="#7ecfd3" stroke-width="4" stroke-dasharray="7 10"/>
+          <g id="du-packet" transform="translate(268 0)" fill="#ffca66">
+            <path d="M-11 33H9l9 9v28h-29z"/><path d="M6 34v12h12M-5 51h15m-15 8H7" stroke="#17345a" stroke-width="4" fill="none"/>
+          </g>
+          <path d="M345 12h72l10 10v72h-82z" fill="#a5bde0"/>
+          <path d="M359 12h45v29h-45zM359 55h54v39h-54z" fill="#e2eddf"/>
+          <path d="M389 15h9v21h-9z" fill="#17345a"/><path d="M364 60h44v30h-44z" fill="url(#du-stripes)"/>
+        </svg>
+        <div class="du-line"><b id="du-filename">DEMO.ZIP</b><b id="du-percent">75%</b></div>
+        <div class="du-meter"><i id="du-fill"></i></div>
+        <div class="du-line"><span id="du-count">1,080 / 1,440 kB</span><span id="du-clock">10m 00s</span></div>
+      </div>
+      <div class="du-case"><span>MODEM &nbsp; <b id="du-rate-label">14.4</b></span><i></i></div>
+    </div>
+    <div class="du-settings" id="du-controls" hidden>
+      <label class="dd-field">Download<select id="du-file"><option value="90">Photo · 90 kB</option><option selected value="1440">Demo · 1,440 kB</option><option value="10000">Archive · 10,000 kB</option></select></label>
+      <label class="dd-field">Modem speed<select id="du-speed"><option value="14400">14.4 kbit/s</option><option value="28800">28.8 kbit/s</option></select></label>
+      <label class="dd-range"><span>Time before the call <output id="du-mins" for="du-time">10 min</output></span><input type="range" id="du-time" min="1" max="30" value="10"></label>
+    </div>
+    <p id="du-verdict" aria-live="polite">3m 20s still to go when the phone rings.</p>
+  </div>
+  <section class="dd-proof" aria-label="Download time calculation">
+    <h3 id="du-total">The whole file takes 13m 20s.</h3>
+    <p id="du-math">1,440 kB × 8,000 bits per kB ÷ 14,400 bits per second = 800 seconds.</p>
+    <p>This simulation assumes a steady connection. Real transfers also took time for protocol overhead and retries. No file is downloaded. You can also <a href="https://coolcode.ca/dialup/">watch a postcard load on a slow connection</a>.</p>
+    <div class="dd-proof-links"><a id="du-link" href="https://coolcode.ca/decadebox/#kb=1440&amp;bps=14400">Try another file in Decade Box</a><a href="https://github.com/jsdyer/decadebox/blob/main/web/settings.json">File sizes and modem speeds</a></div>
+  </section>
+</section>

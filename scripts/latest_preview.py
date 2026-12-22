@@ -29,6 +29,12 @@ def card(r):
     <footer><a href="{h(r['url'])}">{h(r['name'])} →</a><a href="{h(r['source'])}">{h(r['publisher'])} ↗</a></footer></article>"""
 
 
+def headline(r):
+    return f"""<article class="ld-line" id="{h(r['id'])}" data-topic="{h(r['topic'])}">
+    <span>{h(r['kind'])}</span><h3><a href="{BASE}#{h(r['id'])}">{h(r['title'])}</a></h3>
+    <time datetime="{h(r['when'])}">{label(r['when'][:10])}</time></article>"""
+
+
 def picks(items,checked):
     day=datetime.fromisoformat(checked).date()
     recent=[r for r in items if r['when'][:10]>=str(day-timedelta(days=6))]
@@ -90,7 +96,7 @@ def build(root,preview,catalogue):
         page=page.replace('{{'+k+'}}',v)
     (folder/'index.html').write_text(page)
     return f"""<section class="ld" id="latest" aria-labelledby="ld-title" data-checked="{checked}" data-no-print>
-    <div class="ld-head"><div><p class="ld-kicker">From the public records</p><h2 id="ld-title">Latest in the data</h2></div>{controls(False)}</div>
+    <div class="ld-head"><h2 id="ld-title">Latest in the data</h2>{controls(False)}</div>
     <p class="ld-status" role="status">Selected highlights from the seven days ending {label(checked[:10])}.</p>
-    <div class="ld-grid">{''.join(map(card,picks(items,checked)))}</div>
-    <div class="ld-actions"><button type="button" class="ld-more" hidden>Three more</button><a class="ld-all" href="{BASE}">Browse all updates →</a><a href="{BASE}feed.xml">RSS</a><a href="{BASE}#how">How we choose stories</a></div>{stamp}</section>"""
+    <div class="ld-grid">{''.join(map(headline,picks(items,checked)))}</div>
+    <div class="ld-actions"><button type="button" class="ld-more" hidden>Three more</button><a class="ld-all" href="{BASE}">Browse all updates →</a><a href="{BASE}feed.xml">RSS</a><a href="{BASE}#how">How we choose stories</a></div></section>"""

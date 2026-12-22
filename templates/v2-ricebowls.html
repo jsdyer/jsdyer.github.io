@@ -1,0 +1,48 @@
+<section id="dd-ricebowls" role="tabpanel" aria-labelledby="dd-tab-ricebowls" hidden>
+  <div class="rb-kitchen">
+    <div class="rb-prep">
+      <div class="rb-head"><span>Egg &amp; rice bowls</span><b id="rb-number">5</b></div>
+      <svg id="rb-tray" viewBox="0 0 300 222" role="img" aria-label="Five bowls on a tray">
+        <defs>
+          <g id="rb-bowl">
+            <circle cy="4" r="33" fill="#5e321b" opacity=".33"/>
+            <circle r="33" fill="#205655"/><circle r="29" fill="#fff5ce" stroke="#9ed2b9" stroke-width="2"/>
+            <path d="M-25 -3Q-13 -36 13 -21L0 1Q-13 18 -25 -3" fill="#619157"/>
+            <path d="M-17 -9l4 -6m4 1 4 -7m6 7 6 -6m-23 21 5 -5" stroke="#f78c46" stroke-width="6"/>
+            <path d="M-3 -10Q17 -23 20 -6C31 14 10 25 -7 18Q-22 8 -3 -10Z" fill="#fff" stroke="#e9cc90" stroke-width="1.5"/>
+            <circle cx="6" cy="3" r="9" fill="#ffac24"/><circle cx="3" r="2.3" fill="#ffe998"/>
+            <path d="M-18 8l-2 4m4 3 3 2m1 5 5 -1m12 1 4 -1m9 -32 -2 -4" stroke="#ab8854" stroke-linecap="round" stroke-width="2"/>
+          </g>
+        </defs>
+        <g id="rb-dishes"><use href="#rb-bowl" x="38" y="37"/><use href="#rb-bowl" x="113" y="37"/><use href="#rb-bowl" x="188" y="37"/><use href="#rb-bowl" x="263" y="37"/><use href="#rb-bowl" x="38" y="111"/></g>
+      </svg>
+      <div id="rb-controls" hidden>
+        <label class="dd-range" for="rb-servings">Number of bowls</label>
+        <div class="rb-change">
+          <button type="button" class="dd-play" id="rb-less" aria-label="One fewer bowl">−</button>
+          <input id="rb-servings" type="range" min="1" max="12" value="5">
+          <button type="button" class="dd-play" id="rb-more" aria-label="One more bowl">+</button>
+        </div>
+        <label class="rb-stock"><input type="checkbox" id="rb-stock"> I have 150 g of vegetables</label>
+      </div>
+    </div>
+    <div class="rb-ticket">
+      <header>GROCERY RECEIPT<small>Canada · Oct 2026</small></header>
+      <div><span>Rice · 2 kg</span><b id="rb-rice">$9.54</b></div>
+      <div><span id="rb-eggs-label">Eggs × 1 doz</span><b id="rb-eggs">$4.78</b></div>
+      <div><span id="rb-bags">Veg × 1 bag</span><b id="rb-veg">$4.18</b></div>
+      <div class="rb-total"><span>Total</span><b id="rb-sum">$18.50</b></div>
+      <div><span>Food used</span><b id="rb-used">$9.95</b></div>
+      <div><span>Per bowl</span><b id="rb-unit">$1.99</b></div>
+      <div class="rb-code"></div>
+    </div>
+    <p id="rb-story" aria-live="polite">Five bowls empty the first bag. A sixth needs 150 g more vegetables.</p>
+  </div>
+  <section class="dd-proof" aria-label="Rice bowl prices and quantities">
+    <h3>Buying a pack or using a portion?</h3>
+    <p id="rb-left">After serving, you have 1,625 g of rice, 2 eggs and 0 g of vegetables left.</p>
+    <p>Each bowl uses 75 g of dry white rice, two eggs and 150 g of frozen mixed vegetables. Each bag holds 750 g. Pantry ingredients count towards food used at the same prices.</p>
+    <div class="dd-proof-links"><a id="rb-link" href="https://coolcode.ca/mealreceipt/?meal=rice&amp;area=CA&amp;month=2026-10&amp;portions=5">Plan this meal in Meal Receipt</a><a href="https://lumomeals.com/resources/meal-cost-calculator/">Lumo Meals portions</a></div>
+    <p>Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">Table 18-10-0245-01</a>, Canadian averages for October 2026. This does not constitute an endorsement by Statistics Canada of this product.</p>
+  </section>
+</section>

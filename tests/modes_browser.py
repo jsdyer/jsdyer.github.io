@@ -19,7 +19,7 @@ def check_modes(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (label, page.url)
 
     try:
-        page.goto(base + "/")
+        page.goto(base + "/shopfronts/")
         expect(root).to_have_attribute("data-mode", "light")
         choose("Classic")
         # Small screens intentionally give the picker its own row beside the arrows.

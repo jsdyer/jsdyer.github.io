@@ -1,6 +1,6 @@
 # Editing the homepage
 
-The hub build publishes the homepage at `/`. Its built-in opening visual is **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/shopfronts/` or `/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
+The hub build publishes the homepage at `/`. A plain homepage visit deals a random visual from the ones this tab has yet to show. With scripting disabled, the page opens at **Halifax shopfronts** in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/shopfronts/` or `/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
 
 The homepage and Site News have their own search listings. Individual views of the same homepage keep their existing indexing rules. Link to each section directly, for example `/news/`, `/link/` or `/latest/`. The classic directory stays at `/v1/`.
 
@@ -10,9 +10,13 @@ GitHub Pages serves a small forwarding document at each former HTML address unde
 
 ## Choose the opening visual
 
-Open [Main homepage in Admin](https://coolcode.ca/admin/#main-home). Choose the opening visual, up to four shortcuts beside the main question and up to four browser tools below the opening section. Empty lists hide the corresponding section. The original homepage retains its separate four-tool lineup. Shared announcements, pinned links and the poll still apply to both layouts.
+Open [Main homepage in Admin](https://coolcode.ca/admin/#main-home). Choose **Shuffle all visuals on each visit** or pin an individual opening visual. You can also select up to four shortcuts beside the main question and up to four browser tools below the opening section. Empty lists hide the corresponding section. The original homepage retains its separate four-tool lineup. Shared announcements, pinned links and the poll still apply to both layouts.
 
-Saved selections take effect on the next visit without rebuilding Pages. Direct visual links keep their own selection. When settings cannot load, the static page still offers Halifax shopfronts, Popular records and 100 barrels. The build writes `/visuals.json` from `EXHIBITS` for the editor. The homepage resolves the selected IDs against its own picker and tool catalogue. After changing those sources, rebuild the site, run the browser tests and publish through Pages.
+Saved selections take effect on the next visit without rebuilding Pages. Direct visual links keep their own selection. The default needs no network settings. The browser keeps a session-only list of opening IDs in `cc-visuals-seen`. Each ID appears once per cycle and consecutive cycles start on a different ID. With storage blocked, selection still works but a repeat is possible. Named visual addresses, query strings and section bookmarks bypass the draw. Back restores the original opening. The old default setting `shopfronts` now means shuffle. An explicit Halifax pin uses `fixed-shopfronts` in the editor. The public address stays `/shopfronts/`.
+
+The Latest in the data section follows Field Notes. It gives three short headlines, with dates and links to the full edition. Subjects rotate between visits and the selector gives other tools in each subject a turn before repeating a source. The full feed, the RSS address and the 24-hour, 7-day and 30-day controls are unchanged.
+
+The build writes `/visuals.json` from `EXHIBITS` for the editor. The homepage resolves the selected IDs against its own picker and tool catalogue. After changing those sources, rebuild the site, run the browser tests and publish through Pages.
 
 ## Astronomy Picture of the Day
 
@@ -278,7 +282,7 @@ Both exhibits load a historical extract only when opened. The regular site build
 
 ### Harbour clock, Mail room 1874 and Classroom names
 
-These are Explorer panels in the unlisted preview. Halifax shopfronts stays first. Classroom names uses the selected birth year for both sets of desks. No school enrolment or grade is inferred.
+These are homepage explorer panels. Halifax shopfronts stays first in the tab order. Classroom names uses the selected birth year for both sets of desks. No school enrolment or grade is inferred.
 
 - Harbour clock uses a saved Port Window capture, initially from revision `628fc945cbc9b331327b7945ffbc53289ccae54f`. Run `python3 scripts/import_preview_harbour_mail.py harbour ../portwindow/web/data/index.json` after reviewing a newer capture. Change `PORTS` in that script to include another published port. Check the local date, actual source check time, retained status, complete and partial calls, and any changes to overnight handling. The first minute of maximum overlap wins ties. The illustration uses a generic shoreline and clock colours.
 - Mail room uses Postmark Places revision `c619e08e068d26d3fa75523e6611085d25baddb1`. Run `python3 scripts/import_preview_harbour_mail.py mail ../postmarkplaces/web/postal-directory-1874/edition.json` after reviewing transcription corrections. Repeated names qualify when every entry has a district, a distinct named postmaster and a distinct slot. Way offices share a group with the plain name. Review the Springfield opening letter, page link, province labels and non-script example if the source changes.
@@ -408,6 +412,13 @@ room for all labels. The wider social sharing images are separate.
 ## New to explore
 
 The four short links beside the question use the “New to explore” picker group. They work as regular links without scripts, and switch the open panel in place when scripts load. The existing Admin shortcuts and opening selection remain separate. When rotating examples, move each outgoing slug to another picker group so it remains available by name and bookmark.
+
+- **Dial-up ’95** (`/phoneline/`) uses the three files and two rates in [Decade Box settings](https://github.com/jsdyer/decadebox/blob/main/web/settings.json). It rounds transfer time up to whole seconds. The existing postcard at `/dialup/` is independent.
+- **One more bowl** (`/ricebowls/`) reproduces [Meal Receipt’s October 2026 example](https://github.com/jsdyer/mealreceipt#readme) with the Canadian rice, egg and vegetable vectors v1458869937, v1353834290 and v1353834324. If updating the example, check the pack sizes, prices, source date, portions, static amounts and tests together. The link passes portions and leaves pantry stock local.
+- **Gate deadline** (`/gatewalk/`) starts with the long end of [Gate Clock’s YHZ example](https://github.com/jsdyer/gateclock/blob/main/web/canada.json). All times and waits are illustrative. The line marks the 09:40 deadline on the 120-minute scale.
+- **Render race** (`/renderlab/`) uses [Hardware Bench’s fictional render](https://github.com/jsdyer/hardwarebench/blob/main/web/config.mjs). Adjusting watts holds the time per frame constant.
+
+The earlier experiments remain available in the Everyday experiments picker group.
 
 - **Lighthouse trick** uses the Illusion Lab projection model. The scene hands both distances to the full tool through its reviewed setup fragment.
 - **Rain barrel** starts with ECCC station 1102912 on July 8, 2025. The companion link keeps the selected barrel and roof settings. A custom amount is a simulation.

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 96" preserveAspectRatio="none">
+  <title>Modem download, egg and rice bowl, airport gate and computer comparison</title>
+  <defs>
+    <g id="screen">
+      <rect x="-36" y="-24" width="72" height="48" rx="4" fill="#171933"/>
+      <path d="M-8 24h16v6h10v4h-36v-4h10z" fill="#322743"/>
+      <path d="M-32-20h64v39h-64z" fill="#f69277"/>
+      <circle cx="13" cy="-5" r="9" fill="#ffe59c"/>
+      <path d="M-32 6l15-20L5 5l11-6L32 9v10h-64z" fill="#814878"/>
+      <path d="M-32 1l17 10L3 8l8 4 21-16v23h-64z" fill="#422956"/>
+    </g>
+  </defs>
+  <path fill="#8d83b5" d="M0 0h160v96H0z"/>
+  <path fill="#645884" d="M0 74h160v22H0z"/>
+  <rect x="21" y="10" width="88" height="65" rx="6" fill="#f4dfb9"/>
+  <rect x="28" y="16" width="74" height="46" rx="5" fill="#17244a"/>
+  <path d="M36 26h19m-19 8h34m-34 8h11m5 0h16" stroke="#7ae4cd" stroke-width="3"/>
+  <path d="M35 49h59v6H35z" fill="#555370"/><path d="M35 49h46v6H35z" fill="#f8c96e"/>
+  <path d="M31 69h25m5 0h4" stroke="#a8846b" stroke-width="3"/>
+  <path fill="#dbbf9e" d="M31 75h68l8 9H20z"/>
+  <path fill="#302e4b" d="M94 47h38l6 6v33H94z"/>
+  <path fill="#afbacf" d="M101 47h24v14h-24zM101 68h29v18h-29z"/><path d="M117 48h5v10h-5z" fill="#3b455d"/>
+  <path fill="#e49c62" d="M160 0h160v96H160z"/>
+  <g transform="translate(229 48)">
+    <circle cx="3" cy="4" r="41" fill="#b4623a"/><circle r="41" fill="#154d4b"/><circle r="35" fill="#f9edc9"/>
+    <path d="M-32-6q5-32 38-25l-7 37z" fill="#408268"/>
+    <path d="M-21-12l7-8m-2 17 6-7m6-9 5-7" stroke="#ff9548" stroke-width="6"/>
+    <path d="M-10-8Q6-30 21-10T7 23Q-26 30-10-8" fill="white" stroke="#d5b888"/>
+    <circle cx="7" cy="2" r="12" fill="#ffac21"/><circle cx="4" cy="-1" r="3" fill="#ffeaa5"/>
+  </g>
+  <path d="M298 12l-25 73m34-69-29 71" stroke="#713619" stroke-width="4"/>
+  <path fill="#8ac8db" d="M320 0h160v96H320z"/><circle cx="433" cy="32" r="23" fill="#ffdc85"/>
+  <path fill="#488293" d="M320 71l43-8 44 6 73-15v42H320z"/>
+  <path d="M320 83h160" stroke="#ffce7a" stroke-width="3" stroke-dasharray="16 8"/>
+  <g transform="rotate(-12 395 45)">
+    <path d="M348 45l-16-24h13l24 24z" fill="#ce553b"/>
+    <path d="M338 41h87q18 0 27 13-2 6-36 6h-48z" fill="#fffdf1"/>
+    <path d="M365 48h60" stroke="#234355" stroke-width="4" stroke-dasharray="4 4"/>
+    <path d="M403 53l-21 19h-15l15-19z" fill="#c4d8d8"/><path d="M393 58h14v8h-14z" fill="#b34b36"/>
+  </g>
+  <path fill="#ae96c9" d="M480 0h160v96H480z"/><path fill="#6e5797" d="M480 66h160v30H480z"/>
+  <use href="#screen" x="522" y="38"/><use href="#screen" x="598" y="38"/>
+  <path d="M487 80h51v6h-51z" fill="#93efdb"/><path d="M563 80h65v6h-65z" fill="#ffbf82"/>
+</svg>

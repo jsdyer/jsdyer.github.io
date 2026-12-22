@@ -21,6 +21,14 @@ FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
+    ("phoneline", "Dial-up ’95", "Could you download", "a demo before dinner?",
+     "It’s 1995 and someone wants the phone in ten minutes. Pick a file and a modem speed. How much of the download gets through before the call?"),
+    ("ricebowls", "One more bowl", "Why does a sixth bowl", "cost another $4.18?",
+     "Cook rice, eggs and vegetables for five people, then invite one more. Watch the checkout total jump when you run out of an ingredient."),
+    ("gatewalk", "Gate deadline", "How long can you", "wait in line?",
+     "You arrive at Halifax airport at 08:15 with a bag to check. Move the security wait up by 15 minutes. Can you still reach the gate by 09:40?"),
+    ("renderlab", "Render race", "Can the faster computer", "use less energy?",
+     "Race two computers through the same batch of frames. Turn down the power draw on the faster machine and find the point where they use the same energy."),
     ("perspective", "Lighthouse trick", "Can you hold", "a lighthouse?",
      "Line up an 18-metre tower with an 18-centimetre hand. Double the distance to the lighthouse, then try to make them match again."),
     ("downpour", "Rain barrel", "How much rain", "fills a barrel?",
@@ -102,7 +110,8 @@ PLAY_IDS = tuple(row[0] for row in interactive_canada.EXHIBITS)
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
-    "New to explore": ("perspective", "downpour", "fixorreplace", "crossingclock"),
+    "New to explore": ("phoneline", "ricebowls", "gatewalk", "renderlab"),
+    "Everyday experiments": ("perspective", "downpour", "fixorreplace", "crossingclock"),
     "Interactive Canada": PLAY_IDS,
     "Places & journeys": ("shopfronts", "harbour", "wrecks", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
@@ -147,6 +156,9 @@ def initial_card(item, topics):
 
 
 def write_home_preview(stage, root, categories, catalogue, *, features=None):
+    slugs = [row[0] for row in EXHIBITS]
+    if len(set(slugs)) != len(slugs):
+        raise ValueError("Homepage visuals must have unique routes")
     flags = preview_features.settings(root) if features is None else features
     notes = read_notes(root, catalogue)
     tools = [extract(item, notes.get(item["id"])) for item in catalogue]

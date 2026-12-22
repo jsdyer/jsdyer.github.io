@@ -147,9 +147,9 @@ query in the header clears both filters. No search text goes into the URL.
 To refresh Popular tools, review `PICKS` in `scripts/tool_finder.py` and the
 short labels in `data/finder-hints.json`. The first four available browser
 tools appear. The catalogue supplies their destinations and artwork. The
-homepage editor still controls the opening visual and the featured links.
+homepage editor can pin a visual or shuffle the opening on each visit.
 If you change the four new visuals in `scripts/home_preview.py`, update their
-illustrations in `v2/assets/visual-strip.svg` and the matching link selectors
+illustrations in `v2/assets/new-explorers.svg` and the matching link selectors
 in `v2/assets/home.css`. Shuffle uses the existing tabs and browser history.
 
 Use Python 3.12 and install `tests/browser-requirements.txt` and Playwright

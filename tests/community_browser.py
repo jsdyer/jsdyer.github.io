@@ -30,7 +30,7 @@ def check_community(browser, base):
             expect(community).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         discuss = page.locator("#discuss-view")
-        assert discuss.evaluate("(a) => new URL(a.href).searchParams.get('view')") == "shopfronts"
+        assert discuss.evaluate("(a) => new URL(a.href).searchParams.get('view')") == page.input_value("#visual-choice")
         page.locator("#visual-choice").select_option("maps")
         assert discuss.evaluate("(a) => new URL(a.href).searchParams.get('view')") == "maps"
         requests.clear()

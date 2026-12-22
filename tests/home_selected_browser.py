@@ -30,7 +30,7 @@ def check_selected_exhibits(browser, base):
         return parse_qs(urlsplit(page.locator(selector).get_attribute("href")).query)
 
     try:
-        page.goto(base + "/")
+        page.goto(base + "/shopfronts/")
         page.locator("#data-desk[data-route-ready]").wait_for()
         assert not lake_requests
         open_exhibit("shopfronts")

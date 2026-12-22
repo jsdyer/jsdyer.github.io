@@ -10,6 +10,8 @@ def check_v2_opening(browser, base):
 
     def open_page(path="", early=None):
         page = context.new_page()
+        # Make the first slot predictable for tests of late settings below.
+        page.add_init_script("Math.random = () => 0")
         if early:
             page.add_init_script(f"window.coolCodeV2Settings = {{opening:'{early}'}}")
         page.goto(root + path)
@@ -28,6 +30,29 @@ def check_v2_opening(browser, base):
         expect(page.locator("#experiment-lead")).to_have_text(tab.get_attribute("data-lead"))
 
     try:
+        page = open_page(early="shopfronts")
+        ids = page.locator('[data-desk-tab]').evaluate_all("rows => rows.map(row => row.dataset.deskTab)")
+        assert len(ids) == len(set(ids))
+        for i in range(4):
+            if i:
+                page.reload()
+            check(page, ids[i])
+            assert page.url == root
+        page.locator('#shuffle-visual').click()
+        assert page.url != root
+        page.go_back()
+        check(page, ids[3])
+        # At the end of a cycle avoid the previous choice, even if RNG repeats.
+        page.evaluate("ids => sessionStorage.setItem('cc-visuals-seen', JSON.stringify(ids.reverse()))", ids)
+        page.reload()
+        check(page, ids[1])
+        page.close()
+
+        page = open_page(early='fixed-shopfronts')
+        page.reload()
+        check(page, 'shopfronts')
+        page.close()
+
         # Settings can arrive before the navigation script. Entering the landing
         # page keeps its URL and Back restores the configured opening panel.
         page = open_page(early="classroom")

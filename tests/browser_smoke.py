@@ -42,7 +42,7 @@ from network_replies_browser import check_network_replies
 from copies_browser import check_copies
 from orion_browser import check_orion
 from oil_browser import check_oil
-from fresh_visuals_browser import check_fresh_visuals
+from fresh_visuals_browser import check_fresh_visuals, check_new_explorers
 from downpour_browser import check_downpour
 from home_preview_browser import check_home_preview
 from home_search_browser import check_home_search
@@ -363,6 +363,7 @@ def main():
             check_home_preview(browser, url)
             check_home_search(browser)
             check_fresh_visuals(browser, url)
+            check_new_explorers(browser, url)
             check_downpour(browser, url)
             check_v2_opening(browser, url)
             check_v2_picks(browser, url)

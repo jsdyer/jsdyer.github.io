@@ -8,11 +8,11 @@ def check_fresh_visuals(browser, base):
     page.on("pageerror", lambda e: errors.append(str(e)))
 
     def choose(name):
-        page.locator('.fresh-visuals a[href="/' + name + '/"]').click()
+        page.select_option('#visual-choice', name)
         panel = page.locator('#dd-' + name + ':not([data-pending-panel])')
         expect(panel).to_be_visible()
         expect(page.locator("#visual-choice")).to_have_value(name)
-        expect(page.locator('.fresh-visuals [aria-current]')).to_have_attribute("href", "/" + name + "/")
+        expect(page.locator('#dd-tab-' + name)).to_have_attribute('aria-selected','true')
         assert panel.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -70,3 +70,59 @@ def check_fresh_visuals(browser, base):
             assert not panel.locator(':is(button,input,select):enabled').count()
     finally:
         static.close()
+
+
+def check_new_explorers(browser, base):
+    page = browser.new_page(viewport={"width":320, "height":850})
+    errors = []
+    page.on('pageerror',lambda e: errors.append(str(e)))
+
+    def open_shortcut(slug):
+        page.locator('.fresh-visuals a[href="/' + slug + '/"]').click()
+        panel = page.locator('#dd-' + slug + ':not([data-pending-panel])')
+        expect(panel).to_be_visible()
+        expect(page.locator('.fresh-visuals [aria-current]')).to_have_attribute('href','/' + slug + '/')
+        assert panel.evaluate('node=>node.scrollWidth <= node.clientWidth + 1')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+    try:
+        page.goto(base + '/')
+        open_shortcut('phoneline')
+        expect(page.locator('#du-percent')).to_have_text('75%')
+        page.select_option('#du-speed','28800')
+        expect(page.locator('#du-percent')).to_have_text('100%')
+        expect(page.locator('#du-total')).to_contain_text('6m 40s')
+        assert page.locator('#du-link').get_attribute('href').endswith('#kb=1440&bps=28800')
+
+        open_shortcut('ricebowls')
+        expect(page.locator('#rb-sum')).to_have_text('$18.50')
+        expect(page.locator('#rb-used')).to_have_text('$9.95')
+        page.click('#rb-more')
+        expect(page.locator('#rb-sum')).to_have_text('$22.68')
+        expect(page.locator('#rb-dishes use')).to_have_count(6)
+        page.check('#rb-stock')
+        expect(page.locator('#rb-sum')).to_have_text('$18.50')
+        page.press('#rb-servings', 'Home')
+        expect(page.locator('#rb-veg')).to_have_text('$0.00')
+
+        open_shortcut('gatewalk')
+        page.click('#gw-delay')
+        expect(page.locator('#gw-at')).to_have_text('09:35')
+        page.press('#gw-wait','End')
+        expect(page.locator('#gw-result')).to_contain_text('35 min past')
+        page.uncheck('#gw-check')
+        expect(page.locator('#gw-at')).to_have_text('09:55')
+        page.click('#gw-reset')
+        expect(page.locator('#gw-at')).to_have_text('09:20')
+
+        open_shortcut('renderlab')
+        expect(page.locator('#rl-result')).to_contain_text('25% more')
+        page.click('#rl-tie')
+        expect(page.locator('#rl-b')).to_have_text('16 Wh')
+        page.press('#rl-watts','Home')
+        expect(page.locator('#rl-result')).to_contain_text('50% less')
+        page.go_back()
+        expect(page.locator('#dd-gatewalk')).to_be_visible()
+        assert not errors, errors
+    finally:
+        page.close()

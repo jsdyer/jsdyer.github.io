@@ -41,3 +41,22 @@
 [data-mode=dark] .ld .ld-kicker{color:var(--accent)}
 [data-mode=dark] .ld :is(.ld-card,input,select,button[aria-pressed=false],.ld-more){background:var(--card);color:var(--ink)}
 [data-mode=dark] .ld button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+/* The homepage gives each subject one line. Full records live at /latest/. */
+#latest{padding:1.25rem 0}
+#latest h2{font-size:1.36rem;letter-spacing:-.03em}
+#latest .ld-range button{font-size:.82rem;min-height:36px;padding:.36rem .68rem}
+#latest .ld-status{font-size:.8rem;margin:.4rem 0}
+#latest .ld-grid{display:block}
+.ld-line{display:grid;grid-template-columns:minmax(9rem,21%) minmax(0,1fr) auto;align-items:baseline;gap:1rem;padding:.65rem 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.ld-line span,.ld-line time{color:var(--muted);font-size:.82rem}
+.ld-line h3{font:620 .98rem/1.35 var(--body);margin:0}
+.ld-line h3 a{text-decoration:none}
+.ld-line h3 a:hover{text-decoration:underline}
+.ld-line:target{outline:2px solid var(--accent)}
+#latest .ld-actions{margin-top:.5rem;font-size:.85rem}
+#latest .ld-more{font-size:inherit;min-height:36px;padding:.35rem .6rem}
+@media(max-width:690px){
+ .ld-line{grid-template-columns:1fr auto;gap:.15rem .5rem}
+ .ld-line h3{grid-area:2/1/3/-1;font-size:.93rem}
+ .ld-line time{grid-area:1/2}
+}

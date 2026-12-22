@@ -1,0 +1,19 @@
+.rb-kitchen{background:#473b30;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(225px,1fr);align-items:center;padding:clamp(.85rem,3cqw,1.4rem);gap:1.1rem}
+.rb-head,.rb-ticket div,.rb-change,.rb-stock{display:flex;justify-content:space-between;align-items:center;gap:.45rem}
+.rb-head{font:italic 1.45rem Georgia,serif;color:#fff2c7}
+.rb-head b{font:600 1rem var(--mono);color:#fff}
+#rb-tray{display:block;width:100%;max-height:222px;margin:.75rem 0;border:5px solid #a1673c;border-radius:12px;background:repeating-linear-gradient(90deg,#dc9f60 0 42px,#e6ae6c 42px 80px);box-shadow:inset 0 3px 0 #6d432a}
+.rb-change{margin:.35rem 0}
+.rb-change .dd-play{min-width:38px;background:#634c36;font-size:1.2rem;border-color:#c49f75}
+.rb-change input{min-width:0}
+.rb-stock{justify-content:start;font-size:.86rem;cursor:pointer}
+.rb-stock input{accent-color:#9eddc3;width:18px;height:18px;margin:0}
+.rb-prep .dd-range{color:#eadac7}
+.rb-ticket{color:#282524;background:#fffbee;padding:1.2rem .95rem 1.5rem;font:500 clamp(.79rem,2.35cqw,1rem)/1.5 var(--mono);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom/16px 9px repeat-x}
+.rb-ticket header{font-weight:700;text-align:center;letter-spacing:.08em;margin-bottom:.9rem;border-bottom:1px dashed;padding-bottom:.8rem}
+.rb-ticket small{display:block;font-weight:500;letter-spacing:0}
+.rb-ticket div{padding:.2rem 0}
+.rb-ticket .rb-total{border-block:2px solid;margin:.45rem 0;padding:.5rem 0;font-weight:700;font-size:1.2em}
+.rb-code{margin:1rem auto .3rem;width:78%;height:25px;background:repeating-linear-gradient(90deg,#242525 0 2px,transparent 2px 5px,#242525 5px 6px,transparent 6px 8px,#242525 8px 13px,transparent 13px 16px)}
+#rb-story{grid-column:1/-1;color:#ffe5ab;font-weight:620;line-height:1.38;margin:0}
+@container(max-width:515px){.rb-kitchen{grid-template-columns:1fr}.rb-ticket{font-size:.91rem;padding-block:.8rem 1rem}.rb-ticket div{padding:.05rem 0}.rb-ticket header{margin-bottom:.45rem;padding-bottom:.4rem}.rb-code{height:15px;margin-top:.5rem}#rb-tray{max-height:152px}}

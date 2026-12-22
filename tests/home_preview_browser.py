@@ -53,6 +53,20 @@ def check_latest(browser, base):
     page.clock.set_fixed_time(edition["checked"])
     page.goto(base + "/#latest")
     page.locator('.ld-controls').wait_for()
+    assert page.locator('#field-notes ~ #latest').count() == 1
+    assert not page.locator('#latest .ld-card').count()
+    lines = page.locator('#latest .ld-line')
+    topics = lines.evaluate_all('items => items.map(item => item.dataset.topic)')
+    current = page.evaluate('''edition => {
+        const end = Date.parse(edition.checked);
+        const start = Math.floor(end/86400000)*86400000 - 6*86400000;
+        return edition.items.filter(i => start <= Date.parse(i.when) && Date.parse(i.when) <= end)
+          .map(i => i.topic);
+    }''', edition)
+    assert len(topics) == min(3,len(current))
+    assert len(set(topics)) == min(3,len(set(current)))
+    if topics:
+        assert lines.first.locator('a').get_attribute('href').startswith('/latest/#item-')
     assert page.locator('.ld').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     page.locator('.ld [data-days="1"]').click()
     assert page.locator('.ld-all').get_attribute('href').endswith('?days=1')
@@ -87,7 +101,7 @@ def check_home_preview(browser, base):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(base + "/")
+    page.goto(base + "/shopfronts/")
     assert page.locator("#dd-shopfronts").is_visible()
     page.get_by_role("tab", name="Lift locks").click()
     assert page.locator("#dd-lock").is_visible()
@@ -253,7 +267,7 @@ def check_visual_wheel(browser, base):
     """Use real wheel input, including release to page scrolling at the last tab."""
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     try:
-        page.goto(base + "/")
+        page.goto(base + "/shopfronts/")
         page.wait_for_selector("#data-desk[data-route-ready]")
         page.evaluate("document.fonts.ready")
         rail = page.locator(".dd-top")

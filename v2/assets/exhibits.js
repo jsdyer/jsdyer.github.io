@@ -223,14 +223,24 @@
   // Prepare the configured panel offscreen. Keep the fully rendered default
   // visible if any of its replacement's files fail. Back restores the opening
   // panel without creating an extra entry or changing the landing page URL.
+  function remember(tab) {
+    opening = tab;
+    try { history.replaceState({...history.state, ccOpening:tab.dataset.deskTab}, ''); } catch {}
+  }
+
+  // The original default now requests a varied opening. A deliberate editorial
+  // pin still wins, unless a visitor has already interacted with the visual.
+  const fixed = settings => settings?.opening === 'fixed-shopfronts' ? 'shopfronts' :
+    settings?.opening === 'shopfronts' ? null : settings?.opening;
   let openingRequested = false;
   async function configureOpening(settings) {
     if (openingRequested || !canSetOpening || !settings) return;
+    const tab = tabs.find(item => item.dataset.deskTab === fixed(settings));
+    if (!tab) return;
     openingRequested = true;
-    const tab = tabs.find(item => item.dataset.deskTab === settings.opening);
-    if (!tab || tab === active || !await openVisual(tab)) return;
+    if (tab === active || !await openVisual(tab)) return;
     if (!canSetOpening || currentPath() !== '/' || location.hash) return;
-    opening = tab;
+    remember(tab);
     display(tab);
   }
 
@@ -307,8 +317,23 @@
     }
   }, {passive:false});
   window.addEventListener('popstate', fromAddress);
+  const start = document.documentElement.dataset.opening;
+  const fallback = active;
+  if (canSetOpening && start) {
+    const pinned = tabs.find(tab => tab.dataset.deskTab === fixed(window.coolCodeV2Settings));
+    const choice = pinned || tabs.find(tab => tab.dataset.deskTab === start) || fallback;
+    remember(choice);
+    display(choice);
+    Promise.resolve(openVisual(choice)).then(ok => {
+      if (!ok && canSetOpening && active === choice) {
+        remember(fallback);
+        display(fallback);
+      }
+    });
+  } else display(active);
+  delete document.documentElement.dataset.opening;
+  document.documentElement.classList.remove('choosing-visual');
   desk.dataset.routeReady = '';
-  display(active);
   window.addEventListener('coolcode:v2-settings', event => configureOpening(event.detail));
   configureOpening(window.coolCodeV2Settings);
   new ResizeObserver(revealActiveTab).observe(tablist);

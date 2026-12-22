@@ -1,0 +1,50 @@
+<section id="dd-renderlab" role="tabpanel" aria-labelledby="dd-tab-renderlab" hidden>
+  <div class="rl-bench">
+    <div class="rl-pair">
+      <div class="rl-pc">
+        <h3>A · 80 W</h3>
+        <svg viewBox="0 0 240 145" role="img" aria-label="Computer A renders the scene in 12 seconds">
+          <defs>
+            <linearGradient id="rl-sky" x2="0" y2="1"><stop stop-color="#472b74"/><stop offset=".6" stop-color="#ff977a"/><stop offset="1" stop-color="#ffc168"/></linearGradient>
+            <g id="rl-frame">
+              <path fill="url(#rl-sky)" d="M0 0h240v145H0z"/>
+              <circle cx="163" cy="65" r="32" fill="#ffe096"/>
+              <path d="M0 76l30-40 46 39 27-22 21 24 20-12 14 12 26-36 21 10 35-29v73H0z" fill="#985181"/>
+              <path d="M0 37l33 31 31-7 57 26-121 8zM240 57l-35 10-26 19h61z" fill="#45386a"/>
+              <path d="M0 87h240v58H0z" fill="#414280"/>
+              <path d="M120 88h66l-37 7 35 4-43 6 22 3-55 9 21-7-14-5 29-5-25-6z" fill="#ffa37b"/>
+              <path d="M0 93l61 12 43 20 136-24v44H0z" fill="#1d233f"/>
+              <path id="rl-tree" d="M0 0l-13 27h6l-13 22h13l-17 24h48L7 49h13L7 27h6Z" fill="#171839"/>
+              <use href="#rl-tree" x="33" y="27"/><use href="#rl-tree" x="59" y="43"/><use href="#rl-tree" x="217" y="61"/>
+              <path d="M75 15v10m-5-5h10M123 30v5m-3-3h6M210 15v6m-3-3h6" stroke="#fff7cb" stroke-width="2"/>
+            </g>
+          </defs>
+          <use href="#rl-frame"/>
+        </svg>
+        <span>12 s per frame</span>
+        <strong id="rl-time-a">12 min</strong>
+        <div class="rl-meter"><i id="rl-bar-a"></i></div><b id="rl-a">16 Wh</b>
+      </div>
+      <div class="rl-pc">
+        <h3>B · <span id="rl-power">150 W</span></h3>
+        <svg viewBox="0 0 240 145" role="img" aria-label="Computer B renders the same scene in 8 seconds"><use href="#rl-frame"/></svg>
+        <span>8 s per frame</span>
+        <strong id="rl-time-b">8 min</strong>
+        <div class="rl-meter"><i id="rl-bar-b"></i></div><b id="rl-b">20 Wh</b>
+      </div>
+    </div>
+    <div id="rl-controls" hidden>
+      <label class="dd-range"><span>Computer B power <output for="rl-watts" id="rl-watt-label">150 W</output></span><input type="range" id="rl-watts" min="60" max="240" value="150"></label>
+      <label class="dd-range"><span>Frames <output for="rl-frames" id="rl-count">60</output></span><input type="range" id="rl-frames" min="15" max="300" step="15" value="60"></label>
+      <button type="button" id="rl-tie" class="dd-play">Match A’s energy</button>
+      <button type="button" id="rl-reset" class="dd-play">Reset</button>
+    </div>
+    <p id="rl-result" role="status">B finishes 4 min sooner and uses 25% more energy.</p>
+  </div>
+  <section class="dd-proof" aria-label="Render race calculation">
+    <h3>What do the bars measure?</h3>
+    <p>Each bar shows the energy for the entire batch on a shared scale. Multiply seconds per frame by the number of frames and the power in watts, then divide by 3,600 to get watt-hours.</p>
+    <p>Hardware Bench uses these fictional render times. Here the speed stays fixed as you change power. To compare actual machines, measure the same job and the average power at the wall.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/hardwarebench/#example=render">Run a batch in Hardware Bench</a><a href="https://github.com/jsdyer/hardwarebench/blob/main/web/config.mjs">Example measurements</a></div>
+  </section>
+</section>
