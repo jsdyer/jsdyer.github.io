@@ -6530,7 +6530,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined."
+      "note": "Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined. The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning."
     },
     "task_label": "Parks Canada Booking Dates and Nova Scotia Campsite History",
     "result_directory": {
@@ -6553,6 +6553,10 @@
       {
         "path": "weekends/",
         "title": "Compare Nova Scotia holiday bookings with nearby weekends"
+      },
+      {
+        "path": "plan/july-tent-camping/",
+        "title": "Last-minute tent camping in Nova Scotia in July"
       }
     ]
   },
@@ -7730,7 +7734,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose New Westminster to see ICBC’s yearly counts for Braid Street at Brunette Avenue, or search another exact intersection label. The municipality selector keeps coordinate coverage and project records tied to the selected city. Langley’s matched road-work comparisons still show the source project and complete years."
+      "note": "Choose New Westminster to see ICBC’s yearly counts for Braid Street at Brunette Avenue, or search another exact intersection label. The municipality selector keeps coordinate coverage and project records tied to the selected city. Langley’s matched road-work comparisons still show the source project and complete years. The road pages group junctions by exact street name. Check the complete ramp label before comparing an interchange with a single crossing."
     },
     "task_label": "Langley Intersection Crash History",
     "result_directory": {
@@ -7744,6 +7748,10 @@
       {
         "path": "new-westminster/",
         "title": "New Westminster intersection crash history"
+      },
+      {
+        "path": "roads/200-street/",
+        "title": "200 Street, Langley ICBC crash counts by intersection"
       }
     ]
   },
@@ -11630,9 +11638,27 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare TELUS and Rogers/Shaw in British Columbia in 2024–25. Both had 74 in-mandate internet termination fee issues. That was 4.39% of TELUS issues and 10.45% of Rogers/Shaw issues. Switch to wireless to find a different leading gap. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to compare their related networks in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history."
+      "note": "Open the Public Mobile report to see how CCTS could conclude 558 complaints while accepting only 312 in 2024–25. Compare TELUS and Rogers/Shaw in British Columbia in the same year. Both had 74 in-mandate internet termination fee issues. That was 4.39% of TELUS issues and 10.45% of Rogers/Shaw issues. Switch to wireless to find a different leading gap. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to compare their related networks in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history."
     },
-    "task_label": "Canadian Telecom Complaint Statistics by Provider"
+    "task_label": "Canadian Telecom Complaint Statistics by Provider",
+    "use_cases": [
+      {
+        "path": "providers/bell/",
+        "title": "Bell Canada complaint timelines and refunds"
+      },
+      {
+        "path": "providers/public-mobile/",
+        "title": "Public Mobile complaints and contract changes"
+      },
+      {
+        "path": "providers/rogers-shaw/",
+        "title": "Rogers/Shaw internet termination fees"
+      },
+      {
+        "path": "providers/telus/",
+        "title": "TELUS complaint growth and wireless billing"
+      }
+    ]
   },
   {
     "id": "pipeda-findings",
@@ -28097,8 +28123,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022. Open a compatible receipt in Pantry Prices to check each item’s change. For the 1935 Year Book basket, compare the $55.04 grocery bill in 2008 with $49.57 of equivalent buying power in Inflation Basket."
-    }
+      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022. Open a compatible receipt in Pantry Prices to check each item’s change. For the 1935 Year Book basket, compare the $55.04 grocery bill in 2008 with $49.57 of equivalent buying power in Inflation Basket. Open a reconstructed receipt to compare exact units, follow a price into the source table or change the basket. The annual CPI and monthly-average estimates use different precision."
+    },
+    "use_cases": [
+      {
+        "path": "receipts/1935-vs-2008/",
+        "title": "What $3.15 bought in Canada in 1935 and the same groceries in 2008"
+      },
+      {
+        "path": "receipts/1960s/",
+        "title": "Canadian grocery prices in the 1960s, from bread to butter"
+      },
+      {
+        "path": "receipts/december-roast/",
+        "title": "A December roast dinner in Canada, 1995 versus 2017"
+      },
+      {
+        "path": "receipts/first-world-war/",
+        "title": "Canadian grocery prices during the First World War"
+      }
+    ]
   },
   {
     "id": "internetbills",
@@ -28892,8 +28936,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Move the year slider to see how many of 100 Canadian businesses remain active. Compare starting workforce sizes or switch to the separate 2002 study for seven years of industry estimates. The edition year identifies the publication."
-    }
+      "note": "Move the year slider to see how many of 100 Canadian businesses remain active. Compare starting workforce sizes or switch to the separate 2002 study for seven years of industry estimates. The edition year identifies the publication. The reference tables open the comparison at the exact duration and groups shown. Check the ownership figure’s narrower coverage before comparing it with the national rate."
+    },
+    "use_cases": [
+      {
+        "path": "business-ownership/",
+        "title": "Survival rates of women-owned businesses in Canada"
+      },
+      {
+        "path": "business-survival-rates-canada/",
+        "title": "Canadian business survival rates after 1, 5, 10 and 20 years"
+      },
+      {
+        "path": "industry-2002/",
+        "title": "Seven-year survival by industry for Canadian firms started in 2002"
+      },
+      {
+        "path": "starting-employees/",
+        "title": "Canadian business survival by number of employees at launch"
+      }
+    ]
   },
   {
     "id": "herringshore",
@@ -29262,8 +29324,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days."
-    }
+      "note": "Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days. In the Parc La Fontaine guide, open December 27, 2024 to see the large hockey rink’s open report alongside a blank pond entry. The pond’s first open report that winter came 17 days later."
+    },
+    "use_cases": [
+      {
+        "path": "skating/beaver-lake-holidays/",
+        "title": "Beaver Lake · Christmas and New Year’s skating reports"
+      },
+      {
+        "path": "skating/esplanade-tranquille/",
+        "title": "Esplanade Tranquille · Outdoor skating above freezing"
+      },
+      {
+        "path": "skating/parc-jarry-weekends/",
+        "title": "Parc Jarry · Weekend hockey rink reports"
+      },
+      {
+        "path": "skating/parc-la-fontaine-pond/",
+        "title": "Parc La Fontaine · Pond and hockey rink opening dates"
+      }
+    ]
   },
   {
     "id": "maplegarage",

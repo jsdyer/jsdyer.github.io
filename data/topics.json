@@ -246,6 +246,12 @@
         "help": "Choose a reporting period and compare complaint categories. Larger providers can have more complaints simply because they serve more customers."
       },
       {
+        "tool": "ccts-ledger",
+        "example": "providers/rogers-shaw/",
+        "label": "How often did Rogers/Shaw internet complaints mention termination fees?",
+        "help": "See the CCTS issue counts and the billing breakdown. A single complaint can raise more than one issue."
+      },
+      {
         "tool": "ispreportcard",
         "label": "Compare measured internet performance",
         "help": "Look up the providers covered by the measurements. Check the location, period and sample before comparing a result with your own connection."
@@ -866,6 +872,12 @@
         "record": "douglas-crescent-at-203-street"
       },
       {
+        "tool": "crossingrecord",
+        "example": "roads/200-street/",
+        "label": "Which intersections account for crash reports along 200 Street?",
+        "help": "Compare annual counts for Langley junctions. Check which Highway 1 ramps ICBC groups together before comparing them with 64 Avenue."
+      },
+      {
         "tool": "ferryrecord",
         "label": "How many passengers used the Bowen Island ferry?",
         "help": "Choose Route 08 and compare the same quarter in two years. The source report separates passenger totals, round trips and deck utilization."
@@ -1146,6 +1158,12 @@
         "help": "Shop at published historical prices, change quantities or play a round with the year hidden. Each revealed item links to the source."
       },
       {
+        "tool": "yesterdaysgroceries",
+        "example": "receipts/1935-vs-2008/",
+        "label": "What did $3.15 buy at a Canadian grocer in 1935?",
+        "help": "Compare the same ten packages in 2008. Check why a grocery bill can differ from the cost of keeping up with inflation."
+      },
+      {
         "tool": "applianceplate",
         "label": "Will the more efficient fridge pay for itself?",
         "help": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time."
@@ -1239,6 +1257,12 @@
         "tool": "businesssurvival",
         "label": "How many of 100 new businesses last ten years?",
         "help": "Move through the years, compare Canadian sectors and starting sizes, or explore industries in a separate study of 2002 entrants."
+      },
+      {
+        "tool": "businesssurvival",
+        "example": "starting-employees/",
+        "label": "How often do small employers make it to five years?",
+        "help": "Compare firms that started with 1–4, 5–19 or 20–99 employees. Find out why the starting head count matters when reading the table."
       },
       {
         "tool": "licencestreets",
@@ -1609,6 +1633,12 @@
           "slug": "booking-july-rv-campsites-in-nova-scotia",
           "label": "Compare July weekend RV bookings at Rissers Beach and Graves Island"
         }
+      },
+      {
+        "tool": "campcalendar",
+        "example": "plan/july-tent-camping/",
+        "label": "Where did people book July tent weekends at short notice?",
+        "help": "Compare Mira River and Rissers Beach across 14 seasons. Past bookings show when campers reserved, but cannot tell you which sites are free today."
       },
       {
         "tool": "firefootprints",
@@ -2153,6 +2183,12 @@
         "tool": "rinkweather",
         "label": "How many days did your rink open?",
         "help": "Compare two Montréal outdoor rinks, day by day. Move the temperature cutoff to see how often each reported opening on warmer days."
+      },
+      {
+        "tool": "rinkweather",
+        "example": "skating/beaver-lake-holidays/",
+        "label": "Has Beaver Lake been open for skating over the holidays?",
+        "help": "Compare Christmas and New Year’s reports at Mount Royal’s refrigerated rink. A missing report stays separate from a closure."
       }
     ]
   },
