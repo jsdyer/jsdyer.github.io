@@ -1,0 +1,6 @@
+#dd-starlines .xp{background:radial-gradient(ellipse at 80% 25%,#463475,#17192f 70%);--key:#323051;--pop:#f7bf6e;color:#f5f0ff}
+.sl-sky{border:1px solid #696884;border-radius:8px;background:#0e1026a8;padding:10px}
+.sl-sky span:first-child{color:#ffca74}
+.sl-sky span+span{color:#89effc}
+#dd-starlines svg{max-height:255px}
+#dd-starlines .xp-status{color:#ffe5ba}

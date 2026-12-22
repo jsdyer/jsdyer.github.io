@@ -1,0 +1,24 @@
+<section id="dd-icebalance" role="tabpanel" aria-labelledby="dd-tab-icebalance" hidden>
+  <div class="xp">
+    <div class="ib-scene">
+      <svg viewBox="0 0 480 119" aria-hidden="true"><path fill="#f8c567" d="M352 75a51 51 0 1 1 88 0Z"/>
+        <path fill="#5e84a4" d="M0 60 55 21 100 73 172 3 224 64 276 33 321 70 388 24 480 89V119H0Z"/>
+        <path fill="#fff" d="M33 37 55 21 77 47 51 36 43 42ZM112 62 172 3 213 51 168 28 159 41 152 31ZM255 47 276 33 298 51 273 43 266 53ZM344 54 388 24 427 52 381 39 377 47 365 39Z"/>
+        <path fill="#294c70" d="M0 69 60 51 103 91 167 42 228 88 318 62 395 87 446 51 480 64V119H0Z"/>
+        <path fill="#c8f3f6" d="M0 118 130 98 162 66 154 92 194 84 154 109 191 112 304 99 320 82 319 96 400 107 480 101V119Z"/></svg>
+      <div><label for="ib-year">Balance year</label> <output id="ib-date" for="ib-year">2001</output></div>
+    </div>
+    <div id="ib-bars"></div>
+    <div class="xp-row"><button type="button" id="ib-back" aria-label="Previous year">−</button><label for="ib-year"><span>1990 <span>2025</span></span><input type="range" id="ib-year" min="1990" max="2025" value="2001"></label><button type="button" id="ib-forward" aria-label="Next year">+</button></div>
+    <p class="xp-status" role="status" id="ib-answer">Move the year to compare gains and losses.</p>
+    <div class="xp-row"><button type="button" id="ib-find">Find a joint gain</button><button type="button" id="ib-missing">Show a gap</button></div>
+  </div>
+  <section class="dd-proof" aria-label="Read the two survey records">
+    <h3>Read the two survey records</h3>
+    <p>Annual mass balance in metres of water equivalent. The bars start at zero and share a scale. Negative values mean a loss. Snow and ice have different densities, so these aren’t changes in glacier height. Survey dates differ.</p>
+    <details><summary>Notes for this year</summary><p id="ib-note"></p></details>
+    <p>WGMS (2026), Fluctuations of Glaciers Database. World Glacier Monitoring Service, Zurich. Sites 57 and 41, 1990–2025. Illustration shows an imaginary mountain range.</p>
+    <div class="dd-proof-links"><a id="ib-link" href="https://coolcode.ca/glacierledger/?site=57&amp;compare=41&amp;year=2001&amp;edition=2026-02-10">Survey rows in Glacier Ledger</a><a href="https://doi.org/10.5904/wgms-fog-2026-02-10">WGMS edition</a></div>
+  </section>
+  <script type="application/json">{{EXAMPLE_DATA}}</script>
+</section>

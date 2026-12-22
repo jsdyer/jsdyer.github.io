@@ -21,6 +21,26 @@ FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
+    ("buoytrail", "Buoy trail", "How far did it drift", "to end up closer?",
+     "Follow a buoy from the Labrador Sea in three-hour steps. Compare the winding track with the shortest distance from its starting point."),
+    ("lastinning", "Last inning", "Can you see", "the comeback coming?",
+     "It’s Game 6 in Toronto, October 1993. Reveal half an inning at a time and watch the lead change. Or rewind to the Expos’ very first game."),
+    ("instantfilm", "Instant film", "What fits", "in the picture?",
+     "Slide the frame along the waterfront. Compare the same scene on two sizes of instant film. Can you keep both the boat and the lighthouse?"),
+    ("tapedeck", "Tape deck", "Which machine", "plays this tape?",
+     "Hi8 and Digital8 recordings can look identical on the shelf. Choose a recording, line up a player and press Play to check the match."),
+    ("icebalance", "Ice balance", "Did both glaciers", "gain snow and ice?",
+     "Roll back the years at Peyto and Place glaciers. Look for the rare year when both ended the season with more mass than they started with."),
+    ("starlines", "Star rhythm", "Can you recover", "a star’s rhythm?",
+     "Fold 19 observations of Plaskett’s Star onto one orbit. Tune the period until measurements taken decades apart trace the same wave."),
+    ("chargecurve", "Charge time", "Can you hit", "two seconds?",
+     "Pick a resistor and a capacitor, then watch a virtual voltage rise. Try to reach 90% of the supply within a tenth of a second of the target."),
+    ("sortlunch", "Lunch bins", "Where does", "the pizza box go?",
+     "Sort a Toronto lunch into recycling, organics and garbage. The lid and the greasy base of a pizza box can go different ways."),
+    ("fastclock", "Clock drift", "How late is", "one part per million?",
+     "Run two clocks side by side for a week or a year. Tune a fast or slow oscillator and see when it slips a whole second."),
+    ("wordgrid", "Hidden towns", "Can you spot", "three Canadian towns?",
+     "Find three places with observatories in a pocket word search. Tap the first and last letters in any order. A new grid changes the hunt."),
     ("phoneline", "Dial-up ’95", "Could you download", "a demo before dinner?",
      "It’s 1995 and someone wants the phone in ten minutes. Pick a file and a modem speed. How much of the download gets through before the call?"),
     ("ricebowls", "One more bowl", "Why does a sixth bowl", "cost another $4.18?",
@@ -110,7 +130,9 @@ PLAY_IDS = tuple(row[0] for row in interactive_canada.EXHIBITS)
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
-    "New to explore": ("phoneline", "ricebowls", "gatewalk", "renderlab"),
+    "New to explore": ("buoytrail", "lastinning", "instantfilm", "tapedeck", "icebalance",
+                       "starlines", "chargecurve", "sortlunch", "fastclock", "wordgrid"),
+    "Quick experiments": ("phoneline", "ricebowls", "gatewalk", "renderlab"),
     "Everyday experiments": ("perspective", "downpour", "fixorreplace", "crossingclock"),
     "Interactive Canada": PLAY_IDS,
     "Places & journeys": ("shopfronts", "harbour", "wrecks", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
@@ -304,7 +326,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                 "CoolCode.ca is an independent Canadian project. Explore public data with free tools, maps and calculators. Check the original sources and read the code on GitHub.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else home_title,
             "NEW_VISUALS": " ".join(f'<a href="/{slug}/">{escape(label)}</a>'
-                                    for slug, label, *_ in EXHIBITS if slug in PICKER_GROUPS["New to explore"]),
+                                    for slug, label, *_ in EXHIBITS if slug in PICKER_GROUPS["New to explore"][:4]),
             "ROOT_PREFIX": prefix, "DISCUSSION_VIEW": selected, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }
         view_tokens["VISUAL_PANELS"] = "\n".join(

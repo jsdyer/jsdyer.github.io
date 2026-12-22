@@ -1,0 +1,27 @@
+<section id="dd-buoytrail" role="tabpanel" aria-labelledby="dd-tab-buoytrail" hidden>
+  <div class="xp">
+    <div class="xp-row"><label>DFO · 1990<select id="bt-track"><option value="0358188">Labrador Sea</option><option value="0012255">Off Brazil</option></select></label><button type="button" class="xp-go" id="bt-turn">Find a return</button></div>
+    <svg viewBox="0 0 480 222" role="img" aria-label="Recorded drift track, north up">
+      <defs><pattern id="bt-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 38V0H38" fill="none" stroke="#4a899e" opacity=".45"/></pattern></defs>
+      <rect width="480" height="222" fill="url(#bt-grid)"/>
+      <path d="M25 49V22m-6 10 6-12 6 12" stroke="#d8f8ff" fill="none" stroke-width="2"/>
+      <text x="18" y="16">N</text><text id="bt-label" x="463" y="23" text-anchor="end">0358188</text>
+      <polyline id="bt-whole" stroke="#55889a" stroke-width="3" fill="none"/>
+      <path id="bt-line" stroke="#fcbe50" stroke-dasharray="6 4" stroke-width="2"/>
+      <polyline id="bt-wake" stroke="#63ece0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle id="bt-start" r="6" fill="#fff"/>
+      <g id="bt-float"><circle r="12" fill="#072b3d" stroke="#ffbd4c" stroke-width="2"/><circle r="6" fill="#ffbd4c"/></g>
+    </svg>
+    <div class="bt-stats"><span>Along track <b id="bt-path">—</b></span><span>From start <b id="bt-away">—</b></span></div>
+    <div class="xp-row"><button type="button" id="bt-play" class="xp-go">Replay</button>
+      <label for="bt-step"><span>UTC <output id="bt-time" for="bt-step"></output></span><input id="bt-step" type="range" min="0" max="718" value="718"></label></div>
+    <p class="xp-status" role="status" id="bt-caption">The gold line joins the current position to the start.</p>
+  </div>
+  <section class="dd-proof" aria-label="How far did the buoy travel?">
+    <h3>How far did the buoy travel?</h3>
+    <p>The turquoise path adds up the distances between three-hour fixes. The gold shortcut measures the distance from the first fix. Both use great-circle distances. The chart uses a local projection and omits coastlines.</p>
+    <p>Fisheries and Oceans Canada, 1990 drifting buoys. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+    <div class="dd-proof-links"><a id="bt-link" href="https://coolcode.ca/drifttracks/?buoy=0358188">Follow in Drift Tracks</a><a href="https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/8d3bf523-098a-4811-8054-d012861669f5/attachments/1990-eng.csv">DFO positions (CSV)</a></div>
+  </section>
+  <script type="application/json">{{EXAMPLE_DATA}}</script>
+</section>

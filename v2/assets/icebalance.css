@@ -1,0 +1,13 @@
+#dd-icebalance .xp{background:#e2f5f5;color:#163852;--key:#204761;--pop:#195c81;--edge:#154059}
+.ib-scene{position:relative;overflow:hidden;background:linear-gradient(#8ac8ed,#f6ffff);border-radius:.4rem}
+.ib-scene div{position:absolute;bottom:0;left:0;padding:.35rem .8rem;background:#163852ee;color:white;border-radius:0 .4rem 0 0;font-size:.82rem}
+.ib-scene output{font:bold 1.2rem monospace;margin-left:.4em}
+#ib-bars section+section{margin-top:.78rem}
+#ib-bars strong{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-size:.92rem}
+.ib-track{height:19px;margin-top:.32rem;position:relative;background:#c0dfe6;border-radius:3px}
+.ib-track:after{position:absolute;left:50%;inset-block:-3px;border-left:2px solid #193346;content:""}
+.ib-track span{display:block;position:absolute;inset-block:1px;background:#007562}
+.ib-track span.ib-loss{background:#a33339;right:50%}
+.ib-track span:not(.ib-loss){left:50%}
+#ib-year{margin:0}
+#ib-note{overflow-wrap:anywhere}

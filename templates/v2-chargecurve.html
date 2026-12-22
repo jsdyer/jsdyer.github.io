@@ -1,0 +1,25 @@
+<section id="dd-chargecurve" role="tabpanel" aria-labelledby="dd-tab-chargecurve" hidden>
+  <div class="xp">
+    <div class="cv-scope">
+      <div class="xp-row xp-small"><span>CH 1 · 5 V step</span><span id="cv-live">0.00 V</span></div>
+      <svg viewBox="0 0 450 194" role="img" aria-label="Ideal capacitor voltage from zero to five seconds">
+        <defs><pattern id="cv-grid" width="40" height="30" patternUnits="userSpaceOnUse" x="32" y="12"><path d="M40 0H0V30" fill="none" stroke="#34685a"/></pattern></defs>
+        <path fill="url(#cv-grid)" d="M32 12h400v150H32Z"/>
+        <path d="M32 12V162H432" fill="none" stroke="#7eaf96" stroke-width="2"/>
+        <path stroke="#ffd275" stroke-width="2" stroke-dasharray="5 4" d="M32 27H432"/>
+        <g fill="#bafadc" font-size="17" text-anchor="middle"><text x="12" y="20">5</text><text x="12" y="167">0</text><text x="112" y="185">1 s</text><text x="192" y="185">2 s</text><text x="272" y="185">3 s</text><text x="352" y="185">4 s</text><text x="430" y="185">5 s</text></g>
+        <path id="cv-curve" stroke="#6cffb8" stroke-width="3" fill="none"/>
+        <circle id="cv-dot" r="6" cx="32" cy="162" fill="#fff18b"/>
+      </svg>
+    </div>
+    <div class="xp-row"><label for="cv-r"><span>Resistance <output id="cv-ohms" for="cv-r">10 kΩ</output></span><input type="range" id="cv-r" min="1" max="30" value="10" step=".5"></label>
+      <label>Capacitance<select id="cv-c"><option value="22">22 µF</option><option value="47">47 µF</option><option value="100" selected>100 µF</option></select></label></div>
+    <p id="cv-result" role="status" class="xp-status">At 10 kΩ and 100 µF, 90% charge takes 2.30 s.</p>
+    <div class="xp-row"><button type="button" id="cv-run" class="xp-go">Run trace</button><button type="button" id="cv-hint">Hint</button><button type="button" id="cv-reset">Reset</button></div>
+  </div>
+  <section class="dd-proof" aria-label="Why the curve flattens">
+    <h3>Why the curve flattens</h3>
+    <p>This ideal model starts at 0 V. The gold line is 4.5 V. Multiply resistance in ohms by capacitance in farads to get the time constant in seconds. Reaching 90% takes about 2.303 time constants. The scope shows the first five seconds.</p><p>To reproduce the trace, select RC charging in Circuit Bench and enter the two values above with a 5 V supply and 90% target.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/circuitbench/">Test another target in Circuit Bench</a><a href="https://coolcode.ca/circuitbench/model.mjs">Charging formula</a></div>
+  </section>
+</section>

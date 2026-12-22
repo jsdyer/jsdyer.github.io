@@ -19,3 +19,7 @@
 #cost-quiz [hidden]{display:none!important}
 #question-search{font:inherit;flex:1 1 15rem;min-width:0;max-width:100%;min-height:44px;padding:.6rem;border:1px solid #355076;border-radius:.45rem;color:#182d54;background:white}
 #cost-quiz button:disabled{opacity:.6;cursor:default}
+
+#cost-quiz .quiz-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.5rem}
+.quiz-progress progress{min-width:0;max-width:100%;flex:1 1 12rem;accent-color:#1d6d58;height:1rem}
+#cost-quiz .quiz-progress button{min-height:44px}

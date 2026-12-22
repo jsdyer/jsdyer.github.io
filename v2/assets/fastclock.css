@@ -1,0 +1,11 @@
+#dd-fastclock .xp{background:#1e1c1e;color:#f8d9b2;--key:#423c3a;--pop:#ffab69}
+.fc-case{padding:1rem;border:3px solid #574637;border-radius:.7rem;background:linear-gradient(#332e2a,#151313);box-shadow:0 4px 0 #0b0908}
+.fc-faces{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.9rem}
+.fc-faces div{flex:1 1 145px;background:#160e0a;box-shadow:inset 0 2px 6px #000;text-align:center;border-radius:.25rem;padding:.6rem 0;font-family:monospace}
+.fc-faces small{font-size:.77rem;letter-spacing:.09em}
+.fc-faces time{display:block;color:#ffab67;text-shadow:0 0 7px #ef670e8f;font-size:clamp(1.12rem,5cqw,1.88rem);margin-top:.25rem}
+.fc-faces #fc-read{color:#b7ffe9;text-shadow:0 0 6px #58dda188}
+.fc-scale{position:relative;background:repeating-linear-gradient(90deg,#e8cfaf 0 1px,transparent 1px 5%);height:13px;border-bottom:1px solid #a99379}
+.fc-scale i{position:absolute;left:50%;top:-2px;width:4px;height:22px;margin-left:-2px;background:#ffa054;box-shadow:0 0 5px #ff9021}
+.fc-key{display:flex;justify-content:space-between;margin-top:8px;font-size:.8rem}
+#dd-fastclock .xp-status{color:#acffdd}

@@ -77,24 +77,24 @@ def check_new_explorers(browser, base):
     errors = []
     page.on('pageerror',lambda e: errors.append(str(e)))
 
-    def open_shortcut(slug):
-        page.locator('.fresh-visuals a[href="/' + slug + '/"]').click()
+    def open_experiment(slug):
+        page.select_option('#visual-choice', slug)
         panel = page.locator('#dd-' + slug + ':not([data-pending-panel])')
         expect(panel).to_be_visible()
-        expect(page.locator('.fresh-visuals [aria-current]')).to_have_attribute('href','/' + slug + '/')
+        expect(page.locator('#dd-tab-' + slug)).to_have_attribute('aria-selected','true')
         assert panel.evaluate('node=>node.scrollWidth <= node.clientWidth + 1')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
     try:
         page.goto(base + '/')
-        open_shortcut('phoneline')
+        open_experiment('phoneline')
         expect(page.locator('#du-percent')).to_have_text('75%')
         page.select_option('#du-speed','28800')
         expect(page.locator('#du-percent')).to_have_text('100%')
         expect(page.locator('#du-total')).to_contain_text('6m 40s')
         assert page.locator('#du-link').get_attribute('href').endswith('#kb=1440&bps=28800')
 
-        open_shortcut('ricebowls')
+        open_experiment('ricebowls')
         expect(page.locator('#rb-sum')).to_have_text('$18.50')
         expect(page.locator('#rb-used')).to_have_text('$9.95')
         page.click('#rb-more')
@@ -105,7 +105,7 @@ def check_new_explorers(browser, base):
         page.press('#rb-servings', 'Home')
         expect(page.locator('#rb-veg')).to_have_text('$0.00')
 
-        open_shortcut('gatewalk')
+        open_experiment('gatewalk')
         page.click('#gw-delay')
         expect(page.locator('#gw-at')).to_have_text('09:35')
         page.press('#gw-wait','End')
@@ -115,7 +115,7 @@ def check_new_explorers(browser, base):
         page.click('#gw-reset')
         expect(page.locator('#gw-at')).to_have_text('09:20')
 
-        open_shortcut('renderlab')
+        open_experiment('renderlab')
         expect(page.locator('#rl-result')).to_contain_text('25% more')
         page.click('#rl-tie')
         expect(page.locator('#rl-b')).to_have_text('16 Wh')

@@ -1,0 +1,113 @@
+"""Test a visitor task in each new homepage panel, using the real picker."""
+from playwright.sync_api import expect
+
+
+def check_sampler(browser, base):
+    page = browser.new_page(viewport={"width": 320, "height": 850}, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    try:
+        page.goto(base + '/buoytrail/')
+        expect(page.locator('.fresh-visuals a')).to_have_count(4)
+        expect(page.locator('#bt-path')).to_have_text('3792.4 km')
+        page.click('#bt-turn')
+        expect(page.locator('#bt-caption')).to_contain_text('closer')
+        page.select_option('#bt-track', '0012255')
+        page.press('#bt-step', 'Home')
+        expect(page.locator('#bt-away')).to_have_text('0.0 km')
+        assert '?buoy=0012255&at=' in page.get_attribute('#bt-link', 'href')
+        page.click('#bt-play')
+        expect(page.locator('#bt-play')).to_have_text('Pause')
+
+        def show(slug, shortcut=False):
+            if shortcut:
+                page.locator(f'.fresh-visuals a[href="/{slug}/"]').click()
+                expect(page.locator('.fresh-visuals [aria-current]')).to_have_attribute('href', '/'+slug+'/')
+            else:
+                page.select_option('#visual-choice',slug)
+            expect(page.locator('#dd-'+slug+' .xp')).to_be_visible()
+            expect(page.locator('#visual-choice')).to_have_value(slug)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
+
+        show('lastinning', True)
+        page.tap('#li-next')
+        expect(page.locator('#li-status')).to_contain_text('Toronto wins 8–6')
+        expect(page.locator('#li-next')).to_be_disabled()
+        page.select_option('#li-game','ATL199210240')
+        expect(page.locator('#li-before')).to_be_disabled()
+        assert page.locator('.li-park thead th').count() == 12
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        show('instantfilm', True)
+        page.tap('#if-toggle')
+        expect(page.locator('#if-result')).to_contain_text('Both fit')
+        page.press('#if-pos','End')
+        expect(page.locator('#if-result')).not_to_contain_text('Both fit')
+        show('tapedeck', True)
+        page.click('#td-play')
+        expect(page.locator('#td-msg')).to_contain_text('No picture')
+        page.click('#td-match')
+        expect(page.locator('#td-msg')).to_contain_text('Playing')
+        assert 'player=hi8' in page.get_attribute('#td-link','href')
+        show('icebalance')
+        page.click('#ib-missing')
+        expect(page.locator('#ib-bars')).to_contain_text('No annual value')
+        page.click('#ib-find')
+        expect(page.locator('#ib-answer')).to_contain_text('Both gained')
+        show('starlines')
+        expect(page.locator('#sl-marks g')).to_have_count(19)
+        page.click('#sl-fit')
+        assert 'period=14.39625' in page.get_attribute('#sl-link','href')
+        page.select_option('#sl-line','5')
+        assert 'line=h' in page.get_attribute('#sl-link','href')
+        show('chargecurve')
+        page.fill('#cv-r','8.5')
+        expect(page.locator('#cv-result')).to_contain_text('On target')
+        page.click('#cv-run')
+        page.click('#cv-reset')
+        expect(page.locator('#cv-result')).to_contain_text('2.303')
+        page.emulate_media(reduced_motion='reduce')
+        page.click('#cv-run')
+        expect(page.locator('#cv-live')).to_have_text('4.97 V')
+        page.click('#cv-run')
+        expect(page.locator('#cv-live')).to_have_text('0.00 V')
+        page.emulate_media(reduced_motion='no-preference')
+        show('sortlunch')
+        for colour in ('blue','green','grey','blue','green','grey'):
+            page.tap(f'#sb-bins button[value="{colour}"]')
+            expect(page.locator('#sb-msg')).to_contain_text('Correct')
+            if colour == 'grey' and page.locator('#sb-next').inner_text() == 'Play again':
+                expect(page.locator('#sb-count')).to_have_text('6 of 6 right')
+            page.click('#sb-next')
+        show('fastclock')
+        page.click('#fc-second')
+        expect(page.locator('#fc-elapsed')).to_have_text('12 days')
+        page.fill('#fc-rate','-1')
+        page.click('#fc-year')
+        expect(page.locator('#fc-delta')).to_contain_text('31.536 s behind')
+        page.click('#fc-sync')
+        expect(page.locator('#fc-second')).to_be_disabled()
+        show('wordgrid')
+        cells = page.locator('#wg-board button')
+        for _ in range(3):
+            page.click('#wg-hint')
+            index = cells.evaluate_all('bs=>bs.findIndex(b=>b.getAttribute("aria-pressed")==="true")')
+            letters = cells.all_text_contents()
+            word = page.locator('#wg-targets li:not(.wg-done)').first.evaluate(
+                r"n=>n.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()")
+            for dx, dy in [(1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1)]:
+                x, y = index%8+dx*(len(word)-1), index//8+dy*(len(word)-1)
+                if 0<=x<8 and 0<=y<8 and ''.join(letters[index+i*(dx+8*dy)] for i in range(len(word))) == word:
+                    cells.nth(8*y+x).press('Enter')
+                    break
+            else:
+                raise AssertionError(word)
+        expect(page.locator('#wg-tip')).to_contain_text('all three')
+        page.click('#wg-new')
+        expect(page.locator('#wg-targets .wg-done')).to_have_count(0)
+        page.set_viewport_size({"width": 1440, "height": 920})
+        for slug in ('buoytrail','lastinning','instantfilm','tapedeck','starlines','icebalance',
+                     'chargecurve','sortlunch','fastclock','wordgrid'):
+            show(slug)
+        assert not errors, errors
+    finally:
+        page.close()

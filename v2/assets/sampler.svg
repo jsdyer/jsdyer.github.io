@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="120" viewBox="0 0 800 120">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke="#386577" fill="none"/></pattern></defs>
+<path fill="#0a344c" d="M0 0H200V120H0Z"/><rect width="200" height="120" fill="url(#grid)"/>
+<path d="M18 83Q68 97 72 52T107 37C143 72 73 96 102 99S137 79 165 42" stroke="#6bf4d4" stroke-width="5" fill="none"/>
+<circle cx="18" cy="83" r="7" fill="#fff"/><circle cx="165" cy="42" r="18" fill="#102c40" stroke="#ffc157" stroke-width="4"/><circle cx="165" cy="42" r="9" fill="#ffc157"/>
+<path fill="#185041" d="M200 0H400V120H200Z"/><rect x="215" y="16" width="170" height="88" fill="#142b28" stroke="#dac890" stroke-width="3"/>
+<path d="M225 30H380" stroke="#ffefa6" stroke-width="7" stroke-dasharray="6 6"/><path fill="#c47f56" stroke="#fff" stroke-width="3" d="M300 51l17 17-17 17-17-17Z"/>
+<path d="M269 49h-27v37h27V67h-27m114-18h-27v18h27v19h-27" stroke="#ffcf72" stroke-width="7" fill="none"/>
+<path fill="#fac6a0" d="M400 0H600V120H400Z"/><circle cx="462" cy="46" r="27" fill="#fff2ae"/><path fill="#815b77" d="M400 48l38 21 57-30 56 40 49-25v50H400Z"/>
+<path fill="#234966" d="M400 78H600V120H400Z"/><path stroke="#fff" fill="none" stroke-width="6" d="M432 15H568V104H432Z"/><path d="M449 80l9 9h29l8-9Zm23-3V48l-20 29Zm3-22v22h14Z" fill="#fff1bd"/><path fill="#fff7dd" d="M519 76l4-35h13l5 35Z"/><path d="M516 41h26l-13-14ZM521 57h18v8h-18Z" fill="#d1494d"/>
+<path fill="#585468" d="M600 0H800V120H600Z"/><g transform="rotate(-7 700 60)"><rect x="631" y="15" width="138" height="90" rx="6" fill="#171724"/>
+<path d="M640 25h120v19H640Z" fill="#fff0d3"/><path fill="#fa755a" d="M700 25h26l-10 19h-26Z"/><path fill="#63cce1" d="M727 25h26l-10 19h-26Z"/><path d="M655 72H747" stroke="#474650" stroke-width="31"/>
+<path d="M668 72h64" stroke="#faf3da" stroke-width="21" stroke-linecap="round"/><path d="M668 72h64" stroke="#474650" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 63"/></g></svg>

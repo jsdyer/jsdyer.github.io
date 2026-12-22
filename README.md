@@ -15,6 +15,12 @@ keeps each activity available year-round. Try lighting the village in the
 [Christmas card maker](https://coolcode.ca/topics/holiday-workshop/#christmas)
 and saving a printable picture. See [how the homepage calendar works](docs/homepage-preview.md#year-round-holiday-workshop).
 
+Try [replaying a buoy’s trip](https://coolcode.ca/buoytrail/) or
+[framing an instant photo](https://coolcode.ca/instantfilm/) on the homepage.
+The [Field Notes shelf](https://coolcode.ca/field-notes/) has searchable
+stories and a [printable activity filter](https://coolcode.ca/field-notes/?sheets=1).
+See the [explorer sources and refresh steps](docs/homepage-preview.md#new-to-explore).
+
 See [what a ZIP, clone or fork includes](docs/copying-coolcode.md) and what to back up separately.
 
 The [interactive homepage](https://coolcode.ca/) and [original layout](https://coolcode.ca/v1/) rebuild from the same catalogue. Edit `templates/home-v2.html` for the homepage and `templates/index.html` for V1. Public sections use direct links such as [Site News](https://coolcode.ca/news/), [Link to CoolCode](https://coolcode.ca/link/) and [Tides](https://coolcode.ca/tides/). Earlier bookmarks, subscriptions and embedded buttons still work.

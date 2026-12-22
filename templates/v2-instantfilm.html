@@ -1,0 +1,32 @@
+<section id="dd-instantfilm" role="tabpanel" aria-labelledby="dd-tab-instantfilm" hidden>
+  <div class="xp">
+    <svg viewBox="0 0 460 242" role="img" aria-label="Sunset, sailboat at left and lighthouse at right. The bright window shows the selected crop.">
+      <defs>
+        <linearGradient id="if-sky" x2="0" y2="1"><stop stop-color="#93b5c3"/><stop offset=".76" stop-color="#ffd699"/><stop offset="1" stop-color="#fa8e74"/></linearGradient>
+        <g id="if-world">
+          <path d="M0 0h460v180H0Z" fill="url(#if-sky)"/><circle fill="#ffefac" r="37" cx="228" cy="100"/>
+          <path d="M0 80L64 123 118 102 201 150 254 128 280 144 383 95 460 125V173H0Z" fill="#98677d"/>
+          <path d="M0 107L63 148 106 137 185 164 361 149 460 106V180H0Z" fill="#654e69"/>
+          <path fill="#2b627c" d="M0 160H460V242H0Z"/><path d="M201 166h49m-54 8h70m-52 9h26m-58 13h79m-46 16h53m-71 16h40" stroke="#ffd7a1" stroke-width="4"/>
+          <path d="M99 171h73l-13 14h-49Z" fill="#202641"/><path d="M135 109v58h-36Z" fill="#fff2c7"/><path d="M140 121v46h30Z" fill="#f6784e"/>
+          <path d="M332 80h20l7 76h-34Z" fill="#fff4de"/><path d="M329 105h26l2 14h-30Zm-4-16V78h34v11Zm3-26 14-14 14 14Z" fill="#c5363d"/>
+          <path d="M333 64h18v14h-18Z" fill="#fff6b5" stroke="#302c40" stroke-width="3"/>
+          <path d="M277 173l35-24 52-7 96 23v25H330Z" fill="#31344e"/>
+          <path d="M64 62q11-4 16 6 6-11 17-11m94 17q10 1 13 9 7-9 15-8" fill="none" stroke="#343149" stroke-width="3"/>
+        </g>
+        <clipPath id="if-mask"><rect id="if-window"/></clipPath>
+      </defs>
+      <use href="#if-world"/><rect width="460" height="242" fill="#101b30" opacity=".67"/>
+      <use href="#if-world" clip-path="url(#if-mask)"/>
+      <rect id="if-frame" stroke="white" stroke-width="6" fill="none"/>
+    </svg>
+    <div class="xp-row"><label>Film A<select id="if-a"></select></label><label>Film B<select id="if-b"></select></label></div>
+    <div class="xp-row"><button type="button" id="if-toggle">Show B</button><label for="if-pos"><span>Pan across</span><input type="range" min="0" max="100" id="if-pos" value="50"></label></div>
+    <p role="status" id="if-result" class="xp-status">Fit a 46 × 62 mm instax mini image inside a 99 × 62 mm WIDE frame.</p>
+  </div>
+  <section class="dd-proof" aria-label="What does the frame measure?">
+    <h3>What does the frame measure?</h3>
+    <p>The bright area uses the exposed image dimensions, excluding the border. We hold the scale constant at 2.8 drawing units per millimetre. A real camera’s lens and position also affect the view.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/cameracabinet/#mini-12/wide-300" id="if-link">Compare in Camera Cabinet</a><a href="https://www.instax.com/mini_12/en/spec/" id="if-source">Film specifications</a></div>
+  </section>
+</section>

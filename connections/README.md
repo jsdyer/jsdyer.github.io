@@ -112,3 +112,18 @@ match Car Bench and retain a dated worked example in `example.html`. Run
 `node --test tests/ontario-ev-charging.test.mjs`, rebuild, and test the handoffs
 with the project pages mounted at their normal paths. During a source outage the
 dated example remains available. Check that a missing rating clears both totals.
+
+### Quiz and harbour interactions
+
+In Company Costs, answer a question incorrectly and another correctly.
+Retry missed clears only the first answer. Start over clears both the score
+and the open explanations. The progress indicator uses the full quiz length
+even when the search narrows the list. Scores stay in memory for this visit.
+Edit the question data and its correct option together.
+
+In Harbour Storms, check a peak, a below-prediction hour, and an hour with no
+samples. A visitor-supplied zero is a known count. A blank is unknown.
+See the local README for the source. Both interactions are exercised by
+`tests/tail_browser.py` through `python3 tests/browser_smoke.py` after
+`python3 scripts/build.py`. Publish the source with the main Pages workflow
+and check both comparison routes against the deployed data.

@@ -43,6 +43,8 @@ from copies_browser import check_copies
 from orion_browser import check_orion
 from oil_browser import check_oil
 from fresh_visuals_browser import check_fresh_visuals, check_new_explorers, check_all_visuals
+from sampler_browser import check_sampler
+from tail_browser import check_tail
 from downpour_browser import check_downpour
 from home_preview_browser import check_home_preview
 from home_search_browser import check_home_search
@@ -365,6 +367,8 @@ def main():
             check_fresh_visuals(browser, url)
             check_new_explorers(browser, url)
             check_all_visuals(browser, url)
+            check_sampler(browser, url)
+            check_tail(browser, url)
             check_downpour(browser, url)
             check_v2_opening(browser, url)
             check_v2_picks(browser, url)

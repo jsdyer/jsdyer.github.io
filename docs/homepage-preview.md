@@ -414,7 +414,10 @@ activity title, introduction and colour in `assets/christmas-season.js`.
 Use calendar dates represented by UTC midnight to avoid clock-change errors.
 Add the corresponding symbol in `assets/holiday-stamps.svg` and a renderer
 under that ID in `topics/holiday-workshop/activities.js`, `art.js` or
-`occasions.js`. For a theme day include its reference link in the last
+`occasions.js`. Add a related tool, Field Note or reading under that ID in
+`topics/holiday-workshop/workshop.js`. Check that the selected activity and
+its follow-up link both change with the picker and the fragment. For a
+theme day include its reference link in the last
 field of the calendar entry. This also marks it for the planning link.
 Update the calendar notes, date fixtures in `tests/holiday-workshop.test.mjs`
 and the interaction in `tests/christmas_browser.py`. Check same-day events,
@@ -457,6 +460,51 @@ room for all labels. The wider social sharing images are separate.
 ## New to explore
 
 The four short links beside the question use the “New to explore” picker group. They work as regular links without scripts, and switch the open panel in place when scripts load. The existing Admin shortcuts and opening selection remain separate. When rotating examples, move each outgoing slug to another picker group so it remains available by name and bookmark.
+
+The first four of these ten have illustrated links in `v2/assets/sampler.svg`.
+The full group is listed in `PICKER_GROUPS` in `scripts/home_preview.py`.
+The questions there introduce each experiment. Each uses a matching
+`templates/v2-SLUG.html` and CSS and JS in `v2/assets/`. Load a second
+panel from the same page to check the lazy-loaded version as well as the
+direct route.
+
+| Route | Source and a useful check |
+| --- | --- |
+| /buoytrail/ | Drift Tracks. DFO 1990 positions at three-hour intervals. Find a day with a long path and a decrease in distance from the first position. |
+| /lastinning/ | Ballpark Diary. Replay the Retrosheet scores a half inning at a time. A final x means the home side did not bat. |
+| /instantfilm/ | Camera Cabinet. Keep the image height fixed and compare the Mini and Wide picture areas on a fictional scene. |
+| /tapedeck/ | Analog Bench. Check the exact recording and player pair against the compatibility table and the Sony links, including exceptions. |
+| /icebalance/ | Glacier Ledger. Compare the WGMS 2026-02-10 edition for sites 57 and 41 and check both missing and positive years. |
+| /starlines/ | Plaskett Plates. Fold the 19 published measurements in the Davidge tables and check both lines at 14.39625 days. Keep the panel’s attribution and licence with the data. |
+| /chargecurve/ | Circuit Bench. A 5 V step with 10 kΩ and 100 µF takes 2.303 s to reach 90%. |
+| /sortlunch/ | Which Bin. Recheck the six Toronto examples against the linked collection rules when those rules change. |
+| /fastclock/ | Clock Drift. A clock running one part per million slow loses 31.536 seconds over 365 days. |
+| /wordgrid/ | Puzzle Press. Select the first and last letters of three communities from the observatory list. Check both directions, diacritics, keyboard movement and hints. |
+
+Four data extracts are frozen so that a catalogue build works offline. To
+reproduce them, save the following published files under a local directory,
+keeping each path relative to https://coolcode.ca/ intact.
+
+- `drifttracks/data/status.json` and each adjacent file in its `files` list
+- `ballparkdiary/games.json`
+- `glacierledger/editions/2026-02-10.json`
+- `plaskettplates/plates.csv`
+
+Run `python3 scripts/import_sampler.py /path/to/saved` and review the four
+`data/v2-*.json` diffs. To change examples, edit the selected IDs or edition
+in the importer and the associated controls, source links, credits and test
+expectations together. Check plain links and fragments against the published
+tools. For the other six panels review the examples in their JS and templates.
+No additional worker, secrets or refresh job are needed.
+
+Run `python3 scripts/check_integration.py`, `python3 scripts/build.py`,
+`python3 scripts/check_integration.py --built`, `python3 -m unittest discover -s tests -v`
+and `python3 tests/browser_smoke.py` with the usual Chromium setup. The latter
+includes `tests/sampler_browser.py` and `tests/tail_browser.py`. Publish the
+sources to main via the existing Pages workflow and check the root picker,
+direct routes, comparison links and workshop on the deployed site.
+
+### Quick experiments
 
 - **Dial-up ’95** (`/phoneline/`) uses the three files and two rates in [Decade Box settings](https://github.com/jsdyer/decadebox/blob/main/web/settings.json). It rounds transfer time up to whole seconds. The existing postcard at `/dialup/` is independent.
 - **One more bowl** (`/ricebowls/`) reproduces [Meal Receipt’s October 2026 example](https://github.com/jsdyer/mealreceipt#readme) with the Canadian rice, egg and vegetable vectors v1458869937, v1353834290 and v1353834324. If updating the example, check the pack sizes, prices, source date, portions, static amounts and tests together. The link passes portions and leaves pantry stock local.

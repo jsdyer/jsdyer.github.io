@@ -80,3 +80,13 @@ h1 {max-width:27ch;font-size:clamp(2rem,5vw,3.3rem);text-wrap:balance}
   #tool-paths:has(#path-view h3)>p {display:none}
 }
 @media print {#tool-paths:has(#path-view:empty),.path-search,#path-count {display:none}}
+.storm-dial{margin-block:1.4rem;padding:clamp(12px,3vw,24px);background:linear-gradient(140deg,#163d52,#10263a);color:#f4f9ff;border-radius:.8rem}
+.storm-dial h3,.storm-dial label,.storm-dial p{color:inherit;margin-top:0}
+.storm-dial a{color:#9df1f6}
+#storm-track{display:block;width:100%;max-width:50rem;cursor:crosshair;margin:1rem auto}
+#storm-hour{width:100%;height:40px;accent-color:#ffcf6a;margin:0;padding:0}
+#storm-focus{display:block;color:#ffe4a3;font-weight:650;font-variant-numeric:tabular-nums}
+.storm-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.storm-actions button{min-height:44px;background:#e0f2ff;color:#142b3a;padding:.5rem .8rem;border:0;border-radius:.35rem}
+.storm-actions button:disabled{opacity:.58}
+.storm-dial :focus-visible{outline:3px solid #ffcf6a;outline-offset:3px}

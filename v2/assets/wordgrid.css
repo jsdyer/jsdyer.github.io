@@ -1,0 +1,9 @@
+#dd-wordgrid .xp{background:#fbedd1;color:#432a2e;--key:#6f3042;--pop:#ffb6a6}
+#dd-wordgrid #wg-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid #723646;background:#cdbba8;gap:1px;max-width:326px;width:100%;margin:auto}
+#dd-wordgrid #wg-board button{min-height:0;padding:0;aspect-ratio:1;display:grid;place-items:center;font:700 clamp(1rem,4.6cqw,1.36rem)/1 ui-monospace,monospace;background:#fffaf0;color:#38272c;border:0;border-radius:0}
+#dd-wordgrid #wg-board .wg-found{background:#b3debc;color:#16472c;text-decoration:underline}
+#dd-wordgrid #wg-board button[aria-pressed=true]{background:#7d2342;color:white}
+#dd-wordgrid #wg-board button:focus-visible{z-index:1}
+#wg-targets{display:flex;list-style:none;gap:.38rem .75rem;flex-wrap:wrap;justify-content:center;padding:0;margin:0;font:bold 1rem Georgia,serif}
+#wg-targets .wg-done{text-decoration:line-through;color:#206042}
+#dd-wordgrid .xp-row button{flex:auto}

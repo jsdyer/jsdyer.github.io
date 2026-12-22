@@ -65,7 +65,36 @@
  jump.append(label,select,random);
  score.before(search,jump);
  apply();
+ const panel=document.createElement('div'),progress=document.createElement('progress');
+ panel.className='quiz-progress';
+ progress.max=cards.length;
+ progress.setAttribute('aria-label','Questions answered');
+ const retry=document.createElement('button'),reset=document.createElement('button');
+ retry.type=reset.type='button';
+ reset.textContent='Start over';
+ panel.append(progress,retry,reset);
+ score.after(panel);
+ const missed=new Set(),restore=new Map();
  let answered=0,correct=0;
+ function update(){
+   score.hidden=panel.hidden=answered===0;
+   score.textContent=answered+' of '+cards.length+' answered · '+correct+' correct.';
+   progress.value=answered;
+   retry.disabled=missed.size===0;
+   retry.textContent='Retry missed ('+missed.size+')';
+ }
+ function restart(all){
+   const again=all?cards:[...missed];
+   for(const card of again)restore.get(card)();
+   answered=all?0:correct;
+   if(all)correct=0;
+   missed.clear();
+   filter.value='';apply();update();
+   visit(again[0].id);
+ }
+ retry.onclick=()=>restart(false);
+ reset.onclick=()=>restart(true);
+ update();
  for(const card of cards){
   const details=card.querySelector('details'), choices=document.createElement('div'),result=document.createElement('p');
   choices.className='choices';
@@ -86,8 +115,8 @@
     }
     result.textContent=(i===answer?'Correct. ':'You chose '+label+'. The answer is '+labels[answer]+'. ')+correct+' correct out of '+answered+' answered.';
     details.open=true;
-    score.hidden=false;
-    score.textContent=answered+' of '+cards.length+' answered · '+correct+' correct. Reload to play again.';
+    if(i!==answer)missed.add(card);
+    update();
    };
    choices.append(button);
   }
@@ -99,6 +128,13 @@
    if(cards.filter(c=>!c.hidden).length===1){filter.value='';apply()}
    random.click();
   };
+  restore.set(card,()=>{
+    delete card.dataset.done;
+    for(const b of choices.children){
+      b.removeAttribute('aria-disabled');b.classList.remove('right');
+    }
+    details.open=false;result.textContent='';next.hidden=true;
+  });
   choices.addEventListener('click',()=>{next.hidden=false});
   const permalink=document.createElement('a');
   permalink.href='#'+card.id;

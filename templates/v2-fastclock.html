@@ -1,0 +1,19 @@
+<section id="dd-fastclock" role="tabpanel" aria-labelledby="dd-tab-fastclock" hidden>
+  <div class="xp">
+    <div class="fc-case">
+      <div class="fc-faces"><div><small>REFERENCE</small><time>12:00:00</time></div><div><small>YOUR CLOCK</small><time id="fc-read">12:00:00</time></div></div>
+      <div class="fc-scale"><i></i></div>
+      <div class="fc-key"><span>Slow</span><span>On time</span><span>Fast</span></div>
+    </div>
+    <div class="xp-row"><label for="fc-rate"><span>Rate error <output for="fc-rate" id="fc-ppm">+1 ppm</output></span><input type="range" id="fc-rate" min="-20" max="20" step=".1" value="1"></label></div>
+    <div class="xp-row"><label for="fc-days"><span>Elapsed time <output id="fc-elapsed" for="fc-days">7 days</output></span><input type="range" id="fc-days" min="1" max="365" value="7"></label></div>
+    <div class="xp-row"><button type="button" id="fc-second">First full second</button><button type="button" id="fc-year">One year</button><button type="button" id="fc-sync">Zero error</button></div>
+    <p class="xp-status" id="fc-delta" role="status">After seven days the fast clock is 0.605 seconds ahead.</p>
+  </div>
+  <section class="dd-proof" aria-label="Why the clocks separate">
+    <h3>Why the clocks separate</h3>
+    <p>Start both clocks at noon. One part per million (ppm) adds one microsecond per second. Multiply days × 86,400 × ppm ÷ 1,000,000 for the offset. The pointer shows the rate, not elapsed time.</p>
+    <p>This simulation holds the rate constant, without network corrections or time changes. Clock Drift can analyse your own readings.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/clockdrift/">Plot measured offsets in Clock Drift</a><a href="https://coolcode.ca/clockdrift/model.mjs">Simulation model</a></div>
+  </section>
+</section>

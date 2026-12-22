@@ -1,0 +1,24 @@
+<section id="dd-starlines" role="tabpanel" aria-labelledby="dd-tab-starlines" hidden>
+  <div class="xp">
+    <div class="xp-row"><label>Absorption line<select id="sl-line"><option value="4">Helium · 4471 Å</option><option value="5">Hydrogen · Hγ</option></select></label><button type="button" class="xp-go" id="sl-fit">Try 14.39625 d</button></div>
+    <div class="sl-sky">
+      <div class="xp-small">Radial velocity · km/s</div>
+      <svg viewBox="0 0 448 230" role="img" aria-label="Trial orbital phase versus measured radial velocity">
+        <path stroke="#736f92" fill="none" d="M57 20H430M57 65H430M57 110H430M57 155H430M57 200H430M57 20V200M244 20V200M430 20V200"/>
+        <g fill="#f4ecff" font-size="17"><text x="4" y="27">+250</text><text x="33" y="116">0</text><text x="4" y="205">−250</text><text x="53" y="222">0</text><text x="167" y="222">Half an orbit</text><text x="420" y="222">1</text></g>
+        <g id="sl-marks"></g>
+      </svg>
+      <div class="xp-row xp-small"><span>● 1921–22</span><span>◆ Later plates</span></div>
+    </div>
+    <div class="xp-row"><label for="sl-period"><span>Trial period <output id="sl-days" for="sl-period">14.55 days</output></span><input type="range" id="sl-period" min="14" max="15" value="14.55" step="0.00025"></label></div>
+    <div class="xp-row"><button type="button" id="sl-rough">Try 14.4 d</button><button type="button" id="sl-reset">Reset</button></div>
+    <p role="status" id="sl-error" class="xp-status">Compare the trial phases with the published ones.</p>
+  </div>
+  <section class="dd-proof" aria-label="How the orbit is folded">
+    <h3>How the orbit is folded</h3>
+    <p>Start at plate 6953’s published phase. Divide the elapsed days by the trial period, add the starting phase and keep the fractional part. The mean gap is the shorter way around the cycle, averaged over 19 plates. It measures agreement with the published phases, not an independent orbital fit.</p>
+    <p>© 2024 T. J. Davidge, <a href="https://doi.org/10.3847/1538-3881/ad9389">Old Dogs, New Tricks: Re-examining Photographic Spectra of Plaskett’s Star</a>, <i>The Astronomical Journal</i> 169, 46 (2025). Tables 1 and A2, joined and plotted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <div class="dd-proof-links"><a id="sl-link" href="https://coolcode.ca/plaskettplates/">See all 19 plates in Plaskett Plates</a><a href="https://nrc-publications.canada.ca/eng/view/ft/?id=a38f0dcb-b0fd-45cd-a3f8-34470ec1a8f2#page=23">Table A2</a><a href="https://coolcode.ca/field-notes/plaskett-plate-dates/">The date puzzle</a></div>
+  </section>
+  <script type="application/json">{{EXAMPLE_DATA}}</script>
+</section>

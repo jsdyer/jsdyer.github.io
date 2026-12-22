@@ -89,3 +89,25 @@ python3 scripts/check_integration.py --built
 ```
 
 Review the duplex sheets and QR links, phone layouts, answers and charts. Keep the ten print downloads on the index accessible without scripts. Publish reviewed updates on main, then verify the public articles, PDFs, CSVs, map, sample JSON, share images, search, topics, feeds and dated sitemap.
+
+## Finding and trying stories
+
+The archive enhances each `article.entry` in `field-notes/index.html`.
+Keep the heading link, summary and entry metadata. The activity filter
+associates each local download in `#activities` with its article directory.
+Check `/field-notes/?sheets=1` and `/field-notes/?find=Shubenacadie`.
+The random button chooses among the current results. Search stays local.
+
+The optional `data-try-note` sections use `field-notes/try.js` and
+`field-notes/try.css`. The egg calculator uses whole cartons at entered
+prices. The weather example reads the four rows of its 42-day comparison.
+The stamp and plate activities load the existing sibling CSV files with
+plain unquoted fields. After editing a source, check the schema and article
+totals. At 100 cents compare the best exact order with orders costing up
+to 100 cents. Check plate 6953 against all three date conventions. The
+original tables and downloads remain available without JavaScript.
+
+Build with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`
+from the repository root. See `tests/tail_browser.py` for the browser checks.
+Publish through main and verify the archive, both CSV requests and each
+interactive story after Pages deploys.

@@ -1,0 +1,7 @@
+#dd-buoytrail .xp{background:linear-gradient(150deg,#0b425a,#081f32);--key:#104159;--pop:#ffcb67;color:#dcf4f6}
+#dd-buoytrail svg{background:#092f44;border:1px solid #467588;border-radius:9px}
+#dd-buoytrail text{fill:#d9f7fa;font:600 17px monospace}
+.bt-stats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;font-size:.83rem}
+.bt-stats b{display:block;font:700 clamp(1.2rem,5cqw,1.7rem) monospace;color:#78f9e8}
+.bt-stats span+span b{color:#ffce73}
+#dd-buoytrail #bt-caption{font-size:.87rem}

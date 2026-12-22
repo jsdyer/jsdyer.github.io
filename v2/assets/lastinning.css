@@ -1,0 +1,13 @@
+#dd-lastinning .xp{background:#143c32;--key:#17352a;--pop:#ffda80;color:#fff2cf}
+.li-park{background:repeating-linear-gradient(0deg,#0f2822 0 3px,#142e27 3px 5px);border:4px double #e2cc9e;padding:12px 7px 8px;box-shadow:0 5px #0a241e}
+.li-beams{height:6px;background:radial-gradient(circle,#fff2a7 2px,transparent 3px) 0 0/12px 6px;filter:drop-shadow(0 0 4px #ffc032)}
+.li-score{display:flex;align-items:center;justify-content:space-evenly;margin:.8rem auto;font:bold clamp(1rem,5.5cqw,1.85rem) Georgia,serif}
+.li-score b{color:#ffca63;font:700 clamp(2rem,10cqw,4rem) ui-monospace,monospace;line-height:1;text-shadow:0 0 13px #eebb495c}
+.li-score i{width:6%;aspect-ratio:1;transform:rotate(45deg);background:#bd8655;border:2px solid ivory}
+.li-park table{table-layout:fixed;border-collapse:collapse;width:100%;font:700 clamp(.72rem,3.5cqw,1.08rem) ui-monospace,monospace;color:#f8f3da}
+.li-park :is(th,td){border:1px solid #436456;text-align:center;padding:.38rem 0}
+.li-park th:first-child{width:3em}
+.li-park thead{color:#9ec8ac}
+.li-park .li-lit{color:#302319;background:#ffdc74}
+#dd-lastinning #li-next{flex:1}
+#dd-lastinning #li-status{min-height:2.8em}

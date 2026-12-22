@@ -1,0 +1,6 @@
+#dd-chargecurve .xp{background:linear-gradient(#4a5150,#292f34);--key:#22282b;--pop:#ffcb68;color:#fff6e2}
+.cv-scope{background:radial-gradient(#0d362e,#061e1a);padding:.8rem;border:6px solid #272b29;box-shadow:0 1px #91978d;border-radius:1.25rem;color:#bafadc}
+.cv-scope .xp-row{justify-content:space-between}
+#cv-live{font-size:1rem}
+#cv-dot,#cv-curve{filter:drop-shadow(0 0 3px #6affb890)}
+#dd-chargecurve #cv-run{flex:1}
