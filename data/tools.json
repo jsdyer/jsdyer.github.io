@@ -6368,9 +6368,27 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax to Alderney against the return direction on weekdays. Expand the hourly figures to see how many dates contributed to each average, or download the comparison as CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type."
+      "note": "Compare Halifax to Alderney against the return direction on weekdays. Expand the hourly figures to see how many dates contributed to each average, or download the comparison as CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type. The weekday comparisons use defined commute hours. Open a figure to compare the return trip or check how many dates contributed. The weekend guide separates Saturdays and Sundays."
     },
-    "task_label": "Halifax and Vancouver Ferry Passenger Counts"
+    "task_label": "Halifax and Vancouver Ferry Passenger Counts",
+    "use_cases": [
+      {
+        "path": "hours/alderney-weekdays/",
+        "title": "Alderney ferry weekday rush hours in Halifax"
+      },
+      {
+        "path": "hours/alderney-weekends/",
+        "title": "Halifax to Alderney ferry on Saturdays and Sundays"
+      },
+      {
+        "path": "hours/seabus-summer/",
+        "title": "Vancouver SeaBus passenger peaks in summer"
+      },
+      {
+        "path": "hours/woodside-weekdays/",
+        "title": "Woodside ferry morning and afternoon passenger counts"
+      }
+    ]
   },
   {
     "id": "welllayers",
@@ -20702,8 +20720,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas."
-    }
+      "note": "Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas. Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over."
+    },
+    "use_cases": [
+      {
+        "path": "rpm/bryan-adams/",
+        "title": "Bryan Adams number-one singles in Canada’s RPM charts"
+      },
+      {
+        "path": "rpm/christmas-number-ones/",
+        "title": "Christmas number ones in Canada, 1964–1999"
+      },
+      {
+        "path": "rpm/longest-number-one-runs/",
+        "title": "Longest number-one runs on Canada’s RPM singles chart"
+      },
+      {
+        "path": "rpm/returns-to-number-one/",
+        "title": "Songs that returned to number one in Canada"
+      }
+    ]
   },
   {
     "id": "signalrelics",
@@ -28239,8 +28275,26 @@
     "sync_manifest": true,
     "task_label": "Compare fridge running costs",
     "readme": {
-      "note": "Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench. If A is your current fridge, send the two label ratings to Repair Receipt and enter a quote there. Swap A and B to reverse their roles and the purchase price difference."
-    }
+      "note": "For a worked example, compare the two Frigidaire FFHT1820V ratings and see how the ice maker changes which record applies. Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench. If A is your current fridge, send the two label ratings to Repair Receipt and enter a quote there. Swap A and B to reverse their roles and the purchase price difference."
+    },
+    "use_cases": [
+      {
+        "path": "compare/fisher-paykel-rf210/",
+        "title": "Fisher & Paykel RF210ADJX1 vs RF210ADX1 energy cost"
+      },
+      {
+        "path": "compare/frigidaire-ffht1820v/",
+        "title": "Frigidaire FFHT1820V ice maker and annual electricity use"
+      },
+      {
+        "path": "compare/mini-fridge-4-4/",
+        "title": "How much electricity does a 4.4 cubic foot mini fridge use?"
+      },
+      {
+        "path": "compare/side-by-side-25-6/",
+        "title": "25.6 ft³ side-by-side refrigerators compared by width and energy use"
+      }
+    ]
   },
   {
     "id": "enforcementledger",
@@ -28943,8 +28997,26 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change. Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled."
-    }
+      "note": "Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change. Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled. Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart."
+    },
+    "use_cases": [
+      {
+        "path": "lists/luna-vs-charlie/",
+        "title": "When did Luna overtake Charlie in Toronto?"
+      },
+      {
+        "path": "lists/shared-cat-dog-names/",
+        "title": "Names shared by Toronto cats and dogs in 2025"
+      },
+      {
+        "path": "lists/toronto-cat-names-2025/",
+        "title": "Toronto’s top 25 cat names in 2025"
+      },
+      {
+        "path": "lists/toronto-dog-names-2025/",
+        "title": "Toronto’s top 25 dog names in 2025"
+      }
+    ]
   },
   {
     "id": "businesssurvival",
@@ -32215,8 +32287,26 @@
     "sync_manifest": true,
     "task_label": "Compare Canadian Glacier Gains and Losses",
     "readme": {
-      "note": "Peyto Glacier gained mass in 8 of 60 reported years from 1966 to 2025. Compare Peyto with Place Glacier to see how a gap in 2014 changes the years used for their averages."
-    }
+      "note": "Peyto Glacier gained mass in 8 of 60 reported years from 1966 to 2025. Compare Peyto with Place Glacier to see how a gap in 2014 changes the years used for their averages. Read the annual tables to see which years were missing at Athabasca, when Peyto last gained mass or when the signs differed at Helm and Place. Select a year to open its investigators’ notes."
+    },
+    "use_cases": [
+      {
+        "path": "records/athabasca-glacier/",
+        "title": "Athabasca Glacier mass loss by year"
+      },
+      {
+        "path": "records/helm-and-place/",
+        "title": "Helm and Place glaciers in B.C. compared year by year"
+      },
+      {
+        "path": "records/meighen-and-devon/",
+        "title": "Meighen and Devon ice caps in the 2011 melt year"
+      },
+      {
+        "path": "records/peyto-glacier/",
+        "title": "When did Peyto Glacier last gain mass?"
+      }
+    ]
   },
   {
     "id": "benchmarkwalk",
@@ -33086,8 +33176,26 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive."
-    }
+      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive. The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived."
+    },
+    "use_cases": [
+      {
+        "path": "gardens/fort-langley-july/",
+        "title": "Fort Langley rain barrels in July, 2024 to 2026"
+      },
+      {
+        "path": "gardens/halifax-watering-demand/",
+        "title": "Halifax rain barrel calculator for daily garden watering"
+      },
+      {
+        "path": "gardens/toronto-overflow/",
+        "title": "Toronto rain barrel overflow on July 16, 2024"
+      },
+      {
+        "path": "gardens/vancouver-roof-area/",
+        "title": "Vancouver rain barrels compared with a larger roof catchment"
+      }
+    ]
   },
   {
     "id": "plaskettplates",
