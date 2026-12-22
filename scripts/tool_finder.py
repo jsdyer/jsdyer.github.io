@@ -18,6 +18,7 @@ import public_questions
 # Only alternate names that aren't reliably present in titles. Keys alone
 # never publish a destination. Retired tools drop out with the catalogue.
 ALIASES = {
+    "telecompulse": ("ITU",),
     "ix-ledger": ("IX", "IXP", "TorIX", "internet exchange", "peering", "CIRA", "RIPE K-root", "Nutrien", "OVHcloud"),
     "anycastcompass": ("K-root", "anycast", "DNS root server"),
     "carecompass": ("daycare", "day care", "childcare", "child care"),
