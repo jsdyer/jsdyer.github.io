@@ -3,7 +3,7 @@
 Search 295 physical pages from 28 issues of Statistics Canada’s *The Daily*, published from July 2001 to September 2013. Topics include internet access, population, housing, migration, employment, prices and travel. Each PDF preserves the complete publication, including unrelated releases from the same day.
 
 <!-- coolcode:guide -->
-Browse originals by publication year and choose Read pages to search within one issue. Open the reading room to compare how many young adults lived with their parents in 2006 and 2011. Choose any two public pages, read the original reports side by side and share the pair. Filter whole issues by topic or select a date in the matching-page chart. Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open either original PDF by page. In the 2003 activity table, compare weather searches in the Northwest Territories with Canada or choose any two areas. Asterisks identify estimates Statistics Canada flagged for their smaller samples.
+Compare two phrases such as dial-up and cable across selected issues of The Daily. Inspect the pages behind a match, search a single issue or browse by publication year. The reading room pairs original reports, including the counts of young adults living with their parents in 2006 and 2011.
 <!-- /coolcode:guide -->
 
 [Open Archive Shelf](https://coolcode.ca/archive-shelf/) · [Read the field note](https://coolcode.ca/field-notes/finding-the-dial-up-page/)
@@ -36,3 +36,20 @@ python3 tools/archive-shelf/build_public_index.py --check
 ```
 
 Search reports the number of pages examined. A search for **cat** matches the **Cat. no.** printed in Statistics Canada’s recurring catalogue label. Select **Exclude printed catalogue labels** to search the remaining text. The original PDF and full page transcript always preserve the printed label. This option carries through to public search links and JSON exports.
+
+### Phrase comparison
+
+On the public landing page compare two phrases, for example **dial-up** and
+**cable**. Select an issue tile or its date, then check the physical PDF page
+for each first match. The two-page link picks a different matching page for
+the second phrase where possible. Counts refer to extracted pages containing
+each phrase, regardless of repetitions, excluding the standard catalogue
+line. Only selected issues are included. A shared issue does not imply that
+the topics appeared in the same article.
+
+The comparison in `press.js` follows the existing public page index and
+phrase matcher. Use the issue refresh procedure above. Check the date range,
+a no-match pair and both PDF links after refreshing. No private file or typed
+comparison is sent to the server. Run the repository build, then
+`python3 tests/browser_smoke.py`. Publish the tracked source through main
+and recheck the public comparison at /archive-shelf/.

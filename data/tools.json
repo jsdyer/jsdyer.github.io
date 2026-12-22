@@ -32,7 +32,7 @@
       "detail": "Upstream container guides supply the images, ports and data paths. The planner estimates memory for your selections."
     },
     "readme": {
-      "note": "Plan a media server or monitoring stack from 12 services, change ports and storage, and reopen the exported Compose file later. If two services use the same host port, preview the suggested local address beside the second service. Apply or undo the change before exporting. The planner checks only the selected services."
+      "note": "Plan a media server or monitoring stack from 12 services. Test a memory spike on one service or the whole selection and see which host size fits. Resolve port conflicts, choose storage and reopen the exported Compose file later."
     },
     "task_label": "Homelab Docker Compose Planner"
   },
@@ -151,7 +151,7 @@
       "install_detail": "The Linux edition indexes your own PDF newsletters in a local SQLite database."
     },
     "readme": {
-      "note": "Browse originals by publication year and choose Read pages to search within one issue. Open the reading room to compare how many young adults lived with their parents in 2006 and 2011. Choose any two public pages, read the original reports side by side and share the pair. Filter whole issues by topic or select a date in the matching-page chart. Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open either original PDF by page. In the 2003 activity table, compare weather searches in the Northwest Territories with Canada or choose any two areas. Asterisks identify estimates Statistics Canada flagged for their smaller samples."
+      "note": "Compare two phrases such as dial-up and cable across selected issues of The Daily. Inspect the pages behind a match, search a single issue or browse by publication year. The reading room pairs original reports, including the counts of young adults living with their parents in 2006 and 2011."
     },
     "task_label": "Canadian Statistics Archive Search",
     "use_cases": [

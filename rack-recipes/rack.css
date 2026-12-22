@@ -135,3 +135,21 @@ summary { font-size: 1.02rem; color: var(--pine); }
 .port-help button { margin-top:.5rem; min-height:44px; color:white; background:var(--pine); border:1px solid var(--pine); }
 .port-help button:hover, .port-help button:focus-visible { color:var(--pine); background:var(--acid); }
 .service-settings input[aria-invalid=true] { border:2px solid #9d380b; }
+#load-test{background:linear-gradient(130deg,#142925,#213e38);color:#f6f7db;padding:clamp(.85rem,2vw,1.2rem);border-radius:10px;margin-top:1.2rem;box-shadow:inset 0 0 0 1px #415958}
+#load-test h3{font:700 1.25rem var(--sans);margin:0 0 .6rem;color:#eff8bc}
+#load-test label{display:block;color:inherit;font-size:.95rem;margin:.65rem 0}
+#load-test select,#load-test button{border:1px solid #94b2a4;color:#f5f9e0;background:#18372d;font-size:1rem;max-width:100%;min-height:44px;padding:.5rem;border-radius:.32rem;white-space:normal}
+#load-test select{width:100%;display:block;margin-top:.3rem}
+#load-test input{display:block;width:100%;margin:0;padding:0;min-height:44px;accent-color:#d4ed89}
+#load-test .load-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.55rem 0}
+#load-test button:not(:disabled):hover{color:#142925;background:#d6ed8b}
+#load-test button:disabled{opacity:.6}
+#load-test :focus-visible{outline-color:#ffde70}
+#load-test p{font:400 .93rem/1.5 var(--sans);color:inherit;margin:.5rem 0}
+#burst-answer{font:700 1rem/1.45 var(--mono);color:#d6ed8b}
+#burst-answer.too-big{color:#ffb08b}
+#burst-meter{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;padding:.45rem;background:#101a17;border-radius:4px;margin:0 0 .75rem}
+#burst-meter i{background:#31443a;height:1.5rem}
+#burst-meter .reserved{background:#92c8dd}
+#burst-meter .normal{background:#b7df79}
+#burst-meter .spike{background:#ffad69}

@@ -1,0 +1,163 @@
+"""The same ten visitor tasks on the built site, including cross-tool links."""
+from playwright.sync_api import expect
+
+
+def check_records_in_motion(browser, base):
+    p = browser.new_page(viewport={'width': 320, 'height': 850}, has_touch=True)
+    errors = []
+    p.on('pageerror',lambda e: errors.append(str(e)))
+
+    def fits():
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'),p.url
+
+    def visit(path, ready):
+        p.goto(base+path)
+        expect(p.locator(ready)).to_be_visible()
+        fits()
+
+    def story(name):
+        visit('/field-notes/'+name+'/#experiment','#experiment .lab-body button >> nth=0')
+
+    def read(selector, text):
+        expect(p.locator(selector)).to_contain_text(text)
+
+    try:
+        visit('/field-notes/?interactive=1','#note-finder')
+        expect(p.locator('article.entry:visible')).to_have_count(p.locator('article.entry .try-this').count())
+        p.check('#note-finder input[type=checkbox]')
+        assert p.locator('article.entry:visible .note-sheet').count()>=3
+        p.click('[data-clear]')
+        expect(p.locator('[data-labs]')).to_have_attribute('aria-pressed','false')
+
+        story('uda-r-corkum-1927-august-gale')
+        p.tap('#near')
+        read('#gale-time','25 Aug · 03:00')
+        read('#gale-km','364 km')
+        assert 'fix=1927-08-25T03:00:00Z' in p.get_attribute('#fix-record','href')
+        p.tap('#zoom')
+        p.press('#gale-step','Home')
+        read('#fix-index','1 / 89')
+        p.tap('#sail')
+        expect(p.locator('#sail')).to_have_text('Pause')
+        p.tap('#near')
+        fits()
+
+        story('newfoundland-radio-shack-model-100')
+        read('#balance','$1.00 left')
+        p.locator('#cart>div').nth(2).locator('button').last.click()
+        p.select_option('#basis','annual')
+        read('#balance','$3.78 left')
+        p.locator('#cart>div').nth(2).locator('button').first.click()
+        p.locator('#cart>div').nth(3).locator('button').last.click()
+        read('#balance','$6.22 over')
+        p.select_option('#basis','May to November')
+        read('#balance','$21.46 left')
+        p.select_option('#region','Newfoundland and Labrador')
+        p.tap('#empty')
+        read('#subtotal','$0.00')
+        fits()
+
+        story('toronto-bike-share-world-series-game-7')
+        p.tap('#rush')
+        read('#counts','374 in the last 5 min')
+        p.tap('#finish')
+        read('#counts','2,520')
+        read('#counts','381')
+        p.select_option('#scope','Bremner_Rees_trip_starts')
+        read('#counts','88 starts')
+        p.select_option('#night','2025-11-01')
+        read('#counts','14 starts')
+        fits()
+
+        story('comox-herring-three-beaches')
+        p.tap('#wide-gap')
+        expect(p.locator('#season')).to_have_value('2012')
+        read('#shoal-result','1 of 3')
+        read('#shoal-result','14 days')
+        p.tap('#all-sign')
+        read('#shoal-result','3 of 3')
+        p.tap('#together')
+        read('#shoal-result','share a date')
+        fits()
+
+        story('quebec-electricity-montreal-eclipse')
+        read('#e-rank','2 of 210')
+        p.tap('#quiet')
+        read('#e-date','2025')
+        read('#e-mw','0.82 MW')
+        p.tap('#mondays')
+        read('#e-rank','1 of 30')
+        read('#e-demo','2.73 MW')
+        p.tap('#full')
+        read('#e-demo','120.00 MW')
+        fits()
+
+        story('halifax-fungi-and-rain')
+        read('#f-today','62 reports')
+        p.tap('#f-remove')
+        read('#f-today','5 reports')
+        p.tap('#wet')
+        read('#f-today','52.6 mm')
+        p.select_option('#f-month','2025-09')
+        expect(p.locator('#calendar button')).to_have_count(30)
+        p.tap('#busy')
+        fits()
+
+        visit('/archive-shelf/','#press')
+        assert p.locator('#press-strip button').count()==p.locator('#press-date option').count()
+        p.fill('#phrase-b','nothinglike987654321')
+        expect(p.locator('#press-both')).to_be_disabled()
+        p.click('[data-phrases="women|men"]')
+        expect(p.locator('#press-both')).to_be_enabled()
+        p.click('#press-both')
+        assert '#page=' in p.locator('#press-answer a').first.get_attribute('href')
+        p.press('#press-strip [aria-pressed=true]','ArrowRight')
+        fits()
+        p.select_option('#collection','local')
+        expect(p.locator('#press')).to_be_hidden()
+
+        visit('/rack-recipes/','#load-test')
+        p.select_option('#ram','2')
+        original=p.locator('#preview').inner_text()
+        p.fill('#burst-pct','300')
+        read('#burst-answer','over')
+        p.tap('#burst-normal')
+        assert p.locator('#preview').inner_text()==original
+        p.select_option('#burst-service',index=1)
+        p.tap('#burst-edge')
+        read('#burst-answer','free')
+        fits()
+
+        visit('/connections/orion/','#or-overlap')
+        read('#or-window','31 of 91')
+        expect(p.locator('#or-bands .both .clear').first).to_have_css('background-color','rgb(255, 206, 123)')
+        p.tap('#or-first')
+        expect(p.locator('#or-time')).to_have_value('35')
+        read('#or-now','Both clear')
+        p.fill('#or-limit','45')
+        read('#or-window','0 of 91')
+        expect(p.locator('#or-first')).to_be_disabled()
+        p.tap('#or-best')
+        p.goto(p.get_attribute('#or-link','href'))
+        expect(p.locator('#or-limit')).to_have_value('45')
+        p.tap('[data-mode=clock]')
+        read('#or-window','matching clock times')
+        fits()
+
+        visit('/topics/how-canada-works/riversection/','#float-course')
+        p.tap('#river-bank')
+        read('#river-passed','550 m³')
+        p.fill('#speed','0')
+        read('#river-mid','No finish')
+        read('#river-passed','50 m³')
+        p.fill('#speed','0.4')
+        read('#river-race','tie')
+        p.fill('#deep','1')
+        read('#river-race','tie')
+        read('#river-passed','150 m³')
+        p.click('#river-zero')
+        read('#river-passed','0 m³')
+        fits()
+        assert not errors,errors
+    finally:
+        p.close()

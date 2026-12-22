@@ -127,3 +127,18 @@ See the local README for the source. Both interactions are exercised by
 `tests/tail_browser.py` through `python3 tests/browser_smoke.py` after
 `python3 scripts/build.py`. Publish the source with the main Pages workflow
 and check both comparison routes against the deployed data.
+
+### Orion clearance
+
+The Langley and Halifax view at /connections/orion/ compares all 91
+selectable six-minute samples in the December 20–21, 2026 example.
+An altitude at least as high as the chosen clearance passes the test.
+First overlap uses the earliest qualifying pair. Highest shared view
+maximizes the smaller altitude, regardless of clearance. Compare the
+same instant with the same clock time, and check the shared link retains
+the mode, time and clearance. The horizon is hypothetical.
+
+Keep the selected offsets and the sample grid aligned when refreshing
+`orion/samples.json`. Run `tests/test_orion.py` with unittest discovery
+and the catalogue browser checks before publishing via main. Verify a
+zero-overlap view and both tool links after deployment.

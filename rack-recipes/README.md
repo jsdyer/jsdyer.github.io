@@ -3,7 +3,7 @@
 A browser-based Compose planner for a small Linux homelab. Choose among twelve services for a media library, monitoring, development and personal records, budget RAM, assign host ports and choose where each service stores its data. Copy or download the generated YAML. Recipe files stay on your device. You can share selected settings by link.
 
 <!-- coolcode:guide -->
-Plan a media server or monitoring stack from 12 services, change ports and storage, and reopen the exported Compose file later. If two services use the same host port, preview the suggested local address beside the second service. Apply or undo the change before exporting. The planner checks only the selected services.
+Plan a media server or monitoring stack from 12 services. Test a memory spike on one service or the whole selection and see which host size fits. Resolve port conflicts, choose storage and reopen the exported Compose file later.
 <!-- /coolcode:guide -->
 
 ## Try it
@@ -54,3 +54,20 @@ Edit the `services` array in `recipe.js` to update images, host/container ports,
 - [FreshRSS Docker guide](https://github.com/FreshRSS/FreshRSS/blob/edge/Docker/README.md) and [Compose example](https://github.com/FreshRSS/FreshRSS/blob/edge/Docker/freshrss/docker-compose.yml)
 - [linkding installation and first-user setup](https://linkding.link/installation/)
 - [Uptime Kuma Compose example](https://github.com/louislam/uptime-kuma/blob/master/compose.yaml) and [installation notes](https://github.com/louislam/uptime-kuma#-how-to-install)
+
+### Temporary memory use
+
+In Memory budget, use the spike control to raise one service or the full
+selection by 0–300%. Extra memory is rounded up to whole MiB before adding
+the normal service estimates and the fixed host reserve. Go to limit finds
+the highest whole percentage that fits within slider range. The host
+suggestion rounds up to the first listed size. For example, a combined
+896 MiB of services with a 50% spike needs 2,368 MiB with the reserve.
+The controls are for exploration and do not set limits in Compose. They
+stay outside the exported plan and restore links.
+
+Update light-use estimates in `recipe.js`. The spike panel uses the same
+list and the host selector in `index.html`. Run `python3 scripts/build.py`
+and `python3 tests/browser_smoke.py` at the repository root, publish via
+the main Pages workflow and verify the deployed /rack-recipes/ page with
+an over-budget example and an unchanged Compose preview.

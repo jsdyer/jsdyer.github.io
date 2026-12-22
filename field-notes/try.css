@@ -34,3 +34,7 @@
   #note-finder .nf-line label{flex-basis:100%}
   #note-finder .nf-line button{flex:1 1 auto;padding-inline:.5rem}
 }
+.entry-meta .try-this:not([hidden]){display:block;width:fit-content;color:#164e45;font-weight:bold;margin:.38rem 0}
+#note-finder [data-labs]{border-style:dashed}
+#note-finder [data-labs][aria-pressed=true]{border-style:solid}
+@media(max-width:560px){#note-finder .nf-line [data-labs]{flex-basis:100%}}

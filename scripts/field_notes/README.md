@@ -111,3 +111,30 @@ Build with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`
 from the repository root. See `tests/tail_browser.py` for the browser checks.
 Publish through main and verify the archive, both CSV requests and each
 interactive story after Pages deploys.
+
+## Six interactive records
+
+The Field Notes shelf recognizes an interactive article by its direct
+`a.try-this` link to `#experiment`. Keep the original text, download links
+and sources intact. Check `/field-notes/?interactive=1` together with the
+printable filter. For a new activity use a matching section and module
+beside the article. The shared `field-notes/experiments.js` loader expects
+non-empty, unquoted CSV rows with the published header. Keep additions
+compatible or update the reader before changing those files.
+
+| Article | Local source | Check after an edit |
+| --- | --- | --- |
+| The 1927 gale | storm-1927-08.csv | The storm bearing and the published radius use the same Sable Island reference. The nearest recorded centre is 364 km away. |
+| Two Model 100s | radio-shack.csv, computer-budgets.csv | The two-portable purchase leaves one dollar before adjustment. Vary the CPI period with the third computer in the basket. |
+| Game 7 | game7.csv | Compare November 2 and 9 at 01:00 for the city and the station independently. |
+| Comox herring | comox-seasons.csv | Only complete seasons appear. Check 2012 against a three-way tie and open the site record. |
+| Montréal eclipse | april.csv | Rank by absolute change, retaining the signed reading. The optional rectangular pulse is a hypothetical time average. |
+| Halifax fungi | halifax-fungi.csv | Calendar dates come from the nine complete months. The toggle removes matching records, keeping the same days. |
+
+Keep the original article reproduction procedures and frozen editions.
+Refresh each CSV and its visible figures together. Run
+`python3 scripts/check_integration.py`, `python3 scripts/build.py`,
+`python3 scripts/check_integration.py --built` and the catalogue unit and
+browser suites. Publish sources on main and check each experiment and
+download on CoolCode after the Pages workflow finishes. No scheduled job,
+credentials, new public tool or registry entry is involved.

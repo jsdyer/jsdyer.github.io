@@ -10,6 +10,27 @@
       <button data-i="60">Midnight</button><button data-i="90">3 am</button>
       <a id="or-link" href="?">Link to this view</a>
     </div>
+    <section id="or-overlap" aria-labelledby="or-heading">
+      <h2 id="or-heading">Can both observers clear the rooftops?</h2>
+      <p>Set the same minimum altitude in both cities. Tap a band or move the time slider above. Gold marks the samples where M42 reaches that height in both skies.</p>
+      <label>Clearance · <output id="or-limit-label" for="or-limit"></output>
+        <input type="range" id="or-limit" min="0" max="45" value="20" step="1"></label>
+      <div id="or-bands" aria-hidden="true">
+        Langley<div class="slots"></div>
+        Halifax<div class="slots halifax"></div>
+        Both<div class="slots both"></div>
+        <div class="edge"><span>6 pm</span><span>9 pm</span><span>12 am</span><span>3 am</span></div>
+      </div>
+      <small id="or-scale"></small>
+      <p id="or-window"></p>
+      <output id="or-now"></output>
+      <div class="or-row">
+        <button id="or-first">First overlap</button>
+        <button id="or-best">Highest shared view</button>
+        <button id="or-clear">Clear horizon</button>
+      </div>
+      <p>“Highest” maximizes the lower of the two altitudes. These are six-minute samples from December 20–21, 2026. The dashed horizontal lines show your threshold. Actual obstructions, weather and sky brightness can vary.</p>
+    </section>
   </div>
   <div id="or-panels">
     <p>At 7 pm in Langley, M42 is 2.2° below the eastern horizon. At that same instant it is 10 pm in Halifax and M42 is 34.0° above the southeastern horizon.</p>
