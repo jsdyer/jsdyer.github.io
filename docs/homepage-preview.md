@@ -120,6 +120,12 @@ test the return to the wall. Use the normal build and preview checks below.
 
 Edit opening questions, exhibit order and picker groups in `scripts/home_preview.py`. Each new exhibit has a template in `templates/v2-<slug>.html` and a script and stylesheet in `v2/assets/`. The selected example is rendered in the page HTML, so its data and source are visible with JavaScript disabled. The build packages each of the twelve new exhibits separately. Switching to one fetches its panel, CSS and script on demand. Some panels also fetch a saved dataset when mounted. The build gives each panel bundle, script and stylesheet a content-based filename.
 
+A download failure offers a retry in the panel and a direct page link.
+Keep element IDs unique across the whole desk and query controls inside
+their panel. Multiple visits can keep every panel in the document.
+`check_all_visuals` in `tests/fresh_visuals_browser.py` exercises the full
+picker at 320 pixels and checks widths, slider labels and duplicate IDs.
+
 Run the following imports from the hub checkout when refreshing a source. Replace the example paths with reviewed local checkouts or build output. The ordinary hub build uses the committed extracts.
 
 ```sh
@@ -389,7 +395,12 @@ local date, including today. The banner updates on load, when the tab becomes
 visible and within 30 seconds of local midnight. On December 25 it gives a
 Christmas greeting. On December 26 it offers the Boxing Day comparison. On
 December 27 it counts down to New Year’s Day. This is a selection of Canadian
-occasions. Refer visitors to Holiday Clock for provincial and observed days off.
+occasions, international observances and informal theme days. A smaller
+occasion with another one following it also shows a link to the next major
+holiday. For example, January 2 counts down to World Braille Day with
+World Logic Day up next and Valentine’s Day available for planning. The
+Christmas guide stays accessible during the late autumn activities.
+Refer visitors to Holiday Clock for provincial and observed days off.
 
 The [workshop](https://coolcode.ca/topics/holiday-workshop/#calendar) is a
 static topic guide with one activity per occasion. All dates are calculated
@@ -402,7 +413,9 @@ To add an occasion, give it a stable fragment ID, name, annual date function,
 activity title, introduction and colour in `assets/christmas-season.js`.
 Use calendar dates represented by UTC midnight to avoid clock-change errors.
 Add the corresponding symbol in `assets/holiday-stamps.svg` and a renderer
-under that ID in `topics/holiday-workshop/activities.js` or `art.js`.
+under that ID in `topics/holiday-workshop/activities.js`, `art.js` or
+`occasions.js`. For a theme day include its reference link in the last
+field of the calendar entry. This also marks it for the planning link.
 Update the calendar notes, date fixtures in `tests/holiday-workshop.test.mjs`
 and the interaction in `tests/christmas_browser.py`. Check same-day events,
 year rollover, printing and the narrow screen layout.

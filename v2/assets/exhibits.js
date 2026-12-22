@@ -37,12 +37,18 @@
       style.onerror = reject;
       document.head.append(style);
     });
-    const [response] = await Promise.all([fetch(new URL(files.panel, assets)), styled]);
-    if (!response.ok) throw new Error('Visual unavailable');
-    const fragment = document.createElement('template');
-    fragment.innerHTML = await response.json();
-    const panel = fragment.content.firstElementChild;
-    if (panel?.id !== placeholder.id) throw new Error('Unexpected visual');
+    let panel;
+    try {
+      const [response] = await Promise.all([fetch(new URL(files.panel, assets)), styled]);
+      if (!response.ok) throw new Error('Visual unavailable');
+      const fragment = document.createElement('template');
+      fragment.innerHTML = await response.json();
+      panel = fragment.content.firstElementChild;
+      if (panel?.id !== placeholder.id) throw new Error('Unexpected visual');
+    } catch (error) {
+      style.remove();
+      throw error;
+    }
     for (const node of panel.querySelectorAll('[src^="./assets/"]')) {
       node.src = new URL(node.getAttribute('src'), visualRoot);
     }
@@ -54,7 +60,7 @@
     script.src = new URL(files.js, assets);
     await new Promise((resolve, reject) => {
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = () => { script.remove(); style.remove(); reject(new Error('Visual unavailable')); };
       document.head.append(script);
     });
   }
@@ -71,7 +77,23 @@
       link.textContent = 'Open ' + tab.textContent + ' directly';
       const message = document.createElement('p');
       message.className = 'visual-noscript';
-      message.append('The interactive controls could not load. ', link);
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.dataset.retryVisual = '';
+      retry.className = 'dd-play';
+      retry.textContent = 'Try again';
+      message.setAttribute('role','status');
+      message.append('The interactive controls could not load.', document.createElement('br'), retry, link);
+      retry.onclick = async () => {
+        const keyboard = document.activeElement === retry;
+        if (keyboard) panel.focus({preventScroll:true});
+        panel.dataset.pendingPanel = '';
+        message.textContent = 'Loading ' + tab.textContent + '…';
+        requested.delete(slug);
+        await openVisual(tab);
+        if (keyboard && tab === active && document.activeElement === document.body)
+          activePanel().focus({preventScroll:true});
+      };
       delete panel.dataset.pendingPanel;
       panel.replaceChildren(message);
       updateControls();

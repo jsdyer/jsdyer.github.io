@@ -126,3 +126,31 @@ def check_new_explorers(browser, base):
         assert not errors, errors
     finally:
         page.close()
+
+
+def check_all_visuals(browser, base):
+    """The picker can leave every visited panel mounted in the same document."""
+    page = browser.new_page(viewport={"width": 320, "height": 900})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    try:
+        page.goto(base + '/shopfronts/')
+        ids = page.locator('#visual-choice option').evaluate_all('options => options.map(o => o.value)')
+        assert len(set(ids)) == page.locator('[data-desk-tab]').count()
+        for slug in ids:
+            page.select_option('#visual-choice', slug)
+            panel = page.locator('#dd-' + slug + ':not([data-pending-panel])')
+            expect(panel).to_be_visible()
+            expect(panel.locator('[data-retry-visual]')).to_have_count(0)
+            assert panel.evaluate('el => el.scrollWidth <= el.clientWidth + 1'), slug
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
+            unnamed = panel.locator('input[type=range]').evaluate_all("""inputs => inputs
+                .filter(e => !e.labels.length && !e.hasAttribute('aria-label') && !e.hasAttribute('aria-labelledby'))
+                .map(e => e.id)""")
+            assert not unnamed, (slug, unnamed)
+        duplicates = page.locator('#data-desk [id]').evaluate_all("""nodes => nodes
+            .filter(n => document.getElementById(n.id) !== n).map(n => n.id)""")
+        assert not duplicates, duplicates
+        assert not errors, errors
+    finally:
+        page.close()

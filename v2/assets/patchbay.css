@@ -29,7 +29,7 @@
 .pb-find { margin:.8rem 0 .4rem; }
 .pb-find select { width:100%; min-width:0; max-width:100%; }
 .pb-find[hidden], .pb-note[hidden] { display:none; }
-.pb-port span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pb-port span { max-width:100%; overflow-wrap:anywhere; font:600 .78rem/1.22 system-ui,sans-serif; }
 .pb-port small { font:400 .7rem/1.2 system-ui,sans-serif; color:#d1dfdb; }
 #pb-history { margin:.5rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:.35rem; font-size:.78rem; }
 #pb-history span { padding:.35rem; border-top:2px dashed #93aaa1; color:var(--dd-muted); }

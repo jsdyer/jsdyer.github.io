@@ -69,4 +69,40 @@
  <symbol id="boxing-day" viewBox="0 0 160 120">
   <use href="#base" color="#216478"/><path d="M48 43h64v45H48z" fill="#e67359"/><path d="M44 42h72v13H44z" fill="#ffa585"/><path d="M75 42h10v46H75z" fill="#ffe3a1"/><path d="M80 42q-35 0-23-13t23 13q11-26 23-13t-23 13" stroke="#ffe3a1" stroke-width="5" fill="none"/>
  </symbol>
+ <symbol id="braille" viewBox="0 0 160 120">
+  <use href="#base" color="#355c84"/><g fill="#ffdd83"><circle cx="65" cy="36" r="9"/><circle cx="65" cy="60" r="9"/><circle cx="95" cy="36" r="9"/><circle cx="95" cy="60" r="9"/></g><g fill="none" stroke="#efe6c5" stroke-width="3"><circle cx="65" cy="84" r="7"/><circle cx="95" cy="84" r="7"/></g>
+ </symbol>
+ <symbol id="logic" viewBox="0 0 160 120">
+  <use href="#night"/><path d="M47 27H113V93H47Z" fill="#ffdc87"/><path d="M47 27H69V49H47ZM69 49H91V71H69ZM91 71H113V93H91Z" fill="#4671a0"/><path d="M47 49H113M47 71H113M69 27V93M91 27V93" stroke="#15364d" stroke-width="5"/>
+ </symbol>
+ <symbol id="literacy" viewBox="0 0 160 120">
+  <use href="#base" color="#944455"/><path d="M35 31Q56 26 80 39 104 26 125 31V86Q98 82 80 93 61 82 35 86Z" fill="#fff0cf"/><path d="M80 39V93M43 46L71 51M43 56L71 61M43 66L71 71M89 51L117 46M89 61L117 56" stroke="#a4694b" stroke-width="3"/><path d="M98 32L111 29V76L104 70 98 76Z" fill="#357673"/>
+ </symbol>
+ <symbol id="groundhog" viewBox="0 0 160 120">
+  <use href="#base" color="#67aec1"/><circle cx="115" cy="39" r="15" fill="#ffdb85"/><g fill="#84553c"><circle cx="54" cy="42" r="11"/><circle cx="92" cy="42" r="11"/><ellipse cx="73" cy="65" rx="33" ry="34"/></g><path d="M18 87Q65 73 142 83V102H18Z" fill="#fff"/><circle cx="73" cy="72" r="15" fill="#e8c093"/><path fill="#342c25" d="M53 52h7v7h-7zm33 0h7v7h-7zM65 64H81L73 72Z"/><path fill="#fff" d="M69 72h8v7h-8Z"/>
+ </symbol>
+ <symbol id="wildlife" viewBox="0 0 160 120">
+  <use href="#base" color="#276554"/><g fill="#ffd480"><ellipse cx="49" cy="56" rx="9" ry="12"/><ellipse cx="68" cy="40" rx="9" ry="12"/><ellipse cx="92" cy="40" rx="9" ry="12"/><ellipse cx="111" cy="56" rx="9" ry="12"/><path d="M58 74Q80 37 102 74C115 109 80 81 74 89Q48 96 58 74Z"/></g>
+ </symbol>
+ <symbol id="fools" viewBox="0 0 160 120">
+  <use href="#base" color="#70478a"/><path d="M28 60Q78 0 132 60 78 120 28 60Z" fill="#ffecc2"/><circle cx="80" cy="60" r="25" fill="#e88b41"/><circle cx="80" cy="60" r="13" fill="#2d2250"/><circle cx="72" cy="54" r="5" fill="#fff"/>
+ </symbol>
+ <symbol id="oceans" viewBox="0 0 160 120">
+  <use href="#base" color="#2b7896"/><path d="M40 43H120L110 58H50ZM57 40V29H89L105 40Z" fill="#fff2cd"/><path d="M65 65Q80 78 95 65M56 75Q80 93 104 75M46 84Q80 108 114 84" fill="none" stroke="#85eadc" stroke-width="4"/>
+ </symbol>
+ <symbol id="emoji" viewBox="0 0 160 120">
+  <use href="#base" color="#9f4c84"/><circle cx="80" cy="60" r="36" fill="#ffd253"/><circle cx="67" cy="50" r="5" fill="#582434"/><path d="M88 53Q95 44 103 53M60 64Q80 89 101 64" stroke-width="5" stroke-linecap="round" stroke="#582434" fill="none"/>
+ </symbol>
+ <symbol id="photo" viewBox="0 0 160 120">
+  <use href="#base" color="#42755b"/><path d="M35 41H55L62 30H98L105 41H125V90H35Z" fill="#fce0aa"/><circle cx="80" cy="64" r="24" fill="#133445"/><circle cx="80" cy="64" r="15" fill="#5683a1"/><circle cx="88" cy="56" r="6" fill="#fff"/><path d="M108 46H119V52H108Z" fill="#b84d32"/>
+ </symbol>
+ <symbol id="pirate" viewBox="0 0 160 120">
+  <use href="#base" color="#995435"/><path d="M34 37L62 26 98 37 126 26V83L98 94 62 83 34 94Z" fill="#fce3ab"/><path d="M40 78Q50 39 73 66T104 50" stroke-dasharray="5 4" fill="none" stroke="#4a6237" stroke-width="4"/><path d="M96 40L115 59M115 40L96 59" stroke="#b9362d" stroke-width="7"/>
+ </symbol>
+ <symbol id="television" viewBox="0 0 160 120">
+  <use href="#base" color="#574c8a"/><rect x="32" y="28" width="96" height="64" rx="8" fill="#f2ca91"/><rect x="39" y="35" width="67" height="50" rx="5" fill="#20273e"/><g fill="none" stroke-width="4"><circle cx="66" cy="60" r="17" stroke="#ff6359"/><circle cx="73" cy="60" r="17" stroke="#9aefae"/><circle cx="80" cy="60" r="17" stroke="#70bafb"/></g><circle cx="117" cy="44" r="6" fill="#533424"/><circle cx="117" cy="62" r="6" fill="#533424"/>
+ </symbol>
+ <symbol id="cookie" viewBox="0 0 160 120">
+  <use href="#base" color="#9b402d"/><circle cx="80" cy="60" r="36" fill="#ffbe64"/><g fill="#7c3929"><circle cx="62" cy="46" r="6"/><circle cx="95" cy="42" r="6"/><circle cx="76" cy="64" r="7"/><circle cx="98" cy="72" r="6"/><circle cx="66" cy="81" r="5"/></g>
+ </symbol>
 </svg>

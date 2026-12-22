@@ -21,4 +21,15 @@
 .pc-task i{width:7px;height:7px;background:#328a73;border:1px solid #305c51}
 #pc-reading,#pc-flag{font-size:.79rem;line-height:1.35;margin:.6rem 0 0;color:#c9dad1}
 #pc-flag{color:#f2d79c}
-@container(max-width:380px){.pc-apps{gap:1px;padding:4px 2px}.pc-apps button{font-size:.64rem}.pc-report{padding:5px;gap:5px}.pc-window{margin-inline:5px}.pc-meter select{font-size:.68rem}}
+@container(max-width:420px){
+ .pc-apps{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;gap:4px}
+ .pc-apps button{font-size:.78rem;min-height:48px}
+ .pc-report{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}
+ .pc-window{margin-inline:5px}
+ .pc-meter{display:contents}
+ .pc-meter label,.pc-meter select{grid-column:1/-1;font-size:.8rem}
+ .pc-meter svg{grid-row:5;justify-self:center}
+ .pc-meter strong{grid-row:6;justify-self:center}
+ .pc-meter label:first-child{line-height:1.3}
+ .pc-task{font-size:.7rem}
+}

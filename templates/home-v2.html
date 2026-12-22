@@ -220,7 +220,7 @@
         <button id="dd-play" disabled class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
         <label class="dd-field">Time span<select id="dd-orbit-span" disabled><option value="planet">One planet year</option><option value="earth">One Earth year</option></select></label>
       </div>
-      <label class="dd-range"><span>Elapsed Earth days <output id="dd-elapsed" for="dd-clock">0</output></span><input type="range" id="dd-clock" disabled min="0" max="1000" step="1" value="0" aria-valuetext="0 Earth days"></label>
+      <label class="dd-range" for="dd-clock"><span>Elapsed Earth days <output id="dd-elapsed" for="dd-clock">0</output></span><input type="range" id="dd-clock" disabled min="0" max="1000" step="1" value="0" aria-valuetext="0 Earth days"></label>
     </div>
     <p class="orbit-model" id="dd-orbit-model">Face-on paths, each drawn to its own scale. The catalogue gives no eccentricity for Kepler-1869 b, so its path is shown as a circle. Both start at the right-hand marks.</p>
     <section class="dd-proof" aria-label="Orbital periods and sources">
@@ -256,7 +256,7 @@
         <button id="dd-gap" type="button" class="dd-play" disabled>Show biggest dollar gap</button>
       </div>
     </div>
-    <div class="dd-controls"><label class="dd-range"><span>Compare a month <output id="dd-month-label">Oct 2026</output></span><input type="range" id="dd-month" disabled min="0" max="11" step="1" value="11"></label></div>
+    <div class="dd-controls"><label class="dd-range" for="dd-month"><span>Compare a month <output id="dd-month-label">Oct 2026</output></span><input type="range" id="dd-month" disabled min="0" max="11" step="1" value="11"></label></div>
     <section class="dd-proof" aria-label="Grocery prices and sources">
       <h3>Check these prices</h3>
       <p id="dd-price-fields">Eggs, 1 dozen · Oct 2026. Each dot is the monthly average in Canadian dollars for the published package. Series v1159447354 covers BC and v1159447074 covers Nova Scotia.</p>
@@ -309,7 +309,7 @@
           <p class="dd-detail">Each count adds up boardings across buses in that half hour. It cannot tell you how full a bus was.</p>
         </div>
       </div>
-      <div class="dd-controls"><label class="dd-range">Halifax time · <output id="dd-hfx-time" for="dd-hfx-hour"></output><input id="dd-hfx-hour" type="range" step="1" value="16"></label></div>
+      <div class="dd-controls"><label class="dd-range" for="dd-hfx-hour">Halifax time · <output id="dd-hfx-time" for="dd-hfx-hour"></output><input id="dd-hfx-hour" type="range" step="1" value="16"></label></div>
     </div>
     <script id="dd-hfx-data" type="application/json">{{HALIFAX_BUS}}</script>
     <section class="dd-proof" aria-label="Transit loads and sources">

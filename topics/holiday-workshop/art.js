@@ -31,7 +31,7 @@
       '<div class="controls"><label>Greeting<input name="headline" maxlength="44"></label><label>From or a short note<input placeholder="Optional" name="note" maxlength="60"></label>'+
       config.options.map(([key,title,opts,min,max])=>Array.isArray(opts) ?
         '<label>'+title+'<select name="'+key+'">'+opts.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>' :
-        '<label>'+title+' <output>'+opts+'</output><input name="'+key+'" type="range" min="'+min+'" max="'+max+'" value="'+opts+'"></label>').join('')+
+        '<label for="art-'+key+'">'+title+' <output for="art-'+key+'">'+opts+'</output><input id="art-'+key+'" name="'+key+'"  type="range" min="'+min+'" max="'+max+'" value="'+opts+'"></label>').join('')+
       (christmas ? '<fieldset><legend>Switch the lights</legend>'+words.map((v,i)=>'<button type="button" data-switch="'+i+'" aria-pressed="true">'+v+'</button>').join('')+'</fieldset>' : '')+
       '<div class="buttons edit">'+(fireworks?'<button type="button" data-add>Add burst</button><button type="button" data-undo>Undo</button>':'')+
       '<button type="button" data-mix>Surprise me</button><button type="button" data-reset>Reset</button></div>'+

@@ -99,6 +99,11 @@ def check_v2_opening(browser, base):
                 held.pop().abort()
                 page.locator("#dd-compass a").wait_for(state="attached")
                 check(page, "shopfronts")
+                page.unroute("**/*compass*panel*.json")
+                page.select_option("#visual-choice", "compass")
+                page.click("#dd-compass [data-retry-visual]")
+                page.locator("#dd-compass .dd-proof").wait_for(state="attached")
+                check(page, "compass")
             else:
                 page.locator("#visual-choice").select_option("orbit")
                 held.pop().continue_()

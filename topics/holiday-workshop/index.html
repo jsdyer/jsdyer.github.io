@@ -11,6 +11,7 @@
 <script defer src="/assets/christmas-season.js"></script>
 <script defer src="art.js"></script>
 <script defer src="activities.js"></script>
+<script defer src="occasions.js"></script>
 <script defer src="workshop.js"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
 <main>
  <div class="bar" id="workbench">
   <div class="choose"><button id="prev" type="button" aria-label="Previous occasion">‹</button><select id="pick" aria-label="Choose an occasion"></select><button id="next" type="button" aria-label="Next occasion">›</button></div>
-  <span id="when"></span>
+  <span><span id="when"></span> <a id="occasion-source" hidden target="_blank" rel="noopener noreferrer">About this day →</a></span>
  </div>
  <section id="activity" aria-labelledby="title" tabindex="-1">
   <div class="intro"><div><p id="countdown"></p><h2 id="title">Make something for the next holiday</h2><p id="description"></p></div><svg viewBox="0 0 160 120" aria-hidden="true"><use id="emblem"></use></svg></div>
@@ -30,7 +31,7 @@
  <aside class="after"><a id="more" href="/holidayclock/">Compare provincial holidays →</a><a href="#calendar">Pick another occasion ↓</a></aside>
  <section id="calendar" aria-labelledby="calendar-title">
   <div class="year"><div><p class="over">Your next twelve months</p><h2 id="calendar-title">Around the year</h2></div><button type="button" id="today">Jump to the next date ↑</button></div>
-  <p>Open any activity today. Dates follow your device’s calendar. This selection mixes holidays, observances and long weekends. Check <a href="/holidayclock/">Holiday Clock</a> for regional differences and observed dates.</p>
+  <p>Open any activity today. Dates follow your device’s calendar. The calendar includes Canadian holidays, international observances, long weekends and informal days just for fun. Check <a href="/holidayclock/">Holiday Clock</a> for regional differences and observed dates.</p>
   <div id="dates"></div>
   <details class="notes"><summary>How the calendar works and where to check dates</summary>
    <p>Each activity stays available all year. The date shown is its next occurrence, including today. The homepage changes after local midnight. We use the celebration date even when a workplace observes a different day.</p>

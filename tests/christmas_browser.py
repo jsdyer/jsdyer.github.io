@@ -6,13 +6,13 @@ def check_christmas(browser, base):
     guide = '/topics/christmas-in-canada/'
     page = browser.new_page(timezone_id='America/Vancouver')
     try:
-        page.clock.set_fixed_time('2026-12-05T02:00:00Z')
+        page.clock.set_fixed_time('2026-12-06T02:00:00Z')
         for path, width in [('/v1/', 1250), ('/', 320), ('/orbit/', 320)]:
             page.set_viewport_size(dict(width=width, height=850))
             page.goto(base + path, wait_until='domcontentloaded')
             strip = page.locator('[data-holiday-strip]')
             strip.wait_for()
-            assert '21 days until Christmas' in strip.text_content()
+            assert '20 days until Christmas' in strip.text_content()
             assert strip.locator('h2 a').get_attribute('href') == '/topics/holiday-workshop/#christmas'
             assert strip.locator(f'a[href="{guide}"]').is_visible()
             assert strip.locator('[data-h-next]').get_attribute('href').endswith('#boxing-day')
@@ -27,12 +27,13 @@ def check_christmas(browser, base):
                 assert page.locator(f'a[href="{link}"]').first.is_visible()
         for date, event in [('2026-12-26', 'boxing-day'), ('2026-12-27', 'new-year'),
                             ('2027-10-31', 'halloween'), ('2027-11-01', 'remembrance'),
-                            ('2027-11-12', 'christmas')]:
+                            ('2027-11-12', 'television'), ('2027-12-04', 'cookie'),
+                            ('2027-12-05', 'christmas')]:
             page.clock.set_fixed_time(date + 'T17:00:00Z')
             page.goto(base + '/', wait_until='load')
             assert strip.is_visible() and strip.get_attribute('data-event') == event
             assert strip.locator('[data-h-primary]').get_attribute('href') == '/topics/holiday-workshop/#' + event
-            assert strip.locator('[data-h-guide]').is_visible() == (event == 'christmas')
+            assert strip.locator('[data-h-guide]').is_visible() == (event in ('television', 'cookie', 'christmas'))
             assert strip.locator('[data-h-porter]').is_hidden()
             page.goto(base + guide)
             assert page.locator('[data-mail-year]').is_hidden()
@@ -44,6 +45,12 @@ def check_christmas(browser, base):
         page.clock.set_fixed_time('2026-12-26T08:00:00Z')
         page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         assert strip.get_attribute('data-event') == 'boxing-day'
+        page.clock.set_fixed_time('2027-01-02T12:00:00Z')
+        page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+        assert strip.get_attribute('data-event') == 'braille'
+        assert strip.locator('[data-h-plan]').get_attribute('href').endswith('#valentine')
+        assert strip.locator('[data-h-next]').get_attribute('href').endswith('#logic')
+        assert strip.locator('[data-h-guide]').is_hidden()
         check_workshop(page, base)
     finally:
         page.close()
@@ -54,7 +61,7 @@ def check_workshop(page, base):
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.clock.set_fixed_time('2026-12-22T13:00:00Z')
     page.goto(base + '/topics/holiday-workshop/')
-    assert page.locator('#dates a').count() == 18
+    assert page.locator('#dates a').count() == 30
     assert page.locator('#countdown').text_content() == '3 days until Christmas'
 
     def choose(event):
@@ -145,4 +152,66 @@ def check_workshop(page, base):
     assert page.locator('[data-start]').is_disabled()
     page.click('[data-clear]')
     assert page.locator('[data-start]').is_enabled()
+    choose('braille')
+    page.select_option('[name=letter]', 'w')
+    assert page.locator('.six-dots [aria-pressed="true"]').all_text_contents() == ['2', '4', '5', '6']
+    page.locator('.six-dots button').first.click()
+    page.locator('.six-dots button').first.click()
+    assert 'Correct' in page.inner_text('.answer')
+    page.click('[data-try]')
+    assert page.locator('.six-dots [aria-pressed="true"]').count() == 0
+    page.click('[data-show]')
+    assert 'uses dot' in page.inner_text('.answer')
+    choose('logic')
+    for _ in range(5):
+        if page.is_disabled('[data-hint]'):
+            break
+        page.click('[data-hint]')
+        page.keyboard.press('Enter')
+    assert 'All nine lit' in page.inner_text('.answer')
+    choose('literacy')
+    page.fill('[name=word0]', '<b>Jo</b>')
+    assert '<b>Jo</b>' in page.inner_text('.tale')
+    previous = page.inner_text('.tale')
+    page.click('[data-ending]')
+    assert previous != page.inner_text('.tale')
+    choose('groundhog')
+    page.fill('[name=angle]', '22')
+    assert 'On target' in page.inner_text('.answer')
+    choose('wildlife')
+    cards = page.locator('.wild-cards button')
+    assert cards.count() == 12
+    cards.first.click()
+    assert page.locator('.wild-cards .turned').count() == 1
+    page.click('[data-deal]')
+    assert page.locator('.wild-cards .turned').count() == 0
+    choose('fools')
+    page.fill('[name=size]', '30')
+    page.click('[data-reveal]')
+    assert 'Exact match' in page.inner_text('.answer')
+    choose('oceans')
+    page.fill('[name=delay]', '100')
+    page.click('[data-ping]')
+    assert '75 m deep' in page.inner_text('.answer')
+    choose('emoji')
+    word = ''.join(page.locator('.rebus svg').evaluate_all("els=>els.map(e=>e.getAttribute('aria-label'))"))
+    page.get_by_role('button', name=word.capitalize(), exact=True).click()
+    assert page.is_visible('[data-more]')
+    choose('photo')
+    page.fill('[name=distance]', '60')
+    assert '100 mm' in page.inner_text('.answer')
+    choose('pirate')
+    page.click('[data-route]')
+    square = page.inner_text('.answer').rstrip('.').split()[-1]
+    page.locator(f'.island button[aria-label="{square}"]').click()
+    assert page.locator('.island .found').count() == 1
+    choose('television')
+    page.fill('[name=red]', '0')
+    page.fill('[name=blue]', '0')
+    assert 'Perfect alignment' in page.inner_text('.answer')
+    choose('cookie')
+    page.fill('[name=tins]', '4')
+    assert '20 per tin · 0 left over' in page.inner_text('.answer')
+    page.fill('[name=tins]', '0')
+    assert 'at least one tin' in page.inner_text('.answer')
     assert not errors, errors

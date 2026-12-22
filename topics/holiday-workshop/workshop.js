@@ -6,6 +6,10 @@
     timeZone:'UTC',month:short?'short':'long',day:'numeric',year:'numeric',weekday:short?undefined:'long'});
   const cache = new Map();
   const related = {
+    photo:['Try the lighthouse perspective trick','/perspective/'],
+    television:['Try the render race','/renderlab/'],
+    oceans:['See Canadian tides','/tides/'],
+    cookie:['Compare the cost of ingredients','/mealreceipt/'],
     christmas:['Christmas guide and printable gift tags','/topics/christmas-in-canada/'],
     february:['Compare Canadian holiday calendars','/holidays/'],
     victoria:['Explore the sky with Night Finder','/nightfinder/'],
@@ -21,6 +25,8 @@
     $('pick').value = current;
     $('when').textContent = fmt(event);
     $('countdown').textContent = countdown(event);
+    $('occasion-source').hidden = !event.observance;
+    if (event.observance) $('occasion-source').href = event.observance;
     $('title').textContent = event.title;
     $('description').textContent = event.intro;
     $('emblem').setAttribute('href',stamp(current));

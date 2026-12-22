@@ -55,7 +55,7 @@
   activities['new-year']=(panel,e)=>{
     const year=new Date(e.at).getUTCFullYear();
     const cities=[['St. John’s','St_Johns'],['Halifax','Halifax'],['Toronto','Toronto'],['Winnipeg','Winnipeg'],['Edmonton','Edmonton'],['Vancouver','Vancouver']];
-    panel.innerHTML='<div class="midnights"><div class="clock-list"></div><label>Replay New Year’s Eve <output></output><input type="range" name="replay" min="0" max="360" step="1" value="30"></label>'+
+    panel.innerHTML='<div class="midnights"><div class="clock-list"></div><label for="midnight-replay">Replay New Year’s Eve <output for="midnight-replay"></output><input id="midnight-replay" type="range" name="replay" min="0" max="360" step="1" value="30"></label>'+
     '<div class="buttons"><button type="button" data-run>Live countdown</button><button type="button" data-start>Replay midnight</button></div></div><p class="fine">Each city uses its own local time. Move the slider to travel through the night of December 31, '+(year-1)+'.</p>';
     const slider=get(panel,'replay');
     const start=e.at+3*3600000;

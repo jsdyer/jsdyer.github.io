@@ -1,7 +1,8 @@
 (() => {
-  const el = id => document.getElementById('wr-' + id);
-  const data = JSON.parse(el('data').textContent);
-  const day = el('day'), vessel = el('vessel');
+  const panel = document.getElementById('dd-wrecks');
+  const el = id => panel.querySelector('#wr-' + id);
+  const data = JSON.parse(panel.querySelector('#wreck-data').textContent);
+  const day = panel.querySelector('#wreck-day'), vessel = el('vessel');
   const format = new Intl.DateTimeFormat('en-CA', {dateStyle:'long', timeZone:'UTC'});
   const names = {'Vessel Type':'Vessel', 'Type of event':'Outcome', 'Cause of Event':'Cause', Cargo:'Cargo', 'Voyage from':'From', 'Voyage To':'Bound for'};
   let rows, groups;
