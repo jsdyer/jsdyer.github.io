@@ -1,0 +1,91 @@
+/* Match Data Drawer's night-sky masthead and paper chart, scoped to Admin. */
+#dd-preview {
+  --dd-ink:#132348; --dd-blue:#3649b7; --dd-line:#ccd5e9;
+  margin:.1rem 0 .4rem; border:1px solid var(--dd-line); border-radius:1rem;
+  color:var(--dd-ink); background:#f0f3fb; font-variant-numeric:tabular-nums;
+  overflow:clip; container-type:inline-size;
+}
+#dd-preview * { min-width:0 }
+#dd-preview p { margin:0; max-width:none }
+#dd-preview .dd-banner {
+  display:flex; justify-content:space-between; gap:.8rem; align-items:center; color:#e2ebff;
+  background:radial-gradient(ellipse at 85% 105%,#3446a3 0%,transparent 65%),#14224b;
+  padding:clamp(1rem,4cqw,2.1rem);
+}
+#dd-preview .dd-banner svg { width:27%; max-width:230px; height:auto; flex-shrink:0 }
+#dd-preview h3 { font-size:clamp(2rem,6cqw,3.55rem); margin:.5rem 0 .3rem; color:white; letter-spacing:-.065em; line-height:1.03 }
+#dd-preview h3 em { font-style:normal; color:#e1fc77 }
+#dd-preview .dd-kicker { font:700 .77rem/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em; color:#3652a0 }
+#dd-preview .dd-banner .dd-kicker { color:#90e6d4 }
+#dd-preview .dd-kicker span { display:inline-block; border:1px solid #a8bfd2; padding:.12rem .4rem; border-radius:.3rem; margin-left:.45rem; color:white; letter-spacing:.04em }
+#dd-preview .dd-inner { padding:clamp(.65rem,3.1cqw,1.65rem) }
+#dd-preview :is(.dd-row,.dd-switch,.dd-actions,#dd-tabs,.dd-reading,.dd-scale) { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem }
+#dd-preview :is(.dd-row,.dd-reading,.dd-scale) { justify-content:space-between }
+#dd-preview :is(button,select) {
+  color:var(--dd-ink); background:white; border:1px solid #b3c1dc; border-radius:.55rem; padding:.52rem .8rem;
+  font:650 .92rem/1.35 system-ui,sans-serif; min-height:2.65rem;
+}
+#dd-preview select { padding-right:.3rem }
+#dd-preview button:not(:disabled):hover { border-color:#354bb2; background:#e4eaff }
+#dd-preview button[aria-pressed=true] { color:white; background:var(--dd-blue); border-color:var(--dd-blue) }
+#dd-preview :is(button,select,input,summary):focus-visible { outline:3px solid #b34600; outline-offset:2px }
+#dd-preview #dd-status:not(:empty) { padding:1rem 0; font-weight:650 }
+#dd-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; padding:1.3rem 0; margin-bottom:1.1rem; border-bottom:1px solid var(--dd-line) }
+#dd-metrics div { display:grid; align-content:start; line-height:1.25; padding-left:clamp(.4rem,1.2cqw,.9rem); border-left:3px solid #7788da }
+#dd-metrics div:nth-child(2) { border-color:#20897e }
+#dd-metrics div:nth-child(3) { border-color:#bd7a20 }
+#dd-metrics strong { font-size:clamp(1.28rem,4cqw,2.25rem); letter-spacing:-.04em }
+#dd-metrics span { font-size:.9rem; color:#425477; margin-top:.2rem }
+#dd-preview .dd-picks button { border-radius:1.4rem; min-height:2.4rem }
+#dd-preview #dd-shuffle { background:#14224b; color:#e1fc77; border-color:#14224b }
+#dd-preview #dd-shuffle::before { content:'⤨ '; font-size:1.1em }
+#dd-preview .dd-paper { margin:1rem 0; padding:clamp(.8rem,3cqw,1.5rem); border-radius:.9rem; background:white; border:1px solid var(--dd-line); box-shadow:0 .25rem .5rem #1c285408 }
+#dd-preview h4 { font-size:clamp(1.36rem,3.7cqw,2rem); margin:.35rem 0 .65rem; line-height:1.14; letter-spacing:-.04em; text-wrap:balance }
+#dd-preview #dd-insight { color:#3e5070; max-width:76ch }
+#dd-chart { margin-top:1.1rem }
+#dd-preview .dd-reading { background:#eef2fe; border-radius:.6rem; padding:.65rem .85rem; gap:.15rem .7rem; margin-bottom:.8rem }
+#dd-preview .dd-reading strong { font-size:1.2rem; color:#263a9a; letter-spacing:-.025em }
+#dd-preview .dd-reading span { font:600 .93rem/1.3 ui-monospace,monospace }
+#dd-preview .dd-plot { position:relative; cursor:crosshair; margin-inline:.35rem }
+#dd-preview .dd-plot svg { width:100%; height:clamp(8.75rem,27cqw,14rem); display:block }
+#dd-preview :is(.dd-pointer,.dd-marker) { position:absolute; top:0; bottom:0; border-left:2px solid #132348; pointer-events:none; transform:translateX(-50%) }
+#dd-preview .dd-pointer:before { content:''; position:absolute; top:var(--at); width:.78rem; height:.78rem; transform:translate(-55%,-50%); background:#e1fc77; border-radius:50%; border:2px solid #132348 }
+#dd-preview .dd-marker { border-left:3px dashed #a34d09 }
+#dd-preview .dd-scale { flex-wrap:nowrap; font-size:.82rem; color:#455375; margin-top:.5rem }
+#dd-preview .dd-scale span:last-child { text-align:right }
+#dd-preview #dd-slider { padding:0; width:100%; margin:.3rem 0; accent-color:#3649b7; border:none; cursor:pointer; height:2rem }
+#dd-preview .dd-controls button { font-size:.87rem; min-height:2.4rem; padding:.44rem .72rem }
+#dd-preview #dd-change:not(:empty) { font-weight:650; color:#804008; padding-top:.7rem }
+#dd-preview .dd-unit { font-size:.84rem; font-weight:650; text-align:right; text-transform:capitalize; color:#425477 }
+#dd-preview .dd-ranks { padding:0; margin:.5rem 0 0; display:grid; gap:.76rem }
+#dd-preview .dd-ranks li { display:grid; grid-template-columns:minmax(9rem,32%) 1fr minmax(3rem,auto); align-items:center; gap:.75rem; font-size:.95rem; line-height:1.25 }
+#dd-preview .dd-ranks strong { text-align:right }
+#dd-preview .dd-bar { height:.84rem; background:linear-gradient(to right,#4256c3 var(--fill),#e8edf9 var(--fill)); border-radius:.18rem }
+#dd-preview .dd-ranks li:first-child .dd-bar { background:linear-gradient(to right,#187366 var(--fill),#e8edf9 var(--fill)) }
+#dd-preview #dd-table { margin:1.1rem 0 0; border-top:1px solid var(--dd-line); padding-top:.75rem }
+#dd-preview #dd-table div { max-height:22rem; overflow:auto }
+#dd-preview table { display:table; margin:.45rem 0 0; table-layout:fixed }
+#dd-preview :is(th,td) { color:var(--dd-ink); border-color:var(--dd-line); padding:.38rem; font-size:.9rem }
+#dd-preview tr>:last-child { text-align:right }
+#dd-preview summary { color:#294091; font-size:.94rem }
+#dd-preview :is(.dd-notes p,.dd-foot) { color:#455375; font-size:.87rem; margin-top:.6rem }
+@container (max-width: 34rem) {
+  #dd-preview .dd-banner svg { display:none }
+  #dd-preview .dd-banner { font-size:.94rem }
+  #dd-preview .dd-kicker { font-size:.7rem; letter-spacing:.04em }
+  #dd-preview .dd-kicker span { margin-left:0 }
+  #dd-preview :is(.dd-actions,.dd-switch,#dd-tabs) { gap:.32rem; width:100% }
+  #dd-preview :is(button,select,.dd-controls button) { padding:.48rem .45rem; font-size:.84rem; flex:auto }
+  #dd-preview .dd-switch { flex-wrap:nowrap }
+  #dd-preview .dd-switch button { padding-inline:.15rem; font-size:clamp(.74rem,4cqw,.84rem) }
+  #dd-metrics { grid-template-columns:repeat(2,1fr); gap:1rem .45rem; padding:1rem 0 }
+  #dd-metrics div:first-child { grid-column:1/-1 }
+  #dd-metrics div:first-child strong { font-size:1.65rem }
+  #dd-metrics span { font-size:.8rem }
+  #dd-preview .dd-ranks li { grid-template-columns:1fr auto; gap:.2rem .3rem }
+  #dd-preview .dd-bar { grid-column:1/-1; grid-row:2 }
+  #dd-preview .dd-scale { font-size:.74rem }
+  #dd-preview .dd-scale { display:grid; grid-template-columns:1fr 1fr; gap:.1rem .35rem }
+  #dd-preview .dd-scale span:nth-child(2) { grid-column:1/-1; grid-row:2; text-align:center }
+  #dd-preview .dd-controls { display:grid; grid-template-columns:1fr 1fr }
+}

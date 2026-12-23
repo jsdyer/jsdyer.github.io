@@ -1,0 +1,235 @@
+import {getMetrics} from './stats.mjs';
+import {loadPublicRepos} from './drawer-repos.mjs';
+import {website, catalogue, github, number} from './drawer-model.mjs';
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function button(text, action) {
+  const node = el('button', text);
+  node.type = 'button';
+  node.onclick = action;
+  return node;
+}
+
+function ranks(parent, rows, unit) {
+  const max = Math.max(1, ...rows.map(r=>r.value));
+  const list = el('ol', undefined, 'dd-ranks');
+  for (const {label,value} of rows) {
+    const row = el('li');
+    const bar = el('span', '', 'dd-bar');
+    bar.style.setProperty('--fill', 100*value/max+'%');
+    row.append(el('span',label), bar, el('strong',number(value)));
+    list.append(row);
+  }
+  parent.append(el('p',unit,'dd-unit'), list);
+}
+
+function svg(parent, tag, attrs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  parent.append(node);
+  return node;
+}
+
+function timeline(parent, {rows, unit, type, id}) {
+  const last = rows.length-1, share = type==='share';
+  const line = share || id==='total' || id==='history';
+  const max = Math.max(1,...rows.map(r=>r.value));
+  const x = i => 1000*(i+.5)/rows.length;
+  const y = i => 180-170*rows[i].value/max;
+  const stamp = i => rows[i].label+(rows[i].partial?' · so far':'');
+  const plot = el('div', undefined, 'dd-plot');
+  const reading = el('div',undefined,'dd-reading');
+  const current = el('strong'), label = el('span');
+  reading.append(current,label);
+  const graph = svg(plot,'svg',{viewBox:'0 0 1000 180',preserveAspectRatio:'none','aria-hidden':'true'});
+  for (const h of [10,95,179]) svg(graph,'line',{x1:0,x2:1000,y1:h,y2:h,stroke:'#ccd5e9'});
+  const path = rows.map((r,i)=>(i?'L':'M')+x(i)+' '+y(i)).join(' ');
+  if (line && last>0) {
+    svg(graph,'path',{d:path+' L'+x(last)+' 180 L'+x(0)+' 180 Z',fill:'#dfe6ff'});
+    svg(graph,'path',{d:path,fill:'none',stroke:'#3649b7','stroke-width':3,'vector-effect':'non-scaling-stroke'});
+    if (share) svg(graph,'line',{x1:0,x2:1000,y1:95,y2:95,stroke:'#177066','stroke-dasharray':'7 5','stroke-width':2});
+  } else {
+    const width = Math.min(104,850/rows.length);
+    rows.forEach((r,i)=>svg(graph,'rect',{x:x(i)-width/2,y:y(i),width,height:180-y(i),
+      fill:r.partial?'#3b8f89':'#5365d8',rx:Math.min(4,width/4)}));
+  }
+  const pointer = el('span', '', 'dd-pointer'), marker = el('span','','dd-marker');
+  plot.append(pointer,marker);
+  const scale = el('div',undefined,'dd-scale');
+  scale.append(el('span',rows[0].label),el('span',share?'50% line':'Scale 0 – '+number(max)),el('span',rows[last].label));
+  const slider=el('input');
+  slider.id='dd-slider';
+  Object.assign(slider,{type:'range',min:'0',max:String(last),step:'1',disabled:!last});
+  slider.setAttribute('aria-label',share?'Number of leading tools':'Select a date');
+  const controls = el('div',undefined,'dd-actions dd-controls');
+  let index = share ? rows.findIndex(r=>r.value>=max/2) : last;
+  let pinned = null;
+  const change = el('p');
+  change.id='dd-change';
+  change.setAttribute('role','status');
+  function choose(i) {
+    index = Math.max(0,Math.min(last,i));
+    slider.value=String(index);
+    const row = rows[index];
+    current.textContent=number(row.value)+' '+unit;
+    label.textContent=stamp(index)+(share?' · '+number(row.value*100/max)+'%':'');
+    slider.setAttribute('aria-valuetext',label.textContent+', '+current.textContent);
+    pointer.style.left=x(index)/10+'%';
+    pointer.style.setProperty('--at',y(index)/180*100+'%');
+    marker.hidden=pinned===null;
+    if (pinned!==null) {
+      marker.style.left=x(pinned)/10+'%';
+      const delta=row.value-rows[pinned].value;
+      change.textContent='Pinned '+stamp(pinned)+' · '+number(rows[pinned].value)+' → '+number(row.value)+
+        ' ('+(delta>0?'+':'')+number(delta)+')';
+    } else change.textContent='';
+  }
+  const pin = button(share?'Pin position':'Pin date',()=>{
+    pinned=pinned===null?index:null;
+    pin.textContent=pinned===null?(share?'Pin position':'Pin date'):'Unpin';
+    pin.setAttribute('aria-pressed',String(pinned!==null));
+    choose(index);
+  });
+  pin.id='dd-pin';
+  pin.setAttribute('aria-pressed','false');
+  slider.oninput=()=>choose(slider.valueAsNumber);
+  plot.onclick=e=>{
+    const rect=plot.getBoundingClientRect();
+    choose(Math.floor((e.clientX-rect.left)*rows.length/rect.width));
+  };
+  controls.append(button('First',()=>choose(0)),pin,button(share?'All active':'Latest',()=>choose(last)));
+  if (id==='daily'||id==='created') {
+    const candidates = id==='daily' ? rows.slice(0,-1) : rows;
+    const high = candidates.reduce((best,row,i)=>row.value>rows[best].value?i:best,0);
+    if (candidates[high]?.value) controls.append(button('Peak',()=>choose(high)));
+  }
+  choose(index);
+  parent.append(reading,plot,scale,slider,controls,change);
+}
+
+function figures(target, chart) {
+  const table = el('table');
+  table.append(el('caption',chart.title));
+  const head = table.createTHead().insertRow();
+  for (const label of [chart.type==='time'?'Period (UTC)':'Group',chart.unit]) {
+    const cell = el('th',label);
+    cell.scope='col';
+    head.append(cell);
+  }
+  const body=table.createTBody();
+  for (const r of chart.rows) {
+    const name=el('th',r.label+(r.partial?' (so far)':''));
+    name.scope='row';
+    body.insertRow().append(name,el('td',number(r.value)));
+  }
+  target.replaceChildren(table);
+}
+
+export function initializeDrawer(catalog, session, initialMetrics) {
+  const root=document.getElementById('dd-preview');
+  const panel=root.closest('details');
+  const $=id=>root.querySelector('#dd-'+id);
+  const period=$('period'), status=$('status'), refresh=$('refresh');
+  const groups=root.querySelectorAll('[data-dd-group]');
+  let group='website', selected, request=0, pending, opened=false;
+  const saved=new Map();
+  // Capture only the reduced chart model from the seven-day owner check.
+  try { saved.set('website',website(initialMetrics,catalog)); } catch { /* Retry on open. */ }
+  initialMetrics=null;
+
+  function show(chart) {
+    selected=chart;
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.ddChart===chart.id));
+    $('title').textContent=chart.title;
+    $('insight').textContent=chart.insight;
+    const plot=$('chart');
+    plot.replaceChildren();
+    const data=$('table');
+    data.open=false;
+    data.hidden=!chart.rows.length;
+    data.querySelector('div').replaceChildren();
+    data.ontoggle=()=>{
+      if (data.open && !data.querySelector('table')) figures(data.querySelector('div'),chart);
+    };
+    if (!chart.rows.length) plot.append(el('p','There are no matching figures for this chart.'));
+    else if (chart.type==='rank') ranks(plot,chart.rows,chart.unit);
+    else timeline(plot,chart);
+  }
+
+  function display(model) {
+    $('metrics').replaceChildren(...model.metrics.map(([value,text])=>{
+      const tile=el('div');
+      tile.append(el('strong',number(value)),el('span',text));
+      return tile;
+    }));
+    $('edition').textContent=model.period;
+    $('source').textContent=model.source;
+    $('tabs').replaceChildren(...model.charts.map(chart=>{
+      const tab=button(chart.tab,()=>show(chart));
+      tab.dataset.ddChart=chart.id;
+      return tab;
+    }));
+    $('shuffle').onclick=()=>{
+      const other=model.charts.filter(c=>c!==selected);
+      show(other[Math.floor(Math.random()*other.length)]);
+    };
+    show(model.charts.find(c=>c.id===selected?.id) || model.charts[0]);
+    $('results').hidden=false;
+  }
+
+  async function load(fresh=false) {
+    const serial=++request;
+    pending?.abort();
+    pending=new AbortController();
+    const signal=AbortSignal.any([session.signal,pending.signal]);
+    for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
+    period.hidden=group!=='website';
+    refresh.hidden=group==='catalogue';
+    status.textContent='';
+    refresh.disabled=false;
+    const current=saved.get(group);
+    if (!fresh && current && (group!=='website'||current.days===Number(period.value))) return display(current);
+    $('results').hidden=true;
+    status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
+    refresh.disabled=true;
+    try {
+      let model;
+      if (group==='website') model=website(await getMetrics(session,Number(period.value)),catalog);
+      else if (group==='catalogue') model=catalogue(catalog);
+      else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
+      if (signal.aborted || serial!==request) return;
+      saved.set(group,model);
+      status.textContent='';
+      display(model);
+    } catch (error) {
+      if (session.signal.aborted) return;
+      if ([401,403].includes(error.status)) return session.lock();
+      if (signal.aborted || serial!==request) return;
+      status.textContent=error.message || 'Figures are unavailable. Try refreshing.';
+    } finally {
+      if (!signal.aborted && serial===request) refresh.disabled=false;
+    }
+  }
+  for (const b of groups) b.onclick=()=> {
+    if (group===b.dataset.ddGroup) return;
+    group=b.dataset.ddGroup;
+    load();
+  };
+  period.onchange=()=>load();
+  refresh.onclick=()=>load(true);
+  panel.addEventListener('toggle',()=>{
+    if (!panel.open || opened) return;
+    opened=true;
+    load();
+  },{signal:session.signal});
+  session.signal.addEventListener('abort',()=>{
+    pending?.abort();
+    saved.clear();
+    root.replaceChildren();
+  },{once:true});
+}

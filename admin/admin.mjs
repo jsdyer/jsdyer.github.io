@@ -2,6 +2,7 @@ import {ownerFetch} from './session.mjs';
 import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
 import {initializeStats} from './stats.mjs';
+import {initializeDrawer} from './data-drawer.mjs';
 import {initializeScheduledChecks} from './scheduled-checks.mjs';
 import {initializeServiceStatus} from './service-status.mjs';
 import {initializeActivity} from './activity.mjs';
@@ -109,6 +110,7 @@ export async function openDashboard(session, initialMetrics) {
   }
   const overview=initializeOverview(session);
   const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames);
+  initializeDrawer(catalog, session, initialMetrics);
   initializeActivity(session.signal);
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);

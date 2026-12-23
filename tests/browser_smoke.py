@@ -64,6 +64,7 @@ from quick_lookups_browser import check_quick_lookups
 from report_browser import check_report
 from records_browser import check_records
 from owner_browser import check_owner_session
+from drawer_browser import check_drawer
 from tool_commitments_browser import check_tool_commitments, check_page_views
 from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
@@ -414,6 +415,7 @@ def main():
             check_records(browser, url)
             check_report(browser, url)
             check_owner_session(browser)
+            check_drawer(browser)
             check_picker(browser, url)
             check_tool_commitments(browser, ROOT / "dist")
             check_page_views(browser, ROOT / "dist")
