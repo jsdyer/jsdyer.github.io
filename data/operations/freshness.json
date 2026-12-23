@@ -5655,6 +5655,15 @@
         "precision": "timestamp",
         "label": "City archive checked",
         "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/rinkweather/data/rideau-status.json",
+        "json_path": [
+          "retrieved_utc"
+        ],
+        "precision": "timestamp",
+        "label": "Rideau snapshot retrieved",
+        "max_age_seconds": 3888000
       }
     ]
   },

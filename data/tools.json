@@ -1896,7 +1896,12 @@
       "copy request log",
       "ATIP records",
       "outstanding requests",
-      "institutions"
+      "institutions",
+      "spreadsheets",
+      "Excel",
+      "CSV",
+      "zero pages",
+      "disclosure packages"
     ],
     "icon": "files",
     "url": "/atip/",
@@ -5062,7 +5067,11 @@
       "M16",
       "Eagle Nebula",
       "WFC3",
-      "exposure time"
+      "exposure time",
+      "NEOSSat",
+      "Canadian Space Agency",
+      "CADC",
+      "proposal IDs"
     ],
     "icon": "sparkles",
     "url": "/skyarchive/",
@@ -5101,6 +5110,10 @@
       {
         "title": "Pillars of Creation observations by Hubble and Webb",
         "path": "pillars-of-creation/"
+      },
+      {
+        "path": "neossat/",
+        "title": "Explore selected NEOSSat targets and FITS exposure times"
       }
     ]
   },
@@ -6505,7 +6518,9 @@
       "Natal Day",
       "booking lead time",
       "Rissers Beach",
-      "Graves Island"
+      "Graves Island",
+      "park entrances",
+      "nearby campgrounds"
     ],
     "icon": "map",
     "url": "/campcalendar/",
@@ -6839,7 +6854,10 @@
       "Atlantic Canada",
       "ice",
       "Canadian Ice Service",
-      "Gulf of St. Lawrence"
+      "Gulf of St. Lawrence",
+      "SIGRID-3",
+      "ice chart shapefiles",
+      "GIS"
     ],
     "icon": "map",
     "url": "/iceweeks/",
@@ -6930,7 +6948,9 @@
       "Tsawwassen",
       "Vancouver Island",
       "ferry check-in",
-      "ferry reservations"
+      "ferry reservations",
+      "cable ferry",
+      "historical ferry schedules"
     ],
     "icon": "route",
     "url": "/ferryrecord/",
@@ -10628,7 +10648,11 @@
       "14.2 MHz",
       "20 m band",
       "Morse code",
-      "VE7SAR"
+      "VE7SAR",
+      "Basic exam",
+      "Advanced exam",
+      "amateur radio study planner",
+      "question bank"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -10748,6 +10772,10 @@
       {
         "path": "bands/535-khz/",
         "title": "Explore the Canadian AM radio band and broadcasting records"
+      },
+      {
+        "path": "amateur-study/",
+        "title": "Plan for the Canadian Basic or Advanced amateur radio exam"
       }
     ],
     "result_directory": {
@@ -12784,7 +12812,8 @@
       "Göteborg",
       "Swiss trip updates",
       "Switzerland",
-      "Trafiklab Realtime"
+      "Trafiklab Realtime",
+      "HandyDART"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -18774,7 +18803,11 @@
       "will it arrive by Christmas",
       "Christmas mailing deadlines",
       "volumetric weight",
-      "oversize parcel fees"
+      "oversize parcel fees",
+      "tracking codes",
+      "ready for pickup",
+      "1701",
+      "1703"
     ],
     "icon": "package-search",
     "url": "/parcelbench/",
@@ -18827,7 +18860,10 @@
       "food convictions",
       "British Columbia",
       "Surrey",
-      "Fraser Health"
+      "Fraser Health",
+      "food establishment categories",
+      "2017 food register",
+      "public markets"
     ],
     "icon": "file-check-2",
     "url": "/inspectiontrail/",
@@ -29428,7 +29464,10 @@
       "winter",
       "weather",
       "climate",
-      "history"
+      "history",
+      "Rideau Canal Skateway",
+      "Ottawa",
+      "NCC"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/rinkweather/",
@@ -29437,7 +29476,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau.",
+      "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau. Separate NCC snapshots cover the Rideau Canal Skateway in Ottawa.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -29454,6 +29493,22 @@
           },
           "value": "2026-12-10",
           "count": 239
+        },
+        {
+          "label": "Rideau snapshot retrieved",
+          "url": "https://coolcode.ca/rinkweather/data/rideau-status.json",
+          "path": [
+            "retrieved_utc"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sections"
+            ],
+            "unit": "sections"
+          },
+          "value": "2026-12-23 04:42 UTC",
+          "count": 14
         }
       ]
     },
@@ -29835,7 +29890,10 @@
       "Peace Arch border service standards",
       "Shared Services Canada IT incidents",
       "Alberta child care listings",
-      "DriveBC Highway 3 closures"
+      "DriveBC Highway 3 closures",
+      "Computers for Schools Plus",
+      "CFS+",
+      "refurbished computers"
     ],
     "icon": "database",
     "url": "/datadrawer/",
