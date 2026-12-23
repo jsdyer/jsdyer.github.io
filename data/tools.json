@@ -25746,6 +25746,10 @@
         "path": "results/montreal-maple-trees/"
       },
       {
+        "title": "Les érables recensés à Montréal (version française)",
+        "path": "results/montreal-maple-trees/fr/"
+      },
+      {
         "title": "Oak trees in Halifax’s public inventory",
         "path": "results/halifax-oak-trees/"
       },
@@ -25756,7 +25760,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety. In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures."
+      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety. In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures."
     }
   },
   {
