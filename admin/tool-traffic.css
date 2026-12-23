@@ -72,3 +72,19 @@
   .traffic-ranking tbody .hour-row td { padding:.45rem }
   .traffic-ranking .hour-button { min-height:2.4rem }
 }
+
+#statistics .audience-split { margin:1rem 0; border:1px solid #b8cec4; border-radius:.7rem; padding:clamp(.7rem,2vw,1.3rem); background:#f8fcfa; color:#193c31 }
+.audience-split h4 { font-size:1.12rem; margin:0 0 .5rem }
+.audience-head { display:flex; gap:.25rem 1rem; flex-wrap:wrap; align-items:center; justify-content:space-between }
+.audience-head strong { font-size:1.2rem; color:#135846 }
+.audience-bars { margin:1rem 0; font-variant-numeric:tabular-nums }
+.audience-bars>div { display:grid; align-items:center; grid-template-columns:6rem minmax(0,1fr) 4rem; gap:.5rem; padding:.16rem 0 }
+.audience-bars b { text-align:right }
+.audience-track { border-radius:5px; overflow:hidden; background:#e0ebe5 }
+.audience-track i { display:block; background:#158365; height:.75rem; border-radius:5px }
+.audience-bars>div:first-child i { background:#426581 }
+.audience-example { padding:.7rem; background:#e3f2eb; border-left:4px solid #197558; font-weight:600 }
+.audience-split small { display:block; line-height:1.55 }
+.ip-estimate .unique-shared { color:#0b5943; font-weight:650 }
+#statistics label.live-traffic-toggle { display:flex; align-items:center; gap:.35rem; padding:.6rem .3rem; cursor:pointer }
+#statistics .live-traffic-toggle input { width:1.15rem; height:1.15rem; accent-color:#135846 }

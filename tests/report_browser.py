@@ -137,6 +137,17 @@ def check_admin_traffic(browser, url):
                        "worker": {"requests": 10, "subrequests": 2, "outcomes": [{"status": "ok", "requests": 10}]},
                        "database": None if len(cloudflare_requests) == 1 else
                        {"readQueries": 5, "writeQueries": 1, "rowsRead": 17, "rowsWritten": 2}}
+            if payload["database"]:
+                from datetime import datetime, timedelta, timezone
+                start = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
+                payload["hourly"] = {"worker": [], "database": []}
+                for i in range(24):
+                    times = {"start": (start + timedelta(hours=i)).isoformat(),
+                             "end": (start + timedelta(hours=i+1)).isoformat()}
+                    worker = payload["worker"] if i == 1 else {"requests": 0, "subrequests": 0, "outcomes": []}
+                    db = payload["database"] if i == 2 else dict.fromkeys(payload["database"], 0)
+                    payload["hourly"]["worker"].append({**times, **worker})
+                    payload["hourly"]["database"].append({**times, **db})
             route.fulfill(json=payload, headers=headers)
         page.route("https://coolcode-admin-metrics.jeffdyer.workers.dev/**", cloudflare_usage)
         page.get_by_role("link", name="Cloudflare usage", exact=True).click()
@@ -144,6 +155,17 @@ def check_admin_traffic(browser, url):
         assert "10" in page.get_by_role("table", name="Visitor API", exact=True).inner_text()
         page.get_by_role("button", name="Refresh Cloudflare usage").click()
         page.get_by_role("table", name="D1 reporting database").wait_for()
+        chart = page.locator("#cloudflare-results .infra-chart").first
+        assert chart.locator(".infra-bars button").count() == 24
+        chart.locator("select").select_option(label="ok")
+        chart.get_by_role("button", name="Full-hour peak · 10", exact=True).click()
+        assert "ok · 10" in chart.locator(".infra-readout").inner_text()
+        chart.locator(".infra-bars button").nth(1).press("ArrowRight")
+        assert "ok · 0" in chart.locator(".infra-readout").inner_text()
+        db_chart = page.locator("#cloudflare-results .infra-chart").last
+        db_chart.locator("select").select_option(label="Rows read")
+        db_chart.locator(".infra-bars button").nth(2).click()
+        assert "Rows read · 17" in db_chart.locator(".infra-readout").inner_text()
         assert len(cloudflare_requests) == 2
         page.get_by_role("link", name="Service status", exact=True).click()
         page.get_by_text("3 of 4 checks need review.", exact=False).wait_for()
@@ -188,7 +210,14 @@ def check_admin_traffic(browser, url):
         page.route("**/catalogue-refresh-log/refresh-history.json", refresh_history)
         page.get_by_role("link", name="Update log").click()
         page.get_by_role("link", name="Run 731, attempt 2", exact=True).wait_for()
+        timeline = page.locator("#activity-body .infra-journal")
+        assert timeline.locator(".infra-bars button").count() == 2
+        timeline.locator(".infra-bars button").first.click()
+        assert "Changed · Unrecorded" in timeline.locator(".infra-readout").inner_text()
+        timeline.get_by_role("button", name="Inspect attempt").click()
+        assert page.evaluate("document.activeElement.textContent.includes('Run 700')")
         page.get_by_label("Refresh results").select_option("attention")
+        assert timeline.locator(".infra-bars button").count() == 1
         assert page.get_by_role("link", name="Run 700", exact=True).count() == 0
         page.get_by_text("Inspect 1 check", exact=True).click()
         assert "count 0 → 2" in page.locator("#activity-body").inner_text()

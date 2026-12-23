@@ -133,3 +133,35 @@ test("private API and public event gates, no-store, accepted counts survive reac
     assert.ok(!("reach" in await response.json()));
   }
 });
+
+test("one-hour single-address rows distinguish one explorer from many, including midnight",async t=>{
+  const {db,add,sql}=setup(t);
+  const first="2026-12-23T23:57Z", next="2026-12-24T00:02Z";
+  for(let i=0;i<7;i++) await add(first,addr,"nightfinder");
+  for (const tool of ["atip","translink","carecompass"]) await add(next,addr,tool);
+  await add(next,"192.0.2.77","datadrawer");
+  await add(next,"192.0.2.88","carecompass");
+  const read=async (at,period)=> (await stats(db,new URL(base+"/admin/stats?"+period),new Date(at),secret)).body;
+  const r=await read("2026-12-24T00:03Z","hours=1"), b=r.breadth;
+  assert.equal(b.total,3);
+  assert.deepEqual(b.bands,[2,0,1,0,0]);
+  assert.equal(b.singleTools,4);
+  assert.equal(b.singleAudience,2);
+  assert.equal(b.measured,12);
+  assert.deepEqual(b.rows.find(s=>s.tool==="carecompass"),{tool:"carecompass",measured:2,only:1,other:1});
+  assert.deepEqual(b.rows.find(s=>s.tool==="nightfinder"),{tool:"nightfinder",measured:7,only:0,other:1});
+  assert.equal((await read("2026-12-24T00:02Z","hours=1")).breadth.total,1);
+  assert.equal((await read("2026-12-24T00:03Z","days=1")).breadth.measured,5);
+  assert.equal((await read("2026-12-24T00:03Z","days=7")).breadth,undefined);
+  assert.equal((await read("2026-12-25T00:03Z","hours=48")).breadth.total,3);
+  for (const value of [addr,secret,"192.0.2.","spots","offset","bins"]) assert.ok(!JSON.stringify(r).includes(value));
+  assert.deepEqual(Object.keys(b).sort(),["bands","measured","rows","singleAudience","singleTools","total"]);
+  sql.exec("UPDATE reach_minutes SET a='{\"w0\":1}',b='{\"w0\":1}',c='{\"w0\":1}'");
+  const legacy=await read("2026-12-24T00:03Z","hours=1");
+  assert.equal(legacy.breadth,null);
+  assert.equal(legacy.reach.length,5);
+  await add(next,addr,"atip");
+  const partial=await read("2026-12-24T00:03Z","hours=1");
+  assert.equal(partial.breadth.measured,1);
+  assert.equal(partial.breadth.singleTools,0);
+});

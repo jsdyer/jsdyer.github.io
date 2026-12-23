@@ -1,6 +1,6 @@
 import {renderTrafficTrend} from './traffic-trend.mjs';
 
-// Derived from the owner's counts. Keep network estimates separate per tool.
+// Derived from the owner's counts. Use the aggregate overlap report, never sum per-tool reach.
 const valid = n => Number.isSafeInteger(n) && n >= 0;
 const byTool = rows => new Map((Array.isArray(rows) ? rows : []).map(r => [r.tool,r]));
 const n = value => value.toLocaleString("en-CA");
@@ -30,10 +30,32 @@ export function toolTraffic(metrics, tools) {
   }).sort(orderViews);
   const total = key => rows.reduce((sum,r)=>sum+(r[key]||0),0);
   const active = rows.filter(r=>r.views);
-  return {rows, active, recent, compare:compare && active.length>0 && active.every(r=>r.delta!==null),
+  const breadth=recent ? audience(metrics.breadth,active) : null;
+  if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
+  return {rows, active, breadth, recent, compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
     peak:breakdown.size>0 && metrics.days!==1, available:Array.isArray(metrics.reach)};
+}
+
+// Counts only. Decline incomplete or contradictory summaries.
+export function audience(b,rows) {
+  if(!b || !valid(b.measured) || !b.measured || !valid(b.total) || !b.total ||
+     b.total>b.measured || !Array.isArray(b.bands) || b.bands.length!==5 ||
+     !b.bands.every(valid) || b.bands.reduce((n,x)=>n+x,0)!==b.total ||
+     !valid(b.singleTools) || !valid(b.singleAudience) || b.singleAudience>b.singleTools ||
+     b.singleAudience>b.total || !Array.isArray(b.rows)) return null;
+  const entries=byTool(b.rows), counts=new Map(rows.map(r=>[r.id,r.views]));
+  let covered=0,only=0,one=0;
+  if(entries.size!==b.rows.length)return null;
+  for(const [tool,item] of entries) {
+    if(!counts.has(tool) || !valid(item.measured) || item.measured>counts.get(tool) ||
+       !valid(item.only) || !valid(item.other) || !item.measured || !item.only&&!item.other ||
+       item.only+item.other>item.measured || item.other>b.total-b.bands[0]) return null;
+    covered+=item.measured; only+=item.only;
+    if(item.measured===counts.get(tool)&&item.only+item.other===1)one++;
+  }
+  return covered===b.measured && only===b.bands[0] && one===b.singleTools ? {...b,entries} : null;
 }
 
 export function orderTraffic(rows, key) {
@@ -58,6 +80,44 @@ function half(hours) {
   if (!hours) return "Yesterday vs. the day before (UTC)";
   const length = hours === 1 ? "30 min" : hours/2 + " h";
   return "Last " + length + " vs. previous " + length;
+}
+
+function audienceView(report,metrics) {
+  const b=report.breadth;
+  const block=make("section",undefined,"audience-split");
+  block.append(make("h4","How many IPs opened more than one tool?"));
+  if(!b) {
+    block.append(make("p",metrics.breadth?.crowded ? "Too many addresses for a reliable overlap estimate." :
+      "No overlap measurements yet for this period. Earlier per-tool totals cannot be combined."));
+    return block;
+  }
+  const shared=b.total-b.bands[0];
+  const head=make("div",undefined,"audience-head");
+  head.append(make("strong","≈"+n(b.total)+" distinct IPs across "+n(b.rows.length)+(b.rows.length===1?" tool":" tools")),
+    make("span",n(shared)+" opened multiple tools · "+pct(shared/b.total)));
+  block.append(head);
+  const chart=make("div",undefined,"audience-bars");
+  b.bands.forEach((count,i)=>{
+    const row=make("div");
+    const track=make("div",undefined,"audience-track"),fill=make("i");
+    fill.style.width=(100*count/b.total)+"%";
+    track.append(fill);
+    row.append(make("span",["1 tool only","2 tools","3–5 tools","6–10 tools","11+ tools"][i]),track,make("b",n(count)));
+    chart.append(row);
+  });
+  block.append(chart);
+  if(b.singleTools>1) {
+    const same=b.singleAudience===1 ? "One estimated IP accounts for all of them." :
+      b.singleTools===b.singleAudience ? "Each appears to have a different IP." :
+      "Some IPs appear on several of those rows.";
+    block.append(make("p","Of the "+n(b.singleTools)+" fully covered tools with one estimated IP each, we counted about "+
+      n(b.singleAudience)+" distinct "+(b.singleAudience===1?"IP":"IPs")+" in total. "+same,"audience-example"));
+  }
+  const note=make("small","Overlap covers "+n(b.measured)+" of "+n(report.total)+" tool views. "+
+    (b.measured<report.total ? "Partial period. Missing views could change the split. " : "")+
+    "“Only here” and “also elsewhere” refer to the measured tools in this window. Several people may share Wi-Fi. A network change can count twice. Bots and counter collisions can affect the estimates.");
+  block.append(note);
+  return block;
 }
 
 export function trafficSummary(target, report, metrics, jump) {
@@ -94,6 +154,7 @@ export function trafficSummary(target, report, metrics, jump) {
     scope.append(button,make("span","Estimates are available for today or the last 1–48 hours. Longer reports keep pageviews only."));
   }
   box.append(scope);
+  if(recent && total)box.append(audienceView(report,metrics));
   target.append(box);
 }
 
@@ -123,6 +184,11 @@ export function trafficCells(r,link,report) {
     const unique=make("span",r.estimate ? "≈"+n(r.estimate) : "—","ip-estimate");
     if (r.measured && !r.estimate) unique.append(make("small","Limit reached"));
     else if (r.measured && r.measured<r.views) unique.append(make("small",n(r.measured)+(r.measured===1?" view covered":" views covered")));
+    if(r.overlap) {
+      unique.append(make("small","≈"+n(r.overlap.only)+" only here","unique-alone"),
+        make("small","≈"+n(r.overlap.other)+" also elsewhere","unique-shared"));
+      if(r.overlap.measured<r.views) unique.append(make("small","Split covers "+n(r.overlap.measured)+" views"));
+    }
     cells.push(unique,r.perIp ? ratio(r.perIp) : "—");
   }
   if (report.compare) {

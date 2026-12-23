@@ -57,7 +57,7 @@ export async function countCheck(parent, metrics) {
       (match && ok ? "The counts and dates match." :
         (diff ? "The public count is "+n(Math.abs(diff))+(diff<0?" lower":" higher")+" than the lifetime report." :
          !match ? "The numbers match but the recorded dates differ." : "Check the report totals above.") +
-        " The readings happen separately and the public total can be cached for 15 minutes. Refresh reports to compare again. Investigate a persistent difference.");
+        " The readings happen separately and the public total can be cached for one minute. Refresh reports to compare again. Investigate a persistent difference.");
   } catch {
     status.textContent = "Public counter unavailable. The private report is still available. Refresh reports to retry.";
   }

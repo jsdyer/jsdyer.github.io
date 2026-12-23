@@ -84,3 +84,11 @@ test('upstream faults show a numeric provider error independently from inventory
   assert.match(held.text,/Access rejected/);
   assert.doesNotMatch(held.text,/503/);
 });
+
+test('WTO matched coverage problems are separate from rejection and unknown errors',()=>{
+  const wto=['exportneighbours','WTO Time Series','WTO_API_KEY',48,'github'];
+  for(const [status,reason,text] of [['invalid','old_series',/WTO coverage incomplete/],['invalid','other',/Unexpected data/],['rejected','old_series',/Access rejected/]]){
+    const receipt=readReceipt(wto,[{...row(status,0,wto),reason}],null,now);
+    assert.match(providerSummary({at:at(0),rows:[receipt]},now).text,text);
+  }
+});

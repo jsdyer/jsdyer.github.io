@@ -1,4 +1,4 @@
-import {loadRefreshes, matchingRefreshes, refreshFilters, refreshWorkflow, renderRefresh} from './refresh-journal.mjs';
+import {loadRefreshes, matchingRefreshes, refreshFilters, refreshWorkflow, renderJournalGraph, renderRefresh} from './refresh-journal.mjs';
 
 const hub = 'jsdyer.github.io';
 const perPage = 20;
@@ -122,7 +122,7 @@ export function initializeActivity(sessionSignal) {
     actions.append(kind.wrapper, scope.wrapper, filter.wrapper, outcomes.wrapper, refresh);
     const status = node('p');
     status.setAttribute('role','status');
-    const results = node('ol'), source = node('p');
+    const chart = node('div'), results = node('ol'), source = node('p');
     const warnings = node('details');
     const missing = tools.filter(t => t.unavailable.length);
     warnings.append(node('summary', 'Unavailable catalogue checks in the published snapshot (' + missing.length + ' tools)'));
@@ -135,7 +135,7 @@ export function initializeActivity(sessionSignal) {
     const note = node('p', 'Each catalogue refresh checks the dates and counts published by the tools. Choose “Data changes to review” for missing counts, conflicting totals, earlier dates or large drops. These are leads to check against the source. Counts alone can’t verify which records changed.');
     const explanation = node('p', 'GitHub normally starts scheduled jobs. The weekly guard asks GitHub to keep schedules enabled. The VPS watchdog can request a run if a refresh is overdue. This view shows dispatches by the watchdog App for the selected repository. A quiet history can mean GitHub ran on time. Check the private VPS heartbeat separately.');
     explanation.className='desk-note';
-    root.replaceChildren(actions, note, explanation, status, results, previous, next, source, warnings);
+    root.replaceChildren(actions, note, explanation, status, chart, results, previous, next, source, warnings);
     let page = 1, active, journalCache;
     async function show() {
       active?.abort();
@@ -152,6 +152,7 @@ export function initializeActivity(sessionSignal) {
       note.hidden = !journal;
       scope.input.options[0].textContent = journal ? 'All tools' : 'CoolCode catalogue and site';
       scope.input.disabled = central;
+      chart.replaceChildren();
       results.replaceChildren();
       source.replaceChildren();
       previous.disabled = next.disabled = true;
@@ -165,6 +166,14 @@ export function initializeActivity(sessionSignal) {
           const entries = matchingRefreshes(data.entries, filter.input.value, scope.input.value);
           const rows = entries.slice((page - 1) * perPage, page * perPage);
           for (const entry of rows) results.append(renderRefresh(entry, titles, scope.input.value, filter.input.value === 'review'));
+          if (rows.length) chart.append(renderJournalGraph(rows,scope.input.value,filter.input.value,index=>{
+            const row = results.children[index];
+            const details = row.querySelector('details');
+            if (details) details.open = true;
+            row.tabIndex = -1;
+            row.focus();
+            row.scrollIntoView({block:'start'});
+          }));
           previous.disabled = page === 1;
           next.disabled = page * perPage >= entries.length;
           const count = entries.length ? 'Page ' + page + ' · ' + entries.length + ' matching attempts.' : 'No matching attempts.';

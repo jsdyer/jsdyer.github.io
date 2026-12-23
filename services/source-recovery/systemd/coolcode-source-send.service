@@ -1,0 +1,29 @@
+[Unit]
+Description=Dispatch bounded CoolCode evidence to allowlisted GitHub receivers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=coolcode-source-send
+StateDirectoryMode=0700
+LoadCredential=queue:/var/lib/coolcode-source-checks/queue.json
+LoadCredential=github-credential:/etc/coolcode-watchdog/credential
+LoadCredential=auth.json:/etc/coolcode-watchdog/auth.json
+ExecStart=/opt/coolcode-source-checks/venv/bin/python -I -B /opt/coolcode-source-checks/recovery.py send
+TimeoutStartSec=6min
+MemoryMax=192M
+TasksMax=8
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

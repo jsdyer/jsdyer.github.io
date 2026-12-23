@@ -583,7 +583,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const units = field("Time unit", unit);
   const hint = el("p", "Hours end at the last complete minute. Days include today since midnight UTC. Apply to update the report below.");
   hint.hidden = true;
-  controls.append(selector, load);
+  const live=el("input");
+  live.type="checkbox";
+  const liveText=el("span","Update pageviews every minute");
+  const liveLabel=el("label",undefined,"live-traffic-toggle");
+  liveLabel.append(live,liveText);
+  const lastTick=el("small","");
+  controls.append(selector, load,liveLabel,lastTick);
   const notice = status();
   const results = el("div");
   access.append(controls, hint, notice, results);
@@ -619,20 +625,46 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     applied = period.value === "custom" ? String(amount.valueAsNumber) + unit.value : period.value;
     refresh();
   });
+  let updating=false, timer;
+  const canRead=()=>live.checked && !document.hidden && !session.signal.aborted &&
+      !load.disabled && !updating && results.querySelector(".stats-section") &&
+      (!root.closest("details")||root.closest("details").open);
+  function schedule() {
+    clearTimeout(timer);
+    if(!session.signal.aborted&&live.checked&&!document.hidden)
+      timer=setTimeout(tick,62000-Date.now()%60000);
+  }
+  async function tick() {
+    if(!canRead()){schedule();return;}
+    const old=results.querySelector(".stats-section");
+    if(old.contains(document.activeElement)||old.querySelector('details[open],button[aria-expanded="true"]')){
+      lastTick.textContent="Paused while you inspect the report.";
+      schedule();return;
+    }
+    const ticket=serial;
+    updating=true;
+    try{
+      const metrics=await getMetrics(session,applied);
+      if(ticket!==serial||session.signal.aborted||!live.checked||document.hidden||!old.isConnected||
+         old.contains(document.activeElement)||old.querySelector('details[open],button[aria-expanded="true"]'))return;
+      const next=section(document.createDocumentFragment(),"Pageviews");
+      renderViews(next,metrics);
+      old.replaceWith(next);
+      lastTick.textContent="Pageviews updated "+new Date().toISOString().slice(11,19)+" UTC";
+    }catch(error){
+      if(ticket===serial&&!session.signal.aborted){
+        if(error.status===401||error.status===403)return session.lock();
+        lastTick.textContent="Live update missed. Showing the last reading.";
+      }
+    }finally{updating=false;schedule();}
+  }
+  live.onchange=()=>{lastTick.textContent=live.checked?"Updates after each completed minute.":"";schedule();};
+  document.addEventListener("visibilitychange",schedule,{signal:session.signal});
+  session.signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
   refresh(initialMetrics);
   return () => refresh();
 
-  async function refresh(savedMetrics) {
-    const request = ++serial;
-    load.disabled = true;
-    notice.textContent = "Loading private reports…";
-    results.replaceChildren();
-    try {
-      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session), savedMetrics ? null : refreshNames()]);
-      if (serial !== request || session.signal.aborted) return;
-      tools.clear();
-      for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
-      const traffic = section(results, "Pageviews");
+  function renderViews(traffic,metrics){
       const report=toolTraffic(metrics,tools);
       trafficSummary(traffic,report,metrics,()=>{
         period.value="48h";
@@ -652,6 +684,20 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       renderTrafficLab(traffic, report, metrics);
       countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
+  }
+  async function refresh(savedMetrics) {
+    const request = ++serial;
+    load.disabled = true;
+    lastTick.textContent="";
+    notice.textContent = "Loading private reports…";
+    results.replaceChildren();
+    try {
+      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session), savedMetrics ? null : refreshNames()]);
+      if (serial !== request || session.signal.aborted) return;
+      tools.clear();
+      for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
+      const traffic = section(results, "Pageviews");
+      renderViews(traffic,metrics);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);
       const features = section(results, "Featured lineup performance");
       renderExperiments(features, metrics.experiments, metrics.cards, tools);

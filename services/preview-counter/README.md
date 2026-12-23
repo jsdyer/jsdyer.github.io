@@ -8,7 +8,9 @@ Repeat views count. Coverage depends on which pages send events and which
 browsers allow counting. The result cannot establish a unique visitor count.
 
 The module accepts GET /total with no query. It returns only the date range and
-sum and caches them for up to 15 minutes. It has no write statements. The D1
+sum and caches them for up to one minute. It has no write statements. Completed UTC days have a separate edge subtotal. The cutoff advances at
+00:05 UTC so the minute refresh usually reads only today. Corrections to closed
+days may take until the next daily cutoff to appear. The D1
 binding itself has database access, so review any changes to this Worker before
 deployment. Keep the SQL fixed. Do not add caller-supplied filters or report data.
 
@@ -21,7 +23,7 @@ not update the Worker.
 
 The production homepage reads this aggregate without credentials or a
 referrer using `assets/page-count.mjs`. Both counters share the response.
-The page checks again after 15 minutes and on returning to a visible tab.
+The page checks again after one minute and on returning to a visible tab.
 Failures show an unavailable message and a dash. No saved number is substituted.
 The displayed read time is when the response arrived. The underlying count can be cached.
 

@@ -18,6 +18,7 @@ export function rankingCsv(rows, report, metrics) {
   const recorded = first && from ? (first > from ? first : from) : null;
   const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
   if (report.recent) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
+  if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here","Estimated IPs also on other tools");
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
     ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
   if (report.peak) headers.push(hours ? "Peak minute views" : "Peak day views");
@@ -32,6 +33,7 @@ export function rankingCsv(rows, report, metrics) {
       values.push(...(report.available ? [row.measured,percent(row.measured,row.views),row.estimate,
         row.perIp === null ? null : Number(row.perIp.toFixed(6))] : [null,null,null,null]),status);
     }
+    if (report.breadth) values.push(...(row.overlap ? [row.overlap.measured,row.overlap.only,row.overlap.other] : [null,null,null]));
     if (report.compare) values.push(row.earlier,row.later,row.delta);
     if (report.peak) values.push(row.peak);
     values.push(from,through,coverage,recorded,metrics.lifetime?.requestedAt);

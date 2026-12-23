@@ -1,0 +1,11 @@
+[Unit]
+Description=Recheck selected overdue CoolCode sources twice daily
+
+[Timer]
+OnCalendar=*-*-* 02,14:21:00 UTC
+Persistent=yes
+RandomizedDelaySec=180
+Unit=coolcode-source-checks.service
+
+[Install]
+WantedBy=timers.target

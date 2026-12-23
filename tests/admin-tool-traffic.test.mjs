@@ -53,3 +53,15 @@ test("the busiest hour spans clock boundaries and uses only covered minutes",()=
     {at:113,width:7,best:1,active:1});
   assert.equal(busyHour({minutes:{65:2},views:2},window).at,6);
 });
+
+test("one address can cover several tools, with partial tools excluded from the example",()=>{
+  const breadth={total:1,measured:3,bands:[0,0,1,0,0],singleTools:2,singleAudience:1,
+    rows:["a","b","c"].map(tool=>({tool,measured:1,only:0,other:1}))};
+  const data={hours:1,breadth,tools:[{tool:"a",views:1},{tool:"b",views:1},{tool:"c",views:2}]};
+  const report=toolTraffic(data,new Map());
+  assert.equal(report.breadth.singleAudience,1);
+  assert.equal(report.active.find(row=>row.id==="c").overlap.other,1);
+  for(const patch of [{total:3},{singleTools:3},{measured:4},{rows:breadth.rows.concat(breadth.rows[0])}]){
+    assert.equal(toolTraffic({...data,breadth:{...breadth,...patch}},new Map()).breadth,null);
+  }
+});

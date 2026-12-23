@@ -105,6 +105,12 @@ class ReferenceChecks(unittest.TestCase):
                        dict(points=[['2026-01-01',0],['2026-01-01',50]])]:
             broken.append(dict(doc, packages=[dict(pkg=package, stats=dict(stats,**change), statsError='')]))
         self.verify('packagepulse/data/defaults.json', doc, *broken)
+        def version(changes):
+            return dict(doc,packages=[dict(pkg=package,stats=dict(stats,**changes),statsError='')])
+        self.verify('packagepulse/data/defaults.json',version(dict(reportedHits=48,difference=-2)),
+                    version(dict(reportedHits=48)),version(dict(difference=-2)),
+                    version(dict(reportedHits=48,difference=2)), version(dict(reportedHits=51,difference=True)),
+                    version(dict(hits=49,reportedHits=48,difference=-1)))
         doc['packages'][0].update(stats=None, statsError='unavailable')
         self.verify('packagepulse/data/defaults.json', doc)
 

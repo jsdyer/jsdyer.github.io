@@ -123,6 +123,9 @@ def normalize(spec, rows, old, now):
     state=('failed' if blocked else 'pass' if status=='ok' else
            'limited' if status=='optional' else 'review')
     extra={}
+    if (slug=='exportneighbours' and key=='WTO_API_KEY' and status=='invalid'
+            and r.get('reason') in ('old_series','missing_series','insufficient_pairs','coverage_regression')):
+        extra['reason']=r['reason']
     # Only publish the numeric error code for the matching failed receipt.
     code=r.get('httpStatus')
     if status in ERR and type(code) is int and 400<=code<=599:

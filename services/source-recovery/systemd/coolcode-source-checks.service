@@ -1,0 +1,27 @@
+[Unit]
+Description=Collect reviewed public CoolCode evidence without credentials
+After=network-online.target
+Wants=network-online.target
+OnSuccess=coolcode-source-send.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=coolcode-source-checks
+StateDirectoryMode=0700
+ExecStart=/opt/coolcode-source-checks/venv/bin/python -I -B /opt/coolcode-source-checks/recovery.py collect
+TimeoutStartSec=31min
+MemoryMax=768M
+TasksMax=16
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

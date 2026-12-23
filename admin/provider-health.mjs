@@ -66,7 +66,9 @@ export function readReceipt(spec,received,prior,now=Date.now(),saved=false,specs
   const hint=(ignored&&prior?prior:raw).expiryWindow;
   const expiryWindow=key==='AEMET_API_KEY'&&typeof hint==='string'&&Object.hasOwn(expiryLabels,hint)?hint:null;
   const httpStatus=fail(status)&&Number.isInteger(raw.httpStatus)&&raw.httpStatus>=400&&raw.httpStatus<=599?raw.httpStatus:null;
-  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked,expiryWindow,httpStatus};
+  const reason=tool==='exportneighbours'&&key==='WTO_API_KEY'&&status==='invalid'&&
+    ['old_series','missing_series','insufficient_pairs','coverage_regression'].includes(raw.reason)?raw.reason:null;
+  return {tool,label,key,hours,location,status,checkedAt,lastSuccessAt,blocked,expiryWindow,httpStatus,...(reason?{reason}:{})};
 }
 
 // Each pair authenticates one request. Keep every name searchable without counting the error twice.
@@ -90,6 +92,11 @@ export function providerRows(rows,now=Date.now()){
 }
 
 function guidance(row,s){
+  if(s==='invalid'&&row.reason&&row.key==='WTO_API_KEY'){
+    const why={old_series:'The newest matched year is too old.',missing_series:'A required trade series is missing.',
+      insufficient_pairs:'Too few annual pairs matched.',coverage_regression:'Matched coverage dropped below the previous edition.'};
+    if(Object.hasOwn(why,row.reason))return why[row.reason]+' Both WTO queries returned data. Check coverage in the status file before changing the key.';
+  }
   if(row.missing?.length)return missingText(row,row.missing);
   if(s==='rejected'&&row.key==='SWISS_GTFS_RT_TOKEN')return 'Check the Swiss GTFS-RT trip updates token for tedp_gtfs_rt_plan in the mobility Worker. Use the raw token without its hash or Bearer prefix.';
   if(s==='rejected'&&row.key==='SPTRANS_API_TOKEN')return 'Check the São Paulo Olho Vivo application token. The collector signs in to SPTrans before fetching positions.';
@@ -131,6 +138,7 @@ function guidance(row,s){
 }
 
 function statusLabel(row,state){
+  if(state==='invalid'&&row.reason&&row.key==='WTO_API_KEY')return 'WTO coverage incomplete';
   return states[state][0]+(row.httpStatus&&row.status===state?' (HTTP '+row.httpStatus+')':'');
 }
 
@@ -193,7 +201,7 @@ export function initializeProviders(session,catalog,notify){
       el('results').replaceChildren();return;
     }
     const now=Date.now(),summary=providerSummary({...data,inventory:register},now);
-    el('summary').textContent=(data.direct?'Read directly · ':'Saved monitor · ')+summary.note;
+    el('summary').textContent=(data.direct?'Direct provider tests · ':'Saved monitor · ')+summary.note;
     const checks=providerRows(data.rows,now);
     const failures=checks.filter(r=>fail(statusOf(r,now))).length;
     const renewal=checks.find(expiring);
@@ -243,7 +251,7 @@ export function initializeProviders(session,catalog,notify){
     const now=Date.now(),at=direct?new Date(now).toISOString():saved?v.checked_at:null;
     const rows=specs.map(spec=>{
       const [tool,,key,,h]=spec;
-      const old=data?.rows.find(r=>r.key===key);
+      const old=data?.rows.find(r=>r.key===key&&r.tool===tool&&r.location===h);
       return readReceipt(spec,direct?docs.get(url(tool,h)):saved?v.credentials:null,old,now,!direct,specs);
     });
     data={rows,at,direct};notify({...data,inventory:register});paint();

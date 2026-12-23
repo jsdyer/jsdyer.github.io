@@ -24,7 +24,11 @@ An overdue warning describes the age of the saved evidence. It leaves the last c
 
 A build key keeps the dashboard styles and modules together. When the dashboard detects a newer edition, save unfinished work and follow its reload link. On older tabs without this hint, reload the page and sign in again.
 
+The [optional VPS source checks](../services/source-recovery/README.md) can collect selected public evidence independently when GitHub cannot. The existing scheduler keeps its own timer and credentials.
+
 ## API keys
+
+Use **Oldest GitHub keys** below **Provider checks** to jump to the inventory ordered by GitHub creation date. A save date records an update and can be much later. Keys without a direct provider test still appear in the inventory. An HTTP 403 reading the inventory describes the dashboard token’s access to the private repository and says nothing about whether those API keys work. A local import stays in the current unlocked tab.
 
 [Open API keys](https://coolcode.ca/admin/#api-keys) to search the private inventory by tool, service or credential name. Choose GitHub, Cloudflare or VPS. The location buttons count all references including unconfirmed ones. The header counts confirmed locations separately. The same name in two repositories counts twice. A provider status applies only to its exact service, scope and name.
 
@@ -127,6 +131,12 @@ Choose the last **1, 2, 4, 8, 12, 24 or 48 hours** for a rolling report. For ano
 Expand the pageview trend to see five-minute intervals for one or two hours, fifteen-minute intervals through twelve hours and hourly counts for longer rolling windows. Each interval starts at the time shown. A dash marks time before the first available count. For partial windows, the caption shows how much time is covered and the notice gives the first available minute and when the window fills. **Show today (UTC)** includes any earlier counts since midnight. Older daily totals cannot be split into hours.
 
 ### Read the traffic report
+
+Turn on **Update pageviews every minute** to refresh the pageview section after a completed minute. The tab pauses while hidden or while you inspect a detail. The issue inbox and provider monitors have their own refresh controls. The public homepage counter caches one aggregate for up to a minute and checks again once a minute on a visible homepage.
+
+**How many IPs opened more than one tool?** counts an estimated network address once across the whole measured window. If 12 fully covered tools have one IP each, a group estimate of two suggests the same few addresses used most of them. In the ranking, **only here** means that tool alone in the measured period. **Also elsewhere** counts addresses that opened at least one other tool. The split always uses all measured tools, even while filtering the table or downloading a filtered CSV. These estimates can differ slightly from the individual tool counters. Overlap counting began on December 23, 2026 at 09:00 UTC and earlier tool totals cannot establish overlap.
+
+In **Infrastructure and history**, the Worker and D1 charts cover the last 24 hours. Partial UTC hours are striped and excluded from peaks. Select requests, execution outcomes, subrequests, read or write queries and rows. When a grouping is unavailable the total can still be useful. The catalogue chart uses the current filtered page of up to 20 attempts in chronological order. Select a run to inspect its counts and workflow outcome separately.
 
 In [Stats & reports](https://coolcode.ca/admin/#statistics), choose **Show 48-hour IP estimates**, a custom rolling period or **Today (UTC)**. Recording started on 23 December 2026 at 06:55 UTC. The ranking shows approximate distinct IPs within each tool and the mean **Views / IP**. For example, 240 covered views and about 60 IPs gives 4.0 views per IP. If an older row also has another 200 uncovered views, the ratio still uses 240. A dash means no estimate. **Limit reached** means too many counter positions are occupied. A shared address can represent several people, one device can change addresses, and automated requests can count. Never add estimates across tools, hours or days.
 

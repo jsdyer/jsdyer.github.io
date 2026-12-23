@@ -1,3 +1,4 @@
+import {usageGraphs} from './infrastructure.mjs';
 import {ownerFetch} from './session.mjs';
 const endpoint = 'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
 const numbers = new Intl.NumberFormat('en-CA');
@@ -81,11 +82,13 @@ export function initializeCloudflareUsage(session) {
         if (!session.signal.aborted) message.textContent = usageFailure(response.status, detail);
         return;
       }
-      const {start, end, worker, database, issues} = await response.json();
+      const report = await response.json();
+      const {start, end, worker, database, issues} = report;
       if (session.signal.aborted) return;
       if (![start, end].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date)))) throw Error();
       const utc = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ');
       message.textContent = utc(start) + ' to ' + utc(end) + ' UTC';
+      results.append(usageGraphs(report));
       if (counts(worker, ['requests', 'subrequests']) && Array.isArray(worker.outcomes) &&
           worker.outcomes.every(outcome => typeof outcome?.status === 'string' && counts(outcome, ['requests']))) {
         results.append(metrics('Visitor API', [['Worker requests', worker.requests], ['Outbound subrequests', worker.subrequests]]));

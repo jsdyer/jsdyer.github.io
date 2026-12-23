@@ -253,15 +253,32 @@ def network_summary(d, rows):
             or sum(r[2] is True for r in rows) != count(d['routed'])):
         return False
     for _, name, active, v4, v6, size4, size6 in rows:
-        if not name or type(active) is not bool or ((v4 or v6) and not active):
+        if not name or type(active) is not bool:
             return False
         for histogram, width in ((v4,32),(v6,128)):
-            if not all(prefix.isdecimal() and int(prefix) <= width and count(n) > 0
+            if not all(prefix.isdecimal() and 0 < int(prefix) <= width and count(n) > 0
                        for prefix,n in histogram.items()):
                 return False
-        if count(size4) > 2**32 or not size6.isdecimal() or int(size6)>2**128:
+        if (count(size4) > 2**32 or not size6.isdecimal() or int(size6)>2**128
+                or bool(v4) != bool(size4) or bool(v6) != bool(int(size6))):
             return False
-    return True
+    # Country-report routing and a ten-peer RIS observation have independent
+    # dates and criteria. Account for every discrepancy, in either direction.
+    routed = {r[0] for r in rows if r[2]}
+    four = {r[0] for r in rows if r[3]}
+    six = {r[0] for r in rows if r[4]}
+    observed = four | six
+    if 'visibility' not in d:
+        return not (observed - routed)  # Preserve the check for historic editions.
+    visibility = d['visibility']
+    if (count(d['min_peers']) != 10 or not isinstance(visibility, dict)
+            or max(date.fromisoformat(d[k]) for k in ('registry','v4','v6')) > date.fromisoformat(d['retrieved'])):
+        return False
+    expected = dict(ipv4=len(four), ipv6=len(six), either=len(observed), both_sources=len(routed & observed),
+                    registry_only=sorted(routed - observed), ris_only=sorted(observed - routed),
+                    rows_sha256=encoded_hash(rows))
+    # Canonical JSON also separates true from 1 and 1.0 from integer counts.
+    return encoded_hash(visibility) == encoded_hash(expected)
 
 
 def visitor_reports(d):

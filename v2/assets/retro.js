@@ -29,7 +29,7 @@
       const range = [row.first,row.last].map(d=>format.format(new Date(d+'T00:00:00Z'))).join(' – ');
       $('counter').textContent = String(row.views).padStart(6,'0');
       $('counter').setAttribute('aria-label',row.views.toLocaleString('en-CA')+' all-time recorded page views');
-      $('count-note').textContent = 'All recorded page views · '+range+' UTC. Read '+row.readAt.slice(0,16).replace('T',' ')+' UTC. The total can be cached for 15 minutes.';
+      $('count-note').textContent = 'All recorded page views · '+range+' UTC. Read '+row.readAt.slice(0,16).replace('T',' ')+' UTC. The total can be cached for one minute.';
     } catch {
       $('counter').textContent = '—';
       $('counter').setAttribute('aria-label','All-time page views unavailable');
@@ -41,5 +41,5 @@
   }
   refreshCounter();
   document.addEventListener('visibilitychange', refreshCounter);
-  setInterval(refreshCounter, 900000);
+  setInterval(refreshCounter, 60000);
 })();

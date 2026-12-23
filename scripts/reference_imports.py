@@ -172,6 +172,12 @@ def packages(d):
                 or days[-1].isoformat() != stats['through']
                 or sum(count(n) for _, n in stats['points']) != count(stats['hits'])):
             return False
+        # The period counter can be independent of jsDelivr's dated values.
+        # Check both figures against the signed discrepancy shown on the card.
+        if 'reportedHits' in stats or 'difference' in stats:
+            if (type(stats.get('difference')) is not int or 'reportedHits' not in stats
+                    or count(stats['reportedHits']) - stats['hits'] != stats['difference']):
+                return False
     return True
 
 

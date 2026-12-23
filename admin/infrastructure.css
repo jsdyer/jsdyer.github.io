@@ -1,0 +1,81 @@
+.infra-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+  gap:1rem; margin:1rem 0;
+}
+.infra-grid > small {grid-column:1/-1}
+.infra-chart {
+  --infra-color:#247263; --infra-h:8.5rem;
+  min-width:0; padding:clamp(.75rem,2vw,1.1rem);
+  border:1px solid #ccd9d2; border-radius:.6rem;
+  background:#f6f9f5; color:#173f36; font-variant-numeric:tabular-nums;
+}
+.infra-grid > .infra-chart:nth-child(2) {--infra-color:#37648e}
+.infra-journal {margin:1rem 0}
+.infra-head,.infra-tools,.infra-figures,.infra-ends {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem;
+}
+.infra-head,.infra-ends {justify-content:space-between}
+.infra-head h4 {font-size:1rem; margin:0}
+.infra-head select {font-size:.89rem; padding:.42rem; min-height:2.45rem}
+.infra-frame {position:relative; margin:1.25rem .1rem .75rem 2.45rem}
+.infra-max,.infra-zero {
+  position:absolute; right:calc(100% + .38rem); white-space:nowrap;
+  top:-.59rem; color:#435e58; font-size:.74rem;
+}
+.infra-zero {top:calc(var(--infra-h) - .59rem)}
+.infra-bars {
+  height:var(--infra-h); display:flex; gap:2px;
+  border-bottom:1px solid #78958b;
+  background:linear-gradient(#cfddd6 1px,transparent 1px) 0 0 / 100% 25%;
+}
+.infra-bars button {
+  flex:1; position:relative; min-width:0; padding:0;
+  border:none; background:none; border-radius:.12rem; color:inherit;
+}
+.infra-bars button:hover,.infra-bars button[aria-pressed=true] {background:#dce8e2}
+.infra-bars button:focus-visible {outline:2px solid #123d6a; outline-offset:1px; z-index:1}
+.infra-fill {
+  position:absolute; bottom:0; left:0; right:0; border-radius:2px 2px 0 0;
+  background:var(--infra-color); pointer-events:none;
+}
+.infra-bars [aria-pressed=true] {--infra-color:#af4518; box-shadow:0 2px 0 #af4518}
+.infra-bars [data-empty=zero] .infra-fill {height:2px}
+.infra-bars [data-empty=missing] .infra-fill {
+  bottom:.5rem; left:15%; right:15%; height:2px; background:#61746d;
+}
+.infra-partial .infra-fill {
+  background-image:repeating-linear-gradient(45deg,transparent 0 3px,#ffffff77 3px 5px);
+}
+.infra-marker {
+  position:absolute; top:calc(100% + .1rem); left:50%; transform:translateX(-50%);
+  color:#566a64; font-size:.82rem; font-weight:750;
+}
+.infra-bars [data-outcome="✓"] .infra-marker {color:#176049}
+.infra-bars [data-outcome="!"] .infra-marker {color:#a83816}
+.infra-ends {font-size:.78rem; margin-top:.3rem; color:#435e58}
+.infra-journal .infra-ends {margin-top:1.5rem}
+.infra-tools button {
+  font-size:.84rem; min-width:2.5rem; min-height:2.5rem; font-weight:640; padding:.35rem .55rem;
+  background:white; border-color:#94b3a7; color:#1b4b40;
+}
+.infra-tools button:nth-child(-n+2) {font-size:1.1rem; line-height:1}
+.infra-tools button:enabled:hover {background:#e1efe9}
+.infra-readout {
+  margin:.8rem 0 .4rem; padding:.65rem .8rem; border-left:3px solid #af4518;
+  background:white; font-size:.86rem; line-height:1.45;
+}
+.infra-readout strong {display:block; font-size:1rem}
+.infra-figures {gap:.18rem .85rem; margin-top:.25rem}
+.infra-figures span {color:#375950}
+.infra-chart > small {display:block; line-height:1.4; color:#435e58}
+#activity-body > ol > li:focus {outline:2px solid #af4518; outline-offset:3px; scroll-margin-top:1rem}
+@media (max-width:28rem) {
+  .infra-bars {gap:1px}
+  .infra-ends {font-size:.71rem}
+  .infra-marker {font-size:.7rem}
+}
+@media (forced-colors:active) {
+  .infra-fill {forced-color-adjust:none; background:ButtonText}
+  .infra-bars [aria-pressed=true] {outline:2px solid Highlight}
+  .infra-partial {border-top:2px dashed ButtonText}
+}

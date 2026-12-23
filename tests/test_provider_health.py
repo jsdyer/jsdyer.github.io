@@ -17,6 +17,12 @@ class ProviderTests(unittest.TestCase):
         r.update(extra)
         return h.normalize(spec,[r],old or {},self.now)
 
+    def test_matching_coverage_is_allowlisted(self):
+        spec=['exportneighbours','WTO Time Series','WTO_API_KEY',48,'github']
+        self.assertEqual(self.sample('invalid',spec=spec,reason='old_series')['reason'],'old_series')
+        for status, reason in [('rejected','old_series'),('invalid','unknown'),('invalid',{})]:
+            self.assertNotIn('reason',self.sample(status,spec=spec,reason=reason))
+
     def test_http_codes_only_on_matching_failures(self):
         self.assertEqual(self.sample('upstream',httpStatus=500)['httpStatus'],500)
         for code in ('500 token',None,False,399,600,[],{}):

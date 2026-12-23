@@ -1,0 +1,62 @@
+{
+  "abusepulse": {
+    "files": {
+      "scripts/check_source.py": "0fb3779706c53931f88e23cc331b8dcb3b2141c345f7d40886e6d9c0b05e2407",
+      "scripts/vps_recovery.py": "08ec6c369301e4140f1a0d2d58548600320da90ad4b825cc7f34cb762e4ddc79"
+    },
+    "revision": "c291919b52de4cc88f07888106cbd2653af02c73"
+  },
+  "bikecounts": {
+    "files": {
+      "scripts/bridge_weather.py": "7ff0a6f4ea557f76c2cf0b181f2a95ceb34d8811d859851c54d1ccbe868dda0a",
+      "scripts/network.py": "0d0d4895fb9e730a84e5c160c543334146ea14f80e3fa07de365948c8016a09d",
+      "scripts/refresh.py": "2f8c7670238b61e035f0e525174625443c3456ed8e74dd846bf9f103c2d88aaf",
+      "scripts/vps_recovery.py": "4f87e26d53e28e563a724675ade3d870edcd4187c7f690887e5b956b29a4d0ee"
+    },
+    "revision": "5bcdad2e90eda7ed6bbce5cb97e5e9b8fd1cc504"
+  },
+  "carecompass": {
+    "files": {
+      "data/nunavut-reviewed.json": "cafe31d9872af59d59b82be311ed4e0b4a1230cb40fd5dfb4f2e16328a2bc702",
+      "scripts/alberta_inspections.py": "0167774c38541650557376dd0d6036c7967f26e5041635a53e8d7bea5f6273d0",
+      "scripts/check_territory.py": "e2d0a67ec0a1c500c8e752f182afac3f568f562d6f3a46c7c62a01db3fe3d144",
+      "scripts/check_yukon_directory.py": "2bc2b549c2f9278f99ac8a1f1a0dbb1d4b9446d7ea0fd135e273c946e38bda8c",
+      "scripts/directory_csv.py": "0957f7f7e0af73a7000a481543511f404892cc450203631d46c6acc38c38af19",
+      "scripts/directory_html.py": "a4c236b84dde6ac4984c860bfa091cbc804ab4b8afcce31822dc7b4ae3def752",
+      "scripts/directory_http.py": "7ea7e884641f5bcc2935d78935d80391da029af20ef3ec91c8516799e152aef9",
+      "scripts/territories.py": "ca3e90b13a89603eb1015b87d49e52d3cd953e4ceb7704ea718df9302426bf19",
+      "scripts/vps_recovery.py": "b0ada80ddcf57e89a9a8a11b7cca4016a5bf3c6b8212d81c04d0f7fae6711c8b",
+      "scripts/west_central.py": "468d5accc939ca8c1b9de6fc31e58734ae70567d0b36f8da7c55eb511185ae6d",
+      "web/config.json": "7f07573effe8781710cfa3641c54330f3ccffe274d4d8c51cc99fb3ad4ccc4e9"
+    },
+    "revision": "281bfb611a09254d088f9f10f707c759c6fa7437"
+  },
+  "gamblingregulatorwatch": {
+    "files": {
+      "collectors/acma.py": "410e19b89bc777c0f1c05e3db67aff38e27276a6912630242eac86a86cbc4cd4",
+      "collectors/cga.py": "8f77808d452b55233b113aa2825e780e3c09ba9810608b8074751f39931b65e1",
+      "scripts/vps_recovery.py": "6a043e4f950c5af360ffe9155de9a0355b6d2c9f71490c467758452a0ac020c6"
+    },
+    "revision": "5950935ce9534eb58eeda6f2c1f07eeeb49e6f47"
+  },
+  "langleychanges": {
+    "files": {
+      "scripts/vps_recovery.py": "b2eb7f43c75674613ab5085a42f8c04b5cafc6fddb0b5ada0ddce5397d1a426e",
+      "scripts/west_kelowna.py": "73f96dc2ef9651009519d4450fc451e21b81e378202396af9c2a2cb2aea8ce51"
+    },
+    "revision": "4847f1ab6d493bc8e0ce614e7d137f7e5cac0174"
+  },
+  "recallradar": {
+    "files": {
+      "scripts/vps_recovery.py": "65bc79bc1a073d0fc9d08eaa3c06d43ba76536a646a0d599dc5504c56c8351cb"
+    },
+    "revision": "53cffbd1f09f323571e44d7d5768f95c695f67a5"
+  },
+  "schoolcompass": {
+    "files": {
+      "config.json": "e58328912b6c19748fef900069b284b443b4ed03336a7efb57caac051406e9dc",
+      "scripts/vps_recovery.py": "0c6eac65f46eae0c7a0089a03b26bf2aa5a32054e8727a3642e38330e2389aff"
+    },
+    "revision": "7e0bef0c3e629398ed5a4f92df842b936882be76"
+  }
+}

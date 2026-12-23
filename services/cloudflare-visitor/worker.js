@@ -1654,7 +1654,7 @@ async function phFetch(query,env,db,now,fetcher) {
   let key = mode === 'anonymous' || keyDisabled ? '' : configuredKey;
   const configuredLimit = Number(env.PLANEHERE_DAILY_LIMIT || 450);
   if (!Number.isInteger(configuredLimit) || configuredLimit < 1 || configuredLimit > 7000) phThrow(503,'configuration_error','The aircraft service request limit needs review.');
-  const target = `https://api.adsb.lol/v2/lat/${query.centre.lat.toFixed(1)}/lon/${query.centre.lon.toFixed(1)}/dist/60`;
+  const target = `https://api.adsb.lol/v2/point/${query.centre.lat.toFixed(1)}/${query.centre.lon.toFixed(1)}/60`;
   const signal = AbortSignal.timeout(12000);
   for (let attempt=0;attempt<2;attempt++) {
     await phBudget(db,'planehere:total',Date.now(),configuredLimit);
@@ -3407,19 +3407,43 @@ async function reachBits(secret,addr,tool,day) {
   }));
 }
 
+// A separate 65,536-bit bitmap for the cross-tool totals. A tool-specific
+// offset relabels the counters before storage. Align only the merged maps
+// for this report, never individual events. Do not return maps or pairs.
+async function cohortKey(secret) {
+  return crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+}
+async function cohortBin(key,label) {
+  return new DataView(await crypto.subtle.sign('HMAC',key,encoder.encode(label))).getUint16(0);
+}
+const offsetFor=(key,day,tool)=>cohortBin(key,'breadth-tool-1|'+day+'|'+tool);
+async function breadthBits(secret,addr,tool,day) {
+  const key=await cohortKey(secret);
+  return Promise.all([0,1,2].map(async column=>{
+    const endDay=day+(column-day%3+3)%3;
+    const [bin,offset]=await Promise.all([cohortBin(key,'breadth-address-1|'+endDay+'|'+addr),offsetFor(key,endDay,tool)]);
+    const bit=(bin+offset)&65535;
+    return ['b'+(bit>>>5),2**(bit%32)];
+  }));
+}
+
 async function recordReach(db,row,now,addr,secret) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const batch=reachMaintenance(db,minute);
   if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
-    const masks=await reachBits(secret,addr,row.tool,Math.floor(minute/minutesPerDay));
-    // Sparse 32-bit words. Atomic OR handles concurrent reports and collisions.
-    // No address, full digest, per-source count or rate-limit token is bound.
+    const day=Math.floor(minute/minutesPerDay);
+    const [tools,shared]=await Promise.all([reachBits(secret,addr,row.tool,day),breadthBits(secret,addr,row.tool,day)]);
+    const masks=tools.map(([word,mask],i)=>[word,mask,...shared[i]]);
+    // One atomic update per tool and minute. n records only views with both
+    // measurements, so legacy rows and a mid-minute rollout remain usable.
     const update=['a','b','c'].map(col=>
-      col+"=json_set("+col+",?,coalesce(json_extract("+col+",?),0) | ?)").join(',');
+      col+"=json_set("+col+",'$.n',coalesce(json_extract("+col+",'$.n'),0)+1,"+
+      "?,coalesce(json_extract("+col+",?),0) | ?,?,coalesce(json_extract("+col+",?),0) | ?)").join(',');
+    const initial="json_object('n',1,?,?,?,?)";
     batch.push(db.prepare(`INSERT INTO reach_minutes(minute,tool,measured,a,b,c)
-      VALUES(?,?,1,json_object(?,?),json_object(?,?),json_object(?,?))
+      VALUES(?,?,1,${initial},${initial},${initial})
       ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,`+update)
-      .bind(minute,row.tool,...masks.flat(),...masks.flatMap(([word,mask])=>['$.'+word,'$.'+word,mask])));
+      .bind(minute,row.tool,...masks.flat(),...masks.flatMap(([w,m,b,v])=>['$.'+w,'$.'+w,m,'$.'+b,'$.'+b,v])));
   }
   await db.batch(batch);
 }
@@ -3435,7 +3459,39 @@ function reachEstimate(words,measured) {
   return Math.min(measured,Math.round(-reachSize*Math.log1p(-occupied/reachSize)));
 }
 
-async function readReach(db,start,end,dayMinute,tools) {
+async function breadthSummary(maps,tools,day,secret) {
+  const key=await cohortKey(secret);
+  const bins=new Uint16Array(65536), singles=new Set(), included=[];
+  let measured=0, singleTools=0;
+  for(const {tool,views} of tools) {
+    const m=maps.get(tool);
+    if(!m?.covered || m.covered>m.measured || m.measured>views || !m.spots.size) continue;
+    const offset=await offsetFor(key,day,tool);
+    const one=m.covered===views && m.spots.size===1;
+    if(one) singleTools++;
+    for (const spot of m.spots) {
+      const idx=(spot-offset)&65535;
+      bins[idx]++;
+      if(one) singles.add(idx);
+    }
+    included.push({tool,offset,m});
+    measured+=m.covered;
+  }
+  if(!measured) return null;
+  const bands=[0,0,0,0,0];
+  for(const size of bins) if(size) bands[size===1?0:size===2?1:size<=5?2:size<=10?3:4]++;
+  const total=bands.reduce((a,b)=>a+b,0);
+  // At high occupancy merged addresses would materially inflate sharing.
+  if(total>6553) return {measured,crowded:true};
+  const rows=included.map(({tool,offset,m})=>{
+    let other=0;
+    for(const spot of m.spots) if(bins[(spot-offset)&65535]>1) other++;
+    return {tool,measured:m.covered,only:m.spots.size-other,other};
+  });
+  return {measured,total,bands,singleTools,singleAudience:singles.size,rows};
+}
+
+async function readReach(db,start,end,dayMinute,tools,secret,extra) {
   const column=['a','b','c'][Math.floor(dayMinute/minutesPerDay)%3];
   // Limit each group to one hour of minute maps. Merge on the Worker only.
   const query=db.prepare(`SELECT tool,SUM(measured) measured,
@@ -3444,11 +3500,19 @@ async function readReach(db,start,end,dayMinute,tools) {
   const result=await db.batch([...reachMaintenance(db,dayMinute),query]);
   const maps=new Map();
   for (const row of result.at(-1).results) {
-    if (!maps.has(row.tool)) maps.set(row.tool,{words:new Uint32Array(reachSize/32),measured:0});
+    if (!maps.has(row.tool)) maps.set(row.tool,{words:new Uint32Array(reachSize/32),measured:0,covered:0,spots:new Set()});
     const state=maps.get(row.tool);
     state.measured+=row.measured;
     for (const map of JSON.parse(row.maps)) {
-      for (const word in map) state.words[Number(word.slice(1))] |= map[word];
+      state.covered+=map.n||0;
+      for(const word in map) {
+        const index=Number(word.slice(1));
+        if(word[0]==='w') state.words[index]|=map[word];
+        if(word[0]==='b') {
+          for(let bits=map[word]>>>0;bits;bits&=bits-1)
+            state.spots.add(32*index+31-Math.clz32(bits&-bits));
+        }
+      }
     }
   }
   const estimates=[];
@@ -3457,6 +3521,7 @@ async function readReach(db,start,end,dayMinute,tools) {
     if (!state || state.measured>views) continue;
     estimates.push({tool,measured:state.measured,estimate:reachEstimate(state.words,state.measured)});
   }
+  if(secret && extra) extra.breadth=await breadthSummary(maps,tools,Math.floor(dayMinute/minutesPerDay),secret).catch(()=>null);
   return estimates;
 }
 
@@ -3511,7 +3576,7 @@ function hourlySeries(rows,slotMinutes) {
   return {hourly:Array.from(hours,([slot,views])=>({slot,views})),slotMinutes,intervals:rows};
 }
 
-async function stats(db,url,now) {
+async function stats(db,url,now,secret) {
   const range=trafficWindow(url,now);
   if (!range) return errorResponse(400,'Choose one supported reporting period.');
   const rolling='hours' in range;
@@ -3562,7 +3627,7 @@ async function stats(db,url,now) {
   if (rolling || range.days===1) {
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
-      rolling?end:minute+1,minute,tools.results).catch(()=>null);
+      rolling?end:minute+1,minute,tools.results,secret,extra).catch(()=>null);
   }
   const compare=first!==null && first<=prior && (rolling || range.days>=3);
   const breakdown=tools.results.filter(r=>r.tool!=='site').map(({tool,peak,earlier,later,timeline})=>
@@ -3755,7 +3820,7 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
-    if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date());
+    if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
       const input=await body(request,300);

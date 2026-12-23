@@ -2,6 +2,8 @@
 
 This service is maintained in `jsdyer/jsdyer.github.io/services/refresh-watchdog/`. It supersedes the standalone ZIP. The catalogue and audited workflow registry generate `targets.json` and `repositories.txt`; do not maintain a separate repository list here.
 
+See [optional VPS source checks](../source-recovery/README.md) for direct collection when a scheduled run starts but cannot retrieve selected public sources.
+
 ## Check a missed refresh
 
 The CoolCode VPS runs an independent timer. GitHub still runs the collectors and publishes their results. Start with the specific project and due time, in UTC.

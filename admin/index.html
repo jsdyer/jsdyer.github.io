@@ -6,6 +6,7 @@
 <title>Site administration · CoolCode</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/desk.css">
 <link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css"><link rel="stylesheet" href="./homepage.css"><link rel="stylesheet" href="./verification.css">
+<link rel="stylesheet" href="./infrastructure.css">
 <link rel="stylesheet" href="./traffic-trend.css"><link rel="stylesheet" href="./tool-traffic.css">
 <link rel="stylesheet" href="./traffic-patterns.css"><link rel="stylesheet" href="./traffic-lab.css">
 <link rel="stylesheet" href="./schedule-insights.css">
@@ -46,21 +47,26 @@
 <section id="api-keys"><details id="api-key-panel"><summary>API keys <small>GitHub, Cloudflare and VPS credentials</small></summary>
 <p id="api-alert" role="alert"></p>
 <div class="inventory" id="inventory">
-<div class="desk-heading"><h3>Private inventory</h3><button type="button" id="inventory-refresh">Refresh inventory</button></div>
+<div class="desk-heading"><h3>Private inventory · all recorded keys</h3><button type="button" id="inventory-refresh">Refresh inventory</button></div>
 <p id="inventory-status" role="status">Reading private inventory…</p>
 <div id="inventory-body" hidden>
+<p id="inventory-coverage"></p>
 <div id="inventory-hosts" role="group" aria-label="Credential locations"></div>
 <div class="stats-toolbar"><label>Find a key, service or tool <input type="search" id="inventory-query" autocomplete="off" spellcheck="false"></label>
-<label>Show <select id="inventory-filter"><option value="all">All entries</option><option value="attention">Needs attention</option><option value="monitored">With provider checks</option><option value="other">Without provider checks</option><option value="unknown">Unconfirmed locations</option></select></label></div>
+<label>Show <select id="inventory-filter"><option value="all">All entries</option><option value="attention">Needs attention</option><option value="monitored">With provider checks</option><option value="other">Without provider checks</option><option value="unknown">Unconfirmed locations</option></select></label>
+<label>Sort by <select id="inventory-sort"><option value="attention">Attention first</option><option value="old">Oldest GitHub creation first</option><option value="new">Most recently saved</option><option value="name">Key name</option></select></label>
+<label>Rows <select id="inventory-size"><option>6</option><option>25</option><option>50</option><option value="1500">All matches</option></select></label></div>
 <div class="inventory-pages"><span id="inventory-count" role="status"></span><button type="button" id="inventory-prev">Previous</button><button type="button" id="inventory-next">Next</button></div>
 <div id="inventory-rows"></div>
 </div>
 <p class="desk-note"><a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/latest.md" target="_blank" rel="noopener noreferrer">Private renewal report</a> · <a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/credential-watch.yml" target="_blank" rel="noopener noreferrer">Daily checks</a> · <a href="#api-checks">Provider checks below</a></p>
 <details id="inventory-help"><summary>Access and coverage</summary>
 <p>Each location counts separately. A private snapshot records names and dates. A review is a reminder. A save date or a working connection cannot establish expiry. Daily checks recalculate deadlines from the latest inventory.</p>
-<p>Automatic loading needs Contents read access to jsdyer/coolcode-admin. You can also <a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json" target="_blank" rel="noopener noreferrer">download inventory.json from GitHub</a> and open it here for this tab only. Never select a credentials file.</p>
+<p>To load this list automatically, open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">GitHub fine-grained tokens</a>. Check that the token used for Admin includes <b>jsdyer/coolcode-admin</b> and <b>Contents → Read-only</b> or higher. Keep the existing repository selection. If you changed tokens, lock Admin and unlock it with the updated one. No secret-reading permission is required to view this report. You can also <a href="https://github.com/jsdyer/coolcode-admin/blob/main/reports/inventory.json" target="_blank" rel="noopener noreferrer">download inventory.json from GitHub</a> and open it here for this tab only. Never select a credentials file.</p>
 <label>Open private inventory.json <input type="file" accept=".json,application/json" id="inventory-file"></label></details></div>
 <h3 id="api-checks">Provider checks</h3>
+<p id="inventory-context" class="desk-note">Only credentials with a working test definition appear here. Both halves of a key pair can share one test.</p>
+<div class="stats-toolbar"><button type="button" id="inventory-all">All recorded keys</button><button type="button" id="inventory-older">Oldest GitHub keys</button><button type="button" id="inventory-other">Keys without a provider check</button></div>
 <div class="desk-heading"><p id="api-summary" role="status">Reading the saved checks…</p><button type="button" id="api-latest">Read latest receipts</button></div>
 <p class="desk-note">A tool may still show an older result after collection fails. Times below describe provider checks. A delayed report, an older receipt or a working page cannot clear a rejected key.</p>
 <div class="stats-toolbar"><label>Filter by status <select id="api-filter"><option value="all">All providers</option><option value="attention">Needs attention</option><option value="credentials">Key or access problem</option><option value="upstream">Provider unavailable</option><option value="setup">Awaiting setup</option><option value="pass">Passing</option></select></label>

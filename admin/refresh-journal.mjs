@@ -1,3 +1,5 @@
+import {renderSeries} from './infrastructure.mjs';
+
 const repo = 'jsdyer/jsdyer.github.io';
 export const refreshWorkflow = 'https://github.com/' + repo + '/actions/workflows/catalogue-freshness.yml';
 const runsUrl = 'https://api.github.com/repos/' + repo + '/actions/workflows/catalogue-freshness.yml/runs?branch=main&per_page=100';
@@ -101,6 +103,35 @@ export function matchingRefreshes(entries, filter, tool) {
       default: return true;
     }
   });
+}
+
+// The list displays newest first. Make the timeline chronological without
+// reordering the list or substituting zeros for missing journal information.
+export function journalModel(rows, tool, filter) {
+  const metrics = ['Changed', 'Recovered', 'Unavailable', 'Unchanged'];
+  const totals = {'✓':0, '!':0, '…':0, '?':0};
+  const points = rows.slice().reverse().map(entry => {
+    const counts = checkCounts(entry.report, tool);
+    const outcome = entry.outcome === 'success' ? '✓' : attention.has(entry.outcome) ? '!' : entry.outcome ? '…' : '?';
+    totals[outcome]++;
+    const at = new Date(entry.at).toISOString().slice(0,19).replace('T',' ');
+    const label = at + ' UTC · Run ' + entry.id + ' · Attempt ' + entry.attempt +
+      ' · Workflow ' + (entry.outcome?.replaceAll('_',' ') || 'result unavailable');
+    const values = metrics.map(key => counts?.[key.toLowerCase()] ?? null);
+    return {tick:at.slice(5,16), label, values, outcome};
+  });
+  const states = {'✓':'succeeded', '!':'need attention', '…':'other', '?':'unknown'};
+  const legend = Object.keys(states).filter(k=>totals[k]).map(k=>k+' '+totals[k]+' '+states[k]);
+  const preferred = filter === 'attention' ? 2 : filter === 'unchanged' ? 3 : 0;
+  const fallback = metrics.findIndex((_,i)=>points.some(p=>p.values[i] > 0));
+  const initial = points.some(p=>p.values[preferred] > 0) || fallback < 0 ? preferred : fallback;
+  const note = 'Workflow results on this page · ' + legend.join(' · ') + '. ' +
+    'Bars count checks per attempt, oldest first. A dash means no recorded count.';
+  return {title:'Checks per refresh attempt', metrics, points, note, initial};
+}
+
+export function renderJournalGraph(rows, tool, filter, inspect) {
+  return renderSeries({...journalModel(rows,tool,filter), inspect:i=>inspect(rows.length-1-i)});
 }
 
 export function renderRefresh(entry, tools, selectedTool, reviewsOnly = false) {

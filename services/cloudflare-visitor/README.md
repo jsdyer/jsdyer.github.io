@@ -3,7 +3,7 @@
 `worker.template.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
 `planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.
-The two app-owned adapters record their upstream commit and SHA-256 in
+The two app-owned adapters record their upstream path and SHA-256 in
 `app-owned-modules.json`; regeneration includes them rather than overwriting
 previously deployed routes.
 `worker.js` is generated from them and every ID in `data/tools.json` plus explicitly measured unlisted IDs in `data/unlisted-tools.json` by
@@ -151,13 +151,17 @@ Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp
 
 The first measured event or rolling report creates `count_minutes` and the single-row `count_coverage` marker in the existing D1 binding. Each accepted event increments both daily and minute aggregates in one transaction. Only minute totals within 48 hours plus the current minute are kept on the next event or rolling read. The dimensions match the daily counter. Neither table adds a visitor identifier. Deploy the generated Worker before publishing the new admin controls, then compare a rolling report and a daily report. Run `node --test tests/cloudflare-{traffic,visitor}.test.mjs` from the root.
 
-### Private per-tool IP estimates
+### Private tool reach and audience overlap
 
 The owner-only report adds `reach` for `hours=1…48` and `days=1`. A row contains only `tool`, `measured` pageviews and the distinct-address `estimate`. The dashboard uses that same numerator for views per estimated IP. Omit unsupported periods, keep unavailable measurements distinct from zero and never backfill. `breakdown` carries the peak views per minute or day and, when comparable, the earlier and later pageview totals. Hourly reports also include a sparse map of UTC minute numbers to ordinary views per tool for the private busiest-hour graph. This uses existing totals with no extra collection. Rolling reports compare equal halves. Reports covering at least three dates compare the most recent two finished UTC dates. The public total, browser payload, limiter and issue forms have independent purposes and unchanged schemas.
 
 The visitor Worker uses a separate encrypted secret named `TOOL_REACH_KEY`. Generate it in the destination secret manager using 32 random bytes in hex. Never reuse a provider credential or commit a value. Disable automatic invocation logs, enable query redaction and keep traces off for this Worker. Verify these settings and the existing D1 and service bindings after deployment. The application never logs the inputs or maps. The existing rate limiter still uses its own temporary daily values.
 
 For accepted tool pageviews with a Cloudflare address, HMAC-SHA-256 over a fixed purpose, UTC report end date, tool ID and address selects one of 4,096 bits. Only sparse aggregate bitmap words and a coverage count go into `reach_minutes` per tool and UTC minute. The current date and two following end dates use separate maps so a 48-hour window spanning three dates can merge one generation without counting midnight twice. Keys for matching the rate limiter, full digests and IP addresses never enter this table. The owner API merges the chosen generation using bitwise OR and applies linear counting, capped at the covered count. At 98% occupancy it withholds the estimate. Estimates can vary slightly at a UTC boundary as collisions change.
+
+The private `breadth` estimate adds coverage (`n`) and sparse 32-bit words (`b` prefix) to the same rotating maps starting December 23. A separate HMAC purpose maps the address into one of 65,536 buckets per report end date. A tool-specific offset relabels the positions at rest. This is a statistical sketch, not an anonymity guarantee. Treat the maps as sensitive, restrict database access and never export them. Only the Worker aligns the merged period maps in memory. It counts positions occupied by one, two, three to five, six to ten or eleven or more tools. The report gives each tool its own counts for exclusive and shared positions, plus an overall distinct estimate among fully covered single-IP rows. It does not return positions, pairs or visit sequences.
+
+Overlap counts are approximate occupied buckets. Collisions can understate reach and overstate sharing. Above 10% occupancy the split is withheld. Earlier per-tool maps remain usable, contribute nothing to overlap coverage, and are never reconstructed. An outage, absent signal or recent deployment reduces measured coverage. An address can represent a shared connection or an automated client.
 
 The table is created on demand. Maintenance expires rows outside the last 48 hours plus the current minute on counts or recent reports. The optional write runs after the normal transaction, so an outage can lower coverage without losing views. No address, no key or a tool exclusion means no estimate contribution. GPC and DNT also stop direct event requests before counting. This collection began at 06:55 UTC on December 23, 2026.
 
@@ -245,6 +249,8 @@ The captured time survives cached reads. The browser's saved private work remain
 unchanged when a provider fails. Search terms and public feed URLs are sent to
 Cloudflare and the relevant provider. Private notes, recipes and listening state
 are not sent to this API.
+
+Plane Here rounds the search centre to one decimal place before requesting a 60 nautical mile circle from [ADSB.lol’s documented API](https://api.adsb.lol/api/openapi.json) at `/v2/point/{lat}/{lon}/60`. The browser filters that shared result to the selected distance. Keep the fixed provider, five-minute cache and shared daily budget. The provider marks the older `/v2/lat/…/lon/…/dist/…` route as deprecated. Never probe both paths for one request. Honour a provider pause before sending another lookup.
 
 The existing `DB` binding holds two additive tables, `gateway_cache` and
 `gateway_budget`. Existing visit/report tables and administration are retained.

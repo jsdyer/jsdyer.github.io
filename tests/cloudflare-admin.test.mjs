@@ -135,3 +135,65 @@ test('reports missing bindings and retryable errors only after checking the owne
   assert.deepEqual(data.issues, {worker:'query_retryable', database:'query_retryable'});
   assert.doesNotMatch(JSON.stringify(data), /private provider detail/);
 });
+
+test('hourly usage covers exactly the reporting interval including empty and partial hours', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-23T13:47:01.900Z'));
+  const {env} = setup();
+  const first = Date.parse('2026-12-22T13:00:00Z') / 1000;
+  const last = first + 24 * 3600;
+  let calls = 0;
+  env.ANALYTICS_SQL.query = async ({query}) => {
+    calls++;
+    assert.match(query, /toStartOfInterval\(timestamp, INTERVAL '1' HOUR\)/);
+    assert.match(query, /GROUP BY bucket/);
+    return {data: query.includes('workersInvocations') ? [
+      {bucket:last,status:'success',requests:7,subrequests:2},
+      {bucket:first,status:'success',requests:'13',subrequests:'4'},
+      {bucket:String(first),status:'clientDisconnected',requests:1,subrequests:0},
+    ] : [{bucket:last,batches:2,readQueries:'20',writeQueries:1,rowsRead:1863,rowsWritten:'6'},
+         {bucket:first,batches:1,readQueries:1,writeQueries:0,rowsRead:50,rowsWritten:0}]};
+  };
+  const data = await (await companion.fetch(new Request(path,{headers}),env)).json();
+  assert.equal(calls,2);
+  assert.deepEqual(data.worker,{requests:21,subrequests:6,
+    outcomes:[{status:'success',requests:20},{status:'clientDisconnected',requests:1}]});
+  assert.deepEqual(data.database,{readQueries:21,writeQueries:1,rowsRead:1913,rowsWritten:6});
+  for (const points of Object.values(data.hourly)) {
+    assert.equal(points.length,25);
+    assert.equal(points[0].start,data.start);
+    assert.equal(points[0].end,'2026-12-22T14:00:00.000Z');
+    assert.equal(points.at(-1).end,data.end);
+    assert.ok(points.slice(1).every((p,i)=>p.start===points[i].end));
+  }
+  assert.equal(data.hourly.worker[0].requests,14);
+  assert.equal(data.hourly.worker[1].requests,0);
+  assert.deepEqual(data.hourly.worker[1].outcomes,[]);
+  assert.equal(data.hourly.database[1].rowsRead,0);
+  assert.equal(data.hourly.database.at(-1).rowsRead,1863);
+});
+
+test('a rejected grouping or malformed hour falls back to fixed 24-hour totals', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-23T14:00:00Z'));
+  const {env} = setup();
+  const original = env.ANALYTICS_SQL.query;
+  env.ANALYTICS_SQL.query = input => {
+    if (!input.query.includes('GROUP BY bucket')) return original(input);
+    if (input.query.includes('workersInvocations')) throw Error('do not disclose');
+    return {data: [{bucket:0,batches:1,readQueries:0,writeQueries:0,rowsRead:900,rowsWritten:0}]};
+  };
+  const data = await (await companion.fetch(new Request(path,{headers}),env)).json();
+  assert.deepEqual(data.hourly,{worker:null,database:null});
+  assert.equal(data.worker.requests,6);
+  assert.equal(data.database.rowsRead,7);
+  assert.doesNotMatch(JSON.stringify(data),/do not disclose/);
+});
+
+test('no measured activity still yields 24 full hours at an exact boundary', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2026-12-23T14:00:00Z'));
+  const {env} = setup();
+  env.ANALYTICS_SQL.query = () => ({data:[]});
+  const data = await (await companion.fetch(new Request(path,{headers}),env)).json();
+  assert.equal(data.hourly.worker.length,24);
+  assert.equal(data.hourly.database.length,24);
+  assert.ok(data.hourly.database.every(p=>p.rowsWritten===0));
+});

@@ -1,14 +1,17 @@
 const origin = 'https://coolcode.ca';
 const ownerCheck = 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/stats?days=7';
 
-const workerQuery = `SELECT status, COUNT(*) AS requests, SUM(subrequests) AS subrequests
+// Roll up outcomes and D1 activity on Cloudflare. Keep the aggregate-only
+// statements available if a dataset does not support time grouping.
+const hour = "toUnixTimestamp(toStartOfInterval(timestamp, INTERVAL '1' HOUR)) AS bucket, ";
+const workerQuery = grouped => `SELECT ${grouped ? hour : ''}status, COUNT(*) AS requests, SUM(subrequests) AS subrequests
   FROM events.workersInvocations
   WHERE timestamp >= $start AND timestamp < $end AND scriptName = $script
-  GROUP BY status`;
-const databaseQuery = `SELECT COUNT(*) AS batches, SUM(readQueries) AS readQueries,
+  GROUP BY ${grouped ? 'bucket, ' : ''}status`;
+const databaseQuery = grouped => `SELECT ${grouped ? hour : ''}COUNT(*) AS batches, SUM(readQueries) AS readQueries,
   SUM(writeQueries) AS writeQueries, SUM(rowsRead) AS rowsRead, SUM(rowsWritten) AS rowsWritten
   FROM events.d1BackendRequest
-  WHERE timestamp >= $start AND timestamp < $end AND databaseId = $db`;
+  WHERE timestamp >= $start AND timestamp < $end AND databaseId = $db${grouped ? ' GROUP BY bucket' : ''}`;
 
 function reply(request, status, data) {
   const headers = new Headers({
@@ -64,31 +67,68 @@ function count(value) {
   return value;
 }
 
-async function workerMetrics(env, start, end) {
-  const rows = await readRows(env, workerQuery, {start, end, script: 'coolcode-visitor-api'});
+function workerTotals(rows) {
   let requests = 0, subrequests = 0;
-  const outcomes = rows.map(row => {
+  const statuses = new Map();
+  for (const row of rows) {
     if (typeof row.status !== 'string' || !row.status) throw Error('Missing outcome');
     const total = count(row.requests);
     requests += total;
     subrequests += count(row.subrequests);
-    return {status: row.status, requests: total};
-  });
+    statuses.set(row.status, (statuses.get(row.status) || 0) + total);
+  }
+  const outcomes = [...statuses].map(([status, requests]) => ({status, requests}));
   outcomes.sort((a, b) => b.requests - a.requests || a.status.localeCompare(b.status));
   return {requests: count(requests), subrequests: count(subrequests), outcomes};
 }
 
-async function databaseMetrics(env, start, end) {
-  if (!env.REPORTS_DATABASE_ID) throw new MetricFailure('database_id_missing');
-  const rows = await readRows(env, databaseQuery, {start, end, db: env.REPORTS_DATABASE_ID});
-  if (rows.length !== 1) throw new MetricFailure('invalid_result');
-  const row = rows[0];
-  const batches = count(row.batches);
-  const totals = {};
-  for (const field of ['readQueries', 'writeQueries', 'rowsRead', 'rowsWritten']) {
-    totals[field] = batches === 0 && row[field] === null ? 0 : count(row[field]);
+function databaseTotals(rows) {
+  const totals = {readQueries:0, writeQueries:0, rowsRead:0, rowsWritten:0};
+  for (const row of rows) {
+    const batches = count(row.batches);
+    for (const field of Object.keys(totals)) {
+      const value = batches === 0 && row[field] === null ? 0 : count(row[field]);
+      totals[field] = count(totals[field] + value);
+    }
   }
   return totals;
+}
+
+function splitHours(rows, params, summarize) {
+  const start = Date.parse(params.start), end = Date.parse(params.end);
+  const ms = 3600000;
+  const buckets = new Map();
+  for (let t = Math.floor(start / ms) * ms; t < end; t += ms) buckets.set(t, []);
+  for (const row of rows) {
+    const t = count(row.bucket) * 1000;
+    const bucket = buckets.get(t);
+    if (!bucket || bucket.some(item => item.status === row.status)) throw Error('Invalid hour');
+    bucket.push(row);
+  }
+  return Array.from(buckets, ([time, group]) => ({
+    start: new Date(Math.max(start, time)).toISOString(),
+    end: new Date(Math.min(end, time + ms)).toISOString(),
+    ...summarize(group),
+  }));
+}
+
+async function metrics(env, query, params, summarize) {
+  if (query === databaseQuery && !params.db) throw new MetricFailure('database_id_missing');
+  try {
+    const rows = await readRows(env, query(true), params);
+    // A successful GROUP BY with no events is a measured zero. Only complete
+    // responses are expanded to UTC hours, with both window edges clipped.
+    if (!rows.length || rows.some(row => row.bucket != null)) {
+      return {total:summarize(rows), series:splitHours(rows, params, summarize)};
+    }
+    // An aggregate-only response has no time dimension to chart.
+    if (query !== databaseQuery || rows.length === 1) return {total:summarize(rows)};
+  } catch (error) {
+    if (error instanceof MetricFailure && error.code !== 'query_failed') throw error;
+  }
+  const rows = await readRows(env, query(false), params);
+  if (query === databaseQuery && rows.length !== 1) throw new MetricFailure('invalid_result');
+  return {total:summarize(rows)};
 }
 
 export default {
@@ -108,7 +148,8 @@ export default {
     const now = Date.now();
     const start = new Date(now - 86400000).toISOString(), end = new Date(now).toISOString();
     const [worker, database] = await Promise.allSettled([
-      workerMetrics(env, start, end), databaseMetrics(env, start, end),
+      metrics(env, workerQuery, {start, end, script:'coolcode-visitor-api'}, workerTotals),
+      metrics(env, databaseQuery, {start, end, db:env.REPORTS_DATABASE_ID}, databaseTotals),
     ]);
     const issues = {};
     for (const [name, group] of Object.entries({worker, database})) {
@@ -120,7 +161,7 @@ export default {
       return reply(request, 503, {code: 'analytics_unavailable', error: 'Cloudflare analytics are unavailable.', issues});
     }
     return reply(request, 200, {start, end, ...(Object.keys(issues).length ? {issues} : {}),
-      worker: worker.status === 'fulfilled' ? worker.value : null,
-      database: database.status === 'fulfilled' ? database.value : null});
+      worker: worker.value?.total ?? null, database: database.value?.total ?? null,
+      hourly: {worker:worker.value?.series ?? null, database:database.value?.series ?? null}});
   },
 };

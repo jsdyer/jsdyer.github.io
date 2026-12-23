@@ -1,0 +1,196 @@
+"""Check selected overdue public sources. A separate service owns dispatch."""
+import base64
+import datetime as dt
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import watchdog as wd
+
+REPORT = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json'
+APP = 'jsdyer-coolcode-watchdog[bot]'
+RECEIVER = 'vps-recovery.yml'
+# The public report can pause these jobs. It cannot specify a URL, command,
+# workflow, repository, checkout or execution frequency.
+POLICY = {
+    'bikecounts': ('refresh.yml', 48),
+    'langleychanges': ('refresh.yml', 22),
+    'recallradar': ('seat-check.yml', 72),
+    'carecompass': ('pages.yml', 22),
+    'schoolcompass': ('pages.yml', 22),
+    'gamblingregulatorwatch': ('pages.yml', 48),
+    'abusepulse': ('refresh.yml', 144),
+}
+
+
+def now():
+    return dt.datetime.now(wd.UTC).replace(microsecond=0)
+
+
+def allowed(report, at):
+    """Return only relevant, active, unresolved sources from a recent inspection."""
+    if not dt.timedelta(0) <= at - wd.timestamp(report['checked_at']) <= dt.timedelta(hours=6):
+        raise ValueError('Wait for a new admin report')
+    result = []
+    for name, (workflow, _) in POLICY.items():
+        matches = [r for r in report['rows'] if r['repo'] == 'jsdyer/' + name and r['workflow'] == workflow]
+        if len(matches) != 1:
+            continue
+        r = matches[0]
+        run = r['execution']
+        if run.get('state') != 'active' or (run.get('latest') or {}).get('status') in wd.ACTIVE:
+            continue
+        out = r['output']
+        areas = set(out.get('retained_areas', []))
+        stale = [s['label'] for s in out.get('checks', []) if s['status'] == 'stale']
+        needed = {
+            'bikecounts': 'Vancouver' in areas or any('Burrard' in s for s in stale),
+            'langleychanges': any('West Kelowna' in s for s in stale),
+            'recallradar': bool(stale),
+            'carecompass': bool(areas.intersection({'Yukon', 'Nunavut'})),
+            'schoolcompass': 'Alberta schools' in areas,
+            'gamblingregulatorwatch': bool(areas.intersection({'Australia', 'Michigan'})) or
+                any('Curaçao certificate' in item['name'] for item in out.get('sources', [])),
+            'abusepulse': bool(stale),
+        }[name]
+        if needed:
+            result.append(name)
+    return result
+
+
+def encode(name, evidence, checked_at):
+    if name not in POLICY or type(evidence) is not dict or not evidence:
+        raise ValueError('No evidence')
+    body = json.dumps(dict(v=1, repo='jsdyer/' + name, checked_at=checked_at, evidence=evidence),
+                      allow_nan=False, separators=(',', ':')).encode()
+    if len(body) > 2_000_000:
+        raise ValueError('Evidence exceeds decoded limit')
+    packed = base64.b64encode(gzip.compress(body, mtime=0)).decode()
+    if len(packed) > 60_000:
+        raise ValueError('Evidence exceeds dispatch limit')
+    return packed
+
+
+def check_one(name):
+    if name not in POLICY:
+        raise ValueError('Unknown source')
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'evidence.json'
+        job = subprocess.run([sys.executable, '-I', '-B', str(HERE/'adapter.py'), name, str(path)],
+                             cwd=tmp, env={'PATH': '/usr/bin:/bin', 'TZ': 'UTC', 'HOME': tmp,
+                                  **{k: os.environ[k] for k in ('https_proxy','HTTPS_PROXY','SSL_CERT_FILE') if k in os.environ}},
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=220)
+        if job.returncode or not path.is_file() or path.stat().st_size > 2_000_000:
+            raise ValueError('No usable evidence')
+        return json.loads(path.read_text())
+
+
+def probe():
+    # Deliberately no GitHub access, writeback, queue or credential lookup.
+    for name in POLICY:
+        try:
+            pack = encode(name, check_one(name), wd.stamp(now()))
+            print(name, 'evidence ready for validation', len(pack), 'bytes', flush=True)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            print(name, 'unavailable or needs review', flush=True)
+
+
+def collect(state_dir):
+    out = state_dir / 'queue.json'
+    wd.atomic_json(out, {})
+    http = wd.HTTP(timeout=30)
+    report = http.request('GET', REPORT, public=True)
+    names = allowed(report, now())
+    path = state_dir / 'checks.json'
+    state = json.loads(path.read_text()) if path.exists() else {}
+    queued = {}
+    for name in names:
+        at = now()
+        if name in state and at - wd.timestamp(state[name]['attempted']) < dt.timedelta(hours=POLICY[name][1]):
+            continue
+        stamp = wd.stamp(at)
+        state[name] = {'attempted': stamp, 'result': 'incomplete'}
+        wd.atomic_json(path, state)
+        try:
+            pack = encode(name, check_one(name), stamp)
+            queued[name] = {'checked_at': stamp, 'receipt': pack}
+            state[name]['result'] = 'collected'
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            state[name]['result'] = 'unavailable_or_changed'
+        wd.atomic_json(path, state)
+        wd.log_progress('source_check', repo=name, result=state[name]['result'])
+    wd.atomic_json(out, queued)
+    wd.log_progress('source_pass', eligible=len(names), collected=len(queued))
+
+
+def dispatch(name, item, http, at):
+    if name not in POLICY or not dt.timedelta(0) <= at - wd.timestamp(item['checked_at']) <= dt.timedelta(minutes=55):
+        raise ValueError('Unknown or old receipt')
+    receipt = item['receipt']
+    if not isinstance(receipt, str) or len(receipt) > 60_000:
+        raise ValueError('Oversized receipt')
+    base64.b64decode(receipt, validate=True)
+    base = '/repos/jsdyer/' + name + '/actions/workflows/'
+    for workflow in (POLICY[name][0], RECEIVER):
+        path = base + workflow
+        if http.request('GET', path).get('state') != 'active':
+            return 'disabled'
+        runs = http.request('GET', path + '/runs?branch=main&per_page=10')['workflow_runs']
+        if any(r['status'] in wd.ACTIVE for r in runs):
+            return 'busy'
+    http.request('POST', base + RECEIVER + '/dispatches', {'ref': 'main', 'inputs': {'receipt': receipt}})
+    return 'requested'
+
+
+def send(creds, state_dir):
+    queue = json.loads((creds/'queue').read_text())
+    if not queue:
+        wd.log_progress('no_receipts')
+        return
+    auth = json.loads(wd.secure_read(creds/'auth.json'))
+    if auth['method'] != 'app':
+        raise ValueError('Requires the existing GitHub App')
+    token = wd.installation_token(auth['app_id'], auth['installation_id'], creds/'github-credential', now())
+    http = wd.HTTP(token, budget_seconds=280)
+    path = state_dir / 'dispatches.json'
+    state = json.loads(path.read_text()) if path.exists() else {}
+    for name in POLICY:
+        if name not in queue:
+            continue
+        item = queue[name]
+        if state.get(name, {}).get('checked_at', '') >= item['checked_at']:
+            continue
+        state[name] = {'checked_at': item['checked_at'], 'status': 'pending_or_unknown'}
+        wd.atomic_json(path, state)
+        try:
+            status = dispatch(name, item, http, now())
+        except wd.SafeError as error:
+            status = error.kind
+        except (KeyError, TypeError, ValueError):
+            status = 'invalid_receipt'
+        state[name]['status'] = status
+        wd.atomic_json(path, state)
+        wd.log_progress('source_dispatch', repo=name, status=status)
+        if status in ('rate_limited', 'authentication_failed', 'pass_time_budget'):
+            raise RuntimeError('Dispatch unavailable')
+
+
+if __name__ == '__main__':
+    try:
+        if sys.argv[1:] == ['probe']:
+            probe()
+        elif sys.argv[1:] == ['collect']:
+            collect(Path(os.environ['STATE_DIRECTORY']))
+        elif sys.argv[1:] == ['send']:
+            send(Path(os.environ['CREDENTIALS_DIRECTORY']), Path(os.environ['STATE_DIRECTORY']))
+        else:
+            raise ValueError('Use probe, collect or send')
+    except Exception as exc:
+        wd.log_progress('source_service_error', kind=type(exc).__name__)
+        sys.exit(1)

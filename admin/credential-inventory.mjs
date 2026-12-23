@@ -18,18 +18,18 @@ export function readInventory(value,now=Date.now()){
     !Array.isArray(value.bindings)||!value.bindings.length||value.bindings.length>1500)invalid();
   const seen=new Set();
   const rows=value.bindings.map(row=>{
-    const {scope,name,service,confirmed,saved,review,alerts,facts,urgent}=row;
+    const {scope,name,service,confirmed,saved,created,review,alerts,facts,urgent}=row;
     const id=JSON.stringify([service,scope,name]);
     if(seen.has(id)||!['service','scope','name','review','confirmed','urgent','alerts','facts'].every(k=>Object.hasOwn(row,k))||
-      Object.keys(row).some(k=>!['service','scope','name','review','confirmed','urgent','alerts','facts','saved'].includes(k))||
+      Object.keys(row).some(k=>!['service','scope','name','review','confirmed','urgent','alerts','facts','saved','created'].includes(k))||
       typeof service!=='string'||typeof name!=='string'||typeof scope!=='string'||
       (!pages(scope)&&!/^(repository|environment:[\w.-]+|workflow-reference|worker|vps)$/.test(scope))||
       !(pages(scope)?project:platform(scope)==='GitHub'?/^jsdyer\/[a-zA-Z0-9_][\w.-]{0,99}$/:/^[a-zA-Z0-9_][\w.-]{0,99}$/).test(service)||
-      !/^[a-zA-Z_][\w-]{0,254}$/.test(name)||!day(review)||(saved!==undefined&&!day(saved))||
+      !/^[a-zA-Z_][\w-]{0,254}$/.test(name)||!day(review)||(saved!==undefined&&!day(saved))||(created!==undefined&&(!day(created)||created>value.asOf||(saved&&created>saved)))||
       typeof confirmed!=='boolean'||(scope==='workflow-reference'&&confirmed)||
       typeof urgent!=='boolean'||!messages(facts)||!messages(alerts))invalid();
     seen.add(id);
-    return {scope,name,service,confirmed,saved,review,alerts,facts,urgent,platform:platform(scope)};
+    return {scope,name,service,confirmed,saved,created,review,alerts,facts,urgent,platform:platform(scope)};
   });
   return {checkedAt:value.checkedAt,asOf:value.asOf,gaps:value.gaps,rows};
 }
@@ -80,7 +80,23 @@ export function initializeInventory(session,titles,notify=()=>{}){
   const el=id=>document.getElementById('inventory-'+id);
   const refresh=el('refresh'),file=el('file'),query=el('query'),filter=el('filter');
   let active='All',index=0,checks=[],snapshot=null,version=0,local=false;
-  const pageSize=6;
+  const sort=el('sort'),size=el('size');
+  let pageSize=6;
+  const context=el('context');
+  const jump=(filterName,oldest=false)=>{
+    if(snapshot){
+      active=oldest?'GitHub':'All';
+      query.value='';filter.value=filterName;sort.value=oldest?'old':'attention';index=0;
+      pageSize=25;size.value='25';render();
+      query.focus({preventScroll:true});
+    } else el('help').open=true;
+    document.getElementById('inventory').scrollIntoView({block:'start'});
+  };
+  el('all').onclick=()=>jump('all');
+  el('older').onclick=()=>jump('all',true);
+  el('other').onclick=()=>jump('other');
+  size.onchange=()=>{pageSize=Number(size.value);reset();};
+  sort.onchange=reset;
   const chips=locations.map(host=>{
     const button=node('button',host);
     button.type='button';
@@ -102,6 +118,12 @@ export function initializeInventory(session,titles,notify=()=>{}){
       button.textContent=label+' '+rows.filter(r=>i===0||r.platform===label).length;
       button.setAttribute('aria-pressed',String(label===active));
     });
+    const github=confirmed.filter(r=>r.platform==='GitHub');
+    const tested=confirmed.filter(r=>matchCheck(r,checks,late)).length;
+    const oldest=github.map(r=>r.created).filter(Boolean).sort()[0];
+    el('coverage').textContent=github.length+' confirmed GitHub locations'+(oldest?' · Earliest creation '+oldest:'')+
+      ' · '+tested+' locations with matching provider checks · '+(confirmed.length-tested)+' without a matching check.';
+    context.textContent='This monitor covers a subset. The full inventory has '+confirmed.length+' confirmed locations. A key pair can share one test. The inventory also includes locations with no automated test.';
     const search=query.value.trim().toLowerCase();
     const entries=[];
     for(const r of rows){
@@ -113,7 +135,11 @@ export function initializeInventory(session,titles,notify=()=>{}){
       if(![r.name,r.platform,r.service,r.scope,title,check?.label,check?.display,...r.facts,...r.alerts].join(' ').toLowerCase().includes(search))continue;
       entries.push({r,check,score,title});
     }
-    entries.sort((a,b)=>b.score-a.score||a.r.review.localeCompare(b.r.review)||a.r.service.localeCompare(b.r.service)||a.r.name.localeCompare(b.r.name));
+    const byName=(a,b)=>a.r.name.localeCompare(b.r.name)||a.r.service.localeCompare(b.r.service);
+    if(sort.value==='old')entries.sort((a,b)=>(a.r.created||'z').localeCompare(b.r.created||'z')||byName(a,b));
+    else if(sort.value==='new')entries.sort((a,b)=>(b.r.saved||'').localeCompare(a.r.saved||'')||byName(a,b));
+    else if(sort.value==='name')entries.sort(byName);
+    else entries.sort((a,b)=>b.score-a.score||a.r.review.localeCompare(b.r.review)||a.r.service.localeCompare(b.r.service)||a.r.name.localeCompare(b.r.name));
     if(index>=entries.length)index=0;
     el('prev').disabled=!index;
     el('next').disabled=index+pageSize>=entries.length;
@@ -135,6 +161,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
         if(check&&pages(r.scope)&&/^Pages production check (passed|failed)$/.test(msg))continue;
         if(!r.alerts.includes(msg))status.append(node('small',msg));
       }
+      if(r.created)deadline.append(node('small','Created '+r.created));
       deadline.append(node('span','Review by '+r.review),node('small',r.saved?'Saved '+r.saved:'Save date unknown'),link);
       card.append(identity,status,deadline);list.append(card);
     }
@@ -178,6 +205,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
       el('status').dataset.warning='true';
       const reason=selected?'Choose the private inventory.json report.':inventoryFailure(status,session.saved);
       el('status').textContent=(selected?'Invalid inventory. ':'Private inventory unavailable. ')+reason+' Provider checks remain available below.';
+      context.textContent='Showing automated checks only. '+reason+' Open All recorded keys for access instructions or a private file import.';
       notify({unavailable:true,reason});
     }finally{if(seq===version&&!session.signal.aborted)refresh.disabled=false;}
   }
@@ -188,7 +216,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
   file.onchange=()=>{const selected=file.files[0];file.value='';if(selected)void load(selected);};
   session.signal.addEventListener('abort',()=>{
     version++;snapshot=null;checks=[];query.value='';file.value='';
-    document.getElementById('inventory')?.replaceChildren();
+    context.textContent='';document.getElementById('inventory')?.replaceChildren();
   },{once:true});
   if(session.saved||session.token)void load();
   else el('status').textContent='Sign in to load the inventory.';

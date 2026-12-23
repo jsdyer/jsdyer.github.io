@@ -64,6 +64,23 @@ class Relationships(unittest.TestCase):
         doc['records'][0]['requests'] = []
         self.rejects(rules.summary_records,'scanreceipt',summary,doc)
 
+    def test_registry_and_ris_difference_requires_exact_counts_ids_and_bound_rows(self):
+        rows = [[1,'One',True,{}, {},0,'0'], [2,'Two',False,{'24':1},{'64':1},256,str(2**64)]]
+        info = dict(count=2,routed=1,min_peers=10,registry='2026-12-20',v4='2026-12-22',
+                    v6='2026-12-22',retrieved='2026-12-22')
+        self.rejects(rules.network_summary,info,rows)
+        proof = dict(ipv4=1,ipv6=1,either=1,both_sources=0,registry_only=[1],ris_only=[2],
+                     rows_sha256=rules.encoded_hash(rows))
+        info['visibility'] = proof
+        self.assertTrue(rules.network_summary(info,rows))
+        for change in (dict(either=2),dict(ipv4=True),dict(both_sources=1),dict(registry_only=[]),
+                       dict(ris_only=[1]),dict(rows_sha256='0'*64)):
+            self.rejects(rules.network_summary,dict(info,visibility=dict(proof,**change)),rows)
+        self.rejects(rules.network_summary,dict(info,v4='2026-12-23'),rows)
+        self.rejects(rules.network_summary,dict(info,min_peers=1),rows)
+        rows[1][1]='Other'
+        self.rejects(rules.network_summary,info,rows)
+
     def test_registry_counts_allow_routed_without_observed_prefix(self):
         row = [1,'Example',True,{}, {},0,'0']
         info = dict(count=1,routed=1)
