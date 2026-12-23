@@ -106,14 +106,16 @@ def collect(state_dir):
     wd.atomic_json(out, {})
     http = wd.HTTP(timeout=30)
     report = http.request('GET', REPORT, public=True)
-    names = allowed(report, now())
+    started = now()
+    names = allowed(report, started)
     path = state_dir / 'checks.json'
     state = json.loads(path.read_text()) if path.exists() else {}
-    queued = {}
+    queued, attempted = {}, []
     for name in names:
         at = now()
         if name in state and at - wd.timestamp(state[name]['attempted']) < dt.timedelta(hours=POLICY[name][1]):
             continue
+        attempted.append(name)
         stamp = wd.stamp(at)
         state[name] = {'attempted': stamp, 'result': 'incomplete'}
         wd.atomic_json(path, state)
@@ -126,6 +128,17 @@ def collect(state_dir):
         wd.atomic_json(path, state)
         wd.log_progress('source_check', repo=name, result=state[name]['result'])
     wd.atomic_json(out, queued)
+    # Retain just the last completed pass, separate from the receipt queue.
+    rows = {}
+    for name, (_, hours) in POLICY.items():
+        latest = state.get(name, {})
+        row = {'gate': 'attempted' if name in attempted else 'cooldown' if name in names else 'not_selected'}
+        if latest:
+            row.update(attempted=latest['attempted'], result=latest['result'],
+                       retry_after=wd.stamp(wd.timestamp(latest['attempted']) + dt.timedelta(hours=hours)))
+        rows[name] = row
+    wd.atomic_json(state_dir/'pass.json', {'started': wd.stamp(started), 'finished': wd.stamp(now()),
+                                           'report_at': report['checked_at'], 'rows': rows})
     wd.log_progress('source_pass', eligible=len(names), collected=len(queued))
 
 
@@ -174,7 +187,7 @@ def send(creds, state_dir):
             status = error.kind
         except (KeyError, TypeError, ValueError):
             status = 'invalid_receipt'
-        state[name]['status'] = status
+        state[name].update(status=status, recorded_at=wd.stamp(now()))
         wd.atomic_json(path, state)
         wd.log_progress('source_dispatch', repo=name, status=status)
         if status in ('rate_limited', 'authentication_failed', 'pass_time_budget'):

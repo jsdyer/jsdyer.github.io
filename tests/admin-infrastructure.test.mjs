@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {hourlyModel} from '../admin/infrastructure.mjs';
+import {hourlyModel,usageEfficiency} from '../admin/infrastructure.mjs';
 import {journalModel, mergeRefreshes, matchingRefreshes} from '../admin/refresh-journal.mjs';
 
 const iso = hours=>new Date(Date.UTC(2026,11,22) + 3600000 * hours).toISOString();
@@ -51,6 +51,53 @@ test('reject a graph whose time boundaries or per-outcome sums disagree with the
   delete fallback.hourly;
   assert.equal(hourlyModel(fallback,'database'),null);
   assert.equal(hourlyModel(fallback,'worker'),null);
+});
+
+test('rates weight all 24 hours, including partial hours, with no assumption of one subrequest per request',()=>{
+  const report = fixture();
+  Object.assign(report.hourly.worker[4],{requests:1,subrequests:187,outcomes:[{status:'success',requests:1}]});
+  Object.assign(report.worker,{requests:102,subrequests:204});
+  report.worker.outcomes[0].requests++;
+  Object.assign(report.hourly.database[2],{readQueries:2,writeQueries:3,rowsRead:30,rowsWritten:3});
+  Object.assign(report.hourly.database[3],{readQueries:1,rowsRead:28});
+  Object.assign(report.database,{readQueries:9,writeQueries:4,rowsRead:108,rowsWritten:5});
+  const {rates,peak}=usageEfficiency(report);
+  assert.deepEqual(rates.map(([,n])=>n),[200,12,1.25]);
+  // The largest row count (50) is partial. The largest ratio (28) is one query.
+  assert.match(peak.label,/02:00:00 – 03:00:00 UTC/);
+  assert.deepEqual([peak.readQueries,peak.rowsRead,peak.share,peak.perQuery,peak.overall],[2,30,30/108,15,12]);
+  const {points}=hourlyModel(report,'database');
+  assert.deepEqual(points[2].rates.map(([,n])=>n),[15,1]);
+  assert.deepEqual(points[5].rates.map(([,n])=>n),[null,null]);
+});
+
+test('unavailable hourly breakdown leaves valid ratios intact, missing or zero denominators never invent rates',()=>{
+  const report=fixture();
+  assert.equal(usageEfficiency(report).peak,null);
+  report.hourly.database[6].rowsRead=1;
+  assert.equal(usageEfficiency(report).peak,null);
+  delete report.hourly;
+  report.worker.requests=0;
+  report.worker.subrequests=0;
+  report.worker.outcomes=[];
+  report.database={readQueries:0,writeQueries:3,rowsRead:17,rowsWritten:0};
+  assert.deepEqual(usageEfficiency(report).rates.map(([,n])=>n),[null,null,0]);
+  report.worker.outcomes=[null];
+  assert.equal(usageEfficiency(report).rates.length,2);
+  report.database.writeQueries=-1;
+  assert.equal(usageEfficiency(report),null);
+  assert.equal(usageEfficiency({...fixture(),start:iso(1)}),null);
+});
+
+test('the latest full hour wins a tie, including rows read without a counted read query',()=>{
+  const report=fixture();
+  Object.assign(report.hourly.database[3],{readQueries:1,rowsRead:40});
+  report.hourly.database[10].rowsRead=40;
+  Object.assign(report.database,{readQueries:7,rowsRead:130});
+  const {peak}=usageEfficiency(report);
+  assert.match(peak.label,/10:00:00 – 11:00:00 UTC/);
+  assert.equal(peak.perQuery,null);
+  assert.equal(peak.share,40/130);
 });
 
 test('refresh points preserve workflow outcomes independently of recorded checks and respect selected scope',()=>{

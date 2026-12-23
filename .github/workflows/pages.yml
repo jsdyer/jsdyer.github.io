@@ -101,6 +101,21 @@ jobs:
           print("Read systemd credential successfully; mode=" + oct(credential.stat().st_mode & 0o777))
           ' /opt/coolcode-watchdog-ci
 
+      - name: Check the optional collector and the isolated queue transfer
+        run: |
+          bash -n services/source-recovery/install.sh
+          python3 -m unittest discover -s services/source-recovery -v
+          # Pass only an empty test queue between two disposable service users.
+          sudo install -m 644 services/source-recovery/recovery.py /opt/coolcode-watchdog-ci/
+          sudo systemd-run --unit=coolcode-queue-ci --wait --pipe --collect \
+            -p DynamicUser=yes -p StateDirectory=coolcode-queue-ci -p StateDirectoryMode=0700 \
+            -p UMask=0077 -p PrivateNetwork=yes \
+            /usr/bin/python3 -I -c 'import os, pathlib; (pathlib.Path(os.environ["STATE_DIRECTORY"])/"queue.json").write_text("{}")'
+          sudo systemd-run --unit=coolcode-queue-reader-ci --wait --pipe --collect \
+            -p DynamicUser=yes -p StateDirectory=coolcode-queue-reader-ci -p PrivateNetwork=yes \
+            -p LoadCredential=queue:/var/lib/coolcode-queue-ci/queue.json \
+            "$(command -v python3)" -I -B /opt/coolcode-watchdog-ci/recovery.py send
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [build, watchdog]

@@ -4,7 +4,7 @@ set -euo pipefail
 umask 022
 cd "$(dirname "$(realpath "$0")")"
 if [[ $EUID != 0 ]]; then echo "Run with sudo." >&2; exit 1; fi
-if [[ ${1:-} != --check-only && $# -ne 0 ]]; then echo 'Usage: install.sh [--check-only]' >&2; exit 1; fi
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --check-only ) ]]; then echo 'Usage: install.sh [--check-only]' >&2; exit 1; fi
 python=${PYTHON:-python3}
 "$python" -I -c 'import sys; assert sys.version_info >= (3,10), "Requires Python 3.10+"'
 version=$(systemctl --version | awk 'NR==1{print $2}')
@@ -18,7 +18,7 @@ install -d -m 0755 /opt/coolcode-source-versions
 dest=$(mktemp -d /opt/coolcode-source-versions/release.XXXXXXXX)
 chmod 0755 "$dest"
 trap 'if [[ "$(readlink /opt/coolcode-source-checks || true)" != "$dest" ]]; then rm -rf -- "$dest"; fi' EXIT
-install -m 0644 recovery.py adapter.py manifest.json ../refresh-watchdog/watchdog.py "$dest/"
+install -m 0644 recovery.py status.py adapter.py manifest.json ../refresh-watchdog/watchdog.py "$dest/"
 "$python" -I -B stage.py "$dest/tools"
 "$python" -m venv "$dest/venv"
 "$dest/venv/bin/python" -I -m pip install --disable-pip-version-check --only-binary=:all: -r ../refresh-watchdog/requirements.txt openpyxl==3.1.5 defusedxml==0.7.1
@@ -44,4 +44,5 @@ systemctl daemon-reload
 systemctl enable --now coolcode-source-checks.timer
 systemctl start --no-block coolcode-source-checks.service
 echo 'Source checks enabled. The watchdog is unchanged.'
+echo 'Check progress with sudo python3 -I /opt/coolcode-source-checks/status.py'
 echo 'Use sudo journalctl -u coolcode-source-checks -u coolcode-source-send -n 30 --no-pager'

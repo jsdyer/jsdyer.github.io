@@ -22,6 +22,10 @@ def metrics_fixture(url):
         if hours == 1:
             payload["sitePages"] = []
             start_minute = int((datetime(2026, 11, 19, 12, 15)-datetime(1970, 1, 1)).total_seconds()//60)
+            payload["breadth"] = {"total":1,"measured":4,"bands":[0,1,0,0,0],
+                                  "singleTools":2,"singleAudience":1,
+                                  "rows":[{"tool":"nightfinder","measured":3,"only":0,"other":1},
+                                          {"tool":"atip","measured":1,"only":0,"other":1}]}
             payload.update(reach=[{"tool":"nightfinder","estimate":1,"measured":2},
                                   {"tool":"atip","estimate":1,"measured":1}],
                            compare=True, breakdown=[{"tool":"nightfinder","peak":2,"earlier":2,"later":1,
@@ -76,6 +80,12 @@ def check_periods(page):
             expect(page.locator(".reach-scope")).to_contain_text("3 of 4")
             expect(ranking.locator("tbody tr").first).to_contain_text("2 views covered")
             expect(ranking.locator("tbody tr").first.locator("td").nth(2)).to_have_text("2.0")
+            expect(page.locator(".mix-legend strong")).to_have_text(["≈1","≈1","≈2"])
+            expect(page.locator(".view-mix")).to_contain_text("2.0 distinct tools per estimated IP")
+            expect(ranking.locator(".minute-pulse")).to_contain_text("2 / 60")
+            expect(ranking.locator(".pulse-strip i")).to_have_count(12)
+            page.get_by_label("Rank by").select_option("activeMinutes")
+            expect(ranking.locator("tbody tr").first).to_contain_text("Nightfinder")
             page.get_by_label("Rank by").select_option("delta")
             expect(ranking.locator("tbody tr").first).to_contain_text("+1")
             page.get_by_label("Rank by").select_option("perIp")
@@ -83,6 +93,7 @@ def check_periods(page):
             hour = page.get_by_role("button", name="Busiest hour for Nightfinder")
             hour.click()
             expect(ranking.locator(".hour-row")).to_contain_text("3 of 3 views (100%)")
+            expect(ranking.locator(".hour-row")).to_contain_text("2 of 3 views (66.7%)")
             expect(ranking.get_by_label("Explore Nightfinder by minute")).to_have_value("0")
             hour.click()
             expect(ranking.locator(".hour-row")).to_have_count(0)

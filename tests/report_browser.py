@@ -245,6 +245,15 @@ def check_admin_traffic(browser, url):
         expect(page.locator("#activity-body ol").first).to_contain_text("Watchdog dispatch")
         expect(page.locator("#activity-body")).to_contain_text("private VPS heartbeat")
         page.unroute("**/nightfinder/actions/runs?**",watchdog_runs)
+        sources = []
+        def receiver(route):
+            assert "authorization" not in route.request.headers
+            sources.append(route.request.url)
+            route.fulfill(headers=public_headers, json={"total_count":0,"workflow_runs":[]})
+        page.route("**/actions/workflows/vps-recovery.yml/runs?**",receiver)
+        page.get_by_label("History",exact=True).select_option("sources")
+        expect(page.locator("#activity-body")).to_contain_text("7 without runs · 0 unavailable")
+        assert len(set(sources)) == 7
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
@@ -330,6 +339,8 @@ def check_admin_traffic(browser, url):
         assert cards.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
         page.get_by_label("Reporting period").select_option("28")
         page.wait_for_function("document.querySelectorAll('meter').length === 28")
+        assert page.get_by_label("Find a tool").input_value() == "nightfinder"
+        page.get_by_label("Find a tool").fill("")
         from traffic_browser import check_periods
         check_periods(page)
         # Publishing uses the same session. GitHub can decline writes for a read-only key.

@@ -292,6 +292,8 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
   const output = el("div"), bar = el("div", undefined, "stats-toolbar");
+  search.value=pageState.toolQuery??"";
+  display.value=pageState.toolShow??"active";
   const subjects = new Map();
   for (const row of all) subjects.set(row.subject, (subjects.get(row.subject) || 0) + row.views);
   const subject = choice([["", "All subjects (" + number.format(total) + " views)"],
@@ -313,6 +315,9 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
   key.append(el("p","Share always uses all tool views in this period. A zero means no pageview arrived for that tool. A dash means no usable measurement."));
   if (report.recent) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
+  if(report.hasPulse) {
+    key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
+  }
   output.className="traffic-ranking";
   target.append(key,bar,output);
   function show() {
@@ -331,8 +336,8 @@ function renderTraffic(target, metrics, tools, pageState, report) {
     }
     else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
-  display.addEventListener("change", show);
-  search.addEventListener("input", show);
+  display.addEventListener("change",()=>{pageState.toolShow=display.value;show();});
+  search.addEventListener("input",()=>{pageState.toolQuery=search.value;show();});
   show();
 }
 const hoursLabel = hours => "Last " + hours + (hours === 1 ? " hour" : " hours");

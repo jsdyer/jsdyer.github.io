@@ -67,6 +67,22 @@
 .infra-readout strong {display:block; font-size:1rem}
 .infra-figures {gap:.18rem .85rem; margin-top:.25rem}
 .infra-figures span {color:#375950}
+.infra-figures .infra-rate {font-weight:650; color:#234c70}
+.infra-efficiency {
+  grid-column:1/-1; min-width:0; padding:.8rem 1rem;
+  background:#f0f5fa; color:#1b3c5a; border-radius:.6rem;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.infra-efficiency h4 {margin:0; font-size:1rem}
+.infra-efficiency dl {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap:.5rem 1rem; margin:.6rem 0;
+}
+.infra-efficiency dt,.infra-efficiency p {font-size:.9rem; line-height:1.45}
+.infra-efficiency dd {margin:0; font-size:1.2rem; font-weight:700}
+.infra-efficiency p {margin:.6rem 0; padding-top:.6rem; border-top:1px solid #bbcddc}
+.infra-efficiency strong {display:block}
+.infra-efficiency small {display:block; color:#365269; line-height:1.4}
 .infra-chart > small {display:block; line-height:1.4; color:#435e58}
 #activity-body > ol > li:focus {outline:2px solid #af4518; outline-offset:3px; scroll-margin-top:1rem}
 @media (max-width:28rem) {

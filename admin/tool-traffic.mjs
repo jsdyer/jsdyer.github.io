@@ -22,7 +22,9 @@ export function toolTraffic(metrics, tools) {
     const measured = valid(sample?.measured) && sample.measured <= count ? sample.measured : 0;
     const estimate = valid(sample?.estimate) && sample.estimate && sample.estimate <= measured ? sample.estimate : null;
     const paired = compare && valid(row?.earlier) && valid(row?.later) && row.earlier+row.later <= count;
-    return {id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
+    const pulse = count ? minutePulse(row?.minutes,count,metrics) : null;
+    return {pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
+      id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
       peak:valid(row?.peak) && row.peak <= count ? row.peak : null,
       earlier:paired ? row.earlier : null, later:paired ? row.later : null,
@@ -32,7 +34,7 @@ export function toolTraffic(metrics, tools) {
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent, compare:compare && active.length>0 && active.every(r=>r.delta!==null),
+  return {rows, active, breadth, recent, hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
     peak:breakdown.size>0 && metrics.days!==1, available:Array.isArray(metrics.reach)};
@@ -58,6 +60,50 @@ export function audience(b,rows) {
   return covered===b.measured && only===b.bands[0] && one===b.singleTools ? {...b,entries} : null;
 }
 
+// One slot is counted once per tool, however many times that IP loaded it.
+// Use only the common overlap estimate, never add separate reach estimates.
+export function viewMix(b) {
+  if(!b?.total || !b.measured || !Array.isArray(b.rows))return null;
+  const pairs=b.rows.reduce((sum,r)=>sum+r.only+r.other,0);
+  // The number of IP/tool combinations must fit the occupied bands.
+  const [one,two,few,several,many]=b.bands;
+  const lower=one+2*two+3*few+6*several+11*many;
+  const upper=one+2*two+5*few+10*several+b.rows.length*many;
+  if(!valid(pairs)||pairs<lower||pairs>upper||pairs>b.measured||pairs<b.total||
+      pairs>b.rows.length*b.total)return null;
+  return {first:b.total,additional:pairs-b.total,repeats:b.measured-pairs,
+    toolsPerIp:pairs/b.total,viewsPerToolIp:b.measured/pairs};
+}
+
+// Count activity in the existing sparse minute totals. A five-minute window
+// need not start at a multiple of five. No inference about session length.
+export function minutePulse(minutes,views,metrics) {
+  if (!Number.isInteger(metrics.hours) || metrics.hours<1 || metrics.hours>48 ||
+      !minutes || typeof minutes!=='object' || Array.isArray(minutes) || !valid(views) || !views) return null;
+  const from=Date.parse(metrics.from)/60000, end=Date.parse(metrics.through)/60000;
+  const start=Math.max(from,Date.parse(metrics.available_from)/60000);
+  if (!valid(start)||!valid(end)||!valid(from)||end-from!==metrics.hours*60||end<=start) return null;
+  const width=metrics.hours*5, bins=Array.from({length:12},(_,i)=>from+(i+1)*width<=start?null:0);
+  // Valid UTC minute keys are canonical integer indices, enumerated in order.
+  let sum=0,left=0,peak=0,at=null,total=0;
+  const active=[];
+  for (const [key,v] of Object.entries(minutes)) {
+    const m=Number(key);
+    if (!valid(v)||!valid(m)||String(m)!==key||m<start||m>=end||m<=active.at(-1)) return null;
+    if (!v) continue;
+    active.push(m);
+    total+=v;
+    bins[Math.floor((m-from)/width)]+=v;
+    sum+=v;
+    while (active[left]<=m-5) sum-=minutes[active[left++]];
+    if(sum>peak && end-start>=5) {
+      peak=sum;
+      at=Math.max(start,m-4);
+    }
+  }
+  return total===views ? {active:active.length,covered:end-start,five:at===null?null:peak,at,bins,width} : null;
+}
+
 export function orderTraffic(rows, key) {
   if (key === "title") return rows.sort((a,b)=>a.title.localeCompare(b.title,"en-CA"));
   const field=key==="loss" ? "delta" : key;
@@ -80,6 +126,29 @@ function half(hours) {
   if (!hours) return "Yesterday vs. the day before (UTC)";
   const length = hours === 1 ? "30 min" : hours/2 + " h";
   return "Last " + length + " vs. previous " + length;
+}
+
+function renderViewMix(block,b) {
+  const mix=viewMix(b);
+  if(!mix)return;
+  const box=make("div",undefined,"view-mix");
+  const title=make("h4","What made up the "+n(b.measured)+" covered "+(b.measured===1?"view?":"views?"));
+  const stack=make("div",undefined,"mix-stack");
+  stack.setAttribute("aria-hidden","true");
+  const legend=make("div",undefined,"mix-legend");
+  for(const [name,key] of [["First tool per IP","first"],["Additional tools","additional"],["Same-tool repeats","repeats"]]) {
+    const value=mix[key];
+    const part=make("i",undefined,"mix-"+key);
+    part.style.flexGrow=String(value);
+    stack.append(part);
+    const entry=make("div",undefined,"mix-"+key);
+    entry.append(make("span",name),make("strong","≈"+n(value)),make("small",pct(value/b.measured)));
+    legend.append(entry);
+  }
+  box.append(title,stack,legend,
+    make("p",ratio(mix.toolsPerIp)+" distinct tools per estimated IP · "+ratio(mix.viewsPerToolIp)+" views per tool opened by an IP"),
+    make("small","Each estimated IP contributes one first view in this window. A different tool adds one more. Opening the same tool again counts as a repeat. This estimate uses totals and cannot identify the order or who was browsing."));
+  block.append(box);
 }
 
 function audienceView(report,metrics) {
@@ -113,6 +182,7 @@ function audienceView(report,metrics) {
     block.append(make("p","Of the "+n(b.singleTools)+" fully covered tools with one estimated IP each, we counted about "+
       n(b.singleAudience)+" distinct "+(b.singleAudience===1?"IP":"IPs")+" in total. "+same,"audience-example"));
   }
+  renderViewMix(block,b);
   const note=make("small","Overlap covers "+n(b.measured)+" of "+n(report.total)+" tool views. "+
     (b.measured<report.total ? "Partial period. Missing views could change the split. " : "")+
     "“Only here” and “also elsewhere” refer to the measured tools in this window. Several people may share Wi-Fi. A network change can count twice. Bots and counter collisions can affect the estimates.");
@@ -173,6 +243,11 @@ export function trafficFields(report,metrics) {
     columns.push(metrics.hours ? "Peak minute" : "Peak day");
     sorts.push(["peak",metrics.hours ? "Busiest minute" : "Busiest day"]);
   }
+  if(report.hasPulse) {
+    columns.push("Active minutes");
+    sorts.push(["activeMinutes","Most active minutes"]);
+    if(report.active.some(r=>r.fiveViews!==null))sorts.push(["fiveViews","Busiest five minutes"]);
+  }
   columns.push("Share of tool views");
   sorts.push(["title","Tool name"]);
   return {columns,sorts};
@@ -197,10 +272,29 @@ export function trafficCells(r,link,report) {
     cells.push(change);
   }
   if (report.peak) cells.push(r.peak===null ? "—" : n(r.peak));
+  if(report.hasPulse) cells.push(r.pulse ? pulseCell(r) : "—");
   const share=make("span",report.total ? pct(r.views/report.total) : "—","tool-share");
   if (r.views) share.style.setProperty("--share",100*r.views/report.total+"%");
   cells.push(share);
   return cells;
+}
+
+function pulseCell(row) {
+  const {active,covered,five,bins,width}=row.pulse;
+  const box=make("span",n(active)+" / "+n(covered),"minute-pulse");
+  const chart=make("span",undefined,"pulse-strip");
+  const high=Math.max(...bins);
+  chart.setAttribute("role","img");
+  chart.setAttribute("aria-label","Pageviews in "+width+"-minute intervals, oldest first. "+bins.map(k=>k===null?"No coverage":n(k)).join(", "));
+  for(const value of bins){
+    const bar=make("i",undefined,value===null?"gap":value?"loaded":"empty");
+    if(value)bar.style.height=(12+88*value/high)+"%";
+    bar.title=value===null?"No coverage":n(value)+(value===1?" view":" views");
+    chart.append(bar);
+  }
+  box.append(chart);
+  if(five!==null)box.append(make("small",n(five)+" in 5 min"));
+  return box;
 }
 
 // A rolling hour can straddle two clock hours. Scan all complete 60-minute
@@ -254,6 +348,11 @@ export function addBusyHour(tr,row,metrics) {
     const period=width===60 ? "Busiest 60 minutes" : width+" covered minutes";
     cell.append(make("strong",period+" · "+n(best)+" of "+n(row.views)+" views ("+pct(best/row.views)+")"),
       make("p",stamp(at)+" to "+stamp(at+width)+" UTC. Across the selected period, "+row.title+" recorded views in "+n(active)+(active===1?" minute.":" minutes.")));
+    if(row.pulse?.five) {
+      const {five,at:start}=row.pulse;
+      cell.append(make("p","Busiest five minutes in the full report · "+stamp(start)+" to "+stamp(start+5)+
+        " UTC · "+n(five)+" of "+n(row.views)+" views ("+pct(five/row.views)+")."));
+    }
     const rows=Array.from({length:width},(_,i)=>({label:stamp(at+i),views:row.minutes[at+i]||0}));
     if (width>1) renderTrafficTrend(cell,rows,{rolling:true,minutes:1,through:stamp(at+width),tool:row.title});
   });

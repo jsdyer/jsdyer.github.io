@@ -57,6 +57,9 @@ export function renderSeries({title, points, metrics, note, inspect, initial = 0
       if (i === key) continue;
       list.append(el('span',label + ' ' + value(point.values[i])));
     }
+    for (const [label,ratio] of point.rates || []) {
+      list.append(el('span',label + ' ' + rateText(ratio),'infra-rate'));
+    }
     readout.replaceChildren(el('strong',metrics[key] + ' · ' + value(point.values[key])),
       el('div',point.label),list);
   }
@@ -122,6 +125,7 @@ const fields = {
   database: [['readQueries','Read queries'],['writeQueries','Write queries'],['rowsRead','Rows read'],['rowsWritten','Rows written']],
 };
 function valuesFor(row, group, statuses) {
+  if (!row) return null;
   const values = fields[group].map(([key])=>row[key]);
   if (!values.every(known)) return null;
   if (group === 'worker') {
@@ -137,17 +141,35 @@ function valuesFor(row, group, statuses) {
   return values;
 }
 
+const decimals = new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});
+const share = new Intl.NumberFormat('en-CA',{style:'percent',maximumFractionDigits:1});
+const rateText = x => x === null ? '—' : x > 0 && x < .01 ? '<0.01' : decimals.format(x);
+const shareText = x => x < .001 ? '<0.1%' : x > .999 && x < 1 ? '>99.9%' : share.format(x);
+const ratio = (amount,base) => base ? amount/base : null;
+function ratesFor(row, group) {
+  if (group === 'worker') return [['Subrequests per 100 requests',
+    row.requests ? 100 * (row.subrequests / row.requests) : null]];
+  return [['Rows read per read query',ratio(row.rowsRead,row.readQueries)],
+    ['Rows written per write query',ratio(row.rowsWritten,row.writeQueries)]];
+}
+
+function validatedTotals(row, group) {
+  if (group === 'worker' && !Array.isArray(row?.outcomes)) return null;
+  const statuses = group === 'worker' ? row.outcomes.map(o=>o?.status) : [];
+  if (!statuses.every(s=>typeof s === 'string' && s)) return null;
+  const totals = valuesFor(row,group,statuses);
+  return totals ? {totals,statuses} : null;
+}
+
 // Reject missing or non-contiguous series. An older companion may only have
 // totals. In that case there is nothing to infer about individual clock hours.
 export function hourlyModel(report, group) {
   const rows = report.hourly?.[group], total = report[group];
   const start = Date.parse(report.start), end = Date.parse(report.end);
   if (!total || !Array.isArray(rows) || end-start !== 86400000 || rows.length < 24 || rows.length > 25) return null;
-  if (group === 'worker' && !Array.isArray(total.outcomes)) return null;
-  const statuses = group === 'worker' ? total.outcomes.map(o=>o?.status) : [];
-  if (!statuses.every(s=>typeof s === 'string' && s)) return null;
-  const totals = valuesFor(total,group,statuses);
-  if (!totals) return null;
+  const summary = validatedTotals(total,group);
+  if (!summary) return null;
+  const {totals,statuses} = summary;
   const metrics = [...fields[group].map(([,label])=>label),...statuses];
   const sums = totals.map(()=>0), points = [];
   let cursor = start;
@@ -161,7 +183,7 @@ export function hourlyModel(report, group) {
     values.forEach((n,i)=>sums[i] += n);
     const partial = to-from < 3600000;
     const label = utc(from)+' – '+utc(to).slice(11)+' UTC'+(partial?' · partial hour':'');
-    points.push({tick:utc(from).slice(5,16), label, values, partial});
+    points.push({tick:utc(from).slice(5,16), label, values, partial, rates:ratesFor(row,group)});
     cursor = to;
   }
   if (cursor !== end || totals.some((n,i)=>n!==sums[i])) return null;
@@ -170,15 +192,62 @@ export function hourlyModel(report, group) {
       (points.some(p=>p.partial) ? ' Stripes mark partial hours, excluded from the peak.' : '')};
 }
 
+// Weight the full window by actual work, including partial hours. Rank the
+// full hours by row count, never by a ratio inflated by a tiny denominator.
+export function usageEfficiency(report, database = hourlyModel(report,'database')) {
+  if (Date.parse(report.end)-Date.parse(report.start) !== 86400000) return null;
+  const rates = [];
+  for (const group of ['worker','database']) {
+    if (validatedTotals(report[group],group)) rates.push(...ratesFor(report[group],group));
+  }
+  if (!rates.length) return null;
+  let peak = null;
+  for (const [i,point] of (database?.points || []).entries()) {
+    if (point.partial) continue;
+    const {readQueries,rowsRead} = report.hourly.database[i];
+    if (!rowsRead || (peak && rowsRead < peak.rowsRead)) continue;
+    peak = {label:point.label,rowsRead,readQueries,share:rowsRead/report.database.rowsRead,
+      perQuery:ratio(rowsRead,readQueries),overall:ratio(report.database.rowsRead,report.database.readQueries)};
+  }
+  return {rates,peak};
+}
+
+function efficiencyPanel({rates,peak}) {
+  const box = el('section',undefined,'infra-efficiency');
+  const list = el('dl');
+  for (const [label,rate] of rates) {
+    const item = el('div');
+    item.append(el('dt',label),el('dd',rateText(rate)));
+    list.append(item);
+  }
+  box.append(el('h4','Work per request and query · last 24 hours'),list);
+  if (peak) {
+    const paragraph = el('p');
+    paragraph.append(el('strong','Most rows read in a full hour · '+peak.label),
+      ' '+value(peak.rowsRead)+' rows ('+shareText(peak.share)+' of all rows read) · '+
+      value(peak.readQueries)+(peak.readQueries === 1 ? ' read query.' : ' read queries.'));
+    if (peak.readQueries) {
+      paragraph.append(' '+rateText(peak.perQuery)+' rows per read query that hour vs. '+rateText(peak.overall)+' over 24 hours.');
+      if (peak.readQueries < 10) paragraph.append(' A few queries can skew this average.');
+    }
+    box.append(paragraph);
+  }
+  box.append(el('small','Ratios use aggregate counts, including admin and service checks. A dash means no requests or queries to divide by.'));
+  return box;
+}
+
 export function usageGraphs(report) {
   const box = el('div',undefined,'infra-grid');
   const missing = [];
+  const database = hourlyModel(report,'database');
   for (const group of ['worker','database']) {
     if (!report[group]) continue;
-    const model = hourlyModel(report,group);
+    const model = group === 'database' ? database : hourlyModel(report,group);
     if (model) box.append(renderSeries(model));
     else missing.push(group === 'worker' ? 'Worker' : 'D1');
   }
+  const efficiency = usageEfficiency(report,database);
+  if (efficiency) box.append(efficiencyPanel(efficiency));
   if (missing.length) box.append(el('small',missing.join(' and ')+' hourly detail unavailable. See the 24-hour totals below.'));
   return box;
 }

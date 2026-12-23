@@ -6,26 +6,58 @@ The [refresh watchdog](../refresh-watchdog/README.md) asks GitHub to run overdue
 
 Use the Linux host with the existing watchdog GitHub App installation. It needs Python 3.10 or newer with venv, systemd 249 or newer, git, outbound HTTPS and the existing App files under `/etc/coolcode-watchdog`. Keep the private key there. The App needs Actions write on the relevant repositories. No provider keys or new server ports are needed.
 
-```sh
-src=$(mktemp -d) &&
-git clone --depth 1 --filter=blob:none --sparse https://github.com/jsdyer/jsdyer.github.io.git "$src" &&
-git -C "$src" sparse-checkout set services/source-recovery services/refresh-watchdog &&
-sudo bash "$src/services/source-recovery/install.sh"
+Run these commands in Bash on the watchdog host. They do not display credentials. If a check fails, resolve it before installing.
+
+```bash
+systemctl is-active coolcode-watchdog.timer
+systemctl --version | head -n 1
+git --version
+python3 --version
+python3 -m venv --help >/dev/null
+sudo test -s /etc/coolcode-watchdog/credential && sudo test -s /etc/coolcode-watchdog/auth.json && echo 'Watchdog files present'
 ```
 
-To test the VPS network first, add `--check-only` to the install command. This runs all seven checks without an App credential, dispatch or timer. Read the result for each source. A completed test can still contain unavailable sources. Run the command without that option to install. Repeat with a fresh checkout for an upgrade.
+If prerequisites are missing on Ubuntu 22.04 or newer, install them with `sudo apt-get update && sudo apt-get install -y git ca-certificates python3-venv`. On AlmaLinux 10 use `sudo dnf install -y git ca-certificates python3 python3-pip`.
+
+Install the services from a new checkout, leaving existing working directories untouched. To install a particular reviewed release, replace `main` in the fetch command with its full commit ID.
+
+```bash
+(
+  set -eu
+  sudo -v
+  systemctl is-active --quiet coolcode-watchdog.timer
+  src=$(mktemp -d)
+  trap 'rm -rf -- "$src"' EXIT
+  git -C "$src" init -q
+  git -C "$src" fetch --depth=1 https://github.com/jsdyer/jsdyer.github.io.git main
+  git -C "$src" checkout FETCH_HEAD -- services/source-recovery services/refresh-watchdog
+  sudo bash "$src/services/source-recovery/install.sh"
+)
+```
+
+For an optional network test before installing, append `--check-only` to the `sudo bash` line. This tries all seven sources without using the App credentials, sending a receipt or enabling a timer. It can finish successfully with unavailable sources. Read the individual results. Run the original block without the option to install or upgrade.
 
 The installer checks each public adapter file against its pinned commit and SHA-256 in [manifest.json](manifest.json), stages a new version under `/opt/coolcode-source-versions`, and starts a first pass. It never executes arbitrary workflow code or follows the repositories' moving branches at runtime.
 
 ## Check the result
 
-```sh
-sudo systemctl is-active coolcode-watchdog.timer coolcode-source-checks.timer
-systemctl list-timers coolcode-source-checks.timer
-sudo journalctl -u coolcode-source-checks -u coolcode-source-send -n 30 --no-pager
+Installation starts a background pass. Check during the run and again after it finishes.
+
+```bash
+sudo python3 -I /opt/coolcode-source-checks/status.py
+systemctl list-timers --all coolcode-watchdog.timer coolcode-source-checks.timer --no-pager
+sudo journalctl -u coolcode-source-checks.service -u coolcode-source-send.service --since '1 hour ago' --no-pager -o cat
 ```
 
-Expect both timers to be active. The one-shot services normally become inactive after a pass. At 02:21 and 14:21 UTC, with up to three minutes of jitter, the collector checks the [published outcomes](https://coolcode.ca/admin/#outcomes). It requires a report no older than six hours, an active workflow, no current run and a specific unresolved finding. Zero eligible jobs is normal.
+1. Look for **active enabled** for both timers. The original watchdog still checks schedules every five minutes. The separate collector runs at 02:21 and 14:21 UTC with up to three minutes of jitter.
+2. The one-shot services show **activating** during work and usually **inactive** after a successful exit. The first pass can take several minutes. Repeat the status command until a new **Last completed source pass** appears. During a later run the summary still refers to the previous completed pass. The collector timeout is 31 minutes and the sender timeout is six minutes.
+3. **attempted** means an adapter ran. **cooldown** waits for the printed retry time. **not_selected** means the monitor did not select that project this pass. The monitor report must be no older than six hours. Each project needs a specific unresolved finding and an active workflow with no current run. Previous results are dated separately. The report excludes credentials, receipt payloads and visitor information.
+4. The collector logs `source_pass` with eligible and collected counts. Eligibility is measured before cooldowns. The sender logs `no_receipts` for an empty queue, or `source_dispatch` for each submission. A healthy service can find nothing to submit.
+5. In [Admin → Update log](https://coolcode.ca/admin/#activity), select **History → VPS source checks** and click **Refresh history**. Inspect each latest run. Check [Tool outcomes](https://coolcode.ca/admin/#outcomes) for the actual published evidence after the next monitor pass. Only the local status and journal can confirm a pass that sent nothing.
+
+To request another local pass, run `sudo systemctl start --no-block coolcode-source-checks.service`. This still respects cooldowns and can send real evidence. The sender starts automatically on successful completion. Do not start it separately or delete the state files to force retries.
+
+## Sources and retry limits
 
 | Project | Selected source | Minimum hours between tries |
 | --- | --- | ---: |

@@ -1,8 +1,8 @@
+import {sourceHistory, showSources, watchdogActor} from './source-history.mjs';
 import {loadRefreshes, matchingRefreshes, refreshFilters, refreshWorkflow, renderJournalGraph, renderRefresh} from './refresh-journal.mjs';
 
 const hub = 'jsdyer.github.io';
 const perPage = 20;
-const watchdogActor = 'jsdyer-coolcode-watchdog[bot]';
 
 export function isWatchdogRun(run) {
   return run.event === 'workflow_dispatch' && run.actor?.login === watchdogActor;
@@ -110,7 +110,7 @@ export function initializeActivity(sessionSignal) {
   function setup(tools) {
     const scope = select('Project', [['', 'CoolCode catalogue and site'], ...tools.slice()
       .sort((a,b) => a.title.localeCompare(b.title)).map(t => [t.id, t.title])]);
-    const kind = select('History', [['journal','Catalogue refresh journal'], ['runs','Workflow runs'], ['watchdog','Watchdog dispatches'], ['commits','Source changes'],
+    const kind = select('History', [['journal','Catalogue refresh journal'], ['runs','Workflow runs'], ['watchdog','Watchdog dispatches'], ['sources','VPS source checks'], ['commits','Source changes'],
       ['catalogue','Catalogue changes'], ['lineups','Featured lineup changes']]);
     const outcomes = select('Show runs', [['','All outcomes'], ['failure','Failures'], ['cancelled','Cancelled']]);
     const filter = select('Refresh results', refreshFilters);
@@ -136,7 +136,7 @@ export function initializeActivity(sessionSignal) {
     const explanation = node('p', 'GitHub normally starts scheduled jobs. The weekly guard asks GitHub to keep schedules enabled. The VPS watchdog can request a run if a refresh is overdue. This view shows dispatches by the watchdog App for the selected repository. A quiet history can mean GitHub ran on time. Check the private VPS heartbeat separately.');
     explanation.className='desk-note';
     root.replaceChildren(actions, note, explanation, status, chart, results, previous, next, source, warnings);
-    let page = 1, active, journalCache;
+    let page = 1, active, journalCache, sourceCache;
     async function show() {
       active?.abort();
       active = new AbortController();
@@ -144,6 +144,8 @@ export function initializeActivity(sessionSignal) {
       const selected = tools.find(t => t.id === scope.input.value);
       const target = selected ? sourceScope(selected.source) : {repo:hub, path:''};
       const mode = kind.input.value, watchdog = mode === 'watchdog', runs = mode === 'runs' || watchdog;
+      const sources = mode === 'sources';
+      previous.hidden = next.hidden = scope.wrapper.hidden = sources;
       explanation.hidden = !watchdog;
       const central = mode === 'lineups' || mode === 'catalogue';
       const journal = mode === 'journal';
@@ -156,6 +158,23 @@ export function initializeActivity(sessionSignal) {
       results.replaceChildren();
       source.replaceChildren();
       previous.disabled = next.disabled = true;
+      if (sources) {
+        const detail = node('p', 'Only source checks sent to GitHub by the watchdog App appear here. No runs can be normal if nothing was due or a source returned no usable evidence. Check the VPS journal for timer health and Tool outcomes for published dates.');
+        detail.className = 'desk-note';
+        chart.append(detail);
+        source.append(link('Installation and VPS journal commands', 'https://github.com/jsdyer/jsdyer.github.io/tree/main/services/source-recovery'));
+        status.textContent = 'Checking GitHub for VPS source runs…';
+        try {
+          const snapshot = sourceCache || {rows:await sourceHistory(signal), read:new Date().toISOString()};
+          if (signal.aborted) return;
+          sourceCache = snapshot;
+          showSources(snapshot.rows, status, results, link);
+          status.append(' · Read '+snapshot.read.slice(0,16).replace('T',' ')+' UTC');
+        } catch {
+          if (!signal.aborted) status.textContent = 'Source history unavailable. Refresh history to retry.';
+        }
+        return;
+      }
       if (journal) {
         source.append(link('Open catalogue refresh runs on GitHub', refreshWorkflow));
         status.textContent = 'Loading catalogue refreshes…';
@@ -251,7 +270,7 @@ export function initializeActivity(sessionSignal) {
         page = 1; show();
       });
     }
-    refresh.addEventListener('click', () => { journalCache = undefined; page = 1; show(); });
+    refresh.addEventListener('click', () => { journalCache = sourceCache = undefined; page = 1; show(); });
     previous.addEventListener('click', () => { page--; show(); });
     next.addEventListener('click', () => { page++; show(); });
     show();
