@@ -24129,7 +24129,7 @@
   {
     "id": "waternotice",
     "title": "Water Notice",
-    "description": "Search drinking water notices in five provinces, Québec regional counts, Northwest Territories lifting dates, BC authorities and First Nations histories.",
+    "description": "Search drinking water notices in five provinces, Québec regional counts, Northwest Territories lifting dates, BC advisory history and First Nations records.",
     "category": "places",
     "tags": [
       "water",
@@ -24165,7 +24165,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily source checks and retained captures",
-      "detail": "Five provincial notice lists and ISC records have separate coverage. Québec counts have their own check date. Northwest Territories durations are a historical selection. BC links go to health authorities. Newfoundland and Labrador includes separately dated non-consumption advisories for supplies, specific buildings and parks.",
+      "detail": "Five provincial notice lists and ISC records have separate coverage. Québec counts have their own check date. Northwest Territories durations are a historical selection. BC has historical March 31 counts, annual activity, selected dated notices and links to six authorities. Newfoundland and Labrador includes separately dated non-consumption advisories for supplies, specific buildings and parks.",
       "probes": [
         {
           "label": "Provincial collection run for available lists",
@@ -24296,7 +24296,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Gaspé for Québec regional counts, Hay River for past territorial lifts or Langley for Fraser Health. These links appear separately from the five provincial notice lists. Try Grates Cove in Newfoundland and Labrador with Do not drink selected; the non-consumption list is separate from boil notices. Try Rocky Harbour. Two notices can cover Gull Pond at once. Match the issue date before reading a lift. Search all saved editions for earlier records and check the supplier for instructions today."
+      "note": "Try Gaspé for Québec regional counts, Hay River for past territorial lifts or Hemlock Valley for three separate BC boil advisories. Search Langley for Fraser Health. These links appear separately from the five provincial notice lists. Try Grates Cove in Newfoundland and Labrador with Do not drink selected. The non-consumption list is separate from boil notices. Try Rocky Harbour. Two notices can cover Gull Pond at once. Match the issue date before reading a lift. Search all saved editions for earlier records and check the supplier for instructions today."
     },
     "task_label": "Find water notices, regional sources and advisory histories",
     "result_directory": {
@@ -24321,7 +24321,7 @@
       },
       {
         "path": "british-columbia/",
-        "title": "British Columbia drinking water notices by health authority"
+        "title": "BC drinking water advisory history by health authority"
       },
       {
         "path": "isc/001/",
