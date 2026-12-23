@@ -117,6 +117,8 @@ function guidance(row,s){
   if(s==='rejected'&&row.key==='TRAFIKLAB_SWEDEN3_STATIC_KEY')return 'Use the GTFS Sweden 3 Static subscription for the national timetable. GTFS Regional and KoDa use different keys.';
   if(s==='rejected'&&row.key==='TRAFIKLAB_SWEDEN3_RT_KEY')return 'Check the GTFS Sweden 3 Realtime subscription for SL trip updates. The Regional subscription covers a different feed.';
   if(s!=='rejected'||!row.missing)return states[s][1];
+  if(row.key.includes('MONTEVIDEO_TRANSPORT_CLIENT_ID'))return 'Check that both fields come from the Montevideo Transporte Público application in Transit Receipt. The Playas application has separate credentials.';
+  if(row.key.includes('MONTEVIDEO_BEACHES_CLIENT_ID'))return 'Check that both fields come from the Montevideo Playas application in Beach Sheet. The bus collector uses separate credentials.';
   if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
   if(row.key.includes('NSW_FUEL_API_KEY'))return 'Use the API key and secret from the same NSW Fuel application. Leave out the combined Authorization Header and WaterInsights credentials.';
   if(row.key.includes('NSW_WATER_API_KEY'))return 'Use the API key and secret from the same WaterInsights application. Leave out the combined Authorization Header.';
@@ -211,7 +213,7 @@ export function initializeProviders(session,catalog,notify){
       if(r.checkedAt&&now-Date.parse(r.checkedAt)>r.hours*3600000&&s!=='stale')message.append(child('b','Check also overdue'));
       const repo='https://github.com/jsdyer/'+r.tool;
       if(github){
-        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto',fuelwindow:'fuelcheck','inflation-basket':'inegi'})[r.tool]||'pages';
+        const flow=({lakeprofiles:'api-refresh',unexplainedfiles:'api-refresh','census-lens':'api-refresh',exportneighbours:'wto',fuelwindow:'fuelcheck','inflation-basket':'inegi',beachsheet:'montevideo'})[r.tool]||'pages';
         actions.append(link('Secret settings',repo+'/settings/secrets/actions'),link('Collector runs',repo+'/actions/workflows/'+flow+'.yml'));
       }else actions.append(link('Worker settings','https://dash.cloudflare.com/?to=/:account/workers/services/view/'+host(r.location)+'/production/settings'));
       actions.append(link('Status file',url(r.tool,r.location)));

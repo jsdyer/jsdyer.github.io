@@ -53,17 +53,22 @@ Portland and Helsinki each sample the next hour. The number of matched trips var
 
 ### Vehicle position reports
 
-[Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks the five feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.
+[Transit Receipt](https://github.com/jsdyer/transitreceipt/actions/workflows/pages.yml) checks six feeds hourly. The [position report comparison](https://coolcode.ca/transitreceipt/signals/) and the API keys panel show failed checks separately from earlier samples. Four hours without a fresh result triggers a warning.
 
 | GitHub Actions secret | Source | What to verify |
 |---|---|---|
 | `SPTRANS_API_TOKEN` | SPTrans Olho Vivo | The raw application token for the HTTPS login |
+| `MONTEVIDEO_TRANSPORT_CLIENT_ID` and `MONTEVIDEO_TRANSPORT_CLIENT_SECRET` | Montevideo Transporte Público | Use the two fields from the transport application in Transit Receipt. The pair shares one status. |
 | `AT_NZ_API_KEY` | Auckland Transport | One active Realtime subscription key |
 | `GOLEMIO_API_TOKEN` | Prague PID | The raw Golemio token. This endpoint also supports public reads, so a good response alone cannot verify token validity. |
 | `WMATA_API_KEY` | Washington Metrobus | One Default key with GTFS Realtime access |
 | `TFNSW_API_KEY` | Transport for NSW | Bus vehicle position access. The collector sets the authorization header. |
 
-After replacing a secret, run **Receipts** on main and select only the five position feeds. Confirm all five dates on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+After replacing a secret, run **Receipts** on main and select only the six position feeds. Confirm each date on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+
+### Montevideo lifeguard stations
+
+Use the Playas application pair `MONTEVIDEO_BEACHES_CLIENT_ID` and `MONTEVIDEO_BEACHES_CLIENT_SECRET` in Beach Sheet. Run [Montevideo beach flags](https://github.com/jsdyer/beachsheet/actions/workflows/montevideo.yml) after a change. Both names must report success on the same check. The daily check becomes overdue after 42 hours. The [published status](https://coolcode.ca/beachsheet/montevideo/status.json) separates the latest attempt from the last verified snapshot. Flag validity is independent of collection time. The weekly Canadian sampling workflow has its own checks.
 
 ### Station departures and Swiss trip updates
 

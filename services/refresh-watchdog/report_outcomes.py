@@ -710,7 +710,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    needs_document = (repo, workflow) in {('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
+    needs_document = (repo, workflow) in {('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/beachsheet', 'montevideo.yml'),
+                                          ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
                                           ('jsdyer/headlinevault', 'pages.yml'),
                                           ('jsdyer/weatherarchive', 'uk.yml'), ('jsdyer/fuelwindow', 'pages.yml')}
     reread = fresh or bool(daily) or needs_document or repo in ('jsdyer/documenttrail', 'jsdyer/highwayframe', 'jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
@@ -766,7 +767,17 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'], now)
         except (KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
-    if (repo in ('jsdyer/beachsheet', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (repo, workflow) == ('jsdyer/fuelwindow', 'pages.yml')) and checks:
+    if (repo, workflow) == ('jsdyer/beachsheet', 'montevideo.yml') and checks:
+        try:
+            doc = documents.documents[probes[0]['url']]
+            if (doc['ok'] is not True or doc['error'] is not None or
+                    doc['checked_at'] != doc['attempted_at'] or
+                    type(doc['count']) is not int or doc['count'] <= 0):
+                raise ValueError('Unverified station snapshot')
+        except (KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
+    if (repo in ('jsdyer/dincompare', 'jsdyer/inspectiontrail') or
+            (repo, workflow) in {('jsdyer/fuelwindow', 'pages.yml'), ('jsdyer/beachsheet', 'refresh.yml')}) and checks:
         try:
             if repo == 'jsdyer/dincompare':
                 doc = documents.request('GET', 'https://coolcode.ca/dincompare/data/coverage/status.json', public=True)

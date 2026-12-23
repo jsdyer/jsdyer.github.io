@@ -997,7 +997,7 @@ class CollectorCadenceTests(unittest.TestCase):
             self.assertEqual(observe(target, [], now, http)['status'], 'limited', field)
 
     def test_beach_retention_checks_the_date_in_both_published_files(self):
-        target = next(t for t in self.targets if t['repo'] == 'jsdyer/beachsheet')
+        target = next(t for t in self.targets if t['repo'] == 'jsdyer/beachsheet' and t['workflow']=='refresh.yml')
         class Beach(HTTP):
             metro = '2026-11-23'
             flag = True
@@ -1020,6 +1020,27 @@ class CollectorCadenceTests(unittest.TestCase):
         self.assertTrue(observe(target, [], NOW, http)['output']['source_status_error'])
         http.flag = None
         self.assertNotIn('source_status_error', observe(target, [], NOW, http)['output'])
+
+    def test_montevideo_flags_have_a_separate_check_even_if_previous_snapshot_is_recent(self):
+        target = next(t for t in self.targets if t['repo']=='jsdyer/beachsheet' and t['workflow']=='montevideo.yml')
+        class Flags(HTTP):
+            valid = True
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    if not path.endswith('/montevideo/status.json'):
+                        raise AssertionError('Read unrelated municipal labs')
+                    return dict(checked_at=self.stamp,attempted_at=self.stamp,count=32,
+                                ok=self.valid,error=None if self.valid else 'rejected')
+                if '/jobs?' in path:
+                    return dict(jobs=[dict(steps=[dict(name=target['collection_steps'][0],conclusion='success')])])
+                return super().request(method,path,**kwargs)
+        http=Flags()
+        good=observe(target,[],NOW,http)
+        self.assertEqual(good['status'],'checked',good['reasons'])
+        http.valid=False
+        bad=observe(target,[],NOW,http,good)
+        self.assertTrue(bad['output']['source_status_error'])
+        self.assertEqual(bad['status'],'attention')
 
     def test_fuel_retention_is_explicit_even_inside_timestamp_tolerance(self):
         target = next(t for t in self.targets if t['repo'] == 'jsdyer/fuelwindow' and t['workflow'] == 'pages.yml')

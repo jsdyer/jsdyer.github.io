@@ -1771,9 +1771,51 @@ def position_share(recent, denominator):
     return str(rounded).removesuffix(".0") + "%"
 
 
+def beachsheet(page, expect):
+    """Follow the Montevideo link and reconcile two beaches with the station snapshot."""
+    snapshots = []
+    def snapshot(response):
+        if urlsplit(response.url).path == "/beachsheet/montevideo/data.json":
+            snapshots.append(response)
+    page.on("response", snapshot)
+    with page.expect_response(lambda r: urlsplit(r.url).path == "/beachsheet/montevideo/status.json") as status_response:
+        page.locator('a[href="montevideo/"]').first.click()
+    status = status_response.value.json()
+    expect(page.locator(".sample-context")).to_contain_text("Current conditions unknown")
+    if not status.get("checked_at"):
+        assert status["ok"] is False
+        expect(page.locator("#receipt")).to_contain_text("No verified snapshot")
+        return
+    expect(page.locator("#beach")).to_be_visible()
+    data = snapshots[-1].json()
+    assert data["checked_at"] == status["checked_at"]
+    stations = data["stations"]
+    assert len({s["id"] for s in stations}) == status["count"] == len(stations) > 0
+    codes = sorted({s["beach"] for s in stations if s.get("beach")})
+    assert codes == sorted(data["beach_codes"]) and len(codes) == status["beaches"] > 0
+    if not status["ok"]:
+        expect(page.locator("#receipt")).to_contain_text("Showing an earlier snapshot")
+    for code in dict.fromkeys([codes[0], codes[-1]]):
+        page.select_option("#beach", code)
+        assert parse_qs(urlsplit(page.url).query)["beach"] == [code]
+        cards = page.locator("#towers article")
+        selected = [s for s in stations if s.get("beach") == code]
+        expect(cards).to_have_count(len(selected))
+        for station in selected:
+            card = cards.filter(has_text=re.compile(re.escape(station["id"]) + r"(?!\d)"))
+            expect(card.locator("h3")).to_have_text(station["name"])
+            expect(card).to_contain_text("Sea flag")
+            expect(card).to_contain_text("Sanitary flag")
+            if station["health"] is True:
+                expect(card).to_contain_text("Warning recorded")
+            if station["safety"] is None:
+                expect(card).to_contain_text("Conditions unknown")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def transit_signals(page, expect, home):
     page.goto(home + "signals/?city=auckland", wait_until="domcontentloaded")
-    cities = ("auckland", "prague", "washington", "sydney", "saopaulo")
+    cities = ("auckland", "prague", "washington", "sydney", "saopaulo", "montevideo")
     reports = json.loads(page.locator("#signals-data").text_content())
     assert set(cities) <= reports.keys()
     assert any(reports[c]["status"] == "ok" and reports[c]["sample"] for c in cities)
@@ -1892,7 +1934,7 @@ def transit_swiss(page, expect, home):
 
 
 def transitreceipt(page, expect):
-    """Check Halifax bus gaps, a Hamburg station plan and four forecast boards. Verify GPS shares across five networks including São Paulo, filter Paris and Gothenburg departures, and check the Swiss source link."""
+    """Check Halifax bus gaps, a Hamburg station plan and four forecast boards. Verify GPS shares across six networks including Montevideo, filter Paris and Gothenburg departures, and check the Swiss source link."""
     home = page.url
     page.click("#more-tools > summary")
     for target in ("signals", "boards", "swiss"):
@@ -2158,6 +2200,7 @@ def rfctrail(page, expect):
 
 
 CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
+         "beachsheet": beachsheet,
          "bankrates": bankrates, "fxreceipt": fxreceipt,
          "transitreceipt": transitreceipt, "borderpulse": borderpulse, "fuelwindow": fuelwindow,
          "servicepromise": servicepromise, "lightkeeper": lightkeeper,

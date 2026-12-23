@@ -200,12 +200,21 @@ def check_api_keys(browser, base):
         forecast_keys=['TRIMET_APP_ID','DIGITRANSIT_SUBSCRIPTION_KEY','TRAFIKLAB_SWEDEN3_STATIC_KEY','TRAFIKLAB_SWEDEN3_RT_KEY']
         forecast_keys+=['AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY']
         forecast_keys+=['SPTRANS_API_TOKEN','IDFM_PRIM_API_KEY','TRAFIKLAB_REALTIME_API_KEY','SWISS_GTFS_RT_TOKEN']
-        payload=[dict(r,checkedAt=ago(0),status='rejected') if r['key'] in forecast_keys else r for r in payload]
+        payload=[dict(r,checkedAt=ago(0),status='rejected')
+                 if r['key'] in forecast_keys or r['key'].startswith('MONTEVIDEO_') else r for r in payload]
         page.fill('#api-search','')
         page.select_option('#api-filter','credentials')
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
-        expect(row).to_have_count(len(forecast_keys))
+        expect(row).to_have_count(len(forecast_keys)+2)
+        for product,repo,flow,app in [('BEACHES','beachsheet','montevideo','Playas'),
+                                      ('TRANSPORT','transitreceipt','pages','Transporte Público')]:
+            prefix=f'MONTEVIDEO_{product}_CLIENT_'
+            failed_pair=row.filter(has_text=prefix+'ID + '+prefix+'SECRET')
+            expect(failed_pair).to_have_attribute('data-level','urgent')
+            expect(failed_pair).to_contain_text('Montevideo '+app+' application')
+            expect(failed_pair.get_by_text('Collector runs')).to_have_attribute(
+                'href',f'https://github.com/jsdyer/{repo}/actions/workflows/{flow}.yml')
         for key_name,remedy in zip(forecast_keys,['developer appID','Digitransit subscription','Sweden 3 Static','Sweden 3 Realtime',
                                                   'Auckland Transport Realtime','Golemio PID token','Washington Metrobus','Transport for NSW',
                                                   'Olho Vivo application','PRIM dynamic API','Trafiklab Realtime APIs','tedp_gtfs_rt_plan']):

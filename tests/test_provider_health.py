@@ -35,12 +35,28 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),54)
+        self.assertEqual(len(h.MANIFEST),58)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),21)
+        self.assertEqual(len(set(paths)),22)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
+
+    def test_montevideo_applications_have_independent_clocks_and_paired_checks(self):
+        for service,slug,hours in [('BEACHES','beachsheet',42),('TRANSPORT','transitreceipt',4)]:
+            keys=['MONTEVIDEO_'+service+'_CLIENT_'+field for field in ['ID','SECRET']]
+            specs=[s for s in h.MANIFEST if s[2] in keys]
+            self.assertEqual([s[2] for s in specs],keys)
+            self.assertEqual({(s[0],s[3],s[4]) for s in specs},{(slug,hours,'github')})
+            at=self.now.isoformat()
+            receipts=[dict(key=k,status='ok',checkedAt=at,lastSuccessAt=at) for k in keys]
+            self.assertEqual(h.normalize(specs[0],receipts[:1],{},self.now)['status'],'unreadable')
+            rows=[h.normalize(s,receipts,{},self.now) for s in specs]
+            self.assertEqual([row['state'] for row in v.provider_checks(rows)],['pass'])
+            self.assertEqual(h.normalize(specs[1],receipts,{},self.now+timedelta(hours=hours+1))['status'],'stale')
+            receipts[1].update(status='rejected',lastSuccessAt=None)
+            bad=[h.normalize(s,receipts,{},self.now) for s in specs]
+            self.assertEqual([row['state'] for row in v.provider_checks(bad)],['failed'])
 
     def test_fuel_pair_and_separate_regional_products(self):
         now=self.now.isoformat()

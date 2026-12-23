@@ -97,7 +97,7 @@ class OperationsTests(unittest.TestCase):
         self.assertTrue(all(p['max_age_seconds'] == 4 * 3600 and
                             p['cache_max_age_seconds'] == 2700 for p in boards))
         self.assertIn('Check Paris and Gothenburg departures', transit['collection_steps'])
-        self.assertIn('Check Auckland, Prague, Washington, NSW and São Paulo position reports',
+        self.assertIn('Check Auckland, Prague, Washington, NSW, São Paulo and Montevideo position reports',
                       transit['collection_steps'])
         self.assertIn('Compare Portland, Helsinki and Stockholm forecasts with schedules',
                       transit['collection_steps'])

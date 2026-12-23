@@ -12800,6 +12800,8 @@
       "Transport for NSW",
       "vehicle position reports",
       "GPS report age",
+      "Montevideo",
+      "Uruguay",
       "São Paulo",
       "Brazil",
       "SPTrans",
@@ -12822,7 +12824,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Bus schedules, GPS and alerts in Halifax, Vancouver and Laval. Dated forecasts and departures in six cities, including Paris and Gothenburg. GPS report age across five networks including São Paulo. Swiss trip updates, Finnish trains and German station equipment on request.",
+      "detail": "Bus schedules, GPS and alerts in Halifax, Vancouver and Laval. Dated forecasts and departures in six cities, including Paris and Gothenburg. GPS report age across six networks including Montevideo and São Paulo. Swiss trip updates, Finnish trains and German station equipment on request.",
       "cadence": "Hourly GPS samples and selected departures. Daily stop schedules and Stockholm and Uppsala forecasts. Historical route reports are dated snapshots. Swiss trip updates on request with a 30-second cache. German equipment checks may be cached for three minutes.",
       "probes": [
         {
@@ -12960,7 +12962,7 @@
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/signals-status.json",
-          "label": "Vehicle positions checked across five networks",
+          "label": "Vehicle positions checked across six networks",
           "path": [
             "checkedAt"
           ],
@@ -12990,7 +12992,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, select São Paulo, Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes. Compare Paris Châtelet with Göteborg Centralstation. Filter departures by whether they have an estimate or only a timetable. A gap requires both times. Check the Swiss feed on demand to see how many trip updates include stop information."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, compare Montevideo with São Paulo, Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes. Montevideo uses collection time because the source gives only individual bus timestamps. Compare Paris Châtelet with Göteborg Centralstation. Filter departures by whether they have an estimate or only a timetable. A gap requires both times. Check the Swiss feed on demand to see how many trip updates include stop information."
     },
     "sync_manifest": true,
     "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
@@ -13047,7 +13049,7 @@
         "title": "Compare forecasts with timetables in Portland, Helsinki and Stockholm"
       },
       {
-        "title": "Compare the age of vehicle position reports in Auckland, Prague, Washington DC, NSW and São Paulo",
+        "title": "Compare the age of vehicle position reports in Montevideo, São Paulo, Auckland, Prague, Washington DC and NSW",
         "path": "signals/"
       },
       {
@@ -26752,7 +26754,7 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Compare beach bacteria records in Toronto, Halifax, Ottawa and Metro Vancouver. Explore what changed after rain in Toronto and Halifax.",
+    "description": "Compare beach bacteria records in Toronto, Halifax, Ottawa and Metro Vancouver, explore rainfall patterns or view Montevideo’s lifeguard flag reports.",
     "category": "places",
     "tags": [
       "beach water quality",
@@ -26773,6 +26775,10 @@
       "Petrie Island",
       "False Creek",
       "Metro Vancouver",
+      "Montevideo",
+      "Uruguay",
+      "lifeguard stations",
+      "beach flags",
       "rain",
       "precipitation"
     ],
@@ -26783,8 +26789,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly municipal beach checks and ECCC daily precipitation for Toronto and Halifax. Ottawa uses sampling-day means and Metro Vancouver uses 30-day means.",
-      "cadence": "Weekly",
+      "detail": "Weekly Canadian beach checks and ECCC precipitation for Toronto and Halifax. Montevideo’s daily lifeguard snapshot keeps sea and sanitary flags separate from lab samples.",
+      "cadence": "Weekly samples, daily flags",
       "probes": [
         {
           "label": "Toronto and Halifax station samples checked",
@@ -26832,6 +26838,22 @@
           },
           "value": "2026-12-22",
           "count": 5
+        },
+        {
+          "label": "Montevideo lifeguard stations checked",
+          "url": "https://coolcode.ca/beachsheet/montevideo/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "lifeguard stations"
+          },
+          "value": "2026-12-23 06:50 UTC",
+          "count": 32
         }
       ]
     },
@@ -26895,11 +26917,15 @@
       {
         "path": "rain/",
         "title": "Compare beach bacteria after wet and dry spells"
+      },
+      {
+        "path": "montevideo/",
+        "title": "Explore Montevideo lifeguard stations and dated beach flags"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming. Change the comparison date to see how old that result is and open the local authority’s notices above the chart. The source check tells you when we checked the file. Current conditions remain unknown here. Open After the rain and choose Sunnyside Beach. Compare one and three preceding days at the same wet threshold. Inspect an unusual dot, then open its date for the original samples. A regional weather station may miss local rain."
+      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming. Change the comparison date to see how old that result is and open the local authority’s notices above the chart. The source check tells you when we checked the file. Current conditions remain unknown here. Open After the rain and choose Sunnyside Beach. Compare one and three preceding days at the same wet threshold. Inspect an unusual dot, then open its date for the original samples. A regional weather station may miss local rain. Open Montevideo beach flags and choose Pocitos. Compare the sea and sanitary flags at each station in the dated snapshot. The city’s live map and signs at the beach provide current guidance."
     },
     "task_label": "Read Beach Water Samples and Find Local Swimming Notices"
   },

@@ -3428,7 +3428,7 @@
         "json_path": [
           "checkedAt"
         ],
-        "label": "Vehicle positions checked across five networks",
+        "label": "Vehicle positions checked across six networks",
         "precision": "timestamp",
         "max_age_seconds": 14400,
         "cache_max_age_seconds": 2700
@@ -3461,7 +3461,7 @@
       "Collect transit route snapshots and directories",
       "Match Uppsala forecasts to the Regional timetable",
       "Compare Portland, Helsinki and Stockholm forecasts with schedules",
-      "Check Auckland, Prague, Washington, NSW and São Paulo position reports",
+      "Check Auckland, Prague, Washington, NSW, São Paulo and Montevideo position reports",
       "Check Paris and Gothenburg departures"
     ]
   },
@@ -4757,6 +4757,22 @@
         "precision": "timestamp",
         "label": "Published source snapshot checked",
         "max_age_seconds": 4147200
+      }
+    ]
+  },
+  "jsdyer/beachsheet/montevideo.yml": {
+    "collection_steps": [
+      "Collect Montevideo beaches and lifeguard stations"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/beachsheet/montevideo/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Montevideo lifeguard stations and flag observations checked",
+        "max_age_seconds": 151200
       }
     ]
   },

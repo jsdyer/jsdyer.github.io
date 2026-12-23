@@ -462,6 +462,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "montevideo.yml",
+        "crons": [
+          "37 16 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "23 7 * * 2"
@@ -470,6 +477,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/montevideo.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
