@@ -2,6 +2,23 @@
 
 This service is maintained in `jsdyer/jsdyer.github.io/services/refresh-watchdog/`. It supersedes the standalone ZIP. The catalogue and audited workflow registry generate `targets.json` and `repositories.txt`; do not maintain a separate repository list here.
 
+## Check a missed refresh
+
+The CoolCode VPS runs an independent timer. GitHub still runs the collectors and publishes their results. Start with the specific project and due time, in UTC.
+
+| Question | Where to look | What it tells you |
+| --- | --- | --- |
+| Is this workflow covered? | Search [targets.json](targets.json) for the repository and workflow filename. | Check the schedule, any per-workflow overrides and the published fields that the watchdog can verify. A manually maintained tool can have no target. |
+| Did GitHub run the collector? | In [Update log](https://coolcode.ca/admin/#activity), select the project and **Workflow runs**. Switch to **Watchdog dispatches** for runs started by the watchdog App. | A GitHub schedule and a recovery dispatch can appear separately if GitHub starts its own run late. A weekly schedule guard only requests enablement of listed workflows. |
+| Did the result reach the website? | Check [Tool outcomes](https://coolcode.ca/admin/#outcomes) and the linked metadata. | Compare the successful retrieval time with the expected refresh. A successful check can find the same source edition. A failed run can leave yesterday’s valid file online. |
+| Is the VPS working? | Check the private heartbeat, then the [timer, journal and local report](#4-verify-the-installation). | Compare the report time, runtime version, `watchdog_health` and individual target findings. The hosted observer can keep reporting while the VPS is down. |
+
+The timer runs every five minutes with up to 25 seconds of jitter. By default a run becomes eligible for recovery after half the schedule interval, capped at two hours. For example, a daily refresh due at 10:41 UTC becomes eligible at 12:41 UTC. A queued or running job normally blocks a duplicate. A manually disabled workflow stays disabled. See [recovery attempts](#continuing-recovery-attempts) for retry limits and [the queue exception](#december-10-update-for-stuck-github-queues) for superseded jobs.
+
+## First installation
+
+For an existing installation, [check its version](#4-verify-the-installation) before considering a [runtime update](#install-this-runtime-update).
+
 ```bash
 git clone https://github.com/jsdyer/jsdyer.github.io.git
 cd jsdyer.github.io/services/refresh-watchdog
@@ -89,8 +106,9 @@ reviewed. Existing all-repositories App access covers these repositories. Target
 changes arrive automatically; they do not install the runtime fix.
 
 Browser Receipt, Session Harbour, Heat Bench and DIN Compare need no scheduled
-collector. Town Heritage is measured but unlisted and manually refreshed, so it
-also has no watchdog target. The optional DNS observer is a separate VPS service.
+collector. [Town Heritage](https://coolcode.ca/townheritage/) is now publicly listed.
+Its place selections are refreshed manually, so it has no watchdog target. The optional
+DNS observer is a separate VPS service.
 
 ## November 30 Canadian data collections
 

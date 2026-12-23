@@ -2,9 +2,10 @@
 
 This preview is optional. Enable `forum` in `data/preview-features.json` and rebuild before following these instructions. See [homepage settings](homepage-preview.md).
 
-Open [the board](https://coolcode.ca/community/) from the [homepage](homepage-preview.md).
-Anyone with the address can open the demo. Keep its links inside V2, retain
-`noindex,nofollow,noarchive`, and leave it out of the public catalogue and sitemaps.
+When enabled, the homepage links to `/community/`. Publishing that build
+makes the demo accessible to anyone. Keep its links inside the optional
+`forum` blocks, retain `noindex,nofollow,noarchive`, and leave it out of the
+public catalogue and sitemaps.
 
 Pick a nickname on each discussion or reply. Leave it blank to appear as Guest.
 Different people can use the same name. The browser suggests the last nickname

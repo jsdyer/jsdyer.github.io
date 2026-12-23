@@ -638,8 +638,11 @@ and has an [RSS feed](https://coolcode.ca/field-notes/feed.xml).
 | --- | --- |
 | [data/tools.json](data/tools.json) | Tool listings, links, search tags and browser/install access labels |
 | [data/categories.json](data/categories.json) | Category names, icons and order |
-| [templates/index.html](templates/index.html) | Homepage layout |
-| [data/featured.json](data/featured.json) | Four featured browser tools and optional A/B lineups |
+| [templates/home-v2.html](templates/home-v2.html) | [Main homepage](docs/homepage-preview.md) at `/`, including the visual explorer |
+| [templates/index.html](templates/index.html) | [Original directory](docs/original-homepage.md) at `/v1/` |
+| [data/featured.json](data/featured.json) | V1’s four featured tools and optional A/B lineups. [Main homepage settings](docs/site-administration.md#main-homepage) control the opening visual, shortcuts and tools on `/`. |
+| [services/cloudflare-visitor/](services/cloudflare-visitor/) | Private reports, aggregate traffic and tool APIs. See [how to read traffic](docs/site-administration.md#read-the-traffic-report) and [what the site counts](https://coolcode.ca/about/#site-statistics). |
+| [services/refresh-watchdog/](services/refresh-watchdog/) | VPS timer, recovery rules and generated list of monitored GitHub workflows |
 | [assets/](assets/) | Shared site styles, icons and browser scripts |
 | [scripts/build.py](scripts/build.py) | Validates the listings and generates the static site |
 | [scripts/sync_readme.py](scripts/sync_readme.py) | Regenerates the README tool tables from the same catalogue; `--check` detects drift |
@@ -667,9 +670,9 @@ separate project sites.
 
 For example, editing the Rack Recipes description in `data/tools.json` changes its
 homepage listing after the next successful publication. The Python build combines
-the listings with `templates/index.html` and writes the finished page to
-`dist/index.html`, alongside the included public files. Browser tools appear first;
-installation-required projects have their own section.
+the same listings with both homepage templates. It writes the interactive page
+to `dist/index.html` and the original directory to `dist/v1/index.html`.
+Installation-required projects have their own section.
 
 The homepage and these tables show how each tool gets its data. Every six hours
 the catalogue reads dates and counts from the tools' published metadata. Each tool
@@ -680,8 +683,11 @@ From the repository root, with Git and Python 3 available:
 
 ```sh
 python3 scripts/sync_readme.py
+python3 scripts/check_integration.py
+python3 scripts/sync_guides.py --local --check
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
+python3 scripts/check_integration.py --built
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -729,7 +735,11 @@ an app and making requests to it.
 | [Waystation · Test and package](.github/workflows/waystation.yml) | Relevant Waystation changes: tests on Linux and Windows and builds portable downloads. Eligible main/tag pushes publish a release when its version is not already released. |
 | [Pack a Timefold release](.github/workflows/release.yml) | A `timefold-v*` tag or manual run: tests and packages source with a checksum. A matching tag publishes a GitHub release. |
 | [Catalogue · Refresh data dates](.github/workflows/catalogue-freshness.yml) | Updates published source dates four times daily and checks a rotating group of tool histories. See [Last updated](https://coolcode.ca/updates/) and [how dates are verified](docs/tool-changes.md). |
-| [Catalogue · Link audit](.github/workflows/catalogue-audit.yml) | Weekly or manual: checks catalogue destinations and saves a report. Network failures are separate from homepage publishing. |
+| [Catalogue · Link audit](.github/workflows/catalogue-audit.yml) | Checks catalogue destinations and repository coverage weekly, on request and on relevant changes. Network failures are separate from homepage publishing. |
+| [CoolCode service checks](.github/workflows/service-monitor.yml) | Hourly, on request and on relevant changes. Check [Service status](https://coolcode.ca/admin/#services) for lookup samples and [Tool outcomes](https://coolcode.ca/admin/#outcomes) for refresh and publication evidence. |
+| [Canadian regional checks](.github/workflows/canada-probes.yml) | Checks Canadian sources daily, on request and on relevant changes. |
+| [Keep refresh schedules active](.github/workflows/schedule-guard.yml) | Weekly, on request and when the guard changes. See [how the VPS watchdog covers missed runs](services/refresh-watchdog/README.md#check-a-missed-refresh). |
+| [Rack Recipes · Start the containers](.github/workflows/rack-recipes-startup.yml) | Exercises container startup on request and on changes to the recipe script, test or workflow. |
 
 In the Timefold checks, **Docker · current PHP images** tests the Dockerfile versions
 in the branch being checked. **Docker · 8.5 PHP images** explicitly tests both images
@@ -838,9 +848,9 @@ published files into this repository just to link to it.
 <!-- schedule-reliability -->
 ## Schedule reliability
 
-Public GitHub repositories can have scheduled workflows disabled after 60 days of inactivity. A separate weekly [schedule guard](.github/workflows/schedule-guard.yml) calls GitHub's enable-workflow API for an explicit list of refresh workflows and itself. It can restore workflows disabled for inactivity, preserves manually disabled workflows, and runs independently of collection failures.
+GitHub can disable public schedules after 60 days of inactivity. The weekly [schedule guard](.github/workflows/schedule-guard.yml) asks GitHub to keep the listed workflows and the guard itself enabled. It can restore schedules disabled for inactivity and preserves manual disables. It does not collect data or guarantee that GitHub will start a run on time.
 
-This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. The GitHub-managed service in `services/refresh-watchdog/` supplies the independent Linux scheduler; it becomes active after installation and refreshes its targets from this repository. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
+The [CoolCode VPS watchdog](services/refresh-watchdog/README.md#check-a-missed-refresh) runs every five minutes and downloads the [monitored workflow list](services/refresh-watchdog/targets.json). With GitHub App access it can request an overdue run after a grace period. GitHub Actions still runs the job. Check [watchdog dispatches](https://coolcode.ca/admin/#activity) and compare [workflow results with published data](https://coolcode.ca/admin/#outcomes) to verify recovery.
 <!-- /schedule-reliability -->
 
 Search metadata and Field Note maintenance: [search discovery checklist](docs/search-discovery.md).

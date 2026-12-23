@@ -1,0 +1,62 @@
+.traffic-lab {
+  margin:1rem 0; border:1px solid #abc2c8; border-radius:.6rem; background:#f1f7f9;
+  color:#173848; font-variant-numeric:tabular-nums; overflow-wrap:anywhere
+}
+.traffic-lab > summary { padding:.8rem 1rem; font-weight:750 }
+#dashboard .traffic-lab > summary small { color:#34566a; font-weight:500 }
+.traffic-lab .tl-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1rem;
+  padding:0 .8rem .8rem
+}
+.traffic-lab .tl-pane {
+  min-width:0; padding:.85rem; background:#fff; border:1px solid #c8dce2; border-radius:.45rem
+}
+.traffic-lab h4 { margin:0; font-size:1.05rem }
+.traffic-lab figure { margin:.6rem 0 }
+.traffic-lab figcaption,.traffic-lab small { font-size:.86rem; line-height:1.45; color:#385565; display:block }
+.traffic-lab figure > small { text-align:center; padding-left:2.3rem }
+.traffic-lab .tl-plot {
+  position:relative; height:10rem; margin:1rem .95rem 1.65rem 2.65rem; border-bottom:1px solid #84a1ac;
+  border-left:1px solid #84a1ac; font-size:.75rem; background:#f8fbfc
+}
+.traffic-lab :is(.tl-x,.tl-y) { position:absolute; white-space:nowrap; color:#365769 }
+.traffic-lab .tl-x { transform:translate(-50%,115%) }
+.traffic-lab .tl-y { transform:translate(calc(-100% - .38rem),50%) }
+.traffic-lab .tl-plot span { pointer-events:none }
+.traffic-lab .tl-gridline {
+  height:1px; width:100%; background:#c7dbe0; position:absolute; pointer-events:none
+}
+.traffic-lab svg,.traffic-lab .tl-diagonal { position:absolute; inset:0; width:100%; height:100%; fill:none }
+.traffic-lab .tl-fill { fill:#cae6ed; opacity:.75 }
+.traffic-lab .tl-even,.traffic-lab .tl-diagonal line { stroke:#5d7c8a; stroke-width:1.5; stroke-dasharray:4 4 }
+.traffic-lab .tl-curve { stroke:#116082; stroke-width:2.6 }
+.traffic-lab .tl-guide { stroke:#a13f08; stroke-width:1.5 }
+.traffic-lab .tl-scatter { cursor:crosshair }
+.traffic-lab .tl-point,.traffic-lab .tl-marker {
+  position:absolute; width:.58rem; height:.58rem; border-radius:50%; border:2px solid #135f80;
+  background:#135f80; transform:translate(-50%,50%); pointer-events:none
+}
+.traffic-lab .tl-partial { background:white }
+.traffic-lab .tl-marker { width:.91rem; height:.91rem; background:#b34509; border-color:white; outline:1px solid #9d3906 }
+.traffic-lab .tl-scatter .tl-marker { width:1.15rem; height:1.15rem; background:transparent; border-color:#b34509; outline-color:white }
+.traffic-lab .tl-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem }
+.traffic-lab label { margin:.4rem 0; font-size:.88rem }
+.traffic-lab label b { color:#9c410d; display:inline-block }
+.traffic-lab :is(input[type=range],select) { width:100%; display:block; min-width:0; margin-top:.25rem; accent-color:#135f80 }
+.traffic-lab input[type=range] { padding:0; margin-inline:0; border:0; height:2rem; cursor:pointer }
+.traffic-lab input:disabled { cursor:default }
+.traffic-lab input[type=checkbox] { accent-color:#135f80; width:1rem; height:1rem; vertical-align:middle }
+.traffic-lab .tl-reading { margin:.45rem 0; padding:.75rem; background:#e8f2f5; border-radius:.25rem; font-size:.9rem }
+.traffic-lab .tl-reading strong { display:block; font-size:1.01rem; line-height:1.3; margin-bottom:.2rem }
+@media(max-width:35rem) {
+  .traffic-lab .tl-grid { gap:.45rem; padding:0 .3rem .3rem }
+  .traffic-lab .tl-pane { padding:.5rem }
+  .traffic-lab .tl-controls { gap:0 }
+  .traffic-lab .tl-plot { height:8.5rem }
+}
+@media(forced-colors:active) {
+  .traffic-lab .tl-point { border-color:CanvasText }
+  .traffic-lab .tl-marker { border-color:Highlight }
+  .traffic-lab .tl-curve { stroke:CanvasText }
+  .traffic-lab .tl-fill { fill:none }
+}

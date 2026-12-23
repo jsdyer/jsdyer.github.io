@@ -30,6 +30,10 @@ def metrics_fixture(url):
         if hours == 2:
             payload["sitePages"].append({"id":"ffffffffffffffff","views":1})
         start = datetime(2026, 11, 19, 13, 15) - timedelta(hours=hours)
+        if hours == 4:
+            end = int((datetime(2026, 11, 19, 13, 15)-datetime(1970, 1, 1)).total_seconds()//60)
+            payload["breakdown"] = [{"tool":t["tool"], "peak":t["views"], "minutes":{str(end-1):t["views"]}}
+                                    for t in payload["tools"] if t["tool"] != "site"]
         if hours <= 12:
             minutes = 5 if hours <= 2 else 15
             payload.update(slotMinutes=minutes, intervals=[{"slot": hours*60//minutes-1, "views": 10}])
@@ -50,6 +54,10 @@ def metrics_fixture(url):
 def check_periods(page):
     expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
     expect(page.get_by_label("Tool subject")).to_be_visible()
+    daily = page.locator(".traffic-patterns")
+    daily.locator("summary").click()
+    daily.get_by_label("Views by weekday").select_option("median")
+    expect(daily.locator(".pattern-row")).to_have_count(9)
     period = page.get_by_label("Reporting period")
     page.get_by_role("button", name="Show 48-hour IP estimates").click()
     expect(period).to_have_value("48h")
@@ -84,6 +92,15 @@ def check_periods(page):
         if hours == 2:
             expect(page.locator(".site-traffic")).to_contain_text("Page ID saved but missing from the current page list · 1")
             expect(page.locator(".site-traffic")).not_to_contain_text("No page ID saved ·")
+        if hours == 4:
+            inside = page.locator(".interval-tools")
+            inside.locator("summary").click()
+            expect(inside).to_contain_text("2 active tools")
+            expect(inside).to_contain_text("6 · 60%")
+            slider.press("Home")
+            expect(inside).to_contain_text("No views recorded")
+            slider.press("End")
+            expect(inside).to_contain_text("Nightfinder")
         minutes = 5 if hours <= 2 else 15
         page.get_by_text(f"{minutes}-minute pageviews ·", exact=False).click()
         chart = page.get_by_role("table", name=f"{minutes}-minute recorded pageviews")

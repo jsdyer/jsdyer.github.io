@@ -1,0 +1,32 @@
+.schedule-insights { background:#f4f8f5; border:1px solid #bdd3c7; border-radius:.55rem; padding:.7rem .85rem; font-variant-numeric:tabular-nums; container-type:inline-size }
+.schedule-insights summary { color:#154d41 }
+.schedule-insights p { font-size:.93rem; margin:.65rem 0; line-height:1.45 }
+.schedule-controls { display:flex; flex-wrap:wrap; gap:.6rem 1rem }
+.schedule-controls label { margin:0; max-width:100%; font-size:.92rem }
+.schedule-controls select { display:block; margin-top:.18rem }
+.schedule-headline { font-weight:650 }
+.schedule-hours:not([hidden]) { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:2px }
+.schedule-hours button {
+  display:grid; grid-template-rows:1.6rem 4.6rem 1.6rem; justify-items:center; align-items:center;
+  padding:0; border:0; min-width:0; background:#e4eee7; color:#173a31; font-size:.86rem
+}
+.schedule-hours button:disabled { opacity:1; color:#52655c; background:#eef3ef }
+.schedule-hours button:is(:hover,:focus-visible):enabled { background:#c3ded0 }
+.schedule-hours button[aria-pressed=true] { background:#174c40; color:white }
+.schedule-hours button[aria-pressed=true]:hover,.schedule-hours button[aria-pressed=true]:focus-visible { background:#174c40 }
+.schedule-hours button:focus-visible { z-index:1 }
+.schedule-hours span { width:65%; align-self:end; background:#28755e; border-radius:.15rem .15rem 0 0; min-height:2px }
+.schedule-hours button:disabled span { background:#c7d6ce }
+.schedule-hours button[aria-pressed=true] span { background:#ffdb81 }
+.schedule-hours small { font-size:.78rem }
+.schedule-list { padding:0; margin:0; font-size:.9rem; max-height:15rem; overflow:auto; scrollbar-gutter:stable }
+.schedule-list li { border-top:1px solid #d4e2da; display:grid; grid-template-columns:auto 1fr auto; gap:.5rem 1rem; padding:.48rem .2rem; overflow-wrap:anywhere }
+.schedule-list strong { color:#44594f }
+.schedule-list .schedule-recent { color:#136049 }
+.schedule-list :is(.schedule-stale,.schedule-unavailable) { color:#924114 }
+@container (max-width:48rem) { .schedule-hours:not([hidden]) { grid-template-columns:repeat(12,minmax(0,1fr)) } }
+@container (max-width:36rem) {
+  .schedule-list li { grid-template-columns:1fr auto; gap:.1rem .45rem }
+  .schedule-list a { grid-column:1/-1; grid-row:2 }
+}
+@container (max-width:21rem) { .schedule-hours:not([hidden]) { grid-template-columns:repeat(6,minmax(0,1fr)) } }

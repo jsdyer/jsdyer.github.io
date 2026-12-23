@@ -1,0 +1,64 @@
+// Build the file from the ranking's public labels and aggregate cells only.
+// Never serialize a complete report or row (these can contain minute maps).
+function cell(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
+  let text = String(value ?? "").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ");
+  // CSV quoting alone does not prevent a spreadsheet from evaluating text.
+  // Check compatibility forms and ignore invisible prefixes when testing.
+  if (/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize("NFKC"))) text = "'" + text;
+  return '"' + text.replaceAll('"','""') + '"';
+}
+const line = cells => cells.map(cell).join(",");
+const percent = (value,total) => total ? Number((100*value/total).toFixed(6)) : null;
+
+export function rankingCsv(rows, report, metrics) {
+  const {hours,from,through,available_from:first} = metrics;
+  const coverage = first === null ? "Unavailable" : !first || !from ? "Unknown" :
+    first > from ? "Partial" : "Full";
+  const recorded = first && from ? (first > from ? first : from) : null;
+  const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
+  if (report.recent) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
+  if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
+    ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
+  if (report.peak) headers.push(hours ? "Peak minute views" : "Peak day views");
+  headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
+    "Pageview coverage","Recorded from UTC","Report requested UTC");
+  const lines = [line(headers)];
+  rows.forEach((row,i) => {
+    const values = [i+1,row.title,row.id,row.subject,row.views,percent(row.views,report.total),report.total];
+    if (report.recent) {
+      const status = !report.available ? "Unavailable" : !row.views ? "No views" : !row.measured ? "No coverage" :
+        !row.estimate ? "Limit reached" : row.measured < row.views ? "Partial" : "Full";
+      values.push(...(report.available ? [row.measured,percent(row.measured,row.views),row.estimate,
+        row.perIp === null ? null : Number(row.perIp.toFixed(6))] : [null,null,null,null]),status);
+    }
+    if (report.compare) values.push(row.earlier,row.later,row.delta);
+    if (report.peak) values.push(row.peak);
+    values.push(from,through,coverage,recorded,metrics.lifetime?.requestedAt);
+    lines.push(line(values));
+  });
+  return lines.join("\r\n")+"\r\n";
+}
+
+export function rankingExport(rows, report, metrics) {
+  const bar = document.createElement("p");
+  bar.className = "stats-toolbar";
+  const download = document.createElement("button");
+  download.type = "button";
+  download.textContent = "Download filtered CSV";
+  download.disabled = !rows.length;
+  download.addEventListener("click", () => {
+    const file = new Blob(["\uFEFF",rankingCsv(rows,report,metrics)],{type:"text/csv;charset=utf-8"});
+    const link = document.createElement("a");
+    const stamp = String(metrics.through || "").replace(/[^0-9T-]/g,"").slice(0,15);
+    link.download = "coolcode-tools" + (stamp ? "-"+stamp : "") + ".csv";
+    link.href = URL.createObjectURL(file);
+    try { link.click(); }
+    finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000); }
+  });
+  const note = document.createElement("small");
+  note.textContent = rows.length.toLocaleString("en-CA") + (rows.length===1 ? " matching tool" : " matching tools") +
+    " · Current order · Aggregates only · Created on this device";
+  bar.append(download,note);
+  return bar;
+}

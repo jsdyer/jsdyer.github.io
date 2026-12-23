@@ -1,5 +1,6 @@
 import {catalogueLink,verificationLink} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
+import {renderScheduleInsights} from './schedule-insights.mjs';
 import {elapsed} from './report-time.mjs';
 const reportUrl = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json';
 const reportApi = 'https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/collector-outcomes.json?ref=collector-outcomes-log';
@@ -425,7 +426,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
     const check=node('button','Check GitHub now');check.type='button';toolbar.append(label,searchLabel,refresh,check);
     const status=node('p');status.setAttribute('role','status');
     const requested=node('p');requested.setAttribute('role','status');requested.className='outcome-request';
-    const content=node('div'),history=node('div'),links=node('p');
+    const insights=node('div'),content=node('div'),history=node('div'),links=node('p');
     links.append(link('Download report JSON',reportUrl),' · ',link('Observation runs',observationRuns));
     const permissions=node('p','Check GitHub now needs Actions: Read and write on jsdyer/jsdyer.github.io for the token used to unlock this admin. Viewing the saved report does not. ');
     permissions.append(link('Edit fine-grained token permissions','https://github.com/settings/personal-access-tokens'),' · ',link('Run the check on GitHub',observationRuns));
@@ -438,7 +439,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
       buckets.append(button);
     }
     buckets.hidden=true;
-    root.replaceChildren(status,buckets,toolbar,requested,content,history,links,help);
+    root.replaceChildren(status,insights,buckets,toolbar,requested,content,history,links,help);
     let report,request,timer,requestedAt,deadline,downloadUrl;
     const ageTimer=setInterval(()=>{if(panel.open && !refresh.disabled)describeReport();},60000);
     sessionSignal.addEventListener('abort',()=>{clearTimeout(timer);clearInterval(ageTimer);request?.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);},{once:true});
@@ -475,12 +476,13 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
         if(downloadUrl)URL.revokeObjectURL(downloadUrl);
         downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
         const download=links.querySelector('a');download.href=downloadUrl;download.download='coolcode-collector-outcomes.json';
+        renderScheduleInsights(insights,report);
         history.replaceChildren(renderOutcomeHistory(report));render();
         if(requestedAt!==undefined && includesFreshCheck(report,requestedAt)) {
           requested.textContent='A fresh check has finished. The table now shows the new saved report.';
           requestedAt=undefined;clearTimeout(timer);check.disabled=false;onFresh();
         }
-      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();buckets.hidden=true;report=null;notify(null);Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i];});status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
+      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();insights.replaceChildren();history.replaceChildren();buckets.hidden=true;report=null;notify(null);Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i];});status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
       finally {if(!sessionSignal.aborted)refresh.disabled=false;}
     }
     async function poll() {

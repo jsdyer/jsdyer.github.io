@@ -6,7 +6,8 @@ Follow the mandatory [tool lifecycle checklist](tool-lifecycle.md) for additions
 
 The catalogue is curated in `data/tools.json`. Category IDs, titles, icons and order
 are in `data/categories.json`. Array order controls listing order within each category.
-The four featured cards use the same catalogue records. Edit `data/featured.json` to choose their order.
+The [main homepage](homepage-preview.md#choose-the-opening-visual) uses the owner dashboard for its opening visual, shortcuts and featured tools.
+The [original homepage](original-homepage.md) uses `data/featured.json` for its four cards.
 Use four distinct browser tool IDs in each lineup. Fixed mode displays `a`. In `ab` mode each browser tab receives
 one of the two lineups for its session. Set a fresh experiment ID when changing the lineups to keep results interpretable.
 
@@ -249,7 +250,7 @@ paths and refresh examples.
   and completeness before deploying; a failed refresh should leave the last good
   deployment available. Display the source date separately from the build date.
 - GitHub can disable public-repository schedules after 60 days without activity.
-  Monitor freshness, not just HTTP availability; scheduling is not an uptime guarantee.
+  Check the weekly schedule guard’s allowlist and the [VPS watchdog target](../services/refresh-watchdog/README.md#check-a-missed-refresh). Verify that the GitHub App can reach the repository. Check both the run and the published retrieval date in [Tool outcomes](https://coolcode.ca/admin/#outcomes).
 
 The catalogue build is offline. The separate link-audit workflow reports network
 failures without blocking catalogue deployment. HTTP success alone does not verify
@@ -263,7 +264,9 @@ The same include supplies the [shared header, fact strip and footer](shared-layo
 
 The production `coolcode-visitor-api` Worker accepts the generated catalogue ID list. Run `scripts/sync_operations.py`, deploy `services/cloudflare-visitor/worker.js` using its documented content-only deployment, and verify `scripts/check_live_registry.py`. Do not edit a second array in the dashboard. The same IDs validate visits and private issues. Install-only listings can receive issues; external installation guides do not produce CoolCode pageviews.
 
-To verify, open the new browser tool with counting enabled and inspect the `POST /event` request for a successful response. Sign in to the owner dashboard and search Tool traffic for the tool. A catalogue listing alone does not confirm that the collector accepts its events.
+For a participating tool, use the [pageview audit](site-administration.md#read-the-traffic-report) to check the event locally without adding test traffic. Its pageview payload should contain only the event type and tool ID. Keep searches, paths, addresses, identifiers for individual visitors and tool inputs out of the payload. Check that Global Privacy Control and Do Not Track suppress counting. The Worker calculates short-lived per-tool IP estimates from aggregate counters. No extra browser code or storage is needed for estimates. See [what the site counts](https://coolcode.ca/about/#site-statistics).
+
+For delivery evidence, check a normal `POST /event` response and look up the tool under [Stats & reports](https://coolcode.ca/admin/#statistics) after the UTC minute ends. Check recorded opens and estimate coverage separately. An uncovered view can still count toward opens.
 
 ## Verify the first visit
 

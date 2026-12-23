@@ -1,6 +1,6 @@
 # A Canadian neighbourhood of independent sites
 
-The [picture club](https://coolcode.ca/indie/) is an unlisted trial. The postcard maker, weekly assignments and lighthouse miniature work now. The projects below are proposals. No external site has been enrolled.
+The [homepage](https://coolcode.ca/) links to [The Picture Club](https://coolcode.ca/indie/). The postcard maker, weekly assignments and lighthouse miniature work now. The projects below are proposals. No external site has been enrolled.
 
 ## Start with a photograph that answers a question
 

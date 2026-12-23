@@ -2,7 +2,7 @@
 
 This preview is optional. Enable `webring` in `data/preview-features.json` and rebuild before following these instructions. See [homepage settings](homepage-preview.md).
 
-Try `/webring/` or link directly to `#join` and `#badge`. Keep these routes inside the unlisted preview. The six sample stops are CoolCode projects. The separate reading suggestions link to existing directory entries. Nobody has been enrolled or contacted.
+Try `/webring/` or link directly to `#join` and `#badge`. Publishing a build with this flag enabled adds links to the public homepage. Keep the links inside the optional `webring` blocks. The six sample stops are CoolCode projects. The separate reading suggestions link to existing directory entries. Nobody has been enrolled or contacted.
 
 ## Try a change
 

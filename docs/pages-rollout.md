@@ -1,34 +1,24 @@
-# Switching the hub to generated publishing
+# Publishing the CoolCode hub
 
-This change moves the homepage source to `templates/index.html`; the deployable
-homepage is `dist/index.html`. Existing tools and their repositories stay in place.
+GitHub Pages serves the generated `dist/` uploaded by [Catalogue · Check and publish](../.github/workflows/pages.yml). Keep **Settings → Pages → Build and deployment** set to **GitHub Actions** with the existing `coolcode.ca` domain and HTTPS settings. The repository root contains source files and operational services. Publishing that directory directly would bypass the build and its checks.
 
-## First rollout
+| Page | Edit | Generated file |
+| --- | --- | --- |
+| [Main homepage](https://coolcode.ca/) | [templates/home-v2.html](../templates/home-v2.html) and [homepage settings](homepage-preview.md) | `dist/index.html` |
+| [Original directory](https://coolcode.ca/v1/) | [templates/index.html](../templates/index.html) and [V1 featured cards](original-homepage.md) | `dist/v1/index.html` |
 
-1. Let the PR's **Validate and build catalogue** check pass. Its `catalogue-preview`
-   artifact contains the generated site for review.
-2. Before merging, open the hub repository's **Settings → Pages → Build and
-   deployment** and select **GitHub Actions** as the source. Keep the existing
-   custom domain `coolcode.ca` and HTTPS settings.
-3. Merge the PR. The `main` push builds and deploys `dist/`. If necessary, run
-   **Catalogue · Check and publish** manually on `main`.
-4. Check the homepage, search, category anchors, Field Notes, and the four included
-   browser tools: Rack Recipes, Archive Shelf, Packet Detour and Protocol Cabinet.
-   Also open an independently hosted tool such as DNS Lens.
+Both pages use [the same catalogue](../data/tools.json). The build also publishes redirects for earlier `/v2/` bookmarks. Independent project sites have their own builds.
 
-Changing the publishing source does not prepare a new deployment by itself. Do not
-merge this change while the site still publishes directly from the repository root.
-There are no DNS changes or changes to project-site Pages settings in this rollout.
+## Check and publish
 
-If branch rules currently require Timefold checks for every PR, replace that hub-wide
-requirement with **Validate and build catalogue** before applying the new path filters.
-Keep Timefold tests required for Timefold changes using suitable rules for your workflow.
+1. Follow [the local build instructions](../README.md#how-the-homepage-is-built-and-published). Check both homepages, search, category jumps, Field Notes and at least one included tool.
+2. On a pull request, review **Validate and build catalogue** and **Validate independent watchdog**. The build saves the generated site as `catalogue-preview` and screenshots as `catalogue-browser-checks`. Pull requests skip deployment.
+3. A push to `main` runs the checks again. Both jobs must pass before deployment. To retry publication of the current branch tip, run [the workflow](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/pages.yml) on `main`.
+4. Confirm the deployed commit in Actions. Check the public routes above, the [sitemap](https://coolcode.ca/sitemap.xml), and a link to a separate project such as [DNS Lens](https://coolcode.ca/dnslens/).
 
 ## Rollback
 
-Revert the catalogue migration PR to restore the root `index.html`, then restore
-the previous Pages source (branch `main`, root directory). Keep the custom domain.
-Independent project deployments are unaffected by either publishing method.
+Revert the affected source change through the usual review process. Verify that the resulting `main` build deploys and the affected routes work again. Keep the Pages source and domain in place. For an issue confined to a pinned opening visual or shortcut, correct [the saved homepage settings](homepage-preview.md#choose-the-opening-visual) directly. Those selections are stored separately from Pages.
 
 ## Template setup
 

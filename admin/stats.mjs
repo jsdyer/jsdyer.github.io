@@ -1,3 +1,6 @@
+import {rankingExport} from './traffic-export.mjs';
+import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
+import {renderTrafficLab} from './traffic-lab.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
 import {toolTraffic, orderTraffic, trafficSummary, trafficFields, trafficCells, addBusyHour} from './tool-traffic.mjs';
 import {catalogueLink} from './tool-link.mjs';
@@ -324,7 +327,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
         for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
         addBusyHour(row,filtered[row.sectionRowIndex],metrics);
       }
-      output.replaceChildren(wrap);
+      output.replaceChildren(rankingExport(filtered,report,metrics),wrap);
     }
     else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
@@ -384,7 +387,7 @@ function showWindow(target, m, today) {
   target.append(coverage);
 }
 
-function renderTrend(target, metrics) {
+function renderTrend(target, metrics, report) {
   const rolling = Boolean(metrics.hours);
   const fine = rolling && [5,15].includes(metrics.slotMinutes) && Array.isArray(metrics.intervals);
   const minutes = fine ? metrics.slotMinutes : 60;
@@ -421,7 +424,11 @@ function renderTrend(target, metrics) {
       bar.setAttribute("aria-label", row.label + " recorded pageviews");
       return [row.label,number.format(row.views),bar];
     })));
-  renderTrafficTrend(target, rows, {rolling,minutes,through:metrics.through});
+  const drilldown = document.createDocumentFragment();
+  const onSelect = rolling ? intervalPanel(drilldown,rows,report,metrics,minutes) : undefined;
+  renderTrafficTrend(target, rows, {rolling,minutes,through:metrics.through,onSelect});
+  if (!rolling) dailyPanel(drilldown,rows);
+  target.append(drilldown);
   target.append(details);
 }
 
@@ -641,7 +648,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
-      renderTrend(traffic, metrics);
+      renderTrend(traffic, metrics, report);
+      renderTrafficLab(traffic, report, metrics);
       countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);

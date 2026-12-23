@@ -1,6 +1,7 @@
 # Personal lighthouse storage
 
-The unlisted V2 lighthouse editor can save fictional designs in a dedicated
+The homepage links to the [lighthouse editor](https://coolcode.ca/beacons/).
+It can save fictional designs in a dedicated
 Cloudflare D1 database. It has no directory, accounts, user uploads or
 navigation data. A display name is optional and need not be unique. Anyone
 with the public link can read the design, including that name. Keep personal

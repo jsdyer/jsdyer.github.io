@@ -1,8 +1,6 @@
 # Repository coverage audit
 
-The current inventory is regenerated from every public repository page. The latest review includes Browser Receipt, Session Harbour, Car Bench, Canada Board, Signal Relics, Selfhost Finder, Heat Bench and DIN Compare. The public-apis contribution/reference fork remains a documented non-tool repository. The machine-readable result is
-[`data/repository-audit.json`](../data/repository-audit.json). It includes public
-repository names only; private repository identities are omitted.
+See [the inventory](../data/repository-audit.json) for the timestamp of the last audit, the public repository names and the number of distinct source repositories behind the catalogue. Several listings can share one source repository. The audit omits private repository identities. Check the [reviewed exclusions](../data/repository-audit-exclusions.json) for projects awaiting catalogue integration.
 
 ## What was missing
 
@@ -31,11 +29,7 @@ Current counts and classifications are generated in [data/repository-audit.json]
 ## Reviewed exclusions
 
 [`data/repository-audit-exclusions.json`](../data/repository-audit-exclusions.json)
-records each public exclusion with a reason and review date:
-
-- Ten separate personal/business websites are not CoolCode utilities.
-- `coolcode-tool-template` is the reusable starter, not a finished tool.
-- `public-apis` is a contribution/reference fork, not an independent CoolCode tool.
+records each public exclusion with a reason and review date. The classifications cover separate personal or business sites, reusable and unused templates, the `public-apis` reference fork and projects awaiting integration. Revisit a pending project when its catalogue release is ready. A live project page alone does not complete the [tool lifecycle](tool-lifecycle.md).
 
 Town Heritage is now a public Europeana gallery. Its existing measurement ID carries forward. Place selections are refreshed manually.
 

@@ -21,7 +21,7 @@ function node(tag, text = "", className = "") {
   return element;
 }
 
-export function renderTrafficTrend(target, rows, {rolling, minutes, through, tool}) {
+export function renderTrafficTrend(target, rows, {rolling, minutes, through, tool, onSelect}) {
   if (rows.length < 2 || !rows.some(r => r.views !== null)) return;
   const {peak, quietMinutes} = trendSummary(rows, rolling ? minutes : 0);
   const max = peak < 0 ? 1 : rows[peak].views;
@@ -50,6 +50,7 @@ export function renderTrafficTrend(target, rows, {rolling, minutes, through, too
   let active;
   function select(i) {
     active?.classList.remove("selected");
+    onSelect?.(i);
     active = bars[i];
     active.classList.add("selected");
     slider.value = String(i);

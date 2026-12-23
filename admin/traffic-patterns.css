@@ -1,0 +1,13 @@
+#statistics .traffic-patterns {font-variant-numeric:tabular-nums; margin:.55rem 0; color:#183e36; overflow-wrap:anywhere}
+#statistics .traffic-patterns[open] {padding:.8rem 1rem; background:#f2f7f8; border-radius:.5rem; border-left:3px solid #277184}
+.traffic-patterns summary {font-weight:650; cursor:pointer}
+.traffic-patterns small {display:block; color:#3c5255; margin:.6rem 0; line-height:1.45}
+.traffic-patterns .pattern-row {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(6rem,auto); gap:.65rem; align-items:center; font-size:.92rem; margin:.6rem 0}
+.traffic-patterns .pattern-row b {text-align:right}
+.pattern-track {height:.65rem; background:linear-gradient(90deg,var(--ink,#147166) var(--width),#d4e2e5 var(--width)); border-radius:3px}
+.pattern-row.prior {--ink:#587685}
+.pattern-row.site {--ink:#aa5626}
+@media(max-width:40rem) {
+  .traffic-patterns .pattern-row {grid-template-columns:1fr auto; gap:.25rem .5rem; margin:.9rem 0}
+  .traffic-patterns .pattern-track {grid-area:2/1/3/-1}
+}

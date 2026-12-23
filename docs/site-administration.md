@@ -128,6 +128,14 @@ In [Stats & reports](https://coolcode.ca/admin/#statistics), choose **Show 48-ho
 
 Click or drag across the chart or use the arrow keys to inspect a combined site and tool interval. **Peak** jumps to the latest tied high. A quiet ending means the counter received no views in those complete intervals. Check **Service status** before interpreting it as an outage. The detailed trend table remains available.
 
+Expand **Inside this interval** on a rolling report and choose **Peak**. Move along the chart to compare the five leading tools, remaining tools and general pages in each interval. The time labels show the same start in UTC, Halifax and Vancouver. The breakdown appears only when the minute totals reconcile with the report. A spike alone cannot establish who or what generated it.
+
+On daily reports, **Daily patterns** compares the latest seven completed UTC dates with the preceding seven when available. With less history it uses shorter equal periods, leaving today out. Choose the weekday mean or median to see how much an unusually busy date skews the average. A zero is a recorded date with no views. Check the sample sizes and remember that counting coverage has changed over time.
+
+**Traffic concentration** shows how many active tools account for a chosen share of tool views. Exclude top tools to explore the rest of the catalogue. In recent reports, **Reach and repeat loads** plots each tool’s covered pageviews and estimated unique IPs. The filters inside this chart leave the ranking unchanged.
+
+Filter and sort the ranking, then use **Download filtered CSV** for an aggregate snapshot in the same order. Shares still use all tool views. The file includes reporting dates and coverage where available. It is created locally on request and contains no addresses, minute maps or sign-in details. Treat saved copies as private reports.
+
 The period applies to CoolCode opens and featured cards. The issue inbox, live errors, GitHub traffic and imported Search Console reports have their own coverage.
 
 To check a suspected missing count, install the same browser dependencies as the Pages workflow
@@ -166,6 +174,8 @@ tool has actually published. The report defaults to **Needs review** and can
 be filtered by tool, all workflows, running jobs, limited verification or passed
 checks. Each row links to the latest run, the latest scheduled/manual run and the
 published metadata that was read.
+
+Expand **Refresh calendar** to group the next scheduled occurrence of each workflow by UTC hour at the time of the saved report. Choose a date, filter by published check status or select an hour to inspect individual jobs. The chart counts one next occurrence per workflow. It cannot predict repeated runs, retries or actual start times. Check **Update log → Watchdog dispatches** for observed requests from the VPS.
 
 Validated metadata readings reuse the watchdog's bounded cache (at most six hours
 for slower sources), with a fresh read after a changed run or due occurrence.

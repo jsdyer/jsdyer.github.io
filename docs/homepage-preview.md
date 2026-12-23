@@ -34,7 +34,7 @@ The Community directory opens the public directory. The expandable topic guides 
 
 ## Features shared with the original homepage
 
-* [The original layout](/v1/) keeps the Slackware monitor and full catalogue. See [maintenance notes](original-homepage.md) before switching the root page. The preview already reserves `#workbench` for the directory, `#install` for installation links and `#run` for the terminal example. Old category fragments select the corresponding browser tools.
+* [The original layout](https://coolcode.ca/v1/) keeps the Slackware monitor and full catalogue. See [maintenance notes](original-homepage.md) for edits to V1. The main homepage reserves `#workbench` for the directory, `#install` for installation links and `#run` for the terminal example. Old category fragments select the corresponding browser tools.
 * **Start with a question** shares the collection at `/facts/questions/`. Each rotation shows one explanation from `facts/answers.json`, one fact with a reader question from `facts/prompts.json` and two direct tool examples from `data/preview-questions.json`. Each card says where it goes. The first four work without scripts. With scripts, the selection advances daily in UTC or when a reader asks for more.
 * To add a direct example, enter its catalogue ID, an existing example or result directory path and the question. Assign the tool a subject in `scripts/public_questions.py` if the default “Everyday records” is too broad. The normal build updates the rotation, question index and site search. Link to `/facts/questions/?explore=1` for tool examples, `?answers=1` for sourced answers or `?try=1` for interactive explanations.
 * The two latest Field Notes come from the existing public feed. Installable projects and their requirements come from the catalogue.
@@ -184,7 +184,7 @@ Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the hub
 
 ## Picture club, postcards and the first web garden
 
-Keep these trials unlisted. The Picture Club keeps its original `/indie/` address and assignment links. Photo walk is its weekly activity. Web garden has its own workshop at `/garden/`. The club is a guide and
+The public homepage links to [The Picture Club](https://coolcode.ca/indie/), the postcard maker and the web garden. Keep the existing assignment links at `/indie/` working. Photo walk is its weekly activity. Web garden has its own workshop at `/garden/`. The club is a guide and
 a personal photo challenge. It has no submission service, member list or
 third-party image feed. Review external links periodically. The twelve
 assignments live in reading order in `v2/indie/index.html`. Keep their IDs
@@ -231,7 +231,7 @@ later, review incoming links before displaying them.
 
 ## CoolCode Coast
 
-The unlisted designer lives at `/beacons/`. Keep its invented lights separate
+The homepage links to the [lighthouse editor](https://coolcode.ca/beacons/). Keep its invented lights separate
 from the published Canadian light records in the garden and Lightkeeper.
 The editor and viewer share `scene.js`. After changing the starting artwork,
 serialize the initial lit `#scene-art` SVG with XMLSerializer and refresh
@@ -253,12 +253,12 @@ codes in same-origin local storage. Forget them on shared devices.
 
 Test the editor and viewer with the normal browser suite, which intercepts all
 writes. Test the deployed service with a disposable design in two independent
-browser profiles, then delete that test design. Keep the preview out of public
-menus and sitemaps until launch.
+browser profiles, then delete that test design. Keep individual saved designs and
+private edit codes out of menus, sitemaps and test fixtures.
 
 ## Jeffrey’s desk
 
-All personal drafts, reading trails and the illustrated postcard maker live in the unlisted preview. Anyone with the URL can read them. Keep private correspondence, individual senders and internal identifiers out of the published files. The public homepage and independent tool pages retain their existing copy.
+The [homepage](https://coolcode.ca/#jeffrey) introduces Jeffrey and links to public activities, including [the postcard maker](https://coolcode.ca/postcards/). Treat homepage text, reading trails and supporting files as public. Keep drafts, private correspondence, individual senders and internal identifiers out of the published files.
 
 - Edit the tagline, short GitHub introduction, reasons for building tools, selected tools and dated workbench notes in `data/preview-personal.json`. Give the latest note a short optional `teaser`. Pick links use catalogue IDs and existing example paths. The homepage and exhibit introductions are text only. The workbench byline is text only. The builder omits the old portrait from the published assets.
 - Edit the thank-you letter and technology credits in `templates/personal-thanks.html`. Describe concrete help and link to public work.
