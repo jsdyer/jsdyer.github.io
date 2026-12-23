@@ -12,6 +12,10 @@ import tempfile
 from replay_litmus import CASES, PASSED, RESULTS, WIDTHS
 
 ROOT = Path(__file__).resolve().parents[1]
+# The hosted job allows 15 minutes, including dependency setup and report upload.
+# Let the runner close Chromium normally before resorting to a process group kill.
+SCREEN_BUDGET = 480
+HARD_LIMIT = 540
 
 
 def complete(screens):
@@ -69,10 +73,15 @@ def browser_results(previous=None):
     chrome = shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
         raise OSError('No browser installed')
-    with tempfile.TemporaryDirectory(prefix='public-journeys-') as temp:
+    with tempfile.TemporaryDirectory(prefix='public-journeys-', ignore_cleanup_errors=True) as temp:
         # Neither the browser nor its installer inherits Actions credentials, the
         # checkout environment, saved browser data or access to an admin login.
-        env = {'PATH': os.environ['PATH'], 'HOME': temp, 'TMPDIR': temp, 'LANG': 'C.UTF-8'}
+        # A killed browser may still be removing its profile during cleanup.
+        # Keep the verified checkpoint outside its scratch area. Cleanup errors
+        # should never replace this run's completed results with unavailable.
+        scratch = Path(temp) / 'browser'
+        scratch.mkdir()
+        env = {'PATH': os.environ['PATH'], 'HOME': temp, 'TMPDIR': str(scratch), 'LANG': 'C.UTF-8'}
         packages = Path(temp) / 'packages'
         install = [sys.executable, '-I', '-m', 'pip', '--isolated', '--disable-pip-version-check',
                    'install', '--quiet', '--only-binary=:all:', '--target', str(packages),
@@ -84,7 +93,8 @@ def browser_results(previous=None):
         selection = [value for slug in case_order(previous) for value in ('--tool', slug)]
         try:
             code = command([sys.executable, str(ROOT / 'scripts/replay_litmus.py'),
-                            *selection, '--report', str(output)], temp, env, 420)
+                            *selection, '--budget', str(SCREEN_BUDGET), '--report', str(output)],
+                           temp, env, HARD_LIMIT)
         except subprocess.TimeoutExpired:
             # The file belongs to this run's private temporary directory. Trust
             # only a complete, bounded checkpoint with an interrupted screen.

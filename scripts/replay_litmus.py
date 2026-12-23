@@ -2289,34 +2289,47 @@ def save_progress(output, results):
     temp.replace(output)
 
 
+def run_screens(browser, expect, tools, widths, output, budget):
+    """Check both sizes within this run's budget. Never reuse older screens."""
+    deadline = time.monotonic() + budget if budget is not None else None
+    results = {slug: {str(w): "unavailable" for w in widths} for slug in tools}
+    if output:
+        save_progress(output, results)
+    for slug in tools:
+        for width in widths:
+            if deadline is not None and time.monotonic() >= deadline:
+                print("Browser budget reached. Remaining screens are unavailable.", flush=True)
+                return results
+            status = check_screen(browser, expect, slug, width, verbose=not output)
+            if output and status in ("load", "timeout") and (deadline is None or time.monotonic() + 2 < deadline):
+                # A brief load failure should be distinguishable from a repeatable problem.
+                print("RETRY", slug, width, status, flush=True)
+                time.sleep(2)
+                status = check_screen(browser, expect, slug, width)
+                if status == "pass":
+                    status = "retry"
+            results[slug][str(width)] = status
+            if output:
+                save_progress(output, results)
+            print(status.upper(), slug, width, flush=True)
+            time.sleep(0.5)
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", choices=CASES, action="append", help="repeat to select tools")
     parser.add_argument("--width", type=int, choices=WIDTHS, help="defaults to phone, or both with --report")
     parser.add_argument("--report", type=Path, help="write bounded results for the service monitor")
+    parser.add_argument("--budget", type=int, help="stop starting new screens after this many seconds")
     args = parser.parse_args()
     from playwright.sync_api import sync_playwright, expect
     expect.set_options(timeout=20000 if args.report else 30000)
     widths = (args.width,) if args.width else WIDTHS if args.report else (360,)
     tools = args.tool or list(CASES)
-    results = {slug: {str(w): "unavailable" for w in widths} for slug in tools}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
-        for slug in tools:
-            for width in widths:
-                status = check_screen(browser, expect, slug, width, verbose=not args.report)
-                if args.report and status in ("load", "timeout"):
-                    # A brief load failure should be distinguishable from a repeatable problem.
-                    print("RETRY", slug, width, status, flush=True)
-                    time.sleep(2)
-                    status = check_screen(browser, expect, slug, width)
-                    if status == "pass":
-                        status = "retry"
-                results[slug][str(width)] = status
-                if args.report:
-                    save_progress(args.report, results)
-                print(status.upper(), slug, width, flush=True)
-                time.sleep(0.5)
+        results = run_screens(browser, expect, tools, widths, args.report, args.budget)
         browser.close()
     if any(v not in PASSED for screens in results.values() for v in screens.values()):
         raise SystemExit(1)

@@ -3,11 +3,13 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import visitor_checks as monitor
+import replay_litmus as replay
 from replay_litmus import CASES, check_register_disclosure, departure_counts, position_share, public_file, save_progress
 
 NOW = datetime(2026, 12, 17, 8, tzinfo=timezone.utc)
@@ -18,6 +20,18 @@ def screens(previous=None):
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_budget_preserves_pass_failure_and_unstarted_screens(self):
+        with (tempfile.TemporaryDirectory() as folder,
+              patch.object(replay,'check_screen',side_effect=['pass','task']) as check,
+              patch.object(replay.time,'monotonic',side_effect=[0,1,2,10]),
+              patch.object(replay.time,'sleep')):
+            output = Path(folder) / 'results.json'
+            rows = replay.run_screens(None, None, ['beachsheet','transitreceipt'], (360,1280), output, 10)
+            self.assertEqual(check.call_count, 2)
+            self.assertEqual(rows['beachsheet'], {'360':'pass','1280':'task'})
+            self.assertEqual(rows['transitreceipt'], {'360':'unavailable','1280':'unavailable'})
+            self.assertEqual(rows,json.loads(output.read_text()))
+
     def test_position_share_distinguishes_missing_zero_and_rounding_limits(self):
         for recent, base, expected in (
             (0, 0, "—"), (0, 5, "0%"), (1, 3000, "<0.1%"), (1, 2000, "0.1%"),
@@ -82,6 +96,8 @@ class VisitorChecks(unittest.TestCase):
         def simulate(args, cwd, env, timeout):
             if '--report' in args:
                 self.assertEqual(args.count('--tool'), len(CASES))
+                self.assertLess(int(args[args.index('--budget')+1]),timeout)
+                self.assertNotIn(Path(env['TMPDIR']),Path(args[-1]).parents)
                 save_progress(Path(args[-1]), partial)
                 raise subprocess.TimeoutExpired(args, timeout)
             return 0
