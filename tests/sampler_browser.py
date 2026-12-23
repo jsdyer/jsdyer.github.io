@@ -36,7 +36,9 @@ def check_sampler(browser, base):
         for i, (slug, result) in enumerate([
             ('channelbooks', '$149,937,007'), ('citycheques', '$336,460'),
             ('testedshelf', 'No action listed'), ('crownlosses', '$1,892,090'),
-            ('crownlosses', '$386,112,000')
+            ('crownlosses', '$386,112,000'),
+            ('soldfor', '$500'), ('screencredits', 'Prairie Pants'),
+            ('evreceipts', '168')
         ]):
             page.locator('#br-files button').nth(i).click()
             if i == 4:
@@ -45,6 +47,8 @@ def check_sampler(browser, base):
                 assert '#tab=claims&year=2026&by=rows' in page.get_attribute('#br-open', 'href')
             page.locator('#br-toggle button').nth(1).click()
             expect(page.locator('#br-chart')).to_contain_text(result)
+            if slug in {'screencredits', 'evreceipts'}:
+                assert '$' not in page.locator('#br-chart').inner_text()
             assert page.get_attribute('#br-open', 'href').startswith(f'https://coolcode.ca/{slug}/#')
             assert page.get_attribute('#br-source', 'href').startswith('https://')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

@@ -198,5 +198,125 @@
         "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/pocatc-pdrclsl/pocatc-pdrclsl-2026.csv"
       ]
     ]
+  ],
+  [
+    "soldfor",
+    "Sold For",
+    "Nova Scotia · 2025 · CAD",
+    "Which sold for more, the piano or the canoe?",
+    [
+      [
+        "Minimum bids",
+        [
+          "Baby grand piano",
+          "Coleman canoe"
+        ],
+        [
+          100,
+          15
+        ],
+        "The piano started at $100. The canoe started at $15. Make a guess, then reveal the final prices.",
+        "Sold For",
+        "#view=game",
+        "GCSurplus · ZIP",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-07-01--2025-12-31-eng.zip"
+      ],
+      [
+        "Reveal prices",
+        [
+          "Baby grand piano",
+          "Coleman canoe"
+        ],
+        [
+          115,
+          500
+        ],
+        "The canoe fetched $385 more. See CSV rows 3,926 and 3,037 in the July–December 2025 ZIP. Try all six rounds in Sold For.",
+        "Sold For",
+        "#view=game",
+        "GCSurplus · ZIP",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-07-01--2025-12-31-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "screencredits",
+    "TV credits",
+    "Canadian Heritage · Part A certificates",
+    "What were the companies called in seasons one and two?",
+    [
+      [
+        "Schitt’s Creek",
+        [
+          "Schitt's Creek  (I)",
+          "Schitt's Creek (II)"
+        ],
+        [
+          "Not A Real Company Productions Inc.",
+          "Not A Real Company 2 Productions Inc."
+        ],
+        "Those are the listed company names. See records 16,568 and 16,570 in the July 2026 file. The list gives no tax credit amount.",
+        "Screen Credits",
+        "#q=Schitt%27s+Creek",
+        "Heritage · CSV",
+        "https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/32d4e561-fd31-408e-baad-7b801a51e2fa/download/list-of-certified-productions-2026-07-13.csv"
+      ],
+      [
+        "Corner Gas",
+        [
+          "Corner Gas (I)",
+          "Corner Gas (Ii)"
+        ],
+        [
+          "Prairie Pants Productions Inc.",
+          "Prairie Pants Productions II Inc."
+        ],
+        "Prairie Pants added a Roman numeral. See records 2,354 and 2,355 in the 1995–2010 list. A certificate need not cover every episode.",
+        "Screen Credits",
+        "#q=Corner+Gas",
+        "Heritage · CSV",
+        "https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/0157aebd-f515-4d13-a745-62c2322eaccf/download/certified-productions-1995-2010.csv"
+      ]
+    ]
+  ],
+  [
+    "evreceipts",
+    "Electric cars",
+    "EVAP · March–November 2026 · Requests",
+    "Which model had more incentive requests?",
+    [
+      [
+        "British Columbia",
+        [
+          "Tesla Model Y",
+          "Toyota Prius PHEV"
+        ],
+        [
+          2791,
+          1678
+        ],
+        "The Model Y leads in B.C. What happens in Nova Scotia? Each row is a request. Approval is unknown.",
+        "EV Receipts",
+        "#a=British+Columbia&b=Nova+Scotia&unit=count",
+        "EVAP · CSV",
+        "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv"
+      ],
+      [
+        "Nova Scotia",
+        [
+          "Tesla Model Y",
+          "Toyota Prius PHEV"
+        ],
+        [
+          96,
+          168
+        ],
+        "The Prius PHEV leads in Nova Scotia. See the monthly results and CSV record numbers in EV Receipts. Each row is a request. Approval is unknown.",
+        "EV Receipts",
+        "#a=Nova+Scotia&b=British+Columbia&unit=count",
+        "EVAP · CSV",
+        "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv"
+      ]
+    ]
   ]
 ]

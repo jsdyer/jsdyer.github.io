@@ -1863,6 +1863,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/evreceipts",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/expensereceipt",
     "branch": "main",
     "workflows": [
@@ -5313,6 +5319,12 @@
     ]
   },
   {
+    "repo": "jsdyer/screencredits",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/screenplaces",
     "branch": "main",
     "workflows": [
@@ -5594,6 +5606,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/soldfor",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/spectrum-explorer",

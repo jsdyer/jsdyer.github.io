@@ -33,6 +33,7 @@
       press('toggle', view);
       const [metric, names, values, note, title, hash, source, url] =
         comparisons[view];
+      const namesOnly = slug === 'screencredits';
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
       chart.replaceChildren();
@@ -40,10 +41,10 @@
         const row = make('div');
         const label = make('div', name);
         label.append(
-          make('strong', (dots || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
+          make('strong', (dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
         );
         row.append(label);
-        if (!dots) {
+        if (!dots && !namesOnly) {
           const track = make('div');
           track.className = 'br-track';
           const fill = make('i');

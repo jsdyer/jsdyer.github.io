@@ -143,6 +143,10 @@
     "status": "edition",
     "reason": "The main collection is the named December 2015 NYPL archive with two selected Library of Congress examples."
   },
+  "evreceipts": {
+    "status": "edition",
+    "reason": "This fixed March–November 2026 comparison uses one cumulative EVAP file. Reconcile monthly revisions and request definitions before changing the edition or examples."
+  },
   "explainthelight": {
     "status": "live",
     "reason": "Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
@@ -323,6 +327,10 @@
     "status": "live",
     "reason": "Visitors can request the HRCE regional notice and Environment Canada forecast. School listings, the academic calendar and historical replays are dated local references."
   },
+  "screencredits": {
+    "status": "edition",
+    "reason": "The two federal lists overlap and the publisher replaces the newer list. Review revocations, corrections and the bilingual headers before updating."
+  },
   "screenradar": {
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
@@ -334,6 +342,10 @@
   "sliptoline": {
     "status": "edition",
     "reason": "The 2025 federal return and slip directions form a single reference edition. New tax years need separate checks against CRA instructions."
+  },
+  "soldfor": {
+    "status": "edition",
+    "reason": "The archive includes overlapping ZIPs, missing periods and conflicting contract IDs. Review and reconcile the published editions before adding new lots."
   },
   "springclock": {
     "status": "edition",

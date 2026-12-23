@@ -34370,5 +34370,163 @@
       "file": "records.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "soldfor",
+    "title": "Sold For",
+    "description": "Guess which surplus lot sold for more. Search federal auction records by item and town to compare minimum bids with final prices.",
+    "category": "disclosures",
+    "tags": [
+      "GCSurplus",
+      "auctions",
+      "public surplus",
+      "used equipment",
+      "vehicles",
+      "government sales",
+      "price game"
+    ],
+    "icon": "gavel",
+    "url": "/soldfor/",
+    "source": "https://github.com/jsdyer/soldfor",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Public Services and Procurement Canada publishes GCSurplus sales in dated ZIP files. This edition spans August 2015 to December 2025 with gaps and overlapping releases.",
+      "probes": [
+        {
+          "label": "Data checked",
+          "url": "https://coolcode.ca/soldfor/records.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "sale records"
+          },
+          "value": "2026-12-22",
+          "count": 272097
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with the Bedford piano and the Pictou canoe. Each answer reveals both sold prices, the minimum bids and the exact CSV records. In Search all sales, choose 2025 and look up canoe. Compare a single canoe with the lot of 17."
+    },
+    "task_label": "Search Government Auction Prices or Play Sold For",
+    "dataset": {
+      "title": "GCSurplus release index and 12 illustrated game lots, 2015–2025",
+      "section": "method",
+      "file": "records.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "screencredits",
+    "title": "Screen Credits",
+    "description": "Look up Canadian shows and films, see the companies credited in federal certification lists and find other titles under the same name.",
+    "category": "media",
+    "tags": [
+      "Canadian TV",
+      "film",
+      "screen credits",
+      "CAVCO",
+      "CPTC",
+      "production companies",
+      "television",
+      "cinema"
+    ],
+    "icon": "film",
+    "url": "/screencredits/",
+    "source": "https://github.com/jsdyer/screencredits",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canadian Heritage lists certified productions in two files covering 1995–2010 and since 2010. The newer list is dated July 13, 2026.",
+      "probes": [
+        {
+          "label": "Data checked",
+          "url": "https://coolcode.ca/screencredits/records.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "certificate rows"
+          },
+          "value": "2026-12-22",
+          "count": 33952
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search Schitt’s Creek. Open the first season at row 16,568 in the since-2010 CSV, then select Not A Real Company Productions Inc. to search both lists for that company. Back to results restores the other seasons and the farewell special."
+    },
+    "task_label": "Find Canadian TV and Film Production Companies",
+    "dataset": {
+      "title": "Canadian production certificates, 1995–2010 and July 2026 edition",
+      "section": "method",
+      "file": "records.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "evreceipts",
+    "title": "EV Receipts",
+    "description": "Compare the electric vehicles in federal incentive requests. Pick two regions, switch between purchases and leases and follow a model by month.",
+    "category": "money",
+    "tags": [
+      "EVAP",
+      "electric vehicles",
+      "rebates",
+      "incentives",
+      "BEV",
+      "PHEV",
+      "Transport Canada",
+      "leases"
+    ],
+    "icon": "receipt-text",
+    "url": "/evreceipts/",
+    "source": "https://github.com/jsdyer/evreceipts",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Transport Canada’s November 2026 Electric Vehicle Affordability Program file covers requests dated March 30 to November 30, 2026.",
+      "probes": [
+        {
+          "label": "Data checked",
+          "url": "https://coolcode.ca/evreceipts/records.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "incentive requests"
+          },
+          "value": "2026-12-22",
+          "count": 105451
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare British Columbia with Nova Scotia. Tesla Model Y leads in B.C. with 2,791 requests. Toyota Prius PHEV leads in Nova Scotia with 168. Try Lease or choose a bar to see that model by month and find its CSV records."
+    },
+    "task_label": "Compare EV Incentive Requests by Province and Model",
+    "dataset": {
+      "title": "EVAP requests grouped by model and recipient region, March–November 2026",
+      "section": "method",
+      "file": "records.json",
+      "format": "JSON"
+    }
   }
 ]

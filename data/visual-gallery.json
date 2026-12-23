@@ -5033,6 +5033,42 @@
       "description": "Switch between dollars and payment rows. Open a bar to see the departments and the exact rows in the annual file.",
       "action": "Compare claims",
       "alt": "In 2025–26 two rows for the Federal Indian Boarding Homes Class Action total $386,112,000. The next bar shows $303,000,000 for environmental damages."
+    },
+    {
+      "id": "soldfor",
+      "group": "play",
+      "kind": "compare",
+      "href": "/soldfor/",
+      "image": "soldfor.webp",
+      "project": "Sold For",
+      "title": "Which sold for more, a piano or a canoe?",
+      "description": "Pick the higher GCSurplus sale price. Compare it with the minimum bid and check the original CSV row. For a local search, switch to Search all sales and enter a town.",
+      "action": "Pick a lot",
+      "alt": "A baby grand in Bedford and a canoe in Pictou face off in the first round of Sold For."
+    },
+    {
+      "id": "screencredits",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/screencredits/",
+      "image": "screencredits.webp",
+      "project": "Screen Credits",
+      "title": "Who made Schitt’s Creek?",
+      "description": "Check the production company listed for the first season and then try Corner Gas. Select a company name to find its other entries in the Canadian Heritage lists.",
+      "action": "Search the credits",
+      "alt": "The first two seasons list Not A Real Company Productions Inc. and Not A Real Company 2 Productions Inc."
+    },
+    {
+      "id": "evreceipts",
+      "group": "money",
+      "kind": "compare",
+      "href": "/evreceipts/",
+      "image": "evreceipts.webp",
+      "project": "EV Receipts",
+      "title": "Do the same electric cars lead in B.C. and Nova Scotia?",
+      "description": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
+      "action": "Compare EV requests",
+      "alt": "Tesla Model Y leads B.C. with 2,791 incentive requests and Toyota Prius PHEV leads Nova Scotia with 168."
     }
   ]
 }

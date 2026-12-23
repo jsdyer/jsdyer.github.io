@@ -535,6 +535,8 @@ a stopped centre and the shared experiment after deployment.
 
 ## Buried in the reports
 
-The [homepage explorer](https://coolcode.ca/buried/) and [illustrated guide](https://coolcode.ca/topics/buried-in-the-reports/) open the same five examples. The dated extracts in `data/v2-buried.json` work offline. Each comparison has its own link to the tool and the original publication. A change to the underlying edition needs a new review of the chart values, captions, record links and gallery captures.
+The [homepage explorer](https://coolcode.ca/buried/) and [illustrated guide](https://coolcode.ca/topics/buried-in-the-reports/) open the same eight examples. The dated extracts in `data/v2-buried.json` work offline. Each comparison has its own link to the tool and the original publication. A change to the underlying edition needs a new review of the chart values, captions, record links and gallery captures.
 
 For the December 2026 selection, check CRTC Individuals rows 2671 and 5640, Surrey PDF pages 129 (2024) and 132 (2025), the 50 USB charger samples from 2023–24 and Public Accounts CSV rows 11475 and 12391. For Crown Claims, check the 417 personal property rows and two Federal Indian Boarding Homes Class Action rows against the signed amounts in the 2025–26 file. The dashboard compares cumulative recoveries across reports. Never sum them. Preserve the distinction between an alert and a recall. Use the projects’ reviewed snapshots and run the homepage browser checks at phone width after editing.
+
+For the auction comparison, check records 3926 and 3037 in the July–December 2025 ZIP, with separate columns for minimum bid and sold amount. For the two shows, use Heritage rows 16568 and 16570 in the July 2026 list and rows 2354 and 2355 in the older list. For the two EVAP models, group requests in the November 2026 CSV by recipient region and published model string. The values count requests. Only monetary examples take a dollar sign.

@@ -94,5 +94,29 @@
     "status": "template",
     "reason": "Unused template. Release Receipt and Data Drawer already explore GDP revisions.",
     "reviewed_at": "2026-12-13"
+  },
+  {
+    "repo": "brandtrail",
+    "status": "pending-integration",
+    "reason": "Brand Trail has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
+    "reviewed_at": "2026-12-22"
+  },
+  {
+    "repo": "shipcheck",
+    "status": "pending-integration",
+    "reason": "Ship Check has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
+    "reviewed_at": "2026-12-22"
+  },
+  {
+    "repo": "starlisten",
+    "status": "pending-integration",
+    "reason": "Star Listen has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
+    "reviewed_at": "2026-12-22"
+  },
+  {
+    "repo": "stillplayable",
+    "status": "pending-integration",
+    "reason": "Still Playable? has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
+    "reviewed_at": "2026-12-22"
   }
 ]
