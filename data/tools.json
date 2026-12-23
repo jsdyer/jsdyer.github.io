@@ -21726,7 +21726,9 @@
       "press freedom",
       "access to information",
       "archives",
-      "public records"
+      "public records",
+      "weather stations",
+      "Polymarket"
     ],
     "icon": "files",
     "url": "/disclosureatlas/",
@@ -21735,7 +21737,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Casefiles cite inquiry reports, archival originals, court decisions and published outcomes. Each edition displays its editorial review date.",
+      "detail": "Casefiles cite access releases, inquiry reports, archives, court decisions and published outcomes. Each edition shows its editorial review date.",
       "probes": [
         {
           "label": "Editorial casefiles reviewed",
@@ -21750,8 +21752,8 @@
             "measure": "length",
             "unit": "casefiles"
           },
-          "value": "2026-11-27",
-          "count": 6
+          "value": "2026-12-23",
+          "count": 7
         }
       ]
     },
@@ -21766,7 +21768,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. When a document or event matches, follow its link straight to the citation or timeline entry."
+      "note": "Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. Search for Polymarket to compare what staff checked at three Toronto weather stations with what they proposed next."
     }
   },
   {
