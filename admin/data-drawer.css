@@ -6,6 +6,9 @@
   overflow:clip; container-type:inline-size;
 }
 #dd-preview * { min-width:0 }
+#dd-preview [hidden] { display:none }
+#dd-preview #dd-options { margin:.8rem 0 }
+#dd-preview #dd-options select { max-width:100% }
 #dd-preview p { margin:0; max-width:none }
 #dd-preview .dd-banner {
   display:flex; justify-content:space-between; gap:.8rem; align-items:center; color:#e2ebff;
@@ -26,7 +29,7 @@
   font:650 .92rem/1.35 system-ui,sans-serif; min-height:2.65rem;
 }
 #dd-preview select { padding-right:.3rem }
-#dd-preview button:not(:disabled):hover { border-color:#354bb2; background:#e4eaff }
+#dd-preview button:not(:disabled,[aria-pressed=true]):hover { border-color:#354bb2; background:#e4eaff }
 #dd-preview button[aria-pressed=true] { color:white; background:var(--dd-blue); border-color:var(--dd-blue) }
 #dd-preview :is(button,select,input,summary):focus-visible { outline:3px solid #b34600; outline-offset:2px }
 #dd-preview #dd-status:not(:empty) { padding:1rem 0; font-weight:650 }
@@ -55,6 +58,8 @@
 #dd-preview .dd-scale span:last-child { text-align:right }
 #dd-preview #dd-slider { padding:0; width:100%; margin:.3rem 0; accent-color:#3649b7; border:none; cursor:pointer; height:2rem }
 #dd-preview .dd-controls button { font-size:.87rem; min-height:2.4rem; padding:.44rem .72rem }
+#dd-preview .dd-milestones { margin-top:.85rem; font-size:.9rem; color:#425477 }
+#dd-preview .dd-milestones button { font-size:.9rem; padding:.3rem .7rem; min-height:2.25rem; color:#166055; background:#e0f4ef; border-color:#8bbcb4 }
 #dd-preview #dd-change:not(:empty) { font-weight:650; color:#804008; padding-top:.7rem }
 #dd-preview .dd-unit { font-size:.84rem; font-weight:650; text-align:right; text-transform:capitalize; color:#425477 }
 #dd-preview .dd-ranks { padding:0; margin:.5rem 0 0; display:grid; gap:.76rem }
@@ -76,7 +81,8 @@
   #dd-preview .dd-kicker span { margin-left:0 }
   #dd-preview :is(.dd-actions,.dd-switch,#dd-tabs) { gap:.32rem; width:100% }
   #dd-preview :is(button,select,.dd-controls button) { padding:.48rem .45rem; font-size:.84rem; flex:auto }
-  #dd-preview .dd-switch { flex-wrap:nowrap }
+  #dd-preview #dd-groups { display:grid; grid-template-columns:1fr 1fr }
+  #dd-preview .dd-milestones span { width:100% }
   #dd-preview .dd-switch button { padding-inline:.15rem; font-size:clamp(.74rem,4cqw,.84rem) }
   #dd-metrics { grid-template-columns:repeat(2,1fr); gap:1rem .45rem; padding:1rem 0 }
   #dd-metrics div:first-child { grid-column:1/-1 }

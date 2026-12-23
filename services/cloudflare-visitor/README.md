@@ -44,6 +44,12 @@ Edit `admin-session.js` and `worker.template.js`, then regenerate with `python3 
 
 The authenticated `GET /admin/saved/credential-inventory` route reads only the generated private JSON summary from the admin repository on main. It accepts no upstream destination or branch from the client. A missing permission leaves the inventory unavailable. The API keys panel also supports local opening of the generated report. Keep the report out of public assets, request logs and caches.
 
+For [Data Drawer → History](../../docs/site-administration.md#data-drawer-owner-preview), `GET /admin/saved/drawer-history` reads only `reports/drawer-history.json` on `main` in the private `jsdyer/coolcode-admin` repository. The Worker requires the `https://coolcode.ca` origin, `X-CoolCode-Session: 1`, a valid remembered session and a fresh owner check. The token needs Contents read access to that repository. Tab-only sign-ins read the same file directly through GitHub.
+
+The route ignores client-supplied destinations and branches, refuses redirects and returns `Cache-Control: no-store`. Keep the response out of logs, fixtures and public assets. Refreshing History rereads the saved report. The private GitHub Actions workflow collects the measurements independently. No new Worker binding or scheduled trigger is needed here.
+
+After regenerating the Worker, run `node --test tests/owner-session.test.mjs` from the site repository root. Use the content-only deployment and registry checks above. Verify that a signed-out request cannot read the report and that a remembered owner can refresh History.
+
 ## Site page counts
 
 Run `python3 scripts/build.py` to generate the public page list and its ID allowlist from eligible static pages. The ID is the first 16 hex digits of SHA-256 of the published route. The counter reads a fixed tag and sends no visitor URL, query, fragment or account. Tool pages still send the tool ID alone. Admin, report forms, previews, redirects and tool opt-outs remain excluded. When adding a new public section, include it in `scripts/site_pages.py` and check the built coverage test.

@@ -230,3 +230,29 @@ test('credential inventory reads one private summary with a validated owner sess
   assert.ok([404,405].includes((await request(path, cookie, 'POST')).status));
   assert.equal(calls.filter(c => c.url.includes('coolcode-admin/contents/')).length, 1);
 });
+
+test('Data Drawer history reads one fixed private report only for the verified owner', async (t) => {
+  const { request, login, calls, state } = setup(t);
+  const path = 'saved/drawer-history';
+  assert.equal((await request(path)).status, 401);
+  const cookie = await login();
+  for (const headers of [{ Origin: 'https://other.test' }, { 'X-CoolCode-Session': '' }]) {
+    assert.equal((await request(path, cookie, 'GET', headers)).status, 403);
+  }
+  const res = await request(path + '?ref=other&file=inventory.json', cookie);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('Cache-Control'), 'no-store');
+  const { url, init } = calls.at(-1);
+  assert.equal(url, github + 'repos/jsdyer/coolcode-admin/contents/reports/drawer-history.json?ref=main');
+  assert.equal(init.method, 'GET');
+  assert.equal(init.cache, 'no-store');
+  assert.equal(init.redirect, 'manual');
+  assert.equal(init.headers.Accept, 'application/vnd.github.raw+json');
+  assert.equal(init.headers.Authorization, auth);
+  assert.equal((await request(path + '/inventory.json', cookie)).status, 404);
+  assert.ok([404, 405].includes((await request(path, cookie, 'POST')).status));
+  state.id = 42;
+  assert.equal((await request(path, cookie)).status, 403);
+  assert.equal((await request(path, cookie)).status, 401);
+  assert.equal(calls.filter(c => c.url.includes('coolcode-admin/contents/')).length, 1);
+});

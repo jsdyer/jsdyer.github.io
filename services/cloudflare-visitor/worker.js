@@ -2968,6 +2968,9 @@ async function ownerService(request, path, auth, metrics) {
   ) {
     target = github + 'coolcode-admin/contents/reports/inventory.json?ref=main';
     headers.Accept = 'application/vnd.github.raw+json';
+  } else if (request.method === 'GET' && path === '/admin/saved/drawer-history') {
+    target = github + 'coolcode-admin/contents/reports/drawer-history.json?ref=main';
+    headers.Accept = 'application/vnd.github.raw+json';
   } else if (request.method === 'GET' && path === '/admin/saved/metrics') {
     target =
       'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';

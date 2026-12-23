@@ -7,13 +7,24 @@ from playwright.sync_api import expect
 from traffic_browser import metrics_fixture
 
 
+def history_fixture():
+    day = '2026-05-12'
+    totals = dict(measured=2, expected=2, files=7, code=54321, tests=2200, markup=200, styles=21,
+                  source=51900, commits=10, bot=1, merges=0, tools=107, blank=101, comment=2, facts=14)
+    return dict(schema=1, observed=day+'T06:26:00Z', totals=totals, languages={'Python': 54321},
+                snapshots={day: totals}, catalogue={'2026-05-01': {'tools': 99}, '2026-05-10': {'tools': 108},
+                                                    day: {'tools': 107}},
+                calendar={'2026-05-01': dict(commits=8, bot=1, active=2, merges=0),
+                          day: dict(commits=2, bot=0, active=1, merges=0)})
+
+
 def check_drawer(browser):
     base = 'https://coolcode.ca'
     collector = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
     dist = Path(__file__).resolve().parents[1] / 'dist'
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'
-    periods, github = [], []
+    periods, github, history = [], [], []
 
     def repository(name, month, language):
         return dict(name=name, full_name='jsdyer/' + name, private=False, visibility='public',
@@ -43,6 +54,14 @@ def check_drawer(browser):
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
                 route.fulfill(status=503, headers=headers)
+        elif request.url == 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/drawer-history.json?ref=main':
+            if request.method == 'OPTIONS':
+                route.fulfill(status=204, headers=headers)
+                return
+            assert request.header_value('Authorization') == 'Bearer ' + token
+            assert not request.header_value('Referer')
+            history.append(request.url)
+            route.fulfill(headers=headers, json=history_fixture())
         elif url.netloc == 'api.github.com' and url.path == '/users/jsdyer/repos':
             assert request.method == 'GET'
             assert not {'authorization', 'cookie', 'referer'}.intersection(request.all_headers())
@@ -108,6 +127,26 @@ def check_drawer(browser):
         page.click('[data-dd-group="website"]')
         expect(first).to_contain_text(re.compile(r'(?<!\d)10(?!\d)'))
 
+        assert not history
+        page.click('[data-dd-group="history"]')
+        expect(first).to_contain_text('54,321')
+        page.click('.dd-milestones button')
+        expect(page.locator('.dd-reading')).to_contain_text('2026-05-10')
+        page.select_option('#dd-series', 'changes')
+        expect(page.locator('.dd-reading')).to_contain_text('-1 net listings')
+        assert page.locator('.dd-plot rect').last.evaluate('node => Number(node.getAttribute("height"))>0')
+        page.click('[data-dd-chart="commits"]')
+        page.select_option('#dd-series', 'unmarked')
+        page.select_option('#dd-window', '7')
+        expect(slider).to_have_attribute('max', '7')
+        expect(page.locator('#dd-series')).to_have_value('unmarked')
+        page.click('[data-dd-chart="reading-code"]')
+        expect(slider).to_have_count(0)
+        page.select_option('#dd-series', 'reading-facts')
+        expect(page.locator('.dd-reading')).to_contain_text('14 facts')
+        assert len(history) == 1
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert '54321' not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
         page.click('#sign-out')
         expect(page.locator('#gate')).to_be_visible()
         expect(page.locator('#dashboard')).to_be_empty()

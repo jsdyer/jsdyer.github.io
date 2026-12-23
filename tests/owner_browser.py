@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import expect
 from traffic_browser import metrics_fixture
+from drawer_browser import history_fixture
 
 
 def check_owner_session(browser):
@@ -58,6 +59,8 @@ def check_owner_session(browser):
             route.fulfill(status=401, headers=headers)
         elif path == '/admin/stats':
             route.fulfill(json=metrics_fixture(req.url), headers=headers)
+        elif path == '/admin/saved/drawer-history':
+            route.fulfill(json=history_fixture(), headers=headers)
         else:
             route.fulfill(status=503, headers=headers)
 
@@ -74,6 +77,9 @@ def check_owner_session(browser):
         assert token not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
         page.reload()
         expect(page.locator('#dashboard')).to_be_visible()
+        page.click('#data-drawer > details > summary')
+        page.click('[data-dd-group="history"]')
+        expect(page.locator('#dd-metrics')).to_contain_text('54,321')
         other = context.new_page()
         other.goto(base + '/admin/')
         expect(other.locator('#dashboard')).to_be_visible()

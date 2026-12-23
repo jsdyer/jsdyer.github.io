@@ -1,5 +1,6 @@
 import {getMetrics} from './stats.mjs';
 import {loadPublicRepos} from './drawer-repos.mjs';
+import {loadHistory, historyModel} from './drawer-history.mjs';
 import {website, catalogue, github, number} from './drawer-model.mjs';
 
 function el(tag, text, cls) {
@@ -35,12 +36,15 @@ function svg(parent, tag, attrs) {
   return node;
 }
 
-function timeline(parent, {rows, unit, type, id}) {
+function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
   const last = rows.length-1, share = type==='share';
-  const line = share || id==='total' || id==='history';
+  const line = trend || share || id==='total' || id==='history';
+  const min = Math.min(0,...rows.map(r=>r.value));
   const max = Math.max(1,...rows.map(r=>r.value));
   const x = i => 1000*(i+.5)/rows.length;
-  const y = i => 180-170*rows[i].value/max;
+  const scaleY = value => 180-170*(value-min)/(max-min);
+  const y = i => scaleY(rows[i].value);
+  const zero = scaleY(0);
   const stamp = i => rows[i].label+(rows[i].partial?' · so far':'');
   const plot = el('div', undefined, 'dd-plot');
   const reading = el('div',undefined,'dd-reading');
@@ -55,13 +59,14 @@ function timeline(parent, {rows, unit, type, id}) {
     if (share) svg(graph,'line',{x1:0,x2:1000,y1:95,y2:95,stroke:'#177066','stroke-dasharray':'7 5','stroke-width':2});
   } else {
     const width = Math.min(104,850/rows.length);
-    rows.forEach((r,i)=>svg(graph,'rect',{x:x(i)-width/2,y:y(i),width,height:180-y(i),
-      fill:r.partial?'#3b8f89':'#5365d8',rx:Math.min(4,width/4)}));
+    if (min<0) svg(graph,'line',{x1:0,x2:1000,y1:zero,y2:zero,stroke:'#132348'});
+    rows.forEach((r,i)=>svg(graph,'rect',{x:x(i)-width/2,y:Math.min(zero,y(i)),width,height:Math.abs(zero-y(i)),
+      fill:r.value<0?'#bc630b':r.partial?'#3b8f89':'#5365d8',rx:Math.min(4,width/4)}));
   }
   const pointer = el('span', '', 'dd-pointer'), marker = el('span','','dd-marker');
   plot.append(pointer,marker);
   const scale = el('div',undefined,'dd-scale');
-  scale.append(el('span',rows[0].label),el('span',share?'50% line':'Scale 0 – '+number(max)),el('span',rows[last].label));
+  scale.append(el('span',rows[0].label),el('span',share?'50% line':'Scale '+number(min)+' to '+number(max)),el('span',last?rows[last].label:''));
   const slider=el('input');
   slider.id='dd-slider';
   Object.assign(slider,{type:'range',min:'0',max:String(last),step:'1',disabled:!last});
@@ -103,13 +108,24 @@ function timeline(parent, {rows, unit, type, id}) {
     choose(Math.floor((e.clientX-rect.left)*rows.length/rect.width));
   };
   controls.append(button('First',()=>choose(0)),pin,button(share?'All active':'Latest',()=>choose(last)));
-  if (id==='daily'||id==='created') {
-    const candidates = id==='daily' ? rows.slice(0,-1) : rows;
+  if (['daily','created','changes','commits','bot','unmarked','active','merges'].includes(id)) {
+    const candidates = id==='daily'||rows[last].partial ? rows.slice(0,-1) : rows;
     const high = candidates.reduce((best,row,i)=>row.value>rows[best].value?i:best,0);
     if (candidates[high]?.value) controls.append(button('Peak',()=>choose(high)));
   }
   choose(index);
-  parent.append(reading,plot,scale,slider,controls,change);
+  parent.append(reading,plot,scale);
+  if (last) parent.append(slider,controls,change);
+  if (milestones.length) {
+    const jumps=el('div',undefined,'dd-actions dd-milestones');
+    jumps.append(el('span','First day at or above'));
+    for (const {target,index} of milestones) {
+      const jump=button(number(target),()=>choose(index));
+      jump.setAttribute('aria-label','First date with at least '+number(target)+' listings, '+stamp(index));
+      jumps.append(jump);
+    }
+    parent.append(jumps);
+  }
 }
 
 function figures(target, chart) {
@@ -135,16 +151,25 @@ export function initializeDrawer(catalog, session, initialMetrics) {
   const panel=root.closest('details');
   const $=id=>root.querySelector('#dd-'+id);
   const period=$('period'), status=$('status'), refresh=$('refresh');
+  const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
-  let group='website', selected, request=0, pending, opened=false;
+  let group='website', selected, request=0, pending, opened=false, history;
   const saved=new Map();
   // Capture only the reduced chart model from the seven-day owner check.
   try { saved.set('website',website(initialMetrics,catalog)); } catch { /* Retry on open. */ }
   initialMetrics=null;
 
-  function show(chart) {
-    selected=chart;
-    for (const b of $('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.ddChart===chart.id));
+  function show(base, choice) {
+    selected=base;
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.ddChart===base.id));
+    windowDays.hidden=group!=='history' || !['commits','active'].includes(base.id);
+    series.hidden=!base.choices?.length;
+    $('options').hidden=series.hidden && windowDays.hidden;
+    const options=[base,...(base.choices||[])];
+    const chart=options.find(c=>c.id===choice)||base;
+    series.replaceChildren(...(series.hidden?[]:options.map(c=>new Option(c.label||c.tab,c.id))));
+    series.value=chart.id;
+    series.onchange=()=>show(base,series.value);
     $('title').textContent=chart.title;
     $('insight').textContent=chart.insight;
     const plot=$('chart');
@@ -162,6 +187,7 @@ export function initializeDrawer(catalog, session, initialMetrics) {
   }
 
   function display(model) {
+    status.textContent=model.notice||'';
     $('metrics').replaceChildren(...model.metrics.map(([value,text])=>{
       const tile=el('div');
       tile.append(el('strong',number(value)),el('span',text));
@@ -178,7 +204,7 @@ export function initializeDrawer(catalog, session, initialMetrics) {
       const other=model.charts.filter(c=>c!==selected);
       show(other[Math.floor(Math.random()*other.length)]);
     };
-    show(model.charts.find(c=>c.id===selected?.id) || model.charts[0]);
+    show(model.charts.find(c=>c.id===selected?.id) || model.charts[0],series.value);
     $('results').hidden=false;
   }
 
@@ -193,7 +219,8 @@ export function initializeDrawer(catalog, session, initialMetrics) {
     status.textContent='';
     refresh.disabled=false;
     const current=saved.get(group);
-    if (!fresh && current && (group!=='website'||current.days===Number(period.value))) return display(current);
+    if (!fresh && current && (group!=='website'||current.days===Number(period.value)) &&
+        (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
     status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
     refresh.disabled=true;
@@ -202,6 +229,12 @@ export function initializeDrawer(catalog, session, initialMetrics) {
       if (group==='website') model=website(await getMetrics(session,Number(period.value)),catalog);
       else if (group==='catalogue') model=catalogue(catalog);
       else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
+      else if (group==='history') {
+        const input=(!fresh && history) || await loadHistory(session,signal);
+        if (signal.aborted || serial!==request) return;
+        model=historyModel(input,Number(windowDays.value));
+        history=input;
+      }
       if (signal.aborted || serial!==request) return;
       saved.set(group,model);
       status.textContent='';
@@ -210,6 +243,7 @@ export function initializeDrawer(catalog, session, initialMetrics) {
       if (session.signal.aborted) return;
       if ([401,403].includes(error.status)) return session.lock();
       if (signal.aborted || serial!==request) return;
+      if (group==='history') { history=null; saved.delete(group); }
       status.textContent=error.message || 'Figures are unavailable. Try refreshing.';
     } finally {
       if (!signal.aborted && serial===request) refresh.disabled=false;
@@ -221,6 +255,7 @@ export function initializeDrawer(catalog, session, initialMetrics) {
     load();
   };
   period.onchange=()=>load();
+  windowDays.onchange=()=>load();
   refresh.onclick=()=>load(true);
   panel.addEventListener('toggle',()=>{
     if (!panel.open || opened) return;
@@ -230,6 +265,8 @@ export function initializeDrawer(catalog, session, initialMetrics) {
   session.signal.addEventListener('abort',()=>{
     pending?.abort();
     saved.clear();
+    history=null;
+    selected=null;
     root.replaceChildren();
   },{once:true});
 }
