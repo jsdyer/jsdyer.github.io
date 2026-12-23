@@ -100,6 +100,16 @@ def reuse_reason(row, probe, check, start, documents):
     doc = documents.documents.get(check['url'])
     if not isinstance(doc, dict):
         return None
+    if (repo == 'jsdyer/warningreplay' and path == 'data/uk-archive.json'
+            and probe['json_path'] == ['checked'] and run.get('event') in wd.REFRESH_EVENTS
+            and dt.timedelta(0) <= start - checked < dt.timedelta(days=7)):
+        # uk_library.py checks the age hourly but downloads the index only after seven days.
+        from nature_imports import warnings
+        try:
+            if wd.timestamp(doc['checked']) == checked and warnings(doc):
+                return 'The UK warning library is within its seven-day refresh interval. Hourly feeds are checked separately.'
+        except (wd.SafeError, AttributeError, KeyError, IndexError, TypeError, ValueError, OverflowError):
+            return None
     if (repo == 'jsdyer/gridpulse' and path == 'market-data/captures/aeso.json'
             and doc.get('source') == 'aeso' and isinstance(doc.get('tables'), list)
             and len(doc['tables']) == 2 and start.date() == checked.date()):

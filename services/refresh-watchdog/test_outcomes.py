@@ -955,6 +955,19 @@ class CollectorCadenceTests(unittest.TestCase):
             self.assertEqual(bool(permits('bankrates','international.json',stamp,'push',
                                           key+'.checkedAt',rates)),allowed)
         self.assertFalse(permits('bankrates','international.json',stamp,'schedule','chile.checkedAt',rates))
+        def library(checked, path='data/uk-archive.json', event='schedule', count=1):
+            group = dict(source='index', digest='a'*64, rows=[
+                ['NSWWS_20261211_1200', 'Yellow', ['Wind'], ['Wales']]])
+            return permits('warningreplay',path,checked,event,
+                           doc=dict(checked=checked,count=count,years={'2026':group}))
+        within = '2026-12-13T19:00:01Z'
+        self.assertTrue(library(within))
+        self.assertTrue(library(within, event='workflow_dispatch'))
+        self.assertFalse(library('2026-12-13T19:00:00Z'))
+        self.assertFalse(library(within, count=2))
+        self.assertFalse(library(within, event='push'))
+        for path in ('data/status.json', 'data/polar.json', 'data/uk.json'):
+            self.assertFalse(library(within, path))
         def aeso(checked, tables=2):
             return permits('gridpulse', 'market-data/captures/aeso.json', checked,
                            doc=dict(source='aeso', tables=[{}] * tables))
