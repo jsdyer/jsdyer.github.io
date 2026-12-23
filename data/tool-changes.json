@@ -132,6 +132,7 @@
   "backbonecompare": {
     "date": "2026-12-06",
     "path": "web/app.mjs",
+    "through": "9e1ef6111bcabd4b28f791449380158e93c851c0",
     "url": "https://github.com/jsdyer/backbonecompare/commit/87221a68f705bcdb33c6e7f7f22e1546da1bfbd5"
   },
   "backgrounddose": {
@@ -369,6 +370,11 @@
     "path": "web/index.html",
     "url": "https://github.com/jsdyer/certtrail/commit/f8ffeb1497069847618e03c13d83b5ed5e2c1d33"
   },
+  "channelbooks": {
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/channelbooks/commit/a244d3d78111db5bf44a2f31268ea52770449a0e"
+  },
   "channelqueue": {
     "date": "2026-12-20",
     "path": "web/app.mjs",
@@ -413,6 +419,11 @@
     "date": "2026-12-18",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/circuitbench/commit/eaa9413203c691d719f9f51a643234bb1292b3df"
+  },
+  "citycheques": {
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/citycheques/commit/420c87a048f5d701fa810aeefae9cf9d9b628fda"
   },
   "cityglow": {
     "date": "2026-12-09",
@@ -528,6 +539,11 @@
     "date": "2026-12-22",
     "path": "scripts/corridors.py",
     "url": "https://github.com/jsdyer/crossingrecord/commit/5c96db6182d6a7bf60d70785da2d84b55db036c2"
+  },
+  "crownlosses": {
+    "date": "2026-12-23",
+    "path": "scripts/collect_claims.py",
+    "url": "https://github.com/jsdyer/crownlosses/commit/a06113cc4e5cafac7b2f52b6324384a82d8a1d56"
   },
   "crtcfile": {
     "date": "2026-12-21",
@@ -1608,7 +1624,7 @@
   "powerreturn": {
     "date": "2026-12-08",
     "path": "web/app.mjs",
-    "through": "b892e310c987b793a329940fdda6e17e09437ae4",
+    "through": "b7901dad9ad6c52cd6e8144cd7de9f5c2a30f2a9",
     "url": "https://github.com/jsdyer/powerreturn/commit/a4ea4cdd2bd7b1b112d86a3c0c3e60cae23a4d93"
   },
   "prairiegrain": {
@@ -2160,6 +2176,11 @@
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/terminalpulse/commit/6aa5ffab8ca9efb5711368158fde7b4856aca407"
   },
+  "testedshelf": {
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/testedshelf/commit/4c7e4f1d7e66de04cc3ef3afa1c422baf5dae2ed"
+  },
   "tfsaroom": {
     "date": "2026-12-22",
     "path": "web/reconcile.mjs",
@@ -2250,7 +2271,7 @@
   "translink": {
     "date": "2026-12-17",
     "path": "scripts/build.py",
-    "through": "5c6ccbce154dcb66e23fa8023ac06c660a397a98",
+    "through": "5388d27212381e3d6f5a55f66e6a9f6f1740894b",
     "url": "https://github.com/jsdyer/translink/commit/91fc1f3d38d1b8122a13b461c7dad4e9611aa620"
   },
   "trawldeck": {
