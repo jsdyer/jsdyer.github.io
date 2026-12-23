@@ -45,6 +45,8 @@ class Decisions(unittest.TestCase):
         cfg={'version':1,'targets':[target]}
         friday=completed(created='2026-12-04T12:23:00Z')
         snapshot={'built':'2026-12-04T12:24:00Z','checkedAt':'2026-12-04T12:23:40Z'}
+        for source in ('chile','turkiye','repo'):
+            snapshot[source]={'checkedAt':snapshot['checkedAt']}
         def status(at,run=friday):
             return w.run(cfg,{},Fake(runs=[run],public=snapshot),w.timestamp(at),True)['targets'][0]['status']
         self.assertEqual(status('2026-12-06T23:07:00Z'),'current')
@@ -54,6 +56,10 @@ class Decisions(unittest.TestCase):
         self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale')
         snapshot['built']='2026-12-07T14:24:30Z'
         self.assertEqual(status('2026-12-07T14:25:00Z',monday),'current')
+        for source in ('chile','turkiye','repo'):
+            snapshot[source]['checkedAt']='2026-12-03T12:23:40Z'
+            self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale',source)
+            snapshot[source]['checkedAt']=snapshot['checkedAt']
         snapshot['checkedAt']='2026-12-03T12:23:40Z'
         self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale')
 

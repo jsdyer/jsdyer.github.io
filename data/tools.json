@@ -5285,7 +5285,7 @@
   {
     "id": "bankrates",
     "title": "BankRate Lab",
-    "description": "Compare Canadian policy, prime and bond rates, try the Valet API and explore Thai policy, loan and deposit rates.",
+    "description": "Compare Canadian and Chilean policy rates, see how Turkish funding costs differ from the policy rate, explore Thai bank rates and try Canada’s Valet API.",
     "category": "money",
     "tags": [
       "interest",
@@ -5300,7 +5300,14 @@
       "Bank of Thailand",
       "deposit rates",
       "lending rates",
-      "Thai baht"
+      "Thai baht",
+      "Chile",
+      "Banco Central de Chile",
+      "Türkiye",
+      "Turkey",
+      "funding costs",
+      "one-week repo",
+      "basis points"
     ],
     "icon": "percent",
     "url": "/bankrates/",
@@ -5309,7 +5316,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Bank of Canada publishes weekly prime lending rates and daily observations for the overnight target, government bond yields and Canadian-dollar exchange rates. The Bank of Thailand supplies policy announcements and commercial bank loan and deposit rates. FX Receipt uses the separate baht sample.",
+      "detail": "Bank of Canada policy, prime, bond and exchange rates. Banco Central de Chile monetary policy targets. Türkiye’s central bank publishes average funding costs and one-week repo rates. The Bank of Thailand reports policy decisions and commercial bank loan and deposit rates.",
       "probes": [
         {
           "url": "https://coolcode.ca/bankrates/snapshot.json",
@@ -5359,12 +5366,45 @@
           ],
           "precision": "minute",
           "value": "2026-12-22 19:29 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/international.json",
+          "label": "Chile policy target last verified",
+          "path": [
+            "chile",
+            "lastSuccessAt"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "value": "2026-12-23 07:55 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/international.json",
+          "label": "Türkiye funding cost last verified",
+          "path": [
+            "turkiye",
+            "lastSuccessAt"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "value": "2026-12-23 07:45 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/bankrates/international.json",
+          "label": "Türkiye one-week repo rate last verified",
+          "path": [
+            "repo",
+            "lastSuccessAt"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "value": "2026-12-23 07:45 UTC"
         }
       ],
       "cadence": "Weekdays"
     },
     "readme": {
-      "note": "Choose a date range and use the date inspector or data table to compare rates with matching units. Indexed FX starts each series at its first available observation, while CSV exports preserve original exchange rates and blank observations. Compare the weekly prime lending rate with the overnight target, check the next scheduled decision and open Renewal Bench with your own contractual rates. Open Thai bank rates to compare policy rates on a shared date and inspect lending and deposit ranges by day."
+      "note": "Compare Canadian policy, prime and bond rates or export daily exchange rates. Open Chile & Türkiye, choose Türkiye and select Largest gap to find when the average cost of central bank funding differed most from the one-week repo rate. Switch to Chile to compare policy targets with Canada on shared dates. Try Thai bank rates for daily lending and deposit ranges."
     },
     "sync_manifest": true,
     "task_label": "Canadian Prime Rate, Policy Rate and Bond Yield History",
@@ -30106,7 +30146,7 @@
   {
     "id": "warningreplay",
     "title": "Warning Replay",
-    "description": "Replay Canadian weather bulletins or follow UK warning revisions by region, date and hazard on a map.",
+    "description": "Replay Canadian weather bulletins, follow UK warning revisions on a map or explore Norway’s hourly polar low checks.",
     "category": "places",
     "tags": [
       "weather",
@@ -30121,7 +30161,17 @@
       "map",
       "snow",
       "rain",
-      "wind"
+      "wind",
+      "UK",
+      "NSWWS",
+      "Met Office",
+      "Scotland",
+      "England",
+      "Wales",
+      "Northern Ireland",
+      "Norway",
+      "polar lows",
+      "BarentsWatch"
     ],
     "icon": "map",
     "url": "/warningreplay/",
@@ -30130,7 +30180,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ECCC public bulletins, Met Office Library metadata and UK DataHub publication counts. Historical use only. Coverage can have gaps.",
+      "detail": "ECCC public bulletins, Met Office warning archives and publication counts, and Norwegian Meteorological Institute polar low checks via BarentsWatch. Historical use only. Coverage can have gaps.",
       "probes": [
         {
           "url": "https://coolcode.ca/warningreplay/data/uk.json",
@@ -30163,6 +30213,16 @@
           "precision": "minute",
           "value": "2026-12-21 02:33 UTC",
           "count": 4535
+        },
+        {
+          "url": "https://coolcode.ca/warningreplay/data/polar.json",
+          "label": "BarentsWatch polar low alerts last verified",
+          "path": [
+            "checked"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "value": null
         }
       ]
     },
@@ -30174,7 +30234,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Play a sequence or step one bulletin at a time. Read what changed for one area and check the source message. In United Kingdom, try Scotland wind and choose Find a revision. Replay the linked versions to see which regions changed. The separate DataHub totals count publication changes. Check official sources for current warnings."
+      "note": "Play a sequence or step one bulletin at a time. In United Kingdom, try Scotland wind and choose Find a revision to see which regions changed. In Norway, choose a UTC hour. Zero means the check returned no polar low alerts. A dash means there is no saved check. Check official sources for current warnings."
     }
   },
   {

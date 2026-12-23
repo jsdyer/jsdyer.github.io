@@ -35,16 +35,18 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),58)
+        self.assertEqual(len(h.MANIFEST),62)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),22)
+        self.assertEqual(len(set(paths)),23)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
 
-    def test_montevideo_applications_have_independent_clocks_and_paired_checks(self):
-        for service,slug,hours in [('BEACHES','beachsheet',42),('TRANSPORT','transitreceipt',4)]:
-            keys=['MONTEVIDEO_'+service+'_CLIENT_'+field for field in ['ID','SECRET']]
+    def test_application_clients_have_independent_clocks_and_paired_checks(self):
+        for service,slug,hours in [('MONTEVIDEO_BEACHES','beachsheet',42),
+                                   ('MONTEVIDEO_TRANSPORT','transitreceipt',4),
+                                   ('BARENTSWATCH','warningreplay',5)]:
+            keys=[service+'_CLIENT_'+field for field in ['ID','SECRET']]
             specs=[s for s in h.MANIFEST if s[2] in keys]
             self.assertEqual([s[2] for s in specs],keys)
             self.assertEqual({(s[0],s[3],s[4]) for s in specs},{(slug,hours,'github')})
@@ -118,6 +120,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_independent_github_products_use_their_own_receipt_and_check_window(self):
         products={'BOT_RATES_TOKEN':('bankrates',96), 'BOT_FX_TOKEN':('fxreceipt',42),
+                  'BCCH_API_TOKEN':('bankrates',96), 'TCMB_EVDS_API_KEY':('bankrates',96),
                   'IATI_API_KEY':('aidatlas',192), 'SOLAR_SYSTEM_API_KEY':('sciencearcade',216),
                   'AIRNOW_API_KEY':('airpair',42),'DATA_GOV_SG_API_KEY':('datasetexplorer',42),
                   'IFIXIT_API_KEY':('repairreceipt',42),'CINII_APP_ID':('researchledger',216)}
@@ -129,10 +132,11 @@ class ProviderTests(unittest.TestCase):
                 self.assertEqual(self.sample(spec=specs[key],delta=-hours)['status'],'ok')
                 self.assertEqual(self.sample(spec=specs[key],delta=-hours-1)['status'],'stale')
                 at=self.now.isoformat()
-                docs={f'https://coolcode.ca/{slug}/api-health.json':
-                      [dict(key=k,checkedAt=at,lastSuccessAt=None if k==key else at,
-                            status='rejected' if k==key else 'ok')]
-                      for k,(slug,_) in products.items()}
+                docs={}
+                for k,(slug,_) in products.items():
+                    docs.setdefault(f'https://coolcode.ca/{slug}/api-health.json',[]).append(
+                        dict(key=k,checkedAt=at,lastSuccessAt=None if k==key else at,
+                             status='rejected' if k==key else 'ok'))
                 rows=h.observe(fetch=docs.get,now=self.now)
                 checks=list(v.provider_checks([r for r in rows if r['key'] in products]))
                 self.assertEqual([(c['tool'],c['key']) for c in checks if c['state']=='failed'],[(tool,key)])

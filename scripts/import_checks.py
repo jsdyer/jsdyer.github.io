@@ -649,6 +649,10 @@ def check_import(tool_id, url, document):
     label, check = rule
     try:
         if check(document):
+            if path == 'warningreplay/data/polar.json' and document['status'] != 'ok':
+                if not document['samples']:
+                    return ['BarentsWatch has no verified polar low check yet. The alert count is unknown.']
+                return ['The latest BarentsWatch check failed. The replay retains earlier observations.']
             if path in REFERENCE_CHECKS and tool_id != 'harbournow':
                 return review_issues(path, document)
             if path == LABOUR:

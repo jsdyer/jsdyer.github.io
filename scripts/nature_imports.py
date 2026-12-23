@@ -10,6 +10,30 @@ def bounded(value, low, high):
     return type(value) in (int, float) and math.isfinite(value) and low <= value <= high
 
 
+def polar_lows(d):
+    """An empty alert list requires a real check. Missed hours are never filled."""
+    from import_checks import instant, count
+    if set(d) != {'samples','status','checked','last_attempt','count'}:
+        return False
+    if not isinstance(d['samples'], list) or d['status'] not in ('ok','rejected','missing','quota','invalid','upstream'):
+        return False
+    attempt = instant(d['last_attempt'])
+    if not d['samples']:
+        return d['checked'] is None and d['count'] is None and d['status'] != 'ok'
+    checked = instant(d['checked'])
+    if checked > attempt or (checked == attempt) != (d['status'] == 'ok'):
+        return False
+    previous = checked - timedelta(days=30)
+    for row in d['samples']:
+        at = instant(row['at'])
+        if (set(row) != {'at','sent'} or not previous < at <= checked
+                or not isinstance(row['sent'], list) or len(row['sent']) > 1000
+                or any(instant(t) > at + timedelta(minutes=5) for t in row['sent'])):
+            return False
+        previous = at
+    return checked == previous and len(d['samples'][-1]['sent']) == count(d['count'])
+
+
 def ice_charts(d):
     from import_checks import count, unique
     charts = d['charts']
@@ -264,5 +288,6 @@ CHECKS = {
     'plumediary/data/edition.json': ('satellite scene dates, geographic bounds and daily gauge readings', plume),
     'toxic-ground/data/status.json': ('regional inventory totals, mapped sites and fiscal years', sites),
     'warningreplay/data/uk-archive.json': ('UK warning issue IDs, annual files and classifications', warnings),
+    'warningreplay/data/polar.json': ('BarentsWatch check times and reported polar low counts', polar_lows),
     'chirproom/data/edition.json': ('detector files, sample timing and trace lengths', chirp),
 }

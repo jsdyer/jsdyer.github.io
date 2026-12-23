@@ -887,7 +887,7 @@ class CollectorCadenceTests(unittest.TestCase):
             url = f'https://coolcode.ca/{repo}/{path}'
             documents.documents[url] = doc
             check = dict(url=url, timestamp=checked, status='fresh')
-            return reuse_reason(row, dict(json_path=[field]), check, start, documents)
+            return reuse_reason(row, dict(json_path=field.split('.')), check, start, documents)
         for country in ('chile', 'nigeria'):
             self.assertTrue(permits('bidwindow', f'sources/{country}.json', '2026-12-14T00:00:00Z'))
             self.assertFalse(permits('bidwindow', f'sources/{country}.json', '2026-12-13T23:59:59Z'))
@@ -907,6 +907,13 @@ class CollectorCadenceTests(unittest.TestCase):
         self.assertFalse(thai('2026-12-18T13:59:59Z', 'push'))
         self.assertFalse(thai('2026-12-20T02:12:30Z', 'schedule'))
         self.assertFalse(thai('2026-12-20T02:12:30Z', 'push', 'invalid'))
+        stamp = '2026-12-20T02:12:30Z'
+        rates = dict(chile=dict(status='ok',checkedAt=stamp,lastSuccessAt=stamp),
+                     turkiye=dict(status='upstream',checkedAt=stamp,lastSuccessAt=None))
+        for key,allowed in [('chile', True),('turkiye', False), ('repo', False)]:
+            self.assertEqual(bool(permits('bankrates','international.json',stamp,'push',
+                                          key+'.checkedAt',rates)),allowed)
+        self.assertFalse(permits('bankrates','international.json',stamp,'schedule','chile.checkedAt',rates))
         def aeso(checked, tables=2):
             return permits('gridpulse', 'market-data/captures/aeso.json', checked,
                            doc=dict(source='aeso', tables=[{}] * tables))
@@ -1020,6 +1027,42 @@ class CollectorCadenceTests(unittest.TestCase):
         self.assertTrue(observe(target, [], NOW, http)['output']['source_status_error'])
         http.flag = None
         self.assertNotIn('source_status_error', observe(target, [], NOW, http)['output'])
+
+    def test_zero_polar_alerts_need_a_valid_check_and_rate_attempts_are_not_successes(self):
+        class PublicSource(HTTP):
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    if path.endswith(('data/polar.json','international.json')):
+                        return self.data
+                    return dict(checked_at=self.stamp,checked=self.stamp,built=self.stamp,
+                                checkedAt=self.stamp,status='ok',lastSuccessAt=self.stamp)
+                if '/jobs?' in path:
+                    return dict(jobs=[dict(steps=[dict(name=name,conclusion='success')
+                                                   for name in target['collection_steps']])])
+                return super().request(method,path,**kwargs)
+        http = PublicSource()
+        target = next(t for t in self.targets if t['repo']=='jsdyer/warningreplay')
+        zero = dict(status='ok',checked=http.stamp,last_attempt=http.stamp,
+                    count=0,samples=[dict(at=http.stamp,sent=[])])
+        http.data = zero
+        prior = observe(target,[],NOW,http)
+        self.assertNotIn('source_status_error',prior['output'])
+        for bad in (dict(count=False),dict(count=1),dict(samples=[]),dict(status='rejected'),
+                    dict(last_attempt='2026-11-24T11:37:00Z')):
+            http.data = dict(zero,**bad)
+            failed = observe(target,[],NOW,http,prior)
+            self.assertTrue(failed['output']['source_status_error'])
+            self.assertEqual(failed['status'],'attention')
+        target = next(t for t in self.targets if t['repo']=='jsdyer/bankrates')
+        rates = {key:dict(status='ok',checkedAt=http.stamp,lastSuccessAt=http.stamp,
+                          observations=[['2026-11-23',3.5]]) for key in ('chile','turkiye','repo')}
+        http.data = rates
+        prior = observe(target,[],NOW,http)
+        self.assertNotIn('source_status_error',prior['output'])
+        for key in rates:
+            for bad in (dict(status='rejected'),dict(observations=[]),dict(lastSuccessAt=None)):
+                http.data = {**rates,key:dict(rates[key],**bad)}
+                self.assertTrue(observe(target,[],NOW,http,prior)['output']['source_status_error'])
 
     def test_montevideo_flags_have_a_separate_check_even_if_previous_snapshot_is_recent(self):
         target = next(t for t in self.targets if t['repo']=='jsdyer/beachsheet' and t['workflow']=='montevideo.yml')

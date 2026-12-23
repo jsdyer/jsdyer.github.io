@@ -41,6 +41,8 @@ Each row uses a separate GitHub Actions repository secret. Choose **Secret setti
 | Repository | Actions secret | Required product | Check overdue after |
 |---|---|---|---|
 | [bankrates](https://github.com/jsdyer/bankrates/actions/workflows/pages.yml) | `BOT_RATES_TOKEN` | Bank of Thailand Interest Rates Plan | 96 hours |
+| [bankrates](https://github.com/jsdyer/bankrates/actions/workflows/pages.yml) | `BCCH_API_TOKEN` | Banco Central de Chile BDE API Key Token | 96 hours |
+| [bankrates](https://github.com/jsdyer/bankrates/actions/workflows/pages.yml) | `TCMB_EVDS_API_KEY` | Türkiye EVDS3 API key | 96 hours |
 | [fxreceipt](https://github.com/jsdyer/fxreceipt/actions/workflows/pages.yml) | `BOT_FX_TOKEN` | Bank of Thailand Exchange Rates Plan | 42 hours |
 | [aidatlas](https://github.com/jsdyer/aidatlas/actions/workflows/pages.yml) | `IATI_API_KEY` | IATI Datastore subscription | 192 hours |
 | [sciencearcade](https://github.com/jsdyer/sciencearcade/actions/workflows/pages.yml) | `SOLAR_SYSTEM_API_KEY` | Solar System OpenData | 216 hours |
@@ -65,6 +67,10 @@ Portland and Helsinki each sample the next hour. The number of matched trips var
 | `TFNSW_API_KEY` | Transport for NSW | Bus vehicle position access. The collector sets the authorization header. |
 
 After replacing a secret, run **Receipts** on main and select only the six position feeds. Confirm each date on the comparison and in [API keys](https://coolcode.ca/admin/#api-keys). Use the provider's portal to confirm product access if a public response is ambiguous.
+
+### BarentsWatch polar lows
+
+[Warning Replay](https://github.com/jsdyer/warningreplay/actions/workflows/pages.yml) uses `BARENTSWATCH_CLIENT_ID` and `BARENTSWATCH_CLIENT_SECRET` from the same general API application. Use the `api` scope. Keep the AIS client separate. Both fields must succeed in the same request. The [polar low check](https://coolcode.ca/warningreplay/data/polar.json) becomes overdue after five hours. A successful response with zero alerts is valid. Check the time and status before interpreting a saved result.
 
 ### Montevideo lifeguard stations
 

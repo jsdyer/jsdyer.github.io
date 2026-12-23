@@ -962,8 +962,46 @@ def archive(page, expect):
             raise AssertionError(f"Missing dial-up citation for {date}, page {number}")
 
 
+def international_rates(page, expect):
+    """Recompute the biggest gap on shared reporting dates and on standing repo settings."""
+    page.click('a[href="#international"]')
+    expect(page.locator("#world-mode")).to_be_enabled()
+    world, canada = page.evaluate("""() => Promise.all(['international.json', 'snapshot.json'].map(
+        path => fetch(path, {mode:'same-origin', credentials:'omit', cache:'force-cache'}).then(r=>r.json())))""")
+    canadian = dict(zip(canada["dates"], canada["tracks"]["V39079"]["data"]))
+    for mode in ("chile", "turkiye"):
+        page.select_option("#world-mode", mode)
+        points = []
+        for day, value in world[mode]["observations"]:
+            if mode == "chile":
+                other = canadian.get(day)
+            else:
+                last = world["repo"]["lastSuccessAt"]
+                if not last or day > (datetime.fromisoformat(last.replace("Z", "+00:00")) + timedelta(hours=3)).date().isoformat():
+                    continue
+                other = next((v for d,v in reversed(world["repo"]["observations"]) if d <= day), None)
+            if other is not None:
+                points.append((day, round(100 * (value - other), 2)))
+        if not points:
+            expect(page.locator("#world-panel")).to_be_hidden()
+            expect(page.locator("#world-status.alert")).to_contain_text("No comparable days")
+            continue
+        expect(page.locator("#world-day option")).to_have_count(len(points))
+        expect(page.locator("#world-bars rect")).to_have_count(len(points))
+        widest = max(points, key=lambda x:(abs(x[1]), x[0]))
+        for button, (day, gap) in (("widest",widest), ("latest",points[-1])):
+            page.click("#world-" + button)
+            expect(page.locator("#world-day")).to_have_value(day)
+            displayed = page.locator("#world-gap").inner_text().removesuffix(" bp").replace(",", "")
+            assert abs(float(displayed) - gap) < 0.0051
+            assert parse_qs(urlsplit(page.url).query)["day"] == [day]
+            assert parse_qs(urlsplit(page.url).query)["rates"] == [mode]
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def bankrates(page, expect):
-    """Compare same-day policy rates and switch the Thai bank ranges between positive and all rates."""
+    """Check Chilean policy and Turkish funding gaps, then compare Thailand’s policy and bank rates."""
+    international_rates(page, expect)
     page.click('a[href="#thailand"]')
     expect(page.locator("#thai-status")).to_contain_text("Checked ", timeout=30000)
     thai, canada = page.evaluate("""() => Promise.all(['thailand.json', 'snapshot.json'].map(
@@ -1771,6 +1809,59 @@ def position_share(recent, denominator):
     return str(rounded).removesuffix(".0") + "%"
 
 
+def warningreplay(page, expect):
+    """Step through two polar low archives and distinguish a missed hour from a verified alert count."""
+    with (page.expect_response(lambda r: urlsplit(r.url).path == "/warningreplay/data/polar.json") as capture,
+          page.expect_response(lambda r: urlsplit(r.url).path == "/warningreplay/data/polar-archive.json") as archive):
+        page.click("#polar-open")
+    doc = capture.value.json()
+    expect(page.locator("#polar")).to_be_visible()
+    page.click("#polar-snow")
+    expect(page.locator("#polar-troms")).to_be_visible()
+    expect(page.locator("#polar-finnmark")).to_be_hidden()
+    page.click("#polar-forecast")
+    expect(page.locator("#polar-finnmark")).to_be_visible()
+    assert parse_qs(urlsplit(page.url).query)["view"] == ["polar"]
+    months = archive.value.json()["months"]
+    assert {"2022-12", "2025-01"} <= months.keys()
+    expect(page.locator("#polar-map")).to_be_visible()
+    for month in ("2022-12", "2025-01"):
+        rows = months[month]["records"]
+        page.select_option("#polar-month", month)
+        expect(page.locator("#polar-record")).to_have_text(rows[0]["id"])
+        page.click("#polar-forward")
+        expect(page.locator("#polar-record")).to_have_text(rows[1]["id"])
+        expect(page.locator("#polar-map")).to_have_attribute("aria-label",re.compile(re.escape(rows[1]["area"])))
+        assert parse_qs(urlsplit(page.url).query)["record"] == [rows[1]["id"]]
+        page.click("#polar-back")
+        expect(page.locator("#polar-record")).to_have_text(rows[0]["id"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if not doc["samples"]:
+        assert doc["status"] != "ok" and doc["checked"] is None and doc["count"] is None
+        expect(page.locator("#polar-status")).to_contain_text("No verified check")
+        expect(page.locator("#polar-ready")).to_be_hidden()
+        return
+    if doc["status"] != "ok":
+        expect(page.locator("#polar-status")).to_contain_text("Showing earlier observations")
+    latest = doc["samples"][-1]
+    assert latest["at"] == doc["checked"] and len(latest["sent"]) == doc["count"]
+    page.click("#polar-latest")
+    grid = page.locator("#polar-grid button")
+    expect(grid).to_have_count(24)
+    expect(page.locator("#polar-times li")).to_have_count(doc["count"])
+    assert parse_qs(urlsplit(page.url).query)["at"] == [doc["checked"]]
+    day = doc["checked"][:10]
+    hours = {int(item["at"][11:13]):len(item["sent"]) for item in doc["samples"] if item["at"][:10] == day}
+    expected = ["gap" if h not in hours else "alert" if hours[h] else "empty" for h in range(24)]
+    assert grid.evaluate_all("buttons => buttons.map(b => b.dataset.state)") == expected
+    if "gap" in expected:
+        grid.nth(expected.index("gap")).click()
+        expect(page.locator("#polar-count")).to_contain_text("No check")
+        page.click("#polar-latest")
+    expect(page.locator("#polar-count")).to_contain_text(f'{doc["count"]} alert')
+    assert parse_qs(urlsplit(page.url).query)["at"] == [doc["checked"]]
+
+
 def beachsheet(page, expect):
     """Follow the Montevideo link and reconcile two beaches with the station snapshot."""
     snapshots = []
@@ -2201,6 +2292,7 @@ def rfctrail(page, expect):
 
 CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
          "beachsheet": beachsheet,
+         "warningreplay": warningreplay,
          "bankrates": bankrates, "fxreceipt": fxreceipt,
          "transitreceipt": transitreceipt, "borderpulse": borderpulse, "fuelwindow": fuelwindow,
          "servicepromise": servicepromise, "lightkeeper": lightkeeper,

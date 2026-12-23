@@ -110,12 +110,18 @@ def reuse_reason(row, probe, check, start, documents):
             return None
         if start.astimezone(zone).date() == checked.astimezone(zone).date():
             return 'Both AESO tables were checked on the same date as this run in UTC and Alberta.'
-    if (repo == 'jsdyer/bankrates' and path == 'thailand.json' and run['event'] == 'push'
-            and doc.get('status') == 'ok' and doc.get('lastSuccessAt') == doc.get('checkedAt')
+    if (repo == 'jsdyer/bankrates' and path in ('thailand.json','international.json') and run['event'] == 'push'
             and ex.get('due_at') and checked >= wd.timestamp(ex['due_at'])
             and ex.get('latest_refresh') and ex['latest_refresh'].get('conclusion') == 'success'
             and checked >= wd.timestamp(ex['latest_refresh']['at'])):
-        return 'This push reused successful Thai checks from the current weekday interval.'
+        if path == 'international.json':
+            fields = probe['json_path']
+            if len(fields) != 2 or fields[0] not in ('chile','turkiye','repo') or fields[1] != 'checkedAt':
+                return None
+            doc = doc.get(fields[0])
+        if (isinstance(doc, dict) and doc.get('status') == 'ok' and doc.get('lastSuccessAt')
+                and doc.get('lastSuccessAt') == doc.get('checkedAt')):
+            return 'This push reused a successful rate check from the current weekday interval.'
     if (repo == 'jsdyer/headlinevault' and path == 'coverage/captures/freshness.json'
             and run['event'] == 'schedule' and doc.get('weeks') == 12):
         # source_views.week_starts leaves out the last three days and the partial week.
@@ -712,7 +718,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Read timestamps and coverage from the same edition of each small status document.
     needs_document = (repo, workflow) in {('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/beachsheet', 'montevideo.yml'),
                                           ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
-                                          ('jsdyer/headlinevault', 'pages.yml'),
+                                          ('jsdyer/headlinevault', 'pages.yml'), ('jsdyer/warningreplay', 'pages.yml'),
                                           ('jsdyer/weatherarchive', 'uk.yml'), ('jsdyer/fuelwindow', 'pages.yml')}
     reread = fresh or bool(daily) or needs_document or repo in ('jsdyer/documenttrail', 'jsdyer/highwayframe', 'jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
@@ -723,6 +729,28 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if (repo, workflow) == ('jsdyer/bankrates', 'pages.yml') and checks:
+        try:
+            rates = documents.documents['https://coolcode.ca/bankrates/international.json']
+            for source in ('chile', 'turkiye', 'repo'):
+                record = rates[source]
+                if (record['status'] != 'ok' or not record['checkedAt']
+                        or record['lastSuccessAt'] != record['checkedAt']
+                        or not isinstance(record['observations'], list) or not record['observations']):
+                    raise ValueError('Unverified international rate check')
+        except (KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
+    if (repo, workflow) == ('jsdyer/warningreplay', 'pages.yml') and checks:
+        try:
+            polar = documents.documents['https://coolcode.ca/warningreplay/data/polar.json']
+            last = polar['samples'][-1]
+            if (polar['status'] != 'ok' or not polar['checked']
+                    or not (polar['last_attempt'] == polar['checked'] == last['at'])
+                    or not isinstance(last['sent'], list) or type(polar['count']) is not int
+                    or polar['count'] != len(last['sent'])):
+                raise ValueError('Unverified polar low sample')
+        except (IndexError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
     if repo == 'jsdyer/documenttrail' and checks:
         try:
             status_doc = documents.documents[probes[0]['url']]

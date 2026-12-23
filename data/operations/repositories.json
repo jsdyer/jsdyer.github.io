@@ -6359,7 +6359,9 @@
         "crons": [
           "23 * * * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "recheck_polar": "false"
+        }
       }
     ],
     "guarded_paths": [

@@ -149,6 +149,8 @@ def check_api_keys(browser, base):
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         products={
             'BOT_RATES_TOKEN':('bankrates','Check the Interest Rates Plan token'),
+            'BCCH_API_TOKEN':('bankrates','BDE token in My Account'),
+            'TCMB_EVDS_API_KEY':('bankrates','EVDS3 API key'),
             'BOT_FX_TOKEN':('fxreceipt','Check the Exchange Rates Plan token'),
             'IATI_API_KEY':('aidatlas','IATI Datastore subscription'),
             'SOLAR_SYSTEM_API_KEY':('sciencearcade','adds the Bearer prefix'),
@@ -201,12 +203,18 @@ def check_api_keys(browser, base):
         forecast_keys+=['AT_NZ_API_KEY','GOLEMIO_API_TOKEN','WMATA_API_KEY','TFNSW_API_KEY']
         forecast_keys+=['SPTRANS_API_TOKEN','IDFM_PRIM_API_KEY','TRAFIKLAB_REALTIME_API_KEY','SWISS_GTFS_RT_TOKEN']
         payload=[dict(r,checkedAt=ago(0),status='rejected')
-                 if r['key'] in forecast_keys or r['key'].startswith('MONTEVIDEO_') else r for r in payload]
+                 if r['key'] in forecast_keys or r['key'].startswith(('MONTEVIDEO_','BARENTSWATCH_')) else r for r in payload]
         page.fill('#api-search','')
         page.select_option('#api-filter','credentials')
         page.click('#api-latest')
         expect(page.locator('#api-latest')).to_be_enabled()
-        expect(row).to_have_count(len(forecast_keys)+2)
+        expect(row).to_have_count(len(forecast_keys)+3)
+        polar=row.filter(has_text='BARENTSWATCH_CLIENT_ID + BARENTSWATCH_CLIENT_SECRET')
+        expect(polar).to_have_attribute('data-level','urgent')
+        expect(polar).to_contain_text('general api scope')
+        expect(polar).to_contain_text('full Client ID')
+        expect(polar.get_by_text('Collector runs')).to_have_attribute(
+            'href','https://github.com/jsdyer/warningreplay/actions/workflows/pages.yml')
         for product,repo,flow,app in [('BEACHES','beachsheet','montevideo','Playas'),
                                       ('TRANSPORT','transitreceipt','pages','Transporte Público')]:
             prefix=f'MONTEVIDEO_{product}_CLIENT_'

@@ -9,6 +9,25 @@ from import_checks import REGIONS
 
 
 class NatureImports(unittest.TestCase):
+    def test_polar_lows_treat_a_gap_and_a_zero_as_different(self):
+        first='2026-12-23T02:00:00Z'
+        last='2026-12-23T07:00:00Z'
+        start=dict(at=first,sent=[first])
+        end=dict(at=last,sent=[])
+        doc=dict(status='ok',count=0,checked=last,last_attempt=last,samples=[start,end])
+        self.check('warningreplay/data/polar.json',doc,dict(doc,count=False),dict(doc,count=1),
+                   dict(doc,samples=[]),dict(doc,samples=[start]),dict(doc,samples=[end,start]),
+                   dict(doc,status='rejected'),dict(doc,samples=[dict(start,sent=[last]),end]),
+                   dict(doc,samples=[start,start,end]))
+        self.assertTrue(CHECKS['warningreplay/data/polar.json'][1](
+            dict(doc,status='upstream',last_attempt='2026-12-23T08:00:00Z')))
+        from import_checks import check_import
+        url='https://coolcode.ca/warningreplay/data/polar.json'
+        failed=dict(doc,status='rejected',samples=[],checked=None,count=None)
+        self.check('warningreplay/data/polar.json',failed,dict(failed,count=0),dict(failed,status='ok'))
+        self.assertIn('unknown',check_import('warningreplay',url,failed)[0])
+        self.assertEqual(check_import('warningreplay',url,doc),[])
+
     def check(self, path, good, *bad):
         validate = CHECKS[path][1]
         self.assertTrue(validate(good))

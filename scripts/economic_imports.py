@@ -33,6 +33,43 @@ def rate_tracks(d):
     return bool(unique(date.fromisoformat(e['date']) for e in d['calendar']['events']))
 
 
+def international_rates(d):
+    """Validate each series against its own publication clock and observation window."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    from import_checks import instant
+    if set(d) != {'chile', 'turkiye', 'repo'}:
+        return False
+    for source, row in d.items():
+        if set(row) != {'checkedAt', 'lastSuccessAt', 'status', 'observations'} or not row['lastSuccessAt']:
+            return False
+        checked, success = instant(row['checkedAt']), instant(row['lastSuccessAt'])
+        if (row['status'] not in ('ok','missing','quota','upstream','invalid','rejected')
+                or checked < success or (row['status'] == 'ok') != (checked == success)):
+            return False
+        points = row['observations']
+        if not isinstance(points, list) or not 1 <= len(points) <= 366:
+            return False
+        zone = 'America/Santiago' if source == 'chile' else 'Europe/Istanbul'
+        end = success.astimezone(ZoneInfo(zone)).date()
+        start = end - timedelta(days=365)
+        days = []
+        for day, rate in points:
+            observed = date.fromisoformat(day)
+            if (observed.isoformat() != day or observed > end or (days and observed <= days[-1])
+                    or not number(rate) or not -10 <= rate <= 250):
+                return False
+            days.append(observed)
+        if source == 'repo':
+            # A policy setting can be in force before the daily series begins.
+            if days[0] > start or any(day < start for day in days[1:]):
+                return False
+        elif (len(days) < 180 or days[0] < start or (end-days[-1]).days > 9
+              or any((b-a).days > 14 for a,b in zip([start] + days, days))):
+            return False
+    return True
+
+
 def scorecard(d):
     from import_checks import count, unique
     checked = date.fromisoformat(d['retrieved'])
@@ -331,6 +368,7 @@ def pay_grid(d):
 
 CHECKS = {
     'bankrates/snapshot.json': ('Bank of Canada series and observation dates', rate_tracks),
+    'bankrates/international.json': ('Chilean and Turkish rate dates, coverage and policy changes', international_rates),
     'scorecard/data/scorecard.json': ('Survey forecasts against their dated policy decisions', scorecard),
     'metroeconomy/data/summary.json': ('Metro labour indicators and monthly coverage', metro),
     'fuelwindow/data/prices.json': ('Regulated fuel prices against saved provincial schedules', regulated_fuel),

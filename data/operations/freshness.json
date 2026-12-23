@@ -276,11 +276,42 @@
         "label": "Bank of Thailand interest rates checked",
         "precision": "timestamp",
         "max_age_seconds": 345600
+      },
+      {
+        "url": "https://coolcode.ca/bankrates/international.json",
+        "json_path": [
+          "chile",
+          "checkedAt"
+        ],
+        "label": "Chile policy target checked",
+        "precision": "timestamp",
+        "max_age_seconds": 345600
+      },
+      {
+        "url": "https://coolcode.ca/bankrates/international.json",
+        "json_path": [
+          "turkiye",
+          "checkedAt"
+        ],
+        "label": "Türkiye weighted average funding cost checked",
+        "precision": "timestamp",
+        "max_age_seconds": 345600
+      },
+      {
+        "url": "https://coolcode.ca/bankrates/international.json",
+        "json_path": [
+          "repo",
+          "checkedAt"
+        ],
+        "label": "Türkiye one-week repo rate checked",
+        "precision": "timestamp",
+        "max_age_seconds": 345600
       }
     ],
     "collection_steps": [
       "Build the static application",
-      "Check Bank of Thailand policy and commercial bank rates"
+      "Check Bank of Thailand policy and commercial bank rates",
+      "Check Chilean policy and Turkish funding rates"
     ]
   },
   "jsdyer/blockedorgone/pages.yml": {
@@ -5769,12 +5800,22 @@
         "precision": "timestamp",
         "label": "UK warning library checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/warningreplay/data/polar.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "BarentsWatch polar low alerts checked",
+        "max_age_seconds": 18000
       }
     ],
     "collection_steps": [
       "Collect and validate public records",
       "Count Met Office publication changes",
-      "Refresh Met Office library index"
+      "Refresh Met Office library index",
+      "Check BarentsWatch polar low alerts"
     ]
   },
   "jsdyer/bankfamily/pages.yml": {

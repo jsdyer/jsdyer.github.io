@@ -106,6 +106,8 @@ function guidance(row,s){
   if(s==='rejected'&&row.key==='DATA_GOV_SG_API_KEY')return 'Check the data.gov.sg API Keys dashboard for expiry and the selected key. Enter the key without a header name.';
   if(s==='rejected'&&row.key==='IFIXIT_API_KEY')return 'Check the iFixit API key in your profile. Store only the key. The collector adds the Bearer prefix.';
   if(s==='rejected'&&row.key==='CINII_APP_ID')return 'Check the CiNii Research application ID. Store only the ID, without appid= or the request URL.';
+  if(s==='rejected'&&row.key==='BCCH_API_TOKEN')return 'Check the BDE token in My Account and its expiry date. Extend a valid token or renew an expired one and update the GitHub secret.';
+  if(s==='rejected'&&row.key==='TCMB_EVDS_API_KEY')return 'Check the EVDS3 API key in your profile. Save the key alone. BankRate Lab adds the request header.';
   if(s==='rejected'&&row.key==='BOT_RATES_TOKEN')return 'Check the Interest Rates Plan token in bankrates. The Exchange Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='BOT_FX_TOKEN')return 'Check the Exchange Rates Plan token in fxreceipt. The Interest Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='IATI_API_KEY')return 'Confirm the IATI Datastore subscription is active and use one subscription key from the API Gateway.';
@@ -118,6 +120,7 @@ function guidance(row,s){
   if(s==='rejected'&&row.key==='TRAFIKLAB_SWEDEN3_RT_KEY')return 'Check the GTFS Sweden 3 Realtime subscription for SL trip updates. The Regional subscription covers a different feed.';
   if(s!=='rejected'||!row.missing)return states[s][1];
   if(row.key.includes('MONTEVIDEO_TRANSPORT_CLIENT_ID'))return 'Check that both fields come from the Montevideo Transporte Público application in Transit Receipt. The Playas application has separate credentials.';
+  if(row.key.includes('BARENTSWATCH_CLIENT_ID'))return 'Copy the full Client ID shown on MyPage, including any prefix, and its matching client secret. Polar lows require the general api scope. The AIS client is separate.';
   if(row.key.includes('MONTEVIDEO_BEACHES_CLIENT_ID'))return 'Check that both fields come from the Montevideo Playas application in Beach Sheet. The bus collector uses separate credentials.';
   if(row.key.includes('RTE_CLIENT_ID'))return 'Use the raw client ID and secret from the same RTE application. Check its Actual Generation subscription. Leave out Basic and base64 encoding.';
   if(row.key.includes('NSW_FUEL_API_KEY'))return 'Use the API key and secret from the same NSW Fuel application. Leave out the combined Authorization Header and WaterInsights credentials.';

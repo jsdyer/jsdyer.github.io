@@ -13,6 +13,21 @@ import import_checks
 
 
 class EconomicChecks(unittest.TestCase):
+    def test_international_rates_have_independent_dates_and_a_carried_policy_setting(self):
+        from datetime import date, timedelta
+        now='2026-12-23T07:00:00Z'
+        history=[[(date(2025,12,23)+timedelta(days=2*i)).isoformat(),4.25] for i in range(183)]
+        daily=dict(status='ok',checkedAt=now,lastSuccessAt=now,observations=history)
+        policy=dict(daily,observations=[['2025-02-03',35.5],['2026-05-03',35]])
+        doc=dict(chile=daily,turkiye=daily,repo=policy)
+        self.check('bankrates/international.json', doc,
+                   dict(doc,chile=dict(daily,observations=history[::-1])),
+                   dict(doc,repo=dict(policy,observations=policy['observations'][1:])),
+                   dict(doc,turkiye=dict(daily,observations=history[:80]+history[95:])),
+                   dict(doc,chile=dict(daily,observations=history+[['2026-12-23',True]])),
+                   dict(doc,turkiye=dict(daily,lastSuccessAt=None)),
+                   dict(doc,repo=dict(policy,observations=[['2025-02-03',34],['2026-12-24',35]])))
+
     def check(self, path, good, *bad):
         label, rule = CHECKS[path]
         self.assertTrue(rule(good))
