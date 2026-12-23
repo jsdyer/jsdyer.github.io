@@ -306,11 +306,30 @@ stopped. Committing this code to GitHub does not update the VPS by itself.
 ## Continuing recovery attempts
 
 A collector that exits unsuccessfully, including an HTTP 403 or timeout, does not
-satisfy its due refresh. After the first recovery dispatch, the watchdog waits six
+satisfy its due refresh. By default, after the first recovery dispatch, the watchdog waits six
 hours before dispatching again, and continues at that interval until it observes a
 successful scheduled/manual refresh covering the latest due occurrence. This replaces
 the old three-attempt cutoff and exponential cooldown. The first overdue recovery
 still happens on an eligible pass after the normal schedule grace period.
+
+For feeds with short publication windows, a six-hour wait can outlast several
+expected updates if GitHub also misses its schedules. The registry sets these
+minimum intervals between unresolved recovery attempts.
+
+| Workflow | Minimum retry interval |
+| --- | --- |
+| Border Pulse, Fleet Sheet (TransLink), Transit Receipt | 60 minutes |
+| Grid Pulse, Nova Scotia and Newfoundland demand only (`refresh-ns.yml`) | 60 minutes |
+| Data Drawer, full multi-source rebuild | 120 minutes |
+| Service checks and tool outcomes | 60 minutes |
+
+These limits apply after a failed or unconfirmed recovery request. They do
+not schedule extra runs after a successful collection, even if an upstream
+source is still stale. Data Drawer gets extra time for its larger rebuild.
+A runtime with per-target cooldown support applies the intervals on registry
+reload, relative to the last dispatch. Confirm the next eligible time in
+`retry_after` on the server. GitHub schedules and publication age limits
+are independent of this setting.
 
 The retry window survives service restarts and new cron occurrences; it is not reset
 just because another scheduled time passed. A successful refresh clears the retry

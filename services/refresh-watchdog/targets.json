@@ -867,7 +867,8 @@
       ],
       "collection_steps": [
         "Collect public source evidence"
-      ]
+      ],
+      "cooldown_minutes": 60
     },
     {
       "repo": "jsdyer/breachledger",
@@ -1896,7 +1897,8 @@
       ],
       "collection_steps": [
         "Collect and validate public records"
-      ]
+      ],
+      "cooldown_minutes": 120
     },
     {
       "repo": "jsdyer/datasetexplorer",
@@ -3415,7 +3417,8 @@
       "collection_steps": [
         "Refresh Nova Scotia current report",
         "Refresh Newfoundland island demand"
-      ]
+      ],
+      "cooldown_minutes": 60
     },
     {
       "repo": "jsdyer/gridreceipt",
@@ -8190,7 +8193,8 @@
         "Compare Portland, Helsinki and Stockholm forecasts with schedules",
         "Check Auckland, Prague, Washington, NSW, São Paulo and Montevideo position reports",
         "Check Paris and Gothenburg departures"
-      ]
+      ],
+      "cooldown_minutes": 60
     },
     {
       "repo": "jsdyer/translink",
@@ -8209,7 +8213,8 @@
           "label": "Live fleet capture",
           "precision": "timestamp"
         }
-      ]
+      ],
+      "cooldown_minutes": 60
     },
     {
       "repo": "jsdyer/trawldeck",

@@ -314,7 +314,10 @@ If a source can be downloaded in your browser but rejects the collector, follow
 and Lobby Trail inputs, local validation, committed files and publication steps,
 plus the limits of applying the same procedure to other tools.
 With the updated watchdog runtime, unresolved refreshes are retried six hours apart
-by default, without a three-attempt cutoff. A new cron occurrence does not shorten
+by default, without a three-attempt cutoff. The [shorter retry intervals](../services/refresh-watchdog/README.md#continuing-recovery-attempts)
+are one hour for Border Pulse, Fleet Sheet, Transit Receipt, Grid Pulse’s Nova Scotia and
+Newfoundland demand check and the service monitor, and two hours for Data Drawer.
+A new cron occurrence does not shorten
 that retry window, and an observed successful refresh resets it. A recent retained
 snapshot can remain available during failed attempts; overdue or unreadable output
 still raises a collector error in reports while recovery continues. The server's private report records

@@ -351,7 +351,8 @@
     ],
     "collection_steps": [
       "Collect public source evidence"
-    ]
+    ],
+    "cooldown_minutes": 60
   },
   "jsdyer/breachledger/pages.yml": {
     "freshness": [
@@ -3499,7 +3500,8 @@
       "Compare Portland, Helsinki and Stockholm forecasts with schedules",
       "Check Auckland, Prague, Washington, NSW, São Paulo and Montevideo position reports",
       "Check Paris and Gothenburg departures"
-    ]
+    ],
+    "cooldown_minutes": 60
   },
   "jsdyer/translink/refresh.yml": {
     "freshness": [
@@ -3511,7 +3513,8 @@
         "label": "Live fleet capture",
         "precision": "timestamp"
       }
-    ]
+    ],
+    "cooldown_minutes": 60
   },
   "jsdyer/tripbrief/pages.yml": {
     "freshness": [
@@ -4417,7 +4420,8 @@
     "collection_steps": [
       "Refresh Nova Scotia current report",
       "Refresh Newfoundland island demand"
-    ]
+    ],
+    "cooldown_minutes": 60
   },
   "jsdyer/harbournow/refresh-feature.yml": {
     "freshness": [
@@ -5759,7 +5763,8 @@
     ],
     "collection_steps": [
       "Collect and validate public records"
-    ]
+    ],
+    "cooldown_minutes": 120
   },
   "jsdyer/documenttrail/pages.yml": {
     "freshness": [

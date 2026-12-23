@@ -279,6 +279,33 @@ class Decisions(unittest.TestCase):
             r=w.run(c,{},Fake(),NOW,True)
             self.assertEqual(r['targets'][0]['retry_after'],w.stamp(NOW+dt.timedelta(minutes=expected)))
 
+    def test_fast_feeds_recover_after_existing_cooldown_without_duplicating_runs(self):
+        targets = json.loads(Path(__file__).with_name('targets.json').read_text())['targets']
+        entries = {t['repo'] + '/' + t['workflow']: t for t in targets}
+        intervals = {'borderpulse/pages.yml': 60, 'translink/refresh.yml': 60,
+                     'transitreceipt/pages.yml': 60, 'gridpulse/refresh-ns.yml': 60,
+                     'datadrawer/pages.yml': 120}
+        for path, minutes in intervals.items():
+            with self.subTest(workflow=path):
+                target = entries['jsdyer/' + path]
+                cfg = {'version': 1, 'targets': [target]}
+                w.validate_config(cfg)
+                key = w.target_key(target)
+                saved = {'targets': {key: {'attempts': 1, 'last_dispatch_attempt': w.stamp(NOW),
+                                            'retry_after': w.stamp(NOW + dt.timedelta(hours=6))}}}
+                eligible = NOW + dt.timedelta(minutes=minutes)
+                def observe(at, runs=()):
+                    client = Fake(runs=list(runs))
+                    result = w.run(cfg, copy.deepcopy(saved), client, at, True)['targets'][0]
+                    return result['status'], len(client.writes)
+                self.assertEqual(observe(eligible - dt.timedelta(seconds=1)), ('cooldown', 0))
+                self.assertEqual(observe(eligible), ('dispatch_requested', 1))
+                recent = completed('workflow_dispatch', w.stamp(eligible - dt.timedelta(minutes=2)))
+                queued = dict(recent, status='queued', conclusion=None, id=42)
+                self.assertEqual(observe(eligible, [queued]), ('pending', 0))
+                # A successful run with missing evidence remains a data issue.
+                self.assertEqual(observe(eligible, [recent]), ('published_stale', 0))
+
     def test_dry_run_does_not_migrate_saved_retry_state(self):
         c=config();key=w.target_key(c['targets'][0])
         retry=w.stamp(NOW+dt.timedelta(hours=1))
