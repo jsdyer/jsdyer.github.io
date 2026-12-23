@@ -1,0 +1,74 @@
+/* Keep traffic panels legible inside the nested admin sections. */
+#statistics .stats-section .stats-section { margin:1rem 0; border:0; padding:0; background:transparent }
+.traffic-summary,.traffic-ranking { font-variant-numeric:tabular-nums }
+.traffic-cards {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11.8rem),1fr));
+  gap:1px; border-radius:.6rem; overflow:hidden; background:#50776e
+}
+.traffic-cards > div { display:grid; align-content:start; gap:.35rem; padding:.95rem; background:#153f36; color:#fff }
+.traffic-cards span { color:#c7f0dd; font-weight:600; font-size:.88rem }
+.traffic-cards strong { line-height:1.1; font-size:clamp(1.45rem,3vw,2rem); letter-spacing:-.03em }
+.traffic-cards > div:last-child:not(:first-child) strong { color:#ffdd94 }
+.traffic-cards small { color:#e2f0e9; line-height:1.35 }
+.traffic-summary > small { display:block; margin:.5rem 0; color:#3e594e }
+.reach-scope { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem 1rem; padding:.8rem 1rem; margin-top:.8rem;
+  border-radius:.45rem; background:#e5f3ea; color:#184e3b; font-size:.94rem }
+.reach-scope span { flex:1 1 19rem }
+.reach-scope.partial { background:#fff2d7; color:#68440c }
+.reach-scope.partial strong { flex:1 1 13rem }
+#statistics .traffic-key { max-width:90ch; font-size:.94rem; color:#314c40; margin-bottom:.6rem }
+#statistics .traffic-filters { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:.45rem .65rem }
+#statistics .traffic-filters label { margin:.45rem 0 0; min-width:0; font-size:.92rem }
+#statistics .traffic-filters :is(input, select) { display:block; width:100%; margin-top:.25rem }
+#statistics .traffic-ranking table { display:table; font-size:.94rem; overflow:visible }
+.traffic-ranking caption { font-size:1.05rem; padding:.6rem 0 }
+.traffic-ranking thead th { background:#e2ede7; font-size:.85rem; vertical-align:middle; line-height:1.25; overflow-wrap:normal }
+.traffic-ranking :is(th,td) { padding:.7rem .58rem }
+.traffic-ranking thead th:first-child { width:28% }
+.traffic-ranking :is(th:not(:first-child),td) { text-align:right }
+.traffic-ranking tbody tr:nth-child(even) { background:#f6f8f5 }
+.traffic-ranking tbody tr:is(:hover,:focus-within) { background:#e9f3eb }
+.traffic-ranking :is(.ip-estimate,.gain,.drop) { font-weight:700 }
+.traffic-ranking .gain { color:#126344 }
+.traffic-ranking .drop { color:#9a4014 }
+.traffic-ranking td small { display:block; color:#496056; font-size:.79rem; font-weight:400 }
+.traffic-ranking .ip-estimate small { color:#77450f }
+.tool-share { display:block; padding-bottom:.25rem; background:linear-gradient(90deg,#257563 var(--share,0%),#d1e2da 0) no-repeat bottom / 100% .2rem }
+#statistics #counter-check { font-size:.92rem; padding:.85rem 1rem; margin:1rem 0; background:#f7f6ef; border-radius:.5rem }
+#statistics #counter-check :is(p,h4) { max-width:none; margin:.25rem 0 }
+#statistics #counter-check small { display:block; font-size:.86rem }
+@media(max-width:56rem) {
+  #statistics .traffic-filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #statistics .stats-section { padding:.8rem }
+  #statistics .traffic-ranking table { display:block }
+  .traffic-ranking thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .traffic-ranking :is(caption,tbody) { display:block }
+  .traffic-ranking tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem .7rem; border-top:1px solid #c0d1c6; padding:.8rem .45rem }
+  .traffic-ranking tbody th { grid-column:1/-1; font-size:1rem }
+  .traffic-ranking tbody :is(th,td) { display:block; text-align:left; padding:0; border:none }
+  .traffic-ranking tbody td:before { content:attr(data-label); font-size:.78rem; font-weight:600; color:#4d675a; display:block }
+  .traffic-ranking :is(td,.tool-share) { width:100% }
+  .traffic-ranking .tool-share { max-width:8rem }
+  .traffic-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:35rem) {
+  #statistics .stats-section { padding:.6rem; margin-inline:0 }
+  .traffic-ranking tbody tr { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #statistics .traffic-filters { grid-template-columns:minmax(0,1fr) }
+  .traffic-cards > div { padding:.75rem .55rem }
+}
+.traffic-ranking .hour-button {
+  display:block; color:#215b51; background:transparent; border:1px solid #9abeb0;
+  margin-top:.35rem; font-size:.8rem; padding:.15rem .5rem; line-height:1.45; font-weight:600
+}
+.traffic-ranking .hour-button::before { content:"+ "; font-weight:750 }
+.traffic-ranking .hour-button[aria-expanded=true]::before { content:"− " }
+.traffic-ranking .hour-button:is(:hover,[aria-expanded=true]) { background:#245c4e; color:white }
+.traffic-ranking tbody .hour-row td { text-align:left; padding:1rem; background:#e9f3eb }
+.traffic-ranking .hour-row :is(p,figure) { margin:.35rem 0 }
+.traffic-ranking tbody .hour-row td::before { display:none }
+@media(max-width:56rem) {
+  .traffic-ranking tbody tr.hour-row { display:block; padding:0 }
+  .traffic-ranking tbody .hour-row td { padding:.45rem }
+  .traffic-ranking .hour-button { min-height:2.4rem }
+}

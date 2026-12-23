@@ -202,6 +202,20 @@ def check_admin_traffic(browser, url):
             page.get_by_label("Project", exact=True).select_option("nightfinder")
         page.wait_for_function("document.querySelector('#activity-body [role=status]').textContent.startsWith('Page 1')")
         assert any("/nightfinder/actions/runs" in u for u in history_urls)
+        def watchdog_runs(route):
+            from urllib.parse import parse_qs, urlparse
+            assert "authorization" not in route.request.headers
+            args = parse_qs(urlparse(route.request.url).query)
+            assert args["actor"] == ["jsdyer-coolcode-watchdog[bot]"]
+            assert args["event"] == ["workflow_dispatch"]
+            route.fulfill(headers=public_headers, json={"total_count":1, "workflow_runs":[
+                {"actor":{"login":args["actor"][0]}, "event":"workflow_dispatch", "name":"Example recovery",
+                 "created_at":"2026-11-19T12:49:35Z", "conclusion":"success", "html_url":"https://github.com/"}]})
+        page.route("**/nightfinder/actions/runs?**",watchdog_runs)
+        page.get_by_label("History",exact=True).select_option("watchdog")
+        expect(page.locator("#activity-body ol").first).to_contain_text("Watchdog dispatch")
+        expect(page.locator("#activity-body")).to_contain_text("private VPS heartbeat")
+        page.unroute("**/nightfinder/actions/runs?**",watchdog_runs)
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"

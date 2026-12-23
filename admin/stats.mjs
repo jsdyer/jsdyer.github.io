@@ -1,3 +1,5 @@
+import {renderTrafficTrend} from './traffic-trend.mjs';
+import {toolTraffic, orderTraffic, trafficSummary, trafficFields, trafficCells, addBusyHour} from './tool-traffic.mjs';
 import {catalogueLink} from './tool-link.mjs';
 import {countCheck} from './count-check.mjs';
 import {ownerFetch} from './session.mjs';
@@ -277,20 +279,11 @@ async function renderSitePages(target, metrics, site, state) {
   draw();
 }
 
-function renderTraffic(target, metrics, tools, pageState) {
-  const counts = metrics.tools;
-  // The shared site bucket must never become a tool, including in the
-  // denominator used for each tool’s share.
-  const site = counts.find(row => row.tool === "site")?.views || 0;
-  const rows = counts.filter(row => row.tool !== "site");
-  const values = new Map(rows.map(row => [row.tool, row.views]));
-  const all = [...new Set([...tools.keys(), ...values.keys()])].map(id => ({
-    id, title: tools.get(id)?.title || id, views: values.get(id) || 0,
-    subject: tools.get(id)?.genre || "Other or unlisted",
-  })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
-  const total = rows.reduce((sum, row) => sum + row.views, 0);
+function renderTraffic(target, metrics, tools, pageState, report) {
+  const site = metrics.tools.find(row => row.tool === "site")?.views || 0;
+  const {rows:all,total}=report;
+  const {columns,sorts}=trafficFields(report,metrics);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
-  target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool during the time covered.`));
   renderSitePages(target, metrics, site, pageState);
   const search = el("input");
   search.type = "search";
@@ -303,19 +296,36 @@ function renderTraffic(target, metrics, tools, pageState) {
       .map(([k,n]) => [k,k + " (" + number.format(n) + " views)"])]);
   subject.value = subjects.has(pageState.subject) ? pageState.subject : "";
   subject.addEventListener("change", () => { pageState.subject = subject.value; show(); });
-  bar.append(field("Tool subject", subject), field("Find a tool", search), field("Show", display));
+  const sort=choice(sorts);
+  if (sorts.some(([id])=>id===pageState.order)) sort.value=pageState.order;
+  sort.addEventListener("change",()=>{pageState.order=sort.value;show();});
+  bar.classList.add("traffic-filters");
+  bar.append(field("Tool subject", subject), field("Find a tool", search), field("Show", display), field("Rank by",sort));
   const note = el("p", "Each reported page load counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
   const explanation = el("a", "How counting works");
   explanation.href = "/about/#counting";
   note.append(explanation);
-  target.append(bar, note, output);
+  const key=el("details");
+  key.append(el("summary","How to read this table"),note);
+  if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
+  key.append(el("p","Share always uses all tool views in this period. A zero means no pageview arrived for that tool. A dash means no usable measurement."));
+  if (report.recent) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
+  output.className="traffic-ranking";
+  target.append(key,bar,output);
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (!subject.value || row.subject === subject.value)
       && (display.value === "all" || row.views)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
-    if (filtered.length) output.replaceChildren(table("Recorded tool pageviews · " + labelPeriod(metrics), ["Tool", "Pageviews", "Share of tool views"],
-      filtered.map(r => [toolLink(tools, r.id), number.format(r.views), rate(r.views, total)])));
+    if (filtered.length) {
+      const wrap=table("Recorded tool pageviews · " + labelPeriod(metrics),columns,
+        orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report)));
+      for(const row of wrap.querySelectorAll("tbody tr")) {
+        for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
+        addBusyHour(row,filtered[row.sectionRowIndex],metrics);
+      }
+      output.replaceChildren(wrap);
+    }
     else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
   display.addEventListener("change", show);
@@ -411,6 +421,7 @@ function renderTrend(target, metrics) {
       bar.setAttribute("aria-label", row.label + " recorded pageviews");
       return [row.label,number.format(row.views),bar];
     })));
+  renderTrafficTrend(target, rows, {rolling,minutes,through:metrics.through});
   target.append(details);
 }
 
@@ -615,7 +626,12 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       tools.clear();
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
-      countCheck(traffic, metrics);
+      const report=toolTraffic(metrics,tools);
+      trafficSummary(traffic,report,metrics,()=>{
+        period.value="48h";
+        selectPeriod();
+        period.focus();
+      });
       traffic.append(el("h4", "Selected reporting period"));
       showWindow(traffic, metrics, () => {
         period.value = "1";
@@ -625,8 +641,9 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
-      renderTraffic(traffic, metrics, tools, pageState);
       renderTrend(traffic, metrics);
+      countCheck(traffic, metrics);
+      renderTraffic(traffic, metrics, tools, pageState, report);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);
       const features = section(results, "Featured lineup performance");
       renderExperiments(features, metrics.experiments, metrics.cards, tools);

@@ -1,0 +1,49 @@
+.traffic-trend {
+  margin:1rem 0; padding:.8rem 1rem; border:1px solid #a9c6bb; border-radius:.6rem;
+  background:#f4f9f5; color:#173d31; line-height:1.35; font-variant-numeric:tabular-nums
+}
+.traffic-trend :is(figcaption,.trend-readout,.trend-axis) {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3rem .7rem
+}
+.traffic-trend figcaption span,.traffic-trend small,.traffic-trend .trend-axis { font-size:.85rem; color:#405d51 }
+.traffic-trend .trend-axis { margin:.55rem 0 .4rem }
+.traffic-trend .trend-plot {
+  position:relative; display:flex; height:5.75rem; margin-top:.85rem;
+  background:repeating-linear-gradient(to bottom,#c8dacf 0 1px,transparent 1px 50%);
+  border-bottom:1px solid #759588
+}
+.traffic-trend .trend-plot span { position:relative; flex:1 1 0; min-width:0 }
+.traffic-trend .trend-plot span::before {
+  content:""; position:absolute; inset:auto 8% 0; height:var(--height,0);
+  background:#237460; border-radius:2px 2px 0 0
+}
+.traffic-trend .trend-plot.dense span::before { inset-inline:0; border-radius:0 }
+.traffic-trend .trend-plot::before { content:""; position:absolute; inset:0 auto 0 0; width:var(--missing); background:repeating-linear-gradient(135deg,#91a89c 0 1px,transparent 1px 5px) }
+.traffic-trend .trend-plot .selected { background:#f6dfc7 }
+.traffic-trend .trend-plot .selected::before { background:#a4400e }
+.traffic-trend .trend-plot .selected::after {
+  content:""; position:absolute; top:-.36rem; left:50%; transform:translateX(-50%); z-index:1;
+  border:.32rem solid transparent; border-top:.4rem solid #8b340a
+}
+/* Use a single native control for keyboard, touch and mouse, with one thumb
+   width per bar so clicking a column selects the same index. */
+.traffic-trend .trend-plot input[type=range] {
+  appearance:none; position:absolute; inset:0; z-index:2; opacity:0; cursor:crosshair;
+  width:100%; height:100%; margin:0; padding:0; border:0; touch-action:pan-y
+}
+.traffic-trend input[type=range]::-webkit-slider-thumb { appearance:none; width:var(--interval); height:5.75rem }
+.traffic-trend input[type=range]::-moz-range-thumb { width:var(--interval); height:5.75rem; border:0 }
+.traffic-trend .trend-plot:focus-within { outline:3px solid #184c93; outline-offset:4px }
+.traffic-trend .trend-readout > span,.traffic-trend .trend-buttons { display:flex; gap:.3rem .55rem; flex-wrap:wrap; align-items:center }
+.traffic-trend .trend-readout button { min-width:2.25rem; padding:.38rem .65rem; min-height:2.25rem; font-size:.9rem; font-weight:650 }
+.traffic-trend .trend-buttons .trend-step { background:white; color:#174c39 }
+.traffic-trend .trend-readout button:hover { background:#163f34; color:white }
+.traffic-trend small { display:block; margin-top:.35rem }
+@media(max-width:35rem) {
+  .traffic-trend { padding:.65rem }
+  .traffic-trend .trend-axis { font-size:.77rem }
+}
+@media(forced-colors:active) {
+  .traffic-trend .trend-plot span::before { background:CanvasText; forced-color-adjust:none }
+  .traffic-trend .trend-plot .selected { outline:2px solid Highlight }
+}

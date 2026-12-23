@@ -1,8 +1,8 @@
 {
   "worker": "coolcode-visitor-api",
-  "source_sha256": "de83a7832b409e632f90d75597bc48bbb7fb6380c29907b186bd4e83d0551d4f",
-  "verified_at": "2026-12-23T05:37:15.142Z",
-  "method": "Content-only update. Verified the downloaded module against its SHA-256, 100% traffic, unchanged names and types for all 28 bindings and unchanged runtime settings.",
-  "version_id": "47d05c21-22af-4cb6-a363-1af879bc0519",
-  "previous_version_id": "da9bc983-4637-4f65-ae4e-2e8f56b63cb1"
+  "source_sha256": "bdcc20808a2f9cae41a0d63c9b0e0a632990524bfc5e306544eb479f19b6f483",
+  "verified_at": "2026-12-23T07:05:02.021Z",
+  "method": "Content-only upload. Downloaded module SHA-256 and 100% deployment verified. Confirmed 29 bindings including a dedicated reach key, request invocation logs off and query redaction on.",
+  "version_id": "d600a8cc-5573-4446-a12d-c0efc1d6cd89",
+  "previous_version_id": "abb7f9d2-03ec-41a7-9278-6f42748c7302"
 }

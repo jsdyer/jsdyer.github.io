@@ -3378,6 +3378,88 @@ async function publishedPage(id, now, read=fetch) {
   return publishedPages.has(id) ? id : '';
 }
 
+// Private tool reach. Each reporting date has its own independent, lossy
+// 4,096-bit map per tool. A 48h window can touch three UTC dates. Prepare
+// maps for windows ending today and on the next two dates, then read just
+// ONE generation for the entire window. Never sum daily unique estimates.
+const reachSize=4096, minutesPerDay=1440;
+const reachExcluded=new Set(['site','noticeguide','pwncheck-kanon']);
+function reachMaintenance(db,minute) {
+  return [
+    db.prepare(`CREATE TABLE IF NOT EXISTS reach_minutes (
+      minute INTEGER NOT NULL, tool TEXT NOT NULL, measured INTEGER NOT NULL,
+      a TEXT NOT NULL, b TEXT NOT NULL, c TEXT NOT NULL,
+      PRIMARY KEY(minute,tool)) WITHOUT ROWID`),
+    db.prepare('DELETE FROM reach_minutes WHERE minute < ?').bind(minute-48*60),
+  ];
+}
+
+async function reachBits(secret,addr,tool,day) {
+  const key=await crypto.subtle.importKey('raw',encoder.encode(secret),
+    {name:'HMAC',hash:'SHA-256'},false,['sign']);
+  // Columns cycle every third midnight. Only the bit positions leave this function.
+  return Promise.all([0,1,2].map(async column=>{
+    const endDay=day+(column-day%3+3)%3;
+    const digest=await crypto.subtle.sign('HMAC',key,encoder.encode(
+      'tool-reach-v1|'+endDay+'|'+tool+'|'+addr));
+    const bit=new DataView(digest).getUint16(0)%reachSize;
+    return ['w'+(bit>>>5),2**(bit%32)];
+  }));
+}
+
+async function recordReach(db,row,now,addr,secret) {
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const batch=reachMaintenance(db,minute);
+  if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
+    const masks=await reachBits(secret,addr,row.tool,Math.floor(minute/minutesPerDay));
+    // Sparse 32-bit words. Atomic OR handles concurrent reports and collisions.
+    // No address, full digest, per-source count or rate-limit token is bound.
+    const update=['a','b','c'].map(col=>
+      col+"=json_set("+col+",?,coalesce(json_extract("+col+",?),0) | ?)").join(',');
+    batch.push(db.prepare(`INSERT INTO reach_minutes(minute,tool,measured,a,b,c)
+      VALUES(?,?,1,json_object(?,?),json_object(?,?),json_object(?,?))
+      ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,`+update)
+      .bind(minute,row.tool,...masks.flat(),...masks.flatMap(([word,mask])=>['$.'+word,'$.'+word,mask])));
+  }
+  await db.batch(batch);
+}
+
+function reachEstimate(words,measured) {
+  let occupied=0;
+  for (let bits of words) {
+    while(bits) { bits &= bits-1; occupied++; }
+  }
+  // Linear counting corrects for different addresses lighting the same bit.
+  // With very few empty bits left the correction becomes unreliable.
+  if (!occupied || occupied>=reachSize*0.98) return null;
+  return Math.min(measured,Math.round(-reachSize*Math.log1p(-occupied/reachSize)));
+}
+
+async function readReach(db,start,end,dayMinute,tools) {
+  const column=['a','b','c'][Math.floor(dayMinute/minutesPerDay)%3];
+  // Limit each group to one hour of minute maps. Merge on the Worker only.
+  const query=db.prepare(`SELECT tool,SUM(measured) measured,
+      json_group_array(json(${column})) maps FROM reach_minutes
+      WHERE minute>=? AND minute<? GROUP BY tool,CAST(minute/60 AS INTEGER)`).bind(start,end);
+  const result=await db.batch([...reachMaintenance(db,dayMinute),query]);
+  const maps=new Map();
+  for (const row of result.at(-1).results) {
+    if (!maps.has(row.tool)) maps.set(row.tool,{words:new Uint32Array(reachSize/32),measured:0});
+    const state=maps.get(row.tool);
+    state.measured+=row.measured;
+    for (const map of JSON.parse(row.maps)) {
+      for (const word in map) state.words[Number(word.slice(1))] |= map[word];
+    }
+  }
+  const estimates=[];
+  for (const {tool,views} of tools) {
+    const state=maps.get(tool);
+    if (!state || state.measured>views) continue;
+    estimates.push({tool,measured:state.measured,estimate:reachEstimate(state.words,state.measured)});
+  }
+  return estimates;
+}
+
 async function countEvent(db,row,now) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const fields=[row.tool,row.experiment,row.variant,row.type];
@@ -3446,9 +3528,22 @@ async function stats(db,url,now) {
     "COALESCE(SUM(CASE WHEN tool='site' THEN total ELSE 0 END),0) site, "+
     "COALESCE(SUM(CASE WHEN tool<>'site' THEN total ELSE 0 END),0) tools, "+
     outside+" outside FROM counts WHERE type='pageview'");
+  // Compare equal completed periods. For daily reports of at least three
+  // dates, compare yesterday with the day before, excluding today in progress.
+  const split=rolling ? start+(end-start)/2 : dayOf(new Date(now.getTime()-dayMs));
+  const prior=rolling ? start : dayOf(new Date(now.getTime()-2*dayMs));
+  const dimension=rolling ? 'minute' : 'day';
+  // Reuse the compact, existing per-minute totals. Exclude the shared site
+  // bucket, which can have multiple named page rows in a single minute.
+  const timeline=rolling ? "CASE WHEN tool='site' THEN NULL ELSE json_group_object(minute,total) END" : "NULL";
+  const ranking=db.prepare(`SELECT tool,SUM(total) views,MAX(total) peak,${timeline} timeline,
+    SUM(CASE WHEN ${dimension}>=? AND ${dimension}<? THEN total ELSE 0 END) earlier,
+    SUM(CASE WHEN ${dimension}>=? AND ${dimension}<? THEN total ELSE 0 END) later
+    FROM ${source} AND type='pageview' GROUP BY tool ORDER BY views DESC,tool`)
+    .bind(prior,split,split,end,start,end);
   const results=await db.batch([
     ...maintenance,
-    run("SELECT tool,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY tool ORDER BY views DESC,tool"),
+    ranking,
     rolling ? db.prepare("SELECT CAST((minute-?)/? AS INTEGER) AS slot,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY slot ORDER BY slot").bind(start,slotMinutes,start,end)
       : run("SELECT day,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY day ORDER BY day"),
     run("SELECT experiment,variant,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant ORDER BY experiment,variant"),
@@ -3462,7 +3557,17 @@ async function stats(db,url,now) {
   const first=coverage.results[0].first;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
-  return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const extra={};
+  if (rolling || range.days===1) {
+    // An unavailable estimate must never take the pageview report down.
+    extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
+      rolling?end:minute+1,minute,tools.results).catch(()=>null);
+  }
+  const compare=first!==null && first<=prior && (rolling || range.days>=3);
+  const breakdown=tools.results.filter(r=>r.tool!=='site').map(({tool,peak,earlier,later,timeline})=>
+    ({tool,peak,...(compare?{earlier,later}:{}),...(rolling?{minutes:JSON.parse(timeline)}:{})}));
+  return {body:{...range,available_from,...extra,breakdown,compare,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results.map(({tool,views})=>({tool,views})),
     lifetime:{...all.results[0],requestedAt:now.toISOString()},
     ...series,sitePages:sitePages.results,experiments:experiments.results,cards:cards.results}};
 }
@@ -3662,6 +3767,8 @@ async function handle(request,env,ctx) {
   }
   if (request.method!=='POST') return errorResponse(405,'Unsupported method.');
   const isReport=path==='/report';
+  if (!isReport && (request.headers.get('Sec-GPC')==='1' || request.headers.get('DNT')==='1'))
+    return {status:204};
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
@@ -3676,6 +3783,13 @@ async function handle(request,env,ctx) {
   }
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   await countEvent(db,row,now);
+  // Keep the existing transaction and response independent of the estimate.
+  if (env.TOOL_REACH_KEY) {
+    const work=recordReach(db,row,now,request.headers.get('CF-Connecting-IP'),env.TOOL_REACH_KEY)
+      .catch(()=>{ /* The owner sees how many views were covered. */ });
+    if (ctx?.waitUntil) ctx.waitUntil(work);
+    else await work;
+  }
   return {status:204};
 }
 

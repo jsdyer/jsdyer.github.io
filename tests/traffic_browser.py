@@ -21,6 +21,12 @@ def metrics_fixture(url):
         hours = int(query["hours"][0])
         if hours == 1:
             payload["sitePages"] = []
+            start_minute = int((datetime(2026, 11, 19, 12, 15)-datetime(1970, 1, 1)).total_seconds()//60)
+            payload.update(reach=[{"tool":"nightfinder","estimate":1,"measured":2},
+                                  {"tool":"atip","estimate":1,"measured":1}],
+                           compare=True, breakdown=[{"tool":"nightfinder","peak":2,"earlier":2,"later":1,
+                                                     "minutes":{str(start_minute):2,str(start_minute+50):1}},
+                                                    {"tool":"atip","peak":1,"earlier":0,"later":1}])
         if hours == 2:
             payload["sitePages"].append({"id":"ffffffffffffffff","views":1})
         start = datetime(2026, 11, 19, 13, 15) - timedelta(hours=hours)
@@ -45,11 +51,34 @@ def check_periods(page):
     expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
     expect(page.get_by_label("Tool subject")).to_be_visible()
     period = page.get_by_label("Reporting period")
+    page.get_by_role("button", name="Show 48-hour IP estimates").click()
+    expect(period).to_have_value("48h")
+    expect(page.locator(".reach-scope")).to_contain_text("unavailable")
+    slider = page.locator(".traffic-trend input")
+    slider.press("Home")
+    expect(slider).to_have_value("0")
+    page.locator(".traffic-trend").get_by_role("button", name="Peak", exact=False).click()
+    expect(slider).to_have_value("47")
     for hours in (1, 2, 4, 8, 12):
         period.select_option(f"{hours}h")
         title = "Last 1 hour ·" if hours == 1 else f"Last {hours} hours ·"
         expect(page.locator("#traffic-window")).to_contain_text(title)
         if hours == 1:
+            ranking = page.locator(".traffic-ranking")
+            expect(page.locator(".reach-scope")).to_contain_text("3 of 4")
+            expect(ranking.locator("tbody tr").first).to_contain_text("2 views covered")
+            expect(ranking.locator("tbody tr").first.locator("td").nth(2)).to_have_text("2.0")
+            page.get_by_label("Rank by").select_option("delta")
+            expect(ranking.locator("tbody tr").first).to_contain_text("+1")
+            page.get_by_label("Rank by").select_option("perIp")
+            expect(ranking.locator("tbody tr").first).to_contain_text("Nightfinder")
+            hour = page.get_by_role("button", name="Busiest hour for Nightfinder")
+            hour.click()
+            expect(ranking.locator(".hour-row")).to_contain_text("3 of 3 views (100%)")
+            expect(ranking.get_by_label("Explore Nightfinder by minute")).to_have_value("0")
+            hour.click()
+            expect(ranking.locator(".hour-row")).to_have_count(0)
+            page.get_by_label("Rank by").select_option("views")
             expect(page.locator(".site-traffic summary")).to_contain_text("Page unknown 6")
             expect(page.locator(".site-traffic")).to_contain_text("No page ID saved · 6")
         if hours == 2:

@@ -2,6 +2,19 @@ import {loadRefreshes, matchingRefreshes, refreshFilters, refreshWorkflow, rende
 
 const hub = 'jsdyer.github.io';
 const perPage = 20;
+const watchdogActor = 'jsdyer-coolcode-watchdog[bot]';
+
+export function isWatchdogRun(run) {
+  return run.event === 'workflow_dispatch' && run.actor?.login === watchdogActor;
+}
+
+export function runLabel(run) {
+  if (isWatchdogRun(run)) return 'Watchdog dispatch';
+  if (run.path === '.github/workflows/schedule-guard.yml') return 'Schedule guard · ' + run.event;
+  if (run.event === 'schedule') return 'GitHub schedule';
+  if (run.event === 'workflow_dispatch') return 'Other manual or API dispatch';
+  return run.event;
+}
 
 export function sourceScope(source) {
   const match = /^https:\/\/github\.com\/jsdyer\/([\w.-]+)(?:\/tree\/main\/([\w./-]+))?\/?$/.exec(source);
@@ -97,7 +110,7 @@ export function initializeActivity(sessionSignal) {
   function setup(tools) {
     const scope = select('Project', [['', 'CoolCode catalogue and site'], ...tools.slice()
       .sort((a,b) => a.title.localeCompare(b.title)).map(t => [t.id, t.title])]);
-    const kind = select('History', [['journal','Catalogue refresh journal'], ['runs','Workflow runs'], ['commits','Source changes'],
+    const kind = select('History', [['journal','Catalogue refresh journal'], ['runs','Workflow runs'], ['watchdog','Watchdog dispatches'], ['commits','Source changes'],
       ['catalogue','Catalogue changes'], ['lineups','Featured lineup changes']]);
     const outcomes = select('Show runs', [['','All outcomes'], ['failure','Failures'], ['cancelled','Cancelled']]);
     const filter = select('Refresh results', refreshFilters);
@@ -120,7 +133,9 @@ export function initializeActivity(sessionSignal) {
       warnings.append(list);
     }
     const note = node('p', 'Each catalogue refresh checks the dates and counts published by the tools. Choose “Data changes to review” for missing counts, conflicting totals, earlier dates or large drops. These are leads to check against the source. Counts alone can’t verify which records changed.');
-    root.replaceChildren(actions, note, status, results, previous, next, source, warnings);
+    const explanation = node('p', 'GitHub normally starts scheduled jobs. The weekly guard asks GitHub to keep schedules enabled. The VPS watchdog can request a run if a refresh is overdue. This view shows dispatches by the watchdog App for the selected repository. A quiet history can mean GitHub ran on time. Check the private VPS heartbeat separately.');
+    explanation.className='desk-note';
+    root.replaceChildren(actions, note, explanation, status, results, previous, next, source, warnings);
     let page = 1, active, journalCache;
     async function show() {
       active?.abort();
@@ -128,7 +143,8 @@ export function initializeActivity(sessionSignal) {
       const signal = AbortSignal.any([active.signal, sessionSignal]);
       const selected = tools.find(t => t.id === scope.input.value);
       const target = selected ? sourceScope(selected.source) : {repo:hub, path:''};
-      const mode = kind.input.value, runs = mode === 'runs';
+      const mode = kind.input.value, watchdog = mode === 'watchdog', runs = mode === 'runs' || watchdog;
+      explanation.hidden = !watchdog;
       const central = mode === 'lineups' || mode === 'catalogue';
       const journal = mode === 'journal';
       outcomes.wrapper.hidden = !runs;
@@ -166,18 +182,25 @@ export function initializeActivity(sessionSignal) {
       const path = mode === 'lineups' ? 'data/featured.json' : mode === 'catalogue' ? 'data/tools.json' : target?.path;
       const params = new URLSearchParams({per_page:String(perPage),page:String(page)});
       if (runs && outcomes.input.value) params.set('status',outcomes.input.value);
+      if (watchdog) {
+        params.set('actor',watchdogActor);
+        params.set('event','workflow_dispatch');
+      }
       if (!runs && path) params.set('path',path);
-      source.append(link('Open history on GitHub', web + (runs ? '/actions' : '/commits/HEAD/' + (path || ''))));
+      const history = watchdog ? '/actions?query=' + encodeURIComponent('actor:' + watchdogActor + ' event:workflow_dispatch') :
+        runs ? '/actions' : '/commits/HEAD/' + (path || '');
+      source.append(link('Open history on GitHub', web + history));
       status.textContent = 'Loading history…';
       try {
         const data = await json(api + (runs ? '/actions/runs?' : '/commits?') + params, signal);
         if (signal.aborted) return;
         const rows = runs ? data.workflow_runs : data;
+        if (watchdog && !rows.every(isWatchdogRun)) throw Error('GitHub returned unfiltered runs. Check the linked history.');
         for (const row of rows) {
           const item = node('li');
           if (runs) {
             const outcome = row.conclusion || row.status;
-            item.append(link(row.name || row.display_title, row.html_url), ' · ' + outcome + ' · ' + row.event +
+            item.append(link(row.name || row.display_title, row.html_url), ' · ' + outcome + ' · ' + runLabel(row) +
               ' · ' + row.created_at + (row.run_attempt > 1 ? ' · attempt ' + row.run_attempt : ''));
           } else {
             item.append(link(row.commit.message.split('\n')[0], row.html_url), ' · ' + row.commit.committer.date);
@@ -206,7 +229,7 @@ export function initializeActivity(sessionSignal) {
         status.textContent = (rows.length ? 'Page ' + page + ' · ' + rows.length + ' entries.' : 'No entries on this page.') +
           (runs ? ' Times are UTC. A successful job can find unchanged data. Open a run for its steps and logs.' : ' Open a commit for its file changes.') +
           (runs && target?.path ? ' This tool shares the catalogue repository. Workflow results cover the whole repository.' : '');
-        next.disabled = runs ? page * perPage >= (outcomes.input.value ? Math.min(1000, data.total_count) : data.total_count) : rows.length < perPage;
+        next.disabled = runs ? page * perPage >= (watchdog || outcomes.input.value ? Math.min(1000, data.total_count) : data.total_count) : rows.length < perPage;
       } catch (error) {
         if (!signal.aborted) status.textContent = error.message;
       } finally {
