@@ -70,9 +70,9 @@
     "url": "https://github.com/jsdyer/apiarchaeology/commit/483ba8dd8ce059d7d2c980dcf06ed92e37580ea2"
   },
   "applianceplate": {
-    "date": "2026-12-22",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/applianceplate/commit/440ab1b7dcb2c91c86b07b8a09381b20d7c60a4e"
+    "date": "2026-12-23",
+    "path": "web/benchmarks/benchmarks.css",
+    "url": "https://github.com/jsdyer/applianceplate/commit/5748274db02c2b2a8907da469e491a45fb070932"
   },
   "arcadechronicle": {
     "date": "2026-12-18",
@@ -726,6 +726,11 @@
     "path": "web/analysis.mjs",
     "url": "https://github.com/jsdyer/evidencelab/commit/78e3e13e6dc225de2e2d4f4cc143586f9e70fc62"
   },
+  "evreceipts": {
+    "date": "2026-12-23",
+    "path": "web/style.css",
+    "url": "https://github.com/jsdyer/evreceipts/commit/c63f8b9c96eac1853b76f590ac49d68fef576bab"
+  },
   "expensereceipt": {
     "date": "2026-12-20",
     "path": "scripts/build.py",
@@ -1029,9 +1034,9 @@
     "url": "https://github.com/jsdyer/housing-pulse/commit/3efcdf7da55d6d21c2b0a27e0c145a6dbe1e57f2"
   },
   "iceweeks": {
-    "date": "2026-12-20",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/iceweeks/commit/841aaeff8bb0f1fc9d719a5af200ddf93a2b797c"
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/iceweeks/commit/9a78916a27b43fce0a3f2b521e6e3a025b349a39"
   },
   "illusionlab": {
     "date": "2026-12-20",
@@ -1884,9 +1889,9 @@
     "url": "https://github.com/jsdyer/salestax/commit/b2731fa117b9b03209562b34ccede8cdf5e778dd"
   },
   "salmonlines": {
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "path": "scripts/profiles.py",
-    "url": "https://github.com/jsdyer/salmonlines/commit/1b6c22fa5c7b3b8724e6af7e475880a8d388c1f1"
+    "url": "https://github.com/jsdyer/salmonlines/commit/cc5a7a706c926a3cc7be53b78ea6bbfd923ded05"
   },
   "sameflight": {
     "date": "2026-12-21",
@@ -1942,6 +1947,11 @@
     "date": "2026-12-20",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/scorecard/commit/f13bce615aaa8d5526fbbcd134e6abbdb0b94e2b"
+  },
+  "screencredits": {
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/screencredits/commit/cff01adc7df6beab69f45c72b20c1cd356ae4931"
   },
   "screenplaces": {
     "date": "2026-12-06",
@@ -2024,9 +2034,9 @@
     "url": "https://github.com/jsdyer/skilloverlap/commit/6234207c05e6f124b64f0f6f9d588feda5fd67a3"
   },
   "skyarchive": {
-    "date": "2026-12-21",
-    "path": "web/comparison.mjs",
-    "url": "https://github.com/jsdyer/skyarchive/commit/87b17a578cbc9aca2d3896ad38cd03f403006243"
+    "date": "2026-12-23",
+    "path": "scripts/neossat.py",
+    "url": "https://github.com/jsdyer/skyarchive/commit/a91334cc419c6501bb735a1dda9242ee374f89f8"
   },
   "skygeometry": {
     "date": "2026-12-14",
@@ -2047,6 +2057,11 @@
     "date": "2026-12-21",
     "path": "scripts/profiles.py",
     "url": "https://github.com/jsdyer/snowcourses/commit/1eeb68dbfa81ede5e740eb0e0d28bea056eaeb99"
+  },
+  "soldfor": {
+    "date": "2026-12-23",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/soldfor/commit/296928389590321f290f89815138ef25fe76637d"
   },
   "spectrum-explorer": {
     "date": "2026-12-22",
@@ -2348,7 +2363,7 @@
   "waystation": {
     "date": "2026-12-14",
     "path": "tools/waystation/internal/viewer/static/app.js",
-    "through": "c3d36e8ab991f9975ad8b5f460181ca3ef331405",
+    "through": "060da2cfd66ce55104c125cb7a5fc6a6fcfeb59f",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/819c8958935dfc346f2498a741d5d828089eae1d"
   },
   "weatherarchive": {

@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-23T03:29:20Z",
+  "checked": "2026-12-23T07:26:03Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-23T03:29:20Z",
+      "ok": "2026-12-23T07:26:03Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-8da2a563eb99443e67",
+      "tool": "dockdiary",
+      "when": "2026-12-23T06:51:07Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Yonge St / St. Clair Ave went from 0 to 10 available bikes",
+      "detail": "Dec 23 at 00:51 EST · 0 bikes, 16 return spaces. Dec 23 at 01:51 EST · 10 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=40ab7c6b1ff67603bd8bd2a3a83a4f7b#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-23T07:26:03Z"
+    },
+    {
+      "id": "item-b2fc6b902780c6021c",
+      "tool": "dockdiary",
+      "when": "2026-12-23T04:51:09Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Robson & Granville went from 0 to 15 available bikes",
+      "detail": "Dec 22 at 20:50 MST · 0 bikes, 23 return spaces. Dec 22 at 21:51 MST · 15 bikes, 9 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=6ddeafa873279951630a00191333c45d#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-23T07:26:03Z"
+    },
     {
       "id": "item-72cfa0837a17223402",
       "tool": "borderpulse",
@@ -1073,19 +1099,6 @@
       "first": "2026-12-16T21:30:09Z"
     },
     {
-      "id": "item-411986e81d420e922c",
-      "tool": "dockdiary",
-      "when": "2026-12-16T19:48:52Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Duke / Nazareth went from 0 to 27 available return spaces",
-      "detail": "Dec 16 at 13:49 EST · 37 bikes, 0 return spaces. Dec 16 at 14:48 EST · 10 bikes, 27 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=42dc8ba2d4e836ca6cc2a453202c539c#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-16T21:30:09Z"
-    },
-    {
       "id": "item-08ef3eae2d79f0ff02",
       "tool": "hotspotledger",
       "when": "2026-12-16T19:36:00Z",
@@ -1110,6 +1123,19 @@
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-0070430905515967c3",
+      "tool": "dockdiary",
+      "when": "2026-12-16T16:54:12Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Bute & Barclay went from 0 to 17 available bikes",
+      "detail": "Dec 16 at 08:48 MST · 0 bikes, 29 return spaces. Dec 16 at 09:54 MST · 17 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=5a34495280727a5b50b9aa41e14e9a16#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-23T07:26:03Z"
     },
     {
       "id": "item-7eaac04e4b8962cf3a",
@@ -5027,6 +5053,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-23",
+      "title": "The Missing Corpse in SNR G156.2+5.7",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+      "credit": "Beman Astrophotography",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png"
+    },
+    {
       "date": "2026-12-22",
       "title": "Stars Dance and Sing with Gaia",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
@@ -5129,14 +5163,6 @@
       "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "Gaia Discovers Thousands of Potential Exoplanets",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
-      "credit": "ESA/Gaia/DPAC; Acknowledgement: Patryk Kropacz (Adam Mickiewicz University, Poznań), Lukasz Wyrzykowski (Astronomical Observatory, University of Warsaw, Poland/NCBJ, Warsaw, Poland)",
-      "video": true,
-      "photo": ""
     }
   ]
 }
