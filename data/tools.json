@@ -6554,7 +6554,10 @@
     "task_label": "Parks Canada Booking Dates and Nova Scotia Campsite History",
     "result_directory": {
       "path": "parks/",
-      "title": "Nova Scotia campground booking histories by park and arrival month"
+      "title": "Nova Scotia campground booking histories by park and arrival month",
+      "additional_paths": [
+        "plan/"
+      ]
     },
     "dataset": {
       "title": "Nova Scotia provincial park camping reservation histories",
@@ -7771,7 +7774,8 @@
       "path": "junctions/",
       "title": "Langley intersection crash histories around completed road projects",
       "additional_paths": [
-        "new-westminster/"
+        "new-westminster/",
+        "roads/"
       ]
     },
     "use_cases": [
