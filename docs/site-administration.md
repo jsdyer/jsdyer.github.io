@@ -249,6 +249,7 @@ each province marked as retained, even if the overall build passed.
 Grid Pulse reuses a two-table AESO capture only within the same UTC and Alberta calendar dates.
 Beach Sheet compares its Metro Vancouver check date to the archived series
 and reports a retained copy even when the other cities refresh.
+Bike Counts reports which municipal counts came from an earlier check, separately from the Burrard weather comparison and bike-share archive. School Compass shows the last verified Alberta directory date when the publisher returns HTTP 503 and other regions update. The monitor checks the published record total and oldest retrieval time before displaying that result. In both cases, a retained copy needs attention even if GitHub passed and the overall timestamp is recent.
 These rules keep the original check dates and published age limits.
 
 Gambling Regulator Watch lists the registers that kept earlier records and

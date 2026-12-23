@@ -27,6 +27,47 @@ class HTTP:
 
 class OutcomeTests(unittest.TestCase):
 
+    def test_green_publication_does_not_hide_earlier_city_or_school_sources(self):
+        class Reader(HTTP):
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    return self.document
+                return super().request(method, path, **kwargs)
+
+        http = Reader()
+        def read(slug, path, previous=None):
+            url = f'https://coolcode.ca/{slug}/data/{path}.json'
+            target = dict(TARGET, repo='jsdyer/' + slug,
+                          workflow='pages.yml' if slug == 'schoolcompass' else 'refresh.yml',
+                          freshness=[dict(TARGET['freshness'][0],url=url,precision='date' if slug=='bikecounts' else 'timestamp',
+                                          max_age_seconds=172800)])
+            return observe(target, [], NOW, http, previous=previous)
+
+        places = {k: dict(checked_at='2026-11-24', retained=False) for k in ('halifax','montreal','vancouver')}
+        http.document = dict(checked_at='2026-11-24', cities=places)
+        initial = read('bikecounts','index')
+        self.assertEqual(initial['status'], 'checked')
+        places['vancouver'].update(checked_at='2026-11-12',retained=True)
+        row = read('bikecounts','index', initial)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_checks'], [dict(area='Vancouver', checked_at='2026-11-12')])
+        places['vancouver']['retained'] = 'false'
+        self.assertTrue(read('bikecounts','index')['output']['source_status_error'])
+
+        alberta = dict(id='ab-schools', records=2, retrieved_at='2026-11-24T08:30:00Z')
+        current = dict(id='bc-schools', records=1, retrieved_at='2026-11-24T11:36:00Z')
+        http.document = dict(checked_at=alberta['retrieved_at'], records=3, sources=[alberta,current])
+        alberta['retained'] = dict(attempted_at='2026-11-24T11:36:00Z',http_status=503)
+        row = read('schoolcompass','status')
+        self.assertEqual(row['output']['status'], 'recent')
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_checks'], [dict(area='Alberta schools', checked_at=alberta['retrieved_at'])])
+        http.document['records'] = 1
+        self.assertTrue(read('schoolcompass','status')['output']['source_status_error'])
+        http.document['records'] = 3
+        alberta.pop('retained')
+        self.assertEqual(read('schoolcompass','status',row)['output']['retained_checks'], [])
+
     def test_shared_reads_use_verified_metadata_and_reject_ambiguous_input(self):
         from threading import Event
         from unittest.mock import Mock, patch

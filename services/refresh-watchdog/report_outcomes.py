@@ -716,7 +716,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    needs_document = (repo, workflow) in {('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/beachsheet', 'montevideo.yml'),
+    needs_document = (repo, workflow) in {('jsdyer/bikecounts', 'refresh.yml'), ('jsdyer/schoolcompass', 'pages.yml'),
+                                          ('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/beachsheet', 'montevideo.yml'),
                                           ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
                                           ('jsdyer/headlinevault', 'pages.yml'), ('jsdyer/warningreplay', 'pages.yml'),
                                           ('jsdyer/weatherarchive', 'uk.yml'), ('jsdyer/fuelwindow', 'pages.yml')}
@@ -846,6 +847,46 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                     kept.append(dict(area=name, checked_at=wd.stamp(stamp)))
             row['output']['retained_checks'] = kept
         except (wd.SafeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
+    # A green build can publish a mix of previous and current sources. Read
+    # the flags from the same document as the timestamp, even inside the TTL.
+    if (repo, workflow) in {('jsdyer/bikecounts', 'refresh.yml'), ('jsdyer/schoolcompass', 'pages.yml')} and checks:
+        try:
+            kept = []
+            if repo == 'jsdyer/bikecounts':
+                doc = documents.documents['https://coolcode.ca/bikecounts/data/index.json']
+                cities = doc['cities']
+                labels = {'vancouver': 'Vancouver', 'montreal': 'Montréal', 'halifax': 'Halifax'}
+                if set(cities) != set(labels):
+                    raise ValueError('Review changed city coverage')
+                for key, label in labels.items():
+                    source = cities[key]
+                    day = dt.date.fromisoformat(source['checked_at'])
+                    if type(source['retained']) is not bool or day > now.date():
+                        raise ValueError('Invalid city check')
+                    if source['retained']:
+                        kept.append(dict(area=label, checked_at=day.isoformat()))
+            else:
+                doc = documents.documents['https://coolcode.ca/schoolcompass/data/status.json']
+                sources = doc['sources']
+                if (not isinstance(sources, list) or len(set(s['id'] for s in sources)) != len(sources)
+                        or not any(s['id'] == 'ab-schools' for s in sources)
+                        or any(type(s['records']) is not int or s['records'] < 1 for s in sources)
+                        or sum(s['records'] for s in sources) != doc['records']
+                        or min(wd.timestamp(s['retrieved_at']) for s in sources) != wd.timestamp(doc['checked_at'])):
+                    raise ValueError('Inconsistent school directory coverage')
+                for source in sources:
+                    checked = wd.timestamp(source['retrieved_at'])
+                    if checked > now + dt.timedelta(minutes=5):
+                        raise ValueError('Future directory check')
+                    if 'retained' in source:
+                        detail = source['retained']
+                        if (source['id'] != 'ab-schools' or detail['http_status'] != 503
+                                or not checked <= wd.timestamp(detail['attempted_at']) <= now + dt.timedelta(minutes=5)):
+                            raise ValueError('Unverified retained school directory')
+                        kept.append(dict(area='Alberta schools', checked_at=wd.stamp(checked)))
+            row['output'].update(retained_areas=[item['area'] for item in kept], retained_checks=kept)
+        except (KeyError, TypeError, ValueError, OverflowError):
             row['output']['source_status_error'] = True
     if repo == 'jsdyer/corporateghosts' and checks:
         # A successful federal build can still carry an older regional extract.
