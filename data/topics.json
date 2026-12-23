@@ -880,6 +880,14 @@
         "help": "Adjust the delay on the 555 and see which scheduled connections remain at Carvolth or Lougheed."
       },
       {
+        "tool": "webhistory",
+        "label": "When was the Vancouver web crawler busiest?",
+        "help": "Find the busiest 12 hours of the January 2019 crawl. Switch between Vancouver time and UTC to see how a Friday evening in Vancouver falls on Saturday in the archive.",
+        "selection": "?view=timeline#vancouver",
+        "preview": "vancouver-crawl",
+        "fact": "vancouver-overnight"
+      },
+      {
         "tool": "shopfrontdiary",
         "label": "Who occupied a downtown Vancouver storefront?",
         "help": "Start with Hastings or Granville and compare the trade and occupant printed in each edition."
@@ -4396,7 +4404,11 @@
         "tool": "webhistory",
         "label": "How much heavier have web pages become?",
         "help": "Choose Whole page and Median, then pick start and end crawls. Switch to Images or JavaScript to isolate one component. The transfer estimate excludes browser work and connection setup.",
-        "preview": "webhistory"
+        "preview": "webhistory",
+        "field_note": {
+          "slug": "vancouver-web-archive-april-2017",
+          "label": "Why does Vancouver’s 2019 web archive point to April 2017?"
+        }
       },
       {
         "tool": "accessreceipt",

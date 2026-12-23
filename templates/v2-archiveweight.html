@@ -1,0 +1,50 @@
+<section id="dd-archiveweight" role="tabpanel" aria-labelledby="dd-tab-archiveweight" hidden>
+  <div class="xp">
+    <div class="aw-heading">
+      <div><b>Vancouver</b>January 2019</div>
+      <svg viewBox="0 0 294 80" aria-hidden="true">
+        <circle cx="226" cy="32" r="27" fill="#ffae77"/>
+        <path fill="#6d99b7" d="M0 68 40 40 51 42 89 9 120 39 147 20 170 36 189 29 242 49 280 23 294 35V68Z"/>
+        <path fill="#fff5da" d="m67 28 22-19 22 21-15-6-4 5-8-7zm66 2 14-10 17 12-16-6-4 5z"/>
+        <path fill="#355477" d="M1 68 57 45 102 56 137 41 189 54 211 42 241 52 294 32V68Z"/>
+        <path fill="#77dece" d="M27 68V52H39V44H51V68H55V35H63V32H70V68H75V42H91V58H105V39H109V30H118V39H122V68H126V35L140 30V68H143V55H161V46H170V52H175V68Z"/>
+        <path fill="#ffdf9b" d="M92 68V37L84 32V28L94 25V16H96V25L106 28V32L98 37V68Z"/>
+        <path stroke="#18334a" stroke-width="3" stroke-dasharray="3 3" d="M59 39V65M66 39V65M112 44V68M118 44V68M131 37V67M137 37V67M86 30H104"/>
+        <path fill="#fff5da" d="M179 67Q194 62 201 41L203 67Q218 62 225 37L227 67Q241 60 247 35L249 67Q263 60 269 41L271 67Z"/>
+        <path stroke="#7de2d3" stroke-width="2.5" d="M5 68H291M36 74H82M88 74H92M129 74H173M186 74H248M75 79H113M210 79H223"/>
+      </svg>
+    </div>
+    <div class="aw-controls" role="group" aria-label="Measure" hidden>
+      <button type="button" disabled data-measure="count" aria-pressed="true">Count</button>
+      <button type="button" disabled data-measure="bytes" aria-pressed="false">Bytes</button>
+      <button type="button" disabled data-measure="mean" aria-pressed="false">Average</button>
+    </div>
+    <div class="aw-chart">
+      <div class="aw-row"><span>HTML</span><b id="aw-reference">8,852</b></div>
+      <div class="aw-track" aria-hidden="true"><i id="aw-html"></i></div>
+      <div class="aw-row">
+        <select id="aw-format" aria-label="Compare HTML with" disabled>
+          <option value="video">Video</option>
+          <option value="pdf">PDF</option>
+          <option value="image">Image</option>
+          <option value="javascript">JavaScript</option>
+          <option value="css">CSS</option>
+          <option value="font">Font</option>
+          <option value="text">Other text</option>
+          <option value="other">Other</option>
+          <option value="unknown">Unknown</option>
+        </select>
+        <b id="aw-selected">32</b>
+      </div>
+      <div class="aw-track" aria-hidden="true"><i id="aw-other"></i></div>
+    </div>
+    <p class="xp-status" role="status" id="aw-summary">The 32 video responses contain 30.6% more bytes than all 8,852 HTML responses combined.</p>
+  </div>
+  <section class="dd-proof" aria-label="Measuring Vancouver’s web archive">
+    <h3>What counts as a response?</h3>
+    <p>We count saved response records, including redirects and errors. Bytes include any HTTP headers in each response block before compression. Average shows bytes per response. The longer bar always fills the scale.</p>
+    <p>Only totals from the <a href="https://archive-it.org/collections/8849">City of Vancouver Archives</a> crawl appear here.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/webhistory/?view=formats#vancouver">See all formats in Web History</a><a href="https://coolcode.ca/webhistory/vancouver-crawl.json">Crawl totals (JSON)</a></div>
+  </section>
+  <script type="application/json">{{EXAMPLE_DATA}}</script>
+</section>

@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-22",
+  "modified": "2026-12-23",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -4565,6 +4565,18 @@
       "description": "Compare median desktop and mobile page sizes across two crawls, then try the dial-up transfer calculator.",
       "action": "Compare page sizes",
       "alt": "A two-line chart tracks median desktop and mobile page sizes from 2011 to 2026 with totals in kilobytes."
+    },
+    {
+      "id": "vancouver-crawl",
+      "group": "internet",
+      "kind": "time",
+      "href": "/webhistory/?view=timeline#vancouver",
+      "image": "vancouver-crawl.webp",
+      "project": "Web History",
+      "title": "When was Vancouver’s web crawl busiest?",
+      "description": "Slide a 12-hour window across the January 2019 crawl. Switch to a single hour to find the busiest stretch, then compare Vancouver time with UTC.",
+      "action": "Explore the crawl timeline",
+      "alt": "Orange bars mark 4 pm on January 4 to 4 am on January 5 in Vancouver, when the crawler logged 37,859 of its 54,007 responses and revisits."
     },
     {
       "id": "accessreceipt",

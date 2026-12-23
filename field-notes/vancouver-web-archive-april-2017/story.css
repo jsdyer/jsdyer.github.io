@@ -1,0 +1,57 @@
+body {
+  --accent:#17526d;
+  --ground:#112947;
+  --mark:#b3e2ed;
+  --hot:#ffcb73;
+  --wash:#e3f0f2;
+  --first:#ffcb73;
+  --second:repeating-linear-gradient(120deg,#f4946c 0 5px,#8e3d33 5px 7px);
+  --other:#63acbc;
+}
+.share {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.35rem 1.1rem;
+  margin:1rem 0;
+  font-size:clamp(1rem,2.8vw,1.4rem);
+}
+.share strong {
+  font:500 clamp(2.5rem,6vw,4.25rem)/1.1 var(--serif);
+  letter-spacing:-.04em;
+}
+.strip {
+  height:2.5rem;
+  display:flex;
+  position:relative;
+  margin:1.3rem 0;
+}
+.strip::after {
+  content:"";
+  position:absolute;
+  inset:-.4rem auto -.4rem 50%;
+  border-left:2px solid white;
+  box-shadow:0 0 0 1px var(--ground);
+}
+.strip i:first-child, .keyline div:first-child dt::before {background:var(--first)}
+.strip i:nth-child(2), .keyline div:nth-child(2) dt::before {background:var(--second)}
+.strip i:last-child, .keyline div:last-child dt::before {background:var(--other)}
+.keyline {display:flex;justify-content:space-between;gap:.5rem;font-size:1rem}
+.keyline dt::before {
+  content:"";
+  display:inline-block;
+  width:.9rem;
+  height:.9rem;
+  margin-right:.5rem;
+  vertical-align:-.04rem;
+}
+.keyline dd {font:600 1.25rem/1.6 var(--mono);margin-left:1.4rem}
+summary:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:38rem) {
+  .keyline {display:grid;grid-template-columns:minmax(0,1fr);font-size:.92rem}
+  .keyline div {display:flex;align-items:baseline;justify-content:space-between;gap:.7rem}
+  .keyline dd {margin:0;font-size:1rem}
+}
+@media (forced-colors: active) {
+  .strip i {border:1px solid CanvasText}
+}

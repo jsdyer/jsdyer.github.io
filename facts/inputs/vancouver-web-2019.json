@@ -1,0 +1,481 @@
+{
+  "checksumsVerified": true,
+  "collection": 8849,
+  "compressedBytes": 7128315372,
+  "distinctHttpTargets": 53041,
+  "fileCount": 15,
+  "files": [
+    {
+      "compressedBytes": 241693475,
+      "datedRevisits": 1458,
+      "file": 1,
+      "group": 1,
+      "pre2019": 1160,
+      "recordTypes": {
+        "metadata": 4959,
+        "request": 4959,
+        "response": 3652,
+        "revisit": 1458,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 1033724389,
+      "datedRevisits": 8452,
+      "file": 2,
+      "group": 1,
+      "pre2019": 7963,
+      "recordTypes": {
+        "metadata": 11382,
+        "request": 11382,
+        "response": 3143,
+        "revisit": 8452,
+        "warcinfo": 1
+      },
+      "segment": 1
+    },
+    {
+      "compressedBytes": 1016383107,
+      "datedRevisits": 13228,
+      "file": 3,
+      "group": 1,
+      "pre2019": 11817,
+      "recordTypes": {
+        "metadata": 19125,
+        "request": 19125,
+        "response": 6289,
+        "revisit": 13228,
+        "warcinfo": 1
+      },
+      "segment": 2
+    },
+    {
+      "compressedBytes": 68067751,
+      "datedRevisits": 4266,
+      "file": 4,
+      "group": 1,
+      "pre2019": 2555,
+      "recordTypes": {
+        "metadata": 4844,
+        "request": 4844,
+        "response": 592,
+        "revisit": 4266,
+        "warcinfo": 1
+      },
+      "segment": 3
+    },
+    {
+      "compressedBytes": 114642693,
+      "datedRevisits": 324,
+      "file": 5,
+      "group": 2,
+      "pre2019": 322,
+      "recordTypes": {
+        "metadata": 680,
+        "request": 680,
+        "response": 360,
+        "revisit": 324,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 732827,
+      "datedRevisits": 95,
+      "file": 6,
+      "group": 2,
+      "pre2019": 95,
+      "recordTypes": {
+        "metadata": 103,
+        "request": 103,
+        "response": 8,
+        "revisit": 95,
+        "warcinfo": 1
+      },
+      "segment": 1
+    },
+    {
+      "compressedBytes": 719867,
+      "datedRevisits": 162,
+      "file": 7,
+      "group": 3,
+      "pre2019": 160,
+      "recordTypes": {
+        "metadata": 166,
+        "request": 166,
+        "response": 7,
+        "revisit": 162,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 81908351,
+      "datedRevisits": 1364,
+      "file": 8,
+      "group": 4,
+      "pre2019": 1360,
+      "recordTypes": {
+        "metadata": 1485,
+        "request": 1485,
+        "response": 123,
+        "revisit": 1364,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 1002195978,
+      "datedRevisits": 1290,
+      "file": 9,
+      "group": 5,
+      "pre2019": 1255,
+      "recordTypes": {
+        "metadata": 1866,
+        "request": 1866,
+        "response": 583,
+        "revisit": 1290,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 1032049352,
+      "datedRevisits": 279,
+      "file": 10,
+      "group": 5,
+      "pre2019": 277,
+      "recordTypes": {
+        "metadata": 571,
+        "request": 571,
+        "response": 295,
+        "revisit": 279,
+        "warcinfo": 1
+      },
+      "segment": 1
+    },
+    {
+      "compressedBytes": 669370634,
+      "datedRevisits": 86,
+      "file": 11,
+      "group": 5,
+      "pre2019": 85,
+      "recordTypes": {
+        "metadata": 391,
+        "request": 391,
+        "response": 306,
+        "revisit": 86,
+        "warcinfo": 1
+      },
+      "segment": 2
+    },
+    {
+      "compressedBytes": 23178628,
+      "datedRevisits": 32,
+      "file": 12,
+      "group": 5,
+      "pre2019": 24,
+      "recordTypes": {
+        "metadata": 239,
+        "request": 239,
+        "response": 207,
+        "revisit": 32,
+        "warcinfo": 1
+      },
+      "segment": 3
+    },
+    {
+      "compressedBytes": 1332720860,
+      "datedRevisits": 2746,
+      "file": 13,
+      "group": 6,
+      "pre2019": 1381,
+      "recordTypes": {
+        "metadata": 4554,
+        "request": 4554,
+        "response": 1815,
+        "revisit": 2746,
+        "warcinfo": 1
+      },
+      "segment": 0
+    },
+    {
+      "compressedBytes": 507237326,
+      "datedRevisits": 207,
+      "file": 14,
+      "group": 6,
+      "pre2019": 207,
+      "recordTypes": {
+        "metadata": 1057,
+        "request": 1057,
+        "response": 855,
+        "revisit": 207,
+        "warcinfo": 1
+      },
+      "segment": 1
+    },
+    {
+      "compressedBytes": 3690134,
+      "datedRevisits": 1765,
+      "file": 15,
+      "group": 6,
+      "pre2019": 1755,
+      "recordTypes": {
+        "metadata": 1780,
+        "request": 1780,
+        "response": 18,
+        "revisit": 1765,
+        "warcinfo": 1
+      },
+      "segment": 2
+    }
+  ],
+  "job": 725731,
+  "publishedExampleMatches": [
+    1
+  ],
+  "recordTypes": {
+    "metadata": 53202,
+    "request": 53202,
+    "response": 18253,
+    "revisit": 35754,
+    "warcinfo": 15
+  },
+  "recordsByDayUTC": {
+    "2019-01-02": 21633,
+    "2019-01-03": 23948,
+    "2019-01-04": 1741,
+    "2019-01-05": 113104
+  },
+  "recordsWithoutValidDate": 0,
+  "responseBlockBytesByFormat": {
+    "css": 14924919,
+    "font": 181575,
+    "html": 893468840,
+    "image": 168846696,
+    "javascript": 53288326,
+    "other": 38320950,
+    "pdf": 6125377747,
+    "text": 1096828,
+    "unknown": 298649,
+    "video": 1166646951
+  },
+  "responseFormats": {
+    "css": 117,
+    "font": 2,
+    "html": 8852,
+    "image": 1334,
+    "javascript": 211,
+    "other": 261,
+    "pdf": 4030,
+    "text": 2503,
+    "unknown": 911,
+    "video": 32
+  },
+  "responseStatus": {
+    "200": 12657,
+    "204": 194,
+    "301": 928,
+    "302": 396,
+    "303": 19,
+    "304": 2,
+    "308": 1,
+    "400": 5,
+    "401": 1,
+    "403": 2465,
+    "404": 773,
+    "500": 6,
+    "505": 1,
+    "unknown": 805
+  },
+  "responsesAndRevisitsByHourUTC": {
+    "2019-01-02T20": 4337,
+    "2019-01-02T21": 989,
+    "2019-01-02T22": 1118,
+    "2019-01-02T23": 825,
+    "2019-01-03T00": 1470,
+    "2019-01-03T01": 30,
+    "2019-01-03T02": 200,
+    "2019-01-03T03": 2514,
+    "2019-01-03T04": 179,
+    "2019-01-03T05": 22,
+    "2019-01-03T06": 13,
+    "2019-01-03T07": 11,
+    "2019-01-03T08": 17,
+    "2019-01-03T09": 20,
+    "2019-01-03T10": 22,
+    "2019-01-03T11": 20,
+    "2019-01-03T12": 20,
+    "2019-01-03T13": 20,
+    "2019-01-03T14": 22,
+    "2019-01-03T15": 20,
+    "2019-01-03T16": 20,
+    "2019-01-03T17": 20,
+    "2019-01-03T18": 1174,
+    "2019-01-03T19": 637,
+    "2019-01-03T20": 1230,
+    "2019-01-03T21": 260,
+    "2019-01-03T22": 51,
+    "2019-01-03T23": 25,
+    "2019-01-04T00": 24,
+    "2019-01-04T01": 18,
+    "2019-01-04T02": 16,
+    "2019-01-04T03": 29,
+    "2019-01-04T04": 23,
+    "2019-01-04T05": 20,
+    "2019-01-04T06": 46,
+    "2019-01-04T07": 21,
+    "2019-01-04T08": 22,
+    "2019-01-04T09": 20,
+    "2019-01-04T10": 22,
+    "2019-01-04T11": 22,
+    "2019-01-04T12": 22,
+    "2019-01-04T13": 28,
+    "2019-01-04T14": 40,
+    "2019-01-04T15": 24,
+    "2019-01-04T16": 16,
+    "2019-01-04T17": 11,
+    "2019-01-04T18": 12,
+    "2019-01-04T19": 16,
+    "2019-01-04T20": 36,
+    "2019-01-04T21": 20,
+    "2019-01-04T22": 21,
+    "2019-01-04T23": 78,
+    "2019-01-05T00": 793,
+    "2019-01-05T01": 6021,
+    "2019-01-05T02": 1389,
+    "2019-01-05T03": 3484,
+    "2019-01-05T04": 2318,
+    "2019-01-05T05": 1755,
+    "2019-01-05T06": 4049,
+    "2019-01-05T07": 5493,
+    "2019-01-05T08": 4103,
+    "2019-01-05T09": 4709,
+    "2019-01-05T10": 3337,
+    "2019-01-05T11": 408,
+    "2019-01-05T12": 31,
+    "2019-01-05T13": 29,
+    "2019-01-05T14": 30,
+    "2019-01-05T15": 30,
+    "2019-01-05T16": 29,
+    "2019-01-05T17": 30,
+    "2019-01-05T18": 30,
+    "2019-01-05T19": 30,
+    "2019-01-05T20": 16
+  },
+  "responsesAndRevisitsByScheme": {
+    "http": 4756,
+    "https": 48446,
+    "otherOrMissing": 805
+  },
+  "responsesAndRevisitsWithoutHour": 0,
+  "revisitAgeDays": {
+    "1-7": 460,
+    "31-90": 3148,
+    "366+": 20082,
+    "91-365": 7186,
+    "sameDay": 4878
+  },
+  "revisitDates": {
+    "2017-04-20": 11033,
+    "2017-04-21": 6447,
+    "2017-08-17": 1405,
+    "2017-08-18": 312,
+    "2017-10-19": 532,
+    "2017-10-20": 353,
+    "2018-01-08": 440,
+    "2018-01-09": 1166,
+    "2018-04-03": 785,
+    "2018-04-04": 833,
+    "2018-07-11": 1436,
+    "2018-07-12": 2526,
+    "2018-10-09": 885,
+    "2018-10-10": 2263,
+    "2019-01-02": 1134,
+    "2019-01-03": 944,
+    "2019-01-05": 3260
+  },
+  "revisitIDs": {
+    "duplicateRecordIDs": 0,
+    "filePairs": {
+      "1": {
+        "1": 295,
+        "7": 1,
+        "9": 2
+      },
+      "2": {
+        "1": 148,
+        "2": 336,
+        "9": 1,
+        "13": 3,
+        "14": 1
+      },
+      "3": {
+        "1": 182,
+        "2": 653,
+        "3": 568,
+        "9": 2,
+        "11": 1,
+        "13": 5
+      },
+      "4": {
+        "1": 4,
+        "2": 1664,
+        "3": 3,
+        "4": 27,
+        "11": 10,
+        "13": 3
+      },
+      "5": {
+        "1": 2
+      },
+      "7": {
+        "7": 2
+      },
+      "8": {
+        "8": 1,
+        "13": 3
+      },
+      "9": {
+        "1": 2,
+        "9": 24,
+        "13": 9
+      },
+      "10": {
+        "9": 2
+      },
+      "11": {
+        "11": 1
+      },
+      "12": {
+        "2": 8
+      },
+      "13": {
+        "9": 13,
+        "13": 1352
+      },
+      "15": {
+        "2": 1,
+        "13": 9
+      }
+    },
+    "matches": {
+      "idNotInSet": 12936,
+      "noRefersToID": 17480,
+      "otherFile": 2732,
+      "sameFile": 2606
+    },
+    "recordsWithoutID": 0
+  },
+  "revisitResponseDigestOverlap": {
+    "noMatchingResponse": 29471,
+    "otherFilesOnly": 2901,
+    "sameFileIncludingBoth": 3382
+  },
+  "schema": 1,
+  "seedGroups": 6,
+  "totalRecords": 160426,
+  "truncatedRecords": 35756,
+  "undatedRevisits": {}
+}

@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "vancouver-web": "Why does a January 2019 web crawl point back to 2017? Follow the dates, find the busiest 12 hours and compare 32 video responses with 8,852 HTML responses.",
     "nova-scotia-ferries": "Compare two Cape Breton crossings, check the unit at Petit Passage and see what changed between a ferry budget and its forecast.",
     "five-comparisons": "Compare a second rain barrel, two stellar spectra, two Canada Day temperatures, a rendering job and a budget with a surprise bill.",
     "five-to-try": "Fit a lighthouse on your palm, track a highway project, price a fridge repair, check a GameCube cable and follow a ghost story to its setting.",
@@ -125,8 +126,9 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("five-to-try", "travel-records", "nunavut-basket", "public-snapshots", "data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
+SPOTLIGHT = ("vancouver-web", "five-to-try", "travel-records", "nunavut-basket", "public-snapshots", "data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
 TOPIC_STARTERS = {
+    "vancouver-web": "vancouver-april",
     "lightkeepers": "keepers-work",
     "transit-timing": "transit-timing-bridge",
     "storm-internet": "storm-internet-fiona",
@@ -495,6 +497,11 @@ def landing(collections, featured, shelf=""):
 
 def record_paths(slug, collections, answers):
     """Connect each record collection to its explanation and the other two quizzes."""
+    if slug == "vancouver-web":
+        return ('<nav class="trail" aria-label="Explore Vancouver’s web archive">'
+                '<a href="/field-notes/vancouver-web-archive-april-2017/">Why two days in April matter</a> · '
+                '<a href="/archiveweight/">Compare formats by count and size</a> · '
+                '<a href="/webhistory/#vancouver">Explore all 15 files</a></nav>')
     if slug == "processing-times":
         return '<p><a href="/field-notes/ircc-processing-times-by-country/">Compare all four estimates for your application location</a></p>'
     series = {"committee-hearings": "train-reliability", "heritage-photos": "cape-spear-two-lighthouses",

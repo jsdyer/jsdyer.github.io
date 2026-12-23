@@ -62,7 +62,8 @@ def check_fresh_visuals(browser, base):
         page.close()
     static = browser.new_page(java_script_enabled=False)
     try:
-        for slug, reading in [('perspective', '1×'), ('fixorreplace', '$40 less'), ('crossingclock', '86.83%')]:
+        for slug, reading in [('perspective', '1×'), ('fixorreplace', '$40 less'), ('crossingclock', '86.83%'),
+                              ('archiveweight', '30.6%')]:
             static.goto(base + '/' + slug + '/')
             panel = static.locator('#dd-' + slug)
             expect(panel).to_be_visible()
@@ -87,6 +88,22 @@ def check_new_explorers(browser, base):
 
     try:
         page.goto(base + '/')
+        open_experiment('archiveweight')
+        expect(page.locator('#aw-reference')).to_have_text('8,852')
+        expect(page.locator('#aw-selected')).to_have_text('32')
+        page.press('#dd-archiveweight [data-measure=bytes]', 'Enter')
+        expect(page.locator('#aw-selected')).to_have_text('1,166,646,951 B')
+        expect(page.locator('#aw-summary')).to_contain_text('30.6% more')
+        page.click('#dd-archiveweight [data-measure=mean]')
+        expect(page.locator('#aw-selected')).to_have_text('36,457,717 B')
+        expect(page.locator('#aw-summary')).to_contain_text('361.2 times')
+        page.select_option('#aw-format', 'pdf')
+        expect(page.locator('#aw-selected')).to_have_text('1,519,945 B')
+        page.click('#dd-archiveweight [data-measure=count]')
+        expect(page.locator('#aw-selected')).to_have_text('4,030')
+        expect(page.locator('#dd-archiveweight .dd-proof-links a').first).to_have_attribute(
+            'href', 'https://coolcode.ca/webhistory/?view=formats#vancouver')
+
         open_experiment('phoneline')
         expect(page.locator('#du-percent')).to_have_text('75%')
         page.select_option('#du-speed','28800')

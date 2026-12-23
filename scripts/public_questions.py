@@ -8,7 +8,7 @@ BASE = "/facts/questions/"
 TOPICS = {
     "Immigration and citizenship": "lmia",
     "Costs, education and careers": "nunavut-basket tuition research-awards fees-and-thresholds rental-inflation importers export-markets msb schools product-origins",
-    "Internet and infrastructure": "broadband early-internet early-web exchanges fediverse internet-paths linux-images npm-releases power route-history storm-internet locks",
+    "Internet and infrastructure": "vancouver-web broadband early-internet early-web exchanges fediverse internet-paths linux-images npm-releases power route-history storm-internet locks",
     "Space, weather and the ground": "felt fire-perimeters fireballs flybys forecast gravitational-waves impact-structures orion snow sunlight",
     "Maps and movement": "nova-scotia-ferries travel-records airports aviation-reports border-waits bridges buses flight-decisions harbour lightkeepers postmarks road-reports toronto-maps transit-timing winterroads wrecks",
     "How statistics work": "public-snapshots ages canada-ca homepage-requests virus-peaks",

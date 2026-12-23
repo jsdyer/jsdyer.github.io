@@ -4,6 +4,12 @@ Search across subjects by tool name, publisher, place or wording on the facts in
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Vancouver’s web archive
+
+[Five questions](https://coolcode.ca/facts/vancouver-web/) and the [format comparison](https://coolcode.ca/archiveweight/) use a single public aggregate from the City of Vancouver Archives, [Archive-It collection 8849](https://archive-it.org/collections/8849), January 2–5, 2019 UTC. The [Field Note](https://coolcode.ca/field-notes/vancouver-web-archive-april-2017/) compares two different denominators for references to April 2017.
+
+Run `python3 -m unittest discover -s tests -p 'test_vancouver_web*.py'` to check answers and evidence offline. To verify the saved edition, compare `facts/inputs/vancouver-web-2019.json` byte for byte with [the pinned Web History summary](https://github.com/jsdyer/webhistory/blob/98687e448bb22ecfe66bd3038056d9fdd6702f81/web/vancouver-crawl.json). Only aggregate data belongs here. Keep archive files, captured material and individual record details local. For a later crawl, create a separate edition and review the time zone, denominators, format labels, hyperlinks and new quiz choices before publishing. Build with `python3 scripts/build.py` and check the quiz, shared fact and explorer on mobile and desktop before publishing via the main Pages workflow.
+
 ## Blue Jays and Expos
 
 [Three baseball questions](https://coolcode.ca/facts/ballgames/) use four games from the [Retrosheet regular-season logs](https://www.retrosheet.org/gamelogs/index.html) and two venue rows from the [ballpark directory](https://www.retrosheet.org/ballparks.zip). Open the game in Ballpark Diary to see the inning scores, attendance and starters. The home club and the city hosting the game can differ.

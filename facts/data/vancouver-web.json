@@ -1,0 +1,221 @@
+[
+  {
+    "id": "vancouver-april",
+    "topic": "Vancouver’s web archive",
+    "title": "Two days in April",
+    "fact": "In Vancouver’s January 2019 web crawl, 48.9% of revisit records pointed back to April 20 or 21, 2017.",
+    "question": "Nearly half the revisits in Vancouver’s January 2019 web crawl pointed back to which two days?",
+    "options": [
+      "April 20–21, 2017",
+      "August 17–18, 2017",
+      "July 11–12, 2018",
+      "October 9–10, 2018"
+    ],
+    "answer": "April 20–21, 2017",
+    "method": "A revisit points back to an earlier capture. Add the references to April 20 and 21, 2017 (UTC), then divide by all 35,754 revisits. Those two days account for 17,480 references, or 48.9%. Several revisits can refer to the same capture.",
+    "publisher": "City of Vancouver Archives",
+    "source": "https://archive-it.org/collections/8849",
+    "record": "https://coolcode.ca/webhistory/#vancouver",
+    "input": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json",
+    "snapshot": "City of Vancouver Archives, Archive-It collection 8849, January 2–5, 2019 (UTC). CoolCode calculated these totals across all 15 WARC files.",
+    "evidence": [
+      {
+        "label": "April 20, 2017",
+        "value": "11,033",
+        "url": "https://coolcode.ca/webhistory/#vancouver"
+      },
+      {
+        "label": "April 21, 2017",
+        "value": "6,447",
+        "url": "https://coolcode.ca/webhistory/#vancouver"
+      },
+      {
+        "label": "Both days",
+        "value": "17,480",
+        "url": "https://coolcode.ca/field-notes/vancouver-web-archive-april-2017/"
+      },
+      {
+        "label": "All revisits",
+        "value": "35,754",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      }
+    ]
+  },
+  {
+    "id": "vancouver-video",
+    "topic": "Vancouver’s web archive",
+    "title": "The weight of 32 video responses",
+    "fact": "In Vancouver’s January 2019 web crawl, 32 video responses took up 30.6% more bytes before compression than all 8,852 HTML responses combined.",
+    "question": "Which group in Vancouver’s January 2019 web crawl outweighed all 8,852 HTML responses before compression?",
+    "options": [
+      "1,334 image responses",
+      "211 JavaScript responses",
+      "32 video responses",
+      "117 CSS responses"
+    ],
+    "answer": "32 video responses",
+    "method": "Switch from response counts to bytes. Subtract the HTML total from the video total, then divide by the HTML total. These are response block sizes before WARC compression, including HTTP headers where present. One video can produce several responses.",
+    "publisher": "City of Vancouver Archives",
+    "source": "https://archive-it.org/collections/8849",
+    "record": "https://coolcode.ca/webhistory/?view=formats#vancouver",
+    "input": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json",
+    "snapshot": "City of Vancouver Archives, Archive-It collection 8849, January 2–5, 2019 (UTC). CoolCode calculated these totals across all 15 WARC files.",
+    "evidence": [
+      {
+        "label": "Video bytes",
+        "value": "1,166,646,951",
+        "url": "https://coolcode.ca/webhistory/?view=formats#vancouver"
+      },
+      {
+        "label": "HTML bytes",
+        "value": "893,468,840",
+        "url": "https://coolcode.ca/webhistory/?view=formats#vancouver"
+      },
+      {
+        "label": "Image bytes",
+        "value": "168,846,696",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      },
+      {
+        "label": "JavaScript bytes",
+        "value": "53,288,326",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      },
+      {
+        "label": "CSS bytes",
+        "value": "14,924,919",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "vancouver-overnight",
+    "topic": "Vancouver’s web archive",
+    "title": "A busy Friday night",
+    "fact": "Vancouver’s January 2019 web crawl logged 70.1% of all responses and revisits between 4 p.m. on January 4 and 4 a.m. the next day, local time.",
+    "question": "What share of Vancouver’s January 2019 web crawl responses and revisits fell in its busiest 12 hours?",
+    "options": [
+      "17.5%",
+      "34.8%",
+      "51.2%",
+      "70.1%"
+    ],
+    "answer": "70.1%",
+    "method": "Slide a 12-hour window across the 73 hourly totals. The largest sum runs from midnight to noon on January 5 UTC. Subtract eight hours for Vancouver time. Divide the sum by all 18,253 responses plus 35,754 revisits. This measures the work of the crawler. It tells us nothing about how many people visited the site.",
+    "publisher": "City of Vancouver Archives",
+    "source": "https://archive-it.org/collections/8849",
+    "record": "https://coolcode.ca/webhistory/?view=timeline#vancouver",
+    "input": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json",
+    "snapshot": "City of Vancouver Archives, Archive-It collection 8849, January 2–5, 2019 (UTC). CoolCode calculated these totals across all 15 WARC files.",
+    "evidence": [
+      {
+        "label": "Busiest 12 hours",
+        "value": "37,859",
+        "url": "https://coolcode.ca/webhistory/?view=timeline#vancouver"
+      },
+      {
+        "label": "All 73 hours",
+        "value": "54,007",
+        "url": "https://coolcode.ca/webhistory/?view=timeline#vancouver"
+      },
+      {
+        "label": "Responses",
+        "value": "18,253",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      },
+      {
+        "label": "Revisits",
+        "value": "35,754",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "vancouver-files",
+    "topic": "Vancouver’s web archive",
+    "title": "Following a reference across files",
+    "fact": "In Vancouver’s January 2019 crawl, 2,732 of the 5,338 revisits that matched an earlier record by ID pointed into another archive file.",
+    "question": "In Vancouver’s January 2019 crawl, what share of revisits with a matching record ID pointed to another file in the set?",
+    "options": [
+      "22.1%",
+      "48.8%",
+      "51.2%",
+      "85.1%"
+    ],
+    "answer": "51.2%",
+    "method": "Count only revisits with a target record ID found in the 15 files. Divide 2,732 by the sum of 2,732 and 2,606. File 04 alone points to file 02 in 1,664 cases. An earlier capture could be outside this set. These counts alone cannot tell us which pages would replay.",
+    "publisher": "City of Vancouver Archives",
+    "source": "https://archive-it.org/collections/8849",
+    "record": "https://coolcode.ca/webhistory/?view=files#vancouver",
+    "input": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json",
+    "snapshot": "City of Vancouver Archives, Archive-It collection 8849, January 2–5, 2019 (UTC). CoolCode calculated these totals across all 15 WARC files.",
+    "evidence": [
+      {
+        "label": "Different file",
+        "value": "2,732",
+        "url": "https://coolcode.ca/webhistory/?view=files#vancouver"
+      },
+      {
+        "label": "Same file",
+        "value": "2,606",
+        "url": "https://coolcode.ca/webhistory/?view=files#vancouver"
+      },
+      {
+        "label": "File 04 to file 02",
+        "value": "1,664",
+        "url": "https://coolcode.ca/field-notes/vancouver-web-archive-april-2017/"
+      },
+      {
+        "label": "All ID matches",
+        "value": "5,338",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      }
+    ],
+    "browseQuestion": true
+  },
+  {
+    "id": "vancouver-pdf",
+    "topic": "Vancouver’s web archive",
+    "title": "Counting documents two ways",
+    "fact": "PDFs made up 22.1% of responses in Vancouver’s January 2019 web crawl and 72.4% of the response bytes before compression.",
+    "question": "PDFs accounted for 22.1% of responses in Vancouver’s January 2019 web crawl. What share of response bytes did they account for before compression?",
+    "options": [
+      "7.2%",
+      "22.1%",
+      "49.6%",
+      "72.4%"
+    ],
+    "answer": "72.4%",
+    "method": "Divide the PDF count by all responses, then repeat with the byte totals. The second calculation uses WARC response blocks, including HTTP headers where present. The compressed archive also contains other types of records, so its size answers a different question.",
+    "publisher": "City of Vancouver Archives",
+    "source": "https://archive-it.org/collections/8849",
+    "record": "https://coolcode.ca/webhistory/?view=formats#vancouver",
+    "input": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json",
+    "snapshot": "City of Vancouver Archives, Archive-It collection 8849, January 2–5, 2019 (UTC). CoolCode calculated these totals across all 15 WARC files.",
+    "evidence": [
+      {
+        "label": "PDF responses",
+        "value": "4,030",
+        "url": "https://coolcode.ca/webhistory/?view=formats#vancouver"
+      },
+      {
+        "label": "All responses",
+        "value": "18,253",
+        "url": "https://coolcode.ca/webhistory/?view=formats#vancouver"
+      },
+      {
+        "label": "PDF bytes",
+        "value": "6,125,377,747",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      },
+      {
+        "label": "All response bytes",
+        "value": "8,462,451,481",
+        "url": "https://coolcode.ca/facts/inputs/vancouver-web-2019.json"
+      }
+    ],
+    "browseQuestion": true
+  }
+]

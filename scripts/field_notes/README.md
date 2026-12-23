@@ -138,3 +138,16 @@ Refresh each CSV and its visible figures together. Run
 browser suites. Publish sources on main and check each experiment and
 download on CoolCode after the Pages workflow finishes. No scheduled job,
 credentials, new public tool or registry entry is involved.
+
+## Vancouver’s January 2019 web crawl
+
+[The April 2017 comparison](https://coolcode.ca/field-notes/vancouver-web-archive-april-2017/) uses the same fixed aggregate edition as the [Vancouver quiz](https://coolcode.ca/facts/vancouver-web/). The two views count the same two UTC dates, first against all revisits and then against the references to 2017. For the file exercise, count matching record IDs from the row for file 04. A calendar date alone cannot identify a particular file.
+
+To revise the comparison, check the [Web History aggregate](https://coolcode.ca/webhistory/vancouver-crawl.json) against `facts/inputs/vancouver-web-2019.json`, then update the article, bar lengths, preview text and feed together. Keep archive files, captured pages, individual URLs and identifiers out of this repository. With Python 3 and Playwright’s Chromium installed, run these commands from the hub root.
+
+```sh
+python3 scripts/field_notes/render_vancouver.py
+python3 -m unittest discover -s tests -p test_vancouver_note.py
+```
+
+Check both comparison views and the file exercise on a phone and desktop. Follow the normal hub test and publication steps above. Verify the article, its share image, the Field Notes feed and the link from Anatomy of a web page. This is a fixed historical example with no scheduled refresh.

@@ -504,6 +504,24 @@ includes `tests/sampler_browser.py` and `tests/tail_browser.py`. Publish the
 sources to main via the existing Pages workflow and check the root picker,
 direct routes, comparison links and workshop on the deployed site.
 
+### Vancouver web archive
+
+The [homepage comparison](https://coolcode.ca/archiveweight/) uses only
+`responseFormats` and `responseBlockBytesByFormat` from the same fixed
+[January 2019 edition](../facts/inputs/vancouver-web-2019.json) as the
+[Vancouver facts](https://coolcode.ca/facts/vancouver-web/). Each pair of bars
+starts at zero and scales to its larger value. The average divides total
+response block bytes before compression by the number of responses of that
+format. Round only the displayed values.
+
+To review the edition, compare those fields against [Web History’s crawl totals](https://coolcode.ca/webhistory/vancouver-crawl.json).
+Check 32 video responses against 8,852 HTML responses, then switch to bytes
+and confirm the 30.6% difference. A new edition requires reviewing the date,
+intro, format options, static fallback and checks in `tests/test_home_preview.py`
+and `tests/fresh_visuals_browser.py`. Follow the build and Pages steps above.
+Verify both the direct route and the homepage picker. Keep the WARC files and
+replay outside the repository.
+
 ### Quick experiments
 
 - **Dial-up ’95** (`/phoneline/`) uses the three files and two rates in [Decade Box settings](https://github.com/jsdyer/decadebox/blob/main/web/settings.json). It rounds transfer time up to whole seconds. The existing postcard at `/dialup/` is independent.

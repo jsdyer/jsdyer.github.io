@@ -19,6 +19,8 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'vancouver-crawl': ('Chart by CoolCode using aggregate counts from the City of Vancouver Archives, '
+                        '<a href="https://archive-it.org/collections/8849">Archive-It collection 8849</a>.'),
     'skilloverlap': ('Adapted by Jeffrey Dyer from the <a href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</a>, '
                      'U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under '
                      '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CoolCode selected tasks, '

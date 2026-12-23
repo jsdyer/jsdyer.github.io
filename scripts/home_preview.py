@@ -43,6 +43,8 @@ EXHIBITS = (
      "Run two clocks side by side for a week or a year. Tune a fast or slow oscillator and see when it slips a whole second."),
     ("wordgrid", "Hidden towns", "Can you spot", "three Canadian towns?",
      "Find three places with observatories in a pocket word search. Tap the first and last letters in any order. A new grid changes the hunt."),
+    ("archiveweight", "Vancouver web archive", "Which weighs more,", "video or HTML?",
+     "Vancouver’s January 2019 web crawl saved 8,852 HTML responses and just 32 video responses. Switch from counts to bytes, then try PDFs."),
     ("phoneline", "Dial-up ’95", "Could you download", "a demo before dinner?",
      "It’s 1995 and someone wants the phone in ten minutes. Pick a file and a modem speed. How much of the download gets through before the call?"),
     ("ricebowls", "One more bowl", "Why does a sixth bowl", "cost another $4.18?",
@@ -133,7 +135,7 @@ EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", 
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
     "New to explore": ("buried", "buoytrail", "lastinning", "instantfilm", "tapedeck", "icebalance",
-                       "starlines", "chargecurve", "sortlunch", "fastclock", "wordgrid"),
+                       "starlines", "chargecurve", "sortlunch", "fastclock", "wordgrid", "archiveweight"),
     "Quick experiments": ("phoneline", "ricebowls", "gatewalk", "renderlab"),
     "Everyday experiments": ("perspective", "downpour", "fixorreplace", "crossingclock"),
     "Interactive Canada": PLAY_IDS,
@@ -292,8 +294,12 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
             continue
         source = (root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8")
         if "{{EXAMPLE_DATA}}" in source:
-            raw = (root / "data" / f"v2-{slug}.json").read_text(encoding="utf-8")
-            json.loads(raw)
+            if slug == "archiveweight":
+                crawl = json.loads((root / "facts/inputs/vancouver-web-2019.json").read_text(encoding="utf-8"))
+                raw = json.dumps({key: crawl[key] for key in ("responseFormats", "responseBlockBytesByFormat")})
+            else:
+                raw = (root / "data" / f"v2-{slug}.json").read_text(encoding="utf-8")
+                json.loads(raw)
             source = source.replace("{{EXAMPLE_DATA}}", raw.replace("<", "\\u003c").replace(">", "\\u003e"))
         fragments[slug] = source
         payload = json.dumps(source, ensure_ascii=False).encode("utf-8")

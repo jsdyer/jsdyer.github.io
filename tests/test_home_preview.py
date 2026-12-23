@@ -96,7 +96,14 @@ class HomePreviewTests(unittest.TestCase):
                             self.assertTrue(rendered.startswith(before) and rendered.endswith(after))
                             embedded = rendered[len(before):-len(after)]
                             self.assertNotIn("<", embedded)
-                            self.assertEqual(json.loads(embedded), json.loads((ROOT / "data" / f"v2-{slug}.json").read_text()))
+                            if slug == "archiveweight":
+                                crawl = json.loads((ROOT / "facts/inputs/vancouver-web-2019.json").read_text())
+                                expected_data = {key: crawl[key] for key in ("responseFormats", "responseBlockBytesByFormat")}
+                                self.assertEqual(sum(expected_data["responseFormats"].values()), 18253)
+                                self.assertEqual(sum(expected_data["responseBlockBytesByFormat"].values()), 8462451481)
+                            else:
+                                expected_data = json.loads((ROOT / "data" / f"v2-{slug}.json").read_text())
+                            self.assertEqual(json.loads(embedded), expected_data)
                         else:
                             self.assertEqual(json.loads(contents), expected)
                     else:
