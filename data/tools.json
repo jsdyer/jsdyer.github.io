@@ -34246,7 +34246,7 @@
   {
     "id": "crownlosses",
     "title": "Crown Losses",
-    "description": "Search federal losses by department or item and follow the money recovered in later years.",
+    "description": "Follow federal losses and recoveries, or compare claims paid by department in rows and dollars.",
     "category": "disclosures",
     "tags": [
       "public accounts",
@@ -34256,7 +34256,10 @@
       "Canada",
       "losses",
       "government",
-      "treasury"
+      "treasury",
+      "Crown Claims",
+      "settlements",
+      "claim payments"
     ],
     "icon": "landmark",
     "url": "/crownlosses/",
@@ -34265,10 +34268,10 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Public Accounts of Canada reports cover losses and follow-ups from 2005–06 to 2025–26.",
+      "detail": "Public Accounts of Canada covers losses and recoveries from 2005–06 to 2025–26 and claims paid from 2021–22 to 2025–26.",
       "probes": [
         {
-          "label": "Data checked",
+          "label": "Losses checked",
           "url": "https://coolcode.ca/crownlosses/records.json",
           "path": [
             "edition"
@@ -34282,14 +34285,29 @@
           },
           "value": "2026-12-22",
           "count": 12788
+        },
+        {
+          "label": "Claims checked",
+          "url": "https://coolcode.ca/crownlosses/claims.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "payment rows"
+          },
+          "value": "2026-12-22",
+          "count": 5102
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Misdirected payment and switch between the last two reports. The amount recovered went up by six dollars. Each update shows the recovery to date, so adding years would count money twice."
+      "note": "Open Misdirected payment and switch between the last two reports. Recovery to date rose by six dollars. In Crown Claims, switch 2025–26 from Payment rows to Dollars. Two rows together account for $386,112,000. Open the bar to find both CSV rows."
     },
-    "task_label": "Trace Federal Losses and Recoveries",
+    "task_label": "Trace Federal Losses, Recoveries and Claim Payments",
     "dataset": {
       "title": "Public Accounts losses of money and property, 2005–06 to 2025–26",
       "section": "method",

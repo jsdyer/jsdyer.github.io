@@ -4800,7 +4800,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try four questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try five questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -4825,6 +4825,13 @@
         "label": "What did Surrey and Burnaby pay suppliers named Microsoft?",
         "help": "Surrey lists Microsoft Canada Inc. while Burnaby lists Microsoft Licensing, GP. Each amount covers one supplier for a full year. Check the printed names before comparing figures or looking for an individual contract.",
         "preview": "citycheques"
+      },
+      {
+        "tool": "crownlosses",
+        "label": "Which federal claims cost the most?",
+        "help": "The largest total in 2025–26 came from two rows. Switch to Payment rows and personal property rises to the top with 417. A single row can cover several payments, so the row count won’t tell you how many people received money.",
+        "preview": "crownclaims",
+        "selection": "#tab=claims&year=2026&by=amount"
       }
     ]
   }

@@ -31,7 +31,7 @@
     });
     function draw(view) {
       press('toggle', view);
-      const [, names, values, note, title, hash, source, url] =
+      const [metric, names, values, note, title, hash, source, url] =
         comparisons[view];
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
@@ -40,7 +40,7 @@
         const row = make('div');
         const label = make('div', name);
         label.append(
-          make('strong', (dots ? '' : '$') + values[i].toLocaleString('en-CA')),
+          make('strong', (dots || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
         );
         row.append(label);
         if (!dots) {

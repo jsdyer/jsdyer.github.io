@@ -158,5 +158,45 @@
         "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/perteargentbienspublic-losspublicmoneyproperty/perteargentbienspublic-losspublicmoneyproperty.csv"
       ]
     ]
+  ],
+  [
+    "crownlosses",
+    "Crown Claims",
+    "Public Accounts · 2025–26 · CAD",
+    "Do more payment rows mean more dollars?",
+    [
+      [
+        "Payment rows",
+        [
+          "Personal property",
+          "Boarding Homes class action"
+        ],
+        [
+          417,
+          2
+        ],
+        "Personal property appears on 417 rows. A single row can cover many claims. Which description accounts for more money?",
+        "Crown Claims",
+        "#tab=claims&year=2026&by=rows",
+        "Public Accounts · CSV",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/pocatc-pdrclsl/pocatc-pdrclsl-2026.csv"
+      ],
+      [
+        "Dollars",
+        [
+          "Personal property",
+          "Boarding Homes class action"
+        ],
+        [
+          1356730,
+          386112000
+        ],
+        "Two rows for the Federal Indian Boarding Homes Class Action total $386,112,000. Open Crown Claims to see the source rows for both descriptions.",
+        "Crown Claims",
+        "#tab=claims&year=2026&by=amount",
+        "Public Accounts · CSV",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/pocatc-pdrclsl/pocatc-pdrclsl-2026.csv"
+      ]
+    ]
   ]
 ]

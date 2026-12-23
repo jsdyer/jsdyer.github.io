@@ -5021,6 +5021,18 @@
       "description": "Open a payment bar to check the exact supplier name and total on the city’s PDF page.",
       "action": "Read the two receipts",
       "alt": "Two receipts compare annual supplier totals in Surrey and Burnaby for 2024 and 2025 with links to the PDF pages."
+    },
+    {
+      "id": "crownclaims",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/crownlosses/#tab=claims&year=2026&by=amount",
+      "image": "crownclaims.webp",
+      "project": "Crown Losses",
+      "title": "Which federal claims cost the most?",
+      "description": "Switch between dollars and payment rows. Open a bar to see the departments and the exact rows in the annual file.",
+      "action": "Compare claims",
+      "alt": "In 2025–26 two rows for the Federal Indian Boarding Homes Class Action total $386,112,000. The next bar shows $303,000,000 for environmental damages."
     }
   ]
 }
