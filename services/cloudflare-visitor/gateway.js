@@ -320,6 +320,7 @@ async function apiHandle(request,env,ctx) {
     if(origin && origin!==ORIGIN) return apiFailure(403,'origin_denied','Origin is not allowed.');
     if(request.method==='OPTIONS') return {status:204};
     if(url.pathname==='/api/labelcompare/check') return await labelCheck(request,env,url);
+    if(url.pathname==='/api/signalrelics/ingenium') return await ingeniumApiHandle(request,env,url);
     if(url.pathname==='/api/setlistatlas/search') return await setlistApiHandle(request,env,url);
     if(researchPaths.has(url.pathname)) return await researchHandle(request,env,url);
     if(['/api/measurebench/','/api/screenradar/','/api/domain-biography/'].some(prefix=>url.pathname.startsWith(prefix))) return await secondBatchApiHandle(request,env,ctx);
@@ -338,7 +339,7 @@ async function apiHandle(request,env,ctx) {
         http:limited(cf.httpProtocol),tls:limited(cf.tlsVersion)
       }}};
     }
-    if(url.pathname==='/api/status') return {body:{schema:apiVersion,configured:{labelcompare:Boolean(env.NUTRIGRAPH_API_KEY && env.DB),chartwatch:true,chartwatch_tmdb:Boolean(env.TMDB_READ_ACCESS_TOKEN),setlistatlas:Boolean(env.SETLIST_FM_API_KEY),govgrade:Boolean(env.GOOGLE_WEB_PERF_API_KEY),headlinevault_counts:Boolean(env.MEDIA_CLOUD_API_KEY),podcastroute:Boolean(env.PODCASTINDEX_API_KEY&&env.PODCASTINDEX_API_SECRET),channelqueue:Boolean(env.YOUTUBE_API_KEY),recipemath:Boolean(env.FDC_API_KEY),distropilot:true,feedharbour:true,halifaxnext:true,inspectiontrail:true,parcelbench:Boolean(env.CANADAPOST_CLIENT_ID&&env.CANADAPOST_CLIENT_SECRET),corporateghosts:Boolean(env.ISED_CORPORATIONS_API_KEY),screenplaces:Boolean(env.TMDB_READ_ACCESS_TOKEN),planehere:true,planehere_key:Boolean(env.ADSBLOL_API_KEY),screenradar:Boolean(env.TMDB_READ_ACCESS_TOKEN),measurebench:Boolean(env.WOLFRAM_APP_ID),domain_biography:true,newspapers:Boolean(env.LOC_USER_AGENT)}}};
+    if(url.pathname==='/api/status') return {body:{schema:apiVersion,configured:{ingenium:Boolean(env.INGENIUM_API_TOKEN && env.DB),labelcompare:Boolean(env.NUTRIGRAPH_API_KEY && env.DB),chartwatch:true,chartwatch_tmdb:Boolean(env.TMDB_READ_ACCESS_TOKEN),setlistatlas:Boolean(env.SETLIST_FM_API_KEY),govgrade:Boolean(env.GOOGLE_WEB_PERF_API_KEY),headlinevault_counts:Boolean(env.MEDIA_CLOUD_API_KEY),podcastroute:Boolean(env.PODCASTINDEX_API_KEY&&env.PODCASTINDEX_API_SECRET),channelqueue:Boolean(env.YOUTUBE_API_KEY),recipemath:Boolean(env.FDC_API_KEY),distropilot:true,feedharbour:true,halifaxnext:true,inspectiontrail:true,parcelbench:Boolean(env.CANADAPOST_CLIENT_ID&&env.CANADAPOST_CLIENT_SECRET),corporateghosts:Boolean(env.ISED_CORPORATIONS_API_KEY),screenplaces:Boolean(env.TMDB_READ_ACCESS_TOKEN),planehere:true,planehere_key:Boolean(env.ADSBLOL_API_KEY),screenradar:Boolean(env.TMDB_READ_ACCESS_TOKEN),measurebench:Boolean(env.WOLFRAM_APP_ID),domain_biography:true,newspapers:Boolean(env.LOC_USER_AGENT)}}};
     if(url.pathname.startsWith('/api/halifaxnext/')) return await halifaxApiHandle(request,env,ctx);
     if(url.pathname.startsWith('/api/screenplaces/')) return await screenplacesApiHandle(request,env,ctx);
     if(url.pathname.startsWith('/api/planehere/')) return await planehereApiHandle(request,env,ctx);

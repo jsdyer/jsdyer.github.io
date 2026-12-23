@@ -266,6 +266,7 @@ async function allowed(db, request, now, kind) {
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
   if(kind==='label-check') return takeLimit(db,ms,kind,client,3600000,3);
+  if(kind==='ingenium-search') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='news-counts') return takeLimit(db,ms,kind,client,300000,5);
@@ -450,7 +451,7 @@ async function reports(db,url) {
 // Keep this list explicit. A new route must never put arbitrary path segments,
 // query strings, response bodies or provider messages in the operations log.
 const monitoredRoutes = new Set([
-  '/api/labelcompare/check','/api/chartwatch/list','/api/govgrade/history','/api/headlinevault/counts','/api/setlistatlas/search',
+  '/api/labelcompare/check','/api/chartwatch/list','/api/govgrade/history','/api/headlinevault/counts','/api/setlistatlas/search','/api/signalrelics/ingenium',
   '/api/browserreceipt/connection','/api/channelqueue/channel','/api/channelqueue/playlist',
   '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
   '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',

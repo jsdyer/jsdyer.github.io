@@ -20800,8 +20800,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Science Museum Group bulk collection metadata, with source-edition dates and individual image licences; checked monthly.",
+      "mode": "mixed",
+      "detail": "Science Museum Group bulk collection checked monthly; reviewed Canadian makers and Smithsonian selections; live Ingenium object metadata when configured.",
       "probes": [
         {
           "label": "Sources checked",
@@ -20820,10 +20820,10 @@
           "count": 1970
         }
       ],
-      "cadence": "Monthly"
+      "cadence": "Monthly snapshot; on-demand Ingenium search"
     },
     "readme": {
-      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue. From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer."
+      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search live Ingenium object metadata with attribution and source links, or browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue. From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer."
     },
     "sync_manifest": true,
     "task_label": "Historical Computer, Modem and Telephone Museum Search",
@@ -20843,6 +20843,10 @@
       {
         "path": "smithsonian/",
         "title": "Canadian radio and computing objects at the Smithsonian"
+      },
+      {
+        "path": "ingenium/",
+        "title": "Search Ingenium's science and technology collection"
       }
     ],
     "project_sitemap": true

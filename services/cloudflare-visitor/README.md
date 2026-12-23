@@ -478,3 +478,13 @@ To change supported charts or markets, edit `chart-gateway.js` and the matching 
 The browser sends one deliberately selected barcode via POST to `/api/labelcompare/check`. Add the encrypted secret `NUTRIGRAPH_API_KEY` to the existing Worker to enable the request. Confirm `configured.labelcompare` on `/api/status`, then use one matching package in the live interface. Leave it unset to keep only the local digit check and public comparison link. Never add credentials to a repository, the browser or a test fixture.
 
 The handler requires the CoolCode origin, a valid check digit, D1 request limits and a matching response barcode. Maximum three requests per client per hour, three per minute globally and 25 per UTC day, including unsuccessful attempts. These are local ceilings. Provider limits may be lower. No scheduled requests. The lookup returns selected positive product and ingredient flags, traces and source fields for temporary display. D1 stores limits and aggregate request outcomes only. No barcode or product record is cached, logged in the application, added to history or exported. The provider has its own [privacy and usage terms](https://www.nutrigraphapi.com/legal.html). Follow the content-only release procedure above after changes.
+
+### Signal Relics: Ingenium collection
+Set the encrypted Worker secret `INGENIUM_API_TOKEN` (personal token from https://api.ingenium.ca/en/).
+The browser submits deliberate searches to `POST /api/signalrelics/ingenium`.
+The source receives object-only metadata requests, 20 at a time, up to 10 pages
+per search. The gateway caps each client at 12 per minute, globally paces at
+one request per second and caps the source at 1,000 requests per UTC day.
+We store only limiter/aggregate operational counts, never searches or results.
+No image retrieval, permanent archive or bulk mirror. Credit Ingenium and
+link to the original catalogue record using its accession number.
