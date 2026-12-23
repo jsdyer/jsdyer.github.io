@@ -29,7 +29,7 @@ test('Invalid requests never contact Ingenium; missing configuration is explicit
 });
 test('Projected object metadata, attribution and no caching or query storage',async t=>{
   const env=environment(), query={query:'radio receiver',page:2};
-  const source={total:'25',offset:'20',limit:'20',docs:[{id:'obj_123',objCatalogueNumber:'2001.0307.001',objName:'Receiver, radio',objManufacturer_Name:['Maker','Partner'],objModel:'Model A',objManufacturer_City:'Kitchener',objManufactured_DateFrom:1925,objManufactured_DateTo:1927,objManufactured_DateQualifier:'circa',docWebImage:'https://example.org/image',extra:'omit'}]};
+  const source={total:'25',offset:'20',limit:'20',docs:[{id:'2001.0307.002',objCatalogueNumber:'2001.0307',objName:'Receiver, radio',objManufacturer_Name:['Maker','Partner'],objModel:'Model A',objManufacturer_City:'Kitchener',objManufactured_DateFrom:1925,objManufactured_DateTo:1927,objManufactured_DateQualifier:'circa',docWebImage:'https://example.org/image',extra:'omit'}]};
   let outgoing;
   stub(t,async(url,options)=>{outgoing={url,options};return Response.json(source);});
   const r=await run(env,query);
@@ -47,7 +47,9 @@ test('Projected object metadata, attribution and no caching or query storage',as
   assert.match(r.headers.get('Cache-Control'),/no-store/);
   const reply=await r.json();
   assert.equal(reply.data.total,25);
-  assert.equal(reply.data.records[0].url,'https://collections.ingenium.ca/en/id/2001.0307.001/');
+  assert.equal(reply.data.records[0].number,'2001.0307.002');
+  assert.equal(reply.data.records[0].accession,'2001.0307');
+  assert.equal(reply.data.records[0].url,'https://collections.ingenium.ca/en/id/2001.0307.002/');
   assert.equal(reply.data.records[0].maker,'Maker; Partner');
   assert.equal(reply.data.records[0].from,1925);
   assert.equal(reply.data.records[0].to,1927);
@@ -67,5 +69,15 @@ test('Handles empty responses, rejects bad responses and never relays source err
     const text=await r.text();
     assert.equal(text.includes(env.INGENIUM_API_TOKEN),false);
     if(status===204) assert.equal(JSON.parse(text).data.total,0);
+  }
+});
+
+test('Never guess a part number from the shared artifact accession',async t=>{
+  for(const id of [undefined,'1978.0163','../evil','obj_123']){
+    const env=environment();
+    stub(t,async()=>Response.json({total:1,offset:0,limit:20,docs:[{id,objCatalogueNumber:'1978.0163',objName:'Telephone'}]}));
+    const r=await run(env,{query:'telephone',page:1});
+    assert.equal(r.status,502);
+    assert.equal((await r.json()).error.code,'invalid_source');
   }
 });

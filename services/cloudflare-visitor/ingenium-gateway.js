@@ -20,10 +20,12 @@ function ingeniumProjection(data,offset,token) {
      data.docs.length>Math.max(0,total-offset)||JSON.stringify(data).includes(token)) throw new Error('Unexpected source response');
   const records=data.docs.map(doc=>{
     if(!doc||typeof doc!=='object'||Array.isArray(doc)) throw new Error('Malformed object');
-    const number=ingeniumText(doc.objCatalogueNumber).trim()||ingeniumText(doc.id).trim();
-    // The collection site uses catalogue accession numbers, including part suffixes.
-    if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(number)) throw new Error('Invalid accession');
-    return {number,title:ingeniumText(doc.objName)||'Untitled object',model:ingeniumText(doc.objModel),
+    // The API id is the full record identifier, including the part number.
+    // objCatalogueNumber identifies the whole object and is NOT a public record URL.
+    const number=typeof doc.id==='string'?doc.id.trim():'';
+    if(!/^\d{4}\.\d{1,12}\.\d{1,12}(?:\.\d{1,12})*$/.test(number)||number.length>80) throw new Error('Invalid record identifier');
+    const accession=ingeniumText(doc.objCatalogueNumber).trim();
+    return {number,accession:/^\d{4}\.\d{1,12}$/.test(accession)?accession:number,title:ingeniumText(doc.objName)||'Untitled object',model:ingeniumText(doc.objModel),
       maker:ingeniumText(doc.objManufacturer_Name),location:[doc.objManufacturer_City,doc.objManufacturer_State,doc.objManufacturer_Country].map(ingeniumText).filter(Boolean).join(', '),
       from:ingeniumYear(doc.objManufactured_DateFrom),to:ingeniumYear(doc.objManufactured_DateTo),qualifier:ingeniumText(doc.objManufactured_DateQualifier),
       url:'https://collections.ingenium.ca/en/id/'+encodeURIComponent(number)+'/'};

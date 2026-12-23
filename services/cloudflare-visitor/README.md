@@ -487,4 +487,5 @@ per search. The gateway caps each client at 12 per minute, globally paces at
 one request per second and caps the source at 1,000 requests per UTC day.
 We store only limiter/aggregate operational counts, never searches or results.
 No image retrieval, permanent archive or bulk mirror. Credit Ingenium and
-link to the original catalogue record using its accession number.
+link to the original catalogue record using the API's complete `id` (including part number).
+The shared `objCatalogueNumber` is retained for attribution only; it is not a navigable record ID.
