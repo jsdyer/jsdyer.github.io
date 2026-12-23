@@ -75,6 +75,19 @@ class PublicRecordStories(unittest.TestCase):
                 intervals.append((date.fromisoformat(r['date'])-date.fromisoformat(n['decision_date'])).days)
         self.assertEqual(sorted(intervals),[277,385,405])
 
+    def test_boxing_day_cover_and_establishment_are_distinct(self):
+        events = {r['community']: (r['event'],r['date']) for r in rows(1,'offices.csv')}
+        self.assertEqual(events['Wales'], ('closing','1957-12-26'))
+        self.assertEqual(events['Ingleside'], ('opening','1957-12-27'))
+        self.assertEqual(events['Dickinson’s Landing'], ('closing','1957-06-28'))
+        page = (NOTES/SLUGS[1]/'index.html').read_text()
+        note = page.split('id="ingleside">',1)[1].split('</aside>',1)[0]
+        self.assertIn('520.pdf#page=17',note)
+        self.assertIn('WALES · PM · DE 26 · 57',note)
+        self.assertIn('1983-04-20.pdf#page=1',note)
+        self.assertIn('IdNumber=21000',note)
+        self.assertIn('521.pdf#page=8',page)
+
     def test_gale(self):
         ships = rows(2,'register-1927-08-24.csv')
         sable = [r for r in ships if r['place']=='Sable Island']
