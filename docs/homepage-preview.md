@@ -532,3 +532,9 @@ The controls and shared link stay with the original lesson. Rebuild with
 `python3 scripts/build.py`, check the mobile and desktop race in
 `python3 tests/browser_smoke.py` and publish through main. Verify a tie,
 a stopped centre and the shared experiment after deployment.
+
+## Buried in the reports
+
+The [homepage explorer](https://coolcode.ca/buried/) and [illustrated guide](https://coolcode.ca/topics/buried-in-the-reports/) open the same four examples. The dated extracts in `data/v2-buried.json` work offline. Each comparison has its own link to the tool and the original publication. A change to the underlying edition needs a new review of the chart values, captions, record links and gallery captures.
+
+For the December 2026 selection, check CRTC Individuals rows 2671 and 5640, Surrey PDF pages 129 (2024) and 132 (2025), the 50 USB charger samples from 2023–24 and Public Accounts CSV rows 11475 and 12391. The dashboard compares cumulative recoveries across reports. Never sum them. Preserve the distinction between an alert and a recall. Use the projects’ reviewed snapshots and run the homepage browser checks at phone width after editing.

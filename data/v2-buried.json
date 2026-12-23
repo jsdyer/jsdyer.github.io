@@ -1,0 +1,162 @@
+[
+  [
+    "channelbooks",
+    "Sports TV",
+    "CRTC · 2025 · CAD",
+    "Which sports network earned more?",
+    [
+      [
+        "Revenue",
+        [
+          "Sportsnet",
+          "TSN"
+        ],
+        [
+          759171310,
+          617407139
+        ],
+        "Sportsnet brought in $141,764,171 more. Switch to operating income to see what happened after expenses.",
+        "Channel Books",
+        "#a=305417265&b=314600537&m=revenue&year=2025",
+        "CRTC workbook · XLSX",
+        "https://applications.crtc.gc.ca/OpenData/CASP/Financial%20Broadcasting%20Summaries/Books%202025/2025%20Broadcasting%20Statistical%20and%20Financial%20Summaries%20-%20Individual%20Discretionary%20and%20On-Demand%20Services/English/2025%20Individual%20Discretionary%20and%20On-Demand%20Statistical%20and%20Financial%20Summaries.xlsx"
+      ],
+      [
+        "Operating income",
+        [
+          "Sportsnet",
+          "TSN"
+        ],
+        [
+          5114303,
+          149937007
+        ],
+        "TSN led by $144,822,704 after operating expenses. The Individuals sheet lists Sportsnet at row 2,671 and TSN at 5,640.",
+        "Channel Books",
+        "#a=305417265&b=314600537&m=income&year=2025",
+        "CRTC workbook · XLSX",
+        "https://applications.crtc.gc.ca/OpenData/CASP/Financial%20Broadcasting%20Summaries/Books%202025/2025%20Broadcasting%20Statistical%20and%20Financial%20Summaries%20-%20Individual%20Discretionary%20and%20On-Demand%20Services/English/2025%20Individual%20Discretionary%20and%20On-Demand%20Statistical%20and%20Financial%20Summaries.xlsx"
+      ]
+    ]
+  ],
+  [
+    "citycheques",
+    "City payments",
+    "Surrey · Microsoft Canada Inc. · CAD",
+    "What did Surrey pay Microsoft?",
+    [
+      [
+        "Payments",
+        [
+          "2024",
+          "2025"
+        ],
+        [
+          4281528,
+          4617988
+        ],
+        "The city paid this supplier $336,460 more in 2025. The schedule gives an annual total across payments and does not describe individual purchases.",
+        "City Cheques",
+        "#city=Surrey&q=Microsoft&sort=latest",
+        "2025 PDF · p. 132",
+        "https://www.surrey.ca/sites/default/files/corporate-reports/CR_2026-R120.pdf#page=132"
+      ],
+      [
+        "Increase",
+        [
+          "2024 amount",
+          "Added in 2025"
+        ],
+        [
+          4281528,
+          336460
+        ],
+        "The extra $336,460 is 7.9% of the 2024 payment total. Both schedules list suppliers paid over $25,000.",
+        "City Cheques",
+        "#city=Surrey&q=Microsoft&sort=latest",
+        "2024 PDF · p. 129",
+        "https://www.surrey.ca/sites/default/files/media/documents/2024-surrey-statement-financial-information.pdf#page=129"
+      ]
+    ]
+  ],
+  [
+    "testedshelf",
+    "Chargers",
+    "Health Canada · 2023–24 · 50 samples",
+    "How many charger samples had a recall?",
+    [
+      [
+        "Recalls",
+        [
+          "Recall",
+          "Other samples"
+        ],
+        [
+          17,
+          33
+        ],
+        "Each square represents one USB charger sample. Inspectors selected the products, so this share cannot tell us the odds for a random charger.",
+        "Tested Shelf",
+        "#project=21&q=&action=r",
+        "Inspection report",
+        "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/enforcement-summary-report/compliance-verification-project-2023-2024-usb-chargers.html"
+      ],
+      [
+        "Other samples",
+        [
+          "Alert",
+          "No action listed"
+        ],
+        [
+          1,
+          32
+        ],
+        "Of the other 33 samples, one had an alert. A record of no action does not certify a product as safe.",
+        "Tested Shelf",
+        "#project=21&q=&action=a",
+        "Inspection report",
+        "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/enforcement-summary-report/compliance-verification-project-2023-2024-usb-chargers.html"
+      ]
+    ]
+  ],
+  [
+    "crownlosses",
+    "Missing money",
+    "Public Accounts · 2025–26 · CAD",
+    "How much of $2,850,554 came back?",
+    [
+      [
+        "Recovery",
+        [
+          "Recovered",
+          "No more expected"
+        ],
+        [
+          1892096,
+          958458
+        ],
+        "A federal department misdirected an electronic payment. By 2025–26 it had recovered 66.4%. How much did that change in the last year?",
+        "Crown Losses",
+        "#id=2011-0090&line=12391",
+        "Losses CSV · row 12,391",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/perteargentbienspublic-losspublicmoneyproperty/perteargentbienspublic-losspublicmoneyproperty.csv"
+      ],
+      [
+        "Last two reports",
+        [
+          "2024–25",
+          "2025–26"
+        ],
+        [
+          1892090,
+          1892096
+        ],
+        "Just $6 more came back. Both figures show cumulative recovery on the same loss. Adding them would count the money twice.",
+        "Crown Losses",
+        "#id=2011-0090&line=11475",
+        "Losses CSV · row 11,475",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/perteargentbienspublic-losspublicmoneyproperty/perteargentbienspublic-losspublicmoneyproperty.csv"
+      ]
+    ]
+  ]
+]

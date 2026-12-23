@@ -31,6 +31,18 @@ def check_sampler(browser, base):
             expect(page.locator('#visual-choice')).to_have_value(slug)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
 
+        page.locator('.fresh-visuals a[href="/buried/"]').click()
+        expect(page.locator('#br-chart')).to_contain_text('$759,171,310')
+        for i, (slug, result) in enumerate([
+            ('channelbooks', '$149,937,007'), ('citycheques', '$336,460'),
+            ('testedshelf', 'No action listed'), ('crownlosses', '$1,892,090')
+        ]):
+            page.locator('#br-files button').nth(i).click()
+            page.locator('#br-toggle button').nth(1).click()
+            expect(page.locator('#br-chart')).to_contain_text(result)
+            assert page.get_attribute('#br-open', 'href').startswith(f'https://coolcode.ca/{slug}/#')
+            assert page.get_attribute('#br-source', 'href').startswith('https://')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         show('lastinning', True)
         page.tap('#li-next')
         expect(page.locator('#li-status')).to_contain_text('Toronto wins 8–6')
@@ -44,7 +56,7 @@ def check_sampler(browser, base):
         expect(page.locator('#if-result')).to_contain_text('Both fit')
         page.press('#if-pos','End')
         expect(page.locator('#if-result')).not_to_contain_text('Both fit')
-        show('tapedeck', True)
+        show('tapedeck')
         page.click('#td-play')
         expect(page.locator('#td-msg')).to_contain_text('No picture')
         page.click('#td-match')

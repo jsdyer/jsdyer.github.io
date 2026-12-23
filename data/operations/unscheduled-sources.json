@@ -51,6 +51,10 @@
     "status": "live",
     "reason": "Certificate results come from the live crt.sh query or an imported local file."
   },
+  "channelbooks": {
+    "status": "edition",
+    "reason": "This comparison preserves the five years in the CRTC’s 2025 individual services workbook. New editions require checking the service identifiers and disclosure gaps."
+  },
   "channelqueue": {
     "status": "live",
     "reason": "YouTube metadata and playback are fetched on demand. Visitor notes and queues are local."
@@ -66,6 +70,10 @@
   "cinematrail": {
     "status": "curated",
     "reason": "Confirm each address, operating status and programme link by hand against venue and historical sources. Screening times remain with each operator."
+  },
+  "citycheques": {
+    "status": "curated",
+    "reason": "The two cities publish separate PDF schedules. Each document needs a page check, organization selection and reconciliation with the printed supplier subtotal."
   },
   "cityglow": {
     "status": "curated",
@@ -94,6 +102,10 @@
   "cratershelf": {
     "status": "edition",
     "reason": "The explorer documents the named September 2019 impact-structure compilation."
+  },
+  "crownlosses": {
+    "status": "edition",
+    "reason": "Fixed 21-year Public Accounts release. Check new references, reused identifiers and unallocated amounts before extending the recovery timelines."
   },
   "decadebox": {
     "status": "edition",
@@ -342,6 +354,10 @@
   "tariffxray": {
     "status": "curated",
     "reason": "Selected CRTC orders and tariff sheets are interpreted into comparable rate entries."
+  },
+  "testedshelf": {
+    "status": "curated",
+    "reason": "Only reviewed project tables with compatible columns are selected. Check model fields and links to notices before adding a new report."
   },
   "tickercheck": {
     "status": "live",

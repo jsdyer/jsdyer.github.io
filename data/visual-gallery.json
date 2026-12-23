@@ -4973,6 +4973,54 @@
       "description": "Compare laureates born in Canada with recipients at Canadian institutions when they won.",
       "action": "Explore prize connections",
       "alt": "Donna Strickland’s prize card shows her birthplace and university alongside a decade chart of recipients born in Canada."
+    },
+    {
+      "id": "channelbooks",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/channelbooks/",
+      "image": "channelbooks.webp",
+      "project": "Channel Books",
+      "title": "Did TSN or Sportsnet earn more in 2025?",
+      "description": "Compare the networks on revenue, then switch to operating income and watch the lead change.",
+      "action": "Compare the networks",
+      "alt": "A two-colour scoreboard shows 2025 revenue of $759.17 million for Sportsnet and $617.41 million for TSN."
+    },
+    {
+      "id": "crownlosses",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/crownlosses/",
+      "image": "crownlosses.webp",
+      "project": "Crown Losses",
+      "title": "How much came back after a $2.85 million payment went astray?",
+      "description": "Follow a misdirected payment across six federal reports. See what changed in the most recent year.",
+      "action": "Follow the payment",
+      "alt": "The Public Accounts entry for a misdirected payment shows 66.4% of $2,850,554 recovered by 2025–26."
+    },
+    {
+      "id": "testedshelf",
+      "group": "health",
+      "kind": "compare",
+      "href": "/testedshelf/",
+      "image": "testedshelf.webp",
+      "project": "Tested Shelf",
+      "title": "How many of the 50 USB charger samples had a recall?",
+      "description": "Choose Recall to see the individual products in Health Canada’s 2023–24 inspection project.",
+      "action": "Check the charger samples",
+      "alt": "Fifty colour-coded marks show the reported actions for the USB charger project, including 17 recalls and one alert."
+    },
+    {
+      "id": "citycheques",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/citycheques/",
+      "image": "citycheques.webp",
+      "project": "City Cheques",
+      "title": "What did Surrey and Burnaby pay suppliers named Microsoft?",
+      "description": "Open a payment bar to check the exact supplier name and total on the city’s PDF page.",
+      "action": "Read the two receipts",
+      "alt": "Two receipts compare annual supplier totals in Surrey and Burnaby for 2024 and 2025 with links to the PDF pages."
     }
   ]
 }

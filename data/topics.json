@@ -4797,5 +4797,35 @@
         "example": "second-grocery-stop.html"
       }
     ]
+  },
+  "buried-in-the-reports": {
+    "title": "Buried in the reports",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try four questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "tasks": [
+      {
+        "tool": "channelbooks",
+        "label": "Did TSN or Sportsnet earn more in 2025?",
+        "help": "Start with revenue and choose Operating income. Sportsnet led by $141.8 million before expenses. TSN led by $144.8 million after operating expenses. Pick another year to check whether the comparison holds.",
+        "preview": "channelbooks"
+      },
+      {
+        "tool": "crownlosses",
+        "label": "How much came back after a $2.85 million payment went astray?",
+        "help": "Compare the last two entries for loss 2011-0090. Recovered money rose from $1,892,090 to $1,892,096. The six-dollar difference is easy to miss. Each update includes earlier recoveries.",
+        "preview": "crownlosses"
+      },
+      {
+        "tool": "testedshelf",
+        "label": "How many of the 50 USB charger samples had a recall?",
+        "help": "Select Recall to find the 17 samples with that action. Then choose Alert to see the separate notice. Health Canada selected these samples for inspection, so 17 out of 50 is not an estimate for all chargers.",
+        "preview": "testedshelf"
+      },
+      {
+        "tool": "citycheques",
+        "label": "What did Surrey and Burnaby pay suppliers named Microsoft?",
+        "help": "Surrey lists Microsoft Canada Inc. while Burnaby lists Microsoft Licensing, GP. Each amount covers one supplier for a full year. Check the printed names before comparing figures or looking for an individual contract.",
+        "preview": "citycheques"
+      }
+    ]
   }
 }

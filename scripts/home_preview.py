@@ -21,6 +21,8 @@ FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
+    ("buried", "Buried in the reports", "What’s hiding in", "public reports?",
+     "Choose a file. See who came out ahead in sports TV, check a city payment, count the charger recalls or follow a missing $2.85 million. Every chart leads back to the original record."),
     ("buoytrail", "Buoy trail", "How far did it drift", "to end up closer?",
      "Follow a buoy from the Labrador Sea in three-hour steps. Compare the winding track with the shortest distance from its starting point."),
     ("lastinning", "Last inning", "Can you see", "the comeback coming?",
@@ -130,7 +132,7 @@ PLAY_IDS = tuple(row[0] for row in interactive_canada.EXHIBITS)
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
-    "New to explore": ("buoytrail", "lastinning", "instantfilm", "tapedeck", "icebalance",
+    "New to explore": ("buried", "buoytrail", "lastinning", "instantfilm", "tapedeck", "icebalance",
                        "starlines", "chargecurve", "sortlunch", "fastclock", "wordgrid"),
     "Quick experiments": ("phoneline", "ricebowls", "gatewalk", "renderlab"),
     "Everyday experiments": ("perspective", "downpour", "fixorreplace", "crossingclock"),

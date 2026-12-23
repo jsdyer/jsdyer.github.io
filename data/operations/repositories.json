@@ -1036,6 +1036,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/channelbooks",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/channelqueue",
     "branch": "main",
     "workflows": [],
@@ -1132,6 +1138,12 @@
   },
   {
     "repo": "jsdyer/circuitbench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/citycheques",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -1394,6 +1406,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/crownlosses",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/crtcfile",
@@ -5900,6 +5918,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/testedshelf",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tfsaroom",

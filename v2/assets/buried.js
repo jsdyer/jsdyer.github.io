@@ -1,0 +1,88 @@
+(() => {
+  const byId = (id) => document.getElementById('br-' + id);
+  const stories = JSON.parse(byId('data').textContent);
+  const make = (tag, text) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  function buttons(id, labels, choose) {
+    byId(id).replaceChildren(
+      ...labels.map((label, i) => {
+        const button = make('button', label);
+        button.type = 'button';
+        button.onclick = () => choose(i);
+        return button;
+      }),
+    );
+  }
+  function press(id, selected) {
+    [...byId(id).children].forEach((b, i) =>
+      b.setAttribute('aria-pressed', i === selected),
+    );
+  }
+  function openFile(index) {
+    const [slug, , edition, question, comparisons] = stories[index];
+    press('files', index);
+    byId('edition').textContent = edition;
+    byId('question').textContent = question;
+    document.querySelectorAll('#dd-buried .br-art').forEach((el, i) => {
+      el.hidden = i !== index;
+    });
+    function draw(view) {
+      press('toggle', view);
+      const [, names, values, note, title, hash, source, url] =
+        comparisons[view];
+      const dots = slug === 'testedshelf';
+      const chart = byId('chart');
+      chart.replaceChildren();
+      names.forEach((name, i) => {
+        const row = make('div');
+        const label = make('div', name);
+        label.append(
+          make('strong', (dots ? '' : '$') + values[i].toLocaleString('en-CA')),
+        );
+        row.append(label);
+        if (!dots) {
+          const track = make('div');
+          track.className = 'br-track';
+          const fill = make('i');
+          fill.style.width = (values[i] / Math.max(...values)) * 100 + '%';
+          track.append(fill);
+          row.append(track);
+        }
+        chart.append(row);
+      });
+      if (dots) {
+        const grid = make('div');
+        grid.className = 'br-grid';
+        grid.setAttribute('aria-hidden', 'true');
+        values.forEach((n, i) => {
+          for (let k = 0; k < n; k++) {
+            const cell = make('i', i ? '−' : '+');
+            if (!i) cell.className = 'br-first';
+            grid.append(cell);
+          }
+        });
+        chart.append(grid);
+      }
+      byId('note').textContent = note;
+      byId('source').textContent = source + ' ↗';
+      byId('source').href = url;
+      byId('open').textContent = 'Explore ' + title + ' →';
+      byId('open').href = 'https://coolcode.ca/' + slug + '/' + hash;
+    }
+    buttons(
+      'toggle',
+      comparisons.map((c) => c[0]),
+      draw,
+    );
+    draw(0);
+  }
+  buttons(
+    'files',
+    stories.map((s) => s[1]),
+    openFile,
+  );
+  openFile(0);
+})();
