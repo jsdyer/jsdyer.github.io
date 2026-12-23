@@ -901,7 +901,7 @@
       ]
     },
     "readme": {
-      "note": "Compare the number of tests and participating networks on each day. Select a date to check how many networks the results represent, share that day or send the first public hostname and year to Domain Biography to look for archived pages. On May 26, 2025, OONI confirmed blocking in two of three Internet Archive tests in Indonesia. Nine Canadian tests showed no anomaly. Step through nearby days, jump to another day with confirmed blocking or switch to a Canadian sample that refreshes daily. The page reads saved tests. Choose an individual network or compare two networks in the same case. Shared-day totals use only dates tested on both sides. Open the original OONI measurements or download the daily counts, including coverage gaps."
+      "note": "Compare the number of tests and participating networks on each day. Select a date to check how many networks the results represent, share that day or send the first public hostname and year to Domain Biography to look for archived pages. On May 26, 2025, OONI confirmed blocking in two of three Internet Archive tests in Indonesia. Nine Canadian tests showed no anomaly. Step through nearby days, jump to another day with confirmed blocking or switch to a Canadian sample that refreshes daily. The page reads saved tests. Choose an individual network or compare two networks in the same case. Shared-day totals use only dates tested on both sides. Open the original OONI measurements or download the daily counts, including coverage gaps. The separate Québec policy record explains Loto-Québec’s December 2026 access decision about proposed gambling-site blocking, without treating it as a network measurement."
     },
     "sync_manifest": true,
     "task_label": "Compare Website Blocking Tests by Country and Date",
@@ -28275,12 +28275,30 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Appliance Plate reads Tariff Bench’s Canadian-market ENERGY STAR refrigeration catalogue and compares published ratings at a price you choose. A small dated sample is available if the catalogue cannot load."
+      "detail": "Appliance Plate reads Tariff Bench’s Canadian-market ENERGY STAR refrigeration catalogue and compares published ratings at a price you choose. A small dated sample is available if the catalogue cannot load. Includes 137 historical Canadian appliance rating ranges from ECCC’s 2016 edition (data-only permission).",
+      "probes": [
+        {
+          "label": "Historical labelling scale edition",
+          "url": "https://coolcode.ca/applianceplate/benchmarks/scales-2016.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "measure": "length",
+            "unit": "historical appliance classes"
+          },
+          "value": "2016",
+          "count": 137
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Compare fridge running costs",
     "readme": {
-      "note": "For a worked example, compare the two Frigidaire FFHT1820V ratings and see how the ice maker changes which record applies. Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench. If A is your current fridge, send the two label ratings to Repair Receipt and enter a quote there. Swap A and B to reverse their roles and the purchase price difference."
+      "note": "For a worked example, compare the two Frigidaire FFHT1820V ratings and see how the ice maker changes which record applies. Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench. If A is your current fridge, send the two label ratings to Repair Receipt and enter a quote there. Swap A and B to reverse their roles and the purchase price difference. For an older appliance, open the 2016 historical range explorer to compare its label with the published endpoints for the same appliance class."
     },
     "use_cases": [
       {
@@ -28298,6 +28316,10 @@
       {
         "path": "compare/side-by-side-25-6/",
         "title": "25.6 ft³ side-by-side refrigerators compared by width and energy use"
+      },
+      {
+        "path": "benchmarks/",
+        "title": "2016 Canadian appliance energy rating ranges and annual cost"
       }
     ]
   },
@@ -33435,7 +33457,7 @@
   {
     "id": "cinematrail",
     "title": "Cinema Trail",
-    "description": "Compare Canadian cinemas and drive-ins, trace former movie houses and find screening calendars for your next trip.",
+    "description": "Compare Canadian cinemas and drive-ins, explore Ottawa showtimes and daily Canadian screening trends.",
     "category": "media",
     "tags": [
       "Canada",
@@ -33458,8 +33480,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Venue calendars, heritage registers and reporting document selected Canadian cinemas, drive-ins and former movie houses.",
+      "mode": "mixed",
+      "detail": "Curated venue histories, daily open Canadian screening archive and a cached Ottawa-area showtimes pilot from Showtimes API.",
       "probes": [
         {
           "label": "Sources reviewed",
@@ -33476,11 +33498,45 @@
           },
           "value": "2026-12-18",
           "count": 16
+        },
+        {
+          "label": "Latest Canadian archive day",
+          "url": "https://coolcode.ca/cinematrail/showtimes/archive-index.json",
+          "path": [
+            "latest_date"
+          ],
+          "count_at": {
+            "path": [
+              "days"
+            ],
+            "measure": "length",
+            "unit": "available daily editions"
+          },
+          "value": "2026-12-21",
+          "count": 14
+        },
+        {
+          "label": "Ottawa pilot captured",
+          "url": "https://coolcode.ca/cinematrail/showtimes/live.json",
+          "path": [
+            "captured_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "showtimes"
+            ],
+            "measure": "length",
+            "unit": "listed screenings"
+          },
+          "value": "2026-12-23 04:28 UTC",
+          "count": 1658
         }
-      ]
+      ],
+      "cadence": "Daily archive; Ottawa listings twice weekly"
     },
     "sync_manifest": true,
-    "task_label": "Find Canadian Cinema Schedules and Compare Theatre Histories",
+    "task_label": "Discover Canadian cinema schedules and screening trends",
     "dataset": {
       "title": "Canadian cinemas, drive-ins and former venues with dated sources",
       "section": "sources",
@@ -33488,8 +33544,14 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Compare Langley’s Twilight Drive-In with Enderby’s Starlight. Twilight held its last screenings in September 2024. Starlight posts a seasonal return notice. Try the Class of 1937 pair to see how two cinemas that opened the same year took different paths in Montréal and Halifax."
-    }
+      "note": "Compare Langley’s Twilight Drive-In with Enderby’s Starlight. Twilight held its last screenings in September 2024. Starlight posts a seasonal return notice. Try the Class of 1937 pair to see how two cinemas that opened the same year took different paths in Montréal and Halifax. Open the showtimes desk for the Ottawa-area pilot or compare daily Canadian screening counts from the open archive."
+    },
+    "use_cases": [
+      {
+        "path": "showtimes/",
+        "title": "Ottawa cinema showtimes and Canadian screening archive"
+      }
+    ]
   },
   {
     "id": "moneyplayground",

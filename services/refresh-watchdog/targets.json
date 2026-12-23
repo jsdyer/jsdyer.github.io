@@ -1501,6 +1501,41 @@
       ]
     },
     {
+      "repo": "jsdyer/cinematrail",
+      "branch": "main",
+      "workflow": "refresh-showtimes.yml",
+      "crons": [
+        "41 10 * * *"
+      ],
+      "inputs": {
+        "include_live": "false"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/cinematrail/showtimes/archive-index.json",
+          "json_path": [
+            "latest_date"
+          ],
+          "precision": "date",
+          "label": "Most recent Canadian screening archive day",
+          "max_age_seconds": 345600
+        },
+        {
+          "url": "https://coolcode.ca/cinematrail/showtimes/live.json",
+          "json_path": [
+            "captured_at"
+          ],
+          "precision": "timestamp",
+          "label": "Ottawa pilot listing capture",
+          "max_age_seconds": 432000
+        }
+      ],
+      "collection_steps": [
+        "Refresh public archive",
+        "Refresh live pilot on Mondays and Thursdays"
+      ]
+    },
+    {
       "repo": "jsdyer/civicrevision",
       "branch": "main",
       "workflow": "pages.yml",

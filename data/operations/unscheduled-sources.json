@@ -13,7 +13,7 @@
   },
   "applianceplate": {
     "status": "live",
-    "reason": "Reads the existing Tariff Bench refrigeration catalogue on demand. Its monthly collection is monitored there. An explicitly dated local sample covers outages."
+    "reason": "Reads the existing Tariff Bench refrigeration catalogue on demand. Its monthly collection is monitored there. An explicitly dated local sample covers outages. Historical 2016 scale data is a fixed edition supplied with data-only permission."
   },
   "arcadechronicle": {
     "status": "curated",
@@ -66,10 +66,6 @@
   "chordsteps": {
     "status": "edition",
     "reason": "The fretboard uses a reviewed edition of Open Guitar Chords. Finger movements and audio are calculated locally. Recheck the source if chord shapes change."
-  },
-  "cinematrail": {
-    "status": "curated",
-    "reason": "Confirm each address, operating status and programme link by hand against venue and historical sources. Screening times remain with each operator."
   },
   "citycheques": {
     "status": "curated",

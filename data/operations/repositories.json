@@ -1133,8 +1133,21 @@
   {
     "repo": "jsdyer/cinematrail",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-showtimes.yml",
+        "crons": [
+          "41 10 * * *"
+        ],
+        "inputs": {
+          "include_live": "false"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-showtimes.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/circuitbench",
