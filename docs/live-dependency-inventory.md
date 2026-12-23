@@ -180,6 +180,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
+| signalrelics | signalrelics | - | The optional Canadian collection search uses the shared Worker for Ingenium metadata and checks full object-record links. Historical equipment selections use saved records; original collection pages open by choice. |
 | skilloverlap | - | - | Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
 | sliptoline | - | - | Saved 2025 directions with links to CRA instructions and benefit calendars. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
