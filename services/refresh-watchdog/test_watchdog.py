@@ -39,6 +39,25 @@ class Fake:
     def writes(self):return [c for c in self.calls if c[0]!='GET']
 
 class Decisions(unittest.TestCase):
+    def test_pantry_prices_uses_its_long_gap_but_retries_each_missed_occurrence(self):
+        registry=json.loads(Path(__file__).with_name('targets.json').read_text())
+        target=next(t for t in registry['targets'] if t['repo']=='jsdyer/pantryprices' and t['workflow']=='refresh.yml')
+        cfg={'version':1,'targets':[target]}
+        def check(at,run,day):
+            client=Fake(runs=[completed(created=run)],public={'retrieved':day})
+            result=w.run(cfg,{},client,w.timestamp(at))['targets'][0]
+            self.assertFalse(client.writes)
+            return result['status']
+        # Before Dec 23 the previous gap (Nov 23 to Dec 2) was only 9 days.
+        # With the old automatic tolerance a Dec 3 capture looked stale by Dec 22.
+        second='2026-12-02T10:00:00Z'
+        self.assertEqual(check('2026-12-23T07:47:15Z',second,'2026-12-03'),'current')
+        self.assertEqual(check('2026-12-23T11:12:59Z',second,'2026-12-02'),'current')
+        self.assertEqual(check('2026-12-23T11:13:01Z',second,'2026-12-02'),'would_dispatch')
+        later='2026-12-23T11:16:00Z'
+        self.assertEqual(check('2026-12-24T01:00:00Z',later,'2026-12-02'),'published_stale')
+        self.assertEqual(check('2027-01-02T11:13:01Z',later,'2026-12-23'),'would_dispatch')
+
     def test_bankrates_allows_friday_to_monday_but_still_detects_a_missed_run(self):
         registry=json.loads(Path(__file__).with_name('targets.json').read_text())
         target=next(t for t in registry['targets'] if t['repo']=='jsdyer/bankrates' and t['workflow']=='pages.yml')

@@ -15,6 +15,10 @@ The CoolCode VPS runs an independent timer. GitHub still runs the collectors and
 
 The timer runs every five minutes with up to 25 seconds of jitter. By default a run becomes eligible for recovery after half the schedule interval, capped at two hours. For example, a daily refresh due at 10:41 UTC becomes eligible at 12:41 UTC. A queued or running job normally blocks a duplicate. A manually disabled workflow stays disabled. See [recovery attempts](#continuing-recovery-attempts) for retry limits and [the queue exception](#december-10-update-for-stuck-github-queues) for superseded jobs.
 
+### Uneven refresh intervals
+
+[Pantry Prices](https://github.com/jsdyer/pantryprices/blob/main/.github/workflows/refresh.yml) checks on the 2nd and 23rd of each month at 09:13 UTC. The gap from the 2nd to the 23rd is 21 days. The return gap can be much shorter. Its date-only publication check allows 22 days to cover the longer gap and the missing time of day. Tool outcomes also checks the import and publication steps. A missing scheduled run is still eligible for recovery at 11:13 UTC on either due date. Changing the freshness limit does not postpone the dispatch.
+
 ## First installation
 
 For an existing installation, [check its version](#4-verify-the-installation) before considering a [runtime update](#install-this-runtime-update).

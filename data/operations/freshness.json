@@ -2220,8 +2220,13 @@
           "retrieved"
         ],
         "label": "Monthly tables retrieved",
-        "precision": "date"
+        "precision": "date",
+        "max_age_seconds": 1900800
       }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/refresh.py",
+      "Publish validated records"
     ]
   },
   "jsdyer/paperchequetrail/pages.yml": {
