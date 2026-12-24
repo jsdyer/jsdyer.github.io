@@ -3074,7 +3074,7 @@
   {
     "id": "charityflows",
     "title": "Charity Flows",
-    "description": "Find Canadian charities, compare filings and gifts, check spending requirements and explore federal non-profits in Nonprofit Ledger.",
+    "description": "Compare Canadian charities, gifts and spending requirements. Search federal nonprofit filings, financial statements and funding agreements.",
     "category": "disclosures",
     "tags": [
       "cra",
@@ -3135,7 +3135,17 @@
       "CIRA",
       "VANIX",
       "TorIX",
-      "corporate filings"
+      "corporate filings",
+      "financial statements",
+      "soliciting corporations",
+      "federal agreements",
+      "CANARIE",
+      "OBSI",
+      "CCTS",
+      "Hockey Canada",
+      "airport authorities",
+      "compensation",
+      "T1441"
     ],
     "icon": "hand-heart",
     "url": "/charityflows/",
@@ -3144,7 +3154,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRA annual T3010 files from 2003 to 2025. The 2025 edition can grow. The 2011 package has no gift recipient file. The spending example uses separately reviewed CRA rules. Three UK registers provide the latest GBP filings for England and Wales, Scotland and Northern Ireland. The same charity can have multiple registrations.",
+      "detail": "CRA T3010 filings from 2003 to 2025. The latest package can grow. The 2011 package has no gift recipient file. Spending rules are reviewed separately. Nonprofit Ledger follows the December 2026 federal directory with monthly filing and agreement checks, plus selected issuer reports. Three UK registers provide GBP accounts. One charity can have multiple registrations.",
       "probes": [
         {
           "url": "https://coolcode.ca/charityflows/manifest.json",
@@ -3182,19 +3192,53 @@
             "unit": "filings"
           },
           "count": 1918187
+        },
+        {
+          "url": "https://coolcode.ca/charityflows/manifest.json",
+          "path": [
+            "nonprofitLedger",
+            "historyChecked"
+          ],
+          "label": "Federal histories checked",
+          "count_at": {
+            "path": [
+              "nonprofitLedger",
+              "organizations"
+            ],
+            "unit": "corporations"
+          },
+          "value": "2026-12-24",
+          "count": 50368
+        },
+        {
+          "url": "https://coolcode.ca/charityflows/manifest.json",
+          "path": [
+            "nonprofitLedger",
+            "agreementChecked"
+          ],
+          "label": "Federal funding checked",
+          "count_at": {
+            "path": [
+              "nonprofitLedger",
+              "agreementMatches"
+            ],
+            "unit": "business numbers"
+          },
+          "value": "2026-12-24",
+          "count": 5703
         }
       ],
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Find Ronald McDonald House by entering RMHC, Ronald MacDonald or Manoir Ronald McDonald. These search hints lead to the reviewed registrations. Use each charity’s legal name and number when checking its return. Trace Vancouver Foundation gifts to UBC across 2012–2025. Select the 2024 amount to open the exact gift, or compare both registrations’ revenue for the chosen years. Check possible federal grants for the recipient using its registration number. Verify the suggested name and location. Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. In the 2024 Ronald McDonald House comparison, expand the gift breakdown and toggle the national office to see which recipients match the selected registrations. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota. Search the UK registers for England and Wales, Scotland and Northern Ireland. Try “astronom” to find astronomy societies. Choose two registrations to compare income, expenditure and year ends in pounds. Open Nonprofit Ledger to look up a federal corporation. Compare CIRA’s accounts across March year ends or open RASC to trace a shared business number into its charity filings."
+      "note": "Find Ronald McDonald House by entering RMHC, Ronald MacDonald or Manoir Ronald McDonald. These search hints lead to the reviewed registrations. Use each charity’s legal name and number when checking its return. Trace Vancouver Foundation gifts to UBC across 2012–2025. Select the 2024 amount to open the exact gift, or compare both registrations’ revenue for the chosen years. Check possible federal grants for the recipient using its registration number. Verify the suggested name and location. Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. In the 2024 Ronald McDonald House comparison, expand the gift breakdown and toggle the national office to see which recipients match the selected registrations. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota. Search the UK registers for England and Wales, Scotland and Northern Ireland. Try “astronom” to find astronomy societies. Choose two registrations to compare income, expenditure and year ends in pounds. In Nonprofit Ledger, compare CIRA’s accounts across March year ends. Check TorIX’s dated declaration against the registry summary. Open RASC to follow its charity filings and federal agreement versions separately."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Charities, Filings and Grants",
     "use_cases": [
       {
         "path": "nonprofits/",
-        "title": "How did CIRA report a surplus when expenses exceeded revenue?"
+        "title": "Explore federal nonprofit filings, financial statements and funding"
       },
       {
         "path": "disbursement-quota/",

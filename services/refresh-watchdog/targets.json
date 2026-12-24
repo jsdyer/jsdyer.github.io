@@ -1602,6 +1602,24 @@
           ],
           "precision": "date",
           "label": "Source snapshot generated"
+        },
+        {
+          "url": "https://coolcode.ca/charityflows/manifest.json",
+          "json_path": [
+            "nonprofitLedger",
+            "historyChecked"
+          ],
+          "precision": "date",
+          "label": "Federal filing histories checked"
+        },
+        {
+          "url": "https://coolcode.ca/charityflows/manifest.json",
+          "json_path": [
+            "nonprofitLedger",
+            "agreementChecked"
+          ],
+          "precision": "date",
+          "label": "Federal agreements checked"
         }
       ]
     },
