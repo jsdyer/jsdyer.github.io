@@ -4852,7 +4852,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try ten questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try fourteen questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -4915,6 +4915,31 @@
         "help": "Compare member access with public disclosures. Open CIRA’s 2025 figures, then switch to 2026. The earlier year included a $9.94 million gain from selling a registry platform.",
         "preview": "ix-books",
         "selection": "?books=2025#nonprofits"
+      },
+      {
+        "tool": "householdrewind",
+        "label": "Which was more common in 1997, home internet use or two VCRs?",
+        "help": "Spin the living room back to 1997. In Canada, 24.5% of households reported two or more VCRs and 17.4% reported internet use from home. Move to 1999 to see which led.",
+        "preview": "householdrewind"
+      },
+      {
+        "tool": "crossingcam",
+        "label": "Did this Banff crossing record more grizzlies or hikers?",
+        "help": "Guess which camera count is higher, then check TCH Beehive East in 2015. The records count appearances. The same person or animal could appear again.",
+        "preview": "crossingcam"
+      },
+      {
+        "tool": "arrivalclock",
+        "label": "When did Halifax commuters get to work?",
+        "help": "Compare two half-hour windows in the 2021 Census, then explore a workplace census tract or switch to public transit. Times describe arrivals at work.",
+        "preview": "arrivalclock",
+        "selection": "#place=205&mode=1&time=7"
+      },
+      {
+        "tool": "fireorigin",
+        "label": "Which ignition sources were five fires apart in BC?",
+        "help": "Pick the stove and the candle to compare cooking equipment with the broader smoking materials and open flames group. See which of the 2,817 residential fires reported in 2021 had an unknown source.",
+        "preview": "fireorigin"
       }
     ]
   },

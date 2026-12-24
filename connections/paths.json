@@ -708,13 +708,15 @@
     "campcalendar",
     "parkready",
     "parkvisits",
-    "firefootprints"
+    "firefootprints",
+    "crossingcam"
   ],
   "Explore local species records": [
     "mushroomcalendar",
     "museumdrawer",
     "saraatlas",
-    "plantatlas"
+    "plantatlas",
+    "crossingcam"
   ],
   "Follow the signs of spring": [
     "springclock",
@@ -1341,5 +1343,21 @@
     "yesterdaysgroceries",
     "pantryprices",
     "mealreceipt"
+  ],
+  "Explore living room technology over time": [
+    "householdrewind",
+    "analogbench",
+    "signalrelics",
+    "retrocomputerstore"
+  ],
+  "Compare the trip to work": [
+    "arrivalclock",
+    "transitreceipt",
+    "carbench"
+  ],
+  "Explore reported fires and household equipment": [
+    "fireorigin",
+    "applianceplate",
+    "firefootprints"
   ]
 }

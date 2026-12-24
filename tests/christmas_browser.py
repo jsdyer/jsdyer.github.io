@@ -39,10 +39,13 @@ def check_christmas(browser, base):
             assert page.locator('[data-mail-year]').is_hidden()
             assert page.locator('.mail a').first.is_visible()
         # An open tab should change at local midnight even without a reload.
-        page.clock.set_fixed_time('2026-12-26T07:59:59Z')
+        # Use the browser's own Vancouver rules, including permanent daylight time.
+        before, after = page.evaluate('''() => [new Date(2026,11,25,23,59,59).toISOString(),
+                                               new Date(2026,11,26,0,0,0).toISOString()]''')
+        page.clock.set_fixed_time(before)
         page.goto(base + '/')
         assert strip.locator('[data-h-clock]').text_content() == 'Merry Christmas!'
-        page.clock.set_fixed_time('2026-12-26T08:00:00Z')
+        page.clock.set_fixed_time(after)
         page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         assert strip.get_attribute('data-event') == 'boxing-day'
         page.clock.set_fixed_time('2027-01-02T12:00:00Z')

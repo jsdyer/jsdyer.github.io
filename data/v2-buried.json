@@ -398,5 +398,165 @@
         "https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6"
       ]
     ]
+  ],
+  [
+    "householdrewind",
+    "Living room",
+    "Statistics Canada · Canadian households · %",
+    "Which was more common at home?",
+    [
+      [
+        "1997",
+        [
+          "Two or more VCRs",
+          "Internet use at home"
+        ],
+        [
+          24.5,
+          17.4
+        ],
+        "More homes reported at least two VCRs. Try 1999. See 11100216.csv, records 23 and 25.",
+        "Household Rewind",
+        "#year=1997&g=1&a=22&b=24",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/11100216-eng.zip"
+      ],
+      [
+        "1999",
+        [
+          "Two or more VCRs",
+          "Internet use at home"
+        ],
+        [
+          28.1,
+          33.4
+        ],
+        "Home internet use moved ahead even as the share with two VCRs grew. See 11100216.csv, records 4,785 and 4,787.",
+        "Household Rewind",
+        "#year=1999&g=1&a=22&b=24",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/11100216-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "crossingcam",
+    "Wildlife crossings",
+    "Parks Canada · Banff · Camera counts",
+    "Who turned up at the crossing?",
+    [
+      [
+        "Beehive East",
+        [
+          "Grizzly bears",
+          "Hikers and runners"
+        ],
+        [
+          13,
+          11
+        ],
+        "TCH Beehive East, January 9 to November 26, 2015. Record 11 counts both header lines. A repeat visitor can appear again.",
+        "Crossing Cam",
+        "#record=11",
+        "Parks Canada · CSV",
+        "https://open.canada.ca/data/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8/resource/bd8c589f-4023-4f37-8e07-d948a8fcb6d0/download/banff_np_wildlife_crossing_structures_2014-2017_data.csv"
+      ],
+      [
+        "Buffalo UP",
+        [
+          "Elk",
+          "Hikers and runners"
+        ],
+        [
+          2166,
+          362
+        ],
+        "TCH Buffalo UP, March 4 to December 31, 2016. See record 24. The camera windows differ, so compare within each site.",
+        "Crossing Cam",
+        "#record=24",
+        "Parks Canada · CSV",
+        "https://open.canada.ca/data/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8/resource/bd8c589f-4023-4f37-8e07-d948a8fcb6d0/download/banff_np_wildlife_crossing_structures_2014-2017_data.csv"
+      ]
+    ]
+  ],
+  [
+    "arrivalclock",
+    "Arrival times",
+    "Statistics Canada · 2021 Census · People",
+    "Which half hour saw more arrivals?",
+    [
+      [
+        "Halifax",
+        [
+          "7:30–7:59 a.m.",
+          "8:00–8:29 a.m."
+        ],
+        [
+          22525,
+          21840
+        ],
+        "Rounded estimates for all commuting modes by workplace in the Halifax metro area. See 98100504.csv, records 357,632 and 357,653.",
+        "Arrival Clock",
+        "#place=205&mode=1&time=7",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/98100504-eng.zip"
+      ],
+      [
+        "Vancouver",
+        [
+          "7:30–7:59 a.m.",
+          "8:00–8:29 a.m."
+        ],
+        [
+          90875,
+          112030
+        ],
+        "Rounded estimates for all commuting modes by workplace in the Vancouver metro area. See 98100504.csv, records 1,807,808 and 1,807,829.",
+        "Arrival Clock",
+        "#place=933&mode=1&time=8",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/98100504-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "fireorigin",
+    "House fires",
+    "Statistics Canada · 2021 · Residential fires",
+    "How often did these sources appear?",
+    [
+      [
+        "British Columbia",
+        [
+          "Cooking equipment",
+          "Smoking materials and flames"
+        ],
+        [
+          656,
+          661
+        ],
+        "The flame group includes candles and welding equipment. The groups were five reports apart. See 35100193.csv, records 30,161 and 30,206.",
+        "Fire Origin",
+        "#place=6&year=2021&type=2&source=2&act=1",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/35100193-eng.zip"
+      ],
+      [
+        "Nova Scotia",
+        [
+          "Cooking equipment",
+          "Smoking materials and flames"
+        ],
+        [
+          94,
+          74
+        ],
+        "The flame group includes candles and welding equipment. The larger group was cooking equipment. See 35100193.csv, records 29,081 and 29,126.",
+        "Fire Origin",
+        "#place=8&year=2021&type=2&source=2&act=1",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/35100193-eng.zip"
+      ]
+    ]
   ]
 ]

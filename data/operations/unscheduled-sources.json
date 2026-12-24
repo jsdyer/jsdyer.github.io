@@ -19,6 +19,10 @@
     "status": "curated",
     "reason": "Control layouts and original cabinet configurations are verified individually against operator documentation and machine records."
   },
+  "arrivalclock": {
+    "status": "edition",
+    "reason": "Fixed 2021 Census workplace geography. Check tract boundaries and arrival categories when a newer census is released."
+  },
   "arttimeline": {
     "status": "curated",
     "reason": "Museum searches run live. The Chicago public-domain colour index is an edition from the museum archive. Other selections need image rights and caption reviews."
@@ -103,6 +107,10 @@
     "status": "edition",
     "reason": "The explorer documents the named September 2019 impact-structure compilation."
   },
+  "crossingcam": {
+    "status": "edition",
+    "reason": "The Parks Canada file ends in 2017. Review new camera coverage, labels and blank cells before updating."
+  },
   "crownlosses": {
     "status": "edition",
     "reason": "Reviewed Public Accounts editions for loss reports and claims. Check recovery references and reconcile each annual claims file, including signed amounts and blank departments, before adding an edition."
@@ -155,6 +163,10 @@
     "status": "edition",
     "reason": "Dated Public Service Commission advertisement files. The partial 2026–27 edition and source suppression rules require review before adding a file."
   },
+  "fireorigin": {
+    "status": "edition",
+    "reason": "Fixed National Fire Information Database edition. Reconcile source totals and review jurisdiction coverage before adopting an update."
+  },
   "foodlabledger": {
     "status": "edition",
     "reason": "Six CFIA files for fiscal 2024–25. Review commodity columns, result definitions and missing identifiers before changing the edition."
@@ -182,6 +194,10 @@
   "hauntatlas": {
     "status": "curated",
     "reason": "Each legend is paired with dated historical sources. Review the provenance of the story and the evidence for the site separately."
+  },
+  "householdrewind": {
+    "status": "edition",
+    "reason": "The two Statistics Canada household survey editions use different definitions and coverage. Review new editions and their notes separately."
   },
   "internetbills": {
     "status": "curated",

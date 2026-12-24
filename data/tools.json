@@ -12077,7 +12077,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list. Open Non-profit records to compare what VANIX, TorIX and CIRA make available. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus."
+      "note": "Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list. Choose VANIX or TorIX and open the non-profit record below the exchange name. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -22260,6 +22260,10 @@
       {
         "path": "records/0871883/",
         "title": "Read the COFFEE CRISP ice cream registration"
+      },
+      {
+        "path": "address-privacy/",
+        "title": "Can I hide my home address on a Canadian trademark?"
       }
     ]
   },
@@ -35137,6 +35141,222 @@
       "title": "Canadian food availability per person, 1960–2025",
       "section": "method",
       "file": "food.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "householdrewind",
+    "title": "Household Rewind",
+    "description": "Step into Canadian living rooms from 1997 to 2023, play a household technology quiz and compare survey estimates by place and year.",
+    "category": "explorers",
+    "tags": [
+      "Statistics Canada",
+      "household equipment",
+      "VCR",
+      "internet",
+      "nostalgia",
+      "technology history",
+      "DVD",
+      "housing",
+      "Survey of Household Spending",
+      "quiz"
+    ],
+    "icon": "cassette-tape",
+    "url": "/householdrewind/",
+    "source": "https://github.com/jsdyer/householdrewind",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s Survey of Household Spending covers household equipment in 1997–2009 and dwelling and equipment estimates in 2010–2023. The two survey designs are shown separately.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/householdrewind/11100216.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-23",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "source rows"
+          },
+          "count": 34770
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Move the living room from 1997 to 1999. In 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% used the internet at home. By 1999 those figures were 28.1% and 33.4%. Select a bar for the chart, original survey records and CSV."
+    },
+    "task_label": "Which was more common in 1997, home internet use or two VCRs?",
+    "dataset": {
+      "title": "Household equipment in Canada, 1997–2009",
+      "section": "method",
+      "file": "11100216.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "crossingcam",
+    "title": "Crossing Cam",
+    "description": "Guess which animals appeared more often at Banff wildlife crossings. Explore Parks Canada’s camera records along the Trans-Canada Highway from 2014 to 2017.",
+    "category": "explorers",
+    "tags": [
+      "Parks Canada",
+      "wildlife crossings",
+      "camera traps",
+      "Banff",
+      "Rocky Mountains",
+      "Trans-Canada Highway",
+      "grizzly bears",
+      "elk",
+      "wolves",
+      "quiz"
+    ],
+    "icon": "camera",
+    "url": "/crossingcam/",
+    "source": "https://github.com/jsdyer/crossingcam",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Parks Canada’s 2014–2017 Banff CSV lists image dates and counts at wildlife crossings. Repeated appearances are possible, and blank cells remain blank.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/crossingcam/crossings.json",
+          "path": [
+            "source",
+            "checked"
+          ],
+          "value": "2026-12-23"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Open TCH Beehive East for 2015. From January 9 to November 26 the camera recorded 13 grizzly bears and 11 hikers and runners. Select either bar to check its column in CSV record 11. Repeat appearances can count more than once. Filter by a species to find other records or save the matching rows."
+    },
+    "task_label": "Did this Banff crossing record more grizzlies or hikers?",
+    "dataset": {
+      "title": "Banff wildlife crossing camera records, 2014–2017",
+      "section": "method",
+      "file": "crossings.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "arrivalclock",
+    "title": "Arrival Clock",
+    "description": "See when people reached work in the 2021 Census. Compare commuting times, travel modes and workplace neighbourhoods across Canada.",
+    "category": "places",
+    "tags": [
+      "commuting",
+      "arrival time",
+      "travel time",
+      "public transit",
+      "cycling",
+      "census tracts",
+      "workplace",
+      "Statistics Canada",
+      "2021 Census"
+    ],
+    "icon": "route",
+    "url": "/arrivalclock/",
+    "source": "https://github.com/jsdyer/arrivalclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s 2021 Census table 98-10-0504-01 groups commuters by workplace, travel mode, arrival window and trip duration.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/arrivalclock/capture/index.json",
+          "path": [
+            "source",
+            "checked"
+          ],
+          "value": "2026-12-23",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "source rows"
+          },
+          "count": 2115792
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try Halifax at 7:30 am. Of 141,780 commuters with a usual workplace in the region, 22,525 arrived in that half hour. Select a tract on the map, change the travel mode or paste workplace coordinates to explore the local pattern."
+    },
+    "task_label": "When did Halifax commuters get to work?",
+    "dataset": {
+      "title": "2021 Census workplace arrivals and travel times by census tract",
+      "section": "method",
+      "file": "capture/index.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "fireorigin",
+    "title": "Fire Origin",
+    "description": "Explore reported residential and structural fires by ignition source, contributing circumstances, place and year. Compare Canadian records from 2005 to 2021.",
+    "category": "explorers",
+    "tags": [
+      "Statistics Canada",
+      "structure fires",
+      "house fires",
+      "fire cause",
+      "ignition",
+      "cooking equipment",
+      "National Fire Information Database",
+      "fire history",
+      "NFID",
+      "fire incidents"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/fireorigin/",
+    "source": "https://github.com/jsdyer/fireorigin",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada table 35-10-0193-01 breaks down reported fires by ignition source and act or omission. The 2005–2021 series covers participating jurisdictions only.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/fireorigin/fires.json",
+          "path": [
+            "source",
+            "checked"
+          ],
+          "value": "2026-12-23",
+          "count_at": {
+            "path": [
+              "source",
+              "rows"
+            ],
+            "unit": "source rows"
+          },
+          "count": 30600
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Pick the stove in British Columbia in 2021. Cooking equipment accounted for 656 of 2,817 reported residential fires. Select the candle to find 661 reports in the broader smoking materials and open flames group. Select Lightning to see what the source table calls “No igniting object”. Choose an act or omission to follow that combination over time."
+    },
+    "task_label": "Which ignition sources were five fires apart in BC?",
+    "dataset": {
+      "title": "Ignition sources and circumstances of reported fires, 2005–2021",
+      "section": "method",
+      "file": "fires.json",
       "format": "JSON"
     }
   }

@@ -34,6 +34,8 @@
       const [metric, names, values, note, title, hash, source, url] =
         comparisons[view];
       const namesOnly = slug === 'screencredits';
+      if (slug === 'householdrewind') document.querySelector('#dd-buried .br-year').textContent = metric;
+      const counts = ['crossingcam', 'arrivalclock', 'fireorigin'].includes(slug);
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
       chart.replaceChildren();
@@ -41,7 +43,7 @@
         const row = make('div');
         const label = make('div', name);
         label.append(
-          make('strong', slug === 'plateflip' ? values[i].toFixed(2) + ' kg' : (dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
+          make('strong', slug === 'householdrewind' ? values[i].toFixed(1) + '%' : slug === 'plateflip' ? values[i].toFixed(2) + ' kg' : (counts || dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
         );
         row.append(label);
         if (!dots && !namesOnly) {

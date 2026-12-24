@@ -199,6 +199,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/arrivalclock",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/arttimeline",
     "branch": "main",
     "workflows": [],
@@ -1418,6 +1424,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/crossingcam",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/crossingrecord",
     "branch": "main",
     "workflows": [
@@ -2140,6 +2152,12 @@
     ]
   },
   {
+    "repo": "jsdyer/fireorigin",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/flightweather",
     "branch": "main",
     "workflows": [
@@ -2845,6 +2863,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/householdrewind",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/housing-pulse",

@@ -18,6 +18,33 @@ COUNT_SECTIONS = (*EDITORIAL, "facts", "ask")
 NO_COUNTER = {"noticeguide", "pwncheck-kanon"}
 
 
+# Short link text for the narrow discovery bar shared by every tool.
+# Full questions and instructions stay on the connections pages.
+BAR_LABELS = {
+    "/distropilot/records/install-images/": "Linux installers and packages",
+    "/federal-property-atlas/compare/": "Federal property and housing",
+    "/spillledger/shared-places/": "Spills and contaminated sites",
+    "/ministersays/phrases/tariffs/": "Tariffs in briefs and debates",
+    "/connections/bank-complaints/": "Bank filings and complaints",
+    "/connections/bill-votes/": "House votes by bill",
+    "/connections/charity-funding/": "Charity grants",
+    "/connections/company-costs/": "Business costs quiz",
+    "/connections/government-software/": "Adobe requests and contracts",
+    "/connections/halifax-streets/": "Historic Halifax shops",
+    "/connections/harbour-storms/": "Halifax Harbour storms",
+    "/connections/internet-providers/": "ISP bills and complaints",
+    "/connections/network-replies/": "Traceroute networks",
+    "/connections/ontario-ev-charging/": "Ontario EV charging costs",
+    "/connections/orion/": "Orion across Canada",
+    "/connections/park-wildfires/": "Jasper fires and visits",
+    "/connections/parliament-lobbying/": "Debates and lobbying",
+    "/connections/price-drop/": "Price adjustment or return?",
+    "/connections/toronto-rental-history/": "Toronto rentals and elevators",
+    "/connections/transit-weather/": "Bus delays and weather",
+    "/connections/water-communities/": "Water notices and census profiles",
+}
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -97,7 +124,7 @@ def write_layout(stage, root, tools):
         return code + "+"
 
     by_id = {t["id"]: t for t in tools}
-    settings["connections"] = [[item["href"], item["link"],
+    settings["connections"] = [[item["href"], BAR_LABELS.get(item["href"], item["link"]),
                                 [ids.index(path.split("/")[1]) for _, path in item["tools"]]]
                                for item in connections.comparisons(root)]
     # A single link per participating tool. All examples live on the connections page.
