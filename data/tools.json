@@ -35173,7 +35173,7 @@
   {
     "id": "soldfor",
     "title": "Sold For",
-    "description": "Guess which surplus lot sold for more. Search federal auction records by item and town to compare minimum bids with final prices.",
+    "description": "Guess which federal auction lot sold for more. Search by item or town to compare minimum bids with sold prices and challenge a friend.",
     "category": "disclosures",
     "tags": [
       "GCSurplus",
@@ -35182,7 +35182,9 @@
       "used equipment",
       "vehicles",
       "government sales",
-      "price game"
+      "price game",
+      "minimum bids",
+      "auction challenge"
     ],
     "icon": "gavel",
     "url": "/soldfor/",
@@ -35212,7 +35214,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Bedford piano and the Pictou canoe. Each answer reveals both sold prices, the minimum bids and the exact CSV records. In Search all sales, choose 2025 and look up canoe. Compare a single canoe with the lot of 17."
+      "note": "Pick the Bedford piano or the Pictou canoe. After the reveal, choose Search “Canoe” to compare six 2025 records. Open a row to see the bid gap and original CSV. Deal a pair turns your results into a challenge you can share without the answer."
     },
     "task_label": "Search Government Auction Prices or Play Sold For",
     "dataset": {
@@ -35225,7 +35227,7 @@
   {
     "id": "screencredits",
     "title": "Screen Credits",
-    "description": "Look up Canadian shows and films, see the companies credited in federal certification lists and find other titles under the same name.",
+    "description": "Which Canadian shows list the same company? Play a six-question quiz or follow company names through federal film and TV tax credit records.",
     "category": "media",
     "tags": [
       "Canadian TV",
@@ -35235,7 +35237,9 @@
       "CPTC",
       "production companies",
       "television",
-      "cinema"
+      "cinema",
+      "Canadian TV quiz",
+      "Double Feature"
     ],
     "icon": "film",
     "url": "/screencredits/",
@@ -35265,7 +35269,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Schitt’s Creek. Open the first season at row 16,568 in the since-2010 CSV, then select Not A Real Company Productions Inc. to search both lists for that company. Back to results restores the other seasons and the farewell special."
+      "note": "Try Double Feature with Degrassi, then follow Epitome Pictures Inc. to 27 entries. Select a bar to see the 17 entries in the 1995–2010 list or the 10 in the newer file. The lists overlap in 2010 and may include several rows for one show."
     },
     "task_label": "Find Canadian TV and Film Production Companies",
     "dataset": {
@@ -35711,7 +35715,7 @@
   {
     "id": "plateflip",
     "title": "Plate Flip",
-    "description": "Guess when one food overtook another in Canada. Compare annual food availability per person from 1960 to 2025, explore missing years and download the figures.",
+    "description": "When did avocados overtake grapefruit in Canada? Play two food quizzes, compare supply per person in any two years from 1960 to 2025 and save the figures.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -35723,7 +35727,9 @@
       "meat",
       "quiz",
       "per capita",
-      "food loss"
+      "food loss",
+      "then and now",
+      "food history game"
     ],
     "icon": "shopping-basket",
     "url": "/plateflip/",
@@ -35755,7 +35761,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Food explorer and compare fresh blueberries with strawberries. Select 2025 for 1.97 and 3.41 kg per person. Open the annual table to check both CSV records. Try the 1984 puzzle to see why a negative estimate needs a source check."
+      "note": "Open Then & now to see fresh avocado supply climb from 0.25 to 2.70 kg per person between 1985 and 2025. Switch to chicken and beef, change the years or open the source records. For other foods, choose Food explorer and use Compare these years."
     },
     "task_label": "Compare Canadian Food Trends or Play Plate Flip",
     "dataset": {
@@ -36220,7 +36226,7 @@
   {
     "id": "daybudget",
     "title": "Day Budget",
-    "description": "Build your own 24-hour day and compare it with the 2022 Canadian Time Use Survey by age, region and gender.",
+    "description": "Move time between activities on a 24-hour clock. Compare your day with Canada’s 2022 Time Use Survey.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -36231,7 +36237,10 @@
       "unpaid work",
       "sleep",
       "leisure",
-      "time budget"
+      "time budget",
+      "time management",
+      "exercise",
+      "age groups"
     ],
     "icon": "moon-star",
     "url": "/daybudget/",
@@ -36254,7 +36263,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try a workday and switch paid work from Everyone to People who did it. The Canadian daily average changes from 3h 30m to 7h 48m because the first group also includes people who did no paid work that day. Choose an age and place to see both estimates, participation, confidence intervals and a group CSV."
+      "note": "Trade half an hour of TV for a walk on the example workday. Five such swaps would shift 2h 30m a week. Undo the swap and switch paid work from Everyone to People who did it. Canada’s average rises from 3h 30m to 7h 48m when you leave out zero-time days. Explore by age charts all 26 activities."
     },
     "task_label": "Who spent more time on unpaid work than paid work?",
     "dataset": {

@@ -4997,13 +4997,13 @@
       {
         "tool": "soldfor",
         "label": "Which sold for more, a piano or a canoe?",
-        "help": "Pick the higher GCSurplus sale price. Compare it with the minimum bid and check the original CSV row. For a local search, switch to Search all sales and enter a town.",
+        "help": "Guess the higher sale price, then use Search all sales to find a town or an item. Pick Deal a pair to play with the matching lots.",
         "preview": "soldfor"
       },
       {
         "tool": "screencredits",
         "label": "Who made Schitt’s Creek?",
-        "help": "Check the production company listed for the first season and then try Corner Gas. Select a company name to find its other entries in the Canadian Heritage lists.",
+        "help": "Look up the company named for the first season. Compare the name for season two or try Double Feature to match two shows to one company.",
         "preview": "screencredits"
       },
       {
@@ -5015,7 +5015,7 @@
       {
         "tool": "plateflip",
         "label": "When did avocados overtake grapefruit?",
-        "help": "Pick a year, then move along the chart to see the lead change. The figures measure fresh fruit available per person in Canada. The explorer also covers meat, dairy and hundreds of other foods.",
+        "help": "Guess the year, check when the lead changed and compare the food supply per person across two years of your choice.",
         "preview": "plateflip"
       },
       {
@@ -5105,7 +5105,7 @@
       {
         "tool": "daybudget",
         "label": "Who spent more time on unpaid work than paid work?",
-        "help": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
+        "help": "Compare paid and unpaid work at 35–44 and 65+. Try a time swap on the clock, then see how daily activities vary across six age groups.",
         "preview": "daybudget",
         "selection": "#age=5&activity=5"
       },
@@ -5611,6 +5611,87 @@
         "label": "Did other markets make up for lower Ontario car exports to the U.S.?",
         "help": "Compare passenger vehicle exports for January through October 2026 with the same months of 2025. Look at the dollar change by destination before attributing it to tariffs.",
         "selection": "?province=ON&product=hs8703&mode=ytd&month=202610&baseline=2025#shift"
+      }
+    ]
+  },
+  "canadian-data-quiz": {
+    "title": "Canadian data quiz night",
+    "intro": "Four guesses. One point each. See the public records behind each answer.",
+    "tasks": [
+      {
+        "tool": "soldfor",
+        "label": "Which sale cost more per canoe?",
+        "selection": "#view=challenge&a=2025-R5HA0018808&b=2025-R5MO0020074",
+        "help": "The single canoe went for $500. The lot of 17 went for $5,600, or about $329 each. That comparison ignores condition and transport.",
+        "round": {
+          "category": "Canoe auction",
+          "choices": [
+            "One in Pictou",
+            "17 in Courcelette"
+          ],
+          "answer": 0,
+          "source": "GCSurplus · Jul–Dec 2025 · rows 3,037 and 5,582",
+          "download": "GCSurplus ZIP",
+          "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/gcsurplus/gcsurplus-2025-07-01--2025-12-31-eng.zip",
+          "link": "Compare whole-lot prices in Sold For"
+        }
+      },
+      {
+        "tool": "screencredits",
+        "label": "Which show shares a company credit with the first season of Degrassi: The Next Generation?",
+        "selection": "#round=degrassi",
+        "help": "The first entries for Degrassi and Instant Star both list Epitome Pictures Inc. The certificates identify a company but give no tax credit amount.",
+        "round": {
+          "category": "Television",
+          "choices": [
+            "Corner Gas",
+            "Instant Star",
+            "Trailer Park Boys"
+          ],
+          "answer": 1,
+          "source": "Canadian Heritage · 1995–2010 · rows 2,848 and 5,519",
+          "download": "Heritage CSV",
+          "url": "https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/0157aebd-f515-4d13-a745-62c2322eaccf/download/certified-productions-1995-2010.csv",
+          "link": "Play Double Feature in Screen Credits"
+        }
+      },
+      {
+        "tool": "plateflip",
+        "label": "How much fresh avocado was available per person in Canada in 2025 compared with 1985?",
+        "selection": "#compare&a=v108963&b=v109592&start=1985&end=2025",
+        "help": "From 250 g to 2.70 kg per person. That’s 10.8 times as much. The series measures supply, so it can’t tell us how much anyone ate.",
+        "round": {
+          "category": "Food supply",
+          "choices": [
+            "Half as much",
+            "Twice as much",
+            "Over ten times as much"
+          ],
+          "answer": 2,
+          "source": "Statistics Canada · 32-10-0054-01 · rows 12,019 and 34,714",
+          "download": "StatCan ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip",
+          "link": "Compare avocados and grapefruit in Plate Flip"
+        }
+      },
+      {
+        "tool": "daybudget",
+        "label": "In 2022, Canadians aged 35–44 averaged an hour a day watching TV or videos. What was the average for ages 65 and up?",
+        "selection": "#age=5&activity=23&chart=24",
+        "help": "People aged 65 and up averaged three hours a day. Both figures include zero-time days and weekends. The survey covered people living in the ten provinces outside institutions.",
+        "round": {
+          "category": "Time diaries",
+          "choices": [
+            "45 minutes",
+            "3 hours",
+            "5 hours"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · 45-10-0104-01 · rows 8,462 and 8,597",
+          "download": "StatCan ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/45100104-eng.zip",
+          "link": "Explore all six age groups in Day Budget"
+        }
       }
     ]
   }

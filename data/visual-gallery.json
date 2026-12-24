@@ -5054,7 +5054,7 @@
       "image": "soldfor.webp",
       "project": "Sold For",
       "title": "Which sold for more, a piano or a canoe?",
-      "description": "Pick the higher GCSurplus sale price. Compare it with the minimum bid and check the original CSV row. For a local search, switch to Search all sales and enter a town.",
+      "description": "Guess the higher sale price, then use Search all sales to find a town or an item. Pick Deal a pair to play with the matching lots.",
       "action": "Pick a lot",
       "alt": "A baby grand in Bedford and a canoe in Pictou face off in the first round of Sold For."
     },
@@ -5066,7 +5066,7 @@
       "image": "screencredits.webp",
       "project": "Screen Credits",
       "title": "Who made Schitt’s Creek?",
-      "description": "Check the production company listed for the first season and then try Corner Gas. Select a company name to find its other entries in the Canadian Heritage lists.",
+      "description": "Look up the company named for the first season. Compare the name for season two or try Double Feature to match two shows to one company.",
       "action": "Search the credits",
       "alt": "The first two seasons list Not A Real Company Productions Inc. and Not A Real Company 2 Productions Inc."
     },
@@ -5198,7 +5198,7 @@
       "image": "plateflip.webp",
       "project": "Plate Flip",
       "title": "When did avocados overtake grapefruit?",
-      "description": "Pick a year, then move along the chart to see the lead change. The figures measure fresh fruit available per person in Canada. The explorer also covers meat, dairy and hundreds of other foods.",
+      "description": "Guess the year, check when the lead changed and compare the food supply per person across two years of your choice.",
       "action": "Guess the year",
       "alt": "Two illustrated plates and four possible years in the first round of Plate Flip."
     },
@@ -5342,9 +5342,9 @@
       "image": "daybudget.webp",
       "project": "Day Budget",
       "title": "Who spent more time on unpaid work than paid work?",
-      "description": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
+      "description": "Compare paid and unpaid work at 35–44 and 65+. Try a time swap on the clock, then see how daily activities vary across six age groups.",
       "action": "Build a day",
-      "alt": "Daily averages for Canadians aged 35 to 44 in 2022, 300 minutes of paid work and 234 minutes of unpaid work."
+      "alt": "For ages 35–44, the 2022 survey shows 5h of paid work and 3h 54m of unpaid work per day."
     },
     {
       "id": "dialback",

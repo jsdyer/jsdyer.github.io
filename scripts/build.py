@@ -564,6 +564,26 @@ def topic_schema(route, title, intro, links):
     return json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 
 
+def quiz_round(item, destination, number):
+    info = item["round"]
+    choices, answer = info["choices"], info["answer"]
+    require(len(set(choices)) == len(choices) >= 2 and 0 <= answer < len(choices)
+            and all(nonempty(choice) for choice in choices), "Check quiz choices")
+    require(info["url"].startswith("https://"), "Use the public quiz source URL")
+    options = "".join(f'<li>{escape(choice)}</li>' for choice in choices)
+    key = item["tool"]
+    return (f'<section class="round" data-tool="{key}" data-answer="{answer}" aria-labelledby="question-{number}">'
+            f'<div class="scene"><svg aria-hidden="true" viewBox="0 0 240 160"><use href="#scene-{key}"/></svg></div>'
+            f'<div class="question"><span class="category">{number:02d} · {escape(info["category"])}</span>'
+            f'<h2 id="question-{number}" tabindex="-1">{escape(item["label"])}</h2>'
+            f'<ol class="choices">{options}</ol><details><summary>Check the answer</summary>'
+            f'<div class="reveal"><strong>{escape(choices[answer])}</strong><p>{escape(item["help"])}</p>'
+            f'<a class="explore" href="{escape(destination, quote=True)}" target="_blank" rel="noopener">'
+            f'{escape(info["link"])} ↗</a><small>{escape(info["source"])} · '
+            f'<a href="{escape(info["url"], quote=True)}">{escape(info["download"])}</a></small></div>'
+            '</details></div></section>')
+
+
 def write_topics(stage, tools, root):
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     previews = {}
@@ -645,10 +665,15 @@ def write_topics(stage, tools, root):
                 if destination == tool["url"]:
                     destination = card["href"]
             links.append((item["label"], destination))
+            if slug == "canadian-data-quiz":
+                entries.append(quiz_round(item, destination, len(links)))
+                continue
             entries.append(f'<section{anchor}><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
                            f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
         route = f"/topics/{slug}/"
         layout = template
+        if slug == "canadian-data-quiz":
+            layout = (root / "templates/quiz-night.html").read_text(encoding="utf-8")
         if slug == "is-it-worth-it":
             layout = (root / "templates/worth-it.html").read_text(encoding="utf-8")
         if slug == "christmas-in-canada":

@@ -563,3 +563,11 @@ Use a 1160 × 960 viewport at 1× and the saved gallery URLs. Capture a 1120 × 
 | `mealreceipt` | `#app` | −15, −14 | Canada in October 2026, five portions, $18.50 at checkout |
 | `bricktimeline` | `#workspace` | −15, 0 | Modular streets in 2007 and 2017, a difference of 1,944 pieces |
 | `cardchronicle` | `#workspace` | −20, −31 | Core and expansion set codes in 1993 and 2023, all formats |
+
+## Canadian data quiz night
+
+The quiz in [Topics](../data/topics.json) uses four dated selections from Sold For, Screen Credits, Plate Flip and Day Budget. The same links are available from the [finder](../data/finder-highlights.json). The homepage More menu and Buried in the Reports lead to the quiz.
+
+When changing a question, verify each option against its original records. Keep the unit and denominator in the question. For the canoe round divide the bundle price by 17. The linked auction game compares the whole lots. For television use the exact company names from the same list. For food use the same series in both years. For time use the population mean, including people who spent no time on that activity.
+
+Update the task, selection, explanation, zero-based answer, source rows and download together. Add the matching illustration to [the template](../templates/quiz-night.html) and update the [browser test](../tests/sampler_browser.py). Run the catalogue checks and build in AGENTS.md, then run `python3 tests/browser_smoke.py`. Open /topics/canadian-data-quiz/ at phone and desktop widths, verify the replay and shared link and follow each answer into the relevant tool. Without JavaScript, each question and its answer remain available. Publish through the normal main branch Pages workflow and check the same selections on the public site.

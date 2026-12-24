@@ -7,6 +7,26 @@ def check_sampler(browser, base):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     try:
+        page.goto(base + '/topics/canadian-data-quiz/')
+        questions = [('soldfor', 0, '$329'), ('screencredits', 1, 'Epitome'),
+                     ('plateflip', 2, '10.8 times'), ('daybudget', 1, 'three hours')]
+        for tool, choice, text in questions:
+            active = page.locator('#game .round:visible')
+            expect(active).to_have_attribute('data-tool', tool)
+            expect(active.locator('.reveal')).not_to_be_visible()
+            active.locator('button').nth(choice).press('Enter')
+            expect(active.locator('.reveal')).to_contain_text(text)
+            assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/#')
+            assert active.locator('small a').get_attribute('href').startswith('https://')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.tap('#advance')
+        expect(page.locator('#result h2')).to_contain_text('4 out of 4')
+        expect(page.locator('#result li')).to_have_count(4)
+        page.tap('#advance')
+        expect(page.locator('#tally')).to_have_text('0 correct')
+        page.locator('#game .round:visible button').last.tap()
+        expect(page.locator('#game .miss')).to_have_count(1)
+        expect(page.locator('#tally')).to_have_text('0 correct')
         page.goto(base + '/buoytrail/')
         expect(page.locator('.fresh-visuals a')).to_have_count(4)
         expect(page.locator('#bt-path')).to_have_text('3792.4 km')

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · CoolCode</title>
+<meta name="description" content="{{INTRO}}">
+<link rel="canonical" href="https://coolcode.ca{{ROUTE}}">
+<meta property="og:title" content="{{TITLE}} · CoolCode"><meta property="og:description" content="{{INTRO}}">
+<meta property="og:site_name" content="CoolCode"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://coolcode.ca{{ROUTE}}"><meta property="og:type" content="website">
+<meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+<script type="application/ld+json">{{TOPIC_SCHEMA}}</script>
+<link rel="stylesheet" href="/assets/topics.css"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/field-notes/notes.css">
+<link rel="stylesheet" href="/assets/quiz-night.css">
+<script defer src="/assets/quiz-night.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to tools</a>
+<header class="masthead"><div class="mast-inner"><a class="wordmark" href="/">CoolCode.ca</a><nav aria-label="Main"><a href="/topics/">All topics</a><a href="/#directory">All tools</a><a href="/results/">Browse results</a><a href="/field-notes/">Field Notes</a></nav></div></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="scene-soldfor" viewBox="0 0 240 160">
+    <circle cx="161" cy="57" r="38" fill="#ffd169"/>
+    <path fill="#56b6ab" d="M5 99q31-10 67-53l39 47 18-14 18 10 60-29 28 39Z"/>
+    <path fill="#1d6967" d="m12 97 15-28h-6l16-35 15 35h-5l13 28zm174 0 12-21h-4l11-23 11 23h-4l12 21z"/>
+    <path stroke="#1d6967" d="M6 100h228m-206 23h182m-161 11h40m4 0h51m21 5h21" stroke-width="4" stroke-linecap="round"/>
+    <path d="M33 82q84 29 174 0-8 26-34 34H65Q44 109 33 82Z" fill="#ef6750" stroke="#3b2738" stroke-width="4"/>
+    <path d="m84 49 66 78m-20-24 8-4 24 21-11 9z" stroke="#3b2738" stroke-linejoin="round" stroke-width="6"/>
+  </symbol>
+  <symbol id="scene-screencredits" viewBox="0 0 240 160">
+    <g stroke="#251b42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m89 13 30 29 36-34M58 126l-8 19m130-19 8 19" fill="none"/>
+      <rect x="31" y="37" width="178" height="99" rx="17" fill="#ff966c"/>
+      <rect x="42" y="48" width="119" height="76" rx="16" fill="#322457"/>
+      <circle cx="184" cy="64" r="10" fill="#ffdc94"/><circle cx="184" cy="93" r="10" fill="#ffdc94"/>
+      <path d="M176 115h16m-16 7h16"/>
+    </g>
+    <path d="M92 65v42l34-21z" fill="#fff1a2"/><path d="M51 81V66q0-9 11-9h20" stroke="#c6b2fa" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="scene-plateflip" viewBox="0 0 240 160">
+    <ellipse cx="119" cy="138" rx="95" ry="8" fill="#dbb07e"/>
+    <circle cx="159" cy="83" r="56" fill="#ffca52" stroke="#4b2e2a" stroke-width="4"/>
+    <circle cx="159" cy="83" r="45" fill="#fc7468" stroke="#fff2d3" stroke-width="6"/>
+    <path d="M159 40v86m-43-43h86m-74-31 62 62m0-62-62 62" stroke="#fff2d3" stroke-width="3"/>
+    <path d="M119 78c-4 36-19 63-55 59C29 133 19 98 42 70L77 27c27-29 54-4 42 51Z" fill="#9dc74e" stroke="#1c4936" stroke-width="5"/>
+    <ellipse transform="rotate(21 73 93)" cx="73" cy="93" rx="36" ry="38" fill="#ebef84"/>
+    <circle cx="72" cy="94" r="25" fill="#914732"/><path d="M57 89q3-9 12-10" fill="none" stroke="#f09a66" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="scene-daybudget" viewBox="0 0 240 160">
+    <g stroke="#302453" stroke-width="6" stroke-linecap="round">
+      <path d="m93 111-24 31m74-31 26 31M86 51 67 31m88 20 19-20"/>
+      <path d="M44 52Q35 14 87 11Zm151 0q9-38-43-41Z" fill="#7aedd0" stroke-linejoin="round"/>
+      <circle cx="120" cy="80" r="60" fill="#aa94ff"/>
+      <circle cx="120" cy="80" r="49" fill="#fff2cf"/>
+      <path d="M120 39v4m0 74v4M79 80h4m74 0h4M96 66l24 14 19-27" fill="none"/>
+    </g>
+    <circle cx="120" cy="80" r="7" fill="#ff7964"/>
+  </symbol>
+</defs></svg>
+
+<main class="wrap" id="main">
+  <header class="invitation"><h1>{{TITLE}}</h1><p>{{INTRO}}</p></header>
+  <div class="score" hidden><span id="progress"></span><span id="tally"></span></div>
+  <div id="game">{{TASKS}}</div>
+  <div id="result" hidden><h2 tabindex="-1"></h2><p>Try another round inside each tool. Links open in a new tab so you can keep your score here.</p><ul></ul><button id="share-quiz">Copy quiz link</button> <span role="status" id="shared"></span></div>
+  <button id="advance" hidden>Next question →</button>
+  <p class="more"><a href="/topics/buried-in-the-reports/">More questions from public records →</a></p>
+</main>
+<footer><div class="foot-inner"><a href="/">CoolCode.ca</a><a href="/about/">About the project</a></div></footer></body></html>
