@@ -7457,6 +7457,29 @@
       ]
     },
     {
+      "repo": "jsdyer/robotwatch",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 */6 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/robotwatch/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Delayed Robot Watch summaries checked",
+          "precision": "timestamp",
+          "max_age_seconds": 108000
+        }
+      ],
+      "collection_steps": [
+        "Archive delayed Robot Watch summaries"
+      ]
+    },
+    {
       "repo": "jsdyer/routearchaeologist",
       "branch": "main",
       "workflow": "routeviews.yml",

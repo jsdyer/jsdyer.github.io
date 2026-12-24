@@ -6785,5 +6785,21 @@
     "collection_steps": [
       "Collect VIA Rail operating reports"
     ]
+  },
+  "jsdyer/robotwatch/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/robotwatch/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "Delayed Robot Watch summaries checked",
+        "precision": "timestamp",
+        "max_age_seconds": 108000
+      }
+    ],
+    "collection_steps": [
+      "Archive delayed Robot Watch summaries"
+    ]
   }
 }

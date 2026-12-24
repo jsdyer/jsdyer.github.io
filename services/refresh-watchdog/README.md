@@ -51,6 +51,12 @@ A newly added repository must also be accessible to the existing GitHub App inst
 
 The GitHub observer also runs a [daily sample of public visitor tasks](../../docs/data-integrity.md#checking-the-answer-a-visitor-sees). It installs the pinned browser client in a temporary directory and uses the hosted runner's Chrome. A missing browser or interrupted test gets its own warning. Look in **Admin → Data integrity → Visitor checks** for the timestamp and the two screen results. The local watchdog does not launch a browser or require a new installation. Check the VPS heartbeat separately.
 
+## Robot Watch archive · December 24
+
+The registry checks `jsdyer/robotwatch/pages.yml` every six hours. The workflow reads delayed summaries and publishes the validated archive. A separate Cloudflare Worker detects bursts while minute totals are available. The watchdog can request another publication. It cannot recreate expired source counts.
+
+Check [the archive status](https://coolcode.ca/robotwatch/data/status.json) for `checked_at`. The registry flags checks older than 30 hours. The case count can stay unchanged after a successful check. The existing timer picks up this target automatically. If the GitHub App uses selected repositories, grant it access to `robotwatch`. After the next pass, run `sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 robotwatch` to check access.
+
 ## Radar Scenes credential advisory · December 19
 
 The registry now includes `jsdyer/radarscenes/earthdata-expiry.yml`. The daily check examines a local expiry hint without contacting NASA or updating terrain. An expired, missing or nearly expired credential needs a renewal in [Radar Scenes secrets](https://github.com/jsdyer/radarscenes/settings/secrets/actions) and a new successful run. The schedule guard protects only the advisory and itself.

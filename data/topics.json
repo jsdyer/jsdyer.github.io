@@ -4432,6 +4432,13 @@
         "label": "How has CoolCode’s own website report changed?",
         "help": "Choose coolcode.ca under Website reports. Select an earlier capture and compare the header details. A grade describes the web response recorded at that time.",
         "preview": "govgrade"
+      },
+      {
+        "tool": "robotwatch",
+        "label": "How many people were behind the spike in pageviews?",
+        "help": "Replay the Data Drawer burst. Compare the busiest five minutes with the whole case, then check which evidence came from the sitewide counter. A network address can represent a crawler or many people.",
+        "selection": "#case=2026-12-24-datadrawer-1",
+        "preview": "robotwatch"
       }
     ]
   },

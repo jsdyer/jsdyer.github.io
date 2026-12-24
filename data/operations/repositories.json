@@ -5499,6 +5499,23 @@
     ]
   },
   {
+    "repo": "jsdyer/robotwatch",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 */6 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/routearchaeologist",
     "branch": "main",
     "workflows": [

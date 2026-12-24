@@ -5525,6 +5525,18 @@
       "description": "Compare rainfall and modelled volumes in Winnipeg. For other systems check whether the federal report recorded a discharge point.",
       "action": "Explore annual volumes",
       "alt": "Winnipeg’s estimate separates runoff from wastewater and compares annual overflows."
+    },
+    {
+      "id": "robotwatch",
+      "group": "internet",
+      "kind": "time",
+      "href": "/robotwatch/#case=2026-12-24-datadrawer-1",
+      "image": "robotwatch.webp",
+      "project": "Robot Watch",
+      "title": "Did 316 pageviews mean 316 visitors?",
+      "description": "Replay the December 24 Data Drawer burst. Check the five-minute peak and the separate evidence that points to automated traffic.",
+      "action": "Replay this burst",
+      "alt": "The chart shows 15 Data Drawer pageviews in one five-minute block, then 301 in the next."
     }
   ]
 }

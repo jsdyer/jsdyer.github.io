@@ -4,6 +4,10 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Robot Watch
+
+In Chromium, open the [December 24 Data Drawer case](https://coolcode.ca/robotwatch/#case=2026-12-24-datadrawer-1) at 1160 × 1200 CSS pixels, double device resolution and reduced motion. Wait for the archive and fonts to load. Keep the initial Fit case scale and check for 15 views followed by a peak of 301. Capture 720 × 450 CSS pixels centred on the `.scope` figure and resize to 720 × 450 WebP at quality 96. This case has indirect evidence only.
+
 ## Vancouver web crawl
 
 Open the [January 2019 timeline](https://coolcode.ca/webhistory/?view=timeline#vancouver) from Web History revision `98687e448b` in Chromium at 744 × 1100 CSS pixels and double device resolution. Keep Vancouver time and the initial 12-hour selection. Check that the highlighted bars account for 37,859 of 54,007 responses and revisits. Capture a 672 × 420 CSS pixel rectangle starting at x = 36 and 18 pixels above the top of `.vt-head` in document coordinates. Use the CDP example below at scale 720/672 with WebP quality 96.
