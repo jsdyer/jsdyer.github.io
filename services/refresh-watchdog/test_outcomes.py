@@ -68,6 +68,39 @@ class OutcomeTests(unittest.TestCase):
         alberta.pop('retained')
         self.assertEqual(read('schoolcompass','status',row)['output']['retained_checks'], [])
 
+    def test_building_orders_have_their_own_reconciliation_date(self):
+        class Reader(HTTP):
+            def request(self, method, path, **kwargs):
+                if kwargs.get('public'):
+                    return {'toronto': city}
+                return super().request(method, path, **kwargs)
+
+        url = 'https://coolcode.ca/buildingreport/data/status.json'
+        target = dict(TARGET, repo='jsdyer/buildingreport', workflow='refresh.yml',
+                      freshness=[dict(TARGET['freshness'][0], url=url, max_age_seconds=259200,
+                                      json_path=['toronto', 'checked_at'])])
+        city = dict(checked_at='2026-11-24T11:35:00Z', enforcement_retained=False,
+                    enforcement_checked_at='2026-11-24T11:35:00Z', enforcement_updated_at='2026-11-20T01:00:00Z')
+        reader = Reader()
+        initial = observe(target, [], NOW, reader)
+        self.assertEqual(initial['status'], 'checked')
+        city.update(enforcement_retained=True, enforcement_checked_at='2026-11-21T03:15:00Z')
+        row = observe(target, [], NOW, reader, previous=initial)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['status'], 'recent')
+        self.assertEqual(row['output']['retained_checks'],
+                         [dict(area='Toronto enforcement orders', checked_at=city['enforcement_checked_at'])])
+        city.update(enforcement_retained=False, enforcement_checked_at=city['checked_at'])
+        recovered = observe(target, [], NOW, reader, previous=row)
+        self.assertEqual(recovered['status'], 'checked')
+        self.assertEqual(recovered['output']['retained_checks'], [])
+        for wrong in (dict(enforcement_retained='false'), dict(enforcement_checked_at=None),
+                      dict(enforcement_updated_at='2026-11-25T00:00:00Z')):
+            saved = city.copy()
+            city.update(wrong)
+            self.assertTrue(observe(target, [], NOW, reader)['output']['source_status_error'])
+            city.update(saved)
+
     def test_shared_reads_use_verified_metadata_and_reject_ambiguous_input(self):
         from threading import Event
         from unittest.mock import Mock, patch

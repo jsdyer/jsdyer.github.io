@@ -4694,7 +4694,10 @@
     "task_label": "Canadian Police-Reported Crime Trends",
     "result_directory": {
       "path": "areas/",
-      "title": "Police-reported crime by province and territory"
+      "title": "Police-reported crime by province and territory",
+      "additional_paths": [
+        "metros/"
+      ]
     },
     "use_cases": [
       {
@@ -7831,7 +7834,10 @@
     "task_label": "Halifax Police Reports and Surrey Extortion Statistics",
     "result_directory": {
       "path": "results/",
-      "title": "Halifax police reports explained"
+      "title": "Halifax police reports explained",
+      "additional_paths": [
+        "surrey/"
+      ]
     },
     "use_cases": [
       {
@@ -12712,7 +12718,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history. Open Services mirror to see what U.S. visitors spent in Canada from both countries’ perspectives. Choose transport to see a different sector. A gap is a reporting difference for one flow of services."
+      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history. Open Services mirror to see what U.S. visitors spent in Canada from both countries’ perspectives. Choose transport to see a different sector. A gap is a reporting difference for one flow of services. Start with OECD–WTO BaTIS for broader coverage. When the separate WTO edition is marked historical, check its last matched year before comparing sources."
     },
     "task_label": "Canadian Provincial Exports by Destination",
     "result_directory": {
@@ -12811,7 +12817,10 @@
     "task_label": "Canadian Metro Labour Markets and Summer Student Jobs",
     "result_directory": {
       "path": "cities/",
-      "title": "Canadian employment and unemployment by metro area"
+      "title": "Canadian employment and unemployment by metro area",
+      "additional_paths": [
+        "summer/"
+      ]
     },
     "use_cases": [
       {
@@ -19584,7 +19593,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "The collector identifies its AIS source and shows the latest position time for each harbour. Open Waters uses volunteer receivers, so coverage varies. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules. The pilotage calculator uses the Pacific Pilotage Authority guide effective April 1, 2026, reviewed manually.",
+      "detail": "The collector identifies its AIS source and shows the latest position time for each harbour. Open Waters uses volunteer receivers, so coverage varies. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules. The pilotage calculator uses the Pacific Pilotage Authority guides effective April 1, 2026 and January 1, 2027.",
       "cadence": "AIS observations as received and daily cruise schedule checks",
       "probes": [
         {
@@ -19663,7 +19672,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Halifax or Vancouver and compare the local time of the last reported position with the time you visit. Open **Reception by harbour** on an Open Waters collector to compare areas. A map without recent positions can mean a gap in receiver coverage. **Show older positions** reveals retained sightings with their original times. Search by vessel name or MMSI and select a ship to inspect its recorded track. The movement diary needs consecutive reports across a boundary. First sightings and sightings after a long gap do not establish arrivals. Time observed at anchor starts after compatible reports in an approximate anchorage zone and resets after a long gap. The source and licence appear below the map and beside the diary. The earlier December 2026 vessel type examples use AISStream. Use this tool for exploration only. Compare passenger ferry boardings by local hour or open **Scheduled cruise calls**. When the access check stops before a schedule download, the number of calls is unknown. Check the port’s own schedule. A registry port is an administrative designation. The small-vessel extract omits names and IMO numbers. A live vessel links to a registry record only when its IMO number has one matching entry."
+      "note": "Choose Halifax or Vancouver and compare the local time of the last reported position with the time you visit. Open **Reception by harbour** on an Open Waters collector to compare areas. A map without recent positions can mean a gap in receiver coverage. **Show older positions** reveals retained sightings with their original times. Search by vessel name or MMSI and select a ship to inspect its recorded track. The movement diary needs consecutive reports across a boundary. First sightings and sightings after a long gap do not establish arrivals. Time observed at anchor starts after compatible reports in an approximate anchorage zone and resets after a long gap. The source and licence appear below the map and beside the diary. The earlier December 2026 vessel type examples use AISStream. Use this tool for exploration only. Compare passenger ferry boardings by local hour or open **Scheduled cruise calls**. When the access check stops before a schedule download, the number of calls is unknown. Check the port’s own schedule. A registry port is an administrative designation. The small-vessel extract omits names and IMO numbers. A live vessel links to a registry record only when its IMO number has one matching entry. In **Pilotage fees**, switch between the April 2026 and January 2027 guides with the same ship and time. The five-hour Vancouver example rises from $6,401.22 to $6,584.88 before fuel and extras."
     },
     "sync_manifest": true,
     "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
@@ -26667,7 +26676,10 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Flu, RSV and COVID-19 by province and territory"
+      "title": "Flu, RSV and COVID-19 by province and territory",
+      "additional_paths": [
+        "measles/"
+      ]
     },
     "dataset": {
       "title": "Respiratory Virus Detection Surveillance System",
@@ -27753,7 +27765,10 @@
     },
     "result_directory": {
       "path": "places/",
-      "title": "Food support contacts by region"
+      "title": "Food support contacts by region",
+      "additional_paths": [
+        "food-insecurity/"
+      ]
     },
     "use_cases": [
       {

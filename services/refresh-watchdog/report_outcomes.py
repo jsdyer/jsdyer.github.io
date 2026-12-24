@@ -726,7 +726,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    needs_document = (repo, workflow) in {('jsdyer/bikecounts', 'refresh.yml'), ('jsdyer/schoolcompass', 'pages.yml'),
+    needs_document = (repo, workflow) in {('jsdyer/buildingreport', 'refresh.yml'),
+                                          ('jsdyer/bikecounts', 'refresh.yml'), ('jsdyer/schoolcompass', 'pages.yml'),
                                           ('jsdyer/beachsheet', 'refresh.yml'), ('jsdyer/beachsheet', 'montevideo.yml'),
                                           ('jsdyer/gridpulse', 'pages.yml'), ('jsdyer/bankrates', 'pages.yml'),
                                           ('jsdyer/headlinevault', 'pages.yml'), ('jsdyer/warningreplay', 'pages.yml'),
@@ -740,6 +741,22 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if (repo, workflow) == ('jsdyer/buildingreport', 'refresh.yml') and checks:
+        # New Toronto evaluations can be valid while the three order files
+        # still describe different editions. Keep their evidence separate.
+        try:
+            city = documents.documents['https://coolcode.ca/buildingreport/data/status.json']['toronto']
+            retained = city['enforcement_retained']
+            checked = wd.timestamp(city['enforcement_checked_at'])
+            edition = wd.timestamp(city['enforcement_updated_at'])
+            retrieved = wd.timestamp(city['checked_at'])
+            if (type(retained) is not bool or not edition <= checked <= retrieved
+                    or retrieved > now + dt.timedelta(minutes=5)):
+                raise ValueError('Invalid Toronto order dates or retention flag')
+            kept = [dict(area='Toronto enforcement orders', checked_at=wd.stamp(checked))] if retained else []
+            row['output'].update(retained_areas=[item['area'] for item in kept], retained_checks=kept)
+        except (KeyError, TypeError, ValueError, OverflowError):
+            row['output']['source_status_error'] = True
     if (repo, workflow) == ('jsdyer/bankrates', 'pages.yml') and checks:
         try:
             rates = documents.documents['https://coolcode.ca/bankrates/international.json']
