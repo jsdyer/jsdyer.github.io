@@ -5278,13 +5278,13 @@
       "id": "sharewareshelf",
       "group": "internet",
       "kind": "model",
-      "href": "/sharewareshelf/#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24",
+      "href": "/sharewareshelf/#minutes=5&speed=53.2&eff=90&edition=2026-12-24",
       "image": "sharewareshelf.webp",
       "project": "Shareware Shelf",
-      "title": "How long would Winamp take to download on dial-up?",
-      "description": "Try the 4,565,928-byte Winamp file on a 56 kbps connection. Lower the efficiency or pick Netscape to see how much longer the line would be busy.",
-      "action": "Time the download",
-      "alt": "At 56 kbps, the Winamp file takes at least ten minutes and 53 seconds. Horizontal bars compare seven line speeds."
+      "title": "Which downloads fit into five minutes on dial-up?",
+      "description": "At 53.2 kbps and 90% efficiency, 20,869 of 30,181 timed titles fit. Try one minute, then filter the shelf and see how many files meet your limit.",
+      "action": "Set a time limit",
+      "alt": "At 53.2 kbps and 90% efficiency, the five-minute limit is 1,795,500 bytes. The chart counts 10,523 titles at one minute and 20,869 at five."
     },
     {
       "id": "browserwars",

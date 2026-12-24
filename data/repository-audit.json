@@ -1,10 +1,10 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-24T21:02:47+00:00",
+  "checked_at": "2026-12-24T21:56:15+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
   "catalogue_tools": 528,
-  "public_repositories": 535,
+  "public_repositories": 545,
   "private_repositories_omitted": 0,
   "listed_source_repositories": 519,
   "public_repository_names": [
@@ -199,6 +199,7 @@
     "foodaccessatlas",
     "foodlabledger",
     "foodlicence",
+    "forcescount",
     "forecastreceipt",
     "forgottenplaces",
     "formatshift",
@@ -280,6 +281,7 @@
     "lockprofile",
     "lostcode",
     "magneticnorth",
+    "maidoutcomes",
     "mailhistory",
     "mailpath",
     "mainstreetcensus",
@@ -305,6 +307,7 @@
     "metermath",
     "metroeconomy",
     "midwayatlas",
+    "millshift",
     "mimecabinet",
     "ministersays",
     "mintmarks",
@@ -378,6 +381,7 @@
     "powerreturn",
     "prairiegrain",
     "prefixdiary",
+    "premiumshift",
     "presencedays",
     "priceatlas",
     "prizepaths",
@@ -407,6 +411,8 @@
     "registrarwatch",
     "registrationcheck",
     "releasereceipt",
+    "remandwatch",
+    "removalrecord",
     "renewalbench",
     "renewalboard",
     "rentaldesk",
@@ -477,6 +483,8 @@
     "starlisten",
     "stationkit",
     "statusledger",
+    "stayregister",
+    "steelquota",
     "stillplayable",
     "stormtracks",
     "strangeskies",
@@ -495,6 +503,7 @@
     "tariffbench",
     "tariffxray",
     "telecompulse",
+    "tenancyclock",
     "terminalpulse",
     "testedshelf",
     "tfsaroom",
@@ -535,6 +544,7 @@
     "weatherwindow",
     "webhistory",
     "welllayers",
+    "whalegrid",
     "whichbin",
     "wikitrails",
     "winterroadcalendar",
@@ -583,6 +593,12 @@
       "reviewed_at": "2026-12-13"
     },
     {
+      "repo": "forcescount",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "funapps-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -619,10 +635,28 @@
       "reviewed_at": "2026-11-28"
     },
     {
+      "repo": "maidoutcomes",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "millshift",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "premiumshift",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "public-apis",
@@ -631,16 +665,52 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "remandwatch",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "removalrecord",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "slash-access",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "stayregister",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "steelquota",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "superapp-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "tenancyclock",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "whalegrid",
+      "status": "template",
+      "reason": "Uninitialized CoolCode tool template at the inventory review.",
+      "reviewed_at": "2026-12-24"
     }
   ],
   "stale_exclusions": [],

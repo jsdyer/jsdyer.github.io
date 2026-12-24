@@ -5239,7 +5239,7 @@
   },
   "what-happened-to-old-websites": {
     "title": "What happened to the old web?",
-    "intro": "Which area code led FidoNet in 1995? Where did directory editors file your favourite site? Try 25 questions about the software, communities and companies of the early web.",
+    "intro": "Which area code led FidoNet in 1995? Where did directory editors file your favourite site? Try 27 questions about the software, communities and companies of the early web.",
     "tasks": [
       {
         "tool": "bbsatlas",
@@ -5277,6 +5277,19 @@
         "preview": "tldtimeline"
       },
       {
+        "tool": "sharewareshelf",
+        "label": "Which downloads fit into five minutes on dial-up?",
+        "help": "At 53.2 kbps and 90% efficiency, 20,869 of 30,181 timed titles fit. Try one minute, then filter the shelf and see how many files meet your limit.",
+        "selection": "#minutes=5&speed=53.2&eff=90&edition=2026-12-24",
+        "preview": "sharewareshelf"
+      },
+      {
+        "tool": "sharewareshelf",
+        "label": "Where did the archive file Psion Pong?",
+        "help": "Open the file list for Lotto3a. The 4,843-byte Psion Pong ZIP has its own folder and metadata. Browse the other folders without counting them as downloads of the enclosing title.",
+        "selection": "#folders=tucows_10852_Lotto3a&inside=Pong&edition=2026-12-24"
+      },
+      {
         "tool": "usenetatlas",
         "label": "Which Quake newsgroups were still listed in 2026?",
         "help": "Compare five names in December 2004 with two in December 2026. Choose Both dates to find the survivors, or inspect April and May 2011 to see three disappear.",
@@ -5287,8 +5300,7 @@
         "tool": "sharewareshelf",
         "label": "How long would Winamp take to download on dial-up?",
         "help": "Try the 4,565,928-byte Winamp file on a 56 kbps connection. Lower the efficiency or pick Netscape to see how much longer the line would be busy.",
-        "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24",
-        "preview": "sharewareshelf"
+        "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24"
       },
       {
         "tool": "browserwars",
