@@ -68,18 +68,25 @@ def check_gallery(browser, url):
         page.fill('#query', 'Glacier Ledger')
         page.reload()
         page.wait_for_selector('#filters')
-        assert page.is_checked('#guided') and cards.count() == 1
-        preview_url = cards.locator('.instrument').get_attribute('href')
-        assert preview_url.startswith('/glacierledger/?')
-        cards.locator('.guide-link').click()
-        page.wait_for_url('**/weather-history/#try-glacierledger')
-        picture = page.locator('#try-glacierledger .topic-preview > a')
-        assert picture.get_attribute('href') == preview_url
-        check_image(picture.locator('img'))
-        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        page.go_back()
-        page.wait_for_selector('#filters')
-        assert page.is_checked('#guided') and cards.count() == 1
+        # A project can have several guided comparisons. Each must round-trip
+        # to its own worked example and preserve the same filtered results.
+        matches = cards.locator('.guide-link').evaluate_all('links => links.map(link => link.hash)')
+        assert {'#try-glacierledger', '#try-peyto-summers'} <= set(matches)
+        assert page.is_checked('#guided') and cards.count() == len(matches)
+        for anchor in ('#try-glacierledger', '#try-peyto-summers'):
+            card = cards.filter(has=page.locator(f'a.guide-link[href$="{anchor}"]'))
+            preview_url = card.locator('.instrument').get_attribute('href')
+            assert preview_url.startswith('/glacierledger/?')
+            card.locator('.guide-link').click()
+            page.wait_for_url('**/weather-history/' + anchor)
+            picture = page.locator(anchor + ' .topic-preview > a')
+            assert picture.get_attribute('href') == preview_url
+            check_image(picture.locator('img'))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.go_back()
+            page.wait_for_selector('#filters')
+            assert page.is_checked('#guided') and page.input_value('#query') == 'Glacier Ledger'
+            assert cards.locator('.guide-link').evaluate_all('links => links.map(link => link.hash)') == matches
         page.click('#clear')
         assert not page.is_checked('#guided') and cards.count() == total and page.url == path
         page.fill('#query', 'Sechelt')
