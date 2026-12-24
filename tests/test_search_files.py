@@ -18,7 +18,7 @@ class SearchFilesTests(unittest.TestCase):
             (root / "templates").mkdir()
             (root / "templates/topic.html").write_text("{{TOPIC_SCHEMA}}")
             label = 'Try "east" & </script>'
-            selection = "?place=ns&time=12:30#history"
+            selection = "?place=ns&time=12:30#history~1999"
             task = {"tool": "sample", "label": label, "help": "Select a year.", "selection": selection}
             (root / "data/topics.json").write_text(json.dumps({"local": {
                 "title": "Local", "intro": "Explore.", "tasks": [task]}}))

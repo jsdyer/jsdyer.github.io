@@ -5053,7 +5053,7 @@
   },
   "what-happened-to-old-websites": {
     "title": "What happened to the old web?",
-    "intro": "Find an old Usenet group, time a Winamp download or see how the same button looked in two browsers. Follow the people, services and businesses that shaped the early web.",
+    "intro": "How long did four downloads tie up the phone? How did a newsgroup lose a vote it led 63 to 16? Try 20 questions about the software, communities and companies of the early web.",
     "tasks": [
       {
         "tool": "usenetatlas",
@@ -5154,6 +5154,36 @@
         "label": "Could you play MAG offline after its servers closed?",
         "help": "See which games Sony specifically lists as having no offline mode. Check several games at once to compare your own shelf. The names you enter stay in your browser.",
         "selection": "#record=sony-ps3-mag"
+      },
+      {
+        "tool": "usenetatlas",
+        "label": "How did EverQuest lose a vote 63 to 16?",
+        "help": "Find the minimum yes count that would have passed. Then try the December vote and trace the same name in the directories.",
+        "selection": "#vote=1999-04-08~rec.games.computer.everquest"
+      },
+      {
+        "tool": "sharewareshelf",
+        "label": "How long would four downloads tie up the phone?",
+        "help": "Queue Winamp, Netscape, ICQ Pro and WinZip on a 56 kbps modem. Drop the queue speed to 14.4 and see which file takes most of the evening.",
+        "selection": "#queue=pc&speed=56&eff=100&edition=2026-12-24"
+      },
+      {
+        "tool": "browserwars",
+        "label": "When did Opera need a prefix again?",
+        "help": "Start in July 2013 with prefixes turned off. Compare Opera 12.1 and 15, then go to the next change to find when plain CSS transforms worked again.",
+        "selection": "#left=opera-12.1&right=opera-15&feature=transform&prefix=0&month=2013-07&view=history"
+      },
+      {
+        "tool": "firstonline",
+        "label": "Did broadband households shop online more often?",
+        "help": "Compare frequent dial-up users with less frequent high-speed users in 2003. Select Both high use to hold usage intensity constant and see how the comparison changes.",
+        "selection": "#view=connection&activity=buy&left=LH&right=HL&year=2003"
+      },
+      {
+        "tool": "dotcomledger",
+        "label": "How did CNET and RealNetworks turn operating losses into net profits?",
+        "help": "Switch from net result to operating result for 1999. Look up the investment sales behind CNET’s figures, then find other years when the two measures had opposite signs.",
+        "selection": "#company=cnet&vs=realnetworks&year=1999&metric=net"
       }
     ]
   },

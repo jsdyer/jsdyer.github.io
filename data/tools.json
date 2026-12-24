@@ -35657,7 +35657,7 @@
   {
     "id": "usenetatlas",
     "title": "Usenet Atlas",
-    "description": "Search historic Usenet directories, track a newsgroup across dated Big Eight lists and compare what appeared or disappeared between two snapshots.",
+    "description": "Compare dated Usenet directories and explore the votes behind proposed newsgroups. Try changing the tally and trace a name through the Big Eight lists.",
     "category": "media",
     "tags": [
       "Usenet",
@@ -35675,13 +35675,13 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Dated Big Eight directories archived by ISC show group listings. They contain no activity counts."
+      "detail": "ISC archives of selected 1991–2004 proposal results and 2002–2026 Big Eight directories. Listings give no activity counts."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the Quake branch. Compare April 15 with May 15, 2011 and choose First only to find the editing, playing and Quake-C groups. Open a group for its observed runs. The 2014–21 gap breaks a run even if the name appears on both sides."
+      "note": "Try the two EverQuest votes in 1999. In April, 63 yes votes beat 16 no votes but fell short of the required lead of 100. Compare the December result, then trace that name in the later lists. Missing months split the timeline into separate runs."
     },
-    "task_label": "Search Historic Usenet Groups by Name and Date",
+    "task_label": "Search Usenet Directories and Revisit Historic Newsgroup Votes",
     "dataset": {
       "title": "Dated Big Eight newsgroup directories from the ISC archive",
       "file": "data/groups.json",
@@ -35691,7 +35691,7 @@
   {
     "id": "sharewareshelf",
     "title": "Shareware Shelf",
-    "description": "Rediscover old software in the Tucows archive. Browse by name or year and estimate dial-up times from original file sizes.",
+    "description": "Search the Tucows archive. Queue Winamp, Netscape and old favourites to see how long they tied up a dial-up line. Check original file sizes on demand.",
     "category": "media",
     "tags": [
       "Tucows",
@@ -35710,15 +35710,15 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Internet Archive metadata for the Tucows software collection, with selected original file sizes and theoretical modem times."
+      "detail": "Tucows metadata and original package sizes from the Internet Archive. Optional file checks send the selected archive ID to archive.org."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Winamp at 56 kbps, then pick Netscape and compare the same line speed. The timer uses one named file in each archive item. The archive also preserves previews and metadata, so using the combined item size would exaggerate the wait. Change the line efficiency to see how overhead affects the result."
+      "note": "Try the 2000s PC setup to queue Winamp, Netscape, ICQ Pro and WinZip. Change the modem speed to recalculate the entire queue. Search for MSN Messenger and switch between original packages. The timer excludes thumbnails and other archive extras."
     },
-    "task_label": "Search the Tucows Software Archive and Time a Dial-Up Download",
+    "task_label": "Search the Tucows Software Archive and Time a Dial-Up Download Queue",
     "dataset": {
-      "title": "Tucows software metadata from the Internet Archive and selected original file sizes",
+      "title": "Tucows catalogue with the initial set of manually checked file sizes",
       "file": "data/2026-12-24.json",
       "format": "JSON"
     }
@@ -35726,7 +35726,7 @@
   {
     "id": "browserwars",
     "title": "Browser Wars",
-    "description": "See how two browsers handled the same web button. Pick releases from Internet Explorer to Chrome and try old CSS prefixes.",
+    "description": "Compare two browsers on the same guestbook button, or pick a month and see which CSS effects worked across browsers.",
     "category": "media",
     "tags": [
       "CSS",
@@ -35747,11 +35747,11 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Historical desktop release dates and CSS support statements from MDN Browser Compatibility Data. The button illustrations use the selected property in your current browser."
+      "detail": "MDN Browser Compatibility Data supplies release dates and support records for 30 CSS properties across 641 desktop releases. Your browser draws the illustrations."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Firefox 3 beside Internet Explorer 8. Firefox rounds the guestbook button only when vendor prefixes are allowed. Turn them off, then change Firefox to version 4 to see when the plain CSS property took over."
+      "note": "Try Opera 12.1 beside Opera 15 with prefixes off. The tilted guestbook button straightens out in the newer release. Open the time machine at July 2013 and choose Next change to see when Opera regained support for plain CSS transform."
     },
     "task_label": "Compare Old Web Browser Support for CSS Features",
     "dataset": {
@@ -35763,7 +35763,7 @@
   {
     "id": "firstonline",
     "title": "First Online",
-    "description": "Compare what Canadians did online in 2003 by province, territory or age. Check how home access changed from 2000 to 2003.",
+    "description": "Compare what Canadians did online in 2003 by region or age. See how dial-up and broadband households used the Internet from 2001 to 2003.",
     "category": "explorers",
     "tags": [
       "Internet history",
@@ -35782,13 +35782,13 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Statistics Canada survey tables on Internet use, computers and home access in 2000 and 2003."
+      "detail": "Statistics Canada survey tables on Internet use, computers, home access and connection speed from 2000 to 2003."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Nova Scotia with British Columbia for saving music, then switch to email. The higher estimate changes sides. Try the age groups for music to see a 60.5 percentage point gap between Internet users aged 16–25 and 56–65 in Canada. The home access chart uses the wider survey populations shown beside it."
+      "note": "Compare Nova Scotia with British Columbia for saving music, then switch to email. The higher estimate changes sides. Try Dial-up vs broadband to compare online purchases in 2003. High-use dial-up households reported more buying than low-use broadband households. Choose Both high use and the order reverses. Household results cover 2001–03 and are separate from the individual surveys."
     },
-    "task_label": "Explore How Canadians Used the Internet in 2003",
+    "task_label": "Explore Canadian Internet Use and Compare Dial-Up with Broadband",
     "dataset": {
       "title": "Statistics Canada historical computer access and Internet use survey tables",
       "file": "data/survey.json",
@@ -35798,7 +35798,7 @@
   {
     "id": "dotcomledger",
     "title": "Dot-com Ledger",
-    "description": "Compare what Amazon, eBay and other early web companies earned or lost for every $100 of revenue through the dot-com boom and bust.",
+    "description": "Compare how much early web companies earned or lost per $100 of revenue. Find years when an operating loss became a net profit or the reverse.",
     "category": "disclosures",
     "tags": [
       "Internet history",
@@ -35822,11 +35822,11 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Selected annual results for 1999–2003 from company reports and Google’s IPO prospectus filed with the US Securities and Exchange Commission."
+      "detail": "Annual results for 1999–2003 from 18 companies’ US Securities and Exchange Commission filings, including Google’s IPO prospectus."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Amazon lost $51.10 for every US$100 in sales in 2000. Compare eBay’s fees with Amazon’s retail sales, then switch to 2002 to see how Amazon could earn an operating profit while still posting a net loss."
+      "note": "CNET earned $371.10 per US$100 of revenue in 1999 despite an operating loss of $54.42 per $100. Choose All companies and filter for opposite results to find five more cases. CNET’s filing explains the gains on Snap.com and Vignette."
     },
     "task_label": "Compare Dot-Com Earnings and Losses per $100 in Revenue",
     "dataset": {
