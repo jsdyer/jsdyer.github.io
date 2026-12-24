@@ -224,8 +224,11 @@ def check_selected_exhibits(browser, base):
         assert len(lake_requests) == 1
         assert not errors, errors
         # A failed lazy request still offers a working full-page route.
-        page.goto(base + "/")
+        # Start on a fixed exhibit. The random homepage can load lights
+        # before the simulated failure is installed.
         page.route("**/lights.panel.*.json", lambda route: route.abort())
+        page.goto(base + "/shopfronts/")
+        page.locator("#data-desk[data-route-ready]").wait_for()
         open_exhibit("lights")
         page.get_by_role("link", name="Open Lighthouse signals directly").click()
         page.locator("#lh-time:enabled").press("Home")
