@@ -1,25 +1,29 @@
-// A single public aggregate. No event collection, caller-supplied queries,
-// identifiers, tool breakdowns, report access or database writes.
+// Two public pageview totals. No per-tool counts, event collection, caller
+// filters, visitor information or database writes.
 const headers = {
   'Access-Control-Allow-Origin':'https://coolcode.ca',
   'X-Robots-Tag':'noindex, nofollow',
   'X-Content-Type-Options':'nosniff',
 };
+function validDay(day) {
+  return typeof day==='string' && /^\d{4}-\d\d-\d\d$/.test(day) &&
+    Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
+}
 function totals(row) {
   if (row?.first===null && row.last===null && row.views===null) return null;
   if (!Number.isSafeInteger(row?.views) || row.views < 0 ||
-      ![row.first,row.last].every(day => /^\d{4}-\d\d-\d\d$/.test(day))) throw Error();
+      !validDay(row.first) || !validDay(row.last) || row.first>row.last) throw Error();
   return {first:row.first,last:row.last,views:row.views};
 }
 
-async function count(db, cache, origin, ctx, now) {
-  // Start a new subtotal after midnight. Allow pending writes to settle first.
-  const day = now.toISOString().slice(0,10);
-  const split = now.getUTCHours() || now.getUTCMinutes()>=5 ? day :
-    new Date(now.getTime()-86400000).toISOString().slice(0,10);
-  const older = new Request(origin + '/subtotal-v1/' + split);
+// The filtered series begins on the first day with coverage, even if every
+// load that day was flagged. Sum included loads directly, never infer past ones.
+const recordedSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM counts WHERE type='pageview' AND day";
+const filteredSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM screened_days WHERE day";
+async function count(db, cache, origin, ctx, split, filtered) {
+  const sql = filtered ? filteredSQL : recordedSQL;
+  const older = new Request(origin + (filtered ? '/filtered-subtotal-v1/' : '/subtotal-v1/') + split);
   const cached = await cache.match(older);
-  const sql = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM counts WHERE type='pageview' AND day";
   let past;
   if (cached) {
     const saved = await cached.json();
@@ -41,17 +45,25 @@ export default {
       return new Response(null, {status:404, headers});
     }
     try {
-      const key = new Request(url.origin + "/total-v3");
+      const key = new Request(url.origin + "/total-v4");
       const hit = await caches.default.match(key);
       if (hit) return hit;
-      const row = await count(env.COUNTS,caches.default,url.origin,ctx,new Date());
+      // Both series share the same cutoff. Let late writes settle at midnight.
+      const now = new Date();
+      const split = (now.getUTCHours() || now.getUTCMinutes()>=5 ? now :
+        new Date(now.getTime()-86400000)).toISOString().slice(0,10);
+      const read = filtered => count(env.COUNTS,caches.default,url.origin,ctx,split,filtered);
+      const [filtered, row] = await Promise.all([read(true).catch(()=>null),read(false)]);
       if (!row) throw Error();
-      const result = Response.json({first:row.first,last:row.last,views:row.views},
+      // Keep the original top-level contract for earlier pages and Admin.
+      // A partial outage must never substitute the raw count for the filtered one.
+      const valid = filtered && filtered.views<=row.views && filtered.first>=row.first && filtered.last<=row.last;
+      const result = Response.json({...row,filtered:valid ? filtered : null},
         {headers:{...headers,'Cache-Control':'public, max-age=60'}});
       ctx.waitUntil(caches.default.put(key, result.clone()));
       return result;
     } catch {
-      return new Response(null,{status:503,headers});
+      return new Response(null,{status:503,headers:{...headers,'Cache-Control':'no-store'}});
     }
   }
 };

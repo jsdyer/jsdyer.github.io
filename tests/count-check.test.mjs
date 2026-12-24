@@ -29,3 +29,19 @@ test('both displays read only a valid anonymous public snapshot',async t=>{
   for(row of [null,{...good,views:-1},{...good,first:'2026-02-30'},{...good,last:'1999-01-01'}])
     await assert.rejects(publicCount());
 });
+
+test('old readers keep their fields and an absent or invalid filtered total cannot become a view',async t=>{
+  const raw={first:'2026-11-19',last:'2026-12-24',views:200};
+  const filtered={first:'2026-12-24',last:'2026-12-24',views:0};
+  let data=raw;
+  t.mock.method(globalThis,'fetch',async()=>Response.json(data));
+  assert.equal((await publicCount()).filtered,null);
+  data={...raw,filtered:{...filtered,extra:'ignore'}};
+  assert.deepEqual((await publicCount()).filtered,filtered);
+  for(const bad of [{views:201},{views:-1},{views:'0'},{first:'2026-11-01'},{last:'2027-01-01'},{last:'2026-11-31'}]){
+    data={...raw,filtered:{...filtered,...bad}};
+    const r=await publicCount();
+    assert.equal(r.views,200);
+    assert.equal(r.filtered,null);
+  }
+});

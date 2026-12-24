@@ -21,7 +21,13 @@
 .poll-card [data-featured-poll]{width:100%}
 .badge-row{gap:.45rem;margin:.75rem 0 1.2rem}
 .digits{display:inline-block;background:repeating-linear-gradient(90deg,#0a1916 0 calc(1ch + .29em),#51645c calc(1ch + .29em) calc(1ch + .32em));color:#dafe9b!important;font:700 clamp(1.55rem,2.7vw,2.1rem)/1.3 monospace;letter-spacing:.32em;padding:.1em 0 .1em .16em;text-decoration:none;border:3px inset #748078;border-radius:.22rem;margin-bottom:.65rem;font-variant-numeric:tabular-nums}
-#count-note{font-size:.9rem;margin-bottom:.25rem}
+.count-label{margin-bottom:.35rem}
+#site-stats .digits{margin-bottom:.1rem;max-width:100%}
+#count-note{font-size:.9rem;margin-bottom:0;color:var(--muted)}
+.count-original{display:flex;align-items:center;justify-content:space-between;gap:.45rem .85rem;flex-wrap:wrap;width:100%;margin:.85rem 0;padding:.7rem 0;border-block:1px solid var(--rule);font-size:.95rem}
+.count-original small{display:block}
+.count-original b{font:700 1.25rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+#count-time:not(:empty){margin-top:.55rem;font-size:.78rem}
 .totals{margin-top:auto;padding-top:1rem;font-size:.9rem}
 .totals b{display:block;font-size:1.28rem}
 .cc-map{padding-bottom:3rem;overflow-wrap:anywhere}

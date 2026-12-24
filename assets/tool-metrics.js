@@ -5,6 +5,12 @@
     document.addEventListener('DOMContentLoaded', start, {once:true});
     return;
   }
+  // A browser can prepare a page speculatively and never open it.
+  // Wait for activation, then run the ordinary opt-out and one-load checks.
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', start, {once:true});
+    return;
+  }
   const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(location.pathname);
   const match = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/|$)/.exec(location.pathname);
   const routes = /*COUNT_ROUTES*/null;

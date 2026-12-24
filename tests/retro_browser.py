@@ -13,13 +13,16 @@ def check_counter(browser):
         if url == "https://coolcode-preview-counter.jeffdyer.workers.dev/total":
             reads.append(url)
             assert route.request.method == "GET" and "referer" not in route.request.headers
-            route.fulfill(status=200 if len(reads) == 1 else 503,
-                          headers={"Access-Control-Allow-Origin":"https://coolcode.ca"},
-                          json={"first":"2026-11-19","last":"2026-12-10","views":8123})
+            payload = {"first":"2026-11-19","last":"2026-12-24","views":8123}
+            if len(reads) <= 2:
+                payload["filtered"] = {"first":"2026-12-24","last":"2026-12-24",
+                                       "views":32 if len(reads) == 1 else 0}
+            route.fulfill(status=200 if len(reads) <= 3 else 503,
+                          headers={"Access-Control-Allow-Origin":"https://coolcode.ca"}, json=payload)
         elif url == "https://coolcode.ca/":
             route.fulfill(path=root / "index.html")
         elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
-              or url == "https://coolcode.ca/assets/page-count.mjs"):
+              or url == "https://coolcode.ca/assets/page-count.mjs?v=2"):
             route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
                           content_type="text/javascript")
         else:
@@ -27,13 +30,28 @@ def check_counter(browser):
     try:
         page.route("**/*",serve)
         page.goto("https://coolcode.ca/")
-        for selector in ("#counter","#mini-counter"):
-            expect(page.locator(selector)).to_have_text("008123")
+        def expect_primary(value):
+            for selector in ("#counter","#mini-counter"):
+                expect(page.locator(selector)).to_have_text(value)
+        def refresh():
+            page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        expect_primary("000032")
+        expect(page.locator("#count-original")).to_have_text("8,123")
+        expect(page.locator("#count-note")).to_contain_text("2026")
+        expect(page.locator("#count-original-date")).to_contain_text("19")
+        expect(page.locator("#counter")).to_have_attribute("aria-label","32 filtered pageviews since " +
+            page.locator("#count-note").inner_text().removeprefix("Since ") + ". How counting works")
         assert len(reads) == 1
-        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        refresh()
+        expect_primary("000000")
+        refresh()
+        expect_primary("—")
+        expect(page.locator("#count-original")).to_have_text("8,123")
         expect(page.locator("#count-note")).to_contain_text("unavailable")
-        for selector in ("#counter","#mini-counter"):
-            expect(page.locator(selector)).to_have_text("—")
+        refresh()
+        expect(page.locator("#count-original")).to_have_text("—")
+        expect_primary("—")
+        assert len(reads) == 4
     finally:
         page.close()
 

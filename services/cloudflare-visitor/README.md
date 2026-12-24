@@ -145,7 +145,7 @@ unavailable alongside successful answers. Check both direct and relay modes.
 ## Traffic periods
 
 The owner report includes `lifetime` alongside the selected period. The daily
-pageview sum matches the public counter definition. Site and tool subtotals
+pageview sum matches the original public all-time count. Site and tool subtotals
 include historical and unnamed rows. For day ranges, `outside` is an independent
 sum of the other dates. For rolling windows it is null because minute coverage
 is shorter and omits the current minute. The two storage tables represent the
@@ -540,7 +540,7 @@ After edits, run `python3 scripts/sync_operations.py`, `node --test tests/cloudf
 
 ### Screening and daily audience comparisons
 
-The original owner stats request returns the full counts. Append `&traffic=clear` to a period on `GET /admin/stats` to request only pageviews without recognised automation. The view covers crawlers identified by Cloudflare or their software name, scripts, previews and headless browsers by excluding their requests. Country and network never decide which views to exclude. No change is made to access controls, rate limits, indexing, the public total or the browser event schema.
+The original owner stats request returns the full counts. Append `&traffic=clear` to a period on `GET /admin/stats` to request only pageviews without recognised automation. The view covers crawlers identified by Cloudflare or their software name, scripts, previews and headless browsers by excluding their requests. Country and network never decide which views to exclude. The [public counter](../preview-counter/README.md) separately reads the filtered and all-time totals. The filter leaves access controls, rate limits, indexing and the browser event schema unchanged.
 
 * `screening_start` records the first covered minute. `screened_minutes` and `screened_days` keep measured and included counts by the existing tool or approved site page key. The API reports coverage beside the original number of pageviews. A failed optional write leaves a gap. Never backfill older rows. The filtered response omits the public lifetime count, featured experiments, referrals, country and network totals and bot charts, which use different populations.
 * `screened_reach_minutes` uses independent rotating maps. The same qualifying address can be present in both raw and filtered estimates, even after making a flagged request. The screened minutes and marks expire outside the rolling window on the next screened pageview or filtered report. Screened CSV exports identify their coverage. A cleared filter restores the original report.

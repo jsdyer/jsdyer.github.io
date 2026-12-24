@@ -28,9 +28,12 @@ export async function countCheck(parent, metrics) {
     box.append(el);
     return el;
   }
-  line("h4","Homepage counter · all time");
+  line("h4","Homepage counters");
+  const primary = line("strong","Checking filtered pageviews…");
+  line("p","The homepage leads with views without detected automation. The comparison below checks all recorded views, including earlier traffic. The two series have different start dates.");
   const a = metrics.lifetime;
   if (!a) {
+    primary.remove();
     line("p","The lifetime comparison is unavailable. The selected period is still shown below.");
     return;
   }
@@ -51,14 +54,18 @@ export async function countCheck(parent, metrics) {
   note.append(link);
   try {
     const row = await publicCount();
+    primary.textContent = row.filtered ?
+      n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC on the homepage." :
+      "Filtered homepage count unavailable.";
     const diff = row.views - a.views;
     const match = !diff && row.first === a.first && row.last === a.last;
-    status.textContent = "Public counter read "+time(row.readAt)+" · "+n(row.views)+" ("+row.first+" to "+row.last+" UTC). "+
+    status.textContent = "All recorded views read "+time(row.readAt)+" · "+n(row.views)+" ("+row.first+" to "+row.last+" UTC). "+
       (match && ok ? "The counts and dates match." :
         (diff ? "The public count is "+n(Math.abs(diff))+(diff<0?" lower":" higher")+" than the lifetime report." :
          !match ? "The numbers match but the recorded dates differ." : "Check the report totals above.") +
         " The readings happen separately and the public total can be cached for one minute. Refresh reports to compare again. Investigate a persistent difference.");
   } catch {
+    primary.textContent = "Filtered homepage count unavailable.";
     status.textContent = "Public counter unavailable. The private report is still available. Refresh reports to retry.";
   }
 }

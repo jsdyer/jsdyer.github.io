@@ -269,6 +269,23 @@ def check_page_views(browser, built):
 
     context.route("**/*", serve)
     try:
+        # A speculative load may never activate. Exercise both bundles offline.
+        for include in ("tool-metrics.js", "page-views.js"):
+            speculative = context.new_page()
+            speculative.add_init_script("Object.defineProperty(document, 'prerendering', {value:true,configurable:true})")
+            speculative.route(origin + "/ix-ledger/", lambda route: route.fulfill(
+                content_type="text/html", body=f'<script defer src="/assets/{include}"></script>'))
+            events.clear()
+            speculative.goto(origin + "/ix-ledger/")
+            assert not events and not speculative.locator('iframe[src="/metrics/bridge.html"]').count()
+            with speculative.expect_response("**/event"):
+                speculative.evaluate("""() => {
+                    Object.defineProperty(document, 'prerendering', {value:false});
+                    document.dispatchEvent(new Event('prerenderingchange'));
+                    document.dispatchEvent(new Event('prerenderingchange'));
+                }""")
+            assert events == [{"type":"pageview","tool":"ix-ledger","via":"unknown"}]
+            speculative.close()
         page = context.new_page()
         for path, expected in [
             ("/", "site"), ("/v1/", "site"), ("/about/", "site"), ("/facts/", "site"),

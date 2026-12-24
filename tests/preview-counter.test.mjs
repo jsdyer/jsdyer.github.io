@@ -1,31 +1,81 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
 import worker from '../services/preview-counter/worker.mjs';
 
-test('counter exposes only the aggregate, caches it and accepts no query or writes', async () => {
-  const cache=new Map();let reads=0;
-  globalThis.caches = {default:{match:async k => cache.get(k.url)?.clone(), put:async (k,r) => {cache.set(k.url,r);}}};
-  const totals = {first:'2026-11-19',last:'2026-12-02',views:1730};
-  const env = {COUNTS:{prepare(sql){
-    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM counts WHERE type='pageview' AND day (<|>=) \?$/);
-    reads++;
-    return {bind:split=>{
-      assert.match(split,/^\d{4}-\d\d-\d\d$/);
-      return {first:async()=>sql.endsWith('< ?')?{...totals,views:1729,other:'must stay private'}:
-        {first:totals.last,last:totals.last,views:1}};
-    }};
+function fixture(t) {
+  const db=new DatabaseSync(':memory:');
+  db.exec(`CREATE TABLE counts(day TEXT, type TEXT, tool TEXT, total INTEGER);
+    CREATE TABLE screened_days(day TEXT,tool TEXT,measured INTEGER,total INTEGER);
+    INSERT INTO counts VALUES('2026-11-19','pageview','old',1700),
+      ('2026-12-02','pageview','site',29),('2026-12-03','pageview','tool',1),
+      ('2026-12-03','click','tool',700),('2026-12-04','impression','tool',50);
+    INSERT INTO screened_days VALUES('2026-12-02','site',12,3),('2026-12-03','tool',1,1);`);
+  const cache=new Map(), reads=[];
+  const original=globalThis.caches;
+  globalThis.caches={default:{match:async k=>cache.get(k.url)?.clone(),put:async(k,r)=>{cache.set(k.url,r);}}};
+  t.after(()=>{db.close();if (original)globalThis.caches=original;else delete globalThis.caches;});
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-03T10:00Z')});
+  const env={COUNTS:{prepare(sql) {
+    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM (counts WHERE type='pageview' AND|screened_days WHERE) day (<|>=) \?$/);
+    return {bind:split=>({first:async()=>{
+      reads.push([sql,split]);
+      return {...db.prepare(sql).get(split),other:'must stay private'};
+    }})};
   }}};
-  const get = (path,method='GET') => worker.fetch(new Request('https://example.org'+path,{method}),env,{waitUntil(){}});
-  for (const path of ['/','/total?day=1','/admin/stats']) assert.equal((await get(path)).status,404);
+  const get=(path='/total',method='GET')=>worker.fetch(new Request('https://example.org'+path,{method}),env,{waitUntil(){}});
+  const expire=()=>cache.delete('https://example.org/total-v4');
+  return {db,env,cache,reads,get,expire};
+}
+const raw={first:'2026-11-19',last:'2026-12-03',views:1730};
+const filtered={first:'2026-12-02',last:'2026-12-03',views:4};
+
+test('one fixed public read caches both date ranges and preserves the original pageview total',async t=>{
+  const {get,reads,expire,cache,env}=fixture(t);
+  for(const path of ['/','/total?day=1','/admin/stats','/total-v4'])assert.equal((await get(path)).status,404);
   assert.equal((await get('/total','POST')).status,404);
-  assert.equal(reads,0);
-  for (let i=0;i<2;i++) { const response=await get('/total'); assert.equal(response.headers.get('cache-control'),'public, max-age=60'); assert.deepEqual(await response.json(),totals); }
-  assert.equal(reads,2);
-  cache.delete('https://example.org/total-v3');
-  assert.deepEqual(await (await get('/total')).json(),totals);
-  assert.equal(reads,3);
+  assert.equal(reads.length,0);
+  cache.set('https://example.org/total-v3',Response.json(raw));
+  for(let i=0;i<2;i++){
+    const r=await get();
+    assert.equal(r.headers.get('cache-control'),'public, max-age=60');
+    assert.equal(r.headers.get('access-control-allow-origin'),'https://coolcode.ca');
+    assert.deepEqual(await r.json(),{...raw,filtered});
+  }
+  assert.equal(reads.length,4);
+  expire();
+  assert.deepEqual(await (await get()).json(),{...raw,filtered});
+  assert.equal(reads.length,6);
+  assert.ok(reads.slice(-2).every(([sql,day])=>sql.endsWith('>= ?')&&day==='2026-12-03'));
   cache.clear();
-  env.COUNTS = null;
-  assert.equal((await get('/total')).status,503);
-  delete globalThis.caches;
+  env.COUNTS=null;
+  const r=await get();
+  assert.equal(r.status,503);
+  assert.equal(r.headers.get('cache-control'),'no-store');
+});
+
+test('a real zero, missing coverage, inconsistent counts and a failed screened read are distinct',async t=>{
+  const {db,get,cache}=fixture(t);
+  for(const [sql,expected] of [
+    ['UPDATE screened_days SET total=0',{...filtered,views:0}],
+    ['UPDATE screened_days SET total=8000',null],
+    ['DELETE FROM screened_days',null],
+    ['DROP TABLE screened_days',null]
+  ]){
+    db.exec(sql);
+    cache.clear();
+    assert.deepEqual(await (await get()).json(),{...raw,filtered:expected});
+  }
+});
+
+test('the same midnight grace period applies to both totals, including delayed writes',async t=>{
+  const {db,get,reads,expire}=fixture(t);
+  t.mock.timers.setTime(Date.parse('2026-12-04T00:04Z'));
+  assert.deepEqual(await (await get()).json(),{...raw,filtered});
+  assert.ok(reads.every(([,day])=>day==='2026-12-03'));
+  db.exec("UPDATE counts SET total=total+2 WHERE day='2026-12-03' AND type='pageview'; UPDATE screened_days SET total=total+1,measured=measured+2 WHERE day='2026-12-03'");
+  t.mock.timers.setTime(Date.parse('2026-12-04T00:05Z'));
+  expire();
+  assert.deepEqual(await (await get()).json(),{...raw,views:1732,filtered:{...filtered,views:5}});
+  assert.ok(reads.slice(-4).every(([,day])=>day==='2026-12-04'));
 });

@@ -17,25 +17,34 @@
   document.addEventListener('visibilitychange',weekly);
   setInterval(weekly,60000);
 
-  // Reading the cached total is independent of the optional page view counter.
+  // A single anonymous response feeds all displays. Never fall back to
+  // lifetime views under the filtered label, even with an older cached reply.
   if (location.origin !== 'https://coolcode.ca') return;
+  const startDate = row => format.format(new Date(row.first+'T00:00:00Z')) + ' UTC';
+  function display(row) {
+    const filtered = row?.filtered;
+    const value = filtered ? String(filtered.views).padStart(6,'0') : '—';
+    const label = filtered ? filtered.views.toLocaleString('en-CA') +
+      ' filtered pageviews since ' + startDate(filtered) : 'Filtered pageviews unavailable';
+    $('counter').textContent = value;
+    $('counter').setAttribute('aria-label', label + '. How counting works');
+    $('mini-counter').textContent = value;
+    $('mini-counter').parentElement.setAttribute('aria-label', label + '. Go to site stats');
+    $('count-note').textContent = filtered ? 'Since ' + startDate(filtered) : 'Filtered pageviews unavailable. Retrying shortly.';
+    $('count-original').textContent = row ? row.views.toLocaleString('en-CA') : '—';
+    $('count-original-date').textContent = row ? 'Since ' + startDate(row) : 'All-time count unavailable';
+    $('count-time').textContent = row ? 'Read at ' + row.readAt.slice(11,16) + ' UTC · Checks every minute' : '';
+  }
   let pending = false;
   async function refreshCounter() {
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const {publicCount} = await import('/assets/page-count.mjs');
-      const row = await publicCount();
-      const range = [row.first,row.last].map(d=>format.format(new Date(d+'T00:00:00Z'))).join(' – ');
-      $('counter').textContent = String(row.views).padStart(6,'0');
-      $('counter').setAttribute('aria-label',row.views.toLocaleString('en-CA')+' all-time recorded page views');
-      $('count-note').textContent = 'All recorded page views · '+range+' UTC. Read '+row.readAt.slice(0,16).replace('T',' ')+' UTC. The total can be cached for one minute.';
+      const {publicCount} = await import('/assets/page-count.mjs?v=2');
+      display(await publicCount());
     } catch {
-      $('counter').textContent = '—';
-      $('counter').setAttribute('aria-label','All-time page views unavailable');
-      $('count-note').textContent = 'All-time page views unavailable. The counter will try again.';
+      display(null);
     } finally {
-      $('mini-counter').textContent = $('counter').textContent;
       pending = false;
     }
   }
