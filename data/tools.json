@@ -11018,7 +11018,7 @@
   {
     "id": "cancon-atlas",
     "title": "CanCon Atlas",
-    "description": "Explore Canadian music by decade, language or artist. Compare CRTC decisions and playing times for recordings with the same title.",
+    "description": "Explore Canadian music by decade, language or artist. Compare published CanCon flags and playing times for recordings with the same title.",
     "category": "media",
     "tags": [
       "Canada",
@@ -11070,7 +11070,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the playing time chart to compare release decades and select one to inspect its recordings. Choose Different decisions to find identical artist and title labels with both Yes and No CanCon rows. Open the 5th Dimension’s Aquarius to compare playing times. The Duration filter separates supplied times from rows where the CRTC file says 00:00. The Atlas labels these unknown and keeps the raw values in downloads. Try French-language selections, narrow by decade and open a random match. Try Corey Hart’s Never Surrender. Select a Canadian number-one date to open the exact RPM listing in Chart Time Machine or take the artist to Setlist Atlas."
+      "note": "Open the playing time chart to compare release decades and select one to inspect its recordings. Choose Different flags to find identical artist and title labels with both Yes and No CanCon rows. Choose the matching date and duration filter to narrow the list. Read the CRTC clarification for Classified’s 3 Foot Tall. The Duration filter separates supplied times from rows where the CRTC file says 00:00. The Atlas labels these unknown and keeps the raw values in downloads. Try French-language selections, narrow by decade and open a random match. Try Corey Hart’s Never Surrender. Select a Canadian number-one date to open the exact RPM listing in Chart Time Machine or take the artist to Setlist Atlas."
     },
     "task_label": "Canadian Content Music Recording Lookup",
     "use_cases": [
@@ -22012,7 +22012,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada editions from June 2020. Local employer counts use matching July populations where available. Locations without employees are separate provincial and territorial totals.",
+      "detail": "Statistics Canada editions from June 2020. Local counts measure statistical locations with employees and use matching July populations where available. Locations without employees are separate provincial and territorial totals.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -22059,7 +22059,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Find similar places to compare either place with its three closest matches by employer locations or July population. Select a peer to compare the two directly. Per-resident rates require a matching population year and boundary. Locations without employees appear separately for whole provinces and territories. Pick a June or December edition back to June 2020. The coverage table links each original publication. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Choose Share ratio (first ÷ second) to find industries that stand out in the first place. Swap places to reverse the comparison. Change the minimum size in the rankings to include smaller communities."
+      "note": "Choose Find similar places to compare either place with its three closest matches by employer locations or July population. Select a peer to compare the two directly. Per-resident rates require a matching population year and boundary. Locations without employees appear separately for whole provinces and territories. Pick a June or December edition back to June 2020. The coverage table links each original publication. One statistical establishment can span several locations. Keep custom establishment counts separate from these location totals. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Choose Share ratio (first ÷ second) to find industries that stand out in the first place. Swap places to reverse the comparison. Change the minimum size in the rankings to include smaller communities."
     },
     "use_cases": [
       {

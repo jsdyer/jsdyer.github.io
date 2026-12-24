@@ -915,9 +915,9 @@
     ],
     "answer": [
       "Usually the singer supplies just one part of the radio test. The CRTC’s MAPL framework generally looks for two qualifying parts. An artist’s birthplace or a song’s language alone cannot settle the question.",
-      "M asks who composed the music. A asks who principally performed it. P concerns a qualifying performance recorded entirely in Canada or performed and broadcast live here. L asks who wrote the lyrics. The ordinary music and lyrics tests require wholly Canadian authorship for each respective credit.",
+      "M asks who composed the music. A asks who principally performed it. P covers a live performance. It must be recorded entirely in Canada or take place entirely in Canada and air live here. L asks who wrote the lyrics. The ordinary music and lyrics tests require wholly Canadian authorship for each respective credit.",
       "Imagine a Canadian singer covering a foreign-written song abroad. The singer could qualify under A alone. A qualifying live performance recorded wholly in Canada could add P. Older recordings, instrumental works and certain collaborations have special rules. Check the CRTC definition of Canadian as well.",
-      "In CanCon Atlas, compare recordings with matching titles and artists but different decisions. Check the recording identifier. Counting qualifying tracks in the catalogue also answers a different question from measuring a radio station’s airtime. Film and television use other rules."
+      "A split in the database can also reflect an error. On December 23, 2026, the CRTC told CoolCode that all seven entries for Classified’s “3 Foot Tall” in the October 22 file qualify as Canadian. A system error had removed some flags. For other songs, check the recording identifier and ask the CRTC about any unresolved difference."
     ],
     "sources": [
       [
@@ -925,16 +925,27 @@
         "https://crtc.gc.ca/eng/info_sht/r1.htm"
       ],
       [
-        "CRTC recording decisions and data dictionary",
+        "CRTC recording flags and data dictionary",
         "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db"
+      ]
+    ],
+    "explore": [
+      [
+        "See the CRTC clarification for 3 Foot Tall",
+        "/cancon-atlas/mixed-decisions/#classified"
+      ],
+      [
+        "Compare recordings with the same date and duration",
+        "/cancon-atlas/mixed-decisions/#same-details"
       ]
     ],
     "aliases": [
       "Canadian content",
       "MAPL",
-      "radio quota"
+      "radio quota",
+      "Classified 3 Foot Tall"
     ],
-    "reviewed": "December 6, 2026"
+    "reviewed": "December 24, 2026"
   },
   {
     "slug": "what-are-planes-doing",
@@ -2508,12 +2519,16 @@
     "answer": [
       "The Township had more locations. Auto repair was much more common among the City’s businesses. Both statements fit the June 2026 Statistics Canada counts.",
       "The Township had 92 repair and maintenance locations among 6,542 employer locations. The City had 60 among 1,233. Put both on the same scale and you get about 14 repair locations per 1,000 in the Township and 49 in the City.",
-      "Each branch can count separately. These figures leave out businesses without employees. They tell us how much of the local business mix falls in this industry. They cannot tell us which place has more mechanics, shorter waits or more shops per resident."
+      "Each branch can count separately. One statistical establishment can cover several branches, so an establishment count from another file can give a different answer. These figures exclude locations without employees. They tell us about the local business mix. They cannot tell us which place has more mechanics, shorter waits or more shops per resident."
     ],
     "sources": [
       [
         "Statistics Canada · Business counts with employees, June 2026",
         "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601"
+      ],
+      [
+        "Statistics Canada · Business Register definitions",
+        "https://www.statcan.gc.ca/en/statistical-programs/document/1105_D16_V4"
       ]
     ],
     "explore": [
@@ -2524,6 +2539,10 @@
       [
         "Change the industry",
         "/mainstreetcensus/?industry=8111&a=5915001&b=5915002#mix"
+      ],
+      [
+        "How locations and establishments differ",
+        "/mainstreetcensus/#counting-units"
       ]
     ],
     "aliases": [
@@ -2532,7 +2551,7 @@
       "auto repair",
       "business concentration"
     ],
-    "reviewed": "December 6, 2026"
+    "reviewed": "December 24, 2026"
   },
   {
     "slug": "pay-and-prices-by-province",
