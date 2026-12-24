@@ -235,10 +235,14 @@ def main():
                 assert page.locator('[data-tool]:visible').count() == 1
                 assert page.get_by_role('link', name='Word Finder, Text Statistics and Unicode Tools', exact=True).is_visible()
             page.locator('#clear-tools').click()
-            # The literal ID is unique; broad words also legitimately match Manual Shelf.
+            # Search splits the hyphen. Archive Shelf has both browser and
+            # install cards, while the Tucows archive matches Shareware Shelf.
             page.locator('#tool-search').fill('archive-shelf')
-            assert page.locator('[data-tool]:visible').count() == 2
-            assert page.locator('#tool-count').inner_text() == '1 tool found'
+            visible_ids = page.locator('[data-tool]:visible').evaluate_all(
+                '(cards) => cards.map(card => card.dataset.toolId)')
+            assert visible_ids.count('archive-shelf') == 2
+            assert visible_ids.count('sharewareshelf') == 1
+            assert page.locator('#tool-count').inner_text() == f'{len(set(visible_ids))} tools found'
             page.locator('#clear-tools').click()
             page.locator("#tool-search").fill("DNS")
             assert page.get_by_role("link", name="DNS Records and Email Setup Checker", exact=True).is_visible()
