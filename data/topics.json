@@ -4920,7 +4920,7 @@
   },
   "what-happened-to-old-websites": {
     "title": "What happened to the old web?",
-    "intro": "An old bookmark might lead to a new owner, an empty page or a service that kept only some of its features. Follow five trails through company announcements, game shutdowns and the early days of webmail.",
+    "intro": "Did your contacts move with you? Could you still play a favourite game? Follow old websites, inboxes and music services through ten questions about what changed and what survived.",
     "tasks": [
       {
         "tool": "internetgraveyard",
@@ -4956,6 +4956,36 @@
         "help": "Follow WIND to Freedom Mobile. Compare the two April 3, 2023 transactions and open the announcements to see what each buyer acquired.",
         "selection": "#record=wind&vs=shaw",
         "preview": "brandtrail"
+      },
+      {
+        "tool": "internetgraveyard",
+        "label": "Did your MSN Messenger contacts follow you to Skype?",
+        "help": "Start with Microsoft’s 2013 upgrade notice for Latin America. Follow the buddy list story to see what happened when Skype itself retired.",
+        "selection": "#service=msn-messenger&trail=buddies"
+      },
+      {
+        "tool": "brandtrail",
+        "label": "Who bought GeoCities and Netscape in 1999?",
+        "help": "Compare the two deals, then look up the other names bought by Yahoo and AOL. Follow GeoCities to see how long the homepages lasted after the sale.",
+        "selection": "#record=geocities&vs=netscape"
+      },
+      {
+        "tool": "mailhistory",
+        "label": "How many scanned photos could you keep in a free inbox?",
+        "help": "Try one scan per email in a 1997 Yahoo mailbox and in Hotmail before its 2004 upgrade. Change the file size and see how much space the email encoding takes.",
+        "selection": "#compare=yahoo-launch,hot-before&scene=roll"
+      },
+      {
+        "tool": "streaminghistory",
+        "label": "How long did Canada wait for US music services?",
+        "help": "Compare six pairs of US and Canadian launch dates. Open a launch to see what listeners could use at the time.",
+        "selection": "#launch-gaps"
+      },
+      {
+        "tool": "stillplayable",
+        "label": "Could you play MAG offline after its servers closed?",
+        "help": "See which games Sony specifically lists as having no offline mode. Check several games at once to compare your own shelf. The names you enter stay in your browser.",
+        "selection": "#record=sony-ps3-mag"
       }
     ]
   }
