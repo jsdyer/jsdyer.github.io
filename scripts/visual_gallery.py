@@ -169,6 +169,17 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'shipcheck': ('U.S. CDC Vessel Sanitation Program reports saved December 22, 2026. '
+                  'Cruise Line Agencies of Alaska schedules for the 2027 season. Calls can change.'),
+    'starlisten': ('Breakthrough Listen, <a href="https://seti.berkeley.edu/listen2019/opendata.html">'
+                   '2019 data release</a>. The round trip assumes an immediate reply.'),
+    'brandtrail': 'Selected company announcements. The two transactions closed on April 3, 2023.',
+    'stillplayable': 'Epic Games service notice. Availability depends on the edition and platform.',
+    'internetgraveyard': 'Xbox announcement about Mixer’s closure. The chart counts selected services only.',
+    'streaminghistory': 'Spotify launch announcements. Dates refer to the market shown.',
+    'sparecycles': 'Einstein@Home research results. The dials show published rates on a slower clock.',
+    'libraryperks': 'Selected Canadian library pages checked December 23, 2026. Ticket costs vary by title.',
+    'mailhistory': 'Microsoft and Google announcements from 2004. The message count assumes an empty inbox.',
     'card-monthly': 'Fictional card terms and spending in Canadian dollars.',
     'price-review': 'Fictional receipt and offer. Check the seller’s conditions before applying.',
     'customs-invoice': 'Fictional courier charges in Canadian dollars.',

@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-23T03:57:47+00:00",
+  "checked_at": "2026-12-24T02:57:48+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 481,
-  "public_repositories": 492,
+  "catalogue_tools": 490,
+  "public_repositories": 498,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 472,
+  "listed_source_repositories": 481,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -229,6 +229,7 @@
     "insolvencyatlas",
     "inspectiontrail",
     "internetbills",
+    "internetgraveyard",
     "ipsnapshot",
     "ispreportcard",
     "ix-ledger",
@@ -247,6 +248,7 @@
     "lastrefill",
     "launchledger",
     "lawdelta",
+    "libraryperks",
     "libraryworkbench",
     "licencestreets",
     "lightkeeper",
@@ -255,6 +257,7 @@
     "lockprofile",
     "lostcode",
     "magneticnorth",
+    "mailhistory",
     "mailpath",
     "mainstreetcensus",
     "malwarelineage",
@@ -336,6 +339,7 @@
     "planetpapers",
     "plantatlas",
     "plaskettplates",
+    "plateflip",
     "platesolvelab",
     "plumediary",
     "podcastroute",
@@ -430,6 +434,7 @@
     "slowweb",
     "snowcourses",
     "soldfor",
+    "sparecycles",
     "spectrum-explorer",
     "spectrumatlas",
     "spillledger",
@@ -443,6 +448,7 @@
     "stormtracks",
     "strangeskies",
     "streamatlas",
+    "streaminghistory",
     "streetnamesakes",
     "streetworkdiary",
     "strikewatch",
@@ -516,12 +522,6 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "brandtrail",
-      "status": "pending-integration",
-      "reason": "Brand Trail has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
-      "reviewed_at": "2026-12-22"
-    },
-    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -588,34 +588,22 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "plateflip",
+      "status": "pending-integration",
+      "reason": "Separate starter repository awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-23"
+    },
+    {
       "repo": "public-apis",
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "shipcheck",
-      "status": "pending-integration",
-      "reason": "Ship Check has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
-      "reviewed_at": "2026-12-22"
-    },
-    {
       "repo": "slash-access",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "starlisten",
-      "status": "pending-integration",
-      "reason": "Star Listen has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
-      "reviewed_at": "2026-12-22"
-    },
-    {
-      "repo": "stillplayable",
-      "status": "pending-integration",
-      "reason": "Still Playable? has a separate live project page awaiting its own catalogue release. Remove this entry when registering it.",
-      "reviewed_at": "2026-12-22"
     },
     {
       "repo": "superapp-ca",

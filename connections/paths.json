@@ -30,7 +30,8 @@
     "domain-biography",
     "ghostlinks",
     "webhistory",
-    "gc-domain-graveyard"
+    "gc-domain-graveyard",
+    "internetgraveyard"
   ],
   "Compare domain costs and renewal dates": [
     "registrarwatch",
@@ -194,7 +195,8 @@
     "trademarktrail",
     "corporateghosts",
     "mergerdiary",
-    "fineprintledger"
+    "fineprintledger",
+    "brandtrail"
   ],
   "Follow international ownership records": [
     "offshorerecords",
@@ -400,7 +402,8 @@
     "canadian78s",
     "formatshift",
     "cancon-atlas",
-    "charttimemachine"
+    "charttimemachine",
+    "streaminghistory"
   ],
   "Follow a set list back to the music": [
     "setlistatlas",
@@ -597,7 +600,8 @@
     "harbournow",
     "portwindow",
     "ferryrecord",
-    "tide-and-dark"
+    "tide-and-dark",
+    "shipcheck"
   ],
   "Check travel disruptions": [
     "strikewatch",
@@ -1303,5 +1307,33 @@
     "evreceipts",
     "carbench",
     "chargegaps"
+  ],
+  "Revisit the services of the early web": [
+    "internetgraveyard",
+    "mailhistory",
+    "webhistory",
+    "freenet-echo"
+  ],
+  "Follow a service after a shutdown": [
+    "internetgraveyard",
+    "stillplayable",
+    "streaminghistory",
+    "brandtrail"
+  ],
+  "Check what survives on an older console": [
+    "stillplayable",
+    "consolechronicle",
+    "achievementatlas"
+  ],
+  "Explore radio astronomy results": [
+    "starlisten",
+    "sparecycles",
+    "skyarchive",
+    "planetpapers"
+  ],
+  "Explore a library’s digital collection": [
+    "libraryperks",
+    "libraryworkbench",
+    "bookgraveyard"
   ]
 }

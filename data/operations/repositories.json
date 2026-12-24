@@ -627,6 +627,12 @@
     ]
   },
   {
+    "repo": "jsdyer/brandtrail",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/breachledger",
     "branch": "main",
     "workflows": [
@@ -2965,6 +2971,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/internetgraveyard",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/ipsnapshot",
     "branch": "main",
     "workflows": [],
@@ -3207,6 +3219,12 @@
     ]
   },
   {
+    "repo": "jsdyer/libraryperks",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/libraryworkbench",
     "branch": "main",
     "workflows": [
@@ -3357,6 +3375,12 @@
   },
   {
     "repo": "jsdyer/magneticnorth",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/mailhistory",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -5465,6 +5489,12 @@
     ]
   },
   {
+    "repo": "jsdyer/shipcheck",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/shipwrecks",
     "branch": "main",
     "workflows": [
@@ -5635,6 +5665,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/sparecycles",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/spectrum-explorer",
     "branch": "main",
     "workflows": [
@@ -5712,6 +5748,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/starlisten",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/stationkit",
     "branch": "main",
     "workflows": [],
@@ -5735,6 +5777,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/stillplayable",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/stormtracks",
@@ -5772,6 +5820,12 @@
   },
   {
     "repo": "jsdyer/streamatlas",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/streaminghistory",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

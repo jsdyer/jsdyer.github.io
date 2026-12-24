@@ -31,6 +31,10 @@
     "status": "edition",
     "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
   },
+  "brandtrail": {
+    "status": "curated",
+    "reason": "Company announcements and filings require review to separate renames, changes of control and completed deals."
+  },
   "businesssurvival": {
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
@@ -183,6 +187,10 @@
     "status": "curated",
     "reason": "Reviewed ISED price tables. Annual editions change service thresholds, samples and geography. Preserve each edition after checking definitions and table labels."
   },
+  "internetgraveyard": {
+    "status": "curated",
+    "reason": "Editors review the scope of each service notice, archive and migration path before adding a record."
+  },
   "jobadcompare": {
     "status": "edition",
     "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together."
@@ -194,6 +202,14 @@
   "labnextdoor": {
     "status": "curated",
     "reason": "Review each facility, study, teaching diagram and visitor link together before publication."
+  },
+  "libraryperks": {
+    "status": "curated",
+    "reason": "Eligibility and limits are selected from local library pages. Conflicting terms require a manual check before comparison."
+  },
+  "mailhistory": {
+    "status": "curated",
+    "reason": "Each historical plan needs a dated source and an interpretation of the storage units, sharing rules and attachment limits."
   },
   "mapeditions": {
     "status": "edition",
@@ -331,6 +347,10 @@
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
   },
+  "shipcheck": {
+    "status": "edition",
+    "reason": "The December 2026 CDC edition is paired with a fixed 2027 port schedule. A newer edition needs the ship names and dates reconciled again."
+  },
   "skilloverlap": {
     "status": "live",
     "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
@@ -343,6 +363,10 @@
     "status": "edition",
     "reason": "The archive includes overlapping ZIPs, missing periods and conflicting contract IDs. Review and reconcile the published editions before adding new lots."
   },
+  "sparecycles": {
+    "status": "curated",
+    "reason": "Project results, follow-up observations and published rotation rates are individually matched to the scientific record."
+  },
   "springclock": {
     "status": "edition",
     "reason": "Archived PlantWatch, FrogWatch and IceWatch editions closed August 31, 2026. Seasonal comparisons use saved records."
@@ -351,13 +375,25 @@
     "status": "curated",
     "reason": "A dated historical advertisement. Recheck transcription when adding another edition."
   },
+  "starlisten": {
+    "status": "edition",
+    "reason": "The observation tables, radio event files and study definitions are tied to the 2019 Breakthrough Listen release."
+  },
   "stationkit": {
     "status": "live",
     "reason": "The station directory is a reviewed Environment and Climate Change Canada reference. Current observations are requested on demand. The offline example has no scheduled refresh."
   },
+  "stillplayable": {
+    "status": "curated",
+    "reason": "Publisher notices need separate checks for the edition, platform, retained features and effective date."
+  },
   "streamatlas": {
     "status": "live",
     "reason": "The Radio Browser directory is searched live. A dated collection supplies starting stations."
+  },
+  "streaminghistory": {
+    "status": "curated",
+    "reason": "Launches, catalogue moves and decisions come from separate primary sources. The market and event type need manual checks."
   },
   "tariffxray": {
     "status": "curated",

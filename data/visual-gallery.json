@@ -5081,6 +5081,114 @@
       "description": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
       "action": "Compare EV requests",
       "alt": "Tesla Model Y leads B.C. with 2,791 incentive requests and Toyota Prius PHEV leads Nova Scotia with 168."
+    },
+    {
+      "id": "shipcheck",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/shipcheck/#date=2027-05-07&port=BC",
+      "image": "shipcheck.webp",
+      "project": "Ship Check",
+      "title": "Which cruise ships are due in B.C. on May 7, 2027?",
+      "description": "Check the Vancouver and Victoria schedules against U.S. sanitation inspections. Six names match. One has no match in this snapshot.",
+      "action": "Check the port calls",
+      "alt": "Anthem of the Seas heads a list of six matches. Its June 2026 inspection scored 100 and its September inspection scored 98."
+    },
+    {
+      "id": "starlisten",
+      "group": "sky",
+      "kind": "model",
+      "href": "/starlisten/#record=HIP105932",
+      "image": "starlisten.webp",
+      "project": "Star Listen",
+      "title": "When could a reply from HIP105932 arrive?",
+      "description": "Move the send date for a hypothetical radio message. Then see what the Green Bank telescope recorded when it pointed at this star.",
+      "action": "Time the round trip",
+      "alt": "A slider shows a hypothetical 2026 message to HIP105932 and a 105.7-year round trip at light speed."
+    },
+    {
+      "id": "brandtrail",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/brandtrail/#record=wind&vs=shaw",
+      "image": "brandtrail.webp",
+      "project": "Brand Trail",
+      "title": "Did Rogers get Freedom Mobile when it bought Shaw?",
+      "description": "Follow WIND Mobile’s name change and compare the two deals that closed on April 3, 2023. Open the company notices to see who acquired what.",
+      "action": "Trace both deals",
+      "alt": "WIND Mobile became Freedom Mobile and went to Videotron. A separate column shows Shaw merging with Rogers."
+    },
+    {
+      "id": "stillplayable",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/stillplayable/#record=unreal-tournament-2004&vs=unreal-tournament-alpha",
+      "image": "stillplayable.webp",
+      "project": "Still Playable?",
+      "title": "Which Unreal Tournament could you still play offline?",
+      "description": "Compare the 2004 release with the later alpha. Epic’s shutdown notice gave the two editions different outcomes on the same day.",
+      "action": "Compare the editions",
+      "alt": "The January 24, 2023 entries show offline play for Unreal Tournament 2004 and no continuing access for Unreal Tournament Alpha."
+    },
+    {
+      "id": "internetgraveyard",
+      "group": "internet",
+      "kind": "time",
+      "href": "/internetgraveyard/#service=mixer",
+      "image": "internetgraveyard.webp",
+      "project": "Internet Graveyard",
+      "title": "Where did Mixer send its viewers?",
+      "description": "Follow the July 2020 redirect to Facebook Gaming. Check Xbox’s notice for the choice that streamers had to make when Mixer closed.",
+      "action": "Follow the redirect",
+      "alt": "A chart of service changes by year sits above Mixer’s July 22, 2020 entry and its explanation of the redirect."
+    },
+    {
+      "id": "streaminghistory",
+      "group": "arts",
+      "kind": "time",
+      "href": "/streaminghistory/#event=spotify-canada",
+      "image": "streaminghistory.webp",
+      "project": "Streaming History",
+      "title": "When did Spotify reach Canada?",
+      "description": "Find the Canadian launch in September 2014. Compare its timing with Spotify’s first European rollout and its arrival in the United States.",
+      "action": "Find the launch",
+      "alt": "The timeline is set to September 30, 2014, when Spotify launched in Canada, almost six years after its European debut."
+    },
+    {
+      "id": "sparecycles",
+      "group": "sky",
+      "kind": "model",
+      "href": "/sparecycles/#compare=j2007,j2039",
+      "image": "sparecycles.webp",
+      "project": "Spare Cycles",
+      "title": "How many times can a star spin in a tenth of a second?",
+      "description": "Slow down two pulsars found with help from volunteer computers. Move the clock to compare how far each star turns in 100 milliseconds.",
+      "action": "Run the pulsar clock",
+      "alt": "Two dials show 4.1 rotations for PSR J2007+2722 and 37.7 for PSR J2039−5617 over the same 100 milliseconds."
+    },
+    {
+      "id": "libraryperks",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/libraryperks/#service=kanopy",
+      "image": "libraryperks.webp",
+      "project": "Library Perks",
+      "title": "How many films can a library card cover?",
+      "description": "Compare monthly Kanopy allowances at six Canadian library systems. Change the ticket cost per film and check the borrowing rules for each card.",
+      "action": "Compare film allowances",
+      "alt": "At two tickets per film, the chart ranges from five films a month in Halifax and Vancouver to fifteen in Edmonton."
+    },
+    {
+      "id": "mailhistory",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/mailhistory/#compare=hot-before,gmail-launch",
+      "image": "mailhistory.webp",
+      "project": "Mail History",
+      "title": "How many messages fit in a 2004 inbox?",
+      "description": "Put Hotmail’s old 2 MB limit beside Gmail’s 1 GB launch offer. Change the size of a sample message and watch the estimates change.",
+      "action": "Compare inboxes",
+      "alt": "For 50 kB messages, the estimated capacity rises from 40 messages in Hotmail to 20,000 in the Gmail preview."
     }
   ]
 }

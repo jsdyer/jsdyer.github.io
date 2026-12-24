@@ -3467,6 +3467,13 @@
           "slug": "uda-r-corkum-1927-august-gale",
           "label": "Where did the search for the Uda R. Corkum lead?"
         }
+      },
+      {
+        "tool": "shipcheck",
+        "label": "Which ships are due in Vancouver and Victoria on May 7, 2027?",
+        "help": "Start with seven scheduled calls. Six ship names match the U.S. report. Check the unmatched name and compare inspection dates with the visit date before reading the scores.",
+        "selection": "#date=2027-05-07&port=BC",
+        "preview": "shipcheck"
       }
     ]
   },
@@ -3549,6 +3556,20 @@
         "label": "Will the Moon be up when Andromeda is highest?",
         "help": "Follow Andromeda over Halifax on the night of December 19, 2026. Jump to its highest plotted point and check the Moon’s altitude and the shading for astronomical darkness.",
         "preview": "nightfinder"
+      },
+      {
+        "tool": "starlisten",
+        "label": "Where do the 64 radio event groups for HIP105932 fall?",
+        "help": "Choose a frequency bar to see its group numbers. Check the telescope before comparing two observations. The study found no candidates after interference screening.",
+        "selection": "#record=HIP105932",
+        "preview": "starlisten"
+      },
+      {
+        "tool": "sparecycles",
+        "label": "How far can two pulsars turn in a tenth of a second?",
+        "help": "Move the clock to 0.1 seconds. One neutron star has turned about four times while the other has turned almost 38 times. Follow the research links to see how volunteer computers helped identify them.",
+        "selection": "#compare=j2007,j2039",
+        "preview": "sparecycles"
       }
     ]
   },
@@ -3985,6 +4006,12 @@
         "label": "Which sanctions records appear on two lists?",
         "help": "In Compare world lists, select Canada and the UK and narrow the view to vessels. Open the source regulation to verify a listing. A missing entry alone cannot establish legal removal.",
         "preview": "sanctionsledger"
+      },
+      {
+        "tool": "brandtrail",
+        "label": "Did WIND Mobile and Shaw end up with the same buyer?",
+        "help": "Follow WIND to Freedom Mobile. Compare the two April 3, 2023 transactions and open the announcements to see what each buyer acquired.",
+        "selection": "#record=wind&vs=shaw"
       }
     ]
   },
@@ -4537,6 +4564,12 @@
           "slug": "anne-murray-two-voices",
           "label": "One Anne Murray single, three charts and a hidden duet"
         }
+      },
+      {
+        "tool": "streaminghistory",
+        "label": "When did Spotify reach Canada?",
+        "help": "Open the Canadian announcement and compare it with an earlier milestone for the same service. Then follow the move from Google Play Music to YouTube Music to see what listeners could take with them.",
+        "selection": "#event=spotify-canada"
       }
     ]
   },
@@ -4573,6 +4606,13 @@
         "label": "Where can you digitize an old VHS tape?",
         "help": "Choose Find equipment, set the project to VHS tape and leave all locations visible. Compare the supported tape formats. Check the library booking page and what storage to bring before visiting.",
         "preview": "libraryworkbench"
+      },
+      {
+        "tool": "libraryperks",
+        "label": "How many movies can you watch with your library card?",
+        "help": "Set a Kanopy film to four tickets. Compare allowances, check the tickets left over and follow a library’s own link. Look for a warning where two pages give different limits.",
+        "selection": "#service=kanopy",
+        "preview": "libraryperks"
       }
     ]
   },
@@ -4862,6 +4902,47 @@
         "label": "Do the same electric cars lead in B.C. and Nova Scotia?",
         "help": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
         "preview": "evreceipts"
+      }
+    ]
+  },
+  "what-happened-to-old-websites": {
+    "title": "What happened to the old web?",
+    "intro": "An old bookmark might lead to a new owner, an empty page or a service that kept only some of its features. Follow five trails through company announcements, game shutdowns and the early days of webmail.",
+    "tasks": [
+      {
+        "tool": "internetgraveyard",
+        "label": "What happened to Mixer accounts when the site redirected?",
+        "help": "Look at the difference between following a link to Facebook Gaming and moving a creator account. Then try Skype to see what its users could transfer.",
+        "selection": "#service=mixer",
+        "preview": "internetgraveyard"
+      },
+      {
+        "tool": "mailhistory",
+        "label": "How much more mail could Gmail hold than Hotmail in 2004?",
+        "help": "Compare the 2 MB Hotmail allowance inferred from its upgrade with Gmail’s 1,000 MB preview. Change the message size to estimate how many messages would fit. Check the attachment limit separately.",
+        "selection": "#compare=hot-before,gmail-launch",
+        "preview": "mailhistory"
+      },
+      {
+        "tool": "stillplayable",
+        "label": "Can you still play Unreal Tournament offline?",
+        "help": "Compare the 2004 edition with the alpha. Check which version kept offline play and which one shut down completely. Then try another title to separate a missing store listing from a lost game mode.",
+        "selection": "#record=unreal-tournament-2004&vs=unreal-tournament-alpha",
+        "preview": "stillplayable"
+      },
+      {
+        "tool": "streaminghistory",
+        "label": "When did Spotify reach Canada?",
+        "help": "Open the Canadian announcement and compare it with an earlier milestone for the same service. Then follow the move from Google Play Music to YouTube Music to see what listeners could take with them.",
+        "selection": "#event=spotify-canada",
+        "preview": "streaminghistory"
+      },
+      {
+        "tool": "brandtrail",
+        "label": "Did WIND Mobile and Shaw end up with the same buyer?",
+        "help": "Follow WIND to Freedom Mobile. Compare the two April 3, 2023 transactions and open the announcements to see what each buyer acquired.",
+        "selection": "#record=wind&vs=shaw",
+        "preview": "brandtrail"
       }
     ]
   }
