@@ -5657,6 +5657,126 @@
       "description": "ICANN lists the two delegations 56 days apart. Explore the other endings from April 2014, then try .ca and .com to compare older records.",
       "action": "Compare domain dates",
       "alt": "ICANN lists the .xyz delegation on February 19, 2014, 56 days before .quebec on April 16."
+    },
+    {
+      "id": "steelquota",
+      "group": "money",
+      "kind": "compare",
+      "href": "/steelquota/",
+      "image": "steelquota.webp",
+      "project": "Steel Quota",
+      "title": "How can a full steel quota have room left?",
+      "description": "See how rounding hides three kilograms of coated steel sheet. Compare the amount used by each country and try another product.",
+      "action": "Check the quota",
+      "alt": "A gauge reads 100.00% used with 3 kg left. Germany leads the five countries shown for coated steel sheet."
+    },
+    {
+      "id": "premiumshift",
+      "group": "money",
+      "kind": "compare",
+      "href": "/premiumshift/",
+      "image": "premiumshift.webp",
+      "project": "Premium Shift",
+      "title": "Which drivers could pay less under Care-First?",
+      "description": "Pick an Alberta driver profile to compare two estimates for the same vehicle. See how the change varies with driving experience.",
+      "action": "Compare the estimates",
+      "alt": "For a 20-year-old driving a Honda CR-V, the annual estimates are $10,321 under the court-based system and $7,227 under Care-First."
+    },
+    {
+      "id": "stayregister",
+      "group": "maps",
+      "kind": "map",
+      "href": "/stayregister/",
+      "image": "stayregister.webp",
+      "project": "Stay Register",
+      "title": "Where are Toronto’s short-term rentals registered?",
+      "description": "Choose a ward and compare registrations across the city. Switch to registrations per 1,000 occupied homes to see how the ranking changes.",
+      "action": "Explore the wards",
+      "alt": "Toronto ward map with Spadina-Fort York selected, showing 2,551 short-term rental registrations and a city share of 30.1%."
+    },
+    {
+      "id": "forcescount",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/forcescount/",
+      "image": "forcescount.webp",
+      "project": "Forces Count",
+      "title": "How close is the Regular Force to full strength?",
+      "description": "See how many people are serving against the authorized strength. Switch to recruitment for a count of people joining during the fiscal year.",
+      "action": "Explore the headcounts",
+      "alt": "A grid of 100 figures has 98 filled. On November 30, 2026 the Regular Force counted 69,775 members against an authorized strength of 71,500."
+    },
+    {
+      "id": "remandwatch",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/remandwatch/",
+      "image": "remandwatch.webp",
+      "project": "Remand Watch",
+      "title": "How many adults in custody are on remand?",
+      "description": "Follow the average share held while awaiting a court outcome in provincial and territorial custody. Compare years or choose a province.",
+      "action": "Follow the remand share",
+      "alt": "A 100-dot chart highlights 76 dots in gold. The 2023/24 share of adults on remand in reporting provinces and territories was 76.3%."
+    },
+    {
+      "id": "removalrecord",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/removalrecord/",
+      "image": "removalrecord.webp",
+      "project": "Removal Record",
+      "title": "How can one month have two removal counts?",
+      "description": "Compare immigration removal figures reported to Parliament with the border agency’s rolling statistics. Check the dates behind each count.",
+      "action": "Compare the releases",
+      "alt": "For September 2026 the report to Parliament shows 1,429 enforced orders and the rolling statistics show 1,733, a difference of 304."
+    },
+    {
+      "id": "tenancyclock",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/tenancyclock/",
+      "image": "tenancyclock.webp",
+      "project": "Tenancy Clock",
+      "title": "How long is the wait for a rental hearing?",
+      "description": "Compare Ontario’s average time to a first hearing for repairs and unpaid rent. Choose a quarter or try a different type of application.",
+      "action": "Compare hearing waits",
+      "alt": "Two lines track Ontario hearing waits from early 2023 to spring 2026. The repairs line peaks at about 450 days before declining."
+    },
+    {
+      "id": "whalegrid",
+      "group": "coasts",
+      "kind": "map",
+      "href": "/whalegrid/",
+      "image": "whalegrid.webp",
+      "project": "Whale Grid",
+      "title": "Where did right whale protections change fishing?",
+      "description": "Step through Atlantic fishery notices and see which fishing areas were affected. The historical map is for exploring past decisions only.",
+      "action": "Follow the notices",
+      "alt": "An outlined area in the Gulf of St. Lawrence sits beside the April 29, 2026 notice listing nine grids affected by a temporary restriction."
+    },
+    {
+      "id": "millshift",
+      "group": "money",
+      "kind": "time",
+      "href": "/millshift/",
+      "image": "millshift.webp",
+      "project": "Mill Shift",
+      "title": "Can sawmills ship less while making more?",
+      "description": "Follow British Columbia’s softwood lumber production and shipments over time. Switch to stocks to see how much lumber mills held at month’s end.",
+      "action": "Trace the lumber",
+      "alt": "A five-year production chart ends in September 2026. Production rose 2.6% year over year while shipments fell 17.4%."
+    },
+    {
+      "id": "maidoutcomes",
+      "group": "health",
+      "kind": "compare",
+      "href": "/maidoutcomes/",
+      "image": "maidoutcomes.webp",
+      "project": "MAID Outcomes",
+      "title": "How were requests for medical assistance in dying resolved?",
+      "description": "Explore the four outcomes in Health Canada’s annual reports. Compare years and see which provincial and territorial figures are available.",
+      "action": "Explore reported outcomes",
+      "alt": "Four bars divide 23,926 requests resolved in 2025 into those who received MAID, died of another cause, were assessed as ineligible or withdrew."
     }
   ]
 }

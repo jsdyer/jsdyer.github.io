@@ -1863,6 +1863,16 @@
         "tool": "waterrights",
         "label": "How much water was permitted and what annual use was reported in Ontario?",
         "help": "Search a municipality or permit and inspect the source match, permit term, daily limit and reported annual volume."
+      },
+      {
+        "tool": "remandwatch",
+        "label": "What share of people in custody are on remand?",
+        "help": "Compare Ontario’s average daily remand count with the total in provincial custody in 2023/24. Then examine Manitoba’s more recent quarters as a separate series."
+      },
+      {
+        "tool": "removalrecord",
+        "label": "Why are there two September removal totals?",
+        "help": "Choose September 2026. Compare the dated report to Parliament with the separate CBSA table. Keep monthly enforcement apart from the inventory of outstanding cases."
       }
     ]
   },
@@ -2067,6 +2077,11 @@
         "label": "When did oxygen peak at Endeavour South?",
         "help": "Compare the highest and lowest readings on May 1, 2026. Switch to dots alone to see the spacing between the 36 observations.",
         "preview": "oceanobservatory"
+      },
+      {
+        "tool": "whalegrid",
+        "label": "Can a fishing closure and reopening happen at the same time?",
+        "help": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions."
       }
     ]
   },
@@ -2363,6 +2378,11 @@
         "tool": "shortagediary",
         "label": "Has this medicine had a shortage before?",
         "help": "Follow one Canadian DIN through manufacturer reports. Distinguish a resolved shortage from a warning or discontinuation and check the snapshot date."
+      },
+      {
+        "tool": "maidoutcomes",
+        "label": "Can two annual reports give different totals for the same year?",
+        "help": "Look up the 2024 count in successive Health Canada reports and check the report year above each figure. A revision changes the record of that year. It does not measure a new year of activity."
       }
     ]
   },
@@ -2853,6 +2873,11 @@
         "example": "footwear-6401101100/",
         "label": "Follow a product code into the Canadian Customs Tariff",
         "help": "Use footwear code 6401101100 to see how a two-digit statistical suffix extends an eight-digit tariff item. Check the edition and treatment column when reading a published rate."
+      },
+      {
+        "tool": "steelquota",
+        "label": "Can a steel quota read 100% and still have room?",
+        "help": "Choose coated steel sheet for free-trade partners. Check the remaining kilograms alongside the rounded percentage and switch quarters to compare the same product."
       }
     ]
   },
@@ -3808,6 +3833,11 @@
         "label": "When did Toronto’s parking machine fine change?",
         "help": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change.",
         "preview": "parkingledger"
+      },
+      {
+        "tool": "premiumshift",
+        "label": "Would every driver save under Alberta’s new insurance model?",
+        "help": "Compare the two 20-year-old passenger profiles, then try the motorcycle examples. Keep the market average separate from an individual estimate."
       }
     ]
   },
@@ -3865,6 +3895,16 @@
         "label": "What comes before a home energy retrofit?",
         "help": "Choose a province, project and applicant role. Open a matching route and confirm the current requirements with its provider before arranging work.",
         "preview": "rebateroutes"
+      },
+      {
+        "tool": "stayregister",
+        "label": "Which Toronto ward stands out for short-term rentals?",
+        "help": "Find Spadina-Fort York, then compare its total with a second ward using the housing benchmark. Registrations can tell you where permits are concentrated, but cannot measure nights booked."
+      },
+      {
+        "tool": "tenancyclock",
+        "label": "How long is the wait for a first tenancy hearing?",
+        "help": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records."
       }
     ]
   },
@@ -4011,6 +4051,11 @@
         "label": "Did forecasters beat a simple guess of no rate change?",
         "help": "Compare the last published survey with the Bank of Canada’s decisions in 2024. Open December and see how the median forecast changed as the meeting drew closer.",
         "preview": "scorecard"
+      },
+      {
+        "tool": "millshift",
+        "label": "Did sawmills produce more than they shipped?",
+        "help": "Choose British Columbia and compare September with the same month a year earlier. Stocks measure lumber on hand. Production and shipments measure flows during a month."
       }
     ]
   },
@@ -4183,6 +4228,11 @@
         "label": "Where does federal advertising money go?",
         "help": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
         "selection": "#year=2023-2024&category=Internet"
+      },
+      {
+        "tool": "forcescount",
+        "label": "How can recruitment rise without the force growing by as much?",
+        "help": "Switch from Regular Force strength to intake and separate transfers from external entries. Compare the same March 31 in two editions of the rank table to see revisions."
       }
     ]
   },
@@ -5424,6 +5474,66 @@
     "title": "Canadian news in numbers",
     "intro": "Return to the same question when a new report arrives. Compare years, check what changed in your community and follow the numbers back to the original table.",
     "tasks": [
+      {
+        "tool": "steelquota",
+        "label": "Can a steel quota read 100% and still have room?",
+        "help": "Choose coated steel sheet for free-trade partners. Check the remaining kilograms alongside the rounded percentage and switch quarters to compare the same product.",
+        "preview": "steelquota"
+      },
+      {
+        "tool": "premiumshift",
+        "label": "Would every driver save under Alberta’s new insurance model?",
+        "help": "Compare the two 20-year-old passenger profiles, then try the motorcycle examples. Keep the market average separate from an individual estimate.",
+        "preview": "premiumshift"
+      },
+      {
+        "tool": "stayregister",
+        "label": "Which Toronto ward stands out for short-term rentals?",
+        "help": "Find Spadina-Fort York, then compare its total with a second ward using the housing benchmark. Registrations can tell you where permits are concentrated, but cannot measure nights booked.",
+        "preview": "stayregister"
+      },
+      {
+        "tool": "forcescount",
+        "label": "How can recruitment rise without the force growing by as much?",
+        "help": "Switch from Regular Force strength to intake and separate transfers from external entries. Compare the same March 31 in two editions of the rank table to see revisions.",
+        "preview": "forcescount"
+      },
+      {
+        "tool": "remandwatch",
+        "label": "What share of people in custody are on remand?",
+        "help": "Compare Ontario’s average daily remand count with the total in provincial custody in 2023/24. Then examine Manitoba’s more recent quarters as a separate series.",
+        "preview": "remandwatch"
+      },
+      {
+        "tool": "removalrecord",
+        "label": "Why are there two September removal totals?",
+        "help": "Choose September 2026. Compare the dated report to Parliament with the separate CBSA table. Keep monthly enforcement apart from the inventory of outstanding cases.",
+        "preview": "removalrecord"
+      },
+      {
+        "tool": "tenancyclock",
+        "label": "How long is the wait for a first tenancy hearing?",
+        "help": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records.",
+        "preview": "tenancyclock"
+      },
+      {
+        "tool": "whalegrid",
+        "label": "Can a fishing closure and reopening happen at the same time?",
+        "help": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions.",
+        "preview": "whalegrid"
+      },
+      {
+        "tool": "millshift",
+        "label": "Did sawmills produce more than they shipped?",
+        "help": "Choose British Columbia and compare September with the same month a year earlier. Stocks measure lumber on hand. Production and shipments measure flows during a month.",
+        "preview": "millshift"
+      },
+      {
+        "tool": "maidoutcomes",
+        "label": "Can two annual reports give different totals for the same year?",
+        "help": "Look up the 2024 count in successive Health Canada reports and check the report year above each figure. A revision changes the record of that year. It does not measure a new year of activity.",
+        "preview": "maidoutcomes"
+      },
       {
         "tool": "paymentrail",
         "label": "Can my account send and receive Real-Time Rail transfers?",

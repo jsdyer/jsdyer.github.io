@@ -2481,6 +2481,23 @@
     ]
   },
   {
+    "repo": "jsdyer/forcescount",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "33 14 * * 4"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/forecastreceipt",
     "branch": "main",
     "workflows": [
@@ -3676,6 +3693,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/maidoutcomes",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "54 14 * * 1"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/mailhistory",
     "branch": "main",
     "workflows": [],
@@ -3970,6 +4004,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/millshift",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "38 14 * * 5"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/mimecabinet",
@@ -4909,6 +4960,23 @@
     ]
   },
   {
+    "repo": "jsdyer/premiumshift",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "27 15 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/presencedays",
     "branch": "main",
     "workflows": [],
@@ -5319,6 +5387,40 @@
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/remandwatch",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "43 13 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/removalrecord",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "16 15 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -6245,6 +6347,40 @@
     ]
   },
   {
+    "repo": "jsdyer/stayregister",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "21 16 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/steelquota",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "19 13 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/stillplayable",
     "branch": "main",
     "workflows": [],
@@ -6464,6 +6600,23 @@
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/tenancyclock",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "47 15 * * 4"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -7030,6 +7183,23 @@
         "workflow": "refresh.yml",
         "crons": [
           "33 10 4 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/whalegrid",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "41 17 * * *"
         ],
         "inputs": {}
       }

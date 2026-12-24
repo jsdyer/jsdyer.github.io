@@ -6801,5 +6801,165 @@
     "collection_steps": [
       "Archive delayed Robot Watch summaries"
     ]
+  },
+  "jsdyer/steelquota/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/steelquota/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 129600
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/premiumshift/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/premiumshift/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/stayregister/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/stayregister/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 129600
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/forcescount/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/forcescount/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/remandwatch/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/remandwatch/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/removalrecord/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/removalrecord/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/tenancyclock/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/tenancyclock/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/whalegrid/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/whalegrid/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 129600
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/millshift/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/millshift/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/maidoutcomes/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/maidoutcomes/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
   }
 }

@@ -3150,6 +3150,29 @@
       ]
     },
     {
+      "repo": "jsdyer/forcescount",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "33 14 * * 4"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/forcescount/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
       "repo": "jsdyer/forecastreceipt",
       "branch": "main",
       "workflow": "pages.yml",
@@ -5057,6 +5080,29 @@
       ]
     },
     {
+      "repo": "jsdyer/maidoutcomes",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "54 14 * * 1"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/maidoutcomes/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
       "repo": "jsdyer/mainstreetcensus",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -5345,6 +5391,29 @@
       "collection_steps": [
         "Run python3 scripts/collect.py",
         "Check summer student series"
+      ]
+    },
+    {
+      "repo": "jsdyer/millshift",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "38 14 * * 5"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/millshift/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -6412,6 +6481,29 @@
       ]
     },
     {
+      "repo": "jsdyer/premiumshift",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "27 15 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/premiumshift/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
       "repo": "jsdyer/priceatlas",
       "branch": "main",
       "workflow": "pages.yml",
@@ -7078,6 +7170,52 @@
       ],
       "collection_steps": [
         "Retrieve the latest published tables"
+      ]
+    },
+    {
+      "repo": "jsdyer/remandwatch",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "43 13 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/remandwatch/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
+      "repo": "jsdyer/removalrecord",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "16 15 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/removalrecord/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -8238,6 +8376,52 @@
       ]
     },
     {
+      "repo": "jsdyer/stayregister",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "21 16 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/stayregister/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 129600
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
+      "repo": "jsdyer/steelquota",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "19 13 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/steelquota/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 129600
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
       "repo": "jsdyer/stormtracks",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -8483,6 +8667,29 @@
           "precision": "timestamp",
           "label": "Telecom sources retrieved"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/tenancyclock",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "47 15 * * 4"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/tenancyclock/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -9426,6 +9633,29 @@
       ],
       "collection_steps": [
         "Run python3 scripts/refresh.py"
+      ]
+    },
+    {
+      "repo": "jsdyer/whalegrid",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "41 17 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/whalegrid/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Public data checked and validated",
+          "max_age_seconds": 129600
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {

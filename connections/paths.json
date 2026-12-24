@@ -705,7 +705,8 @@
     "salmonlines",
     "herringshore",
     "trawldeck",
-    "saraatlas"
+    "saraatlas",
+    "whalegrid"
   ],
   "Compare outdoor access and park history": [
     "campcalendar",
@@ -832,7 +833,8 @@
   "Estimate car ownership costs": [
     "carbench",
     "fuelwindow",
-    "chargegaps"
+    "chargegaps",
+    "premiumshift"
   ],
   "Check a vehicle and its recalls": [
     "noticegarage",
@@ -849,7 +851,8 @@
     "importtrail",
     "exportneighbours",
     "pipepulse",
-    "prairiegrain"
+    "prairiegrain",
+    "steelquota"
   ],
   "Trace food from farm to shelf": [
     "harvestcompare",
@@ -914,7 +917,8 @@
   "Look up a rental building": [
     "buildingreport",
     "elevatordiary",
-    "rentaldesk"
+    "rentaldesk",
+    "tenancyclock"
   ],
   "Compare Canadian communities": [
     "census-lens",
@@ -1438,7 +1442,8 @@
   "Explore police reports and criminal case timelines": [
     "courtclock",
     "violationsheet",
-    "dispatchledger"
+    "dispatchledger",
+    "remandwatch"
   ],
   "Follow infectious diseases in people and flocks": [
     "flockwatch",
@@ -1497,5 +1502,36 @@
     "directorydays",
     "domainalmanac",
     "domain-biography"
+  ],
+  "Follow the path from a log to an export market": [
+    "millshift",
+    "exportneighbours",
+    "importtrail"
+  ],
+  "Compare local rents, registrations and tenancy hearings": [
+    "stayregister",
+    "housing-pulse",
+    "rentaldesk",
+    "tenancyclock"
+  ],
+  "Compare military personnel with defence spending": [
+    "forcescount",
+    "defencebench",
+    "contractpatterns"
+  ],
+  "Distinguish immigration decisions from removals": [
+    "removalrecord",
+    "claimqueue",
+    "processinghistory"
+  ],
+  "Read the annual health reports behind a policy debate": [
+    "maidoutcomes",
+    "billclock",
+    "waitatlas"
+  ],
+  "Follow a Canadian fishery through the season": [
+    "whalegrid",
+    "trawldeck",
+    "herringshore"
   ]
 }

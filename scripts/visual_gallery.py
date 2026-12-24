@@ -19,6 +19,16 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'steelquota': 'Global Affairs Canada, steel tariff rate quota utilization reports.',
+    'premiumshift': 'Alberta Automobile Insurance Rate Board, September 2026 profile estimates.',
+    'stayregister': 'City of Toronto ward boundaries, registrations and profiles based on the 2021 Census. Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>.',
+    'forcescount': 'National Defence, Canadian Armed Forces personnel statistics. ' + OGL_CANADA,
+    'remandwatch': 'Adapted from Statistics Canada, table 35-10-0154-01, under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.',
+    'removalrecord': 'Canada Border Services Agency, monthly reports to Parliament and removal statistics.',
+    'tenancyclock': 'Tribunals Ontario, Average Days to First Hearing. © King’s Printer for Ontario.',
+    'whalegrid': 'Fisheries and Oceans Canada, right whale notices and fishing boundaries. Shoreline adapted from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.',
+    'millshift': 'Adapted from Statistics Canada, Monthly Sawmills Survey, table 16-10-0017-01, under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.',
+    'maidoutcomes': 'Health Canada, 2025 annual report on medical assistance in dying in Canada, table 2.1a.',
     'paymentrail': 'Payments Canada participant directory and KOHO product notice.',
     'claimqueue': 'Immigration and Refugee Board of Canada, Refugee Protection Division monthly volumes.',
     'droughtclock': 'Agriculture and Agri-Food Canada, Canadian Drought Monitor. Place names from GeoNames, CC BY 4.0.',

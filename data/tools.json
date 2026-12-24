@@ -37324,5 +37324,482 @@
       "file": "data/2026-12-24.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "steelquota",
+    "title": "Steel Quota",
+    "description": "Which Canadian steel import quotas still have room? Compare products, partner groups and earlier quarters in kilograms.",
+    "category": "money",
+    "tags": [
+      "steel",
+      "imports",
+      "TRQ",
+      "coated",
+      "sheet",
+      "tariffs",
+      "trade",
+      "quotas",
+      "weight"
+    ],
+    "icon": "package-search",
+    "url": "/steelquota/",
+    "source": "https://github.com/jsdyer/steelquota",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Global Affairs Canada reports steel tariff rate quota balances and reported use by country.",
+      "cadence": "Daily source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/steelquota/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose coated steel sheet for free-trade partners. Check the remaining kilograms alongside the rounded percentage and switch quarters to compare the same product."
+    },
+    "dataset": {
+      "title": "Steel Quota — Global Affairs Canada reports steel tariff rate quota balances and reported use by country",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Can a steel quota read 100% and still have room?"
+  },
+  {
+    "id": "premiumshift",
+    "title": "Premium Shift",
+    "description": "See how Alberta’s Care-First insurance estimates vary across drivers and motorcycles. Compare them with earlier market reports.",
+    "category": "money",
+    "tags": [
+      "Alberta",
+      "AIRB",
+      "auto",
+      "insurance",
+      "car",
+      "premiums",
+      "Care-First",
+      "motorcycle"
+    ],
+    "icon": "wallet",
+    "url": "/premiumshift/",
+    "source": "https://github.com/jsdyer/premiumshift",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Alberta’s Automobile Insurance Rate Board publishes model driver estimates and annual market figures.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/premiumshift/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare the two 20-year-old passenger profiles, then try the motorcycle examples. Keep the market average separate from an individual estimate."
+    },
+    "dataset": {
+      "title": "Premium Shift — Alberta’s Automobile Insurance Rate Board publishes model driver estimates and annual market figures",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Would every driver save under Alberta’s new insurance model?"
+  },
+  {
+    "id": "stayregister",
+    "title": "Stay Register",
+    "description": "Explore Toronto’s short-term rental registrations by ward. Compare raw counts and registrations per 1,000 occupied homes in 2021.",
+    "category": "places",
+    "tags": [
+      "Toronto",
+      "short-term",
+      "rental",
+      "Airbnb",
+      "licences",
+      "ward",
+      "map",
+      "housing",
+      "registration"
+    ],
+    "icon": "building-2",
+    "url": "/stayregister/",
+    "source": "https://github.com/jsdyer/stayregister",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark.",
+      "cadence": "Daily source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/stayregister/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:07 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Find Spadina-Fort York, then compare its total with a second ward using the housing benchmark. Registrations can tell you where permits are concentrated, but cannot measure nights booked."
+    },
+    "dataset": {
+      "title": "Stay Register — Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Which Toronto ward stands out for short-term rentals?"
+  },
+  {
+    "id": "forcescount",
+    "title": "Forces Count",
+    "description": "How many people serve in Canada’s military? Compare recruiting progress with total membership and explore rank counts since 1997.",
+    "category": "explorers",
+    "tags": [
+      "DND",
+      "CAF",
+      "military",
+      "army",
+      "navy",
+      "air",
+      "force",
+      "personnel",
+      "recruiting",
+      "ranks",
+      "reserve"
+    ],
+    "icon": "badge-check",
+    "url": "/forcescount/",
+    "source": "https://github.com/jsdyer/forcescount",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "National Defence reports current strength, recruiting and historical Regular Force rank counts at March 31.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/forcescount/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Switch from Regular Force strength to intake and separate transfers from external entries. Compare the same March 31 in two editions of the rank table to see revisions."
+    },
+    "dataset": {
+      "title": "Forces Count — National Defence reports current strength, recruiting and historical Regular Force rank counts at March 31",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "How can recruitment rise without the force growing by as much?"
+  },
+  {
+    "id": "remandwatch",
+    "title": "Remand Watch",
+    "description": "How many people in custody are still waiting for a court outcome? Compare adult remand averages across Canada and follow Manitoba’s quarterly reports.",
+    "category": "explorers",
+    "tags": [
+      "remand",
+      "bail",
+      "Manitoba",
+      "prison",
+      "custody",
+      "corrections",
+      "detention",
+      "justice"
+    ],
+    "icon": "gavel",
+    "url": "/remandwatch/",
+    "source": "https://github.com/jsdyer/remandwatch",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada and Manitoba Justice publish custody counts with different coverage and reporting periods.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/remandwatch/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare Ontario’s average daily remand count with the total in provincial custody in 2023/24. Then examine Manitoba’s more recent quarters as a separate series."
+    },
+    "dataset": {
+      "title": "Remand Watch — Statistics Canada and Manitoba Justice publish custody counts with different coverage and reporting periods",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "What share of people in custody are on remand?"
+  },
+  {
+    "id": "removalrecord",
+    "title": "Removal Record",
+    "description": "Compare immigration removals reported to Parliament with CBSA’s statistical tables. See how order types and reporting dates affect the answer.",
+    "category": "explorers",
+    "tags": [
+      "immigration",
+      "removal",
+      "orders",
+      "Canada",
+      "CBSA",
+      "deportation",
+      "enforcement"
+    ],
+    "icon": "arrow-left-right",
+    "url": "/removalrecord/",
+    "source": "https://github.com/jsdyer/removalrecord",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canada Border Services Agency monthly reports and removal statistics are preserved as separate series.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/removalrecord/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose September 2026. Compare the dated report to Parliament with the separate CBSA table. Keep monthly enforcement apart from the inventory of outstanding cases."
+    },
+    "dataset": {
+      "title": "Removal Record — Canada Border Services Agency monthly reports and removal statistics are preserved as separate series",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Why are there two September removal totals?"
+  },
+  {
+    "id": "tenancyclock",
+    "title": "Tenancy Clock",
+    "description": "How long do Ontario tenants and landlords wait for a first hearing? Compare application types and explore monthly counts of published orders.",
+    "category": "places",
+    "tags": [
+      "Ontario",
+      "LTB",
+      "landlord",
+      "tenant",
+      "hearing",
+      "delay",
+      "rent",
+      "arrears",
+      "tribunal",
+      "orders"
+    ],
+    "icon": "calendar-days",
+    "url": "/tenancyclock/",
+    "source": "https://github.com/jsdyer/tenancyclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/tenancyclock/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records."
+    },
+    "dataset": {
+      "title": "Tenancy Clock — Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "How long is the wait for a first tenancy hearing?"
+  },
+  {
+    "id": "whalegrid",
+    "title": "Whale Grid",
+    "description": "Follow Atlantic right whale fishery notices. Explore which areas were named in closures, reopenings and other changes during the season.",
+    "category": "places",
+    "tags": [
+      "right",
+      "whale",
+      "Atlantic",
+      "fishery",
+      "closure",
+      "DFO",
+      "grid",
+      "lobster",
+      "crab"
+    ],
+    "icon": "anchor",
+    "url": "/whalegrid/",
+    "source": "https://github.com/jsdyer/whalegrid",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Fisheries and Oceans Canada publishes dated notices, grid references and selected boundary files.",
+      "cadence": "Daily source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/whalegrid/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions."
+    },
+    "dataset": {
+      "title": "Whale Grid — Fisheries and Oceans Canada publishes dated notices, grid references and selected boundary files",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Can a fishing closure and reopening happen at the same time?"
+  },
+  {
+    "id": "millshift",
+    "title": "Mill Shift",
+    "description": "Are sawmills making more lumber or just shipping more? Compare production, shipments and stocks by region since 2014.",
+    "category": "money",
+    "tags": [
+      "sawmills",
+      "lumber",
+      "softwood",
+      "timber",
+      "forestry",
+      "shipments",
+      "inventory",
+      "stocks"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/millshift/",
+    "source": "https://github.com/jsdyer/millshift",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s Monthly Sawmills Survey reports lumber in thousands of cubic metres and flags suppressed cells.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/millshift/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:06 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose British Columbia and compare September with the same month a year earlier. Stocks measure lumber on hand. Production and shipments measure flows during a month."
+    },
+    "dataset": {
+      "title": "Mill Shift — Statistics Canada’s Monthly Sawmills Survey reports lumber in thousands of cubic metres and flags suppressed cells",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Did sawmills produce more than they shipped?"
+  },
+  {
+    "id": "maidoutcomes",
+    "title": "MAID Outcomes",
+    "description": "Explore Canada’s published medical assistance in dying statistics, from resolved requests and outcomes to revisions across annual reports.",
+    "category": "explorers",
+    "tags": [
+      "MAID",
+      "assisted",
+      "dying",
+      "Health",
+      "Canada",
+      "requests",
+      "provisions",
+      "outcomes"
+    ],
+    "icon": "file-text",
+    "url": "/maidoutcomes/",
+    "source": "https://github.com/jsdyer/maidoutcomes",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Canada’s annual reports distinguish requests, provisions and other recorded outcomes. Suppressed values stay hidden.",
+      "cadence": "Weekly source checks",
+      "probes": [
+        {
+          "label": "Sources checked",
+          "url": "https://coolcode.ca/maidoutcomes/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24 22:08 UTC",
+          "precision": "minute"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Look up the 2024 count in successive Health Canada reports and check the report year above each figure. A revision changes the record of that year. It does not measure a new year of activity."
+    },
+    "dataset": {
+      "title": "MAID Outcomes — Health Canada’s annual reports distinguish requests, provisions and other recorded outcomes. Suppressed values stay hidden",
+      "file": "data.json",
+      "format": "JSON"
+    },
+    "task_label": "Can two annual reports give different totals for the same year?"
   }
 ]
