@@ -5110,9 +5110,10 @@
       },
       {
         "tool": "householdrewind",
-        "label": "Which was more common in 1997, home internet use or two VCRs?",
-        "help": "Spin the living room back to 1997. In Canada, 24.5% of households reported two or more VCRs and 17.4% reported internet use from home. Move to 1999 to see which led.",
-        "preview": "householdrewind"
+        "label": "When did most Canadian households go online?",
+        "help": "Guess the first year above 50%. Scrub through the survey years to light up ten provinces, then see when home computers crossed the same mark.",
+        "preview": "householdrewind",
+        "selection": "#milestone=2002&g=1&a=24&above=50"
       },
       {
         "tool": "crossingcam",
@@ -5201,9 +5202,9 @@
       },
       {
         "tool": "lastpayphone",
-        "label": "How many payphones are left in Canada?",
-        "help": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
-        "selection": "#year=2019&mode=count",
+        "label": "How many payphones were there per 10,000 households?",
+        "help": "Press Play to watch the lights go out from 2013 to 2025. Compare two years or guess when large phone companies reported fewer than ten payphones per 10,000 households.",
+        "selection": "#year=2025&mode=homes&from=2013",
         "preview": "lastpayphone"
       },
       {
@@ -5215,16 +5216,16 @@
       },
       {
         "tool": "adreceipt",
-        "label": "Where does federal advertising money go?",
-        "help": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
-        "selection": "#year=2023-2024&category=Internet",
+        "label": "How did online ads gain share as spending fell?",
+        "help": "Put two federal receipts side by side. Compare the dollars spent with the share of every $100, choose a department or try to find another year when they moved in opposite directions.",
+        "selection": "#year=2022-2023&category=Internet&from=2021-2022",
         "preview": "adreceipt"
       },
       {
         "tool": "tapechange",
-        "label": "When did cassettes overtake eight-tracks in Canada?",
-        "help": "In November 1979 factories made more cassettes, but shipped more eight-tracks. Switch measures and play the race through 1988.",
-        "selection": "#month=1979-11&mode=ship",
+        "label": "How often did cassettes and eight-tracks split the lead?",
+        "help": "Only two of the 93 months with complete figures had different leaders for production and shipments. Find them on the calendar or play a round on the nine tiles.",
+        "selection": "#month=1979-11&mode=ship&view=calendar",
         "preview": "tapechange"
       },
       {
@@ -5759,7 +5760,7 @@
   },
   "canadian-data-quiz": {
     "title": "Canadian data quiz night",
-    "intro": "Pick a set of four questions. Earn a point for each right answer and see the public records behind it.",
+    "intro": "Pick a set. Four guesses, one point each. Open the records behind every answer.",
     "tasks": [
       {
         "tool": "soldfor",
@@ -5908,7 +5909,88 @@
           "url": "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VOLUME_SHARES/csv",
           "link": "Compare your checkouts in Cash or Tap"
         }
+      },
+      {
+        "tool": "householdrewind",
+        "label": "When did home internet use first pass 50% of Canadian households?",
+        "selection": "#milestone=2002&g=1&a=24&above=50",
+        "help": "In this survey, the national figure was 49.9% in 2001 and 54.5% in 2002. Only BC, Alberta and Ontario were above half in 2002. The national estimate included the territories in 2001 and excluded them in 2002.",
+        "round": {
+          "category": "Going online",
+          "choices": [
+            "1999",
+            "2002",
+            "2005"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · 11-10-0216-01 · v28469596 · rows 9,874 and 12,602",
+          "download": "Table ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/11100216-eng.zip",
+          "link": "Light up the provinces in Household Rewind"
+        }
+      },
+      {
+        "tool": "tapechange",
+        "label": "In how many of 93 months did factories make more of one tape format but ship more of the other?",
+        "selection": "#month=1979-11&mode=ship&view=calendar",
+        "help": "Only November 1979 and January 1980. In November, cassettes led production and eight-tracks led net shipments. January went the other way. Another 39 months lacked a complete set of figures. These are shipments from factories. Retail sales may differ.",
+        "round": {
+          "category": "Cassette vs. eight-track",
+          "choices": [
+            "2 months",
+            "14 months",
+            "31 months"
+          ],
+          "answer": 0,
+          "source": "Statistics Canada · 16-10-0069-01 · rows 711–712, 719–720, 775–776 and 783–784",
+          "download": "Table ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/16100069-eng.zip",
+          "link": "Find the two months in Tape Change"
+        }
+      },
+      {
+        "tool": "adreceipt",
+        "label": "Online ads took a bigger share of federal ad placements in 2022–23. What happened to the dollars spent online?",
+        "selection": "#year=2022-2023&category=Internet&from=2021-2022",
+        "help": "In the federal Agency of Record figures, internet placements fell from $64.05 million in 2021–22 to $48.08 million in 2022–23. Total placements fell faster, so the internet share rose from $53.09 to $71.44 per $100.",
+        "round": {
+          "category": "Federal advertising",
+          "choices": [
+            "Up about $16 million",
+            "About the same",
+            "Down about $16 million"
+          ],
+          "answer": 2,
+          "source": "Public Services and Procurement Canada · rows 1,129–1,865 · Internet and all media",
+          "download": "Placements CSV",
+          "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/placemedia-mediaplace/placemedia-mediaplace.csv",
+          "link": "Put two years side by side in Ad Receipt"
+        }
+      },
+      {
+        "tool": "lastpayphone",
+        "label": "Canada’s large incumbent phone companies reported 61 payphones per 10,000 households in 2013. How many in 2025?",
+        "selection": "#year=2025&mode=homes&from=2013",
+        "help": "Just eight per 10,000, or about one per 1,250 households. The CRTC gives a rounded rate of 0.8 per 1,000 in 2025. Multiply by ten to see the same rate per 10,000.",
+        "round": {
+          "category": "Phone booths",
+          "choices": [
+            "3",
+            "8",
+            "24"
+          ],
+          "answer": 1,
+          "source": "CRTC · LLD7.csv · row 6 · 2013 and 2025",
+          "download": "CRTC ZIP",
+          "url": "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Telecommunications%20Overview/English/open-data-local-ld.zip",
+          "link": "Watch the lights go out in Last Payphone"
+        }
       }
+    ],
+    "sets": [
+      "Canoes & TV",
+      "Radio & cash",
+      "Tapes & tech"
     ]
   }
 }

@@ -67,15 +67,16 @@
       score.scrollIntoView({block:'start'});
     }
   }
-  const hash = n => n === 1 ? '#set=2' : '';
-  const readSet = () => location.hash === hash(1) ? 1 : 0;
+  const hash = n => n === 0 ? '' : '#set=' + sets[n].dataset.set;
+  const readSet = () => Math.max(0,sets.findIndex((_,i)=>location.hash === hash(i)));
+  const nextSet = () => (current+1) % sets.length;
   function choose(n,focus=false) {
     if (n === current) return;
     if (rounds) Object.assign(games[current],{index,tally});
     current=n;
     ({rounds,index,tally} = games[current]);
     sets.forEach((button,i)=>button.setAttribute('aria-pressed',String(n===i)));
-    $('other-set').textContent = 'Go to set '+(2-n)+' →';
+    $('other-set').textContent = 'Go to set '+(nextSet()+1)+' →';
     $('shared').textContent = '';
     all.forEach(round=>{round.hidden=true;});
     if (index === rounds.length) finish(focus);
@@ -86,7 +87,7 @@
     choose(n,focus);
   }
   sets.forEach((button,i)=>button.addEventListener('click',()=>switchSet(i,false)));
-  $('other-set').addEventListener('click',()=>switchSet(1-current,true));
+  $('other-set').addEventListener('click',()=>switchSet(nextSet(),true));
   window.addEventListener('hashchange',()=>choose(readSet()));
   all.forEach(round=>{
     round.querySelectorAll('li').forEach((option,i)=>{

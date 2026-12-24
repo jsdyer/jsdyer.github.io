@@ -5218,13 +5218,13 @@
       "id": "householdrewind",
       "group": "play",
       "kind": "compare",
-      "href": "/householdrewind/",
+      "href": "/householdrewind/#milestone=2002&g=1&a=24&above=50",
       "image": "householdrewind.webp",
       "project": "Household Rewind",
-      "title": "Which was more common in 1997, home internet use or two VCRs?",
-      "description": "Spin the living room back to 1997. In Canada, 24.5% of households reported two or more VCRs and 17.4% reported internet use from home. Move to 1999 to see which led.",
-      "action": "Rewind the room",
-      "alt": "A 1997 living room with a glowing television and survey results for household technology."
+      "title": "When did most Canadian households go online?",
+      "description": "Guess the first year above 50%. Scrub through the survey years to light up ten provinces, then see when home computers crossed the same mark.",
+      "action": "Light up the provinces",
+      "alt": "In 2002, 54.5% of Canadian households reported internet use at home. Three houses light up for British Columbia, Alberta and Ontario, the provinces above 50%."
     },
     {
       "id": "crossingcam",
@@ -5542,13 +5542,13 @@
       "id": "lastpayphone",
       "group": "internet",
       "kind": "compare",
-      "href": "/lastpayphone/#year=2019&mode=count",
+      "href": "/lastpayphone/#year=2025&mode=homes&from=2013",
       "image": "lastpayphone.webp",
       "project": "Last Payphone",
-      "title": "How many payphones are left in Canada?",
-      "description": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
-      "action": "Count phones",
-      "alt": "The 2019 wall lights up 37 phones for every 100 in 2013."
+      "title": "How many payphones were there per 10,000 households?",
+      "description": "Press Play to watch the lights go out from 2013 to 2025. Compare two years or guess when large phone companies reported fewer than ten payphones per 10,000 households.",
+      "action": "Play the timeline",
+      "alt": "The illustrated exchange shows 8 lit phones out of 61. The rate reported by large incumbents fell from 61 to 8 per 10,000 households between 2013 and 2025."
     },
     {
       "id": "parkencounters",
@@ -5566,25 +5566,25 @@
       "id": "adreceipt",
       "group": "public-records",
       "kind": "compare",
-      "href": "/adreceipt/#year=2023-2024&category=Internet",
+      "href": "/adreceipt/#year=2022-2023&category=Internet&from=2021-2022",
       "image": "adreceipt.webp",
       "project": "Ad Receipt",
-      "title": "Where does federal advertising money go?",
-      "description": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
-      "action": "Open the receipt",
-      "alt": "A receipt for 2023–24 showing $64.49 of each $100 went to internet advertising."
+      "title": "How did online ads gain share as spending fell?",
+      "description": "Put two federal receipts side by side. Compare the dollars spent with the share of every $100, choose a department or try to find another year when they moved in opposite directions.",
+      "action": "Compare ad receipts",
+      "alt": "Internet placements fell from $64.05 million in 2021–22 to $48.08 million in 2022–23. Their share rose from $53.09 to $71.44 of each $100."
     },
     {
       "id": "tapechange",
       "group": "arts",
       "kind": "compare",
-      "href": "/tapechange/#month=1979-11&mode=ship",
+      "href": "/tapechange/#month=1979-11&mode=ship&view=calendar",
       "image": "tapechange.webp",
       "project": "Tape Change",
-      "title": "When did cassettes overtake eight-tracks in Canada?",
-      "description": "In November 1979 factories made more cassettes, but shipped more eight-tracks. Switch measures and play the race through 1988.",
-      "action": "Play the race",
-      "alt": "November 1979 net shipments of eight-tracks and cassettes in thousands on twin decks."
+      "title": "How often did cassettes and eight-tracks split the lead?",
+      "description": "Only two of the 93 months with complete figures had different leaders for production and shipments. Find them on the calendar or play a round on the nine tiles.",
+      "action": "Explore the calendar",
+      "alt": "The 1978–88 calendar highlights November 1979 and January 1980. In these two months the tape format that led production trailed in net shipments."
     },
     {
       "id": "cashortap",

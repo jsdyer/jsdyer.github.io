@@ -35776,7 +35776,7 @@
   {
     "id": "householdrewind",
     "title": "Household Rewind",
-    "description": "Revisit Canadian household technology since 1997 and guess how much time teens spent on VCR movies and computer games in the 1990s.",
+    "description": "Guess when most Canadian households went online. Watch ten provinces light up by year and explore the technology in a retro living room.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -35791,7 +35791,12 @@
       "quiz",
       "VCR movies",
       "computer games",
-      "teen screen time"
+      "teen screen time",
+      "home internet",
+      "DVD player",
+      "technology milestones",
+      "Canadian provinces",
+      "guess the year"
     ],
     "icon": "cassette-tape",
     "url": "/householdrewind/",
@@ -35821,9 +35826,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Move the living room from 1997 to 1999. In 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% used the internet at home. By 1999 those figures were 28.1% and 33.4%. Select a bar for the chart, original survey records and CSV. Play Tapes vs. games. Among Canadian 13-year-old boys in 1998, 14% reported at least ten hours a week of computer games and 3% reported that much time watching VCR movies."
+      "note": "Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see that province’s history, then try home computers or DVD players. Room opens the illustrated living room. Quiz and Tapes vs. games have more questions."
     },
-    "task_label": "Which was more common in 1997, home internet use or two VCRs?",
+    "task_label": "When did most Canadian households go online?",
     "dataset": {
       "title": "Household equipment in Canada, 1997–2009",
       "section": "method",
@@ -36930,7 +36935,7 @@
   {
     "id": "lastpayphone",
     "title": "Last Payphone",
-    "description": "For every 100 payphones in 2013, how many did the big phone companies report in 2025? Make a guess, then play the timeline.",
+    "description": "How fast did payphones disappear? Play the timeline or guess the year.",
     "category": "explorers",
     "tags": [
       "CRTC",
@@ -36941,7 +36946,11 @@
       "wireline",
       "TTY",
       "payphones",
-      "telecom"
+      "telecom",
+      "households",
+      "payphone density",
+      "quiz",
+      "phone booth"
     ],
     "icon": "radio-tower",
     "url": "/lastpayphone/",
@@ -36964,9 +36973,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start in 2013 and make a guess. In 2019 the large incumbents reported 31,484 phones, about 37 per 100 in the opening year. Switch to revenue per phone to compare annual dollars on the same wall."
+      "note": "Press Play to watch the rate fall from 61 to 8 payphones per 10,000 households between 2013 and 2025. Tap Guess the year for five questions. Choose Phone count for the original 100-phone wall or Revenue for annual dollars per phone."
     },
-    "task_label": "How many payphones are left in Canada?",
+    "task_label": "How many payphones were there per 10,000 households?",
     "dataset": {
       "title": "Payphones and revenue at large Canadian incumbent telephone companies, 2013–25",
       "section": "sources",
@@ -37027,7 +37036,7 @@
   {
     "id": "adreceipt",
     "title": "Ad Receipt",
-    "description": "Split $100 across five kinds of advertising. Open a federal department’s receipt to see how much went to search, social media and more.",
+    "description": "Compare two federal ad receipts or split $100 yourself.",
     "category": "disclosures",
     "tags": [
       "PSPC",
@@ -37037,7 +37046,11 @@
       "marketing",
       "federal",
       "TV",
-      "print"
+      "print",
+      "media placements",
+      "ad spending quiz",
+      "social media",
+      "internet advertising"
     ],
     "icon": "receipt-text",
     "url": "/adreceipt/",
@@ -37060,9 +37073,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Allocate $100 or open the receipt directly. In 2023–24 the internet share was $64.49 per $100 of placements. Select Internet to see the $8,553,474.73 attributed to search engine marketing. Try a different year with the same filters."
+      "note": "Which year had more spending on internet ads? From 2021–22 to 2022–23 the internet share rose from $53.09 to $71.44 per $100, even as spending fell by nearly $16 million. Switch departments, try Find a reversal, or tap a dollar amount in Behind the receipts to inspect the source rows."
     },
-    "task_label": "Where does federal advertising money go?",
+    "task_label": "How did online ads gain share as spending fell?",
     "dataset": {
       "title": "Federal advertising placements by medium and department, 2017–18 to 2023–24",
       "section": "sources",
@@ -37073,7 +37086,7 @@
   {
     "id": "tapechange",
     "title": "Tape Change",
-    "description": "Race cassettes against eight-tracks over 132 months. Switch from factory output to net shipments to see the lead change.",
+    "description": "Cassettes or 8-tracks? Spot when the two factory measures disagree.",
     "category": "media",
     "tags": [
       "music",
@@ -37083,7 +37096,11 @@
       "Statistics Canada",
       "records",
       "manufacturing",
-      "cassette"
+      "cassette",
+      "calendar",
+      "cassette vs 8-track",
+      "music quiz",
+      "net shipments"
     ],
     "icon": "cassette-tape",
     "url": "/tapechange/",
@@ -37106,9 +37123,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Play the tape deck or choose November 1979. Production favoured cassettes, while net shipments favoured eight-tracks. Read the original bulletin for exact units. The quiz skips months with a tie or confidential value."
+      "note": "Tap the two months with different winners. Read the top stripe for production and the bottom one for net shipments. Open Calendar to check November 1979 and January 1980 against all 93 months with complete figures. The 39 other months have confidential values."
     },
-    "task_label": "When did cassettes overtake eight-tracks in Canada?",
+    "task_label": "How often did cassettes and eight-tracks split the lead?",
     "dataset": {
       "title": "Canadian production and net shipments of recorded tapes, 1978–88",
       "section": "sources",

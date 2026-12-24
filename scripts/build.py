@@ -673,8 +673,13 @@ def write_topics(stage, tools, root):
         route = f"/topics/{slug}/"
         layout = template
         if slug == "canadian-data-quiz":
-            require(len(entries) == 8, "Quiz night needs two sets of four questions")
+            sets = topic["sets"]
+            require(len(sets) >= 2 and len(entries) == len(sets)*4 and all(nonempty(label) for label in sets),
+                    "Each quiz set needs a name and four questions")
+            buttons = [f'<button type="button" data-set="{i}">Set {i} <span>{escape(label)}</span></button>'
+                       for i, label in enumerate(sets, 1)]
             layout = (root / "templates/quiz-night.html").read_text(encoding="utf-8")
+            layout = layout.replace("{{SET_BUTTONS}}", "\n    ".join(buttons))
         if slug == "is-it-worth-it":
             layout = (root / "templates/worth-it.html").read_text(encoding="utf-8")
         if slug == "christmas-in-canada":

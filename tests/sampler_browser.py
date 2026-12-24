@@ -30,22 +30,29 @@ def check_sampler(browser, base):
         page.tap('[data-set="2"]')
         assert page.url.endswith('#set=2')
         expect(page.locator('#progress')).to_have_text('Question 1 of 4')
-        for tool, choice, text in [
-            ('junkdrawer', 1, '67%'), ('dialback', 0, '23.1%'),
-            ('parkencounters', 1, '386 staff hours'), ('cashortap', 2, '$141')
+        # The next-set button rotates through the remaining games and returns
+        # to the first set with its previous guess still visible.
+        for number, rounds in [
+            (2, [('junkdrawer', 1, '67%'), ('dialback', 0, '23.1%'),
+                 ('parkencounters', 1, '386 staff hours'), ('cashortap', 2, '$141')]),
+            (3, [('householdrewind', 1, '54.5%'), ('tapechange', 0, 'January 1980'),
+                 ('adreceipt', 2, '$71.44'), ('lastpayphone', 1, '1,250')]),
         ]:
-            active = page.locator('#game .round:visible')
-            expect(active).to_have_attribute('data-tool', tool)
-            expect(active.locator('.reveal')).not_to_be_visible()
-            active.locator('button').nth(choice).tap()
-            expect(active.locator('.reveal')).to_contain_text(text)
-            assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/#')
-            assert active.locator('small a').get_attribute('href').startswith('https://')
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            page.tap('#advance')
-        expect(page.locator('#result h2')).to_contain_text('4 out of 4')
-        expect(page.locator('#result li')).to_have_count(4)
-        page.tap('#other-set')
+            assert page.url.endswith('#set=' + str(number))
+            for tool, choice, text in rounds:
+                active = page.locator('#game .round:visible')
+                expect(active).to_have_attribute('data-tool', tool)
+                expect(active.locator('.reveal')).not_to_be_visible()
+                active.locator('button').nth(choice).tap()
+                expect(active.locator('.reveal')).to_contain_text(text)
+                assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/#')
+                assert active.locator('small a').get_attribute('href').startswith('https://')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.tap('#advance')
+            expect(page.locator('#result h2')).to_contain_text('4 out of 4')
+            expect(page.locator('#result li')).to_have_count(4)
+            page.tap('#other-set')
+        assert '#' not in page.url
         expect(page.locator('#game .round:visible .miss')).to_have_count(1)
         expect(page.locator('#advance')).to_be_visible()
         page.tap('[data-set="2"]')
