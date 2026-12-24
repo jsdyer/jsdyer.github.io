@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-24T03:35:07+00:00",
+  "checked_at": "2026-12-24T07:15:40+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 495,
-  "public_repositories": 502,
+  "catalogue_tools": 500,
+  "public_repositories": 521,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 486,
+  "listed_source_repositories": 491,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -62,6 +62,7 @@
     "briefings",
     "broadbandatlas",
     "browserreceipt",
+    "browserwars",
     "budgetmirror",
     "buildingreport",
     "buoybench",
@@ -71,6 +72,7 @@
     "calendarrepair",
     "cameracabinet",
     "campcalendar",
+    "campusshift",
     "canadaanalytics",
     "canadaboard",
     "canadapulse",
@@ -99,6 +101,7 @@
     "cityglow",
     "civiclookup",
     "civicrevision",
+    "claimqueue",
     "clamcounter",
     "clamground",
     "clockchanges",
@@ -118,6 +121,7 @@
     "coolcode-tool-template",
     "cordcutbench",
     "corporateghosts",
+    "courtclock",
     "cratershelf",
     "crossingcam",
     "crossingrecord",
@@ -129,6 +133,8 @@
     "dawnchorus",
     "dayincanada",
     "decadebox",
+    "defencebench",
+    "dentalreach",
     "dependencyxray",
     "depotfinder",
     "deviceledger",
@@ -148,9 +154,11 @@
     "donair-pizza",
     "donairafterdark",
     "donationradar",
+    "dotcomledger",
     "drawledger",
     "drifttracks",
     "drivecohort",
+    "droughtclock",
     "dutycheck",
     "eclipseatlas",
     "edge-map",
@@ -158,6 +166,7 @@
     "elevatordiary",
     "enforcementledger",
     "ephemeraatlas",
+    "erhours",
     "eventradar",
     "evidencelab",
     "evreceipts",
@@ -177,7 +186,9 @@
     "firefootprints",
     "fireorigin",
     "firstestimate",
+    "firstonline",
     "flightweather",
+    "flockwatch",
     "flybyfiles",
     "foodaccessatlas",
     "foodlabledger",
@@ -280,6 +291,7 @@
     "measuredhere",
     "mediaechoes",
     "meetbytime",
+    "megawattqueue",
     "memberledger",
     "mergerdiary",
     "metermath",
@@ -316,6 +328,7 @@
     "orbitalcensus",
     "otherworldnames",
     "outagescope",
+    "overflowatlas",
     "packagepulse",
     "packetpocket",
     "pantryprices",
@@ -328,6 +341,7 @@
     "patchsignal",
     "patentattic",
     "paygrid",
+    "paymentrail",
     "payments",
     "pdfsigning",
     "petitionpulse",
@@ -348,6 +362,7 @@
     "plumediary",
     "podcastroute",
     "pollutantledger",
+    "populationledger",
     "portwindow",
     "postmarkplaces",
     "powerreturn",
@@ -422,6 +437,8 @@
     "servicepromise",
     "sessionharbour",
     "setlistatlas",
+    "sharewareshelf",
+    "shelternights",
     "shieldcheck",
     "shipcheck",
     "shipwrecks",
@@ -476,6 +493,7 @@
     "torrentlens",
     "townheritage",
     "toxic-ground",
+    "toxicitytrends",
     "trackerxray",
     "tradelicence",
     "trademarktrail",
@@ -489,6 +507,7 @@
     "tuitiontrail",
     "unexplainedfiles",
     "unreleased",
+    "usenetatlas",
     "vacancywindow",
     "violationsheet",
     "voterecord",
@@ -526,10 +545,28 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "campusshift",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "claimqueue",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "courtclock",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "dayincanada",
@@ -538,16 +575,46 @@
       "reviewed_at": "2026-12-13"
     },
     {
+      "repo": "defencebench",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "dentalreach",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "donair-pizza",
       "status": "personal-or-business-site",
       "reason": "Independent recipe and fan site published at donairpizza.com.",
       "reviewed_at": "2026-11-27"
     },
     {
+      "repo": "droughtclock",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "erhours",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "firstestimate",
       "status": "template",
       "reason": "Unused template. Release Receipt and Data Drawer already explore GDP revisions.",
       "reviewed_at": "2026-12-13"
+    },
+    {
+      "repo": "flockwatch",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "funapps-ca",
@@ -586,16 +653,46 @@
       "reviewed_at": "2026-11-28"
     },
     {
+      "repo": "megawattqueue",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "overflowatlas",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "paymentrail",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
+      "repo": "populationledger",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "public-apis",
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "shelternights",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "slash-access",
@@ -608,6 +705,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "toxicitytrends",
+      "status": "pending-integration",
+      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
+      "reviewed_at": "2026-12-24"
     }
   ],
   "stale_exclusions": [],

@@ -5261,6 +5261,66 @@
       "description": "Pick the stove and the candle to compare cooking equipment with the broader smoking materials and open flames group. See which of the 2,817 residential fires reported in 2021 had an unknown source.",
       "action": "Explore the house",
       "alt": "A cutaway house with selectable equipment beside the recorded ignition sources in British Columbia."
+    },
+    {
+      "id": "usenetatlas",
+      "group": "internet",
+      "kind": "time",
+      "href": "/usenetatlas/#group=rec.games.computer.quake.&from=20041215&to=20261215",
+      "image": "usenetatlas.webp",
+      "project": "Usenet Atlas",
+      "title": "Which Quake newsgroups were still listed in 2026?",
+      "description": "Compare five names in December 2004 with two in December 2026. Choose Both dates to find the survivors, or inspect April and May 2011 to see three disappear.",
+      "action": "Trace the groups",
+      "alt": "The selected Quake branch has five names in the December 2004 list and two in December 2026. Hatching marks missing observations."
+    },
+    {
+      "id": "sharewareshelf",
+      "group": "internet",
+      "kind": "model",
+      "href": "/sharewareshelf/#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24",
+      "image": "sharewareshelf.webp",
+      "project": "Shareware Shelf",
+      "title": "How long would Winamp take to download on dial-up?",
+      "description": "Try the 4,565,928-byte Winamp file on a 56 kbps connection. Lower the efficiency or pick Netscape to see how much longer the line would be busy.",
+      "action": "Time the download",
+      "alt": "At 56 kbps, the Winamp file takes at least ten minutes and 53 seconds. Horizontal bars compare six line speeds."
+    },
+    {
+      "id": "browserwars",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/browserwars/#left=firefox-3&right=ie-8&feature=border-radius&prefix=1",
+      "image": "browserwars.webp",
+      "project": "Browser Wars",
+      "title": "Why did the same button look round in Firefox and square in Internet Explorer?",
+      "description": "Compare Firefox 3 and Internet Explorer 8. Switch off vendor prefixes and watch what happens to the Firefox button. The previews illustrate support in a modern browser.",
+      "action": "Compare browsers",
+      "alt": "A guestbook button has rounded corners in the Firefox 3 illustration and square corners in the Internet Explorer 8 illustration."
+    },
+    {
+      "id": "firstonline",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/firstonline/#activity=music&left=NS&right=BC",
+      "image": "firstonline.webp",
+      "project": "First Online",
+      "title": "Where did more Internet users save music in 2003, Nova Scotia or BC?",
+      "description": "Compare the share of Internet users who obtained or saved music in a typical month. Switch to email to see how the comparison changes.",
+      "action": "Compare activities",
+      "alt": "Two grids show the share of Internet users who obtained or saved music in 2003. Nova Scotia is at 44.4% and BC is at 39.9%."
+    },
+    {
+      "id": "dotcomledger",
+      "group": "money",
+      "kind": "compare",
+      "href": "/dotcomledger/#company=amazon&vs=ebay&year=2000&metric=net",
+      "image": "dotcomledger.webp",
+      "project": "Dot-com Ledger",
+      "title": "How much did Amazon lose per $100 in sales in 2000?",
+      "description": "Compare Amazon with eBay in the same year. Look at how each company recorded revenue before interpreting the gap. Then try Webvan to see how a loss can exceed sales.",
+      "action": "Read the accounts",
+      "alt": "For every US$100 of revenue in 2000, Amazon lost $51.10 and eBay earned $11.19. The comparison distinguishes sales from marketplace revenue."
     }
   ]
 }

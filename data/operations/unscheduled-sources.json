@@ -39,6 +39,10 @@
     "status": "curated",
     "reason": "Company announcements and filings require review to separate renames, changes of control and completed deals."
   },
+  "browserwars": {
+    "status": "edition",
+    "reason": "A fixed edition of MDN browser compatibility data paired with manually designed illustrations of selected CSS properties."
+  },
   "businesssurvival": {
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
@@ -139,6 +143,10 @@
     "status": "curated",
     "reason": "The scheduled workflow flags changing restaurant pages. Prices and portions require manual review."
   },
+  "dotcomledger": {
+    "status": "curated",
+    "reason": "Curated historical annual statements. Adding another issuer requires checking the reporting period, units and line items against its filings."
+  },
   "drifttracks": {
     "status": "edition",
     "reason": "The fixed 1990 drifter archive needs checks for duplicate fixes and time gaps on any expansion."
@@ -166,6 +174,10 @@
   "fireorigin": {
     "status": "edition",
     "reason": "Fixed National Fire Information Database edition. Reconcile source totals and review jurisdiction coverage before adopting an update."
+  },
+  "firstonline": {
+    "status": "edition",
+    "reason": "Fixed Statistics Canada tables from the 2003 Adult Literacy and Life Skills Survey and historical home access comparisons."
   },
   "foodlabledger": {
     "status": "edition",
@@ -367,6 +379,10 @@
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
   },
+  "sharewareshelf": {
+    "status": "edition",
+    "reason": "The December 24, 2026 Internet Archive catalogue edition and selected files require a reviewed mapping between records and original filenames."
+  },
   "shipcheck": {
     "status": "edition",
     "reason": "The December 2026 CDC edition is paired with a fixed 2027 port schedule. A newer edition needs the ship names and dates reconciled again."
@@ -442,6 +458,10 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
+  },
+  "usenetatlas": {
+    "status": "edition",
+    "reason": "A fixed edition of the Big Eight lists archived by ISC from October 2002 to December 2026. New lists and gaps require review."
   },
   "watershedjourney": {
     "status": "edition",

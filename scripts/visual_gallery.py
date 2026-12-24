@@ -169,6 +169,11 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'usenetatlas': 'Big Eight group directories archived by ISC. Counts refer to names listed on each date.',
+    'sharewareshelf': 'Internet Archive, Tucows software collection. Timing assumes a sustained line speed.',
+    'browserwars': 'MDN Browser Compatibility Data (CC0). These illustrations use a modern browser.',
+    'firstonline': 'Adapted from Statistics Canada, Adult Literacy and Life Skills Survey, 2003, Table 5. ' + OGL_CANADA,
+    'dotcomledger': 'Amazon and eBay consolidated income statements in annual filings with the US Securities and Exchange Commission.',
     'shipcheck': ('U.S. CDC Vessel Sanitation Program reports saved December 22, 2026. '
                   'Cruise Line Agencies of Alaska schedules for the 2027 season. Calls can change.'),
     'starlisten': ('Breakthrough Listen, <a href="https://seti.berkeley.edu/listen2019/opendata.html">'

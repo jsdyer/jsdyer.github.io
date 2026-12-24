@@ -95,7 +95,9 @@ def write_layout(stage, root, tools):
                 subjects.setdefault(ids.index(tool), set()).add(list(groups).index(row["topicSlug"]))
     # Use the same sorted browser IDs for every lookup. Empty slots compress
     # better than repeating numeric keys as the catalogue grows.
-    settings["subjects"] = [sorted(subjects[i]) if i in subjects else None for i in range(len(ids))]
+    # Give every tool a list, including those with no matching topics.
+    # Repeated [] entries keep the offline discovery bundle smaller than nulls.
+    settings["subjects"] = [sorted(subjects.get(i, ())) for i in range(len(ids))]
     stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
                for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
     changes = update_display.load_changes(root)
@@ -187,6 +189,7 @@ def write_layout(stage, root, tools):
     # if either owned source starts using templates or continued strings.
     if "`" not in source and "\\\n" not in source:
         source = re.sub(r"(?m)^[ \t]+", "", source)
+        source = re.sub(r"\n{2,}", "\n", source)
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"
@@ -197,6 +200,7 @@ def write_layout(stage, root, tools):
     # contains template literals or continued strings.
     if "`" not in counter and "\\\n" not in counter:
         counter = re.sub(r"(?m)^[ \t]+", "", counter)
+        counter = re.sub(r"\n{2,}", "\n", counter)
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
     standalone = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))

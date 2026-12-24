@@ -35410,5 +35410,186 @@
       "file": "fires.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "usenetatlas",
+    "title": "Usenet Atlas",
+    "description": "Search historic Usenet directories, track a newsgroup across dated Big Eight lists and compare what appeared or disappeared between two snapshots.",
+    "category": "media",
+    "tags": [
+      "Usenet",
+      "Big Eight",
+      "newsgroups",
+      "computer history",
+      "forums",
+      "Quake",
+      "checkgroups"
+    ],
+    "icon": "messages-square",
+    "url": "/usenetatlas/",
+    "source": "https://github.com/jsdyer/usenetatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Dated Big Eight directories archived by ISC show group listings. They contain no activity counts."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try the Quake branch. Compare April 15 with May 15, 2011 and choose First only to find the editing, playing and Quake-C groups. Open a group for its observed runs. The 2014–21 gap breaks a run even if the name appears on both sides."
+    },
+    "task_label": "Search Historic Usenet Groups by Name and Date",
+    "dataset": {
+      "title": "Dated Big Eight newsgroup directories from the ISC archive",
+      "file": "data/groups.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "sharewareshelf",
+    "title": "Shareware Shelf",
+    "description": "Rediscover old software in the Tucows archive. Browse by name or year and estimate dial-up times from original file sizes.",
+    "category": "media",
+    "tags": [
+      "Tucows",
+      "download times",
+      "shareware",
+      "freeware",
+      "Winamp",
+      "Palm OS",
+      "dial-up",
+      "software archive"
+    ],
+    "icon": "package-open",
+    "url": "/sharewareshelf/",
+    "source": "https://github.com/jsdyer/sharewareshelf",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Internet Archive metadata for the Tucows software collection, with selected original file sizes and theoretical modem times."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try Winamp at 56 kbps, then pick Netscape and compare the same line speed. The timer uses one named file in each archive item. The archive also preserves previews and metadata, so using the combined item size would exaggerate the wait. Change the line efficiency to see how overhead affects the result."
+    },
+    "task_label": "Search the Tucows Software Archive and Time a Dial-Up Download",
+    "dataset": {
+      "title": "Tucows software metadata from the Internet Archive and selected original file sizes",
+      "file": "data/2026-12-24.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "browserwars",
+    "title": "Browser Wars",
+    "description": "See how two browsers handled the same web button. Pick releases from Internet Explorer to Chrome and try old CSS prefixes.",
+    "category": "media",
+    "tags": [
+      "CSS",
+      "browser history",
+      "web design",
+      "Internet Explorer",
+      "Firefox",
+      "Chrome",
+      "Safari",
+      "Opera",
+      "Edge",
+      "MDN"
+    ],
+    "icon": "scan-search",
+    "url": "/browserwars/",
+    "source": "https://github.com/jsdyer/browserwars",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Historical desktop release dates and CSS support statements from MDN Browser Compatibility Data. The button illustrations use the selected property in your current browser."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try Firefox 3 beside Internet Explorer 8. Firefox rounds the guestbook button only when vendor prefixes are allowed. Turn them off, then change Firefox to version 4 to see when the plain CSS property took over."
+    },
+    "task_label": "Compare Old Web Browser Support for CSS Features",
+    "dataset": {
+      "title": "Desktop browser releases and selected CSS support from MDN browser compatibility data",
+      "file": "data/compat.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "firstonline",
+    "title": "First Online",
+    "description": "Compare what Canadians did online in 2003 by province, territory or age. Check how home access changed from 2000 to 2003.",
+    "category": "explorers",
+    "tags": [
+      "Internet history",
+      "Canada",
+      "Statistics Canada",
+      "email",
+      "online games",
+      "CD-ROM",
+      "chat rooms",
+      "home Internet"
+    ],
+    "icon": "mail",
+    "url": "/firstonline/",
+    "source": "https://github.com/jsdyer/firstonline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Statistics Canada survey tables on Internet use, computers and home access in 2000 and 2003."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare Nova Scotia with British Columbia for saving music, then switch to email. The higher estimate changes sides. Try the age groups for music to see a 60.5 percentage point gap between Internet users aged 16–25 and 56–65 in Canada. The home access chart uses the wider survey populations shown beside it."
+    },
+    "task_label": "Explore How Canadians Used the Internet in 2003",
+    "dataset": {
+      "title": "Statistics Canada historical computer access and Internet use survey tables",
+      "file": "data/survey.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "dotcomledger",
+    "title": "Dot-com Ledger",
+    "description": "Compare what Amazon, eBay and other early web companies earned or lost for every $100 of revenue through the dot-com boom and bust.",
+    "category": "disclosures",
+    "tags": [
+      "Internet history",
+      "dot-com bubble",
+      "SEC filings",
+      "company earnings",
+      "revenue",
+      "profit margin",
+      "Amazon",
+      "eBay",
+      "Webvan",
+      "Netflix",
+      "Google",
+      "Yahoo",
+      "Priceline"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/dotcomledger/",
+    "source": "https://github.com/jsdyer/dotcomledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Selected annual results for 1999–2003 from company reports and Google’s IPO prospectus filed with the US Securities and Exchange Commission."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Amazon lost $51.10 for every US$100 in sales in 2000. Compare eBay’s fees with Amazon’s retail sales, then switch to 2002 to see how Amazon could earn an operating profit while still posting a net loss."
+    },
+    "task_label": "Compare Dot-Com Earnings and Losses per $100 in Revenue",
+    "dataset": {
+      "title": "Annual sales and results of selected Internet companies in US securities filings",
+      "file": "data/ledger.json",
+      "format": "JSON"
+    }
   }
 ]
