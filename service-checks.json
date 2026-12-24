@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T19:11:16.984Z",
-  "run_id": "51650256277",
-  "ok": false,
+  "checked_at": "2026-12-24T19:14:32.954Z",
+  "run_id": "51650820335",
+  "ok": true,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 508,
+      "ms": 626,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 496,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 497,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 355,
+      "ms": 328,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 306,
+      "ms": 317,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 383,
+      "ms": 400,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 944,
+      "ms": 852,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 487,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 488,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1978,
+      "ms": 776,
       "since": "2026-12-23T16:17:52.298Z",
-      "consecutive": 35,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 36,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-23T15:13:33.471Z"
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1284,
+      "ms": 1158,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 435,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 436,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 909,
+      "ms": 1048,
       "since": "2026-12-24T01:13:10.346Z",
-      "consecutive": 24,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 25,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-24T01:04:38.582Z"
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 717,
+      "ms": 912,
       "since": "2026-12-24T01:13:10.346Z",
-      "consecutive": 24,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 25,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-24T01:04:38.582Z"
     },
     {
@@ -135,13 +135,13 @@
       "tool": "weatherwindow",
       "name": "Weather Window · Halifax conditions",
       "url": "https://api.weather.gc.ca/collections/citypageweather-realtime/items/ns-19?f=json",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "ms": 22978,
-      "since": "2026-12-24T19:11:16.984Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "ms": 461,
+      "since": "2026-12-24T19:14:32.954Z",
       "consecutive": 1,
-      "last_ok": "2026-12-24T18:12:42.994Z",
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-24T19:11:16.984Z"
     },
     {
@@ -149,13 +149,13 @@
       "tool": "weatherarchive",
       "name": "Weather Archive and Station Weather · daily records",
       "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=31&f=json",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "ms": 22277,
-      "since": "2026-12-24T19:11:16.984Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "ms": 110,
+      "since": "2026-12-24T19:14:32.954Z",
       "consecutive": 1,
-      "last_ok": "2026-12-24T18:12:42.994Z",
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-24T19:11:16.984Z"
     },
     {
@@ -163,13 +163,13 @@
       "tool": "riverpulse",
       "name": "River Pulse · Fraser River at Hope",
       "url": "https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?STATION_NUMBER=08MF005&datetime=2020-01-01%2F2020-01-07&limit=10&f=json",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "ms": 22074,
-      "since": "2026-12-24T19:11:16.984Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "ms": 99,
+      "since": "2026-12-24T19:14:32.954Z",
       "consecutive": 1,
-      "last_ok": "2026-12-24T18:12:42.994Z",
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-24T19:11:16.984Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 249,
+      "ms": 260,
       "since": "2026-12-23T20:17:57.315Z",
-      "consecutive": 31,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 32,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": "2026-12-23T19:13:30.734Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 295,
+      "ms": 499,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 660,
+      "ms": 678,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 3249,
+      "ms": 2929,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,41 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 510,
+      "ms": 551,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 587,
-      "last_ok": "2026-12-24T19:11:16.984Z",
+      "consecutive": 588,
+      "last_ok": "2026-12-24T19:14:32.954Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "weather",
+      "name": "Weather Window · Halifax conditions",
+      "at": "2026-12-24T19:14:32.954Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "run_id": "51650820335"
+    },
+    {
+      "id": "climate",
+      "name": "Weather Archive and Station Weather · daily records",
+      "at": "2026-12-24T19:14:32.954Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "run_id": "51650820335"
+    },
+    {
+      "id": "river",
+      "name": "River Pulse · Fraser River at Hope",
+      "at": "2026-12-24T19:14:32.954Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "run_id": "51650820335"
+    },
     {
       "id": "weather",
       "name": "Weather Window · Halifax conditions",
@@ -1116,33 +1143,6 @@
       "status": null,
       "detail": "Connection timed out on first attempt. Retry · Connection timed out",
       "run_id": "50547997134"
-    },
-    {
-      "id": "climate",
-      "name": "Weather Archive and Station Weather · daily records",
-      "at": "2026-12-19T22:29:45.638Z",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "run_id": "50547997134"
-    },
-    {
-      "id": "river",
-      "name": "River Pulse · Fraser River at Hope",
-      "at": "2026-12-19T22:29:45.638Z",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "run_id": "50547997134"
-    },
-    {
-      "id": "weather",
-      "name": "Weather Window · Halifax conditions",
-      "at": "2026-12-19T20:08:16.615Z",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "run_id": "50532985050"
     }
   ]
 }
