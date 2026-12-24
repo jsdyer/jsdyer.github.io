@@ -5,7 +5,7 @@ const valid = v => Number.isSafeInteger(v) && v >= 0;
 const time = t => t.slice(0,19).replace("T"," ") + " UTC";
 
 // The SQL lifetime total, split, date-window remainder and selected report
-// share one D1 batch. Only the independently fetched public display can lag.
+// share one D1 batch. The independent public snapshot can lag.
 export function balances(m) {
   const a = m.lifetime;
   const trend = m.hours ? m.intervals || m.hourly : m.daily;
@@ -20,52 +20,57 @@ export function balances(m) {
 export async function countCheck(parent, metrics) {
   const box = document.createElement("section");
   box.id = "counter-check";
-  box.setAttribute("aria-label","Homepage counter check");
+  box.setAttribute("aria-label","Sitewide pageview totals");
   parent.append(box);
-  function line(tag, text) {
+  function line(tag, text, target = box) {
     const el = document.createElement(tag);
     el.textContent = text;
-    box.append(el);
+    target.append(el);
     return el;
   }
-  line("h4","Homepage counters");
-  const primary = line("strong","Checking filtered pageviews…");
-  line("p","The homepage leads with views without detected automation. The comparison below checks all recorded views, including earlier traffic. The two series have different start dates.");
-  const a = metrics.lifetime;
-  if (!a) {
-    primary.remove();
-    line("p","The lifetime comparison is unavailable. The selected period is still shown below.");
-    return;
-  }
-  const ok = balances(metrics);
-  line("strong", n(a.tools)+" tool views + "+n(a.site)+" site page views = "+n(a.views)+" recorded in total.");
-  line("small",(a.first ? "Recorded days "+a.first+" to "+a.last+" UTC. " : "No recorded days. ")+
-    "Report requested "+time(a.requestedAt)+".");
-  if (!ok) line("strong","Check the report. Its totals disagree. Refresh and investigate if this persists.").setAttribute("role","alert");
-  else if (metrics.hours) line("p",n(metrics.totalViews)+" in the selected complete minutes. "+
-    "The lifetime total also covers earlier records and the minute in progress. Each view counts once.");
-  else line("p",n(metrics.totalViews)+" in the selected dates + "+n(a.outside)+" outside them = "+n(a.views)+".");
-  const status = line("p","Checking the public counter…");
-  status.setAttribute("role","status");
-  const note = line("small","Both totals include repeat loads, older tools and site pages with no known name. Featured appearances and clicks are separate. Filtering the tables below leaves these totals unchanged. ");
-  const link = document.createElement("a");
+  line("h4","Sitewide pageview totals");
+  const primary = line("strong","Checking filtered pageviews…",line("p",""));
+  const original = line("strong","Checking all recorded views…",line("p",""));
+  const note = line("small","These totals include reloads and use different start dates. The reporting period and traffic filter apply below. ");
+  const link = line("a","Homepage counter",note);
   link.href = "/#site-stats";
-  link.textContent = "Homepage counter";
-  note.append(link);
+  const status = line("small","");
+  status.setAttribute("role","status");
+
+  // A filtered report has no raw lifetime breakdown to reconcile. Both
+  // headlines still come from the same snapshot, even for an empty window.
+  const a = metrics.screening ? null : metrics.lifetime;
+  const ok = a && balances(metrics);
+  let check;
+  if (a) {
+    if (!ok) line("strong","Check the report. Its totals disagree. Refresh and investigate if this persists.").setAttribute("role","alert");
+    const details = line("details","");
+    line("summary","Check the all-time total",details);
+    line("p",n(a.tools)+" tool views + "+n(a.site)+" site page views = "+n(a.views)+" recorded in total.",details);
+    line("small",(a.first ? "Recorded days "+a.first+" to "+a.last+" UTC. " : "No recorded days. ")+
+      "Report requested "+time(a.requestedAt)+".",details);
+    if (ok) line("p",metrics.hours ? n(metrics.totalViews)+" in the selected complete minutes. The lifetime total also includes earlier records and the minute in progress." :
+      n(metrics.totalViews)+" in the selected dates + "+n(a.outside)+" outside them = "+n(a.views)+".",details);
+    check = line("p","Checking the counter…",details);
+  }
   try {
     const row = await publicCount();
     primary.textContent = row.filtered ?
-      n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC on the homepage." :
+      n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC · Shown on the homepage" :
       "Filtered homepage count unavailable.";
+    original.textContent = n(row.views)+" recorded pageviews since "+row.first+" UTC · Includes automation";
+    status.textContent = "Read "+time(row.readAt)+" · Totals can be cached for one minute.";
+    if (!a) return;
     const diff = row.views - a.views;
     const match = !diff && row.first === a.first && row.last === a.last;
-    status.textContent = "All recorded views read "+time(row.readAt)+" · "+n(row.views)+" ("+row.first+" to "+row.last+" UTC). "+
-      (match && ok ? "The counts and dates match." :
-        (diff ? "The public count is "+n(Math.abs(diff))+(diff<0?" lower":" higher")+" than the lifetime report." :
-         !match ? "The numbers match but the recorded dates differ." : "Check the report totals above.") +
-        " The readings happen separately and the public total can be cached for one minute. Refresh reports to compare again. Investigate a persistent difference.");
+    check.textContent = match && ok ? "The counts and dates match." :
+      (diff ? "The counter is "+n(Math.abs(diff))+(diff<0?" lower":" higher")+" than the lifetime report." :
+       !match ? "The numbers match but the recorded dates differ." : "Check the report totals above.") +
+      " The readings happen separately. Refresh reports to compare again. Investigate a persistent difference.";
   } catch {
     primary.textContent = "Filtered homepage count unavailable.";
-    status.textContent = "Public counter unavailable. The private report is still available. Refresh reports to retry.";
+    original.textContent = a ? n(a.views)+" recorded pageviews in the lifetime report." : "All-time count unavailable.";
+    status.textContent = "Counter unavailable. Refresh reports to retry.";
+    if (check) check.textContent = "The independent comparison is unavailable.";
   }
 }

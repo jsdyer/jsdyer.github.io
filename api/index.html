@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Public tool catalogue API and MCP server · CoolCode</title>
+  <meta name="description" content="Search the CoolCode directory, preview a JSON record, download the public catalogue or use the read-only MCP server with Claude Code. No API key required.">
+  <link rel="canonical" href="https://coolcode.ca/api/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/desk.css">
+  <link rel="stylesheet" href="./catalogue.css">
+  <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+  <script type="module" src="./catalogue.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="bar"><a href="/" class="brand"><img src="/favicon.svg" width="32" height="32" alt="">CoolCode.ca</a><nav aria-label="Developer resources"><a href="#explorer">Try it</a><a href="#reference">Reference</a><a href="#mcp">Claude Code</a></nav></div></header>
+  <main id="main">
+    <div class="intro">
+      <div class="version"><span>Public API</span> v1 · Read only</div>
+      <h1>CoolCode catalogue API</h1>
+      <p>Find a tool, link to its source code or build your own directory. Download the public catalogue as JSON. No account or API key required.</p>
+      <div class="actions"><a class="action" href="./v1/tools.json">Open the catalogue ↗</a><a href="#mcp">Connect Claude Code ↓</a></div>
+    </div>
+    <section id="explorer" aria-labelledby="explorer-title">
+      <div class="section-title"><h2 id="explorer-title">Explore a record</h2><span id="coverage"></span></div>
+      <div class="console">
+        <div class="finder">
+          <label for="query">Find a tool</label>
+          <input type="search" id="query" maxlength="120" placeholder="Try ATIP, groceries or weather" spellcheck="false" autocomplete="off" disabled>
+          <div class="samples" hidden><button type="button">ATIP</button><button type="button">Transit</button><button type="button">Radio</button></div>
+          <p id="matches" role="status">The preview needs JavaScript. You can also open the <a href="./v1/tools/atip.json">ATIP example</a>.</p>
+          <ul id="records" aria-label="Matching tools"></ul>
+          <p class="hint">Search happens in this tab. Only the public index is downloaded.</p>
+        </div>
+        <div class="response" aria-label="Record preview">
+          <div class="endpoint"><b>GET</b><a id="record-url" href="./v1/tools/atip.json">/api/v1/tools/atip.json</a></div>
+          <pre tabindex="0" aria-label="JSON response"><code id="json">Choose a tool to preview its JSON.</code></pre>
+          <div class="response-bar"><button type="button" id="copy" disabled>Copy URL</button><span role="status" id="copied"></span><a id="destination" hidden>Open tool ↗</a></div>
+        </div>
+      </div>
+    </section>
+    <section id="reference">
+      <h2>API reference</h2>
+      <p>Use HTTPS GET. Add <code>https://coolcode.ca</code> before each path. All responses below are JSON.</p>
+      <dl class="routes">
+        <dt><a href="./v1/tools.json">/api/v1/tools.json</a></dt><dd>All public tools, category names and counts. Filter the <code>tools</code> array locally.</dd>
+        <dt><a href="./v1/tools/atip.json">/api/v1/tools/{id}.json</a></dt><dd>One tool. Replace <code>{id}</code> with an ID from the index, such as <code>atip</code>.</dd>
+        <dt><a href="./v1/schema.json">/api/v1/schema.json</a></dt><dd>JSON Schema for the index. Use <code>#/$defs/tool</code> for a single record.</dd>
+      </dl>
+      <h3>Find browser tools about public records</h3>
+      <pre tabindex="0"><code>const response = await fetch("https://coolcode.ca/api/v1/tools.json")
+if (!response.ok) throw new Error("Catalogue unavailable")
+const { tools } = await response.json()
+const matches = tools.filter(t =&gt;
+  t.category === "explorers" &amp;&amp; t.access === "browser"
+)
+console.table(matches.map(({ title, url }) =&gt; ({ title, url })))</code></pre>
+      <details><summary>Fields, updates and reuse</summary>
+        <p>The index contains <code>schema</code>, <code>count</code>, <code>categories</code> and <code>tools</code>. Each category has an ID, title and tool count. Each tool includes an ID, title, description, category ID, access method, destination URL, source code URL and search tags.</p>
+        <p>For <code>browser</code> tools, <code>url</code> opens the tool. For <code>install</code> projects it leads to setup instructions. The <code>source</code> link opens the code repository.</p>
+        <p>The catalogue rebuilds with the website. Cache the index and refresh it periodically. Check the HTTP status before parsing. Missing IDs may return a 404 HTML page. There are no server-side search parameters.</p>
+        <p>This API covers the directory only. For records, licensing and attribution, follow the individual tool’s source notes. Please link back to CoolCode when using the catalogue.</p>
+      </details>
+    </section>
+    <section id="mcp">
+      <div class="version">Local MCP server · Pilot</div>
+      <h2>Find tools with Claude Code</h2>
+      <p>Claude Code starts a small program on your computer. It downloads the same public index and searches it locally. Your questions and results are visible to Claude. The server sends no search terms to CoolCode.</p>
+      <blockquote>“Find Canadian ATIP tools. Which one shows how often people request copies of the same records? Include a link.”</blockquote>
+      <p>Use <code>list_categories</code>, <code>search_tools</code> and <code>get_tool</code> to explore the directory. The server cannot access Admin, run tools or fetch the underlying datasets.</p>
+      <div class="actions"><a class="action" href="https://github.com/jsdyer/jsdyer.github.io/tree/main/services/catalogue-mcp#readme">Set up the MCP server ↗</a><a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/services/catalogue-mcp/server.mjs">Read the code</a></div>
+    </section>
+    <footer><a href="/">CoolCode.ca</a><a href="/about/">By Jeffrey Dyer</a><a href="/report/">Report a problem</a></footer>
+  </main>
+</body>
+</html>

@@ -14,7 +14,7 @@ class SitePages(unittest.TestCase):
             stage = Path(tmp)
             (stage / "assets").mkdir()
             for route, meta in {"": "", "v1": "", "field-notes/example": "", "news": "",
-                                "facts/questions/example": "", "admin": "", "example-tool": "",
+                                "facts/questions/example": "", "api": "", "admin": "", "example-tool": "",
                                 "v2/preview": '<meta name="robots" content="noindex">',
                                 "topics/redirect": '<meta http-equiv="refresh" content="0;url=/">'}.items():
                 file = stage / route / "index.html"
@@ -32,5 +32,5 @@ class SitePages(unittest.TestCase):
                 self.assertIn(f'content="{key}"', html)
                 self.assertEqual(html.count("page-views.js"), 1)
             self.assertIn("Fish & chips", [row["title"] for row in pages.values()])
-            for path in ["admin", "example-tool", "v2/preview", "topics/redirect"]:
+            for path in ["api", "admin", "example-tool", "v2/preview", "topics/redirect"]:
                 self.assertNotIn("coolcode-page", (stage / path / "index.html").read_text())

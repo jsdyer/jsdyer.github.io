@@ -772,6 +772,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   return () => refresh();
 
   function renderViews(traffic,metrics){
+      countCheck(traffic, metrics);
       const report=toolTraffic(metrics,tools);
       if (metrics.screening) {
         const {recorded,measured,included,began}=metrics.screening;
@@ -805,7 +806,6 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         renderReferrals(traffic, metrics);
       }
       renderTrafficLab(traffic, report, metrics);
-      if (!metrics.screening) countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
   }
   async function refresh(savedMetrics) {

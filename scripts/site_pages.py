@@ -21,7 +21,8 @@ def page_id(route):
 
 
 def write_site_pages(stage, tools):
-    excluded = {"admin", "report", "metrics", "tools"} | {t["id"] for t in tools}
+    # API documentation, sample requests and MCP downloads never emit pageviews.
+    excluded = {"api", "admin", "report", "metrics", "tools"} | {t["id"] for t in tools}
     pages = {}
     for file in sorted(stage.rglob("index.html")):
         folder = file.parent.relative_to(stage).as_posix()

@@ -48,6 +48,19 @@ def check_built(root, tools):
     expected = [{k: t[k] for k in fields} for t in tools]
     if [{k: t.get(k) for k in fields} for t in published] != expected:
         raise ValueError('Built search/report catalogue differs from data/tools.json')
+    # The static developer API must mirror the public catalogue only.
+    base = dist / "api" / "v1"
+    public_index = json.loads((base / "tools.json").read_text())
+    if (public_index["schema"] != "coolcode.catalogue.v1" or public_index["count"] != len(tools)
+            or [{k: t[k] for k in fields} for t in public_index["tools"]] != expected):
+        raise ValueError("Public API differs from the tool catalogue")
+    if {p.stem for p in (base / "tools").glob("*.json")} != {t["id"] for t in tools}:
+        raise ValueError("API records differ from publicly listed tools")
+    for item in public_index["tools"]:
+        if json.loads((base / "tools" / (item["id"] + ".json")).read_text()) != item:
+            raise ValueError("API record differs from index")
+    if "https://coolcode.ca/api/" not in locations or "page-views.js" in (dist / "api/index.html").read_text():
+        raise ValueError("Check API documentation routing and counter exclusion")
     unlisted = unlisted_tools(root, tools)
     if unlisted:
         hidden_routes = {'https://coolcode.ca/' + t['id'] + '/' for t in unlisted}

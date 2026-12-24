@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 from urllib.parse import quote, urljoin, urlsplit
 from xml.etree import ElementTree
+from catalogue_api import write_catalogue_api
 from community_directory import write_community_directory
 from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
@@ -39,7 +40,7 @@ RESULT_SEGMENT = r"[a-z0-9]+(?:(?:-+|\.)[a-z0-9]+)*"
 RESULT_PATH = rf"(?:{RESULT_SEGMENT}/)*{RESULT_SEGMENT}(?:/|\.html)"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
-PUBLIC_PATHS = {"places", "sources", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
+PUBLIC_PATHS = {"places", "sources", "api", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
 RESERVED = PUBLIC_PATHS | {"feed", "connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
@@ -724,7 +725,7 @@ def write_search_files(stage, tools, gallery=None):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("feed", "places", "sources", "v1", "ask", "datasets", "directory", "results", "updates"):
+    for section in ("feed", "places", "sources", "api", "v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -826,6 +827,7 @@ def build(root=ROOT):
         catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source", "url")},
                     "genre": category_titles[tool["category"]]} for tool in tools]
         (stage / "assets/tool-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
+        write_catalogue_api(stage, categories, tools)
         (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted_tools(root, tools), ensure_ascii=False), encoding="utf-8")
         activity_tools = [{
             "id": tool["id"], "title": tool["title"], "source": tool["source"],

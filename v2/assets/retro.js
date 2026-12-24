@@ -17,8 +17,8 @@
   document.addEventListener('visibilitychange',weekly);
   setInterval(weekly,60000);
 
-  // A single anonymous response feeds all displays. Never fall back to
-  // lifetime views under the filtered label, even with an older cached reply.
+  // Only the filtered total belongs on the homepage. An older response
+  // without screening data must show an unavailable count.
   if (location.origin !== 'https://coolcode.ca') return;
   const startDate = row => format.format(new Date(row.first+'T00:00:00Z')) + ' UTC';
   function display(row) {
@@ -28,12 +28,8 @@
       ' filtered pageviews since ' + startDate(filtered) : 'Filtered pageviews unavailable';
     $('counter').textContent = value;
     $('counter').setAttribute('aria-label', label + '. How counting works');
-    $('mini-counter').textContent = value;
-    $('mini-counter').parentElement.setAttribute('aria-label', label + '. Go to site stats');
     $('count-note').textContent = filtered ? 'Since ' + startDate(filtered) : 'Filtered pageviews unavailable. Retrying shortly.';
-    $('count-original').textContent = row ? row.views.toLocaleString('en-CA') : '—';
-    $('count-original-date').textContent = row ? 'Since ' + startDate(row) : 'All-time count unavailable';
-    $('count-time').textContent = row ? 'Read at ' + row.readAt.slice(11,16) + ' UTC · Checks every minute' : '';
+    $('count-time').textContent = filtered ? 'Read at ' + row.readAt.slice(11,16) + ' UTC · Checks every minute' : '';
   }
   let pending = false;
   async function refreshCounter() {

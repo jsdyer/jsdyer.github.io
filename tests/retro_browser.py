@@ -31,14 +31,16 @@ def check_counter(browser):
         page.route("**/*",serve)
         page.goto("https://coolcode.ca/")
         def expect_primary(value):
-            for selector in ("#counter","#mini-counter"):
-                expect(page.locator(selector)).to_have_text(value)
+            expect(page.locator("#counter")).to_have_text(value)
+            expect(page.locator("#mini-counter, #count-original, #count-original-date")).to_have_count(0)
+            expect(page.locator("#site-stats")).not_to_contain_text("8,123")
+            expect(page.locator("#site-stats")).not_to_contain_text("All recorded views")
         def refresh():
-            page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            with page.expect_response("https://coolcode-preview-counter.jeffdyer.workers.dev/total"):
+                page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         expect_primary("000032")
-        expect(page.locator("#count-original")).to_have_text("8,123")
+        expect(page.locator('.trial-strip a[href="#site-stats"]')).to_have_text("Site stats")
         expect(page.locator("#count-note")).to_contain_text("2026")
-        expect(page.locator("#count-original-date")).to_contain_text("19")
         expect(page.locator("#counter")).to_have_attribute("aria-label","32 filtered pageviews since " +
             page.locator("#count-note").inner_text().removeprefix("Since ") + ". How counting works")
         assert len(reads) == 1
@@ -46,10 +48,9 @@ def check_counter(browser):
         expect_primary("000000")
         refresh()
         expect_primary("—")
-        expect(page.locator("#count-original")).to_have_text("8,123")
         expect(page.locator("#count-note")).to_contain_text("unavailable")
+        expect(page.locator("#count-time")).to_be_empty()
         refresh()
-        expect(page.locator("#count-original")).to_have_text("—")
         expect_primary("—")
         assert len(reads) == 4
     finally:

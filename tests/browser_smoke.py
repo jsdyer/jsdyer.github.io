@@ -19,6 +19,7 @@ from buttons_browser import check_buttons
 from bank_comparison_browser import check_bank_comparison
 from modes_browser import check_modes
 from retro_browser import check_retro
+from catalogue_api_browser import check_catalogue_api
 from facts_browser import check_facts
 from curiosity_browser import check_curiosity
 from exchanges_browser import check_exchanges
@@ -396,6 +397,7 @@ def main():
             check_bank_comparison(browser, url)
             check_modes(browser, url)
             check_retro(browser, url)
+            check_catalogue_api(browser, url)
             check_print(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)

@@ -145,14 +145,18 @@ class OperationsTests(unittest.TestCase):
 
 class BuiltIntegrationTests(unittest.TestCase):
     def test_built_routes_and_public_catalogue_include_new_tool(self):
+        from catalogue_api import write_catalogue_api
         tool = {'id': 'new-tool', 'title': 'New tool', 'access': 'browser',
+                'description': 'Try the tool.', 'tags': ['example'], 'category': 'projects',
                 'hosting': 'project', 'url': '/new-tool/', 'source': 'https://github.com/jsdyer/new-tool'}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / 'dist/assets').mkdir(parents=True)
             (root / 'dist/sitemap.xml').write_text('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://coolcode.ca/sitemap-pages.xml</loc></sitemap></sitemapindex>')
             sitemap = root / 'dist/sitemap-pages.xml'
-            sitemap.write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://coolcode.ca/new-tool/</loc></url></urlset>')
+            sitemap.write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://coolcode.ca/new-tool/</loc></url><url><loc>https://coolcode.ca/api/</loc></url></urlset>')
+            write_catalogue_api(root / 'dist', [{'id': 'projects', 'title': 'Projects'}], [tool])
+            (root / 'dist/api/index.html').write_text('<title>Catalogue API</title><script src="/assets/tool-finder.js"></script>')
             catalog = root / 'dist/assets/tool-catalog.json'
             catalog.write_text(json.dumps([tool]))
             check_built(root, [tool])

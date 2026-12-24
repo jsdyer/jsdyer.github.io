@@ -1,0 +1,20 @@
+{
+  "name": "coolcode-catalogue-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local, read-only MCP tools for the public CoolCode catalogue",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test catalogue.test.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}
