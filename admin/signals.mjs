@@ -245,7 +245,7 @@ export function renderSignals(root, m) {
     return;
   }
   box.append(el('h4','Countries and networks across all pages'),
-    el('p','Each chart counts pageviews separately. Country, network and automation signals cannot be matched to one another in this report.'));
+    el('p','These charts cover all pageviews. The tool audience panel separately compares Canadian and broadband or mobile traffic without recognised automation.'));
   const countries = dailySummary(m,'countries'), groups = dailySummary(m,'networks');
   const dates = (countries || groups)?.dates;
   const grid = el('div', undefined, 'signal-grid');

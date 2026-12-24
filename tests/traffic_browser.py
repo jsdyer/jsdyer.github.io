@@ -46,6 +46,13 @@ def metrics_fixture(url):
                 "through": "2026-11-19T13:15:00.000Z", "available_from": "2026-11-18T18:45:00.000Z",
                 "hourly": [{"slot": hours-1, "views": 10}]}
     through = date(2026, 11, 19)
+    if query.get("traffic") == ["clear"]:
+        days = int(query["days"][0])
+        start = through - timedelta(days=days-1)
+        return dict(tools=[dict(tool="nightfinder",views=1)],daily=[dict(day=through.isoformat(),views=1)],
+                    totalViews=1,openReports=0,experiments=[],cards=[],sitePages=[],available_from=through.isoformat(),
+                    days=days,through=through.isoformat(),**{"from":start.isoformat()},
+                    screening=dict(measured=9,recorded=10,included=1,began=through.isoformat()+"T02:00:00.000Z"))
     if "months" in query:
         assert query == {"months": ["3"]}
         payload["months"] = 3
@@ -53,6 +60,8 @@ def metrics_fixture(url):
     else:
         start = through - timedelta(days=int(query["days"][0])-1)
     return {**payload, "days": (through-start).days+1, "from": start.isoformat(), "through": through.isoformat(),
+            "botDays": [dict(day=through.isoformat(),family="Googlebot",views=2,verified=1)],
+            "audienceDays": [dict(day=through.isoformat(),measured=4,clear=2,canada=None,access=None,canadaAccess=None)],
             "automationDays": [dict(day=through.isoformat(),measured=4,checked=2,verified=1,declared=1,automated=0)],
             "countries": [dict(day=through.isoformat(),code="CA",views=5),dict(day=through.isoformat(),code="other",views=3)],
             "networks": [dict(day=through.isoformat(),code="access",views=7),dict(day=through.isoformat(),code="cloud",views=2)],
@@ -64,6 +73,19 @@ def metrics_fixture(url):
 def check_periods(page):
     expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
     expect(page.get_by_label("Tool subject")).to_be_visible()
+    audience = page.locator(".audience-report")
+    expect(audience).to_contain_text("Googlebot")
+    expect(audience).to_contain_text("2 of 4 measured tool views")
+    mode = page.get_by_role("combobox",name="Traffic filter",exact=True)
+    mode.select_option("clear")
+    expect(page.get_by_text("9 of 10 pageviews screened",exact=False)).to_be_visible()
+    expect(page.locator(".traffic-ranking tbody tr")).to_have_count(1)
+    expect(page.locator(".traffic-ranking caption")).to_contain_text("Detected automation excluded")
+    expect(page.locator(".referral-report")).to_have_count(0)
+    expect(page.locator("#counter-check")).to_have_count(0)
+    expect(audience).to_have_count(0)
+    mode.select_option("all")
+    expect(audience).to_contain_text("Googlebot")
     signals = page.locator(".traffic-signals")
     expect(signals.locator(".signal-country")).to_contain_text("Canada")
     expect(signals.locator(".signal-country")).to_contain_text("8 of 10")

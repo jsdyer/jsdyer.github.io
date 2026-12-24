@@ -13,7 +13,7 @@ const percent = (value,total) => total ? Number((100*value/total).toFixed(6)) : 
 
 export function rankingCsv(rows, report, metrics) {
   const {hours,from,through,available_from:first} = metrics;
-  const coverage = first === null ? "Unavailable" : !first || !from ? "Unknown" :
+  const coverage = metrics.screening && (!metrics.screening.measured || metrics.screening.measured < metrics.screening.recorded) ? "Partial" : first === null ? "Unavailable" : !first || !from ? "Unknown" :
     first > from ? "Partial" : "Full";
   const recorded = first && from ? (first > from ? first : from) : null;
   const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
@@ -25,6 +25,7 @@ export function rankingCsv(rows, report, metrics) {
   if (report.hasPulse) headers.push("Active minutes","Covered minutes","Busiest five minutes (views)","Five-minute share (%)","Busiest five minutes start UTC");
   headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
     "Pageview coverage","Recorded from UTC","Report requested UTC");
+  if(metrics.screening)headers.push("Traffic filter","All pageviews screened","Pageviews excluded","Unmeasured pageviews");
   const lines = [line(headers)];
   rows.forEach((row,i) => {
     const values = [i+1,row.title,row.id,row.subject,row.views,percent(row.views,report.total),report.total];
@@ -40,7 +41,10 @@ export function rankingCsv(rows, report, metrics) {
     if (report.hasPulse) values.push(row.activeMinutes,row.pulse?.covered,row.fiveViews,
       row.fiveViews==null ? null : percent(row.fiveViews,row.views),
       row.pulse?.at==null ? null : new Date(row.pulse.at*60000).toISOString());
-    values.push(from,through,coverage,recorded,metrics.lifetime?.requestedAt);
+    const f=metrics.screening;
+    const began=f?.began && f.began > from ? f.began : recorded;
+    values.push(from,through,coverage,began,metrics.lifetime?.requestedAt || f?.requestedAt);
+    if(f)values.push("Detected automation excluded", f.measured, f.measured-f.included, f.recorded-f.measured);
     lines.push(line(values));
   });
   return lines.join("\r\n")+"\r\n";
@@ -57,7 +61,7 @@ export function rankingExport(rows, report, metrics) {
     const file = new Blob(["\uFEFF",rankingCsv(rows,report,metrics)],{type:"text/csv;charset=utf-8"});
     const link = document.createElement("a");
     const stamp = String(metrics.through || "").replace(/[^0-9T-]/g,"").slice(0,15);
-    link.download = "coolcode-tools" + (stamp ? "-"+stamp : "") + ".csv";
+    link.download = "coolcode-tools" + (metrics.screening ? "-screened" : "") + (stamp ? "-"+stamp : "") + ".csv";
     link.href = URL.createObjectURL(file);
     try { link.click(); }
     finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000); }

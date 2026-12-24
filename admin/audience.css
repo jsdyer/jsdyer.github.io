@@ -1,0 +1,25 @@
+.audience-report {
+  margin:1.3rem 0; padding:1rem; border:1px solid #b5cdc6; border-radius:.8rem;
+  color:#1b3641; background:#f3f8f6; font-variant-numeric:tabular-nums; overflow-wrap:anywhere
+}
+.audience-report h4,.audience-report h5 { margin:0; font-size:1rem }
+.audience-report h4 { font-size:1.06rem }
+.audience-report label { margin:.6rem 0 }
+.audience-report p,.audience-report details { margin:.5rem 0; font-size:.9rem }
+.audience-report small { font-size:.83rem; color:#354e58 }
+.audience-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:.8rem; margin-top:.65rem }
+.audience-grid > div { min-width:0; padding:.85rem; background:white; border:1px solid #c5d6d5; border-radius:.5rem }
+.audience-grid ul { padding:0; margin:.7rem 0; list-style:none }
+.audience-grid li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.12rem .45rem; font-size:.9rem; margin:.6rem 0 }
+.audience-grid li strong { margin-left:auto }
+.audience-reach > strong { color:#145850; font-size:.96rem }
+.audience-share-bar { flex-basis:100%; height:.48rem; border-radius:2px; background:#e4ecef; overflow:hidden }
+.audience-share-bar span { display:block; height:100%; background:#165f56 }
+.audience-bots .audience-share-bar span { background:#5b5094 }
+@media (max-width:38rem) {
+  .audience-report,.audience-grid > div { padding:.65rem }
+}
+@media (forced-colors:active) {
+  .audience-share-bar { outline:1px solid CanvasText }
+  .audience-share-bar span { forced-color-adjust:none; background:CanvasText }
+}

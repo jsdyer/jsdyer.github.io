@@ -60,3 +60,12 @@ test("daily history uses inclusive dates and excludes all IP fields",()=>{
   assert.match(csv,/"2026-12-01","2026-12-07","Partial","2026-12-02"/);
   assert.doesNotMatch(csv,/IP|minute|Estimate/);
 });
+
+test("screened export includes its own scope, elapsed coverage and excluded views",()=>{
+  const report=toolTraffic(metric,tools);
+  const csv=rankingCsv(report.rows,report,{...metric,lifetime:undefined,screening:{
+    began:'2026-12-03T13:00:00.000Z',measured:220,included:212,recorded:300,
+    requestedAt:'2026-12-05T11:00:25.000Z'}});
+  assert.match(csv,/"Traffic filter","All pageviews screened","Pageviews excluded","Unmeasured pageviews"/);
+  assert.match(csv,/"Partial","2026-12-03T13:00:00.000Z","2026-12-05T11:00:25.000Z","Detected automation excluded",220,8,80/);
+});

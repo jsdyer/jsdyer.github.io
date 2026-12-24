@@ -215,7 +215,7 @@ export function trafficSummary(target, report, metrics, jump) {
     scope.append(make("strong",label));
     if (total && report.available && report.measured<total) {
       scope.classList.add("partial");
-      scope.append(make("span","Counting began Dec 23, 2026 at 06:55 UTC. Only covered views contribute to IP counts and averages. Some views lack a signal."));
+      scope.append(make("span",(metrics.screening ? "" : "Counting began Dec 23, 2026 at 06:55 UTC. ")+"Only covered views contribute to IP counts and averages. Some views lack a signal."));
     }
   } else {
     const button=make("button","Show 48-hour IP estimates");

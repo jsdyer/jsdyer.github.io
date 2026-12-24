@@ -356,13 +356,14 @@ async function publishedPage(id, now, read=fetch) {
 // ONE generation for the entire window. Never sum daily unique estimates.
 const reachSize=4096, minutesPerDay=1440;
 const reachExcluded=new Set(['site','noticeguide','pwncheck-kanon']);
-function reachMaintenance(db,minute) {
+const reachTable=filtered=>filtered?'screened_reach_minutes':'reach_minutes';
+function reachMaintenance(db,minute,filtered=false) {
   return [
-    db.prepare(`CREATE TABLE IF NOT EXISTS reach_minutes (
+    db.prepare(`CREATE TABLE IF NOT EXISTS ${reachTable(filtered)} (
       minute INTEGER NOT NULL, tool TEXT NOT NULL, measured INTEGER NOT NULL,
       a TEXT NOT NULL, b TEXT NOT NULL, c TEXT NOT NULL,
       PRIMARY KEY(minute,tool)) WITHOUT ROWID`),
-    db.prepare('DELETE FROM reach_minutes WHERE minute < ?').bind(minute-48*60),
+    db.prepare('DELETE FROM '+reachTable(filtered)+' WHERE minute < ?').bind(minute-48*60),
   ];
 }
 
@@ -400,8 +401,12 @@ async function breadthBits(secret,addr,tool,day) {
 }
 
 async function recordReach(db,row,now,addr,secret) {
+  await db.batch(await reachStatements(db,row,now,addr,secret,false));
+}
+async function reachStatements(db,row,now,addr,secret,filtered) {
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=reachMaintenance(db,minute);
+  const batch=reachMaintenance(db,minute,filtered);
+  if(filtered && secret)secret='screened-v1|'+secret;
   if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
     const day=Math.floor(minute/minutesPerDay);
     const [tools,shared]=await Promise.all([reachBits(secret,addr,row.tool,day),breadthBits(secret,addr,row.tool,day)]);
@@ -412,12 +417,12 @@ async function recordReach(db,row,now,addr,secret) {
       col+"=json_set("+col+",'$.n',coalesce(json_extract("+col+",'$.n'),0)+1,"+
       "?,coalesce(json_extract("+col+",?),0) | ?,?,coalesce(json_extract("+col+",?),0) | ?)").join(',');
     const initial="json_object('n',1,?,?,?,?)";
-    batch.push(db.prepare(`INSERT INTO reach_minutes(minute,tool,measured,a,b,c)
+    batch.push(db.prepare(`INSERT INTO ${reachTable(filtered)}(minute,tool,measured,a,b,c)
       VALUES(?,?,1,${initial},${initial},${initial})
       ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,`+update)
       .bind(minute,row.tool,...masks.flat(),...masks.flatMap(([w,m,b,v])=>['$.'+w,'$.'+w,m,'$.'+b,'$.'+b,v])));
   }
-  await db.batch(batch);
+  return batch;
 }
 
 function reachEstimate(words,measured) {
@@ -463,13 +468,14 @@ async function breadthSummary(maps,tools,day,secret) {
   return {measured,total,bands,singleTools,singleAudience:singles.size,rows};
 }
 
-async function readReach(db,start,end,dayMinute,tools,secret,extra) {
+async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=false) {
+  if(filtered && secret)secret='screened-v1|'+secret;
   const column=['a','b','c'][Math.floor(dayMinute/minutesPerDay)%3];
   // Limit each group to one hour of minute maps. Merge on the Worker only.
   const query=db.prepare(`SELECT tool,SUM(measured) measured,
-      json_group_array(json(${column})) maps FROM reach_minutes
+      json_group_array(json(${column})) maps FROM ${reachTable(filtered)}
       WHERE minute>=? AND minute<? GROUP BY tool,CAST(minute/60 AS INTEGER)`).bind(start,end);
-  const result=await db.batch([...reachMaintenance(db,dayMinute),query]);
+  const result=await db.batch([...reachMaintenance(db,dayMinute,filtered),query]);
   const maps=new Map();
   for (const row of result.at(-1).results) {
     if (!maps.has(row.tool)) maps.set(row.tool,{words:new Uint32Array(reachSize/32),measured:0,covered:0,spots:new Set()});
@@ -557,20 +563,74 @@ async function readOrigins(db,start,end) {
 
 // Client declarations can be wrong. Neither geography nor network type is
 // evidence of automation. Never log the user agent or use it as a unique key.
-function automationSignal(request) {
+// Ordered, fixed labels. An explicit crawler takes precedence over a generic
+// script marker. Keep search, training and user-triggered requests distinct.
+const crawlerFamilies=Object.entries({
+  'Googlebot': /\bGooglebot\b/i,
+  'Other Google': /\b(?:GoogleOther|Google-InspectionTool|Mediapartners-Google|AdsBot-Google|APIs-Google|Google-Read-Aloud|Google-CloudVertexBot|Google-Safety|Storebot-Google)\b/i,
+  'Bingbot': /\bbingbot\b/i,
+  'Other Bing': /\b(?:bingpreview|adidxbot|MicrosoftPreview|msnbot)\b/i,
+  'OAI-SearchBot': /\bOAI-SearchBot\b/i,
+  'GPTBot': /\bGPTBot\b/i,
+  'ChatGPT-User': /\bChatGPT-User\b/i,
+  'ClaudeBot': /\bClaudeBot\b/i,
+  'Claude-SearchBot': /\bClaude-SearchBot\b/i,
+  'Claude-User': /\bClaude-User\b/i,
+  'PerplexityBot': /\bPerplexityBot\b/i,
+  'Perplexity-User': /\bPerplexity-User\b/i,
+  'Amazonbot': /\bAmazonbot\b/i,
+  'Applebot': /\bApplebot\b/i,
+  'Bytespider': /\bBytespider\b/i,
+  'Meta': /\b(?:facebookexternalhit|meta-externalagent|meta-externalfetcher)\b/i,
+  'Common Crawl': /\bCCBot\b/i,
+  'Internet Archive': /\b(?:archive\.org_bot|ia_archiver)\b/i,
+  'DuckDuckGo': /\b(?:DuckDuckBot|DuckAssistBot)\b/i,
+  'Other search': /\b(?:Baiduspider|PetalBot|YandexBot|Slurp|Qwantbot|MojeekBot|Bravebot)\b/i,
+  'SEO crawlers': /\b(?:AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot)\b/i,
+  'Link previews': /\b(?:Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|Pinterestbot|SkypeUriPreview)\b/i,
+  'Other crawler': /\b(?:bot|crawler|spider)\b/i
+});
+const scriptFamilies=Object.entries({
+  'Headless browser': /\b(?:HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Chrome-Lighthouse|Lighthouse)\b/i,
+  'Script': /\b(?:python-requests|python-httpx|Python-urllib|node-fetch|Go-http-client|curl|wget|Scrapy)\b/i
+});
+const unnamedBot='Unnamed verified bot';
+const botFamilies=new Set([unnamedBot,...crawlerFamilies.map(([label])=>label),...scriptFamilies.map(([label])=>label)]);
+function automationDetection(request) {
   const verdict=request.cf?.botManagement?.verifiedBot;
   const checked=Number(typeof verdict==='boolean');
-  if(verdict===true)return [1,1,0,0];
-  const agent=(request.headers.get('User-Agent')||'').slice(0,1024);
-  // Prefer explicit names over a substring such as "bot" in a phone model.
-  const search=/\b(?:Googlebot|GoogleOther|Google-InspectionTool|Mediapartners-Google|AdsBot-Google|APIs-Google|Google-Read-Aloud|bingbot|bingpreview|DuckDuckBot|DuckAssistBot|Applebot|Baiduspider|PetalBot|YandexBot|Slurp|Qwantbot|MojeekBot|Bravebot)\b/i;
-  const crawlers=/\b(?:bot|crawler|spider|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User|Bytespider|CCBot|archive\.org_bot|ia_archiver|AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot|Amazonbot)\b/i;
-  const previews=/\b(?:facebookexternalhit|meta-externalagent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|Pinterestbot|SkypeUriPreview)\b/i;
-  if(search.test(agent)||crawlers.test(agent)||previews.test(agent))
-    return [checked,0,1,0];
-  if(/\b(?:HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Chrome-Lighthouse|Lighthouse|python-requests|python-httpx|Python-urllib|node-fetch|Go-http-client|curl|wget|Scrapy)\b/i.test(agent))
-    return [checked,0,0,1];
-  return [checked,0,0,0];
+  // Drop contact URLs so a documentation link cannot supply the declared name.
+  const agent=(request.headers.get('User-Agent')||'').slice(0,1024).replace(/https?:\/\/[^\s;)]+/gi,'');
+  const crawler=crawlerFamilies.find(([,pattern])=>pattern.test(agent));
+  const client=crawler || scriptFamilies.find(([,pattern])=>pattern.test(agent));
+  // A verified bot verdict applies to the request. The displayed family
+  // remains a software declaration, even for a verified bot.
+  if(verdict===true)return {signal:[1,1,0,0],family:client?.[0]||unnamedBot};
+  if(crawler)return {signal:[checked,0,1,0],family:crawler[0]};
+  if(client)return {signal:[checked,0,0,1],family:client[0]};
+  return {signal:[checked,0,0,0],family:null};
+}
+function automationSignal(request) {
+  return automationDetection(request).signal;
+}
+
+// Only daily tool-wide totals for a fixed family. No tool, source, address,
+// network, geography, version number or request timestamp is stored here.
+const botDaySchema=`CREATE TABLE IF NOT EXISTS bot_days (
+  day TEXT NOT NULL, family TEXT NOT NULL, views INTEGER NOT NULL, verified INTEGER NOT NULL,
+  PRIMARY KEY(day,family)) WITHOUT ROWID`;
+function botTally(db,day,detection) {
+  if(!botFamilies.has(detection?.family))return [];
+  return [db.prepare(botDaySchema),
+    db.prepare(`INSERT INTO bot_days(day,family,views,verified) VALUES(?,?,1,?)
+      ON CONFLICT(day,family) DO UPDATE SET views=views+1,verified=verified+excluded.verified`)
+      .bind(day,detection.family,Number(detection.signal[1]===1))];
+}
+async function readBotDays(db,start,end) {
+  const result=await db.batch([db.prepare(botDaySchema),
+    db.prepare(`SELECT day,family,views,verified FROM bot_days WHERE day BETWEEN ? AND ?
+      ORDER BY day,views DESC,family`).bind(start,end)]);
+  return result[1].results.filter(row=>botFamilies.has(row.family));
 }
 const signalColumns='measured INTEGER NOT NULL, checked INTEGER NOT NULL, verified INTEGER NOT NULL, declared INTEGER NOT NULL, automated INTEGER NOT NULL';
 const incrementSignals='measured=measured+1,checked=checked+excluded.checked,verified=verified+excluded.verified,declared=declared+excluded.declared,automated=automated+excluded.automated';
@@ -586,7 +646,7 @@ function signalMaintenance(db,minute) {
 // Independent rotating 65,536-bit maps for tool traffic across the site.
 // u marks any covered address, f any flagged load. A shared address may
 // do both. No tool ID, country, network or client details enter this store.
-async function recordAutomation(db,now,addr,secret,signal) {
+async function recordAutomation(db,now,addr,secret,signal,detection=null) {
   const minute=Math.floor(now.getTime()/minuteMs),day=Math.floor(minute/minutesPerDay);
   const key=await cohortKey(secret);
   const flagged=signal[1]||signal[2]||signal[3];
@@ -604,6 +664,7 @@ async function recordAutomation(db,now,addr,secret,signal) {
   const params=words.flatMap(row=>row.flatMap((v,i)=>i%2?[v]:['$.'+v,'$.'+v]));
   await db.batch([
     ...signalMaintenance(db,minute),
+    ...botTally(db,dayOf(now),detection),
     db.prepare(`INSERT INTO automation_minutes(minute,measured,checked,verified,declared,automated,a,b,c)
       VALUES(?,1,?,?,?,?,${initial},${initial},${initial})
       ON CONFLICT(minute) DO UPDATE SET ${incrementSignals},${update}`)
@@ -690,6 +751,91 @@ async function readSources(db,start,end) {
   return rows[1].results;
 }
 
+// A separate traffic series keeps pageviews without recognised automation.
+// It has its own start time and reach maps. Never subtract two unique estimates:
+// one address can make both ordinary and automated requests in a window.
+function screenedMaintenance(db,minute) {
+  return [
+    db.prepare('CREATE TABLE IF NOT EXISTS screening_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'),
+    ...['day','minute'].map(unit=>db.prepare(`CREATE TABLE IF NOT EXISTS screened_${unit}s (
+      ${unit} ${unit==='day'?'TEXT':'INTEGER'} NOT NULL, tool TEXT NOT NULL, experiment TEXT NOT NULL,
+      measured INTEGER NOT NULL, total INTEGER NOT NULL,
+      PRIMARY KEY(${unit},tool,experiment)) WITHOUT ROWID`)),
+    db.prepare('DELETE FROM screened_minutes WHERE minute<?').bind(minute-48*60)
+  ];
+}
+async function recordScreened(db,row,now,addr,secret,clear) {
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const batch=screenedMaintenance(db,minute);
+  batch.push(db.prepare(`INSERT INTO screening_start(id,first_minute) VALUES(1,?)
+    ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute
+    WHERE excluded.first_minute<first_minute`).bind(minute));
+  for(const unit of ['day','minute']) {
+    batch.push(db.prepare(`INSERT INTO screened_${unit}s(${unit},tool,experiment,measured,total)
+      VALUES(?,?,?,1,?) ON CONFLICT(${unit},tool,experiment)
+      DO UPDATE SET measured=measured+1,total=total+excluded.total`)
+      .bind(unit==='day'?dayOf(now):minute,row.tool,row.experiment,Number(clear)));
+  }
+  // A flagged view still expires old marks, but never adds an address.
+  batch.push(...await reachStatements(db,row,now,clear?addr:null,secret,true));
+  await db.batch(batch);
+}
+
+// Daily tool-wide segments, independent from the tool ranking and bot names.
+// A separate map per segment allows a minimum of five estimated addresses
+// before disclosing any geography or network breakdown. Marks are never
+// exported and are cleared on the first later tool measurement or daily read.
+const segmentNames=['clear','access','canada','canadaAccess'];
+function audienceMaintenance(db,day) {
+  return [
+    db.prepare(`CREATE TABLE IF NOT EXISTS audience_days (
+      day TEXT NOT NULL, segment TEXT NOT NULL, views INTEGER NOT NULL,
+      occupied INTEGER NOT NULL, marks TEXT, PRIMARY KEY(day,segment)) WITHOUT ROWID`),
+    db.prepare("CREATE INDEX IF NOT EXISTS current_audience_marks ON audience_days(day) WHERE marks IS NOT NULL"),
+    db.prepare("UPDATE audience_days SET marks=NULL WHERE day<? AND marks IS NOT NULL").bind(day)
+  ];
+}
+async function recordAudience(db,day,addr,secret,clear,canadian,access) {
+  const batch=audienceMaintenance(db,day);
+  batch.push(db.prepare(`INSERT INTO audience_days(day,segment,views,occupied,marks)
+    VALUES(?,'measured',1,0,NULL) ON CONFLICT(day,segment) DO UPDATE SET views=views+1`).bind(day));
+  if(clear) {
+    const key=await cohortKey(secret);
+    const include=[true,access,canadian,canadian&&access];
+    for(const [i,group] of segmentNames.entries()) {
+      if(!include[i])continue;
+      const bit=await cohortBin(key,'audience-v1|'+day+'|'+group+'|'+addr);
+      const word='w'+(bit>>>5), mask=2**(bit%32);
+      batch.push(db.prepare(`INSERT INTO audience_days(day,segment,views,occupied,marks)
+          VALUES(?,?,1,1,json_object(?,?))
+        ON CONFLICT(day,segment) DO UPDATE SET views=views+1,
+          occupied=occupied+CASE WHEN (coalesce(json_extract(marks,?),0) & ?)=0 THEN 1 ELSE 0 END,
+          marks=json_set(marks,?,coalesce(json_extract(marks,?),0) | ?)
+        WHERE marks IS NOT NULL`).bind(day,group,word,mask,'$.'+word,mask,'$.'+word,'$.'+word,mask));
+    }
+  }
+  await db.batch(batch);
+}
+async function readAudience(db,start,end) {
+  const res=await db.batch([...audienceMaintenance(db,end),db.prepare(`
+    SELECT day,segment,views,occupied FROM audience_days
+    WHERE day BETWEEN ? AND ? AND (segment IN ('measured','clear') OR occupied>=5)
+    ORDER BY day`).bind(start,end)]);
+  const days=new Map();
+  for(const {day,segment,views,occupied} of res.at(-1).results) {
+    if(!days.has(day))days.set(day,{day,measured:0,clear:0,access:null,canada:null,canadaAccess:null,
+      unique:{clear:0,access:null,canada:null,canadaAccess:null}});
+    const r=days.get(day);
+    if(segment==='measured')r.measured=views;
+    else if(segmentNames.includes(segment)){
+      r[segment]=views;
+      r.unique[segment]=occupied>6553?null:occupied;
+    }
+  }
+  return {audienceDays:[...days.values()].map(({unique,...counts})=>counts),
+    ...(start===end?{audience:days.get(end)||null}:{})};
+}
+
 async function countEvent(db,row,now) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const fields=[row.tool,row.experiment,row.variant,row.type];
@@ -744,13 +890,23 @@ function hourlySeries(rows,slotMinutes) {
 async function stats(db,url,now,secret) {
   const range=trafficWindow(url,now);
   if (!range) return errorResponse(400,'Choose one supported reporting period.');
+  const modes=url.searchParams.getAll('traffic');
+  if(modes.length>1 || (modes.length && modes[0]!=='clear'))return errorResponse(400,'Unknown traffic filter.');
+  const filtered=modes[0]==='clear';
   const rolling='hours' in range;
   const start=rolling ? Date.parse(range.from)/minuteMs : range.from;
   const end=rolling ? Date.parse(range.through)/minuteMs : range.through;
-  const source=rolling ? 'count_minutes WHERE minute>=? AND minute<?' : 'counts WHERE day BETWEEN ? AND ?';
+  const dimension=rolling ? 'minute' : 'day';
+  const bounds=rolling ? ' WHERE minute>=? AND minute<?' : ' WHERE day BETWEEN ? AND ?';
+  const original=(rolling?'count_minutes':'counts')+bounds;
+  const screened='screened_'+dimension+'s';
+  const source=filtered ? `(SELECT ${dimension},tool,experiment,total,'pageview' AS type,'' AS variant
+    FROM ${screened} WHERE total>0)`+bounds : original;
   const run=sql=>db.prepare(sql).bind(start,end);
   const slotMinutes=range.hours<=2 ? 5 : range.hours<=12 ? 15 : 60;
+  const minute=Math.floor(now.getTime()/minuteMs);
   const maintenance=rolling ? recentMaintenance(db,end) : [];
+  if(filtered)maintenance.push(...screenedMaintenance(db,minute));
   // Same lifetime population as the public /total. Keep unnamed site pages,
   // retired tools and older daily records. Never add the minute copy to it.
   const outside=rolling ? "NULL" : "COALESCE(SUM(CASE WHEN day BETWEEN ? AND ? THEN 0 ELSE total END),0)";
@@ -762,7 +918,6 @@ async function stats(db,url,now,secret) {
   // dates, compare yesterday with the day before, excluding today in progress.
   const split=rolling ? start+(end-start)/2 : dayOf(new Date(now.getTime()-dayMs));
   const prior=rolling ? start : dayOf(new Date(now.getTime()-2*dayMs));
-  const dimension=rolling ? 'minute' : 'day';
   // Reuse the compact, existing per-minute totals. Exclude the shared site
   // bucket, which can have multiple named page rows in a single minute.
   const timeline=rolling ? "CASE WHEN tool='site' THEN NULL ELSE json_group_object(minute,total) END" : "NULL";
@@ -780,32 +935,41 @@ async function stats(db,url,now,secret) {
     run("SELECT experiment,variant,tool,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant,tool ORDER BY experiment,variant,tool"),
     run("SELECT experiment id,SUM(total) views FROM "+source+" AND tool='site' AND type='pageview' AND experiment<>'' GROUP BY experiment ORDER BY views DESC,experiment"),
     db.prepare("SELECT COUNT(*) count FROM reports WHERE status='open'"),
-    db.prepare(rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
-    rolling ? lifetime : lifetime.bind(start,end),
+    db.prepare(filtered ? "SELECT MIN(first_minute) first FROM screening_start" :
+      rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
+    filtered ? db.prepare(`SELECT (SELECT coalesce(SUM(total),0) FROM ${original} AND type='pageview') recorded,
+      coalesce(SUM(measured),0) measured,coalesce(SUM(total),0) included FROM ${screened}${bounds}`).bind(start,end,start,end)
+      : rolling ? lifetime : lifetime.bind(start,end),
   ]);
   const [tools,trend,experiments,cards,sitePages,reportCount,coverage,all]=results.slice(maintenance.length);
-  const first=coverage.results[0].first;
+  const stamp=coverage.results[0].first;
+  const began=filtered && stamp!==null?new Date(stamp*minuteMs).toISOString():null;
+  const first=began && !rolling?began.slice(0,10):stamp;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
-  const minute=Math.floor(now.getTime()/minuteMs);
   const extra={};
-  if (!rolling) {
+  if(filtered) {
+    extra.screening={...all.results[0],began,requestedAt:now.toISOString()};
+  } else if (!rolling) {
+    extra.botDays=await readBotDays(db,start,end).catch(()=>null);
+    Object.assign(extra,await readAudience(db,start,end).catch(()=>({audienceDays:null,audience:null})));
     extra.sources=await readSources(db,start,end).catch(()=>null);
     Object.assign(extra,await readOrigins(db,start,end).catch(()=>({countries:null,networks:null})));
     extra.automationDays=await readAutomationDays(db,start,end).catch(()=>null);
   }
   if (rolling || range.days===1) {
-    extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
+    if(!filtered)extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
       rolling?end:minute+1,minute).catch(()=>null);
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
-      rolling?end:minute+1,minute,tools.results,secret,extra).catch(()=>null);
+      rolling?end:minute+1,minute,tools.results,secret,extra,filtered).catch(()=>null);
   }
-  const compare=first!==null && first<=prior && (rolling || range.days>=3);
+  const compare=first!==null && first<=prior && (rolling || range.days>=3)
+    && (!filtered || rolling || first<prior);
   const breakdown=tools.results.filter(r=>r.tool!=='site').map(({tool,peak,earlier,later,timeline})=>
     ({tool,peak,...(compare?{earlier,later}:{}),...(rolling?{minutes:JSON.parse(timeline)}:{})}));
   return {body:{...range,available_from,...extra,breakdown,compare,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results.map(({tool,views})=>({tool,views})),
-    lifetime:{...all.results[0],requestedAt:now.toISOString()},
+    ...(!filtered?{lifetime:{...all.results[0],requestedAt:now.toISOString()}}:{}),
     ...series,sitePages:sitePages.results,experiments:experiments.results,cards:cards.results}};
 }
 
@@ -1021,10 +1185,15 @@ async function handle(request,env,ctx) {
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   await countEvent(db,row,now);
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
-    const work=[recordOrigins(db,dayOf(now),request.cf?.country,networkGroup(request.cf?.asn),env.TOOL_REACH_KEY)];
+    const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
     const addr=request.headers.get('CF-Connecting-IP');
-    if(addr && !reachExcluded.has(row.tool))
-      work.push(recordAutomation(db,now,addr,env.TOOL_REACH_KEY,automationSignal(request)));
+    const detection=automationDetection(request),clear=detection.family===null;
+    const work=[recordOrigins(db,dayOf(now),request.cf?.country,network,secret),
+      recordScreened(db,row,now,addr,secret,clear)];
+    if(addr && !reachExcluded.has(row.tool)) {
+      work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
+        recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));
+    }
     // Independent of pageviews, reach and referrals. Missing coverage stays visible.
     if(ctx?.waitUntil) ctx.waitUntil(Promise.allSettled(work));
     else await Promise.allSettled(work);

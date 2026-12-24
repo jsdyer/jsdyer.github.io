@@ -1,3 +1,4 @@
+import {renderAudience} from './audience.mjs';
 import {renderSignals} from './signals.mjs';
 import {renderReferrals} from './referrals.mjs';
 import {rankingExport} from './traffic-export.mjs';
@@ -347,7 +348,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   const key=el("details");
   key.append(el("summary","How to read this table"),note);
   if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
-  key.append(el("p","Share always uses all tool views in this period. A zero means no pageview arrived for that tool. A dash means no usable measurement."));
+  key.append(el("p","Share always uses all tool views in this period. A zero means no matching pageview was counted for that tool. A dash means no usable measurement."));
   if (report.recent) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
   if(report.hasPulse) {
     key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
@@ -395,6 +396,9 @@ function rollingCoverage(m) {
     fullAt:utc(new Date(first + m.hours*3600000).toISOString())};
 }
 function labelPeriod(m) {
+  return (m.screening?"Detected automation excluded · ":"")+periodName(m);
+}
+function periodName(m) {
   const partial = rollingCoverage(m);
   if (partial) return "Partial · " + partial.label;
   if (m.hours) return hoursLabel(m.hours);
@@ -412,14 +416,14 @@ function showWindow(target, m, today) {
       coverage.append(el("p", "Minute counts began " + utc(m.available_from) + " UTC. The full " + m.hours +
         "-hour window will be available from " + partial.fullAt + " UTC."));
     }
-    coverage.append(el("p", "Earlier views are grouped by day. Today includes all recorded views since midnight UTC. Rolling counts exclude the minute still in progress."));
+    coverage.append(el("p", m.screening ? "Only screened pageviews are included. The current minute is still in progress." : "Earlier views are grouped by day. Today includes all recorded views since midnight UTC. Rolling counts exclude the minute still in progress."));
     const jump = button("Show today (UTC)");
     jump.addEventListener("click", today);
     coverage.append(jump);
   } else if (m.hours) {
     coverage.append(el("p", hoursLabel(m.hours) + " · " + utc(m.from) + " to " + utc(m.through) + " UTC. Excludes the minute still in progress."));
   } else if (m.from) {
-    coverage.append(el("p", m.days === 1 ? "Today · Since midnight UTC on " + m.from + "." : m.from + " through " + m.through + " UTC · Includes today so far."));
+    coverage.append(el("p", m.days === 1 ? (m.screening ? "Today · "+m.from+" UTC so far." : "Today · Since midnight UTC on " + m.from + ".") : m.from + " through " + m.through + " UTC · Includes today so far."));
     if (m.available_from === null) coverage.append(el("strong", "No traffic totals are available yet."));
     else if (m.available_from > m.from) coverage.append(el("strong", "Partial coverage · Counts begin " + utc(m.available_from) + " UTC."));
   }
@@ -436,7 +440,8 @@ function renderTrend(target, metrics, report) {
   const step = rolling ? minutes * 60000 : 86400000;
   const start = metrics.from ? Date.parse(metrics.from) : Date.parse(metrics.through) - (length-1)*step;
   if (!Number.isFinite(start) || !Number.isInteger(length) || length < 1 || length > 365) return;
-  const first = metrics.available_from === null ? Infinity : metrics.available_from ? Date.parse(metrics.available_from) : -Infinity;
+  const first = metrics.screening?.began ? Date.parse(metrics.screening.began) :
+    metrics.available_from === null ? Infinity : metrics.available_from ? Date.parse(metrics.available_from) : -Infinity;
   const counts = new Map(series.map(row => [rolling ? row.slot : row.day, row.views]));
   const rows = Array.from({length}, (_, index) => {
     const at = start + index*step;
@@ -539,7 +544,9 @@ function githubPanel(target, catalog, metrics, session) {
     const repo = repository();
     const project = selected();
     let local = "";
-    if (tool.value === hub) {
+    if (metrics?.screening && !metrics.screening.measured) {
+      local = "No screened traffic available. ";
+    } else if (tool.value === hub) {
       if (Number.isSafeInteger(metrics?.totalViews)) local = number.format(metrics.totalViews) + " CoolCode site and tool views · " + labelPeriod(metrics) + ". ";
     } else if (project?.access === "browser" && metrics) {
       const opens = metrics.tools.find(row => row.tool === project.id)?.views || 0;
@@ -598,7 +605,7 @@ function githubPanel(target, catalog, metrics, session) {
     for (const message of new Set(results.filter(r => r.status === "rejected").map(r => r.reason.message)))
       output.append(el("p", message));
     renderGitHubDays(output, results);
-    output.append(el("p", "GitHub counts unique visitors and cloners separately for the full period. Adding daily uniques can count someone twice. Builds can clone repositories automatically. A clone does not indicate a visit to CoolCode."));
+    output.append(el("p", "A clone makes a local Git copy of the repository. Fetches update an existing copy and are excluded. GitHub counts distinct cloners across the period. One source can clone repeatedly, and automated builds can count. These figures cannot tell you how many people visited CoolCode."));
     load.disabled = false;
     if (!results.some(r => r.status === "fulfilled")) return;
     const referrers = button("Load GitHub referrers"), sources = el("div");
@@ -661,6 +668,10 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   load.type = "submit";
   const controls = el("form", undefined, "stats-toolbar");
   const selector = field("Reporting period", period);
+  const filter = choice([["all","All recorded views"],["clear","Exclude detected automation"]]);
+  filter.setAttribute("aria-label","Traffic filter");
+  const trafficFilter = field("Traffic filter",filter);
+  const filterHelp=el("p","Exclude detected automation removes known crawlers, link previews, headless browsers and scripts from pageviews and estimated reach. Some automation looks like ordinary browsing.","traffic-key");
   const amount = el("input");
   Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
   const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
@@ -674,10 +685,10 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const liveLabel=el("label",undefined,"live-traffic-toggle");
   liveLabel.append(live,liveText);
   const lastTick=el("small","");
-  controls.append(selector, load,liveLabel,lastTick);
+  controls.append(selector, trafficFilter, load,liveLabel,lastTick);
   const notice = status();
   const results = el("div");
-  access.append(controls, hint, notice);
+  access.append(controls, hint, filterHelp, notice);
   const updateGitHub = githubPanel(access, catalog, initialMetrics, session);
   access.append(results);
   publicIssues(root, catalog);
@@ -707,6 +718,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     }
   }
   period.addEventListener("change", selectPeriod);
+  filter.addEventListener("change",()=>refresh());
   controls.addEventListener("submit", event => {
     event.preventDefault();
     applied = period.value === "custom" ? String(amount.valueAsNumber) + unit.value : period.value;
@@ -731,12 +743,19 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     const ticket=serial;
     updating=true;
     try{
-      const metrics=await getMetrics(session,applied);
+      const metrics=await getMetrics(session,applied,filter.value);
       if(ticket!==serial||session.signal.aborted||!live.checked||document.hidden||!old.isConnected||
          old.contains(document.activeElement)||old.querySelector('details[open],button[aria-expanded="true"]'))return;
       const next=section(document.createDocumentFragment(),"Pageviews");
       renderViews(next,metrics);
       old.replaceWith(next);
+      const genre=results.querySelector(".traffic-genres");
+      if(genre && (!metrics.screening || metrics.screening.measured)) {
+        const replacement=section(document.createDocumentFragment(),"Genre usage");
+        replacement.classList.add("traffic-genres");
+        renderGenres(replacement,catalog,metrics,tools);
+        genre.replaceWith(replacement);
+      }
       updateGitHub(metrics);
       lastTick.textContent="Pageviews updated "+new Date().toISOString().slice(11,19)+" UTC";
     }catch(error){
@@ -754,6 +773,17 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
 
   function renderViews(traffic,metrics){
       const report=toolTraffic(metrics,tools);
+      if (metrics.screening) {
+        const {recorded,measured,included,began}=metrics.screening;
+        const box=el("div",undefined,"partial-window");
+        box.append(el("strong",number.format(included)+" pageviews without a recognised automation signal"),
+          el("p",number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
+            number.format(measured-included)+" excluded · "+number.format(recorded-measured)+" unmeasured and left out."),
+          el("p",(began?"Screening began "+utc(began)+" UTC. ":"No screening data yet. ")+
+            "Page and tool totals, graphs, IP estimates and CSV use the same filter. An address with both kinds of activity still counts for its unflagged views. Choose All recorded views for bot names, audience groups and sources."));
+        traffic.append(box);
+        if(!measured){traffic.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));return;}
+      }
       trafficSummary(traffic,report,metrics,()=>{
         period.value="48h";
         selectPeriod();
@@ -769,10 +799,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
       renderTrend(traffic, metrics, report);
-      renderReferrals(traffic, metrics);
-      renderSignals(traffic, metrics);
+      if (!metrics.screening) {
+        renderAudience(traffic, metrics);
+        renderSignals(traffic, metrics);
+        renderReferrals(traffic, metrics);
+      }
       renderTrafficLab(traffic, report, metrics);
-      countCheck(traffic, metrics);
+      if (!metrics.screening) countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
   }
   async function refresh(savedMetrics) {
@@ -782,16 +815,21 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     notice.textContent = "Loading private reports…";
     results.replaceChildren();
     try {
-      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session), savedMetrics ? null : refreshNames()]);
+      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied, filter.value), getReports(session), savedMetrics ? null : refreshNames()]);
       if (serial !== request || session.signal.aborted) return;
       tools.clear();
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
       renderViews(traffic,metrics);
       updateGitHub(metrics);
-      renderGenres(section(results, "Genre usage"), catalog, metrics, tools);
-      const features = section(results, "Featured lineup performance");
-      renderExperiments(features, metrics.experiments, metrics.cards, tools);
+      const genre=section(results, "Genre usage");
+      genre.classList.add("traffic-genres");
+      if (!metrics.screening || metrics.screening.measured) renderGenres(genre,catalog,metrics,tools);
+      else genre.append(el("p","No screened views for this period."));
+      if(!metrics.screening){
+        const features = section(results, "Featured lineup performance");
+        renderExperiments(features, metrics.experiments, metrics.cards, tools);
+      }
       const inbox = section(results, "Site issue inbox");
       inbox.id = "feedback";
       renderInbox(inbox, reports, tools, async (action, id, newStatus) => {
@@ -861,13 +899,20 @@ function renderInbox(target, reports, tools, apply) {
   target.append(list);
 }
 
-export async function getMetrics(session, period) {
+export async function getMetrics(session, period, mode="all") {
   const key = String(period);
   const valid = key === "3m" || (/^[1-9]\d?h$/.test(key) && Number(key.slice(0,-1)) <= 48)
     || (/^[1-9]\d{0,2}$/.test(key) && Number(key) <= 365);
   if (!valid) throw new Error("Unknown reporting period.");
   const query = key.endsWith("h") ? "hours=" + key.slice(0,-1) : key.endsWith("m") ? "months=" + key.slice(0,-1) : "days=" + key;
-  const data = await privateRequest("/admin/stats?" + query, session);
+  if (!["all","clear"].includes(mode)) throw Error("Unknown traffic filter.");
+  const data = await privateRequest("/admin/stats?" + query + (mode==="clear" ? "&traffic=clear" : ""), session);
+  if(mode==="clear"){
+    const f=data.screening;
+    if(!f || ![f.recorded,f.measured,f.included].every(v=>Number.isSafeInteger(v)&&v>=0) ||
+       f.included!==data.totalViews || f.included>f.measured || f.measured>f.recorded)
+      throw Error("Filtered counts are unavailable. Refresh to try again.");
+  }else if(data.screening)throw Error("Unexpected filtered counts. Refresh the report.");
   if ((key.endsWith("h") && data.hours !== Number(key.slice(0,-1))) ||
       (key.endsWith("m") && data.months !== Number(key.slice(0,-1))) ||
       (/^\d+$/.test(key) && data.days !== Number(key))) {

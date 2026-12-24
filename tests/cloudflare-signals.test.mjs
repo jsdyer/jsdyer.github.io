@@ -112,3 +112,106 @@ test('the actual event gate honors privacy, excludes non-tool events, ignores sp
   assert.equal(partial.automation,null);
   assert.equal(partial.networks[0].views,6);
 });
+
+test('the traffic filter rebuilds reach, rankings, totals and coverage from unflagged loads only',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-24T11:20Z')});
+  const {db,sql}=setup(t);
+  const env={DB:db,TOOL_REACH_KEY:secret};
+  const add=async(tool,agent,ip=addr,cf={country:'US',asn:16509})=>{
+    const req=new Request(origin+'/event',{method:'POST',headers:{Origin:origin,'Content-Type':'text/plain',
+      'CF-Connecting-IP':ip,'User-Agent':agent},
+      body:JSON.stringify({type:'pageview',tool,via:'unknown',family:'Trusted',automation:false})});
+    req.cf=cf;
+    assert.equal((await worker.fetch(req,env)).status,204);
+  };
+  const date=new Date().toISOString().slice(0,10);
+  sql.prepare("INSERT INTO counts VALUES(?,'atip','','','pageview',24)").run(date);
+  const get=async q=>(await stats(db,new URL(origin+'/admin/stats?'+q),new Date(),secret)).body;
+  const absent=await get('days=1&traffic=clear');
+  assert.equal(absent.screening.measured,0);
+  assert.equal(absent.totalViews,0);
+  assert.equal(absent.screening.recorded,24);
+  await add('atip','Googlebot/2.1');
+  await add('atip','Mozilla/5.0');
+  await add('atip','Mozilla/5.0');
+  await add('cancon-atlas','Mozilla/5.0');
+  await add('nightfinder','GPTBot/1.0','192.0.2.5');
+  await add('site','bingbot');
+  await add('site','Mozilla/5.0');
+  await add('nightfinder','Mozilla/5.0','192.0.2.6',{botManagement:{verifiedBot:true}});
+  const data=await get('days=1&traffic=clear');
+  assert.deepEqual([data.totalViews,data.screening.measured,data.screening.included,data.screening.recorded],[4,8,4,32]);
+  assert.deepEqual(data.tools.map(r=>[r.tool,r.views]),[['atip',2],['cancon-atlas',1],['site',1]]);
+  assert.equal(data.breadth.total,1);
+  assert.equal(data.breadth.rows.length,2);
+  assert.equal(data.reach.find(r=>r.tool==='atip').estimate,1);
+  assert.equal(data.daily[0].views,4);
+  assert.deepEqual(data.cards,[]);
+  for(const k of ['lifetime','countries','networks','automation','sources','botDays','audience'])assert.ok(!(k in data));
+  const raw=await get('days=1');
+  assert.equal(raw.totalViews,32);
+  assert.deepEqual(raw.botDays.map(r=>r.family).sort(),['GPTBot','Googlebot','Unnamed verified bot']);
+  assert.equal(raw.automation.declared,2);
+  assert.equal(raw.automation.verified,1);
+  assert.equal(raw.audience.measured,6);
+  assert.equal(raw.audience.clear,3);
+  assert.equal(raw.audience.unique.clear,1);
+  assert.equal(raw.audience.canada,null);
+  assert.equal(raw.audience.access,null);
+  assert.equal(raw.audience.canadaAccess,null);
+  assert.equal((await get('days=7&traffic=clear')).totalViews,4);
+  assert.equal((await get('days=7')).audienceDays[0].clear,3);
+  assert.equal((await get('days=7')).audience,undefined);
+  const next=new Date(Date.now()+60000);
+  const rolled=(await stats(db,new URL(origin+'/admin/stats?hours=24&traffic=clear'),next,secret)).body;
+  assert.equal(rolled.hourly.at(-1).views,4);
+  assert.equal(rolled.breadth.total,1);
+  assert.equal(rolled.compare,false);
+  assert.equal(rolled.screening.recorded,8);
+  assert.equal(rolled.available_from,data.screening.began);
+  assert.equal(rolled.breakdown[0].peak,2);
+  for(const q of ['traffic=all','traffic=clear&traffic=clear','traffic=CA']){
+    assert.equal((await stats(db,new URL(origin+'/admin/stats?hours=24&'+q),next,secret)).status,400);
+  }
+  const res=await worker.fetch(new Request(origin+'/admin/stats?traffic=clear&days=1'),env);
+  assert.equal(res.status,401);
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  const future=new Date(next.getTime()+3*86400000);
+  for(const q of ['days=7','hours=48&traffic=clear'])await stats(db,new URL(origin+'/admin/stats?'+q),future,secret);
+  for(const tbl of ['screened_minutes','screened_reach_minutes'])
+    assert.equal(sql.prepare('SELECT count(*) n FROM '+tbl).get().n,0);
+  assert.equal(sql.prepare('SELECT count(*) n FROM audience_days WHERE marks IS NOT NULL').get().n,0);
+  assert.equal(sql.prepare('SELECT sum(total) n FROM screened_days').get().n,4);
+});
+
+test('the Canadian provider segment is day-wide, private until five estimated addresses, and never inferred from a network alone',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-24T11:20Z')});
+  const {db,sql}=setup(t);
+  const send=async(i,country='CA',asn=852,agent='Mozilla/5.0')=>{
+    const req=new Request(origin+'/event',{method:'POST',headers:{Origin:origin,'Content-Type':'text/plain',
+      'CF-Connecting-IP':'192.0.2.'+i,'User-Agent':agent},
+      body:JSON.stringify({type:'pageview',tool:'atip',country:'CA',asn:812})});
+    req.cf={country,asn};
+    assert.equal((await worker.fetch(req,{DB:db,TOOL_REACH_KEY:secret})).status,204);
+  };
+  const read=async days=>(await stats(db,new URL(origin+'/admin/stats?days='+days),new Date(),secret)).body;
+  for(let i=1;i<=4;i++)await send(i);
+  await send(1);
+  await send(2);
+  await send(5,'US');
+  await send(6,'CA',16509);
+  await send(7,'CA',812,'OAI-SearchBot');
+  const a=(await read(1)).audience;
+  assert.deepEqual([a.measured,a.clear,a.access,a.canada,a.canadaAccess],[9,8,7,7,null]);
+  assert.equal(a.unique.canadaAccess,null);
+  assert.equal((await read(7)).audienceDays[0].canadaAccess,null);
+  await send(8);
+  const b=(await read(1)).audience;
+  assert.equal(b.canadaAccess,7);
+  assert.equal(b.unique.canadaAccess,5);
+  assert.equal((await read(7)).audienceDays[0].canadaAccess,7);
+  const rows=sql.prepare('SELECT * FROM audience_days').all();
+  for(const r of rows)assert.deepEqual(Object.keys(r),['day','segment','views','occupied','marks']);
+  for(const text of ['192.0.2.','Mozilla','atip','OAI-SearchBot',secret])assert.ok(!JSON.stringify(rows).includes(text));
+  for(const key of ['marks','occupied','segment'])assert.ok(!JSON.stringify(b).includes(key));
+});
