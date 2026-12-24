@@ -43,6 +43,13 @@ and the same Git commands from the respective repo checkout.
 
 ## Census Lens
 
+For a single-file connection test, use the [direct national ZIP supplied by Statistics Canada](https://www12.statcan.gc.ca/open-gc-ouvert/2021/CSV/98-401-X2021001_eng_CSV.zip).
+Run `python3 scripts/refresh.py --check-001` from the Census Lens checkout or use the
+[read-only GitHub check](https://github.com/jsdyer/census-lens/actions/workflows/check-bulk.yml).
+Read the result in the job summary. A browser challenge is a diagnostic result even
+if the job finishes successfully. The check leaves the public edition and its dates
+unchanged. Routine checks continue through the Census Profile Web Data Service.
+
 Download **all 15** linked ZIPs. These are the exact official bulk-file codes used
 by the collector. A single national ZIP does not replace the full set.
 
@@ -86,8 +93,8 @@ Never commit the raw source archives or `dist/`.
 
 Verify the [Pages workflow](https://github.com/jsdyer/census-lens/actions/workflows/pages.yml)
 and [published status](https://coolcode.ca/census-lens/data/status.json).
-Use a data-only push for publication. The workflow's **Run workflow** button starts
-a new online download and can encounter the same 403 again.
+Use a data-only push for publication. On manual runs of the Pages workflow, selecting
+the full bulk download option starts an online rebuild that can encounter the same 403 again.
 
 ## Lobby Trail
 
