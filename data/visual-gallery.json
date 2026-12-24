@@ -5537,6 +5537,66 @@
       "description": "Replay the December 24 Data Drawer burst. Check the five-minute peak and the separate evidence that points to automated traffic.",
       "action": "Replay this burst",
       "alt": "The chart shows 15 Data Drawer pageviews in one five-minute block, then 301 in the next."
+    },
+    {
+      "id": "lastpayphone",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/lastpayphone/#year=2019&mode=count",
+      "image": "lastpayphone.webp",
+      "project": "Last Payphone",
+      "title": "How many payphones are left in Canada?",
+      "description": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
+      "action": "Count phones",
+      "alt": "The 2019 wall lights up 37 phones for every 100 in 2013."
+    },
+    {
+      "id": "parkencounters",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/parkencounters/#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+      "image": "parkencounters.webp",
+      "project": "Park Encounters",
+      "title": "Which animals keep Parks Canada staff busiest?",
+      "description": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
+      "action": "Compare wildlife",
+      "alt": "Grizzly bear reports took 2,654 staff hours in 2024 compared with 2,099 for elk."
+    },
+    {
+      "id": "adreceipt",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/adreceipt/#year=2023-2024&category=Internet",
+      "image": "adreceipt.webp",
+      "project": "Ad Receipt",
+      "title": "Where does federal advertising money go?",
+      "description": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
+      "action": "Open the receipt",
+      "alt": "A receipt for 2023–24 showing $64.49 of each $100 went to internet advertising."
+    },
+    {
+      "id": "tapechange",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/tapechange/#month=1979-11&mode=ship",
+      "image": "tapechange.webp",
+      "project": "Tape Change",
+      "title": "When did cassettes overtake eight-tracks in Canada?",
+      "description": "In November 1979 factories made more cassettes, but shipped more eight-tracks. Switch measures and play the race through 1988.",
+      "action": "Play the race",
+      "alt": "November 1979 net shipments of eight-tracks and cassettes in thousands on twin decks."
+    },
+    {
+      "id": "cashortap",
+      "group": "money",
+      "kind": "compare",
+      "href": "/cashortap/#year=2025&mode=value",
+      "image": "cashortap.webp",
+      "project": "Cash or Tap",
+      "title": "How often do Canadians pay with cash?",
+      "description": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
+      "action": "Flip the grid",
+      "alt": "Cash accounted for 9.6% of the dollars in the 2025 point-of-sale survey."
     }
   ]
 }

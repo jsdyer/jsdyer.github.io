@@ -69,6 +69,12 @@
     ]
   },
   {
+    "repo": "jsdyer/adreceipt",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/afterthevote",
     "branch": "main",
     "workflows": [],
@@ -1040,6 +1046,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/cashortap",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/ccts-ledger",
@@ -3430,6 +3442,12 @@
     ]
   },
   {
+    "repo": "jsdyer/lastpayphone",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/lastrefill",
     "branch": "main",
     "workflows": [
@@ -4398,6 +4416,12 @@
   },
   {
     "repo": "jsdyer/parcelbench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/parkencounters",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6372,6 +6396,12 @@
       ".github/workflows/collect.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/tapechange",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tariffbench",

@@ -24,6 +24,12 @@
   function openFile(index) {
     const [slug, , edition, question, comparisons] = stories[index];
     press('files', index);
+    if (byId('files').scrollWidth > byId('files').clientWidth) {
+      const rail = byId('files');
+      const chip = rail.children[index];
+      const offset = chip.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+      if (offset < 0 || offset + chip.offsetWidth > rail.clientWidth) rail.scrollLeft += offset - 12;
+    }
     byId('choice').selectedIndex = index;
     byId('edition').textContent = edition;
     byId('question').textContent = question;
@@ -32,15 +38,23 @@
     });
     function draw(view) {
       press('toggle', view);
-      const [metric, names, values, note, title, hash, source, url] =
+      const [metric, names, values, note, title, hash, source, url, unit] =
         comparisons[view];
       const namesOnly = slug === 'screencredits';
-      if (slug === 'householdrewind') document.querySelector('#dd-buried .br-year').textContent = metric;
+      if (!unit && slug === 'householdrewind') document.querySelector('#dd-buried .br-year').textContent = metric;
       const counts = ['crossingcam', 'arrivalclock', 'fireorigin', 'fraudpulse', 'foodlabledger', 'obsiledger'].includes(slug);
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
       chart.replaceChildren();
       function formatValue(value) {
+        if (unit) {
+          const currency = unit === 'money' || unit === 'cad';
+          const suffix = { pct: '%', hours: ' h', bq: ' Bq/kg' }[unit] || '';
+          return (currency ? '$' : '') + value.toLocaleString('en-CA', {
+            minimumFractionDigits: unit === 'cad' ? 2 : 0,
+            maximumFractionDigits: unit === 'cad' ? 2 : 4,
+          }) + suffix;
+        }
         if (slug === 'daybudget') return value + ' min';
         if (slug === 'junkdrawer') return value + '%';
         if (slug === 'householdrewind' || slug === 'dialback') return value.toFixed(1) + '%';

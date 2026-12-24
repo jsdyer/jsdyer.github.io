@@ -958,5 +958,803 @@
         "https://www150.statcan.gc.ca/n1/tbl/csv/22100100-eng.zip"
       ]
     ]
+  ],
+  [
+    "lastpayphone",
+    "Payphones",
+    "CRTC · Large incumbents",
+    "How many payphones are left in Canada?",
+    [
+      [
+        "Phones",
+        [
+          "2013",
+          "2025"
+        ],
+        [
+          84870,
+          13429
+        ],
+        "About 16 per 100. These are national totals. They cannot identify which booths remained.",
+        "Last Payphone",
+        "#year=2025&mode=count",
+        "CRTC",
+        "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Telecommunications%20Overview/English/open-data-local-ld.zip",
+        "number"
+      ],
+      [
+        "Revenue per phone",
+        [
+          "2013",
+          "2025"
+        ],
+        [
+          559.15,
+          96.91
+        ],
+        "Annual revenue per phone in dollars of the day, before expenses.",
+        "Last Payphone",
+        "#year=2025&mode=revenue",
+        "CRTC",
+        "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Telecommunications%20Overview/English/open-data-local-ld.zip",
+        "cad"
+      ]
+    ]
+  ],
+  [
+    "parkencounters",
+    "Park animals",
+    "Parks Canada · 2024",
+    "Which animals keep Parks Canada staff busiest?",
+    [
+      [
+        "Reports",
+        [
+          "Elk",
+          "Grizzly bear"
+        ],
+        [
+          2020,
+          976
+        ],
+        "Reported potential conflicts assigned to staff. Many were minor.",
+        "Park Encounters",
+        "#year=2024&a=Elk&b=Grizzly+Bear&mode=reports",
+        "Parks Canada",
+        "https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/6b12979e-29b0-42fc-babd-d26935b4f0e8/download/pca-number-of-incidents-by-species-2010-2024.csv",
+        "number"
+      ],
+      [
+        "Staff hours",
+        [
+          "Elk",
+          "Grizzly bear"
+        ],
+        [
+          2099,
+          2654
+        ],
+        "Staff logged 555 more hours for grizzlies, despite fewer reports.",
+        "Park Encounters",
+        "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+        "Parks Canada",
+        "https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/ad0d911c-7831-4c9b-b862-93236e88ce37/download/pca-hours-of-staff-time-by-species-2010-2024.csv",
+        "hours"
+      ]
+    ]
+  ],
+  [
+    "adreceipt",
+    "Ad spending",
+    "PSPC · 2023–24 · Agency of Record",
+    "Where does federal advertising money go?",
+    [
+      [
+        "Placements",
+        [
+          "Internet",
+          "Television"
+        ],
+        [
+          39175815.03,
+          10699459.09
+        ],
+        "Internet accounted for $64.49 of every $100 placed through this channel. Production costs are excluded.",
+        "Ad Receipt",
+        "#year=2023-2024&category=Internet",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/placemedia-mediaplace/placemedia-mediaplace.csv",
+        "cad"
+      ],
+      [
+        "Inside internet",
+        [
+          "Search",
+          "Social media"
+        ],
+        [
+          8553474.73,
+          6514748.79
+        ],
+        "Two components of internet placements. Display advertising is also included in the full receipt.",
+        "Ad Receipt",
+        "#year=2023-2024&category=Internet",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/bi1/placemedia-mediaplace/placemedia-mediaplace.csv",
+        "cad"
+      ]
+    ]
+  ],
+  [
+    "tapechange",
+    "Tape decks",
+    "Statistics Canada · November 1979",
+    "When did cassettes overtake eight-tracks in Canada?",
+    [
+      [
+        "Production",
+        [
+          "Eight-tracks",
+          "Cassettes"
+        ],
+        [
+          1536381,
+          1662022
+        ],
+        "Exact production counts in Table 1. The interactive timeline uses the rounded monthly archive.",
+        "Tape Change",
+        "#month=1979-11&mode=made",
+        "Statistics Canada",
+        "https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf",
+        "number"
+      ],
+      [
+        "Net shipments",
+        [
+          "Eight-tracks",
+          "Cassettes"
+        ],
+        [
+          1129025,
+          1054229
+        ],
+        "The same month’s net shipments put eight-tracks ahead. Retail sales were a different measure.",
+        "Tape Change",
+        "#month=1979-11&mode=ship",
+        "Statistics Canada",
+        "https://publications.gc.ca/collections/collection_2018/statcan/47-004/CS47-004-8-11.pdf",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "cashortap",
+    "Cash or tap",
+    "Bank of Canada · Point of sale",
+    "How often do Canadians pay with cash?",
+    [
+      [
+        "Cash purchases",
+        [
+          "2009",
+          "2025"
+        ],
+        [
+          53.7,
+          17.9
+        ],
+        "The share of purchases paid with cash fell by 35.8 percentage points in the payment diaries.",
+        "Cash or Tap",
+        "#year=2025&mode=volume",
+        "Bank of Canada",
+        "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VOLUME_SHARES/csv",
+        "pct"
+      ],
+      [
+        "Cash dollars",
+        [
+          "2009",
+          "2025"
+        ],
+        [
+          22.7,
+          9.6
+        ],
+        "These are shares of the value of purchases. Switching the denominator changes the answer.",
+        "Cash or Tap",
+        "#year=2025&mode=value",
+        "Bank of Canada",
+        "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VALUE_SHARES/csv",
+        "pct"
+      ]
+    ]
+  ],
+  [
+    "aircheckdiary",
+    "TV reruns",
+    "CRTC · October 2026 · Program starts",
+    "How many times was The Littlest Hobo on Canadian TV?",
+    [
+      [
+        "CTVWIL / ASN",
+        [
+          "CTVWIL",
+          "ASN"
+        ],
+        [
+          121,
+          43
+        ],
+        "The Littlest Hobo logged 832 starts across 31 reporting codes. Stations may carry the same feed.",
+        "Aircheck Diary",
+        "across-the-dial/",
+        "CRTC",
+        "https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip",
+        "number"
+      ],
+      [
+        "CKVR / CIVI",
+        [
+          "CKVR",
+          "CIVI"
+        ],
+        [
+          102,
+          99
+        ],
+        "These two codes differed by three recorded starts. Open any entry to inspect its source line.",
+        "Aircheck Diary",
+        "across-the-dial/",
+        "CRTC",
+        "https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "backgrounddose",
+    "Food lab",
+    "Health Canada · Potassium-40 per kilogram",
+    "Which food had more activity per kilogram?",
+    [
+      [
+        "Halifax 2015",
+        [
+          "Plain chips",
+          "Bananas"
+        ],
+        [
+          439.5,
+          163.8
+        ],
+        "Lab activity per kilogram of sampled food. A serving can weigh much less.",
+        "Background Dose",
+        "#food",
+        "Health Canada",
+        "https://open.canada.ca/data/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0/resource/2066f835-1750-46a0-b151-5fed6845de60/download/total-diet-study-radionuclides-results-2000-2020.csv",
+        "bq"
+      ],
+      [
+        "Vancouver 2019",
+        [
+          "Plain chips",
+          "Bananas"
+        ],
+        [
+          502.8727,
+          126.7217
+        ],
+        "The same foods in a different study year and city. Sample measurements cannot determine personal exposure.",
+        "Background Dose",
+        "?round=TDS2019+%C2%B7+Vancouver&first=HH04&second=GG17#food",
+        "Health Canada",
+        "https://open.canada.ca/data/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0/resource/2066f835-1750-46a0-b151-5fed6845de60/download/total-diet-study-radionuclides-results-2000-2020.csv",
+        "bq"
+      ]
+    ]
+  ],
+  [
+    "paperchequetrail",
+    "Returned cheques",
+    "PSPC · Domestic cheque returns",
+    "What happened after Ottawa mailed the cheque?",
+    [
+      [
+        "By program",
+        [
+          "GST/HST credit",
+          "T1 refunds"
+        ],
+        [
+          105433,
+          83644
+        ],
+        "In 2025–26 these were two leading programs for returned cheques. The numbers count returns, not people.",
+        "Paper Cheque Trail",
+        "?trayYear=2025-2026#mail",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/presemission-postissue/presemission-postissue.csv",
+        "number"
+      ],
+      [
+        "By fiscal year",
+        [
+          "2024–25",
+          "2025–26"
+        ],
+        [
+          588977,
+          415496
+        ],
+        "All programs combined. The reported total fell by 173,481 domestic returns.",
+        "Paper Cheque Trail",
+        "?trayYear=2024-2025#mail",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/presemission-postissue/presemission-postissue.csv",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "crownlosses",
+    "Debt decisions",
+    "Public Accounts · 2025–26",
+    "Which category is biggest by number of cases and which is biggest by dollars?",
+    [
+      [
+        "Cases",
+        [
+          "Remissions",
+          "Write-offs"
+        ],
+        [
+          7830198,
+          2183988
+        ],
+        "Remissions accounted for more cases. Switch to dollars and the order flips.",
+        "Crown Losses",
+        "#tab=debt",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/creancerenon-debtforgive/creancerenon-debtforgive.csv",
+        "number"
+      ],
+      [
+        "Dollars",
+        [
+          "Remissions",
+          "Write-offs"
+        ],
+        [
+          110989528,
+          10857812010
+        ],
+        "Write-offs led by amount. Each category has its own legal and accounting meaning.",
+        "Crown Losses",
+        "#tab=debt",
+        "Public Services and Procurement Canada",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/creancerenon-debtforgive/creancerenon-debtforgive.csv",
+        "money"
+      ]
+    ]
+  ],
+  [
+    "sameflight",
+    "Flight complaints",
+    "CTA · Complaints per 100 flights",
+    "What changes when you adjust complaints for the number of flights?",
+    [
+      [
+        "Jan–Mar 2026",
+        [
+          "Flair",
+          "Porter"
+        ],
+        [
+          11.5,
+          3.7
+        ],
+        "Rates use the number of flights operated. The same quarter can be revised in a later edition.",
+        "Same Flight",
+        "?quarter=2026-03&edition=2026-06#rates",
+        "Canadian Transportation Agency",
+        "https://otc-cta.gc.ca/eng/air-travel-complaints-100-flights-airline-july-2025-june-2026",
+        "number"
+      ],
+      [
+        "Apr–Jun 2026",
+        [
+          "Flair",
+          "Porter"
+        ],
+        [
+          6.2,
+          1.5
+        ],
+        "Both rates fell in the June 2026 edition. A complaint can cover multiple issues.",
+        "Same Flight",
+        "?quarter=2026-06&edition=2026-06#rates",
+        "Canadian Transportation Agency",
+        "https://otc-cta.gc.ca/eng/air-travel-complaints-100-flights-airline-july-2025-june-2026",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "rainbarrel",
+    "Rain storage",
+    "Statistics Canada · Households · 2023",
+    "Who had a barrel or cistern?",
+    [
+      [
+        "Calgary / Vancouver",
+        [
+          "Calgary",
+          "Vancouver"
+        ],
+        [
+          26,
+          6
+        ],
+        "Share of households with a rain barrel or cistern, by metro area.",
+        "Rain Barrel",
+        "?surveyYear=2023&reveal=1#survey",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/38100282-eng.zip",
+        "pct"
+      ],
+      [
+        "Halifax / Canada",
+        [
+          "Halifax",
+          "Canada"
+        ],
+        [
+          14,
+          14
+        ],
+        "Halifax matched the national estimate. The roof simulator uses a separate rainfall record.",
+        "Rain Barrel",
+        "?surveyYear=2023&areaa=Halifax%2C+Nova+Scotia&areab=Canada&reveal=1#survey",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/38100282-eng.zip",
+        "pct"
+      ]
+    ]
+  ],
+  [
+    "cinematrail",
+    "Two tickets",
+    "Statistics Canada · Two average admissions",
+    "Would $15 buy two tickets at the drive-in?",
+    [
+      [
+        "2003–04",
+        [
+          "Regular",
+          "Drive-in"
+        ],
+        [
+          14.9,
+          15.08
+        ],
+        "At average prices, $15 covered the indoor pair with ten cents left over.",
+        "Cinema Trail",
+        "box-office/#season=2003%2F2004&venue=outdoor&cash=1500&torn=yes",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/21100142-eng.zip",
+        "cad"
+      ],
+      [
+        "2004–05",
+        [
+          "Regular",
+          "Drive-in"
+        ],
+        [
+          14.94,
+          14.04
+        ],
+        "The next year both pairs fit the budget. The drive-in was 90 cents cheaper.",
+        "Cinema Trail",
+        "box-office/#season=2004%2F2005&venue=outdoor&cash=1500&torn=yes",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/21100142-eng.zip",
+        "cad"
+      ]
+    ]
+  ],
+  [
+    "tripbrief",
+    "Lost passports",
+    "Global Affairs · Replacement passports",
+    "Where did Canadian missions issue the most replacements for lost or stolen passports?",
+    [
+      [
+        "2025–26",
+        [
+          "United States",
+          "Italy"
+        ],
+        [
+          1808,
+          958
+        ],
+        "Passports issued abroad for lost or stolen documents. Destination totals depend in part on traveller numbers.",
+        "Trip Brief",
+        "#passports",
+        "Global Affairs Canada",
+        "https://international.canada.ca/en/global-affairs/corporate/reports/consular/data-2025-2026",
+        "number"
+      ],
+      [
+        "Italy",
+        [
+          "2024–25",
+          "2025–26"
+        ],
+        [
+          1322,
+          958
+        ],
+        "A comparison using the replacement measure in both reports. The explorer links to each edition.",
+        "Trip Brief",
+        "?report=2025-2026#passports",
+        "Global Affairs Canada",
+        "https://international.canada.ca/en/global-affairs/corporate/reports/consular/data-2024-2025",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "whichbin",
+    "Black carts",
+    "Calgary · 2025 · Share by weight",
+    "How much of a garbage bag was food?",
+    [
+      [
+        "Food waste",
+        [
+          "Avoidable",
+          "Unavoidable"
+        ],
+        [
+          21.64,
+          6.75
+        ],
+        "Together these would weigh about 2.84 kg in a representative 10 kg bag.",
+        "Which Bin?",
+        "#audit",
+        "City of Calgary",
+        "https://data.calgary.ca/api/v3/views/srfq-uy2x/export.csv",
+        "pct"
+      ],
+      [
+        "Two other materials",
+        [
+          "Diapers",
+          "Soiled papers"
+        ],
+        [
+          8.05,
+          6.53
+        ],
+        "The audit sorts 75 materials by weight. Try sorting them into the right bins.",
+        "Which Bin?",
+        "?kg=10&guess=15&material=75&sort=1#audit",
+        "City of Calgary",
+        "https://data.calgary.ca/api/v3/views/srfq-uy2x/export.csv",
+        "pct"
+      ]
+    ]
+  ],
+  [
+    "householdrewind",
+    "VCRs and games",
+    "Canada · Boys aged 13 · 1998",
+    "Tapes or games? Guess 1990s screen time.",
+    [
+      [
+        "10+ hours a week",
+        [
+          "VCR movies",
+          "Games"
+        ],
+        [
+          3,
+          14
+        ],
+        "Survey respondents could do both activities. The percentages are separate answers.",
+        "Household Rewind",
+        "tapes-vs-games/#geo=Canada&year=1998&sex=Males&age=13+years&band=5&show=1",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/13100193-eng.zip",
+        "pct"
+      ],
+      [
+        "1–3 hours a week",
+        [
+          "VCR movies",
+          "Games"
+        ],
+        [
+          46,
+          26
+        ],
+        "The result flips in the shorter weekly time band.",
+        "Household Rewind",
+        "tapes-vs-games/#geo=Canada&year=1998&sex=Males&age=13+years&band=2&show=1",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/13100193-eng.zip",
+        "pct"
+      ]
+    ]
+  ],
+  [
+    "parkingledger",
+    "Parking tickets",
+    "Vancouver · Ticket entries by block",
+    "Which Vancouver blocks had the most tickets?",
+    [
+      [
+        "2025",
+        [
+          "800 Richards",
+          "900 Canada Place"
+        ],
+        [
+          17625,
+          5961
+        ],
+        "The two busiest blocks by recorded entries. The file cannot tell us how many cars parked on either block.",
+        "Parking Ledger",
+        "?street=RICHARDS+ST&block=800&vanYear=2025&compare=2024#vancouver",
+        "City of Vancouver",
+        "https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/",
+        "number"
+      ],
+      [
+        "2024",
+        [
+          "800 Richards",
+          "800 Homer"
+        ],
+        [
+          16447,
+          3153
+        ],
+        "Richards also led a year earlier. The second-place block was different.",
+        "Parking Ledger",
+        "?street=RICHARDS+ST&block=800&vanYear=2024&compare=2025#vancouver",
+        "City of Vancouver",
+        "https://opendata.vancouver.ca/explore/dataset/parking-tickets-2020-2025/",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "streetworkdiary",
+    "Pothole claims",
+    "Edmonton · 2013",
+    "What happened to all those pothole claims?",
+    [
+      [
+        "Claims",
+        [
+          "March",
+          "April"
+        ],
+        [
+          340,
+          624
+        ],
+        "The city reported 284 more claims in April. The file gives monthly totals without individual claim histories.",
+        "Streetwork Diary",
+        "?payoutMonth=2013-03&payoutBy=reported#potholes",
+        "City of Edmonton",
+        "https://data.edmonton.ca/api/v3/views/t2dn-x2z2/export.csv",
+        "number"
+      ],
+      [
+        "Paid",
+        [
+          "March",
+          "April"
+        ],
+        [
+          98843.77,
+          188478.01
+        ],
+        "The dollar figure covers recorded payouts. The calendar also lets you compare the number of payouts.",
+        "Streetwork Diary",
+        "?payoutMonth=2013-04&payoutBy=cents#potholes",
+        "City of Edmonton",
+        "https://data.edmonton.ca/api/v3/views/t2dn-x2z2/export.csv",
+        "cad"
+      ]
+    ]
+  ],
+  [
+    "libraryworkbench",
+    "Library queues",
+    "Edmonton · Riverbend list · April 5, 2019",
+    "What were Edmonton library users waiting to read?",
+    [
+      [
+        "Non-fiction",
+        [
+          "Becoming",
+          "21 Lessons"
+        ],
+        [
+          727,
+          202
+        ],
+        "The list shows holds for Michelle Obama’s Becoming and Yuval Noah Harari’s 21 Lessons for the 21st Century.",
+        "Library Workbench",
+        "edmonton-holds/",
+        "City of Edmonton",
+        "https://data.edmonton.ca/api/v3/views/qdgm-hex6/export.csv",
+        "number"
+      ],
+      [
+        "Fiction",
+        [
+          "The Perfect Girlfriend",
+          "The Seven Deaths"
+        ],
+        [
+          172,
+          124
+        ],
+        "Two other titles on that date. The second is The Seven Deaths of Evelyn Hardcastle. Gaps in dates prevent a continuous waiting-time estimate.",
+        "Library Workbench",
+        "edmonton-holds/",
+        "City of Edmonton",
+        "https://data.edmonton.ca/api/v3/views/qdgm-hex6/export.csv",
+        "number"
+      ]
+    ]
+  ],
+  [
+    "beachsheet",
+    "Beach crowds",
+    "Nova Scotia · Lifeguard counts",
+    "Which beach drew the biggest crowd?",
+    [
+      [
+        "2023",
+        [
+          "Rainbow Haven",
+          "Queensland"
+        ],
+        [
+          22786,
+          12883
+        ],
+        "Daily high counts are added over the season. People can appear on more than one day.",
+        "Beach Sheet",
+        "?shore=Queensland&summer=2023&standings=1#crowds",
+        "Province of Nova Scotia",
+        "https://data.novascotia.ca/api/v3/views/ak4w-ymqm/export.csv",
+        "number"
+      ],
+      [
+        "2022",
+        [
+          "Rainbow Haven",
+          "Queensland"
+        ],
+        [
+          24018,
+          16579
+        ],
+        "Counts were higher at both beaches the preceding summer. The file ends in 2023.",
+        "Beach Sheet",
+        "?shore=Queensland&summer=2022&standings=1#crowds",
+        "Province of Nova Scotia",
+        "https://data.novascotia.ca/api/v3/views/ak4w-ymqm/export.csv",
+        "number"
+      ]
+    ]
   ]
 ]

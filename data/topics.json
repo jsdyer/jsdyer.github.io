@@ -182,6 +182,12 @@
         "tool": "obsiledger",
         "label": "How many complaints did OBSI open for my bank?",
         "help": "Compare annual firm figures and copy a citation with the PDF page. Search example cases by topic."
+      },
+      {
+        "tool": "cashortap",
+        "label": "How often do Canadians pay with cash?",
+        "help": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
+        "selection": "#year=2025&mode=value"
       }
     ]
   },
@@ -1713,6 +1719,12 @@
         "record": "bc-recreation-campsites",
         "label": "Which B.C. recreation sites list defined campsites?",
         "help": "Search named recreation sites by district and check the official site record for directions, fees and closures."
+      },
+      {
+        "tool": "parkencounters",
+        "label": "Which animals keep Parks Canada staff busiest?",
+        "help": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
+        "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours"
       }
     ]
   },
@@ -4147,6 +4159,12 @@
         "label": "Does every contract mentioning Copilot buy software?",
         "help": "Pick a supplier and read the filing in both languages. Look for the Australian music event, then follow a software contract through its amendments.",
         "preview": "cloud-ledger"
+      },
+      {
+        "tool": "adreceipt",
+        "label": "Where does federal advertising money go?",
+        "help": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
+        "selection": "#year=2023-2024&category=Internet"
       }
     ]
   },
@@ -4613,6 +4631,12 @@
         "label": "How big was country radio in Saskatchewan?",
         "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
         "selection": "#place=sk&year=2007&format=country"
+      },
+      {
+        "tool": "tapechange",
+        "label": "When did cassettes overtake eight-tracks in Canada?",
+        "help": "In November 1979 factories made more cassettes, but shipped more eight-tracks. Switch measures and play the race through 1988.",
+        "selection": "#month=1979-11&mode=ship"
       }
     ]
   },
@@ -4702,6 +4726,12 @@
         "label": "Did Apollo 11’s computers share identical files?",
         "help": "Select the striped section of the chart to find filenames common to the command and lunar modules. Open both copies of one file and look for a difference.",
         "preview": "lostcode"
+      },
+      {
+        "tool": "lastpayphone",
+        "label": "How many payphones are left in Canada?",
+        "help": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
+        "selection": "#year=2019&mode=count"
       }
     ]
   },
@@ -4901,7 +4931,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 24 questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 43 questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -5055,6 +5085,125 @@
         "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
         "preview": "dialback",
         "selection": "#place=sk&year=2007&format=country"
+      },
+      {
+        "tool": "lastpayphone",
+        "label": "How many payphones are left in Canada?",
+        "help": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
+        "selection": "#year=2019&mode=count",
+        "preview": "lastpayphone"
+      },
+      {
+        "tool": "parkencounters",
+        "label": "Which animals keep Parks Canada staff busiest?",
+        "help": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
+        "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+        "preview": "parkencounters"
+      },
+      {
+        "tool": "adreceipt",
+        "label": "Where does federal advertising money go?",
+        "help": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
+        "selection": "#year=2023-2024&category=Internet",
+        "preview": "adreceipt"
+      },
+      {
+        "tool": "tapechange",
+        "label": "When did cassettes overtake eight-tracks in Canada?",
+        "help": "In November 1979 factories made more cassettes, but shipped more eight-tracks. Switch measures and play the race through 1988.",
+        "selection": "#month=1979-11&mode=ship",
+        "preview": "tapechange"
+      },
+      {
+        "tool": "cashortap",
+        "label": "How often do Canadians pay with cash?",
+        "help": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
+        "selection": "#year=2025&mode=value",
+        "preview": "cashortap"
+      },
+      {
+        "tool": "aircheckdiary",
+        "label": "How many times was The Littlest Hobo on Canadian TV?",
+        "help": "In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. Select ASN and pick any day to inspect the filed line. A shared feed can appear on many codes.",
+        "example": "across-the-dial/"
+      },
+      {
+        "tool": "backgrounddose",
+        "label": "Which food had more activity per kilogram?",
+        "help": "Guess which food had more potassium-40 activity. In Halifax in 2015 plain chips measured 439.5 Bq/kg and bananas 163.8 Bq/kg. Try another city or select two other foods.",
+        "selection": "#food"
+      },
+      {
+        "tool": "paperchequetrail",
+        "label": "What happened after Ottawa mailed the cheque?",
+        "help": "Inspect returned, cancelled and replacement cheque attempts by fiscal month and switch between count and face value.",
+        "selection": "?trayYear=2025-2026#mail"
+      },
+      {
+        "tool": "crownlosses",
+        "label": "Which category is biggest by number of cases and which is biggest by dollars?",
+        "help": "Rank four federal debt decisions by cases or dollars and inspect the approval columns behind each bar.",
+        "selection": "#tab=debt"
+      },
+      {
+        "tool": "sameflight",
+        "label": "What changes when you adjust complaints for the number of flights?",
+        "help": "Compare complaint rates for two airlines over four quarters and inspect revisions across three published editions.",
+        "selection": "#rates"
+      },
+      {
+        "tool": "rainbarrel",
+        "label": "Who had a barrel or cistern?",
+        "help": "In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator.",
+        "selection": "#survey"
+      },
+      {
+        "tool": "cinematrail",
+        "label": "Would $15 buy two tickets at the drive-in?",
+        "help": "At the ticket window, try $15 in 2003–04. The national average left 10 cents at an indoor theatre. At a drive-in, you were 8 cents short.",
+        "example": "box-office/"
+      },
+      {
+        "tool": "tripbrief",
+        "label": "Where did Canadian missions issue the most replacements for lost or stolen passports?",
+        "help": "Flip destination stamps and compare matching passport measures across three annual consular reports.",
+        "selection": "#passports"
+      },
+      {
+        "tool": "whichbin",
+        "label": "How much of a garbage bag was food?",
+        "help": "Try the separate Calgary challenge. Applying the 2025 sample mix to a 10 kg bag gives 2.84 kg of food. Sort a material using Calgary’s recorded destinations.",
+        "selection": "#audit"
+      },
+      {
+        "tool": "householdrewind",
+        "label": "Tapes or games? Guess 1990s screen time.",
+        "help": "Play Tapes vs. games. Among Canadian 13-year-old boys in 1998, 14% reported at least ten hours a week of computer games and 3% reported that much time watching VCR movies.",
+        "example": "tapes-vs-games/"
+      },
+      {
+        "tool": "parkingledger",
+        "label": "Which Vancouver blocks had the most tickets?",
+        "help": "Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections.",
+        "selection": "#vancouver"
+      },
+      {
+        "tool": "streetworkdiary",
+        "label": "What happened to all those pothole claims?",
+        "help": "Roll through Edmonton’s 60-month pothole calendar and switch between claims, payouts and dollars.",
+        "selection": "#potholes"
+      },
+      {
+        "tool": "libraryworkbench",
+        "label": "What were Edmonton library users waiting to read?",
+        "help": "At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates.",
+        "example": "edmonton-holds/"
+      },
+      {
+        "tool": "beachsheet",
+        "label": "Which beach drew the biggest crowd?",
+        "help": "Pick a Nova Scotia beach and guess its rank. In 2023 Martinique ranked third with a count of 12,035. Slide back to see earlier summers. Repeat visitors can count more than once.",
+        "selection": "#crowds"
       }
     ]
   },

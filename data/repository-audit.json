@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-24T19:59:20+00:00",
+  "checked_at": "2026-12-24T20:55:02+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 518,
-  "public_repositories": 525,
+  "catalogue_tools": 523,
+  "public_repositories": 535,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 509,
+  "listed_source_repositories": 514,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -14,6 +14,7 @@
     "accountcheck",
     "achievementatlas",
     "addresschronicle",
+    "adreceipt",
     "afterthevote",
     "aidatlas",
     "aircheckdiary",
@@ -44,6 +45,7 @@
     "bankfamily",
     "bankrates",
     "basketmath",
+    "bbsatlas",
     "bcplacenames",
     "beachsheet",
     "benchmarkwalk",
@@ -84,6 +86,7 @@
     "cardreceipt",
     "carecompass",
     "carehomeatlas",
+    "cashortap",
     "ccts-ledger",
     "census-lens",
     "certtrail",
@@ -142,6 +145,7 @@
     "diagrambench",
     "dialback",
     "dincompare",
+    "directorydays",
     "disasterdiary",
     "disclosureatlas",
     "dispatchledger",
@@ -263,6 +267,7 @@
     "langleychanges",
     "langleytrades",
     "lastmilepercentile",
+    "lastpayphone",
     "lastrefill",
     "launchledger",
     "lawdelta",
@@ -337,6 +342,7 @@
     "pantryprices",
     "paperchequetrail",
     "parcelbench",
+    "parkencounters",
     "parkingledger",
     "parkingtimeline",
     "parkready",
@@ -362,6 +368,7 @@
     "plaskettplates",
     "plateflip",
     "platesolvelab",
+    "pluginera",
     "plumediary",
     "podcastroute",
     "pollutantledger",
@@ -452,6 +459,7 @@
     "signalrelics",
     "signalwalk",
     "skilloverlap",
+    "skinparade",
     "skyarchive",
     "skygeometry",
     "slash-access",
@@ -483,6 +491,7 @@
     "superapp-ca",
     "surplus-crown",
     "takedown-watcher",
+    "tapechange",
     "tariffbench",
     "tariffxray",
     "telecompulse",
@@ -493,6 +502,7 @@
     "tide-and-dark",
     "tidedial",
     "tidereceipt",
+    "tldtimeline",
     "torontofireplates",
     "torrentlens",
     "townheritage",
@@ -549,6 +559,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "bbsatlas",
+      "status": "in-development",
+      "reason": "Separate old-web release in progress. Confirm the public build and catalogue registration together before listing.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -559,6 +575,12 @@
       "status": "template",
       "reason": "Unused template. Data Drawer already animates daily activities by age and day of week.",
       "reviewed_at": "2026-12-13"
+    },
+    {
+      "repo": "directorydays",
+      "status": "in-development",
+      "reason": "Separate old-web release in progress. Confirm the public build and catalogue registration together before listing.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "donair-pizza",
@@ -615,10 +637,22 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "pluginera",
+      "status": "in-development",
+      "reason": "Separate old-web release in progress. Confirm the public build and catalogue registration together before listing.",
+      "reviewed_at": "2026-12-24"
+    },
+    {
       "repo": "public-apis",
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "skinparade",
+      "status": "in-development",
+      "reason": "Separate old-web release in progress. Confirm the public build and catalogue registration together before listing.",
+      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "slash-access",
@@ -631,6 +665,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "tldtimeline",
+      "status": "in-development",
+      "reason": "Separate old-web release in progress. Confirm the public build and catalogue registration together before listing.",
+      "reviewed_at": "2026-12-24"
     }
   ],
   "stale_exclusions": [],

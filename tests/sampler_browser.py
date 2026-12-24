@@ -65,7 +65,26 @@ def check_sampler(browser, base):
             ('obsiledger/?view=internal&bank=td&year=2024', '1,009'),
             ('junkdrawer/#device=phones&action=depot', '64%'),
             ('daybudget/#age=8&activity=5', '210 min'),
-            ('dialback/#audience=teens&year=2007&format=contemporary', '27.3%')
+            ('dialback/#audience=teens&year=2007&format=contemporary', '27.3%'),
+            ('lastpayphone/#year=2025&mode=revenue', '$96.91'),
+            ('parkencounters/#year=2024', '2,654 h'),
+            ('adreceipt/#year=2023-2024', '$8,553,474.73'),
+            ('tapechange/#month=1979-11&mode=ship', '1,129,025'),
+            ('cashortap/#year=2025&mode=value', '9.6%'),
+            ('aircheckdiary/across-the-dial/', '102'),
+            ('backgrounddose/?round=TDS2019', '502.8727 Bq/kg'),
+            ('paperchequetrail/?trayYear=2024-2025', '588,977'),
+            ('crownlosses/#tab=debt', '$10,857,812,010'),
+            ('sameflight/?quarter=2026-06', '6.2'),
+            ('rainbarrel/?surveyYear=2023', '14%'),
+            ('cinematrail/box-office/', '$14.04'),
+            ('tripbrief/?report=2025-2026', '1,322'),
+            ('whichbin/?kg=10', '8.05%'),
+            ('householdrewind/tapes-vs-games/', '26%'),
+            ('parkingledger/?street=RICHARDS', '16,447'),
+            ('streetworkdiary/?payoutMonth=2013-04', '$188,478.01'),
+            ('libraryworkbench/edmonton-holds/', '172'),
+            ('beachsheet/?shore=Queensland', '16,579')
         ], 14):
             page.select_option('#br-choice', str(i))
             page.locator('#br-toggle button').nth(1).click()

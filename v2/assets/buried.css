@@ -162,3 +162,33 @@
   .br-picker select{min-width:0;max-width:100%;font:inherit;background:#fff9e8;color:#163343;padding:.55rem;border-radius:.5rem}
   #br-files{display:grid;grid-template:repeat(2,auto) / none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:.5rem;scrollbar-color:#f9d488 #183a48}
 }
+
+/* Keep the selected report visible above the chart even on the widest layouts. */
+#dd-buried .br-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  padding: 1rem 4cqw 0;
+  font-weight: 700;
+}
+#br-choice {
+  padding: .6rem;
+  border-radius: .5rem;
+  max-width: 100%;
+  min-width: 0;
+  background: #fff9e8;
+  color: #163343;
+  font: inherit;
+}
+#dd-buried #br-files {
+  display: grid;
+  grid-template: repeat(2,auto) / none;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  overflow-x: auto;
+  padding-block: .75rem;
+  scrollbar-color: #f9d488 #183a48;
+}
+#dd-buried .br-art img {display: block; margin: auto; max-width: 100%; height: auto; transform: rotate(-7deg)}
+#dd-buried #br-chart > div > div:first-child {flex-wrap: wrap; overflow-wrap: anywhere; gap: .4rem}

@@ -3,6 +3,10 @@
     "status": "live",
     "reason": "Local examples and progress work without an account. Load a console list from RetroAchievements on request."
   },
+  "adreceipt": {
+    "status": "edition",
+    "reason": "Published placement files end in 2023–24. Review agency coverage, revisions and signed adjustments before extending the series."
+  },
   "afterthevote": {
     "status": "curated",
     "reason": "Individual motions, recorded divisions and dated evidence of follow-up require editorial matching. The tool makes no inference of completion from a memo alone."
@@ -58,6 +62,10 @@
   "cardchronicle": {
     "status": "edition",
     "reason": "This fixed MTGJSON SetList edition separates preview dates from the release calendar. Review types, flags and incomplete sizes before switching editions."
+  },
+  "cashortap": {
+    "status": "edition",
+    "reason": "Compare the two Valet series and the separately published wallet table at each edition. New payment categories need review."
   },
   "certtrail": {
     "status": "live",
@@ -235,6 +243,10 @@
     "status": "curated",
     "reason": "Review each facility, study, teaching diagram and visitor link together before publication."
   },
+  "lastpayphone": {
+    "status": "edition",
+    "reason": "Annual CRTC editions can move the payphone tables within the archive. Review provider scope and both tables together."
+  },
   "libraryperks": {
     "status": "curated",
     "reason": "Eligibility and limits are selected from local library pages. Conflicting terms require a manual check before comparison."
@@ -302,6 +314,10 @@
   "oceanobservatory": {
     "status": "live",
     "reason": "The world view requests monthly Copernicus Marine maps and point readings on demand. Canadian sensor records use fixed deployment dates. The optional offline archive is a manual snapshot."
+  },
+  "parkencounters": {
+    "status": "edition",
+    "reason": "Review both yearly Parks Canada releases for matching species labels, missing cells and hours."
   },
   "parkingledger": {
     "status": "edition",
@@ -430,6 +446,10 @@
   "streaminghistory": {
     "status": "curated",
     "reason": "Launches, catalogue moves and decisions come from separate primary sources. The market and event type need manual checks."
+  },
+  "tapechange": {
+    "status": "edition",
+    "reason": "Archived production and shipment vectors end in 1988. The November bulletin identifies the repeated labels."
   },
   "tariffxray": {
     "status": "curated",

@@ -7496,7 +7496,7 @@
   {
     "id": "libraryworkbench",
     "title": "Library Workbench",
-    "description": "Explore visits and borrowing at Toronto library branches, compare 3D printing costs across Canada or plan a Vancouver tape transfer.",
+    "description": "Replay Edmonton book holds, explore Toronto branch visits and borrowing, compare 3D printing costs or plan a Vancouver tape transfer.",
     "category": "places",
     "tags": [
       "libraries",
@@ -7512,7 +7512,11 @@
       "Toronto Public Library",
       "borrowing",
       "visits",
-      "circulation"
+      "circulation",
+      "Edmonton Public Library",
+      "book holds",
+      "reading lists",
+      "library queues"
     ],
     "icon": "library-big",
     "url": "/libraryworkbench/",
@@ -7521,7 +7525,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Library equipment guides, Vancouver usage reports and the Nova Scotia library survey supply the project planners and comparisons. Toronto Public Library reports annual branch entries and transactions including renewals.",
+      "detail": "Library guides, provincial surveys and Toronto branch data support comparisons. Edmonton’s 2015–2021 lists show popular books by holds.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7558,7 +7562,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population. In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system."
+      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population. In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system. At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates."
     },
     "task_label": "Library 3D Printing and Tape Transfer Planner",
     "use_cases": [
@@ -7573,6 +7577,10 @@
       {
         "path": "toronto-branches/",
         "title": "Toronto library visits and borrowing by branch"
+      },
+      {
+        "path": "edmonton-holds/",
+        "title": "What were Edmonton library users waiting to read?"
       }
     ],
     "result_directory": {
@@ -8109,7 +8117,7 @@
   {
     "id": "streetworkdiary",
     "title": "Streetwork Diary",
-    "description": "Map street requests in Halifax, Vancouver and Toronto. See which cases closed, which recorded service and how outcomes vary by area.",
+    "description": "Map service requests in Halifax, Vancouver and Toronto or explore five years of Edmonton pothole claims and payouts.",
     "category": "places",
     "tags": [
       "halifax",
@@ -8122,7 +8130,10 @@
       "potholes",
       "sidewalks",
       "graffiti",
-      "wards"
+      "wards",
+      "Edmonton",
+      "pothole payouts",
+      "road damage claims"
     ],
     "icon": "map",
     "url": "/streetworkdiary/",
@@ -8131,7 +8142,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Two intake weeks per city from Halifax Cityworks, Vancouver 3-1-1 and Toronto 311, mapped to municipal boundaries.",
+      "detail": "The request maps cover two intake weeks per city. A separate City of Edmonton file reports monthly pothole claims and payouts for 2010–2014.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -8183,7 +8194,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up. Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV."
+      "note": "In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up. Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV. Open Edmonton pothole payouts and try 2012. The most claims were recorded in April, the most payouts in May and the most dollars in July. Select March 2013 to inspect the $98,843.77 in CSV row 40."
     },
     "task_label": "Halifax, Vancouver and Toronto Street Request Maps"
   },
@@ -9619,7 +9630,7 @@
   {
     "id": "aircheckdiary",
     "title": "Aircheck Diary",
-    "description": "Compare what Halifax and Vancouver TV stations logged at the same local hour, find a favourite title and open its original broadcast records.",
+    "description": "Find reruns across Canadian TV reporting codes, compare Halifax and Vancouver stations and read the original broadcast logs.",
     "category": "media",
     "tags": [
       "television",
@@ -9628,7 +9639,10 @@
       "Halifax",
       "Vancouver",
       "CBC",
-      "CTV"
+      "CTV",
+      "The Littlest Hobo",
+      "TV reruns",
+      "STAR2"
     ],
     "icon": "tv-minimal",
     "url": "/aircheckdiary/",
@@ -9637,7 +9651,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC television logs cover two Halifax and two Vancouver stations, starting with all 30 reporting dates in September 2026.",
+      "detail": "CRTC television logs support local schedule comparisons and a national index of PGR program entries from September 2026.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9674,9 +9688,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot. The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication."
+      "note": "The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot. The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. Select ASN and pick any day to inspect the filed line. A shared feed can appear on many codes."
     },
-    "task_label": "Halifax and Vancouver Television Logs"
+    "task_label": "Canadian television schedules, station logs and reruns",
+    "use_cases": [
+      {
+        "path": "across-the-dial/",
+        "title": "How many times was The Littlest Hobo on Canadian TV?"
+      }
+    ]
   },
   {
     "id": "committeereceipt",
@@ -9839,7 +9859,7 @@
   {
     "id": "paperchequetrail",
     "title": "Paper Cheque Trail",
-    "description": "Rank Canadian federal programs by monthly cheque count, value or share and compare two payment histories.",
+    "description": "Compare monthly federal cheque payments and see how many cheques were returned, cancelled or issued again.",
     "category": "explorers",
     "tags": [
       "cheques",
@@ -9848,7 +9868,10 @@
       "OAS",
       "Canada Pension Plan",
       "payment rankings",
-      "paper payments"
+      "paper payments",
+      "returned cheques",
+      "post-issue payments",
+      "payment attempts"
     ],
     "icon": "landmark",
     "url": "/paperchequetrail/",
@@ -9857,7 +9880,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Receiver General publishes monthly domestic payment counts and amounts by department, product and payment method.",
+      "detail": "The Receiver General reports domestic issuance and, separately, domestic and foreign payment attempts by month, department and product.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9890,7 +9913,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Rank programs by cheque count, value or share. Choose the top 10, top 20 or every result, then select a program to chart its history. In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure."
+      "note": "Rank programs by cheque count, value or share. Choose the top 10, top 20 or every result, then select a program to chart its history. In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure. Open Return to sender for 2025–26 domestic cheques. GST/HST credits accounted for 105,433 returns. Switch to face value or open a month to check the exact post-issue CSV rows."
     },
     "task_label": "Canadian Federal Cheque Payment Statistics",
     "project_sitemap": true,
@@ -9904,7 +9927,7 @@
   {
     "id": "sameflight",
     "title": "Same Flight",
-    "description": "See what happened to air travel complaints on the same flight. Compare dismissals, compensation, expense reimbursement and refund orders by decision number.",
+    "description": "Compare Canadian air complaint decisions on one departure or compare two airlines by complaints per 100 flights.",
     "category": "explorers",
     "tags": [
       "airlines",
@@ -9912,7 +9935,10 @@
       "CTA",
       "flight number",
       "compensation",
-      "orders"
+      "orders",
+      "airline complaints",
+      "flights operated",
+      "complaint rates"
     ],
     "icon": "plane",
     "url": "/sameflight/",
@@ -9921,7 +9947,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Same Flight checks the Canadian Transportation Agency’s quarterly decisions export, groups eligible rows by departure and shows decision completion dates separately.",
+      "detail": "CTA departure decisions are checked monthly. Separate reviewed airline tables cover quarterly complaint rates from July 2024 through June 2026.",
       "probes": [
         {
           "label": "CTA export retrieved",
@@ -9968,7 +9994,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for AC186 or AC 186 to see that flight across dates. Add YVR or 2025-05-01 to narrow the list. Full flight numbers exclude longer ones such as AC1865. Open the archived Air Canada AC186 report for Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item. The timeline measures days from the flight to each published completion. It includes any time before filing."
+      "note": "Search for AC186 or AC 186 to see that flight across dates. Add YVR or 2025-05-01 to narrow the list. Full flight numbers exclude longer ones such as AC1865. Open the archived Air Canada AC186 report for Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item. The timeline measures days from the flight to each published completion. It includes any time before filing. Choose Complaints per 100 flights and compare Flair with Porter. Their rates fell from 11.5 and 3.7 in January–March 2026 to 6.2 and 1.5 in April–June. Select a quarter to open each source row."
     },
     "task_label": "Air Complaint Outcomes by Flight",
     "result_directory": {
@@ -19009,7 +19035,7 @@
   {
     "id": "tripbrief",
     "title": "Trip Brief",
-    "description": "Explore Canadian travel advisories on a world map. Pin your destinations, check regional warnings and export a private itinerary.",
+    "description": "Explore Canadian travel advisories, plan an itinerary or play a passport quiz using consular reports.",
     "category": "places",
     "tags": [
       "travel",
@@ -19020,7 +19046,10 @@
       "offline",
       "travel advisory map",
       "world map",
-      "regional warnings"
+      "regional warnings",
+      "passport replacements",
+      "lost passports",
+      "consular services"
     ],
     "icon": "map",
     "url": "/tripbrief/",
@@ -19029,7 +19058,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Global Affairs Canada advisory summaries are checked hourly. Your itinerary, notes and saved comparison stay on your device. Three reviewed tourist-entry summaries have a separate weekly section check.",
+      "detail": "Global Affairs Canada advisories are checked hourly and selected entry sections weekly. The passport quiz uses three reviewed annual reports from 2023–24 through 2025–26.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -19066,7 +19095,7 @@
       ]
     },
     "readme": {
-      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in My trip. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports. Open Travel money to see the same budget in two currencies, compare it with earlier reference rates and split it into daily amounts. Opening it from a dated stop uses both travel dates, including arrival and departure. The amount stays in this tab. Planning a Canadian stop? Compare federal hotel guides by city and date. The calendar opens separately and receives no itinerary details."
+      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in My trip. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports. Open Travel money to see the same budget in two currencies, compare it with earlier reference rates and split it into daily amounts. Opening it from a dated stop uses both travel dates, including arrival and departure. The amount stays in this tab. Planning a Canadian stop? Compare federal hotel guides by city and date. The calendar opens separately and receives no itinerary details. In Passports abroad, choose rank 2 for 2025–26 and try Italy. Its table lists 958 passports issued, down from 1,322 the previous year. The 2023–24 edition uses a different measure."
     },
     "sync_manifest": true,
     "task_label": "Map Canadian Travel Advisories and Plan a Trip",
@@ -27167,7 +27196,7 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Compare beach bacteria records in Toronto, Halifax, Ottawa and Metro Vancouver, explore rainfall patterns or view Montevideo’s lifeguard flag reports.",
+    "description": "Compare Canadian beach bacteria records, explore rainfall, rank Nova Scotia beach crowds or read Montevideo’s lifeguard flags.",
     "category": "places",
     "tags": [
       "beach water quality",
@@ -27193,7 +27222,11 @@
       "lifeguard stations",
       "beach flags",
       "rain",
-      "precipitation"
+      "precipitation",
+      "Nova Scotia beach counts",
+      "Rainbow Haven",
+      "Martinique",
+      "beach attendance"
     ],
     "icon": "map-pin",
     "url": "/beachsheet/",
@@ -27202,7 +27235,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly Canadian beach checks and ECCC precipitation for Toronto and Halifax. Montevideo’s daily lifeguard snapshot keeps sea and sanitary flags separate from lab samples.",
+      "detail": "Canadian municipal sampling, ECCC rainfall, Nova Scotia lifeguard counts through 2023 and Montevideo beach flags.",
       "cadence": "Weekly samples, daily flags",
       "probes": [
         {
@@ -27338,21 +27371,25 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming. Change the comparison date to see how old that result is and open the local authority’s notices above the chart. The source check tells you when we checked the file. Current conditions remain unknown here. Open After the rain and choose Sunnyside Beach. Compare one and three preceding days at the same wet threshold. Inspect an unusual dot, then open its date for the original samples. A regional weather station may miss local rain. Open Montevideo beach flags and choose Pocitos. Compare the sea and sanitary flags at each station in the dated snapshot. The city’s live map and signs at the beach provide current guidance."
+      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming. Change the comparison date to see how old that result is and open the local authority’s notices above the chart. The source check tells you when we checked the file. Current conditions remain unknown here. Open After the rain and choose Sunnyside Beach. Compare one and three preceding days at the same wet threshold. Inspect an unusual dot, then open its date for the original samples. A regional weather station may miss local rain. Open Montevideo beach flags and choose Pocitos. Compare the sea and sanitary flags at each station in the dated snapshot. The city’s live map and signs at the beach provide current guidance. Pick a Nova Scotia beach and guess its rank. In 2023 Martinique ranked third with a count of 12,035. Slide back to see earlier summers. Repeat visitors can count more than once."
     },
     "task_label": "Read Beach Water Samples and Find Local Swimming Notices"
   },
   {
     "id": "backgrounddose",
     "title": "Background Dose",
-    "description": "Compare monthly environmental gamma radiation readings from Health Canada monitoring stations across Canada.",
+    "description": "Compare monthly gamma readings from Canadian monitoring stations or guess which foods had more potassium-40 per kilogram.",
     "category": "explorers",
     "tags": [
       "Canada",
       "radiation",
       "monitoring stations",
       "gamma radiation",
-      "Health Canada"
+      "Health Canada",
+      "potassium-40",
+      "bananas",
+      "potato chips",
+      "Total Diet Study"
     ],
     "icon": "activity",
     "url": "/backgrounddose/",
@@ -27361,7 +27398,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada’s monthly total air KERMA and three noble-gas series for Fixed Point Surveillance stations across Canada.",
+      "detail": "Health Canada station measurements and a separate, fixed selection of potassium-40 results from the 2000–2020 Total Diet Study.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -27407,7 +27444,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "The Halifax and Dartmouth example opens with published monthly gamma measurements already on screen. Choose any two stations to compare the same calendar months, or select argon-41, xenon-133 or xenon-135. Each bar uses the same scale as its partner. Short months have fewer days to accumulate dose. Below-detection readings and equipment gaps retain their source meanings. The tool compares outdoor station observations and cannot estimate anyone’s personal dose."
+      "note": "The Halifax and Dartmouth example opens with published monthly gamma measurements already on screen. Choose any two stations to compare the same calendar months, or select argon-41, xenon-133 or xenon-135. Each bar uses the same scale as its partner. Short months have fewer days to accumulate dose. Below-detection readings and equipment gaps retain their source meanings. The tool compares outdoor station observations and cannot estimate anyone’s personal dose. Guess which food had more potassium-40 activity. In Halifax in 2015 plain chips measured 439.5 Bq/kg and bananas 163.8 Bq/kg. Try another city or select two other foods."
     },
     "task_label": "Canadian radiation station readings by month"
   },
@@ -32617,13 +32654,17 @@
   {
     "id": "parkingledger",
     "title": "Parking Ledger",
-    "description": "Compare Toronto parking tickets by year, month, hour and offence. See how fines changed and download the figures.",
+    "description": "Compare Toronto tickets by offence and listed fine or search Vancouver blocks by month, year and bylaw section.",
     "category": "places",
     "tags": [
       "Toronto",
       "parking",
       "fines",
-      "history"
+      "history",
+      "Vancouver parking tickets",
+      "Richards Street",
+      "Canada Place",
+      "street blocks"
     ],
     "icon": "receipt-text",
     "url": "/parkingledger/",
@@ -32632,7 +32673,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "City of Toronto parking ticket records for 2008–2025, grouped by offence and time.",
+      "detail": "City of Toronto ticket records for 2008–2025 and separate City of Vancouver block counts from 2020 through September 2026.",
       "cadence": "Fixed annual editions reviewed manually.",
       "probes": [
         {
@@ -32661,7 +32702,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50."
+      "note": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50. Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections."
     }
   },
   {
@@ -33825,7 +33866,7 @@
   {
     "id": "rainbarrel",
     "title": "Rain Barrel",
-    "description": "Replay Canadian rainfall on your roof and see how much extra water a second barrel could have supplied to your garden.",
+    "description": "Replay Canadian rainfall on your roof, test a second barrel and compare how often households reported a barrel or cistern.",
     "category": "places",
     "tags": [
       "rainwater harvesting",
@@ -33843,7 +33884,10 @@
       "Halifax Stanfield",
       "Calgary",
       "Toronto",
-      "Vancouver"
+      "Vancouver",
+      "rain barrel ownership",
+      "cisterns",
+      "Households and the Environment Survey"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/rainbarrel/",
@@ -33852,7 +33896,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Environment and Climate Change Canada daily rainfall at selected stations drives a garden watering model with adjustable collection and storage.",
+      "detail": "ECCC daily rainfall drives the roof model. Statistics Canada table 38-10-0282-01 covers household equipment through 2023.",
       "probes": [
         {
           "label": "Data retrieved",
@@ -33881,7 +33925,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive. The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived."
+      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive. The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived. In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator."
     },
     "use_cases": [
       {
@@ -34135,7 +34179,7 @@
   {
     "id": "cinematrail",
     "title": "Cinema Trail",
-    "description": "Compare Canadian cinemas and drive-ins, explore Ottawa showtimes and daily Canadian screening trends.",
+    "description": "Compare Canadian cinemas and drive-ins, play the $15 ticket game and explore Ottawa showtimes and national screening trends.",
     "category": "media",
     "tags": [
       "Canada",
@@ -34150,7 +34194,10 @@
       "Halifax",
       "Toronto",
       "Montréal",
-      "Shediac"
+      "Shediac",
+      "movie ticket prices",
+      "drive-in ticket game",
+      "paid admissions"
     ],
     "icon": "film",
     "url": "/cinematrail/",
@@ -34159,7 +34206,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Curated venue histories, daily open Canadian screening archive and a cached Ottawa-area showtimes pilot from Showtimes API.",
+      "detail": "Venue histories, the Canadian screening archive, a Showtimes API pilot and archived Statistics Canada ticket prices and admissions.",
       "probes": [
         {
           "label": "Sources reviewed",
@@ -34222,12 +34269,16 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Compare Langley’s Twilight Drive-In with Enderby’s Starlight. Twilight held its last screenings in September 2024. Starlight posts a seasonal return notice. Try the Class of 1937 pair to see how two cinemas that opened the same year took different paths in Montréal and Halifax. Open the showtimes desk for the Ottawa-area pilot or compare daily Canadian screening counts from the open archive."
+      "note": "Compare Langley’s Twilight Drive-In with Enderby’s Starlight. Twilight held its last screenings in September 2024. Starlight posts a seasonal return notice. Try the Class of 1937 pair to see how two cinemas that opened the same year took different paths in Montréal and Halifax. Open the showtimes desk for the Ottawa-area pilot or compare daily Canadian screening counts from the open archive. At the ticket window, try $15 in 2003–04. The national average left 10 cents at an indoor theatre. At a drive-in, you were 8 cents short."
     },
     "use_cases": [
       {
         "path": "showtimes/",
         "title": "Ottawa cinema showtimes and Canadian screening archive"
+      },
+      {
+        "path": "box-office/",
+        "title": "Would $15 buy two tickets at the drive-in?"
       }
     ]
   },
@@ -34598,7 +34649,7 @@
   {
     "id": "whichbin",
     "title": "Which Bin?",
-    "description": "Sort a Toronto takeout order piece by piece, look up household items and print a list by bin or drop-off.",
+    "description": "Sort a Toronto takeout order or print your household list. Try a separate Calgary game with real black cart samples.",
     "category": "places",
     "tags": [
       "Toronto",
@@ -34613,7 +34664,11 @@
       "pizza box",
       "takeout",
       "drop-off",
-      "batteries"
+      "batteries",
+      "Calgary",
+      "black cart",
+      "food waste",
+      "garbage audit"
     ],
     "icon": "package-open",
     "url": "/whichbin/",
@@ -34622,7 +34677,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Toronto Waste Wizard item names matched to a dated city feed, with reviewed City and Circular Materials instructions."
+      "detail": "Toronto Waste Wizard, City and Circular Materials instructions, plus Calgary’s 2025 black cart composition study."
     },
     "sync_manifest": true,
     "task_label": "Sort Waste in Toronto",
@@ -34647,7 +34702,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Try Pizza night and choose Clean lid + greasy base to see one box split between recycling and organics. If you use a private collector or are unsure, switch the collection setting to flag the items to confirm with your building."
+      "note": "Try Pizza night and choose Clean lid + greasy base to see one box split between recycling and organics. If you use a private collector or are unsure, switch the collection setting to flag the items to confirm with your building. Try the separate Calgary challenge. Applying the 2025 sample mix to a 10 kg bag gives 2.84 kg of food. Sort a material using Calgary’s recorded destinations."
     }
   },
   {
@@ -34987,7 +35042,7 @@
   {
     "id": "crownlosses",
     "title": "Crown Losses",
-    "description": "Follow federal losses and recoveries, or compare claims paid by department in rows and dollars.",
+    "description": "Follow federal losses and recoveries, compare claims paid and rank federal debt decisions by cases or dollars.",
     "category": "disclosures",
     "tags": [
       "public accounts",
@@ -35000,7 +35055,11 @@
       "treasury",
       "Crown Claims",
       "settlements",
-      "claim payments"
+      "claim payments",
+      "debt forgiveness",
+      "remissions",
+      "waivers",
+      "write-offs"
     ],
     "icon": "landmark",
     "url": "/crownlosses/",
@@ -35009,7 +35068,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Public Accounts of Canada covers losses and recoveries from 2005–06 to 2025–26 and claims paid from 2021–22 to 2025–26.",
+      "detail": "Public Accounts of Canada covers losses since 2005–06, claims paid since 2021–22 and debt decisions since 2008–09 through 2025–26.",
       "probes": [
         {
           "label": "Losses checked",
@@ -35046,7 +35105,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Misdirected payment and switch between the last two reports. Recovery to date rose by six dollars. In Crown Claims, switch 2025–26 from Payment rows to Dollars. Two rows together account for $386,112,000. Open the bar to find both CSV rows."
+      "note": "Open Misdirected payment and switch between the last two reports. Recovery to date rose by six dollars. In Crown Claims, switch 2025–26 from Payment rows to Dollars. Two rows together account for $386,112,000. Open the bar to find both CSV rows. In Debt decisions, switch 2025–26 from cases to dollars. Remissions lead with 7,830,198 cases. Write-offs lead at $10,857,812,010. Open a bar to check each department, law and approval column."
     },
     "task_label": "Trace Federal Losses, Recoveries and Claim Payments",
     "dataset": {
@@ -35709,7 +35768,7 @@
   {
     "id": "householdrewind",
     "title": "Household Rewind",
-    "description": "Step into Canadian living rooms from 1997 to 2023, play a household technology quiz and compare survey estimates by place and year.",
+    "description": "Revisit Canadian household technology since 1997 and guess how much time teens spent on VCR movies and computer games in the 1990s.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -35721,7 +35780,10 @@
       "DVD",
       "housing",
       "Survey of Household Spending",
-      "quiz"
+      "quiz",
+      "VCR movies",
+      "computer games",
+      "teen screen time"
     ],
     "icon": "cassette-tape",
     "url": "/householdrewind/",
@@ -35730,7 +35792,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s Survey of Household Spending covers household equipment in 1997–2009 and dwelling and equipment estimates in 2010–2023. The two survey designs are shown separately.",
+      "detail": "Statistics Canada’s equipment surveys span 1997–2009 and 2010–2023. The separate international student survey covers 1990, 1994 and 1998.",
       "probes": [
         {
           "label": "Source checked",
@@ -35751,7 +35813,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Move the living room from 1997 to 1999. In 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% used the internet at home. By 1999 those figures were 28.1% and 33.4%. Select a bar for the chart, original survey records and CSV."
+      "note": "Move the living room from 1997 to 1999. In 1997, 24.5% of Canadian households reported two or more VCRs and 17.4% used the internet at home. By 1999 those figures were 28.1% and 33.4%. Select a bar for the chart, original survey records and CSV. Play Tapes vs. games. Among Canadian 13-year-old boys in 1998, 14% reported at least ten hours a week of computer games and 3% reported that much time watching VCR movies."
     },
     "task_label": "Which was more common in 1997, home internet use or two VCRs?",
     "dataset": {
@@ -35759,7 +35821,13 @@
       "section": "method",
       "file": "11100216.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "tapes-vs-games/",
+        "title": "Tapes or games? Guess 1990s screen time."
+      }
+    ]
   },
   {
     "id": "crossingcam",
@@ -36835,5 +36903,236 @@
       "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution."
     },
     "task_label": "Adult Criminal Case Duration by Jurisdiction and Offence"
+  },
+  {
+    "id": "lastpayphone",
+    "title": "Last Payphone",
+    "description": "For every 100 payphones in 2013, how many did the big phone companies report in 2025? Make a guess, then play the timeline.",
+    "category": "explorers",
+    "tags": [
+      "CRTC",
+      "telephone",
+      "booth",
+      "coins",
+      "Bell",
+      "wireline",
+      "TTY",
+      "payphones",
+      "telecom"
+    ],
+    "icon": "radio-tower",
+    "url": "/lastpayphone/",
+    "source": "https://github.com/jsdyer/lastpayphone",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CRTC wireline tables report equipment and revenue for large incumbent providers, 2013–2025.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/lastpayphone/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start in 2013 and make a guess. In 2019 the large incumbents reported 31,484 phones, about 37 per 100 in the opening year. Switch to revenue per phone to compare annual dollars on the same wall."
+    },
+    "task_label": "How many payphones are left in Canada?",
+    "dataset": {
+      "title": "Payphones and revenue at large Canadian incumbent telephone companies, 2013–25",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    }
+  },
+  {
+    "id": "parkencounters",
+    "title": "Park Encounters",
+    "description": "Match two animals across Canada’s national parks. Flip between potential conflicts and staff hours to see who leads.",
+    "category": "places",
+    "tags": [
+      "Parks Canada",
+      "wildlife",
+      "bears",
+      "elk",
+      "animals",
+      "conflict",
+      "national parks",
+      "staff time"
+    ],
+    "icon": "signpost-big",
+    "url": "/parkencounters/",
+    "source": "https://github.com/jsdyer/parkencounters",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Parks Canada lists potential wildlife conflicts assigned to staff and hours by species from 2010 to 2024.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/parkencounters/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Pick Elk and Grizzly Bear in 2024. Elk had more reports, 2,020 to 976. Switch to staff hours and grizzlies led by 555. Choose a row to bring a new species into the comparison. The quiz uses pairs with reported, unequal values."
+    },
+    "task_label": "Which animals keep Parks Canada staff busiest?",
+    "dataset": {
+      "title": "Potential wildlife conflicts and staff hours by species, 2010–24",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    }
+  },
+  {
+    "id": "adreceipt",
+    "title": "Ad Receipt",
+    "description": "Split $100 across five kinds of advertising. Open a federal department’s receipt to see how much went to search, social media and more.",
+    "category": "disclosures",
+    "tags": [
+      "PSPC",
+      "government",
+      "advertising",
+      "media spending",
+      "marketing",
+      "federal",
+      "TV",
+      "print"
+    ],
+    "icon": "receipt-text",
+    "url": "/adreceipt/",
+    "source": "https://github.com/jsdyer/adreceipt",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "PSPC reports ad placements through the Agency of Record from 2017–18 to 2023–24. Production costs are excluded.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/adreceipt/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Allocate $100 or open the receipt directly. In 2023–24 the internet share was $64.49 per $100 of placements. Select Internet to see the $8,553,474.73 attributed to search engine marketing. Try a different year with the same filters."
+    },
+    "task_label": "Where does federal advertising money go?",
+    "dataset": {
+      "title": "Federal advertising placements by medium and department, 2017–18 to 2023–24",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    }
+  },
+  {
+    "id": "tapechange",
+    "title": "Tape Change",
+    "description": "Race cassettes against eight-tracks over 132 months. Switch from factory output to net shipments to see the lead change.",
+    "category": "media",
+    "tags": [
+      "music",
+      "1970s",
+      "1980s",
+      "8 track",
+      "Statistics Canada",
+      "records",
+      "manufacturing",
+      "cassette"
+    ],
+    "icon": "cassette-tape",
+    "url": "/tapechange/",
+    "source": "https://github.com/jsdyer/tapechange",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/tapechange/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Play the tape deck or choose November 1979. Production favoured cassettes, while net shipments favoured eight-tracks. Read the original bulletin for exact units. The quiz skips months with a tie or confidential value."
+    },
+    "task_label": "When did cassettes overtake eight-tracks in Canada?",
+    "dataset": {
+      "title": "Canadian production and net shipments of recorded tapes, 1978–88",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    }
+  },
+  {
+    "id": "cashortap",
+    "title": "Cash or Tap",
+    "description": "Guess how many purchases use cash. Switch from 100 checkouts to $100 spent and compare what Canadians carried in their wallets.",
+    "category": "money",
+    "tags": [
+      "Bank of Canada",
+      "cash",
+      "payments",
+      "credit card",
+      "debit",
+      "contactless",
+      "wallet",
+      "ABM"
+    ],
+    "icon": "wallet",
+    "url": "/cashortap/",
+    "source": "https://github.com/jsdyer/cashortap",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "The Bank of Canada’s payment diaries cover nine survey years from 2009 to 2025 and separate point-of-sale counts from dollars.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/cashortap/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select cash in 2025. It accounted for 17.9% of purchases and 9.6% of dollars. Flip between those measures, then choose a method to follow it across survey years. Open 2020 to see why the separate wallet figures have a gap."
+    },
+    "task_label": "How often do Canadians pay with cash?",
+    "dataset": {
+      "title": "Canada’s Methods-of-Payment Survey shares and cash holdings, 2009–25",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    }
   }
 ]
