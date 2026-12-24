@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-24T07:32:37Z",
+  "checked": "2026-12-24T15:32:47Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-24T07:32:37Z",
+      "ok": "2026-12-24T15:32:47Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-5e8a8eb6684b614aa3",
+      "tool": "dockdiary",
+      "when": "2026-12-24T14:47:19Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Molson / William-Tremblay went from 0 to 15 available bikes",
+      "detail": "Dec 24 at 08:45 EST · 0 bikes, 27 return spaces. Dec 24 at 09:47 EST · 15 bikes, 14 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=531dfca0ea4152da1c5e60b7fa74ba1c#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-24T07:32:37Z"
+    },
+    {
+      "id": "item-e14be4f04560751714",
+      "tool": "buoybench",
+      "when": "2026-12-24T08:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.7 m at Halibut Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.90 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4600146/2026-12-24-0805-4600146-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-24T07:32:37Z"
+    },
+    {
+      "id": "item-fcca53143d34010540",
+      "tool": "nasa",
+      "when": "2026-12-24T07:40:00Z",
+      "kind": "Calculated close approach",
+      "title": "33342 (1998 WT24) · 15,143,237 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 39.38 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-24 snapshot.",
+      "url": "/nasa/?capture=2026-12-24#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2033342",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-24T15:32:47Z"
+    },
     {
       "id": "item-be041b45e6ad3b5c84",
       "tool": "dockdiary",
@@ -85,25 +124,12 @@
       "first": "2026-12-24T07:32:37Z"
     },
     {
-      "id": "item-5e8a8eb6684b614aa3",
-      "tool": "dockdiary",
-      "when": "2026-12-24T06:42:55Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Laurier / St-Denis went from 0 to 12 available bikes",
-      "detail": "Dec 24 at 00:18 EST · 0 bikes, 37 return spaces. Dec 24 at 01:42 EST · 12 bikes, 25 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=3431652539e74854f532354fce307481#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-24T07:32:37Z"
-    },
-    {
       "id": "item-ba18a43b56c0a84625",
       "tool": "borderpulse",
       "when": "2026-12-24T03:47:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 50-minute traveller wait",
-      "detail": "At 2026-12-23 22:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 69 saved numeric reports for 2026-12-24 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-23 22:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 139 saved numeric reports for 2026-12-24 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-23#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -119,19 +145,6 @@
       "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.50 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
       "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4600131/2026-12-24-0205-4600131-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-24T07:32:37Z"
-    },
-    {
-      "id": "item-e14be4f04560751714",
-      "tool": "buoybench",
-      "when": "2026-12-24T01:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.5 m at Halibut Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.80 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4600146/2026-12-24-0105-4600146-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-24T07:32:37Z"
@@ -163,6 +176,19 @@
       "first": "2026-12-23T15:29:00Z"
     },
     {
+      "id": "item-a6e0b18828771dece4",
+      "tool": "hotspotledger",
+      "when": "2026-12-23T21:04:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Canada Goose count of 600",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S419240160",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-24T15:32:47Z"
+    },
+    {
       "id": "item-8bc98e42af8d4a0f9a",
       "tool": "borderpulse",
       "when": "2026-12-23T20:59:00Z",
@@ -174,6 +200,19 @@
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-23T19:40:19Z"
+    },
+    {
+      "id": "item-0067b13a8608451039",
+      "tool": "hotspotledger",
+      "when": "2026-12-23T20:36:00Z",
+      "kind": "Bird checklist",
+      "title": "Parc des Rapides · Canada Goose count of 146",
+      "detail": "An eBird checklist in Montréal reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=qc&b=west",
+      "source": "https://ebird.org/checklist/S419191190",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-24T15:32:47Z"
     },
     {
       "id": "item-148a580b5e5a4c11a0",
@@ -215,19 +254,6 @@
       "first": "2026-12-23T15:29:00Z"
     },
     {
-      "id": "item-7ef780c6517845a6fb",
-      "tool": "hotspotledger",
-      "when": "2026-12-23T14:17:00Z",
-      "kind": "Bird checklist",
-      "title": "High Park · Grenadier Pond · Mallard count of 100",
-      "detail": "An eBird checklist in Toronto reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=on&b=west",
-      "source": "https://ebird.org/checklist/S419117039",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-23T19:40:19Z"
-    },
-    {
       "id": "item-c0ea17b27cfde85ac4",
       "tool": "flightweather",
       "when": "2026-12-23T07:00:00Z",
@@ -239,6 +265,45 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-23T15:29:00Z"
+    },
+    {
+      "id": "item-4017531cd539e592f2",
+      "tool": "consultationwatch",
+      "when": "2026-12-23",
+      "kind": "Consultation opened",
+      "title": "Consultation on Prepayment Penalties for Insured Mortgages",
+      "detail": "Department of Finance Canada listed 2027-02-26 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0000152",
+      "source": "https://www.canada.ca/en/department-finance/programs/consultations/2026/consultation-on-prepayment-penalties-insured-mortgages.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-24T15:32:47Z"
+    },
+    {
+      "id": "item-105a1bf299da4815e6",
+      "tool": "patchsignal",
+      "when": "2026-12-23",
+      "kind": "Catalogue addition",
+      "title": "CISA lists a known exploited flaw in Quantum CatDV",
+      "detail": "CISA describes CVE-2026-156442 as “Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability”. CISA added 4 vulnerabilities across 2 vendors that day.",
+      "url": "/patchsignal/#cve=CVE-2026-156442",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+      "publisher": "US CISA",
+      "weight": 3,
+      "first": "2026-12-24T15:32:47Z"
+    },
+    {
+      "id": "item-00d97cf1c3d3bf29ba",
+      "tool": "consultationwatch",
+      "when": "2026-12-23",
+      "kind": "Consultation opened",
+      "title": "Notice with respect to the availability of an equivalency agreement",
+      "detail": "Environment and Climate Change Canada listed 2027-02-24 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0033910",
+      "source": "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/agreements/equivalency/canada-saskatchewan-greenhouse-gas-electricity-producers-2027.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-24T15:32:47Z"
     },
     {
       "id": "item-ad9142200511dc03d2",
@@ -258,10 +323,10 @@
       "tool": "exploitgraveyard",
       "when": "2026-12-23",
       "kind": "Notice updated",
-      "title": "Cyber Centre updates 4 notices including an advisory on Adobe",
-      "detail": "Canada’s Cyber Centre updated AV26-1300 and 3 other notices, including notices on PHP Group and HPE.",
-      "url": "/exploitgraveyard/?ca=AV26-1300",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/adobe-security-advisory-av26-1300",
+      "title": "Cyber Centre updates 5 notices including an advisory on MongoDB",
+      "detail": "Canada’s Cyber Centre updated AV26-1301 and 4 other notices, including notices on Adobe and PHP Group. The US known-exploited catalogue includes 0 of the 1 distinct CVE identifiers cited across these updates.",
+      "url": "/exploitgraveyard/?ca=AV26-1301",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301",
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-23T15:29:00Z"
@@ -325,7 +390,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Missing Code Scanning/Quality runs on some PRs",
       "detail": "GitHub reported critical impact. Its recorded start and resolution were 13 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Am2td10j57zfm#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Am2td10j57zfm#detail",
       "source": "https://www.githubstatus.com/incidents/m2td10j57zfm",
       "publisher": "GitHub",
       "weight": 5,
@@ -421,6 +486,19 @@
       "publisher": "US CISA",
       "weight": 3,
       "first": "2026-12-22T19:58:37Z"
+    },
+    {
+      "id": "item-0ee119a50c7cc258a8",
+      "tool": "consultationwatch",
+      "when": "2026-12-22",
+      "kind": "Consultation opened",
+      "title": "Consultation on draft tax legislative proposals",
+      "detail": "Department of Finance Canada listed 2027-01-29 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0000151",
+      "source": "https://www.canada.ca/en/department-finance/programs/consultations/2026/consultation-on-draft-tax-legislative-proposals.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-24T15:32:47Z"
     },
     {
       "id": "item-c99519eafee0340e76",
@@ -1261,7 +1339,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services due to Docker outage",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 43 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
       "source": "https://www.githubstatus.com/incidents/d3qyz0m9fr1n",
       "publisher": "GitHub",
       "weight": 2,
@@ -1846,7 +1924,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks",
       "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 1 h 47 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
       "source": "https://www.githubstatus.com/incidents/3frb6d8ttxj6",
       "publisher": "GitHub",
       "weight": 2,
@@ -2366,7 +2444,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Issues, Pull Requests, Actions. Its recorded start and resolution were 16 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
       "source": "https://www.githubstatus.com/incidents/07jlls0lbzmr",
       "publisher": "GitHub",
       "weight": 5,
@@ -2405,7 +2483,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · AMS3 Network Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Amsterdam, AMS3, AMS3. Its recorded start and resolution were 6 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
       "source": "https://status.digitalocean.com/incidents/35b72d67n9qw",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -3068,7 +3146,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with GitHub Actions",
       "detail": "GitHub reported critical impact affecting Actions, Pages. Its recorded start and resolution were 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A53t083fsgv4t#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A53t083fsgv4t#detail",
       "source": "https://www.githubstatus.com/incidents/53t083fsgv4t",
       "publisher": "GitHub",
       "weight": 5,
@@ -3315,7 +3393,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · Managed Kubernetes Worker Node Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Global, Cloud Firewall. Its recorded start and resolution were 58 h 54 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
       "source": "https://status.digitalocean.com/incidents/xwt4pl9m092s",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -3575,7 +3653,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 1 h 30 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Av78mpshn6902#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Av78mpshn6902#detail",
       "source": "https://www.githubstatus.com/incidents/v78mpshn6902",
       "publisher": "GitHub",
       "weight": 2,
@@ -3757,7 +3835,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Copilot AI Model Providers. Its recorded start and resolution were 28 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
       "source": "https://www.githubstatus.com/incidents/1hp0szvgfvx1",
       "publisher": "GitHub",
       "weight": 5,
@@ -3952,7 +4030,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 42 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
       "source": "https://www.githubstatus.com/incidents/fz3np48rbd0h",
       "publisher": "GitHub",
       "weight": 2,
@@ -3991,7 +4069,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks and Actions",
       "detail": "GitHub reported critical impact affecting Webhooks, Issues, Pull Requests. Its recorded start and resolution were 4 h 25 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
       "source": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
       "publisher": "GitHub",
       "weight": 5,
@@ -4160,7 +4238,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Increased latency for GitHub notifications",
       "detail": "GitHub reported major impact. Its recorded start and resolution were 1 h 46 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
       "source": "https://www.githubstatus.com/incidents/r2ffm5ty5sfc",
       "publisher": "GitHub",
       "weight": 4,
@@ -4173,7 +4251,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Intermittent Issues with Release Downloads",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
       "source": "https://www.githubstatus.com/incidents/6j7gctcffjyj",
       "publisher": "GitHub",
       "weight": 2,
@@ -4511,7 +4589,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 26 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3A0fj57jwq889s#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3A0fj57jwq889s#detail",
       "source": "https://www.githubstatus.com/incidents/0fj57jwq889s",
       "publisher": "GitHub",
       "weight": 2,
@@ -4823,7 +4901,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · LFS degradation for some customers",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
       "source": "https://www.githubstatus.com/incidents/m0wvf9pt3l0l",
       "publisher": "GitHub",
       "weight": 2,
@@ -4953,7 +5031,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Investigating degraded experiences across GitHub products",
       "detail": "GitHub reported critical impact affecting Git Operations, Webhooks, API Requests. Its recorded start and resolution were 57 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
       "source": "https://www.githubstatus.com/incidents/qn8mfv6q5hlx",
       "publisher": "GitHub",
       "weight": 5,
@@ -4979,7 +5057,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with Code Completions and Next Edit Suggestions",
       "detail": "GitHub reported critical impact. Its recorded start and resolution were 1 h 7 min apart.",
-      "url": "/statusledger/?capture=2026-12-23T19%3A37%3A24Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
+      "url": "/statusledger/?capture=2026-12-24T15%3A26%3A28Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
       "source": "https://www.githubstatus.com/incidents/m0wx9qml7yjh",
       "publisher": "GitHub",
       "weight": 5,
@@ -5116,9 +5194,9 @@
       "date": "2026-12-23",
       "title": "The Missing Corpse in SNR G156.2+5.7",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
-      "credit": "Beman Astrophotography",
+      "credit": "Kalecgos He, Moqi Wang, and Venturing into the Stars",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/snr_g1562_57_original.png"
     },
     {
       "date": "2026-12-22",
