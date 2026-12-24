@@ -472,6 +472,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/bbsatlas",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/bcplacenames",
     "branch": "main",
     "workflows": [],
@@ -1733,6 +1739,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/directorydays",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/disasterdiary",
@@ -4749,6 +4761,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/pluginera",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/plumediary",
     "branch": "main",
     "workflows": [
@@ -6038,6 +6056,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/skinparade",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/skyarchive",
     "branch": "main",
     "workflows": [
@@ -6525,6 +6549,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/tldtimeline",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/torontofireplates",

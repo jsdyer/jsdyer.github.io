@@ -1378,7 +1378,9 @@
   "Trace online communities": [
     "usenetatlas",
     "internetgraveyard",
-    "firstonline"
+    "firstonline",
+    "bbsatlas",
+    "directorydays"
   ],
   "Explore the desktop web": [
     "browserwars",
@@ -1394,7 +1396,8 @@
   "See how music moved online": [
     "firstonline",
     "streaminghistory",
-    "sharewareshelf"
+    "sharewareshelf",
+    "skinparade"
   ],
   "Follow the life of household electronics": [
     "householdrewind",
@@ -1471,5 +1474,28 @@
     "cardreceipt",
     "paymentrail",
     "paperchequetrail"
+  ],
+  "Browse the web before search took over": [
+    "directorydays",
+    "tldtimeline",
+    "webhistory",
+    "internetgraveyard"
+  ],
+  "Remember the software on a dial-up PC": [
+    "sharewareshelf",
+    "skinparade",
+    "pluginera",
+    "browserwars"
+  ],
+  "Compare browser and plug-in history": [
+    "pluginera",
+    "browserwars",
+    "webhistory"
+  ],
+  "Follow a domain from the root to the directory": [
+    "tldtimeline",
+    "directorydays",
+    "domainalmanac",
+    "domain-biography"
   ]
 }

@@ -37134,5 +37134,181 @@
       "file": "series.csv",
       "format": "CSV"
     }
+  },
+  {
+    "id": "bbsatlas",
+    "title": "BBS Atlas",
+    "description": "Compare FidoNet bulletin board listings by year, city and area code. Trace the shift from phone numbers to Internet mail exchange.",
+    "category": "media",
+    "tags": [
+      "BBS",
+      "FidoNet",
+      "dial-up",
+      "nodelist",
+      "area codes",
+      "computer history",
+      "bulletin boards",
+      "BinkP"
+    ],
+    "icon": "radio-tower",
+    "url": "/bbsatlas/",
+    "source": "https://github.com/jsdyer/bbsatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Annual FidoNet directories archived by NodelistDB. Counts cover ordinary listings, with separate views of telephone prefixes and Internet flags."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare area codes 604 and 902 from 1995 to 1999. In the 1995 file, 604 led every matching +1 prefix with 524 ordinary listings. Try the BC split to see 250 appear in 1996. A change in prefix can move an entry between lines even if its system stayed put."
+    },
+    "task_label": "Compare FidoNet Listings by Area Code and Year",
+    "dataset": {
+      "title": "Annual FidoNet directory summaries by region, prefix and connection type",
+      "file": "data/nodes.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "directorydays",
+    "title": "Directory Days",
+    "description": "Browse the web as volunteer editors organized it in 2015. Find an old site by hostname and compare directory branches with a later domain ranking.",
+    "category": "media",
+    "tags": [
+      "DMOZ",
+      "Open Directory Project",
+      "website directories",
+      "historical domains",
+      "Tranco",
+      "Internet history",
+      "Angelfire"
+    ],
+    "icon": "folder-search",
+    "url": "/directorydays/",
+    "source": "https://github.com/jsdyer/directorydays",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "March 2015 DMOZ directory placements with exact hostname matches in Tranco’s December 23, 2026 top million."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Look up angelfire.com. Editors filed 23,347 of its links across 2,132 grouped branches. A shared hosting domain can represent thousands of individual pages. Pin Computers and switch to Video games to compare the share of distinct hosts that also appeared in a later top million."
+    },
+    "task_label": "Find a Website in the 2015 DMOZ Directory and Compare Categories",
+    "dataset": {
+      "title": "DMOZ branch counts and matching hostnames in Tranco N4ZGW",
+      "file": "data/directory.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "skinparade",
+    "title": "Skin Parade",
+    "description": "Search the Internet Archive’s Winamp skins, compare title trends and build a playlist of designs to revisit.",
+    "category": "media",
+    "tags": [
+      "Winamp",
+      "skins",
+      "digital music",
+      "MP3",
+      "desktop themes",
+      "Internet Archive",
+      "Team Fortress"
+    ],
+    "icon": "disc-3",
+    "url": "/skinparade/",
+    "source": "https://github.com/jsdyer/skinparade",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Internet Archive Winamp skin collection. Years refer to archive publication and can be later than the original artwork."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try Team Fortress and Half Life in the Winamp collection. Five titles match the first search and 44 match the second. Pick the 2019 bars to see which ones entered the archive that year. Save a few records to a playlist, then export the links before you close the tab."
+    },
+    "task_label": "Search Winamp Skins and Compare Titles by Archive Year",
+    "dataset": {
+      "title": "Winamp skin titles, archive dates and selected colour counts",
+      "file": "data/skins.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "pluginera",
+    "title": "Plugin Era",
+    "description": "Compare Flash, Java, Shockwave and HTML5 in the Flashpoint archive. Follow games and animations by release year, platform or publisher.",
+    "category": "media",
+    "tags": [
+      "Flashpoint",
+      "Flash games",
+      "HTML5",
+      "Shockwave",
+      "Java applets",
+      "Newgrounds",
+      "Kongregate",
+      "Internet history",
+      "browser plug-ins"
+    ],
+    "icon": "gamepad-2",
+    "url": "/pluginera/",
+    "source": "https://github.com/jsdyer/pluginera",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Flashpoint Archive database snapshots from March 2024 and December 2026, grouped by release year, platform and selected publisher labels."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Step back from 2018 to 2017 to see Flash and HTML5 switch places in the arcade library. Try Newgrounds and Kongregate next, then switch the archive edition to see how older release years change as records are added or corrected."
+    },
+    "task_label": "Compare Flash, Java and HTML5 Titles in the Flashpoint Archive",
+    "dataset": {
+      "title": "Flashpoint platform and publisher counts by release year for two archive editions",
+      "file": "data/catalogue.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "tldtimeline",
+    "title": "TLD Timeline",
+    "description": "Compare domain endings from .ca to .xyz. Explore the rollout of new top-level domains month by month and see which have since retired.",
+    "category": "media",
+    "tags": [
+      "Domain history",
+      "TLDs",
+      "DNS",
+      "ICANN",
+      "IANA",
+      "domain extensions",
+      "ccTLD",
+      "new gTLD",
+      ".ca",
+      "early Internet"
+    ],
+    "icon": "network",
+    "url": "/tldtimeline/",
+    "source": "https://github.com/jsdyer/tldtimeline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "IANA root records, selected WHOIS creation dates and change reports alongside ICANN delegation dates for the 2012 expansion round."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare .quebec with .xyz. ICANN lists their delegations 56 days apart. Open April 2014 to see which other endings arrived that month. Then try .ca and .com and check the gaps between their WHOIS records and their first registrations."
+    },
+    "task_label": "Compare Top-Level Domain Dates and Explore the Expansion of DNS",
+    "dataset": {
+      "title": "IANA domain endings and change reports with ICANN delegation dates",
+      "file": "data/2026-12-24.json",
+      "format": "JSON"
+    }
   }
 ]

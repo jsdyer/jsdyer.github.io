@@ -35,6 +35,10 @@
     "status": "edition",
     "reason": "The 1969–2026 Retrosheet edition covers Blue Jays and Expos games, including the postseason. Review each revised archive and the ballpark directory against box scores and check the reconstructed division standings before replacing this edition."
   },
+  "bbsatlas": {
+    "status": "edition",
+    "reason": "Annual selections from 1986 to 2026. Each edition needs checks for format, missing prefixes and changes to the numbering plan."
+  },
   "benchmarkwalk": {
     "status": "edition",
     "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
@@ -142,6 +146,10 @@
   "dialback": {
     "status": "edition",
     "reason": "Two archived Statistics Canada tables end in 2007. Review geographic and audience coverage and format labels before adding other series."
+  },
+  "directorydays": {
+    "status": "edition",
+    "reason": "Fixed March 2015 DMOZ edition compared with a named December 2026 Tranco list. The comparison must use the same hostname rules."
   },
   "disasterdiary": {
     "status": "edition",
@@ -347,6 +355,10 @@
     "status": "live",
     "reason": "The examples are dated receipts. Visitors can import their own or submit an explicit live solve."
   },
+  "pluginera": {
+    "status": "edition",
+    "reason": "Two reviewed Flashpoint Archive database editions. Platform labels and missing release years are checked when adding a version."
+  },
   "pwncheck-kanon": {
     "status": "live",
     "reason": "Pwned Passwords supplies a current hash range on demand. Matching runs locally."
@@ -407,6 +419,10 @@
     "status": "live",
     "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
   },
+  "skinparade": {
+    "status": "edition",
+    "reason": "Fixed 24 December 2026 capture of the Internet Archive Winamp skin collection. Repeats, packs and sample palettes require edition review."
+  },
   "sliptoline": {
     "status": "edition",
     "reason": "The 2025 federal return and slip directions form a single reference edition. New tax years need separate checks against CRA instructions."
@@ -466,6 +482,10 @@
   "tidedial": {
     "status": "live",
     "reason": "The dial requests Canadian Hydrographic Service predictions on demand. Saved plans cover fixed demonstration windows and stop at their final turn."
+  },
+  "tldtimeline": {
+    "status": "edition",
+    "reason": "Fixed IANA and ICANN comparison. Delegations, WHOIS records and retirements use separate date definitions and require review."
   },
   "torontofireplates": {
     "status": "edition",

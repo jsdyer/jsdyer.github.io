@@ -5597,6 +5597,66 @@
       "description": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
       "action": "Flip the grid",
       "alt": "Cash accounted for 9.6% of the dollars in the 2025 point-of-sale survey."
+    },
+    {
+      "id": "bbsatlas",
+      "group": "internet",
+      "kind": "time",
+      "href": "/bbsatlas/#a=area604&b=area902&from=1995&to=1999",
+      "image": "bbsatlas.webp",
+      "project": "BBS Atlas",
+      "title": "Which area code led FidoNet listings in 1995?",
+      "description": "Area code 604 led the +1 prefixes with 524 ordinary listings. Compare 902, then look for the 250 split that changed the BC counts in 1996.",
+      "action": "Compare prefixes",
+      "alt": "From 1995 to 1999, ordinary FidoNet listings fell from 524 to 49 in area code 604 and from 31 to 6 in 902."
+    },
+    {
+      "id": "directorydays",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/directorydays/#branch=2988&compare=1356",
+      "image": "directorydays.webp",
+      "project": "Directory Days",
+      "title": "Where did editors file the web’s video game sites?",
+      "description": "Explore 22,595 video game listings. Compare their hosts with Computers, then look up angelfire.com to see how many categories shared one hostname.",
+      "action": "Open the directory",
+      "alt": "The Video Games directory has 22,595 listings and 13.7% of its hosts in the December 2026 Tranco top million."
+    },
+    {
+      "id": "skinparade",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/skinparade/#a=Netscape&b=Linux",
+      "image": "skinparade.webp",
+      "project": "Skin Parade",
+      "title": "Did more Winamp titles mention Netscape or Linux?",
+      "description": "Find 23 Netscape and 15 Linux matches. Choose 2019 to see Linux edge ahead for that archive year, then build a playlist of designs.",
+      "action": "Mix two searches",
+      "alt": "Winamp title matches by archive year. In 2019 eight records mention Netscape and nine mention Linux."
+    },
+    {
+      "id": "pluginera",
+      "group": "internet",
+      "kind": "time",
+      "href": "/pluginera/#a=Flash&b=HTML5&year=2018&library=arcade",
+      "image": "pluginera.webp",
+      "project": "Plugin Era",
+      "title": "When did HTML5 pass Flash in this arcade archive?",
+      "description": "In 2017 Flash led by 156 dated arcade entries. In 2018 HTML5 led by 482. Switch editions to see how preservation work changes the totals.",
+      "action": "Compare platforms",
+      "alt": "The Flashpoint arcade release chart shows 1,573 HTML5 entries and 1,091 Flash entries in 2018."
+    },
+    {
+      "id": "tldtimeline",
+      "group": "internet",
+      "kind": "time",
+      "href": "/tldtimeline/#left=quebec&right=xyz&month=2014-04",
+      "image": "tldtimeline.webp",
+      "project": "TLD Timeline",
+      "title": "Which arrived first, .quebec or .xyz?",
+      "description": "ICANN lists the two delegations 56 days apart. Explore the other endings from April 2014, then try .ca and .com to compare older records.",
+      "action": "Compare domain dates",
+      "alt": "ICANN lists the .xyz delegation on February 19, 2014, 56 days before .quebec on April 16."
     }
   ]
 }
