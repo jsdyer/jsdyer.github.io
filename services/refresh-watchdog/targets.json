@@ -494,6 +494,29 @@
     {
       "repo": "jsdyer/bankfamily",
       "branch": "main",
+      "workflow": "locations.yml",
+      "crons": [
+        "46 17 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/bankfamily/access/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Credit union listings checked",
+          "max_age_seconds": 1036800
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
+      "repo": "jsdyer/bankfamily",
+      "branch": "main",
       "workflow": "pages.yml",
       "crons": [
         "17 8 * * 2"
@@ -1459,6 +1482,29 @@
           "precision": "timestamp",
           "max_age_seconds": 691200
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/census-lens",
+      "branch": "main",
+      "workflow": "growth.yml",
+      "crons": [
+        "44 16 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/census-lens/data/growth/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Population and dwelling counts checked",
+          "max_age_seconds": 1036800
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -2889,6 +2935,29 @@
     {
       "repo": "jsdyer/firefootprints",
       "branch": "main",
+      "workflow": "evacuations.yml",
+      "crons": [
+        "29 16 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/firefootprints/data/evacuations/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Evacuation archive checked",
+          "max_age_seconds": 1036800
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
+      ]
+    },
+    {
+      "repo": "jsdyer/firefootprints",
+      "branch": "main",
       "workflow": "firms.yml",
       "crons": [
         "17 8 * * *"
@@ -4271,6 +4340,29 @@
       ],
       "collection_steps": [
         "Refresh official inspection starter captures"
+      ]
+    },
+    {
+      "repo": "jsdyer/internetbills",
+      "branch": "main",
+      "workflow": "offers.yml",
+      "crons": [
+        "27 16 * * 2,5"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/internetbills/offers/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Internet offers checked",
+          "max_age_seconds": 604800
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -6414,6 +6506,29 @@
           "precision": "timestamp",
           "max_age_seconds": 777600
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/projectimpact",
+      "branch": "main",
+      "workflow": "milestones.yml",
+      "crons": [
+        "33 17 * * 1"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/projectimpact/data/milestones/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Major projects checked",
+          "max_age_seconds": 1036800
+        }
+      ],
+      "collection_steps": [
+        "Collect public source evidence"
       ]
     },
     {
@@ -8691,6 +8806,29 @@
         "Check Paris and Gothenburg departures"
       ],
       "cooldown_minutes": 60
+    },
+    {
+      "repo": "jsdyer/transitreceipt",
+      "branch": "main",
+      "workflow": "via.yml",
+      "crons": [
+        "43 14 9 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/transitreceipt/via/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "VIA Rail reports checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Collect VIA Rail operating reports"
+      ]
     },
     {
       "repo": "jsdyer/translink",

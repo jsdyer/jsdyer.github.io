@@ -11148,7 +11148,7 @@
   {
     "id": "census-lens",
     "title": "Census Lens",
-    "description": "Compare Canadian census profiles and metropolitan age trends, Polish municipal age groups or Japan’s 2020–2025 population and household changes.",
+    "description": "Compare Canadian communities by population and dwelling growth, profiles and metro ages. Explore Polish age groups or Japan’s census.",
     "category": "explorers",
     "tags": [
       "census",
@@ -11169,7 +11169,12 @@
       "Japanese households",
       "Yokohama",
       "Fukuoka",
-      "Kitakyushu"
+      "Kitakyushu",
+      "poland",
+      "japan",
+      "dwelling growth",
+      "Canadian census release",
+      "census subdivisions"
     ],
     "icon": "building-2",
     "url": "/census-lens/",
@@ -11178,8 +11183,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada provides 2021 profiles and July 1 metropolitan estimates. Weekly checks cover Polish BDL age counts and Japan’s 2025 census with adjusted 2020 counts.",
-      "cadence": "Quarterly",
+      "detail": "Statistics Canada supplies profiles, paired census counts and metro estimates. Weekly checks cover the census product list, Polish age counts and Japan’s census.",
+      "cadence": "Weekly for growth, Poland and Japan. Quarterly Canadian profiles.",
       "probes": [
         {
           "url": "https://coolcode.ca/census-lens/data/status.json",
@@ -11254,14 +11259,30 @@
           },
           "value": "2026-12-21 20:25 UTC",
           "count": 1741
+        },
+        {
+          "label": "Population and dwelling counts checked",
+          "url": "https://coolcode.ca/census-lens/data/growth/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "areas"
+          },
+          "precision": "minute",
+          "value": "2026-12-24 08:21 UTC",
+          "count": 5175
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar. In Poland, compare the town of Bochnia with the rural municipality of the same name. Switch from the share of residents aged 0–14 to the number of residents aged 70 or more, then download both histories. In Japan, compare Fukuoka and Kitakyushu. Both added households between the 2020 and 2025 censuses, but Kitakyushu lost 35,437 residents. Search in Japanese or English and export both places."
+      "note": "Open **Home growth** for Langley and Halifax, or choose **Both Langleys**. Compare total private dwellings, then only those occupied by usual residents. The earlier counts follow the boundaries used by the later census. Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar. In Poland, compare the town of Bochnia with the rural municipality of the same name. Switch from the share of residents aged 0–14 to the number of residents aged 70 or more, then download both histories. In Japan, compare Fukuoka and Kitakyushu. Both added households between the 2020 and 2025 censuses, but Kitakyushu lost 35,437 residents. Search in Japanese or English and export both places."
     },
-    "task_label": "Canadian Community Census Comparison",
+    "task_label": "Canadian census profiles and community growth",
     "result_directory": {
       "path": "ages/",
       "title": "Children and seniors by Canadian metropolitan area"
@@ -11278,6 +11299,10 @@
       {
         "path": "japan/",
         "title": "Compare population and household counts in Japanese municipalities"
+      },
+      {
+        "path": "growth/",
+        "title": "Compare population and dwelling growth between censuses"
       }
     ]
   },
@@ -12587,7 +12612,7 @@
   {
     "id": "exportneighbours",
     "title": "Export Neighbours",
-    "description": "Compare Canadian trade with individual U.S. states since 1990, follow goods to overseas markets and trace trade between provinces.",
+    "description": "Compare U.S. and other markets for Canadian exports by province and product. Explore trade with individual U.S. states, overseas partners and other provinces.",
     "category": "money",
     "tags": [
       "exports",
@@ -12621,7 +12646,10 @@
       "reported imports",
       "BaTIS",
       "transport services",
-      "travel services"
+      "travel services",
+      "trade diversification",
+      "U.S. tariffs",
+      "export shifts"
     ],
     "icon": "chart-candlestick",
     "url": "/exportneighbours/",
@@ -12718,9 +12746,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history. Open Services mirror to see what U.S. visitors spent in Canada from both countries’ perspectives. Choose transport to see a different sector. A gap is a reporting difference for one flow of services. Start with OECD–WTO BaTIS for broader coverage. When the separate WTO edition is marked historical, check its last matched year before comparing sources."
+      "note": "Try Ontario cars through October 2026. The change bars compare U.S. sales, all other markets and the net change with the same months in an earlier year. Change the comparison year or pick an overseas market to inspect its monthly share. Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history. Open Services mirror to see what U.S. visitors spent in Canada from both countries’ perspectives. Choose transport to see a different sector. A gap is a reporting difference for one flow of services. Start with OECD–WTO BaTIS for broader coverage. When the separate WTO edition is marked historical, check its last matched year before comparing sources."
     },
-    "task_label": "Canadian Provincial Exports by Destination",
+    "task_label": "Compare provincial exports by product and destination",
     "result_directory": {
       "path": "markets/",
       "title": "Canadian export destinations by province and product"
@@ -12836,7 +12864,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Search Halifax, TransLink and Laval buses by route, stop or street. Compare schedules, saved estimates and GPS readings. Explore Winnipeg and Edmonton on-time results.",
+    "description": "Compare VIA Rail passenger totals and punctuality. Search local bus schedules, saved estimates and GPS readings or explore on-time results in Winnipeg and Edmonton.",
     "category": "places",
     "tags": [
       "transit",
@@ -12962,7 +12990,10 @@
       "Swiss trip updates",
       "Switzerland",
       "Trafiklab Realtime",
-      "HandyDART"
+      "HandyDART",
+      "VIA Rail",
+      "passenger trains",
+      "rail ridership"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -12971,8 +13002,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Bus schedules, GPS and alerts in Halifax, Vancouver and Laval. Dated forecasts and departures in six cities, including Paris and Gothenburg. GPS report age across six networks including Montevideo and São Paulo. Swiss trip updates, Finnish trains and German station equipment on request.",
-      "cadence": "Hourly GPS samples and selected departures. Daily stop schedules and Stockholm and Uppsala forecasts. Historical route reports are dated snapshots. Swiss trip updates on request with a 30-second cache. German equipment checks may be cached for three minutes.",
+      "detail": "Bus schedules, GPS and alerts in Halifax, Vancouver and Laval. Dated forecasts and departures in six cities, including Paris and Gothenburg. GPS report age across six networks including Montevideo and São Paulo. Swiss trip updates, Finnish trains and German station equipment on request. VIA Rail publishes national operating figures in quarterly and annual reports.",
+      "cadence": "Hourly GPS samples and selected departures. Daily stop schedules and Stockholm and Uppsala forecasts. Historical route reports are dated snapshots. Swiss trip updates on request with a 30-second cache. German equipment checks may be cached for three minutes. Monthly VIA Rail directory check.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -13135,14 +13166,29 @@
           ],
           "precision": "minute",
           "value": "2026-12-24 06:55 UTC"
+        },
+        {
+          "label": "VIA Rail reports checked",
+          "url": "https://coolcode.ca/transitreceipt/via/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "reporting periods"
+          },
+          "value": "2026-12-24",
+          "count": 47
         }
       ]
     },
     "readme": {
-      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, compare Montevideo with São Paulo, Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes. Montevideo uses collection time because the source gives only individual bus timestamps. Compare Paris Châtelet with Göteborg Centralstation. Filter departures by whether they have an estimate or only a timetable. A gap requires both times. Check the Swiss feed on demand to see how many trip updates include stop information."
+      "note": "Open VIA Rail to compare national punctuality and passenger counts for the same quarter across years. Switch to the year to date, choose a bar for a different year and follow a figure back to the page in VIA’s report. Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, search for Mumford or stop 6107. Follow an estimate or GPS example, then compare weekday and rush-hour results. Open the GPS counts in Halifax, Vancouver or Laval to see how many distinct trips had usable readings and how many came within 30 metres of a stop. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. In Vancouver, compare a scheduled time with the first GPS reading within 30 metres of a stop. At the first stop a bus can wait before leaving. GPS cannot confirm an exact arrival or departure. Open the selected Vancouver route in Fleet Sheet to compare saved vehicle positions. In Halifax, follow the departure link to Halifax Next with your stop, route and date selected. Halifax Next groups trips by service date, so some departures can run past midnight. Both tools open their own data, independent of a selected GPS reading. In Laval, try route 151 or search for Montmorency. Select a direction and boarding stop to see scheduled departures. The saved STL sample shows estimates, GPS readings and matching service alerts at the time of collection. Check STL for current service. Open What if I miss this bus? to compare route 3 at Mumford on December 10 with the next scheduled bus. Check unmatched trips before interpreting the single GPS pair. In the separate Toronto disruptions tab, choose 29 Dufferin and January 2025 to see TTC delay codes and counts. In More transit tools, compare trip IDs in saved GO Transit or OC Transpo reports. Switch to 511 Bay Area or Gotland to compare scheduled trip counts across one historical week. Open German station lifts and escalators. Select Berlin Hauptbahnhof and check status, then filter for lifts. Search for Gleis to find entries that mention a track. A lift with unknown status needs confirmation. In Uppsala, Sweden, choose a UL route. Compare each saved departure forecast with the scheduled time at that stop. Select a bar to see which trips account for the biggest differences. These are predictions. Check Gotland separately for a historical timetable comparison. In Forecast vs schedule, compare Portland arrivals or departures in Helsinki and Stockholm. Sort by largest difference, select Earlier or Later and save the filtered trips as a CSV. In GPS report age, compare Montevideo with São Paulo, Auckland, Prague, Washington or New South Wales. Switch from all reports to timed positions to see how missing coordinates and measurement times affect the share from the last five minutes. Montevideo uses collection time because the source gives only individual bus timestamps. Compare Paris Châtelet with Göteborg Centralstation. Filter departures by whether they have an estimate or only a timetable. A gap requires both times. Check the Swiss feed on demand to see how many trip updates include stop information."
     },
     "sync_manifest": true,
-    "task_label": "Check Bus Times and Reliability in Vancouver, Halifax and Laval",
+    "task_label": "Check local bus service and VIA Rail punctuality",
     "result_directory": {
       "path": "feeds/",
       "title": "Canadian transit data feeds by provider",
@@ -13206,6 +13252,10 @@
       {
         "title": "Check Swiss trip updates and cancellations",
         "path": "swiss/"
+      },
+      {
+        "path": "via/",
+        "title": "Compare VIA Rail punctuality and passenger counts by quarter"
       }
     ]
   },
@@ -22919,7 +22969,7 @@
   {
     "id": "firefootprints",
     "title": "Fire Footprints",
-    "description": "Compare historical wildfire perimeters near Canadian communities or replay recent satellite heat detections around any point worldwide.",
+    "description": "Compare Canadian fire perimeters, trace past B.C. fire evacuation orders and alerts, or replay recent satellite heat detections worldwide.",
     "category": "places",
     "tags": [
       "wildfire history",
@@ -22939,7 +22989,14 @@
       "satellite hotspots",
       "NOAA-20",
       "VIIRS",
-      "thermal anomalies"
+      "thermal anomalies",
+      "evacuation orders",
+      "evacuation alerts",
+      "all clear",
+      "British Columbia",
+      "evacuation history",
+      "Fort Nelson",
+      "Williams Lake"
     ],
     "icon": "map-pin",
     "url": "/firefootprints/",
@@ -22948,8 +23005,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Natural Resources Canada’s Canadian National Fire Database supplies fire perimeters and agency cause codes. Federal geographical names supply the community reference points. NASA LANCE FIRMS provides daily NOAA-20 VIIRS hotspot detections worldwide. GeoNames and Natural Earth supply place names and map outlines.",
-      "cadence": "Daily satellite checks and monthly Canadian archive checks",
+      "detail": "Natural Resources Canada supplies fire perimeters and place points. B.C. publishes rescinded evacuation areas. NASA FIRMS provides satellite hotspots, with GeoNames and Natural Earth for map context.",
+      "cadence": "Daily satellite checks, weekly B.C. evacuation checks and monthly Canadian perimeter checks",
       "probes": [
         {
           "label": "Archive checked",
@@ -22981,6 +23038,21 @@
           "precision": "minute",
           "value": "2026-12-23 15:49 UTC",
           "count": 378115
+        },
+        {
+          "label": "Evacuation archive checked",
+          "url": "https://coolcode.ca/firefootprints/data/evacuations/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "fire records"
+          },
+          "value": "2026-12-24",
+          "count": 5729
         }
       ]
     },
@@ -22991,10 +23063,10 @@
         "compare/"
       ]
     },
-    "task_label": "Compare Wildfire History Near Two Canadian Communities",
+    "task_label": "Canadian wildfire history and B.C. evacuation records",
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community to search by fire name or agency reference. The map and table narrow together. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns. Open Satellite hotspots for a separate worldwide map. Pick any town or coordinates, try a daytime or nighttime pass and play the daily counts. Click a pixel location to inspect nearby readings or download the filtered CSV. Repeated detections may come from one heat source. This map must never guide emergency decisions."
+      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community to search by fire name or agency reference. The map and table narrow together. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns. Open Satellite hotspots for a separate worldwide map. Pick any town or coordinates, try a daytime or nighttime pass and play the daily counts. Click a pixel location to inspect nearby readings or download the filtered CSV. Repeated detections may come from one heat source. This map must never guide emergency decisions. Open B.C. evacuation history and try Fort Nelson. Inspect the May 2024 order, the alert that followed and the June all clear. Change the point or choose Spences Bridge to compare several entries. The counts describe mapped calendar days at one point."
     },
     "use_cases": [
       {
@@ -23012,6 +23084,10 @@
       {
         "path": "hotspots/",
         "title": "Search a week of satellite heat detections near a place"
+      },
+      {
+        "path": "evacuations/",
+        "title": "Explore B.C. wildfire evacuation orders and alerts"
       }
     ]
   },
@@ -28541,7 +28617,7 @@
   {
     "id": "internetbills",
     "title": "Internet Bills",
-    "description": "Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.",
+    "description": "Compare Canadian internet and mobile price studies. Explore dated internet offers and see how setup fees and expiring promotions affect a two-year bill.",
     "category": "money",
     "tags": [
       "Canada",
@@ -28552,7 +28628,12 @@
       "internet",
       "bills",
       "ISED",
-      "history"
+      "history",
+      "internet promotions",
+      "equipment fees",
+      "CRTC",
+      "internet plan history",
+      "ISP offers"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/internetbills/",
@@ -28560,11 +28641,29 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Innovation, Science and Economic Development Canada, historical telecommunications price comparisons and regional service baskets."
+      "mode": "snapshot",
+      "detail": "Reviewed ISED price studies and separately dated public offers from selected Canadian providers. Personal quote calculations stay in the browser.",
+      "cadence": "Offer checks twice weekly. Price studies reviewed by edition.",
+      "probes": [
+        {
+          "label": "Internet offers checked",
+          "url": "https://coolcode.ca/internetbills/offers/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "offers"
+          },
+          "value": "2026-12-24",
+          "count": 18
+        }
+      ]
     },
     "sync_manifest": true,
-    "task_label": "Compare internet and mobile bills",
+    "task_label": "Compare internet offers and mobile bills",
     "dataset": {
       "title": "ISED internet and mobile study prices in cents",
       "file": "data/prices.json",
@@ -28572,8 +28671,14 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Compare your bill with a Canadian study price. Pick a speed or mobile data level and select a year or area in the charts. The earlier study includes broadband back to 2008 and three northern cities in 2023."
-    }
+      "note": "Try After the promo and move from month 12 to 13 to see a discount expire. Compare dated offers, then check the separate ISED study prices by year and region. Broadband history goes back to 2008."
+    },
+    "use_cases": [
+      {
+        "path": "offers/",
+        "title": "Check advertised internet offers and two-year costs"
+      }
+    ]
   },
   {
     "id": "applianceplate",
@@ -30566,7 +30671,7 @@
   {
     "id": "bankfamily",
     "title": "Bank Family",
-    "description": "Find the institution behind a Canadian banking name. Trace bank history in Canada and the US or look up Canadian branch closures and moves.",
+    "description": "Trace Canadian banking names, mergers and failures. Explore closures, proposed moves and local alternatives, or compare branch directories privately.",
     "category": "money",
     "tags": [
       "banks",
@@ -30586,7 +30691,12 @@
       "former names",
       "FDIC",
       "branch closures",
-      "branch relocations"
+      "branch relocations",
+      "credit union",
+      "last bank branch",
+      "banking access",
+      "branch transit numbers",
+      "Salisbury"
     ],
     "icon": "badge-check",
     "url": "/bankfamily/",
@@ -30595,7 +30705,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "OSFI institution names are checked weekly. Selected trade names are reviewed against CDIC separately. Dated bank reports and notices supplement the history and CDIC and FDIC failure records.",
+      "detail": "Weekly OSFI name checks and selected credit union listings, with separately reviewed bank reports, municipal notices, CDIC and FDIC records.",
       "probes": [
         {
           "url": "https://coolcode.ca/bankfamily/data/status.json",
@@ -30626,21 +30736,43 @@
             "unit": "reported branch changes",
             "measure": "length"
           },
-          "value": "2026-12-17",
+          "value": "2026-12-24",
           "count": 78
+        },
+        {
+          "label": "Credit union listings checked",
+          "url": "https://coolcode.ca/bankfamily/access/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "listings"
+          },
+          "value": "2026-12-24",
+          "count": 15
         }
-      ]
+      ],
+      "cadence": "Weekly checks for OSFI and selected credit unions. Branch closures reviewed separately."
     },
     "readme": {
-      "note": "Try Oaken Financial to see why one brand can point to two legal issuers. Use the name on your agreement to check which institution applies. Open Bank history and follow the names that came together under TD. Compare those changes with recorded failures in Canada and the US. Open Branch diary from a listed bank to check a street address, distinguish a relocation from a closure and follow the evidence for the date."
+      "note": "Try Oaken Financial to see why one brand can point to two legal issuers. Use the name on your agreement to check which institution applies. Trace a bank merger or failure. In After a branch closes, follow the Salisbury notice to Riverview, estimate the extra travel or compare two routing lists on your device."
     },
-    "task_label": "Find the institution behind a banking brand",
+    "task_label": "Find bank names, branch closures and receiving locations",
     "sync_manifest": true,
     "dataset": {
       "title": "Federal bank, loan and trust institution names",
       "file": "data/institutions.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "access/",
+        "title": "Where do accounts move when a branch closes?"
+      }
+    ]
   },
   {
     "id": "deviceledger",
@@ -32477,7 +32609,7 @@
   {
     "id": "projectimpact",
     "title": "Project Impact",
-    "description": "Find federal assessments by place, project or proponent and see how to comment on proposals in Canada.",
+    "description": "Find Canadian federal assessments and public comment deadlines. Follow major projects from referral to construction with dated evidence.",
     "category": "explorers",
     "tags": [
       "impact assessments",
@@ -32489,7 +32621,12 @@
       "Canada",
       "shortlist",
       "comment deadlines",
-      "revised dates"
+      "revised dates",
+      "Major Projects Office",
+      "nation building",
+      "construction",
+      "investment decisions",
+      "national interest"
     ],
     "icon": "landmark",
     "url": "/projectimpact/",
@@ -32498,7 +32635,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Canadian Impact Assessment Registry supplies project records and separate public comment notices.",
+      "detail": "The Impact Assessment Registry supplies assessments and comment notices. Major Projects Office profiles and dated announcements support separate milestone histories.",
       "probes": [
         {
           "label": "Federal inventory and comment notices checked",
@@ -32515,11 +32652,28 @@
           "precision": "minute",
           "value": "2026-12-24 00:48 UTC",
           "count": 6600
+        },
+        {
+          "label": "Major projects checked",
+          "url": "https://coolcode.ca/projectimpact/data/milestones/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "projects"
+          },
+          "precision": "minute",
+          "value": "2026-12-24 08:31 UTC",
+          "count": 19
         }
-      ]
+      ],
+      "cadence": "Daily assessment checks. Weekly major project checks."
     },
     "sync_manifest": true,
-    "task_label": "Federal impact assessments and public comment deadlines",
+    "task_label": "Federal assessment deadlines and major project milestones",
     "dataset": {
       "title": "Canadian federal assessment inventory by project and location",
       "file": "data/projects.json",
@@ -32527,8 +32681,14 @@
       "section": "about"
     },
     "readme": {
-      "note": "Search by community, proponent or Registry ID. Try **Comment dates** for newer proposals. Choose **Save to shortlist** on a project, then open **My shortlist** on a later visit to see new notices, revised dates and missing notices across all regions. Check the official notice for cutoff times. A downloaded calendar reminder keeps the original date."
-    }
+      "note": "Open **Which major projects broke ground?** and choose the port expansion at Contrecœur. Compare the referral, the construction announcement and the start of in-water work. Switch to McIlvenna Bay to see how a production target moved. Search by community, proponent or Registry ID. Try **Comment dates** for newer proposals. Choose **Save to shortlist** on a project, then open **My shortlist** on a later visit to see new notices, revised dates and missing notices across all regions. Check the official notice for cutoff times. A downloaded calendar reminder keeps the original date."
+    },
+    "use_cases": [
+      {
+        "path": "milestones/",
+        "title": "Track federal major project milestones and targets"
+      }
+    ]
   },
   {
     "id": "clockdrift",

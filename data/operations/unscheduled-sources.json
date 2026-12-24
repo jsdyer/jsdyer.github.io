@@ -215,10 +215,6 @@
     "status": "edition",
     "reason": "The two Statistics Canada household survey editions use different definitions and coverage. Review new editions and their notes separately."
   },
-  "internetbills": {
-    "status": "curated",
-    "reason": "Reviewed ISED price tables. Annual editions change service thresholds, samples and geography. Preserve each edition after checking definitions and table labels."
-  },
   "internetgraveyard": {
     "status": "curated",
     "reason": "Editors review the scope of each service notice, archive and migration path before adding a record."

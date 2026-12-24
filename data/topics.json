@@ -5331,6 +5331,53 @@
         "label": "How do police-reported crime rates compare across cities?",
         "help": "Pick two areas and an offence. Compare rates alongside incident counts, then check the coverage notes before moving to an earlier year.",
         "example": "metros/"
+      },
+      {
+        "tool": "census-lens",
+        "label": "Did the number of homes grow faster than the population?",
+        "help": "Compare Langley City with the Township from 2016 to 2021. Switch between all private dwellings and those occupied by usual residents. Check boundary flags before comparing another community.",
+        "example": "growth/",
+        "selection": "#left=5915001&right=5915002"
+      },
+      {
+        "tool": "internetbills",
+        "label": "What happens to the bill when the promotion ends?",
+        "help": "Compare two advertised offers or enter your own quote. Include equipment and installation, then follow each monthly charge for two years. Check the province and eligibility before comparing prices.",
+        "example": "offers/"
+      },
+      {
+        "tool": "bankfamily",
+        "label": "Where would Salisbury customers bank after the proposed move?",
+        "help": "Follow the CIBC notice to Riverview and estimate the added travel. Compare Rocanville, where another institution lists a counter in town.",
+        "example": "access/",
+        "selection": "#case=salisbury"
+      },
+      {
+        "tool": "firefootprints",
+        "label": "How many days was Fort Nelson under an evacuation order?",
+        "help": "Read the 2024 calendar at the community point, then try a different location. Overlapping orders count once per day. Check the mapped boundaries and the original dates.",
+        "example": "evacuations/",
+        "selection": "#place=JDIGT"
+      },
+      {
+        "tool": "projectimpact",
+        "label": "How long did the Contrecœur terminal take to reach its next milestone?",
+        "help": "Trace the referral and announcement, then open the federal assessment file. Look for a dated decision before treating a forecast as a completed step.",
+        "example": "milestones/",
+        "selection": "#project=contrecoeur"
+      },
+      {
+        "tool": "transitreceipt",
+        "label": "Was VIA Rail more punctual than a year earlier?",
+        "help": "Compare the third quarters of 2025 and 2026 alongside passenger totals. Switch to the year to date and follow the figures back to the report pages.",
+        "example": "via/",
+        "selection": "?year=2026&vs=2025&q=3&scope=quarter"
+      },
+      {
+        "tool": "exportneighbours",
+        "label": "Did other markets make up for lower Ontario car exports to the U.S.?",
+        "help": "Compare passenger vehicle exports for January through October 2026 with the same months of 2025. Look at the dollar change by destination before attributing it to tariffs.",
+        "selection": "?province=ON&product=hs8703&mode=ytd&month=202610&baseline=2025#shift"
       }
     ]
   }

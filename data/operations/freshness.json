@@ -6671,5 +6671,101 @@
     "collection_steps": [
       "Collect public source evidence"
     ]
+  },
+  "jsdyer/census-lens/growth.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/census-lens/data/growth/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Population and dwelling counts checked",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/internetbills/offers.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/internetbills/offers/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Internet offers checked",
+        "max_age_seconds": 604800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/bankfamily/locations.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/bankfamily/access/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Credit union listings checked",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/firefootprints/evacuations.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/firefootprints/data/evacuations/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Evacuation archive checked",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/projectimpact/milestones.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/projectimpact/data/milestones/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Major projects checked",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/transitreceipt/via.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/transitreceipt/via/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "VIA Rail reports checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect VIA Rail operating reports"
+    ]
   }
 }
