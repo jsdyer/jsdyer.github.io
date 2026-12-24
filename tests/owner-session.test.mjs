@@ -44,6 +44,12 @@ function setup(t) {
         { id: state.id },
         { status: init.headers.Authorization === auth ? state.status : 401 },
       );
+    if (url.endsWith('/traffic/popular/referrers')) return Response.json([
+      {referrer:'Google', count:5, uniques:3},
+      {referrer:'mail.example.ca', count:3, uniques:2},
+      {referrer:'smallsite.ca', count:2, uniques:1},
+      {referrer:'https://sensitive.ca/private?query', count:3, uniques:1},
+    ]);
     return Response.json({ ok: true });
   });
   const ADMIN_METRICS = {
@@ -255,4 +261,29 @@ test('Data Drawer history reads one fixed private report only for the verified o
   assert.equal((await request(path, cookie)).status, 403);
   assert.equal((await request(path, cookie)).status, 401);
   assert.equal(calls.filter(c => c.url.includes('coolcode-admin/contents/')).length, 1);
+});
+
+
+test('GitHub traffic for saved owners is restricted to catalogue repositories and reduced referral names', async t => {
+  const {request, login, calls} = setup(t);
+  const path = 'saved/traffic/jsdyer.github.io/referrers';
+  assert.equal((await request(path)).status,401);
+  const cookie = await login();
+  const reply = await request(path + '?path=other', cookie);
+  assert.equal(reply.status,200);
+  assert.equal(reply.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await reply.json(),[
+    {referrer:'Google', count:5}, {referrer:'example.ca', count:3}, {referrer:'', count:5},
+  ]);
+  const {url, init} = calls.at(-1);
+  assert.equal(url, github + 'repos/jsdyer/jsdyer.github.io/traffic/popular/referrers');
+  assert.equal(init.method,'GET');
+  assert.equal(init.redirect,'manual');
+  assert.equal(init.cache,'no-store');
+  assert.ok([404,405].includes((await request(path, cookie, 'POST')).status));
+  for (const invalid of ['coolcode-admin/views','coolcode-admin/referrers','rack-recipes/clones',
+                         'planehere/popular/paths','planehere/referrers/paths','user%2Frepo/referrers']) {
+    assert.equal((await request('saved/traffic/' + invalid,cookie)).status,404);
+  }
+  assert.equal(calls.filter(c=>c.url.includes('/traffic/')).length,1);
 });

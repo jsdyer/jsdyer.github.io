@@ -16,7 +16,7 @@ function button(text, label) {
   return b;
 }
 
-export function renderSeries({title, points, metrics, note, inspect, initial = 0}) {
+export function renderSeries({title, points, metrics, note, inspect, initial = 0, peakLabel}) {
   const chart = el('div',undefined,'infra-chart');
   const head = el('div',undefined,'infra-head');
   const select = el('select');
@@ -78,7 +78,7 @@ export function renderSeries({title, points, metrics, note, inspect, initial = 0
     top.textContent = high ? compact.format(high) : '';
     peak.hidden = best < 0;
     if (best >= 0) {
-      peak.textContent = (inspect ? 'Peak' : 'Full-hour peak') + ' · ' + number.format(points[best].values[key]);
+      peak.textContent = (peakLabel || (inspect ? 'Peak' : 'Full-hour peak')) + ' · ' + number.format(points[best].values[key]);
       peak.title = points[best].label;
     }
     points.forEach((point,i) => {

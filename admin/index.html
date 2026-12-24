@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css"><link rel="stylesheet" href="./homepage.css"><link rel="stylesheet" href="./verification.css">
 <link rel="stylesheet" href="./infrastructure.css">
 <link rel="stylesheet" href="./traffic-trend.css"><link rel="stylesheet" href="./tool-traffic.css">
+<link rel="stylesheet" href="./signals.css">
 <link rel="stylesheet" href="./traffic-patterns.css"><link rel="stylesheet" href="./traffic-lab.css">
 <link rel="stylesheet" href="./schedule-insights.css">
 <link rel="stylesheet" href="./data-drawer.css">
@@ -37,7 +38,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>

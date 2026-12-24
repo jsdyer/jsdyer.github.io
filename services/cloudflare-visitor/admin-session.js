@@ -120,6 +120,8 @@ async function restoredOwner(request, db) {
   }
 }
 
+const trafficRepositories = new Set(/* TRAFFIC_REPOSITORIES */);
+
 // Only these specific dashboard operations may use the restored credential.
 // No client-supplied upstream URL, branch, filename, workflow, headers or redirects.
 async function ownerService(request, path, auth, metrics) {
@@ -135,10 +137,11 @@ async function ownerService(request, path, auth, metrics) {
     method = 'GET',
     payload;
   const traffic = path.match(
-    /^\/admin\/saved\/traffic\/([a-zA-Z0-9][a-zA-Z0-9.-]{0,99})\/(views|clones)$/,
+    /^\/admin\/saved\/traffic\/([a-zA-Z0-9][a-zA-Z0-9.-]{0,99})\/(views|clones|referrers)$/,
   );
-  if (request.method === 'GET' && traffic)
-    target = github + traffic[1] + '/traffic/' + traffic[2];
+  if (request.method === 'GET' && traffic && trafficRepositories.has(traffic[1]))
+    target = github + traffic[1] + '/traffic/' +
+      (traffic[2] === 'referrers' ? 'popular/referrers' : traffic[2]);
   else if (request.method === 'GET' && path === '/admin/saved/outcomes') {
     target =
       hub +
@@ -221,8 +224,11 @@ async function ownerService(request, path, auth, metrics) {
     );
   if (response.status === 204) return { status: 204 };
   if (method === 'PUT') return { body: { saved: true } };
+  const data = await response.json();
+  const result = traffic?.[2] === 'referrers' ? repoReferrers(data) : data;
+  if (traffic && result === null) return errorResponse(502, 'Dashboard source unavailable.');
   return {
-    body: await response.json(),
+    body: result,
     headers: response.headers.has('Date')
       ? { Date: response.headers.get('Date') }
       : {},

@@ -2,6 +2,17 @@
 
 The [refresh watchdog](../refresh-watchdog/README.md) asks GitHub to run overdue workflows. Those jobs still connect from GitHub. These separate services let the VPS try a public source when GitHub cannot retrieve it. They leave the existing watchdog and GitHub schedules in place.
 
+**Each backup needs a one-time setup.** After installation, the VPS chooses between the [configured sources](#sources-and-retry-limits) automatically. A new failure in Admin cannot tell the server to download an arbitrary URL or run a new program.
+
+| Situation | What happens |
+| --- | --- |
+| GitHub missed a scheduled run | The watchdog can request another run on GitHub. It downloads updated [schedule targets](../refresh-watchdog/targets.json) automatically. |
+| A run passed but Care Compass kept an older Yukon directory | The secondary collector can try the public directory on the next eligible pass, subject to its retry limit. |
+| Only Manitoba needs review | The Care Compass backup covers Yukon and Nunavut. A Manitoba change needs separate investigation. |
+| An API key expired, a test failed or a source changed format | Fix the credential, code or validation problem in the project. Changing the machine that downloads a file cannot resolve those issues by itself. |
+
+Selection uses the [Tool outcomes report](https://github.com/jsdyer/jsdyer.github.io/blob/collector-outcomes-log/collector-outcomes.json). A report older than six hours stops the pass. Each rule needs exactly one matching repository and workflow, an active workflow, no pending or running latest job and the specific finding in [`allowed()`](recovery.py). The retry time is the earliest another attempt is permitted. Collection waits for a pass after that time with a matching finding.
+
 ## Install once
 
 Use the Linux host with the existing watchdog GitHub App installation. It needs Python 3.10 or newer with venv, systemd 249 or newer, git, outbound HTTPS and the existing App files under `/etc/coolcode-watchdog`. Keep the private key there. The App needs Actions write on the relevant repositories. No provider keys or new server ports are needed.
@@ -103,3 +114,27 @@ The collector runs without credentials. A different service receives only a boun
 A VPS can also receive a block, a stale document or a changed format. Respect access restrictions. Do not rotate addresses or bypass challenges. For an adapter change, review the producer and receiver together, update immutable pins and hashes, run the tests and reinstall.
 
 To stop future source checks without changing the watchdog, run `sudo systemctl disable --now coolcode-source-checks.timer`. A pass already running can finish.
+
+## Add a backup source
+
+Start with one public feed that permits automated access. Identify the smallest result that lets the tool verify the source independently. For example, [Recall Radar](https://github.com/jsdyer/recallradar/blob/main/scripts/vps_recovery.py) sends six document digests. If any notice changes, the receiver leaves the previous check date alone so a maintainer can review the change.
+
+1. **In the tool repository**, implement `scripts/vps_recovery.py`. Its `collect()` function uses fixed public endpoints, validates the response and returns a nonempty JSON object. The VPS runs each adapter in isolation for up to 220 seconds. The entire receipt must fit within 2,000,000 bytes of JSON and 60,000 characters after gzip and Base64. Keep credentials and personal data out of it.
+2. **Validate on GitHub.** Use the [receipt reader](https://github.com/jsdyer/recallradar/blob/main/scripts/vps_receipt.py) and [receiver workflow](https://github.com/jsdyer/recallradar/blob/main/.github/workflows/vps-recovery.yml) as examples. Limit `.github/workflows/vps-recovery.yml` to a fresh watchdog App dispatch on `main`. Have `apply(evidence, checked_at)` check scope, completeness and freshness against the current files. Test missing, changed, old and malformed evidence. Publish only validated changes. Confirm the App has Actions write access to this repository.
+3. **Pin the reviewed code.** After publishing the tool changes, list the full tool commit ID and the SHA-256 of each required Python or JSON file in [manifest.json](manifest.json). In the tool checkout, `git rev-parse HEAD` gives the revision and `git show HEAD:scripts/vps_recovery.py | sha256sum` hashes the committed adapter. Repeat for every dependency that the VPS needs. The installer fetches only listed files.
+4. **Select the finding.** In [recovery.py](recovery.py), set the normal workflow filename and minimum retry hours in `POLICY`. Match the relevant stale check or retained area in `allowed()` against a real Tool outcomes row. Keep unrelated failures out. An additional feed in the same workflow can reuse its existing adapter and receiver. The current policy supports one normal workflow and one cooldown per repository. A second independent workflow in that repository needs a change to how the collector identifies jobs.
+5. **Check coverage.** For a new repository, add its name to [local status](status.py) and [Admin history](../../admin/source-history.mjs). Update the table above, the [Admin guide](../../docs/site-administration.md) and the receiver counts in the [browser](../../tests/report_browser.py) and [history](../../tests/admin-source-history.test.mjs) tests. Check that the full pass still fits the 31-minute timeout. Add positive and negative selection cases in [test_policy.py](test_policy.py).
+
+From the homepage repository root in a virtual environment with the [watchdog requirements](../refresh-watchdog/requirements.txt) installed, run the offline checks before publishing the collector release.
+
+```bash
+python3 -m unittest discover -s services/source-recovery -v
+node --test tests/admin-source-history.test.mjs
+bash -n services/source-recovery/install.sh
+```
+
+### Roll out the reviewed collector on AlmaLinux
+
+Use the [install block](#install-once) with the full **homepage** commit ID in place of `main`. First append `--check-only recallradar` to the installer line, substituting the project ID under review. The installer verifies every pin, then probes only the selected project. This test makes real source requests and discards the staged release. It leaves the installed versions and cooldowns unchanged.
+
+For the upgrade, run the same block from the same commit without `--check-only` or any project IDs. This replaces the secondary collector and starts a normal pass with the saved retry history. Leave the original watchdog installed. [Check the result](#check-the-result) and compare the installed pins with the reviewed manifest using `python3 -m json.tool /opt/coolcode-source-checks/manifest.json`. A new GitHub commit alone never changes executable code on the VPS.

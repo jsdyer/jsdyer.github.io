@@ -233,7 +233,14 @@ def outputs(root, tools, registry, overrides):
         raise ValueError('Worker template must have exactly one public API marker')
     if template.count('/* OWNER_SESSIONS */') != 1:
         raise ValueError('Worker template must have exactly one owner session marker')
-    template = template.replace('/* OWNER_SESSIONS */', (root / 'services/cloudflare-visitor/admin-session.js').read_text())
+    owner = (root / 'services/cloudflare-visitor/admin-session.js').read_text()
+    # Only repositories behind the public catalogue and the shared site.
+    traffic_repos = sorted(repo.split('/')[1] for repo in wanted | {HUB})
+    if owner.count('/* TRAFFIC_REPOSITORIES */') != 1:
+        raise ValueError('Owner session code must have one traffic repository marker')
+    owner = owner.replace('/* TRAFFIC_REPOSITORIES */', json.dumps(traffic_repos))
+    referrals = (root / 'admin/repo-referrers.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
+    template = template.replace('/* OWNER_SESSIONS */', owner + referrals)
     suffixes = (root / 'metrics/referral-suffixes.mjs').read_text().replace('export const ', 'const ')
     domains = (root / 'metrics/referral-site.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
     if template.count('/* REFERRAL_RULES */') != 1:

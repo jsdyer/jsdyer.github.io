@@ -257,9 +257,47 @@ def check_admin_traffic(browser, url):
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
-        panel = page.get_by_text("Compare tool opens with GitHub interest", exact=True)
-        panel.click()
+        github = page.locator("#github-traffic")
+        github_calls = []
+        def hub_traffic(route):
+            headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization"}
+            if route.request.method == "OPTIONS":
+                route.fulfill(status=204, headers=headers)
+                return
+            assert route.request.headers.get("authorization") == "Bearer test-credential"
+            assert "referer" not in route.request.headers
+            github_calls.append(route.request.url)
+            metric = route.request.url.rsplit("/", 1)[1]
+            if metric == "referrers":
+                route.fulfill(headers=headers, json=[{"referrer":"Google","count":5},
+                    {"referrer":"mail.demosite.ca","count":4},{"referrer":"tiny.ca","count":2}])
+            else:
+                assert metric in {"views","clones"}
+                route.fulfill(headers=headers, json={"count":12, "uniques":4, metric:[
+                    {"timestamp":"2026-11-16T00:00:00Z","count":5,"uniques":2},
+                    {"timestamp":"2026-11-17T00:00:00Z","count":7,"uniques":3}]})
+        page.route("https://api.github.com/repos/jsdyer/jsdyer.github.io/traffic/**",hub_traffic)
+        page.get_by_role("link", name="GitHub traffic", exact=True).click()
+        expect(github.get_by_label("Comparison tool")).to_have_value("jsdyer.github.io")
+        assert github.get_by_role("link").get_attribute("href") == "https://github.com/jsdyer/jsdyer.github.io/graphs/traffic"
+        assert not github_calls
+        github.get_by_role("button", name="Load GitHub traffic").click()
+        chart = github.locator(".infra-chart")
+        chart.get_by_role("combobox").select_option(label="Unique cloners")
+        expect(chart.locator(".infra-readout")).to_contain_text("Unique cloners · 3")
+        chart.locator(".infra-bars button").last.press("ArrowLeft")
+        expect(chart.locator(".infra-readout")).to_contain_text("Unique cloners · 2")
+        assert len(github_calls) == 2
+        github.get_by_role("button", name="Load GitHub referrers").click()
+        referrals = github.get_by_role("table", name="Sources of GitHub repository views")
+        expect(referrals).to_contain_text("Google")
+        expect(referrals).to_contain_text("demosite.ca")
+        expect(referrals).not_to_contain_text("mail.")
+        expect(referrals).not_to_contain_text("tiny.ca")
+        assert len(github_calls) == 3
         page.get_by_label("Comparison tool", exact=True).select_option("nightfinder")
+        expect(referrals).to_have_count(0)
+        assert github.get_by_role("link").get_attribute("href") == "https://github.com/jsdyer/nightfinder/graphs/traffic"
         def repo_traffic(route):
             headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization"}
             if route.request.method == "OPTIONS":

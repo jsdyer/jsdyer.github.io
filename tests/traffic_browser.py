@@ -21,6 +21,7 @@ def metrics_fixture(url):
         hours = int(query["hours"][0])
         if hours == 1:
             payload["sitePages"] = []
+            payload["automation"] = dict(measured=4,checked=0,verified=0,declared=2,automated=1,total=2,flagged=1)
             start_minute = int((datetime(2026, 11, 19, 12, 15)-datetime(1970, 1, 1)).total_seconds()//60)
             payload["breadth"] = {"total":1,"measured":4,"bands":[0,1,0,0,0],
                                   "singleTools":2,"singleAudience":1,
@@ -52,6 +53,9 @@ def metrics_fixture(url):
     else:
         start = through - timedelta(days=int(query["days"][0])-1)
     return {**payload, "days": (through-start).days+1, "from": start.isoformat(), "through": through.isoformat(),
+            "automationDays": [dict(day=through.isoformat(),measured=4,checked=2,verified=1,declared=1,automated=0)],
+            "countries": [dict(day=through.isoformat(),code="CA",views=5),dict(day=through.isoformat(),code="other",views=3)],
+            "networks": [dict(day=through.isoformat(),code="access",views=7),dict(day=through.isoformat(),code="cloud",views=2)],
             "sources": [{"day":through.isoformat(),"kind":kind,"domain":domain,"views":n}
                         for kind,domain,n in [('external','github.com',3),('other','',2),('unknown','',1),('internal','',2),('reload','',1)]],
             "available_from": "2026-10-01", "daily": [{"day": through.isoformat(), "views": 10}]}
@@ -60,6 +64,16 @@ def metrics_fixture(url):
 def check_periods(page):
     expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
     expect(page.get_by_label("Tool subject")).to_be_visible()
+    signals = page.locator(".traffic-signals")
+    expect(signals.locator(".signal-country")).to_contain_text("Canada")
+    expect(signals.locator(".signal-country")).to_contain_text("8 of 10")
+    expect(signals.locator(".signal-network")).to_contain_text("Broadband or mobile")
+    expect(signals.locator(".signal-network")).to_contain_text("9 of 10")
+    trend = signals.get_by_role("slider")
+    trend.press("Home")
+    expect(signals).to_contain_text("No readings")
+    trend.press("End")
+    expect(signals).to_contain_text("2 of 4 · 50%")
     sources = page.locator(".referral-report")
     expect(sources).to_contain_text("9 of 10 pageviews covered")
     expect(sources.locator("li").first).to_contain_text("github.com")
@@ -88,6 +102,10 @@ def check_periods(page):
         title = "Last 1 hour ·" if hours == 1 else f"Last {hours} hours ·"
         expect(page.locator("#traffic-window")).to_contain_text(title)
         if hours == 1:
+            expect(signals.locator(".signal-highlights")).to_contain_text("1 of 2 · 50%")
+            expect(signals.locator(".signal-highlights")).to_contain_text("3 of 4 · 75%")
+            expect(signals).to_contain_text("Cloudflare verification unavailable")
+            expect(signals.locator(".signal-country")).to_have_count(0)
             ranking = page.locator(".traffic-ranking")
             expect(page.locator(".reach-scope")).to_contain_text("3 of 4")
             expect(ranking.locator("tbody tr").first).to_contain_text("2 views covered")

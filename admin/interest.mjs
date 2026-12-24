@@ -28,12 +28,14 @@ export function repoFromSource(source) {
 
 // The traffic endpoints can return different sets of dates. Preserve explicit zeroes.
 export function dailyTraffic(report, metric) {
-  if (!Array.isArray(report?.[metric])) return null;
+  if (!Array.isArray(report?.[metric]) || report[metric].length > 15) return null;
   const series = new Map();
   for (const row of report[metric]) {
     const instant = new Date(row?.timestamp);
     if (typeof row?.timestamp !== 'string' || !Number.isFinite(instant.getTime())
-        || ![row.count, row.uniques].every(n => Number.isSafeInteger(n) && n >= 0)) return null;
+        || row.timestamp !== instant.toISOString().slice(0,10) + 'T00:00:00Z'
+        || ![row.count, row.uniques].every(n => Number.isSafeInteger(n) && n >= 0)
+        || row.uniques > row.count) return null;
     const day = instant.toISOString().slice(0, 10);
     if (series.has(day)) return null;
     series.set(day, {count:row.count, uniques:row.uniques});
@@ -44,11 +46,36 @@ export function dailyTraffic(report, metric) {
   return {series, peak, peakDays};
 }
 
+// Join days rather than rows. A missing measure stays unknown even if the
+// other endpoint returned a value. Never sum daily visitors across the window.
+export function repositoryTrend(views, clones, today = new Date().toISOString().slice(0,10)) {
+  const dates = [...(views?.series.keys() || []), ...(clones?.series.keys() || [])].sort();
+  if (!dates.length) return null;
+  const start = Date.parse(dates[0]), end = Date.parse(dates.at(-1));
+  if (end - start > 14 * 86400000) return null;
+  const points = [];
+  for (let t = start; t <= end; t += 86400000) {
+    const day = new Date(t).toISOString().slice(0,10);
+    const partial = day === today;
+    const values = [views, clones].flatMap(s => {
+      const row = s?.series.get(day);
+      return [row?.count ?? null, row?.uniques ?? null];
+    });
+    points.push({label:day + ' UTC' + (partial ? ' · so far' : ''), tick:day.slice(5), values, partial});
+  }
+  return {title:'Daily activity on GitHub', points,
+    metrics:['Views','Unique visitors','Full clones','Unique cloners'],
+    initial:!views?.series.size || (!views.peak && clones?.peak) ? 2 : 0,
+    peakLabel:'Full-day peak',
+    note:'Select a bar for the figures. A dash means no daily count was supplied. Stripes mark today, excluded from the peak.'};
+}
+
 export async function gitTraffic(repo, metric, session, signal) {
-  if (!/^[a-z0-9][a-z0-9.-]*$/i.test(repo) || !['views','clones'].includes(metric)) {
+  if (typeof repo !== 'string' || !/^[a-z0-9][a-z0-9.-]{0,99}$/i.test(repo) || !['views','clones','referrers'].includes(metric)) {
     throw Error('Unsupported repository or traffic metric.');
   }
-  const response = await ownerFetch(session,'/admin/saved/traffic/'+repo+'/'+metric,'https://api.github.com/repos/jsdyer/' + repo + '/traffic/' + metric, {
+  const endpoint = metric === 'referrers' ? 'popular/referrers' : metric;
+  const response = await ownerFetch(session,'/admin/saved/traffic/'+repo+'/'+metric,'https://api.github.com/repos/jsdyer/' + repo + '/traffic/' + endpoint, {
     headers:{Accept:'application/vnd.github+json',Authorization:'Bearer ' + session.token},
     signal:AbortSignal.any([signal, session.signal, AbortSignal.timeout(12000)]),
     cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
@@ -62,7 +89,13 @@ export async function gitTraffic(repo, metric, session, signal) {
     throw Error('GitHub returned HTTP ' + response.status + '.');
   }
   const data = await response.json();
-  if (![data.count, data.uniques].every(n => Number.isSafeInteger(n) && n >= 0))
+  if (metric === 'referrers') {
+    const {repoReferrers} = await import('./repo-referrers.mjs');
+    const sources = repoReferrers(data);
+    if (!sources) throw Error('GitHub returned an unreadable list of referring sites.');
+    return sources;
+  }
+  if (![data?.count, data?.uniques].every(n => Number.isSafeInteger(n) && n >= 0) || data.uniques > data.count)
     throw Error('GitHub returned an unreadable traffic count.');
   return data;
 }

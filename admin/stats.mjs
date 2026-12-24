@@ -1,3 +1,4 @@
+import {renderSignals} from './signals.mjs';
 import {renderReferrals} from './referrals.mjs';
 import {rankingExport} from './traffic-export.mjs';
 import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
@@ -7,7 +8,8 @@ import {toolTraffic, orderTraffic, trafficSummary, trafficFields, trafficCells, 
 import {catalogueLink} from './tool-link.mjs';
 import {countCheck} from './count-check.mjs';
 import {ownerFetch} from './session.mjs';
-import { dailyTraffic, genreUsage, repoFromSource, gitTraffic } from "./interest.mjs";
+import { dailyTraffic, genreUsage, repoFromSource, gitTraffic, repositoryTrend } from "./interest.mjs";
+import {renderSeries} from "./infrastructure.mjs";
 import { publicIssues } from "./public-issues.mjs";
 import { readChartReport, explainChart, readQueryReport, readSearchReport } from "./search-report.mjs";
 
@@ -471,41 +473,22 @@ function renderTrend(target, metrics, report) {
 
 function renderGitHubDays(output, results) {
   const series = ["views", "clones"].map((metric, i) => dailyTraffic(results[i].value, metric));
-  const dates = [...new Set(series.flatMap(s => s ? [...s.series.keys()] : []))].sort().reverse();
-  for (const [i, s] of series.entries()) {
-    const name = i ? "clones" : "views";
-    if (!s) {
-      if (results[i].status === "fulfilled") output.append(el("p", "Daily breakdown unavailable for " + name + "."));
-    } else if (s.peakDays.length) {
-      output.append(el("p", "Peak reported " + name + " · " + number.format(s.peak) + " on " + s.peakDays.join(", ") + " (UTC)."));
-    } else if (!s.series.size) {
-      output.append(el("p", "GitHub returned no daily rows for " + name + "."));
-    }
+  const model = repositoryTrend(...series);
+  if (!model) {
+    if (results.some(r => r.status === "fulfilled")) output.append(el("p", "No usable daily figures in this response."));
+    return;
   }
-  if (!dates.length) return;
+  output.append(renderSeries(model));
   const details = el("details");
   details.append(el("summary", "Daily GitHub traffic"));
-  details.append(el("p", "Dates with at least one reported measure are shown. A dash means no daily figure was available. GitHub counts unique visitors and cloners separately within each period."));
-  const max = Math.max(1, ...series.map(s => s?.peak || 0));
-  const rows = dates.map(day => {
-    const cells = [day];
-    for (const s of series) {
-      const entry = s?.series.get(day);
-      if (!entry) { cells.push("—", "—"); continue; }
-      const cell = el("span"), bar = el("meter");
-      bar.max = max;
-      bar.value = entry.count;
-      bar.setAttribute("aria-hidden", "true");
-      cell.append(number.format(entry.count) + " ", bar);
-      cells.push(cell, number.format(entry.uniques));
-    }
-    return cells;
-  });
-  details.append(table("GitHub daily counts", ["UTC date", "Views", "Unique visitors", "Full clones", "Unique cloners"], rows));
+  const rows = model.points.slice().reverse().map(point => [
+    point.label, ...point.values.map(value => value === null ? "—" : number.format(value)),
+  ]);
+  details.append(table("GitHub daily counts", ["UTC date", ...model.metrics], rows));
   output.append(details);
 }
 
-function renderInterests(target, catalog, metrics, session, tools) {
+function renderGenres(target, catalog, metrics, tools) {
   function leaders(ids) {
     if (!ids.length) return "—";
     const list = el("span");
@@ -525,60 +508,125 @@ function renderInterests(target, catalog, metrics, session, tools) {
       rate(group.peak, group.total),
     ])));
   target.append(el("p", "An active tool had at least one recorded open. The leader’s share is its fraction of opens within that genre. Only currently listed browser tools are grouped."));
+}
 
+// The comparison is independent of the changing pageview window. Loading or
+// refreshing CoolCode counts must never request traffic for a GitHub repository.
+function githubPanel(target, catalog, metrics, session) {
   const details = el("details"), output = el("div"), siteCount = el("p");
-  const visible = catalog.slice().sort((a,b) => a.title.localeCompare(b.title));
-  const genre = choice([["","All genres"], ...[...new Set(visible.map(t => t.genre || "Unclassified"))].sort().map(g => [g,g])]);
+  details.id = "github-traffic";
+  const hub = "jsdyer.github.io";
+  const genre = choice([]);
+  let catalogueStart;
   const tool = choice([]);
   const load = button("Load GitHub traffic");
   const filters = el("div", undefined, "stats-toolbar");
+  const insight = el("a", "Open Insights → Traffic on GitHub");
+  insight.target = "_blank";
+  insight.rel = "noopener noreferrer";
   genre.setAttribute("aria-label", "Comparison genre");
   tool.setAttribute("aria-label", "Comparison tool");
   filters.append(field("Comparison genre", genre), field("Comparison tool", tool), load);
-  output.setAttribute("role", "status");
-  details.append(el("summary", "Compare tool opens with GitHub interest"), filters, siteCount, output);
+  const notice = status();
+  details.append(el("summary", "Compare tool opens with GitHub interest"),
+    el("p", "GitHub counts activity on the repository over the last 14 days. Changing the CoolCode period only changes the site figures."),
+    filters, siteCount, insight, notice, output);
   target.append(details);
   let pending;
+  const selected = () => catalog.find(t => t.id === tool.value);
+  const repository = () => tool.value === hub ? hub : repoFromSource(selected()?.source);
+  function updateCount() {
+    const repo = repository();
+    const project = selected();
+    let local = "";
+    if (tool.value === hub) {
+      if (Number.isSafeInteger(metrics?.totalViews)) local = number.format(metrics.totalViews) + " CoolCode site and tool views · " + labelPeriod(metrics) + ". ";
+    } else if (project?.access === "browser" && metrics) {
+      const opens = metrics.tools.find(row => row.tool === project.id)?.views || 0;
+      local = number.format(opens) + " recorded CoolCode opens · " + labelPeriod(metrics) + ". ";
+    } else if (project?.access === "install") local = "Install-only project. ";
+    const shared = repo === hub ? " Counts cover the entire shared site repository." : "";
+    siteCount.textContent = local + (repo ? "GitHub · jsdyer/" + repo + "." + shared : "No supported GitHub repository is listed.");
+  }
   function selection() {
     pending?.abort();
-    const selected = visible.find(t => t.id === tool.value);
-    const repo = repoFromSource(selected?.source);
+    const repo = repository();
     load.disabled = !repo;
     output.replaceChildren();
-    if (!selected) { siteCount.textContent = ""; return; }
-    const opens = metrics.tools.find(row => row.tool === selected.id)?.views || 0;
-    const local = selected.access === "browser" ? number.format(opens) + " recorded CoolCode opens · " + labelPeriod(metrics) + "." : "Install-only project. CoolCode does not measure guide visits.";
-    const shared = repo === "jsdyer.github.io" ? " Counts cover the entire shared site repository." : "";
-    siteCount.textContent = local + (repo ? " GitHub source: jsdyer/" + repo + "." + shared : " No supported GitHub repository is listed.");
+    notice.textContent = "";
+    insight.hidden = !repo;
+    if (repo) insight.href = "https://github.com/jsdyer/" + repo + "/graphs/traffic";
+    else insight.removeAttribute("href");
+    updateCount();
   }
   function populateTools() {
-    const options = visible.filter(t => !genre.value || (t.genre || "Unclassified") === genre.value);
-    tool.replaceChildren(...options.map(t => new Option(t.title,t.id)));
+    const options = catalog.filter(t => !genre.value || (t.genre || "Unclassified") === genre.value)
+      .sort((a,b) => a.title.localeCompare(b.title)).map(t => new Option(t.title,t.id));
+    if (!genre.value) options.unshift(new Option("CoolCode site repository", hub));
+    tool.replaceChildren(...options);
     selection();
+  }
+  function populateCatalogue() {
+    // A catalogue refresh replaces its rows. Discard results if the selection
+    // could now refer to a different repository.
+    catalogueStart = catalog[0];
+    const genres = [...new Set(catalog.map(t => t.genre || "Unclassified"))].sort();
+    genre.replaceChildren(new Option("All genres",""), ...genres.map(g => new Option(g,g)));
+    populateTools();
   }
   genre.addEventListener("change", populateTools);
   tool.addEventListener("change", selection);
-  populateTools();
+  populateCatalogue();
   load.addEventListener("click", async () => {
-    const repo = repoFromSource(visible.find(t => t.id === tool.value)?.source);
+    const repo = repository();
     if (!repo) return;
     pending?.abort();
     pending = new AbortController();
     const signal = pending.signal;
+    const current = () => !signal.aborted && !session.signal.aborted && target.isConnected && repo === repository();
     load.disabled = true;
-    output.textContent = "Loading GitHub’s last 14 days…";
+    output.replaceChildren();
+    notice.textContent = "Loading GitHub’s last 14 days…";
     const results = await Promise.allSettled(["views","clones"].map(type => gitTraffic(repo, type, session, signal)));
-    if (signal.aborted || session.signal.aborted || !target.isConnected) return;
+    if (!current()) return;
     const rows = results.map((r,i) => [i ? "Full clones" : "Repository views",
       r.status === "fulfilled" ? number.format(r.value.count) : "Unavailable",
       r.status === "fulfilled" ? number.format(r.value.uniques) : "—"]);
-    output.replaceChildren(table("GitHub repository traffic · last 14 days", ["Metric","Total","Unique"], rows));
+    notice.textContent = results.every(r => r.status === "rejected") ? "GitHub traffic unavailable." :
+      "Read " + new Date().toISOString().slice(0,16).replace("T"," ") + " UTC · GitHub updates visitor and clone figures hourly.";
+    output.append(table("GitHub repository traffic · last 14 days", ["Metric","Total","Unique"], rows));
     for (const message of new Set(results.filter(r => r.status === "rejected").map(r => r.reason.message)))
       output.append(el("p", message));
     renderGitHubDays(output, results);
-    output.append(el("p", "GitHub counts visitors and cloners separately. Automated clones can contribute. These counts cannot be matched to individual CoolCode visits."));
+    output.append(el("p", "GitHub counts unique visitors and cloners separately for the full period. Adding daily uniques can count someone twice. Builds can clone repositories automatically. A clone does not indicate a visit to CoolCode."));
     load.disabled = false;
+    if (!results.some(r => r.status === "fulfilled")) return;
+    const referrers = button("Load GitHub referrers"), sources = el("div");
+    sources.setAttribute("role","status");
+    output.append(el("h4","Which sites sent visitors to this repository?"),
+      el("p","GitHub updates its top ten referring sites daily. Small sources with fewer than three views and unrecognized names are grouped. A referral to GitHub cannot tell us whether anyone followed a link to CoolCode."),
+      referrers, sources);
+    referrers.addEventListener("click", async () => {
+      referrers.disabled = true;
+      sources.textContent = "Reading GitHub’s top referring sites…";
+      try {
+        const sites = await gitTraffic(repo, "referrers", session, signal);
+        if (!current()) return;
+        if (sites.length) sources.replaceChildren(table("Sources of GitHub repository views · last 14 days", ["Referring site", "Views"],
+          sites.map(r => [r.referrer || "Other sources", number.format(r.count)])));
+        else sources.textContent = "GitHub supplied no referring sites for this period.";
+      } catch (error) {
+        if (current()) sources.textContent = error.message;
+      } finally {
+        if (current()) referrers.disabled = false;
+      }
+    });
   });
+  return nextMetrics => {
+    metrics = nextMetrics;
+    if (catalogueStart !== catalog[0]) populateCatalogue();
+    else updateCount();
+  };
 }
 
 function renderExperiments(target, rows, cards, tools) {
@@ -629,7 +677,9 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   controls.append(selector, load,liveLabel,lastTick);
   const notice = status();
   const results = el("div");
-  access.append(controls, hint, notice, results);
+  access.append(controls, hint, notice);
+  const updateGitHub = githubPanel(access, catalog, initialMetrics, session);
+  access.append(results);
   publicIssues(root, catalog);
   searchConsole(root, catalog, tools);
   searchPhrases(root);
@@ -687,6 +737,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const next=section(document.createDocumentFragment(),"Pageviews");
       renderViews(next,metrics);
       old.replaceWith(next);
+      updateGitHub(metrics);
       lastTick.textContent="Pageviews updated "+new Date().toISOString().slice(11,19)+" UTC";
     }catch(error){
       if(ticket===serial&&!session.signal.aborted){
@@ -719,6 +770,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       traffic.append(counting);
       renderTrend(traffic, metrics, report);
       renderReferrals(traffic, metrics);
+      renderSignals(traffic, metrics);
       renderTrafficLab(traffic, report, metrics);
       countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
@@ -736,7 +788,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
       renderViews(traffic,metrics);
-      renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);
+      updateGitHub(metrics);
+      renderGenres(section(results, "Genre usage"), catalog, metrics, tools);
       const features = section(results, "Featured lineup performance");
       renderExperiments(features, metrics.experiments, metrics.cards, tools);
       const inbox = section(results, "Site issue inbox");

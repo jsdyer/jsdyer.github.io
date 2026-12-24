@@ -497,6 +497,154 @@ async function readReach(db,start,end,dayMinute,tools,secret,extra) {
   return estimates;
 }
 
+// Only Cloudflare's connection metadata enters the independent daily counters.
+// These are selected mixed-use operators, never a residential/proxy test.
+// Review network ownership in PeeringDB before editing either group.
+const accessNetworks=new Set([
+  577,803,812,852,855,1403,5645,5769,6327,7992,11260,21949, // Canada
+  701,7018,7922,10796,11427,14593,16591,20001,20115,21928,22394,22773,
+  1221,2856,3209,3215,3320,4760,4766,5089,9498,12322,12576,16202,55836
+]);
+const cloudNetworks=new Set([
+  8075,12876,14061,14618,16276,16509,20473,24940,31898,36351,37963,45102,
+  51167,63023,63949,396982
+]);
+function networkGroup(asn) {
+  if(!Number.isSafeInteger(asn)||asn<=0||asn>=4294967295)return 'unknown';
+  if(accessNetworks.has(asn))return 'access';
+  if(cloudNetworks.has(asn))return 'cloud';
+  return 'other';
+}
+const countrySchema=`CREATE TABLE IF NOT EXISTS country_days (
+  day TEXT NOT NULL, bucket TEXT NOT NULL, label TEXT NOT NULL, total INTEGER NOT NULL,
+  PRIMARY KEY(day,bucket)) WITHOUT ROWID`;
+const networkSchema=`CREATE TABLE IF NOT EXISTS network_days (
+  day TEXT NOT NULL, code TEXT NOT NULL, views INTEGER NOT NULL,
+  PRIMARY KEY(day,code)) WITHOUT ROWID`;
+async function recordOrigins(db,day,country,network,secret) {
+  // Below five pageviews even D1 stores no readable country. No region,
+  // latitude, longitude, ASN, organization, referrer, tool or time of day.
+  let bucket='unknown', label='';
+  if(typeof country==='string' && /^[A-Z]{2}$/.test(country) && country!=='XX' && country!=='ZZ'){
+    const digest=await crypto.subtle.sign('HMAC',await cohortKey(secret),
+      encoder.encode('country-day-v1|'+day+'|'+country));
+    bucket=Array.from(new Uint8Array(digest,0,16),b=>b.toString(16).padStart(2,'0')).join('');
+    label=country;
+  }
+  await db.batch([
+    db.prepare(countrySchema),
+    db.prepare(`INSERT INTO country_days(day,bucket,label,total) VALUES(?,?,'',1)
+      ON CONFLICT(day,bucket) DO UPDATE SET total=total+1,
+      label=CASE WHEN total=4 THEN ? ELSE label END`).bind(day,bucket,label),
+    db.prepare(networkSchema),
+    db.prepare(`INSERT INTO network_days(day,code,views) VALUES(?,?,1)
+      ON CONFLICT(day,code) DO UPDATE SET views=views+1`).bind(day,network)
+  ]);
+}
+async function readOrigins(db,start,end) {
+  const rows=await db.batch([
+    db.prepare(countrySchema),
+    db.prepare(`SELECT day,CASE WHEN bucket='unknown' THEN 'unknown'
+      WHEN total>=5 AND label GLOB '[A-Z][A-Z]' THEN label ELSE 'other' END AS code,
+      SUM(total) AS views FROM country_days WHERE day BETWEEN ? AND ?
+      GROUP BY day,code ORDER BY day,views DESC,code`).bind(start,end),
+    db.prepare(networkSchema),
+    db.prepare(`SELECT day,code,views FROM network_days WHERE day BETWEEN ? AND ?
+      AND code IN ('cloud','access','other','unknown') ORDER BY day,views DESC,code`).bind(start,end)
+  ]);
+  return {countries:rows[1].results,networks:rows[3].results};
+}
+
+// Client declarations can be wrong. Neither geography nor network type is
+// evidence of automation. Never log the user agent or use it as a unique key.
+function automationSignal(request) {
+  const verdict=request.cf?.botManagement?.verifiedBot;
+  const checked=Number(typeof verdict==='boolean');
+  if(verdict===true)return [1,1,0,0];
+  const agent=(request.headers.get('User-Agent')||'').slice(0,1024);
+  // Prefer explicit names over a substring such as "bot" in a phone model.
+  const search=/\b(?:Googlebot|GoogleOther|Google-InspectionTool|Mediapartners-Google|AdsBot-Google|APIs-Google|Google-Read-Aloud|bingbot|bingpreview|DuckDuckBot|DuckAssistBot|Applebot|Baiduspider|PetalBot|YandexBot|Slurp|Qwantbot|MojeekBot|Bravebot)\b/i;
+  const crawlers=/\b(?:bot|crawler|spider|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User|Bytespider|CCBot|archive\.org_bot|ia_archiver|AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot|Amazonbot)\b/i;
+  const previews=/\b(?:facebookexternalhit|meta-externalagent|meta-externalfetcher|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|Pinterestbot|SkypeUriPreview)\b/i;
+  if(search.test(agent)||crawlers.test(agent)||previews.test(agent))
+    return [checked,0,1,0];
+  if(/\b(?:HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Chrome-Lighthouse|Lighthouse|python-requests|python-httpx|Python-urllib|node-fetch|Go-http-client|curl|wget|Scrapy)\b/i.test(agent))
+    return [checked,0,0,1];
+  return [checked,0,0,0];
+}
+const signalColumns='measured INTEGER NOT NULL, checked INTEGER NOT NULL, verified INTEGER NOT NULL, declared INTEGER NOT NULL, automated INTEGER NOT NULL';
+const incrementSignals='measured=measured+1,checked=checked+excluded.checked,verified=verified+excluded.verified,declared=declared+excluded.declared,automated=automated+excluded.automated';
+const signalDaySchema=`CREATE TABLE IF NOT EXISTS automation_days (
+  day TEXT PRIMARY KEY, ${signalColumns}) WITHOUT ROWID`;
+function signalMaintenance(db,minute) {
+  return [
+    db.prepare(`CREATE TABLE IF NOT EXISTS automation_minutes (
+      minute INTEGER PRIMARY KEY, ${signalColumns}, a TEXT NOT NULL, b TEXT NOT NULL, c TEXT NOT NULL)`),
+    db.prepare('DELETE FROM automation_minutes WHERE minute < ?').bind(minute-48*60)
+  ];
+}
+// Independent rotating 65,536-bit maps for tool traffic across the site.
+// u marks any covered address, f any flagged load. A shared address may
+// do both. No tool ID, country, network or client details enter this store.
+async function recordAutomation(db,now,addr,secret,signal) {
+  const minute=Math.floor(now.getTime()/minuteMs),day=Math.floor(minute/minutesPerDay);
+  const key=await cohortKey(secret);
+  const flagged=signal[1]||signal[2]||signal[3];
+  const words=await Promise.all([0,1,2].map(async column=>{
+    const endDay=day+(column-day%3+3)%3;
+    const bit=await cohortBin(key,'automation-v1|'+endDay+'|'+addr);
+    const w=bit>>>5,mask=2**(bit%32);
+    return flagged?['u'+w,mask,'f'+w,mask]:['u'+w,mask];
+  }));
+  const initial=flagged?'json_object(?,?,?,?)':'json_object(?,?)';
+  const update=['a','b','c'].map(col=>{
+    const set='?,coalesce(json_extract('+col+',?),0) | ?';
+    return col+'=json_set('+col+','+set+(flagged?','+set:'')+')';
+  }).join(',');
+  const params=words.flatMap(row=>row.flatMap((v,i)=>i%2?[v]:['$.'+v,'$.'+v]));
+  await db.batch([
+    ...signalMaintenance(db,minute),
+    db.prepare(`INSERT INTO automation_minutes(minute,measured,checked,verified,declared,automated,a,b,c)
+      VALUES(?,1,?,?,?,?,${initial},${initial},${initial})
+      ON CONFLICT(minute) DO UPDATE SET ${incrementSignals},${update}`)
+      .bind(minute,...signal,...words.flat(),...params),
+    db.prepare(signalDaySchema),
+    db.prepare(`INSERT INTO automation_days(day,measured,checked,verified,declared,automated)
+      VALUES(?,1,?,?,?,?) ON CONFLICT(day) DO UPDATE SET ${incrementSignals}`).bind(dayOf(now),...signal)
+  ]);
+}
+async function readAutomationDays(db,start,end) {
+  const r=await db.batch([db.prepare(signalDaySchema),
+    db.prepare(`SELECT day,measured,checked,verified,declared,automated FROM automation_days
+        WHERE day BETWEEN ? AND ? ORDER BY day`).bind(start,end)]);
+  return r[1].results;
+}
+async function readAutomation(db,start,end,minute) {
+  const column=['a','b','c'][Math.floor(minute/minutesPerDay)%3];
+  const result=await db.batch([...signalMaintenance(db,minute),
+    db.prepare(`SELECT measured,checked,verified,declared,automated,${column} AS words FROM automation_minutes
+      WHERE minute>=? AND minute<?`).bind(start,end)]);
+  const totals={measured:0,checked:0,verified:0,declared:0,automated:0};
+  const all=new Uint32Array(2048),flags=new Uint32Array(2048);
+  for (const row of result.at(-1).results) {
+    for(const k in totals)totals[k]+=row[k];
+    const map=JSON.parse(row.words);
+    for(const word in map) {
+      const dest=word[0]==='u'?all:flags;
+      dest[Number(word.slice(1))]|=map[word];
+    }
+  }
+  if(!totals.measured)return null;
+  let total=0,flagged=0;
+  for(let i=0;i<all.length;i++){
+    for(let bits=all[i];bits;bits&=bits-1)total++;
+    for(let bits=flags[i];bits;bits&=bits-1)flagged++;
+  }
+  // Same conservative 10% occupancy ceiling as the cross-tool estimate.
+  if(total>6553)return {...totals,total:null,flagged:null};
+  return {...totals,total,flagged};
+}
+
 /* REFERRAL_RULES */
 
 // Independent, sitewide daily aggregates. No page ID, minute, or network
@@ -641,8 +789,14 @@ async function stats(db,url,now,secret) {
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   const minute=Math.floor(now.getTime()/minuteMs);
   const extra={};
-  if (!rolling) extra.sources=await readSources(db,start,end).catch(()=>null);
+  if (!rolling) {
+    extra.sources=await readSources(db,start,end).catch(()=>null);
+    Object.assign(extra,await readOrigins(db,start,end).catch(()=>({countries:null,networks:null})));
+    extra.automationDays=await readAutomationDays(db,start,end).catch(()=>null);
+  }
   if (rolling || range.days===1) {
+    extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
+      rolling?end:minute+1,minute).catch(()=>null);
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
       rolling?end:minute+1,minute,tools.results,secret,extra).catch(()=>null);
@@ -866,6 +1020,15 @@ async function handle(request,env,ctx) {
   }
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   await countEvent(db,row,now);
+  if(row.type==='pageview' && env.TOOL_REACH_KEY) {
+    const work=[recordOrigins(db,dayOf(now),request.cf?.country,networkGroup(request.cf?.asn),env.TOOL_REACH_KEY)];
+    const addr=request.headers.get('CF-Connecting-IP');
+    if(addr && !reachExcluded.has(row.tool))
+      work.push(recordAutomation(db,now,addr,env.TOOL_REACH_KEY,automationSignal(request)));
+    // Independent of pageviews, reach and referrals. Missing coverage stays visible.
+    if(ctx?.waitUntil) ctx.waitUntil(Promise.allSettled(work));
+    else await Promise.allSettled(work);
+  }
   if(row.type==='pageview' && typeof input.via==='string'){
     const tally=recordSource(db,input.via,now,env.TOOL_REACH_KEY).catch(()=>{});
     if(ctx?.waitUntil) ctx.waitUntil(tally);
