@@ -9,21 +9,38 @@ const pct = value => value.toLocaleString("en-CA",{style:"percent",maximumFracti
 const ratio = value => value.toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1});
 const orderViews = (a,b) => b.views-a.views || a.title.localeCompare(b.title,"en-CA");
 
+// First-input reports are counted when the interaction happens. A page can
+// have opened before this window, so never divide these by openings or use
+// them to infer which pageviews belonged to people.
+const omitted = new Set(["noticeguide","pwncheck-kanon","site"]);
+function inputs(metrics) {
+  const {interactions, interactionsBegan} = metrics;
+  if (!Array.isArray(interactions) || !Number.isFinite(Date.parse(interactionsBegan))) return null;
+  const result = new Map();
+  for (const row of interactions) {
+    if (!row?.tool || typeof row.tool!=="string" || omitted.has(row.tool) || result.has(row.tool) || !valid(row.views)) return null;
+    result.set(row.tool,row.views);
+  }
+  return result;
+}
+
 export function toolTraffic(metrics, tools) {
+  const interactions=inputs(metrics);
   const views = byTool(metrics.tools);
   views.delete("site");
   const recent = Boolean(metrics.hours || metrics.days === 1);
   const reach = byTool(recent ? metrics.reach : []);
   const breakdown = byTool(metrics.breakdown);
   const compare = metrics.compare === true;
-  const rows = [...new Set([...tools.keys(), ...views.keys()])].map(id => {
+  const rows = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[])])].map(id => {
     const count = views.get(id)?.views || 0;
     const row = breakdown.get(id), sample = reach.get(id);
     const measured = valid(sample?.measured) && sample.measured <= count ? sample.measured : 0;
     const estimate = valid(sample?.estimate) && sample.estimate && sample.estimate <= measured ? sample.estimate : null;
     const paired = compare && valid(row?.earlier) && valid(row?.later) && row.earlier+row.later <= count;
     const pulse = count ? minutePulse(row?.minutes,count,metrics) : null;
-    return {pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
+    const inputCount=interactions && !omitted.has(id) ? interactions.get(id) || 0 : null;
+    return {inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
       id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
       peak:valid(row?.peak) && row.peak <= count ? row.peak : null,
@@ -34,7 +51,7 @@ export function toolTraffic(metrics, tools) {
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent, hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
+  return {rows, active, breadth, recent, hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
     peak:breakdown.size>0 && metrics.days!==1, available:Array.isArray(metrics.reach)};
@@ -147,7 +164,7 @@ function renderViewMix(block,b) {
   }
   box.append(title,stack,legend,
     make("p",ratio(mix.toolsPerIp)+" distinct tools per estimated IP · "+ratio(mix.viewsPerToolIp)+" views per tool opened by an IP"),
-    make("small","Each estimated IP contributes one first view in this window. A different tool adds one more. Opening the same tool again counts as a repeat. This estimate uses totals and cannot identify the order or who was browsing."));
+    make("small","Each estimated IP contributes one first view in this window. A different tool adds one more. A repeat means another counted view of that tool from the same estimated IP. It could come from a return visit or someone else on shared Wi-Fi. This estimate cannot identify reloads."));
   block.append(box);
 }
 
@@ -205,6 +222,8 @@ export function trafficSummary(target, report, metrics, jump) {
     cards.append(metric("Change in tool views",signed(later-earlier),n(earlier)+" → "+n(later)),
       metric("Biggest gain",up.delta>0 ? signed(up.delta) : "—",up.delta>0 ? up.title : "No increases"));
   }
+  if (report.hasInputs) cards.append(metric("First interactions",n(report.interactionTotal),
+    "Across "+n(report.rows.filter(r=>r.inputs).length)+" tools · Separate from views"));
   box.append(cards);
   if (compare) box.append(make("small",half(metrics.hours)+". Change is measured in pageviews."));
   const scope=make("div",undefined,"reach-scope");
@@ -229,8 +248,12 @@ export function trafficSummary(target, report, metrics, jump) {
 }
 
 export function trafficFields(report,metrics) {
-  const columns=["Tool","Pageviews"];
-  const sorts=[["views","Most pageviews"]];
+  const columns=["Tool",metrics.screening?.mode==="opens" ? "Opens" : "Pageviews"];
+  const sorts=[["views",metrics.screening?.mode==="opens" ? "Most opens" : "Most pageviews"]];
+  if (report.hasInputs) {
+    columns.push("First interactions");
+    sorts.push(["inputs","Most first interactions"]);
+  }
   if (report.recent) {
     columns.push("Est. unique IPs","Views / IP");
     sorts.push(["estimate","Most unique IPs"],["perIp","Most views per IP"]);
@@ -255,6 +278,7 @@ export function trafficFields(report,metrics) {
 
 export function trafficCells(r,link,report) {
   const cells=[link,n(r.views)];
+  if (report.hasInputs) cells.push(r.inputs===null ? "—" : n(r.inputs));
   if (report.recent) {
     const unique=make("span",r.estimate ? "≈"+n(r.estimate) : "—","ip-estimate");
     if (r.measured && !r.estimate) unique.append(make("small","Limit reached"));

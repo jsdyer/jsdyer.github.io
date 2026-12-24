@@ -29,9 +29,10 @@ export async function countCheck(parent, metrics) {
     return el;
   }
   line("h4","Sitewide pageview totals");
+  const opens = line("strong","Checking filtered opens…",line("p",""));
   const primary = line("strong","Checking filtered pageviews…",line("p",""));
   const original = line("strong","Checking all recorded views…",line("p",""));
-  const note = line("small","These totals include reloads and use different start dates. The reporting period and traffic filter apply below. ");
+  const note = line("small","Only filtered opens leave out reloads and unknown navigation. The start dates can differ. The reporting period and traffic filter apply below. ");
   const link = line("a","Homepage counter",note);
   link.href = "/#site-stats";
   const status = line("small","");
@@ -55,9 +56,12 @@ export async function countCheck(parent, metrics) {
   }
   try {
     const row = await publicCount();
+    opens.textContent = row.opens ?
+      n(row.opens.views)+" filtered opens since "+row.opens.first+" UTC · Shown on the homepage" :
+      "Filtered homepage opens unavailable.";
     primary.textContent = row.filtered ?
-      n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC · Shown on the homepage" :
-      "Filtered homepage count unavailable.";
+      n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC · Includes reloads" :
+      "Filtered pageviews unavailable.";
     original.textContent = n(row.views)+" recorded pageviews since "+row.first+" UTC · Includes automation";
     status.textContent = "Read "+time(row.readAt)+" · Totals can be cached for one minute.";
     if (!a) return;
@@ -68,7 +72,8 @@ export async function countCheck(parent, metrics) {
        !match ? "The numbers match but the recorded dates differ." : "Check the report totals above.") +
       " The readings happen separately. Refresh reports to compare again. Investigate a persistent difference.";
   } catch {
-    primary.textContent = "Filtered homepage count unavailable.";
+    opens.textContent = "Filtered homepage opens unavailable.";
+    primary.textContent = "Filtered pageviews unavailable.";
     original.textContent = a ? n(a.views)+" recorded pageviews in the lifetime report." : "All-time count unavailable.";
     status.textContent = "Counter unavailable. Refresh reports to retry.";
     if (check) check.textContent = "The independent comparison is unavailable.";

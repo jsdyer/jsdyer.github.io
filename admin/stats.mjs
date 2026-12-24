@@ -1,6 +1,9 @@
 import {renderAudience} from './audience.mjs';
+import {renderCountryMap} from './country-map.mjs';
+import {renderNetworks, inspectSpikes} from './traffic-detail.mjs';
 import {renderSignals} from './signals.mjs';
 import {renderReferrals} from './referrals.mjs';
+import {filters, filterLabel, matchesFilter, modeOf} from './traffic-filter.mjs';
 import {rankingExport} from './traffic-export.mjs';
 import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
 import {renderTrafficLab} from './traffic-lab.mjs';
@@ -323,6 +326,13 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   const {columns,sorts}=trafficFields(report,metrics);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
   renderSitePages(target, metrics, site, pageState);
+  if (report.hasInputs) {
+    const info=el("div",undefined,"traffic-inputs");
+    info.append(el("strong","Which tools are people trying?"),
+      el("p","Choose Most first interactions to compare tools by the first tap, click or key press reported on each eligible page. This count always uses screened, non-reload tool pages, regardless of the view filter."),
+      el("small","Counting began "+utc(metrics.interactionsBegan)+" UTC. It covers the first 30 minutes after loading. Counts use the action time, which can fall in a different period from the open. Some people just read. Automated browsers can interact too."));
+    target.append(info);
+  } else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));
   const search = el("input");
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
@@ -341,7 +351,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   sort.addEventListener("change",()=>{pageState.order=sort.value;show();});
   bar.classList.add("traffic-filters");
   bar.append(field("Tool subject", subject), field("Find a tool", search), field("Show", display), field("Rank by",sort));
-  const note = el("p", "Each reported page load counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
+  const note = el("p", "Each page load that passes the selected filter counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
   const explanation = el("a", "How counting works");
   explanation.href = "/about/#counting";
   note.append(explanation);
@@ -358,10 +368,10 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (!subject.value || row.subject === subject.value)
-      && (display.value === "all" || row.views)
+      && (display.value === "all" || row.views || row.inputs)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     if (filtered.length) {
-      const wrap=table("Recorded tool pageviews · " + labelPeriod(metrics),columns,
+      const wrap=table((modeOf(metrics)==="opens" ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
         orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report)));
       for(const row of wrap.querySelectorAll("tbody tr")) {
         for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
@@ -396,7 +406,7 @@ function rollingCoverage(m) {
     fullAt:utc(new Date(first + m.hours*3600000).toISOString())};
 }
 function labelPeriod(m) {
-  return (m.screening?"Detected automation excluded · ":"")+periodName(m);
+  return (m.screening?filterLabel(modeOf(m))+" · ":"")+periodName(m);
 }
 function periodName(m) {
   const partial = rollingCoverage(m);
@@ -469,8 +479,12 @@ function renderTrend(target, metrics, report) {
       return [row.label,number.format(row.views),bar];
     })));
   const drilldown = document.createDocumentFragment();
-  const onSelect = rolling ? intervalPanel(drilldown,rows,report,metrics,minutes) : undefined;
-  renderTrafficTrend(target, rows, {rolling,minutes,through:metrics.through,onSelect});
+  const inside = rolling ? intervalPanel(drilldown,rows,report,metrics,minutes) : undefined;
+  const investigate = rolling ? inspectSpikes(drilldown,metrics,rows,report,minutes) : undefined;
+  renderTrafficTrend(target, rows, {rolling,minutes,through:metrics.through,onSelect(index) {
+    inside?.(index);
+    investigate?.(index);
+  }});
   if (!rolling) dailyPanel(drilldown,rows);
   target.append(drilldown);
   target.append(details);
@@ -656,7 +670,7 @@ function renderExperiments(target, rows, cards, tools) {
   }
 }
 
-export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}) {
+export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}, bindTraffic) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
@@ -668,10 +682,10 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   load.type = "submit";
   const controls = el("form", undefined, "stats-toolbar");
   const selector = field("Reporting period", period);
-  const filter = choice([["all","All recorded views"],["clear","Exclude detected automation"]]);
+  const filter = choice([]);
   filter.setAttribute("aria-label","Traffic filter");
   const trafficFilter = field("Traffic filter",filter);
-  const filterHelp=el("p","Exclude detected automation removes known crawlers, link previews, headless browsers and scripts from pageviews and estimated reach. Some automation looks like ordinary browsing.","traffic-key");
+  const filterHelp=el("p","Filtered opens include page navigations and history visits after screening. Reloads and unknown navigation are left out. Choose Exclude detected automation to count those too. Both filters can miss bots. Your selection also applies to Data Drawer.","traffic-key");
   const amount = el("input");
   Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
   const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
@@ -689,7 +703,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const notice = status();
   const results = el("div");
   access.append(controls, hint, filterHelp, notice);
-  const updateGitHub = githubPanel(access, catalog, initialMetrics, session);
+  const updateGitHub = githubPanel(access, catalog, null, session);
   access.append(results);
   publicIssues(root, catalog);
   searchConsole(root, catalog, tools);
@@ -718,7 +732,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     }
   }
   period.addEventListener("change", selectPeriod);
-  filter.addEventListener("change",()=>refresh());
+  bindTraffic(filter, session.signal, ()=>refresh());
   controls.addEventListener("submit", event => {
     event.preventDefault();
     applied = period.value === "custom" ? String(amount.valueAsNumber) + unit.value : period.value;
@@ -750,10 +764,11 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       renderViews(next,metrics);
       old.replaceWith(next);
       const genre=results.querySelector(".traffic-genres");
-      if(genre && (!metrics.screening || metrics.screening.measured)) {
+      if(genre) {
         const replacement=section(document.createDocumentFragment(),"Genre usage");
         replacement.classList.add("traffic-genres");
-        renderGenres(replacement,catalog,metrics,tools);
+        if (!metrics.screening || metrics.screening.measured) renderGenres(replacement,catalog,metrics,tools);
+        else replacement.append(el("p","No screened views for this period."));
         genre.replaceWith(replacement);
       }
       updateGitHub(metrics);
@@ -768,7 +783,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   live.onchange=()=>{lastTick.textContent=live.checked?"Updates after each completed minute.":"";schedule();};
   document.addEventListener("visibilitychange",schedule,{signal:session.signal});
   session.signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
-  refresh(initialMetrics);
+  refresh(modeOf(initialMetrics)===filter.value ? initialMetrics : null);
   return () => refresh();
 
   function renderViews(traffic,metrics){
@@ -777,15 +792,18 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       if (metrics.screening) {
         const {recorded,measured,included,began}=metrics.screening;
         const box=el("div",undefined,"partial-window");
-        box.append(el("strong",number.format(included)+" pageviews without a recognised automation signal"),
-          el("p",number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
+        const opens=modeOf(metrics)==="opens";
+        box.append(el("strong",number.format(included)+(opens?" filtered opens":" pageviews without a recognised automation signal")),
+          el("p",opens ? number.format(recorded)+" recorded · "+number.format(metrics.screening.flagged)+" flagged for automation · "+
+            number.format(metrics.screening.reloads)+" other reloads · "+number.format(recorded-measured)+" without navigation data. These three groups are excluded." :
+            number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
             number.format(measured-included)+" excluded · "+number.format(recorded-measured)+" unmeasured and left out."),
-          el("p",(began?"Screening began "+utc(began)+" UTC. ":"No screening data yet. ")+
-            "Page and tool totals, graphs, IP estimates and CSV use the same filter. An address with both kinds of activity still counts for its unflagged views. Choose All recorded views for bot names, audience groups and sources."));
+          el("p",(began?(opens?"Open counting":"Screening")+" began "+utc(began)+" UTC. ":"No screening data yet. ")+
+            "Page and tool totals, graphs, IP estimates and CSV use this filter. Choose All recorded views for daily bot names, audience groups and referral sources."));
         traffic.append(box);
-        if(!measured){traffic.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));return;}
+        if(!measured) traffic.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
       }
-      trafficSummary(traffic,report,metrics,()=>{
+      if(!metrics.screening || metrics.screening.measured) trafficSummary(traffic,report,metrics,()=>{
         period.value="48h";
         selectPeriod();
         period.focus();
@@ -797,14 +815,17 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         period.focus();
       });
       const counting = el("details");
-      counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
+      counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives and matches the chosen filter. Filtered opens exclude reloads. Same-tool repeats can include later visits and different people on a shared connection. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
       renderTrend(traffic, metrics, report);
+      renderCountryMap(traffic,metrics,modeOf(metrics));
+      renderNetworks(traffic,metrics);
       if (!metrics.screening) {
         renderAudience(traffic, metrics);
         renderSignals(traffic, metrics);
         renderReferrals(traffic, metrics);
       }
+      if(metrics.screening && !metrics.screening.measured && !report.interactionTotal) return;
       renderTrafficLab(traffic, report, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);
   }
@@ -814,6 +835,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     lastTick.textContent="";
     notice.textContent = "Loading private reports…";
     results.replaceChildren();
+    updateGitHub(null);
     try {
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied, filter.value), getReports(session), savedMetrics ? null : refreshNames()]);
       if (serial !== request || session.signal.aborted) return;
@@ -905,14 +927,9 @@ export async function getMetrics(session, period, mode="all") {
     || (/^[1-9]\d{0,2}$/.test(key) && Number(key) <= 365);
   if (!valid) throw new Error("Unknown reporting period.");
   const query = key.endsWith("h") ? "hours=" + key.slice(0,-1) : key.endsWith("m") ? "months=" + key.slice(0,-1) : "days=" + key;
-  if (!["all","clear"].includes(mode)) throw Error("Unknown traffic filter.");
-  const data = await privateRequest("/admin/stats?" + query + (mode==="clear" ? "&traffic=clear" : ""), session);
-  if(mode==="clear"){
-    const f=data.screening;
-    if(!f || ![f.recorded,f.measured,f.included].every(v=>Number.isSafeInteger(v)&&v>=0) ||
-       f.included!==data.totalViews || f.included>f.measured || f.measured>f.recorded)
-      throw Error("Filtered counts are unavailable. Refresh to try again.");
-  }else if(data.screening)throw Error("Unexpected filtered counts. Refresh the report.");
+  if (!filters.has(mode)) throw Error("Unknown traffic filter.");
+  const data = await privateRequest("/admin/stats?" + query + (mode==="all" ? "" : "&traffic="+mode), session);
+  if(!matchesFilter(data,mode)) throw Error("The returned counts do not match the selected filter. Refresh to try again.");
   if ((key.endsWith("h") && data.hours !== Number(key.slice(0,-1))) ||
       (key.endsWith("m") && data.months !== Number(key.slice(0,-1))) ||
       (/^\d+$/.test(key) && data.days !== Number(key))) {

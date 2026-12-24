@@ -1,6 +1,7 @@
 import {ownerFetch} from './session.mjs';
 import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
+import {trafficSelection} from './traffic-filter.mjs';
 import {initializeStats} from './stats.mjs';
 import {initializeDrawer} from './data-drawer.mjs';
 import {initializeScheduledChecks} from './scheduled-checks.mjs';
@@ -109,8 +110,9 @@ export async function openDashboard(session, initialMetrics) {
     })().finally(()=>{pending=undefined;});
   }
   const overview=initializeOverview(session);
-  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames);
-  initializeDrawer(catalog, session, initialMetrics);
+  const bindTraffic=trafficSelection(initialMetrics);
+  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames,bindTraffic);
+  initializeDrawer(catalog, session, initialMetrics, bindTraffic);
   initializeActivity(session.signal);
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);

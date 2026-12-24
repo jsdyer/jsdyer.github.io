@@ -241,7 +241,7 @@ export function renderSignals(root, m) {
   root.append(box);
   showAutomation(box,m);
   if (m.hours) {
-    box.append(el('p','Choose Today or a report in days for country and network totals.'));
+    box.append(el('p','Choose Today or a report in days for the older daily country and network groups.'));
     return;
   }
   box.append(el('h4','Countries and networks across all pages'),

@@ -4,8 +4,11 @@ const families = new Set([
   'Googlebot','Other Google','Bingbot','Other Bing','OAI-SearchBot','GPTBot','ChatGPT-User',
   'ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Amazonbot',
   'Applebot','Bytespider','Meta','Common Crawl','Internet Archive','DuckDuckGo','Other search',
-  'SEO crawlers','Link previews','Other crawler','Headless browser','Script','Unnamed verified bot'
+  'SEO crawlers','Link previews','Other crawler','Headless browser','Script','WebDriver','Unnamed verified bot'
 ]);
+export function isAutomationFamily(value) {
+  return families.has(value);
+}
 const groups = new Map([
   ['canada','Canada'],
   ['access','Broadband or mobile'],

@@ -45,3 +45,26 @@ test('old readers keep their fields and an absent or invalid filtered total cann
     assert.equal(r.filtered,null);
   }
 });
+
+test('opens have independent coverage and never fall back to pageview totals',async t=>{
+  const raw={first:'2026-11-19',last:'2026-12-25',views:500};
+  const filtered={first:'2026-12-24',last:'2026-12-25',views:75};
+  const opens={first:'2026-12-25',last:'2026-12-25',views:42};
+  let data={...raw,filtered};
+  t.mock.method(globalThis,'fetch',async()=>Response.json(data));
+  assert.equal((await publicCount()).opens,null);
+  data.opens={...opens,extra:'ignored'};
+  assert.deepEqual((await publicCount()).opens,opens);
+  data.opens={...opens,views:0};
+  assert.equal((await publicCount()).opens.views,0);
+  for (const bad of [{views:76},{views:-1},{views:'1'},{first:'2026-12-23'},{last:'2026-12-32'}]){
+    data.opens={...opens,...bad};
+    const result=await publicCount();
+    assert.equal(result.opens,null);
+    assert.deepEqual(result.filtered,filtered);
+  }
+  data={...raw,opens};
+  assert.deepEqual((await publicCount()).opens,opens);
+  data.opens={...opens,views:501};
+  assert.equal((await publicCount()).opens,null);
+});

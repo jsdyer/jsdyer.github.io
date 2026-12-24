@@ -246,6 +246,8 @@ def check_page_views(browser, built):
     events = []
     requested = []
     origin = "https://coolcode.ca"
+    response_status = 204
+    waiting = []
 
     def serve(route):
         request = route.request
@@ -254,7 +256,10 @@ def check_page_views(browser, built):
         if request.method == "POST":
             assert url.path == "/event" and "referer" not in request.headers
             events.append(request.post_data_json)
-            route.fulfill(status=204, headers={"Access-Control-Allow-Origin": origin})
+            if response_status is None:
+                waiting.append(route)
+                return
+            route.fulfill(status=response_status, headers={"Access-Control-Allow-Origin": origin})
             return
         if url.netloc != "coolcode.ca":
             route.abort()
@@ -266,6 +271,10 @@ def check_page_views(browser, built):
             route.fulfill(path=path)
         else:
             route.abort()
+
+    def automated_view(tool, nav="navigate"):
+        return {"type":"pageview", "tool":tool, "automated":True, "nav":nav,
+                "via":"reload" if nav == "reload" else "unknown"}
 
     context.route("**/*", serve)
     try:
@@ -284,7 +293,7 @@ def check_page_views(browser, built):
                     document.dispatchEvent(new Event('prerenderingchange'));
                     document.dispatchEvent(new Event('prerenderingchange'));
                 }""")
-            assert events == [{"type":"pageview","tool":"ix-ledger","via":"unknown"}]
+            assert events == [automated_view("ix-ledger")]
             speculative.close()
         page = context.new_page()
         for path, expected in [
@@ -300,7 +309,7 @@ def check_page_views(browser, built):
             # An accidental duplicate include cannot count the same document twice.
             page.add_script_tag(url=origin + "/assets/page-views.js")
             assert page.locator('iframe[src="/metrics/bridge.html"]').count() == 1
-            payload = {"type": "pageview", "tool": expected, "via": "unknown"}
+            payload = automated_view(expected)
             if expected == "site":
                 # The news archive keeps the counter assigned before its URL changed.
                 payload["page"] = "4d90f9eae384bff7" if path == "/news/" else sha256(path.encode()).hexdigest()[:16]
@@ -316,7 +325,7 @@ def check_page_views(browser, built):
         events.clear()
         with page.expect_response("**/event"):
             page.reload()
-        assert events == [{"type": "pageview", "tool": "packet-detour", "via": "reload"}], events
+        assert events == [automated_view("packet-detour", "reload")], events
         # Reproduce IX Ledger's same-document switch. The bridge sees only the
         # tool ID on each load, even when reloading a shared filtered address.
         events.clear()
@@ -329,17 +338,101 @@ def check_page_views(browser, built):
         length = page.evaluate("history.length")
         page.evaluate("url => history.replaceState(null, '', url)", target)
         assert page.url == target and page.evaluate("history.length") == length
-        assert events == [{"type": "pageview", "tool": "ix-ledger", "via": "unknown"}]
+        assert events == [automated_view("ix-ledger")]
         with page.expect_response("**/event"):
             page.reload()
-        assert events == [{"type": "pageview", "tool": "ix-ledger", "via": via} for via in ("unknown", "reload")]
+        assert events == [automated_view("ix-ledger"), automated_view("ix-ledger", "reload")]
         # Town Heritage is now a public project and keeps its existing measurement ID.
         events.clear()
         url = origin + "/townheritage/"
         page.route(url, lambda route: route.fulfill(content_type="text/html", body='<script defer src="/assets/page-views.js"></script>'))
         with page.expect_response("**/event"):
             page.goto(url)
-        assert events == [{"type": "pageview", "tool": "townheritage", "via": "unknown"}], events
+        assert events == [automated_view("townheritage")], events
+        page.keyboard.press("a")
+        page.mouse.click(40, 40)
+        assert events == [automated_view("townheritage")], events
+        # In this fully intercepted fixture, simulate a browser without automation
+        # and verify that two different inputs produce just one content-free signal.
+        tool = context.new_page()
+        tool.add_init_script("""
+            Object.defineProperty(navigator, 'webdriver', {value:false});
+            const listen = window.addEventListener;
+            window.addEventListener = function(type, fn, opts) {
+                if (type === 'pointerdown' && opts?.signal) window.observing = opts.signal;
+                return listen.call(this, type, fn, opts);
+            };
+        """)
+        tool.route(url, lambda r: r.fulfill(content_type="text/html",
+                   body='<script defer src="/assets/page-views.js"></script><input>'))
+        for first in ("pointerdown", "keydown"):
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(url)
+            tool.wait_for_function("!!window.observing")
+            initial = {"type":"pageview", "tool":"townheritage", "nav":"navigate", "via":"unknown"}
+            assert events == [initial]
+            tool.evaluate("""() => {
+                document.dispatchEvent(new KeyboardEvent("keydown", {key:"z"}));
+                document.dispatchEvent(new PointerEvent("pointerdown"));
+            }""")
+            assert not tool.evaluate("window.observing.aborted")
+            with tool.expect_response("**/event"):
+                if first == "pointerdown":
+                    tool.locator("input").click()
+                else:
+                    tool.keyboard.press("q")
+            assert tool.evaluate("window.observing.aborted")
+            tool.keyboard.press("a")
+            tool.locator("input").click()
+            assert events == [initial, {"type":"engaged","tool":"townheritage","nav":"navigate"}], events
+        events.clear()
+        with tool.expect_response("**/event"):
+            tool.reload()
+        tool.keyboard.press("q")
+        assert events == [{"type":"pageview", "tool":"townheritage", "nav":"reload", "via":"reload"}], events
+        events.clear()
+        with tool.expect_response("**/event"):
+            tool.goto(origin + "/about/")
+        tool.keyboard.press("q")
+        assert len(events) == 1 and events[0]["tool"] == "site"
+        events.clear()
+        with tool.expect_response("**/event"):
+            tool.go_back()
+        tool.wait_for_function("!!window.observing")
+        assert events == [{"type":"pageview", "tool":"townheritage", "nav":"history", "via":"history"}]
+        tool.evaluate("Object.defineProperty(document, 'visibilityState', {value:'hidden', configurable:true})")
+        tool.keyboard.press("q")
+        assert not tool.evaluate("window.observing.aborted")
+        tool.evaluate("delete document.visibilityState; Object.defineProperty(navigator, 'globalPrivacyControl', {value:true})")
+        tool.keyboard.press("q")
+        assert tool.evaluate("window.observing.aborted")
+        assert len(events) == 1
+        # A quick input waits for acceptance of the pageview. Failure discards it.
+        for status in (204, 429):
+            response_status = None
+            events.clear()
+            with tool.expect_request("**/event"):
+                tool.goto(url)
+            tool.wait_for_function("!!window.observing")
+            tool.keyboard.press("q")
+            assert tool.evaluate("window.observing.aborted")
+            assert events == [initial] and len(waiting) == 1
+            response_status = 204
+            expected = "engaged" if status == 204 else "pageview"
+            with tool.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json["type"] == expected):
+                waiting.pop().fulfill(status=status, headers={"Access-Control-Allow-Origin": origin})
+            tool.keyboard.press("q")
+            assert len(events) == (2 if status == 204 else 1)
+        response_status = 204
+        # Without navigation timing even a load with no referrer stays unknown.
+        tool.add_init_script("performance.getEntriesByType = () => []")
+        events.clear()
+        with tool.expect_response("**/event"):
+            tool.goto(url)
+        tool.keyboard.press("q")
+        assert events == [{"type":"pageview", "tool":"townheritage", "nav":"unknown", "via":"unknown"}], events
+        tool.close()
         # Supply synthetic cross-origin links offline. Never make a production request.
         from playwright.sync_api import expect
         for host, rel, expected in [("github.com", "", "github.com"),
@@ -355,7 +448,7 @@ def check_page_views(browser, built):
             expect(page.locator("#referrer-test output")).to_have_text(
                 "No usable referrer" if expected == "unknown" else expected)
             expect(page.locator("#referrer-test [role=status]")).to_contain_text("HTTP 204")
-            assert len(events) == 1 and events[0]["via"] == expected
+            assert len(events) == 1 and events[0]["via"] == expected and events[0]["nav"] == "navigate"
             assert "hidden" not in json.dumps(events) and "branch" not in json.dumps(events)
         for path in ("admin", "metrics", "report", "v2", "noticeguide", "pwncheck-kanon", "unknown"):
             requested.clear()
@@ -368,5 +461,40 @@ def check_page_views(browser, built):
         requested.clear()
         page.goto(origin + "/facts/")
         assert "/metrics/bridge.html" not in requested
+    finally:
+        context.close()
+
+
+def check_missing_pages(browser, built):
+    """Serve 404s locally, including a URL that must never enter a report."""
+    from urllib.parse import urlsplit
+    context = browser.new_context(viewport={"width": 320, "height": 790})
+    events = []
+
+    def serve(route):
+        r = route.request
+        path = urlsplit(r.url).path
+        if path == "/event":
+            events.append((r.post_data_json, r.headers.get("referer")))
+            return route.fulfill(status=204, headers={"Access-Control-Allow-Origin": "https://coolcode.ca"})
+        if path in ("/assets/tool-finder.js", "/assets/missing-page.mjs", "/assets/service.mjs"):
+            return route.fulfill(path=built / path[1:], content_type="text/javascript")
+        if r.resource_type == "document":
+            return route.fulfill(status=404, path=built / "404.html", content_type="text/html")
+        return route.abort()
+
+    try:
+        context.route("**/*", serve)
+        page = context.new_page()
+        for path, kind in (("/old?private=secret#fragment", "page"), ("/wp-login.php", "cms"),
+                           ("/.env", "config"), ("/noticeguide/missing", None), ("/404.html", None),
+                           ("/admin/secret", None), ("/opted-out", None)):
+            if path == "/opted-out":
+                page.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})")
+            events.clear()
+            page.goto("https://coolcode.ca" + path, wait_until="networkidle")
+            assert page.locator("h1").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert events == ([({"type": "missing", "kind": kind}, None)] if kind else []), events
     finally:
         context.close()

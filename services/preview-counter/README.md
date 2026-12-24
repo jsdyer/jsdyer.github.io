@@ -1,26 +1,28 @@
 # Homepage counter and Admin totals
 
-The read-only `coolcode-preview-counter` Worker returns two sitewide pageview totals in one anonymous GET to <https://coolcode-preview-counter.jeffdyer.workers.dev/total>. No query string, additional endpoints, user-controlled SQL, writes, per-tool breakdowns or request details are supported.
+The read-only `coolcode-preview-counter` Worker returns three sitewide totals in one anonymous GET to <https://coolcode-preview-counter.jeffdyer.workers.dev/total>. No query string, additional endpoints, user-controlled SQL, writes, per-tool breakdowns or request details are supported.
 
-- The homepage displays only **Filtered pageviews**. Its Site stats link jumps to this one counter. `filtered.views` sums `screened_days.total` across the site and tools, excluding detected automation. The shared classifier and its limits are documented in [the visitor service](../cloudflare-visitor/README.md#screening-and-daily-audience-comparisons). Coverage began December 24, 2026 at 05:52 UTC. Earlier loads and missed screening writes have no classification. No totals are backfilled.
+- The homepage displays only **Filtered opens**. Its Site stats link jumps to this one counter. `opens.views` sums `open_days.total` across the site and tools. Eligible loads have no detected automation and a browser-reported navigation type of `navigate` or `history`. Reloads and unknown navigation types stay out. An absent referrer is independent of the navigation type. A bookmark can count as an open.
+- **Filtered pageviews** includes reloads and loads with no navigation information. `filtered.views` sums `screened_days.total` across the site and tools, excluding detected automation. The shared classifier and its limits are documented in [the visitor service](../cloudflare-visitor/README.md#screening-and-daily-audience-comparisons). Screening began December 24, 2026 at 05:52 UTC. Earlier loads and missed screening writes have no classification. No totals are backfilled.
 - **All recorded views** preserves the original top-level `views` value from `counts` with `type='pageview'`, including older records and automation. The original dates and total remain available to earlier clients, the private reconciliation and the Data Drawer history collector. Keep the meaning of `views` stable for those readers.
-- Each series has its own `first` and `last` UTC dates. A measured day with zero included loads counts toward filtered coverage. A missing or inconsistent filtered series returns `filtered: null`. Display a dash for unavailable data. Never relabel an all-time value as filtered or subtract these totals to estimate bots.
-- Both series count repeat page loads. Neither counts people. Network type and country do not affect inclusion. In browsers supporting the prerendering API the shared counter waits until activation, then checks privacy settings and eligibility as usual.
+- Each series has its own `first` and `last` UTC dates. A measured day with zero included loads counts toward coverage. The client treats an absent or inconsistent series as unavailable. Display a dash while opens are unavailable, including during rollout to older clients. Never substitute pageviews or subtract the totals to estimate bots.
+- All three series can count someone reopening a page. None counts people. Network type and country do not affect inclusion. In browsers supporting the prerendering API the shared counter waits until activation, then checks privacy settings and eligibility as usual.
 
 ## Publication and verification
 
-Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy `worker.mjs` as a content-only update to the existing Worker before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-reports and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
+Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy the compatible visitor Worker first, then deploy `worker.mjs` as a content-only update to the existing counter before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-reports and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
 
 Verify the response fields, CORS and cache headers with `curl -i https://coolcode-preview-counter.jeffdyer.workers.dev/total`. Compare with these independent read-only queries privately.
 
 ```sql
 SELECT MIN(day), MAX(day), SUM(total) FROM counts WHERE type='pageview';
 SELECT MIN(day), MAX(day), SUM(total) FROM screened_days;
+SELECT MIN(day), MAX(day), SUM(total) FROM open_days;
 ```
 
 The homepage and Admin use `assets/page-count.mjs` with no credentials or referrer. One shared response is cached for up to a minute. Separate subtotals for completed UTC days advance at 00:05 UTC to let writes settle. Corrections to completed days may take until the next daily cutoff. The visible homepage refreshes every minute and on returning to the tab. The displayed read time is when the response arrived.
 
-In Admin under **Stats & reports → Pageviews**, both public totals remain visible above the selected period, including when the traffic filter excludes automation or the selected window has no screening coverage. Select **All recorded views** and expand **Check the all-time total** to reconcile the original lifetime count with the independent site and tool totals. The pageview filter reports coverage and exclusions for the same window. The public and private readings may differ briefly due to timing or cache age. If a difference persists check dates, bindings, screening coverage and the two fixed queries before investigating collection.
+In Admin under **Stats & reports → Pageviews**, all three sitewide totals remain visible above the selected period, including when the traffic filter excludes automation or the selected window has no screening coverage. Select **All recorded views** and expand **Check the all-time total** to reconcile the original lifetime count with the independent site and tool totals. The pageview filter reports coverage and exclusions for the same window. The public and private readings may differ briefly due to timing or cache age. If a difference persists check dates, bindings, screening coverage and the three fixed queries before investigating collection.
 
 ## Homepage change on December 6, 2026
 
@@ -58,7 +60,7 @@ before opting it in. Keep the two isolated tools independent.
 
 ## Auditing coverage
 
-The displayed sum includes every accepted `pageview` row, including eligible
+The original all-time sum includes every accepted `pageview` row, including eligible
 unlisted tools and historical IDs. It has no catalogue filter. To reproduce
 the breakdown privately, run this read-only query on the reports database.
 
@@ -79,11 +81,22 @@ including generated records. A plain HTTP GET avoids creating test events.
   On a participating tool page it sends the first path component once per document load.
   On a participating hub information page or the homepage it sends `site`.
   Query changes and in-page interactions do not independently count.
-* `metrics/bridge.mjs` forwards eligible events. Privacy signals, disabled
-  JavaScript, blocked requests and embedded pages can all reduce coverage.
+* `metrics/bridge.mjs` forwards eligible events. It derives the navigation
+  type from the top-level document and adds `automated: true` when the browser
+  declares WebDriver control. The sitewide source still uses the separate
+  `via` field. Privacy signals, disabled JavaScript, blocked requests and
+  embedded pages can all reduce coverage.
+* On a tool, the bridge can send one additional `engaged` event in the
+  30 minutes after a navigation or history pageview. The first
+  browser-trusted pointer or key press on a visible page supplies this
+  signal. Only the event type, tool ID and navigation type leave the browser.
+  A press while the load report is pending waits for a successful response.
+  Interaction totals use their own arrival times. Reading without pressing
+  and leaving quickly can go unmeasured. This signal never increments any
+  of the three public totals.
 * The visitor Worker checks registered IDs and rate limits writes. It cannot
-  distinguish the owner from readers. The filtered series only removes
-  detected automation. A repeat load can count again.
+  distinguish the owner from readers. Some automation looks like ordinary
+  browsing, and a browser-reported press cannot establish human use.
 * The daily totals cannot identify a particular record URL, deduplicate
   visitors or recover missed views. If coverage expands, record the effective
   date so future readers can interpret changes in the trend.

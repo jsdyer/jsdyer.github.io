@@ -1,4 +1,4 @@
-// Two public pageview totals. No per-tool counts, event collection, caller
+// Three public traffic totals. No per-tool counts, event collection, caller
 // filters, visitor information or database writes.
 const headers = {
   'Access-Control-Allow-Origin':'https://coolcode.ca',
@@ -20,9 +20,9 @@ function totals(row) {
 // load that day was flagged. Sum included loads directly, never infer past ones.
 const recordedSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM counts WHERE type='pageview' AND day";
 const filteredSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM screened_days WHERE day";
-async function count(db, cache, origin, ctx, split, filtered) {
-  const sql = filtered ? filteredSQL : recordedSQL;
-  const older = new Request(origin + (filtered ? '/filtered-subtotal-v1/' : '/subtotal-v1/') + split);
+const opensSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM open_days WHERE day";
+async function count(db, cache, origin, ctx, split, sql, name) {
+  const older = new Request(origin + '/' + name + 'subtotal-v1/' + split);
   const cached = await cache.match(older);
   let past;
   if (cached) {
@@ -45,20 +45,24 @@ export default {
       return new Response(null, {status:404, headers});
     }
     try {
-      const key = new Request(url.origin + "/total-v4");
+      const key = new Request(url.origin + "/total-v5");
       const hit = await caches.default.match(key);
       if (hit) return hit;
-      // Both series share the same cutoff. Let late writes settle at midnight.
+      // All series share the same cutoff. Let late writes settle at midnight.
       const now = new Date();
       const split = (now.getUTCHours() || now.getUTCMinutes()>=5 ? now :
         new Date(now.getTime()-86400000)).toISOString().slice(0,10);
-      const read = filtered => count(env.COUNTS,caches.default,url.origin,ctx,split,filtered);
-      const [filtered, row] = await Promise.all([read(true).catch(()=>null),read(false)]);
+      const read = (sql,name) => count(env.COUNTS,caches.default,url.origin,ctx,split,sql,name);
+      const [opens,filtered,row] = await Promise.all([
+        read(opensSQL,'opens-').catch(()=>null),read(filteredSQL,'filtered-').catch(()=>null),
+        read(recordedSQL,'')]);
       if (!row) throw Error();
       // Keep the original top-level contract for earlier pages and Admin.
       // A partial outage must never substitute the raw count for the filtered one.
       const valid = filtered && filtered.views<=row.views && filtered.first>=row.first && filtered.last<=row.last;
-      const result = Response.json({...row,filtered:valid ? filtered : null},
+      const parent = valid ? filtered : row;
+      const included = opens && opens.views<=parent.views && opens.first>=parent.first && opens.last<=parent.last;
+      const result = Response.json({...row,filtered:valid ? filtered : null,opens:included ? opens : null},
         {headers:{...headers,'Cache-Control':'public, max-age=60'}});
       ctx.waitUntil(caches.default.put(key, result.clone()));
       return result;

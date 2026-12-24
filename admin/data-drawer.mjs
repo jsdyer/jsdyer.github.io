@@ -45,7 +45,7 @@ function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
   const scaleY = value => 180-170*(value-min)/(max-min);
   const y = i => scaleY(rows[i].value);
   const zero = scaleY(0);
-  const stamp = i => rows[i].label+(rows[i].partial?' · so far':'');
+  const stamp = i => rows[i].label+(rows[i].partial?' · partial':'');
   const plot = el('div', undefined, 'dd-plot');
   const reading = el('div',undefined,'dd-reading');
   const current = el('strong'), label = el('span');
@@ -110,7 +110,7 @@ function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
   controls.append(button('First',()=>choose(0)),pin,button(share?'All active':'Latest',()=>choose(last)));
   if (['daily','created','changes','commits','bot','unmarked','active','merges'].includes(id)) {
     const candidates = id==='daily'||rows[last].partial ? rows.slice(0,-1) : rows;
-    const high = candidates.reduce((best,row,i)=>row.value>rows[best].value?i:best,0);
+    const high = candidates.reduce((best,row,i)=>!row.partial && (best<0 || row.value>rows[best].value)?i:best,-1);
     if (candidates[high]?.value) controls.append(button('Peak',()=>choose(high)));
   }
   choose(index);
@@ -139,18 +139,18 @@ function figures(target, chart) {
   }
   const body=table.createTBody();
   for (const r of chart.rows) {
-    const name=el('th',r.label+(r.partial?' (so far)':''));
+    const name=el('th',r.label+(r.partial?' (partial)':''));
     name.scope='row';
     body.insertRow().append(name,el('td',number(r.value)));
   }
   target.replaceChildren(table);
 }
 
-export function initializeDrawer(catalog, session, initialMetrics) {
+export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) {
   const root=document.getElementById('dd-preview');
   const panel=root.closest('details');
   const $=id=>root.querySelector('#dd-'+id);
-  const period=$('period'), status=$('status'), refresh=$('refresh');
+  const filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
   let group='website', selected, request=0, pending, opened=false, history;
@@ -214,19 +214,19 @@ export function initializeDrawer(catalog, session, initialMetrics) {
     pending=new AbortController();
     const signal=AbortSignal.any([session.signal,pending.signal]);
     for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
-    period.hidden=group!=='website';
+    filter.hidden=period.hidden=group!=='website';
     refresh.hidden=group==='catalogue';
     status.textContent='';
     refresh.disabled=false;
     const current=saved.get(group);
-    if (!fresh && current && (group!=='website'||current.days===Number(period.value)) &&
+    if (!fresh && current && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
     status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
     refresh.disabled=true;
     try {
       let model;
-      if (group==='website') model=website(await getMetrics(session,Number(period.value)),catalog);
+      if (group==='website') model=website(await getMetrics(session,Number(period.value),filter.value),catalog);
       else if (group==='catalogue') model=catalogue(catalog);
       else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
       else if (group==='history') {
@@ -254,6 +254,9 @@ export function initializeDrawer(catalog, session, initialMetrics) {
     group=b.dataset.ddGroup;
     load();
   };
+  bindTraffic(filter,session.signal,()=>{
+    if (group==='website' && opened) load();
+  });
   period.onchange=()=>load();
   windowDays.onchange=()=>load();
   refresh.onclick=()=>load(true);

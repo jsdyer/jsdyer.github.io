@@ -43,7 +43,9 @@ def check(browser, tool, url):
             endpoint, body = events[-1]
             if endpoint != "https://coolcode-visitor-api.jeffdyer.workers.dev/event":
                 return "unexpected counter destination"
-            if json.loads(body or "null") != {"type": "pageview", "tool": tool, "via": "unknown" if visit == 1 else "reload"}:
+            if json.loads(body or "null") != {"type": "pageview", "tool": tool, "automated": True,
+                                              "nav": "navigate" if visit == 1 else "reload",
+                                              "via": "unknown" if visit == 1 else "reload"}:
                 return "unexpected pageview fields"
         return None
     except (Error, ValueError) as error:

@@ -66,7 +66,7 @@ from report_browser import check_report
 from records_browser import check_records
 from owner_browser import check_owner_session
 from drawer_browser import check_drawer
-from tool_commitments_browser import check_tool_commitments, check_page_views
+from tool_commitments_browser import check_tool_commitments, check_page_views, check_missing_pages
 from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
 from rack_recipes_browser import check_rack_recipes
@@ -425,6 +425,7 @@ def main():
             check_picker(browser, url)
             check_tool_commitments(browser, ROOT / "dist")
             check_page_views(browser, ROOT / "dist")
+            check_missing_pages(browser, ROOT / "dist")
             check_starlink(browser, url)
             check_protocols(browser,url)
             check_archive_shelf(browser,url,screenshots)

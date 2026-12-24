@@ -144,7 +144,7 @@ the list. Ctrl+K or Command+K returns to search from farther down the page.
 The directory keeps its own subject and installation filters. Starting a fresh
 query in the header clears both filters. No search text goes into the URL.
 
-To refresh Popular tools, review `PICKS` in `scripts/tool_finder.py` and the
+To refresh the editorial selection under “Tools to try”, review `PICKS` in `scripts/tool_finder.py` and the
 short labels in `data/finder-hints.json`. The first four available browser
 tools appear. The catalogue supplies their destinations and artwork. The
 homepage editor can pin a visual or shuffle the opening on each visit.

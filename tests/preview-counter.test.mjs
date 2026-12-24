@@ -7,6 +7,8 @@ function fixture(t) {
   const db=new DatabaseSync(':memory:');
   db.exec(`CREATE TABLE counts(day TEXT, type TEXT, tool TEXT, total INTEGER);
     CREATE TABLE screened_days(day TEXT,tool TEXT,measured INTEGER,total INTEGER);
+    CREATE TABLE open_days(day TEXT,tool TEXT,measured INTEGER,total INTEGER);
+    INSERT INTO open_days VALUES('2026-12-03','tool',1,1);
     INSERT INTO counts VALUES('2026-11-19','pageview','old',1700),
       ('2026-12-02','pageview','site',29),('2026-12-03','pageview','tool',1),
       ('2026-12-03','click','tool',700),('2026-12-04','impression','tool',50);
@@ -17,22 +19,23 @@ function fixture(t) {
   t.after(()=>{db.close();if (original)globalThis.caches=original;else delete globalThis.caches;});
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-03T10:00Z')});
   const env={COUNTS:{prepare(sql) {
-    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM (counts WHERE type='pageview' AND|screened_days WHERE) day (<|>=) \?$/);
+    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM (counts WHERE type='pageview' AND|screened_days WHERE|open_days WHERE) day (<|>=) \?$/);
     return {bind:split=>({first:async()=>{
       reads.push([sql,split]);
       return {...db.prepare(sql).get(split),other:'must stay private'};
     }})};
   }}};
   const get=(path='/total',method='GET')=>worker.fetch(new Request('https://example.org'+path,{method}),env,{waitUntil(){}});
-  const expire=()=>cache.delete('https://example.org/total-v4');
+  const expire=()=>cache.delete('https://example.org/total-v5');
   return {db,env,cache,reads,get,expire};
 }
-const raw={first:'2026-11-19',last:'2026-12-03',views:1730};
+const opens={first:'2026-12-03',last:'2026-12-03',views:1};
+const raw={opens,first:'2026-11-19',last:'2026-12-03',views:1730};
 const filtered={first:'2026-12-02',last:'2026-12-03',views:4};
 
 test('one fixed public read caches both date ranges and preserves the original pageview total',async t=>{
   const {get,reads,expire,cache,env}=fixture(t);
-  for(const path of ['/','/total?day=1','/admin/stats','/total-v4'])assert.equal((await get(path)).status,404);
+  for(const path of ['/','/total?day=1','/admin/stats','/total-v5'])assert.equal((await get(path)).status,404);
   assert.equal((await get('/total','POST')).status,404);
   assert.equal(reads.length,0);
   cache.set('https://example.org/total-v3',Response.json(raw));
@@ -42,11 +45,11 @@ test('one fixed public read caches both date ranges and preserves the original p
     assert.equal(r.headers.get('access-control-allow-origin'),'https://coolcode.ca');
     assert.deepEqual(await r.json(),{...raw,filtered});
   }
-  assert.equal(reads.length,4);
+  assert.equal(reads.length,6);
   expire();
   assert.deepEqual(await (await get()).json(),{...raw,filtered});
-  assert.equal(reads.length,6);
-  assert.ok(reads.slice(-2).every(([sql,day])=>sql.endsWith('>= ?')&&day==='2026-12-03'));
+  assert.equal(reads.length,9);
+  assert.ok(reads.slice(-3).every(([sql,day])=>sql.endsWith('>= ?')&&day==='2026-12-03'));
   cache.clear();
   env.COUNTS=null;
   const r=await get();
@@ -64,7 +67,7 @@ test('a real zero, missing coverage, inconsistent counts and a failed screened r
   ]){
     db.exec(sql);
     cache.clear();
-    assert.deepEqual(await (await get()).json(),{...raw,filtered:expected});
+    assert.deepEqual(await (await get()).json(),{...raw,filtered:expected,opens:expected?.views===0 ? null : opens});
   }
 });
 
@@ -77,5 +80,14 @@ test('the same midnight grace period applies to both totals, including delayed w
   t.mock.timers.setTime(Date.parse('2026-12-04T00:05Z'));
   expire();
   assert.deepEqual(await (await get()).json(),{...raw,views:1732,filtered:{...filtered,views:5}});
-  assert.ok(reads.slice(-4).every(([,day])=>day==='2026-12-04'));
+  assert.ok(reads.slice(-6).every(([,day])=>day==='2026-12-04'));
+});
+
+test('a missing or impossible opens series can never fall back to other counts',async t=>{
+  const {db,get,cache}=fixture(t);
+  for (const sql of ['UPDATE open_days SET total=5','DELETE FROM open_days','DROP TABLE open_days']){
+    db.exec(sql);
+    cache.clear();
+    assert.deepEqual(await (await get()).json(),{...raw,filtered,opens:null});
+  }
 });

@@ -40,7 +40,7 @@ RESULT_SEGMENT = r"[a-z0-9]+(?:(?:-+|\.)[a-z0-9]+)*"
 RESULT_PATH = rf"(?:{RESULT_SEGMENT}/)*{RESULT_SEGMENT}(?:/|\.html)"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
-PUBLIC_PATHS = {"places", "sources", "api", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
+PUBLIC_PATHS = {"places", "sources", "api", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "404.html", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
 RESERVED = PUBLIC_PATHS | {"feed", "connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 

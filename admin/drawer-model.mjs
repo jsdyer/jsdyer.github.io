@@ -1,6 +1,7 @@
 // Only reduce aggregate counts and public catalogue fields. Never retain the
 // underlying owner report, request metadata, experiment IDs or visitor estimates.
 import {repoFromSource} from './interest.mjs';
+import {filterLabel, modeOf} from './traffic-filter.mjs';
 import {balances} from './count-check.mjs';
 
 const DAY = 86400000;
@@ -42,7 +43,7 @@ const subject = item => item.genre || 'Other';
 // Show a milestone only when the independent components balance exactly.
 function progress(report, cumulative) {
   if (!report.totalViews) return 'No views recorded in this window.';
-  if (balances(report)) {
+  if (!report.screening && balances(report)) {
     const {views, outside} = report.lifetime;
     const step = 10 ** Math.max(0, Math.floor(Math.log10(views))-1);
     const milestone = Math.floor(views/step)*step;
@@ -62,6 +63,9 @@ export function website(report, catalog) {
   if (!date(from) || !date(through) || !count(days) || !days || days>365 ||
       Date.parse(through)-Date.parse(from)!==(days-1)*DAY ||
       !Array.isArray(daily) || !count(totalViews) || !Array.isArray(tools)) throw invalid();
+  const mode = modeOf(report);
+  const f = report.screening;
+  if (f && !f.measured) throw Error('No measured traffic in this period for the selected filter. Try another period or filter.');
   if (available === null) throw Error('The counter has no recorded dates yet.');
   if (!date(available) || available>through) throw invalid();
   const start = available > from ? available : from;
@@ -77,7 +81,8 @@ export function website(report, catalog) {
   const timeline = calendar(start, through, values);
   if (sum(timeline)!==totalViews || [...views.values()].reduce((a,b) => a+b,0)!==totalViews) throw invalid();
   timeline.at(-1).partial = true;
-  const complete = timeline.slice(0,-1);
+  if (f?.began && Date.parse(f.began) > Date.parse(start)) timeline[0].partial = true;
+  const complete = timeline.filter(row=>!row.partial);
   const cumulative = running(timeline);
   const high = peak(complete);
   const browser = catalog.filter(t => t.access==='browser');
@@ -89,12 +94,16 @@ export function website(report, catalog) {
   const groupViews = grouped(browser, subject, t => views.get(t.id) ?? 0);
   const lead = groupViews[0];
   const period = start+' to '+through+' UTC';
-  const counter = balances(report) ? [report.lifetime.views,'All-time views'] : [sum(complete),'Before today'];
+  const counter = !f && balances(report) ? [report.lifetime.views,'All-time views'] : [sum(timeline.slice(0,-1)),'Before today'];
   return {
-    period, days,
+    period:filterLabel(mode)+' · '+period, days, mode,
+    notice: f ? number(f.included)+' of '+number(f.recorded)+' pageviews included · '+number(f.measured-f.included)+' excluded · '+
+      number(f.recorded-f.measured)+' unmeasured. '+(f.began?'Filter available since '+f.began.slice(0,16).replace('T',' ')+' UTC.':'') : '',
     metrics: [[totalViews,'Window views'],counter,[active,'Tools viewed']],
     source: 'CoolCode page counter · '+period+'. '+(start>from ? 'Counting starts partway through this range. ' : '')+
-      'Today is still in progress. Repeat loads and automated traffic can count. A covered date without a count shows zero. ' +
+      'Today is still in progress. '+(mode==='opens' ? 'Filtered opens exclude recognised automation, reloads and unknown navigation. ' :
+      mode==='clear' ? 'Recognised automation is excluded. Reloads count. ' : 'Repeat loads and automated traffic can count. ')+
+      'A covered date without a count shows zero. ' +
       'Daily totals include site pages and tools. Subject and concentration charts cover '+number(matched)+' views of '+
       number(browser.length)+' currently listed browser tools. The other '+number(totalViews-matched)+' views stay outside that breakdown.',
     charts: [

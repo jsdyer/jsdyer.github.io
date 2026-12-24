@@ -14,15 +14,16 @@ def check_counter(browser):
             reads.append(url)
             assert route.request.method == "GET" and "referer" not in route.request.headers
             payload = {"first":"2026-11-19","last":"2026-12-24","views":8123}
+            payload["filtered"] = {"first":"2026-12-24","last":"2026-12-24","views":796}
             if len(reads) <= 2:
-                payload["filtered"] = {"first":"2026-12-24","last":"2026-12-24",
-                                       "views":32 if len(reads) == 1 else 0}
+                payload["opens"] = {"first":"2026-12-24","last":"2026-12-24",
+                                    "views":32 if len(reads) == 1 else 0}
             route.fulfill(status=200 if len(reads) <= 3 else 503,
                           headers={"Access-Control-Allow-Origin":"https://coolcode.ca"}, json=payload)
         elif url == "https://coolcode.ca/":
             route.fulfill(path=root / "index.html")
         elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
-              or url == "https://coolcode.ca/assets/page-count.mjs?v=2"):
+              or url == "https://coolcode.ca/assets/page-count.mjs?v=3"):
             route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
                           content_type="text/javascript")
         else:
@@ -34,6 +35,7 @@ def check_counter(browser):
             expect(page.locator("#counter")).to_have_text(value)
             expect(page.locator("#mini-counter, #count-original, #count-original-date")).to_have_count(0)
             expect(page.locator("#site-stats")).not_to_contain_text("8,123")
+            expect(page.locator("#site-stats")).not_to_contain_text("796")
             expect(page.locator("#site-stats")).not_to_contain_text("All recorded views")
         def refresh():
             with page.expect_response("https://coolcode-preview-counter.jeffdyer.workers.dev/total"):
@@ -41,7 +43,9 @@ def check_counter(browser):
         expect_primary("000032")
         expect(page.locator('.trial-strip a[href="#site-stats"]')).to_have_text("Site stats")
         expect(page.locator("#count-note")).to_contain_text("2026")
-        expect(page.locator("#counter")).to_have_attribute("aria-label","32 filtered pageviews since " +
+        expect(page.locator("#site-stats .count-label")).to_have_text("Filtered opens")
+        expect(page.locator("#site-stats")).to_contain_text("Excludes reloads")
+        expect(page.locator("#counter")).to_have_attribute("aria-label","32 filtered opens since " +
             page.locator("#count-note").inner_text().removeprefix("Since ") + ". How counting works")
         assert len(reads) == 1
         refresh()

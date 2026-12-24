@@ -1,5 +1,6 @@
 // Build the file from the ranking's public labels and aggregate cells only.
 // Never serialize a complete report or row (these can contain minute maps).
+import {filterLabel,modeOf} from "./traffic-filter.mjs";
 function cell(value) {
   if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
   let text = String(value ?? "").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ");
@@ -13,10 +14,12 @@ const percent = (value,total) => total ? Number((100*value/total).toFixed(6)) : 
 
 export function rankingCsv(rows, report, metrics) {
   const {hours,from,through,available_from:first} = metrics;
-  const coverage = metrics.screening && (!metrics.screening.measured || metrics.screening.measured < metrics.screening.recorded) ? "Partial" : first === null ? "Unavailable" : !first || !from ? "Unknown" :
+  const mode=modeOf(metrics);
+  const coverage = metrics.screening && (!metrics.screening.measured || metrics.screening.measured < metrics.screening.recorded || Date.parse(metrics.screening.began)>Date.parse(from)) ? "Partial" : first === null ? "Unavailable" : !first || !from ? "Unknown" :
     first > from ? "Partial" : "Full";
   const recorded = first && from ? (first > from ? first : from) : null;
   const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
+  if (report.hasInputs) headers.push("First interactions (independent, filtered opens)","First interaction counting began UTC");
   if (report.recent) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
   if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here","Estimated IPs also on other tools");
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
@@ -26,9 +29,11 @@ export function rankingCsv(rows, report, metrics) {
   headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
     "Pageview coverage","Recorded from UTC","Report requested UTC");
   if(metrics.screening)headers.push("Traffic filter","All pageviews screened","Pageviews excluded","Unmeasured pageviews");
+  if (mode==="opens") headers.push("Flagged with known navigation","Other reloads");
   const lines = [line(headers)];
   rows.forEach((row,i) => {
     const values = [i+1,row.title,row.id,row.subject,row.views,percent(row.views,report.total),report.total];
+    if (report.hasInputs) values.push(row.inputs,metrics.interactionsBegan);
     if (report.recent) {
       const status = !report.available ? "Unavailable" : !row.views ? "No views" : !row.measured ? "No coverage" :
         !row.estimate ? "Limit reached" : row.measured < row.views ? "Partial" : "Full";
@@ -44,7 +49,8 @@ export function rankingCsv(rows, report, metrics) {
     const f=metrics.screening;
     const began=f?.began && f.began > from ? f.began : recorded;
     values.push(from,through,coverage,began,metrics.lifetime?.requestedAt || f?.requestedAt);
-    if(f)values.push("Detected automation excluded", f.measured, f.measured-f.included, f.recorded-f.measured);
+    if(f)values.push(filterLabel(mode), f.measured, f.measured-f.included, f.recorded-f.measured);
+    if (mode==="opens") values.push(f.flagged,f.reloads);
     lines.push(line(values));
   });
   return lines.join("\r\n")+"\r\n";
@@ -61,7 +67,7 @@ export function rankingExport(rows, report, metrics) {
     const file = new Blob(["\uFEFF",rankingCsv(rows,report,metrics)],{type:"text/csv;charset=utf-8"});
     const link = document.createElement("a");
     const stamp = String(metrics.through || "").replace(/[^0-9T-]/g,"").slice(0,15);
-    link.download = "coolcode-tools" + (metrics.screening ? "-screened" : "") + (stamp ? "-"+stamp : "") + ".csv";
+    link.download = "coolcode-tools" + (modeOf(metrics)==="opens" ? "-opens" : metrics.screening ? "-screened" : "") + (stamp ? "-"+stamp : "") + ".csv";
     link.href = URL.createObjectURL(file);
     try { link.click(); }
     finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000); }
