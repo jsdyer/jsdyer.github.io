@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T00:13:20.151Z",
-  "run_id": "51470829913",
-  "ok": true,
+  "checked_at": "2026-12-24T01:04:38.582Z",
+  "run_id": "51478791563",
+  "ok": false,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 598,
+      "ms": 315,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 471,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 472,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 385,
+      "ms": 205,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 326,
+      "ms": 200,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 394,
+      "ms": 291,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 818,
+      "ms": 615,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 462,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 463,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 2091,
+      "ms": 1142,
       "since": "2026-12-23T16:17:52.298Z",
-      "consecutive": 10,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 11,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-23T15:13:33.471Z"
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1031,
+      "ms": 683,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 410,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 411,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -107,28 +107,28 @@
       "tool": "labelcompare",
       "name": "Label Compare · Open Food Facts",
       "url": "https://world.openfoodfacts.org/api/v3/product/069000019832?fields=code,product_name,product_name_en,nutriments&lc=en&cc=ca",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 1158,
-      "since": "2026-12-14T01:21:13.615Z",
-      "consecutive": 321,
+      "ok": false,
+      "status": null,
+      "detail": "Timed out after 25 s on first attempt. Retry · Timed out after 25 s",
+      "ms": 52001,
+      "since": "2026-12-24T01:04:38.582Z",
+      "consecutive": 1,
       "last_ok": "2026-12-24T00:13:20.151Z",
-      "last_failure": "2026-12-14T00:15:32.223Z"
+      "last_failure": "2026-12-24T01:04:38.582Z"
     },
     {
       "id": "books",
       "tool": "bookgraveyard",
       "name": "Book Graveyard · Open Library",
       "url": "https://openlibrary.org/search.json?title=Anne+of+Green+Gables&fields=key%2Ctitle%2Cauthor_name%2Cfirst_publish_year%2Cedition_count%2Cebook_access%2Clanguage&limit=3&page=1",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 439,
-      "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 546,
+      "ok": false,
+      "status": null,
+      "detail": "Connection refused on first attempt. Retry · Connection refused",
+      "ms": 2554,
+      "since": "2026-12-24T01:04:38.582Z",
+      "consecutive": 1,
       "last_ok": "2026-12-24T00:13:20.151Z",
-      "last_failure": "2026-12-04T16:33:38.307Z"
+      "last_failure": "2026-12-24T01:04:38.582Z"
     },
     {
       "id": "weather",
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 439,
+      "ms": 510,
       "since": "2026-12-23T11:13:13.322Z",
-      "consecutive": 15,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 16,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-23T10:47:13.964Z"
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 84,
+      "ms": 65,
       "since": "2026-12-23T11:13:13.322Z",
-      "consecutive": 15,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 16,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-23T10:47:13.964Z"
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 84,
+      "ms": 61,
       "since": "2026-12-23T11:13:13.322Z",
-      "consecutive": 15,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 16,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-23T10:47:13.964Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 361,
+      "ms": 487,
       "since": "2026-12-23T20:17:57.315Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": "2026-12-23T19:13:30.734Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 403,
+      "ms": 555,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 748,
+      "ms": 705,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 4361,
+      "ms": 6147,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,32 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 833,
+      "ms": 726,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 562,
-      "last_ok": "2026-12-24T00:13:20.151Z",
+      "consecutive": 563,
+      "last_ok": "2026-12-24T01:04:38.582Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "food-label",
+      "name": "Label Compare · Open Food Facts",
+      "at": "2026-12-24T01:04:38.582Z",
+      "ok": false,
+      "status": null,
+      "detail": "Timed out after 25 s on first attempt. Retry · Timed out after 25 s",
+      "run_id": "51478791563"
+    },
+    {
+      "id": "books",
+      "name": "Book Graveyard · Open Library",
+      "at": "2026-12-24T01:04:38.582Z",
+      "ok": false,
+      "status": null,
+      "detail": "Connection refused on first attempt. Retry · Connection refused",
+      "run_id": "51478791563"
+    },
     {
       "id": "clouds",
       "name": "Night Finder · Open-Meteo",
@@ -1125,24 +1143,6 @@
       "status": null,
       "detail": "Connection timed out on first attempt. Retry · Connection timed out",
       "run_id": "50532985050"
-    },
-    {
-      "id": "weather",
-      "name": "Weather Window · Halifax conditions",
-      "at": "2026-12-19T18:31:35.714Z",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "run_id": "50523257953"
-    },
-    {
-      "id": "climate",
-      "name": "Weather Archive and Station Weather · daily records",
-      "at": "2026-12-19T18:31:35.714Z",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "run_id": "50523257953"
     }
   ]
 }
