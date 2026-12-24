@@ -558,5 +558,285 @@
         "https://www150.statcan.gc.ca/n1/tbl/csv/35100193-eng.zip"
       ]
     ]
+  ],
+  [
+    "expensereceipt",
+    "Hotel nights",
+    "PSPC · Halifax · CAD per night",
+    "How much did the hotel guide change on July 1?",
+    [
+      [
+        "2026",
+        [
+          "June 30",
+          "July 1"
+        ],
+        [
+          217,
+          225
+        ],
+        "One night at $217 and two at $225 give a three-night guide of $667 before service charges and local taxes. See Halifax, NS, June and July 2026 starts.",
+        "Expense Receipt",
+        "#hotels",
+        "PSPC rates · CSV",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/limitestarifhebergeville-accommratelimitcity/limitestarifhebergeville-accommratelimitcity.csv"
+      ],
+      [
+        "2025",
+        [
+          "June 30",
+          "July 1"
+        ],
+        [
+          198,
+          220
+        ],
+        "In 2025 the January rate lasted through June. The same three nights give $638. These are guides for reasonable costs.",
+        "Expense Receipt",
+        "?city=Halifax%2C+NS&arrival=2025-06-30&nights=3#hotels",
+        "PSPC rates · CSV",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/limitestarifhebergeville-accommratelimitcity/limitestarifhebergeville-accommratelimitcity.csv"
+      ]
+    ]
+  ],
+  [
+    "fraudpulse",
+    "Counterfeit bills",
+    "Bank of Canada · Passed counterfeit notes",
+    "Which turned up more often, fake twenties or hundreds?",
+    [
+      [
+        "2025",
+        [
+          "$20 bills",
+          "$100 bills"
+        ],
+        [
+          12848,
+          18933
+        ],
+        "Detections in circulation from the listed banknote designs. See annual B4, Total $20 and Total $100 for 2025. The chart cannot measure odds of getting a fake.",
+        "FraudPulse Canada",
+        "?view=counterfeit&noteYear=2025&noteBill=20",
+        "Bank of Canada · B4",
+        "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/statistics-on-the-counterfeiting-of-canadian-bank-notes-formerly-b4/"
+      ],
+      [
+        "2024",
+        [
+          "$20 bills",
+          "$100 bills"
+        ],
+        [
+          2807,
+          8494
+        ],
+        "Detections in circulation from the listed banknote designs. See annual B4, Total $20 and Total $100 for 2024. The chart cannot measure odds of getting a fake.",
+        "FraudPulse Canada",
+        "?view=counterfeit&noteYear=2024&noteBill=20",
+        "Bank of Canada · B4",
+        "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/statistics-on-the-counterfeiting-of-canadian-bank-notes-formerly-b4/"
+      ]
+    ]
+  ],
+  [
+    "foodlabledger",
+    "Food labels",
+    "CFIA · 2024–25 · Targeted samples",
+    "How many samples failed an authenticity check?",
+    [
+      [
+        "Fish",
+        [
+          "Satisfactory",
+          "Unsatisfactory"
+        ],
+        [
+          63,
+          7
+        ],
+        "The file covers 70 targeted samples. Check the assessment column and sample ID. A declared species does not identify the replacement.",
+        "Food Lab Ledger",
+        "authenticity/?food=fish#status=U-I",
+        "CFIA · CSV",
+        "https://open.canada.ca/data/dataset/2b90a0be-250f-4b8c-b27d-25dad7d01895/resource/2c989938-7efd-4ae4-852b-dae47b0186d4/download/2024-25_fish-poisson.csv"
+      ],
+      [
+        "Olive oil",
+        [
+          "Satisfactory",
+          "Unsatisfactory"
+        ],
+        [
+          57,
+          28
+        ],
+        "The file covers 85 targeted samples. Check the assessment column and sample ID. The result alone cannot tell you intent.",
+        "Food Lab Ledger",
+        "authenticity/?food=olive-oil#status=U-I",
+        "CFIA · CSV",
+        "https://open.canada.ca/data/dataset/7320b4ee-39d1-4bc2-a7fe-74259ec162d1/resource/0e9d7be8-9d77-484a-a923-4a3a60daac44/download/2024-25_olive_oil-huile-dolive.csv"
+      ]
+    ]
+  ],
+  [
+    "priceatlas",
+    "Northern food",
+    "Nutrition North · Weekly basket for four · CAD",
+    "What does a week of groceries cost in Iqaluit and Old Crow?",
+    [
+      [
+        "March 2026",
+        [
+          "Iqaluit, NU",
+          "Old Crow, YT"
+        ],
+        [
+          591,
+          778
+        ],
+        "The $187 gap compares estimated basket costs. Annual submission coverage was 87% and 52%, respectively. See Iqaluit and Old Crow in the community cost tables.",
+        "Canadian Grocery Price Comparison",
+        "northern-food-basket/?a=iqaluit&b=old-crow&month=2026-03",
+        "Nutrition North",
+        "https://www.nutritionnorthcanada.gc.ca/eng/1791378570955/1791378626803"
+      ],
+      [
+        "March 2025",
+        [
+          "Iqaluit, NU",
+          "Old Crow, YT"
+        ],
+        [
+          559,
+          741
+        ],
+        "The same comparison one year earlier gives a $182 gap. See Iqaluit and Old Crow in the community cost tables.",
+        "Canadian Grocery Price Comparison",
+        "northern-food-basket/?a=iqaluit&b=old-crow&month=2025-03",
+        "Nutrition North",
+        "https://www.nutritionnorthcanada.gc.ca/eng/1791378570955/1791378626803"
+      ]
+    ]
+  ],
+  [
+    "yesterdaysgroceries",
+    "1927 budget",
+    "Canada Year Book · Weekly family budget · CAD",
+    "What did a week of essentials cost a family?",
+    [
+      [
+        "1927",
+        [
+          "Food",
+          "Weekly total"
+        ],
+        [
+          11.001,
+          21.201
+        ],
+        "The game gives you $22. The budget leaves 79.9 cents. Table 8, sixty cities. The weekly total already includes food.",
+        "Yesterday’s Groceries",
+        "#budget=1927",
+        "Canada Year Book",
+        "https://www65.statcan.gc.ca/acyb02/1927/acyb02_19270793008-eng.htm"
+      ],
+      [
+        "1913",
+        [
+          "Food",
+          "Weekly total"
+        ],
+        [
+          7.337,
+          14.024
+        ],
+        "Prices are in dollars of the time. Try the same pair of groceries in an earlier year. Table 8, sixty cities. The weekly total already includes food.",
+        "Yesterday’s Groceries",
+        "#budget=1913",
+        "Canada Year Book",
+        "https://www65.statcan.gc.ca/acyb02/1927/acyb02_19270793008-eng.htm"
+      ]
+    ]
+  ],
+  [
+    "charityflows",
+    "Non-profits",
+    "CIRA · March year end · CAD",
+    "How did CIRA report a surplus when expenses exceeded revenue?",
+    [
+      [
+        "2026",
+        [
+          "Revenue",
+          "Expenses"
+        ],
+        [
+          44877136,
+          47205336
+        ],
+        "Other income of $3,204,807 brought the final surplus to $876,607. See the statement of operations, printed page 4.",
+        "Charity Flows",
+        "nonprofits/?corp=3574946&year=2026#profile",
+        "CIRA · PDF",
+        "https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6"
+      ],
+      [
+        "2025",
+        [
+          "Revenue",
+          "Expenses"
+        ],
+        [
+          42642113,
+          44556600
+        ],
+        "Other income included a gain from the sale of a registry platform. See the statement of operations, printed page 4.",
+        "Charity Flows",
+        "nonprofits/?corp=3574946&year=2025#profile",
+        "CIRA · PDF",
+        "https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6"
+      ]
+    ]
+  ],
+  [
+    "obsiledger",
+    "Bank complaints",
+    "TD · Senior Customer Complaints Office · Cases",
+    "How often did TD recommend a full or partial remedy?",
+    [
+      [
+        "2025",
+        [
+          "Full recommendation",
+          "Partial recommendation"
+        ],
+        [
+          835,
+          1182
+        ],
+        "The same report lists 3,386 cases with no recommendation. See the office’s outcome breakdown.",
+        "OBSI Ledger",
+        "?view=internal&bank=td&year=2025",
+        "TD · PDF",
+        "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/2025-annual-report-en.pdf#page=7"
+      ],
+      [
+        "2024",
+        [
+          "Full recommendation",
+          "Partial recommendation"
+        ],
+        [
+          799,
+          1009
+        ],
+        "The same report lists 3,348 cases with no recommendation. See the office’s outcome breakdown.",
+        "OBSI Ledger",
+        "?view=internal&bank=td&year=2024",
+        "TD · PDF",
+        "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/2024-annual-report-en.pdf#page=6"
+      ]
+    ]
   ]
 ]

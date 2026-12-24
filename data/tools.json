@@ -1547,7 +1547,7 @@
   {
     "id": "fraudpulse",
     "title": "FraudPulse Canada",
-    "description": "Explore Canadian fraud reports, losses, police-reported cybercrime and business cyber security data.",
+    "description": "Explore fraud reports and losses, counterfeit Canadian bills by denomination, police cybercrime and business security.",
     "category": "security",
     "tags": [
       "fraud",
@@ -1555,7 +1555,9 @@
       "Canada",
       "losses",
       "police",
-      "open data"
+      "open data",
+      "counterfeit banknotes",
+      "Bank of Canada"
     ],
     "icon": "shield-alert",
     "url": "/fraudpulse/",
@@ -1565,7 +1567,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "RCMP fraud records and newer CAFC summaries, Statistics Canada police and business tables, and CISA exploited-vulnerability data; checked weekly with separate coverage dates.",
+      "detail": "RCMP, CAFC, Statistics Canada and CISA sources checked weekly, plus a separate Bank of Canada annual B4 snapshot for 1988–2025.",
       "probes": [
         {
           "label": "Sources checked",
@@ -1653,7 +1655,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Canadian Anti-Fraud Centre reports and filter by receipt date, province, category or contact method; compare reporting frequency with reported dollar losses. Newer national CAFC summaries have a separate view: for example, open the 2026 half-year investment loss and follow its topic link to older detailed Investment records, without splicing the figures into one time series. Police incidents, business survey estimates and global exploited vulnerabilities have separate views and denominators. Source-check dates mean that publication was checked, not that new incidents were published; the Sources view records coverage, limitations and snapshot changes."
+      "note": "Start with Canadian Anti-Fraud Centre reports and filter by receipt date, province, category or contact method; compare reporting frequency with reported dollar losses. Newer national CAFC summaries have a separate view: for example, open the 2026 half-year investment loss and follow its topic link to older detailed Investment records, without splicing the figures into one time series. Police incidents, business survey estimates and global exploited vulnerabilities have separate views and denominators. Source-check dates mean that publication was checked, not that new incidents were published; the Sources view records coverage, limitations and snapshot changes. Explore counterfeit bills. Select a bill to see the designs, then choose a year in the chart. Police seizures before circulation appear separately from detections in circulation."
     },
     "task_label": "Canadian Fraud and Cybercrime Statistics"
   },
@@ -3072,7 +3074,7 @@
   {
     "id": "charityflows",
     "title": "Charity Flows",
-    "description": "Find Canadian charities by familiar or registered names. Compare filings, follow gifts from 2003 to 2025 and try the CRA disbursement quota calculator.",
+    "description": "Find Canadian charities, compare filings and gifts, check spending requirements and explore federal non-profits in Nonprofit Ledger.",
     "category": "disclosures",
     "tags": [
       "cra",
@@ -3127,7 +3129,13 @@
       "Langley charities",
       "disbursement quota",
       "charity spending requirements",
-      "line 5900"
+      "line 5900",
+      "Nonprofit Ledger",
+      "federal non-profits",
+      "CIRA",
+      "VANIX",
+      "TorIX",
+      "corporate filings"
     ],
     "icon": "hand-heart",
     "url": "/charityflows/",
@@ -3179,11 +3187,15 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Find Ronald McDonald House by entering **RMHC**, **Ronald MacDonald** or **Manoir Ronald McDonald**. These search hints lead to the reviewed registrations. Use each charity’s legal name and number when checking its return. Trace Vancouver Foundation gifts to UBC across 2012–2025. Select the 2024 amount to open the exact gift, or compare both registrations’ revenue for the chosen years. Check possible federal grants for the recipient using its registration number. Verify the suggested name and location. Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. In the 2024 Ronald McDonald House comparison, expand the gift breakdown and toggle the national office to see which recipients match the selected registrations. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota. Search the UK registers for England and Wales, Scotland and Northern Ireland. Try “astronom” to find astronomy societies. Choose two registrations to compare income, expenditure and year ends in pounds."
+      "note": "Find Ronald McDonald House by entering RMHC, Ronald MacDonald or Manoir Ronald McDonald. These search hints lead to the reviewed registrations. Use each charity’s legal name and number when checking its return. Trace Vancouver Foundation gifts to UBC across 2012–2025. Select the 2024 amount to open the exact gift, or compare both registrations’ revenue for the chosen years. Check possible federal grants for the recipient using its registration number. Verify the suggested name and location. Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. In the 2024 Ronald McDonald House comparison, expand the gift breakdown and toggle the national office to see which recipients match the selected registrations. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota. Search the UK registers for England and Wales, Scotland and Northern Ireland. Try “astronom” to find astronomy societies. Choose two registrations to compare income, expenditure and year ends in pounds. Open Nonprofit Ledger to look up a federal corporation. Compare CIRA’s accounts across March year ends or open RASC to trace a shared business number into its charity filings."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Charities, Filings and Grants",
     "use_cases": [
+      {
+        "path": "nonprofits/",
+        "title": "How did CIRA report a surplus when expenses exceeded revenue?"
+      },
       {
         "path": "disbursement-quota/",
         "title": "How much must a Canadian charity spend each year?"
@@ -5482,7 +5494,10 @@
       "Nunavut Food Price Survey",
       "Iqaluit",
       "Iqaluit eggs",
-      "multi-buy deals"
+      "multi-buy deals",
+      "Revised Northern Food Basket",
+      "northern food costs",
+      "Old Crow"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5491,7 +5506,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Nutrition North weekly basket estimates cover March 2025 to March 2026 with a March 2011 reference. Shipment subsidies are separate. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -5637,7 +5652,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Open **Compare two flyer deals**. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try **Which item flipped the total?** for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try **12 eggs** and **white bread**. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type **1L milk**, **milk 1 liter** or **1000 mL milk** to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5662,6 +5677,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "path": "northern-food-basket/",
+        "title": "What does a week of groceries cost in Iqaluit and Old Crow?"
+      },
       {
         "path": "shrinkflation/",
         "title": "Did the price rise, the package shrink or both?"
@@ -18770,7 +18789,7 @@
       ]
     },
     "readme": {
-      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in **My trip**. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports. Open **Travel money** to see the same budget in two currencies, compare it with earlier reference rates and split it into daily amounts. Opening it from a dated stop uses both travel dates, including arrival and departure. The amount stays in this tab."
+      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in My trip. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports. Open Travel money to see the same budget in two currencies, compare it with earlier reference rates and split it into daily amounts. Opening it from a dated stop uses both travel dates, including arrival and departure. The amount stays in this tab. Planning a Canadian stop? Compare federal hotel guides by city and date. The calendar opens separately and receives no itinerary details."
     },
     "sync_manifest": true,
     "task_label": "Map Canadian Travel Advisories and Plan a Trip",
@@ -21628,7 +21647,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Try **Same plant?** to compare two inspection marks from meat packaging. Try 361 and 430 together, then check two matching numbers. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available."
+      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Try Same plant? to compare two inspection marks from meat packaging. Try 361 and 430 together, then check two matching numbers. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available. Check food authenticity in Food Lab Ledger. Explore targeted testing by product. The results describe the tested samples and do not identify the products in this directory."
     },
     "use_cases": [
       {
@@ -27146,14 +27165,17 @@
   {
     "id": "expensereceipt",
     "title": "Expense Receipt",
-    "description": "Explore Canadian federal travel and hospitality expenses. Open a trip cost breakdown, see event vendors and attendance, or search by official, destination or department.",
+    "description": "Explore federal travel and hospitality disclosures, compare trip costs and look up nightly hotel guides by city and date.",
     "category": "disclosures",
     "tags": [
       "expenses",
       "federal government",
       "travel",
       "hospitality",
-      "disclosures"
+      "disclosures",
+      "hotel rates",
+      "accommodation",
+      "city rate limits"
     ],
     "icon": "receipt-text",
     "url": "/expensereceipt/",
@@ -27162,7 +27184,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Treasury Board of Canada Secretariat proactive disclosures of federal travel and hospitality expenses.",
+      "detail": "Treasury Board travel and hospitality disclosures plus a separate 2011–2026 PSPC city rate calendar.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -27188,7 +27210,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once."
+      "note": "Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once. Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes."
     },
     "task_label": "Federal travel and hospitality expense disclosures",
     "use_cases": [
@@ -28310,7 +28332,7 @@
   {
     "id": "yesterdaysgroceries",
     "title": "Yesterday’s Groceries",
-    "description": "Fill a grocery basket at historical Canadian prices. Print a period receipt or hide the date and see if you can guess the year.",
+    "description": "Shop at historical Canadian prices. Print a receipt, guess the year or see how far $22 goes in the 1927 household budget game.",
     "category": "money",
     "tags": [
       "groceries",
@@ -28320,7 +28342,10 @@
       "history",
       "receipts",
       "quiz",
-      "prices"
+      "prices",
+      "household budget",
+      "1927",
+      "game"
     ],
     "icon": "wallet",
     "url": "/yesterdaysgroceries/",
@@ -28329,7 +28354,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Statistics Canada urban food surveys, national monthly retail prices and annual all-items CPI."
+      "detail": "Canada Year Book family budgets, Statistics Canada grocery prices and annual all-items CPI."
     },
     "sync_manifest": true,
     "task_label": "Historical grocery receipts and a year guessing game",
@@ -28340,7 +28365,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022. Open a compatible receipt in Pantry Prices to check each item’s change. For the 1935 Year Book basket, compare the $55.04 grocery bill in 2008 with $49.57 of equivalent buying power in Inflation Basket. Open a reconstructed receipt to compare exact units, follow a price into the source table or change the basket. The annual CPI and monthly-average estimates use different precision."
+      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022. Open a compatible receipt in Pantry Prices to check each item’s change. For the 1935 Year Book basket, compare the $55.04 grocery bill in 2008 with $49.57 of equivalent buying power in Inflation Basket. Open a reconstructed receipt to compare exact units, follow a price into the source table or change the basket. The annual CPI and monthly-average estimates use different precision. Try the 1927 household budget game. After $21.201 for food, rent, fuel and lighting, which two extras use the last 79.9¢ of your $22? Replay all nine years or send your picks to the receipt builder."
     },
     "use_cases": [
       {
@@ -29078,7 +29103,7 @@
   {
     "id": "obsiledger",
     "title": "OBSI Ledger",
-    "description": "Compare Canadian bank complaints by firm and year. See how banking cases changed alongside UK and US complaint figures.",
+    "description": "Explore complaints inside Canadian banks, compare OBSI cases by firm and year, and follow UK and US trends.",
     "category": "explorers",
     "tags": [
       "bank",
@@ -29094,7 +29119,10 @@
       "FOS",
       "FCA",
       "CFPB",
-      "FCAC"
+      "FCAC",
+      "internal complaints",
+      "appeals",
+      "National Bank"
     ],
     "icon": "messages-square",
     "url": "/obsiledger/",
@@ -29103,7 +29131,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "OBSI banking reports and case studies, with annual UK FOS, FCA and US CFPB comparisons."
+      "detail": "Bank appeal office reports, OBSI banking reports and case studies, with UK FOS, FCA and US CFPB figures."
     },
     "sync_manifest": true,
     "task_label": "Banking complaints by firm and year",
@@ -29114,7 +29142,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare all four stages with a second firm. Signed changes use the same stage in the previous year. Follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row. On International, compare how cases opened changed at OBSI and the UK ombudsman around Canada’s November 2024 coverage expansion. Check the two reporting windows before using a count."
+      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare all four stages with a second firm. On Inside banks, choose TD and select the 2025 bar to see how its senior office split 5,403 closed cases across full, partial and no recommendations. These reviews are separate from OBSI cases. Signed changes use the same stage in the previous year. Follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row. On International, compare how cases opened changed at OBSI and the UK ombudsman around Canada’s November 2024 coverage expansion. Check the two reporting windows before using a count."
     }
   },
   {
@@ -32104,7 +32132,7 @@
   {
     "id": "foodlabledger",
     "title": "Food Lab Ledger",
-    "description": "Explore Canadian Food Inspection Agency lab results by food, test and origin. See what the lab measured and how CFIA assessed it.",
+    "description": "Explore Canadian food lab results by product, test and origin. Check fish labels and see what inspectors found in six foods.",
     "category": "disclosures",
     "tags": [
       "food",
@@ -32114,7 +32142,11 @@
       "Salmonella",
       "Listeria",
       "microbiology",
-      "Canada"
+      "Canada",
+      "food authenticity",
+      "species substitution",
+      "fish",
+      "food fraud"
     ],
     "icon": "scan-search",
     "url": "/foodlabledger/",
@@ -32123,7 +32155,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "20,486 published results from six Canadian Food Inspection Agency monitoring files, April 2024 to March 2025.",
+      "detail": "CFIA, April 2024 to March 2025. Explore 20,486 microbiology results and 540 targeted authenticity samples from six CSVs, plus two report summaries.",
       "probes": [
         {
           "label": "CFIA laboratory files checked",
@@ -32151,8 +32183,14 @@
       "section": "files"
     },
     "readme": {
-      "note": "Choose pasteurized milk cheese and select E. coli count. The file contains 538 results for that test, including 15 marked unsatisfactory. A sample can produce several results, so those figures cannot establish how often shoppers encounter a problem."
-    }
+      "note": "Choose pasteurized milk cheese and select E. coli count. The file contains 538 results for that test, including 15 marked unsatisfactory. A sample can produce several results, so those figures cannot establish how often shoppers encounter a problem. In Food authenticity, select Unsatisfactory to see seven of 70 targeted fish samples. Search a declared name or species and narrow by sampling province. CFIA’s targeted results cannot estimate a national substitution rate."
+    },
+    "use_cases": [
+      {
+        "path": "authenticity/",
+        "title": "How many fish samples failed a label check?"
+      }
+    ]
   },
   {
     "id": "parkingledger",

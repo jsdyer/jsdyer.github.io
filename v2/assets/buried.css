@@ -155,3 +155,10 @@
     font-size: 0.85rem;
   }
 }
+
+.br-picker {display:none}
+@container (max-width:700px) {
+  .br-picker{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:1rem 4cqw 0;font-weight:bold}
+  .br-picker select{min-width:0;max-width:100%;font:inherit;background:#fff9e8;color:#163343;padding:.55rem;border-radius:.5rem}
+  #br-files{display:grid;grid-template:repeat(2,auto) / none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:.5rem;scrollbar-color:#f9d488 #183a48}
+}

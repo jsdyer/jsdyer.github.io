@@ -4852,7 +4852,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try fourteen questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 21 questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -4940,6 +4940,51 @@
         "label": "Which ignition sources were five fires apart in BC?",
         "help": "Pick the stove and the candle to compare cooking equipment with the broader smoking materials and open flames group. See which of the 2,817 residential fires reported in 2021 had an unknown source.",
         "preview": "fireorigin"
+      },
+      {
+        "tool": "expensereceipt",
+        "label": "What happens when your hotel stay crosses July 1?",
+        "help": "Check in June 30 for three nights. The Halifax guide changes after your first night. Compare the calendar with another year before opening a travel disclosure.",
+        "selection": "#hotels"
+      },
+      {
+        "tool": "fraudpulse",
+        "label": "Which turned up more often, fake twenties or hundreds?",
+        "help": "Choose a denomination to trace detections from 1988. Check the separate count for police seizures before circulation.",
+        "selection": "?view=counterfeit&noteYear=2025&noteBill=20"
+      },
+      {
+        "tool": "foodlabledger",
+        "label": "How many fish samples failed a label check?",
+        "help": "Open the seven unsatisfactory fish results, search for snapper, then switch to olive oil. Inspectors selected these samples for testing, so they cannot give a national fraud rate.",
+        "example": "authenticity/",
+        "selection": "?food=fish#status=U-I"
+      },
+      {
+        "tool": "priceatlas",
+        "label": "What does a week of groceries cost in Iqaluit and Old Crow?",
+        "help": "Follow the same reference basket over time. Check how often stores sent in prices before interpreting the gap.",
+        "example": "northern-food-basket/",
+        "selection": "?a=iqaluit&b=old-crow&month=2026-03"
+      },
+      {
+        "tool": "yesterdaysgroceries",
+        "label": "Could you stretch $22 through a week in 1927?",
+        "help": "Start with a published family budget. Pick two extras from the shelf and see how close you can get to the game’s cash limit.",
+        "selection": "#budget=1927"
+      },
+      {
+        "tool": "charityflows",
+        "label": "How did CIRA report a surplus when expenses exceeded revenue?",
+        "help": "Compare operating figures with other income in the .CA registry’s accounts. Switch to VANIX or TorIX to see which records are available.",
+        "example": "nonprofits/",
+        "selection": "?corp=3574946&year=2026#profile"
+      },
+      {
+        "tool": "obsiledger",
+        "label": "How often did TD’s senior office make a full or partial recommendation?",
+        "help": "Compare two outcomes in TD’s annual reports. The office also closes files with no recommendation. These internal cases have a different scope from OBSI’s caseload.",
+        "selection": "?view=internal&bank=td&year=2025"
       }
     ]
   },

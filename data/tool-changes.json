@@ -396,9 +396,9 @@
     "url": "https://github.com/jsdyer/chargegaps/commit/b8c44f1ea6b0ea517821420e99bfada1b28f468b"
   },
   "charityflows": {
-    "date": "2026-12-22",
-    "path": "scripts/reports.py",
-    "url": "https://github.com/jsdyer/charityflows/commit/a84ab53502097e74c261a8e8bd1a89a59f0eb38d"
+    "date": "2026-12-24",
+    "path": "web/nonprofits/ledger.mjs",
+    "url": "https://github.com/jsdyer/charityflows/commit/99695d854793c60279abad826c7c9e863d71c14c"
   },
   "charttimemachine": {
     "date": "2026-12-22",
@@ -746,9 +746,9 @@
     "url": "https://github.com/jsdyer/evreceipts/commit/c63f8b9c96eac1853b76f590ac49d68fef576bab"
   },
   "expensereceipt": {
-    "date": "2026-12-20",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/expensereceipt/commit/f76d98b0dd5d7da072cf68f21d2ef55cb90ed72e"
+    "date": "2026-12-24",
+    "path": "web/hotels.mjs",
+    "url": "https://github.com/jsdyer/expensereceipt/commit/4e54790d8ac3e0398df63a7dfb434548a275259f"
   },
   "explainthelight": {
     "date": "2026-12-18",
@@ -837,9 +837,9 @@
     "url": "https://github.com/jsdyer/foodaccessatlas/commit/0560b3dcd63f624533e15cf361d6ffe56e5bd1fc"
   },
   "foodlabledger": {
-    "date": "2026-12-17",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/foodlabledger/commit/1807b40ad9d99c35ed36f9677bd84043da85fe26"
+    "date": "2026-12-24",
+    "path": "web/authenticity/app.mjs",
+    "url": "https://github.com/jsdyer/foodlabledger/commit/85d3fe3605b4a3a27981c061d277a5b65b54ba2e"
   },
   "foodlicence": {
     "date": "2026-12-20",
@@ -868,9 +868,9 @@
     "url": "https://github.com/jsdyer/fossilneighbours/commit/c016a47bcf9c4d8e2771c41840eb787d68091d64"
   },
   "fraudpulse": {
-    "date": "2026-11-26",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/fraudpulse/commit/8871ce2a76779f20a4366b5de62ea28692260ec1"
+    "date": "2026-12-24",
+    "path": "web/bank-model.mjs",
+    "url": "https://github.com/jsdyer/fraudpulse/commit/8096335b2d67baa1bc0d6413289f92ea34833de9"
   },
   "freenet-echo": {
     "date": "2026-12-20",
@@ -1109,9 +1109,9 @@
     "url": "https://github.com/jsdyer/ispreportcard/commit/1a260f14cac76f6d2a9650448c8d433201cc3a6c"
   },
   "ix-ledger": {
-    "date": "2026-12-23",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/59264a40a26c882ad2fd2229af64963f43baad81"
+    "date": "2026-12-24",
+    "path": "web/index.html",
+    "url": "https://github.com/jsdyer/ix-ledger/commit/5cd9e04e9ed9cb554e4130c3fb0ac68e49e00fca"
   },
   "jobadcompare": {
     "date": "2026-12-21",
@@ -1263,9 +1263,9 @@
     "url": "https://github.com/jsdyer/maplehosting/commit/0abaf6c6d8efeec9dee186983315bdf3f5f4a824"
   },
   "maplelabel": {
-    "date": "2026-12-21",
+    "date": "2026-12-24",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/maplelabel/commit/c6ea9e6ca25f1a9e2d61cbb732cc256efe81a744"
+    "url": "https://github.com/jsdyer/maplelabel/commit/ce58a5a0c522677085baca5cd1a52dce6a7e0b9e"
   },
   "maplephish": {
     "date": "2026-11-26",
@@ -1429,9 +1429,9 @@
     "url": "https://github.com/jsdyer/observatoryatlas/commit/0a335e51206f93791dc2c760b4e0d4f50ea3d73d"
   },
   "obsiledger": {
-    "date": "2026-12-14",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/obsiledger/commit/a1e0669ef8b443c897d0b75421bb63350a1d0e4f"
+    "date": "2026-12-24",
+    "path": "web/internal.mjs",
+    "url": "https://github.com/jsdyer/obsiledger/commit/4f34e62e8a289227744225054b28b0bbd8090b91"
   },
   "occurrenceatlas": {
     "date": "2026-12-06",
@@ -1693,9 +1693,9 @@
     "url": "https://github.com/jsdyer/presencedays/commit/d09e6dd4f6289b346b5986c2bb9b2a013aed0696"
   },
   "priceatlas": {
-    "date": "2026-12-21",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/priceatlas/commit/184a4080ce3f6d5f37e11c5104040c698a966a68"
+    "date": "2026-12-24",
+    "path": "web/northern-food-basket/app.mjs",
+    "url": "https://github.com/jsdyer/priceatlas/commit/46b8a511a3092abd0eaad2b092894dc3f9a28951"
   },
   "prizepaths": {
     "date": "2026-12-13",
@@ -2364,10 +2364,9 @@
     "url": "https://github.com/jsdyer/trawldeck/commit/5c650ddb0c0b5d62e147cb854d364cc42960b3df"
   },
   "tripbrief": {
-    "date": "2026-12-12",
-    "path": "scripts/travel_money.py",
-    "through": "13944809586f71c80543ad96d683b828bc75aa6c",
-    "url": "https://github.com/jsdyer/tripbrief/commit/deddcbc6e3d250ecc45cb4162b69d2f0f22e2da4"
+    "date": "2026-12-24",
+    "path": "web/index.html",
+    "url": "https://github.com/jsdyer/tripbrief/commit/92a61c82f3e2a804e09f700a2370f8c8fb69d430"
   },
   "tuitiontrail": {
     "date": "2026-12-22",
@@ -2491,8 +2490,8 @@
     "url": "https://github.com/jsdyer/wrongdoings/commit/8ad9528eb42c4e1f784338372c7dbfaea41d122d"
   },
   "yesterdaysgroceries": {
-    "date": "2026-12-22",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/yesterdaysgroceries/commit/17aeaa7046a3d26c905dbe5b0c6410e0969bd14e"
+    "date": "2026-12-24",
+    "path": "web/budget.mjs",
+    "url": "https://github.com/jsdyer/yesterdaysgroceries/commit/7f45c8741dbc6cdc737c625a10887b0f7023c54e"
   }
 }

@@ -55,6 +55,22 @@ def check_sampler(browser, base):
             assert page.get_attribute('#br-open', 'href').startswith(f'https://coolcode.ca/{slug}/'+suffix)
             assert page.get_attribute('#br-source', 'href').startswith('https://')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        for i, (target, result) in enumerate([
+            ('expensereceipt/?city=', '$220'),
+            ('fraudpulse/?view=counterfeit', '8,494'),
+            ('foodlabledger/authenticity/?food=olive-oil', '28'),
+            ('priceatlas/northern-food-basket/?a=iqaluit', '$741'),
+            ('yesterdaysgroceries/#budget=1913', '$14.024'),
+            ('charityflows/nonprofits/?corp=3574946', '$44,556,600'),
+            ('obsiledger/?view=internal&bank=td&year=2024', '1,009')
+        ], 14):
+            page.select_option('#br-choice', str(i))
+            page.locator('#br-toggle button').nth(1).click()
+            expect(page.locator('#br-chart')).to_contain_text(result)
+            expect(page.locator('#br-files button').nth(i)).to_have_attribute('aria-pressed', 'true')
+            assert page.get_attribute('#br-open', 'href').startswith('https://coolcode.ca/' + target)
+            assert page.get_attribute('#br-source', 'href').startswith('https://')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         show('lastinning', True)
         page.tap('#li-next')
         expect(page.locator('#li-status')).to_contain_text('Toronto wins 8–6')

@@ -24,6 +24,7 @@
   function openFile(index) {
     const [slug, , edition, question, comparisons] = stories[index];
     press('files', index);
+    byId('choice').selectedIndex = index;
     byId('edition').textContent = edition;
     byId('question').textContent = question;
     document.querySelectorAll('#dd-buried .br-art').forEach((el, i) => {
@@ -35,7 +36,7 @@
         comparisons[view];
       const namesOnly = slug === 'screencredits';
       if (slug === 'householdrewind') document.querySelector('#dd-buried .br-year').textContent = metric;
-      const counts = ['crossingcam', 'arrivalclock', 'fireorigin'].includes(slug);
+      const counts = ['crossingcam', 'arrivalclock', 'fireorigin', 'fraudpulse', 'foodlabledger', 'obsiledger'].includes(slug);
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
       chart.replaceChildren();
@@ -87,5 +88,11 @@
     stories.map((s) => s[1]),
     openFile,
   );
+  stories.forEach(([, label], index) => byId('choice').add(new Option(label, String(index))));
+  byId('choice').onchange = event => {
+    const index = event.target.selectedIndex;
+    openFile(index);
+    byId('files').children[index].scrollIntoView({block:'nearest', inline:'nearest'});
+  };
   openFile(0);
 })();
