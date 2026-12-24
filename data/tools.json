@@ -1846,7 +1846,10 @@
       "impersonation",
       "MFA",
       "advisories",
-      "cybercrime"
+      "cybercrime",
+      "Maple Disruption",
+      "RCMP",
+      "website takedowns"
     ],
     "icon": "scan-search",
     "url": "/phishintel/",
@@ -1870,13 +1873,13 @@
             "measure": "length",
             "unit": "publications"
           },
-          "value": "2026-11-22",
-          "count": 11
+          "value": "2026-12-23",
+          "count": 12
         }
       ]
     },
     "readme": {
-      "note": "Compare cumulative outcomes in the Cyber Centre’s study of phishing against cloud sign-ins, then search official Canadian publications by topic, publisher or evidence type. Download the study table or filtered citations as CSV. Each research question points back to the publication that leaves it open."
+      "note": "Compare cumulative outcomes in the Cyber Centre’s cloud sign-in study. See how the RCMP described removals and blocks in two Maple Disruption operations. Search official Canadian publications by topic, publisher or evidence type. Download the study table, operation results or filtered citations as CSV."
     },
     "sync_manifest": true,
     "task_label": "Canadian Phishing Advisory Search"
@@ -13851,7 +13854,8 @@
       "regulations",
       "Privy Council",
       "cabinet calendar",
-      "Privy Council Office"
+      "Privy Council Office",
+      "errata"
     ],
     "icon": "history",
     "url": "/oicdiary/",
@@ -13881,12 +13885,12 @@
           "count": 1264
         },
         {
-          "label": "Canada Gazette feeds checked",
+          "label": "Canada Gazette issue indexes checked",
           "url": "https://coolcode.ca/oicdiary/data/gazette.json",
           "path": [
             "checked"
           ],
-          "value": "2026-12-21"
+          "value": "2026-12-24"
         },
         {
           "label": "Cabinet calendar backfill verified",
@@ -13906,7 +13910,7 @@
       ]
     },
     "readme": {
-      "note": "Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules. Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. The separate Gazette finder covers recent issues and selected tables of contents."
+      "note": "Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules. Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. In the Gazette finder, choose issues with linked orders. Search by P.C., SI or SOR number and open a match to compare dates. Choose Where dates differ to see both sources. Follow a worked erratum back to the original regulations."
     },
     "sync_manifest": true,
     "task_label": "Canadian Orders in Council Search",
@@ -29061,7 +29065,8 @@
       "international",
       "FOS",
       "FCA",
-      "CFPB"
+      "CFPB",
+      "FCAC"
     ],
     "icon": "messages-square",
     "url": "/obsiledger/",
