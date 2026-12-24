@@ -116,8 +116,11 @@
 }
 
 .referral-report { margin:1.5rem 0; padding:1rem; border:1px solid #b6d5cb; border-radius:.8rem; background:#f7fcfa; color:#203a35 }
-.referral-report h4 { margin-top:0 }
-.referral-report h5 { font-size:1rem; margin:1.2rem 0 .45rem }
+.referral-report h4 { margin:0 0 .4rem }
+.referral-report h5 { font-size:1.05rem; margin:1rem 0 .45rem }
+.referral-report p { margin:.4rem 0 .75rem }
+.referral-note { color:#364e45; font-size:.92rem }
+.referral-report label { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .65rem }
 .referral-report select { max-width:100% }
 .referral-stack { display:flex; overflow:hidden; height:1rem; border-radius:.3rem }
 .referral-stack span { flex-basis:0; background:var(--tint) }
@@ -130,6 +133,7 @@
 .referral-key div { border-left:4px solid var(--tint); padding-left:.55rem; font-size:.89rem }
 .referral-key span { display:block }
 .referral-key strong { font-size:1.25rem; color:var(--tint); margin-right:.45rem }
+.referral-key small { font-size:.88rem }
 .referral-list { list-style:none; margin:0; padding:0; max-height:20rem; overflow:auto }
 .referral-list li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:.8rem; border-bottom:1px solid #d3e4df; padding:.48rem 0; font-variant-numeric:tabular-nums }
 .referral-list span { overflow-wrap:anywhere }
@@ -138,6 +142,10 @@
 .referral-report details { margin-top:1rem }
 @media(max-width:620px){
  .referral-report { padding:.7rem }
+ .referral-key { grid-template-columns:1fr; gap:.55rem }
+ .referral-key div { display:flex; align-items:baseline; gap:.4rem }
+ .referral-key span { flex:1 }
+ .referral-key strong { font-size:1rem; margin-right:0 }
  .referral-list li { grid-template-columns:minmax(0,1fr) auto; gap:.15rem .45rem; font-size:.9rem }
  .referral-bar { grid-column:1/-1; grid-row:2 }
 }

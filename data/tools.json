@@ -14804,10 +14804,12 @@
   {
     "id": "robotwatch",
     "title": "Robot Watch",
-    "description": "Replay sudden traffic bursts and see how crawler activity can inflate audience estimates.",
+    "description": "Replay traffic spikes, compare what happened in a minute and test how well you know web robots.",
     "category": "liminal-tools",
     "tags": [
       "web crawlers",
+      "user agents",
+      "bot quiz",
       "bots",
       "traffic spikes",
       "library archives",
@@ -14859,7 +14861,7 @@
       }
     ],
     "readme": {
-      "note": "Replay the Data Drawer burst and compare it with Planet Papers. See how many pageviews arrived in five minutes, which had direct automation evidence and where service impact is unknown."
+      "note": "Compare the minute when Planet Papers drew 146 views with its earlier five-minute peak of 116. Try the bot quiz and look for software names on newer cases."
     },
     "task_label": "How can hundreds of IP addresses appear in a crawler burst?",
     "dataset": {

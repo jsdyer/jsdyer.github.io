@@ -39,7 +39,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#country-map">Country map</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -207,6 +207,7 @@
         <button type="button" id="dd-refresh">Refresh</button>
       </div>
     </div>
+    <p class="dd-report-links">More traffic reports · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#counting">What we keep</a></p>
     <p id="dd-status" role="status"></p>
     <div id="dd-results" hidden>
       <div id="dd-metrics"></div>
@@ -231,7 +232,7 @@
   </div>
 </div>
 </details></section>
-<section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Compare tool and site page traffic, read the issue inbox or import Search Console data</small></summary>
+<section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
 <section id="homepage"><details id="homepage-panel"><summary>Homepage &amp; polls <small>Read results, ask a new question or publish a notice and links</small></summary>
 <p>Changes appear when visitors load the <a href="/#poll" target="_blank" rel="noopener">homepage</a> or <a href="/v1/#poll" target="_blank" rel="noopener">V1</a>. For separate selections, edit <a href="#main-home">homepage visuals and tools</a> or <a href="#featured">the four V1 cards</a>.</p>

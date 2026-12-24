@@ -153,12 +153,14 @@ export function openSection(hash) {
   const id=hash.slice(1);
   const target=document.getElementById(id) || (id==='feedback' && document.getElementById('statistics'));
   if(!target || !target.closest('#dashboard'))return false;
+  // Select the matching report before focusing it, including on sign-in and Back.
+  target.closest('#statistics')?.dispatchEvent(new CustomEvent('reportnavigate',{detail:id}));
   for(let parent=target;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
   const panel=target.querySelector(':scope > details:first-child');
   if(panel)panel.open=true;
   const focus=panel?.querySelector('summary') || target;
   if(!focus.matches('summary,button,a,input,select'))focus.tabIndex=-1;
   focus.focus({preventScroll:true});
-  focus.scrollIntoView({block:'start'});
+  (focus.closest('.report-links') || focus).scrollIntoView({block:'start'});
   return true;
 }

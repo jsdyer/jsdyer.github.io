@@ -211,7 +211,7 @@ export function trafficSummary(target, report, metrics, jump) {
   const {active,total,leaders,recent,compare,earlier,later}=report;
   const box=make("div",undefined,"traffic-summary");
   const cards=make("div",undefined,"traffic-cards");
-  cards.append(metric("Tool pageviews",n(total),n(active.length)+" active "+(active.length===1?"tool":"tools")));
+  cards.append(metric(metrics.screening?.mode==="opens" ? "Tool opens" : "Tool pageviews",n(total),n(active.length)+" active "+(active.length===1?"tool":"tools")));
   if (total) {
     const lead=active[0];
     cards.append(metric("Top "+Math.min(5,active.length)+" share",pct(leaders/total),
@@ -240,7 +240,7 @@ export function trafficSummary(target, report, metrics, jump) {
     const button=make("button","Show 48-hour IP estimates");
     button.type="button";
     button.addEventListener("click",jump);
-    scope.append(button,make("span","Estimates are available for today or the last 1–48 hours. Longer reports keep pageviews only."));
+    scope.append(button,make("span","Choose Today or 1–48 hours to estimate how many network addresses opened tools. Daily totals stay available after 48 hours."));
   }
   box.append(scope);
   if(recent && total)box.append(audienceView(report,metrics));

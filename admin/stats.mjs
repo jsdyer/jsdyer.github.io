@@ -2,6 +2,7 @@ import {renderAudience} from './audience.mjs';
 import {renderCountryMap} from './country-map.mjs';
 import {renderNetworks, inspectSpikes} from './traffic-detail.mjs';
 import {renderSignals} from './signals.mjs';
+import {reportGuide, reportNavigation, reports as views} from './report-guide.mjs';
 import {renderReferrals} from './referrals.mjs';
 import {filters, filterLabel, matchesFilter, modeOf} from './traffic-filter.mjs';
 import {rankingExport} from './traffic-export.mjs';
@@ -324,7 +325,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   const site = metrics.tools.find(row => row.tool === "site")?.views || 0;
   const {rows:all,total}=report;
   const {columns,sorts}=trafficFields(report,metrics);
-  target.append(el("p", `${number.format(total + site)} recorded pageviews in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
+  target.append(el("p", `${number.format(total + site)} ${modeOf(metrics)==="opens"?"filtered opens":"recorded pageviews"} in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
   renderSitePages(target, metrics, site, pageState);
   if (report.hasInputs) {
     const info=el("div",undefined,"traffic-inputs");
@@ -670,11 +671,56 @@ function renderExperiments(target, rows, cards, tools) {
   }
 }
 
+// Referrers have their own clock and denominator. Reuse the signed-in seven-day
+// response until a new snapshot is requested. No joins to filtered or hourly rows.
+function referralPanel(root,session,initial) {
+  const panel = section(root,"Referrers");
+  panel.classList.add("source-window");
+  const period = choice(periods.filter(([id])=>id!=="custom"&&!id.endsWith("h")));
+  period.value = "7";
+  const reload = button("Refresh referrers");
+  const toolbar = el("div",undefined,"stats-toolbar");
+  toolbar.append(field("Referrer period",period),reload);
+  const note = status(), output = el("div");
+  panel.append(el("p","All recorded views · Includes bots and refreshes. Referrers are saved by UTC day across CoolCode. This report has its own dates and leaves your traffic filter unchanged."),toolbar,note,output);
+  let serial=0;
+  async function read(saved) {
+    const ticket=++serial;
+    output.replaceChildren();
+    note.textContent="Loading referring sites…";
+    reload.disabled=true;
+    try {
+      const data=saved || await getMetrics(session,period.value,"all");
+      if(session.signal.aborted || ticket!==serial)return;
+      if(modeOf(data)!=="all" || data.hours) throw Error("Daily report required.");
+      note.textContent=(data.from===data.through ? data.through : data.from+" to "+data.through)+
+        " UTC · Read "+new Date().toISOString().slice(11,16)+" UTC";
+      renderReferrals(output,data);
+    } catch(error) {
+      if(session.signal.aborted || ticket!==serial)return;
+      if(error.status===401 || error.status===403)return session.lock();
+      note.textContent="Referrers are unavailable. Select Refresh referrers to try again.";
+    } finally {
+      if(ticket===serial)reload.disabled=false;
+    }
+  }
+  period.onchange=reload.onclick=()=>read();
+  read(initial);
+  return panel;
+}
+
 export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}, bindTraffic) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
-  const access = section(root, "Private reports");
+  const markView=reportNavigation(root);
+  const referrals=referralPanel(root,session,initialMetrics);
+  const guide=section(root,"What happens after 48 hours?");
+  guide.classList.add("report-guide");
+  reportGuide(guide);
+  const access = section(root, "Traffic overview");
+  const extra=el("div");
+  root.append(extra);
   const pageState = {open:false,group:"",query:"",show:"active"};
   const period = choice(periods);
   period.value = "7";
@@ -685,7 +731,11 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const filter = choice([]);
   filter.setAttribute("aria-label","Traffic filter");
   const trafficFilter = field("Traffic filter",filter);
-  const filterHelp=el("p","Filtered opens include page navigations and history visits after screening. Reloads and unknown navigation are left out. Choose Exclude detected automation to count those too. Both filters can miss bots. Your selection also applies to Data Drawer.","traffic-key");
+  const filterHelp=el("p",undefined,"traffic-key");
+  const retention=el("p",undefined,"report-tip");
+  const explain=el("a","What we keep");
+  explain.href="#counting";
+  retention.append(el("strong","Daily totals stay available. "),"Minute details expire after 48 hours, even if you haven’t signed in. ",explain);
   const amount = el("input");
   Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
   const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
@@ -702,12 +752,41 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   controls.append(selector, trafficFilter, load,liveLabel,lastTick);
   const notice = status();
   const results = el("div");
-  access.append(controls, hint, filterHelp, notice);
+  access.append(controls, hint, filterHelp, retention, notice);
   const updateGitHub = githubPanel(access, catalog, null, session);
   access.append(results);
-  publicIssues(root, catalog);
-  searchConsole(root, catalog, tools);
-  searchPhrases(root);
+  publicIssues(extra, catalog);
+  searchConsole(extra, catalog, tools);
+  searchPhrases(extra);
+
+  // The links are mounted before the first async load so bookmarks also work
+  // after sign-in. Moving between reports does not discard selections.
+  let view="statistics";
+  function selectView(id=view) {
+    view=views.has(id)?id:"statistics";
+    markView(view);
+    const overview=view==="statistics";
+    extra.hidden=!overview;
+    referrals.hidden=view!=="referrers";
+    guide.hidden=view!=="counting";
+    access.hidden=!referrals.hidden || !guide.hidden;
+    access.dataset.report=view;
+    access.firstElementChild.hidden=view==="country-map";
+    filterHelp.hidden=!overview;
+    access.firstElementChild.textContent=overview?"Traffic overview":views.get(view);
+    retention.hidden=!overview && view!=="spikes";
+    access.querySelector("#github-traffic").hidden=!overview;
+    for(const section of results.children) section.hidden=!overview && section!==results.firstElementChild;
+    const page=results.firstElementChild;
+    if(!page)return;
+    for(const child of page.children) child.hidden=!overview && child.dataset.view!==view;
+    if(view==="networks") {
+      const networks=page.querySelector(".asn-report");
+      if(networks)networks.open=true;
+    }
+  }
+  root.addEventListener("reportnavigate",event=>selectView(event.detail));
+  selectView();
 
   let serial = 0;
   // Background refreshes and issue edits keep using the last applied window.
@@ -739,7 +818,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     refresh();
   });
   let updating=false, timer;
-  const canRead=()=>live.checked && !document.hidden && !session.signal.aborted &&
+  const canRead=()=>live.checked && !access.hidden && !document.hidden && !session.signal.aborted &&
       !load.disabled && !updating && results.querySelector(".stats-section") &&
       (!root.closest("details")||root.closest("details").open);
   function schedule() {
@@ -747,10 +826,15 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     if(!session.signal.aborted&&live.checked&&!document.hidden)
       timer=setTimeout(tick,62000-Date.now()%60000);
   }
+  function inspecting(page) {
+    if (page.contains(document.activeElement))return true;
+    return [...page.querySelectorAll('details[open],button[aria-expanded="true"]')]
+      .some(node=>!node.closest("[hidden]") && !(view==="networks" && node.matches(".asn-report")));
+  }
   async function tick() {
     if(!canRead()){schedule();return;}
     const old=results.querySelector(".stats-section");
-    if(old.contains(document.activeElement)||old.querySelector('details[open],button[aria-expanded="true"]')){
+    if(inspecting(old)){
       lastTick.textContent="Paused while you inspect the report.";
       schedule();return;
     }
@@ -759,7 +843,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     try{
       const metrics=await getMetrics(session,applied,filter.value);
       if(ticket!==serial||session.signal.aborted||!live.checked||document.hidden||!old.isConnected||
-         old.contains(document.activeElement)||old.querySelector('details[open],button[aria-expanded="true"]'))return;
+         inspecting(old))return;
       const next=section(document.createDocumentFragment(),"Pageviews");
       renderViews(next,metrics);
       old.replaceWith(next);
@@ -771,6 +855,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         else replacement.append(el("p","No screened views for this period."));
         genre.replaceWith(replacement);
       }
+      selectView();
       updateGitHub(metrics);
       lastTick.textContent="Pageviews updated "+new Date().toISOString().slice(11,19)+" UTC";
     }catch(error){
@@ -787,7 +872,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   return () => refresh();
 
   function renderViews(traffic,metrics){
-      countCheck(traffic, metrics);
+      function group(id) {
+        const box=el("div");
+        box.dataset.view=id;
+        traffic.append(box);
+        return box;
+      }
+      const overview=group("statistics");
       const report=toolTraffic(metrics,tools);
       if (metrics.screening) {
         const {recorded,measured,included,began}=metrics.screening;
@@ -799,40 +890,66 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
             number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
             number.format(measured-included)+" excluded · "+number.format(recorded-measured)+" unmeasured and left out."),
           el("p",(began?(opens?"Open counting":"Screening")+" began "+utc(began)+" UTC. ":"No screening data yet. ")+
-            "Page and tool totals, graphs, IP estimates and CSV use this filter. Choose All recorded views for daily bot names, audience groups and referral sources."));
-        traffic.append(box);
-        if(!measured) traffic.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
+            "Page and tool totals, graphs, IP estimates and CSV use this filter. Choose All recorded views for daily bot names and audience groups."));
+        overview.append(box);
+        if(!measured) overview.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
       }
-      if(!metrics.screening || metrics.screening.measured) trafficSummary(traffic,report,metrics,()=>{
+      if(!metrics.screening || metrics.screening.measured) trafficSummary(overview,report,metrics,()=>{
         period.value="48h";
         selectPeriod();
         period.focus();
       });
-      traffic.append(el("h4", "Selected reporting period"));
-      showWindow(traffic, metrics, () => {
+      const trend=group("spikes");
+      showWindow(trend, metrics, () => {
         period.value = "1";
         selectPeriod();
         period.focus();
       });
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives and matches the chosen filter. Filtered opens exclude reloads. Same-tool repeats can include later visits and different people on a shared connection. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
-      traffic.append(counting);
-      renderTrend(traffic, metrics, report);
-      renderCountryMap(traffic,metrics,modeOf(metrics));
-      renderNetworks(traffic,metrics);
+      overview.append(counting);
+      if(!metrics.hours) {
+        const start=button("Inspect the last 12 hours");
+        start.onclick=()=>{period.value="12h";selectPeriod();period.focus();};
+        const tip=el("div",undefined,"report-zoom");
+        tip.append(start,el("span","To investigate a spike, choose a period in hours. The chart will show when it happened and which tools were busy."));
+        trend.append(tip);
+      } else {
+        trend.append(el("p","Choose a bar or select Peak, then open Investigate a spike below the chart to compare tools, browser names and networks.","traffic-key"));
+      }
+      renderTrend(trend, metrics, report);
+      const map=group("country-map");
+      renderCountryMap(map,metrics,modeOf(metrics));
+      const empty=map.querySelector(".cm-empty");
+      if (empty && metrics.screening) {
+        empty.append(el("p","For a wider comparison, choose All recorded views above. That adds bots and refreshes and also changes Data Drawer."));
+      }
+      const networks=group("networks");
+      renderNetworks(networks,metrics);
+      if(!networks.childElementCount) networks.append(el("p","Network counts are unavailable for this report."));
       if (!metrics.screening) {
         renderAudience(traffic, metrics);
         renderSignals(traffic, metrics);
-        renderReferrals(traffic, metrics);
       }
-      if(metrics.screening && !metrics.screening.measured && !report.interactionTotal) return;
-      renderTrafficLab(traffic, report, metrics);
-      renderTraffic(traffic, metrics, tools, pageState, report);
+      const ranking=group("tool-rankings");
+      if(metrics.screening && !metrics.screening.measured && !report.interactionTotal) {
+        ranking.append(el("p","No views were measured with this filter in this period."));
+      } else {
+        renderTraffic(ranking, metrics, tools, pageState, report);
+        renderTrafficLab(traffic, report, metrics);
+      }
+      countCheck(traffic, metrics);
   }
   async function refresh(savedMetrics) {
     const request = ++serial;
+    filterHelp.textContent=({
+      opens:"Leaves out detected bots, refreshes and loads with no known navigation type. Back and forward visits can count. Some bots may get through.",
+      clear:"Leaves out detected automation. Includes refreshes and loads with no known navigation type. Some bots may get through.",
+      all:"Includes refreshes, detected bots and older loads from before screening began."
+    })[filter.value]+" This choice also applies to Data Drawer.";
     load.disabled = true;
     lastTick.textContent="";
+    notice.classList.remove("report-ready");
     notice.textContent = "Loading private reports…";
     results.replaceChildren();
     updateGitHub(null);
@@ -861,11 +978,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
           if (serial === request) await refresh();
         } catch (error) {
           if (error.status === 401 || error.status === 403) return session.lock();
-          if (serial === request) { notice.textContent = error.message; action.disabled = false; }
+          if (serial === request) { notice.classList.remove("report-ready"); notice.textContent = error.message; action.disabled = false; }
         }
       });
+      selectView();
       notify(reports);
       notice.textContent = "Private reports loaded.";
+      notice.classList.add("report-ready");
     } catch (error) {
       if (serial !== request || session.signal.aborted) return;
       notify(null);

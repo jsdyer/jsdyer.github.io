@@ -105,7 +105,7 @@ export function renderNetworks(target,m) {
   const leader=rows.find(r=>r.asn>0);
   head.append(el('small',filterLabel(modeOf(m))+' · '+n(measured)+' of '+units(m.totalViews,'view')+' covered'+
     (leader?' · '+leader.label+' leads with '+pct(leader.views,measured):'')));
-  box.append(el('p','An ASN identifies a network. Many customers can use it, including VPN users. Hosting traffic alone does not prove automation.'),
+  box.append(el('p','An ASN is a number for a network, such as an internet provider or a hosting company. Many people can share it. A hosting network alone can’t prove a visit was automated.'),
     el('small','Coverage began '+stamp(Date.parse(m.asnsBegan)/60000)+' UTC. Shares use covered views. The bars compare network totals. Links open matching registrations in ASN Canada.'));
   if (!measured) return;
   const list=bars(rows,measured);

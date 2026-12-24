@@ -56,8 +56,8 @@ function svg(tag, attrs) {
   return node;
 }
 
-function atlas(report, unit) {
-  const {rows, measured} = report;
+function atlas(report, unit, privacy) {
+  const {rows, measured} = report || {rows:[], measured:0};
   const frame = el('div','cm-atlas');
   const figure = el('div','cm-figure');
   const reading = el('div','cm-reading');
@@ -83,6 +83,19 @@ function atlas(report, unit) {
       title.textContent = row.name + ' · ' + number(row.views) + ' · ' + share(row.views,measured);
       part.append(title);
     }
+  }
+  // A neutral world is still useful while waiting for the first named group.
+  // Never add a selection marker, even at the default origin, without a country.
+  if (!rows.length) {
+    const note = el('div','cm-empty');
+    const reason = !report ? 'Country data is unavailable for this report.' :
+      !measured ? 'No country data was recorded in this period for the selected filter.' :
+      !report.other ? 'Cloudflare could not identify a country for these '+unit+'.' :
+      'All country counts are too small to show separately.';
+    note.append(el('strong','','Why is the map grey?'),el('p','',reason),el('p','',privacy));
+    figure.append(chart);
+    frame.append(figure,note);
+    return frame;
   }
   chart.append(markers,ring);
   let selected;
@@ -116,7 +129,7 @@ function atlas(report, unit) {
     ranked.append(item);
   }
   const legend = el('div','cm-legend');
-  for (const [level,label] of ['Unlabelled',...bands.map(([,label]) => label)].entries()) {
+  for (const [level,label] of ['No separate count',...bands.map(([,label]) => label)].entries()) {
     const key = el('i');
     key.dataset.level = level;
     const entry = el('span');
@@ -133,30 +146,29 @@ export function renderCountryMap(container, metrics, mode = modeOf(metrics)) {
   const report = countrySummary(metrics, mode);
   const panel = el('div','country-map');
   const title = el('div','cm-heading');
-  title.append(el('h4','','Traffic by country and territory'),el('span','',filterLabel(mode) || ''));
+  const period = metrics?.hours === 1 ? 'Last hour' : metrics?.hours ? 'Last '+metrics.hours+' hours' :
+    metrics?.days === 1 ? 'Today (UTC)' : metrics?.days ? 'Last '+metrics.days+' days' : '';
+  title.append(el('h4','','Country map'),el('span','',[filterLabel(mode),period].filter(Boolean).join(' · ')));
   panel.append(title);
   const start = typeof metrics?.mapBegan === 'string' ? Date.parse(metrics.mapBegan) : NaN;
   const began = Number.isFinite(start) && start > Date.parse(metrics.from)
     ? ' Coverage starts ' + new Date(start).toISOString().slice(0,16).replace('T',' ') + ' UTC.' : '';
-  if (!report?.measured) {
-    panel.append(el('p','', 'No country breakdown available for this period and filter.' + began));
-    container.append(panel);
-    return;
-  }
-  const {rows,measured,other,unknown} = report;
+  const {rows,measured,other,unknown} = report || {};
   const unit = mode === 'opens' ? 'opens' : 'views';
-  panel.append(el('p','',number(measured)+' of '+number(metrics.totalViews)+' site and tool '+unit+
-    ' covered. Shares use the covered total.'+began));
-  if (rows.length) {
-    panel.append(atlas(report,unit));
-  } else panel.append(el('p','','No country reached the reporting threshold in this selection.'));
+  const privacy = 'For privacy, we only name a country when at least 5 '+unit+
+    ' match your selection on the same UTC day. We group smaller daily counts together.';
+  if (measured) panel.append(el('p','','This breakdown includes '+number(measured)+' of '+number(metrics.totalViews)+
+    ' '+(metrics.totalViews === 1 ? unit.slice(0,-1) : unit)+' across CoolCode.'+
+    (measured < metrics.totalViews ? ' Percentages use the '+number(measured)+' included.' : '')+began));
+  else if (began) panel.append(el('p','',began.trim()));
+  panel.append(atlas(report,unit,privacy));
+  if (rows?.length) panel.append(el('p','','Select a shaded country or a name to see its share. '+privacy));
   const remainder = el('div','cm-remainder');
   for (const [label,total] of [['Smaller groups',other],['Country unavailable',unknown]]) {
     if (total) remainder.append(el('span','',label+' · '+number(total)+' ('+share(total,measured)+')'));
   }
   if (remainder.childElementCount) panel.append(remainder);
-  panel.append(el('p','cm-note','Cloudflare estimates the network’s country. VPNs and proxies can change it. '+
-    'Names require at least five '+unit+' in one UTC day. '+(rows.length ?
-    'Select a shaded area or a list entry. Circles mark countries, never individual locations. Made with Natural Earth.' : '')));
+  panel.append(el('p','cm-note','Cloudflare estimates the network’s country or territory. A VPN can change the result. '+
+    (rows?.length ? 'Circles mark whole countries or territories. ' : '')+'Made with Natural Earth.'));
   container.append(panel);
 }

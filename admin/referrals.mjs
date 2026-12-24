@@ -1,7 +1,7 @@
 // The owner only receives day, category, reduced public domain and count.
 const labels = {
-  external:'From other sites', internal:'Within CoolCode', reload:'Reloads',
-  history:'Back or forward', unknown:'No usable referrer'
+  external:'From other sites', internal:'Within CoolCode', reload:'Refreshes',
+  history:'Back or forward', unknown:'Unknown source'
 };
 const number = n=>n.toLocaleString('en-CA');
 const share = (n,d)=> d ? (n/d).toLocaleString('en-CA',{style:'percent',maximumFractionDigits:1}) : '—';
@@ -50,54 +50,50 @@ function el(tag,text,cls){
 
 export function renderReferrals(root,m) {
   const box=el('section',undefined,'referral-report');
-  box.append(el('h4','Where did pageviews come from?'));
+  box.append(el('h4','Which sites sent traffic to CoolCode?'),
+    el('p','A referrer is the previous site reported by the browser. A bot can report a referrer too.'));
   root.append(box);
   if(m.hours){
-    box.append(el('p','Choose Today or a report in days for the source breakdown. Source totals are kept by UTC day only.'));
+    box.append(el('p','Choose Today or a range of days. We only count referrers by day (UTC).'));
     return;
   }
   const all=sourceSummary(m);
   if(!all||!all.measured) {
-    box.append(el('p',all?'No source measurements yet. Earlier pageviews cannot be attributed retroactively.':'Source totals are unavailable for this report. Pageview counts are separate.'));
+    box.append(el('p',all?'No referrer data for these dates. We can’t recover sources for older views.':'Referrer totals are unavailable for this report. Pageview counts are separate.'));
     return;
   }
-  const day=el('select'), label=el('label','Source breakdown · UTC ');
+  const day=el('select'), label=el('label','Filter by date (UTC) ');
   label.append(day);
   day.add(new Option('All selected days',''));
-  for(const row of all.dates)day.add(new Option(row.day+(row.measured?'':' · no coverage'),row.day));
+  for(const row of all.dates)day.add(new Option(row.day+(row.measured?'':' · no data'),row.day));
   const body=el('div');
   body.setAttribute('aria-live','polite');
-  box.append(label,body);
+  if(m.days!==1)box.append(label);
+  box.append(body);
   const info=el('details');
-  info.append(el('summary','How to interpret the sources'),
-    el('p','One load can add one count. The browser reports only the immediately preceding site when available. A visit through Google to GitHub and then here can appear under github.com. A Google domain alone does not prove a search click.'),
-    el('p','Email, bookmarks, apps and privacy settings can leave the referrer blank. CoolCode links can hide it too. Reloads and history navigations are separated when the browser identifies them. These figures can include automated loads.'),
-    el('p','The browser strips paths, queries and subdomains. A domain appears after three loads on one UTC day. Smaller groups and any domains beyond the daily limit are combined. These totals have no visitor IDs or tool breakdown.'));
+  info.append(el('summary','What can a referrer tell me?'),
+    el('p','If someone goes from Google to GitHub to CoolCode, the browser may report github.com. A Google referrer alone can’t tell you if someone clicked a search result.'),
+    el('p','We keep daily totals for all of CoolCode. We leave out full links, search terms, visitor IDs and which tool opened. Each page load counts once at most. Refreshes and back or forward visits get their own category when the browser identifies them.'),
+    el('p','We group sites beyond the first 256 distinct referring sites each day under “Other external sites”.'));
   const experiment=el('a','Test a referral from GitHub');
   experiment.href='https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/referrer-test.md';
   experiment.target='_blank';
   experiment.rel='noopener noreferrer';
-  box.append(info,experiment);
+  info.append(experiment);
+  box.append(info);
   function draw() {
     const v=day.value?sourceSummary(m,day.value):all;
     const {views,measured,totals,sites,other}=v;
-    body.replaceChildren(el('p',number(measured)+' of '+number(views)+' pageviews covered'+(views?' · '+share(measured,views):'')+'. Unmeasured views are excluded.'));
-    if(!measured)return;
-    const stack=el('div',undefined,'referral-stack'), key=el('div',undefined,'referral-key');
-    stack.setAttribute('aria-hidden','true');
-    for(const [kind,label] of Object.entries(labels)){
-      const segment=el('span',undefined,'ref-'+kind);
-      segment.style.flexGrow=String(totals[kind]);
-      stack.append(segment);
-      const item=el('div',undefined,'ref-'+kind);
-      item.append(el('span',label),el('strong',number(totals[kind])),el('small',share(totals[kind],measured)));
-      key.append(item);
+    body.replaceChildren();
+    if(!measured){
+      body.append(el('p',views?'No source data for this date.':'No pageviews on this date.'));
+      return;
     }
-    body.append(stack,key,el('h5','Referring sites · share of external views'));
-    const list=el('ol',undefined,'referral-list');
+    body.append(el('h5',number(totals.external)+(totals.external===1?' view':' views')+' from other sites'));
     const rows=other?[...sites,['Other external sites',other]]:sites;
-    if(!rows.length)body.append(el('p','No external referrer was identified.'));
-    else{
+    if(rows.length){
+      const list=el('ol',undefined,'referral-list');
+      list.setAttribute('aria-label','Referring sites, views and share of views from other sites');
       for(const [domain,count] of rows){
         const row=el('li');
         const bar=el('span',undefined,'referral-bar');
@@ -108,8 +104,24 @@ export function renderReferrals(root,m) {
         row.append(el('span',domain),bar,el('strong',number(count)+' · '+share(count,totals.external)));
         list.append(row);
       }
-      body.append(list);
+      body.append(list,
+        el('p','Each percentage is a share of views from other sites. We only name a site on days it sends at least 3 views (UTC). Smaller daily counts go into “Other external sites”.','referral-note'));
+    }else body.append(el('p','No browser reported an outside site for these views.','referral-note'));
+    body.append(el('h5','How all measured pageviews started'),
+      el('p',number(measured)+' of '+number(views)+' pageviews covered · '+share(measured,views)+'.'+
+        (views>measured?' We left out '+number(views-measured)+(views-measured===1?' view':' views')+' with no measurement.':''),'referral-note'));
+    const stack=el('div',undefined,'referral-stack'), key=el('div',undefined,'referral-key');
+    stack.setAttribute('aria-hidden','true');
+    for(const [kind,label] of Object.entries(labels)){
+      const segment=el('span',undefined,'ref-'+kind);
+      segment.style.flexGrow=String(totals[kind]);
+      stack.append(segment);
+      const item=el('div',undefined,'ref-'+kind);
+      item.append(el('span',label),el('strong',number(totals[kind])),el('small',share(totals[kind],measured)));
+      key.append(item);
     }
+    body.append(stack,key,
+      el('p','“Unknown source” means the browser gave us no usable site name. A typed address, bookmark, app or privacy setting can all look the same.','referral-note'));
   }
   day.addEventListener('change',draw);
   draw();

@@ -28,3 +28,57 @@
   .traffic-detail .detail-mix { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem }
   .traffic-detail .detail-mix div { padding:.45rem; font-size:.84rem }
 }
+
+#dashboard .report-links {
+  scroll-margin-top:.6rem; display:flex; gap:.25rem; margin:.7rem 0; padding:.35rem;
+  background:#e8f1ed; border-radius:.65rem; align-items:stretch;
+}
+.report-links a {
+  flex:auto; padding:.55rem .65rem; line-height:1.35; font-size:.93rem; font-weight:650;
+  text-align:center; text-decoration:none; scroll-margin-top:1rem; border-radius:.4rem
+}
+.report-links a:hover { background:white; text-decoration:underline }
+.report-links a[aria-current] { background:#174f45; color:white }
+#statistics > .stats-section { margin:.75rem 0 }
+#statistics > .stats-section > h3 { margin:0 0 .55rem; font-size:1.23rem }
+#statistics .status { margin:.45rem 0; font-size:.87rem }
+#statistics .report-tip, #statistics .report-zoom {
+  padding:.7rem .85rem; background:#eaf3f8; border-radius:.45rem;
+  font-size:.92rem; max-width:none; color:#214455; margin:.65rem 0
+}
+#statistics .report-zoom { display:flex; gap:.8rem; flex-wrap:wrap; align-items:center }
+.report-zoom span { flex:1 1 17rem }
+.report-tip a { font-weight:700 }
+.report-guide .report-history { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.8rem }
+.report-history div { padding:.8rem 1rem; background:#e6f4ed; border-top:4px solid #20735c; border-radius:.4rem }
+.report-history div + div { background:#faf1e3; border-color:#a7651d }
+.report-guide .report-history :is(h4,p) { margin:.25rem 0 }
+.report-guide dl { display:grid; grid-template-columns:minmax(9rem,21%) 1fr; gap:.7rem .9rem; margin:.75rem 0 }
+.report-guide dt { font-weight:700; color:#184a3c }
+.report-guide dd { margin:0 }
+#dd-preview .dd-report-links { margin:.6rem 0; font-size:.94rem }
+#dd-preview .dd-report-links a { color:#26368f; font-weight:650 }
+@media(max-width:42rem) {
+  #dashboard .report-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .report-links a { font-size:.89rem; padding:.68rem .18rem }
+  .report-links a:last-child { grid-column:1/-1 }
+  .report-guide dl { display:block }
+  .report-guide dt { margin-top:.8rem }
+  #statistics .stats-toolbar label:not(.live-traffic-toggle) { width:100%; margin:0 }
+  #statistics .stats-toolbar select { display:block; margin-top:.2rem; width:100% }
+}
+
+#statistics .status.report-ready { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+#statistics .stats-toolbar > label.live-traffic-toggle { margin:0; padding:.25rem 0; font-size:.91rem }
+#statistics .stats-toolbar > small:empty { display:none }
+#statistics .stats-section[data-report="country-map"] { padding:.5rem 0; border:none; margin:0 }
+#statistics .stats-section[data-report="country-map"] label { margin:0; font-size:.92rem }
+#statistics .stats-section[data-report="country-map"] .country-map { margin-top:.25rem }
+@media (max-width:42rem) {
+  #statistics .stats-section[data-report="country-map"] .stats-toolbar {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem .4rem; align-items:center
+  }
+  #statistics .stats-section[data-report="country-map"] .stats-toolbar :is(label,button) { font-size:.85rem }
+  #statistics .stats-section[data-report="country-map"] .stats-toolbar select { padding:.55rem .25rem; text-overflow:ellipsis }
+  #statistics .stats-section[data-report="country-map"] .stats-toolbar small { grid-column:1/-1 }
+}

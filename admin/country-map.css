@@ -11,6 +11,9 @@
 .country-map p { max-width:none; margin:.4rem 0 }
 .cm-atlas { display:grid; grid-template-columns:minmax(0,1fr) minmax(15.5rem,32%); gap:.7rem; margin:.8rem 0 }
 .cm-figure { min-width:0; background:#fff; border:1px solid #c6d5da; border-radius:.55rem; padding:.6rem }
+.cm-empty { align-self:center; padding:.35rem; color:#344f60; line-height:1.5 }
+.cm-empty strong { color:#113f57; font-size:1.05rem }
+.cm-empty p:last-child { margin-bottom:0 }
 .cm-reading { min-height:2.25rem; border-bottom:1px solid #d6e2e5; padding-bottom:.35rem; align-items:center }
 .cm-reading strong { color:#113f57; font-size:1.05rem }
 .cm-figure svg { display:block; width:100%; height:auto; margin:.55rem auto }

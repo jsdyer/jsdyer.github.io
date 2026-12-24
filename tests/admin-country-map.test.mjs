@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {countrySummary} from '../admin/country-map.mjs';
+import {countrySummary,renderCountryMap} from '../admin/country-map.mjs';
 import {outlines, sphere, grid} from '../admin/country-outlines.mjs';
 
 const row = (code,views) => ({code,views});
@@ -28,6 +28,30 @@ test('small groups stay pooled and bad readings never label the map', ()=>{
     [row('unknown',-1)],[row('XX',20)],[row('ZZ',6)],[row('land',8)],[row('ca',6)],
     [row('CA-ON',5)],[row('AS123',5)],[row('<svg>',123)],[row('__proto__',5)]]) {
     assert.equal(countrySummary({...period,mapCountries}),null);
+  }
+});
+
+test('a grey world and explanation stay visible without identifying small or missing groups', t=>{
+  function node(tag) {
+    return {tag, children:[], attrs:{},
+      append(...items) { this.children.push(...items); },
+      setAttribute(key,value) { this.attrs[key]=value; }};
+  }
+  const tree = item => [item,...item.children.flatMap(tree)];
+  globalThis.document = {createElement:node, createElementNS:(_,tag)=>node(tag)};
+  t.after(()=>{ delete globalThis.document; });
+  for (const [mapCountries,why] of [[null,/unavailable/],[[],/No country data/],
+    [[row('unknown',5)],/could not identify/],[[row('CA',3),row('other',4)],/too small/]]) {
+    const root = node('main');
+    renderCountryMap(root,{...period,mapCountries});
+    const rendered = tree(root);
+    assert.ok(rendered.some(n=>n.tag==='svg'));
+    assert.ok(rendered.filter(n=>n.attrs.class==='cm-land').length>100);
+    assert.ok(!rendered.some(n=>n.tag==='circle' || n.attrs['data-code'] || n.textContent==='Canada'));
+    const copy = rendered.map(n=>n.textContent).join(' ');
+    assert.match(copy,/Country map.*Last 12 hours/);
+    assert.match(copy,why);
+    assert.match(copy,/at least 5 opens.*same UTC day/);
   }
 });
 
