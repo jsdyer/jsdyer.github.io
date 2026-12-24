@@ -25,6 +25,8 @@ claude mcp add --transport stdio --scope user coolcode -- node "$PWD/server.mjs"
 claude mcp get coolcode
 ```
 
+If the status says **Not checked (folder not trusted)**, switch to a project you already trust in Claude Code and run `claude mcp get coolcode` there. User scope lets you keep the server in its own folder. You do not need to trust a new checkout just to check the connection.
+
 For one project only, copy the absolute path to `server.mjs`, go to the desired project and use `--scope local` with that absolute path in place of `"$PWD/server.mjs"`. Start a new Claude Code session and check `/mcp`. Claude Code launches the process for you.
 
 > Use CoolCode to find browser tools for Canadian ATIP requests. Which one lets me look up released records and request copies? Include links to the tool and its code.
@@ -46,6 +48,8 @@ The directory lists tools. It does not run them, read Admin, provide traffic fig
 Claude Code communicates with the local process over standard input and output. No listening port, VPS, GitHub token or CoolCode key is needed. The first lookup downloads the same public HTTPS index for every query. The host sees a normal request for that file. Each process caches the validated index in memory for 15 minutes and refreshes on demand. If a refresh fails, retry later.
 
 The server processes searches locally, keeps no search log and never sends keywords or tool IDs to CoolCode. Claude receives your question and the returned entries. Your Claude Code settings govern that conversation. The server does not accept arbitrary URLs or file paths.
+
+On networks that require an HTTPS proxy, run verification and Claude Code with your usual Node proxy settings. With `NODE_USE_ENV_PROXY=1` on a supported Node release, the live verification client passes the HTTPS proxy, bypass list and extra CA certificate settings to its local server process. Keep these settings out of the repository.
 
 ## Update or remove
 

@@ -8,7 +8,14 @@ const args=process.argv.slice(2);
 assert.ok(!args.length || (args.length===1 && args[0]==='--built'));
 const server=fileURLToPath(new URL('server.mjs',import.meta.url));
 const client=new Client({name:'coolcode-check',version:'1.0.0'});
+// The SDK normally strips network settings from the child's environment.
+// Preserve an explicit Node proxy opt-in for the live check, never the full environment.
+const network = process.env.NODE_USE_ENV_PROXY === '1' && !args.length
+  ? Object.fromEntries(['NODE_USE_ENV_PROXY','NODE_EXTRA_CA_CERTS','HTTPS_PROXY','https_proxy','NO_PROXY','no_proxy']
+      .filter(key=>process.env[key]).map(key=>[key,process.env[key]]))
+  : {};
 const transport=new StdioClientTransport({command:process.execPath,args:[server,...args],
+  env:network,
   cwd:fileURLToPath(new URL('../',import.meta.url))});
 async function call(name,params={}) {
   const reply=await client.callTool({name,arguments:params});
