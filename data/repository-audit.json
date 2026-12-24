@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-24T02:57:48+00:00",
+  "checked_at": "2026-12-24T03:01:16+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 490,
+  "catalogue_tools": 491,
   "public_repositories": 498,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 481,
+  "listed_source_repositories": 482,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -586,12 +586,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "plateflip",
-      "status": "pending-integration",
-      "reason": "Separate starter repository awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-23"
     },
     {
       "repo": "public-apis",

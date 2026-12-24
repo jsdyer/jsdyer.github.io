@@ -4852,7 +4852,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try eight questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try ten questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -4902,6 +4902,19 @@
         "label": "Do the same electric cars lead in B.C. and Nova Scotia?",
         "help": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
         "preview": "evreceipts"
+      },
+      {
+        "tool": "plateflip",
+        "label": "When did avocados overtake grapefruit?",
+        "help": "Pick a year, then move along the chart to see the lead change. The figures measure fresh fruit available per person in Canada. The explorer also covers meat, dairy and hundreds of other foods.",
+        "preview": "plateflip"
+      },
+      {
+        "tool": "ix-ledger",
+        "label": "Who can see the books at VANIX, TorIX and CIRA?",
+        "help": "Compare member access with public disclosures. Open CIRA’s 2025 figures, then switch to 2026. The earlier year included a $9.94 million gain from selling a registry platform.",
+        "preview": "ix-books",
+        "selection": "?books=2025#nonprofits"
       }
     ]
   },

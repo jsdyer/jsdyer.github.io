@@ -318,5 +318,85 @@
         "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv"
       ]
     ]
+  ],
+  [
+    "plateflip",
+    "Food history",
+    "Statistics Canada · Fresh fruit · kg per person",
+    "When did avocados take the lead?",
+    [
+      [
+        "2011",
+        [
+          "Avocados",
+          "Grapefruits"
+        ],
+        [
+          0.99,
+          1.28
+        ],
+        "Grapefruit led. Switch to 2012 to see the change. Check records 26,692 and 26,784 in 32100054.csv.",
+        "Plate Flip",
+        "#a=v108963&b=v109592&start=1976&end=2025&year=2011",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip"
+      ],
+      [
+        "2012",
+        [
+          "Avocados",
+          "Grapefruits"
+        ],
+        [
+          1.32,
+          1.23
+        ],
+        "Avocados moved ahead and stayed ahead through 2025. These are supply estimates, so actual consumption can differ. Check records 27,265 and 27,357 in 32100054.csv.",
+        "Plate Flip",
+        "#a=v108963&b=v109592&start=1976&end=2025&year=2012",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "ix-ledger",
+    "Internet non-profits",
+    "CIRA · Year ended March 31 · CAD",
+    "How did CIRA record a surplus?",
+    [
+      [
+        "2025",
+        [
+          "Revenue",
+          "Expenses"
+        ],
+        [
+          42642113,
+          44556600
+        ],
+        "Other income included a $9,940,000 gain from selling the Fury registry platform. The final surplus was $10,743,393.",
+        "IX Ledger",
+        "?books=2025#nonprofits",
+        "CIRA · PDF p. 4",
+        "https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6"
+      ],
+      [
+        "2026",
+        [
+          "Revenue",
+          "Expenses"
+        ],
+        [
+          44877136,
+          47205336
+        ],
+        "Other income of $3,204,807 turned the $2,328,200 shortfall into a surplus of $876,607. There was no sale gain this year.",
+        "IX Ledger",
+        "?books=2026#nonprofits",
+        "CIRA · PDF p. 4",
+        "https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6"
+      ]
+    ]
   ]
 ]

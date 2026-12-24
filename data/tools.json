@@ -11977,7 +11977,7 @@
   {
     "id": "ix-ledger",
     "title": "IX Ledger",
-    "description": "Map networks across Canadian internet exchanges. Compare CANIX announcements with dated listings, explore TorIX traffic records and check port fees and 95th percentile billing.",
+    "description": "Compare Canadian internet exchange listings, port fees and TorIX traffic. Check public non-profit records for VANIX, TorIX and CIRA.",
     "category": "liminal-tools",
     "tags": [
       "peering",
@@ -12011,7 +12011,11 @@
       "exchange openings",
       "Kelowna",
       "Okanagan IX",
-      "Net Good"
+      "Net Good",
+      "non-profit records",
+      "CIRA financial statements",
+      "VANIX bylaws",
+      "Fury"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -12020,7 +12024,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CAIDA archives PeeringDB listings and speeds. CANIX reports local milestones, TorIX publishes traffic records and five exchange schedules supply fee examples.",
+      "detail": "CAIDA archives PeeringDB listings and speeds. CANIX reports local milestones, TorIX publishes traffic records and five exchange schedules supply fee examples. The non-profit comparison uses governance records and CIRA’s audited 2026 accounts.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -12073,7 +12077,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list."
+      "note": "Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list. Open Non-profit records to compare what VANIX, TorIX and CIRA make available. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -35076,6 +35080,63 @@
     "dataset": {
       "title": "Historical mailbox quotas, shared storage and attachment limits from provider notices",
       "file": "quotas.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "plateflip",
+    "title": "Plate Flip",
+    "description": "Guess when one food overtook another in Canada. Compare annual food availability per person from 1960 to 2025, explore missing years and download the figures.",
+    "category": "explorers",
+    "tags": [
+      "Statistics Canada",
+      "food supply",
+      "food availability",
+      "grocery history",
+      "fruit",
+      "dairy",
+      "meat",
+      "quiz",
+      "per capita",
+      "food loss"
+    ],
+    "icon": "shopping-basket",
+    "url": "/plateflip/",
+    "source": "https://github.com/jsdyer/plateflip",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada table 32-10-0054-01 covers annual food availability per person. This 1960–2025 edition includes experimental estimates adjusted for losses.",
+      "probes": [
+        {
+          "label": "Food table checked",
+          "url": "https://coolcode.ca/plateflip/food.json",
+          "path": [
+            "source",
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "source",
+              "rows"
+            ],
+            "unit": "source rows"
+          },
+          "value": "2026-12-23",
+          "count": 35143
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose Food explorer and compare fresh blueberries with strawberries. Select 2025 for 1.97 and 3.41 kg per person. Open the annual table to check both CSV records. Try the 1984 puzzle to see why a negative estimate needs a source check."
+    },
+    "task_label": "Compare Canadian Food Trends or Play Plate Flip",
+    "dataset": {
+      "title": "Canadian food availability per person, 1960–2025",
+      "section": "method",
+      "file": "food.json",
       "format": "JSON"
     }
   }

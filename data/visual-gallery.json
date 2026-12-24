@@ -5189,6 +5189,30 @@
       "description": "Put Hotmail’s old 2 MB limit beside Gmail’s 1 GB launch offer. Change the size of a sample message and watch the estimates change.",
       "action": "Compare inboxes",
       "alt": "For 50 kB messages, the estimated capacity rises from 40 messages in Hotmail to 20,000 in the Gmail preview."
+    },
+    {
+      "id": "plateflip",
+      "group": "play",
+      "kind": "compare",
+      "href": "/plateflip/",
+      "image": "plateflip.webp",
+      "project": "Plate Flip",
+      "title": "When did avocados overtake grapefruit?",
+      "description": "Pick a year, then move along the chart to see the lead change. The figures measure fresh fruit available per person in Canada. The explorer also covers meat, dairy and hundreds of other foods.",
+      "action": "Guess the year",
+      "alt": "Two illustrated plates and four possible years in the first round of Plate Flip."
+    },
+    {
+      "id": "ix-books",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/ix-ledger/?books=2025#nonprofits",
+      "image": "ix-books.webp",
+      "project": "IX Ledger",
+      "title": "Who can see the books at VANIX, TorIX and CIRA?",
+      "description": "Compare member access with public disclosures. Open CIRA’s 2025 figures, then switch to 2026. The earlier year included a $9.94 million gain from selling a registry platform.",
+      "action": "Compare the accounts",
+      "alt": "CIRA’s 2025 revenue and expenses and the other income that contributed to its final surplus."
     }
   ]
 }

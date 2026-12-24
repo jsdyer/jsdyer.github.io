@@ -41,7 +41,7 @@
         const row = make('div');
         const label = make('div', name);
         label.append(
-          make('strong', (dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
+          make('strong', slug === 'plateflip' ? values[i].toFixed(2) + ' kg' : (dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
         );
         row.append(label);
         if (!dots && !namesOnly) {

@@ -322,6 +322,7 @@ const toolList = [
   "planetpapers",
   "plantatlas",
   "plaskettplates",
+  "plateflip",
   "platesolvelab",
   "plumediary",
   "podcastroute",
