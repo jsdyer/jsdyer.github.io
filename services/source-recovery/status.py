@@ -7,6 +7,9 @@ import stat
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from adapter import REASONS
+
 ROOT = Path('/var/lib')
 UTC = dt.timezone.utc
 NAMES = ('bikecounts', 'langleychanges', 'recallradar', 'carecompass', 'schoolcompass',
@@ -86,6 +89,13 @@ def report(root, now, inspect=show):
         print('No completed source pass recorded yet. Check again after the first run.')
         return 1 if trouble else 0
     print('Last completed source pass', stamp(last['finished']), '· monitor report', stamp(last.get('report_at')))
+    known = [rows[n] for n in NAMES if isinstance(rows.get(n), dict)]
+    attempted = [row for row in known if row.get('gate') == 'attempted']
+    cooldown = sum(row.get('gate') == 'cooldown' for row in known)
+    collected = sum(row.get('result') == 'collected' for row in attempted)
+    failed = sum(row.get('result') == 'unavailable_or_changed' for row in attempted)
+    print('This pass ·', len(attempted), 'attempted ·', collected, 'collected ·',
+          failed, 'failed ·', cooldown, 'in cooldown')
     if now - finished > dt.timedelta(hours=14):
         trouble = True
         print('Last pass is over 14 hours old. Inspect the source-checks journal.')
@@ -98,6 +108,12 @@ def report(root, now, inspect=show):
         parts = [name, gate if gate in GATES else 'unknown']
         if row.get('result') in RESULTS:
             parts.append('last '+row['result']+' '+stamp(row.get('attempted')))
+            if row['result'] == 'unavailable_or_changed':
+                reason = row.get('reason')
+                parts.append(reason if isinstance(reason, str) and reason in REASONS else 'cause not recorded')
+            ms = row.get('elapsed_ms')
+            if type(ms) is int and 0 <= ms <= 1_860_000:
+                parts.append(f'{ms / 1000:.2f} s')
         if (instant(row.get('retry_after')) or now) > now:
             parts.append('retry after '+stamp(row['retry_after']))
         item = sent.get(name)

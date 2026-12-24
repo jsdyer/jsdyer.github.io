@@ -16,12 +16,22 @@
   <link rel="stylesheet" href="/assets/desk.css">
   <link rel="stylesheet" href="/assets/about.css">
   <script type="module" src="./diagnostics.mjs"></script>
+  <script type="module" src="./referral-test.mjs"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://coolcode.ca/about/#page","url":"https://coolcode.ca/about/","name":"About CoolCode.ca","isPartOf":{"@id":"https://coolcode.ca/#website","@type":"WebSite","name":"CoolCode","url":"https://coolcode.ca/"},"author":{"@type":"Person","@id":"https://coolcode.ca/about/#jeffrey-dyer","name":"Jeffrey Dyer","url":"https://coolcode.ca/about/#jeffrey-dyer"},"inLanguage":"en-CA"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="bar"><a href="/" class="brand"><img src="/favicon.svg" width="34" height="34" alt="">CoolCode.ca</a><nav aria-label="Site"><a href="/#directory">Tools</a><a href="/field-notes/">Field Notes</a><a href="/report/">Report a problem</a></nav></div></header>
   <main id="main">
+    <section id="referrer-test" aria-labelledby="ref-test-title">
+      <p class="label">Pageview experiment · This browser only</p>
+      <h2 id="ref-test-title">What source did this visit report?</h2>
+      <output>Checking this page load…</output>
+      <p role="status">Waiting for the ordinary pageview counter.</p>
+      <p>Only the referring site can appear here. Browsers and apps can hide it. Open the original link again to repeat the test. Reloading this page counts as a reload.</p>
+      <p>This experiment sends no extra event. A response confirms receipt of the request only. The private daily report groups small sources until they reach three views.</p>
+      <a href="#counting">How the counter works</a>
+    </section>
     <div class="intro">
       <div>
         <p class="label">An independent Canadian public information project</p>
@@ -91,6 +101,8 @@
       <p>For example, open <a href="/ix-ledger/?network=Rogers&amp;from=2018-11-01&amp;to=2026-12-01#network">Rogers in IX Ledger</a> and choose Microsoft. IX Ledger redraws the map and updates the address in your browser. The switch adds no view. Copy the address to share your selection. Opening the Microsoft link in a new tab can add another IX Ledger view. The counter never receives the network name.</p>
       <p>Since December 7, 2026 at 11:15 UTC, the counter can distinguish public site pages such as the two homepages, individual Field Notes, Facts, topics, Connections and Site News. Each has a fixed code shared by everyone who opens it. Earlier site counts stay combined. Participating tools count under their tool name, including some individual record pages. Admin pages, previews, Notice Guide and Password Exposure Check stay outside the counter.</p>
       <p>Featured classic homepage card appearances and clicks are counted separately. The counter receives an event type, a tool name or site page code and, for featured cards, the experiment and lineup. It receives no search terms, file contents, full page addresses or visitor accounts. The classic homepage can keep a lineup assignment for the current tab.</p>
+      <p>For sitewide daily totals, the browser uses the referring site when available. For example, a link from a page on docs.github.com contributes only github.com. The browser removes subdomains, paths and search terms. It can instead report a reload, back or forward navigation, a link within CoolCode or an unknown source. Email, apps and bookmarks often leave no referring site.</p>
+      <p>Source totals are separate from the tool and IP estimates. They have no visitor ID, page name or time of day. A daily code groups views from the same referring site. Its name is saved only from the third view that UTC day. Smaller sources are grouped together in the report. The <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/referrer-test.md">GitHub referral experiment</a> shows what your browser supplies.</p>
       <p>We keep daily totals. For the last 48 hours, we also group counts by UTC minute. Older minute totals are cleared on the next count or rolling report. These totals contain no visitor identifiers.</p>
       <p>Since December 23, 2026, a private report also estimates how many IP addresses opened each participating tool and how many opened more than one tool within a period of up to 48 hours. The service briefly uses the network address that accompanies the request to mark small, rotating counters. The counters can overlap. We save combined marks and counts by tool and minute, without saving IP addresses or setting analytics cookies. The service combines the marks to estimate audience overlap. The report shows totals only, with no individual browsing histories or lists of tools visited together. Marks outside the 48-hour window are cleared on the next count or recent report. People can share a network, one person can use several networks and automated requests may count.</p>
       <p>The counter runs on CoolCode’s Cloudflare service. It uses temporary, salted network-address values for rate limiting. Global Privacy Control and Do Not Track disable these browser statistics where the browser provides either signal. We do not sell visitor data or use third-party advertising trackers.</p>

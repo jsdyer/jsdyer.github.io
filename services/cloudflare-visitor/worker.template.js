@@ -497,6 +497,51 @@ async function readReach(db,start,end,dayMinute,tools,secret,extra) {
   return estimates;
 }
 
+/* REFERRAL_RULES */
+
+// Independent, sitewide daily aggregates. No page ID, minute, or network
+// address enters this function. Old clients send no field and remain unmeasured.
+const referralSchema=`CREATE TABLE IF NOT EXISTS source_days (
+  day TEXT NOT NULL, code TEXT NOT NULL, site TEXT NOT NULL, total INTEGER NOT NULL,
+  PRIMARY KEY(day,code)) WITHOUT ROWID`;
+const sourceModes=new Set(['unknown','internal','reload','history']);
+async function recordSource(db,via,now,secret) {
+  if(typeof via!=='string'||!via)return;
+  const day=dayOf(now);
+  let code=via,site='';
+  if(!sourceModes.has(via)){
+    if(via==='coolcode.ca'||referralDomain(via)!==via)return;
+    if(!secret)return;
+    // A daily key joins counts for a referring domain only. Until the third
+    // report, neither the database nor the owner receives its readable name.
+    const digest=await crypto.subtle.sign('HMAC',await cohortKey(secret),
+      encoder.encode('referring-site-v1|'+day+'|'+via));
+    code='x:'+Array.from(new Uint8Array(digest,0,16),b=>b.toString(16).padStart(2,'0')).join('');
+    site=via;
+  }
+  // Bound new domain keys per day. Existing sites keep their own counts.
+  const external=Boolean(site);
+  const value=external?`CASE WHEN EXISTS(SELECT 1 FROM source_days WHERE day=?1 AND code=?2)
+    OR NOT EXISTS(SELECT 1 FROM source_days WHERE day=?1 AND code GLOB 'x:*' LIMIT 1 OFFSET 255)
+    THEN ?2 ELSE 'other' END`:'?2';
+  const update=`INSERT INTO source_days(day,code,site,total) VALUES(?1,${value},'',1)
+    ON CONFLICT(day,code) DO UPDATE SET total=total+1,
+    site=CASE WHEN total=2 AND code GLOB 'x:*' THEN ?3 ELSE site END`;
+  await db.batch([db.prepare(referralSchema),db.prepare(update).bind(day,code,site)]);
+}
+
+async function readSources(db,start,end) {
+  // No internal hash, raw inputs or below-threshold site names in the API.
+  const rows=await db.batch([
+    db.prepare(referralSchema),
+    db.prepare(`SELECT day,CASE WHEN code IN ('internal','unknown','reload','history') THEN code
+      WHEN total>=3 AND site<>'' THEN 'external' ELSE 'other' END AS kind,
+      CASE WHEN total>=3 THEN site ELSE '' END AS domain,SUM(total) AS views
+      FROM source_days WHERE day BETWEEN ? AND ? GROUP BY day,kind,domain ORDER BY day,views DESC,domain`).bind(start,end)
+  ]);
+  return rows[1].results;
+}
+
 async function countEvent(db,row,now) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const fields=[row.tool,row.experiment,row.variant,row.type];
@@ -596,6 +641,7 @@ async function stats(db,url,now,secret) {
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   const minute=Math.floor(now.getTime()/minuteMs);
   const extra={};
+  if (!rolling) extra.sources=await readSources(db,start,end).catch(()=>null);
   if (rolling || range.days===1) {
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
@@ -820,6 +866,11 @@ async function handle(request,env,ctx) {
   }
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   await countEvent(db,row,now);
+  if(row.type==='pageview' && typeof input.via==='string'){
+    const tally=recordSource(db,input.via,now,env.TOOL_REACH_KEY).catch(()=>{});
+    if(ctx?.waitUntil) ctx.waitUntil(tally);
+    else await tally;
+  }
   // Keep the existing transaction and response independent of the estimate.
   if (env.TOOL_REACH_KEY) {
     const work=recordReach(db,row,now,request.headers.get('CF-Connecting-IP'),env.TOOL_REACH_KEY)

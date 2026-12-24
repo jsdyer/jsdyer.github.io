@@ -234,6 +234,11 @@ def outputs(root, tools, registry, overrides):
     if template.count('/* OWNER_SESSIONS */') != 1:
         raise ValueError('Worker template must have exactly one owner session marker')
     template = template.replace('/* OWNER_SESSIONS */', (root / 'services/cloudflare-visitor/admin-session.js').read_text())
+    suffixes = (root / 'metrics/referral-suffixes.mjs').read_text().replace('export const ', 'const ')
+    domains = (root / 'metrics/referral-site.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
+    if template.count('/* REFERRAL_RULES */') != 1:
+        raise ValueError('Worker template must have one shared referral rules marker')
+    template = template.replace('/* REFERRAL_RULES */', suffixes + domains)
     gateway_modules = ('gateway.js', 'halifax-gateway.js', 'inspection-gateway.js', 'parcel-corporate-gateway.js', 'screenplaces-gateway.js', 'planehere-gateway.js', 'second-batch-gateway.js', 'shieldcheck-gateway.js', 'research-gateway.js', 'setlist-gateway.js', 'chart-gateway.js', 'ingenium-gateway.js')
     gateway_source = '\n\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in gateway_modules)
     template = template.replace('/* PUBLIC_API_GATEWAY */', gateway_source)

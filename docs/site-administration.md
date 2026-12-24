@@ -132,6 +132,12 @@ Expand the pageview trend to see five-minute intervals for one or two hours, fif
 
 ### Read the traffic report
 
+**Where did pageviews come from?** appears in daily reports, including Today. Choose a UTC date or all selected days. Each source is the previous site exposed by the browser, with subdomains and URL details removed. No manual domain list is required. Reloads, history navigation, CoolCode links and absent referrers have their own totals. Unmeasured views predate the feature or lacked a usable measurement. They stay outside the percentages. The named sites are a share of identifiable external traffic including the grouped remainder. A site needs at least three loads on a UTC day to appear by name. A selected period adds those daily totals without exposing the smaller groups.
+
+Use the [GitHub referral experiment](referrer-test.md) to see your browser's actual result on a single click. No campaign parameters are required. Apps, email, privacy settings and links with a no-referrer policy can hide the source. A chain through GitHub can credit GitHub even if the original discovery was a search. These figures are page loads. They cannot identify people or attribute a domain to a tool.
+
+In **Google Search performance**, import Chart.csv from the Search Console performance export to compare two complete seven-day periods. The comparison recalculates CTR and weights average positions by impressions. Daily Search Console dates follow Pacific time. The site counter uses UTC. All CSV processing stays inside the browser.
+
 Turn on **Update pageviews every minute** to refresh the pageview section after a completed minute. The tab pauses while hidden or while you inspect a detail. The issue inbox and provider monitors have their own refresh controls. The public homepage counter caches one aggregate for up to a minute and checks again once a minute on a visible homepage.
 
 **How many IPs opened more than one tool?** counts an estimated network address once across the whole measured window. If 12 fully covered tools have one IP each, a group estimate of two suggests the same few addresses used most of them. In the ranking, **only here** means that tool alone in the measured period. **Also elsewhere** counts addresses that opened at least one other tool. The split always uses all measured tools, even while filtering the table or downloading a filtered CSV. These estimates can differ slightly from the individual tool counters. Overlap counting began on December 23, 2026 at 09:00 UTC and earlier tool totals cannot establish overlap.

@@ -34,3 +34,7 @@ li::marker{color:#ae502a}
 footer{border:0;margin:0;justify-content:space-between}
 @media(max-width:50rem){.intro,.examples{grid-template-columns:1fr}.intro{gap:1.5rem;padding-bottom:1.6rem}figure{max-width:34rem}}
 @media print{.bar nav,.jump,footer{display:none}#games,#games a,#games .label{color:black}}
+#referrer-test:not(:target){display:none}
+#referrer-test:target{margin:1rem auto 0;background:#e7f3ee;border-left:.35rem solid #126451;padding:1rem 1.25rem;border-radius:.5rem}
+#referrer-test h2{margin:.3rem 0}
+#referrer-test output{display:block;font-size:clamp(1.25rem,4vw,2rem);color:#065849;font-weight:700;overflow-wrap:anywhere}

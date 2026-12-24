@@ -283,7 +283,7 @@ def check_page_views(browser, built):
             # An accidental duplicate include cannot count the same document twice.
             page.add_script_tag(url=origin + "/assets/page-views.js")
             assert page.locator('iframe[src="/metrics/bridge.html"]').count() == 1
-            payload = {"type": "pageview", "tool": expected}
+            payload = {"type": "pageview", "tool": expected, "via": "unknown"}
             if expected == "site":
                 # The news archive keeps the counter assigned before its URL changed.
                 payload["page"] = "4d90f9eae384bff7" if path == "/news/" else sha256(path.encode()).hexdigest()[:16]
@@ -299,7 +299,7 @@ def check_page_views(browser, built):
         events.clear()
         with page.expect_response("**/event"):
             page.reload()
-        assert events == [{"type": "pageview", "tool": "packet-detour"}], events
+        assert events == [{"type": "pageview", "tool": "packet-detour", "via": "reload"}], events
         # Reproduce IX Ledger's same-document switch. The bridge sees only the
         # tool ID on each load, even when reloading a shared filtered address.
         events.clear()
@@ -312,17 +312,34 @@ def check_page_views(browser, built):
         length = page.evaluate("history.length")
         page.evaluate("url => history.replaceState(null, '', url)", target)
         assert page.url == target and page.evaluate("history.length") == length
-        assert events == [{"type": "pageview", "tool": "ix-ledger"}]
+        assert events == [{"type": "pageview", "tool": "ix-ledger", "via": "unknown"}]
         with page.expect_response("**/event"):
             page.reload()
-        assert events == [{"type": "pageview", "tool": "ix-ledger"}] * 2
+        assert events == [{"type": "pageview", "tool": "ix-ledger", "via": via} for via in ("unknown", "reload")]
         # Town Heritage is now a public project and keeps its existing measurement ID.
         events.clear()
         url = origin + "/townheritage/"
         page.route(url, lambda route: route.fulfill(content_type="text/html", body='<script defer src="/assets/page-views.js"></script>'))
         with page.expect_response("**/event"):
             page.goto(url)
-        assert events == [{"type": "pageview", "tool": "townheritage"}], events
+        assert events == [{"type": "pageview", "tool": "townheritage", "via": "unknown"}], events
+        # Supply synthetic cross-origin links offline. Never make a production request.
+        from playwright.sync_api import expect
+        for host, rel, expected in [("github.com", "", "github.com"),
+                                    ("branch.example.co.uk", "", "example.co.uk"),
+                                    ("github.com", "noreferrer", "unknown")]:
+            events.clear()
+            entry = "https://" + host + "/private?test=hidden"
+            link = f'<a href="{origin}/about/#referrer-test" rel="{rel}">Visit</a>'
+            page.route(entry, lambda r: r.fulfill(content_type="text/html", body=link))
+            page.goto(entry)
+            with page.expect_response("**/event"):
+                page.locator("a").click()
+            expect(page.locator("#referrer-test output")).to_have_text(
+                "No usable referrer" if expected == "unknown" else expected)
+            expect(page.locator("#referrer-test [role=status]")).to_contain_text("HTTP 204")
+            assert len(events) == 1 and events[0]["via"] == expected
+            assert "hidden" not in json.dumps(events) and "branch" not in json.dumps(events)
         for path in ("admin", "metrics", "report", "v2", "noticeguide", "pwncheck-kanon", "unknown"):
             requested.clear()
             # Even if a template accidentally includes the counter, fail closed.

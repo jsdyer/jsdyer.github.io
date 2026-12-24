@@ -513,3 +513,13 @@ We store only limiter/aggregate operational counts, never searches or results.
 No image retrieval, permanent archive or bulk mirror. Credit Ingenium and
 link to the original catalogue record using the API's complete `id` (including part number).
 The shared `objCatalogueNumber` is retained for attribution only; it is not a navigable record ID.
+
+### Daily referring sites
+
+The shared pageview bridge reads the parent document's referring site locally. It sends one short `via` value with the existing pageview. It does not send an extra request, the referring URL, a query, an account subdomain or a click ID. The four navigation codes are `internal`, `reload`, `history` and `unknown`. A normal external value is one registrable site. Site names do not identify the original search or distinguish webmail from search on a shared domain. An older bridge sends no source and leaves a gap in coverage.
+
+The Worker validates the same ICANN suffix rules a second time. After accepting a pageview, it updates a separate daily `source_days` total. This table contains no page ID, IP signal, event time or browser history. For each UTC date a purpose-specific HMAC of the date and site groups matching reports. A readable domain is stored only on the third view that day. The source breakdown groups unnamed sites and sites beyond the 256-domain daily limit. It never returns a key. A failed optional source write or query leaves the main counter available. Private daily reports use the selected dates. Minute reports do not access this table.
+
+The suffix data in `metrics/referral-suffixes.mjs` is derived from the [Public Suffix List](https://publicsuffix.org/list/) under MPL 2.0. This is a list of registration boundaries, not a list of traffic sources. Private hosting rules are deliberately omitted so account subdomains collapse to the hosting site. For an update, fetch the official list once, inspect the upstream version and licence, run `node scripts/referral_suffixes.mjs /path/to/public_suffix_list.dat`, then regenerate the Worker and run `node --test tests/traffic-sources.test.mjs`. Review the changes and deploy the Worker before Pages. Never fetch rules from a visitor's browser at a third party.
+
+[Try the GitHub referral experiment](../../docs/referrer-test.md) to check a normal browser navigation without an additional test event.

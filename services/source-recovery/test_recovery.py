@@ -3,10 +3,15 @@ from datetime import timedelta
 import gzip
 import json
 from pathlib import Path
+import shutil
+import socket
+import ssl
+import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'refresh-watchdog'))
@@ -90,6 +95,9 @@ class RecoveryTests(unittest.TestCase):
                 r.collect(target)
                 snapshot=json.loads((target/'pass.json').read_text())
             self.assertEqual(snapshot['rows'][TOOL]['gate'],'cooldown')
+            self.assertEqual(snapshot['rows']['bikecounts']['reason'],'validation_failed')
+            self.assertIsInstance(snapshot['rows']['bikecounts']['elapsed_ms'], int)
+            self.assertNotIn('reason', snapshot['rows'][TOOL])
             self.assertEqual(snapshot['rows']['schoolcompass']['gate'],'not_selected')
             self.assertNotIn('receipt',json.dumps(snapshot))
             self.assertNotIn('private',json.dumps(snapshot))
@@ -101,6 +109,75 @@ class RecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             with self.assertRaisesRegex(ValueError,'Unreviewed'):stage.stage(HERE,Path(name),lambda url:b'changed')
         self.assertNotIn('LoadCredential=', (HERE/'systemd/coolcode-source-checks.service').read_text())
+        self.assertNotIn('LoadCredential=', (HERE/'probe.sh').read_text())
+
+
+class DiagnosticsTests(unittest.TestCase):
+    def test_classification_excludes_raw_details(self):
+        for error,expected in [
+                (HTTPError('private', 503, 'private', None, None), 'http_503'),
+                (HTTPError('private', 522, 'private', None, None), 'http_522'),
+                (HTTPError('private', 302, 'private', None, None), 'http_redirect'),
+                (HTTPError('private', 499, 'private', None, None), 'http_other'),
+                (URLError(socket.gaierror('private')), 'dns_failed'),
+                (URLError(ssl.SSLCertVerificationError('private')), 'tls_failed'),
+                (URLError(TimeoutError('private')), 'source_timeout'),
+                (URLError('private'), 'connection_failed'),
+                (ValueError('private'), 'validation_failed'),
+                (ModuleNotFoundError('private'), 'dependency_missing'),
+                (PermissionError('private'), 'permission_denied'),
+                (subprocess.TimeoutExpired('private', 220), 'adapter_timeout'),
+                (r.AdapterFailure(1), 'adapter_error')]:
+            self.assertEqual(r.diagnosis(error), expected)
+
+    def test_real_child_fails_then_succeeds(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            shutil.copy(HERE/'adapter.py',root)
+            shutil.copy(HERE/'manifest.json',root)
+            module = root/'tools'/TOOL/'scripts'/'vps_recovery.py'
+            module.parent.mkdir(parents=True)
+            module.write_text("""from urllib.error import HTTPError
+def collect():
+    print('private')
+    raise ValueError('private') from HTTPError('private',403,'private',None,None)
+""")
+            report=dict(checked_at=STAMP,rows=[row(TOOL,stale=True)])
+            log=StringIO()
+            with patch.object(r,'HERE',root), patch.object(r,'now',return_value=AT), \
+                 patch.object(r.wd.HTTP,'request',return_value=report), redirect_stdout(log):
+                r.collect(root)
+                self.assertEqual(json.loads((root/'queue.json').read_text()),{})
+                self.assertEqual(json.loads((root/'checks.json').read_text())[TOOL]['reason'],'http_403')
+                self.assertNotIn('private',(root/'pass.json').read_text())
+                module.write_text("def collect(): return {'x':1}")
+                r.collect(root)
+                self.assertEqual(json.loads((root/'pass.json').read_text())['rows'][TOOL]['gate'],'cooldown')
+                later = AT+timedelta(hours=r.POLICY[TOOL][1])
+                report['checked_at'] = r.wd.stamp(later)
+                with patch.object(r,'now',return_value=later):
+                    r.collect(root)
+                self.assertIn(TOOL,json.loads((root/'queue.json').read_text()))
+                self.assertNotIn('reason',json.loads((root/'pass.json').read_text())['rows'][TOOL])
+            self.assertNotIn('private',log.getvalue())
+            passes=[e for e in map(json.loads,log.getvalue().splitlines()) if e['event']=='source_pass']
+            self.assertEqual([(e['attempted'],e['failed'],e['cooldown'],e['collected']) for e in passes],
+                             [(1,1,0,0),(0,0,1,0),(1,0,0,1)])
+
+    def test_named_probe_never_dispatches(self):
+        log=StringIO()
+        with patch.object(r,'check_one',side_effect=TimeoutError('private')) as check, \
+             patch.object(r.wd,'HTTP') as github, patch.object(r.wd,'atomic_json') as write, \
+             patch.object(r.wd,'secure_read') as secret, redirect_stdout(log):
+            with self.assertRaises(ValueError):
+                r.probe([TOOL, '../private'])
+            r.probe([TOOL,TOOL])
+            check.assert_called_once_with(TOOL)
+            github.assert_not_called()
+            write.assert_not_called()
+            secret.assert_not_called()
+        self.assertIn('source_timeout',log.getvalue())
+        self.assertNotIn('private',log.getvalue())
 
 
 class StatusTests(unittest.TestCase):
@@ -171,3 +248,14 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(health.read(alias),{})
         sample.write_text('{"marker":true}'+' '*65536)
         self.assertEqual(health.read(sample),{})
+
+    def test_status_distinguishes_waiting_from_new_failures(self):
+        rows={TOOL:dict(gate='cooldown',attempted=STAMP,result='unavailable_or_changed',reason='http_403',elapsed_ms=230),
+              'bikecounts':dict(gate='attempted',attempted=STAMP,result='unavailable_or_changed',reason='private',elapsed_ms='private'),
+              'schoolcompass':dict(gate='cooldown',attempted=STAMP,result='unavailable_or_changed')}
+        (self.c/'pass.json').write_text(json.dumps(dict(rows=rows,finished=STAMP,report_at=STAMP)))
+        _,text=self.render()
+        self.assertIn('1 attempted · 0 collected · 1 failed · 2 in cooldown',text)
+        self.assertIn('http_403 · 0.23 s',text)
+        self.assertEqual(text.count('cause not recorded'),2)
+        self.assertNotIn('private',text)

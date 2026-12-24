@@ -204,10 +204,10 @@ def licences(d):
         return False
     latest = datetime.now(timezone.utc) + timedelta(minutes=5)
     def confirmed(key, stamp):
-        if key in failed:
-            return stamp <= attempted
-        if stamp == attempted:
-            return True
+        # A failed hosted check remains in failed_sources even when an
+        # independent collector verifies that same register afterwards.
+        if stamp <= attempted:
+            return stamp == attempted or key in failed
         review = reviews.get(key)
         return (attempted < stamp <= latest and isinstance(review, dict) and
                 review.get('kind') == 'direct' and instant(review['checked_at']) == stamp)

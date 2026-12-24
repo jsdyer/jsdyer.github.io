@@ -1,3 +1,4 @@
+import {renderReferrals} from './referrals.mjs';
 import {rankingExport} from './traffic-export.mjs';
 import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
 import {renderTrafficLab} from './traffic-lab.mjs';
@@ -8,7 +9,7 @@ import {countCheck} from './count-check.mjs';
 import {ownerFetch} from './session.mjs';
 import { dailyTraffic, genreUsage, repoFromSource, gitTraffic } from "./interest.mjs";
 import { publicIssues } from "./public-issues.mjs";
-import { readQueryReport, readSearchReport } from "./search-report.mjs";
+import { readChartReport, explainChart, readQueryReport, readSearchReport } from "./search-report.mjs";
 
 const number = new Intl.NumberFormat("en-CA");
 const percent = new Intl.NumberFormat("en-CA", { style: "percent", maximumFractionDigits: 1 });
@@ -81,12 +82,13 @@ function toolLink(tools, id) {
 
 function searchConsole(parent, catalog, tools) {
   const group = section(parent, "Google Search performance");
-  group.append(el("p", "In Search Console, choose your reporting dates under Performance → Search results, export CSV, and open Pages.csv from the ZIP. This file stays in this tab."));
+  group.append(el("p", "Under Performance → Search results, export CSV and unzip the download. Open Pages.csv to group results by tool. Both imports stay in this tab."));
   const file = el("input");
   file.type = "file";
   file.accept = ".csv,text/csv";
   const state = status(), result = el("div");
   group.append(field("Import Pages.csv", file), state, result);
+  chartComparison(group);
   file.addEventListener("change", async () => {
     const selected = file.files[0];
     result.replaceChildren();
@@ -105,6 +107,36 @@ function searchConsole(parent, catalog, tools) {
         row.impressions >= 100 && row.position !== null && row.position <= 10 && row.ctr < 0.02 ? "Review search snippet" : "—",
       ])));
       result.append(el("p", "The export covers its selected dates and exported rows. Google clicks count visits from Search. A tool’s CTR uses total clicks ÷ total impressions, and average position is weighted by impressions."));
+    } catch (error) {
+      if (file.files[0] === selected) state.textContent = error.message;
+    }
+  });
+}
+
+function chartComparison(group) {
+  group.append(el("h4", "How did Google clicks change?"),
+    el("p", "Open daily Chart.csv from the same export. Compare the latest seven days with the previous seven. Today in Pacific time is excluded. Recent figures can still change."));
+  const file = el("input");
+  file.type = "file";
+  file.accept = ".csv,text/csv";
+  const state = status(), result = el("div");
+  group.append(field("Import Chart.csv", file), state, result);
+  file.addEventListener("change", async () => {
+    const selected = file.files[0];
+    result.replaceChildren();
+    state.textContent = "";
+    if (!selected) return;
+    try {
+      const report = readChartReport(await selected.text());
+      if (file.files[0] !== selected) return;
+      const ctr = new Intl.NumberFormat("en-CA", {style: "percent", maximumFractionDigits: 2});
+      state.textContent = explainChart(report);
+      result.append(table("Google Search by week · Pacific dates", ["Dates", "Clicks", "Impressions", "CTR", "Average position"],
+        [report.before, report.after].map(row => [
+          row.from + " to " + row.through, number.format(row.clicks), number.format(row.impressions),
+          row.ctr === null ? "—" : ctr.format(row.ctr), row.position === null ? "—" : row.position.toFixed(2),
+        ])),
+        el("p", "CTR is total clicks divided by total impressions. Average position weights each day by its impressions. A smaller number is better. When low-ranking searches disappear, average position can improve even as fewer people see the site."));
     } catch (error) {
       if (file.files[0] === selected) state.textContent = error.message;
     }
@@ -686,6 +718,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
       renderTrend(traffic, metrics, report);
+      renderReferrals(traffic, metrics);
       renderTrafficLab(traffic, report, metrics);
       countCheck(traffic, metrics);
       renderTraffic(traffic, metrics, tools, pageState, report);

@@ -52,12 +52,24 @@ def metrics_fixture(url):
     else:
         start = through - timedelta(days=int(query["days"][0])-1)
     return {**payload, "days": (through-start).days+1, "from": start.isoformat(), "through": through.isoformat(),
+            "sources": [{"day":through.isoformat(),"kind":kind,"domain":domain,"views":n}
+                        for kind,domain,n in [('external','github.com',3),('other','',2),('unknown','',1),('internal','',2),('reload','',1)]],
             "available_from": "2026-10-01", "daily": [{"day": through.isoformat(), "views": 10}]}
 
 
 def check_periods(page):
     expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
     expect(page.get_by_label("Tool subject")).to_be_visible()
+    sources = page.locator(".referral-report")
+    expect(sources).to_contain_text("9 of 10 pageviews covered")
+    expect(sources.locator("li").first).to_contain_text("github.com")
+    expect(sources.locator("li").first).to_contain_text("60%")
+    sources.locator('select').select_option('2026-11-19')
+    expect(sources).to_contain_text('Other external sites')
+    chart='Date,Clicks,Impressions,CTR,Position\n'+''.join(
+        f'2026-10-{d:02d},'+('10,1000,1%,9' if d<=7 else '6,600,1%,5')+'\n' for d in range(1,15))
+    page.get_by_label('Import Chart.csv').set_input_files({'name':'Chart.csv','mimeType':'text/csv','buffer':chart.encode()})
+    expect(page.get_by_text("Google Search by week · Pacific dates",exact=True)).to_be_visible()
     daily = page.locator(".traffic-patterns")
     daily.locator("summary").click()
     daily.get_by_label("Views by weekday").select_option("median")

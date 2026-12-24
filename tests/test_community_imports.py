@@ -133,6 +133,18 @@ class CommunityImports(unittest.TestCase):
                    dict(d, independent_checks={'b':dict(direct, checked_at=PREV)}),
                    dict(d, source_checks={'a':NOW,'b':NOW}))
 
+    def test_direct_recovery_preserves_hosted_regulator_failures(self):
+        direct = dict(kind='direct', checked_at=NOW)
+        d = dict(last_attempt=PREV, checked_at='2026-12-01T00:00:00Z', regulators=3,
+                 source_checks={'mgcb': NOW, 'ksa': NOW, 'acma': PREV},
+                 independent_checks={'mgcb': direct, 'ksa': direct},
+                 failed_sources=['mgcb', 'ksa', 'acma'], failed_notice_indexes=[], failed_warning_lists=[])
+        self.check('gamblingregulatorwatch/data/status.json', d,
+                   dict(d, independent_checks={'mgcb': direct}),
+                   dict(d, independent_checks={'mgcb': direct, 'ksa': dict(direct, kind='partial')}),
+                   dict(d, independent_checks={'mgcb': direct, 'ksa': dict(direct, checked_at=PREV)}),
+                   dict(d, checked_at=NOW), dict(d, failed_sources=[]))
+
     def test_cga_counts_and_failed_certificate_receipts_are_consistent(self):
         item = dict(licence_id='OGL/2023/174/0082', attempted=NOW[:10],
                     last_verified=PREV[:10], state='unavailable')

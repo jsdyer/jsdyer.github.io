@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -64,20 +65,37 @@ def allowed(report, at):
     return result
 
 
+class AdapterFailure(ValueError):
+    def __init__(self, reason):
+        super().__init__('No usable evidence')
+        self.reason = reason
+
+
+def diagnosis(error):
+    # Keep the sender independent of all source adapter modules.
+    from adapter import FAILURES, REASONS, failure_code
+    if isinstance(error, AdapterFailure):
+        return error.reason if error.reason in REASONS else 'adapter_error'
+    if isinstance(error, subprocess.TimeoutExpired):
+        return 'adapter_timeout'
+    return FAILURES[failure_code(error)]
+
+
 def encode(name, evidence, checked_at):
     if name not in POLICY or type(evidence) is not dict or not evidence:
         raise ValueError('No evidence')
     body = json.dumps(dict(v=1, repo='jsdyer/' + name, checked_at=checked_at, evidence=evidence),
                       allow_nan=False, separators=(',', ':')).encode()
     if len(body) > 2_000_000:
-        raise ValueError('Evidence exceeds decoded limit')
+        raise AdapterFailure('receipt_too_large')
     packed = base64.b64encode(gzip.compress(body, mtime=0)).decode()
     if len(packed) > 60_000:
-        raise ValueError('Evidence exceeds dispatch limit')
+        raise AdapterFailure('receipt_too_large')
     return packed
 
 
 def check_one(name):
+    from adapter import FAILURES
     if name not in POLICY:
         raise ValueError('Unknown source')
     with tempfile.TemporaryDirectory() as tmp:
@@ -86,22 +104,33 @@ def check_one(name):
                              cwd=tmp, env={'PATH': '/usr/bin:/bin', 'TZ': 'UTC', 'HOME': tmp,
                                   **{k: os.environ[k] for k in ('https_proxy','HTTPS_PROXY','SSL_CERT_FILE') if k in os.environ}},
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=220)
-        if job.returncode or not path.is_file() or path.stat().st_size > 2_000_000:
-            raise ValueError('No usable evidence')
+        if job.returncode:
+            raise AdapterFailure('adapter_terminated' if job.returncode < 0 else
+                                 FAILURES.get(job.returncode, 'adapter_error'))
+        if not path.is_file():
+            raise AdapterFailure('adapter_error')
+        if path.stat().st_size > 2_000_000:
+            raise AdapterFailure('receipt_too_large')
         return json.loads(path.read_text())
 
 
-def probe():
+def probe(selected=()):
     # Deliberately no GitHub access, writeback, queue or credential lookup.
+    if set(selected).difference(POLICY):
+        raise ValueError('Unknown source')
     for name in POLICY:
+        if selected and name not in selected:
+            continue
+        start = time.monotonic()
         try:
             pack = encode(name, check_one(name), wd.stamp(now()))
             print(name, 'evidence ready for validation', len(pack), 'bytes', flush=True)
-        except (OSError, ValueError, subprocess.TimeoutExpired):
-            print(name, 'unavailable or needs review', flush=True)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            print(name, diagnosis(error), 'after', round(time.monotonic() - start, 2), 's', flush=True)
 
 
 def collect(state_dir):
+    from adapter import REASONS
     out = state_dir / 'queue.json'
     wd.atomic_json(out, {})
     http = wd.HTTP(timeout=30)
@@ -119,14 +148,18 @@ def collect(state_dir):
         stamp = wd.stamp(at)
         state[name] = {'attempted': stamp, 'result': 'incomplete'}
         wd.atomic_json(path, state)
+        start = time.monotonic()
         try:
             pack = encode(name, check_one(name), stamp)
             queued[name] = {'checked_at': stamp, 'receipt': pack}
             state[name]['result'] = 'collected'
-        except (OSError, ValueError, subprocess.TimeoutExpired):
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
             state[name]['result'] = 'unavailable_or_changed'
+            state[name]['reason'] = diagnosis(error)
+        state[name]['elapsed_ms'] = round((time.monotonic() - start) * 1000)
         wd.atomic_json(path, state)
-        wd.log_progress('source_check', repo=name, result=state[name]['result'])
+        wd.log_progress('source_check', repo=name, result=state[name]['result'],
+                        reason=state[name].get('reason'), elapsed_ms=state[name]['elapsed_ms'])
     wd.atomic_json(out, queued)
     # Retain just the last completed pass, separate from the receipt queue.
     rows = {}
@@ -136,10 +169,16 @@ def collect(state_dir):
         if latest:
             row.update(attempted=latest['attempted'], result=latest['result'],
                        retry_after=wd.stamp(wd.timestamp(latest['attempted']) + dt.timedelta(hours=hours)))
+            if isinstance(latest.get('reason'), str) and latest['reason'] in REASONS:
+                row['reason'] = latest['reason']
+            if type(latest.get('elapsed_ms')) is int:
+                row['elapsed_ms'] = latest['elapsed_ms']
         rows[name] = row
     wd.atomic_json(state_dir/'pass.json', {'started': wd.stamp(started), 'finished': wd.stamp(now()),
                                            'report_at': report['checked_at'], 'rows': rows})
-    wd.log_progress('source_pass', eligible=len(names), collected=len(queued))
+    wd.log_progress('source_pass', eligible=len(names), attempted=len(attempted),
+                    cooldown=len(names)-len(attempted), collected=len(queued),
+                    failed=len(attempted)-len(queued))
 
 
 def dispatch(name, item, http, at):
@@ -196,8 +235,8 @@ def send(creds, state_dir):
 
 if __name__ == '__main__':
     try:
-        if sys.argv[1:] == ['probe']:
-            probe()
+        if sys.argv[1:2] == ['probe']:
+            probe(sys.argv[2:])
         elif sys.argv[1:] == ['collect']:
             collect(Path(os.environ['STATE_DIRECTORY']))
         elif sys.argv[1:] == ['send']:
