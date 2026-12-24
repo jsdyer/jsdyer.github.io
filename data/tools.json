@@ -3749,7 +3749,10 @@
       "Frost",
       "MET Norway",
       "freezing point",
-      "days above and below zero"
+      "days above and below zero",
+      "community freezing",
+      "Visual Crossing",
+      "across zero in Canada"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3868,7 +3871,7 @@
       "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps and station days, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Both sides of zero and select December. In 2025 Halifax Stanfield had 15 days with a low below freezing and a high above it. Vancouver International had four. Choose another pair and see which years had complete records at both stations. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast. Open Madrid & Oslo to compare daily mean temperatures at both stations. Select Closest or Largest gap to inspect a date, then use the arrows to see the surrounding days."
+      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Across zero in Canada and choose Toronto & Victoria. In March 1970, Toronto had 17 days with temperatures on both sides of freezing and Victoria had six. Compare Halifax and Vancouver and choose First pair to see where their shared history begins. Open Both sides of zero and select December. In 2025 Halifax Stanfield had 15 days with a low below freezing and a high above it. Vancouver International had four. Choose another pair and see which years had complete records at both stations. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast. Open Madrid & Oslo to compare daily mean temperatures at both stations. Select Closest or Largest gap to inspect a date, then use the arrows to see the surrounding days."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -3880,6 +3883,10 @@
       {
         "path": "climate/freezing/",
         "title": "Count days on both sides of freezing at two Canadian locations"
+      },
+      {
+        "path": "climate/freezing/ca/",
+        "title": "Compare days above and below zero in Canadian communities since 1970"
       },
       {
         "path": "climate/sap/",
@@ -6185,7 +6192,9 @@
       "Python",
       "PHP",
       "Software Heritage",
-      "archive coverage"
+      "archive coverage",
+      "archive visits",
+      "Git tags"
     ],
     "icon": "file-code-2",
     "url": "/lostcode/",
@@ -6216,7 +6225,7 @@
       ]
     },
     "readme": {
-      "note": "Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy."
+      "note": "Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. Choose two archive visits and compare Git branches or tags. Follow a changed reference into each saved copy. A repeated snapshot ID means the visits recorded the same references. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy."
     },
     "sync_manifest": true,
     "task_label": "Explore Historic Source Code and Find Archived Repositories",
@@ -33282,7 +33291,11 @@
       "folklore",
       "history",
       "haunted places",
-      "Parks Canada"
+      "Parks Canada",
+      "Newfoundland and Labrador",
+      "MUNFLA",
+      "ghost ships",
+      "Signal Hill"
     ],
     "icon": "map",
     "url": "/hauntatlas/",
@@ -33318,7 +33331,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things."
+      "note": "Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things. Open the Newfoundland and Labrador guide and follow Karin Murray-Bergquist’s ghost ship map. Choose Communities or search Fogo to find Memorial’s regional inventories. Compare Signal Hill’s March 1944 setting with its April 1950 publication."
     }
   },
   {
