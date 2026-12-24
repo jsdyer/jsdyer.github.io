@@ -4102,13 +4102,13 @@
       "id": "algorithmwatch",
       "group": "public-records",
       "kind": "compare",
-      "href": "/algorithmwatch/",
+      "href": "/algorithmwatch/#compare-census",
       "image": "algorithmwatch.webp",
       "project": "Algorithm Watch",
-      "title": "Which federal AI systems have an impact assessment?",
-      "description": "Filter federal AI entries by institution or use of personal information. Read an assessment alongside its system record.",
-      "action": "Explore the register",
-      "alt": "A federal AI search page offers an impact assessment example and filters for institution, status and personal information."
+      "title": "How did a handwritten census become searchable?",
+      "description": "Compare the work of indexing names from 1931 with sorting modern census comments. Check what each entry says about personal information, then try a family name in the census archive.",
+      "action": "Read both census records",
+      "alt": "The federal AI register describes handwriting recognition for the 1931 census and a separate tool for classifying census feedback."
     },
     {
       "id": "wrongdoings",
@@ -4174,13 +4174,13 @@
       "id": "gc-subdomain-watch",
       "group": "public-records",
       "kind": "compare",
-      "href": "/gc-subdomain-watch/?from=2025-11-19&to=2026-11-19&mode=Changes&q=",
+      "href": "/gc-subdomain-watch/?follow=Bank+of+Canada#history",
       "image": "gc-subdomain-watch.webp",
       "project": "GC Subdomain Watch",
-      "title": "Which federal institutions changed their web addresses?",
-      "description": "Compare two editions of the federal directory and inspect the old and new destinations side by side.",
-      "action": "Compare web addresses",
-      "alt": "Two directory dates and a changes filter sit above the earlier and later addresses for federal institutions."
+      "title": "Which letter changed in the Bank of Canada link?",
+      "description": "Look for the highlighted letter in the federal directory. Then try Canada Post and see how much more of its address changed. A directory edit cannot tell you when a website started supporting HTTPS.",
+      "action": "Follow a government link",
+      "alt": "The Bank of Canada link starts with HTTP in 2023 and 2025. In 2026 the directory adds the letter s to make HTTPS."
     },
     {
       "id": "datasetexplorer",
@@ -5777,6 +5777,42 @@
       "description": "Explore the four outcomes in Health Canada’s annual reports. Compare years and see which provincial and territorial figures are available.",
       "action": "Explore reported outcomes",
       "alt": "Four bars divide 23,926 requests resolved in 2025 into those who received MAID, died of another cause, were assessed as ineligible or withdrew."
+    },
+    {
+      "id": "ix-pair",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/ix-ledger/?pair=400200-8075&on=2026-12-21#together",
+      "image": "ix-pair.webp",
+      "project": "IX Ledger · Two networks",
+      "title": "What do New Glasgow and Microsoft have in common online?",
+      "description": "Find Nova Scotia’s Town of New Glasgow and Microsoft on the same Toronto internet exchange list. Swap Microsoft for Eastlink and see which city joins Toronto. These lists cannot show where a message travelled.",
+      "action": "Compare the two networks",
+      "alt": "On December 21, 2026, the Town of New Glasgow appears at two exchanges and Microsoft at five. Only TorIX lists both."
+    },
+    {
+      "id": "phone-bills",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/ccts-ledger/?iy=2025&bill=price&basis=share#bills",
+      "image": "phone-bills.webp",
+      "project": "CCTS Ledger · Billing",
+      "title": "Did price hikes come up more often in phone or TV disputes?",
+      "description": "CCTS recorded more issues about price increases for wireless than for TV in 2024–25. Switch from counts to shares and see why the order reverses. One complaint can raise several issues.",
+      "action": "Compare billing issues",
+      "alt": "Plan price increases made up 9.42% of in-scope TV issues, 7.46% of internet issues and 5.35% of wireless issues."
+    },
+    {
+      "id": "peyto-summers",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/glacierledger/?site=57&year=1966&edition=2026-02-10#winters-57-1966-1982",
+      "image": "peyto-summers.webp",
+      "project": "Glacier Ledger · Peyto",
+      "title": "Did Peyto Glacier finish both years ahead after equal winter gains?",
+      "description": "Peyto Glacier gained the same amount of mass per square metre in two winters. Compare the summer losses and check how the researchers calculated them. Choose another pair to test your guess.",
+      "action": "Compare two summers",
+      "alt": "After equal winter gains, Peyto gained 150 litres of water equivalent per square metre over 1966 and lost 560 over 1982."
     }
   ]
 }

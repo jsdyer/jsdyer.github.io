@@ -19,6 +19,13 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'phone-bills': ('<a href="https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence">'
+                    'Contains information licensed by CCTS under its data license.</a>'),
+    'ix-pair': ('The CAIDA UCSD <a href="https://www.caida.org/catalog/datasets/peeringdb/">PeeringDB Dataset</a>, December 21, 2026.'),
+    'algorithmwatch': 'Treasury Board of Canada Secretariat, Government of Canada AI Register. ' + OGL_CANADA,
+    'gc-subdomain-watch': 'Government of Canada departments and agencies directory, including Internet Archive captures.',
+    'peyto-summers': ('WGMS (2026): <a href="https://doi.org/10.5904/wgms-fog-2026-02-10">Fluctuations '
+                      'of Glaciers (FoG) Database</a>. World Glacier Monitoring Service (WGMS), Zurich, Switzerland.'),
     'steelquota': 'Global Affairs Canada, steel tariff rate quota utilization reports.',
     'premiumshift': 'Alberta Automobile Insurance Rate Board, September 2026 profile estimates.',
     'stayregister': 'City of Toronto ward boundaries, registrations and profiles based on the 2021 Census. Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>.',

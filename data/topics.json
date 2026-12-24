@@ -262,6 +262,13 @@
       },
       {
         "tool": "ccts-ledger",
+        "selection": "?iy=2025&bill=price&basis=share#bills",
+        "label": "Did price hikes come up more often in phone or TV disputes?",
+        "help": "CCTS recorded more issues about price increases for wireless than for TV in 2024–25. Switch from counts to shares and see why the order reverses. One complaint can raise several issues.",
+        "preview": "phone-bills"
+      },
+      {
+        "tool": "ccts-ledger",
         "label": "Which complaint issues come up most often?",
         "help": "Choose a reporting period and compare complaint categories. Larger providers can have more complaints simply because they serve more customers."
       },
@@ -2258,6 +2265,13 @@
       },
       {
         "tool": "glacierledger",
+        "selection": "?site=57&year=1966&edition=2026-02-10#winters-57-1966-1982",
+        "label": "Did Peyto Glacier finish both years ahead after equal winter gains?",
+        "help": "Peyto Glacier gained the same amount of mass per square metre in two winters. Compare the summer losses and check how the researchers calculated them. Choose another pair to test your guess.",
+        "preview": "peyto-summers"
+      },
+      {
+        "tool": "glacierledger",
         "label": "Why do ten years give only nine pairs of measurements?",
         "help": "Compare Peyto and Place glaciers from 2014 through 2023. Find the year with a missing balance. Compare the two averages over shared years, then check the note on how the 2023 value was estimated.",
         "preview": "glacierledger"
@@ -2917,6 +2931,13 @@
         "selection": "?pair=debian&speed=0.056",
         "label": "Try a modern download on a 56k modem",
         "help": "Start with the same Debian installer at 0.056 Mbps, then change the speed to 1,000 Mbps. These ideal transfer times leave out line noise, disconnects and the overhead of moving the file."
+      },
+      {
+        "tool": "ix-ledger",
+        "selection": "?pair=400200-8075&on=2026-12-21#together",
+        "label": "What do New Glasgow and Microsoft have in common online?",
+        "help": "Find Nova Scotia’s Town of New Glasgow and Microsoft on the same Toronto internet exchange list. Swap Microsoft for Eastlink and see which city joins Toronto. These lists cannot show where a message travelled.",
+        "preview": "ix-pair"
       },
       {
         "tool": "ix-ledger",
@@ -4192,9 +4213,15 @@
       },
       {
         "tool": "algorithmwatch",
-        "label": "Which federal AI systems have an impact assessment?",
-        "help": "Select Show systems with impact assessments and look for overseas visa triage. Read the reported use and follow the assessment link. A missing match leaves the assessment status uncertain.",
+        "selection": "#compare-census",
+        "label": "How did a handwritten census become searchable?",
+        "help": "Compare the work of indexing names from 1931 with sorting modern census comments. Check what each entry says about personal information, then try a family name in the census archive.",
         "preview": "algorithmwatch"
+      },
+      {
+        "tool": "algorithmwatch",
+        "label": "Which federal AI systems have an impact assessment?",
+        "help": "Select Show systems with impact assessments and look for overseas visa triage. Read the reported use and follow the assessment link. A missing match leaves the assessment status uncertain."
       },
       {
         "tool": "wrongdoings",
@@ -4266,9 +4293,15 @@
       },
       {
         "tool": "gc-subdomain-watch",
-        "label": "Which federal institutions changed their web addresses?",
-        "help": "Choose the earlier and later editions and filter for Hostname changed. Verify the entries in both directories. The change happened between the two observations, and its exact date may be unknown.",
+        "selection": "?follow=Bank+of+Canada#history",
+        "label": "Which letter changed in the Bank of Canada link?",
+        "help": "Look for the highlighted letter in the federal directory. Then try Canada Post and see how much more of its address changed. A directory edit cannot tell you when a website started supporting HTTPS.",
         "preview": "gc-subdomain-watch"
+      },
+      {
+        "tool": "gc-subdomain-watch",
+        "label": "Which federal institutions changed their web addresses?",
+        "help": "Choose the earlier and later editions and filter for Hostname changed. Verify the entries in both directories. The change happened between the two observations, and its exact date may be unknown."
       }
     ]
   },

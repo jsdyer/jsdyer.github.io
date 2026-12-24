@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Five comparisons for first-time visitors
+
+Open the exact gallery link with reduced motion. Wait for the records and fonts, then centre the illustration on the component below. Keep the matching notices in the gallery and the topic preview. The network pair uses distinct network numbers. The telecom denominator is the number of in-mandate issues for each service.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| ix-pair | 1160 | `#together` | New Glasgow and Microsoft share TorIX on December 21, 2026 |
+| algorithmwatch | 792 | `#compare` | The 1931 census index and modern census feedback |
+| phone-bills | 984 | `#bills` | Share selected with TV at 9.42% in 2024–25 |
+| gc-subdomain-watch | 892 | `#history` | The directory changed the Bank of Canada link from HTTP to HTTPS |
+| peyto-summers | 1040 | `#winters` | Equal winter gains in 1966 and 1982 and opposite annual balances |
+
 ## Robot Watch
 
 In Chromium, open the [December 24 Data Drawer case](https://coolcode.ca/robotwatch/#case=2026-12-24-datadrawer-1) at 1160 × 1200 CSS pixels, double device resolution and reduced motion. Wait for the archive and fonts to load. Keep the initial Fit case scale and check for 15 views followed by a peak of 301. Capture 720 × 450 CSS pixels centred on the `.scope` figure and resize to 720 × 450 WebP at quality 96. This case has indirect evidence only.
