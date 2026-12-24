@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-24T19:37:25Z",
+  "checked": "2026-12-24T21:32:39Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-24T19:37:25Z",
+      "ok": "2026-12-24T21:32:39Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-be041b45e6ad3b5c84",
+      "tool": "dockdiary",
+      "when": "2026-12-24T20:52:02Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Danforth Ave / Lamb Ave went from 19 to 0 available return spaces",
+      "detail": "Dec 24 at 14:52 EST · 0 bikes, 19 return spaces. Dec 24 at 15:52 EST · 18 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=79b67fbfd130d41c9162e805a9e755be#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-24T21:32:39Z"
+    },
+    {
+      "id": "item-aabf6b00f5f1e51bb5",
+      "tool": "buoybench",
+      "when": "2026-12-24T20:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.3 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.70 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4400258/2026-12-24-2005-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-24T21:32:39Z"
+    },
+    {
+      "id": "item-f81f426c651297c83e",
+      "tool": "buoybench",
+      "when": "2026-12-24T19:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.1 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.90 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4400150/2026-12-24-1905-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-24T21:32:39Z"
+    },
     {
       "id": "item-e1df97675f85544cfe",
       "tool": "dockdiary",
@@ -80,19 +119,6 @@
       "detail": "Dec 24 at 10:49 MST · 20 bikes, 0 return spaces. Dec 24 at 11:50 MST · 8 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
       "url": "/dockdiary/?network=mobibikes&station=e3d32ad772a5898c3b96c4d23d2cd542#station-name",
       "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-24T19:37:25Z"
-    },
-    {
-      "id": "item-758a590b2c8be7f950",
-      "tool": "dockdiary",
-      "when": "2026-12-24T18:18:37Z",
-      "kind": "Bike-share availability",
-      "title": "Hamilton, ON · McMaster Health Sciences went from 0 to 11 available bikes",
-      "detail": "Dec 24 at 12:15 EST · 0 bikes, 28 return spaces. Dec 24 at 13:18 EST · 11 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=d87ad3e6e7e39c8680e5da273289126a#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-24T19:37:25Z"
@@ -124,19 +150,6 @@
       "first": "2026-12-24T19:37:25Z"
     },
     {
-      "id": "item-e14be4f04560751714",
-      "tool": "buoybench",
-      "when": "2026-12-24T08:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.7 m at Halibut Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.90 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4600146/2026-12-24-0805-4600146-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-24T07:32:37Z"
-    },
-    {
       "id": "item-fcca53143d34010540",
       "tool": "nasa",
       "when": "2026-12-24T07:40:00Z",
@@ -155,24 +168,11 @@
       "when": "2026-12-24T03:47:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 50-minute traveller wait",
-      "detail": "At 2026-12-23 22:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 199 saved numeric reports for 2026-12-24 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-23 22:47 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 230 saved numeric reports for 2026-12-24 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-23#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
-      "first": "2026-12-24T07:32:37Z"
-    },
-    {
-      "id": "item-8fb3c1c05418e0eb28",
-      "tool": "buoybench",
-      "when": "2026-12-24T02:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.3 m at Sentry Shoal",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.50 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261224/WXO-DD/observations/swob-ml/marine/moored-buoys/20261224/4600131/2026-12-24-0205-4600131-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
       "first": "2026-12-24T07:32:37Z"
     },
     {

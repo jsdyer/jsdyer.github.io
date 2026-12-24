@@ -905,7 +905,7 @@
   "flightweather": {
     "date": "2026-12-21",
     "path": "scripts/airport_pages.py",
-    "through": "901be7b00aa5020037e5ec1883498e4f454ef948",
+    "through": "806312add5430f53587ee2b9deebb10523d8fe41",
     "url": "https://github.com/jsdyer/flightweather/commit/0e18b7329bc429865dd50afdd5eabcec0498f422"
   },
   "flockwatch": {
@@ -1239,7 +1239,7 @@
   "lanwatch": {
     "date": "2026-11-12",
     "path": "tools/lanwatch/lanwatch.py",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/93e026d5f6cb1190b86911db465b08b304e0abec"
   },
   "lastmilepercentile": {
@@ -1296,7 +1296,7 @@
   "lobbytrail": {
     "date": "2026-12-13",
     "path": "scripts/fara.py",
-    "through": "4abc415f5f664070dc7695322b90d671b51a6df4",
+    "through": "155f835fe3666f13e656de6567a3b0b6ea89e7d5",
     "url": "https://github.com/jsdyer/lobbytrail/commit/660566e38cc88ac8975d3284c2b8f74fed3a7543"
   },
   "lockprofile": {
@@ -1307,7 +1307,7 @@
   "logbook": {
     "date": "2026-11-12",
     "path": "tools/logbook/logbook.php",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "lostcode": {
@@ -1610,7 +1610,7 @@
   "packet-detour": {
     "date": "2026-12-06",
     "path": "packet-detour/index.html",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/89370136610e0bb7f052b9ab81988a65dba8bcb9"
   },
   "packetpocket": {
@@ -1848,7 +1848,7 @@
   "protocol-cabinet": {
     "date": "2026-12-06",
     "path": "protocol-cabinet/cabinet.css",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/89370136610e0bb7f052b9ab81988a65dba8bcb9"
   },
   "publicartatlas": {
@@ -2044,8 +2044,8 @@
   },
   "robotwatch": {
     "date": "2026-12-24",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/robotwatch/commit/59ab5dd90089e37ad44369ce639fb17555c9ad90"
+    "path": "scripts/refresh.py",
+    "url": "https://github.com/jsdyer/robotwatch/commit/d75b2dc986d93a9919ca98f4b58cd70166622a0b"
   },
   "routearchaeologist": {
     "date": "2026-12-12",
@@ -2375,7 +2375,7 @@
   "switchboard": {
     "date": "2026-11-12",
     "path": "tools/switchboard/public/index.php",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "takedown-watcher": {
@@ -2387,7 +2387,7 @@
   "tape-index": {
     "date": "2026-12-18",
     "path": "tools/tape-index/tape_index.py",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/f97ae34ea728e549035c06965ef0b49d11d98adc"
   },
   "tapechange": {
@@ -2448,7 +2448,7 @@
   "timefold": {
     "date": "2026-11-19",
     "path": "tools/timefold/app/archive.php",
-    "through": "52fddf61bfaf6d25ace38589326a1e0d5a43d3c2",
+    "through": "c2baacbd3a06b468c2bc2490906e4626180406f8",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/1b65768fffae387e6b9a3c2175529fea9caea1a5"
   },
   "tldtimeline": {
@@ -2580,6 +2580,7 @@
   "warningreplay": {
     "date": "2026-12-23",
     "path": "scripts/polar.py",
+    "through": "ffe1c3de6beb5328ba493c2b4c4fa05cd71a0de2",
     "url": "https://github.com/jsdyer/warningreplay/commit/0f2db6bf025dca10d656581b9ece0e7f5aaf8041"
   },
   "waternotice": {
