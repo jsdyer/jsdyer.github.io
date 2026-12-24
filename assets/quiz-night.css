@@ -13,6 +13,20 @@
 [data-tool="screencredits"] .scene { background:#cfc5fa }
 [data-tool="plateflip"] .scene { background:#ffe0b3 }
 [data-tool="daybudget"] .scene { background:#c8e7ff }
+[data-tool="junkdrawer"] .scene { background:#c6ebff }
+[data-tool="dialback"] .scene { background:#ffe6ac }
+[data-tool="parkencounters"] .scene { background:#c6f0ce }
+[data-tool="cashortap"] .scene { background:#ded6ff }
+#sets { display:flex; gap:.48rem; margin-bottom:.65rem }
+#main #sets button { background:white; color:#20312b; font-size:.91rem; padding:.5rem .85rem }
+#sets span { margin-left:.4rem }
+#main #sets [aria-pressed="true"],#main #other-set { color:#20312b; background:#ccf599 }
+#sets [aria-pressed="true"] span::before { content:"✓ " }
+#other-set { margin-top:.7rem }
+@media(max-width:540px) {
+  #main #sets button { flex:1; padding:.32rem .12rem; font-size:.82rem }
+  #sets span { display:block; margin:0 }
+}
 .scene svg { display:block; width:min(100%,20rem) }
 .question,#result { padding:clamp(1rem,2.6vw,2rem); min-width:0 }
 .category { color:#276055; font:700 .87rem/1.5 var(--mono); text-transform:uppercase; letter-spacing:.075em }
@@ -51,7 +65,7 @@
   #game .round[hidden] { display:grid !important }
   #game .round { break-inside:avoid; grid-template-columns:20% 1fr; border:1px solid }
   #game .scene svg { max-width:100% }
-  #main .score,#advance,#result,.more { display:none }
+  #main #sets,#main .score,#advance,#result,.more { display:none }
   #game .reveal { display:none }
   #game .choices button::after { content:none }
   #game .choices button { color:black; background:none; min-height:0; padding:.3rem; border-width:1px }

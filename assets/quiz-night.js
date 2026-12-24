@@ -1,7 +1,10 @@
-// Enhance the four printable questions. A reload starts with a clean score.
+// Keep each set’s progress in this page only. A reload starts with a clean score.
 (() => {
-  const rounds = Array.from(document.querySelectorAll('#game .round'));
-  if (!rounds.length) return;
+  const all = Array.from(document.querySelectorAll('#game .round'));
+  if (!all.length) return;
+  const sets = [...document.querySelectorAll('#sets button')];
+  const games = sets.map((_,i)=>({rounds:all.slice(i*4,i*4+4),index:0,tally:0}));
+  let rounds, current;
   const $ = id => document.getElementById(id);
   const advance = $('advance');
   const score = document.querySelector('.score');
@@ -32,7 +35,8 @@
   };
   function show(focus) {
     result.hidden = true;
-    advance.hidden = true;
+    advance.hidden = !rounds[index].dataset.played;
+    advance.textContent = index + 1 === rounds.length ? 'See my score →' : 'Next question →';
     rounds.forEach((r,i)=>{r.hidden=i!==index;});
     $('progress').textContent = 'Question ' + (index+1) + ' of ' + rounds.length;
     $('tally').textContent = tally + ' correct';
@@ -41,7 +45,7 @@
       score.scrollIntoView({block:'start'});
     }
   }
-  function finish() {
+  function finish(focus=true) {
     rounds.forEach(r=>{r.hidden=true;});
     const links = result.querySelector('ul');
     links.replaceChildren();
@@ -57,10 +61,34 @@
     const heading = result.querySelector('h2');
     heading.textContent = tally + ' out of ' + rounds.length + (tally===rounds.length ? ' · Perfect round!' : '');
     advance.textContent = 'Play again ↻';
-    heading.focus({preventScroll:true});
-    score.scrollIntoView({block:'start'});
+    advance.hidden = false;
+    if (focus) {
+      heading.focus({preventScroll:true});
+      score.scrollIntoView({block:'start'});
+    }
   }
-  rounds.forEach(round=>{
+  const hash = n => n === 1 ? '#set=2' : '';
+  const readSet = () => location.hash === hash(1) ? 1 : 0;
+  function choose(n,focus=false) {
+    if (n === current) return;
+    if (rounds) Object.assign(games[current],{index,tally});
+    current=n;
+    ({rounds,index,tally} = games[current]);
+    sets.forEach((button,i)=>button.setAttribute('aria-pressed',String(n===i)));
+    $('other-set').textContent = 'Go to set '+(2-n)+' →';
+    $('shared').textContent = '';
+    all.forEach(round=>{round.hidden=true;});
+    if (index === rounds.length) finish(focus);
+    else show(focus);
+  }
+  function switchSet(n, focus) {
+    history.replaceState(null,'',location.pathname+location.search+hash(n));
+    choose(n,focus);
+  }
+  sets.forEach((button,i)=>button.addEventListener('click',()=>switchSet(i,false)));
+  $('other-set').addEventListener('click',()=>switchSet(1-current,true));
+  window.addEventListener('hashchange',()=>choose(readSet()));
+  all.forEach(round=>{
     round.querySelectorAll('li').forEach((option,i)=>{
       const button = document.createElement('button');
       button.type = 'button';
@@ -85,7 +113,7 @@
     else show(true);
   });
   $('share-quiz').addEventListener('click',async()=>{
-    const url = document.querySelector('link[rel="canonical"]').href;
+    const url = document.querySelector('link[rel="canonical"]').href + hash(current);
     try {
       await navigator.clipboard.writeText(url);
       $('shared').textContent = "Link copied without your score.";
@@ -95,5 +123,6 @@
   });
   score.hidden=false;
   document.querySelector('#game').classList.add('playing');
-  show(false);
+  $('sets').hidden=false;
+  choose(readSet());
 })();

@@ -574,7 +574,7 @@ def quiz_round(item, destination, number):
     key = item["tool"]
     return (f'<section class="round" data-tool="{key}" data-answer="{answer}" aria-labelledby="question-{number}">'
             f'<div class="scene"><svg aria-hidden="true" viewBox="0 0 240 160"><use href="#scene-{key}"/></svg></div>'
-            f'<div class="question"><span class="category">{number:02d} · {escape(info["category"])}</span>'
+            f'<div class="question"><span class="category">{(number-1) % 4 + 1:02d} · {escape(info["category"])}</span>'
             f'<h2 id="question-{number}" tabindex="-1">{escape(item["label"])}</h2>'
             f'<ol class="choices">{options}</ol><details><summary>Check the answer</summary>'
             f'<div class="reveal"><strong>{escape(choices[answer])}</strong><p>{escape(item["help"])}</p>'
@@ -673,6 +673,7 @@ def write_topics(stage, tools, root):
         route = f"/topics/{slug}/"
         layout = template
         if slug == "canadian-data-quiz":
+            require(len(entries) == 8, "Quiz night needs two sets of four questions")
             layout = (root / "templates/quiz-night.html").read_text(encoding="utf-8")
         if slug == "is-it-worth-it":
             layout = (root / "templates/worth-it.html").read_text(encoding="utf-8")

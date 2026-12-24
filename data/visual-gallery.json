@@ -5326,13 +5326,13 @@
       "id": "junkdrawer",
       "group": "play",
       "kind": "compare",
-      "href": "/junkdrawer/#device=phones&action=kept&year=2023&place=1",
+      "href": "/junkdrawer/#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare",
       "image": "junkdrawer.webp",
       "project": "Junk Drawer",
-      "title": "Which did households hang on to, old phones or computers?",
-      "description": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
-      "action": "Open the drawer",
-      "alt": "Canadian households still holding the item they had to get rid of in 2023, 37% for cellphones and 23% for computers."
+      "title": "Were TVs or phones more likely to go to a drop-off centre?",
+      "description": "Compare cellphones with TVs, switch to a different pair or play five rounds. Pick a bar to check the survey year, household group and source row.",
+      "action": "Compare electronics",
+      "alt": "Among Canadian households with that item to dispose of in 2023, 33% took cellphones to a drop-off centre and 67% took TVs."
     },
     {
       "id": "daybudget",
@@ -5350,13 +5350,13 @@
       "id": "dialback",
       "group": "internet",
       "kind": "compare",
-      "href": "/dialback/#place=sk&year=2007&format=country",
+      "href": "/dialback/#place=ab&year=2007&format=country&vs=ns",
       "image": "dialback.webp",
       "project": "Dial Back",
-      "title": "How big was country radio in Saskatchewan?",
-      "description": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
+      "title": "Where did country radio get a bigger share of listening time?",
+      "description": "In 2007 less than a percentage point separated Alberta and Nova Scotia. Turn the dial to find the closest year, then try a different format or compare age groups.",
       "action": "Tune the radio",
-      "alt": "Country stations took 39.7% of Saskatchewan radio listening time in 1999 and 35.9% in 2007."
+      "alt": "Country stations took 23.1% of radio listening time in Alberta and 24.0% in Nova Scotia in 2007. Paired bars compare nine years and 13 formats."
     },
     {
       "id": "paymentrail",
@@ -5554,13 +5554,13 @@
       "id": "parkencounters",
       "group": "travel",
       "kind": "compare",
-      "href": "/parkencounters/#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+      "href": "/parkencounters/#a=Beaver&b=Wolf&year=2024&mode=hours",
       "image": "parkencounters.webp",
       "project": "Park Encounters",
-      "title": "Which animals keep Parks Canada staff busiest?",
-      "description": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
+      "title": "Did beavers or wolves take more staff time?",
+      "description": "Compare the number of reports with the hours Parks Canada staff logged. Look for stars where the two measures tell different stories, then try a new pair.",
       "action": "Compare wildlife",
-      "alt": "Grizzly bear reports took 2,654 staff hours in 2024 compared with 2,099 for elk."
+      "alt": "In 2024 beavers led wolves in staff hours, 386 to 208. Wolves led in reports, 98 to 36. The chart marks this split in 2023 and 2024."
     },
     {
       "id": "adreceipt",
@@ -5590,13 +5590,13 @@
       "id": "cashortap",
       "group": "money",
       "kind": "compare",
-      "href": "/cashortap/#year=2025&mode=value",
+      "href": "/cashortap/#year=2025&mode=volume&method=Cash&view=compare&from=2009",
       "image": "cashortap.webp",
       "project": "Cash or Tap",
-      "title": "How often do Canadians pay with cash?",
-      "description": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
-      "action": "Flip the grid",
-      "alt": "Cash accounted for 9.6% of the dollars in the 2025 point-of-sale survey."
+      "title": "Do Canadians carry more cash than they used to?",
+      "description": "Compare how often people used cash with how much they carried. Add a few of your own payments in My checkouts or try the sample receipt.",
+      "action": "Compare checkouts",
+      "alt": "Between 2009 and 2025 cash fell from 53.7% to 17.9% of purchases. Average cash on hand rose from $72 to $141 before adjusting for inflation."
     },
     {
       "id": "bbsatlas",

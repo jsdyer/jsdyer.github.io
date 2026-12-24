@@ -36185,7 +36185,7 @@
   {
     "id": "junkdrawer",
     "title": "Junk Drawer",
-    "description": "Open a drawer of unwanted electronics. Guess what Canadian households still had, dropped off, donated or sold, then compare survey years and places.",
+    "description": "TVs or cellphones? Guess which had the higher drop-off rate, then compare how Canadians handled unwanted electronics by item, year and place.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -36200,7 +36200,10 @@
       "computers",
       "electronics",
       "Statistics Canada",
-      "game"
+      "game",
+      "drop-off",
+      "televisions",
+      "household survey"
     ],
     "icon": "package-search",
     "url": "/junkdrawer/",
@@ -36213,9 +36216,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Canada in 2023, 37% of households with unwanted cellphones to dispose of still had them when interviewed. The corresponding figure for computers was 23%. Choose Depot or drop-off to see how the comparison changes. Each percentage uses households with that type to dispose of, and a household could report several actions."
+      "note": "Which had the higher drop-off rate in Canada in 2023? Pick TVs or cellphones to reveal 67% versus 33%, a gap of 34 percentage points. Each share uses households with that type to dispose of. Tap a result to see its survey record or compare both items over time."
     },
-    "task_label": "Which did households hang on to, old phones or computers?",
+    "task_label": "Were TVs or phones more likely to go to a drop-off centre?",
     "dataset": {
       "title": "Household disposal of unwanted electronics, 2011–2023",
       "section": "about",
@@ -36276,7 +36279,7 @@
   {
     "id": "dialback",
     "title": "Dial Back",
-    "description": "Explore Canadian radio listening by province, year and audience from 1999 to 2007. Turn the dial and guess the leading format.",
+    "description": "Tune through Canadian radio history from 1999 to 2007. Compare two audiences or play a quiz.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -36286,7 +36289,11 @@
       "Canadian history",
       "quiz",
       "CBC",
-      "listening time"
+      "listening time",
+      "radio quiz",
+      "radio formats",
+      "country music",
+      "compare provinces"
     ],
     "icon": "radio-tower",
     "url": "/dialback/",
@@ -36309,9 +36316,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Turn the year dial or use the arrow keys, then choose a format to see its history. In Saskatchewan, country stations took 39.7% of listening time in 1999 and 35.9% in 2007. Switch to Age groups for the separate national survey breakdown. A dash marks an absent observation. The CSV button downloads all years for the active table."
+      "note": "Turn the year dial or use the arrow keys to explore Canadian radio from 1999 to 2007. Choose Compare to put two provinces or two national audiences side by side. Pick a format, then jump to the closest or widest gap. Try Quiz for five rounds, or use Copy quiz link to challenge a friend to one question. The charts show each format’s share of radio listening time. A dash marks a missing entry. CSV downloads all years in the selected table."
     },
-    "task_label": "How big was country radio in Saskatchewan?",
+    "task_label": "Where did country radio get a bigger share of listening time?",
     "dataset": {
       "title": "Radio listening time by format, province and audience, 1999–2007",
       "section": "method",
@@ -36968,7 +36975,7 @@
   {
     "id": "parkencounters",
     "title": "Park Encounters",
-    "description": "Match two animals across Canada’s national parks. Flip between potential conflicts and staff hours to see who leads.",
+    "description": "Which animals took more staff time? Compare Parks Canada reports, spot a reversal or play a wildlife quiz.",
     "category": "places",
     "tags": [
       "Parks Canada",
@@ -36978,7 +36985,11 @@
       "animals",
       "conflict",
       "national parks",
-      "staff time"
+      "staff time",
+      "wildlife quiz",
+      "beaver",
+      "wolf",
+      "wildlife reports"
     ],
     "icon": "signpost-big",
     "url": "/parkencounters/",
@@ -37001,9 +37012,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick Elk and Grizzly Bear in 2024. Elk had more reports, 2,020 to 976. Switch to staff hours and grizzlies led by 555. Choose a row to bring a new species into the comparison. The quiz uses pairs with reported, unequal values."
+      "note": "Which took more staff time, beavers or wolves? In 2024 Parks Canada recorded 36 beaver reports and 98 wolf reports. Beavers took 386 staff hours and wolves took 208. Choose Find a reversal for another pair, then select a starred year to inspect the original records."
     },
-    "task_label": "Which animals keep Parks Canada staff busiest?",
+    "task_label": "Did beavers or wolves take more staff time?",
     "dataset": {
       "title": "Potential wildlife conflicts and staff hours by species, 2010–24",
       "section": "sources",
@@ -37106,7 +37117,7 @@
   {
     "id": "cashortap",
     "title": "Cash or Tap",
-    "description": "Guess how many purchases use cash. Switch from 100 checkouts to $100 spent and compare what Canadians carried in their wallets.",
+    "description": "Guess how often Canadians paid cash, compare two survey years or try your own checkouts.",
     "category": "money",
     "tags": [
       "Bank of Canada",
@@ -37116,7 +37127,10 @@
       "debit",
       "contactless",
       "wallet",
-      "ABM"
+      "ABM",
+      "payment diary",
+      "cash on hand",
+      "cash vs card"
     ],
     "icon": "wallet",
     "url": "/cashortap/",
@@ -37139,9 +37153,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select cash in 2025. It accounted for 17.9% of purchases and 9.6% of dollars. Flip between those measures, then choose a method to follow it across survey years. Open 2020 to see why the separate wallet figures have a gap."
+      "note": "Compare 2009 and 2025 in Then & now. Cash covered 53.7% of purchases in 2009 and 17.9% in 2025, while average cash on hand rose from $72 to $141 in current dollars. Try the nine-year guessing game or enter a few payments in My checkouts to compare your own mix."
     },
-    "task_label": "How often do Canadians pay with cash?",
+    "task_label": "Do Canadians carry more cash than they used to?",
     "dataset": {
       "title": "Canada’s Methods-of-Payment Survey shares and cash holdings, 2009–25",
       "section": "sources",

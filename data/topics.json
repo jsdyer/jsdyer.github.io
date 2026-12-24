@@ -5147,10 +5147,10 @@
       },
       {
         "tool": "junkdrawer",
-        "label": "Which did households hang on to, old phones or computers?",
-        "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
+        "label": "Were TVs or phones more likely to go to a drop-off centre?",
+        "help": "Compare cellphones with TVs, switch to a different pair or play five rounds. Pick a bar to check the survey year, household group and source row.",
         "preview": "junkdrawer",
-        "selection": "#device=phones&action=kept&year=2023&place=1"
+        "selection": "#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare"
       },
       {
         "tool": "daybudget",
@@ -5161,10 +5161,10 @@
       },
       {
         "tool": "dialback",
-        "label": "How big was country radio in Saskatchewan?",
-        "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
+        "label": "Where did country radio get a bigger share of listening time?",
+        "help": "In 2007 less than a percentage point separated Alberta and Nova Scotia. Turn the dial to find the closest year, then try a different format or compare age groups.",
         "preview": "dialback",
-        "selection": "#place=sk&year=2007&format=country"
+        "selection": "#place=ab&year=2007&format=country&vs=ns"
       },
       {
         "tool": "lastpayphone",
@@ -5175,9 +5175,9 @@
       },
       {
         "tool": "parkencounters",
-        "label": "Which animals keep Parks Canada staff busiest?",
-        "help": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
-        "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+        "label": "Did beavers or wolves take more staff time?",
+        "help": "Compare the number of reports with the hours Parks Canada staff logged. Look for stars where the two measures tell different stories, then try a new pair.",
+        "selection": "#a=Beaver&b=Wolf&year=2024&mode=hours",
         "preview": "parkencounters"
       },
       {
@@ -5196,9 +5196,9 @@
       },
       {
         "tool": "cashortap",
-        "label": "How often do Canadians pay with cash?",
-        "help": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
-        "selection": "#year=2025&mode=value",
+        "label": "Do Canadians carry more cash than they used to?",
+        "help": "Compare how often people used cash with how much they carried. Add a few of your own payments in My checkouts or try the sample receipt.",
+        "selection": "#year=2025&mode=volume&method=Cash&view=compare&from=2009",
         "preview": "cashortap"
       },
       {
@@ -5726,7 +5726,7 @@
   },
   "canadian-data-quiz": {
     "title": "Canadian data quiz night",
-    "intro": "Four guesses. One point each. See the public records behind each answer.",
+    "intro": "Pick a set of four questions. Earn a point for each right answer and see the public records behind it.",
     "tasks": [
       {
         "tool": "soldfor",
@@ -5801,6 +5801,79 @@
           "download": "StatCan ZIP",
           "url": "https://www150.statcan.gc.ca/n1/tbl/csv/45100104-eng.zip",
           "link": "Explore all six age groups in Day Budget"
+        }
+      },
+      {
+        "tool": "junkdrawer",
+        "label": "In 2023, which item did a larger share of Canadian households take to a drop-off centre?",
+        "selection": "#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare",
+        "help": "For households with a TV to get rid of, 67% used a depot or drop-off centre. For those with unwanted cellphones, it was 33%. Each percentage uses the households with that item to dispose of.",
+        "round": {
+          "category": "Old electronics",
+          "choices": [
+            "Cellphones",
+            "TVs"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · 38-10-0154-01 · rows 21,664 and 21,684",
+          "download": "Table ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip",
+          "link": "Compare electronics in Junk Drawer"
+        }
+      },
+      {
+        "tool": "dialback",
+        "label": "Where did country stations get a bigger share of radio listening time in 2007?",
+        "selection": "#place=ab&year=2007&format=country&vs=ns",
+        "help": "Nova Scotia edged out Alberta, 24.0% to 23.1% of radio listening time among people aged 12 and up. In 2003 the gap was just 0.2 percentage points.",
+        "round": {
+          "category": "On the radio",
+          "choices": [
+            "Nova Scotia",
+            "Alberta"
+          ],
+          "answer": 0,
+          "source": "Statistics Canada · 22-10-0099-01 · rows 1,178 and 1,256",
+          "download": "Table ZIP",
+          "url": "https://www150.statcan.gc.ca/n1/tbl/csv/22100099-eng.zip",
+          "link": "Turn back the years in Dial Back"
+        }
+      },
+      {
+        "tool": "parkencounters",
+        "label": "Which animal took more Parks Canada staff time in 2024?",
+        "selection": "#a=Beaver&b=Wolf&year=2024&mode=hours",
+        "help": "Beavers took 386 staff hours and wolves took 208. The order flips for potential conflict reports, with 36 for beavers and 98 for wolves. These totals describe staff work and reports. They can’t tell you the risk of an encounter.",
+        "round": {
+          "category": "Wildlife",
+          "choices": [
+            "Wolves",
+            "Beavers"
+          ],
+          "answer": 1,
+          "source": "Parks Canada · 2024 · rows 24 and 372",
+          "download": "Staff hours CSV",
+          "url": "https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/ad0d911c-7831-4c9b-b862-93236e88ce37/download/pca-hours-of-staff-time-by-species-2010-2024.csv",
+          "link": "Find other reversals in Park Encounters"
+        }
+      },
+      {
+        "tool": "cashortap",
+        "label": "Cash paid for 53.7% of purchases in 2009. What share did it cover in 2025?",
+        "selection": "#year=2025&mode=volume&method=Cash&view=compare&from=2009",
+        "help": "The share fell to 17.9%, exactly one third of its 2009 level at the published precision. Meanwhile, average cash on hand went from $72 to $141, before adjusting for inflation.",
+        "round": {
+          "category": "At the checkout",
+          "choices": [
+            "9.6%",
+            "35.8%",
+            "17.9%"
+          ],
+          "answer": 2,
+          "source": "Bank of Canada · MOP_PAYMENT_VOLUME_CASH · 2009 and 2025",
+          "download": "Purchase shares CSV",
+          "url": "https://www.bankofcanada.ca/valet/observations/group/METHODS_OF_PAYMENT_SURVEY_VOLUME_SHARES/csv",
+          "link": "Compare your checkouts in Cash or Tap"
         }
       }
     ]
