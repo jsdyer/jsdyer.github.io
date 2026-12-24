@@ -548,3 +548,19 @@ The original owner stats request returns the full counts. Append `&traffic=clear
 * `audience_days` holds daily totals for eligible tool loads. Separate sketches for unflagged loads, Canadian unflagged loads, selected access networks and their intersection use independently keyed positions per group and date. These counters contain no tool, time of day, provider or bot family. The next measured tool load or daily read clears previous days’ marks. Counts remain. The three narrower groups appear only on dates with at least five occupied positions each. Only Today includes IP estimates, withheld above 10% occupancy. Never add daily reach or overlapping groups. Never treat these segments as residential verification or a score for an individual.
 
 Run `node --test tests/cloudflare-{signals,bot-names}.test.mjs tests/{audience,admin-traffic-export}.test.mjs` after regeneration. Exercise both traffic filter settings in the Admin browser fixture. Deploy using the same binding and logging configuration as the existing visitor service.
+
+### Charity Flows import
+
+A private, read-only job can request a numbered page of active federal
+nonprofits with filing history, or the filings on a corporation number left
+out of the page scan. The Worker holds the existing ISED key. The importer
+uses a separate random bearer token in the Charity Flows repository secret
+`NONPROFIT_EXPORT_TOKEN`. This is for a trusted server job only. No visitor
+credentials or browser requests are supported. The importer publishes only
+allow-listed filing fields, never the raw response.
+
+To rotate, generate a fresh 32-byte random value encoded as 64 lowercase
+hex characters. Set the SHA-256 digest of those characters (no newline) in
+`nfpReaderDigest`, rebuild with `python3 scripts/sync_operations.py`, test,
+deploy the verified Worker and replace the Actions secret with the original
+64 characters through secure input. Test the importer before the next run.

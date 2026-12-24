@@ -1297,6 +1297,42 @@ async function pcTracking(request,env,origin,url) {
   }
 }
 
+// One private read-only capability for Charity Flows, separate from both
+// the public lookup and admin sessions. Never accept a caller-supplied URL.
+const nfpReaderDigest = '57ef031cab198779e00c27def830e077f034a5607079967a888729bdb2a8d04a';
+async function charityExport(request, env) {
+  const url = new URL(request.url);
+  const reply = (status) => new Response(null, {status,headers:{'Cache-Control':'private, no-store'}});
+  const key = (request.headers.get('Authorization') || '').match(/^Bearer ([a-f0-9]{64})$/);
+  if (!key || request.method !== 'GET' || request.headers.has('Origin') || url.search) return reply(403);
+  const hashed = new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(key[1])));
+  if (Array.from(hashed,x=>x.toString(16).padStart(2,'0')).join('') !== nfpReaderDigest) return reply(403);
+  if (!env.ISED_CORPORATIONS_API_KEY) return reply(503);
+  const page = /^\/exports\/charityflows\/page\/(0|[1-9]\d{0,2})$/.exec(url.pathname);
+  const id = /^\/exports\/charityflows\/corporation\/([1-9]\d{0,11})$/.exec(url.pathname);
+  if (!page && !id) return reply(404);
+  const suffix = id ? '/'+id[1]+'?include=filings' :
+    '?legislation=nfp&status=active&include=filings&pageSize=1000&page='+page[1];
+  try {
+    const response = await fetch('https://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/corporations'+suffix,{
+      redirect:'manual',headers:{
+        'Accept': 'application/json',
+        'Accept-Language':'en-CA','User-Agent':'CoolCode Charity Flows/1.0',
+        'user_key':env.ISED_CORPORATIONS_API_KEY
+      }
+    });
+    if (response.status !== 200) {
+      await response.body?.cancel();
+      return reply([401,403,404,429].includes(response.status)?response.status:502);
+    }
+    // Stream only this page to the importer. Strip all upstream cookies.
+    return new Response(response.body,{headers:{
+      'Cache-Control':'private, no-store, no-transform','X-Content-Type-Options':'nosniff',
+      'Content-Type':'application/json'
+    }});
+  } catch { return reply(502); }
+}
+
 
 /* Screen Places TMDb lookup. Root can inline this module after removing export keywords.
    Dispatch /api/screenplaces/* before the ordinary shared apiRoute plan.
@@ -4346,6 +4382,7 @@ export default {
     // A public hint for attribution only. It never affects access, quota or logging eligibility.
     const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
+    if (lookupPath.startsWith('/exports/charityflows/')) return charityExport(request,env);
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
       if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)

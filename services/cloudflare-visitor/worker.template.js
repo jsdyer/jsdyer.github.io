@@ -1219,6 +1219,7 @@ export default {
     // A public hint for attribution only. It never affects access, quota or logging eligibility.
     const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
+    if (lookupPath.startsWith('/exports/charityflows/')) return charityExport(request,env);
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
       if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)
