@@ -35591,5 +35591,139 @@
       "file": "data/ledger.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "junkdrawer",
+    "title": "Junk Drawer",
+    "description": "Open a drawer of unwanted electronics. Guess what Canadian households still had, dropped off, donated or sold, then compare survey years and places.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "households",
+      "environment",
+      "e-waste",
+      "recycling",
+      "disposal",
+      "reuse",
+      "donation",
+      "cellphones",
+      "computers",
+      "electronics",
+      "Statistics Canada",
+      "game"
+    ],
+    "icon": "package-search",
+    "url": "/junkdrawer/",
+    "source": "https://github.com/jsdyer/junkdrawer",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "In Canada in 2023, 37% of households with unwanted cellphones to dispose of still had them when interviewed. The corresponding figure for computers was 23%. Choose Depot or drop-off to see how the comparison changes. Each percentage uses households with that type to dispose of, and a household could report several actions."
+    },
+    "task_label": "Which did households hang on to, old phones or computers?",
+    "dataset": {
+      "title": "Household disposal of unwanted electronics, 2011–2023",
+      "section": "about",
+      "file": "data/households.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "daybudget",
+    "title": "Day Budget",
+    "description": "Build your own 24-hour day and compare it with the 2022 Canadian Time Use Survey by age, region and gender.",
+    "category": "explorers",
+    "tags": [
+      "Statistics Canada",
+      "Time Use Survey",
+      "2022",
+      "day planner",
+      "work",
+      "unpaid work",
+      "sleep",
+      "leisure",
+      "time budget"
+    ],
+    "icon": "moon-star",
+    "url": "/daybudget/",
+    "source": "https://github.com/jsdyer/daybudget",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s 2022 Time Use Survey reports daily averages and participation for people aged 15 and over in the ten provinces. Your editable day stays in this tab.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/daybudget/data/2022.json",
+          "path": [
+            "captured"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try a workday and switch paid work from Everyone to People who did it. The Canadian daily average changes from 3h 30m to 7h 48m because the first group also includes people who did no paid work that day. Choose an age and place to see both estimates, participation, confidence intervals and a group CSV."
+    },
+    "task_label": "Who spent more time on unpaid work than paid work?",
+    "dataset": {
+      "title": "Time use by age group, region and gender, 2022",
+      "section": "method",
+      "file": "data/2022.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "dialback",
+    "title": "Dial Back",
+    "description": "Explore Canadian radio listening by province, year and audience from 1999 to 2007. Turn the dial and guess the leading format.",
+    "category": "explorers",
+    "tags": [
+      "Statistics Canada",
+      "radio",
+      "music",
+      "broadcasting",
+      "Canadian history",
+      "quiz",
+      "CBC",
+      "listening time"
+    ],
+    "icon": "radio-tower",
+    "url": "/dialback/",
+    "source": "https://github.com/jsdyer/dialback",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada tables 22-10-0099-01 and 22-10-0100-01 report radio listening time by format for people aged 12 and up. Age breakdowns cover Canada only.",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/dialback/radio.json",
+          "path": [
+            "captured"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Turn the year dial or use the arrow keys, then choose a format to see its history. In Saskatchewan, country stations took 39.7% of listening time in 1999 and 35.9% in 2007. Switch to Age groups for the separate national survey breakdown. A dash marks an absent observation. The CSV button downloads all years for the active table."
+    },
+    "task_label": "How big was country radio in Saskatchewan?",
+    "dataset": {
+      "title": "Radio listening time by format, province and audience, 1999–2007",
+      "section": "method",
+      "file": "radio.json",
+      "format": "JSON"
+    }
   }
 ]

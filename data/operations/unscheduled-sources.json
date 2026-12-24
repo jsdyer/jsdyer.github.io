@@ -119,6 +119,10 @@
     "status": "edition",
     "reason": "Reviewed Public Accounts editions for loss reports and claims. Check recovery references and reconcile each annual claims file, including signed amounts and blank departments, before adding an edition."
   },
+  "daybudget": {
+    "status": "edition",
+    "reason": "A fixed edition of the 2022 Time Use Survey. Recheck age bands, activity totals, rounding and population definitions before adding another survey."
+  },
   "decadebox": {
     "status": "edition",
     "reason": "This 1995 edition pairs dated national charts and prices with selected station records. Review each source before extending it to another year."
@@ -126,6 +130,10 @@
   "dependencyxray": {
     "status": "live",
     "reason": "The tool compares supplied manifests and queries the OSV API on demand."
+  },
+  "dialback": {
+    "status": "edition",
+    "reason": "Two archived Statistics Canada tables end in 2007. Review geographic and audience coverage and format labels before adding other series."
   },
   "disasterdiary": {
     "status": "edition",
@@ -222,6 +230,10 @@
   "jobadcompare": {
     "status": "edition",
     "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together."
+  },
+  "junkdrawer": {
+    "status": "edition",
+    "reason": "Fixed 2011–2023 household survey edition. Review the device groups, disposal methods, geography and suppressed estimates before adding a new cycle."
   },
   "labelcompare": {
     "status": "live",

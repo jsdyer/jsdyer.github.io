@@ -40,12 +40,18 @@
       const dots = slug === 'testedshelf';
       const chart = byId('chart');
       chart.replaceChildren();
+      function formatValue(value) {
+        if (slug === 'daybudget') return value + ' min';
+        if (slug === 'junkdrawer') return value + '%';
+        if (slug === 'householdrewind' || slug === 'dialback') return value.toFixed(1) + '%';
+        if (slug === 'plateflip') return value.toFixed(2) + ' kg';
+        const plain = counts || dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows';
+        return (plain ? '' : '$') + value.toLocaleString('en-CA');
+      }
       names.forEach((name, i) => {
         const row = make('div');
         const label = make('div', name);
-        label.append(
-          make('strong', slug === 'householdrewind' ? values[i].toFixed(1) + '%' : slug === 'plateflip' ? values[i].toFixed(2) + ' kg' : (counts || dots || namesOnly || slug === 'evreceipts' || metric === 'Payment rows' ? '' : '$') + values[i].toLocaleString('en-CA')),
-        );
+        label.append(make('strong', formatValue(values[i])));
         row.append(label);
         if (!dots && !namesOnly) {
           const track = make('div');

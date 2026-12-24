@@ -838,5 +838,125 @@
         "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/2024-annual-report-en.pdf#page=6"
       ]
     ]
+  ],
+  [
+    "junkdrawer",
+    "Junk drawer",
+    "Statistics Canada · Canada · 2023",
+    "Where did unwanted electronics go?",
+    [
+      [
+        "Still had it",
+        [
+          "Cellphones",
+          "Computers"
+        ],
+        [
+          37,
+          23
+        ],
+        "Of households with that item to dispose of. More still had phones when interviewed. See 38100154.csv, rows 21,690 and 21,650.",
+        "Junk Drawer",
+        "#device=phones&action=kept&year=2023&place=1",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip"
+      ],
+      [
+        "Sent to a depot",
+        [
+          "Cellphones",
+          "Computers"
+        ],
+        [
+          33,
+          64
+        ],
+        "Of households with that item to dispose of. A drop-off tells us where the item went first. Its final fate is unknown. See 38100154.csv, rows 21,684 and 21,644.",
+        "Junk Drawer",
+        "#device=phones&action=depot&year=2023&place=1",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "daybudget",
+    "Day budget",
+    "Statistics Canada · Canada · 2022",
+    "How much of a day went to work?",
+    [
+      [
+        "Ages 35–44",
+        [
+          "Paid work",
+          "Unpaid work"
+        ],
+        [
+          300,
+          234
+        ],
+        "Daily averages across the whole age group, including weekends. Multiply the reported hours by 60. See 45100104.csv, rows 1,622 and 3,782.",
+        "Day Budget",
+        "#age=5&activity=5",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/45100104-eng.zip"
+      ],
+      [
+        "Ages 65+",
+        [
+          "Paid work",
+          "Unpaid work"
+        ],
+        [
+          36,
+          210
+        ],
+        "Daily averages across the whole age group, including weekends. Multiply the reported hours by 60. See 45100104.csv, rows 1,757 and 3,917.",
+        "Day Budget",
+        "#age=8&activity=5",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/45100104-eng.zip"
+      ]
+    ]
+  ],
+  [
+    "dialback",
+    "Radio dial",
+    "Statistics Canada · Share of radio time",
+    "How did listening habits change?",
+    [
+      [
+        "SK · Country",
+        [
+          "1999",
+          "2007"
+        ],
+        [
+          39.7,
+          35.9
+        ],
+        "Country music’s share of listening time among Saskatchewan listeners aged 12 and over. See 22100099.csv, vector v28465543.",
+        "Dial Back",
+        "#place=sk&year=2007&format=country",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/22100099-eng.zip"
+      ],
+      [
+        "Teens · Contemporary",
+        [
+          "1999",
+          "2007"
+        ],
+        [
+          42.4,
+          27.3
+        ],
+        "Contemporary stations’ share of radio time among Canadian teens aged 12 to 17. See 22100100.csv, vector v28465623.",
+        "Dial Back",
+        "#audience=teens&year=2007&format=contemporary",
+        "StatCan · ZIP",
+        "https://www150.statcan.gc.ca/n1/tbl/csv/22100100-eng.zip"
+      ]
+    ]
   ]
 ]

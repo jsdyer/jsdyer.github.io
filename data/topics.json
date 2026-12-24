@@ -2509,6 +2509,12 @@
           "slug": "sackville-river-salmon-counts",
           "label": "A flood, a fish ladder and a missing salmon count"
         }
+      },
+      {
+        "tool": "junkdrawer",
+        "label": "Which did households hang on to, old phones or computers?",
+        "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
+        "selection": "#device=phones&action=kept&year=2023&place=1"
       }
     ]
   },
@@ -4594,6 +4600,12 @@
         "label": "How long would Winamp take to download on dial-up?",
         "help": "Try the 4,565,928-byte Winamp file on a 56 kbps connection. Lower the efficiency or pick Netscape to see how much longer the line would be busy.",
         "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24"
+      },
+      {
+        "tool": "dialback",
+        "label": "How big was country radio in Saskatchewan?",
+        "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
+        "selection": "#place=sk&year=2007&format=country"
       }
     ]
   },
@@ -4841,6 +4853,12 @@
         "label": "Where does the tax deducted from a T4 appear?",
         "help": "Follow box 22 to the federal return, then look up the line in reverse. Check the tax year before using the reference.",
         "example": "line-43700/"
+      },
+      {
+        "tool": "daybudget",
+        "label": "Who spent more time on unpaid work than paid work?",
+        "help": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
+        "selection": "#age=5&activity=5"
       }
     ]
   },
@@ -4876,7 +4894,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 21 questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 24 questions from Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -5009,6 +5027,27 @@
         "label": "How often did TD’s senior office make a full or partial recommendation?",
         "help": "Compare two outcomes in TD’s annual reports. The office also closes files with no recommendation. These internal cases have a different scope from OBSI’s caseload.",
         "selection": "?view=internal&bank=td&year=2025"
+      },
+      {
+        "tool": "junkdrawer",
+        "label": "Which did households hang on to, old phones or computers?",
+        "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
+        "preview": "junkdrawer",
+        "selection": "#device=phones&action=kept&year=2023&place=1"
+      },
+      {
+        "tool": "daybudget",
+        "label": "Who spent more time on unpaid work than paid work?",
+        "help": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
+        "preview": "daybudget",
+        "selection": "#age=5&activity=5"
+      },
+      {
+        "tool": "dialback",
+        "label": "How big was country radio in Saskatchewan?",
+        "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
+        "preview": "dialback",
+        "selection": "#place=sk&year=2007&format=country"
       }
     ]
   },

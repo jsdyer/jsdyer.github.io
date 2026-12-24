@@ -169,6 +169,9 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'junkdrawer': 'Adapted from Statistics Canada, Table 38-10-0154-01. Each percentage refers to households with that type of item to dispose of.',
+    'daybudget': 'Adapted from Statistics Canada, Table 45-10-0104-01. Population averages in hours multiplied by 60.',
+    'dialback': 'Adapted from Statistics Canada, Table 22-10-0099-01. Shares of radio listening time for people aged 12 and over.',
     'usenetatlas': 'Big Eight group directories archived by ISC. Counts refer to names listed on each date.',
     'sharewareshelf': 'Internet Archive, Tucows software collection. Timing assumes a sustained line speed.',
     'browserwars': 'MDN Browser Compatibility Data (CC0). These illustrations use a modern browser.',

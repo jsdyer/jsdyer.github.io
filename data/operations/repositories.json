@@ -1533,6 +1533,12 @@
     ]
   },
   {
+    "repo": "jsdyer/daybudget",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/decadebox",
     "branch": "main",
     "workflows": [],
@@ -1580,6 +1586,12 @@
   },
   {
     "repo": "jsdyer/diagrambench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/dialback",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -3106,6 +3118,12 @@
       ".github/workflows/schedule-guard.yml",
       ".github/workflows/service-monitor.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/junkdrawer",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/labelcompare",

@@ -62,7 +62,10 @@ def check_sampler(browser, base):
             ('priceatlas/northern-food-basket/?a=iqaluit', '$741'),
             ('yesterdaysgroceries/#budget=1913', '$14.024'),
             ('charityflows/nonprofits/?corp=3574946', '$44,556,600'),
-            ('obsiledger/?view=internal&bank=td&year=2024', '1,009')
+            ('obsiledger/?view=internal&bank=td&year=2024', '1,009'),
+            ('junkdrawer/#device=phones&action=depot', '64%'),
+            ('daybudget/#age=8&activity=5', '210 min'),
+            ('dialback/#audience=teens&year=2007&format=contemporary', '27.3%')
         ], 14):
             page.select_option('#br-choice', str(i))
             page.locator('#br-toggle button').nth(1).click()

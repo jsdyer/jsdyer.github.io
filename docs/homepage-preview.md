@@ -552,7 +552,7 @@ a stopped centre and the shared experiment after deployment.
 
 ## Buried in the reports
 
-The [homepage explorer](https://coolcode.ca/buried/) and [illustrated guide](https://coolcode.ca/topics/buried-in-the-reports/) open the same 21 examples. The dated extracts in `data/v2-buried.json` work offline. Each comparison has its own link to the tool and the original publication. A change to the underlying edition needs a new review of the chart values, captions, record links and gallery captures.
+The [homepage explorer](https://coolcode.ca/buried/) and [illustrated guide](https://coolcode.ca/topics/buried-in-the-reports/) open the same 24 examples. The dated extracts in `data/v2-buried.json` work offline. Each comparison has its own link to the tool and the original publication. A change to the underlying edition needs a new review of the chart values, captions, record links and gallery captures.
 
 For the December 2026 selection, check CRTC Individuals rows 2671 and 5640, Surrey PDF pages 129 (2024) and 132 (2025), the 50 USB charger samples from 2023–24 and Public Accounts CSV rows 11475 and 12391. For Crown Claims, check the 417 personal property rows and two Federal Indian Boarding Homes Class Action rows against the signed amounts in the 2025–26 file. The dashboard compares cumulative recoveries across reports. Never sum them. Preserve the distinction between an alert and a recall. Use the projects’ reviewed snapshots and run the homepage browser checks at phone width after editing.
 
@@ -561,3 +561,5 @@ For the auction comparison, check records 3926 and 3037 in the July–December 2
 For the fresh fruit comparison, use the May 28, 2026 edition of Statistics Canada table 32-10-0054-01, vectors v108963 and v109592, before loss adjustments. For CIRA, check both columns on printed page 4 of the audited 2026 statements. Keep other income separate from revenue and count the sale gain only once.
 
 Use Statistics Canada tables 11-10-0216-01, 98-10-0504-01 and 35-10-0193-01 for the household, arrival and fire examples. The Banff file uses both header lines when counting CSV records. Its two sites cover different observation windows. Preserve the comparison within each window. Each chart carries its record numbers, original file and selected view.
+
+For Junk Drawer, compare only households with the indicated device to dispose of (38-10-0154-01). For Day Budget, multiply each daily population average in hours by 60 (45-10-0104-01). Dial Back uses shares of listening time in the provincial and national audience tables (22-10-0099-01 and 22-10-0100-01). Keep ages and geographies separate. The chart notes give the original CSV rows or vectors. Test both buttons and their deep links when updating any of these examples.

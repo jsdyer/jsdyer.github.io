@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -5321,6 +5321,42 @@
       "description": "Compare Amazon with eBay in the same year. Look at how each company recorded revenue before interpreting the gap. Then try Webvan to see how a loss can exceed sales.",
       "action": "Read the accounts",
       "alt": "For every US$100 of revenue in 2000, Amazon lost $51.10 and eBay earned $11.19. The comparison distinguishes sales from marketplace revenue."
+    },
+    {
+      "id": "junkdrawer",
+      "group": "play",
+      "kind": "compare",
+      "href": "/junkdrawer/#device=phones&action=kept&year=2023&place=1",
+      "image": "junkdrawer.webp",
+      "project": "Junk Drawer",
+      "title": "Which did households hang on to, old phones or computers?",
+      "description": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
+      "action": "Open the drawer",
+      "alt": "Canadian households still holding the item they had to get rid of in 2023, 37% for cellphones and 23% for computers."
+    },
+    {
+      "id": "daybudget",
+      "group": "play",
+      "kind": "compare",
+      "href": "/daybudget/#age=5&activity=5",
+      "image": "daybudget.webp",
+      "project": "Day Budget",
+      "title": "Who spent more time on unpaid work than paid work?",
+      "description": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
+      "action": "Build a day",
+      "alt": "Daily averages for Canadians aged 35 to 44 in 2022, 300 minutes of paid work and 234 minutes of unpaid work."
+    },
+    {
+      "id": "dialback",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/dialback/#place=sk&year=2007&format=country",
+      "image": "dialback.webp",
+      "project": "Dial Back",
+      "title": "How big was country radio in Saskatchewan?",
+      "description": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
+      "action": "Tune the radio",
+      "alt": "Country stations took 39.7% of Saskatchewan radio listening time in 1999 and 35.9% in 2007."
     }
   ]
 }
