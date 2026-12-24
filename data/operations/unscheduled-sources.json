@@ -167,10 +167,6 @@
     "status": "edition",
     "reason": "The main collection is the named December 2015 NYPL archive with two selected Library of Congress examples."
   },
-  "evreceipts": {
-    "status": "edition",
-    "reason": "This fixed March–November 2026 comparison uses one cumulative EVAP file. Reconcile monthly revisions and request definitions before changing the edition or examples."
-  },
   "explainthelight": {
     "status": "live",
     "reason": "Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
@@ -338,10 +334,6 @@
   "platesolvelab": {
     "status": "live",
     "reason": "The examples are dated receipts. Visitors can import their own or submit an explicit live solve."
-  },
-  "publicservicepulse": {
-    "status": "edition",
-    "reason": "The 2024 Public Service Employee Survey aligns selected questions across four waves. Verify question wording, scoring and suppression codes before adding a survey."
   },
   "pwncheck-kanon": {
     "status": "live",

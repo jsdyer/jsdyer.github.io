@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-24T07:38:46+00:00",
+  "checked_at": "2026-12-24T07:45:58+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 503,
+  "catalogue_tools": 517,
   "public_repositories": 524,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 494,
+  "listed_source_repositories": 508,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -548,28 +548,10 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "campusshift",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
-      "repo": "claimqueue",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "courtclock",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "dayincanada",
@@ -578,46 +560,16 @@
       "reviewed_at": "2026-12-13"
     },
     {
-      "repo": "defencebench",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
-      "repo": "dentalreach",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
       "repo": "donair-pizza",
       "status": "personal-or-business-site",
       "reason": "Independent recipe and fan site published at donairpizza.com.",
       "reviewed_at": "2026-11-27"
     },
     {
-      "repo": "droughtclock",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
-      "repo": "erhours",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
       "repo": "firstestimate",
       "status": "template",
       "reason": "Unused template. Release Receipt and Data Drawer already explore GDP revisions.",
       "reviewed_at": "2026-12-13"
-    },
-    {
-      "repo": "flockwatch",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "funapps-ca",
@@ -656,46 +608,16 @@
       "reviewed_at": "2026-11-28"
     },
     {
-      "repo": "megawattqueue",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "overflowatlas",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
-      "repo": "paymentrail",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
-      "repo": "populationledger",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
-    },
-    {
       "repo": "public-apis",
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "shelternights",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
     },
     {
       "repo": "slash-access",
@@ -708,12 +630,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "toxicitytrends",
-      "status": "pending-integration",
-      "reason": "Separate project created from the browser tool template and awaiting its own catalogue release.",
-      "reviewed_at": "2026-12-24"
     }
   ],
   "stale_exclusions": [],

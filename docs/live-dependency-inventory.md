@@ -161,6 +161,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | rainbarrel | - | - | Replays a local copy of daily rain. Roof area and water demand are calculated in the browser. |
 | rebateroutes | - | - | Saved RebateHub directory checked weekly alongside separately reviewed program guides. Links open official program pages. |
 | recipemath | recipemath | - | USDA food records |
+| renewalbench | - | - | Mortgage scenarios run locally. The arrears comparison reads saved metropolitan and provincial series from CMHC’s quarterly Equifax tables. |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
 | repairreceipt | - | - | Repair quotes, costs and service life comparisons stay in the browser. A link can prefill two public energy ratings. The iFixit finder links to the original site. Only the check results are saved. |
 | researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. The Japanese title comparison reads a separate weekly CiNii Research sample. |

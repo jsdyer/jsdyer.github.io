@@ -55,6 +55,7 @@
   frame.src = '/metrics/bridge.html';
   document.body.appendChild(frame);
   send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
+  /*HOME_START*/
   if (!home) return;
 
   function measureFeatured(grid) {
@@ -90,6 +91,8 @@
   if (!grid) return;
   if (grid.dataset.featuredReady === 'true') measureFeatured(grid);
   else grid.addEventListener('coolcode:featured-ready', () => measureFeatured(grid), {once:true});
+
+  /*HOME_END*/
 
   // Only these public data tools participate in error reporting. Map locations back to
   // published source files; never forward exception messages, arbitrary paths or stacks.

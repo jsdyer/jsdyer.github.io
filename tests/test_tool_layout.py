@@ -46,6 +46,9 @@ class SharedLayout(unittest.TestCase):
         self.assertIn("New records", combined)
         self.assertIn('tools.filter(id=>!["noticeguide","pwncheck-kanon"].includes(id))', combined)
         self.assertIn("countToolEvent", combined)
+        self.assertIn("measureFeatured", counter)
+        self.assertNotIn("measureFeatured", combined)
+        self.assertIn("monitorPublicErrors", combined)
         self.assertNotIn("countToolEvent", ui)
         for folder in ("directory", "facts"):
             self.assertEqual((self.root / folder / "index.html").read_text().count("/assets/page-views.js"), 1)

@@ -4624,7 +4624,7 @@
   {
     "id": "violationsheet",
     "title": "Violation Sheet",
-    "description": "Explore police-reported crime across Canada. Compare local trends with provincial or territorial rates, or compare all 13 regions in one year.",
+    "description": "Compare police-reported crime across Canada by police service, province or territory. Explore motor vehicle theft, shoplifting and extortion in metro areas.",
     "category": "places",
     "tags": [
       "canada",
@@ -4638,7 +4638,11 @@
       "territories",
       "crime rates",
       "property crime",
-      "vehicle theft"
+      "vehicle theft",
+      "shoplifting",
+      "extortion",
+      "metro crime",
+      "auto theft"
     ],
     "icon": "gavel",
     "url": "/violationsheet/",
@@ -4647,8 +4651,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "cadence": "Weekly",
-      "detail": "Statistics Canada tables 35-10-0178 through 35-10-0185 supply annual incident counts and rates per 100,000 for 12 offence groups, including historical reporting areas.",
+      "cadence": "Annual source editions, checked weekly",
+      "detail": "Statistics Canada tables 35-10-0177 through 35-10-0185 supply annual police-reported incident counts and rates for metropolitan areas, regions and local police services.",
       "probes": [
         {
           "label": "Extract",
@@ -4673,13 +4677,21 @@
           ],
           "precision": "minute",
           "value": "2026-12-23 20:41 UTC"
+        },
+        {
+          "label": "Metro series checked",
+          "url": "https://coolcode.ca/violationsheet/data/metros.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
     "readme": {
-      "note": "Try Halifax property crime or Toronto vehicle theft. The solid line follows your selection and the dashed line shows its province or territory. Open the annual table for exact counts. Compare all 13 regions for any year further down. Gaps mean a rate was unavailable."
+      "note": "Try Halifax property crime or Toronto vehicle theft. The solid line follows your selection and the dashed line shows its province or territory. Open the annual table for exact counts. Compare all 13 regions for any year further down. Open Metro crime trends to compare vehicle theft, shoplifting and extortion across police-defined metropolitan areas. Gaps mean a rate was unavailable."
     },
-    "task_label": "Canadian Police-Reported Crime Rates by Province, Territory and Local Service",
+    "task_label": "Canadian Police-Reported Crime Trends",
     "result_directory": {
       "path": "areas/",
       "title": "Police-reported crime by province and territory"
@@ -4700,6 +4712,10 @@
       {
         "path": "areas/yt/",
         "title": "Yukon police-reported crime rates"
+      },
+      {
+        "path": "metros/",
+        "title": "Compare police-reported crime by metro area"
       }
     ]
   },
@@ -7749,7 +7765,11 @@
       "collision statistics",
       "Sheet Harbour",
       "Lower Sackville",
-      "Cole Harbour"
+      "Cole Harbour",
+      "Surrey",
+      "extortion",
+      "repeat victims",
+      "shots fired"
     ],
     "icon": "scroll-text",
     "url": "/dispatchledger/",
@@ -7786,6 +7806,21 @@
             "end"
           ],
           "value": "2024-01–2026-06"
+        },
+        {
+          "label": "Surrey reports checked",
+          "url": "https://coolcode.ca/dispatchledger/data/surrey.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "Surrey records"
+          },
+          "count": 3
         }
       ]
     },
@@ -7793,7 +7828,7 @@
     "readme": {
       "note": "Open Same period in two reports to see where Halifax changed a count. Select either figure to check its PDF page. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour. The separate Surrey archive shows 43 repeat victims among 88 victims through December 13, 2026. The 163 reports are a different count."
     },
-    "task_label": "Halifax Police Calls, Traffic Tickets and District Rates",
+    "task_label": "Halifax Police Reports and Surrey Extortion Statistics",
     "result_directory": {
       "path": "results/",
       "title": "Halifax police reports explained"
@@ -7810,6 +7845,10 @@
       {
         "path": "results/district-rates/",
         "title": "Why do two tables give different totals for Sheet Harbour?"
+      },
+      {
+        "path": "surrey/",
+        "title": "Surrey extortion reports by year"
       }
     ]
   },
@@ -12698,7 +12737,7 @@
   {
     "id": "metroeconomy",
     "title": "Metro Economy",
-    "description": "Compare employment and unemployment across Canadian metropolitan areas and see how their labour markets changed.",
+    "description": "Compare Canadian metro labour markets. Explore summer jobs for ages 15–24 by province, year and student status.",
     "category": "money",
     "tags": [
       "Statistics Canada",
@@ -12709,7 +12748,10 @@
       "Halifax",
       "Vancouver",
       "participation rate",
-      "population growth"
+      "population growth",
+      "summer jobs",
+      "students",
+      "youth"
     ],
     "icon": "chart-candlestick",
     "url": "/metroeconomy/",
@@ -12718,7 +12760,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s Labour Force Survey provides monthly, seasonally adjusted three-month averages for seven labour market indicators.",
+      "detail": "Statistics Canada provides adjusted three-month metro averages and separate unadjusted May–August rates by province and student status.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -12746,6 +12788,14 @@
             "through"
           ],
           "value": "2011-01–2026-11"
+        },
+        {
+          "label": "Student series checked",
+          "url": "https://coolcode.ca/metroeconomy/data/summer.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
@@ -12756,9 +12806,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. Share a comparison or download its monthly values."
+      "note": "Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. In Summer jobs, compare August across years for returning students in Canada and New Brunswick. Check employment and participation alongside unemployment."
     },
-    "task_label": "Canadian City Employment and Unemployment Comparison",
+    "task_label": "Canadian Metro Labour Markets and Summer Student Jobs",
     "result_directory": {
       "path": "cities/",
       "title": "Canadian employment and unemployment by metro area"
@@ -12767,6 +12817,10 @@
       {
         "title": "Vancouver unemployment rate and employment statistics",
         "path": "cities/933/"
+      },
+      {
+        "path": "summer/",
+        "title": "Summer jobs by province and student status"
       }
     ]
   },
@@ -13798,7 +13852,7 @@
   {
     "id": "borderpulse",
     "title": "Border Pulse",
-    "description": "Check Canada-bound waits, compare local hours and seasons, and explore monthly traffic into Canada and the U.S.",
+    "description": "Check Canada-bound waits and historical crossing patterns. Compare Canadian residents’ return trips from the U.S. by month and mode.",
     "category": "places",
     "tags": [
       "border",
@@ -13816,7 +13870,13 @@
       "historical Canadian border waits",
       "Peace Arch",
       "border office hours",
-      "Q1 2020 hourly waits"
+      "Q1 2020 hourly waits",
+      "U.S. travel",
+      "Canadian return trips",
+      "boycott",
+      "Statistics Canada",
+      "same-day",
+      "overnight travel"
     ],
     "icon": "history",
     "url": "/borderpulse/",
@@ -13825,8 +13885,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CBSA publishes Canada-bound waits and office services. Separate archives cover hourly waits in 2010–2019 and separately in Q1 2020, monthly service-standard percentages in 2019–2025, Canadian land entries in 2018–2025 and U.S. inbound counts in 1996–2026.",
-      "cadence": "Border waits every 30 minutes. Historical pattern files use fixed editions. CBSA office directory refreshed manually.",
+      "detail": "CBSA publishes Canada-bound waits and office services. Separate archives cover hourly waits in 2010–2019 and separately in Q1 2020, monthly service-standard percentages in 2019–2025, Canadian land entries in 2018–2025 and U.S. inbound counts in 1996–2026. Statistics Canada separately reports Canadian residents’ monthly U.S. return trips.",
+      "cadence": "Border waits every 30 minutes. Historical pattern files use fixed editions. CBSA office directory refreshed manually. Canadian return trips checked monthly.",
       "probes": [
         {
           "url": "https://coolcode.ca/borderpulse/data/current.json",
@@ -13844,14 +13904,29 @@
           },
           "value": "2026-12-24 07:26 UTC",
           "count": 29
+        },
+        {
+          "label": "Return trips checked",
+          "url": "https://coolcode.ca/borderpulse/trips/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "series"
+            ],
+            "unit": "travel series"
+          },
+          "count": 186
         }
       ]
     },
     "readme": {
-      "note": "Open Service standards to compare August at Douglas (Peace Arch) across years. The percentages describe time meeting a standard. Use Waits by hour for historical delays in minutes, Wait reports for recent conditions and the office directory for schedules."
+      "note": "Open Service standards to compare August at Douglas (Peace Arch) across years. The percentages describe time meeting a standard. Use Waits by hour for historical delays in minutes, Wait reports for recent conditions and the office directory for schedules. In U.S. return trips, choose a month and compare Ontario or another entry region with 2019, 2024 and the prior year. Check the same-day and overnight rows separately. Each return is counted, even if one person crosses several times."
     },
     "sync_manifest": true,
-    "task_label": "Explore Canadian Border Waits by Crossing and Date",
+    "task_label": "Canadian Border Waits and U.S. Return Trips",
     "result_directory": {
       "path": "offices/",
       "title": "Canadian border office hours and services",
@@ -13875,6 +13950,10 @@
       {
         "path": "offices/1003/",
         "title": "Peace Bridge office hours and services"
+      },
+      {
+        "path": "trips/",
+        "title": "Did trips to the U.S. return to previous levels?"
       }
     ]
   },
@@ -18310,7 +18389,7 @@
   {
     "id": "renewalbench",
     "title": "Renewal Bench",
-    "description": "Compare Canadian fixed mortgage offers, monthly payments and the cost of switching lenders. Check how an early sale affects fees and cash back.",
+    "description": "Compare Canadian fixed mortgage offers, payments and switching costs. Explore quarterly mortgage arrears in a separate historical view.",
     "category": "money",
     "tags": [
       "mortgage",
@@ -18324,7 +18403,13 @@
       "cash back mortgage",
       "break penalty",
       "clawback",
-      "mortgage transfer costs"
+      "mortgage transfer costs",
+      "CMHC",
+      "Equifax",
+      "delinquency",
+      "arrears",
+      "mortgages past due",
+      "90 days"
     ],
     "icon": "wallet",
     "url": "/renewalbench/",
@@ -18332,14 +18417,32 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Your fixed-rate quotes, cash back conditions and prepayment charges are calculated in this tab. No live lender rates are used."
+      "mode": "mixed",
+      "detail": "Offers are calculated locally. A separate historical comparison uses CMHC’s quarterly mortgage delinquency publication based on Equifax Canada data.",
+      "probes": [
+        {
+          "label": "Arrears checked",
+          "url": "https://coolcode.ca/renewalbench/arrears/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "areas"
+            ],
+            "unit": "areas"
+          },
+          "count": 45
+        }
+      ],
+      "cadence": "Monthly check for arrears"
     },
     "readme": {
-      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate. Try the switching calculator with a sale after payment 23. Renewing at 4.39% costs $518.06 less than switching to 4.19%. Advance to payment 24, when the fictional $1,500 cash back becomes yours to keep. Switching now costs $1,045.12 less. Replace the example fees with written amounts. Clear a break charge to see which dates need a lender quote."
+      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate. Try the switching calculator with a sale after payment 23. Renewing at 4.39% costs $518.06 less than switching to 4.19%. Advance to payment 24, when the fictional $1,500 cash back becomes yours to keep. Switching now costs $1,045.12 less. Replace the example fees with written amounts. Clear a break charge to see which dates need a lender quote. Open Mortgage arrears to compare the past-due share in your area with Canada and the same quarter in 2019 and 2025. Each basis point of change corresponds to one mortgage per 10,000. This comparison stays separate from your private quotes."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Mortgage Renewal Calculator",
+    "task_label": "Mortgage Renewal Scenarios and Reported Arrears",
     "use_cases": [
       {
         "title": "What Does an Extra $100 per Mortgage Payment Save?",
@@ -18348,6 +18451,10 @@
       {
         "path": "switching-costs.html",
         "title": "Should I switch mortgage lenders if I might sell?"
+      },
+      {
+        "path": "arrears.html",
+        "title": "Mortgage arrears by area"
       }
     ],
     "project_sitemap": true
@@ -26476,7 +26583,7 @@
   {
     "id": "respiratoryseasons",
     "title": "Respiratory Seasons",
-    "description": "Compare flu, RSV and COVID-19 lab trends across Canada. Match each week with PHAC hospital reports or explore peaks in earlier seasons.",
+    "description": "Compare flu, RSV and COVID-19 lab trends across Canada. Explore a separate history of measles cases by week of rash onset.",
     "category": "explorers",
     "tags": [
       "health",
@@ -26492,7 +26599,10 @@
       "coronavirus",
       "SARS-CoV-2",
       "hospital surveillance",
-      "CNISP"
+      "CNISP",
+      "measles",
+      "rash onset",
+      "epidemiological week"
     ],
     "icon": "activity",
     "url": "/respiratoryseasons/",
@@ -26501,7 +26611,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "PHAC FluWatch+ laboratory reports by province and territory. Completed seasons use archived releases. A separately dated snapshot shows newer weeks when available. National hospital rates come from PHAC’s separately dated CNISP reports.",
+      "detail": "PHAC FluWatch+ laboratory reports by province and territory. Completed seasons use archived releases. A separately dated snapshot shows newer weeks when available. National hospital rates come from PHAC’s separately dated CNISP reports. Measles counts come from PHAC’s separate weekly case reports.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -26544,6 +26654,14 @@
           },
           "value": "2026-12-19 15:36 UTC",
           "count": 122
+        },
+        {
+          "label": "Measles checked",
+          "url": "https://coolcode.ca/respiratoryseasons/data/measles.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
@@ -26557,7 +26675,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Canada and a week. Compare positive tests with hospital patients per 1,000 admissions. Open Recent weeks to see each source’s reporting dates. Select a chart week and see influenza, RSV and COVID-19 together. Show all regions to compare the same week nationwide. Each rate opens both regional trends on that week, with test counts and the change in percentage points. Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons. Open the BC influenza revision example. Compare the same week in two saved copies of the provisional figures. A revised week can have more detections and a lower percentage when the number of tests grows faster."
+      "note": "Choose Canada and a week. Compare positive tests with hospital patients per 1,000 admissions. Open Recent weeks to see each source’s reporting dates. Select a chart week and see influenza, RSV and COVID-19 together. Show all regions to compare the same week nationwide. Each rate opens both regional trends on that week, with test counts and the change in percentage points. Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons. Open the BC influenza revision example. Compare the same week in two saved copies of the provisional figures. A revised week can have more detections and a lower percentage when the number of tests grows faster. On the separate measles page, compare the first 49 epidemiological weeks of 2025 and 2026. The weekly provincial and territorial total excludes two international visitors included in the 2026 national case history."
     },
     "use_cases": [
       {
@@ -26579,9 +26697,13 @@
       {
         "path": "results/british-columbia-influenza-peaks/",
         "title": "When did Influenza peak in British Columbia?"
+      },
+      {
+        "path": "measles/",
+        "title": "Measles reports by province and week"
       }
     ],
-    "task_label": "Compare flu, RSV and COVID-19 trends with hospital reports"
+    "task_label": "Canadian Flu, RSV, COVID-19 and Measles Trends"
   },
   {
     "id": "vacancywindow",
@@ -27589,7 +27711,10 @@
       "Prince Edward Island",
       "Yukon",
       "Northwest Territories",
-      "Nunavut"
+      "Nunavut",
+      "food insecurity",
+      "Canadian Income Survey",
+      "economic families"
     ],
     "icon": "map",
     "url": "/foodaccessatlas/",
@@ -27598,8 +27723,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "GeoBC supplies the weekly B.C. directory. Selected contacts elsewhere have individually dated reviews of provider and referral pages.",
-      "cadence": "Checked weekly.",
+      "detail": "GeoBC supplies the weekly B.C. directory. Selected contacts elsewhere have individually dated reviews of provider and referral pages. A separate Statistics Canada table shows food insecurity estimates by economic family type.",
+      "cadence": "Weekly directory check. Monthly food insecurity table check.",
       "probes": [
         {
           "label": "B.C. food bank directory checked",
@@ -27615,6 +27740,14 @@
           },
           "value": "2026-12-22",
           "count": 100
+        },
+        {
+          "label": "Food insecurity checked",
+          "url": "https://coolcode.ca/foodaccessatlas/data/insecurity.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
@@ -27638,6 +27771,10 @@
       {
         "path": "places/okanagan/",
         "title": "Okanagan food bank contacts"
+      },
+      {
+        "path": "food-insecurity/",
+        "title": "How common is food insecurity?"
       }
     ],
     "dataset": {
@@ -27648,9 +27785,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a province or territory and search by community. Try Halifax for a food bank and a second call to a province-wide referral line. Choose Nova Scotia and search an unlisted community to see the referral even without a matching pantry. The weekly provincial feed covers British Columbia. Selected numbers elsewhere include meal programs and referral lines, each with a dated source. Call before visiting and use the national locator for communities missing from the list."
+      "note": "Choose a province or territory and search by community. Try Halifax for a food bank and a second call to a province-wide referral line. Choose Nova Scotia and search an unlisted community to see the referral even without a matching pantry. The weekly provincial feed covers British Columbia. Selected numbers elsewhere include meal programs and referral lines, each with a dated source. Call before visiting and use the national locator for communities missing from the list. The survey comparison is separate. In 2024, 44.4% of people in one-parent families in Canada lived in food-insecure households, compared with 24.0% of all people. Quality letters travel with each estimate."
     },
-    "task_label": "Canadian Food Banks, Meal Programs and Referrals"
+    "task_label": "Food Bank Contacts and Food Insecurity Estimates"
   },
   {
     "id": "pickupday",
@@ -32088,7 +32225,13 @@
       "federal departments",
       "workplace",
       "mental health",
-      "work-life balance"
+      "work-life balance",
+      "job cuts",
+      "workforce adjustment",
+      "WFA",
+      "public service layoffs",
+      "Treasury Board",
+      "career transition"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/publicservicepulse/",
@@ -32114,11 +32257,27 @@
           },
           "value": "2026-12-17",
           "count": 112
+        },
+        {
+          "label": "Workforce tables checked",
+          "url": "https://coolcode.ca/publicservicepulse/workforce/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "workforce rows"
+          },
+          "count": 42
         }
-      ]
+      ],
+      "cadence": "Weekly check for workforce tables"
     },
     "sync_manifest": true,
-    "task_label": "Federal employee survey results by department",
+    "task_label": "Federal Employee Survey and Workforce Reductions",
     "dataset": {
       "title": "Positive responses by federal organization, question and survey year",
       "file": "survey-2024.json",
@@ -32127,7 +32286,13 @@
     },
     "readme": {
       "note": "Compare work-life support at the Canada Revenue Agency with the public service overall. In 2024, 70% at the agency agreed they had support to balance work and personal life, down from 86% in 2022–23. Open Stress to see how the answer scale changes, or search all questions and download the matching histories. In Workforce reductions, select a department and check each notification phase. Compare positions targeted, filled positions entering a formal process and estimated letters. A letter indicates possible impact and does not count a layoff."
-    }
+    },
+    "use_cases": [
+      {
+        "path": "workforce.html",
+        "title": "Federal workforce reductions and notification letters"
+      }
+    ]
   },
   {
     "id": "foodlabledger",
@@ -34779,7 +34944,13 @@
       "BEV",
       "PHEV",
       "Transport Canada",
-      "leases"
+      "leases",
+      "China",
+      "quota",
+      "vehicle imports",
+      "registrations",
+      "Global Affairs Canada",
+      "assembly"
     ],
     "icon": "receipt-text",
     "url": "/evreceipts/",
@@ -34804,20 +34975,77 @@
           },
           "value": "2026-12-22",
           "count": 105451
+        },
+        {
+          "label": "Quota and registrations checked",
+          "url": "https://coolcode.ca/evreceipts/quota.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
-      ]
+      ],
+      "cadence": "Weekly check for quota and registrations"
     },
     "sync_manifest": true,
     "readme": {
       "note": "Compare British Columbia with Nova Scotia. Tesla Model Y leads in B.C. with 2,791 requests. Toyota Prius PHEV leads in Nova Scotia with 168. Try Lease or choose a bar to see that model by month and find its CSV records. In the China import quota panel, switch to Running total to see how both periods contribute to the annual figure."
     },
-    "task_label": "Compare EV Incentive Requests by Province and Model",
+    "task_label": "EV Incentives, Assembly Regions and Import Quotas",
     "dataset": {
       "title": "EVAP requests grouped by model and recipient region, March–November 2026",
       "section": "method",
       "file": "records.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "paymentrail",
+    "title": "Payment Rail",
+    "description": "Look up Canadian Real-Time Rail participants. Check settlement roles, directory changes and separate evidence for sending and receiving money.",
+    "category": "money",
+    "tags": [
+      "Real-Time Rail",
+      "instant payments",
+      "Payments Canada",
+      "banking",
+      "Interac",
+      "KOHO",
+      "settlement",
+      "Wealthsimple"
+    ],
+    "icon": "wallet",
+    "url": "/paymentrail/",
+    "source": "https://github.com/jsdyer/paymentrail",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Payments Canada lists system participants and settlement roles. Separately dated provider notices describe customer access.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/paymentrail/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "participants"
+          },
+          "count": 8
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search for KOHO or institution number 706. Compare its settlement role with the dated product notice for sending and receiving. Use the edition selector to check when a name or role first appeared."
+    },
+    "task_label": "Real-Time Rail Participants and Customer Access"
   },
   {
     "id": "shipcheck",
@@ -35725,5 +35953,617 @@
       "file": "radio.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "claimqueue",
+    "title": "Claim Queue",
+    "description": "Compare Canadian refugee claim intake, finalizations and pending cases by month. Explore protection outcomes by reporting period and country of alleged persecution.",
+    "category": "explorers",
+    "tags": [
+      "IRB",
+      "refugee protection",
+      "claims",
+      "Immigration and Refugee Board",
+      "asylum",
+      "intake",
+      "finalizations",
+      "backlog"
+    ],
+    "icon": "landmark",
+    "url": "/claimqueue/",
+    "source": "https://github.com/jsdyer/claimqueue",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "The Immigration and Refugee Board publishes monthly case volumes and separate year-to-date outcome tables by country of alleged persecution.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/claimqueue/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "months"
+          },
+          "count": 25
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select November 2026 and compare year-to-date intake with finalizations. The pending figure is the balance at month end. Use the separate country table to see how the Board classified completed protection claims."
+    },
+    "task_label": "Canadian Refugee Claim Backlog and Decisions"
+  },
+  {
+    "id": "droughtclock",
+    "title": "Drought Clock",
+    "description": "Compare drought history in two Canadian communities. Find the longest dry spells and see how this month compares with earlier years.",
+    "category": "explorers",
+    "tags": [
+      "Canadian Drought Monitor",
+      "AAFC",
+      "drought",
+      "abnormally dry",
+      "weather history",
+      "agriculture",
+      "rainfall",
+      "soil moisture",
+      "dry spells"
+    ],
+    "icon": "map",
+    "url": "/droughtclock/",
+    "source": "https://github.com/jsdyer/droughtclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Monthly Canadian Drought Monitor maps from Agriculture and Agri-Food Canada, sampled at GeoNames community points. Coverage varies by place and month.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/droughtclock/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "places"
+            ],
+            "unit": "places"
+          },
+          "count": 15169
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "In November 2026, the Kamloops point had been in moderate or worse drought for 18 consecutive months, starting in June 2025. Kelowna’s longest observed run through that edition was 23 months, from September 2022 to July 2024. Try the severe threshold to see which months still qualify. A blank background cell has no assigned dry class. A dash means the map is unavailable, outside the frame or explicitly unanalysed there."
+    },
+    "task_label": "Canadian Drought History by Community"
+  },
+  {
+    "id": "campusshift",
+    "title": "Campus Shift",
+    "description": "Compare Canadian and international enrolments by college or university. Explore a separate history of study permit holders at each designated school.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "study permits",
+      "international students",
+      "university",
+      "college",
+      "IRCC",
+      "Cégep",
+      "Statistics Canada",
+      "enrolment",
+      "student cap",
+      "Conestoga",
+      "Kwantlen",
+      "Cape Breton"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/campusshift/",
+    "source": "https://github.com/jsdyer/campusshift",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada table 37-10-0232-01 reports fall program enrolments. IRCC publishes separate counts of study permit holders by designated learning institution.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/campusshift/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "institutions"
+            ],
+            "unit": "schools"
+          },
+          "count": 249
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a school and two fall terms to see whether Canadian enrolment gains covered an international decline. Switch to the province view to find other schools with a similar pattern. In the separate IRCC chart, compare the same month across years to avoid treating a partial year as a full year."
+    },
+    "task_label": "Canadian and International Enrolment by School"
+  },
+  {
+    "id": "megawattqueue",
+    "title": "Megawatt Queue",
+    "description": "Compare Alberta data centre power requests by month, project and stage. See which dates changed, which projects were cancelled and where load contracts were reported.",
+    "category": "explorers",
+    "tags": [
+      "Alberta",
+      "data centres",
+      "AI",
+      "energy",
+      "electricity",
+      "AESO",
+      "grid connections",
+      "megawatts",
+      "data centres under review",
+      "load contracts",
+      "cancellations"
+    ],
+    "icon": "server",
+    "url": "/megawattqueue/",
+    "source": "https://github.com/jsdyer/megawattqueue",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "AESO monthly connection lists track Alberta data load projects from November 2024. Separate Phase 1 allocation figures come from AESO’s Large Load Projects page.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/megawattqueue/queue.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare Greenlight and Keephills in August and September 2026. Both 115 MW Keephills steps switch to dates under review. Check the separate Phase 1 allocation, then use Find cancellations to see which requests AESO explicitly closed."
+    },
+    "task_label": "Alberta Data Centre Power Requests"
+  },
+  {
+    "id": "erhours",
+    "title": "ER Hours",
+    "description": "Compare emergency department closure hours across Nova Scotia and explore archived service notices from Saskatchewan and B.C.’s Interior.",
+    "category": "explorers",
+    "tags": [
+      "emergency department",
+      "ER closures",
+      "Nova Scotia",
+      "Saskatchewan",
+      "Interior Health",
+      "hospitals",
+      "temporary closures",
+      "scheduled hours"
+    ],
+    "icon": "activity",
+    "url": "/erhours/",
+    "source": "https://github.com/jsdyer/erhours",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Nova Scotia posts annual closure hours. Saskatchewan Health Authority and B.C. Interior Health notices show announced disruptions and may change.",
+      "cadence": "Twice daily",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/erhours/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Digby General Hospital reported 3,923.8 temporary closure hours in 2023–24, up from 2,779.5 a year earlier. Change the facility or pick a year to see the difference between temporary and scheduled closures. The Saskatchewan and B.C. archives show announcements only. They cannot establish actual closure times or tell you where to go for care."
+    },
+    "task_label": "Emergency Department Closures and Service Notices"
+  },
+  {
+    "id": "defencebench",
+    "title": "Defence Bench",
+    "description": "Convert a share of Canada’s GDP to dollars. Compare core defence and broader security scenarios across years using official annual GDP.",
+    "category": "explorers",
+    "tags": [
+      "defence",
+      "GDP",
+      "Canada",
+      "NATO",
+      "core spending",
+      "Parliamentary Budget Officer",
+      "security",
+      "budget",
+      "calculator"
+    ],
+    "icon": "percent",
+    "url": "/defencebench/",
+    "source": "https://github.com/jsdyer/defencebench",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada annual GDP at current prices anchors scenarios. The Parliamentary Budget Officer’s February 2026 report supplies the reference assumptions.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/defencebench/gdp.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose “2035 shares” and switch to “Core only”. The dollar total falls while the gap stays the same because both sides drop the same 1.5 percentage points. Select another GDP year to see what that gap would have meant then."
+    },
+    "task_label": "Defence Spending as a Share of Canadian GDP"
+  },
+  {
+    "id": "dentalreach",
+    "title": "Dental Reach",
+    "description": "See how many Canadian Dental Care Plan members used their coverage. Compare provinces, territories and age groups with Canada.",
+    "category": "explorers",
+    "tags": [
+      "CDCP",
+      "Canadian Dental Care Plan",
+      "provincial",
+      "dental coverage",
+      "approved claims",
+      "Health Canada",
+      "oral health",
+      "seniors",
+      "dentists",
+      "Canada"
+    ],
+    "icon": "hand-heart",
+    "url": "/dentalreach/",
+    "source": "https://github.com/jsdyer/dentalreach",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Canada reports Canadian Dental Care Plan enrolment, members with approved claims and participating providers.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/dentalreach/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "regions"
+            ],
+            "unit": "regions"
+          },
+          "count": 12
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a benefit period and a province to compare its share of members with an approved claim against Canada. Age groups are nationwide. The current benefit period allows less time to use coverage than a completed one. The archive looks for the same reporting month one year earlier."
+    },
+    "task_label": "Canadian Dental Care Plan Coverage and Use"
+  },
+  {
+    "id": "populationledger",
+    "title": "Population Ledger",
+    "description": "See how Canada’s population and its non-permanent resident count changed together. Compare any two quarters across provinces and territories.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "population growth",
+      "IRCC",
+      "immigration",
+      "migration",
+      "non-permanent residents",
+      "temporary residents",
+      "NPR",
+      "Statistics Canada",
+      "levels plan",
+      "quarterly"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/populationledger/",
+    "source": "https://github.com/jsdyer/populationledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada publishes quarterly population estimates, non-permanent resident counts and migration flows. IRCC publishes annual targets.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/populationledger/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "regions"
+            ],
+            "unit": "regions"
+          },
+          "count": 14
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Pick a region and two dates. The first chart shows everyone living there, and the second shows non-permanent residents within that total. The lines use separate scales. Scroll down for a breakdown by status, then choose a quarter of migration activity. IRCC’s national targets are shown separately."
+    },
+    "task_label": "Population Change, Migration and Immigration Targets"
+  },
+  {
+    "id": "toxicitytrends",
+    "title": "Toxicity Trends",
+    "description": "Compare quarterly opioid and stimulant harms by region. See how deaths, hospital stays, emergency visits and EMS responses changed, with separate B.C. call counts.",
+    "category": "explorers",
+    "tags": [
+      "overdose",
+      "opioids",
+      "stimulants",
+      "poisonings",
+      "PHAC",
+      "emergency department",
+      "ambulance",
+      "BCEHS"
+    ],
+    "icon": "activity",
+    "url": "/toxicitytrends/",
+    "source": "https://github.com/jsdyer/toxicitytrends",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Infobase reports counts and crude rates where available. BC Emergency Health Services publishes annual community call volumes.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/toxicitytrends/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "published cells"
+          },
+          "count": 5528
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Pick a province and switch from opioids to stimulants to see which outcomes are reported. Compare the same quarter in prior years, then look up Langley in the separate B.C. paramedic call series."
+    },
+    "task_label": "Opioid and Stimulant Harms by Quarter"
+  },
+  {
+    "id": "overflowatlas",
+    "title": "Overflow Atlas",
+    "description": "Explore Winnipeg’s combined sewer overflows, rainfall and estimated wastewater share. Look up individual systems in Canada’s federal reports.",
+    "category": "explorers",
+    "tags": [
+      "sewers",
+      "overflow",
+      "Winnipeg",
+      "rainfall",
+      "runoff",
+      "wastewater",
+      "environment",
+      "ECCC",
+      "combined sewers"
+    ],
+    "icon": "map-pin",
+    "url": "/overflowatlas/",
+    "source": "https://github.com/jsdyer/overflowatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Winnipeg’s model estimates annual overflow volumes. Federal reports show how many combined sewer points discharged at each reporting system.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/overflowatlas/overflows.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare Winnipeg in 2022 and 2025. Switch between volume, event count and precipitation. In the federal search, try Abercorn in 2019 and 2020 to see the distinction between an unknown count and a reported zero."
+    },
+    "task_label": "Sewer Overflows and Discharge Points"
+  },
+  {
+    "id": "flockwatch",
+    "title": "Flock Watch",
+    "description": "Track bird flu detections at Canadian premises by week. Compare seasons, provinces and flock types, then check the control zone records.",
+    "category": "explorers",
+    "tags": [
+      "avian influenza",
+      "bird flu",
+      "CFIA",
+      "poultry",
+      "premises",
+      "PCZ",
+      "animal health",
+      "Canada"
+    ],
+    "icon": "radar",
+    "url": "/flockwatch/",
+    "source": "https://github.com/jsdyer/flockwatch",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canadian Food Inspection Agency records of infected premises, dates and control zone orders, saved with each observed revision.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/flockwatch/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "premises"
+          },
+          "count": 717
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Across the first 25 complete weeks of 2026–27, the December 23 CFIA table recorded 62 infected premises in Canada. The same span in 2025–26 had 96. Select British Columbia, change the cutoff or open a record for order and quarantine changes. Count premises IDs, never birds or human cases."
+    },
+    "task_label": "Avian Influenza Detections by Province and Week"
+  },
+  {
+    "id": "shelternights",
+    "title": "Shelter Nights",
+    "description": "Find Toronto nights when warming centres or shelters filled up. Compare use on cold nights by season, service, sector and capacity type.",
+    "category": "explorers",
+    "tags": [
+      "Toronto",
+      "warming centre",
+      "overnight shelter",
+      "homelessness",
+      "weather",
+      "capacity",
+      "winter",
+      "rooms"
+    ],
+    "icon": "landmark",
+    "url": "/shelternights/",
+    "source": "https://github.com/jsdyer/shelternights",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Toronto reports daily service occupancy. Environment and Climate Change Canada supplies hourly temperatures at Toronto City Centre.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/shelternights/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "nights"
+          },
+          "count": 2182
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select December 22, 2026 to compare 83 occupied warming spaces with two published capacity figures. Switch to family shelter rooms to see why beds and rooms need separate denominators. Choose a temperature band to compare equivalent nights across winters."
+    },
+    "task_label": "Toronto Shelter Occupancy on Cold Nights"
+  },
+  {
+    "id": "courtclock",
+    "title": "Court Clock",
+    "description": "Compare the median duration of completed adult criminal cases with the number that took more than a year. Explore offences and reporting jurisdictions.",
+    "category": "explorers",
+    "tags": [
+      "court delays",
+      "Jordan",
+      "criminal courts",
+      "median days",
+      "offences",
+      "Statistics Canada",
+      "elapsed time",
+      "court cases"
+    ],
+    "icon": "gavel",
+    "url": "/courtclock/",
+    "source": "https://github.com/jsdyer/courtclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s adult criminal court survey reports elapsed time from first appearance to final decision. Reporting coverage varies.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/courtclock/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-24",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "comparison rows"
+          },
+          "count": 16044
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution."
+    },
+    "task_label": "Adult Criminal Case Duration by Jurisdiction and Offence"
   }
 ]

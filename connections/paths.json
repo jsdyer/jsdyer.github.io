@@ -312,7 +312,8 @@
     "disclosureatlas",
     "contractpatterns",
     "expensereceipt",
-    "cloud-ledger"
+    "cloud-ledger",
+    "defencebench"
   ],
   "Look for public contracts": [
     "bidwindow",
@@ -684,7 +685,8 @@
     "waternotice",
     "beachsheet",
     "lakeprofiles",
-    "riverpulse"
+    "riverpulse",
+    "overflowatlas"
   ],
   "Check marine conditions": [
     "oceanobservatory",
@@ -823,7 +825,8 @@
     "gridpulse",
     "gridreceipt",
     "tariffbench",
-    "sunledger"
+    "sunledger",
+    "megawattqueue"
   ],
   "Estimate car ownership costs": [
     "carbench",
@@ -942,13 +945,15 @@
   "Prepare to study in Canada": [
     "tuitiontrail",
     "processinghistory",
-    "movebench"
+    "movebench",
+    "campusshift"
   ],
   "Plan an immigration application": [
     "drawledger",
     "processinghistory",
     "presencedays",
-    "lmiatrail"
+    "lmiatrail",
+    "populationledger"
   ],
   "Work out dates and deadlines": [
     "holidayclock",
@@ -988,19 +993,22 @@
   "Compare federal benefits, cheques and service targets": [
     "paperchequetrail",
     "servicepromise",
-    "benefitcalendar"
+    "benefitcalendar",
+    "dentalreach"
   ],
   "Explore how payments work": [
     "payments",
     "registrationcheck",
     "bankfamily",
-    "paperchequetrail"
+    "paperchequetrail",
+    "paymentrail"
   ],
   "Explore health services and hospital data": [
     "doctorcompass",
     "waitatlas",
     "carehomeatlas",
-    "respiratoryseasons"
+    "respiratoryseasons",
+    "erhours"
   ],
   "Check a health product": [
     "dincompare",
@@ -1401,5 +1409,40 @@
     "dialback",
     "charttimemachine",
     "streaminghistory"
+  ],
+  "Compare dry spells with river levels and weather": [
+    "droughtclock",
+    "riverpulse",
+    "weatherarchive",
+    "harvestcompare"
+  ],
+  "Follow asylum claims and changes in population": [
+    "claimqueue",
+    "populationledger",
+    "processinghistory"
+  ],
+  "Explore harm from toxic drugs and pressure on emergency services": [
+    "toxicitytrends",
+    "erhours",
+    "waitatlas"
+  ],
+  "Check shelter demand during cold weather": [
+    "shelternights",
+    "weatherarchive",
+    "foodaccessatlas"
+  ],
+  "Explore police reports and criminal case timelines": [
+    "courtclock",
+    "violationsheet",
+    "dispatchledger"
+  ],
+  "Follow infectious diseases in people and flocks": [
+    "flockwatch",
+    "respiratoryseasons"
+  ],
+  "Compare enrolment and the summer job market": [
+    "campusshift",
+    "metroeconomy",
+    "tuitiontrail"
   ]
 }

@@ -64,6 +64,7 @@ const toolList = [
   "calendarrepair",
   "cameracabinet",
   "campcalendar",
+  "campusshift",
   "canadaanalytics",
   "canadaboard",
   "canadapulse",
@@ -92,6 +93,7 @@ const toolList = [
   "cityglow",
   "civiclookup",
   "civicrevision",
+  "claimqueue",
   "clamcounter",
   "clamground",
   "clockchanges",
@@ -110,6 +112,7 @@ const toolList = [
   "contractpatterns",
   "cordcutbench",
   "corporateghosts",
+  "courtclock",
   "cratershelf",
   "crossingcam",
   "crossingrecord",
@@ -121,6 +124,8 @@ const toolList = [
   "dawnchorus",
   "daybudget",
   "decadebox",
+  "defencebench",
+  "dentalreach",
   "dependencyxray",
   "depotfinder",
   "deviceledger",
@@ -144,6 +149,7 @@ const toolList = [
   "drawledger",
   "drifttracks",
   "drivecohort",
+  "droughtclock",
   "dutycheck",
   "eclipseatlas",
   "edge-map",
@@ -151,6 +157,7 @@ const toolList = [
   "elevatordiary",
   "enforcementledger",
   "ephemeraatlas",
+  "erhours",
   "eventradar",
   "evidencelab",
   "evreceipts",
@@ -171,6 +178,7 @@ const toolList = [
   "fireorigin",
   "firstonline",
   "flightweather",
+  "flockwatch",
   "flybyfiles",
   "foodaccessatlas",
   "foodlabledger",
@@ -269,6 +277,7 @@ const toolList = [
   "measuredhere",
   "mediaechoes",
   "meetbytime",
+  "megawattqueue",
   "memberledger",
   "mergerdiary",
   "metermath",
@@ -304,6 +313,7 @@ const toolList = [
   "orbitalcensus",
   "otherworldnames",
   "outagescope",
+  "overflowatlas",
   "packagepulse",
   "packet-detour",
   "packetpocket",
@@ -317,6 +327,7 @@ const toolList = [
   "patchsignal",
   "patentattic",
   "paygrid",
+  "paymentrail",
   "payments",
   "pdfsigning",
   "petitionpulse",
@@ -337,6 +348,7 @@ const toolList = [
   "plumediary",
   "podcastroute",
   "pollutantledger",
+  "populationledger",
   "portwindow",
   "postmarkplaces",
   "powerreturn",
@@ -413,6 +425,7 @@ const toolList = [
   "sessionharbour",
   "setlistatlas",
   "sharewareshelf",
+  "shelternights",
   "shieldcheck",
   "shipcheck",
   "shipwrecks",
@@ -468,6 +481,7 @@ const toolList = [
   "torrentlens",
   "townheritage",
   "toxic-ground",
+  "toxicitytrends",
   "trackerxray",
   "tradelicence",
   "trademarktrail",
@@ -2959,7 +2973,7 @@ async function restoredOwner(request, db) {
   }
 }
 
-const trafficRepositories = new Set(["abuse-kit", "abusepulse", "accessreceipt", "accountcheck", "achievementatlas", "addresschronicle", "afterthevote", "aidatlas", "aircheckdiary", "airpair", "algorithmwatch", "analogbench", "anycastcompass", "apiarchaeology", "applianceplate", "arcadechronicle", "arrivalclock", "arttimeline", "asn-canada", "atip", "atipdecisions", "atipmetrics", "atippopularity", "atlanticdial", "atlas-canada", "auroratrace", "backbonecompare", "backgrounddose", "backupledger", "ballothistory", "ballparkdiary", "bankfamily", "bankrates", "basketmath", "bcplacenames", "beachsheet", "benchmarkwalk", "benefitcalendar", "bidwindow", "bikecounts", "billclock", "blockedorgone", "bookgraveyard", "boomerang-meter", "borderpulse", "brandtrail", "breachledger", "bricktimeline", "bridgeledger", "briefings", "broadbandatlas", "browserreceipt", "browserwars", "budgetmirror", "buildingreport", "buoybench", "burstboard", "businessbench", "businesssurvival", "calendarrepair", "cameracabinet", "campcalendar", "canadaanalytics", "canadaboard", "canadapulse", "canadian78s", "cancon-atlas", "canopycensus", "carbench", "cardchronicle", "cardreceipt", "carecompass", "carehomeatlas", "ccts-ledger", "census-lens", "certtrail", "channelbooks", "channelqueue", "chargegaps", "charityflows", "charttimemachine", "chartwatch", "chirproom", "chordsteps", "cinematrail", "circuitbench", "citycheques", "cityglow", "civiclookup", "civicrevision", "clamcounter", "clamground", "clockchanges", "clockdrift", "cloud-ledger", "coalbelow", "collectorcatalogue", "collisionledger", "colocheck", "committeereceipt", "commonslens", "composediff", "consolechronicle", "consultationwatch", "contaminatedplaces", "contractpatterns", "cordcutbench", "corporateghosts", "cratershelf", "crossingcam", "crossingrecord", "crownlosses", "crtcfile", "datadrawer", "datasetdiff", "datasetexplorer", "dawnchorus", "daybudget", "decadebox", "dependencyxray", "depotfinder", "deviceledger", "diagrambench", "dialback", "dincompare", "disasterdiary", "disclosureatlas", "dispatchledger", "distropilot", "dnslens", "dockdiary", "doctorcompass", "documenttrail", "domain-biography", "domainalmanac", "domainsales", "donairafterdark", "donationradar", "dotcomledger", "drawledger", "drifttracks", "drivecohort", "dutycheck", "eclipseatlas", "edge-map", "eidesk", "elevatordiary", "enforcementledger", "ephemeraatlas", "eventradar", "evidencelab", "evreceipts", "expensereceipt", "explainthelight", "exploitgraveyard", "exportneighbours", "federal-property-atlas", "federalcompetitions", "fedifootprint", "feedharbour", "ferrycountss", "ferryrecord", "filingdelta", "fineprintledger", "fireballledger", "firefootprints", "fireorigin", "firstonline", "flightweather", "flybyfiles", "foodaccessatlas", "foodlabledger", "foodlicence", "forecastreceipt", "forgottenplaces", "formatshift", "fossilneighbours", "fraudpulse", "freenet-echo", "fsaprofile", "fuelwindow", "fxreceipt", "gamblingregulatorwatch", "gateclock", "gc-domain-graveyard", "gc-subdomain-watch", "gearautopsy", "ghostlinks", "glacierledger", "govdatagaps", "governmentmemory", "govgrade", "govtrackercensus", "granttrail", "grid-dark", "gridpulse", "gridreceipt", "halifaxnext", "halifaxtimelens", "hansardlines", "harbournow", "hardwarebench", "harvestcompare", "hauntatlas", "headerautopsy", "headlinevault", "heatbench", "herringshore", "hiddenwater", "highwayframe", "holidayclock", "hosted-where", "hotspotledger", "householdrewind", "housing-pulse", "iceweeks", "illusionlab", "importtrail", "inflation-basket", "insolvencyatlas", "inspectiontrail", "internetbills", "internetgraveyard", "ipsnapshot", "ispreportcard", "ix-ledger", "jobadcompare", "jsdyer.github.io", "junkdrawer", "labelcompare", "labnextdoor", "lakeprofiles", "langleychanges", "langleytrades", "lastmilepercentile", "lastrefill", "launchledger", "lawdelta", "libraryperks", "libraryworkbench", "licencestreets", "lightkeeper", "lmiatrail", "lobbytrail", "lockprofile", "lostcode", "magneticnorth", "mailhistory", "mailpath", "mainstreetcensus", "malwarelineage", "manualshelf", "mapeditions", "maplegarage", "maplehosting", "maplelabel", "maplephish", "marinenames", "marketshadows", "marketweekend", "masspeaks", "mealreceipt", "measurebench", "measuredhere", "mediaechoes", "meetbytime", "memberledger", "mergerdiary", "metermath", "metroeconomy", "midwayatlas", "mimecabinet", "ministersays", "mintmarks", "missionmedia", "moneyplayground", "movebench", "municipalballot", "museumatlas", "museumdrawer", "mushroomcalendar", "namesforget", "namewaves", "nasa", "nightfinder", "noticegarage", "noticeguide", "observatoryatlas", "obsiledger", "occurrenceatlas", "oceanobservatory", "offshorerecords", "oicdiary", "oldnews-oddities", "onionpulse", "opendatagraveyard", "openingdiary", "openseed", "orbitalcensus", "otherworldnames", "outagescope", "packagepulse", "packetpocket", "pantryprices", "paperchequetrail", "parcelbench", "parkingledger", "parkingtimeline", "parkready", "parkvisits", "patchsignal", "patentattic", "paygrid", "payments", "pdfsigning", "petitionpulse", "petnamewaves", "phishintel", "photolab", "pickupday", "pinballyears", "pipeda-findings", "pipepulse", "plancost", "planehere", "planetpapers", "plantatlas", "plaskettplates", "plateflip", "platesolvelab", "plumediary", "podcastroute", "pollutantledger", "portwindow", "postmarkplaces", "powerreturn", "prairiegrain", "prefixdiary", "presencedays", "priceatlas", "prizepaths", "processinghistory", "programshelf", "projectimpact", "publicartatlas", "publicservicepulse", "puzzlepress", "pwncheck-kanon", "quakeecho", "queryconfessional", "queryplan", "rackexpiry", "radarscenes", "radarscope", "radioid", "radonregions", "railcrossings", "rainbarrel", "rangeledger", "rebateroutes", "recallradar", "recipemath", "recreationatlas", "registrarwatch", "registrationcheck", "releasereceipt", "renewalbench", "renewalboard", "rentaldesk", "repairreceipt", "researchgrants", "researchledger", "respiratoryseasons", "restroomreach", "retrocomputerstore", "returnledger", "rfctrail", "rinkweather", "riverpulse", "roadplanhistory", "roadpulse", "routearchaeologist", "routemirror", "rpkiguard", "salestax", "salmonlines", "sameflight", "sanctionsledger", "saraatlas", "satpasses", "scamtrace", "scanreceipt", "schoolcompass", "schoolhouseledger", "schoolorbus", "sciencearcade", "scorecard", "screencredits", "screenplaces", "screenradar", "screensaver", "seabusclock", "selfhostfinder", "servicepromise", "sessionharbour", "setlistatlas", "sharewareshelf", "shieldcheck", "shipcheck", "shipwrecks", "shopfrontdiary", "shortagediary", "sightlines", "signalrelics", "signalwalk", "skilloverlap", "skyarchive", "skygeometry", "sliptoline", "slowweb", "snowcourses", "soldfor", "sparecycles", "spectrum-explorer", "spectrumatlas", "spillledger", "splittab", "springclock", "stampshelf", "starlisten", "stationkit", "statusledger", "stillplayable", "stormtracks", "strangeskies", "streamatlas", "streaminghistory", "streetnamesakes", "streetworkdiary", "strikewatch", "subscriptionaudit", "sunledger", "sunshineledger", "surplus-crown", "takedown-watcher", "tariffbench", "tariffxray", "telecompulse", "terminalpulse", "testedshelf", "tfsaroom", "tickercheck", "tide-and-dark", "tidedial", "tidereceipt", "torontofireplates", "torrentlens", "townheritage", "toxic-ground", "trackerxray", "tradelicence", "trademarktrail", "trailglass", "transferwindow", "transitreceipt", "translationdesk", "translink", "trawldeck", "tripbrief", "tuitiontrail", "unexplainedfiles", "unreleased", "usenetatlas", "vacancywindow", "violationsheet", "voterecord", "wagewindow", "waitatlas", "warningreplay", "waternotice", "waterrights", "watershedjourney", "weatherarchive", "weatherwindow", "webhistory", "welllayers", "whichbin", "wikitrails", "winterroadcalendar", "wordtimeline", "wordweave", "workplacesafety", "wrongdoings", "yesterdaysgroceries"]);
+const trafficRepositories = new Set(["abuse-kit", "abusepulse", "accessreceipt", "accountcheck", "achievementatlas", "addresschronicle", "afterthevote", "aidatlas", "aircheckdiary", "airpair", "algorithmwatch", "analogbench", "anycastcompass", "apiarchaeology", "applianceplate", "arcadechronicle", "arrivalclock", "arttimeline", "asn-canada", "atip", "atipdecisions", "atipmetrics", "atippopularity", "atlanticdial", "atlas-canada", "auroratrace", "backbonecompare", "backgrounddose", "backupledger", "ballothistory", "ballparkdiary", "bankfamily", "bankrates", "basketmath", "bcplacenames", "beachsheet", "benchmarkwalk", "benefitcalendar", "bidwindow", "bikecounts", "billclock", "blockedorgone", "bookgraveyard", "boomerang-meter", "borderpulse", "brandtrail", "breachledger", "bricktimeline", "bridgeledger", "briefings", "broadbandatlas", "browserreceipt", "browserwars", "budgetmirror", "buildingreport", "buoybench", "burstboard", "businessbench", "businesssurvival", "calendarrepair", "cameracabinet", "campcalendar", "campusshift", "canadaanalytics", "canadaboard", "canadapulse", "canadian78s", "cancon-atlas", "canopycensus", "carbench", "cardchronicle", "cardreceipt", "carecompass", "carehomeatlas", "ccts-ledger", "census-lens", "certtrail", "channelbooks", "channelqueue", "chargegaps", "charityflows", "charttimemachine", "chartwatch", "chirproom", "chordsteps", "cinematrail", "circuitbench", "citycheques", "cityglow", "civiclookup", "civicrevision", "claimqueue", "clamcounter", "clamground", "clockchanges", "clockdrift", "cloud-ledger", "coalbelow", "collectorcatalogue", "collisionledger", "colocheck", "committeereceipt", "commonslens", "composediff", "consolechronicle", "consultationwatch", "contaminatedplaces", "contractpatterns", "cordcutbench", "corporateghosts", "courtclock", "cratershelf", "crossingcam", "crossingrecord", "crownlosses", "crtcfile", "datadrawer", "datasetdiff", "datasetexplorer", "dawnchorus", "daybudget", "decadebox", "defencebench", "dentalreach", "dependencyxray", "depotfinder", "deviceledger", "diagrambench", "dialback", "dincompare", "disasterdiary", "disclosureatlas", "dispatchledger", "distropilot", "dnslens", "dockdiary", "doctorcompass", "documenttrail", "domain-biography", "domainalmanac", "domainsales", "donairafterdark", "donationradar", "dotcomledger", "drawledger", "drifttracks", "drivecohort", "droughtclock", "dutycheck", "eclipseatlas", "edge-map", "eidesk", "elevatordiary", "enforcementledger", "ephemeraatlas", "erhours", "eventradar", "evidencelab", "evreceipts", "expensereceipt", "explainthelight", "exploitgraveyard", "exportneighbours", "federal-property-atlas", "federalcompetitions", "fedifootprint", "feedharbour", "ferrycountss", "ferryrecord", "filingdelta", "fineprintledger", "fireballledger", "firefootprints", "fireorigin", "firstonline", "flightweather", "flockwatch", "flybyfiles", "foodaccessatlas", "foodlabledger", "foodlicence", "forecastreceipt", "forgottenplaces", "formatshift", "fossilneighbours", "fraudpulse", "freenet-echo", "fsaprofile", "fuelwindow", "fxreceipt", "gamblingregulatorwatch", "gateclock", "gc-domain-graveyard", "gc-subdomain-watch", "gearautopsy", "ghostlinks", "glacierledger", "govdatagaps", "governmentmemory", "govgrade", "govtrackercensus", "granttrail", "grid-dark", "gridpulse", "gridreceipt", "halifaxnext", "halifaxtimelens", "hansardlines", "harbournow", "hardwarebench", "harvestcompare", "hauntatlas", "headerautopsy", "headlinevault", "heatbench", "herringshore", "hiddenwater", "highwayframe", "holidayclock", "hosted-where", "hotspotledger", "householdrewind", "housing-pulse", "iceweeks", "illusionlab", "importtrail", "inflation-basket", "insolvencyatlas", "inspectiontrail", "internetbills", "internetgraveyard", "ipsnapshot", "ispreportcard", "ix-ledger", "jobadcompare", "jsdyer.github.io", "junkdrawer", "labelcompare", "labnextdoor", "lakeprofiles", "langleychanges", "langleytrades", "lastmilepercentile", "lastrefill", "launchledger", "lawdelta", "libraryperks", "libraryworkbench", "licencestreets", "lightkeeper", "lmiatrail", "lobbytrail", "lockprofile", "lostcode", "magneticnorth", "mailhistory", "mailpath", "mainstreetcensus", "malwarelineage", "manualshelf", "mapeditions", "maplegarage", "maplehosting", "maplelabel", "maplephish", "marinenames", "marketshadows", "marketweekend", "masspeaks", "mealreceipt", "measurebench", "measuredhere", "mediaechoes", "meetbytime", "megawattqueue", "memberledger", "mergerdiary", "metermath", "metroeconomy", "midwayatlas", "mimecabinet", "ministersays", "mintmarks", "missionmedia", "moneyplayground", "movebench", "municipalballot", "museumatlas", "museumdrawer", "mushroomcalendar", "namesforget", "namewaves", "nasa", "nightfinder", "noticegarage", "noticeguide", "observatoryatlas", "obsiledger", "occurrenceatlas", "oceanobservatory", "offshorerecords", "oicdiary", "oldnews-oddities", "onionpulse", "opendatagraveyard", "openingdiary", "openseed", "orbitalcensus", "otherworldnames", "outagescope", "overflowatlas", "packagepulse", "packetpocket", "pantryprices", "paperchequetrail", "parcelbench", "parkingledger", "parkingtimeline", "parkready", "parkvisits", "patchsignal", "patentattic", "paygrid", "paymentrail", "payments", "pdfsigning", "petitionpulse", "petnamewaves", "phishintel", "photolab", "pickupday", "pinballyears", "pipeda-findings", "pipepulse", "plancost", "planehere", "planetpapers", "plantatlas", "plaskettplates", "plateflip", "platesolvelab", "plumediary", "podcastroute", "pollutantledger", "populationledger", "portwindow", "postmarkplaces", "powerreturn", "prairiegrain", "prefixdiary", "presencedays", "priceatlas", "prizepaths", "processinghistory", "programshelf", "projectimpact", "publicartatlas", "publicservicepulse", "puzzlepress", "pwncheck-kanon", "quakeecho", "queryconfessional", "queryplan", "rackexpiry", "radarscenes", "radarscope", "radioid", "radonregions", "railcrossings", "rainbarrel", "rangeledger", "rebateroutes", "recallradar", "recipemath", "recreationatlas", "registrarwatch", "registrationcheck", "releasereceipt", "renewalbench", "renewalboard", "rentaldesk", "repairreceipt", "researchgrants", "researchledger", "respiratoryseasons", "restroomreach", "retrocomputerstore", "returnledger", "rfctrail", "rinkweather", "riverpulse", "roadplanhistory", "roadpulse", "routearchaeologist", "routemirror", "rpkiguard", "salestax", "salmonlines", "sameflight", "sanctionsledger", "saraatlas", "satpasses", "scamtrace", "scanreceipt", "schoolcompass", "schoolhouseledger", "schoolorbus", "sciencearcade", "scorecard", "screencredits", "screenplaces", "screenradar", "screensaver", "seabusclock", "selfhostfinder", "servicepromise", "sessionharbour", "setlistatlas", "sharewareshelf", "shelternights", "shieldcheck", "shipcheck", "shipwrecks", "shopfrontdiary", "shortagediary", "sightlines", "signalrelics", "signalwalk", "skilloverlap", "skyarchive", "skygeometry", "sliptoline", "slowweb", "snowcourses", "soldfor", "sparecycles", "spectrum-explorer", "spectrumatlas", "spillledger", "splittab", "springclock", "stampshelf", "starlisten", "stationkit", "statusledger", "stillplayable", "stormtracks", "strangeskies", "streamatlas", "streaminghistory", "streetnamesakes", "streetworkdiary", "strikewatch", "subscriptionaudit", "sunledger", "sunshineledger", "surplus-crown", "takedown-watcher", "tariffbench", "tariffxray", "telecompulse", "terminalpulse", "testedshelf", "tfsaroom", "tickercheck", "tide-and-dark", "tidedial", "tidereceipt", "torontofireplates", "torrentlens", "townheritage", "toxic-ground", "toxicitytrends", "trackerxray", "tradelicence", "trademarktrail", "trailglass", "transferwindow", "transitreceipt", "translationdesk", "translink", "trawldeck", "tripbrief", "tuitiontrail", "unexplainedfiles", "unreleased", "usenetatlas", "vacancywindow", "violationsheet", "voterecord", "wagewindow", "waitatlas", "warningreplay", "waternotice", "waterrights", "watershedjourney", "weatherarchive", "weatherwindow", "webhistory", "welllayers", "whichbin", "wikitrails", "winterroadcalendar", "wordtimeline", "wordweave", "workplacesafety", "wrongdoings", "yesterdaysgroceries"]);
 
 // Only these specific dashboard operations may use the restored credential.
 // No client-supplied upstream URL, branch, filename, workflow, headers or redirects.

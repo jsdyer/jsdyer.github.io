@@ -19,6 +19,20 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'paymentrail': 'Payments Canada participant directory and KOHO product notice.',
+    'claimqueue': 'Immigration and Refugee Board of Canada, Refugee Protection Division monthly volumes.',
+    'droughtclock': 'Agriculture and Agri-Food Canada, Canadian Drought Monitor. Place names from GeoNames, CC BY 4.0.',
+    'campusshift': 'Adapted from Statistics Canada table 37-10-0232-01.',
+    'megawattqueue': 'Alberta Electric System Operator, Connection Project Lists.',
+    'erhours': 'Nova Scotia Department of Health and Wellness, Open Government Licence – Nova Scotia.',
+    'toxicitytrends': 'Public Health Agency of Canada and partners, Health Infobase.',
+    'populationledger': 'Adapted from Statistics Canada quarterly population estimates.',
+    'dentalreach': 'Health Canada, Canadian Dental Care Plan statistics.',
+    'shelternights': 'City of Toronto, Open Government Licence – Toronto. Weather from Environment and Climate Change Canada.',
+    'courtclock': 'Adapted from Statistics Canada tables 35-10-0028-01 and 35-10-0029-01.',
+    'flockwatch': 'Canadian Food Inspection Agency, published investigations and orders.',
+    'defencebench': 'Scenario calculated with Statistics Canada table 36-10-0699-01.',
+    'overflowatlas': 'City of Winnipeg, annual combined sewer overflow estimates.',
     'vancouver-crawl': ('Chart by CoolCode using aggregate counts from the City of Vancouver Archives, '
                         '<a href="https://archive-it.org/collections/8849">Archive-It collection 8849</a>.'),
     'skilloverlap': ('Adapted by Jeffrey Dyer from the <a href="https://www.onetcenter.org/database.html">O*NET 31.1 Database</a>, '

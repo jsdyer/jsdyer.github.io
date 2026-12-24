@@ -1957,7 +1957,20 @@
         ],
         "precision": "timestamp",
         "label": "Source checked"
+      },
+      {
+        "url": "https://coolcode.ca/metroeconomy/data/summer.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
       }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/collect.py",
+      "Check summer student series"
     ]
   },
   "jsdyer/ministersays/pages.yml": {
@@ -5513,10 +5526,20 @@
         "precision": "timestamp",
         "label": "Official tables checked",
         "max_age_seconds": 1209600
+      },
+      {
+        "url": "https://coolcode.ca/violationsheet/data/metros.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
       }
     ],
     "collection_steps": [
-      "Refresh the crime extract"
+      "Refresh the crime extract",
+      "Collect published metro crime series"
     ]
   },
   "jsdyer/publicartatlas/refresh.yml": {
@@ -6311,6 +6334,342 @@
     "collection_steps": [
       "Refresh public archive",
       "Refresh live pilot on Mondays and Thursdays"
+    ]
+  },
+  "jsdyer/paymentrail/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/paymentrail/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/claimqueue/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/claimqueue/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/droughtclock/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/droughtclock/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/campusshift/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/campusshift/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/megawattqueue/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/megawattqueue/queue.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/erhours/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/erhours/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 172800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/defencebench/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/defencebench/gdp.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/dentalreach/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/dentalreach/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/populationledger/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/populationledger/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/toxicitytrends/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/toxicitytrends/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/overflowatlas/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/overflowatlas/overflows.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/flockwatch/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/flockwatch/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/shelternights/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/shelternights/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/courtclock/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/courtclock/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/publicservicepulse/workforce.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/publicservicepulse/workforce/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/dispatchledger/surrey.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/dispatchledger/data/surrey.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/evreceipts/quota.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/evreceipts/quota.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/borderpulse/trips.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/borderpulse/trips/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/foodaccessatlas/insecurity.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/foodaccessatlas/data/insecurity.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/respiratoryseasons/measles.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/respiratoryseasons/data/measles.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 1036800
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
+    ]
+  },
+  "jsdyer/renewalbench/arrears.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/renewalbench/arrears/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public data checked and validated",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
     ]
   }
 }

@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from fact_pages import write_fact_pages
+from tool_layout import write_layout
 from build import RESERVED, load_catalogue, render, write_original_home, write_search_files
 
 
@@ -35,6 +37,14 @@ class OriginalHomepage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             stage = Path(folder)
             write_original_home(stage, rendered)
+            # Check the generated script references against actual build output.
+            write_fact_pages(stage, ROOT)
+            assets = stage / "assets"
+            assets.mkdir(exist_ok=True)
+            (assets / "tool-metrics.js").write_bytes((ROOT / "assets/tool-metrics.js").read_bytes())
+            write_layout(stage, ROOT, tools)
+            generated = {path.name for path in assets.glob("*.js") if path.stat().st_size}
+            self.assertTrue({"tool-layout.js", "page-views.js"} <= generated)
             page = (stage / "v1/index.html").read_text()
             write_search_files(stage, tools)
             self.assertIn("https://coolcode.ca/v1/", (stage / "sitemap-pages.xml").read_text())
@@ -55,4 +65,6 @@ class OriginalHomepage(unittest.TestCase):
             if url.startswith("#"):
                 self.assertIn(url[1:], old.ids)
             elif url.startswith(("/assets/", "/favicon.svg")):
-                self.assertTrue((ROOT / urlsplit(url).path.lstrip("/")).is_file(), url)
+                path = Path(urlsplit(url).path.lstrip("/"))
+                self.assertTrue((ROOT / path).is_file() or
+                                (path.parent == Path("assets") and path.name in generated), url)

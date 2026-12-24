@@ -5156,5 +5156,152 @@
         "selection": "#record=sony-ps3-mag"
       }
     ]
+  },
+  "canadian-news-in-numbers": {
+    "title": "Canadian news in numbers",
+    "intro": "Return to the same question when a new report arrives. Compare years, check what changed in your community and follow the numbers back to the original table.",
+    "tasks": [
+      {
+        "tool": "paymentrail",
+        "label": "Can my account send and receive Real-Time Rail transfers?",
+        "help": "Look up KOHO. Read the dated product notice alongside the settlement role, then try another institution.",
+        "preview": "paymentrail",
+        "selection": "#id=706"
+      },
+      {
+        "tool": "campusshift",
+        "label": "Did Canadian enrolment offset the drop in international students?",
+        "help": "Choose a school and two fall terms. Then check study permits separately to see what each source actually counts.",
+        "preview": "campusshift"
+      },
+      {
+        "tool": "droughtclock",
+        "label": "Which community has spent more consecutive months in drought?",
+        "help": "Compare Kamloops and Kelowna in November 2026. Change the drought threshold to see which runs still qualify.",
+        "preview": "droughtclock",
+        "selection": "#a=5989045&b=5990579&m=2026-11&t=1"
+      },
+      {
+        "tool": "claimqueue",
+        "label": "Is the refugee claim backlog growing or shrinking?",
+        "help": "Choose a month and compare intake with finalizations. Switch to year to date and check the pending balance at month end.",
+        "preview": "claimqueue",
+        "selection": "#month=2026-11"
+      },
+      {
+        "tool": "megawattqueue",
+        "label": "Which Alberta data centre requests are still in the queue?",
+        "help": "Compare Greenlight and Keephills across two reports. Check when dates moved and whether a project was actually cancelled.",
+        "preview": "megawattqueue",
+        "selection": "#month=2026-08&a=P2936&b=P3083&unit=load"
+      },
+      {
+        "tool": "erhours",
+        "label": "How many hours did the emergency department close?",
+        "help": "Compare two fiscal years at Digby General Hospital. For B.C. and Saskatchewan, explore archived notices separately from reported closure hours.",
+        "preview": "erhours"
+      },
+      {
+        "tool": "toxicitytrends",
+        "label": "Do emergency visits and poisoning deaths move together?",
+        "help": "Compare the same quarter across years. Check the coverage notes before interpreting a change, then explore B.C. paramedic calls separately.",
+        "preview": "toxicitytrends"
+      },
+      {
+        "tool": "populationledger",
+        "label": "What changed the population in my province?",
+        "help": "Pick two dates and compare the total with the non-permanent resident count. Open the components to separate migration from births and deaths.",
+        "preview": "populationledger"
+      },
+      {
+        "tool": "dentalreach",
+        "label": "How many dental plan members used their coverage?",
+        "help": "Compare the share with an approved claim in your province with the Canada figure for the same benefit period.",
+        "preview": "dentalreach"
+      },
+      {
+        "tool": "shelternights",
+        "label": "How often did Toronto warming centres fill up on freezing nights?",
+        "help": "Select below 0°C and compare seasons. Clear the filter to check why two city reports give different capacities on December 22, 2026.",
+        "preview": "shelternights"
+      },
+      {
+        "tool": "courtclock",
+        "label": "How many completed criminal cases took over a year?",
+        "help": "Check the six time bands beside the median. Switch from the national series to Nova Scotia and check the reporting exclusions.",
+        "preview": "courtclock"
+      },
+      {
+        "tool": "flockwatch",
+        "label": "How does this bird flu season compare with last year?",
+        "help": "Choose a province and match the same number of weeks. Open a detection to check the dates and related orders.",
+        "preview": "flockwatch"
+      },
+      {
+        "tool": "defencebench",
+        "label": "What does one percentage point of GDP mean in dollars?",
+        "help": "Change the year and the spending shares. Compare core defence with broader security and check the GDP denominator.",
+        "preview": "defencebench"
+      },
+      {
+        "tool": "overflowatlas",
+        "label": "How much of a combined sewer overflow is wastewater?",
+        "help": "Compare rainfall and modelled volumes in Winnipeg. For other systems check whether the federal report recorded a discharge point.",
+        "preview": "overflowatlas"
+      },
+      {
+        "tool": "publicservicepulse",
+        "label": "How many federal workers have received a notice?",
+        "help": "Follow a department across dated updates. Keep letters sent, positions affected and jobs eliminated separate.",
+        "example": "workforce.html"
+      },
+      {
+        "tool": "dispatchledger",
+        "label": "How many extortion reports has Surrey recorded this year?",
+        "help": "Look at the date of the latest police update before comparing this year’s running total with a full calendar year.",
+        "example": "surrey/"
+      },
+      {
+        "tool": "evreceipts",
+        "label": "How much of the China EV quota has been used?",
+        "help": "Open the quota report and compare the dated import figures with the separate quarterly registration series."
+      },
+      {
+        "tool": "borderpulse",
+        "label": "Have Canadian trips to the U.S. recovered?",
+        "help": "Compare October 2026 with October 2025, then change the baseline to 2024. The answer changes with the year. Try a single province or mode of travel next.",
+        "example": "trips/"
+      },
+      {
+        "tool": "foodaccessatlas",
+        "label": "Which households are more likely to face food insecurity?",
+        "help": "Compare economic family types for the same survey year. Read the reliability flags alongside the estimates.",
+        "example": "food-insecurity/"
+      },
+      {
+        "tool": "metroeconomy",
+        "label": "Was it harder for students to find summer work?",
+        "help": "Choose a province and compare the same summer month for returning students across years. Check how the result changes for other young people.",
+        "example": "summer/"
+      },
+      {
+        "tool": "respiratoryseasons",
+        "label": "How did this year’s measles wave compare with last year’s?",
+        "help": "Choose Manitoba and compare weeks 20 to 25. Check which cases count in each series before comparing the provincial totals with the national figure.",
+        "example": "measles/"
+      },
+      {
+        "tool": "renewalbench",
+        "label": "Are more mortgages falling behind on payments?",
+        "help": "Compare Toronto in the second quarters of 2019 and 2026. Switch areas and compare arrears per 10,000 mortgages.",
+        "example": "arrears.html"
+      },
+      {
+        "tool": "violationsheet",
+        "label": "How do police-reported crime rates compare across cities?",
+        "help": "Pick two areas and an offence. Compare rates alongside incident counts, then check the coverage notes before moving to an earlier year.",
+        "example": "metros/"
+      }
+    ]
   }
 }

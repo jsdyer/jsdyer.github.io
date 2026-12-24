@@ -206,6 +206,13 @@ def write_layout(stage, root, tools):
     standalone = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
     (stage / "assets/page-views.js").write_text(standalone)
 
+    # Both homepages use page-views.js. Keep featured-card handlers there
+    # without sending the homepage-only code to every independent tool.
+    start, end = "/*HOME_START*/", "/*HOME_END*/"
+    if counter.count(start) != 1 or counter.count(end) != 1 or counter.index(start) >= counter.index(end):
+        raise ValueError("Check the homepage block in tool-metrics.js")
+    counter = counter.split(start)[0] + counter.split(end)[1]
+
     # The combined include already has the entire catalogue. Share it inside
     # a private scope, preserving the two tools that opt out of measurement.
     declaration = "const {settings, groups, tools, stories} = /*LAYOUT*/null;"
