@@ -68,8 +68,8 @@ function node(tag,text){
 // Keep error bodies, exception strings and credentials out of the dashboard.
 export function inventoryFailure(status, saved=false){
   if(status===401)return 'The dashboard session was refused. Sign in again.';
-  if(status===403||status===404)return 'HTTP '+status+'. Check Contents read access to jsdyer/coolcode-admin and the daily inventory file.'+
-    (saved?' A saved session uses the permissions of its original token.':'');
+  if(status===403||status===404)return 'HTTP '+status+'. GitHub did not return the private file. Check Contents read access to jsdyer/coolcode-admin. You can also open the downloaded report under Access and coverage.'+
+    (saved?' A saved session uses its original token. After changing tokens, lock Admin and sign in again.':'');
   if(status===429)return 'HTTP 429. Wait for the request limit to reset before refreshing.';
   if(status>=500&&status<=599)return 'HTTP '+status+'. The inventory request failed. Retry later.';
   if(status===200)return 'The file did not pass the inventory checks. Verify the latest daily report.';
@@ -185,6 +185,7 @@ export function initializeInventory(session,titles,notify=()=>{}){
           signal:AbortSignal.any([session.signal,AbortSignal.timeout(20000)])
         });
         status=res.status;
+        if (status===403 && (res.headers.get('X-RateLimit-Remaining')==='0'||res.headers.has('Retry-After'))) status=429;
         if(!res.ok)throw Error();
         status=undefined;
         raw=await res.text();

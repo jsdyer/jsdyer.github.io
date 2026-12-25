@@ -44,6 +44,8 @@ function setup(t) {
         { id: state.id },
         { status: init.headers.Authorization === auth ? state.status : 401 },
       );
+    if (url.includes('/reports/inventory.json') && state.refusal)
+      return new Response('private-reason',{status:403,headers:state.refusal});
     if (url.endsWith('/traffic/popular/referrers')) return Response.json([
       {referrer:'Google', count:5, uniques:3},
       {referrer:'mail.example.ca', count:3, uniques:2},
@@ -286,4 +288,16 @@ test('GitHub traffic for saved owners is restricted to catalogue repositories an
     assert.equal((await request('saved/traffic/' + invalid,cookie)).status,404);
   }
   assert.equal(calls.filter(c=>c.url.includes('/traffic/')).length,1);
+});
+
+
+test('saved inventory distinguishes explicit GitHub limits from missing access without sharing upstream bodies',async t=>{
+  const {request,login,state}=setup(t);
+  const cookie=await login();
+  for(const [headers,expected] of [[{},403],[{'x-ratelimit-remaining':'0'},429],[{'Retry-After':'25'},429]]){
+    state.refusal=headers;
+    const r=await request('saved/credential-inventory',cookie);
+    assert.equal(r.status,expected);
+    assert.doesNotMatch(await r.text(),/private-reason/);
+  }
 });

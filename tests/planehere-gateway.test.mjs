@@ -26,7 +26,7 @@ test('Plane Here uses a single canonical ADSB.lol point request at the rounded c
 });
 
 test('provider errors and rate limits do not trigger a second lookup or a redirect',async()=>{
-  for (const [status,code] of [[301,'source_unavailable'],[503,'source_unavailable'],[429,'source_wait']]) {
+  for (const [status,code] of [[301,'source_redirect'],[401,'source_authentication'],[503,'source_unavailable'],[429,'source_wait']]) {
     let calls=0;
     await assert.rejects(phFetch(query,{PLANEHERE_AUTH_MODE:'anonymous'},db,Date.now(),async()=>{
       calls++;
@@ -34,4 +34,15 @@ test('provider errors and rate limits do not trigger a second lookup or a redire
     }),error=>error.code===code && (status!==429 || error.retry===270));
     assert.equal(calls,1);
   }
+});
+
+test('Plane Here uses public access by default even if an old optional credential is bound',async()=>{
+  const calls=[], now=Date.now();
+  const result=await phFetch(query,{ADSBLOL_API_KEY:'old-stub'},db,now,async(url,options)=>{
+    calls.push(options);
+    return Response.json({now,msg:'No error',ac:[]});
+  });
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].headers['x-api-key'],undefined);
+  assert.equal(result.data.access_mode,'anonymous');
 });

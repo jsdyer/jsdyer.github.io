@@ -217,6 +217,11 @@ async function ownerService(request, path, auth, metrics) {
     path === '/admin/saved/metrics'
       ? await metrics.fetch(new Request(target, init))
       : await fetch(target, init);
+  // GitHub also uses 403 for request budgets. Preserve genuine permission
+  // refusals and never copy an upstream error body to the administrator.
+  if (path === '/admin/saved/credential-inventory' && response.status === 403 &&
+      (response.headers.get('X-RateLimit-Remaining') === '0' || response.headers.has('Retry-After')))
+    return errorResponse(429, 'Private report request limit reached.');
   if (!response.ok)
     return errorResponse(
       response.status >= 400 ? response.status : 502,

@@ -240,7 +240,7 @@ production verification on November 25, 2026.
 | Parcel Bench | `CANADAPOST_CLIENT_ID`, `CANADAPOST_CLIENT_SECRET` | `parcelbench/rates?origin=&destination=&weight=&length=&width=&height=&mailingDate=`, `offices?postal=`, `office?id=` |
 | Corporate Ghosts | `ISED_CORPORATIONS_API_KEY` | `corporateghosts/corporation?id=` |
 | Screen Places | `TMDB_READ_ACCESS_TOKEN` | `screenplaces/title?wikidata=` |
-| Plane Here | Optional `ADSBLOL_API_KEY` | `planehere/nearby?lat=&lon=&radius=` |
+| Plane Here | Default `PLANEHERE_AUTH_MODE=anonymous` uses the public tier with a local ceiling of 450 calls per UTC day. To use a provisioned `ADSBLOL_API_KEY`, explicitly choose `auto` (public fallback on key rejection) or `key` (required). Both modes honour provider retry delays. | `planehere/nearby?lat=&lon=&radius=` |
 | Screen Radar | `TMDB_READ_ACCESS_TOKEN` | `screenradar/person?wikidata=` |
 | Domain Biography | None | `domain-biography/archive?domain=&mode=&from=&to=` |
 | Measure Bench | `WOLFRAM_APP_ID` | POST `measurebench/answer` with JSON `query`. No answer cache. Keep only quota counters and link to each result. |
