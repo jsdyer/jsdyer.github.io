@@ -1,98 +1,85 @@
 {
-  "checked": "2026-12-25T03:28:35Z",
+  "checked": "2026-12-25T07:46:55Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-25T03:28:35Z",
+      "ok": "2026-12-25T07:46:55Z",
       "failed": false
     }
   },
   "items": [
     {
-      "id": "item-019c3d3c15c83493e1",
-      "tool": "borderpulse",
-      "when": "2026-12-25T00:09:00Z",
-      "kind": "Border wait reported",
-      "title": "St-Bernard-de-Lacolle reported a 40-minute traveller wait",
-      "detail": "At 2026-12-24 19:09 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 37 saved numeric reports for 2026-12-25 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-24#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 2,
-      "first": "2026-12-25T03:28:35Z"
-    },
-    {
       "id": "item-739aa3e46af102874b",
       "tool": "buoybench",
-      "when": "2026-12-25T00:05:00Z",
+      "when": "2026-12-25T06:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 2 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.05 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 2.8 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.85 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400150/2026-12-25-0005-4400150-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400150/2026-12-25-0605-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-25T03:28:35Z"
@@ -100,14 +87,27 @@
     {
       "id": "item-43bed06acf3ba4e7fc",
       "tool": "buoybench",
-      "when": "2026-12-25T00:05:00Z",
+      "when": "2026-12-25T06:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.3 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.70 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 2.6 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.10 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400258/2026-12-25-0005-4400258-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400258/2026-12-25-0605-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
+      "first": "2026-12-25T03:28:35Z"
+    },
+    {
+      "id": "item-019c3d3c15c83493e1",
+      "tool": "borderpulse",
+      "when": "2026-12-25T00:09:00Z",
+      "kind": "Border wait reported",
+      "title": "St-Bernard-de-Lacolle reported a 40-minute traveller wait",
+      "detail": "At 2026-12-24 19:09 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 80 saved numeric reports for 2026-12-25 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-24#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
       "first": "2026-12-25T03:28:35Z"
     },
     {
@@ -356,6 +356,32 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-23T15:29:00Z"
+    },
+    {
+      "id": "item-d8fd7694dd4a4e41d0",
+      "tool": "recallradar",
+      "when": "2026-12-23",
+      "kind": "Safety notice updated",
+      "title": "HAMILTON-C6 Ventilator",
+      "detail": "The notice lists “Performance”. This was one of 3 notices from Medical devices with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=other#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/hamilton-c6-ventilator",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-25T07:46:55Z"
+    },
+    {
+      "id": "item-ceeea86ede0003b484",
+      "tool": "recallradar",
+      "when": "2026-12-23",
+      "kind": "Safety notice updated",
+      "title": "Health Canada warns about contaminated unauthorized injectable drugs seized from TGM Pure Peptides",
+      "detail": "The notice lists “Unauthorized product - Contamination”. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=other#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-contaminated-unauthorized-injectable-drugs-seized-tgm-pure",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-25T07:46:55Z"
     },
     {
       "id": "item-4017531cd539e592f2",
@@ -748,17 +774,17 @@
       "first": "2026-12-22T19:58:37Z"
     },
     {
-      "id": "item-05158c43cc2aeca5f1",
+      "id": "item-22b010948bd3d56762",
       "tool": "recallradar",
       "when": "2026-12-21",
       "kind": "Safety notice updated",
-      "title": "​​Bottle Holder Pillow Plush for Feeding infant self-feeding device​ recalled due to choking and aspiration hazards",
-      "detail": "The notice lists “Aspiration hazard - Choking hazard”. This was one of 2 notices from Consumer product safety with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/bottle-holder-pillow-plush-feeding-infant-self-feeding-device-recalled-due-choking-and",
+      "title": "Transport Canada Recall - 2026612 - FIAT CHRYSLER AUTOMOBILES",
+      "detail": "The notice lists “Airbag”. This was one of 9 notices from TC with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=TC#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2026612-fiat-chrysler-automobiles",
       "publisher": "Government of Canada recalls",
       "weight": 3,
-      "first": "2026-12-22T19:58:37Z"
+      "first": "2026-12-25T07:46:55Z"
     },
     {
       "id": "item-944300831c54b089e1",
@@ -5105,6 +5131,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-25",
+      "title": "Star Forming Region S106: The Celestial Snow Angel",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+      "credit": "X-ray: NASA/CXC/SAO; Optical/Infrared: NASA/ESA/STScI/HST, NAOJ/Mauna Kea/Subaru; Image Processing: NASA/CXC/SAO/L. Frattare",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/winter_sh2106.jpg"
+    },
+    {
       "date": "2026-12-24",
       "title": "A Christmas Tree Star Cluster in X-Rays",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
@@ -5207,14 +5241,6 @@
       "credit": "Mikiya Sato ( Nippon Meteor Society )",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Galaxies in the Furnace",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
-      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg"
     }
   ]
 }

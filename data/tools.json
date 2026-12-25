@@ -1492,7 +1492,7 @@
             ],
             "unit": "public records"
           },
-          "value": "2026-12-24 20:45 UTC",
+          "value": "2026-12-25 05:29 UTC",
           "count": 549
         },
         {
@@ -3168,7 +3168,7 @@
             ],
             "unit": "charities"
           },
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count": 119922
         },
         {
@@ -3458,8 +3458,8 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-24",
-          "count": 34599
+          "value": "2026-12-25",
+          "count": 34606
         },
         {
           "url": "https://coolcode.ca/recallradar/car-seats/notices.json",
@@ -3488,7 +3488,7 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count": 10598
         },
         {
@@ -3503,7 +3503,7 @@
             ],
             "unit": "reports in the covered period"
           },
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count": 24544
         }
       ],
@@ -3832,7 +3832,7 @@
             "unit": "reporting stations"
           },
           "precision": "minute",
-          "value": "2026-12-24 05:55 UTC",
+          "value": "2026-12-25 05:53 UTC",
           "count": 137
         },
         {
@@ -3884,7 +3884,7 @@
             "unit": "forecast frames"
           },
           "precision": "minute",
-          "value": "2026-12-24 20:51 UTC",
+          "value": "2026-12-25 05:53 UTC",
           "count": 73
         },
         {
@@ -3903,7 +3903,7 @@
             "unit": "atmospheric models"
           },
           "precision": "minute",
-          "value": "2026-12-24 20:51 UTC",
+          "value": "2026-12-25 05:53 UTC",
           "count": 5
         },
         {
@@ -3920,7 +3920,7 @@
             "measure": "length",
             "unit": "towns and cities"
           },
-          "value": "2026-12-24 05:57 UTC",
+          "value": "2026-12-25 05:56 UTC",
           "count": 920
         }
       ],
@@ -4069,7 +4069,7 @@
             "measure": "sum",
             "field": "count"
           },
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count": 2844371
         }
       ],
@@ -5114,7 +5114,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-25 02:22 UTC",
+          "value": "2026-12-25 06:11 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -10083,7 +10083,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-25 03:12 UTC"
+          "value": "2026-12-25 06:54 UTC"
         },
         {
           "label": "Major settlement coverage through",
@@ -12760,7 +12760,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count_at": {
             "path": [
               "count"
@@ -12802,7 +12802,7 @@
           "path": [
             "checked"
           ],
-          "value": "2026-12-24"
+          "value": "2026-12-25"
         },
         {
           "label": "U.S. state trade months",
@@ -13112,8 +13112,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-25 03:03 UTC",
-          "count": 55665
+          "value": "2026-12-25 07:10 UTC",
+          "count": 55841
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -13122,7 +13122,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-25 02:54 UTC"
+          "value": "2026-12-25 07:00 UTC"
         },
         {
           "label": "Edmonton and Winnipeg bus performance checked",
@@ -13139,7 +13139,7 @@
             "oldest"
           ],
           "precision": "minute",
-          "value": "2026-12-24 07:57 UTC"
+          "value": "2026-12-25 04:05 UTC"
         },
         {
           "label": "Laval bus estimates, positions and alerts checked",
@@ -13148,7 +13148,7 @@
             "checked"
           ],
           "precision": "minute",
-          "value": "2026-12-25 02:54 UTC"
+          "value": "2026-12-25 05:58 UTC"
         },
         {
           "label": "Halifax bus network forecasts and positions checked",
@@ -13157,7 +13157,7 @@
             "snapshot"
           ],
           "precision": "minute",
-          "value": "2026-12-25 03:03 UTC"
+          "value": "2026-12-25 07:10 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
@@ -13192,8 +13192,8 @@
             ],
             "unit": "matched trips"
           },
-          "value": "2026-12-25 02:54 UTC",
-          "count": 40
+          "value": "2026-12-25 07:00 UTC",
+          "count": 21
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
@@ -13238,7 +13238,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-25 02:54 UTC"
+          "value": "2026-12-25 06:59 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13248,7 +13248,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-25 02:54 UTC"
+          "value": "2026-12-25 06:59 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13258,7 +13258,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-25 02:54 UTC"
+          "value": "2026-12-25 06:59 UTC"
         },
         {
           "label": "VIA Rail reports checked",
@@ -13403,8 +13403,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-25 02:38 UTC",
-          "count": 1732
+          "value": "2026-12-25 06:36 UTC",
+          "count": 1745
         }
       ]
     },
@@ -13464,8 +13464,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-25 01:43 UTC",
-          "count": 1029
+          "value": "2026-12-25 05:14 UTC",
+          "count": 1032
         }
       ]
     },
@@ -14054,7 +14054,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-25 03:25 UTC",
+          "value": "2026-12-25 07:26 UTC",
           "count": 29
         },
         {
@@ -14288,7 +14288,7 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-25 02:27 UTC",
+          "value": "2026-12-25 06:30 UTC",
           "count": 482
         }
       ]
@@ -14866,7 +14866,7 @@
             "unit": "cases"
           },
           "precision": "minute",
-          "value": "2026-12-25 01:50 UTC",
+          "value": "2026-12-25 05:30 UTC",
           "count": 5
         }
       ]
@@ -16476,8 +16476,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-25 02:22 UTC",
-          "count": 365
+          "value": "2026-12-25 06:20 UTC",
+          "count": 353
         },
         {
           "label": "Manitoba capture",
@@ -16496,7 +16496,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-25 02:22 UTC",
+          "value": "2026-12-25 06:20 UTC",
           "count": 73
         },
         {
@@ -16516,8 +16516,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-25 02:22 UTC",
-          "count": 85
+          "value": "2026-12-25 06:20 UTC",
+          "count": 84
         },
         {
           "label": "Alberta capture",
@@ -16536,7 +16536,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-25 02:22 UTC",
+          "value": "2026-12-25 06:20 UTC",
           "count": 75
         },
         {
@@ -16556,7 +16556,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-25 02:22 UTC",
+          "value": "2026-12-25 06:20 UTC",
           "count": 86
         },
         {
@@ -16566,7 +16566,7 @@
           ],
           "label": "Washington border and route readings checked",
           "precision": "minute",
-          "value": "2026-12-25 02:22 UTC"
+          "value": "2026-12-25 06:20 UTC"
         }
       ]
     },
@@ -16790,7 +16790,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-25 02:50 UTC",
+          "value": "2026-12-25 06:20 UTC",
           "count": 1816
         }
       ]
@@ -16866,8 +16866,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-25 00:52 UTC",
-          "count": 3162
+          "value": "2026-12-25 06:35 UTC",
+          "count": 3186
         }
       ]
     },
@@ -17019,8 +17019,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-25 02:51 UTC",
-          "count": 24213
+          "value": "2026-12-25 06:52 UTC",
+          "count": 24413
         }
       ]
     },
@@ -17886,8 +17886,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-25 02:53 UTC",
-          "count": 741
+          "value": "2026-12-25 06:54 UTC",
+          "count": 345
         },
         {
           "label": "Network",
@@ -18004,7 +18004,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-25 00:45 UTC",
+          "value": "2026-12-25 06:31 UTC",
           "count": 8
         }
       ]
@@ -18194,7 +18194,7 @@
             "unit": "federal sites"
           },
           "precision": "minute",
-          "value": "2026-12-23 17:58 UTC",
+          "value": "2026-12-25 04:22 UTC",
           "count": 24433
         }
       ]
@@ -18261,7 +18261,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-25 03:03 UTC",
+          "value": "2026-12-25 06:53 UTC",
           "count": 1037
         },
         {
@@ -19099,7 +19099,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-25 03:04 UTC",
+          "value": "2026-12-25 06:43 UTC",
           "count": 230
         },
         {
@@ -19747,8 +19747,8 @@
             "unit": "boarding stops"
           },
           "precision": "minute",
-          "value": "2026-12-24 11:25 UTC",
-          "count": 8566
+          "value": "2026-12-25 04:28 UTC",
+          "count": 8570
         }
       ],
       "cadence": "Daily directories, weekly Ontario phones, manual PEI review"
@@ -20515,7 +20515,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-25 02:39 UTC",
+          "value": "2026-12-25 06:53 UTC",
           "count": 158
         }
       ]
@@ -21640,7 +21640,7 @@
             ],
             "unit": "named entities"
           },
-          "value": "2026-12-24",
+          "value": "2026-12-25",
           "count": 4403
         }
       ]
@@ -23559,8 +23559,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-25 02:50 UTC",
-          "count": 441
+          "value": "2026-12-25 06:18 UTC",
+          "count": 445
         },
         {
           "label": "PEI gauge archive",
@@ -23671,8 +23671,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-25 02:50 UTC",
-          "count": 343
+          "value": "2026-12-25 06:18 UTC",
+          "count": 345
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -24264,7 +24264,7 @@
             ],
             "unit": "active licences"
           },
-          "value": "2026-12-24 17:23 UTC",
+          "value": "2026-12-25 04:24 UTC",
           "count": 54792
         }
       ]
@@ -30484,7 +30484,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-25 03:01 UTC",
+          "value": "2026-12-25 07:32 UTC",
           "count": 327
         },
         {
@@ -30500,7 +30500,7 @@
             "unit": "periods with multiple editions"
           },
           "precision": "minute",
-          "value": "2026-12-25 03:01 UTC",
+          "value": "2026-12-25 07:32 UTC",
           "count": 4254
         },
         {
@@ -30532,7 +30532,7 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-25 03:01 UTC",
+          "value": "2026-12-25 07:32 UTC",
           "count": 1204
         }
       ]
@@ -30686,7 +30686,7 @@
             "unit": "publication changes"
           },
           "precision": "minute",
-          "value": "2026-12-25 02:07 UTC",
+          "value": "2026-12-25 07:00 UTC",
           "count": 4
         },
         {
@@ -30713,7 +30713,7 @@
           ],
           "precision": "minute",
           "allow_unknown": true,
-          "value": "2026-12-25 02:02 UTC"
+          "value": "2026-12-25 06:59 UTC"
         }
       ]
     },
@@ -31517,8 +31517,8 @@
             ],
             "unit": "matched outages in the latest sample"
           },
-          "value": "2026-12-25 03:22 UTC",
-          "count": 301
+          "value": "2026-12-25 07:18 UTC",
+          "count": 325
         }
       ]
     },
