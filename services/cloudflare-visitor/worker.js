@@ -4036,10 +4036,266 @@ function browserFamily(request) {
   ]))if(test.test(ua))return name;
   return 'Other';
 }
+// For private aggregate reports only. This describes a declaration, never a verdict.
+// Order matters: a crawler can also claim Chrome, Safari and a script library.
+const agentProducts=new Map(`
+  Googlebot Googlebot-Image Googlebot-Video GoogleOther Google-InspectionTool Mediapartners-Google
+  AdsBot-Google AdsBot-Google-Mobile APIs-Google Google-Read-Aloud Google-CloudVertexBot Google-Safety
+  Storebot-Google Bingbot BingPreview adidxbot MicrosoftPreview msnbot
+  OAI-SearchBot GPTBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User
+  Amazonbot Applebot Bytespider facebookexternalhit meta-externalagent meta-externalfetcher CCBot
+  archive.org_bot ia_archiver DuckDuckBot DuckAssistBot Baiduspider PetalBot YandexBot Slurp Qwantbot
+  MojeekBot Bravebot AhrefsBot AhrefsSiteAudit SemrushBot MJ12bot DotBot DataForSeoBot
+  Twitterbot LinkedInBot Slackbot-LinkExpanding Slackbot Discordbot TelegramBot Pinterestbot SkypeUriPreview
+  bot crawler spider HeadlessChrome PhantomJS Playwright Puppeteer Selenium Chrome-Lighthouse Lighthouse
+  python-requests python-httpx Python-urllib node-fetch Go-http-client curl wget Scrapy
+  Edge Opera SamsungBrowser Firefox Chromium Chrome Safari
+`.trim().split(/\s+/).map((name,rank)=>[name.toLowerCase(),{name,rank}]));
+const agentAliases=new Map([['edg','edge'],['edga','edge'],['edgios','edge'],['opr','opera'],
+  ['fxios','firefox'],['crios','chrome']]);
+
+function agentLabel(request) {
+  const header=(request.headers.get('User-Agent')||'').slice(0,1024);
+  if(!header.trim())return 'Unknown';
+  // Strip contact links before tokenizing. Never persist an arbitrary product,
+  // device, URL, comment, build number, minor version or unparsed substring.
+  const tokens=header.replace(/(?:[a-z][a-z0-9+.-]{0,18}:)?\/\/\S+|mailto:\S+/gi,' ').split(/[\s();,]+/);
+  const major=value=>/^(0|[1-9]\d{0,2})(?:\.\d{1,9}){0,4}$/.exec(value)?.[1];
+  let pick,version,safariVersion;
+  for(const [i,token] of tokens.entries()){
+    const [product,raw,extra]=token.split('/',3);
+    const key=product.toLowerCase();
+    if(extra!==undefined)continue;
+    if(key==='version')safariVersion=major(raw);
+    const record=agentProducts.get(agentAliases.get(key)||key);
+    if(!record || (pick && pick.rank<=record.rank))continue;
+    pick=record;
+    version=major(raw ?? (key==='slackbot-linkexpanding'?tokens[i+1]:undefined));
+  }
+  if(!pick)return 'Other';
+  // Safari/605 identifies a rendering build, not the browser's release.
+  if(pick.name==='Safari')version=safariVersion;
+  return pick.name+(version?'/'+version:'');
+}
+
+// Private, aggregate evidence only. Never feed this table to public Robot Watch.
+// The cursor and case replacements commit together. A retry replays the same
+// open UTC hours, including a four-minute overlap at each window boundary.
+const incidentSchema=[
+  `CREATE TABLE IF NOT EXISTS traffic_archive_state(
+    id INTEGER PRIMARY KEY, first INTEGER NOT NULL, through INTEGER NOT NULL,
+    checked INTEGER NOT NULL, gaps INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS traffic_incidents(
+    id TEXT PRIMARY KEY, first INTEGER NOT NULL, summary TEXT NOT NULL, minutes TEXT NOT NULL
+  ) WITHOUT ROWID`
+];
+const incidentSum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);
+function incidentCounts(rows,label,limit=40) {
+  const counts=new Map();
+  for(const row of rows) {
+    const key=label(row);
+    counts.set(key,(counts.get(key)||0)+row.views);
+  }
+  const out=Array.from(counts,([label,views])=>({label,views})).sort((a,b)=>b.views-a.views||a.label.localeCompare(b.label));
+  if(out.length>limit)out.push({label:'Others combined',views:incidentSum(out.splice(limit),'views')});
+  return out;
+}
+function incidentIndex(rows) {
+  const index=new Map();
+  for(const row of rows){
+    if(!index.has(row.minute))index.set(row.minute,[]);
+    index.get(row.minute).push(row);
+  }
+  return index;
+}
+
+// Evaluate overlapping five-minute windows, including across hour and day
+// boundaries. A quiet period has no closing event to manufacture a new burst.
+function incidentWindows(counts,errors,from) {
+  const series=new Map();
+  function add(key,row){
+    if(!series.has(key))series.set(key,[]);
+    series.get(key).push(row);
+  }
+  for(const row of counts){
+    if(row.tool!=='site'&&reachExcluded.has(row.tool))continue;
+    add(row.tool,row);
+    if(row.tool!=='site')add('*',row);
+  }
+  for(const row of errors)add('!',row);
+  const cases=[];
+  for(const [tool,rows] of series){
+    const active=new Map();
+    let left=0,sum=0,group;
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i];
+      sum+=r.views;
+      active.set(r.tool,(active.get(r.tool)||0)+1);
+      while(rows[left].minute<r.minute-4){
+        const gone=rows[left++];
+        sum-=gone.views;
+        const n=active.get(gone.tool)-1;
+        if(n)active.set(gone.tool,n);else active.delete(gone.tool);
+      }
+      if(tool==='*'?sum<20||active.size<5:sum<10)continue;
+      if(!group||r.minute>group.last+5){
+        group={tool,first:rows[left].minute,last:r.minute};
+        cases.push(group);
+      }else group.last=r.minute;
+    }
+  }
+  // Stable pieces are bounded in size even during sustained activity.
+  // Split ONLY after detection, so a burst straddling midnight still survives.
+  const pieces=[];
+  for(const c of cases){
+    for(let first=Math.max(c.first,from);first<=c.last;){
+      const last=Math.min(c.last,first+59-first%60);
+      pieces.push({tool:c.tool,first,last});
+      first=last+1;
+    }
+  }
+  return pieces;
+}
+
+function incidentSummary(piece,indices) {
+  const {tool,first,last}=piece;
+  const match=r=>tool==='*'?!reachExcluded.has(r.tool):r.tool===tool;
+  const combined=new Uint32Array(128);
+  let covered=0,peak=0;
+  const minutes=[];
+  for(let minute=first;minute<=last;minute++){
+    const byMinute=key=>indices[key].get(minute)||[];
+    const loads=byMinute('loads'), local=loads.filter(match);
+    const evidence=byMinute('details').filter(match);
+    const views=incidentSum(local,'views');
+    const words=new Uint32Array(128);
+    let sampled=0;
+    for(const row of byMinute('reach')){
+      if(tool!==row.tool)continue;
+      sampled+=row.measured;
+      // Only the scalar estimate survives. Never store a sketch or sum reach.
+      for(const [k,v] of Object.entries(JSON.parse(row.bits))){
+        if(!/^w\d{1,3}$/.test(k))continue;
+        words[Number(k.slice(1))]|=Number(v);
+        combined[Number(k.slice(1))]|=Number(v);
+      }
+    }
+    covered+=sampled;
+    const signals=byMinute('signals')[0]||{};
+    minutes.push({minute,views,screened:incidentSum(local,'screened'),flagged:incidentSum(local,'flagged'),
+      estimate:sampled===views&&views?reachEstimate(words,views):null,
+      allTools:incidentSum(loads.filter(r=>!reachExcluded.has(r.tool)),'views'),
+      signals:{measured:signals.measured||0,checked:signals.checked||0,verified:signals.verified||0,
+        declared:signals.declared||0,automated:signals.automated||0},
+      agents:incidentCounts(byMinute('agents').filter(match),r=>r.label),
+      browsers:incidentCounts(evidence,r=>r.browser),reasons:incidentCounts(evidence,r=>r.reason),
+      networks:incidentCounts(evidence,r=>r.asn?'AS'+r.asn:'Unknown'),
+      navigation:incidentCounts(evidence,r=>r.nav),
+      tools:tool==='*'?incidentCounts(local,r=>r.tool):[],
+      errors:incidentCounts(byMinute('errors'),r=>r.kind)});
+    peak=Math.max(peak,incidentSum(minutes.slice(-5),'views'));
+  }
+  const views=incidentSum(minutes,'views'), unusual=minutes.reduce((sum,m)=>sum+incidentSum(m.errors,'views'),0);
+  const item={id:first+'-'+tool,tool,first,last,views,peak,unusual,
+    screened:incidentSum(minutes,'screened'),flagged:incidentSum(minutes,'flagged'),
+    estimate:covered===views&&views?reachEstimate(combined,views):null};
+  return {item,minutes};
+}
+
+async function archiveTraffic(db,now) {
+  const through=now-2,oldest=now-retentionMinutes;
+  const setup=await db.batch([...incidentSchema.map(s=>db.prepare(s)),
+    db.prepare(agentSchema[0]),db.prepare('SELECT * FROM traffic_archive_state WHERE id=1')]);
+  const prior=setup.at(-1).results[0];
+  if(prior && prior.through>=through)return;
+  // Re-read the last open hour plus enough history for overlapping windows.
+  const from=Math.max(oldest,prior?Math.floor((prior.through-9)/60)*60:oldest);
+  const start=Math.max(oldest,from-4);
+  const column='abc'[Math.floor(now/1440)%3];
+  const select=(fields,table)=>db.prepare('SELECT '+fields+' FROM '+table+
+    ' WHERE minute>=? AND minute<? ORDER BY minute').bind(start,through);
+  const batch=await db.batch([
+    db.prepare(`WITH r AS (SELECT minute,tool,sum(total) AS views FROM count_minutes
+        WHERE minute>=?1 AND minute<?2 AND type='pageview' GROUP BY minute,tool),
+      s AS (SELECT minute,tool,sum(measured) AS screened,sum(measured-total) AS flagged FROM screened_minutes
+        WHERE minute>=?1 AND minute<?2 GROUP BY minute,tool)
+      SELECT minute,tool,views,coalesce(screened,0) AS screened,coalesce(flagged,0) AS flagged
+      FROM r LEFT JOIN s USING(minute,tool) ORDER BY minute,tool`).bind(start,through),
+    select('minute,kind,views','unusual_minutes'),
+    select('minute,measured,checked,verified,declared,automated','automation_minutes'),
+    select('minute,tool,asn,browser,reason,nav,views','detail_minutes'),
+    select('minute,tool,label,raw AS views','agent_minutes'),
+    select('minute,tool,measured,'+column+' AS bits','reach_minutes')
+  ]);
+  const [loads,errors,signals,details,agents,reach]=batch.map(r=>r.results);
+  const indices=Object.fromEntries(Object.entries({loads,errors,signals,details,agents,reach})
+    .map(([key,rows])=>[key,incidentIndex(rows)]));
+  const pieces=incidentWindows(loads,errors,from);
+  const records=pieces.map(piece=>incidentSummary(piece,indices));
+  // Optimistic guard prevents a late or overlapping scan from rolling back
+  // the high water mark or overwriting a newer copy of a case.
+  const match='coalesce((SELECT through FROM traffic_archive_state WHERE id=1),0)=?';
+  const last=prior?.through||0;
+  const writes=[];
+  let chunk=[],size=0;
+  function flush() {
+    if(!chunk.length)return;
+    writes.push(db.prepare(`INSERT INTO traffic_incidents(id,first,summary,minutes)
+      SELECT json_extract(value,'$.item.id'),json_extract(value,'$.item.first'),
+        json_extract(value,'$.item'),json_extract(value,'$.minutes')
+      FROM json_each(?) WHERE ${match}
+      ON CONFLICT(id) DO UPDATE SET summary=excluded.summary,minutes=excluded.minutes
+      WHERE excluded.summary<>traffic_incidents.summary OR excluded.minutes<>traffic_incidents.minutes`)
+      .bind('['+chunk.join(',')+']',last));
+    chunk=[];size=0;
+  }
+  for(const record of records){
+    const value=JSON.stringify(record);
+    if(size+value.length>350000)flush();
+    chunk.push(value);size+=value.length;
+  }
+  flush();
+  writes.push(db.prepare(`INSERT INTO traffic_archive_state(id,first,through,checked,gaps)
+    SELECT 1,?,?,?,? WHERE ${match}
+    ON CONFLICT(id) DO UPDATE SET through=excluded.through,checked=excluded.checked,gaps=excluded.gaps`)
+    .bind(prior?.first??oldest,through,now,(prior?.gaps||0)+Number(!!prior&&last<oldest),last));
+  await db.batch(writes);
+}
+
+async function archivedTraffic(db,url) {
+  const id=url.searchParams.get('id'),before=url.searchParams.get('before');
+  if((id!==null&&before!==null)||[id,before].some(v=>v!==null&&!/^\d{7,10}-(?:[a-z0-9_-]{1,100}|[*!])$/.test(v)))
+    return errorResponse(400,'Invalid incident selection.');
+  const boot=incidentSchema.map(s=>db.prepare(s));
+  if(id){
+    const found=await db.batch([...boot,db.prepare('SELECT summary,minutes FROM traffic_incidents WHERE id=?').bind(id)]);
+    const row=found.at(-1).results[0];
+    return row?{body:{item:JSON.parse(row.summary),minutes:JSON.parse(row.minutes)}}:errorResponse(404,'Incident unavailable.');
+  }
+  const result=await db.batch([...boot,db.prepare('SELECT first,through,checked,gaps FROM traffic_archive_state WHERE id=1'),
+    db.prepare('SELECT summary FROM traffic_incidents WHERE id<? ORDER BY id DESC LIMIT 51').bind(before||'z')]);
+  const state=result.at(-2).results[0]||{first:null,through:null,checked:null,gaps:0};
+  const rows=result.at(-1).results;
+  const items=rows.slice(0,50).map(r=>JSON.parse(r.summary));
+  return {body:{...state,items,next:rows.length>50?items.at(-1).id:null}};
+}
+
+
+const agentSchema=[
+  `CREATE TABLE IF NOT EXISTS agent_minutes (
+    minute INTEGER NOT NULL, tool TEXT NOT NULL, label TEXT NOT NULL,
+    raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    PRIMARY KEY(minute,tool,label)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS agent_days (
+    day TEXT NOT NULL, label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    PRIMARY KEY(day,label)) WITHOUT ROWID`,
+  'CREATE TABLE IF NOT EXISTS agent_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'
+];
 const retentionMinutes=48*60;
 const unusualSchema=`CREATE TABLE IF NOT EXISTS unusual_minutes (minute INTEGER NOT NULL,kind TEXT NOT NULL,
     views INTEGER NOT NULL, PRIMARY KEY(minute,kind)) WITHOUT ROWID`;
 const detailSchemas=[
+  ...agentSchema,
   'CREATE TABLE IF NOT EXISTS detail_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)',
   `CREATE TABLE IF NOT EXISTS detail_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, asn INTEGER NOT NULL, browser TEXT NOT NULL,
@@ -4063,7 +4319,7 @@ const detailSchemas=[
 ];
 function detailMaintenance(db,minute) {
   return [...detailSchemas.map(q=>db.prepare(q)),
-    ...['detail','region','use','unusual'].map(prefix=>
+    ...['detail','region','use','unusual','agent'].map(prefix=>
       db.prepare('DELETE FROM '+prefix+'_minutes WHERE minute<?').bind(minute-retentionMinutes))];
 }
 async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
@@ -4078,6 +4334,15 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
     VALUES(?,?,?,?,?,?,1) ON CONFLICT(minute,tool,asn,browser,reason,nav) DO UPDATE SET views=views+1`)
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
   const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens';
+  const labelUA=agentLabel(request);
+  batch.push(
+    db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
+    db.prepare(`INSERT INTO agent_minutes(minute,tool,label,raw,clear,opens)
+      VALUES(?,?,?,1,?,?) ON CONFLICT(minute,tool,label) DO UPDATE SET ${increment}`)
+      .bind(minute,row.tool,labelUA,Number(clear),Number(opens)),
+    db.prepare(`INSERT INTO agent_days(day,label,raw,clear,opens)
+      VALUES(?,?,1,?,?) ON CONFLICT(day,label) DO UPDATE SET ${increment}`)
+      .bind(day,labelUA,Number(clear),Number(opens)));
   batch.push(db.prepare(`INSERT INTO asn_days(day,asn,raw,clear,opens) VALUES(?,?,1,?,?)
     ON CONFLICT(day,asn) DO UPDATE SET ${increment}`).bind(day,asn,Number(clear),Number(opens)));
   const country=request.cf?.country;
@@ -4155,17 +4420,26 @@ function asnQuery(db,rolling,field,start,end) {
     SELECT CASE WHEN place>100 THEN -1 ELSE asn END AS id,sum(n) AS views FROM ranked
     GROUP BY id ORDER BY id=-1,views DESC,id`).bind(start,end);
 }
+function agentQuery(db,rolling,field,start,end) {
+  const scope=rolling?'agent_minutes WHERE minute>=? AND minute<?':'agent_days WHERE day BETWEEN ? AND ?';
+  return db.prepare(`WITH totals AS (SELECT label,sum(${field}) AS n FROM ${scope} GROUP BY label),
+    ranked AS (SELECT label,n,row_number() OVER (ORDER BY n DESC,label) AS place FROM totals WHERE n>0)
+    SELECT CASE WHEN place>100 THEN 'Other products combined' ELSE label END AS product,sum(n) AS views
+    FROM ranked GROUP BY product ORDER BY product='Other products combined',views DESC,product`).bind(start,end);
+}
 async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
   const field=mode==='all'?'raw':mode==='clear'?'clear':'opens';
   const maintenance=detailMaintenance(db,minute);
   const results=await db.batch([...maintenance,
     db.prepare('CREATE TABLE IF NOT EXISTS open_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'),
     db.prepare(`SELECT (SELECT MIN(first_minute) FROM detail_start) AS began,
+      (SELECT MIN(first_minute) FROM agent_start) AS agents,
       (SELECT MIN(first_minute) FROM open_start) AS opens`),
     db.prepare(`SELECT tool,sum(views) AS views FROM ${rolling?'use_minutes WHERE minute>=? AND minute<?':
       'use_days WHERE day BETWEEN ? AND ?'} GROUP BY tool ORDER BY views DESC,tool`).bind(start,end),
     asnQuery(db,rolling,field,start,end),
     countryQuery(db,rolling,field,start,end),
+    agentQuery(db,rolling,field,start,end),
     ...(rolling?[
       db.prepare(`SELECT minute,tool,asn,browser,reason,nav,views FROM detail_minutes
         WHERE minute>=? AND minute<? ORDER BY minute DESC,tool,asn,browser,reason,nav LIMIT 10001`).bind(start,end),
@@ -4173,12 +4447,13 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
         WHERE minute>=? AND minute<? ORDER BY minute DESC,kind`).bind(start,end)
     ]:[])
   ]);
-  const [coverage,use,networks,regions,details,anomalies]=results.slice(maintenance.length+1);
+  const [coverage,use,networks,regions,agents,details,anomalies]=results.slice(maintenance.length+1);
   const info=coverage.results[0];
   const iso=n=>Number.isSafeInteger(n)?new Date(n*minuteMs).toISOString():null;
   const began=iso(info.began), interactionsBegan=iso(info.opens);
   const since=mode==='opens'?interactionsBegan:began;
   const extra={
+    agentsBegan:iso(info.agents),agents:agents.results.map(({product,views})=>({label:product,views})),
     interactionsBegan,interactions:interactionsBegan?use.results:null,
     asnsBegan:since,asns:since?networks.results.map(({id,views})=>({
       asn:id,network:id===-1?'remaining':networkGroup(id),views})):null,
@@ -4541,7 +4816,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -4584,6 +4859,7 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
@@ -4652,6 +4928,9 @@ async function handle(request,env,ctx) {
 }
 
 export default {
+  async scheduled(event,env) {
+    await archiveTraffic(env.DB,Math.floor(Date.now()/minuteMs));
+  },
   async fetch(request,env,ctx) {
     const started=Date.now();
     // A public hint for attribution only. It never affects access, quota or logging eligibility.

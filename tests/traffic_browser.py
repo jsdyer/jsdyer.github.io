@@ -97,6 +97,34 @@ def check_periods(page):
     expect(page.locator(".country-map")).to_contain_text("Detected automation excluded")
     expect(mode).to_have_value("clear")
     expect(sources).to_be_hidden()
+    menu.get_by_text("User agents", exact=True).click()
+    expect(page.locator(".agent-report")).to_contain_text("All recorded views")
+    # Only a visit to the private tab should fetch archived traffic.
+    def archived(route):
+        headers={"Access-Control-Allow-Origin":"*", "Access-Control-Allow-Headers":"Authorization"}
+        if route.request.method=="OPTIONS":
+            route.fulfill(status=204,headers=headers)
+            return
+        minute=29900000
+        item=dict(id="29900000-atip",tool="atip",first=minute,last=minute,views=17,screened=17,
+                  flagged=14,estimate=3,unusual=0,peak=17)
+        detail=dict(minute=minute,views=17,screened=17,flagged=14,estimate=3,allTools=17,
+                    signals=dict(measured=17,checked=0,verified=0,declared=14,automated=0),
+                    agents=[dict(label="Googlebot/2",views=14),dict(label="Chrome/152",views=3)],
+                    browsers=[],reasons=[],networks=[dict(label="AS852",views=17)],navigation=[],tools=[],errors=[])
+        data=(dict(item=item,minutes=[detail]) if "?id=" in route.request.url else
+              dict(checked=minute+3,through=minute+1,first=minute-500,gaps=0,next=None,items=[item]))
+        route.fulfill(json=data,headers=headers)
+    uri="https://collector.test/admin/incidents**"
+    page.route(uri,archived)
+    menu.get_by_text("Incident archive",exact=True).click()
+    archive=page.locator(".incident-archive")
+    expect(archive).to_contain_text("Googlebot/2")
+    expect(archive).to_contain_text("14 of 17")
+    archive.get_by_label("Compare by").select_option("networks")
+    expect(archive.locator(".ia-groups")).to_contain_text("AS852")
+    expect(archive.get_by_role("button",name="Download incident CSV")).to_be_visible()
+    page.unroute(uri,archived)
     menu.get_by_text("What we keep", exact=True).click()
     expect(page.locator(".report-guide")).to_contain_text("48 hours")
     menu.get_by_text("Overview", exact=True).click()

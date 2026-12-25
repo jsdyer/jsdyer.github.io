@@ -153,3 +153,82 @@ test('an interval merges repeated addresses across minutes and tools before coun
   assert.deepEqual(clear.diagnostics.slotReach,[{minute,views:4,tools:2,estimate:2}]);
   assert.equal(opens.diagnostics.bursts.length,2);
 });
+
+test('scheduled cases persist minute evidence, no raw headers or reach sketches, no public reads',async t=>{
+  const {sql,env,send,read}=setup(t);
+  const bot={'User-Agent':'Mozilla/5.0 Chrome/154.0 OAI-SearchBot/1.3 (+https://example.test/private) shadow'};
+  for(let i=0;i<6;i++)assert.equal(await send({},bot),204);
+  assert.equal(await send({tool:'tuitiontrail'}),204);
+  t.mock.timers.tick(60000);
+  for(let i=0;i<4;i++)assert.equal(await send({nav:'reload'},bot),204);
+  await send();
+  await send({automated:true});
+  const get=async(query='',auth=true)=>worker.fetch(new Request(origin+'/admin/incidents'+query,{
+    headers:auth?{Authorization:'Bearer fake-credential',Origin:origin}:{}}),env);
+  assert.equal((await get('',false)).status,401);
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id:911357}));
+  t.mock.timers.tick(60000);
+  await worker.scheduled({},env);
+  assert.deepEqual((await (await get()).json()).items,[]);
+  t.mock.timers.tick(180000);
+  await worker.scheduled({},env);
+  await worker.scheduled({},env);
+  const list=await (await get()).json();
+  assert.equal(list.items.length,1);
+  const item=list.items[0];
+  assert.equal(item.views,12);
+  assert.equal(item.screened,12);
+  assert.equal(item.flagged,11);
+  assert.equal(item.estimate,1);
+  assert.equal(item.peak,12);
+  const response=await get('?id='+item.id);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const detail=await response.json();
+  assert.equal(detail.minutes.length,2);
+  assert.deepEqual(detail.minutes[0].agents,[{label:'OAI-SearchBot/1',views:6}]);
+  assert.equal(detail.minutes[0].allTools,7);
+  assert.deepEqual(detail.minutes[0].networks,[{label:'AS852',views:6}]);
+  assert.equal(detail.minutes[1].signals.declared,4);
+  assert.equal(detail.minutes[1].signals.automated,1);
+  assert.equal(detail.minutes[1].reasons.find(x=>x.label==='WebDriver').views,1);
+  assert.equal((await get('?id=bad%3Bquery')).status,400);
+  assert.doesNotMatch(JSON.stringify([detail,sql.prepare('SELECT * FROM traffic_incidents').all()]),
+    /shadow|private|192\.0|confidential|Mozilla|OAI-SearchBot\/1\.3|"bits"|\b[wb][0-9]+\b/);
+  for (const q of ['hours=1','days=1']) {
+    const all=await read('all',q),filtered=await read('opens',q);
+    assert.deepEqual(all.agents,[{label:'OAI-SearchBot/1',views:10},{label:'Chrome/121',views:3}]);
+    assert.deepEqual(filtered.agents,[{label:'Chrome/121',views:2}]);
+    assert.ok(Date.parse(filtered.agentsBegan));
+  }
+  t.mock.timers.tick(49*3600000);
+  assert.deepEqual((await read('all','hours=48')).agents,[]);
+  assert.equal((await read('all','days=7')).agents.length,2);
+  await worker.scheduled({},env);
+  assert.equal((await (await get()).json()).gaps,1);
+  assert.deepEqual(await (await get('?id='+item.id)).json(),detail);
+});
+
+test('cross-hour and sitewide bursts survive retries, no invented UA or missing-minute identities',async t=>{
+  const {env,send,sql}=setup(t);
+  await send();
+  t.mock.timers.tick(60*60000);
+  const m=Date.now()/60000;
+  for (const tool of ['atip','tuitiontrail','priceatlas','businessbench','planetpapers']){
+    sql.prepare("INSERT INTO count_minutes VALUES(?,?,'','','pageview',4)").run(m-2,tool);
+  }
+  sql.prepare("INSERT INTO count_minutes VALUES(?,'atip','','','pageview',6)").run(m+1);
+  sql.prepare("INSERT INTO unusual_minutes VALUES(?,'Rate limited',10)").run(m);
+  t.mock.timers.tick(6*60000);
+  await worker.scheduled({},env);
+  const all=()=>sql.prepare('SELECT * FROM traffic_incidents ORDER BY id').all();
+  const before=all();
+  const rows=before.map(r=>JSON.parse(r.summary));
+  assert.equal(rows.filter(r=>r.tool==='atip').reduce((n,r)=>n+r.views,0),10);
+  assert.equal(rows.filter(r=>r.tool==='*').reduce((n,r)=>n+r.views,0),26);
+  assert.ok(rows.some(r=>r.tool==='!'&&r.unusual===10));
+  assert.ok(rows.every(r=>!r.screened&&r.estimate===null));
+  assert.ok(before.every(r=>JSON.parse(r.minutes).every(m=>!m.agents.length)));
+  t.mock.timers.tick(15*60000);
+  await worker.scheduled({},env);
+  assert.deepEqual(all(),before);
+});

@@ -852,10 +852,23 @@ function browserFamily(request) {
   ]))if(test.test(ua))return name;
   return 'Other';
 }
+/* PRIVATE_TRAFFIC_ARCHIVE */
+
+const agentSchema=[
+  `CREATE TABLE IF NOT EXISTS agent_minutes (
+    minute INTEGER NOT NULL, tool TEXT NOT NULL, label TEXT NOT NULL,
+    raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    PRIMARY KEY(minute,tool,label)) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS agent_days (
+    day TEXT NOT NULL, label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    PRIMARY KEY(day,label)) WITHOUT ROWID`,
+  'CREATE TABLE IF NOT EXISTS agent_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'
+];
 const retentionMinutes=48*60;
 const unusualSchema=`CREATE TABLE IF NOT EXISTS unusual_minutes (minute INTEGER NOT NULL,kind TEXT NOT NULL,
     views INTEGER NOT NULL, PRIMARY KEY(minute,kind)) WITHOUT ROWID`;
 const detailSchemas=[
+  ...agentSchema,
   'CREATE TABLE IF NOT EXISTS detail_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)',
   `CREATE TABLE IF NOT EXISTS detail_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, asn INTEGER NOT NULL, browser TEXT NOT NULL,
@@ -879,7 +892,7 @@ const detailSchemas=[
 ];
 function detailMaintenance(db,minute) {
   return [...detailSchemas.map(q=>db.prepare(q)),
-    ...['detail','region','use','unusual'].map(prefix=>
+    ...['detail','region','use','unusual','agent'].map(prefix=>
       db.prepare('DELETE FROM '+prefix+'_minutes WHERE minute<?').bind(minute-retentionMinutes))];
 }
 async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
@@ -894,6 +907,15 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
     VALUES(?,?,?,?,?,?,1) ON CONFLICT(minute,tool,asn,browser,reason,nav) DO UPDATE SET views=views+1`)
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
   const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens';
+  const labelUA=agentLabel(request);
+  batch.push(
+    db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
+    db.prepare(`INSERT INTO agent_minutes(minute,tool,label,raw,clear,opens)
+      VALUES(?,?,?,1,?,?) ON CONFLICT(minute,tool,label) DO UPDATE SET ${increment}`)
+      .bind(minute,row.tool,labelUA,Number(clear),Number(opens)),
+    db.prepare(`INSERT INTO agent_days(day,label,raw,clear,opens)
+      VALUES(?,?,1,?,?) ON CONFLICT(day,label) DO UPDATE SET ${increment}`)
+      .bind(day,labelUA,Number(clear),Number(opens)));
   batch.push(db.prepare(`INSERT INTO asn_days(day,asn,raw,clear,opens) VALUES(?,?,1,?,?)
     ON CONFLICT(day,asn) DO UPDATE SET ${increment}`).bind(day,asn,Number(clear),Number(opens)));
   const country=request.cf?.country;
@@ -971,17 +993,26 @@ function asnQuery(db,rolling,field,start,end) {
     SELECT CASE WHEN place>100 THEN -1 ELSE asn END AS id,sum(n) AS views FROM ranked
     GROUP BY id ORDER BY id=-1,views DESC,id`).bind(start,end);
 }
+function agentQuery(db,rolling,field,start,end) {
+  const scope=rolling?'agent_minutes WHERE minute>=? AND minute<?':'agent_days WHERE day BETWEEN ? AND ?';
+  return db.prepare(`WITH totals AS (SELECT label,sum(${field}) AS n FROM ${scope} GROUP BY label),
+    ranked AS (SELECT label,n,row_number() OVER (ORDER BY n DESC,label) AS place FROM totals WHERE n>0)
+    SELECT CASE WHEN place>100 THEN 'Other products combined' ELSE label END AS product,sum(n) AS views
+    FROM ranked GROUP BY product ORDER BY product='Other products combined',views DESC,product`).bind(start,end);
+}
 async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
   const field=mode==='all'?'raw':mode==='clear'?'clear':'opens';
   const maintenance=detailMaintenance(db,minute);
   const results=await db.batch([...maintenance,
     db.prepare('CREATE TABLE IF NOT EXISTS open_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'),
     db.prepare(`SELECT (SELECT MIN(first_minute) FROM detail_start) AS began,
+      (SELECT MIN(first_minute) FROM agent_start) AS agents,
       (SELECT MIN(first_minute) FROM open_start) AS opens`),
     db.prepare(`SELECT tool,sum(views) AS views FROM ${rolling?'use_minutes WHERE minute>=? AND minute<?':
       'use_days WHERE day BETWEEN ? AND ?'} GROUP BY tool ORDER BY views DESC,tool`).bind(start,end),
     asnQuery(db,rolling,field,start,end),
     countryQuery(db,rolling,field,start,end),
+    agentQuery(db,rolling,field,start,end),
     ...(rolling?[
       db.prepare(`SELECT minute,tool,asn,browser,reason,nav,views FROM detail_minutes
         WHERE minute>=? AND minute<? ORDER BY minute DESC,tool,asn,browser,reason,nav LIMIT 10001`).bind(start,end),
@@ -989,12 +1020,13 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
         WHERE minute>=? AND minute<? ORDER BY minute DESC,kind`).bind(start,end)
     ]:[])
   ]);
-  const [coverage,use,networks,regions,details,anomalies]=results.slice(maintenance.length+1);
+  const [coverage,use,networks,regions,agents,details,anomalies]=results.slice(maintenance.length+1);
   const info=coverage.results[0];
   const iso=n=>Number.isSafeInteger(n)?new Date(n*minuteMs).toISOString():null;
   const began=iso(info.began), interactionsBegan=iso(info.opens);
   const since=mode==='opens'?interactionsBegan:began;
   const extra={
+    agentsBegan:iso(info.agents),agents:agents.results.map(({product,views})=>({label:product,views})),
     interactionsBegan,interactions:interactionsBegan?use.results:null,
     asnsBegan:since,asns:since?networks.results.map(({id,views})=>({
       asn:id,network:id===-1?'remaining':networkGroup(id),views})):null,
@@ -1357,7 +1389,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1400,6 +1432,7 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
@@ -1468,6 +1501,9 @@ async function handle(request,env,ctx) {
 }
 
 export default {
+  async scheduled(event,env) {
+    await archiveTraffic(env.DB,Math.floor(Date.now()/minuteMs));
+  },
   async fetch(request,env,ctx) {
     const started=Date.now();
     // A public hint for attribution only. It never affects access, quota or logging eligibility.

@@ -1,6 +1,6 @@
 # CoolCode visitor Worker
 
-`worker.template.js`, `gateway.js`, `halifax-gateway.js`,
+`worker.template.js`, `agent-label.js`, `incident-archive.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
 `planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.
 The two app-owned adapters record their upstream path and SHA-256 in
@@ -578,3 +578,15 @@ hex characters. Set the SHA-256 digest of those characters (no newline) in
 `nfpReaderDigest`, rebuild with `python3 scripts/sync_operations.py`, test,
 deploy the verified Worker and replace the Actions secret with the original
 64 characters through secure input. Test the importer before the next run.
+
+### Private incident archive and user agents
+
+The visitor Worker keeps its existing D1 binding. The separate scheduled Robot Watch collector and public feed do not read the incident archive. Run `python3 scripts/sync_operations.py` after changes to either fragment. Run `node --test tests/agent-label.test.mjs tests/cloudflare-open-diagnostics.test.mjs tests/admin-agent-report.test.mjs tests/admin-incident-archive.test.mjs`, the TypeScript check and both integration checks. Deploy the generated module using the content-only procedure and verify its hash. In Cloudflare Workers → coolcode-visitor-api → Triggers, retain the UTC cron trigger `*/15 * * * *`. The source and this trigger are separate deployment steps. No VPS change is needed.
+
+The existing event transaction writes a fixed software label and optional bounded major version. `agent_days` keeps daily sitewide totals. `agent_minutes` adds a tool for up to 48 hours. Both have independent raw, screened and filtered-open counts. Older measurements are unavailable. The reporting endpoint returns the top 100 labels plus a remainder. The full user-agent header, minor builds, URLs, arbitrary tokens, device models and visitor identifiers are excluded. Detection still operates on the incoming header independently of the reduced label.
+
+The first scheduled pass reads up to 48 hours of available counters. Subsequent scans resume from `traffic_archive_state` and revisit recent minutes with a two-minute lag. Check that `checked` and `through` advance (Unix minutes, through exclusive). Compare them with current UTC time. A missed run is retried from the last successful cursor. Downtime beyond the available buffer increments `gaps`. Investigate stale checks before age-out. Summary writes and cursor advancement commit together. A stale concurrent run cannot replace a newer scan.
+
+`traffic_incidents` stores private, permanent counts when five minutes contain at least 10 loads on one tool or combined site pages, 20 loads across at least five tools, or 10 unusual requests. Detection crosses UTC hour and day boundaries. A record holds up to one UTC hour of a burst. The first or last piece may therefore be below threshold. Incident and minute reach estimates require full coverage and use a single generation of rotating marks. The archive retains only scalar estimates. It stores separate minute tallies by software, browser, network, navigation, signal, tool or unusual request category, grouping after 40 values per dimension. No saved marks, exact IP addresses, visitor keys, URLs, countries or referrers. Signals measured across tools are context only. Raw counts never change due to an archive scan.
+
+Check that signed-out GET requests to `/admin/incidents` return 401. The owner list uses the same session check as stats and pages through 50 records with `before`. The `id` query selects one private record. Verify the newest scan in [Incident archive](https://coolcode.ca/admin/#incidents) and compare coverage with [User agents](https://coolcode.ca/admin/#user-agents). Keep records and exports private. Never seed production views to test the scanner.

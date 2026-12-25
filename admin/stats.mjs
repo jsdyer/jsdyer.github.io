@@ -1,3 +1,5 @@
+import {initializeIncidents} from './incident-archive.mjs';
+import {renderAgents} from './agent-report.mjs';
 import {renderAudience} from './audience.mjs';
 import {renderCountryMap} from './country-map.mjs';
 import {renderNetworks, inspectSpikes} from './traffic-detail.mjs';
@@ -715,6 +717,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
   const markView=reportNavigation(root);
   const referrals=referralPanel(root,session,initialMetrics);
+  const archive=section(root,"Incident archive");
+  const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
   const guide=section(root,"What happens after 48 hours?");
   guide.classList.add("report-guide");
   reportGuide(guide);
@@ -735,7 +739,9 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const retention=el("p",undefined,"report-tip");
   const explain=el("a","What we keep");
   explain.href="#counting";
-  retention.append(el("strong","Daily totals stay available. "),"Minute details expire after 48 hours, even if you haven’t signed in. ",explain);
+  const cases=el("a","Incident archive");
+  cases.href="#incidents";
+  retention.append(el("strong","Daily totals stay available. "),"The ",cases," saves unusual bursts automatically before routine minute detail expires after 48 hours. ",explain);
   const amount = el("input");
   Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
   const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
@@ -769,9 +775,11 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     extra.hidden=!overview;
     referrals.hidden=view!=="referrers";
     guide.hidden=view!=="counting";
-    access.hidden=!referrals.hidden || !guide.hidden;
+    archive.hidden=view!=="incidents";
+    if(!archive.hidden)loadArchive();
+    access.hidden=!referrals.hidden || !guide.hidden || !archive.hidden;
     access.dataset.report=view;
-    access.firstElementChild.hidden=view==="country-map";
+    access.firstElementChild.hidden=view==="country-map" || view==="user-agents";
     filterHelp.hidden=!overview;
     access.firstElementChild.textContent=overview?"Traffic overview":views.get(view);
     retention.hidden=!overview && view!=="spikes";
@@ -924,6 +932,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       if (empty && metrics.screening) {
         empty.append(el("p","For a wider comparison, choose All recorded views above. That adds bots and refreshes and also changes Data Drawer."));
       }
+      renderAgents(group("user-agents"),metrics);
       const networks=group("networks");
       renderNetworks(networks,metrics);
       if(!networks.childElementCount) networks.append(el("p","Network counts are unavailable for this report."));
