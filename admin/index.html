@@ -350,8 +350,8 @@
 </fieldset></form>
 <p id="save-status" role="status"></p></details></section>
 <h2>Infrastructure and history</h2>
-<section id="cloudflare"><details id="cloudflare-panel"><summary>Cloudflare usage <small>Requests, Worker activity and database usage in the last 24 hours</small></summary>
-<p>Cloudflare measures requests to the visitor API and queries against its reporting database. For site files and bandwidth, see <a href="#edge-requests">HTTP requests</a>. For browser visits, use <a href="#statistics">Stats &amp; reports</a> or <a href="#data-drawer">Data Drawer</a>.</p>
+<section id="cloudflare"><details id="cloudflare-panel"><summary>Cloudflare usage <small>Daily D1 limits for the account and CoolCode’s last 24 hours</small></summary>
+<p>All sites in this Cloudflare account share the <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 Free limits</a> of 100,000 rows written and 5 million rows read per UTC day. Worker requests have a separate allowance. For site files and bandwidth, see <a href="#edge-requests">HTTP requests</a>. For browser visits, use <a href="#statistics">Stats &amp; reports</a> or <a href="#data-drawer">Data Drawer</a>.</p>
 <button id="refresh-cloudflare" type="button">Refresh Cloudflare usage</button>
 <p role="status" id="cloudflare-message"></p><div id="cloudflare-results"></div>
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>

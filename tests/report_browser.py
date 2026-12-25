@@ -140,6 +140,8 @@ def check_admin_traffic(browser, url):
                        {"readQueries": 5, "writeQueries": 1, "rowsRead": 17, "rowsWritten": 2}}
             if payload["database"]:
                 from datetime import datetime, timedelta, timezone
+                payload["account"] = {"start": "2026-11-19T00:00:00.000Z", "end": payload["end"],
+                                      "rowsRead": 1200000, "rowsWritten": 68002}
                 start = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
                 payload["hourly"] = {"worker": [], "database": []}
                 for i in range(24):
@@ -152,10 +154,20 @@ def check_admin_traffic(browser, url):
             route.fulfill(json=payload, headers=headers)
         page.route("https://coolcode-admin-metrics.jeffdyer.workers.dev/**", cloudflare_usage)
         page.get_by_role("link", name="Cloudflare usage", exact=True).click()
-        page.get_by_text("D1 measurements unavailable for this interval.").wait_for()
+        page.get_by_text("D1 measurements unavailable for this interval.", exact=True).wait_for()
+        page.get_by_text("Account-wide D1 measurements unavailable for this interval.", exact=True).wait_for()
+        assert not page.locator("#cloudflare-results meter").count()
         assert "10" in page.get_by_role("table", name="Visitor API", exact=True).inner_text()
         page.get_by_role("button", name="Refresh Cloudflare usage").click()
         page.get_by_role("table", name="D1 reporting database").wait_for()
+        daily = page.locator("#cloudflare-results section").first
+        expect(daily).to_contain_text("All databases in this account")
+        expect(daily).to_contain_text("2026-11-19 00:00 to 12:00 UTC")
+        expect(daily).to_contain_text("68,002 of 100,000")
+        expect(daily).to_contain_text("31,998 left")
+        expect(daily).to_contain_text("1,200,000 of 5,000,000")
+        expect(daily.get_by_role("meter", name="Rows written against daily limit")).to_have_attribute("value", "68002")
+        expect(daily.get_by_role("meter", name="Rows read against daily limit")).to_have_attribute("max", "5000000")
         chart = page.locator("#cloudflare-results .infra-chart").first
         assert chart.locator(".infra-bars button").count() == 24
         chart.locator("select").select_option(label="ok")
@@ -375,13 +387,13 @@ def check_admin_traffic(browser, url):
         assert site.locator("tbody tr").count() > 10
         summary.click()
         page.get_by_text("Daily pageviews ·", exact=False).click()
-        assert page.locator("meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [10]
+        assert page.locator("#statistics meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [10]
         page.get_by_text("See individual featured cards").click()
         cards = page.get_by_role("table", name="Featured tool performance")
         assert "25%" in cards.inner_text()
         assert cards.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
         page.get_by_label("Reporting period").select_option("28")
-        page.wait_for_function("document.querySelectorAll('meter').length === 28")
+        page.wait_for_function("document.querySelectorAll('#statistics meter').length === 28")
         assert page.get_by_label("Find a tool").input_value() == "nightfinder"
         page.get_by_label("Find a tool").fill("")
         from traffic_browser import check_periods

@@ -2,6 +2,8 @@ import {usageGraphs} from './infrastructure.mjs';
 import {ownerFetch} from './session.mjs';
 const endpoint = 'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
 const numbers = new Intl.NumberFormat('en-CA');
+const utc = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ');
+const freeLimits = [['rowsWritten', 'Rows written', 100000], ['rowsRead', 'Rows read', 5000000]];
 
 function counts(report, fields) {
   return report && fields.every(field => Number.isSafeInteger(report[field]) && report[field] >= 0);
@@ -39,13 +41,48 @@ function datasetIssue(label, code) {
   return Object.hasOwn(reasons, code) ? message + ' ' + reasons[code] : message;
 }
 
+function dailyUsage({account, end, issues}) {
+  const box = element('section', '');
+  box.className = 'infra-efficiency';
+  box.append(element('h4', 'D1 Free limits · All databases in this account'));
+  if (!counts(account, ['rowsWritten', 'rowsRead']) || account.end !== end ||
+      account.start !== new Date(end).toISOString().slice(0, 10) + 'T00:00:00.000Z') {
+    box.append(element('p', datasetIssue('Account-wide D1', issues?.account)));
+    return box;
+  }
+  const list = element('dl', '');
+  for (const [field, label, limit] of freeLimits) {
+    const used = account[field];
+    const item = element('div', '');
+    const value = element('dd', numbers.format(used) + ' of ' + numbers.format(limit));
+    const bar = element('meter', '');
+    bar.max = limit;
+    bar.value = Math.min(limit, used);
+    bar.style.width = '100%';
+    bar.optimum = 0;
+    bar.low = 0.8 * limit;
+    bar.high = 0.95 * limit;
+    bar.setAttribute('aria-label', label + ' against daily limit');
+    const percent = Math.floor(used * 1000 / limit) / 10;
+    const status = used >= limit ? 'Daily limit reached' :
+      (used && !percent ? 'Under 0.1' : numbers.format(percent)) + '% used · ' + numbers.format(limit - used) + ' left';
+    value.append(element('small', status), bar);
+    item.append(element('dt', label), value);
+    list.append(item);
+  }
+  box.append(list, element('small', utc(account.start) + ' to ' + utc(end).slice(11) +
+    ' UTC. Resets at 00:00 UTC. Recent usage may take a few minutes to appear.'));
+  return box;
+}
+
 export function usageFailure(status, body) {
   if (status === 503 && (body?.code === 'owner_verification_unavailable' || body?.error === 'Owner verification unavailable.')) {
     return 'The metrics Worker could not verify your sign-in with the visitor API (HTTP 503). Open Connect live usage for the verifyOwner fix.';
   }
   if (status === 503 && (body?.code === 'analytics_unavailable' || body?.error === 'Cloudflare analytics are unavailable.')) {
     return 'Sign-in succeeded. Cloudflare usage queries failed (HTTP 503). ' +
-      [datasetIssue('Worker', body?.issues?.worker), datasetIssue('D1', body?.issues?.database)].join(' ');
+      [datasetIssue('Worker', body?.issues?.worker), datasetIssue('D1', body?.issues?.database),
+        datasetIssue('Account-wide D1', body?.issues?.account)].join(' ');
   }
   if (status === 403) return 'The metrics Worker denied access. Check the owner account used for this admin session.';
   if (status === 429) return 'The metrics Worker reached a request limit. Try refreshing in a moment.';
@@ -86,9 +123,10 @@ export function initializeCloudflareUsage(session) {
       const {start, end, worker, database, issues} = report;
       if (session.signal.aborted) return;
       if (![start, end].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date)))) throw Error();
-      const utc = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ');
-      message.textContent = utc(start) + ' to ' + utc(end) + ' UTC';
-      results.append(usageGraphs(report));
+      message.textContent = 'Updated ' + utc(end) + ' UTC';
+      results.append(dailyUsage(report), element('h3', 'CoolCode · Last 24 hours'),
+        element('p', utc(start) + ' to ' + utc(end) + ' UTC · Visitor API and reporting database only.'),
+        usageGraphs(report));
       if (counts(worker, ['requests', 'subrequests']) && Array.isArray(worker.outcomes) &&
           worker.outcomes.every(outcome => typeof outcome?.status === 'string' && counts(outcome, ['requests']))) {
         results.append(metrics('Visitor API', [['Worker requests', worker.requests], ['Outbound subrequests', worker.subrequests]]));

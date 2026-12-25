@@ -17,6 +17,7 @@ function setup(identity = Response.json({tools: [], experiments: []})) {
         {status: 'exception', requests: '1', subrequests: 0},
         {status: 'success', requests: 5, subrequests: 3},
       ]};
+      if (!input.params.db) return {data: [{batches: 12, rowsRead: '815489', rowsWritten: 68002, privateId: 'redact'}]};
       return {data: [{batches: 1, readQueries: 4, writeQueries: 1, rowsRead: 7, rowsWritten: 2}]};
     }},
   };
@@ -38,16 +39,35 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.equal(calls[0].url, 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/stats?days=7');
   assert.equal(calls[0].redirect, 'manual');
   assert.deepEqual(Object.fromEntries(calls[0].headers), {authorization: headers.Authorization, origin});
-  assert.equal(queries.length, 2);
+  assert.equal(queries.length, 3);
   for (const {query, params} of queries) {
     assert.match(query, /timestamp >= \$start AND timestamp < \$end/);
-    assert.equal(params.start, data.start);
+    assert.equal(params.start, params.db || params.script ? data.start : data.account.start);
     assert.equal(params.end, data.end);
     assert.doesNotMatch(JSON.stringify(params), /owner-test-only/);
     assert.doesNotMatch(query, /accountTag/);
   }
   assert.equal(queries[0].params.script, 'coolcode-visitor-api');
   assert.equal(queries[1].params.db, env.REPORTS_DATABASE_ID);
+  assert.deepEqual(data.account, {start: data.end.slice(0, 10) + 'T00:00:00.000Z', end: data.end,
+    rowsRead: 815489, rowsWritten: 68002});
+  assert.deepEqual(queries[2].params, {start: data.account.start, end: data.end});
+  assert.match(queries[2].query, /FROM events\.d1BackendRequest/);
+  assert.doesNotMatch(queries[2].query, /databaseId|GROUP BY|scriptName/i);
+  assert.doesNotMatch(JSON.stringify(data), /fixed-db|redact/);
+});
+
+test('account allowance resets at UTC midnight independently of the rolling reporting window', async t => {
+  const now = t.mock.method(Date, 'now', () => Date.parse('2026-12-31T23:59:59.999Z'));
+  for (const day of ['2026-12-31', '2027-01-01']) {
+    const {env, queries} = setup();
+    const data = await (await companion.fetch(new Request(path, {headers}), env)).json();
+    assert.equal(data.account.start, day + 'T00:00:00.000Z');
+    assert.equal(queries[2].params.start, data.account.start);
+    assert.equal(data.account.end, new Date(Date.now()).toISOString());
+    assert.equal(Date.parse(data.end) - Date.parse(data.start), 86400000);
+    now.mock.mockImplementation(() => Date.parse('2027-01-01T00:00:00.001Z'));
+  }
 });
 
 test('path, method, origin, sign-in and preflight checks run before the collector', async () => {
@@ -87,11 +107,11 @@ test('owner check failures never trigger analytics or forward private response c
 });
 
 test('partial analytics leave only the failed metric group unavailable', async () => {
-  for (const failed of ['worker', 'database']) {
+  for (const failed of ['worker', 'database', 'account']) {
     const {env} = setup();
     const original = env.ANALYTICS_SQL.query;
     env.ANALYTICS_SQL.query = input => {
-      if (input.query.includes(failed === 'worker' ? 'events.workersInvocations' : 'events.d1BackendRequest')) {
+      if ((input.params.script ? 'worker' : input.params.db ? 'database' : 'account') === failed) {
         throw Error('secret SQL error');
       }
       return original(input);
@@ -102,7 +122,36 @@ test('partial analytics leave only the failed metric group unavailable', async (
     assert.equal(data[failed], null);
     assert.deepEqual(data.issues, {[failed]: 'query_failed'});
     assert.ok(data[failed === 'worker' ? 'database' : 'worker']);
+    if (failed !== 'account') assert.equal(data.account.rowsWritten, 68002);
     assert.doesNotMatch(JSON.stringify(data), /secret SQL error/);
+  }
+});
+
+test('account totals can stand alone when both rolling series fail', async () => {
+  const {env} = setup();
+  delete env.REPORTS_DATABASE_ID;
+  const original = env.ANALYTICS_SQL.query;
+  env.ANALYTICS_SQL.query = input => {
+    if (input.params.script) throw Error('provider details');
+    return original(input);
+  };
+  const response = await companion.fetch(new Request(path, {headers}), env);
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.account.rowsWritten, 68002);
+  assert.deepEqual(data.issues, {worker: 'query_failed', database: 'database_id_missing'});
+});
+
+test('missing, contradictory or malformed account data never becomes a false zero', async () => {
+  const row = {batches: 1, rowsRead: 0, rowsWritten: 11};
+  for (const rows of [[], [row, row], [{...row, batches: 0}], [{...row, rowsRead: null}], [{...row, rowsWritten: -1}]]) {
+    const {env} = setup();
+    const original = env.ANALYTICS_SQL.query;
+    env.ANALYTICS_SQL.query = input => input.params.db || input.params.script ? original(input) : {data: rows};
+    const data = await (await companion.fetch(new Request(path, {headers}), env)).json();
+    assert.equal(data.account, null);
+    assert.equal(data.issues.account, 'invalid_result');
+    assert.equal(data.database.rowsWritten, 2);
   }
 });
 
@@ -113,12 +162,14 @@ test('empty time windows are distinguishable from missing or invalid metrics', a
   const empty = await (await companion.fetch(new Request(path, {headers}), env)).json();
   assert.equal(empty.worker.requests, 0);
   assert.equal(empty.database.rowsRead, 0);
+  assert.equal(empty.account.rowsWritten, 0);
+  assert.equal(empty.account.rowsRead, 0);
   const incomplete = setup().env;
   incomplete.ANALYTICS_SQL.query = async () => ({data: [{requests: null, rowsRead: null}]});
   const failed = await companion.fetch(new Request(path, {headers}), incomplete);
   assert.equal(failed.status, 503);
   assert.deepEqual(await failed.json(), {code:'analytics_unavailable', error: 'Cloudflare analytics are unavailable.',
-    issues:{worker:'invalid_result', database:'invalid_result'}});
+    issues:{worker:'invalid_result', database:'invalid_result', account:'invalid_result'}});
 });
 
 test('reports missing bindings and retryable errors only after checking the owner', async () => {
@@ -128,11 +179,12 @@ test('reports missing bindings and retryable errors only after checking the owne
   const response = await companion.fetch(new Request(path, {headers}), env);
   assert.equal(response.status, 503);
   assert.equal(calls.length, 1);
-  assert.deepEqual((await response.json()).issues, {worker:'analytics_binding_missing', database:'database_id_missing'});
+  assert.deepEqual((await response.json()).issues, {worker:'analytics_binding_missing', database:'database_id_missing',
+    account:'analytics_binding_missing'});
   const second = setup().env;
   second.ANALYTICS_SQL.query = async () => { throw Object.assign(Error('private provider detail'), {retryable: true}); };
   const data = await (await companion.fetch(new Request(path, {headers}), second)).json();
-  assert.deepEqual(data.issues, {worker:'query_retryable', database:'query_retryable'});
+  assert.deepEqual(data.issues, {worker:'query_retryable', database:'query_retryable', account:'query_retryable'});
   assert.doesNotMatch(JSON.stringify(data), /private provider detail/);
 });
 
@@ -142,7 +194,8 @@ test('hourly usage covers exactly the reporting interval including empty and par
   const first = Date.parse('2026-12-22T13:00:00Z') / 1000;
   const last = first + 24 * 3600;
   let calls = 0;
-  env.ANALYTICS_SQL.query = async ({query}) => {
+  env.ANALYTICS_SQL.query = async ({query, params}) => {
+    if (!params.db && !params.script) return {data: [{batches: 1, rowsRead: 20, rowsWritten: 7}]};
     calls++;
     assert.match(query, /toStartOfInterval\(timestamp, INTERVAL '1' HOUR\)/);
     assert.match(query, /GROUP BY bucket/);

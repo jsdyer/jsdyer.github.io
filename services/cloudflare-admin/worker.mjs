@@ -13,6 +13,22 @@ const databaseQuery = grouped => `SELECT ${grouped ? hour : ''}COUNT(*) AS batch
   FROM events.d1BackendRequest
   WHERE timestamp >= $start AND timestamp < $end AND databaseId = $db${grouped ? ' GROUP BY bucket' : ''}`;
 
+// The D1 Free allowance is shared across the account and resets at 00:00 UTC.
+// Ask for a single total, without selecting or exposing database identities.
+async function accountUsage(env, end) {
+  const start = end.slice(0, 10) + 'T00:00:00.000Z';
+  const rows = await readRows(env, `SELECT COUNT(*) AS batches,
+    SUM(rowsRead) AS rowsRead, SUM(rowsWritten) AS rowsWritten
+    FROM events.d1BackendRequest
+    WHERE timestamp >= $start AND timestamp < $end`, {start, end});
+  if (rows.length !== 1) throw new MetricFailure('invalid_result');
+  const row = rows[0], batches = count(row.batches);
+  const sum = value => batches === 0 && value === null ? 0 : count(value);
+  const rowsRead = sum(row.rowsRead), rowsWritten = sum(row.rowsWritten);
+  if (!batches && (rowsRead || rowsWritten)) throw new MetricFailure('invalid_result');
+  return {start, end, rowsRead, rowsWritten};
+}
+
 function reply(request, status, data) {
   const headers = new Headers({
     'Cache-Control': 'no-store', 'Vary': 'Origin', 'X-Content-Type-Options': 'nosniff',
@@ -147,21 +163,22 @@ export default {
 
     const now = Date.now();
     const start = new Date(now - 86400000).toISOString(), end = new Date(now).toISOString();
-    const [worker, database] = await Promise.allSettled([
+    const [worker, database, account] = await Promise.allSettled([
       metrics(env, workerQuery, {start, end, script:'coolcode-visitor-api'}, workerTotals),
       metrics(env, databaseQuery, {start, end, db:env.REPORTS_DATABASE_ID}, databaseTotals),
+      accountUsage(env, end),
     ]);
     const issues = {};
-    for (const [name, group] of Object.entries({worker, database})) {
+    for (const [name, group] of Object.entries({worker, database, account})) {
       if (group.status === 'rejected') {
         issues[name] = group.reason instanceof MetricFailure ? group.reason.code : 'invalid_result';
       }
     }
-    if (worker.status === 'rejected' && database.status === 'rejected') {
+    if (worker.status === 'rejected' && database.status === 'rejected' && account.status === 'rejected') {
       return reply(request, 503, {code: 'analytics_unavailable', error: 'Cloudflare analytics are unavailable.', issues});
     }
     return reply(request, 200, {start, end, ...(Object.keys(issues).length ? {issues} : {}),
-      worker: worker.value?.total ?? null, database: database.value?.total ?? null,
+      worker: worker.value?.total ?? null, database: database.value?.total ?? null, account: account.value ?? null,
       hourly: {worker:worker.value?.series ?? null, database:database.value?.series ?? null}});
   },
 };
