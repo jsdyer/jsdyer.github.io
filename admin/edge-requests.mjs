@@ -1,5 +1,5 @@
 import {privateRequest} from './stats.mjs';
-import {firstDay,dateRange,recent,unpack,calendar,summarize,coverage,bytes,number} from './edge-model.mjs';
+import {dailyPoint,evidence,evidenceCoverage,evidenceLabel,firstDay,dateRange,recent,unpack,calendar,summarize,coverage,bytes,number} from './edge-model.mjs';
 import {missingKinds} from './request-kinds.mjs';
 import {catalogueLink} from './tool-link.mjs';
 
@@ -30,7 +30,7 @@ function region(code) {
   return regions.of(code)+' · '+code;
 }
 const requestCount=n=>number(n)+(n===1?' request':' requests');
-const labels={requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
+const labels={events:'Events',responses:'HTTP errors',verification:'Verified bot requests',firewall:'Firewall events',requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
   large:'Watched requests',gets:'GET',heads:'HEAD',partialGets:'206 GET',missing:'404s'};
 const delivery=['bytes','requests','crawlers','hits'];
 const fileColumns=[...delivery,'missing','gets','heads','partialGets'];
@@ -40,6 +40,9 @@ const tables={
   watched:['Large files','Watched file',fileColumns,'Reviewed large files and compact alternatives. Rank by crawler claims and expand a watched file to see reported names.'+methodHelp],
   files:['Files','Path or file group',fileColumns,'An asterisk groups files. Only recognised public paths are shown individually.'+methodHelp],
   bots:['Crawlers','Reported program',['requests','bytes','large','missing'],'Names come from user agents and can be imitated. Scripts and headless browsers count too. Expand a name to see its tools. Watched requests cover the large files and their alternatives.'],
+  verification:[evidence.verification.title,'Category',['requests'],evidence.verification.note+' Choose “Name and category” and search a crawler name to see how many requests had a verified category.'],
+  responses:[evidence.responses.title,'Error type',['events'],evidence.responses.note+' These totals cover HTTP traffic independently of the firewall sample.'],
+  firewall:[evidence.firewall.title,'Event type',['events'],evidence.firewall.note+' Each grouping describes the same events. A network number (ASN) identifies a network. Referring sites and program names are self-reported. You cannot link rows across groups.'],
   errors:['404s','Missing address',['requests','crawlers'],'Every 404 response qualifies. Categories describe what was requested. A broken link can resemble a scanner, and a scanner may look like an ordinary browser.'],
   hours:['Hours','Hour starting UTC',['requests','bytes','crawlers','missing','large'],'Rank captured hours by requests, bytes or 404s to pinpoint spikes. A partial hour covers only part of that hour. The dates above apply to every row.'],
   statuses:['Status codes','HTTP response',['requests'],'200 means OK, 206 means partial content and 304 means a stored copy is still valid. Redirects and errors count too.'],
@@ -50,11 +53,14 @@ const tables={
 export function initializeEdge(catalog,session) {
   const $=id=>document.getElementById('edge-'+id);
   const tools=new Map(catalog.map(tool=>[tool.id,tool]));
-  const title=id=>tools.get(id)?.title || id;
+  const names=new Map(catalog.map(tool=>[tool.id,tool.title]));
+  const title=id=>names.get(id)||id;
+  const group=$('group');
   const start=$('start'),end=$('end'),measure=$('measure'),sort=$('sort'),find=$('find');
   const status=$('status'),results=$('results'),table=$('table'),plot=$('plot'),more=$('more');
   let serial=0,rows,summary,active=null,kind='tools',limit=12;
   function name(r) {
+    if (evidence[kind]) return evidenceLabel(r,names);
     if (r.tool) return title(r.tool);
     if (r.country) return region(r.country);
     if (r.kind) return missingKinds.get(r.kind) || (r.kind==='other'?'Other missing address':r.kind);
@@ -80,30 +86,46 @@ export function initializeEdge(catalog,session) {
     return fold;
   }
   function rank() {
+    const report=evidence[kind];
+    if (report && !summary[kind]) {
+      $('summary').textContent=evidenceCoverage(null,kind);
+      table.replaceChildren();
+      more.hidden=true;
+      return;
+    }
     if (summary.limited && ['cache','countries'].includes(kind)) {
       $('summary').textContent='Unavailable for this window. Choose a day with full coverage.';
       table.replaceChildren();
       more.hidden=true;
       return;
     }
-    const [,heading]=tables[kind];
+    const heading=report?report.groups[group.value][0]:tables[kind][1];
+    const items=report?summary[kind][group.value]:summary[kind];
     const columns=Array.from(sort.options,o=>o.value);
     const needle=find.value.trim().toLowerCase(),key=sort.value;
-    const matches=summary[kind].filter(row=>!needle || [name(row),row.tool,...(row.tools||[]).flatMap(t=>[title(t.tool),t.tool])]
+    const matches=items.filter(row=>!needle || [name(row),row.tool,...(row.tools||[]).flatMap(t=>[title(t.tool),t.tool])]
       .some(term=>term?.toLowerCase().includes(needle)));
     matches.sort((a,b)=>b[key]-a[key] || name(a).localeCompare(name(b),'en-CA'));
     const visible=matches.slice(0,limit);
+    const count=matches.reduce((n,r)=>n+r[report?.unit||'requests'],0);
+    let amount=kind==='firewall'?number(count)+(count===1?' event':' events'):requestCount(count);
+    if (kind==='verification') {
+      const verified=matches.reduce((n,r)=>r.category==='Unclassified'?n:n+r.requests,0);
+      amount+=' · '+number(verified)+' with a verified category';
+      if (count) amount+=' ('+number(verified/count*100)+'%)';
+    }
     $('summary').textContent=(active || 'Selected dates')+' · '+(matches.length?
-      number(visible.length)+' of '+number(matches.length)+(matches.length===1?' row · ':' rows · ')+requestCount(matches.reduce((n,r)=>n+r.requests,0))+
+      number(visible.length)+' of '+number(matches.length)+(matches.length===1?' row · ':' rows · ')+amount+
         (needle && kind==='bots'?' across all paths for the matching programs':''):
       needle?'No matching rows.':'No records for this breakdown.');
     more.hidden=matches.length<=limit;
     table.replaceChildren();
     if (!visible.length) return;
     const t=el('table');
-    t.setAttribute('aria-label',tables[kind][0]+' by '+labels[key]);
+    const columnName=k=>kind==='responses'?'Error responses':labels[k];
+    t.setAttribute('aria-label',tables[kind][0]+' by '+columnName(key));
     const head=t.createTHead().insertRow(),fields=[key,...columns.filter(k=>k!==key)];
-    for (const text of [heading,...fields.map(k=>labels[k])]) {
+    for (const text of [heading,...fields.map(columnName)]) {
       const cell=el('th',text);
       cell.scope='col';
       head.append(cell);
@@ -122,7 +144,7 @@ export function initializeEdge(catalog,session) {
       for (const k of fields) {
         const td=tr.insertCell();
         td.textContent=k==='bytes'?bytes(row[k]):number(row[k]);
-        td.dataset.column=labels[k];
+        td.dataset.column=columnName(k);
         if (k==='bytes') td.title=number(row[k])+' bytes';
       }
     }
@@ -132,13 +154,19 @@ export function initializeEdge(catalog,session) {
     const columns=tables[kind][2].filter(k=>!summary.limited || !['hits','gets','heads','partialGets'].includes(k));
     sort.replaceChildren(...columns.map(k=>new Option(labels[k],k)));
     if (columns.includes(preferred)) sort.value=preferred;
-    find.disabled=sort.disabled=summary.limited && ['cache','countries'].includes(kind);
+    const unavailable=evidence[kind] ? !summary[kind] : summary.limited && ['cache','countries'].includes(kind);
+    find.disabled=sort.disabled=group.disabled=unavailable;
   }
-  function choose(key) {
+  function choose(key,field) {
     kind=key;
     for (const b of $('choices').children) b.setAttribute('aria-pressed',String(b.dataset.key===kind));
     const [,,,note]=tables[kind];
     $('note').textContent=note;
+    const report=evidence[kind];
+    $('group-label').hidden=!report;
+    $('sort-label').hidden=!!report;
+    if (report) group.replaceChildren(...Object.entries(report.groups).map(([id,[text]])=>new Option(text,id)));
+    if (field) group.value=field;
     setSort();
     find.value='';
     limit=12;
@@ -149,15 +177,43 @@ export function initializeEdge(catalog,session) {
     b.dataset.key=key;
     $('choices').append(b);
   }
+  group.onchange=()=>{ find.value=''; limit=12; rank(); };
   sort.onchange=find.oninput=()=>{ limit=12; rank(); };
   more.onclick=()=>{ limit+=24; rank(); };
 
+  function evidenceCard(key) {
+    const report=summary[key],meta=evidence[key];
+    const card=el('div');
+    card.append(el('h4',meta.daily));
+    if (report) {
+      const lead=el('p');
+      if (key==='verification') {
+        lead.append(el('strong',number(report.verified)),' of '+requestCount(report.count)+' had a verified bot category.');
+        const top=report.categories.find(r=>r.category!=='Unclassified');
+        if (top) lead.append(' '+top.category+' led with '+number(top.requests)+'.');
+      } else {
+        const unit=key==='firewall'?'event':'error response';
+        lead.append(el('strong',number(report.count)),' '+unit+(report.count===1?'':'s')+' recorded.');
+        const top=report.kinds[0];
+        if (top) lead.append(' Most common — '+evidenceLabel(top,names)+' ('+number(top.events)+').');
+      }
+      card.append(lead);
+    }
+    card.append(el('p',meta.note),el('small',evidenceCoverage(report,key)));
+    if (report) card.append(button(meta.action,()=>{
+      choose(key,key==='verification'?'byAgent':null);
+      group.focus();
+      $('choices').scrollIntoView({block:'start'});
+    }));
+    return card;
+  }
   function focusDate(day,totals) {
     active=day;
     const selected=day?rows.filter(row=>row.day===day):rows;
     summary=totals || summarize(selected);
     status.textContent=coverage(selected,summary);
     setSort(sort.value);
+    $('evidence').replaceChildren(...Object.keys(evidence).map(evidenceCard));
     const topBot=summary.bots.reduce((top,r)=>r.missing>(top?.missing||0)?r:top,null);
     const topTool=topBot?.tools.reduce((top,r)=>r.missing>(top?.missing||0)?r:top,null);
     const story=$('story');
@@ -187,19 +243,21 @@ export function initializeEdge(catalog,session) {
   }
   function trend() {
     const key=measure.value;
-    const max=Math.max(1,...rows.map(row=>row[key]||0));
-    plot.replaceChildren(...rows.map(row=>{
-      const value=row.gap?'No capture':(key==='bytes'?bytes(row.bytes):number(row[key])+' '+labels[key].toLowerCase());
-      const b=button('',()=>focusDate(row.day));
-      b.title=row.day+' · '+value+(row.partial?' · partial':'');
-      b.dataset.day=row.day;
+    $('reading').textContent=active?'Showing '+active+' UTC':'Showing all captured dates';
+    const points=rows.map(row=>dailyPoint(row,key));
+    const max=Math.max(1,...points.map(p=>p.value||0));
+    plot.replaceChildren(...points.map(({label:day,value,partial})=>{
+      const text=value===null?'No capture':(key==='bytes'?bytes(value):number(value)+' '+labels[key].toLowerCase());
+      const b=button('',()=>focusDate(day));
+      b.title=day+' · '+text+(partial?' · partial':'');
+      b.dataset.day=day;
       b.setAttribute('aria-label',b.title);
-      b.setAttribute('aria-pressed',String(row.day===active));
-      b.disabled=!!row.gap;
+      b.setAttribute('aria-pressed',String(day===active));
+      b.disabled=value===null;
       b.onmouseenter=b.onfocus=()=>{ $('reading').textContent=b.title; };
       b.onmouseleave=b.onblur=()=>{ $('reading').textContent=active?'Showing '+active+' UTC':'Showing all captured dates'; };
-      if (row.partial) b.className='edge-partial';
-      if (!row.gap) b.style.setProperty('--height',row[key]?'max(2px,'+100*row[key]/max+'%)':'0px');
+      if (partial) b.className='edge-partial';
+      if (value!==null) b.style.setProperty('--height',value?'max(2px,'+100*value/max+'%)':'0px');
       return b;
     }));
     $('axis').replaceChildren(el('span',rows[0].day),el('span',rows.at(-1).day));

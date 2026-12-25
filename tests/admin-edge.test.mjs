@@ -77,3 +77,55 @@ test('packed snapshots decode through the production gzip reader and reject bad 
   assert.equal(s.files[0].missing,0);
   await assert.rejects(unpack({...range,packed:[packed,'broken']}));
 });
+
+function withEvidence(day) {
+  const window={from:day.day+'T07:30:00Z',until:day.day+'T07:45:00Z',sampled:true};
+  const family='SampleCrawler';
+  day.verification={...window,requests:8,
+    categories:[{category:'Unclassified',requests:5},{category:'Search Engine Crawler',requests:3}],
+    byAgent:[{family,category:'Search Engine Crawler',requests:3},{family,category:'Unclassified',requests:2},
+      {family:'No recognised name',category:'Unclassified',requests:3}]};
+  day.firewall={...window,events:11,kinds:[{kind:'Browser Integrity Check',events:11}],
+    networks:[{asn:0,events:2},{asn:64500,events:9}],referrers:[{domain:'Unknown',events:11}],
+    agents:[{family,events:11}],statuses:[{status:403,events:11}],tools:[{tool:'planetpapers',events:11}]};
+  day.responses={...window,events:7,kinds:[{kind:'page',events:5},{kind:'server',events:1},{kind:'client',events:1}],
+    agents:[{family,events:7}],statuses:[{status:404,events:5},{status:500,events:1},{status:403,events:1}],
+    tools:[{tool:'planetpapers',events:7}]};
+  return day;
+}
+test('names retain each observed category, security events and errors never inflate HTTP traffic',()=>{
+  const data=rows(withEvidence(day(range.start)),withEvidence(day(range.end)));
+  const s=summarize(data);
+  assert.equal(s.requests,20);
+  assert.equal(s.verification.count,16);
+  assert.equal(s.verification.verified,6);
+  assert.equal(s.verification.byAgent.length,3);
+  assert.equal(s.verification.byAgent.find(r=>r.family==='SampleCrawler'&&r.category==='Unclassified').requests,4);
+  assert.equal(s.firewall.count,22);
+  assert.equal(s.responses.count,14);
+  const model=drawerHttp(data,[{id:'planetpapers',title:'Planet Papers'}]);
+  const chart=id=>model.charts.find(c=>c.id==='http-'+id);
+  const choice=(id,group)=>chart(id).choices.find(c=>c.id==='http-'+id+'-'+group);
+  assert.deepEqual(chart('verification').rows.map(r=>r.value),[3,null,3]);
+  assert.match(chart('firewall').insight,/07:30:00|07:30/);
+  assert.deepEqual(choice('firewall','networks').rows,[{label:'AS64500',value:18},{label:'Unknown network',value:4}]);
+  assert.equal(choice('responses','tools').rows[0].label,'Planet Papers');
+  assert.equal(choice('responses','kinds').unit,'error responses');
+  assert.equal(choice('firewall','kinds').unit,'events');
+  assert.equal(choice('responses','kinds').rows[0].label,'404 · missing page');
+});
+test('old captures, missing dates, and observed zero have distinct meanings',()=>{
+  const b=withEvidence(day(range.end));
+  Object.assign(b.firewall,{events:0,kinds:[],networks:[],referrers:[],agents:[],statuses:[],tools:[]});
+  const data=rows(day(range.start),b);
+  assert.equal(summarize(data).firewall.gaps,2);
+  assert.equal(summarize(data.slice(0,1)).firewall,null);
+  const events=drawerHttp(data,[]).charts.find(c=>c.id==='http-firewall');
+  assert.deepEqual(events.rows.map(r=>r.value),[null,null,0]);
+  assert.equal(events.rows.at(-1).partial,true);
+  b.firewall.events=-1;
+  assert.throws(()=>summarize(data));
+  b.firewall.events=0;
+  b.verification.from=b.verification.until;
+  assert.throws(()=>summarize(data));
+});

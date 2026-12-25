@@ -11,3 +11,7 @@ CREATE TABLE IF NOT EXISTS edge_repairs (
 CREATE TABLE IF NOT EXISTS edge_clock (
   id INTEGER PRIMARY KEY CHECK(id=1), tick_ms INTEGER NOT NULL, result TEXT NOT NULL
 );
+-- Feed cursors are part of the packed day. This index schedules retries.
+CREATE TABLE IF NOT EXISTS edge_signal_state (
+  day TEXT PRIMARY KEY, through_ms INTEGER NOT NULL, checked_ms INTEGER NOT NULL, status TEXT NOT NULL
+) WITHOUT ROWID;

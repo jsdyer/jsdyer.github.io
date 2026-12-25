@@ -221,7 +221,7 @@
       <div class="dd-paper">
         <p id="dd-edition" class="dd-kicker"></p>
         <div class="dd-actions" id="dd-options" hidden>
-          <select id="dd-series" aria-label="History measure" hidden></select>
+          <select id="dd-series" aria-label="Chart breakdown" hidden></select>
           <select id="dd-window" aria-label="Completed days plus the current day" hidden><option value="7">7 days + today</option><option value="30" selected>30 days + today</option><option value="90">90 days + today</option><option value="365">365 days + today</option><option value="0">All dates</option></select>
         </div>
         <h4 id="dd-title"></h4>
@@ -237,13 +237,14 @@
 </details></section>
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
-<section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Files, bandwidth, crawlers and missing paths</small></summary>
+<section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Files, bandwidth, verified bots and firewall events</small></summary>
 <div class="edge-intro">
   <h3>What reached Cloudflare?</h3>
-  <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A crawler fetching a file directly counts here too.</p>
+  <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A single crawler trying thousands of missing addresses can cause a spike here without opening a single tool in a browser.</p>
   <details><summary>How does this compare with the homepage number?</summary>
     <p><strong>HTTP requests</strong> count traffic for the proxied site. A browser can reuse local files, so some visits may make no new request. Tests and monitoring can count here.</p>
     <p><strong>All recorded views</strong> count browser reports, including recognised automation. <strong>Filtered pageviews</strong> remove detected automation. <strong>Filtered opens</strong> also remove refreshes and unknown navigation types. The homepage shows filtered opens.</p>
+    <p>Only requests to the visitor API use that Worker. Fetching a site file through Cloudflare does not run the counter. A program that sends a browser report can still appear in both places.</p>
     <p>A first interaction is a separate signal such as pressing a key or starting a swipe. No request is linked to a person or matched to a browser event. Subtracting the counts cannot tell us how many bots visited.</p>
     <a href="#statistics">Explore browser reports</a> · <a href="#counting">Read the counting rules</a>
   </details>
@@ -265,7 +266,7 @@
   <div id="edge-totals"></div>
   <div id="edge-history">
     <div class="edge-flex">
-      <label>Daily trend <select id="edge-measure"><option value="requests">HTTP requests</option><option value="bytes">Data sent</option><option value="crawlers">Crawler claims</option><option value="large">Watched file requests</option><option value="missing">404 responses</option><option value="hits">Cache hits</option></select></label>
+      <label>Daily trend <select id="edge-measure"><option value="requests">HTTP requests</option><option value="bytes">Data sent</option><option value="crawlers">Crawler claims</option><option value="verification">Verified bot requests</option><option value="responses">HTTP errors</option><option value="firewall">Firewall events</option><option value="large">Watched file requests</option><option value="missing">404 responses</option><option value="hits">Cache hits</option></select></label>
       <label>Inspect UTC day <select id="edge-day"></select></label>
       <button type="button" id="edge-reset">Show all dates</button>
     </div>
@@ -273,12 +274,14 @@
     <div id="edge-axis"></div>
     <small>Select a day to inspect its totals and tables. A striped column marks a missing day. Amber bars cover part of a day.</small>
   </div>
+  <div id="edge-evidence"></div>
   <p id="edge-story" hidden></p>
   <div id="edge-choices" role="group" aria-label="HTTP breakdown"></div>
   <p id="edge-note"></p>
   <div class="edge-flex">
     <label>Search this table <input id="edge-find" type="search" maxlength="128" autocomplete="off"></label>
-    <label>Sort requests by <select id="edge-sort"></select></label>
+    <label id="edge-sort-label">Sort requests by <select id="edge-sort"></select></label>
+    <label id="edge-group-label" hidden>Group results by <select id="edge-group"></select></label>
   </div>
   <p id="edge-summary" role="status"></p>
   <div id="edge-table"></div>
@@ -286,7 +289,7 @@
 </div>
 <details><summary>What gets saved?</summary>
   <p>Cloudflare’s HTTP analytics supply daily totals even for requests without JavaScript. The archive keeps recognised paths and groups other files by type. Missing addresses are reduced to categories. It retains no exact IPs, query strings or raw user agents.</p>
-  <p>A crawler name is a software claim. <a href="#user-agents">Crawler network checks</a> and <a href="#networks">network numbers (ASNs)</a> come from the separate browser counter. The Cloudflare Free request data here omit those network numbers.</p>
+  <p>A crawler name is a software claim. <a href="#user-agents">Crawler network checks</a> and <a href="#networks">network numbers (ASNs)</a> come from the separate browser counter. The HTTP totals have no ASNs or referrers. The firewall report groups these separately for security events, using network numbers and broad referrer labels or approved domains. It cannot link a specific crawler to a network or a site.</p>
   <p>Data sent includes response headers. A cache hit means Cloudflare served a saved copy. Other cache results can include rechecking an existing copy. These totals cannot tell you how much data GitHub served or how many unique people visited.</p>
   <a href="#data-drawer">Compare trends in Data Drawer</a> · <a href="#cloudflare">Check the visitor API’s own usage</a>
 </details>

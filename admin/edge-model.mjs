@@ -1,3 +1,5 @@
+import {missingKinds} from './request-kinds.mjs';
+
 // The HTTP archive never goes through the browser view filter. A date with
 // no snapshot is a gap, even if its neighbours both reported zero requests.
 const dayMs = 86400000;
@@ -75,15 +77,20 @@ function combine(days, field, key, columns) {
   for (const day of days) {
     requireValid(Array.isArray(day[field]));
     for (const row of day[field]) {
-      const id=row?.[key];
-      requireValid(key==='status' && field==='statuses' ? Number.isInteger(id) :
+      let id=row?.[key];
+      requireValid((key==='status' && field==='statuses') || key==='asn' ? Number.isInteger(id) :
         typeof id==='string' && id.length>0 && id.length<=512);
+      if (field==='byAgent') {
+        // Match a name and category only when reported together.
+        requireValid(typeof row.category==='string' && row.category.length>0 && row.category.length<=512);
+        id=JSON.stringify([id,row.category]);
+      }
       if (!groups.has(id)) groups.set(id,[]);
       groups.get(id).push(row);
     }
   }
   return Array.from(groups,([id,rows])=>{
-    const result={[key]:id};
+    const result=field==='byAgent'?{family:rows[0].family,category:rows[0].category}:{[key]:id};
     for (const column of columns) result[column]=total(rows,column);
     if (field==='files') {
       result.watched=rows[0].watched;
@@ -93,6 +100,90 @@ function combine(days, field, key, columns) {
     return result;
   });
 }
+// These reports can start later or end earlier than the HTTP snapshot.
+// Missing means we have no evidence either way. Never fill an earlier day with zero.
+export const evidence={
+  verification:{
+    title:'Verified bots',unit:'requests',daily:'Verified bot requests',action:'Compare bot names',
+    question:'How often did Cloudflare recognise a verified bot?',
+    note:'Cloudflare’s verified bot category describes a purpose. A reported name can be imitated. Unclassified traffic can include bots and people.',
+    groups:{
+      categories:['Bot category','category','Which categories did Cloudflare report?'],
+      byAgent:['Name and category','family','Which names also had a verified category?']
+    }
+  },
+  responses:{
+    title:'HTTP errors',unit:'events',daily:'HTTP errors',action:'Explore error responses',
+    question:'How many requests ended in an HTTP error?',
+    note:'4xx includes missing files and denied requests. 5xx means a server error. Both count toward total HTTP traffic.',
+    groups:{
+      kinds:['Error type','kind','What types of error occurred?'],
+      statuses:['HTTP status','status','Which HTTP errors occurred most often?'],
+      agents:['Reported name','family','Which programs received errors?'],
+      tools:['Tool','tool','Which tools returned errors?']
+    }
+  },
+  firewall:{
+    title:'Firewall',unit:'events',daily:'Firewall events',action:'Explore firewall events',
+    question:'When did Cloudflare log security events?',
+    note:'Cloudflare may sample security events. One request can trigger several. An event alone does not prove a block or attack.',
+    groups:{
+      kinds:['Security service','kind','Which Cloudflare services logged events?'],
+      networks:['Network (ASN)','asn','Which networks appear in the sample?'],
+      referrers:['Referring domain','domain','What referring sites did these requests report?'],
+      agents:['Reported name','family','Which programs appear in the sample?'],
+      statuses:['HTTP status','status','What response codes accompanied events?'],
+      tools:['Tool','tool','Which tools appear in the sample?']
+    }
+  }
+};
+const tagged=capture=>total(capture.categories.filter(r=>r.category!=='Unclassified'),'requests');
+export function dailyPoint(row,key) {
+  if (!Object.hasOwn(evidence,key)) return {label:row.day,value:row.gap?null:row[key],partial:row.partial};
+  const group=row[key];
+  if (!group) return {label:row.day,value:null};
+  return {label:row.day,value:key==='verification'?tagged(group):group.events,
+    partial:Date.parse(group.until)-Date.parse(group.from)<dayMs};
+}
+function collect(rows,key) {
+  const days=rows.filter(r=>r[key]);
+  if (!days.length) return null;
+  const captures=days.map(row=>{
+    const r=row[key], t=Date.parse(row.day);
+    requireValid(Date.parse(r.from)>=t && Date.parse(r.until)<=t+dayMs &&
+      Date.parse(r.from)<Date.parse(r.until) && typeof r.sampled==='boolean');
+    return r;
+  });
+  const {unit,groups}=evidence[key];
+  const report={count:total(captures,unit),first:captures[0].from,last:captures.at(-1).until,
+    gaps:rows.length-days.length,partial:days.filter(r=>dailyPoint(r,key).partial).length,
+    sampled:captures.some(r=>r.sampled)};
+  for (const [field,[,id]] of Object.entries(groups)) {
+    report[field]=combine(captures,field,id,[unit]).sort((a,b)=>b[unit]-a[unit]);
+  }
+  if (key==='verification') report.verified=tagged(report);
+  return report;
+}
+export function evidenceLabel(row,names) {
+  if (row.tool) return names.get(row.tool)||row.tool;
+  if (row.kind==='client') return 'Other 4xx response';
+  if (row.kind==='server') return '5xx · server error';
+  if (row.kind) return missingKinds.get(row.kind)||(row.kind==='other'?'404 · other missing address':row.kind);
+  if (row.asn!==undefined) return row.asn?'AS'+row.asn:'Unknown network';
+  if (row.category && row.family) return row.family+' · '+row.category;
+  return String(row.category ?? row.family ?? row.domain ?? (row.status||'Unknown status'));
+}
+export function evidenceCoverage(report,key) {
+  if (!report) return 'No capture for these dates. The count is unknown.';
+  const time=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
+  const start=time(report.first),end=time(report.last);
+  const notes=[start+' to '+(start.slice(0,10)===end.slice(0,10)?end.slice(11):end)+' UTC'];
+  if (report.partial) notes.push(number(report.partial)+' partial '+(report.partial===1?'day':'days'));
+  if (report.gaps) notes.push(number(report.gaps)+' '+(report.gaps===1?'day':'days')+' without a capture');
+  if (report.sampled) notes.push(key==='firewall'?'observed events only':'estimated requests');
+  return notes.join(' · ')+'.';
+}
+
 export function summarize(rows) {
   const days=rows.filter(r=>!r.gap);
   if (!days.length) return null;
@@ -102,6 +193,7 @@ export function summarize(rows) {
   const fileFields=[...delivery,'missing',...(limited?[]:['gets','heads','partialGets'])];
   const out={limited,sampled:days.some(r=>r.sampled),partial:days.filter(r=>r.partial).length,gaps:rows.length-days.length,
     first:days[0].from,last:days.at(-1).until,
+    ...Object.fromEntries(Object.keys(evidence).map(key=>[key,collect(rows,key)])),
     tools:combine(days,'tools','tool',[...delivery,'missing']),
     bots:combine(days,'bots','family',[...shape,'large','missing']),
     countries:limited?[]:combine(days,'countries','country',shape),
@@ -144,9 +236,18 @@ export function drawerHttp(rows,catalog) {
   if (!s) return {notice};
   const names=new Map(catalog.map(t=>[t.id,t.title]));
   const daily=(key,tab,title,insight)=>({id:'http-'+key,tab,title,unit:'requests',type:'time',insight,
-    rows:rows.map(row=>({label:row.day,value:row.gap?null:row[key],partial:row.partial}))});
+    rows:rows.map(row=>dailyPoint(row,key))});
   const top=(key,tab,title,unit,items,label,measure,insight)=>({id:'http-'+key,tab,title,unit,type:'rank',insight,
     rows:items.map(row=>({label:label(row),value:row[measure]})).sort((a,b)=>b.value-a.value).slice(0,10)});
+  const reports=Object.entries(evidence).map(([key,{title,unit,daily:label,question,note,groups}])=>{
+    const data=s[key];
+    const insight=note+' '+evidenceCoverage(data,key);
+    const displayUnit=key==='responses'?'error responses':unit;
+    const chart={...daily(key,title,question,insight),label,unit:displayUnit};
+    if (data) chart.choices=Object.entries(groups).map(([field,[tab,,heading]])=>
+      top(key+'-'+field,tab,heading,displayUnit,data[field],row=>evidenceLabel(row,names),unit,insight));
+    return chart;
+  });
   const botNote='A program can claim a crawler name. These include scripts and automated browsers, without a network check.';
   const leading=[...s.tools].sort((a,b)=>b.bytes-a.bytes)[0];
   return {notice,period:'Cloudflare · '+rows[0].day+' to '+rows.at(-1).day+' UTC',
@@ -155,6 +256,7 @@ export function drawerHttp(rows,catalog) {
     charts:[
       daily('requests','Requests','How busy was the site?',bytes(s.bytes)+' sent across all recorded requests. A direct file request counts even when no JavaScript runs.'),
       daily('crawlers','Crawlers','How often did programs identify themselves?',botNote),
+      ...reports,
       daily('missing','404s','When did requests find a missing page or file?', 'A broken link, an old bookmark and a scanner can all get a 404.'),
       ...(s.limited?[]:[daily('hits','Cache hits','How often did Cloudflare have a copy ready?', 'Only responses marked HIT count here. Several other statuses can also involve a cached copy.')]),
       top('tools','Tool traffic','Which tools sent the most data?','bytes',s.tools,r=>names.get(r.tool)||r.tool,'bytes',

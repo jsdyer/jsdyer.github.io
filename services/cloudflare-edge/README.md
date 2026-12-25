@@ -8,6 +8,16 @@ Open **Admin → HTTP requests**, choose UTC dates and select a day. Rank hours,
 
 Robot Watch imports the last 60 eligible UTC days through its existing six-hour job. Only closed days with a further 24-hour hold can appear. The public projection excludes groups below ten and small complements. Tool labels appear only for selected automated names. These are agent claims. The existing browser reports have separate network checks. Automated checks by the operator can appear in HTTP totals too.
 
+### Verified categories, error responses and Security Events
+
+Under **Compare bot names**, search for ShapBot. The name comes from a user agent. A category such as AI Search comes from Cloudflare on the same request. An empty category is unclassified and can include automation. The category describes a purpose and cannot authenticate a specific company on its own. The category report has its own denominator because adaptive sampling can differ by query.
+
+**Explore error responses** counts HTTP 400–599 results, including non-JavaScript requests. **Explore firewall events** counts the Security Events that Cloudflare actually exposes. They may be sampled, missing or multiple per request. The Free zone rejected custom Log actions. Do not add challenges or blocking rules for data collection. This Worker only reads existing analytics and never changes a firewall rule.
+
+The private security view includes service, network number, referring domain, software family, status and recognised tool in separate totals. Only event records can provide those HTTP network and referral details on this plan. Drop subdomains and pool external domains seen fewer than three times per collection window under Other. Missing referrers remain Unknown. The public projection can publish the service breakdown, broad error types, verified categories and selected declared names paired with categories. It never includes event networks, referring sites or security targets. Counts of one through nine and small residuals are withheld. Robot Watch retains released days in its own history.
+
+Each feed has independent, contiguous coverage and an exclusive cursor inside the same compressed day. Separate feed progress prevents a permission failure from erasing earlier results or stopping other feeds. A missing report is unknown. Check the status index below after rollout, credential changes or outages. Retry failures before the source retention window ends, particularly for short-lived Security Events. Never invent counts for an unavailable interval.
+
 ## Data boundaries
 
 * Scope covers external requests for coolcode.ca and www.coolcode.ca. Cloudflare calls these eyeball requests, including robots. Requests to other hosts, browser-local cache reads and direct origin traffic are out of scope.
@@ -17,14 +27,15 @@ Robot Watch imports the last 60 eligible UTC days through its existing six-hour 
 
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Upload worker.mjs as the entry module alongside collector.mjs, history.mjs, labels.mjs and inventory.mjs as JavaScript modules. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, labels.mjs, signals.mjs and inventory.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all eight as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
-1. Apply schema.sql to coolcode-reports. Its independent tables are edge_days, edge_repairs and edge_clock. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed records. Run its normal deployment and receipt checks after changing its source.
+1. Apply schema.sql to coolcode-reports. Its independent tables are edge_days, edge_repairs, edge_signal_state and edge_clock. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed records. Run its normal deployment and receipt checks after changing its source.
 2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
 3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
 4. Inspect the latest heartbeat and cursor privately in D1. A healthy zone collection reports zone. A limited or no_secret result means the SQL fallback is in use. Check permissions for permission or http_403. Check the source query and bindings for fields or sql_failed. Never repair by clearing an existing day. Repeated alarms resume at the stored boundary.
 
 ```sql
+SELECT day,datetime(through_ms/1000,'unixepoch'),status FROM edge_signal_state ORDER BY day DESC LIMIT 5;
 SELECT datetime(tick_ms/1000,'unixepoch'),result FROM edge_clock;
 SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed)
 FROM edge_days ORDER BY day DESC LIMIT 5;

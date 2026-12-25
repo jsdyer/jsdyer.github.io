@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {advance,release,FIRST,DAY} from '../services/cloudflare-edge/history.mjs';
-import {analytics,collect,publicHistory,unpack,pack} from '../services/cloudflare-edge/collector.mjs';
+import {analytics,collect,observe,publicHistory,unpack,pack} from '../services/cloudflare-edge/collector.mjs';
 import '../services/cloudflare-edge/test-labels.mjs';
 
 const ms=Date.parse(FIRST);
@@ -115,4 +115,67 @@ test('zone request goes only to the GraphQL endpoint and never follows a redirec
   await assert.rejects(analytics(env,ms,ms+1000,true),/http_302/);
   await assert.rejects(analytics({...env,ZONE_ANALYTICS_TOKEN:'bad\nheader'},ms,ms+1000,true),/format/);
   assert.equal(calls,2);
+});
+
+import {feeds,signalQuery,reduceSignal,publishSignals} from '../services/cloudflare-edge/signals.mjs';
+const later=new Date(ms+3000).toISOString();
+const categoryRow=(n,tag,agent='ShapBot secret')=>({
+  count:n,avg:{sampleInterval:2},dimensions:{userAgent:agent,verifiedBotCategory:tag}});
+const securityRow={clientRequestHTTPHost:'coolcode.ca',userAgent:'ShapBot secret',edgeResponseStatus:403,
+  source:'bic',clientRefererHost:'account.example.co.uk',clientAsn:64500,clientRequestPath:'/planetpapers/private'};
+test('secondary analytics queries avoid IPs and raw URLs, separate estimates from security event samples',()=>{
+  for(const feed of feeds)assert.doesNotMatch(signalQuery(feed).query,/clientIP|QueryString|RequestURI|RefererPath/i);
+  assert.match(signalQuery('responses').query,/edgeResponseStatus_geq:400,edgeResponseStatus_lt:600/);
+  const v=reduceSignal('verification',null,FIRST,later,[categoryRow(23,'AI Search'),categoryRow(1,''),
+    categoryRow(1,'not-reviewed','changed')]);
+  assert.equal(v.requests,25);assert.ok(v.sampled);
+  assert.deepEqual(v.categories.map(c=>c.category),['AI Search','Unclassified','Other verified']);
+  const f=reduceSignal('firewall',null,FIRST,later,[...Array(3).fill(securityRow),
+    {...securityRow,clientRefererHost:'secret.com'},{...securityRow,clientRequestHTTPHost:'unrelated.com'},
+    {...securityRow,clientRefererHost:'192.0.2.1',source:'secret'},{...securityRow,clientRefererHost:''}]);
+  assert.equal(f.events,6);assert.ok(f.sampled);assert.equal(f.networks[0].asn,64500);
+  assert.equal(f.kinds[0].kind,'Browser Integrity Check');assert.equal(f.tools[0].events,6);
+  assert.deepEqual(f.referrers,[{domain:'example.co.uk',events:3},{domain:'Other',events:2},{domain:'Unknown',events:1}]);
+  const e=reduceSignal('responses',null,FIRST,later,[row('/.git/config'),row('/lost'),row('/','secret',503,22),row('/','',429)]);
+  assert.equal(e.events,25);assert.deepEqual(e.kinds.map(k=>k.kind),['repository','page','server','client']);
+  assert.doesNotMatch(JSON.stringify([e,v,f]),/\.git|lost|secret|changed|private|account|192\.0|not-reviewed/);
+  assert.throws(()=>reduceSignal('responses',e,FIRST,later,[]));
+  assert.throws(()=>reduceSignal('responses',null,FIRST,later,[row('/','',200)]));
+});
+test('public summaries withhold small counts, complements and all network and referrer information',()=>{
+  const r=advance(null,ms,ms+3000,[row('/planetpapers/','ShapBot',404,21)]);
+  r.verification=reduceSignal('verification',null,FIRST,later,[categoryRow(19,'AI Search'),categoryRow(2,'')]);
+  r.firewall=reduceSignal('firewall',null,FIRST,later,[securityRow]);
+  r.responses=reduceSignal('responses',null,FIRST,later,[row('/lost','ShapBot',404,19),row('/','',503,2)]);
+  const packet=publishSignals(r,release(r));
+  assert.deepEqual(packet.verification.byAgent,[]);
+  assert.equal(packet.firewall.events,null);assert.deepEqual(packet.firewall.kinds,[]);
+  assert.equal(packet.responses.events,21);assert.deepEqual(packet.responses.kinds,[]);
+  assert.doesNotMatch(JSON.stringify(packet),/64500|example|referrers|networks|secret|403/);
+  r.verification=reduceSignal('verification',null,FIRST,later,[categoryRow(21,'AI Search')]);
+  assert.equal(publishSignals(r,release(r)).verification.byAgent[0].requests,21);
+});
+test('partial feed failure, saturation, retries and HTTP repairs preserve each independent cursor',async()=>{
+  const db=database(),env={ARCHIVE:db,ZONE_ANALYTICS_TOKEN:'stub'},now=day+440*60000;
+  await collect(env,now,async(_e,_a,_b,full)=>{if(full)throw Error();return [sqlRow];});
+  const source=async(_e,feed,start,end)=>{
+    if(feed==='verification')return [categoryRow(90,'AI Search')];
+    if(feed==='firewall')throw Error('private');
+    return end-start>150000?Array(5000).fill({}):[row('/lost')];
+  };
+  assert.equal(await observe(env,now,source),true);
+  const a=await unpack(read(db).packed);
+  assert.equal(a.verification.requests,90);assert.equal(a.responses.events,1);assert.ok(!a.firewall);
+  assert.doesNotMatch(db.sqlite.prepare('SELECT status FROM edge_signal_state').get().status,/private/);
+  await collect(env,now,async()=>[row('/','ShapBot',200,90)]);
+  const repaired=await unpack(read(db).packed);
+  assert.equal(repaired.limited,false);assert.deepEqual(repaired.verification,a.verification);
+  const recovery=async(_e,feed)=>feed==='firewall'?[securityRow]:[row('/lost')];
+  await Promise.all([observe(env,now,recovery),observe(env,now,recovery)]);
+  const b=await unpack(read(db).packed);
+  assert.equal(b.responses.events,2);assert.equal(b.firewall.events,1);
+  assert.deepEqual(b.verification,a.verification);
+  const previous=read(db);
+  await observe(env,now,async()=>assert.fail('already caught up'));
+  assert.deepEqual(read(db),previous);
 });

@@ -80,3 +80,17 @@
 }
 #edge-story {border-left:4px solid #b16724;background:#fff3df;padding:.65rem .85rem;max-width:none}
 #edge-story button {background:none;color:#145746;font-weight:650;text-decoration:underline;border:0;padding:0;text-underline-offset:.2rem}
+#edge-evidence {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-bottom:1rem}
+#edge-evidence > div {margin:0;padding:1rem;border:1px solid var(--line);border-radius:.6rem;border-top:4px solid var(--accent);background:#f5fbf9;display:flex;flex-direction:column;align-items:flex-start}
+#edge-evidence > div:last-child {border-top-color:#a55c18;background:#fffaf1}
+#edge-evidence h4 {margin:0 0 .3rem;color:var(--ink);font-size:1.08rem}
+#edge-evidence p {margin:.25rem 0 .55rem;line-height:1.4}
+#edge-evidence strong {font-size:1.25rem;color:var(--ink)}
+#edge-evidence small {display:block;color:var(--muted);margin:0 0 .85rem}
+#edge-evidence button {margin-top:auto}
+#edge-panel label[hidden] {display:none}
+@container (max-width:52rem) {
+  #edge-evidence {grid-template-columns:1fr}
+  #edge-evidence > div {padding:.8rem}
+  #edge-evidence p {margin:0 0 .4rem;font-size:.94rem}
+}

@@ -13,7 +13,7 @@ from traffic_browser import metrics_fixture
 def snapshot(day, limited=False):
     tool = 'planetpapers'
     fields = dict(requests=6200, bytes=12345678, hits=None if limited else 35, crawlers=5400)
-    return dict(day=day, **{'from': day+'T07:00:00Z'}, until=day+'T08:00:00Z', sampled=limited,
+    result = dict(day=day, **{'from': day+'T07:00:00Z'}, until=day+'T08:00:00Z', sampled=limited,
                 partial=True, limited=limited, **fields, missing=5500, large=22,
                 tools=[dict(tool=tool, **fields, missing=5500)],
                 hours=[dict(hour='07', **fields, missing=5500, large=22)],
@@ -27,6 +27,21 @@ def snapshot(day, limited=False):
                 statuses=[dict(status=404, requests=5500), dict(status=200, requests=700)],
                 countries=[] if limited else [dict(country='CA', requests=6200, bytes=12345678)],
                 cache=[] if limited else [dict(status='hit', requests=35), dict(status='miss', requests=6165)])
+
+    if not limited:
+        window = {'from': day+'T07:30:00Z', 'until': day+'T08:00:00Z', 'sampled': True}
+        result['verification'] = dict(**window, requests=3000,
+            categories=[dict(category='Unclassified', requests=2900), dict(category='Search Engine Crawler', requests=100)],
+            byAgent=[dict(family='ShapBot', category='Unclassified', requests=2900),
+                     dict(family='TestCrawler', category='Search Engine Crawler', requests=100)])
+        result['firewall'] = dict(**window, events=4, kinds=[dict(kind='Browser Integrity Check', events=4)],
+            networks=[dict(asn=64500, events=4)], referrers=[dict(domain='Internal', events=4)],
+            agents=[dict(family='TestCrawler', events=4)], statuses=[dict(status=403, events=4)],
+            tools=[dict(tool='planetpapers', events=4)])
+        result['responses'] = dict(**window, events=14, kinds=[dict(kind='server', events=14)],
+            agents=[dict(family='ShapBot', events=14)], statuses=[dict(status=504, events=14)],
+            tools=[dict(tool='planetpapers', events=14)])
+    return result
 
 
 def check_edge(browser, width=360, dist=None):
@@ -81,6 +96,34 @@ def check_edge(browser, width=360, dist=None):
         expect(page.locator('#edge-status')).to_contain_text('1 missing day')
         expect(page.locator('#edge-totals')).to_contain_text('N/A')
         expect(page.locator('#edge-plot button:disabled')).to_have_count(1)
+        expect(page.locator('#edge-evidence')).to_contain_text('100 of 3,000')
+        expect(page.locator('#edge-evidence')).to_contain_text('4 events recorded')
+        page.locator('#edge-evidence button').first.click()
+        expect(page.locator('#edge-table')).to_contain_text('TestCrawler · Search Engine Crawler')
+        page.fill('#edge-find', 'shapbot')
+        expect(page.locator('#edge-table')).to_contain_text('ShapBot · Unclassified')
+        expect(page.locator('#edge-summary')).to_contain_text('2,900 requests')
+        expect(page.locator('#edge-summary')).to_contain_text('0 with a verified category (0%)')
+        page.select_option('#edge-group', 'categories')
+        expect(page.locator('#edge-find')).to_have_value('')
+        page.click('#edge-choices [data-key="responses"]')
+        expect(page.locator('#edge-table')).to_contain_text('5xx · server error')
+        expect(page.locator('#edge-table')).to_contain_text('Error responses')
+        page.click('#edge-choices [data-key="firewall"]')
+        for group, text in [('kinds', 'Browser Integrity Check'), ('networks', 'AS64500'),
+                            ('referrers', 'Internal'), ('agents', 'TestCrawler'), ('statuses', '403')]:
+            page.select_option('#edge-group', group)
+            expect(page.locator('#edge-table')).to_contain_text(text)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), group
+        page.select_option('#edge-day', '2026-12-25')
+        expect(page.locator('#edge-summary')).to_contain_text('No capture')
+        expect(page.locator('#edge-group')).to_be_disabled()
+        page.click('#edge-reset')
+        expect(page.locator('#edge-group')).to_be_enabled()
+        page.select_option('#edge-measure', 'firewall')
+        expect(page.locator('#edge-plot button:disabled')).to_have_count(2)
+        expect(page.locator('#edge-plot button:last-child')).to_have_attribute('title', '2026-12-27 · 4 firewall events · partial')
+        page.select_option('#edge-measure', 'requests')
         page.click('#edge-story button')
         expect(page.locator('#edge-sort')).to_have_value('missing')
         page.click('#edge-table summary')
@@ -115,6 +158,12 @@ def check_edge(browser, width=360, dist=None):
         page.locator('#dd-slider').focus()
         page.keyboard.press('ArrowLeft')
         expect(page.locator('#dd-chart')).to_contain_text('No capture')
+        for key, group, text in [('verification', 'byAgent', 'ShapBot · Unclassified'),
+                                 ('responses', 'statuses', '504'), ('firewall', 'networks', 'AS64500')]:
+            page.click('[data-dd-chart="http-'+key+'"]')
+            page.select_option('#dd-series', 'http-'+key+'-'+group)
+            expect(page.locator('#dd-chart')).to_contain_text(text)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), key
         page.click('[data-dd-chart="http-large"]')
         expect(page.locator('#dd-chart')).to_contain_text('papers.columns.json.gz')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

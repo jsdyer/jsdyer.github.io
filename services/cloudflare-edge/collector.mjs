@@ -1,3 +1,4 @@
+import {feeds,signalQuery,reduceSignal,publishSignals} from './signals.mjs';
 import {advance, release, FIRST, DAY, iso, dayOf} from './history.mjs';
 
 // Analytics SQL runs under the Worker binding with no credential. The
@@ -16,6 +17,9 @@ const query = `query Traffic($zone:String!, $start:Time!, $end:Time!) {
 export async function analytics(env,from,end,full) {
   const params={start:iso(from),end:iso(end)};
   if(!full) return (await env.ANALYTICS_SQL.query({query:sql,params})).data;
+  return zoneRows(env,params,query,'httpRequestsAdaptiveGroups');
+}
+async function zoneRows(env,params,query,dataset) {
   const credential=env.ZONE_ANALYTICS_TOKEN.trim().replace(/^Bearer +/i,'');
   if(!credential || /[^!-~]/.test(credential)) throw Error('format');
   const response=await fetch('https://api.cloudflare.com/client/v4/graphql',{
@@ -25,7 +29,7 @@ export async function analytics(env,from,end,full) {
   });
   if(!response.ok) throw new Error('http_'+response.status);
   const data=await response.json().catch(()=>{throw Error('non_json');});
-  const rows=data?.data?.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups;
+  const rows=data?.data?.viewer?.zones?.[0]?.[dataset];
   if(data.errors?.length || !Array.isArray(rows)) {
     const reason=String(data.errors?.[0]?.message||'');
     throw Error(/permission|access|auth|denied/i.test(reason)?'permission':
@@ -51,7 +55,7 @@ export async function unpack(packed) {
 const saveDay=`INSERT INTO edge_days (day,until_ms,limited,packed,published) VALUES (?,?,?,?,?)
  ON CONFLICT(day) DO UPDATE SET until_ms=excluded.until_ms, limited=excluded.limited,
  packed=excluded.packed, published=excluded.published
- WHERE (edge_days.until_ms=? AND edge_days.limited=?)
+ WHERE (edge_days.until_ms=? AND edge_days.limited=? AND edge_days.packed=?)
  AND (edge_days.until_ms<excluded.until_ms OR (edge_days.limited=1 AND excluded.limited=0))`;
 const checkpoint=`INSERT INTO edge_repairs (day,until_ms,packed) VALUES (?,?,?)
  ON CONFLICT(day) DO UPDATE SET until_ms=excluded.until_ms, packed=excluded.packed
@@ -102,6 +106,14 @@ export async function collect(env, now=Date.now(), source=analytics) {
     until=from+Math.max(1000,Math.floor((until-from)/2000)*1000);
   }
   const r=advance(base?await unpack(base.packed):null,from,until,rows,!full);
+  if(repair && until>=current.until_ms) {
+    // A checkpoint can predate a successful secondary query.
+    const latest=await unpack(current.packed);
+    for(const feed of feeds) {
+      if(latest[feed])r[feed]=latest[feed];
+      else delete r[feed];
+    }
+  }
   const packed=await pack(r);
   if(repair && until<current.until_ms){
     await db.prepare(checkpoint).bind(key,until,packed).run();
@@ -111,8 +123,8 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const changes=[];
   if(!full && current && !current.limited)
     changes.push(db.prepare(checkpoint).bind(key,current.until_ms,current.packed));
-  changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(release(r)):null,
-    current?.until_ms??0,current?.limited??0));
+  changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,
+    current?.until_ms??0,current?.limited??0,current?.packed??null));
   if(repair)changes.push(db.prepare(`DELETE FROM edge_repairs WHERE day=? AND
     EXISTS(SELECT 1 FROM edge_days WHERE day=? AND limited=0)`).bind(key,key));
   await db.batch(changes);
@@ -126,4 +138,59 @@ export async function publicHistory(db,now) {
     .bind(dayOf(now-61*DAY),dayOf(now-2*DAY)).all();
   const days=results.map(row=>JSON.parse(row.published));
   return {start:FIRST.slice(0,10),through:days.at(-1)?.day??null,days};
+}
+
+async function observations(env,feed,start,end) {
+  const {query,dataset}=signalQuery(feed);
+  return zoneRows(env,{start:iso(start),end:iso(end)},query,dataset);
+}
+
+// Independent cursors prevent a rejected field or a slow security feed
+// from interrupting HTTP totals. Only change secondary data in this step.
+export async function observe(env,now=Date.now(),source=observations) {
+  if(!env.ZONE_ANALYTICS_TOKEN)return;
+  const db=env.ARCHIVE;
+  const day=await db.prepare(`SELECT d.day,d.until_ms,d.packed FROM edge_days d
+    LEFT JOIN edge_signal_state s ON d.day=s.day
+    WHERE d.day>=? AND (s.through_ms IS NULL OR s.through_ms<d.until_ms)
+    ORDER BY s.checked_ms ASC,d.day DESC LIMIT 1`).bind(dayOf(now-29*DAY)).first();
+  if(!day)return;
+  const r=await unpack(day.packed);
+  let backlog=false,changed=false;
+  const outcomes=await Promise.all(feeds.map(async feed=>{
+    const start=Date.parse(r[feed]?.until??r.from);
+    // Limit the first recovery page for the high-cardinality error feed.
+    let end=Math.min(day.until_ms,start+(feed==='responses'?900000:3600000));
+    if(start>=end)return 'ok';
+    try {
+      const {limit}=signalQuery(feed);
+      for(;;) {
+        const rows=await source(env,feed,start,end);
+        if(rows.length<limit) {
+          r[feed]=reduceSignal(feed,r[feed],iso(start),iso(end),rows);
+          backlog ||= end<day.until_ms;
+          changed=true;
+          return end<day.until_ms?'catchup':'ok';
+        }
+        if(end-start<=1000)throw Error('cap');
+        end=start+Math.max(1000,Math.floor((end-start)/2000)*1000);
+      }
+    } catch(e) {
+      const why=/^(http_[1-5]\d\d|permission|fields|quota|range|format|cap)$/.test(e.message)?e.message:'unavailable';
+      return feed+'_'+why;
+    }
+  }));
+  const through=Math.min(...feeds.map(k=>Date.parse(r[k]?.until??r.from)));
+  const packed=changed?await pack(r):day.packed;
+  const published=day.until_ms===Date.parse(r.day)+DAY?JSON.stringify(publishSignals(r,release(r))):null;
+  const status=[...new Set(outcomes.filter(x=>x!=='ok'))].join(',')||'ok';
+  // Compare the complete old record inside the batch. A late observation
+  // cannot overwrite a concurrently extended or repaired primary report.
+  const statements=changed?[db.prepare(`UPDATE edge_days SET packed=?,published=?
+    WHERE day=? AND until_ms=? AND packed=?`).bind(packed,published,r.day,day.until_ms,day.packed)]:[];
+  statements.push(db.prepare(`INSERT OR REPLACE INTO edge_signal_state(day,through_ms,checked_ms,status)
+    SELECT day,?,?,? FROM edge_days WHERE day=? AND until_ms=? AND packed=?`)
+    .bind(through,now,status,r.day,day.until_ms,packed));
+  await db.batch(statements);
+  return backlog;
 }

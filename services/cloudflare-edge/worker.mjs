@@ -1,14 +1,14 @@
 import { DurableObject } from 'cloudflare:workers';
-import {collect,publicHistory,analytics} from './collector.mjs';
+import {collect,observe,publicHistory,analytics} from './collector.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
 // work, including on retries. No requests to any of the tools go through it.
 export class ArchiveClock extends DurableObject {
   async arm() {
     const storage=this.ctx.storage;
-    if(await storage.getAlarm()===null || !await storage.get('v3')) {
+    if(await storage.getAlarm()===null || !await storage.get('v4')) {
       await storage.setAlarm(Date.now()+1000);
-      await storage.put('v3',true);
+      await storage.put('v4',true);
     }
   }
   async alarm() {
@@ -37,6 +37,11 @@ export class ArchiveClock extends DurableObject {
       if(['zone','limited','no_secret','idle'].includes(result))result='commit_failed';
       // Fail closed. Never put a query result or raw request into logs.
       console.error('HTTP history has not advanced. Retrying at the next tick.');
+    }
+    try {
+      if(await observe(this.env,now)) await this.ctx.storage.setAlarm(Date.now()+20000);
+    } catch {
+      console.error('HTTP detail archive will retry at the next tick.');
     }
     await this.env.ARCHIVE.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
       .bind(now,result).run();
