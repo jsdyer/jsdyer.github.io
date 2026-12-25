@@ -58,7 +58,7 @@ function surface(input, tool, watched, status) {
 
 // Advance one contiguous, half-open UTC interval. Only finite labels pass
 // through to storage. A report never contains client identifiers or samples.
-export function advance(previous, from, end, rows, limited=false) {
+export function advance(previous, from, end, rows, limited=false, labels=null) {
   const day=dayOf(from);
   if (end<=from || dayOf(end-1)!==day || !Array.isArray(rows) || rows.length>=LIMIT ||
       from!== (previous ? Date.parse(previous.until) : Math.max(Date.parse(FIRST),Date.parse(day))))
@@ -86,6 +86,7 @@ export function advance(previous, from, end, rows, limited=false) {
         typeof d.cacheStatus!=='string'||typeof d.clientCountryName!=='string'))) throw Error('Missing analytics field');
     r.sampled ||= sample>1;
     const {tool:id,file:path,watched,family,kind}=classify(d.clientRequestPath,d.userAgent,code);
+    labels?.push({tool:id,family});
     const missing=code===404?n:0, crawlers=family?n:0;
     const state=cacheStates.has(d.cacheStatus)?d.cacheStatus:'unknown';
     const hits=state==='hit'?n:0;
@@ -162,10 +163,10 @@ export function advance(previous, from, end, rows, limited=false) {
 
 // No host, country, network, time of day, arbitrary request target or
 // cross-filtering data crosses this boundary. Never release a small residual.
-const automatic=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
+export const automatic=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
   'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
   'DuckDuckGo','ShapBot','MirendilBot','RiverBot']);
-const omit=new Set(['site','robotwatch','noticeguide','pwncheck-kanon']);
+export const omit=new Set(['site','robotwatch','noticeguide','pwncheck-kanon']);
 export function release(r) {
   const bots=[];
   for (const b of r.bots) {

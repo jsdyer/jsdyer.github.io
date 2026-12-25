@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
-import {discoveryMatch,discoveryReport,evidenceCoverage,unpack,recent,calendar,dateRange,summarize,coverage,drawerHttp} from '../admin/edge-model.mjs';
+import {discoveryMatch,discoveryReport,evidenceCoverage,unpack,recent,calendar,dateRange,summarize,coverage,drawerHttp,sweepReport} from '../admin/edge-model.mjs';
 
 const range={start:'2026-12-25',end:'2026-12-27'};
 function day(day,limited=false) {
@@ -167,4 +167,28 @@ test('discovery distinguishes pre-start dates from empty observations and reject
   for (const discovery of [[row,row],[{...row,missing:3}],[{...row,bytes:-1}],[{...row,family:''}]])
     assert.throws(()=>discoveryReport(rows({...a,discovery})));
   assert.throws(()=>discoveryReport(rows({...a,discoveryFrom:a.until})));
+});
+
+test('possible crawler runs keep each daily highlight, ignore working data and preserve gaps',()=>{
+  const a=day(range.start),b=day(range.end);
+  const run={family:'SampleBot',tool:'flightweather',distinct:150,requests:190,minutes:4,ordered:true};
+  a.sweepState={day:a.day,until:Date.parse(a.until)-60000,sampled:true,partial:true,
+    best:[{...run,tool:'planetpapers',distinct:120,ordered:false},run],active:['discard-me'],pending:['discard-me']};
+  b.sweepState={day:b.day,until:Date.parse(b.until),partial:true,sampled:false,best:[]};
+  const data=rows(a,b),report=sweepReport(data);
+  assert.equal(report.items.length,2);
+  assert.match(report.coverage,/2 of 3 UTC days.*2 partial days.*sampled.*trail HTTP totals/);
+  assert.equal(sweepReport(data.slice(1,2)),null);
+  assert.deepEqual(sweepReport(data.slice(-1)).items,[]);
+  const chart=drawerHttp(data,[{id:'flightweather',title:'Flight Weather'}]).charts.find(c=>c.id==='http-sweeps');
+  assert.deepEqual(chart.rows.map(r=>r.value),[150,null,0]);
+  assert.match(chart.choices[0].rows[0].label,/2026-12-25 · SampleBot · Flight Weather · 4 min · Directory order/);
+  assert.equal(chart.choices[1].rows[0].value,190);
+  assert.doesNotMatch(JSON.stringify(chart),/discard-me/);
+  for(const bad of [{best:[run,run]}, {day:b.day}, {until:Date.parse(b.until)}, {best:[{...run,tool:'planetpapers'}]},
+    {best:[{...run,distinct:99}]}, {best:[{...run,minutes:21}]}, {best:[{...run,requests:301}]}]) {
+    const invalid=rows({...a,sweepState:{...a.sweepState,...bad}});
+    assert.throws(()=>sweepReport(invalid));
+    assert.equal(drawerHttp(invalid,[]).charts.some(c=>c.id==='http-sweeps'),false);
+  }
 });

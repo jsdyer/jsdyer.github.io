@@ -30,6 +30,9 @@ def snapshot(day, limited=False):
 
     if not limited:
         window = {'from': day+'T07:30:00Z', 'until': day+'T08:00:00Z', 'sampled': True}
+        result['sweepState'] = dict(day=day, until=int(datetime.fromisoformat(window['until'].replace('Z','+00:00')).timestamp()*1000),
+            sampled=True, partial=True, active=[], pending=None, best=[
+              dict(family='ShapBot', tool=tool, requests=230, distinct=185, minutes=6, ordered=False)])
         result['verification'] = dict(**window, requests=3000,
             categories=[dict(category='Unclassified', requests=2900), dict(category='Search Engine Crawler', requests=100)],
             byAgent=[dict(family='ShapBot', category='Unclassified', requests=2900),
@@ -142,6 +145,20 @@ def check_edge(browser, width=360, dist=None):
         expect(page.locator('#edge-group')).to_be_disabled()
         page.click('#edge-reset')
         expect(page.locator('#edge-group')).to_be_enabled()
+        page.click('#edge-choices [data-key="sweeps"]')
+        expect(page.locator('#edge-summary')).to_contain_text('1 of 3 UTC days checked')
+        expect(page.locator('#edge-table')).to_contain_text('185')
+        page.fill('#edge-find','ShapBot planet')
+        expect(page.locator('#edge-table tbody tr')).to_have_count(1)
+        page.fill('#edge-find','directory order')
+        expect(page.locator('#edge-summary')).to_contain_text('No matching runs')
+        page.fill('#edge-find','')
+        page.select_option('#edge-day','2026-12-25')
+        expect(page.locator('#edge-find')).to_be_disabled()
+        expect(page.locator('#edge-summary')).to_contain_text('No crawler run checks')
+        page.click('#edge-reset')
+        expect(page.locator('#edge-find')).to_be_enabled()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.select_option('#edge-measure', 'firewall')
         expect(page.locator('#edge-plot button:disabled')).to_have_count(2)
         expect(page.locator('#edge-plot button:last-child')).to_have_attribute('title', '2026-12-27 · 4 firewall events · partial')
@@ -187,6 +204,11 @@ def check_edge(browser, width=360, dist=None):
         page.locator('#dd-slider').focus()
         page.keyboard.press('ArrowLeft')
         expect(page.locator('#dd-chart')).to_contain_text('No capture')
+        page.click('[data-dd-chart="http-sweeps"]')
+        expect(page.locator('#dd-chart')).to_contain_text('185 distinct records')
+        page.select_option('#dd-series','http-sweeps-requests')
+        expect(page.locator('#dd-chart')).to_contain_text('ShapBot')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         for key, group, text in [('verification', 'byAgent', 'ShapBot · Unclassified'),
                                  ('responses', 'statuses', '504'), ('firewall', 'networks', 'AS64500')]:
             page.click('[data-dd-chart="http-'+key+'"]')

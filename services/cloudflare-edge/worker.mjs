@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {collect,observe,publicHistory,analytics} from './collector.mjs';
+import {publicTrails} from './trails.mjs';
 import {archiveResources} from './resource.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
@@ -57,14 +58,15 @@ let checked=0;
 export default {
   async fetch(request,env,ctx) {
     const u=new URL(request.url);
-    if(request.method!=='GET'||u.pathname!=='/public/crawlers'||u.search)
+    if(request.method!=='GET'||!['/public/crawlers','/public/trails'].includes(u.pathname)||u.search)
       return new Response('Not found',{status:404});
     // Recheck on the scheduled public import if an alarm was ever lost.
     if(Date.now()-checked>3600000) {
       checked=Date.now();
       ctx.waitUntil(env.CLOCK.getByName('coolcode.ca').arm());
     }
-    return Response.json(await publicHistory(env.ARCHIVE,Date.now()),
+    const read=u.pathname==='/public/trails'?publicTrails:publicHistory;
+    return Response.json(await read(env.ARCHIVE,Date.now()),
       {headers:{'Cache-Control':'public, max-age=600','X-Content-Type-Options':'nosniff'}});
   }
 };

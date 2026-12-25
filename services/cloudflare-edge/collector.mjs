@@ -1,3 +1,4 @@
+import {advanceSweeps,releaseSweeps} from './sweeps.mjs';
 import {refreshBrowser} from './browser.mjs';
 import {feeds,signalQuery,reduceSignal,publishSignals} from './signals.mjs';
 import {advance, release, FIRST, DAY, iso, dayOf} from './history.mjs';
@@ -12,13 +13,19 @@ const sql = `SELECT clientRequestPath, userAgent, edgeResponseStatus, sampleInte
 const query = `query Traffic($zone:String!, $start:Time!, $end:Time!) {
  viewer { zones(filter:{zoneTag:$zone}) { httpRequestsAdaptiveGroups(limit:5000,
  filter:{datetime_geq:$start,datetime_lt:$end,requestSource:"eyeball",clientRequestHTTPHost_in:["coolcode.ca","www.coolcode.ca"]}) {
- count dimensions{clientRequestPath userAgent edgeResponseStatus clientRequestHTTPMethodName cacheStatus clientCountryName}
+ count dimensions{datetimeMinute clientRequestPath userAgent edgeResponseStatus clientRequestHTTPMethodName cacheStatus clientCountryName}
  avg{sampleInterval} sum{edgeResponseBytes} } } } }`;
 
 export async function analytics(env,from,end,full) {
   const params={start:iso(from),end:iso(end)};
   if(!full) return (await env.ANALYTICS_SQL.query({query:sql,params})).data;
-  return zoneRows(env,params,query,'httpRequestsAdaptiveGroups');
+  try {
+    return await zoneRows(env,params,query,'httpRequestsAdaptiveGroups');
+  } catch (error) {
+    // If the optional time grouping disappears, preserve the original totals.
+    if(!['fields','permission'].includes(error.message))throw error;
+    return zoneRows(env,params,query.replace('datetimeMinute ',''),'httpRequestsAdaptiveGroups');
+  }
 }
 async function zoneRows(env,params,query,dataset) {
   const credential=env.ZONE_ANALYTICS_TOKEN.trim().replace(/^Bearer +/i,'');
@@ -125,7 +132,27 @@ export async function collect(env, now=Date.now(), source=analytics) {
   }
   const previous=base?await unpack(base.packed):null;
   const cuts=requestCuts(previous);
-  const r=advance(previous,from,until,rows,!full);
+  const labels=full?[]:null;
+  const r=advance(previous,from,until,rows,!full,labels);
+  if(full) {
+    try {
+      if(rows.some(row=>!row.dimensions.datetimeMinute))throw Error('No minute');
+      r.sweepState=advanceSweeps(r.sweepState,from,until,rows,labels);
+    } catch {
+      // Never carry an unfinished window across a gap or let the
+      // optional detector interfere with service and traffic reports.
+      if(r.sweepState) {
+        r.sweepState.partial=true;
+        r.sweepState.active=[];
+        r.sweepState.pending=null;
+      }
+      console.warn('Crawler run detection unavailable for this interval.');
+    }
+  } else if(r.sweepState) {
+    r.sweepState.partial=true;
+    r.sweepState.active=[];
+    r.sweepState.pending=null;
+  }
   if(until%60000===0)cuts.push([(until-Date.parse(key))/60000,r.requests]);
   // Keep private checkpoints self-contained for both repairs and retries.
   r.requestCuts=cuts;
@@ -156,6 +183,16 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const summary=JSON.stringify({until,requests:r.requests,sampled:r.sampled,cuts});
   changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,summary,
     current?.until_ms??0,current?.limited??0,current?.packed??null));
+  if(done && r.sweepState) {
+    // A single companion write on UTC close, guarded by the same winning
+    // report as the main cursor. The working occupancy maps are not public.
+    const state=r.sweepState;
+    const out=JSON.stringify({day:key,partial:state.partial||state.until!==until,
+      sampled:state.sampled,best:releaseSweeps(state,release(r))});
+    changes.push(db.prepare(`INSERT INTO edge_trails(day,runs)
+      SELECT day,? FROM edge_days WHERE day=? AND until_ms=? AND packed=?
+      ON CONFLICT(day) DO UPDATE SET runs=excluded.runs`).bind(out,key,until,packed));
+  }
   if(repair)changes.push(db.prepare(`DELETE FROM edge_repairs WHERE day=? AND
     EXISTS(SELECT 1 FROM edge_days WHERE day=? AND limited=0)`).bind(key,key));
   await db.batch(changes);

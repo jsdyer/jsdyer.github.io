@@ -23,3 +23,9 @@ CREATE TABLE IF NOT EXISTS edge_resource_days (
   invocations INTEGER, subrequests INTEGER,
   CHECK (batches IS NOT NULL OR invocations IS NOT NULL)
 ) WITHOUT ROWID;
+
+-- Optional companion to a closed HTTP day. Keep the reviewed replay separate
+-- from the rolling detector so an ordinary daily refresh never replaces it.
+CREATE TABLE IF NOT EXISTS edge_trails (
+  day TEXT PRIMARY KEY, runs TEXT, replay TEXT
+) WITHOUT ROWID;

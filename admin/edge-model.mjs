@@ -219,6 +219,71 @@ export function discoveryMatch(row,query) {
   return query.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word));
 }
 
+// These are individual windows. Adding distinct counts across days, programs
+// or tools would count some records twice. Expose only the saved highlights.
+export const sweepNote='We keep one standout run per reported crawler and tool per day, up to 30. A run spans 3–20 consecutive minutes with at least five different pages or data files per minute and 100 overall. At least half the successful GETs must be for different records. Distinct counts are lower bounds. Sampling and collection limits can miss runs. A name cannot confirm identity or intent.';
+export const orderNote='“Directory order” means every minute started farther down Flight Weather’s December 25, 2026 airport list than the previous minute reached. Only this list has an order check.';
+export function sweepReport(rows) {
+  const items=[],points=[];
+  let captures=0,partial=0,sampled=false,last,behind=false;
+  for (const row of rows) {
+    const s=row.gap?null:row.sweepState;
+    if (!s) {
+      points.push({label:row.day,value:null});
+      continue;
+    }
+    requireValid(s.day===row.day && Number.isSafeInteger(s.until) && s.until>Date.parse(row.day) &&
+      s.until<=Date.parse(row.until) && typeof s.partial==='boolean' && typeof s.sampled==='boolean' &&
+      Array.isArray(s.best) && s.best.length<=30);
+    const seen=new Set();
+    let peak=0;
+    for (const {family,tool,minutes,requests,distinct,ordered} of s.best) {
+      requireValid(typeof family==='string' && /^[A-Za-z][A-Za-z0-9 -]{0,99}$/.test(family) &&
+        typeof tool==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool) && tool.length<=100 &&
+        Number.isSafeInteger(minutes) && minutes>=3 && minutes<=20 &&
+        Number.isSafeInteger(requests) && Number.isSafeInteger(distinct) &&
+        distinct>=100 && distinct<=4096 && distinct<=requests && 2*distinct>=requests &&
+        typeof ordered==='boolean' && (!ordered || tool==='flightweather') && !seen.has(family+'|'+tool));
+      seen.add(family+'|'+tool);
+      items.push({day:row.day,family,tool,requests,distinct,minutes,ordered});
+      peak=Math.max(peak,distinct);
+    }
+    captures++;
+    last=s.until;
+    sampled ||= s.sampled;
+    behind ||= last<Date.parse(row.until);
+    const incomplete=s.partial || last<Date.parse(row.day)+dayMs;
+    if (incomplete) partial++;
+    points.push({label:row.day,value:peak,partial:incomplete});
+  }
+  if (!captures) return null;
+  const flags=[number(captures)+' of '+number(rows.length)+' UTC days checked',
+    'latest cutoff '+new Date(last).toISOString().slice(0,16).replace('T',' ')+' UTC'];
+  if (partial) flags.push(number(partial)+(partial===1?' partial day':' partial days'));
+  if (sampled) flags.push('sampled requests');
+  if (behind) flags.push('some checks trail HTTP totals');
+  return {items,points,coverage:flags.join(' · ')+'.'};
+}
+
+function sweepCharts(rows,names,top) {
+  let runs;
+  try { runs=sweepReport(rows); }
+  catch { return []; } // A damaged optional record must not disable the HTTP charts.
+  if (!runs) return [];
+  const caption=r=>r.day+' · '+r.family+' · '+(names.get(r.tool)||r.tool)+' · '+r.minutes+' min'+(r.ordered?' · Directory order':'');
+  const insight=runs.coverage+' '+sweepNote;
+  const chart={id:'http-sweeps',tab:'Crawler runs',title:'How many records did the largest saved run reach each day?',
+    type:'time',unit:'distinct records',rows:runs.points,
+    insight:'These are possible crawler runs. Zero means no qualifying run was observed. '+insight};
+  if (runs.items.length) chart.choices=[
+    top('sweeps-records','By records','Which runs covered the most different records?','Distinct records, lower bound',
+      runs.items,caption,'distinct',insight+' '+orderNote),
+    top('sweeps-requests','By requests','Which runs made the most requests?','requests',
+      runs.items,caption,'requests',insight+' '+orderNote)
+  ];
+  return [chart];
+}
+
 export function summarize(rows) {
   const days=rows.filter(r=>!r.gap);
   if (!days.length) return null;
@@ -291,6 +356,7 @@ export function drawerHttp(rows,catalog) {
     charts:[
       daily('requests','Requests','How busy was the site?',bytes(s.bytes)+' sent across all recorded requests. A direct file request counts even when no JavaScript runs.'),
       daily('crawlers','Crawlers','How often did programs identify themselves?',botNote),
+      ...sweepCharts(rows,names,top),
       ...checkCharts(rows,s,daily,top),
       ...reports,
       daily('missing','404s','When did requests find a missing page or file?', 'A broken link, an old bookmark and a scanner can all get a 404.'),

@@ -1,6 +1,6 @@
 import {showChecks} from './checks-report.mjs';
 import {privateRequest} from './stats.mjs';
-import {dailyPoint,discoveryMatch,discoveryReport,evidence,evidenceCoverage,evidenceLabel,firstDay,dateRange,recent,unpack,calendar,summarize,coverage,bytes,number} from './edge-model.mjs';
+import {dailyPoint,discoveryMatch,discoveryReport,evidence,evidenceCoverage,evidenceLabel,firstDay,dateRange,recent,unpack,calendar,summarize,coverage,bytes,number,sweepReport,sweepNote,orderNote} from './edge-model.mjs';
 import {missingKinds} from './request-kinds.mjs';
 import {catalogueLink} from './tool-link.mjs';
 
@@ -32,6 +32,7 @@ function region(code) {
 }
 const requestCount=n=>number(n)+(n===1?' request':' requests');
 const labels={ownRequests:'CoolCode check requests',events:'Events',responses:'HTTP errors',verification:'Verified bot requests',firewall:'Firewall events',requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
+  distinct:'Distinct records (at least)',minutes:'Minutes',
   large:'Watched requests',gets:'GET',heads:'HEAD',partialGets:'206 GET',missing:'404s'};
 const delivery=['bytes','requests','crawlers','hits'];
 const fileColumns=[...delivery,'missing','gets','heads','partialGets'];
@@ -41,6 +42,7 @@ const tables={
   watched:['Large files','Watched file',fileColumns,'Reviewed large files and compact alternatives. Rank by crawler claims and expand a watched file to see reported names.'+methodHelp],
   files:['Files','Path or file group',fileColumns,'An asterisk groups files. Only recognised public paths are shown individually.'+methodHelp],
   bots:['Crawlers','Reported program',['requests','bytes','large','missing'],'Names come from user agents and can be imitated. Search for “CoolCode checks” to see labelled site tests. Earlier checks may appear as headless browsers or have no label. Expand a name to see its tools. Watched requests cover the large files and their alternatives.'],
+  sweeps:['Crawler runs','UTC date · name · tool',['distinct','requests','minutes'],'Search possible crawler runs by name, tool or “directory order”. '+sweepNote+' '+orderNote],
   discovery:['Discovery','Address group · reported program',['requests','bytes','missing'],'Search by address group, reported program or both. Try “site map”, “CoolCode checks” or “short lake”. These groups describe URL shapes. They cannot tell us how a program found an address or why it requested it. Names can be imitated. “No recognised name” can include people and bots.'],
   verification:[evidence.verification.title,'Category',['requests'],evidence.verification.note+' Choose “Name and category” and search a crawler name to see how many requests had a verified category.'],
   responses:[evidence.responses.title,'Error type',['events'],evidence.responses.note+' These totals cover HTTP traffic independently of the firewall sample.'],
@@ -60,8 +62,9 @@ export function initializeEdge(catalog,session) {
   const group=$('group');
   const start=$('start'),end=$('end'),measure=$('measure'),sort=$('sort'),find=$('find');
   const status=$('status'),results=$('results'),table=$('table'),plot=$('plot'),more=$('more');
-  let serial=0,rows,summary,discovery,active=null,kind='tools',limit=12;
+  let serial=0,rows,summary,discovery,sweeps,active=null,kind='tools',limit=12;
   function name(r) {
+    if (kind==='sweeps') return r.day+' · '+r.family+' · '+title(r.tool)+(r.ordered?' · Directory order':'');
     if (kind==='discovery') return r.label+' · '+r.family;
     if (evidence[kind]) return evidenceLabel(r,names);
     if (r.tool) return title(r.tool);
@@ -70,6 +73,12 @@ export function initializeEdge(catalog,session) {
     return String(r.label ?? r.path ?? r.family ?? r.status);
   }
   function label(r) {
+    if (kind==='sweeps') {
+      const cell=el('span');
+      cell.append(r.day+' · '+r.family+' · ',catalogueLink(tools.get(r.tool),r.tool));
+      if (r.ordered) cell.append(el('strong',' · Directory order'));
+      return cell;
+    }
     if (r.tool) return catalogueLink(tools.get(r.tool),r.tool);
     if (r.agents?.length) {
       const fold=el('details'), list=el('ul');
@@ -90,6 +99,12 @@ export function initializeEdge(catalog,session) {
   }
   function rank() {
     const report=evidence[kind];
+    if (kind==='sweeps' && !sweeps?.items) {
+      $('summary').textContent=sweeps?.error || 'No crawler run checks for these dates. Earlier HTTP totals cannot show which records were requested in sequence.';
+      table.replaceChildren();
+      more.hidden=true;
+      return;
+    }
     if (kind==='discovery' && !discovery?.items) {
       $('summary').textContent=discovery?.error || 'No discovery capture for these dates. Earlier HTTP totals cannot reveal these groups. Try a later date.';
       table.replaceChildren();
@@ -109,10 +124,11 @@ export function initializeEdge(catalog,session) {
       return;
     }
     const heading=report?report.groups[group.value][0]:tables[kind][1];
-    const items=kind==='discovery'?discovery.items:report?summary[kind][group.value]:summary[kind];
+    const items=kind==='sweeps'?sweeps.items:kind==='discovery'?discovery.items:report?summary[kind][group.value]:summary[kind];
     const columns=Array.from(sort.options,o=>o.value);
     const needle=find.value.trim().toLowerCase(),key=sort.value;
-    const matches=items.filter(row=>kind==='discovery'?discoveryMatch(row,needle):
+    const matches=items.filter(row=>kind==='sweeps'?needle.split(/\s+/).every(word=>(name(row)+' '+row.tool).toLowerCase().includes(word)):
+      kind==='discovery'?discoveryMatch(row,needle):
       !needle || [name(row),row.tool,...(row.tools||[]).flatMap(t=>[title(t.tool),t.tool])]
         .some(term=>term?.toLowerCase().includes(needle)));
     matches.sort((a,b)=>b[key]-a[key] || name(a).localeCompare(name(b),'en-CA'));
@@ -125,7 +141,13 @@ export function initializeEdge(catalog,session) {
       if (count) amount+=' ('+number(verified/count*100)+'%)';
     }
     const period=kind==='discovery'?'Discovery coverage · '+evidenceCoverage(discovery,kind):(active || 'Selected dates');
-    $('summary').textContent=period+' · '+(matches.length?
+    if (kind==='sweeps') {
+      const ordered=matches.filter(r=>r.ordered).length;
+      $('summary').textContent=sweeps.coverage+' '+(matches.length?
+        'Showing '+number(visible.length)+' of '+number(matches.length)+(matches.length===1?' saved run':' saved runs')+
+          (ordered?' · '+number(ordered)+' in directory order.':'.'):
+        needle?'No matching runs.':'No qualifying run observed.');
+    } else $('summary').textContent=period+' · '+(matches.length?
       number(visible.length)+' of '+number(matches.length)+(matches.length===1?' row · ':' rows · ')+amount+
         (needle && kind==='bots'?' across all paths for the matching programs':''):
       needle?'No matching rows.':'No records for this breakdown.');
@@ -165,7 +187,7 @@ export function initializeEdge(catalog,session) {
     const columns=tables[kind][2].filter(k=>!summary.limited || !['hits','gets','heads','partialGets'].includes(k));
     sort.replaceChildren(...columns.map(k=>new Option(labels[k],k)));
     if (columns.includes(preferred)) sort.value=preferred;
-    const unavailable=kind==='discovery' ? !discovery?.items :
+    const unavailable=kind==='sweeps' ? !sweeps?.items : kind==='discovery' ? !discovery?.items :
       evidence[kind] ? !summary[kind] : summary.limited && ['cache','countries'].includes(kind);
     find.disabled=sort.disabled=group.disabled=unavailable;
   }
@@ -225,6 +247,10 @@ export function initializeEdge(catalog,session) {
     summary=totals || summarize(selected);
     try { discovery=discoveryReport(selected); }
     catch { discovery={error:'Discovery groups could not be checked for these dates. Other HTTP tables are available.'}; }
+    try { sweeps=sweepReport(selected); }
+    catch { sweeps={error:'Crawler runs could not be checked for these dates. Other HTTP tables are available.'}; }
+    $('choices').querySelector('[data-key="sweeps"]').textContent=tables.sweeps[0]+
+      (sweeps?.items?.length?' · '+number(sweeps.items.length):'');
     status.textContent=coverage(selected,summary);
     setSort(sort.value);
     showChecks($('checks'),selected,summary,bytes,(tableKey,value)=>{

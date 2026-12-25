@@ -5,6 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {advance,release,FIRST,DAY} from '../services/cloudflare-edge/history.mjs';
 import {analytics,collect,observe,publicHistory,unpack,pack} from '../services/cloudflare-edge/collector.mjs';
 import '../services/cloudflare-edge/test-labels.mjs';
+import '../services/cloudflare-edge/test-sweeps.mjs';
 
 const ms=Date.parse(FIRST);
 const day=Date.parse('2026-12-25');
@@ -336,4 +337,53 @@ test('discovery only keeps fixed private labels, with coverage starting at upgra
   assert.equal(next.discovery.find(d=>d.label==='Short lake record address').missing,13);
   assert.doesNotMatch(JSON.stringify(next),/11223344|private|foobar|unknown UA|example\.csv/);
   assert.doesNotMatch(JSON.stringify(release(next)),/discovery|Site map|Short lake|Crawler rules/);
+});
+
+import {publicTrails} from '../services/cloudflare-edge/trails.mjs';
+test('one closed-day companion records only releasable runs and cannot leak pending details', async()=>{
+  const db=database(), env={ARCHIVE:db,ZONE_ANALYTICS_TOKEN:'stub'};
+  const end=day+DAY,start=end-180000,now=end+480000;
+  const name='MirendilBot', stamp='2026-12-25';
+  const prev=advance(null,ms,day+8*3600000,[]);
+  prev.until=new Date(start).toISOString();
+  db.prepare('INSERT INTO edge_days(day,until_ms,limited,packed) VALUES (?,?,?,?)')
+    .bind(stamp,start,0,await pack(prev)).run();
+  db.prepare('INSERT INTO edge_trails(day,replay) VALUES(?,?)').bind(stamp,'tampered').run();
+  const rows=Array.from({length:180},(_,i)=>{
+    const r=row('/planetpapers/records/book-'+(i%150)+'/',name+' private text',200);
+    r.dimensions.datetimeMinute=new Date(start+60000*Math.floor(i/60)).toISOString();
+    return r;
+  });
+  await collect(env,now,async()=>rows);
+  const saved=await unpack(read(db).packed);
+  assert.equal(saved.sweepState.best.length,1);
+  assert.equal(saved.sweepState.partial,true);
+  assert.equal(saved.sweepState.active.length,0);
+  assert.equal(db.prepare('SELECT replay FROM edge_trails').first().replay,'tampered');
+  assert.deepEqual((await publicTrails(db,end+DAY-1)).days,[]);
+  const released=(await publicTrails(db,end+DAY)).days[0];
+  assert.equal(released.trails.runs[0].requests,180);
+  assert.equal(released.trails.runs[0].family,name);
+  assert.doesNotMatch(JSON.stringify(released),/tampered|book-|private text|sweepState|ages|pending|masks/);
+  assert.equal((await publicHistory(db,end+DAY)).days[0].trails,undefined);
+  assert.deepEqual((await publicTrails(db,end+DAY*62)).days,[]);
+  const copy=structuredClone(released);
+  delete copy.trails;
+  copy.bots[0].tools=[];
+  db.prepare('UPDATE edge_days SET published=?').bind(JSON.stringify(copy)).run();
+  assert.deepEqual((await publicTrails(db,end+DAY)).days[0].trails.runs,[]);
+});
+test('a rejected minute dimension falls back to the original rich report', async t=>{
+  let attempts=0;
+  t.mock.method(globalThis,'fetch',async (_url,init)=>{
+    const {query}=JSON.parse(init.body);
+    if(!attempts++) {
+      assert.match(query,/datetimeMinute/);
+      return Response.json({errors:[{message:'unknown field datetimeMinute'}]});
+    }
+    assert.doesNotMatch(query,/datetimeMinute/);
+    return Response.json({data:{viewer:{zones:[{httpRequestsAdaptiveGroups:[]}]}}});
+  });
+  assert.deepEqual(await analytics({ZONE:'test',ZONE_ANALYTICS_TOKEN:'stub'},ms,ms+60000,true),[]);
+  assert.equal(attempts,2);
 });
