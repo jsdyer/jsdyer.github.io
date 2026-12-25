@@ -4,6 +4,16 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Archive dates and download sizes
+
+Capture each section after loading the linked selection, with the default browser zoom. Scale the complete section to fit inside 700 × 430 and centre it on the 720 × 450 canvas.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| [boxing-day-bbs](https://coolcode.ca/bbsatlas/#board=1997&code=613) | 1150 | `#board` | Six Canadian area codes lead. 613 has 141 ordinary listings. |
+| [last-floppy](https://coolcode.ca/sharewareshelf/#disk=1&speed=53.2&eff=90&edition=2026-12-24) | 1020 | `#floppy` | One disk holds any one of 19,163 default files. The closest margins are 14 and 95 bytes. |
+| [winamp-day](https://coolcode.ca/skinparade/#day=2019-02-28) | 1280 | `#calendar` | The selected date has 14,317 records. Leave the title list closed. |
+
 ## Canadian records in pairs and sequences
 
 Use the loaded examples at their linked dates. Capture full controls, units and results. Keep the credit for each source with its preview.

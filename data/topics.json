@@ -3073,6 +3073,30 @@
       },
       {
         "tool": "bbsatlas",
+        "label": "Which six area codes led FidoNet on Boxing Day 1997?",
+        "help": "Canadian codes held all six top spots among +1 prefixes. Follow 613 to see how it moved up to first place while its ordinary directory listings fell from 222 to 141.",
+        "selection": "#board=1997&code=613"
+      },
+      {
+        "tool": "directorydays",
+        "label": "Did .ca or .com win in Brantford?",
+        "help": "In March 2015, .ca led by one directory listing. Count distinct hostnames instead and .com wins by 26. Look for repeated hosts, then try Langley or Halifax.",
+        "selection": "#places"
+      },
+      {
+        "tool": "tldtimeline",
+        "label": "What happened to .shaw?",
+        "help": "Follow .shaw from its 2016 delegation to the 2024 revocation report. Of 340 endings delegated in 2016, 77 were retired by the end of this snapshot. Compare .rogers and .fido.",
+        "selection": "#view=retired&ending=shaw&edition=2026-12-24"
+      },
+      {
+        "tool": "sharewareshelf",
+        "label": "How long would it take to download the whole shelf?",
+        "help": "Time one file from each of 30,181 titles. At 53.2 kbps and 90% efficiency the queue takes more than 134 days without a break. Change the speed or narrow the shelf to a favourite program.",
+        "selection": "#all=1&speed=53.2&eff=90&edition=2026-12-24"
+      },
+      {
+        "tool": "bbsatlas",
         "label": "How did the FidoNet lists for 604 and 902 change?",
         "help": "Compare ordinary listings on the two coasts. The 250 split moved some BC systems out of 604. A lower count can reflect renumbering.",
         "selection": "#a=area604&b=area902&from=1995&to=1999"
@@ -4824,6 +4848,12 @@
         "label": "How many Shockwave and Java titles from 2000 are preserved?",
         "help": "Explore 434 Shockwave and 98 Java records with a 2000 release year in the selected arcade edition. Try another year or platform.",
         "selection": "#a=Shockwave&b=Java&year=2000&library=arcade"
+      },
+      {
+        "tool": "pluginera",
+        "label": "How did 2007 gain 699 Flash games?",
+        "help": "Compare two Flashpoint editions. Of the records entering the 2007 Flash arcade count, 473 already had an ID but lacked a usable year. Track the other arrivals and departures.",
+        "selection": "#a=Flash&b=HTML5&year=2007&library=arcade&inspect=changes"
       }
     ]
   },
@@ -4976,6 +5006,12 @@
         "label": "Which Winamp skins mentioned your favourite bands?",
         "help": "Search 106,369 records for Metallica and Linkin Park. Pick an archive year or open the original design records.",
         "selection": "#a=Metallica&b=Linkin+Park"
+      },
+      {
+        "tool": "skinparade",
+        "label": "Which day brought 14,317 Winamp skins into the archive?",
+        "help": "Five days ending on February 28, 2019 account for 40.7% of all records. Look for Team Fortress Classic in the mix. These are archive publication dates. The artwork can be much older.",
+        "selection": "#day=2019-02-28"
       },
       {
         "tool": "charttimemachine",
@@ -5598,8 +5634,53 @@
   },
   "what-happened-to-old-websites": {
     "title": "What happened to the old web?",
-    "intro": "Which area code led FidoNet in 1995? Where did directory editors file your favourite site? Try 27 questions about the software, communities and companies of the early web.",
+    "intro": "Which Canadian area code took first place as its listings fell? What could you bring home on a floppy disk? Try 34 questions about the software, communities and companies of the early web.",
     "tasks": [
+      {
+        "tool": "bbsatlas",
+        "label": "Which six area codes led FidoNet on Boxing Day 1997?",
+        "help": "Canadian codes held all six top spots among +1 prefixes. Follow 613 to see how it moved up to first place while its ordinary directory listings fell from 222 to 141.",
+        "selection": "#board=1997&code=613",
+        "preview": "boxing-day-bbs"
+      },
+      {
+        "tool": "sharewareshelf",
+        "label": "Which download fit on a floppy with just 14 bytes to spare?",
+        "help": "Magic Mail Maker just fit. Mobile Communications Director went over by 95 bytes. At 53.2 kbps and 90% efficiency, both take four minutes and four seconds. Try two disks or switch packages.",
+        "selection": "#disk=1&speed=53.2&eff=90&edition=2026-12-24",
+        "preview": "last-floppy"
+      },
+      {
+        "tool": "directorydays",
+        "label": "Did .ca or .com win in Brantford?",
+        "help": "In March 2015, .ca led by one directory listing. Count distinct hostnames instead and .com wins by 26. Look for repeated hosts, then try Langley or Halifax.",
+        "selection": "#places"
+      },
+      {
+        "tool": "pluginera",
+        "label": "How did 2007 gain 699 Flash games?",
+        "help": "Compare two Flashpoint editions. Of the records entering the 2007 Flash arcade count, 473 already had an ID but lacked a usable year. Track the other arrivals and departures.",
+        "selection": "#a=Flash&b=HTML5&year=2007&library=arcade&inspect=changes"
+      },
+      {
+        "tool": "skinparade",
+        "label": "Which day brought 14,317 Winamp skins into the archive?",
+        "help": "Five days ending on February 28, 2019 account for 40.7% of all records. Look for Team Fortress Classic in the mix. These are archive publication dates. The artwork can be much older.",
+        "selection": "#day=2019-02-28",
+        "preview": "winamp-day"
+      },
+      {
+        "tool": "tldtimeline",
+        "label": "What happened to .shaw?",
+        "help": "Follow .shaw from its 2016 delegation to the 2024 revocation report. Of 340 endings delegated in 2016, 77 were retired by the end of this snapshot. Compare .rogers and .fido.",
+        "selection": "#view=retired&ending=shaw&edition=2026-12-24"
+      },
+      {
+        "tool": "sharewareshelf",
+        "label": "How long would it take to download the whole shelf?",
+        "help": "Time one file from each of 30,181 titles. At 53.2 kbps and 90% efficiency the queue takes more than 134 days without a break. Change the speed or narrow the shelf to a favourite program.",
+        "selection": "#all=1&speed=53.2&eff=90&edition=2026-12-24"
+      },
       {
         "tool": "bbsatlas",
         "label": "Which area code led FidoNet listings in 1995?",

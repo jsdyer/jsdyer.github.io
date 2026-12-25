@@ -36182,7 +36182,7 @@
   {
     "id": "sharewareshelf",
     "title": "Shareware Shelf",
-    "description": "Search the Tucows archive, queue classic software and see which downloads could finish in five minutes on a dial-up modem.",
+    "description": "Search Tucows downloads, see what fits on a floppy and time your software queue on a dial-up modem.",
     "category": "media",
     "tags": [
       "Tucows",
@@ -36197,7 +36197,9 @@
       "modem",
       "MSN Messenger",
       "transfer time",
-      "file sizes"
+      "file sizes",
+      "floppy disk",
+      "FAT12"
     ],
     "icon": "package-open",
     "url": "/sharewareshelf/",
@@ -36210,7 +36212,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try a five-minute limit at 53.2 kbps and 90% efficiency. The line can move 1,795,500 bytes. Compare the titles that fit with the longer downloads, then put Winamp, Netscape, ICQ Pro and WinZip in the queue to see the time for all four."
+      "note": "Would your download fit on one floppy? Magic Mail Maker squeezes in with just 14 bytes left. Mobile Communications Director misses by 95 bytes. Open both, add them to the queue and see how long you would have tied up the phone line."
     },
     "task_label": "Search the Tucows Software Archive and Time a Dial-Up Download Queue",
     "dataset": {
@@ -37342,7 +37344,7 @@
   {
     "id": "bbsatlas",
     "title": "BBS Atlas",
-    "description": "Compare FidoNet bulletin board listings by year, city and area code. Trace the shift from phone numbers to Internet mail exchange.",
+    "description": "Rank dial-up area codes in historical FidoNet directories, compare cities and trace the shift from phone numbers to Internet mail exchange.",
     "category": "media",
     "tags": [
       "BBS",
@@ -37361,11 +37363,11 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Annual FidoNet directories archived by NodelistDB. Counts cover ordinary listings, with separate views of telephone prefixes and Internet flags."
+      "detail": "Annual FidoNet directories archived by NodelistDB. Prefix rankings count ordinary listings with matching +1 phone fields. Canadian codes follow the Canadian Numbering Administrator’s history."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare area codes 604 and 902 from 1995 to 1999. In the 1995 file, 604 led every matching +1 prefix with 524 ordinary listings. Try the BC split to see 250 appear in 1996. A change in prefix can move an entry between lines even if its system stayed put."
+      "note": "Open Area code rankings and pick 1997. Canadian prefixes held all six top spots in the Boxing Day directory. Follow 613 back one year to see how it took first place even as its listing count fell from 222 to 141."
     },
     "task_label": "Compare FidoNet Listings by Area Code and Year",
     "dataset": {
@@ -37377,7 +37379,7 @@
   {
     "id": "directorydays",
     "title": "Directory Days",
-    "description": "Browse the web as volunteer editors organized it in 2015. Find an old site by hostname and compare directory branches with a later domain ranking.",
+    "description": "Find a site in the 2015 web directory, compare branches with a later domain ranking or see where .ca beat .com in Canada.",
     "category": "media",
     "tags": [
       "DMOZ",
@@ -37386,7 +37388,9 @@
       "historical domains",
       "Tranco",
       "Internet history",
-      "Angelfire"
+      "Angelfire",
+      "Canadian places",
+      ".ca"
     ],
     "icon": "folder-search",
     "url": "/directorydays/",
@@ -37395,11 +37399,11 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "March 2015 DMOZ directory placements with exact hostname matches in Tranco’s December 23, 2026 top million."
+      "detail": "March 2015 DMOZ listings and Canadian place counts with exact hostname matches in Tranco’s December 23, 2026 top million."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up angelfire.com. Editors filed 23,347 of its links across 2,132 grouped branches. A shared hosting domain can represent thousands of individual pages. Pin Computers and switch to Video games to compare the share of distinct hosts that also appeared in a later top million."
+      "note": "In Canadian places, open Brantford. Its 2015 folder had 129 .ca listings and 128 .com listings. Switch to distinct hostnames and .com wins 125 to 99. Turn on the filter for places where the lead changes to find two more examples with at least 100 listings."
     },
     "task_label": "Find a Website in the 2015 DMOZ Directory and Compare Categories",
     "dataset": {
@@ -37411,7 +37415,7 @@
   {
     "id": "skinparade",
     "title": "Skin Parade",
-    "description": "Search the Internet Archive’s Winamp skins, compare title trends and build a playlist of designs to revisit.",
+    "description": "Explore Winamp skins by archive date, compare two title searches and save a playlist of designs to revisit.",
     "category": "media",
     "tags": [
       "Winamp",
@@ -37429,11 +37433,11 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Internet Archive Winamp skin collection. Years refer to archive publication and can be later than the original artwork."
+      "detail": "Internet Archive Winamp Skins collection. UTC dates show when records went public and may be years later than the artwork."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Team Fortress and Half Life in the Winamp collection. Five titles match the first search and 44 match the second. Pick the 2019 bars to see which ones entered the archive that year. Save a few records to a playlist, then export the links before you close the tab."
+      "note": "Open the archive calendar at February 28, 2019. That day alone accounts for 14,317 Winamp records. Choose Mix matches to see the two Team Fortress and six Half Life titles among them. Add Team Fortress Classic to your playlist, then save the CSV to keep its archive link."
     },
     "task_label": "Search Winamp Skins and Compare Titles by Archive Year",
     "dataset": {
@@ -37445,7 +37449,7 @@
   {
     "id": "pluginera",
     "title": "Plugin Era",
-    "description": "Compare Flash, Java, Shockwave and HTML5 in the Flashpoint archive. Follow games and animations by release year, platform or publisher.",
+    "description": "Compare Flash, Java and HTML5 by release year or publisher. Trace how new records and revised dates changed the Flashpoint archive.",
     "category": "media",
     "tags": [
       "Flashpoint",
@@ -37469,7 +37473,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Step back from 2018 to 2017 to see Flash and HTML5 switch places in the arcade library. Try Newgrounds and Kongregate next, then switch the archive edition to see how older release years change as records are added or corrected."
+      "note": "Choose Flash and 2007 in the arcade library. The later edition has 699 more matching records. Of those entering the chart, 473 already had an ID but lacked a usable year. Follow the other changes to reconstruct both totals."
     },
     "task_label": "Compare Flash, Java and HTML5 Titles in the Flashpoint Archive",
     "dataset": {
@@ -37481,7 +37485,7 @@
   {
     "id": "tldtimeline",
     "title": "TLD Timeline",
-    "description": "Compare domain endings from .ca to .xyz. Explore the rollout of new top-level domains month by month and see which have since retired.",
+    "description": "Compare .ca and .com, replay the rollout of new domain endings and see which ones retired, from .shaw to .intel.",
     "category": "media",
     "tags": [
       "Domain history",
@@ -37506,7 +37510,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare .quebec with .xyz. ICANN lists their delegations 56 days apart. Open April 2014 to see which other endings arrived that month. Then try .ca and .com and check the gaps between their WHOIS records and their first registrations."
+      "note": "Compare .quebec and .xyz, delegated 56 days apart. Then open Retired endings and pick .shaw. Of the 340 endings delegated in 2016, 77 had retired by December 24, 2026. Try .rogers or .fido to see two that stayed active."
     },
     "task_label": "Compare Top-Level Domain Dates and Explore the Expansion of DNS",
     "dataset": {

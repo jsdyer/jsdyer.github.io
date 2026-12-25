@@ -5275,6 +5275,18 @@
       "alt": "The selected Quake branch has five names in the December 2004 list and two in December 2026. Hatching marks missing observations."
     },
     {
+      "id": "last-floppy",
+      "group": "internet",
+      "kind": "model",
+      "href": "/sharewareshelf/#disk=1&speed=53.2&eff=90&edition=2026-12-24",
+      "image": "last-floppy.webp",
+      "project": "Shareware Shelf",
+      "title": "Which download fit on a floppy with just 14 bytes to spare?",
+      "description": "Magic Mail Maker just fit. Mobile Communications Director went over by 95 bytes. At 53.2 kbps and 90% efficiency, both take four minutes and four seconds. Try two disks or switch packages.",
+      "action": "Test a floppy",
+      "alt": "The floppy test shows 19,163 of 30,181 downloads fitting individually. Magic Mail Maker fits by 14 bytes and Mobile Communications Director exceeds capacity by 95 bytes."
+    },
+    {
       "id": "sharewareshelf",
       "group": "internet",
       "kind": "model",
@@ -5611,6 +5623,18 @@
       "alt": "Between 2009 and 2025 cash fell from 53.7% to 17.9% of purchases. Average cash on hand rose from $72 to $141 before adjusting for inflation."
     },
     {
+      "id": "boxing-day-bbs",
+      "group": "internet",
+      "kind": "time",
+      "href": "/bbsatlas/#board=1997&code=613",
+      "image": "boxing-day-bbs.webp",
+      "project": "BBS Atlas",
+      "title": "Which six area codes led FidoNet on Boxing Day 1997?",
+      "description": "Canadian codes held all six top spots among +1 prefixes. Follow 613 to see how it moved up to first place while its ordinary directory listings fell from 222 to 141.",
+      "action": "Compare area codes",
+      "alt": "FidoNet listings on December 26, 1997. Area code 613 leads with 141, followed by 604, 905, 250, 416 and 403."
+    },
+    {
       "id": "bbsatlas",
       "group": "internet",
       "kind": "time",
@@ -5633,6 +5657,18 @@
       "description": "Explore 22,595 video game listings. Compare their hosts with Computers, then look up angelfire.com to see how many categories shared one hostname.",
       "action": "Open the directory",
       "alt": "The Video Games directory has 22,595 listings and 13.7% of its hosts in the December 2026 Tranco top million."
+    },
+    {
+      "id": "winamp-day",
+      "group": "internet",
+      "kind": "time",
+      "href": "/skinparade/#day=2019-02-28",
+      "image": "winamp-day.webp",
+      "project": "Skin Parade",
+      "title": "Which day brought 14,317 Winamp skins into the archive?",
+      "description": "Five days ending on February 28, 2019 account for 40.7% of all records. Look for Team Fortress Classic in the mix. These are archive publication dates. The artwork can be much older.",
+      "action": "Open the calendar",
+      "alt": "The February 2019 calendar shows 14,317 archive publications on the 28th, including two titles mentioning Team Fortress and six mentioning Half Life."
     },
     {
       "id": "skinparade",
