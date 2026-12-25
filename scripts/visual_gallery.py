@@ -233,6 +233,9 @@ PREVIEW_CREDITS = {
                   'Cruise Line Agencies of Alaska schedules for the 2027 season. Calls can change.'),
     'starlisten': ('Breakthrough Listen, <a href="https://seti.berkeley.edu/listen2019/opendata.html">'
                    '2019 data release</a>. The round trip assumes an immediate reply.'),
+    'drifttracks': 'Fisheries and Oceans Canada, University of Kiel deep drifters, 1990. Lines join observations three hours apart.',
+    'testedshelf': 'Health Canada, 2023–24 USB charger compliance verification project. The samples were targeted.',
+    'arrivalclock': 'Statistics Canada, 2021 Census table 98-10-0504-01. Bars use each mode’s own peak.',
     'brandtrail': 'Selected company announcements. The two transactions closed on April 3, 2023.',
     'stillplayable': 'Epic Games service notice. Availability depends on the edition and platform.',
     'internetgraveyard': 'Xbox announcement about Mixer’s closure. The chart counts selected services only.',

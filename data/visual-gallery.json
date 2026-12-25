@@ -706,13 +706,13 @@
       "id": "drifttracks",
       "group": "coasts",
       "kind": "map",
-      "href": "/drifttracks/?buoy=0358188&at=1990-02-08T18",
+      "href": "/drifttracks/?buoy=0012251&at=1990-12-19T18&view=reveal",
       "image": "drifttracks.webp",
       "project": "Drift Tracks",
-      "title": "Can a buoy travel farther and get closer to home?",
-      "description": "Start on February 8, 1990. Advance one day and compare the winding path through the Atlantic with the distance from the first observation.",
-      "action": "Follow the buoy",
-      "alt": "Buoy 0358188 has travelled 1,799 km along the recorded track and is 1,271 km from its first position."
+      "title": "Where will a buoy drift in a day?",
+      "description": "Replay nine readings off Brazil and compare the winding path with the distance from the start. Draw a prediction for a different day or open the full Atlantic track.",
+      "action": "Replay the buoy",
+      "alt": "A buoy off Brazil traces a 35.4 km path in 24 hours. It ends just 1.2 km from the starting point on December 19, 1990."
     },
     {
       "id": "measuredhere",
@@ -5014,13 +5014,13 @@
       "id": "testedshelf",
       "group": "health",
       "kind": "compare",
-      "href": "/testedshelf/",
+      "href": "/testedshelf/#project=21&shelf=reveal",
       "image": "testedshelf.webp",
       "project": "Tested Shelf",
-      "title": "How many of the 50 USB charger samples had a recall?",
-      "description": "Choose Recall to see the individual products in Health Canada’s 2023–24 inspection project.",
-      "action": "Check the charger samples",
-      "alt": "Fifty colour-coded marks show the reported actions for the USB charger project, including 17 recalls and one alert."
+      "title": "How many USB charger samples led to recalls?",
+      "description": "Open Health Canada’s results for 50 selected chargers. Pick a finding to see individual models, then try guessing the results for kettles, high chairs or toys.",
+      "action": "Explore the shelf",
+      "alt": "Six illustrated products sit beside a receipt for the USB charger project. It shows 17 recalls, one alert and 32 samples with no action listed."
     },
     {
       "id": "citycheques",
@@ -5110,13 +5110,13 @@
       "id": "brandtrail",
       "group": "internet",
       "kind": "compare",
-      "href": "/brandtrail/#record=wind&vs=shaw",
+      "href": "/brandtrail/#answer=telecom",
       "image": "brandtrail.webp",
       "project": "Brand Trail",
-      "title": "Did Rogers get Freedom Mobile when it bought Shaw?",
-      "description": "Follow WIND Mobile’s name change and compare the two deals that closed on April 3, 2023. Open the company notices to see who acquired what.",
+      "title": "Who bought Freedom Mobile when Rogers got Shaw?",
+      "description": "Connect each name to its buyer on a switchboard. Compare the two April 2023 deals, then try the other rounds or build your own pair from the records.",
       "action": "Trace both deals",
-      "alt": "WIND Mobile became Freedom Mobile and went to Videotron. A separate column shows Shaw merging with Rogers."
+      "alt": "Two coloured cables connect Freedom Mobile to Videotron and Shaw to Rogers. Both deals closed on April 3, 2023."
     },
     {
       "id": "stillplayable",
@@ -5242,13 +5242,13 @@
       "id": "arrivalclock",
       "group": "travel",
       "kind": "compare",
-      "href": "/arrivalclock/#place=205&mode=1&time=7",
+      "href": "/arrivalclock/#place=205&mode=12&time=8&compare=2&view=peak",
       "image": "arrivalclock.webp",
       "project": "Arrival Clock",
-      "title": "When did Halifax commuters get to work?",
-      "description": "Compare two half-hour windows in the 2021 Census, then explore a workplace census tract or switch to public transit. Times describe arrivals at work.",
-      "action": "Run the clock",
-      "alt": "A clock, a commuter train and a morning arrival count for Halifax."
+      "title": "When did Halifax’s morning commute peak?",
+      "description": "Play the morning rush for public transit and cars in the 2021 Census. Compare each group’s busiest half hour and inspect the counts. Try your own city or a workplace neighbourhood.",
+      "action": "Replay the morning",
+      "alt": "A bus and a car cross Halifax beside two sets of bars. Transit arrivals peaked at 8 am, half an hour after car, truck or van arrivals."
     },
     {
       "id": "fireorigin",

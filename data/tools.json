@@ -34016,7 +34016,7 @@
   {
     "id": "drifttracks",
     "title": "Drift Tracks",
-    "description": "Replay a drifting buoy across the Atlantic and see how far it travelled compared with where it started.",
+    "description": "Draw where an Atlantic buoy might drift in a day. Replay its 1990 track and see how close you came.",
     "category": "explorers",
     "tags": [
       "drifting buoys",
@@ -34030,7 +34030,10 @@
       "ARGOS",
       "trajectory",
       "ocean drifters",
-      "displacement"
+      "displacement",
+      "buoy game",
+      "predict the drift",
+      "ocean map"
     ],
     "icon": "map",
     "url": "/drifttracks/",
@@ -34059,13 +34062,13 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Follow Atlantic Buoy Tracks and Measure Distance Travelled",
+    "task_label": "Where will a buoy drift in a day?",
     "dataset": {
       "title": "Atlantic drifting buoy positions from the 1990 Kiel archive",
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Labrador Sea and jump to 8 February 1990 at 18:00 UTC. Advance one day. Buoy 0358188 travelled another 38 km but ended up 32 km closer to its starting point. Select North Sea to see how two gaps interrupt a track. The CSV export ends at the selected time."
+      "note": "Draw a prediction for buoy 0012251 off Brazil on 19 December. Its next eight steps add up to 35.4 km, yet it ends only 1.2 km from the starting point that day. In Full tracks, choose Labrador Sea and jump to 8 February 1990 at 18:00 UTC. Advance one day. Buoy 0358188 travelled another 38 km but ended up 32 km closer to its starting point. Select North Sea to see how two gaps interrupt a track. The CSV export ends at the selected time."
     }
   },
   {
@@ -35148,7 +35151,7 @@
   {
     "id": "testedshelf",
     "title": "Tested Shelf",
-    "description": "Look up a sampled product by brand or model. See what Health Canada checked, what inspectors found and which actions followed.",
+    "description": "Guess how many samples led to recalls, then explore Health Canada’s inspection results by brand, model or product.",
     "category": "disclosures",
     "tags": [
       "chargers",
@@ -35159,7 +35162,10 @@
       "cribs",
       "recalls",
       "testing",
-      "inspections"
+      "inspections",
+      "quiz",
+      "USB",
+      "plush toys"
     ],
     "icon": "shield-alert",
     "url": "/testedshelf/",
@@ -35190,9 +35196,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open USB chargers and select Recall to see the individual samples and any linked notices. Choose All samples to search across projects. These targeted inspections cannot tell you the failure rate for all products or confirm that an unlisted model is safe."
+      "note": "Pick USB chargers and guess how many of 50 samples led to recalls. Choose Alert to see why model US2018 had a different outcome. Look up a product searches across projects. These targeted checks cannot establish market failure rates or confirm that a particular item is safe."
     },
-    "task_label": "Search Health Canada Product Inspection Results",
+    "task_label": "How many USB charger samples led to recalls?",
     "dataset": {
       "title": "Health Canada product samples and actions in 41 selected reports",
       "section": "method",
@@ -35497,7 +35503,7 @@
   {
     "id": "brandtrail",
     "title": "Brand Trail",
-    "description": "Follow an old brand through name changes and sales. Compare two paths, including WIND, Freedom Mobile, Shaw and Rogers.",
+    "description": "Match brands to buyers, check the original deals and make a challenge with two names. Follow WIND, Freedom Mobile and Shaw.",
     "category": "disclosures",
     "tags": [
       "technology",
@@ -35507,7 +35513,13 @@
       "WIND Mobile",
       "Rogers",
       "MTS",
-      "company history"
+      "company history",
+      "Freedom Mobile",
+      "Videotron",
+      "Shaw",
+      "mergers",
+      "matching game",
+      "internet history"
     ],
     "icon": "workflow",
     "url": "/brandtrail/",
@@ -35520,9 +35532,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare WIND with Shaw. Follow the name change to Freedom Mobile and see why two different buyers appear on April 3, 2023. Open King for a chain of purchases involving Activision Blizzard and Microsoft. Each path ends at the last recorded event, which may predate a later change in ownership."
+      "note": "Match Freedom Mobile and Shaw to two separate deals on April 3, 2023. Follow the cables to the original announcements, then compare WIND with Shaw. Search two names to make your own challenge. A path ends at the last recorded event and may predate a later sale."
     },
-    "task_label": "Trace Brand Names Through Mergers and Sales",
+    "task_label": "Who bought Freedom Mobile when Rogers got Shaw?",
     "dataset": {
       "title": "Selected corporate acquisitions, mergers and name changes with dated evidence",
       "file": "data/events.json",
@@ -35926,7 +35938,7 @@
   {
     "id": "arrivalclock",
     "title": "Arrival Clock",
-    "description": "See when people reached work in the 2021 Census. Compare commuting times, travel modes and workplace neighbourhoods across Canada.",
+    "description": "Guess the busiest half hour for getting to work. Compare two commutes and map workplace arrivals in Canada’s 2021 Census.",
     "category": "places",
     "tags": [
       "commuting",
@@ -35937,7 +35949,10 @@
       "census tracts",
       "workplace",
       "Statistics Canada",
-      "2021 Census"
+      "2021 Census",
+      "rush hour",
+      "morning commute",
+      "guessing game"
     ],
     "icon": "route",
     "url": "/arrivalclock/",
@@ -35968,9 +35983,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Halifax at 7:30 am. Of 141,780 commuters with a usual workplace in the region, 22,525 arrived in that half hour. Select a tract on the map, change the travel mode or paste workplace coordinates to explore the local pattern."
+      "note": "Guess Halifax’s busiest half hour for public transit arrivals at work. Play the morning beside car, truck or van arrivals, compare two workplace neighbourhoods or open a count on the tract map. The 2021 Census estimates cover workers with a usual workplace."
     },
-    "task_label": "When did Halifax commuters get to work?",
+    "task_label": "When did Halifax’s morning commute peak?",
     "dataset": {
       "title": "2021 Census workplace arrivals and travel times by census tract",
       "section": "method",

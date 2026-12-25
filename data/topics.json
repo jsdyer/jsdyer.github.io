@@ -2053,6 +2053,13 @@
       },
       {
         "tool": "drifttracks",
+        "preview": "drifttracks",
+        "label": "Where will a buoy drift in a day?",
+        "help": "Replay nine readings off Brazil and compare the winding path with the distance from the start. Draw a prediction for a different day or open the full Atlantic track.",
+        "selection": "?buoy=0012251&at=1990-12-19T18&view=reveal"
+      },
+      {
+        "tool": "drifttracks",
         "label": "Can a buoy travel farther and end up closer to home?",
         "help": "Find buoy 0358188 on 8 February 1990. Advance one day. Compare the extra kilometres along its track with the change in distance from the first recorded position.",
         "selection": "?buoy=0358188&at=1990-02-08T18"
@@ -5193,9 +5200,10 @@
       },
       {
         "tool": "testedshelf",
-        "label": "How many of the 50 USB charger samples had a recall?",
-        "help": "Select Recall to find the 17 samples with that action. Then choose Alert to see the separate notice. Health Canada selected these samples for inspection, so 17 out of 50 is not an estimate for all chargers.",
-        "preview": "testedshelf"
+        "label": "How many USB charger samples led to recalls?",
+        "help": "Open Health Canada’s results for 50 selected chargers. Pick a finding to see individual models, then try guessing the results for kettles, high chairs or toys.",
+        "preview": "testedshelf",
+        "selection": "#project=21&shelf=reveal"
       },
       {
         "tool": "citycheques",
@@ -5256,10 +5264,10 @@
       },
       {
         "tool": "arrivalclock",
-        "label": "When did Halifax commuters get to work?",
-        "help": "Compare two half-hour windows in the 2021 Census, then explore a workplace census tract or switch to public transit. Times describe arrivals at work.",
+        "label": "When did Halifax’s morning commute peak?",
+        "help": "Play the morning rush for public transit and cars in the 2021 Census. Compare each group’s busiest half hour and inspect the counts. Try your own city or a workplace neighbourhood.",
         "preview": "arrivalclock",
-        "selection": "#place=205&mode=1&time=7"
+        "selection": "#place=205&mode=12&time=8&compare=2&view=peak"
       },
       {
         "tool": "fireorigin",
@@ -5570,9 +5578,9 @@
       },
       {
         "tool": "brandtrail",
-        "label": "Did WIND Mobile and Shaw end up with the same buyer?",
-        "help": "Follow WIND to Freedom Mobile. Compare the two April 3, 2023 transactions and open the announcements to see what each buyer acquired.",
-        "selection": "#record=wind&vs=shaw",
+        "label": "Who bought Freedom Mobile when Rogers got Shaw?",
+        "help": "Connect each name to its buyer on a switchboard. Compare the two April 2023 deals, then try the other rounds or build your own pair from the records.",
+        "selection": "#answer=telecom",
         "preview": "brandtrail"
       },
       {
@@ -6269,6 +6277,82 @@
           "url": "https://agriculture.canada.ca/atlas/data_donnees/canadianDroughtMonitor/data_donnees/tif/",
           "link": "Replay the two streaks in Drought Clock"
         }
+      },
+      {
+        "tool": "drifttracks",
+        "label": "An Atlantic buoy’s path measured 35.4 km in one day. How far did it finish from that day’s starting point?",
+        "selection": "?buoy=0012251&at=1990-12-19T18&view=reveal",
+        "help": "Just 1.2 km. From December 19 to 20, 1990, buoy 0012251 kept turning back. The path adds eight steps between recorded positions three hours apart. The finish uses only the first and last positions.",
+        "round": {
+          "category": "Ocean drift",
+          "choices": [
+            "1.2 km",
+            "17.7 km",
+            "35.4 km"
+          ],
+          "answer": 0,
+          "source": "Fisheries and Oceans Canada · Kiel drifters · 18:00 UTC · CSV lines 27,854–27,862",
+          "download": "1990 data (CSV)",
+          "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/8d3bf523-098a-4811-8054-d012861669f5/attachments/1990-eng.csv",
+          "link": "Replay the day in Drift Tracks"
+        }
+      },
+      {
+        "tool": "testedshelf",
+        "label": "Of the 50 USB chargers Health Canada tested in one project, how many had a recall?",
+        "selection": "#project=21&shelf=reveal",
+        "help": "The 2023–24 report lists 17 samples with a recall, one with an alert and 32 with no compliance issue identified. Health Canada picked the samples for testing. These figures describe that selection only.",
+        "round": {
+          "category": "USB chargers",
+          "choices": [
+            "1",
+            "17",
+            "32"
+          ],
+          "answer": 1,
+          "source": "Health Canada · Compliance Verification Project 2023–24 · USB Chargers",
+          "download": "Project report",
+          "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/enforcement-summary-report/compliance-verification-project-2023-2024-usb-chargers.html",
+          "link": "Inspect the samples in Tested Shelf"
+        }
+      },
+      {
+        "tool": "brandtrail",
+        "label": "Rogers closed its merger with Shaw on April 3, 2023. Who bought Freedom Mobile that same day?",
+        "selection": "#answer=telecom",
+        "help": "Videotron bought Freedom Mobile. Rogers closed the Shaw deal separately that day. Follow the name changes back to WIND Mobile and read the two closing announcements.",
+        "round": {
+          "category": "Telecom deals",
+          "choices": [
+            "Rogers",
+            "TELUS",
+            "Videotron"
+          ],
+          "answer": 2,
+          "source": "Quebecor · Acquisition of Freedom Mobile · April 3, 2023",
+          "download": "Closing announcement",
+          "url": "https://www.quebecor.com/en/-/quebecor-closes-acquisition-of-freedom-mobile-934630",
+          "link": "Trace both deals in Brand Trail"
+        }
+      },
+      {
+        "tool": "arrivalclock",
+        "label": "In Halifax, arrivals by car, truck or van peaked at 7:30–7:59 am. When did the busiest half hour for transit arrivals start?",
+        "selection": "#place=205&mode=12&time=8&compare=2&view=peak",
+        "help": "Transit peaked at 8:00–8:29 am with 1,595 people. The earlier car, truck or van peak counted 19,470. This compares 5–9 am arrivals at usual workplaces in the Halifax metro area in the 2021 Census.",
+        "round": {
+          "category": "Morning rush",
+          "choices": [
+            "7 am",
+            "8 am",
+            "8:30 am"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · Table 98-10-0504-01 · Halifax · CSV lines 357,633 and 357,664",
+          "download": "Census table",
+          "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810050401",
+          "link": "Compare the peaks in Arrival Clock"
+        }
       }
     ],
     "sets": [
@@ -6276,7 +6360,8 @@
       "Radio & cash",
       "Tapes & tech",
       "Daily life",
-      "Flights & TV"
+      "Flights & TV",
+      "Sea & city"
     ]
   }
 }

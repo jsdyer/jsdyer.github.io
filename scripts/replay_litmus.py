@@ -500,7 +500,14 @@ def plaskettplates(page, expect):
 
 
 def drifttracks(page, expect):
-    """Follow buoy 0358188 through a day when its track length grew as it moved closer to its start."""
+    """Check a one-day prediction, then follow buoy 0358188 closer to its file origin."""
+    expect(page.locator("#plot")).to_be_visible(timeout=25000)
+    page.locator("#plot").press("ArrowRight")
+    page.locator("#check").click()
+    expect(page.locator("#travel")).to_have_text("35.4 km")
+    expect(page.locator("#apart")).to_have_text("1.2 km")
+    page.locator("#archive-link").click()
+    expect(page.locator("#map .trail")).to_be_visible()
     along = page.locator("#along")
     away = page.locator("#away")
     expect(page.locator("#buoy")).to_have_value("0358188")
