@@ -157,9 +157,18 @@ class BuiltIntegrationTests(unittest.TestCase):
             sitemap.write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://coolcode.ca/new-tool/</loc></url><url><loc>https://coolcode.ca/api/</loc></url></urlset>')
             write_catalogue_api(root / 'dist', [{'id': 'projects', 'title': 'Projects'}], [tool])
             (root / 'dist/api/index.html').write_text('<title>Catalogue API</title><script src="/assets/tool-finder.js"></script>')
+            shared = root / 'services/catalogue-mcp/search.mjs'
+            shared.parent.mkdir(parents=True)
+            shared.write_text('export function search() {}')
+            published = root / 'dist/api/search.mjs'
+            published.write_bytes(shared.read_bytes())
             catalog = root / 'dist/assets/tool-catalog.json'
             catalog.write_text(json.dumps([tool]))
             check_built(root, [tool])
+            published.write_text('// stale')
+            with self.assertRaisesRegex(ValueError, 'catalogue search differs'):
+                check_built(root, [tool])
+            published.write_bytes(shared.read_bytes())
             catalog.write_text('[]')
             with self.assertRaisesRegex(ValueError, 'catalogue differs'):
                 check_built(root, [tool])

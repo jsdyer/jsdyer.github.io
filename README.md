@@ -5,7 +5,7 @@ information project. All public tools and information are free, with no ads or
 account required. Follow the source links to check the data and the code behind
 each tool. See [our commitments](https://coolcode.ca/about/#our-commitments).
 
-[Catalogue API](https://coolcode.ca/api/) · [Download the public tool index](https://coolcode.ca/api/v1/tools.json) · [Use CoolCode in Claude Code](services/catalogue-mcp/README.md)
+[Catalogue API](https://coolcode.ca/api/) · [Try WebMCP](https://coolcode.ca/api/#webmcp) · [Download the public tool index](https://coolcode.ca/api/v1/tools.json) · [Use CoolCode in Claude Code](services/catalogue-mcp/README.md)
 
 [The Feed](https://coolcode.ca/feed/) mixes the catalogue, public Data Drawer charts, visual previews, experiments, credited NASA images, facts and dated updates. See [how the feed is built and extended](docs/site-feed.md).
 

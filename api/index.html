@@ -8,19 +8,19 @@
   <link rel="canonical" href="https://coolcode.ca/api/">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/desk.css">
-  <link rel="stylesheet" href="./catalogue.css">
+  <link rel="stylesheet" href="./catalogue.css?v=2">
   <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
-  <script type="module" src="./catalogue.mjs"></script>
+  <script type="module" src="./catalogue.mjs?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="bar"><a href="/" class="brand"><img src="/favicon.svg" width="32" height="32" alt="">CoolCode.ca</a><nav aria-label="Developer resources"><a href="#explorer">Try it</a><a href="#reference">Reference</a><a href="#mcp">Claude Code</a></nav></div></header>
+  <header><div class="bar"><a href="/" class="brand"><img src="/favicon.svg" width="32" height="32" alt="">CoolCode.ca</a><nav aria-label="Developer resources"><a href="#explorer">Try it</a><a href="#webmcp">WebMCP</a><a href="#reference">Reference</a><a href="#mcp">Claude Code</a></nav></div></header>
   <main id="main">
     <div class="intro">
       <div class="version"><span>Public API</span> v1 · Read only</div>
       <h1>CoolCode catalogue API</h1>
       <p>Find a tool, link to its source code or build your own directory. Download the public catalogue as JSON. No account or API key required.</p>
-      <div class="actions"><a class="action" href="./v1/tools.json">Open the catalogue ↗</a><a href="#mcp">Connect Claude Code ↓</a></div>
+      <div class="actions"><a class="action" href="./v1/tools.json">Open the catalogue ↗</a><a href="#webmcp">Try WebMCP ↓</a><a href="#mcp">Connect Claude Code ↓</a></div>
     </div>
     <section id="explorer" aria-labelledby="explorer-title">
       <div class="section-title"><h2 id="explorer-title">Explore a record</h2><span id="coverage"></span></div>
@@ -39,6 +39,35 @@
           <div class="response-bar"><button type="button" id="copy" disabled>Copy URL</button><span role="status" id="copied"></span><a id="destination" hidden>Open tool ↗</a></div>
         </div>
       </div>
+    </section>
+    <section id="webmcp" aria-labelledby="wm-heading">
+      <div class="section-title"><h2 id="wm-heading">Try WebMCP</h2><span id="wm-mode" role="status">Checking browser support…</span></div>
+      <p>A compatible browser assistant can ask this page to search CoolCode. Try the same calls yourself. No account, AI model or API key required.</p>
+      <noscript>Enable JavaScript to run the examples.</noscript>
+      <div id="wm-controls" hidden>
+        <form id="wm-form" autocomplete="off">
+          <div><label for="wm-action">Action</label>
+            <select id="wm-action"><option value="search_tools">Search tools</option><option value="get_tool">Look up an ID</option><option value="list_categories">List categories</option></select>
+          </div>
+          <div id="wm-terms"><label for="wm-query">Keywords</label><input type="search" id="wm-query" maxlength="160" value="ATIP" required></div>
+          <div id="wm-lookup" hidden><label for="wm-id">Tool ID</label><input type="text" id="wm-id" maxlength="100" value="planehere" spellcheck="false" disabled required></div>
+          <button id="wm-run" type="submit">Run search</button>
+        </form>
+        <p id="wm-help" class="hint"></p>
+        <div class="wm-response">
+          <div class="wm-line"><code id="wm-name">search_tools</code><span role="status" id="wm-status">Ready to search</span></div>
+          <div id="wm-output"><p>Try ATIP, then select a result to look up its full record.</p></div>
+          <details id="wm-trace" hidden><summary>See the request and response</summary><pre tabindex="0"><code id="wm-json"></code></pre></details>
+        </div>
+      </div>
+      <details><summary>How do I use this with Chrome or an assistant?</summary>
+        <p>Keep this tab open. If Chrome shows a local preview, open <code>chrome://flags/#enable-webmcp-testing</code>, enable WebMCP testing if available, then relaunch Chrome. This experimental feature varies by browser.</p>
+        <p>In desktop Chrome, open Developer Tools → Application → WebMCP. Under Available Tools, select <code>search_tools</code>, enter <code>ATIP</code> for <code>query</code> and choose Run tool. Check Invoked Tools for the result.</p>
+        <p>With an assistant that supports WebMCP, try asking it this while viewing this tab.</p>
+        <blockquote>Use CoolCode’s search_tools to find “weather archive”. Call get_tool on the first match and show me its source code link.</blockquote>
+        <p>These three read-only calls use the public directory already in this tab. CoolCode receives no search terms. An assistant can see your prompt and the results. The calls cannot open tools, access Admin or read visitor data.</p>
+        <p><a href="https://developer.chrome.com/docs/ai/webmcp">Chrome’s WebMCP guide</a> · <a href="#mcp">Use the separate Claude Code server</a></p>
+      </details>
     </section>
     <section id="reference">
       <h2>API reference</h2>

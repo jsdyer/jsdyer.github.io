@@ -844,13 +844,17 @@ def build(root=ROOT):
         stage = Path(temporary)
         for name in files:
             relative = Path(name)
-            if not name or relative.parts[0] not in public:
+            # Publish only the pure search helper shared with the local MCP
+            # server. Keep it under the same symlink checks as public files.
+            shared_search = name == "services/catalogue-mcp/search.mjs"
+            if not name or (relative.parts[0] not in public and not shared_search):
                 continue
             source = root / relative
             require(not source.is_symlink() and all(not p.is_symlink() for p in source.parents if p != root.parent), f"Symlink cannot be published: {name}")
             if not source.is_file():
                 continue  # A tracked file may have been deleted in the worktree.
-            target = stage / relative
+            require(name != "api/search.mjs", "api/search.mjs comes from services/catalogue-mcp/search.mjs")
+            target = stage / ("api/search.mjs" if shared_search else relative)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
         write_original_home(stage, page)

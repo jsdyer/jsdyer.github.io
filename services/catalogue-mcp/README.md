@@ -43,6 +43,17 @@ Search requires every word to appear somewhere in the ID, title, description or 
 
 The directory lists tools. It does not run them, read Admin, provide traffic figures or redistribute underlying datasets. Follow each tool's source notes for coverage and reuse terms.
 
+## Try WebMCP in the browser
+
+Open [Try WebMCP](https://coolcode.ca/api/#webmcp) and choose **Run search**. Select an ATIP result to call `get_tool`, then expand **See the request and response**. Choose **List categories** to see how the directory is organised. The result shows which interface ran the call.
+
+- **WebMCP ready** means the tab has registered all three tools with the browser. The buttons discover and call them through `document.modelContext`. You can also use a compatible browser assistant while the tab is open.
+- **Local preview** runs the same read-only examples in JavaScript. To try Chrome’s experimental interface, enable `chrome://flags/#enable-webmcp-testing` if available, relaunch and return to the page. See [Chrome’s WebMCP guide](https://developer.chrome.com/docs/ai/webmcp).
+
+To test an agent call manually, open **DevTools → Application → WebMCP**. Pick **search_tools** from **Available Tools**, enter `ATIP` for `query` and choose **Run tool**. The result appears in **Invoked Tools** and on the page. A prompt to try with a WebMCP-capable assistant is “Use search_tools for weather archive. Get the first match with get_tool and give me its source code link.”
+
+The page works independently of the Claude Code installation. Both interfaces use [the same search function](search.mjs) and public index. The page downloads the index once per load, displays the latest call in memory and sends no search terms, counter events or results to CoolCode. A connected assistant can see the inputs and results. Following a destination link is a separate visit.
+
 ## Privacy and operation
 
 Claude Code communicates with the local process over standard input and output. No listening port, VPS, GitHub token or CoolCode key is needed. The first lookup downloads the same public HTTPS index for every query. The host sees a normal request for that file. Each process caches the validated index in memory for 15 minutes and refreshes on demand. If a refresh fails, retry later.
@@ -78,4 +89,4 @@ npm test
 npm run verify -- --built
 ```
 
-The `--built` option reads the fixed local build at `dist/api/v1/tools.json`. The [Pages workflow](../../.github/workflows/pages.yml) validates and publishes the site from main. Commit the sources and lockfile only. After deployment, open the API preview and run `npm run verify` here against the live API. GitHub distributes the pilot source directly. No npm publication or separate server deployment is needed.
+The `--built` option reads the fixed local build at `dist/api/v1/tools.json`. The builder publishes only the dependency-free `search.mjs` helper from this directory. Keep the [WebMCP declarations](../../api/webmcp.mjs) and [local server](server.mjs) aligned. The [Pages workflow](../../.github/workflows/pages.yml) tests the API explorer and browser calls and publishes the site from main. Commit the sources and lockfile only. After deployment, try the browser examples above and run `npm run verify` here against the live API. GitHub distributes the pilot source directly. No npm publication or separate server deployment is needed.

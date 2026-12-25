@@ -61,6 +61,9 @@ def check_built(root, tools):
             raise ValueError("API record differs from index")
     if "https://coolcode.ca/api/" not in locations or "page-views.js" in (dist / "api/index.html").read_text():
         raise ValueError("Check API documentation routing and counter exclusion")
+    shared_search = root / "services/catalogue-mcp/search.mjs"
+    if (dist / "api/search.mjs").read_bytes() != shared_search.read_bytes():
+        raise ValueError("Published catalogue search differs from the local MCP server")
     unlisted = unlisted_tools(root, tools)
     if unlisted:
         hidden_routes = {'https://coolcode.ca/' + t['id'] + '/' for t in unlisted}

@@ -74,6 +74,7 @@ async function start(){
   if(index.schema!=='coolcode.catalogue.v1'||!index.count||index.count!==index.tools.length) throw Error();
   rows=index.tools.map(record=>{
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id) ||
+       !/^https:\/\/github\.com\/jsdyer\/[a-zA-Z0-9_./-]+(?:#readme)?$/.test(record.source) ||
        !(record.url==='https://coolcode.ca/'+record.id+'/' ||
          record.url.startsWith('https://github.com/jsdyer/'))) throw Error();
     return {record,title:normalize(record.title),search:normalize(
@@ -91,8 +92,18 @@ async function start(){
   find();
   query.disabled=false;
   document.querySelector('.samples').hidden=false;
+  return index;
 }
-start().catch(()=>{
+const ready=start().then(async index=>{
+  try {
+    const {enable}=await import('./webmcp.mjs');
+    await enable(index);
+  }catch{
+    $('wm-mode').textContent='Demo unavailable. Use the record explorer above.';
+  }
+},()=>{
+  $('wm-mode').textContent='Catalogue unavailable';
   $('matches').textContent='The preview could not load. Try the links below.';
   $('json').textContent='Catalogue unavailable.';
 });
+try { document.modelContext?.waitForToolsUntil?.(ready); } catch { /* Optional browser signal. */ }

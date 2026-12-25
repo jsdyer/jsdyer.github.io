@@ -39,3 +39,38 @@ pre,code,.routes a{font-family:var(--mono);overflow-wrap:anywhere}
 pre{font-size:.93rem;border-radius:.3rem}
 blockquote{margin:1.3rem 0;background:#f2f5e9;padding:.85rem 1.15rem;border-left:4px solid var(--green);font-size:1.07rem;max-width:60ch}
 @media(max-width:760px){.console,.routes{grid-template-columns:minmax(0,1fr)}.routes{gap:.35rem}.routes dd{margin-bottom:.75rem}#records{max-height:9rem}.response pre{max-height:18rem}.intro{padding-top:.25rem}.endpoint,.response-bar,.response pre{padding:.85rem}#destination{margin:0}.samples{gap:.35rem}}
+
+/* Public, read-only browser tools */
+#webmcp { border-top:4px solid #28624e }
+#wm-mode,.wm-line { font:600 .85rem/1.5 var(--mono) }
+#wm-mode { color:#64430c; background:#fff1d2; padding:.3rem .6rem; border-radius:.3rem }
+#wm-mode[data-native] { color:#16422d; background:#d7ebc1 }
+#wm-form { display:flex; gap:.75rem; flex-wrap:wrap; align-items:end }
+#wm-form>div { flex:1 1 12rem; min-width:0 }
+#wm-form #wm-action,#wm-form input { width:100%; min-height:2.8rem }
+#wm-run { min-height:2.8rem }
+#wm-run:hover { background:#153c32 }
+.wm-response { border:1px solid #afc6bd; border-radius:.5rem; margin:1rem 0 1.3rem; overflow:hidden }
+.wm-line { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .7rem; background:#112f2a; color:#ddf0df; padding:.75rem 1rem }
+.wm-line code { color:#8ee5d0 }
+#wm-output { padding:.35rem 1rem; background:#f8f9f3 }
+#wm-output p { margin:.5rem 0 }
+#wm-output ul { padding:0; margin:0; list-style:none }
+#wm-output li { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; padding:.55rem 0; gap:.35rem .7rem }
+#wm-output li+li { border-top:1px solid #cfdbd2 }
+#wm-output button { color:#145642; font-weight:650; background:transparent; border:0; padding:.25rem 0; text-decoration:underline; text-underline-offset:.18rem; text-align:left }
+#wm-output button:hover { color:#954314 }
+#wm-output>button { margin-right:1.3rem }
+#wm-output code { color:#486055; font-size:.85rem }
+#wm-output a { display:inline-block; padding:.4rem 0; margin-right:1.3rem; font-weight:650 }
+#wm-output h3 { margin:.65rem 0 .25rem }
+#wm-trace { padding:0 1rem; font-size:.93rem }
+#wm-json { white-space:pre-wrap; overflow-wrap:anywhere }
+#wm-trace pre { max-height:19rem; font-size:.85rem }
+#webmcp { overflow-wrap:anywhere }
+@media(max-width:640px) {
+  #wm-form { display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem }
+  #wm-form label { margin-top:0 }
+  #wm-output li { align-items:start; flex-direction:column; gap:0 }
+  #wm-output button { min-height:2.5rem }
+}
