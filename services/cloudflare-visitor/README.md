@@ -598,8 +598,9 @@ The visitor Worker checks the network of the counter report for an existing craw
 The existing 15-minute scanner refreshes each public list when six hours have elapsed since a successful fetch. No visitor triggers a download. Only fixed HTTPS locations in [crawler-networks.js](crawler-networks.js) are used. The private crawler_lists table holds only the publishers’ public networks, edition text and download minute. Publisher creation dates may be much older than the most recent fetch. Failed or invalid downloads leave the last good edition intact. No edition is used 24 hours after its last successful retrieval. Review freshness with the following read-only query.
 
 ```sql
-SELECT source, edition, datetime(fetched*60,'unixepoch') AS fetched_utc,
-       json_array_length(prefixes) AS ranges FROM crawler_lists ORDER BY source;
+SELECT source, outcome, datetime(attempt*60,'unixepoch') AS tried_utc, edition,
+       datetime(fetched*60,'unixepoch') AS fetched_utc, json_array_length(prefixes) AS ranges
+FROM crawler_refresh LEFT JOIN crawler_lists USING(source) ORDER BY source;
 ```
 
 The 13 feeds cover [OpenAI](https://developers.openai.com/api/docs/bots) search, GPTBot and user fetches separately, [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) common and special crawlers separately, [Bingbot](https://www.bing.com/toolbox/bingbot.json), [Applebot](https://support.apple.com/en-us/119829), [Anthropic](https://claude.com/crawling/bots.json) shared by its three supported names, [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) search and user fetches separately, [Common Crawl](https://commoncrawl.org/ccbot), [DuckDuckBot](https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot) and [Amazonbot](https://developer.amazon.com/docs/amazonbot/amazonbot). Some operators share ranges between products. A matching range supports the source network only.

@@ -4175,25 +4175,43 @@ function crawlerEdition(key,data) {
   }
   return {edition:data.creationTime,prefixes:JSON.stringify([...entries])};
 }
-async function refreshCrawlerLists(db,minute,download=fetch) {
-  const [,state]=await db.batch([db.prepare(crawlerCacheSchema),
-    db.prepare('SELECT source,fetched FROM crawler_lists')]);
+async function refreshCrawlerLists(db,minute) {
+  const [,,state]=await db.batch([db.prepare(crawlerCacheSchema),
+    db.prepare(`CREATE TABLE IF NOT EXISTS crawler_refresh
+      (source TEXT PRIMARY KEY,attempt INTEGER NOT NULL,outcome TEXT NOT NULL) WITHOUT ROWID`),
+    db.prepare(`SELECT l.source,l.fetched FROM crawler_lists l JOIN crawler_refresh r USING(source)
+      WHERE r.outcome='ok' AND l.fetched=r.attempt`)]);
   const last=new Map(state.results.map(r=>[r.source,r.fetched]));
   const due=[...crawlerSources].filter(([key])=>!last.has(key)||minute-last.get(key)>=crawlerRenew);
-  // Isolate publisher outages. Keep the previous copy on any failed parse
-  // and retry at the next scan. Only apply a newer successful download.
-  for(let i=0;i<due.length;i+=4){
-    await Promise.allSettled(due.slice(i,i+4).map(async ([key,url])=>{
-      const response=await download(url,{redirect:'error',signal:AbortSignal.timeout(9000),
+  // Keep the previous copy after a failed parse. Record only fixed outcomes
+  // of scheduled public downloads. Retry failures at the next scan.
+  async function loadList(key,url) {
+    let outcome='download failed',edition;
+    try{
+      // This Worker predates fetch_redirect_error. Reject every non-200
+      // without following a redirect or forwarding headers to another host.
+      const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(9000),
         headers:{Accept:'application/json','User-Agent':'CoolCode Robot Watch (+https://coolcode.ca/robotwatch/)'}});
-      if(response.status!==200)return;
-      const edition=crawlerEdition(key,await body(response,512000));
-      if(!edition)return;
-      await db.prepare(`INSERT INTO crawler_lists(source,fetched,edition,prefixes) VALUES(?,?,?,?)
-        ON CONFLICT(source) DO UPDATE SET fetched=excluded.fetched,edition=excluded.edition,
-        prefixes=excluded.prefixes WHERE excluded.fetched>crawler_lists.fetched`)
-        .bind(key,minute,edition.edition,edition.prefixes).run();
-    }));
+      if(response.status===200) {
+        outcome='invalid list';
+        edition=crawlerEdition(key,await body(response,512000));
+        if(edition)outcome='ok';
+      }else{
+        outcome='HTTP '+response.status;
+        if(response.body)await response.body.cancel();
+      }
+    }catch{/* Store no headers, content or exception details. */}
+    const writes=[db.prepare(`INSERT INTO crawler_refresh(source,attempt,outcome) VALUES(?,?,?)
+      ON CONFLICT(source) DO UPDATE SET attempt=excluded.attempt,outcome=excluded.outcome
+      WHERE excluded.attempt>=crawler_refresh.attempt`).bind(key,minute,outcome)];
+    if(edition)writes.push(db.prepare(`INSERT INTO crawler_lists(source,fetched,edition,prefixes) VALUES(?,?,?,?)
+      ON CONFLICT(source) DO UPDATE SET fetched=excluded.fetched,edition=excluded.edition,
+      prefixes=excluded.prefixes WHERE excluded.fetched>crawler_lists.fetched`)
+      .bind(key,minute,edition.edition,edition.prefixes));
+    await db.batch(writes);
+  }
+  for(let i=0;i<due.length;i+=4){
+    await Promise.all(due.slice(i,i+4).map(([key,url])=>loadList(key,url)));
   }
 }
 function crawlerMatch(address,prefixes) {

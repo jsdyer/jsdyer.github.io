@@ -243,6 +243,8 @@ test('crawler checks stay separate from counting and persist as anonymous incide
   const calls=[];
   t.mock.method(globalThis,'fetch',async(url,options)=>{
     calls.push(url);
+    assert.equal(options.redirect,'manual');
+    if(broken && url.endsWith('/searchbot.json'))return Response.redirect('https://example.test/untrusted');
     assert.ok(!JSON.stringify(options).includes('192.0.2.57'));
     return Response.json({creationTime:'2026-01-01T00:00:00Z',
       prefixes:broken?[]:[{ipv4Prefix:url.endsWith('/searchbot.json')?'192.0.2.0/24':'198.51.100.0/24'}]});
@@ -274,6 +276,15 @@ test('crawler checks stay separate from counting and persist as anonymous incide
   t.mock.timers.tick(7*3600000);
   await tick();
   assert.equal(sql.prepare('SELECT min(fetched) AS original FROM crawler_lists').get().original,minute);
+  assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='search'").get().outcome,'HTTP 302');
+  assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='gpt'").get().outcome,'invalid list');
+  assert.equal(calls.length,26);
+  broken=false;
+  await tick();
+  assert.equal(calls.length,39);
+  assert.equal(sql.prepare("SELECT count(*) n FROM crawler_refresh WHERE outcome='ok'").get().n,13);
+  await tick();
+  assert.equal(calls.length,39);
   t.mock.timers.tick(42*3600000);
   assert.equal((await read('all','hours=48')).crawlerChecks.length,0);
   assert.deepEqual((await read('all','days=7')).crawlerChecks,all.crawlerChecks);
