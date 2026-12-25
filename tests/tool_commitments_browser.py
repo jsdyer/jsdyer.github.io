@@ -466,19 +466,21 @@ def check_page_views(browser, built):
 
 
 def check_missing_pages(browser, built):
-    """Serve 404s locally, including a URL that must never enter a report."""
+    """The 404 page keeps its finder without starting another request counter."""
     from urllib.parse import urlsplit
     context = browser.new_context(viewport={"width": 320, "height": 790})
-    events = []
+    unexpected = []
 
     def serve(route):
         r = route.request
         path = urlsplit(r.url).path
-        if path == "/event":
-            events.append((r.post_data_json, r.headers.get("referer")))
-            return route.fulfill(status=204, headers={"Access-Control-Allow-Origin": "https://coolcode.ca"})
-        if path in ("/assets/tool-finder.js", "/assets/missing-page.mjs", "/assets/service.mjs"):
+        if r.method != "GET" or path in ("/event", "/assets/missing-page.mjs", "/metrics/bridge.html"):
+            unexpected.append((r.method, path))
+            return route.abort()
+        if path == "/assets/tool-finder.js":
             return route.fulfill(path=built / path[1:], content_type="text/javascript")
+        if path == "/assets/tool-finder.css":
+            return route.fulfill(path=built / path[1:], content_type="text/css")
         if r.resource_type == "document":
             return route.fulfill(status=404, path=built / "404.html", content_type="text/html")
         return route.abort()
@@ -486,15 +488,15 @@ def check_missing_pages(browser, built):
     try:
         context.route("**/*", serve)
         page = context.new_page()
-        for path, kind in (("/old?private=secret#fragment", "page"), ("/wp-login.php", "cms"),
-                           ("/.env", "config"), ("/noticeguide/missing", None), ("/404.html", None),
-                           ("/admin/secret", None), ("/opted-out", None)):
+        for path in ("/old?private=secret#fragment", "/wp-login.php", "/.env", "/noticeguide/missing",
+                     "/404.html", "/admin/secret", "/facts/missing", "/opted-out"):
             if path == "/opted-out":
                 page.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})")
-            events.clear()
             page.goto("https://coolcode.ca" + path, wait_until="networkidle")
             assert page.locator("h1").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            assert events == ([({"type": "missing", "kind": kind}, None)] if kind else []), events
+            if path == "/facts/missing":
+                assert page.locator("cc-finder input").is_visible()
+            assert not unexpected, unexpected
     finally:
         context.close()

@@ -193,7 +193,7 @@ function breakdown(box,item,rows,tools) {
       }
       if (report?.pooled) body.append(el('p',units(report.pooled,'additional load')+' grouped together without individual names or results.'));
     } else if (key==='errors') {
-      body.append(el('p',units(shown,'recorded request')+' across the site. This includes selected visitor service errors and missing pages reported by browsers. These requests are counted separately from pageviews.'));
+      body.append(el('p',units(shown,'recorded request')+' across the site. This includes selected visitor API errors. Older incidents can include browser 404 reports, which ended on December 25, 2026. These requests are counted separately from pageviews.'));
     } else if (!total(group)) {
       body.append(el('p','No recorded views in this minute.'));
     } else if (!shown) {
@@ -362,7 +362,7 @@ export function initializeIncidents(root,session,request,tools) {
   const panel=el('div',undefined,'incident-archive');
   const guide=el('details');
   guide.append(el('summary','What gets saved and how do we recognise bots?'),
-    el('p','In any five minutes, 10 views on one tool or on the combined site pages, 20 views across at least five tools, or 10 unusual requests trigger a record. Bursts that cross the hour appear in parts. Some records overlap, so avoid adding them together.'),
+    el('p','In any five minutes, 10 views on one tool or on the combined site pages, 20 views across at least five tools, or 10 recorded visitor API errors trigger a record. Older records can include browser 404 reports. Bursts that cross the hour appear in parts. Some records overlap, so avoid adding them together.'),
     el('p','The counter checks the user agent, the name a program reports, before discarding the full text. It also checks for browser automation and Cloudflare’s bot verdict when available. An unflagged view can still be automated.'),
     el('p','Choose Crawler network checks under Compare by to see whether a connection matched the named crawler’s published address list. This uses only the selected incident or minute. The separate Cloudflare comparison covers all tools.'),
     el('p','The archive keeps grouped counts for these incidents. It stores no exact IPs. A shared address can represent several people. A network and a software name are separate totals.'));

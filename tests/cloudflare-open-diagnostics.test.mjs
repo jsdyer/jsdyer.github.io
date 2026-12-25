@@ -131,13 +131,14 @@ test('missing pages, invalid requests and navigation do not disclose URLs or inf
     assert.equal(missingKind(path),kind);
   assert.equal(await send({type:'missing',kind:'config'}),204);
   assert.equal(await send({type:'missing',kind:'cms'},{'Sec-GPC':'1'}),204);
-  assert.equal(await send({type:'missing',kind:'/not-retained'}),400);
+  assert.equal(await send({type:'missing',kind:'/not-retained'}),204);
+  assert.equal(await send({type:'unknown'}),400);
   assert.equal(await send({},{},{},'/not-retained?secret=private'),404);
   assert.equal(await send(),204);
   t.mock.timers.tick(60000);
   const m=await read();
   assert.equal(m.totalViews,1);
-  assert.deepEqual(m.diagnostics.anomalies.map(r=>r.kind).sort(),['404 · configuration path','Rejected event','Unknown route']);
+  assert.deepEqual(m.diagnostics.anomalies.map(r=>r.kind).sort(),['Rejected event','Unknown route']);
   assert.doesNotMatch(JSON.stringify(m),/not-retained|private/);
   assert.equal((await worker.fetch(new Request(origin+'/admin/stats?hours=1&traffic=opens'),env)).status,401);
 });
@@ -348,12 +349,36 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   assert.doesNotMatch(JSON.stringify(now),/NewExampleSpider|192\.0\.2\./);
 });
 
-test('every missing-page group survives minute expiry separately from views and API errors',async t=>{
+test('legacy missing reports never touch D1, queue writes or use the pageview allowance',async t=>{
+  const {send,read,env,sql}=setup(t);
+  const prepare=t.mock.method(env.DB,'prepare');
+  const batch=t.mock.method(env.DB,'batch');
+  const kinds=[...missingKinds.keys(),'/private-url?token=secret',undefined];
+  for(let i=0;i<300;i++)assert.equal(await send({type:'missing',kind:kinds[i%kinds.length]}),204);
+  assert.equal(await send({type:'missing',kind:'hidden'},{DNT:'1'}),204);
+  assert.equal(prepare.mock.callCount(),0);
+  assert.equal(batch.mock.callCount(),0);
+  assert.equal(sql.prepare('SELECT total_changes() AS n').get().n,0);
+  assert.equal(await send(),204);
+  assert.equal(await send({type:'engaged'}),204);
+  t.mock.timers.tick(60000);
+  const m=await read();
+  assert.equal(m.totalViews,1);
+  assert.equal(m.interactions[0].views,1);
+  assert.deepEqual(m.diagnostics.anomalies,[]);
+});
+
+test('historical browser 404 categories survive minute expiry separately from views and API errors',async t=>{
   const {send,read,sql}=setup(t);
   await send();
-  for(const kind of missingKinds.keys())assert.equal(await send({type:'missing',kind}),204);
-  assert.equal(await send({type:'missing',kind:'/private-url?token=secret'}),400);
-  assert.equal(await send({type:'missing',kind:'hidden'},{DNT:'1'}),204);
+  assert.equal(await send({type:'unknown'}),400);
+  // Seed historical rows. New browser submissions must never add to them.
+  for(const [kind,label] of missingKinds){
+    sql.prepare('INSERT INTO unusual_minutes VALUES(?,?,1)').run(Date.now()/60000,label);
+    sql.prepare('INSERT INTO unusual_days VALUES(?,?,1)').run('2026-12-24',label);
+    assert.equal(await send({type:'missing',kind}),204);
+  }
+  assert.equal(await send({type:'missing',kind:'/private-url?token=secret'}),204);
   t.mock.timers.tick(60000);
   const recent=await read('all','hours=12');
   const kinds=[...missingKinds.values(),'Rejected event'].sort();
@@ -379,20 +404,21 @@ test('first daily request report imports available legacy minutes once, includin
   const {send,read,sql,env}=setup(t);
   t.mock.method(globalThis,'fetch',async()=>new Response('',{status:503}));
   await send();
-  await send({type:'missing',kind:'page'});
-  sql.exec('DROP TABLE unusual_days');
   const old=Math.floor(Date.now()/60000);
+  sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · missing page',1)").run(old);
+  sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · missing page',1)").run(old+1);
   sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · missing asset',7)").run(old-600);
   sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · CMS path',8)").run(old-3000);
   t.mock.timers.tick(60000);
-  await send({type:'missing',kind:'page'});
+  // A live API error creates the daily table before the one-time import.
+  await send({type:'unknown'});
   await worker.scheduled({cron:'*/15 * * * *'},env);
   for(let i=0;i<2;i++){
     const report=await read('all','days=7');
     assert.equal(report.requestsBegan,'2026-12-23T21:00:00.000Z');
     assert.deepEqual(report.requestDays.map(r=>[r.day,r.kind,r.views]),[
-      ['2026-12-24','404 · missing page',2],['2026-12-23','404 · missing asset',7]]);
+      ['2026-12-24','404 · missing page',2],['2026-12-24','Rejected event',1],['2026-12-23','404 · missing asset',7]]);
   }
   await send({type:'missing',kind:'page'});
-  assert.equal((await read('all','days=1')).requestDays[0].views,3);
+  assert.equal((await read('all','days=1')).requestDays[0].views,2);
 });

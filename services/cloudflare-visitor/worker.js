@@ -4749,22 +4749,15 @@ function unusualRequest(route,code) {
   if(code===405)return 'Unsupported method';
   return null;
 }
-async function supplementalEvent(db,request,secret,input,now){
+async function recordInteraction(db,request,secret,input,now){
   if(!secret)return {status:204};
-  if(input.type==='missing'){
-    const kind=missingKinds.get(input.kind);
-    if(!kind)return errorResponse(400,'Unknown missing page category.');
-    if(!await allowed(db,request,now,'missing'))return errorResponse(429,'Please try again later.');
-    await recordUnusual(db,now,kind);
-  }else{
-    if(!known.has(input.tool)||reachExcluded.has(input.tool))return errorResponse(400,'Unknown tool.');
-    if(!isOpen(automationDetection(request,input.automated).family===null,navigationKind(input.nav)))return {status:204};
-    if(!await allowed(db,request,now,'interaction'))return errorResponse(429,'Please try again later.');
-    const minute=Math.floor(now.getTime()/minuteMs);
-    await db.batch([...detailMaintenance(db,minute),
-      ...['day','minute'].map(unit=>db.prepare(`INSERT INTO use_${unit}s(${unit},tool,views) VALUES(?,?,1)
-        ON CONFLICT(${unit},tool) DO UPDATE SET views=views+1`).bind(unit==='day'?dayOf(now):minute,input.tool))]);
-  }
+  if(!known.has(input.tool)||reachExcluded.has(input.tool))return errorResponse(400,'Unknown tool.');
+  if(!isOpen(automationDetection(request,input.automated).family===null,navigationKind(input.nav)))return {status:204};
+  if(!await allowed(db,request,now,'interaction'))return errorResponse(429,'Please try again later.');
+  const minute=Math.floor(now.getTime()/minuteMs);
+  await db.batch([...detailMaintenance(db,minute),
+    ...['day','minute'].map(unit=>db.prepare(`INSERT INTO use_${unit}s(${unit},tool,views) VALUES(?,?,1)
+      ON CONFLICT(${unit},tool) DO UPDATE SET views=views+1`).bind(unit==='day'?dayOf(now):minute,input.tool))]);
   return {status:204};
 }
 // Collapse selected minute counters separately for each UTC date. Five
@@ -5267,8 +5260,12 @@ async function handle(request,env,ctx) {
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
-  if(!isReport && (input.type==='missing' || input.type==='engaged')){
-    return supplementalEvent(db,request,env.TOOL_REACH_KEY,input,new Date());
+  // Cached 404 scripts can outlive the move to Cloudflare HTTP totals.
+  // Acknowledge even obsolete categories before rate accounting. Rejecting
+  // one here would still write a visitor API error in the outer handler.
+  if(path==='/event' && input.type==='missing')return {status:204};
+  if(path==='/event' && input.type==='engaged'){
+    return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
   }
   const row=isReport ? reportRecord(input) : eventRecord(input);
   if (!row) return errorResponse(400,isReport?'Check the tool, category and description.':'Invalid event.');

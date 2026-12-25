@@ -151,22 +151,27 @@ export function requestReport(m,first,width) {
 }
 
 function requestGroups(target,{missing,errors,days}) {
-  target.append(el('p','These reports are separate from pageviews. Traffic filters leave both totals unchanged.'));
+  const note=el('p','Browser 404 reporting ended on December 25, 2026. See ');
+  const http=el('a','HTTP requests');
+  http.href='#edge-requests';
+  note.append(http,' for current 404s, including missing files and crawlers. The two sources overlap on December 25. Keep their counts separate.');
+  target.append(note);
   const groups=el('div',undefined,'request-groups');
   for (const [name,rows,note] of [
-    ['Browser 404 reports',missing,'A missing page normally sends a report through JavaScript. Requests that skip the script go unseen here. Older reports use broader categories.'],
+    ['Archived browser 404 reports',missing,'Only missing pages that ran the old reporting script appear here.'],
     ['Visitor API errors',errors,'Requests the counting service rejected or could not serve, including rate limits.']
   ]) {
+    if (rows===missing && !rows.length) continue;
     const part=el('div');
     part.append(el('h4',name+' · '+n(sum(rows))),el('small',note));
     if (rows.length) part.append(bars(rows));
     groups.append(part);
   }
-  target.append(groups,el('small','We keep categories without the requested paths. A broken link or a scanner can produce the same report. These counts alone cannot establish intent.'));
+  target.append(groups,el('small','These categories omit the requested paths. The pageview filter leaves these counts unchanged.'));
   if (days.length>1) {
     const list=el('details');
     list.append(el('summary','Days with reports · UTC'),bars(days.map(day=>({
-      ...day,note:n(day.missing)+' browser 404 · '+n(day.errors)+' API'
+      ...day,note:(day.missing?n(day.missing)+' archived browser 404 · ':'')+n(day.errors)+' API'
     }))));
     target.append(list);
   }
@@ -174,7 +179,7 @@ function requestGroups(target,{missing,errors,days}) {
 
 export function renderRequests(target,m) {
   const box=el('details',undefined,'traffic-detail request-report');
-  const head=el('summary','Missing pages and API errors');
+  const head=el('summary','API errors and archived browser 404s');
   box.append(head);
   target.append(box);
   const data=requestReport(m);
@@ -183,7 +188,8 @@ export function renderRequests(target,m) {
     head.append(el('small','No request data available for this period.'));
     return;
   }
-  head.append(el('small',units(sum(data.missing),'browser 404 report')+' · '+units(sum(data.errors),'API error')+' · All traffic'));
+  const history=data.missing.length?' · '+units(sum(data.missing),'archived browser 404 report'):'';
+  head.append(el('small',units(sum(data.errors),'API error')+history+' · All traffic'));
   if (!m.hours && valid(began) && began>Date.parse(m.from)/60000)
     box.append(el('small','Partial period · Available history starts '+stamp(began)+' UTC.'));
   requestGroups(box,data);
@@ -370,7 +376,7 @@ export function inspectSpikes(target,m,rows,report,width) {
       output.append(comparison,el('small','These controls change only this comparison. Changing the main traffic filter also updates rankings, reach and exports.'));
     }
     if (requests && (requests.kinds.length || first+span>Date.parse(d.began)/60000)) {
-      output.append(el('h4','Missing pages and API errors · All traffic'));
+      output.append(el('h4','API errors and archived browser 404s · All traffic'));
       requestGroups(output,requests);
     }
   }

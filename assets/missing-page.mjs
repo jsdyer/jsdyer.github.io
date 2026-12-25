@@ -1,5 +1,5 @@
-import {SERVICE} from './service.mjs';
-
+// The Cloudflare HTTP collector uses this classifier. Old cached 404 pages
+// can still import the module, so keep it free of browser side effects.
 // Each path contributes to at most one group. These describe the shape of
 // a missing resource, not the intent of whoever requested it.
 function parsePath(value) {
@@ -47,18 +47,4 @@ function classify({path,malformed}) {
 // Pure entry point, including for a future HTTP collector.
 export function missingKind(path) {
   return classify(parsePath(path));
-}
-
-function reportMissing() {
-  if (!SERVICE || window.top!==window || location.origin!=='https://coolcode.ca' ||
-      navigator.globalPrivacyControl===true || navigator.doNotTrack==='1' || window.doNotTrack==='1') return;
-  const parsed=parsePath(location.pathname);
-  if (/^\/+(?:404(?:\.html)?\/*$|(?:noticeguide|pwncheck-kanon|admin|metrics|report)(?:\/|$))/.test(parsed.path.replaceAll('\\','/'))) return;
-  // No visitor ID, path, query, referrer, pageview or interaction event.
-  fetch(SERVICE+'/event',{method:'POST',body:JSON.stringify({type:'missing',kind:classify(parsed)}),
-    headers:{'Content-Type':'text/plain'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
-}
-if (typeof document!=='undefined') {
-  if(document.prerendering)document.addEventListener('prerenderingchange',reportMissing,{once:true});
-  else reportMissing();
 }
