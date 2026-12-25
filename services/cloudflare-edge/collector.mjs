@@ -145,6 +145,7 @@ export async function collect(env, now=Date.now(), source=analytics) {
         r.sweepState.partial=true;
         r.sweepState.active=[];
         r.sweepState.pending=null;
+        r.sweepState.pendingImpact=null;
       }
       console.warn('Crawler run detection unavailable for this interval.');
     }
@@ -152,6 +153,7 @@ export async function collect(env, now=Date.now(), source=analytics) {
     r.sweepState.partial=true;
     r.sweepState.active=[];
     r.sweepState.pending=null;
+    r.sweepState.pendingImpact=null;
   }
   if(until%60000===0)cuts.push([(until-Date.parse(key))/60000,r.requests]);
   // Keep private checkpoints self-contained for both repairs and retries.

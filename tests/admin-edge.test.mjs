@@ -192,3 +192,29 @@ test('possible crawler runs keep each daily highlight, ignore working data and p
     assert.equal(drawerHttp(invalid,[]).charts.some(c=>c.id==='http-sweeps'),false);
   }
 });
+
+test('private minute details preserve paired counts and ranges while incomplete evidence degrades locally',()=>{
+  const d=day(range.start);
+  const bins=[1,61,201].map(first=>({requests:50,distinct:40,positions:Array.from({length:40},(_,i)=>first+i)}));
+  const run={family:'SampleBot',tool:'flightweather',minutes:3,requests:150,distinct:120,ordered:true};
+  const evidence={start:430,errors:null,limited:0,bins};
+  const inspect=(data,extra={})=>{
+    const sweepState={day:d.day,until:Date.parse(d.until),partial:true,sampled:true,best:[{...run,evidence:data,...extra}]};
+    return sweepReport(rows({...d,sweepState})).items[0];
+  };
+  const detail=inspect(evidence).detail;
+  assert.equal(detail.start,430);
+  assert.deepEqual(detail.bins[1],{requests:50,distinct:40,first:61,last:100});
+  assert.equal(detail.errors,null);
+  assert.equal(detail.limited,0);
+  for (const bad of [undefined,{...evidence,start:478},{...evidence,start:419},{...evidence,bins:bins.slice(1)},
+      {...evidence,bins:[{...bins[0],requests:70},...bins.slice(1)]}]) {
+    assert.deepEqual(inspect(bad),{day:d.day,...run});
+  }
+  const overlapping=inspect({...evidence,bins:[bins[0],bins[0],bins[2]]});
+  assert.ok(overlapping.detail.bins.every(bin=>!Object.hasOwn(bin,'first')));
+  const generic=inspect({...evidence,errors:2,limited:-1},{ordered:false,tool:'planetpapers',distinct:101});
+  assert.equal(generic.detail.errors,2);
+  assert.equal(generic.detail.limited,null);
+  assert.ok(generic.detail.bins.every(bin=>!Object.hasOwn(bin,'first')));
+});

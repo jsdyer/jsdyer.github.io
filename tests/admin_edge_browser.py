@@ -32,7 +32,10 @@ def snapshot(day, limited=False):
         window = {'from': day+'T07:30:00Z', 'until': day+'T08:00:00Z', 'sampled': True}
         result['sweepState'] = dict(day=day, until=int(datetime.fromisoformat(window['until'].replace('Z','+00:00')).timestamp()*1000),
             sampled=True, partial=True, active=[], pending=None, best=[
-              dict(family='ShapBot', tool=tool, requests=230, distinct=185, minutes=6, ordered=False)])
+              dict(family='ShapBot', tool=tool, requests=230, distinct=185, minutes=6, ordered=False),
+              dict(family='SampleBot', tool='flightweather', requests=150, distinct=120, minutes=3, ordered=True,
+                   evidence=dict(start=430,errors=0,limited=None,bins=[
+                       dict(requests=50,distinct=40,positions=list(range(i,i+40))) for i in (1,61,201)]))])
         result['verification'] = dict(**window, requests=3000,
             categories=[dict(category='Unclassified', requests=2900), dict(category='Search Engine Crawler', requests=100)],
             byAgent=[dict(family='ShapBot', category='Unclassified', requests=2900),
@@ -148,9 +151,18 @@ def check_edge(browser, width=360, dist=None):
         page.click('#edge-choices [data-key="sweeps"]')
         expect(page.locator('#edge-summary')).to_contain_text('1 of 3 UTC days checked')
         expect(page.locator('#edge-table')).to_contain_text('185')
+        expect(page.locator('#edge-table')).to_contain_text('Minute detail unavailable')
         page.fill('#edge-find','ShapBot planet')
         expect(page.locator('#edge-table tbody tr')).to_have_count(1)
-        page.fill('#edge-find','directory order')
+        page.fill('#edge-find','directory order 07:10')
+        expect(page.locator('#edge-table tbody tr')).to_have_count(1)
+        page.locator('#edge-table summary').click()
+        expect(page.locator('#edge-table details')).to_contain_text('5xx server errors 0')
+        expect(page.locator('#edge-table details')).to_contain_text('429 rate limits unavailable')
+        expect(page.locator('#edge-table ol li')).to_have_count(3)
+        expect(page.locator('#edge-table ol li').nth(1)).to_contain_text('07:11 UTC · 50 requests · at least 40 records · directory positions 61–100')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.fill('#edge-find','unseen bot')
         expect(page.locator('#edge-summary')).to_contain_text('No matching runs')
         page.fill('#edge-find','')
         page.select_option('#edge-day','2026-12-25')

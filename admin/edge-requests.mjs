@@ -31,6 +31,21 @@ function region(code) {
   return regions.of(code)+' · '+code;
 }
 const requestCount=n=>number(n)+(n===1?' request':' requests');
+const minuteLabel=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const runStamp=r=>r.day+(r.detail?' '+minuteLabel(r.detail.start)+' UTC':'');
+function runEvidence({start,bins,errors,limited}) {
+  const fold=el('details'), list=el('ol');
+  const shown=n=>n===null?'unavailable':number(n);
+  fold.append(el('summary','Minute counts and site errors'),
+    el('p','Across the site in these minutes · 5xx server errors '+shown(errors)+' · 429 rate limits '+shown(limited)+'.'),
+    el('p','These counts include other traffic. They cannot establish the cause of a failure or rule out a slowdown.'));
+  bins.forEach(({requests,distinct,first,last},i)=>{
+    list.append(el('li',minuteLabel(start+i)+' UTC · '+requestCount(requests)+' · at least '+number(distinct)+' records'+
+      (first?' · directory positions '+number(first)+'–'+number(last):'')));
+  });
+  fold.append(list,el('small','A record can appear in several minutes. The full run accounts for repeats.'));
+  return fold;
+}
 const labels={ownRequests:'CoolCode check requests',events:'Events',responses:'HTTP errors',verification:'Verified bot requests',firewall:'Firewall events',requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
   distinct:'Distinct records (at least)',minutes:'Minutes',
   large:'Watched requests',gets:'GET',heads:'HEAD',partialGets:'206 GET',missing:'404s'};
@@ -64,7 +79,7 @@ export function initializeEdge(catalog,session) {
   const status=$('status'),results=$('results'),table=$('table'),plot=$('plot'),more=$('more');
   let serial=0,rows,summary,discovery,sweeps,active=null,kind='tools',limit=12;
   function name(r) {
-    if (kind==='sweeps') return r.day+' · '+r.family+' · '+title(r.tool)+(r.ordered?' · Directory order':'');
+    if (kind==='sweeps') return runStamp(r)+' · '+r.family+' · '+title(r.tool)+(r.ordered?' · Directory order':'');
     if (kind==='discovery') return r.label+' · '+r.family;
     if (evidence[kind]) return evidenceLabel(r,names);
     if (r.tool) return title(r.tool);
@@ -74,9 +89,11 @@ export function initializeEdge(catalog,session) {
   }
   function label(r) {
     if (kind==='sweeps') {
-      const cell=el('span');
-      cell.append(r.day+' · '+r.family+' · ',catalogueLink(tools.get(r.tool),r.tool));
+      const cell=el('div');
+      cell.append(runStamp(r)+' · '+r.family+' · ',catalogueLink(tools.get(r.tool),r.tool));
       if (r.ordered) cell.append(el('strong',' · Directory order'));
+      if (r.detail) cell.append(runEvidence(r.detail));
+      else cell.append(el('small',' · Minute detail unavailable'));
       return cell;
     }
     if (r.tool) return catalogueLink(tools.get(r.tool),r.tool);

@@ -67,10 +67,37 @@ function byStrength(a,b) {
     b.requests-a.requests || pair(a).localeCompare(pair(b));
 }
 
+// A missing legacy observation is unknown for the full window, even when
+// all of the other minutes have zero errors. Never infer causation here.
+const addObserved=(a,b)=>integer(a) && integer(b) && integer(a+b)?a+b:null;
+
+function evidence(hit,lastMinute,history,ages) {
+  const bins=[];
+  let errors=0,limited=0;
+  for(let j=hit.minutes-1;j>=0;j--) {
+    const [requests,low,high,distinct,server,rate]=history[j];
+    errors=addObserved(errors,server);
+    limited=addObserved(limited,rate);
+    const item={requests,distinct};
+    if(hit.ordered) {
+      // Ordered intervals have disjoint ascending rank ranges. Last-seen
+      // age recovers all positions, including gaps, without a request log.
+      item.positions=[];
+      for(let i=low;i<=high;i++)if(ages[i]===j+1)item.positions.push(i+1);
+      item.distinct=item.positions.length;
+    }
+    // Pre-upgrade generic intervals can have repeat paths across minutes.
+    // A last-seen histogram cannot recover their per-minute cardinality.
+    if(!integer(item.distinct))return;
+    bins.push(item);
+  }
+  return {start:lastMinute-hit.minutes+1,bins,errors,limited};
+}
+
 // Age one byte per occupied slot instead of retaining twenty minute maps.
 // A suffix sum over last-seen ages gives the number of occupied slots in
 // each trailing window. Every UTC minute in it had >=5 occupied slots.
-function step(bin,old,best) {
+function step(bin,old,best,minute,impact) {
   const {family,tool,airport,slots}=bin;
   const ages=old?.ages??new Uint8Array(SLOTS);
   const history=old?.history??[];
@@ -87,8 +114,10 @@ function step(bin,old,best) {
     low=Math.min(low,i);
     high=Math.max(high,i);
   }
-  history.unshift([bin.requests,low,high]);
+  history.unshift([bin.requests,low,high,slots.size,impact.errors,impact.limited]);
   if(history.length>MAX_MINUTES)history.pop();
+  const id=pair(bin);
+  let winner=best.get(id);
   let requests=0,distinct=0,ordered=airport;
   for(let j=0;j<history.length;j++) {
     requests+=history[j][0];
@@ -97,8 +126,13 @@ function step(bin,old,best) {
     if(j && history[j][2]>=history[j-1][1])ordered=false;
     if(j<2 || distinct<100 || distinct*2<requests)continue;
     const hit={family,tool,requests,distinct,minutes:j+1,ordered};
-    const previous=best.get(pair(hit));
-    if(!previous || byStrength(hit,previous)<0)best.set(pair(hit),hit);
+    if(!winner || byStrength(hit,winner)<0)winner=hit;
+  }
+  // Materialize at most one new private trace per track and minute.
+  if(winner!==best.get(id)) {
+    const trace=evidence(winner,minute,history,ages);
+    if(trace)winner.evidence=trace;
+    best.set(id,winner);
   }
   return {family,tool,airport,ages,history};
 }
@@ -114,19 +148,32 @@ export function advanceSweeps(previous,from,end,rows,labels=null) {
   let sampled=!!previous?.sampled;
   const first=from-from%MINUTE;
   const skipFirst=from!==first && (!resume || previous.pending===null);
-  const windows=new Map(),minutes=new Map();
+  const windows=new Map(),minutes=new Map(),impacts=new Map();
   if(resume && previous.pending?.length)windows.set(first,restorePending(previous.pending));
+  if(resume && from!==first && !skipFirst) {
+    impacts.set(first,{errors:previous.pendingImpact?.errors??null,limited:previous.pendingImpact?.limited??null});
+  }
   // Reuse only the finite labels from the corresponding site total row.
   for(let index=0;index<rows.length;index++) {
     const {dimensions:d,count,avg}=rows[index];
     const item=target(d,labels?.[index]);
-    if(!item)continue;
+    const code=Number(d.edgeResponseStatus);
+    const field=code===429?'limited':code>=500 && code<600?'errors':null;
+    if(!item && !field)continue;
     if(!minutes.has(d.datetimeMinute))minutes.set(d.datetimeMinute,Date.parse(d.datetimeMinute));
     const t=minutes.get(d.datetimeMinute);
     if(!integer(t) || t%MINUTE || t<first || t>=end || !integer(count) || !count ||
         !Number.isFinite(avg?.sampleInterval) || avg.sampleInterval<1)
       throw Error('Invalid sweep observation');
     sampled ||= avg.sampleInterval>1;
+    if(field) {
+      // Cover every method, path and agent on the site. Only totals cross
+      // this boundary, independent of the crawler's own successful GETs.
+      if(!impacts.has(t))impacts.set(t,{errors:0,limited:0});
+      const impact=impacts.get(t);
+      impact[field]=addObserved(impact[field],count);
+      continue;
+    }
     if(!windows.has(t))windows.set(t,new Map());
     const groups=windows.get(t);
     const {family,tool,airport,i}=item, id=key(item);
@@ -138,31 +185,36 @@ export function advanceSweeps(previous,from,end,rows,labels=null) {
   }
 
   const best=new Map((previous?.best??[]).map(r=>[pair(r),r]));
-  let active=new Map(), pending=null;
+  let active=new Map(),pending=null,pendingImpact=null;
   if(resume)for(const r of previous.active) {
     active.set(key(r),{...r,ages:decode(r.ages,SLOTS),history:r.history.slice()});
   }
   for(let t=first;t<end;t+=MINUTE) {
     if(skipFirst && t===first)continue;
     const bins=Array.from(windows.get(t)?.values()??[]);
+    const impact=impacts.get(t)??{errors:0,limited:0};
     if(t+MINUTE>end) {
       // Split queries may straddle a minute. Do not count a partial minute
       // if it is too broad to checkpoint safely. Never bridge the gap.
       if(bins.length>TRACKS*2){partial=true;active.clear();}
-      else pending=bins.map(savePending);
+      else {pending=bins.map(savePending);pendingImpact=impact;}
       break;
     }
     const candidates=bins.filter(r=>r.slots.size>=5)
       .sort((a,b)=>b.slots.size-a.slots.size || key(a).localeCompare(key(b)));
     if(candidates.length>TRACKS)partial=true;
     const next=new Map();
-    for(const bin of candidates.slice(0,TRACKS))next.set(key(bin),step(bin,active.get(key(bin)),best));
+    const minute=t%DAY/MINUTE;
+    for(const bin of candidates.slice(0,TRACKS)) {
+      const id=key(bin);
+      next.set(id,step(bin,active.get(id),best,minute,impact));
+    }
     active=next;
   }
   // Never carry working data across dates or keep it in the closed archive.
   if(end===Date.parse(day)+DAY)active.clear();
   return {day,until:end,partial,sampled,best:[...best.values()].sort(byStrength).slice(0,BEST),
-    active:Array.from(active.values(),r=>({...r,ages:encode(r.ages)})),pending};
+    active:Array.from(active.values(),r=>({...r,ages:encode(r.ages)})),pending,pendingImpact};
 }
 
 // The caller applies the same date hold as the HTTP feed. Cross-check each

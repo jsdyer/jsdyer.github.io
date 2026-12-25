@@ -223,6 +223,35 @@ export function discoveryMatch(row,query) {
 // or tools would count some records twice. Expose only the saved highlights.
 export const sweepNote='We keep one standout run per reported crawler and tool per day, up to 30. A run spans 3–20 consecutive minutes with at least five different pages or data files per minute and 100 overall. At least half the successful GETs must be for different records. Distinct counts are lower bounds. Sampling and collection limits can miss runs. A name cannot confirm identity or intent.';
 export const orderNote='“Directory order” means every minute started farther down Flight Weather’s December 25, 2026 airport list than the previous minute reached. Only this list has an order check.';
+// Minute evidence is optional. Keep old highlights usable, and never pass raw
+// ordinals or detector working data through to the ranking or chart models.
+function runDetail(run,observation,from,until) {
+  const {start,bins,errors,limited}=observation||{};
+  if (!Number.isInteger(start) || start<0 || start+run.minutes>1440 ||
+      Date.parse(run.day)+start*60000<from || Date.parse(run.day)+(start+run.minutes)*60000>until ||
+      !Array.isArray(bins) || bins.length!==run.minutes) return null;
+  const count=value=>Number.isSafeInteger(value) && value>=0?value:null;
+  const detail={start,bins:[],errors:count(errors),limited:count(limited)};
+  let requests=0,distinct=0,last=0,positions=run.ordered;
+  for (const bin of bins) {
+    if (!count(bin?.requests) || !count(bin.distinct) || bin.distinct<5 ||
+        bin.distinct>bin.requests || bin.distinct>run.distinct) return null;
+    requests+=bin.requests;
+    distinct+=bin.distinct;
+    const minute={requests:bin.requests,distinct:bin.distinct};
+    const list=bin.positions;
+    positions=positions && Array.isArray(list) && list.length===minute.distinct &&
+      list.every((index,i)=>Number.isInteger(index) && index>(i?list[i-1]:last) && index<=3369);
+    if (positions) {
+      minute.first=list[0];
+      minute.last=last=list.at(-1);
+    }
+    detail.bins.push(minute);
+  }
+  if (requests!==run.requests || distinct<run.distinct || (run.ordered && distinct!==run.distinct)) return null;
+  if (!positions) for (const bin of detail.bins) { delete bin.first; delete bin.last; }
+  return detail;
+}
 export function sweepReport(rows) {
   const items=[],points=[];
   let captures=0,partial=0,sampled=false,last,behind=false;
@@ -237,7 +266,7 @@ export function sweepReport(rows) {
       Array.isArray(s.best) && s.best.length<=30);
     const seen=new Set();
     let peak=0;
-    for (const {family,tool,minutes,requests,distinct,ordered} of s.best) {
+    for (const {family,tool,minutes,requests,distinct,ordered,evidence} of s.best) {
       requireValid(typeof family==='string' && /^[A-Za-z][A-Za-z0-9 -]{0,99}$/.test(family) &&
         typeof tool==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool) && tool.length<=100 &&
         Number.isSafeInteger(minutes) && minutes>=3 && minutes<=20 &&
@@ -245,7 +274,10 @@ export function sweepReport(rows) {
         distinct>=100 && distinct<=4096 && distinct<=requests && 2*distinct>=requests &&
         typeof ordered==='boolean' && (!ordered || tool==='flightweather') && !seen.has(family+'|'+tool));
       seen.add(family+'|'+tool);
-      items.push({day:row.day,family,tool,requests,distinct,minutes,ordered});
+      const item={day:row.day,family,tool,requests,distinct,minutes,ordered};
+      const detail=runDetail(item,evidence,Date.parse(row.from),s.until);
+      if (detail) item.detail=detail;
+      items.push(item);
       peak=Math.max(peak,distinct);
     }
     captures++;
