@@ -77,6 +77,12 @@ def observe(tools, previous, now):
     ordered = [slug for _, slug in sorted(order)]
     retry = [slug for slug in ordered if slug in results and
              {'timeout', 'load', 'retry', 'unavailable'}.intersection(results[slug]['screens'].values())]
+    # After the first sweep, use any unused retry slots to verify layout
+    # fixes. Preserve the original sample until a browser actually retests it.
+    if len(results) == len(order):
+        retry.extend(slug for checked, slug in sorted(order)
+                     if (now-checked).total_seconds() >= 3600
+                     and 'layout' in results[slug]['screens'].values() and slug not in retry)
     selected = list(dict.fromkeys(retry[:RECHECKS] + ordered))[:BATCH]
     if selected:
         try:

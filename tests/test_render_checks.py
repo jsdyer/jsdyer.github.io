@@ -49,6 +49,24 @@ class RenderChecks(unittest.TestCase):
         self.assertEqual(sum(v['screens']==SCREEN for v in saved.values()),24)
 
     @patch.object(rc, 'browser_results')
+    def test_revisit_old_layout_alerts_without_stealing_first_sweep_or_transport_slots(self, launch):
+        tools = [dict(TOOL,id=f'tool{i:02}',url=f'/tool{i:02}/') for i in range(40)]
+        old = {t['id']:dict(checked_at=(NOW-timedelta(days=1)).isoformat(), screens=SCREEN)
+               for t in tools}
+        for i, code in enumerate(['layout']*5+['timeout']):
+            old[f'tool{30+i}'] = dict(checked_at=(NOW-timedelta(hours=2)).isoformat(),
+                                       screens={'360':code,'1280':'pass'})
+        old['tool36'] = dict(checked_at=NOW.isoformat(),screens={'360':'layout','1280':'pass'})
+        launch.side_effect = lambda selected: {slug: SCREEN for slug in selected}
+        result = rc.observe(tools,old,NOW)
+        chosen = launch.call_args.args[0]
+        self.assertEqual(chosen[:4], ['tool35','tool30','tool31','tool32'])
+        self.assertEqual(chosen[4:], [t['id'] for t in tools[:20]])
+        self.assertEqual(result['tool30']['screens'], SCREEN)
+        self.assertEqual(result['tool33']['screens']['360'], 'layout')
+        self.assertEqual(result['tool36']['screens']['360'], 'layout')
+
+    @patch.object(rc, 'browser_results')
     def test_selection_skips_private_paths_untrusted_hosts_and_installers(self, launch):
         for changes in ({'access':'install'}, {'hosting':'external'}, {'url':'/demo/?private=1'},
                         {'id':'..','url':'/../'}, {'url':'https://coolcode.ca.example/demo/'},

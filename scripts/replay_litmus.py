@@ -869,6 +869,9 @@ def prices(page, expect):
 
 def flights(page, expect):
     """Check that AC186 with a space or a hyphen gives the same exact matches."""
+    # The landing page is the quiz. Open the departure collection before waiting for a route.
+    page.click("#flightsTab")
+    expect(page.locator("#decisionsPanel")).to_be_visible()
     page.wait_for_selector(".route")
     page.select_option("#scope", "all")
     page.select_option("#year", "")

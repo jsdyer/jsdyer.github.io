@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import visitor_checks as monitor
@@ -20,6 +20,21 @@ def screens(previous=None):
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_same_flight_opens_search_and_still_checks_all_three_spellings(self):
+        page, expect = Mock(), Mock()
+        options = page.locator.return_value.all_text_contents
+        choices = ['2025-05-01 · AC186 · YVR to YYZ']
+        options.return_value = choices
+        CASES['sameflight'](page, expect)
+        self.assertLess(page.mock_calls.index(call.click('#flightsTab')),
+                        page.mock_calls.index(call.wait_for_selector('.route')))
+        self.assertEqual(page.fill.call_args_list,
+                         [call('#search', q) for q in ('AC186', 'AC 186', 'ac-186')])
+        for invalid in ([], ['2025-05-01 · AC1865 · YVR to YYZ'], ['2025-05-02 · AC186 · YVR to YYZ']):
+            options.side_effect = [choices, choices, invalid]
+            with self.subTest(invalid=invalid), self.assertRaises(AssertionError):
+                CASES['sameflight'](page, expect)
+
     def test_budget_preserves_pass_failure_and_unstarted_screens(self):
         with (tempfile.TemporaryDirectory() as folder,
               patch.object(replay,'check_screen',side_effect=['pass','task']) as check,
