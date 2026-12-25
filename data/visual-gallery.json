@@ -5933,6 +5933,66 @@
       "description": "A 1990 April Fools’ proposal got two official follow-ups. Open the one that brought pigeons into the age of IPv6, then see how many direct updates the email format got.",
       "action": "Read the pigeon proposal",
       "alt": "The RFC Editor lists two direct updates to the pigeon proposal, RFC 1149, and one each to the email format in RFC 5322 and the coffee pot protocol in RFC 2324."
+    },
+    {
+      "id": "snow-melt",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/snowcourses/?melt=3A01.1952-01-25.1972-01-31#melt",
+      "image": "snow-melt.webp",
+      "project": "Snow Courses · Grouse Mountain",
+      "title": "If two snowbanks are the same height, will they fill the same bucket?",
+      "description": "Two winter surveys on Grouse Mountain measured 315 cm of snow. Melt a square metre of each and see how much water comes out. Try other pairs from across B.C.",
+      "action": "Melt both snowpacks",
+      "alt": "Grouse Mountain snow held 643 litres per square metre on January 25, 1952 and 1,273 litres on January 31, 1972. Both surveys measured 315 cm of snow."
+    },
+    {
+      "id": "coast-fog",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/flightweather/?mist=coast&at=2026120612#mist",
+      "image": "coast-fog.webp",
+      "project": "Flight Weather · B.C. airports",
+      "title": "Same temperature. Could you see 200 times as far?",
+      "description": "At 4°C in Vancouver and Victoria, one airport reported 25 miles of visibility while the other reported an eighth of a mile. Go back exactly 48 hours. Which airport had the clearer view then?",
+      "action": "Replay the visibility reports",
+      "alt": "On December 6, 2026 at 12:00 UTC, Vancouver reported 25 miles of visibility and Victoria reported one eighth of a mile in fog. Both reported 4°C."
+    },
+    {
+      "id": "woodside-ferry",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/ferrycountss/?crossing=woodside&date=2025-12-03#tides",
+      "image": "woodside-ferry.webp",
+      "project": "Ferry Counts · Halifax",
+      "title": "390 ferry boardings each hour. Where was everyone going?",
+      "description": "The Woodside ferry recorded the same total at 7 a.m. and 4 p.m. on December 3, 2025. Split the boardings by direction, then look for a weekday when the usual pattern reversed.",
+      "action": "Split the ferry crowd",
+      "alt": "The 7 a.m. hour had 326 boardings towards Halifax and 64 towards Woodside. At 4 p.m. there were 61 towards Halifax and 329 towards Woodside."
+    },
+    {
+      "id": "sockeye-cycle",
+      "group": "coasts",
+      "kind": "time",
+      "href": "/salmonlines/?run=2022&back=4#cycle",
+      "image": "sockeye-cycle.webp",
+      "project": "Salmon Lines · Adams River",
+      "title": "Did the Adams River have a bigger sockeye run in 2022?",
+      "description": "The estimate for the late run was 12.5 times the previous year’s. Compare it with four years earlier instead. The big years here tend to come four years apart.",
+      "action": "Change the comparison year",
+      "alt": "Fisheries and Oceans Canada estimated 346,191 adult late-run sockeye spawned naturally in 2022, down 35.4% from 535,564 in 2018. The 2021 estimate was 27,793."
+    },
+    {
+      "id": "fiona-tides",
+      "group": "coasts",
+      "kind": "time",
+      "href": "/stormtracks/#split=2022-09-24T08:15:00Z",
+      "image": "fiona-tides.webp",
+      "project": "Storm Tracks · Fiona",
+      "title": "During Fiona, did both harbours rise above the predicted tide?",
+      "description": "On September 23 the two gauges were both about 39 cm above their local tide predictions. Ten hours later they were on opposite sides. Replay the readings in 15-minute steps.",
+      "action": "Follow both gauges",
+      "alt": "At 08:15 UTC on September 24, 2022, water was 0.271 m below prediction at the Bedford Institute gauge and 1.567 m above prediction in Charlottetown."
     }
   ]
 }

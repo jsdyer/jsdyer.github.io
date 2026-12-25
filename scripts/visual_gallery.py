@@ -19,6 +19,10 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'snow-melt': 'Province of British Columbia, <a href="https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228">manual snow surveys</a>. ' + OGL_BC,
+    'coast-fog': 'Canadian airport weather reports archived from the <a href="https://aviationweather.gov/data/api/">NOAA Aviation Weather Center</a>. The views are illustrations.',
+    'woodside-ferry': 'Halifax Regional Municipality, Halifax Transit Ferry Passenger Counts. <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
+    'sockeye-cycle': 'Fisheries and Oceans Canada, <a href="https://open.canada.ca/data/en/dataset/c48669a3-045b-400d-b730-48aafe8c5ee6">NuSEDS</a>, Adams River late sockeye, natural adult spawner estimates. ' + OGL_CANADA,
     'chocolate-lake': 'Halifax Regional Municipality, LakeWatchers. <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
     'drive-days': 'Data provided by Backblaze, <a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q1-2025/">Drive Stats for Q1 2025</a>. Rates calculated from failures and drive-days.',
     'ontario-rewind': 'Data provided by the <a href="https://www.ieso.ca/en/power-data/data-directory">Independent Electricity System Operator</a>. The replay uses the first demand report saved for that hour.',
@@ -270,6 +274,7 @@ PREVIEW_CREDITS = {
     'gateclock': 'Illustrative times entered in the CoolCode calculator.',
     'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
+    'fiona-tides': FULL_NOTICES['tidedial'],
     'garry-footsteps': ('Story and historical account from <a href="https://parks.canada.ca/lhn-nhs/mb/fortgarry/'
                         'culture/blog/effrayante-spooky">Parks Canada</a>. Map from '
                         '<a href="https://www.naturalearthdata.com/">Natural Earth</a>.'),

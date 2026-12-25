@@ -663,6 +663,13 @@
       },
       {
         "tool": "stormtracks",
+        "selection": "#split=2022-09-24T08:15:00Z",
+        "label": "During Fiona, did both harbours rise above the predicted tide?",
+        "help": "On September 23 the two gauges were both about 39 cm above their local tide predictions. Ten hours later they were on opposite sides. Replay the readings in 15-minute steps.",
+        "preview": "fiona-tides"
+      },
+      {
+        "tool": "stormtracks",
         "record": "dorian-2019",
         "label": "How high did Bedford Basin rise above the predicted tide during Dorian?",
         "help": "Compare the time of the highest measured difference at Bedford Institute with the storm’s track. The record identifies the gauge, units and hours with observations.",
@@ -2085,6 +2092,13 @@
       },
       {
         "tool": "ferrycountss",
+        "selection": "?crossing=woodside&date=2025-12-03#tides",
+        "label": "390 ferry boardings each hour. Where was everyone going?",
+        "help": "The Woodside ferry recorded the same total at 7 a.m. and 4 p.m. on December 3, 2025. Split the boardings by direction, then look for a weekday when the usual pattern reversed.",
+        "preview": "woodside-ferry"
+      },
+      {
+        "tool": "ferrycountss",
         "label": "When are the harbour ferries busiest?",
         "help": "Compare hourly passenger patterns in Halifax and on Vancouver’s SeaBus. Check the dates covered by each count."
       },
@@ -2329,6 +2343,13 @@
         "label": "Did forecasts near Langley run warm or cold?",
         "help": "Open the local example, check the observing station and compare available lead times.",
         "example": "airports/langley/"
+      },
+      {
+        "tool": "flightweather",
+        "selection": "?mist=coast&at=2026120612#mist",
+        "label": "Same temperature. Could you see 200 times as far?",
+        "help": "At 4°C in Vancouver and Victoria, one airport reported 25 miles of visibility while the other reported an eighth of a mile. Go back exactly 48 hours. Which airport had the clearer view then?",
+        "preview": "coast-fog"
       },
       {
         "tool": "flightweather",
@@ -2588,6 +2609,13 @@
         "label": "Why do killer whales have different legal statuses?",
         "help": "Compare the four listed Pacific populations. Follow the federal list and the scientific assessment separately.",
         "example": "results/killer-whale-populations/"
+      },
+      {
+        "tool": "salmonlines",
+        "selection": "?run=2022&back=4#cycle",
+        "label": "Did the Adams River have a bigger sockeye run in 2022?",
+        "help": "The estimate for the late run was 12.5 times the previous year’s. Compare it with four years earlier instead. The big years here tend to come four years apart.",
+        "preview": "sockeye-cycle"
       },
       {
         "tool": "salmonlines",
@@ -3504,6 +3532,13 @@
     "title": "Where does the water go?",
     "intro": "Start in the snowpack, check a river gauge and follow streams downstream. Older maps can help explain where an urban creek went.",
     "tasks": [
+      {
+        "tool": "snowcourses",
+        "selection": "?melt=3A01.1952-01-25.1972-01-31#melt",
+        "label": "If two snowbanks are the same height, will they fill the same bucket?",
+        "help": "Two winter surveys on Grouse Mountain measured 315 cm of snow. Melt a square metre of each and see how much water comes out. Try other pairs from across B.C.",
+        "preview": "snow-melt"
+      },
       {
         "tool": "snowcourses",
         "label": "How much water was in the snow on Grouse Mountain?",

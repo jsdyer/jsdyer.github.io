@@ -2762,7 +2762,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Atlantic counts for 36 eastern stations, including Sackville River near Halifax. The Pacific explorer uses separate spawning estimates. Rank Pacific salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Jump to the highest recorded estimate for the profile measure or open any inspected year in the full explorer. Missing estimates stay separate from reported zeroes. Compare Yorkson Creek coho in 1994 (none observed) and 1997 (not inspected) to understand why two blank estimates can have different meanings. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
+      "note": "Did more sockeye spawn in the Adams River in 2022? The natural adult estimate for the late run was 12.5 times the 2021 estimate and 35.4% below 2018. Switch between one year earlier and four years earlier, then inspect either survey. Open Atlantic counts for 36 eastern stations, including Sackville River near Halifax. The Pacific explorer uses separate spawning estimates. Rank Pacific salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Jump to the highest recorded estimate for the profile measure or open any inspected year in the full explorer. Missing estimates stay separate from reported zeroes. Compare Yorkson Creek coho in 1994 (none observed) and 1997 (not inspected) to understand why two blank estimates can have different meanings. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
     },
     "data_date_badge": true,
     "dataset": {
@@ -5013,7 +5013,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Move through a 48-hour storm window to compare the same quarter hour at each gauge and see how many readings support each peak."
+      "note": "During Fiona the Bedford Institute and Charlottetown gauges were both about 39 cm above their local tide predictions. Ten hours later one was below prediction while the other was more than a metre above. Switch between **Closest match** and **Widest gap**. Move through a 48-hour storm window to compare the same quarter hour at each gauge and see how many readings support each peak."
     },
     "data_date_badge": true,
     "task_label": "Atlantic Canada Hurricane Tracks and Storm Tides",
@@ -6521,7 +6521,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax to Alderney against the return direction on weekdays. Expand the hourly figures to see how many dates contributed to each average, or download the comparison as CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type. The weekday comparisons use defined commute hours. Open a figure to compare the return trip or check how many dates contributed. The weekend guide separates Saturdays and Sundays."
+      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type."
     },
     "task_label": "Halifax and Vancouver Ferry Passenger Counts",
     "use_cases": [
@@ -6794,7 +6794,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates. In Snow to river, compare Barkerville in 2023 and 2012. Jump to the largest spring flow at Hope and slide back to see how much water was still in the snow. Each year shows its number of days with both observations."
+      "note": "At Grouse Mountain, crews found 315 cm of snow on both visits. Choose **Melt both** to see why a square metre held 630 more litres of water in 1972 than in 1952. Select **Same month and day only** to compare two April 29 visits, then try another B.C. course. Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates. In Snow to river, compare Barkerville in 2023 and 2012. Jump to the largest spring flow at Hope and slide back to see how much water was still in the snow. Each year shows its number of days with both observations."
     },
     "task_label": "BC Snow Depth and Water Equivalent History",
     "result_directory": {
@@ -17005,14 +17005,14 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-24 20:54 UTC",
-          "count": 23930
+          "value": "2026-12-25 00:53 UTC",
+          "count": 24122
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the strongest winds or the coldest airport, then select a place to see its last 24 hours. Pick a dot to read the weather in everyday units and check the forecast saved before that report. Search by place, province or airport code. The separate airport directory includes facilities without saved weather. Choose a Halifax report in the 24-hour chart. See which local date it falls on and check the day’s high and low in Weather Archive. When a forecast check is available, open the separate temperature comparison near local noon."
+      "note": "Vancouver and Victoria both reported 4°C on December 6, 2026. Vancouver’s reported visibility was 200 times Victoria’s. Choose **48 hours earlier** to see which airport had fog then. Move the slider through either day or try Toronto, Halifax and Moncton. Try the strongest winds or the coldest airport, then select a place to see its last 24 hours. Pick a dot to read the weather in everyday units and check the forecast saved before that report. Search by place, province or airport code. The separate airport directory includes facilities without saved weather. Choose a Halifax report in the 24-hour chart. See which local date it falls on and check the day’s high and low in Weather Archive. When a forecast check is available, open the separate temperature comparison near local noon."
     },
     "task_label": "Compare Canadian Airport Forecasts and Observations",
     "result_directory": {

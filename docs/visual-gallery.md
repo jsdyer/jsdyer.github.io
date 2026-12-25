@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Five Canadian comparisons
+
+Capture each linked view with the controls and answer visible. Check that the time, unit and comparison are unchanged after the latest data refresh.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| snow-melt | 977 | `#melt` | Two surveys at 315 cm on Grouse Mountain, melted water difference 630 L/m² |
+| coast-fog | 1160 | `#mist` | Vancouver and Victoria, December 6, 2026 at 12:00 UTC, 200 times the visibility |
+| woodside-ferry | 930 | `#tides` | Woodside, December 3, 2025 with directions visible, 390 boardings each hour |
+| sockeye-cycle | 1060 | `#cycle` | Late run in 2022, four years earlier selected, 35.4% fewer |
+| fiona-tides | 1070 | `#split` | September 24, 2022 at 08:15 UTC. Both offsets use the local prediction. Retain the CHS notice |
+
 ## Comparisons from archived records
 
 Open the linked selection. Wait for the records to load and confirm the comparison before capturing. The Ontario hour is in Eastern Standard Time. Fireball dates are UTC.
