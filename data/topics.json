@@ -673,6 +673,13 @@
       },
       {
         "tool": "lakeprofiles",
+        "selection": "?dive=chocolate&metres=11#dive",
+        "label": "How much can a lake change beneath the surface?",
+        "help": "On two August visits to Chocolate Lake, the surface temperatures were only 0.2°C apart. Move down through the water a metre at a time. Where do the two readings start to diverge?",
+        "preview": "chocolate-lake"
+      },
+      {
+        "tool": "lakeprofiles",
         "label": "What was measured in Lake Banook?",
         "help": "Choose a monitoring station to see the oxygen and temperature readings by depth. The station page links to a comparison of two visits."
       },
@@ -1998,6 +2005,13 @@
       },
       {
         "tool": "drivecohort",
+        "selection": "?pair=2025-Q1&view=rate#matchup",
+        "label": "Which hard drives failed more often, the group with 24 failures or 26?",
+        "help": "Compare two groups of 12 TB hard drives in Backblaze’s fleet. Count failures, check how long each group ran, then give both the same time on the clock. Does the result hold in other quarters?",
+        "preview": "drive-days"
+      },
+      {
+        "tool": "drivecohort",
         "label": "How much did the failure rate vary for one hard drive model?",
         "help": "Pick the highest and lowest quarters for ST12000NM0007. Check both the failure count and days of observation behind each annualized rate in the Backblaze fleet.",
         "preview": "drivecohort"
@@ -2351,6 +2365,13 @@
         "label": "Is there an impact structure off Nova Scotia?",
         "help": "Explore Montagnais, a 45 km structure beneath the Atlantic seabed. Check the published age and the uncertainty in that estimate.",
         "example": "results/montagnais/"
+      },
+      {
+        "tool": "fireballledger",
+        "selection": "?flash=20260911011211&match=20091121205329&measure=impact#height",
+        "label": "Two fireballs peaked at 38 km. Which packed more energy?",
+        "help": "Compare a Manitoba fireball with one over southern Africa. Switch from estimated impact energy to energy in light. Why does the gap change? Choose another pair at the same reported height.",
+        "preview": "twin-flashes"
       },
       {
         "tool": "fireballledger",
@@ -3624,6 +3645,13 @@
       },
       {
         "tool": "gridreceipt",
+        "selection": "?at=2026-12-14-23#rewind",
+        "label": "Can a week-old power forecast beat the latest one?",
+        "help": "Replay 25 forecasts for the last hour of December 14 in Ontario. The first one matched reported demand exactly. Try the breakfast example to see when a later forecast came closer.",
+        "preview": "ontario-rewind"
+      },
+      {
+        "tool": "gridreceipt",
         "label": "How close was Ontario’s electricity forecast?",
         "help": "Choose Ontario average demand and a receipt with matched points. Compare the hourly rows or download the CSV. A positive signed difference means the forecast was higher.",
         "preview": "gridreceipt"
@@ -4601,6 +4629,13 @@
     "title": "Anatomy of a web page",
     "intro": "Follow a web standard, compare page sizes over time and see how a real accessibility check works.",
     "tasks": [
+      {
+        "tool": "rfctrail",
+        "selection": "?paper=1149&update=6214#updates",
+        "label": "What happened after the plan to send internet traffic by pigeon?",
+        "help": "A 1990 April Fools’ proposal got two official follow-ups. Open the one that brought pigeons into the age of IPv6, then see how many direct updates the email format got.",
+        "preview": "pigeon-post"
+      },
       {
         "tool": "rfctrail",
         "label": "Which internet standards replaced HTTP’s old rules?",

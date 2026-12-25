@@ -19,6 +19,11 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'chocolate-lake': 'Halifax Regional Municipality, LakeWatchers. <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
+    'drive-days': 'Data provided by Backblaze, <a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q1-2025/">Drive Stats for Q1 2025</a>. Rates calculated from failures and drive-days.',
+    'ontario-rewind': 'Data provided by the <a href="https://www.ieso.ca/en/power-data/data-directory">Independent Electricity System Operator</a>. The replay uses the first demand report saved for that hour.',
+    'twin-flashes': 'US Government sensor data via <a href="https://cneos.jpl.nasa.gov/fireballs/">NASA/JPL CNEOS</a>. The illustration marks reported heights at peak brightness.',
+    'pigeon-post': 'RFC Editor, <a href="https://www.rfc-editor.org/rfc-index.xml">RFC index</a>. Counts include only direct updates in the selected edition.',
     'two-norths': 'NOAA and British Geological Survey, <a href="https://www.ncei.noaa.gov/products/world-magnetic-model">World Magnetic Model 2025</a>. Flat drawing for November 28, 2026.',
     'shop-search': 'Fictional shop with uniform orders. The bars count modelled row checks. They do not measure time.',
     'request-deadlines': 'Treasury Board of Canada Secretariat, Access to Information and Privacy Statistics. ' + OGL_CANADA,

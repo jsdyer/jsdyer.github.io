@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Comparisons from archived records
+
+Open the linked selection. Wait for the records to load and confirm the comparison before capturing. The Ontario hour is in Eastern Standard Time. Fireball dates are UTC.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| chocolate-lake | 1040 | `#dive` | August 2022 and August 2024 at 11 m, a 12.2°C gap |
+| drive-days | 1100 | `#matchup` | Q1 2025, equal time, 25.95 and 2.19 failures per 100,000 drive-days |
+| ontario-rewind | 1176 | `#rewind` | December 14, 2026 at 11 p.m., first forecast 16,510 MW |
+| twin-flashes | 1470 | `#height` | Manitoba and southern Africa at 38.0 km, estimated impact energy selected |
+| pigeon-post | 1310 | `#updates` | RFC 1149 with RFC 6214 selected as the follow-up |
+
 ## Five ways into technical topics
 
 Load each gallery link in Chromium with reduced motion and wait for the figures to populate before capturing. Use the dates in the link for a reproducible comparison. Modelled values and recorded values have separate credits.

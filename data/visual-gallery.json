@@ -5873,6 +5873,66 @@
       "description": "Compare how often federal offices closed access requests on time. Leave out the immigration department, then put it back. Step back one year and watch which way the trend flips.",
       "action": "Compare on-time rates",
       "alt": "With immigration excluded, 64.5% of files closed on time in 2024–25 and 67.9% in 2025–26. Including immigration, the rate fell by 22.4 percentage points."
+    },
+    {
+      "id": "chocolate-lake",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/lakeprofiles/?dive=chocolate&metres=11#dive",
+      "image": "chocolate-lake.webp",
+      "project": "Lake Profiles · Halifax",
+      "title": "How much can a lake change beneath the surface?",
+      "description": "On two August visits to Chocolate Lake, the surface temperatures were only 0.2°C apart. Move down through the water a metre at a time. Where do the two readings start to diverge?",
+      "action": "Dive into Chocolate Lake",
+      "alt": "At 11 metres, Chocolate Lake measured 23.5°C on August 18, 2022 and 11.3°C on August 16, 2024. The bars near the surface almost match."
+    },
+    {
+      "id": "drive-days",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/drivecohort/?pair=2025-Q1&view=rate#matchup",
+      "image": "drive-days.webp",
+      "project": "Drive Cohort · Hard drives",
+      "title": "Which hard drives failed more often, the group with 24 failures or 26?",
+      "description": "Compare two groups of 12 TB hard drives in Backblaze’s fleet. Count failures, check how long each group ran, then give both the same time on the clock. Does the result hold in other quarters?",
+      "action": "Compare time in service",
+      "alt": "In early 2025, one Backblaze group had 24 failures in 92,483 drive-days. The other had 26 in 1,186,197. The first group had 11.8 times the failure rate."
+    },
+    {
+      "id": "ontario-rewind",
+      "group": "money",
+      "kind": "time",
+      "href": "/gridreceipt/?at=2026-12-14-23#rewind",
+      "image": "ontario-rewind.webp",
+      "project": "Grid Receipt · Ontario",
+      "title": "Can a week-old power forecast beat the latest one?",
+      "description": "Replay 25 forecasts for the last hour of December 14 in Ontario. The first one matched reported demand exactly. Try the breakfast example to see when a later forecast came closer.",
+      "action": "Replay the forecasts",
+      "alt": "The first saved forecast, six days and 22 hours ahead, matched reported demand of 16,510 MW. The last forecast fell short by 122 MW."
+    },
+    {
+      "id": "twin-flashes",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/fireballledger/?flash=20260911011211&match=20091121205329&measure=impact#height",
+      "image": "twin-flashes.webp",
+      "project": "Fireball Ledger · Manitoba",
+      "title": "Two fireballs peaked at 38 km. Which packed more energy?",
+      "description": "Compare a Manitoba fireball with one over southern Africa. Switch from estimated impact energy to energy in light. Why does the gap change? Choose another pair at the same reported height.",
+      "action": "Compare the flashes",
+      "alt": "At a reported peak brightness height of 38.0 km, estimated impact energies were 0.67 kilotonnes of TNT over Manitoba and 20 over southern Africa."
+    },
+    {
+      "id": "pigeon-post",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/rfctrail/?paper=1149&update=6214#updates",
+      "image": "pigeon-post.webp",
+      "project": "RFC Trail · Internet history",
+      "title": "What happened after the plan to send internet traffic by pigeon?",
+      "description": "A 1990 April Fools’ proposal got two official follow-ups. Open the one that brought pigeons into the age of IPv6, then see how many direct updates the email format got.",
+      "action": "Read the pigeon proposal",
+      "alt": "The RFC Editor lists two direct updates to the pigeon proposal, RFC 1149, and one each to the email format in RFC 5322 and the coffee pot protocol in RFC 2324."
     }
   ]
 }

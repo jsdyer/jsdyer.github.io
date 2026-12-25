@@ -8461,7 +8461,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
+      "note": "Try Chocolate Lake on August 18, 2022 and August 16, 2024. The temperatures differed by 0.2°C at the surface and 12.2°C at 11 metres. Move the slider between the samples, try another lake or choose **Inspect both visits** to see the instruments and download the original readings. Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
     },
     "task_label": "Halifax Lake Oxygen and Temperature Profiles",
     "result_directory": {
@@ -10538,7 +10538,7 @@
           "end_path": [
             "end"
           ],
-          "value": "2025-01-01–2026-06-30"
+          "value": "2025-01-01–2026-09-30"
         },
         {
           "label": "Data retrieved",
@@ -10552,14 +10552,14 @@
             ],
             "unit": "model-quarters"
           },
-          "value": "2026-12-06",
-          "count": 188
+          "value": "2026-12-25",
+          "count": 219
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally. Compare the Toshiba MG08ACA16TE and MG08ACA16TEY histories. The 16.95% annualized rate in Q3 2025 belongs to the model ending in TEY. Open the highlighted quarter for its failure count and drive-days."
+      "note": "Compare two groups of 12 TB Seagate drives. In Q1 2025 the group with 24 failures had 11.8 times the failure rate of the group with 26. Switch to **Equal time**, try another quarter, then select either model number for the original figures. Filter the directory by capacity or compare two local smartctl JSON reports."
     },
     "task_label": "Hard Drive Reliability by Model and SMART Comparison",
     "result_directory": {
@@ -13450,13 +13450,13 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-24 19:12 UTC",
-          "count": 1019
+          "value": "2026-12-24 23:16 UTC",
+          "count": 1026
         }
       ]
     },
     "readme": {
-      "note": "Select a saved forecast issue. Positive error means the forecast exceeded reported demand. Archived source issues are marked separately from forecasts captured live; both use the same hourly average demand series. The dated Ontario results directory links to the latest saved comparison. Each result compares the forecast with reported hourly demand in MW, then links to monthly electricity production by source in MWh."
+      "note": "Would you trust a forecast saved nearly a week ahead? For 11 p.m. EST on December 14, 2026, the first of 25 saved forecasts matched Ontario’s reported average of 16,510 MW. The last came in 122 MW low. Switch to **Breakfast** on December 1 for the opposite result. Move the slider, check each saved forecast and see how often the later forecast was closer that month. Select a saved forecast issue. Positive error means the forecast exceeded reported demand. Archived source issues are marked separately from forecasts captured live; both use the same hourly average demand series. The dated Ontario results directory links to the latest saved comparison. Each result compares the forecast with reported hourly demand in MW, then links to monthly electricity production by source in MWh."
     },
     "sync_manifest": true,
     "task_label": "Ontario Electricity Demand Forecast Comparison",
@@ -17173,7 +17173,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
+      "note": "Compare two fireballs at 38 km. One flashed above Manitoba and one above southern Africa. Their estimated impact energies differ by about 30 times. Switch to **Energy in light** to see why the ratio changes. Choose another height and follow either event to its original fields. Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
     },
     "task_label": "Fireball Sightings and Energy Comparison",
     "use_cases": [
@@ -17336,7 +17336,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a question about private router addresses, packet-carrying pigeons or HTTP. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons."
+      "note": "Start with the pigeon proposal. The RFC Editor lists separate follow-ups for delivery options and IPv6. Compare those with the email format rule, then choose **Most updated** to see which documents lead across the index. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons."
     },
     "task_label": "RFC Search and Internet Standards History"
   },
