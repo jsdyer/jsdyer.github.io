@@ -13,6 +13,8 @@ from time import monotonic
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from check_payload import decode_body
+
 ORIGIN = 'https://coolcode.ca'
 READ_LIMIT = 128 * 1024
 TIMEOUT = 8
@@ -111,7 +113,7 @@ def check(slug, deadline):
         return 'unknown', NO_SAMPLE
     url = ORIGIN + '/' + slug + '/'
     request = Request(url, headers={'User-Agent': 'CoolCode delivery check (+https://coolcode.ca/)',
-                                    'Accept': 'text/html', 'Accept-Encoding': 'identity'})
+                                    'Accept': 'text/html', 'Accept-Encoding': 'gzip'})
     try:
         with build_opener(NoRedirect).open(request, timeout=TIMEOUT) as response:
             if response.geturl() != url:
@@ -120,7 +122,8 @@ def check(slug, deadline):
                 return http_result(response.status)
             if response.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'text/html':
                 return 'failed', 'The tool route did not serve HTML.'
-            if response.headers.get('Content-Encoding', 'identity').lower() != 'identity':
+            encodings = response.headers.get_all('Content-Encoding', ['identity'])
+            if len(encodings) != 1 or encodings[0].lower() not in ('identity', 'gzip'):
                 return 'unknown', 'The page used an unexpected encoding.'
             lengths = response.headers.get_all('Content-Length', [])
             if len(lengths) > 1 or (lengths and not re.fullmatch('[0-9]{1,16}', lengths[0])):
@@ -135,7 +138,7 @@ def check(slug, deadline):
                 body.extend(block)
             if lengths and len(body) != min(int(lengths[0]), READ_LIMIT + 1):
                 return 'failed', 'The tool page ended before its advertised length.'
-            return inspect_page(slug, body)
+            return inspect_page(slug, decode_body(body, encodings[0], READ_LIMIT, sample=True))
     except HTTPError as exc:
         exc.close()
         return http_result(exc.code)

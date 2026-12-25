@@ -53,7 +53,7 @@ test('public projection suppresses rare labels, complements and user-requested t
   ]));
   assert.equal(pub.bots.length,3);
   assert.equal(pub.bots.find(b=>b.family==='ShapBot').missing,null);
-  assert.doesNotMatch(JSON.stringify(pub),/planetpapers|robotwatch|country|bytes|Bingbot/);
+  assert.doesNotMatch(JSON.stringify(pub),/planetpapers|robotwatch|country|Browser|Bingbot/);
 });
 test('closed UTC publication waits 24h and omits the private payload',async()=>{
   const db=database();
@@ -265,4 +265,46 @@ test('gaps, stale metadata, decreasing totals and incomplete interior days never
   assert.equal(await compare(),null);
   db.sqlite.exec(`UPDATE edge_days SET summary='unreadable' WHERE day='2026-12-27'`);
   assert.equal(await compare(),null);
+});
+
+import {summarizeBrowser,refreshBrowser} from '../services/cloudflare-edge/browser.mjs';
+test('summarizes source groups and independent daily browser timings only for reviewed public tool roots',async()=>{
+  const requestPath='/carecompass/';
+  const loads=['google.ca','www.google.ca','google.com','bing.com','not-google.ca','unknown.example','coolcode.ca','']
+    .map(refererHost=>({n:1,requestPath,refererHost}));
+  for(const path of ['/admin/','/carecompass/private/','/site/','/noticeguide/','/pwncheck-kanon/','/planetpapers/?private']) {
+    loads.push({requestPath:path,refererHost:'google.ca',n:3});
+  }
+  const times=[{requestPath,n:7,lcp:1500000,inp:-1},{requestPath,n:3,lcp:2500000,inp:32000}];
+  const summary=summarizeBrowser(FIRST,'2026-12-25T08:00:00.000Z',loads,times);
+  assert.deepEqual(summary.tools,[{tool:'carecompass',views:8,samples:10,lcpMs:2500,inpMs:null,sources:[
+    {source:'Google',count:3},{source:'Other external',count:3},{source:'Internal',count:1},{source:'Direct or missing',count:1}]}]);
+  assert.doesNotMatch(JSON.stringify(summary),/unknown|bing|\.ca|private|1500000/);
+  assert.throws(()=>summarizeBrowser(FIRST,FIRST,Array(5000).fill({}),[]));
+  const env={ANALYTICS_SQL:{async query({query}){
+    assert.doesNotMatch(query,/refererPath|address|clientIP|userAgent/i);
+    return {data:query.includes('Pageload')?loads:times};
+  }}};
+  const capture=advance(null,ms,ms+30000,[row('/','Googlebot',200,25)]);
+  await refreshBrowser(env,capture);
+  assert.deepEqual(capture.browser.tools,summary.tools);
+  assert.doesNotMatch(JSON.stringify(release(capture)),/browser|source|views|lcpMs|inpMs|carecompass|referer/i);
+  capture.until='2026-12-25T09:00:00.000Z';
+  await assert.rejects(refreshBrowser({ANALYTICS_SQL:{query:async()=>{throw Error('failed');}}},capture));
+  assert.deepEqual(capture.browser.tools,summary.tools);
+});
+test('HTTP job coverage starts at deployment, suppresses small residuals and publishes only aggregate bytes',()=>{
+  const a=advance(null,ms,ms+1000,[row('/','CoolCodeCheck/1.0 HeadlessChrome/159 (task)',200,50)]);
+  delete a.checks;delete a.checksFrom;
+  const b=advance(a,ms+1000,ms+2000,[row('/','CoolCodeCheck/1.0 HeadlessChrome/159 (task)',200,40),
+    row('/','CoolCode catalogue dates/1.0',200,22),row('/','CoolCode delivery check/1.0',200,2)]);
+  assert.equal(b.checksFrom,new Date(ms+1000).toISOString());
+  assert.equal(b.checks[0].hits,40);
+  const released=release(b);
+  assert.equal(released.bots[0].bytes,114*80);
+  assert.equal(released.checksPartial,true);
+  assert.deepEqual(released.checks,[{job:'Browser tasks',requests:40,bytes:3200},{job:'Catalogue dates',requests:22,bytes:1760}]);
+  assert.doesNotMatch(JSON.stringify(released),/Chrome|hits|checksFrom|Delivery checks/);
+  const small=advance(null,ms,ms+1000,[row('/','CoolCode catalogue link audit/1.0',200,40),row('/','CoolCode delivery check/1.0',200,7)]);
+  assert.deepEqual(release(small).checks,[]);
 });

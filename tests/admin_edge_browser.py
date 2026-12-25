@@ -41,6 +41,18 @@ def snapshot(day, limited=False):
         result['responses'] = dict(**window, events=14, kinds=[dict(kind='server', events=14)],
             agents=[dict(family='ShapBot', events=14)], statuses=[dict(status=504, events=14)],
             tools=[dict(tool='planetpapers', events=14)])
+        result['bots'].append(dict(family='CoolCode checks',requests=80,missing=0,large=0,bytes=310000,
+                                   tools=[dict(tool='atip',requests=45,missing=0)]))
+        result['crawlers']+=80
+        result['checksFrom']=window['from']
+        result['checks']=[dict(job='Render checks',requests=60,bytes=225000,hits=4),
+                          dict(job='Catalogue dates',requests=14,bytes=75000,hits=0)]
+        result['files'].append(dict(missing=0, path='/carecompass/data/latest.json',watched=True,
+          requests=4,bytes=640000,hits=2,crawlers=0,gets=4,heads=0,partialGets=0))
+        result['browser']=dict(**window,tools=[
+            dict(tool='carecompass',views=8,sources=[dict(source='Google',count=6),dict(source='Internal',count=2)],
+                samples=11,lcpMs=1751,inpMs=75),
+            dict(tool='atip',views=3,sources=[dict(source='ChatGPT',count=3)],samples=2,lcpMs=460,inpMs=None)])
     return result
 
 
@@ -55,6 +67,11 @@ def check_edge(browser, width=360, dist=None):
     def serve(route):
         request = route.request
         url = urlsplit(request.url)
+        if request.url==base+'/radarscope/data/directory.json':
+            assert not request.header_value('Authorization')
+            return route.fulfill(json=dict(asOf='2026-12-27',total=1,removed=[],entries=[
+                dict(name='ShapBot',operator='Parallel',category='SEARCH_ENGINE_CRAWLER',patternCount=1,
+                     first='2026-12-25', changed='2026-12-27')]))
         if request.url.startswith(base+'/'):
             file = dist / url.path.strip('/')
             if file.is_dir():
@@ -68,7 +85,12 @@ def check_edge(browser, width=360, dist=None):
             if request.header_value('Authorization') != 'Bearer '+token:
                 return route.fulfill(status=403, headers=headers, json={})
             if url.path == '/admin/stats':
-                return route.fulfill(json=metrics_fixture(request.url), headers=headers)
+                metrics=metrics_fixture(request.url)
+                if 'traffic=opens' in request.url:
+                    metrics.update({'from':'2026-12-25','through':'2026-12-27',
+                       'interactions':[dict(tool='atip',views=1)],
+                       'screening':dict(mode='opens',measured=12,recorded=15,included=10,reloads=1,flagged=1)})
+                return route.fulfill(json=metrics, headers=headers)
             if url.path == '/admin/reports':
                 return route.fulfill(json={'reports': []}, headers=headers)
             if url.path == '/admin/edge':
@@ -124,10 +146,17 @@ def check_edge(browser, width=360, dist=None):
         expect(page.locator('#edge-plot button:disabled')).to_have_count(2)
         expect(page.locator('#edge-plot button:last-child')).to_have_attribute('title', '2026-12-27 · 4 firewall events · partial')
         page.select_option('#edge-measure', 'requests')
+        expect(page.locator('#edge-checks')).to_contain_text('Render checks')
+        page.click('.check-mix button')
+        expect(page.locator('#edge-table ol')).to_contain_text('45 requests')
+        page.click('.check-cache button:first-child >> nth=0')
+        expect(page.locator('#edge-table')).to_contain_text('carecompass/data/latest.json')
+        page.select_option('#edge-measure','ownBytes')
+        expect(page.locator('#edge-plot button:last-child')).to_have_attribute('title', '2026-12-27 · 310 kB · partial')
         page.click('#edge-story button')
         expect(page.locator('#edge-sort')).to_have_value('missing')
         page.click('#edge-table summary')
-        expect(page.locator('#edge-table ol')).to_contain_text('10,800 missing')
+        expect(page.locator('#edge-table details[open] ol')).to_contain_text('10,800 missing')
         page.select_option('#edge-day', '2026-12-25')
         expect(page.locator('#edge-totals')).to_contain_text('N/A')
         page.click('#edge-plot button:last-child')
@@ -166,6 +195,31 @@ def check_edge(browser, width=360, dist=None):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), key
         page.click('[data-dd-chart="http-large"]')
         expect(page.locator('#dd-chart')).to_contain_text('papers.columns.json.gz')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('[data-dd-chart="http-ownBytes"]')
+        page.select_option('#dd-series','http-jobs-bytes')
+        expect(page.locator('#dd-chart')).to_contain_text('Catalogue dates')
+        page.click('[data-dd-group="browser"]')
+        page.click('[data-dd-chart="browser-external"]')
+        expect(page.locator('#dd-chart')).to_contain_text('Care Compass')
+        page.click('[data-dd-chart="browser-lcpMs"]')
+        expect(page.locator('#dd-chart')).to_contain_text('1,751')
+        page.click('nav a[href="#tool-performance"]')
+        expect(page.locator('#perf-numbers')).to_contain_text('Outside referrals')
+        page.select_option('#perf-source','ChatGPT')
+        expect(page.locator('#perf-list tbody tr')).to_have_count(1)
+        page.click('#perf-list summary')
+        expect(page.locator('#perf-list')).to_contain_text('ChatGPT · 3')
+        expect(page.locator('#perf-list td').nth(3)).to_have_text('1')
+        page.select_option('#perf-source','')
+        page.select_option('#perf-order','inpMs')
+        expect(page.locator('#perf-list tbody tr')).to_have_count(1)
+        expect(page.locator('#perf-list')).to_contain_text('Care Compass')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('nav a[href="#crawler-directory"]')
+        expect(page.locator('#radar-list')).to_contain_text('ShapBot')
+        page.fill('#radar-find','parallel')
+        expect(page.locator('#radar-list')).to_contain_text('Changed')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.click('[data-dd-group="website"]')
         expect(page.locator('#dd-filter')).to_be_visible()

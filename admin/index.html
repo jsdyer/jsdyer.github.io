@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./agent-report.css"><link rel="stylesheet" href="./incident-archive.css">
 <link rel="stylesheet" href="./schedule-insights.css">
 <link rel="stylesheet" href="./data-drawer.css"><link rel="stylesheet" href="./edge-requests.css">
+<link rel="stylesheet" href="./tool-performance.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
@@ -41,7 +42,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -199,6 +200,7 @@
     <div class="dd-row">
       <div id="dd-groups" class="dd-switch" role="group" aria-label="Explore CoolCode">
         <button type="button" data-dd-group="website" aria-pressed="true">Website</button>
+        <button type="button" data-dd-group="browser" aria-pressed="false">Browser performance</button>
         <button type="button" data-dd-group="http" aria-pressed="false">HTTP requests</button>
         <button type="button" data-dd-group="catalogue" aria-pressed="false">Catalogue</button>
         <button type="button" data-dd-group="github" aria-pressed="false">GitHub</button>
@@ -206,12 +208,13 @@
       </div>
       <div class="dd-actions">
         <select id="dd-filter" aria-label="Data Drawer traffic filter"></select>
+        <select id="dd-browser-period" aria-label="Browser date range" hidden><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option></select>
         <select id="dd-http-period" aria-label="HTTP request date range" hidden><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select>
         <select id="dd-period" aria-label="Website date range"><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">365 days</option></select>
         <button type="button" id="dd-refresh">Refresh</button>
       </div>
     </div>
-    <p class="dd-report-links">More traffic reports · <a href="#edge-requests">HTTP requests and files</a> · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#user-agents">User agents</a> · <a href="#incidents">Incident archive</a> · <a href="#counting">What we keep</a></p>
+    <p class="dd-report-links">More traffic reports · <a href="#tool-performance">Tool performance and sources</a> · <a href="#crawler-directory">Crawler directory</a> · <a href="#edge-requests">HTTP requests and files</a> · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#user-agents">User agents</a> · <a href="#incidents">Incident archive</a> · <a href="#counting">What we keep</a></p>
     <p id="dd-status" role="status"></p>
     <div id="dd-results" hidden>
       <div id="dd-metrics"></div>
@@ -238,7 +241,45 @@
 </details></section>
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
-<section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Files, bandwidth, verified bots and firewall events</small></summary>
+<section id="tool-performance"><details id="perf-panel"><summary>Tool performance <small>Referrers by tool, loading speed and filtered opens</small></summary>
+  <h3>How do people find and use a tool?</h3>
+  <p>CoolCode counts filtered opens and first interactions. Cloudflare separately samples browser loads, referral sources and speed. Both can include bots. The reports share tool names and UTC dates. We can’t match a referral to an interaction.</p>
+  <div class="perf-controls">
+    <label>Compare dates <select id="perf-period"><option value="1">Today UTC</option><option value="7" selected>7 days</option><option value="30">30 days</option><option value="90">90 days</option></select></label>
+    <button id="perf-refresh" type="button">Refresh</button>
+  </div>
+  <p id="perf-status" role="status"></p>
+  <div id="perf-results" hidden>
+    <div id="perf-numbers"></div>
+    <div class="perf-controls">
+      <label>Filter performance by tool <input id="perf-find" type="search" maxlength="90" autocomplete="off"></label>
+      <label>Reported source <select id="perf-source"></select></label>
+      <label>Rank tools by <select id="perf-order"></select></label>
+    </div>
+    <p id="perf-reading" role="status"></p>
+    <div id="perf-list"></div>
+    <button id="perf-more" type="button">Show more tools</button>
+  </div>
+  <details><summary>What do these measurements mean?</summary>
+    <p>Filtered opens exclude recognised automation, reloads and unknown navigation types. The first press, tap or key on a visible page can count, including the start of a swipe. It can arrive up to 30 minutes after an open, even on the next day.</p>
+    <p>Cloudflare counts browser reports on participating tool landing pages. It can include refreshes and automated tests. A missing referrer may mean a direct visit or that the browser withheld it. On each UTC day, an outside provider needs at least three reported loads for a tool to appear by name. Smaller counts and unlisted sources go under “Other external”. A browser can send a timing without a matching page load. We report the two samples separately.</p>
+    <p>Loading speed measures when the largest visible item appeared (LCP). The data itself may still be loading. Response time measures the delay after an interaction until the browser draws the change (INP). We show the daily 75th percentile. Roughly three quarters of measured values were at or below that time. We hide a daily timing with fewer than ten positive readings or too few reporting groups. A dash means a reading is unavailable.</p>
+    <a href="#referrers">See sitewide referrers from the counter</a> · <a href="#tool-rankings">Investigate filtered opens</a> · <a href="#data-drawer">See daily charts</a>
+  </details>
+</details></section>
+<section id="crawler-directory"><details id="radar-panel"><summary>Crawler directory <small>Review changes in Cloudflare Radar</small></summary>
+  <p>Search the directory for names such as ShapBot or an operator like OpenAI. A listing describes the program. Anyone can claim its name. “Initial” means the baseline directory. “Changed” can reflect a new name, operator, purpose or user-agent pattern. Directory changes never adjust CoolCode’s filters automatically.</p>
+  <div class="perf-controls">
+    <label>Search names or operators <input type="search" id="radar-find" maxlength="90" autocomplete="off"></label>
+    <label>Review <select id="radar-kind"></select></label>
+    <button type="button" id="radar-refresh">Refresh directory</button>
+  </div>
+  <p id="radar-status" role="status"></p>
+  <div id="radar-list"></div>
+  <button type="button" id="radar-more" hidden>Show more entries</button>
+  <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
+</details></section>
+<section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Our checks, file caching, verified bots and firewall events</small></summary>
 <div class="edge-intro">
   <h3>What reached Cloudflare?</h3>
   <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A single crawler trying thousands of missing addresses can cause a spike here without opening a single tool in a browser.</p>
@@ -247,7 +288,7 @@
     <p><strong>All recorded views</strong> count browser reports, including recognised automation. <strong>Filtered pageviews</strong> remove detected automation. <strong>Filtered opens</strong> also remove refreshes and unknown navigation types. The homepage shows filtered opens.</p>
     <p>Only requests to the visitor API use that Worker. Fetching a site file through Cloudflare does not run the counter. A program that sends a browser report can still appear in both places.</p>
     <p>A first interaction is a separate signal such as pressing a key or starting a swipe. No request is linked to a person or matched to a browser event. Subtracting the counts cannot tell us how many bots visited.</p>
-    <a href="#statistics">Explore browser reports</a> · <a href="#counting">Read the counting rules</a>
+    <a href="#tool-performance">Compare speed and referrers</a> · <a href="#statistics">Explore browser reports</a> · <a href="#counting">Read the counting rules</a>
   </details>
 </div>
 <form id="edge-range">
@@ -267,7 +308,7 @@
   <div id="edge-totals"></div>
   <div id="edge-history">
     <div class="edge-flex">
-      <label>Daily trend <select id="edge-measure"><option value="requests">HTTP requests</option><option value="bytes">Data sent</option><option value="crawlers">Crawler claims</option><option value="verification">Verified bot requests</option><option value="responses">HTTP errors</option><option value="firewall">Firewall events</option><option value="large">Watched file requests</option><option value="missing">404 responses</option><option value="hits">Cache hits</option></select></label>
+      <label>Daily trend <select id="edge-measure"><option value="requests">HTTP requests</option><option value="bytes">Data sent</option><option value="crawlers">Crawler claims</option><option value="ownRequests">CoolCode check requests</option><option value="ownBytes">Data sent to CoolCode checks</option><option value="otherBytes">Data sent to other automation names</option><option value="verification">Verified bot requests</option><option value="responses">HTTP errors</option><option value="firewall">Firewall events</option><option value="large">Watched file requests</option><option value="missing">404 responses</option><option value="hits">Cache hits</option></select></label>
       <label>Inspect UTC day <select id="edge-day"></select></label>
       <button type="button" id="edge-reset">Show all dates</button>
     </div>
@@ -275,6 +316,7 @@
     <div id="edge-axis"></div>
     <small>Select a day to inspect its totals and tables. A striped column marks a missing day. Amber bars cover part of a day.</small>
   </div>
+  <div id="edge-checks"></div>
   <div id="edge-evidence"></div>
   <p id="edge-story" hidden></p>
   <div id="edge-choices" role="group" aria-label="HTTP breakdown"></div>

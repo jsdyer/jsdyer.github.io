@@ -1,3 +1,4 @@
+import {programMix,checkCharts} from './checks-report.mjs';
 import {missingKinds} from './request-kinds.mjs';
 
 // The HTTP archive never goes through the browser view filter. A date with
@@ -139,6 +140,8 @@ export const evidence={
 };
 const tagged=capture=>total(capture.categories.filter(r=>r.category!=='Unclassified'),'requests');
 export function dailyPoint(row,key) {
+  if (['ownRequests','ownBytes','otherBytes','unlabelledBytes'].includes(key))
+    return {label:row.day,value:row.gap?null:programMix(row)[key],partial:row.partial};
   if (!Object.hasOwn(evidence,key)) return {label:row.day,value:row.gap?null:row[key],partial:row.partial};
   const group=row[key];
   if (!group) return {label:row.day,value:null};
@@ -257,6 +260,7 @@ export function drawerHttp(rows,catalog) {
     charts:[
       daily('requests','Requests','How busy was the site?',bytes(s.bytes)+' sent across all recorded requests. A direct file request counts even when no JavaScript runs.'),
       daily('crawlers','Crawlers','How often did programs identify themselves?',botNote),
+      ...checkCharts(rows,s,daily,top),
       ...reports,
       daily('missing','404s','When did requests find a missing page or file?', 'A broken link, an old bookmark and a scanner can all get a 404.'),
       ...(s.limited?[]:[daily('hits','Cache hits','How often did Cloudflare have a copy ready?', 'Only responses marked HIT count here. Several other statuses can also involve a cached copy.')]),

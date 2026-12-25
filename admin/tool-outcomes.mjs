@@ -1,3 +1,4 @@
+import {bytes} from './edge-model.mjs';
 import {catalogueLink,verificationLink} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
 import {renderScheduleInsights} from './schedule-insights.mjs';
@@ -340,11 +341,19 @@ export function renderOutcome(row, catalog=[]) {
   return tr;
 }
 
+export function transferReading(stats) {
+  if(!stats||![stats.files,stats.body_bytes,stats.decoded_bytes].every(n=>Number.isSafeInteger(n)&&n>=0))return '';
+  return stats.files.toLocaleString('en-CA')+' CoolCode metadata files · '+bytes(stats.body_bytes)+
+    ' transferred · '+bytes(stats.decoded_bytes)+' after decompression';
+}
+
 export function renderOutcomeHistory(report) {
   const details=node('details');details.append(node('summary','Recent outcome observations'));
   const list=node('ol');
   for (const observation of (report.history || []).slice(0,24)) {
     const item=node('li',time(observation.checked_at));
+    const transfer=transferReading(observation.read_transfer);
+    if(transfer)item.append(node('p',transfer));
     if (observation.summary) item.append(node('p',Object.entries(statuses).map(([key,label])=>`${observation.summary[key] || 0} ${label.toLowerCase()}`).join(' · ')));
     const changes=node('ul');
     for (const change of observation.changes || []) {
@@ -477,6 +486,12 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
         downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
         const download=links.querySelector('a');download.href=downloadUrl;download.download='coolcode-collector-outcomes.json';
         renderScheduleInsights(insights,report);
+        const transfer=transferReading(report.read_transfer);
+        if(transfer) {
+          const info=node('details');
+          info.append(node('summary',transfer),node('p','Last service check only. Counts the downloaded response bodies that the workflow and integrity checks successfully parsed. Shared downloads count once. Excludes headers, failed reads, HTML, third-party sources and browser tests. See Recent outcome observations below for earlier runs.'));
+          insights.append(info);
+        }
         history.replaceChildren(renderOutcomeHistory(report));render();
         if(requestedAt!==undefined && includesFreshCheck(report,requestedAt)) {
           requested.textContent='A fresh check has finished. The table now shows the new saved report.';

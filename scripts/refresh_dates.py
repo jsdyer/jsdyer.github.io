@@ -20,6 +20,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from xml.etree import ElementTree
 
+from check_payload import read_document
 from data_integrity import MONITORED, cross_checks, review_reason
 
 
@@ -87,23 +88,21 @@ def parse_metadata(payload):
     return json.loads(payload, object_pairs_hook=_unique_object, parse_constant=_finite, parse_float=_finite)
 
 
-def fetch_metadata(url, *, timeout=TIMEOUT, redirects=None):
+def fetch_metadata(url, *, timeout=TIMEOUT, redirects=None, measure=None):
     check_url(url)
     is_badge = urlsplit(url).path.endswith('/data-date.svg')
     limit = 8192 if is_badge else MAX_BYTES
     media_type = 'image/svg+xml' if is_badge else 'application/json'
-    request = Request(url, headers={'Accept': media_type, 'User-Agent': 'CoolCode catalogue dates/1.0'})
+    request = Request(url, headers={'Accept': media_type, 'Accept-Encoding': 'gzip',
+                                    'User-Agent': 'CoolCode catalogue dates/1.0'})
     with build_opener(redirects or AllowedRedirects()).open(request, timeout=timeout) as response:
-        if response.status != 200 or response.headers.get('Content-Range') is not None:
+        if response.status != 200:
             raise ValueError('Expected a complete published file')
-        size = response.headers.get('Content-Length')
-        payload = response.read(limit + 1)
-    if len(payload) > limit:
-        raise ValueError(f'Metadata exceeds the {limit:,}-byte limit')
-    # A partial read can itself be valid JSON, e.g. a shorter scalar or object.
-    if size is not None and (not size.isdecimal() or int(size) != len(payload)):
-        raise ValueError('Incomplete published file')
-    return badge_metadata(payload) if is_badge else parse_metadata(payload)
+        payload, transferred = read_document(response, limit)
+    document = badge_metadata(payload) if is_badge else parse_metadata(payload)
+    if measure and url.startswith('https://coolcode.ca/') and response.geturl() == url:
+        measure(transferred, len(payload))
+    return document
 
 
 def select(document, path):

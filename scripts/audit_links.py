@@ -2,6 +2,7 @@
 """Report catalogue destination/source availability separately from publication."""
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from http.client import HTTPException
 import json
 from pathlib import Path
 import sys
@@ -11,6 +12,7 @@ from urllib.request import Request, urlopen
 
 from audit_result_maps import audit as audit_map
 from build import data_date_path
+from check_payload import decode_body
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,17 +31,22 @@ class PageHead(HTMLParser):
 def check(url, check_canonical=False):
     for attempt in range(2):
         try:
-            request = Request(url, headers={"User-Agent": "CoolCode catalogue link audit/1.0"})
+            request = Request(url, headers={"User-Agent": "CoolCode catalogue link audit/1.0",
+                                            "Accept-Encoding": "gzip"})
             with urlopen(request, timeout=20) as response:
                 if check_canonical:
                     head = PageHead()
-                    head.feed(response.read(131072).decode("utf-8", errors="replace"))
+                    encoding = response.headers.get("Content-Encoding", "identity")
+                    sample = decode_body(response.read(131073), encoding, 131072, sample=True)
+                    head.feed(sample[:131072].decode("utf-8", errors="replace"))
                     if response.url != url or head.canonicals != [url]:
                         return {"url": url, "ok": False, "error": "Page resolved to a different URL or canonical"}
                 else:
                     response.read(256)
                 return {"url": url, "ok": True, "status": response.status, "final_url": response.url}
-        except (HTTPError, URLError, TimeoutError, OSError) as exc:
+        except ValueError as exc:
+            return {"url": url, "ok": False, "error": str(exc)}
+        except (HTTPError, HTTPException, URLError, TimeoutError, OSError) as exc:
             error = str(exc)
             if attempt == 0:
                 time.sleep(1)

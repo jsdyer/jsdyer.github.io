@@ -1,7 +1,9 @@
 from pathlib import Path
+from email.message import Message
+import gzip
 import sys
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from refresh_dates import fetch_metadata, refresh
@@ -11,7 +13,10 @@ class PublishedMetadata(unittest.TestCase):
     url = 'https://coolcode.ca/example/summary.json'
 
     def response(self, raw, headers=None, status=200):
-        r = MagicMock(headers=headers or {}, status=status)
+        r = MagicMock(headers=Message(), status=status)
+        r.geturl.return_value = self.url
+        for name, value in (headers or {}).items():
+            r.headers[name] = value
         r.read.return_value = raw
         return r
 
@@ -39,3 +44,31 @@ class PublishedMetadata(unittest.TestCase):
         for headers in ({},{'Content-Length':str(len(raw))}):
             opener.return_value.open.return_value.__enter__.return_value = self.response(raw,headers)
             self.assertEqual(fetch_metadata(self.url),{'Montréal':[0,-2.5,None]})
+
+    @patch('refresh_dates.build_opener')
+    def test_compression_reduces_transfer_without_weakening_metadata_checks(self, opener):
+        raw = b'{"value":"' + b'a' * 512 + b'"}'
+        wire = gzip.compress(raw)
+        header = {'Content-Encoding': 'gzip', 'Content-Length': str(len(wire))}
+        measure = Mock()
+        opened = opener.return_value.open
+        opened.return_value.__enter__.return_value = self.response(wire, header)
+        self.assertEqual(fetch_metadata(self.url, measure=measure), {'value': 'a' * 512})
+        self.assertEqual(opened.call_args.args[0].get_header('Accept-encoding'), 'gzip')
+        measure.assert_called_once_with(len(wire), len(raw))
+        for damaged in (self.response(wire, {**header, 'Content-Length': str(len(raw))}),
+                        self.response(wire[:-1], {'Content-Encoding':'gzip'}),
+                        self.response(wire[:-1] + b'x', header),
+                        self.response(wire + gzip.compress(b' '), {'Content-Encoding':'gzip'}),
+                        self.response(gzip.compress(b'{"a":1,"a":2}'), {'Content-Encoding':'gzip'}),
+                        self.response(raw, {'Content-Encoding':'br'})):
+            opened.return_value.__enter__.return_value = damaged
+            with self.assertRaises(ValueError):
+                fetch_metadata(self.url, measure=measure)
+        opened.return_value.__enter__.return_value = self.response(wire, header)
+        with patch('refresh_dates.MAX_BYTES', len(raw) - 1), self.assertRaises(ValueError):
+            fetch_metadata(self.url, measure=measure)
+        opened.return_value.__enter__.return_value = self.response(wire, header)
+        opened.return_value.__enter__.return_value.geturl.return_value = 'https://raw.githubusercontent.com/jsdyer/x/main/y'
+        fetch_metadata(self.url, measure=measure)
+        measure.assert_called_once_with(len(wire), len(raw))

@@ -26,6 +26,16 @@ function index(list,key) {
 function add(row,field,value) { row[field]=(row[field]??0)+value; }
 function byRequests(a,b) { return b.requests-a.requests; }
 
+// Only after the existing declaration classifier has identified our job family.
+function jobName(ua) {
+  if(/^CoolCodeCheck\/\d[^\r\n]{0,96}\(task\)/i.test(ua))return 'Browser tasks';
+  if(/^CoolCodeCheck\/\d[^\r\n]{0,96}\(render\)/i.test(ua))return 'Render checks';
+  if(/^CoolCode catalogue dates/i.test(ua))return 'Catalogue dates';
+  if(/^CoolCode catalogue link audit/i.test(ua))return 'Link audit';
+  if(/^CoolCode delivery check/i.test(ua))return 'Delivery checks';
+  return 'Other checks';
+}
+
 // Advance one contiguous, half-open UTC interval. Only finite labels pass
 // through to storage. A report never contains client identifiers or samples.
 export function advance(previous, from, end, rows, limited=false) {
@@ -42,6 +52,8 @@ export function advance(previous, from, end, rows, limited=false) {
     country=index(r.countries,'country'), error=index(r.errors,'kind'), status=index(r.statuses,'status'),
     cache=index(r.cache,'status'), hour=index(r.hours,'hour')(iso(from).slice(11,13));
   if (Math.floor(from/3600000)!==Math.floor((end-1)/3600000)) throw Error('Window spans two hours');
+  r.checksFrom??=iso(from);
+  const job=index(r.checks??=[],'job');
   const nested=new Map();
   for (const row of rows) {
     const d=limited?row:row.dimensions;
@@ -91,6 +103,11 @@ export function advance(previous, from, end, rows, limited=false) {
         add(f,'partialGets',method==='GET'&&code===206?n:0);
       }
     }
+    if(family==='CoolCode checks'){
+      const j=job(jobName(d.userAgent));
+      add(j,'requests',n);add(j,'bytes',bytes);
+      if(!r.limited)add(j,'hits',hits);
+    }
     if (family) {
       const b=bot(family);
       add(b,'requests',n);add(b,'bytes',bytes);add(b,'large',watched?n:0);add(b,'missing',missing);
@@ -103,6 +120,7 @@ export function advance(previous, from, end, rows, limited=false) {
     }
   }
   if(r.limited) {
+    for(const j of r.checks)j.hits=null;
     r.hits=null;r.cache=[];r.countries=[];
     for(const t of r.tools)t.hits=null;
     for(const f of r.files)f.hits=f.gets=f.heads=f.partialGets=null;
@@ -130,7 +148,19 @@ export function release(r) {
       }
       if(tools.length===30) break;
     }
-    bots.push({family:b.family,requests:b.requests,large:publish(b.large),missing:publish(b.missing),tools});
+    bots.push({family:b.family,requests:b.requests,bytes:b.bytes,large:publish(b.large),missing:publish(b.missing),tools});
   }
-  return {day:r.day,sampled:r.sampled,partial:r.partial,bots:bots.sort(byRequests)};
+  const packet={day:r.day,sampled:r.sampled,partial:r.partial,bots:bots.sort(byRequests)};
+  const own=bots.find(b=>b.family==='CoolCode checks');
+  if(own && r.checks) {
+    let left=own.requests;
+    packet.checks=[];
+    packet.checksPartial=r.checksFrom!==r.from;
+    for(const {job,requests,bytes} of [...r.checks].sort(byRequests)) {
+      if(requests<10 || (left!==requests && left-requests<10))continue;
+      packet.checks.push({job,requests,bytes});
+      left-=requests;
+    }
+  }
+  return packet;
 }

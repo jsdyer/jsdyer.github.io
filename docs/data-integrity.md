@@ -8,6 +8,16 @@ The [hourly service monitor](https://github.com/jsdyer/jsdyer.github.io/actions/
 
 Admin automatically rereads the saved report about every five minutes while visible. Allow **Alert me in this tab** for desktop notifications of new findings while the tab stays unlocked. Locking Admin ends notifications. A closed or suspended tab cannot deliver them. The dashboard also warns when a report is missing, unreadable, more than two hours old or more than five minutes in the future. Scheduling, publication and browser delays apply.
 
+## Automatic checks and download volume
+
+An automatic recovery by the `jsdyer-coolcode-watchdog[bot]` GitHub App uses the same dispatch endpoint as **Check GitHub now**. The observer recognizes the App on this repository and treats its dispatch as a regular hourly run. Previously every such recovery forced a full sweep, even when the last pass was only an hour old. Human dispatches still force a fresh observation. Pushes affecting monitoring still rerun the browser, delivery and source edition checks.
+
+Each hourly observation still tests the service examples, fetches the files required for integrity, and rotates tools through two viewport sizes. A successful HTML check or scripted visitor suite can keep its actual timestamp for up to 24 hours. A failure brings that check forward to four hours. A changed task list runs on the next observation. Source edition comparisons use their existing six-hour or one-hour retry intervals. The workflow reports missing or failed samples as before. No server-side watchdog update is needed.
+
+The metadata, delivery and link checks request gzip compression. Metadata and sitemap checks still require a complete response, validate any declared length against the transferred body, and enforce size limits before and after decompression. The checks do not save response bodies across runs. An unchanged date or HTTP validator alone cannot establish that the contents passed the current integrity checks.
+
+In the **CoolCode service checks** Actions summary, look for **CoolCode metadata downloads**. The [collector report](https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json) and its recent `history` entries include `read_transfer`. Compare `body_bytes` with `decoded_bytes` across the same `files` successfully fetched and parsed from CoolCode in the workflow and integrity passes. A response shared by both is counted once. This excludes HTTP headers, failed or redirected reads, third-party sources, browser tests, HTML and other jobs. Cloudflare's sampled totals cover different traffic. Older entries without this field have no measurement.
+
 ## What is checked
 
 - Compare each tool ID, destination, repository, access type and title with the deployed directory. A deployment in progress can temporarily show a mismatch.

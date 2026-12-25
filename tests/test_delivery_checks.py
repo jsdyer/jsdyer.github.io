@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from email.message import Message
 from io import BytesIO
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -72,6 +73,20 @@ class Delivery(unittest.TestCase):
         opener.open.assert_called_once()
         redirect = dc.NoRedirect()
         self.assertIsNone(redirect.redirect_request(Request(URL), None, 302, '', {}, 'https://elsewhere.example/'))
+
+    @patch.object(dc, 'build_opener')
+    def test_gzip_keeps_the_html_sample_limit_and_checks_for_truncation(self, make):
+        for data, expected in ((gzip.compress(PAGE), ('pass', dc.PASSED)),
+                               (gzip.compress(PAGE + b' ' * dc.READ_LIMIT), ('pass', dc.PREFIX)),
+                               (gzip.compress(PAGE)[:-2], None)):
+            response = Response(data)
+            response.headers['Content-Encoding'] = 'gzip'
+            make.return_value.open.return_value = response
+            row = dc.observe([TOOL], None, NOW)['demo']
+            if expected is None:
+                self.assertEqual(row['state'], 'unknown')
+            else:
+                self.assertEqual((row['state'], row['detail']), expected)
 
     def test_200_must_identify_the_tool_even_for_generic_copy(self):
         for damaged in (PAGE.replace(b'/demo/', b'/another/'), PAGE.replace(b'"demo"', b'"other"'),

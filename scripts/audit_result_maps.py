@@ -1,9 +1,11 @@
 """Check project-owned sitemaps and sample their canonical HTML during the network audit."""
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
 
 from build import RESULT_PATH, RESULT_SEGMENT
+from check_payload import read_document
 
 
 ORIGIN = "https://coolcode.ca"
@@ -104,11 +106,12 @@ def audit(tool, check):
     root = ORIGIN + tool["url"]
     url = root + "sitemap.xml"
     try:
-        request = Request(url, headers={"User-Agent": "CoolCode catalogue link audit/1.0"})
+        request = Request(url, headers={"User-Agent": "CoolCode catalogue link audit/1.0",
+                                        "Accept-Encoding": "gzip"})
         with urlopen(request, timeout=20) as response:
-            xml = response.read(52_428_801)
-            if response.url != url or len(xml) > 52_428_800:
-                raise ValueError("Redirected or oversized project sitemap")
+            if response.url != url:
+                raise ValueError("Redirected project sitemap")
+            xml, _ = read_document(response, 52_428_800)
         use_cases = [case["path"] for case in tool.get("use_cases", [])]
         if tool.get("result_directory"):
             urls, selected = result_sample(xml, root, tool["result_directory"], use_cases)
@@ -121,5 +124,5 @@ def audit(tool, check):
         if failed:
             report["error"] = "Check sampled pages: " + ", ".join(failed)
         return report
-    except (OSError, ValueError, ElementTree.ParseError) as exc:
+    except (HTTPException, OSError, ValueError, ElementTree.ParseError) as exc:
         return {"url": url, "ok": False, "error": str(exc)}

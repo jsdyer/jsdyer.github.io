@@ -1,3 +1,5 @@
+import {browserCharts} from './field-model.mjs';
+import {readBrowser} from './browser-source.mjs';
 import {loadHttp} from './edge-requests.mjs';
 import {drawerHttp, recent} from './edge-model.mjs';
 import {getMetrics} from './stats.mjs';
@@ -158,7 +160,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const root=document.getElementById('dd-preview');
   const panel=root.closest('details');
   const $=id=>root.querySelector('#dd-'+id);
-  const httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
+  const browserPeriod=$('browser-period'),httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
   let group='website', selected, request=0, pending, opened=false, history;
@@ -253,11 +255,12 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
     filter.hidden=period.hidden=group!=='website';
     httpPeriod.hidden=group!=='http';
+    browserPeriod.hidden=group!=='browser';
     refresh.hidden=group==='catalogue';
     status.textContent='';
     refresh.disabled=false;
     const current=saved.get(group);
-    if (!fresh && current && group!=='http' && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
+    if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
     status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
@@ -265,6 +268,10 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     try {
       let model;
       if (group==='website') model=websiteModel(await getMetrics(session,Number(period.value),filter.value));
+      else if (group==='browser') {
+        const range=recent(Number(browserPeriod.value));
+        model=browserCharts(await readBrowser(range.start,range.end,session),range,catalog);
+      }
       else if (group==='http') model=drawerHttp(await loadHttp(session,recent(Number(httpPeriod.value))),catalog);
       else if (group==='catalogue') model=catalogue(catalog);
       else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
@@ -296,7 +303,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   bindTraffic(filter,session.signal,()=>{
     if (group==='website' && opened) load();
   });
-  period.onchange=httpPeriod.onchange=()=>load();
+  period.onchange=httpPeriod.onchange=browserPeriod.onchange=()=>load();
   windowDays.onchange=()=>load();
   refresh.onclick=()=>load(true);
   panel.addEventListener('toggle',()=>{

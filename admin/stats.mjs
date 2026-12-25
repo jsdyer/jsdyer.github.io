@@ -723,8 +723,10 @@ function referralPanel(root,session,initial) {
   const scope=el("p","Browser pageviews across CoolCode · Includes bots and refreshes. This report uses its own UTC dates. The traffic filter does not apply here.");
   const edge=el("a","Cloudflare HTTP totals");
   edge.href="#edge-requests";
-  const context=el("p","We keep the referring site separately from the tool opened. ");
-  context.append(edge," have no referrers. The firewall report can show some for security events only.");
+  const context=el("p","The counter keeps sitewide referrers separately from tool opens. ");
+  const performance=el("a","Tool performance");
+  performance.href="#tool-performance";
+  context.append("Open ",performance," for Cloudflare’s separate sample of sources by tool. ",edge," have no referrers. The firewall report can show some for security events only.");
   panel.append(scope,context,toolbar,note,output);
   let serial=0;
   async function read(saved) {

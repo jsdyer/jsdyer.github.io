@@ -1,3 +1,4 @@
+import {refreshBrowser} from './browser.mjs';
 import {feeds,signalQuery,reduceSignal,publishSignals} from './signals.mjs';
 import {advance, release, FIRST, DAY, iso, dayOf} from './history.mjs';
 
@@ -131,10 +132,15 @@ export async function collect(env, now=Date.now(), source=analytics) {
   if(repair && until>=current.until_ms) {
     // A checkpoint can predate a successful secondary query.
     const latest=await unpack(current.packed);
+    if(latest.browser)r.browser=latest.browser;
     for(const feed of feeds) {
       if(latest[feed])r[feed]=latest[feed];
       else delete r[feed];
     }
+  }
+  if(!repair||until>=current.until_ms) {
+    try { await refreshBrowser(env,r); }
+    catch { console.warn('Private browser summary unavailable. Keeping the previous reading.'); }
   }
   const packed=await pack(r);
   if(repair && until<current.until_ms){

@@ -8,6 +8,7 @@ import copy
 import datetime as dt
 import hashlib
 import json
+from functools import partial
 from http.client import HTTPException
 from urllib.error import HTTPError
 import os
@@ -15,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 from time import monotonic
-from threading import Event
+from threading import Event, Lock
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -195,11 +196,33 @@ def run_record(run, repo):
             'url': f"https://github.com/{repo}/actions/runs/{run['id']}"}
 
 
-def public_metadata(url, client):
+class MetadataTransfer:
+    """Count only completed, parsed CoolCode documents in this observation."""
+    def __init__(self):
+        self.lock = Lock()
+        self.totals = {'files': 0, 'body_bytes': 0, 'decoded_bytes': 0}
+
+    def measure(self, body, decoded):
+        with self.lock:
+            self.totals['files'] += 1
+            self.totals['body_bytes'] += body
+            self.totals['decoded_bytes'] += decoded
+
+    def publish(self, report):
+        report['read_transfer'] = report['history'][0]['read_transfer'] = self.totals.copy()
+        if path := os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(path, 'a', encoding='utf-8') as out:
+                print('\n## CoolCode metadata downloads\n', file=out)
+                print(f"{self.totals['files']:,} parsed responses · {self.totals['body_bytes']:,} bytes "
+                      f"transferred · {self.totals['decoded_bytes']:,} bytes after decompression. "
+                      "Excludes headers, failed reads, HTML and browser checks.", file=out)
+
+
+def public_metadata(url, client, measure=None):
     """Apply the same completeness checks before sharing a read with the integrity pass."""
     for attempt in range(3):
         try:
-            return fetch_metadata(url, timeout=client.timeout, redirects=wd.NoRedirect())
+            return fetch_metadata(url, timeout=client.timeout, redirects=wd.NoRedirect(), measure=measure)
         except HTTPError as error:
             if error.code < 500 or attempt == 2:
                 kind = {401: 'authentication_failed', 403: 'permission_denied', 429: 'rate_limited'}
@@ -214,7 +237,8 @@ def public_metadata(url, client):
 
 class ReportHTTP:
     """Stop the whole observation on a shared GitHub limit, before replacing the report."""
-    def __init__(self, client, stopped, public_reads=None):
+    def __init__(self, client, stopped, public_reads=None, measure=None):
+        self.measure = measure
         self.client, self.stopped, self.public_reads = client, stopped, public_reads
 
     def request(self, method, path, **kwargs):
@@ -222,7 +246,7 @@ class ReportHTTP:
             raise RuntimeError('GitHub observation stopped. Keeping the previous dated report.')
         try:
             if self.public_reads is not None and kwargs.get('public') and method == 'GET':
-                result = public_metadata(path, self.client)
+                result = public_metadata(path, self.client, self.measure)
                 self.public_reads.setdefault(path, result)
                 return result
             return self.client.request(method, path, **kwargs)
@@ -1100,12 +1124,24 @@ def assemble(rows, now, previous=None, run_id=None):
     return report
 
 
+def force_fresh(requested, env):
+    """The watchdog fills scheduled slots using the same dispatch endpoint as Admin."""
+    recovery = (env.get('GITHUB_ACTIONS') == 'true'
+                and env.get('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io'
+                and env.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+                and env.get('GITHUB_ACTOR') == 'jsdyer-coolcode-watchdog[bot]')
+    return requested and not recovery
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--previous', type=Path)
     parser.add_argument('--fresh', action='store_true', help='Read published metadata again instead of using the saved probe cache')
     args = parser.parse_args()
+    fresh = force_fresh(args.fresh, os.environ)
+    if args.fresh and not fresh:
+        print('Watchdog recovery uses the normal hourly check schedule.')
     config = json.loads((ROOT / 'services/refresh-watchdog/targets.json').read_text())
     wd.validate_config(config)
     tools = json.loads((ROOT / 'data/tools.json').read_text())
@@ -1114,9 +1150,12 @@ def main():
     started = monotonic()
     stopped = Event()
     public_reads = {}
+    transfer = MetadataTransfer()
     def check(target):
         matched = [t for t in tools if t['source'].rstrip('/') == 'https://github.com/' + target['repo']]
-        result = observe(target, matched, dt.datetime.now(wd.UTC), ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped, public_reads), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
+        http = ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped, public_reads, transfer.measure)
+        result = observe(target, matched, dt.datetime.now(wd.UTC), http,
+                         old.get((target['repo'], str(target['workflow']))), fresh=fresh)
         print(target['repo'], target['workflow'], result['status'], flush=True)
         return result
     # Run the browser in parallel with the normal read-only observations.
@@ -1128,7 +1167,7 @@ def main():
             started_at = dt.datetime.now(wd.UTC)
             # Push triggers are restricted to monitoring changes. Confirm the new
             # rules on current evidence before trusting results from older code.
-            repeat = args.fresh or os.getenv('GITHUB_EVENT_NAME') == 'push'
+            repeat = fresh or os.getenv('GITHUB_EVENT_NAME') == 'push'
             pages = independent.submit(delivery_checks.observe, tools, prior.get('delivery'), started_at, repeat)
             editions = independent.submit(verification.compare_editions, prior, started_at, repeat)
             credentials = independent.submit(provider_health.observe, prior.get('credentials'))
@@ -1140,11 +1179,13 @@ def main():
         if stopped.is_set():
             raise RuntimeError('Incomplete workflow observation. Previous report retained.')
         report = assemble(rows, dt.datetime.now(wd.UTC), previous, os.environ.get('GITHUB_RUN_ID'))
-        report['read_mode'] = 'fresh' if args.fresh else 'cached_where_unchanged'
+        report['read_mode'] = 'fresh' if fresh else 'cached_where_unchanged'
         # Do not persist source documents or send a token to a data URL. The
         # integrity pass also covers unscheduled tools and bypasses old cached reads.
         integrity = integrity_monitor.run(tools, report['checked_at'], (previous or {}).get('integrity'),
+                                          fetch=partial(fetch_metadata, measure=transfer.measure),
                                           shared=public_reads, budget=min(360, 720 - (monotonic() - started)))
+    transfer.publish(report)
     if browser:
         report['visitor_checks'] = browser.result()
         visitor_checks.summary(report['visitor_checks'])

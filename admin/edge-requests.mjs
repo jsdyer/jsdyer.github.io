@@ -1,3 +1,4 @@
+import {showChecks} from './checks-report.mjs';
 import {privateRequest} from './stats.mjs';
 import {dailyPoint,evidence,evidenceCoverage,evidenceLabel,firstDay,dateRange,recent,unpack,calendar,summarize,coverage,bytes,number} from './edge-model.mjs';
 import {missingKinds} from './request-kinds.mjs';
@@ -30,7 +31,7 @@ function region(code) {
   return regions.of(code)+' · '+code;
 }
 const requestCount=n=>number(n)+(n===1?' request':' requests');
-const labels={events:'Events',responses:'HTTP errors',verification:'Verified bot requests',firewall:'Firewall events',requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
+const labels={ownRequests:'CoolCode check requests',events:'Events',responses:'HTTP errors',verification:'Verified bot requests',firewall:'Firewall events',requests:'Requests',bytes:'Data sent',crawlers:'Crawler claims',hits:'Cache hits',
   large:'Watched requests',gets:'GET',heads:'HEAD',partialGets:'206 GET',missing:'404s'};
 const delivery=['bytes','requests','crawlers','hits'];
 const fileColumns=[...delivery,'missing','gets','heads','partialGets'];
@@ -213,6 +214,15 @@ export function initializeEdge(catalog,session) {
     summary=totals || summarize(selected);
     status.textContent=coverage(selected,summary);
     setSort(sort.value);
+    showChecks($('checks'),selected,summary,bytes,(tableKey,value)=>{
+      choose(tableKey);
+      find.value=value;
+      rank();
+      const fold=table.querySelector('details');
+      if(fold)fold.open=true;
+      find.focus();
+      $('choices').scrollIntoView({block:'start'});
+    });
     $('evidence').replaceChildren(...Object.keys(evidence).map(evidenceCard));
     const topBot=summary.bots.reduce((top,r)=>r.missing>(top?.missing||0)?r:top,null);
     const topTool=topBot?.tools.reduce((top,r)=>r.missing>(top?.missing||0)?r:top,null);
@@ -247,7 +257,7 @@ export function initializeEdge(catalog,session) {
     const points=rows.map(row=>dailyPoint(row,key));
     const max=Math.max(1,...points.map(p=>p.value||0));
     plot.replaceChildren(...points.map(({label:day,value,partial})=>{
-      const text=value===null?'No capture':(key==='bytes'?bytes(value):number(value)+' '+labels[key].toLowerCase());
+      const text=value===null?'No capture':(['bytes','ownBytes','otherBytes'].includes(key)?bytes(value):number(value)+' '+labels[key].toLowerCase());
       const b=button('',()=>focusDate(day));
       b.title=day+' · '+text+(partial?' · partial':'');
       b.dataset.day=day;

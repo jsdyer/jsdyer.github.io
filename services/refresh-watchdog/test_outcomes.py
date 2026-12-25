@@ -112,6 +112,33 @@ class OutcomeTests(unittest.TestCase):
             self.assertTrue(observe(target, [], NOW, reader)['output']['source_status_error'])
             city.update(saved)
 
+    def test_watchdog_dispatch_follows_the_hourly_check_schedule(self):
+        from report_outcomes import force_fresh
+        bot = dict(GITHUB_ACTIONS='true', GITHUB_REPOSITORY='jsdyer/jsdyer.github.io',
+                   GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_ACTOR='jsdyer-coolcode-watchdog[bot]')
+        self.assertFalse(force_fresh(True, bot))
+        self.assertFalse(force_fresh(False, dict(bot, GITHUB_EVENT_NAME='schedule')))
+        for changes in ({'GITHUB_ACTOR':'jsdyer'}, {'GITHUB_ACTOR':'another[bot]'},
+                        {'GITHUB_EVENT_NAME':'push'}, {'GITHUB_ACTIONS':'false'},
+                        {'GITHUB_REPOSITORY':'jsdyer/other'}):
+            self.assertTrue(force_fresh(True, dict(bot, **changes)))
+        self.assertTrue(force_fresh(True, {}))
+
+    def test_metadata_transfer_counts_parsed_bodies_once_across_checks(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from report_outcomes import MetadataTransfer
+        from unittest.mock import patch
+        transfer = MetadataTransfer()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(lambda _: transfer.measure(40, 300), range(100)))
+        report = assemble([], NOW)
+        with patch.dict('os.environ', GITHUB_STEP_SUMMARY=''):
+            transfer.publish(report)
+        self.assertEqual(report['read_transfer'], {'files':100, 'body_bytes':4000, 'decoded_bytes':30000})
+        later = assemble([], NOW + dt.timedelta(hours=1), report)
+        self.assertEqual(later['history'][1]['read_transfer'], report['read_transfer'])
+        self.assertNotIn('read_transfer', later['history'][0])
+
     def test_shared_reads_use_verified_metadata_and_reject_ambiguous_input(self):
         from threading import Event
         from unittest.mock import Mock, patch

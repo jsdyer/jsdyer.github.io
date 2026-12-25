@@ -1,6 +1,8 @@
 """Offline checks for project-owned sitemaps and directory shapes."""
 from contextlib import redirect_stdout
 from io import BytesIO, StringIO
+from email.message import Message
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -26,6 +28,7 @@ def document(*urls):
 def response(xml, url=HOME + "sitemap.xml"):
     stream = BytesIO(xml)
     stream.url = url
+    stream.headers = Message()
     return stream
 
 
@@ -70,6 +73,19 @@ class ProjectSitemapTests(unittest.TestCase):
         self.assertEqual([s["url"] for s in result["samples"]], [HOME, HOME+"a/", HOME+"z/"])
         self.assertEqual(result["url_count"], 4)
         self.assertFalse(result["ok"])
+
+    def test_compressed_sitemaps_and_canonical_pages_are_checked(self):
+        xml = document(HOME, HOME+"guide.html")
+        source = response(gzip.compress(xml))
+        source.headers['Content-Encoding'] = 'gzip'
+        with patch("audit_result_maps.urlopen", return_value=source):
+            self.assertTrue(audit(TOOL, lambda *_: {"ok": True})["ok"])
+        for link in (HOME, HOME+"other/"):
+            source = response(gzip.compress(f'<link rel="canonical" href="{link}">'.encode()), HOME)
+            source.headers['Content-Encoding'] = 'gzip'
+            source.status = 200
+            with patch.object(audit_links, "urlopen", return_value=source):
+                self.assertEqual(audit_links.check(HOME, True)["ok"], link == HOME)
 
     def test_bad_map_never_sends_samples(self):
         for source in (response(b"<broken"), response(document(HOME, HOME+"guide.html"), HOME+"redirect")):
