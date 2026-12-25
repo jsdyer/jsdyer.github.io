@@ -4846,7 +4846,7 @@
       "id": "signalrelics",
       "group": "arts",
       "kind": "time",
-      "href": "/signalrelics/",
+      "href": "/signalrelics/#explore",
       "image": "signalrelics.webp",
       "project": "Signal Relics",
       "title": "Which museum objects tell the story of telephones?",
@@ -6197,6 +6197,54 @@
       "description": "Huey Lewis and the News, Jennifer Rush and Céline Dion all topped Canada’s RPM singles chart with that title. Follow their first 13 chart weeks and see which two sang the same song.",
       "action": "Replay three chart runs",
       "alt": "In their ninth chart weeks Huey Lewis and the News ranked first, Jennifer Rush ranked 19th and Céline Dion ranked second. The recordings charted in different years."
+    },
+    {
+      "id": "fridgegame",
+      "group": "money",
+      "kind": "compare",
+      "image": "fridgegame.webp",
+      "project": "Appliance Plate",
+      "href": "/applianceplate/#fridge=2399464,4518603&view=answer",
+      "description": "Open both doors to see the ratings. Set your own electricity price, check the cost gap and try two labels with the same model code.",
+      "action": "Compare fridge labels",
+      "alt": "The 4.4 ft³ Hisense is rated at 329 kWh a year and the 11.8 ft³ LG at 285. At 15 cents per kWh the annual difference is $6.60.",
+      "title": "Can a mini fridge use more electricity than a big one?"
+    },
+    {
+      "id": "camprace",
+      "group": "travel",
+      "kind": "compare",
+      "image": "camprace.webp",
+      "project": "Camp Calendar",
+      "href": "/campcalendar/?race=answer&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend",
+      "description": "Race two RVs backwards from arrival day. Switch between August 2023 and 2024 to see Caribou Munroes and Rissers Beach trade places.",
+      "action": "Race two campgrounds",
+      "alt": "For Friday and Saturday arrivals in August 2024, RV campers booked a median 120 days ahead at Caribou Munroes and 45 days ahead at Rissers Beach.",
+      "title": "Where did RV campers book further ahead?"
+    },
+    {
+      "id": "techdates",
+      "group": "arts",
+      "kind": "time",
+      "image": "techdates.webp",
+      "project": "Signal Relics",
+      "href": "/signalrelics/#first=co8098279&second=co459306&view=answer",
+      "description": "Put a Canadian portable computer beside an early Mac. Check both museum dates, then pick your own pair from 706 objects.",
+      "action": "Compare museum dates",
+      "alt": "A portable Dynalogic Hyperion dated 1982 sits beside an Apple Macintosh dated 1984 on a two-year timeline.",
+      "title": "Which came first, the Hyperion or the Macintosh?"
+    },
+    {
+      "id": "ghostgame",
+      "group": "maps",
+      "kind": "map",
+      "image": "ghostgame.webp",
+      "project": "Haunt Atlas",
+      "href": "/hauntatlas/#case=west-point&view=answer",
+      "description": "Follow a lantern to a PEI lighthouse. Separate the dates you can check from the tale of the burning sails, then investigate ten more stories.",
+      "action": "Investigate the lighthouse",
+      "alt": "A burning ship sails past West Point Lighthouse. The tower dates to 1875 and the museum to 1984. The story gives no date for the sighting.",
+      "title": "Can you date the phantom ship story at West Point?"
     }
   ]
 }

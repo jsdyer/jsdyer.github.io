@@ -215,6 +215,10 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'fridgegame': 'ENERGY STAR, certified residential refrigerators available in Canada. Annual costs use an example rate.',
+    'camprace': 'Adapted from Nova Scotia Open Data, <a href="https://data.novascotia.ca/datasets/4zt7-x443">Natural Resources Camping Parks Reservation Data</a>.',
+    'techdates': 'Object dates from the <a href="https://collection.sciencemuseumgroup.org.uk/">Science Museum Group</a>. Illustrations by CoolCode.',
+    'ghostgame': 'West Point Lighthouse Museum and Tourism PEI. The story is local folklore.',
     'observatory': 'CoolCode’s <a href="/observatory/data/case.json">19 monitoring runs on December 25, 2026</a>. The replay simulates reusing recent results.',
     'robotwatch': 'CoolCode, Robot Watch archive. Aggregate pageview counts for Data Drawer, December 24, 2026.',
     'junkdrawer': 'Adapted from Statistics Canada, Table 38-10-0154-01. Each percentage refers to households with that type of item to dispose of.',

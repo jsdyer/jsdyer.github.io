@@ -6641,7 +6641,7 @@
   {
     "id": "campcalendar",
     "title": "Camp Calendar",
-    "description": "Compare Nova Scotia campsite bookings by park, year, equipment and long weekend. Find Parks Canada booking dates.",
+    "description": "Race two RVs back to the day campers booked. Compare booking history at Nova Scotia provincial parks, explore long weekends and find Parks Canada opening dates.",
     "category": "places",
     "tags": [
       "Nova Scotia",
@@ -6660,7 +6660,11 @@
       "Rissers Beach",
       "Graves Island",
       "park entrances",
-      "nearby campgrounds"
+      "nearby campgrounds",
+      "RV race",
+      "Caribou Munroes",
+      "camping game",
+      "booking lead time by year"
     ],
     "icon": "map",
     "url": "/campcalendar/",
@@ -6704,9 +6708,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined. The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning."
+      "note": "Race two RVs back from arrival. For August stays starting on a Friday or Saturday, the 2024 medians were 120 days ahead at Caribou Munroes and 45 days at Rissers Beach. Choose 2023 to see the lead reverse. Change the parks, year, month or days of arrival. The numbers describe booking history and cannot predict availability. Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined. The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning."
     },
-    "task_label": "Parks Canada Booking Dates and Nova Scotia Campsite History",
+    "task_label": "Where did RV campers book further ahead?",
     "result_directory": {
       "path": "parks/",
       "title": "Nova Scotia campground booking histories by park and arrival month",
@@ -21257,7 +21261,7 @@
   {
     "id": "signalrelics",
     "title": "Signal Relics",
-    "description": "Explore historical modems, computers, telephones and radio equipment through museum records, dates, makers and image rights.",
+    "description": "Which gadget came first? Guess the earlier museum date, then compare historic computers, phones, radios and more in the catalogue.",
     "category": "media",
     "tags": [
       "museum",
@@ -21265,7 +21269,12 @@
       "telephones",
       "radio",
       "history",
-      "modems"
+      "modems",
+      "technology quiz",
+      "Canadian computers",
+      "Hyperion",
+      "Macintosh",
+      "which came first"
     ],
     "icon": "radio-tower",
     "url": "/signalrelics/",
@@ -21296,10 +21305,10 @@
       "cadence": "Monthly snapshot; on-demand Ingenium search"
     },
     "readme": {
-      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Search Ingenium by keyword or enter a reviewed record ID such as 2001.0013.001 for the Hyperion prototype. Follow links to related Canadian objects and original museum records. From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer."
+      "note": "Guess which museum record comes first, Canada’s Dynalogic Hyperion or the Apple Macintosh. Reveal the two-year gap and open both records. Try a pair from the catalogue, compare objects across searches or follow the Hyperion prototype to Ingenium."
     },
     "sync_manifest": true,
-    "task_label": "Historical Computer, Modem and Telephone Museum Search",
+    "task_label": "Which came first, the Hyperion or the Macintosh?",
     "use_cases": [
       {
         "path": "canadian-makers/",
@@ -28909,7 +28918,7 @@
   {
     "id": "applianceplate",
     "title": "Appliance Plate",
-    "description": "Compare Canadian refrigerator models by rated electricity use, capacity and running cost.",
+    "description": "Which fridge uses more electricity? Guess from the size, open the doors and compare Canadian energy ratings at your own price per kWh.",
     "category": "money",
     "tags": [
       "Canada",
@@ -28917,7 +28926,11 @@
       "refrigerators",
       "appliance model lookup",
       "electricity cost",
-      "energy labels"
+      "energy labels",
+      "fridge game",
+      "appliance comparison",
+      "mini fridge",
+      "kWh"
     ],
     "icon": "wallet",
     "url": "/applianceplate/",
@@ -28947,9 +28960,9 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Compare fridge running costs",
+    "task_label": "Can a mini fridge use more electricity than a big one?",
     "readme": {
-      "note": "For a worked example, compare the two Frigidaire FFHT1820V ratings and see how the ice maker changes which record applies. Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench. If A is your current fridge, send the two label ratings to Repair Receipt and enter a quote there. Swap A and B to reverse their roles and the purchase price difference. For an older appliance, open the 2016 historical range explorer to compare its label with the published endpoints for the same appliance class."
+      "note": "Which fridge uses more electricity, a mini fridge or one with 2.68 times the space? Pick a door, see both annual ratings and try your price per kWh. Use Compare costs to carry the pair into the calculator, or find two fridges by model and quiz a friend. Check layout, dimensions and features before buying. The two Frigidaire FFHT1820V records show why the ice maker matters. You can also explore 2016 labels, compare bills in Tariff Bench or try a repair quote in Repair Receipt."
     },
     "use_cases": [
       {
@@ -33902,7 +33915,7 @@
   {
     "id": "hauntatlas",
     "title": "Haunt Atlas",
-    "description": "Explore Canadian ghost stories on a map. Compare folklore with dated historical evidence and check the original sources.",
+    "description": "Play detective with Canadian ghost stories. Follow a phantom ship, check a hotel legend and find what the historical records can prove.",
     "category": "places",
     "tags": [
       "Canada",
@@ -33914,7 +33927,11 @@
       "Newfoundland and Labrador",
       "MUNFLA",
       "ghost ships",
-      "Signal Hill"
+      "Signal Hill",
+      "detective game",
+      "West Point Lighthouse",
+      "history quiz",
+      "phantom ships"
     ],
     "icon": "map",
     "url": "/hauntatlas/",
@@ -33944,13 +33961,13 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Explore Canadian Ghost Stories and Historical Records",
+    "task_label": "Can you date the phantom ship story at West Point?",
     "dataset": {
       "title": "Canadian ghost stories and historical sources",
       "section": "sources"
     },
     "readme": {
-      "note": "Follow three footsteps at Lower Fort Garry and use Parks Canada’s guide to check which building they lead to. Search Banff, check the hotel’s account of the bride, then compare it with La Dame blanche at Montmorency Falls. The two stories share an image. Their sources establish different things. Open the Newfoundland and Labrador guide and follow Karin Murray-Bergquist’s ghost ship map. Choose Communities or search Fogo to find Memorial’s regional inventories. Compare Signal Hill’s March 1944 setting with its April 1950 publication."
+      "note": "Play detective at West Point Lighthouse. Follow the flaming sails and decide what happened in 1875. Open the lighthouse history, then compare the tale with the phantom ship of Chaleur Bay. In the Newfoundland and Labrador guide, look for the gap between the year a soldier meets a ghost and the year his story appeared in print."
     }
   },
   {

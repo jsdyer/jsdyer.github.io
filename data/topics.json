@@ -1269,6 +1269,13 @@
       },
       {
         "tool": "applianceplate",
+        "preview": "fridgegame",
+        "label": "Can a mini fridge use more electricity than a big one?",
+        "help": "Open both doors to see the ratings. Set your own electricity price, check the cost gap and try two labels with the same model code.",
+        "selection": "#fridge=2399464,4518603&view=answer"
+      },
+      {
+        "tool": "applianceplate",
         "label": "Will the more efficient fridge pay for itself?",
         "help": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time."
       },
@@ -1733,6 +1740,13 @@
         "label": "What should I check before driving to Golden Ears?",
         "help": "Read the scope and dates of the published notices and look for gate information relevant to your visit.",
         "record": "golden-ears-park"
+      },
+      {
+        "tool": "campcalendar",
+        "preview": "camprace",
+        "label": "Where did RV campers book further ahead?",
+        "help": "Race two RVs backwards from arrival day. Switch between August 2023 and 2024 to see Caribou Munroes and Rissers Beach trade places.",
+        "selection": "?race=answer&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend"
       },
       {
         "tool": "campcalendar",
@@ -3295,9 +3309,17 @@
       },
       {
         "tool": "hauntatlas",
+        "preview": "ghostgame",
+        "label": "Can you date the phantom ship story at West Point?",
+        "help": "Follow a lantern to a PEI lighthouse. Separate the dates you can check from the tale of the burning sails, then investigate ten more stories.",
+        "selection": "#case=west-point&view=answer"
+      },
+      {
+        "tool": "hauntatlas",
         "label": "Which part of the Banff story has a date?",
         "help": "Read the story of the bride on the stairs. Compare the hotel’s account with the dates you can check in the historical record.",
-        "preview": "hauntatlas"
+        "preview": "hauntatlas",
+        "selection": "#banff"
       },
       {
         "tool": "hauntatlas",
@@ -5037,9 +5059,17 @@
       },
       {
         "tool": "signalrelics",
+        "preview": "techdates",
+        "label": "Which came first, the Hyperion or the Macintosh?",
+        "help": "Put a Canadian portable computer beside an early Mac. Check both museum dates, then pick your own pair from 706 objects.",
+        "selection": "#first=co8098279&second=co459306&view=answer"
+      },
+      {
+        "tool": "signalrelics",
         "label": "Which museum objects tell the story of telephones?",
         "help": "Search for a telephone or modem and narrow the date range. Compare two objects and open the museum records to check dates and image rights.",
-        "preview": "signalrelics"
+        "preview": "signalrelics",
+        "selection": "#explore"
       },
       {
         "tool": "lockprofile",
@@ -6612,6 +6642,82 @@
           "url": "https://tribunalsontario.ca/en/about/open-data/",
           "link": "Flip the calendar in Tenancy Clock"
         }
+      },
+      {
+        "tool": "applianceplate",
+        "label": "A 4.4 ft³ Hisense mini fridge faces an 11.8 ft³ LG. Which has the higher annual electricity rating?",
+        "selection": "#fridge=2399464,4518603&view=answer",
+        "help": "The Hisense uses 329 kWh a year on its label. The LG has 2.68 times the capacity and a rating of 285 kWh. That 44 kWh gap comes to $6.60 a year at 15¢ per kWh. The two designs serve different needs.",
+        "round": {
+          "category": "Kitchen surprise",
+          "choices": [
+            "Hisense",
+            "A tie",
+            "LG"
+          ],
+          "answer": 0,
+          "source": "ENERGY STAR · Canadian-market records 2399464 and 4518603",
+          "download": "Fridge ratings",
+          "url": "https://data.energystar.gov/d/p5st-her9",
+          "link": "Try your rate in Appliance Plate"
+        }
+      },
+      {
+        "tool": "campcalendar",
+        "label": "At Caribou Munroes, campers booked a median 7 days ahead for August 2023 RV stays starting on Fridays or Saturdays. How far ahead in 2024?",
+        "selection": "?race=answer&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend",
+        "help": "The middle booking among 235 reservations came 120 days ahead. At Rissers Beach, the median for the same kind of stay went from 122 days to 45. These records show when people booked. They can’t tell us when sites sold out.",
+        "round": {
+          "category": "Nova Scotia campgrounds",
+          "choices": [
+            "12 days",
+            "45 days",
+            "120 days"
+          ],
+          "answer": 2,
+          "source": "Nova Scotia Open Data · Natural Resources Camping Parks Reservation Data",
+          "download": "Park reservations",
+          "url": "https://data.novascotia.ca/datasets/4zt7-x443",
+          "link": "Replay both summers in Camp Calendar"
+        }
+      },
+      {
+        "tool": "signalrelics",
+        "label": "A Canadian portable computer takes on the original Apple Macintosh. Which has the earlier date in the museum collection?",
+        "selection": "#first=co8098279&second=co459306&view=answer",
+        "help": "The museum dates the Canadian Dynalogic Hyperion to 1982 and the Apple Macintosh to 1984. That puts the portable two years ahead. The dates belong to these two objects. Other specimens can have different dates.",
+        "round": {
+          "category": "Early computers",
+          "choices": [
+            "Hyperion",
+            "Macintosh",
+            "Same year"
+          ],
+          "answer": 0,
+          "source": "Science Museum Group · Dynalogic Hyperion and Apple Macintosh",
+          "download": "Hyperion record",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8098279",
+          "link": "See both computers in Signal Relics"
+        }
+      },
+      {
+        "tool": "hauntatlas",
+        "label": "A tale tells of a ship with blazing sails off West Point, PEI. What does the year 1875 actually date?",
+        "selection": "#case=west-point&view=answer",
+        "help": "West Point Lighthouse was built in 1875. It became a museum and inn in 1984. The local tale gives neither a name for the ship nor a date for the sighting.",
+        "round": {
+          "category": "A phantom ship",
+          "choices": [
+            "The sighting",
+            "The lighthouse",
+            "The museum"
+          ],
+          "answer": 1,
+          "source": "Tourism PEI and West Point Lighthouse Museum · History and folklore",
+          "download": "Lighthouse history",
+          "url": "https://www.tourismpei.com/attractions/west-point-lighthouse-museum",
+          "link": "Open the West Point case in Haunt Atlas"
+        }
       }
     ],
     "sets": [
@@ -6622,7 +6728,8 @@
       "Flights & TV",
       "Sea & city",
       "Whales & EVs",
-      "Fax & stars"
+      "Fax & stars",
+      "Camp & ghosts"
     ]
   }
 }
