@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
+import {missingKinds,serviceKinds} from '../admin/request-kinds.mjs';
 import {missingKind} from '../assets/missing-page.mjs';
 import {matchesFilter} from '../admin/traffic-filter.mjs';
 import {busyMinutes,detailSlice,asnReport} from '../admin/traffic-detail.mjs';
@@ -126,7 +127,7 @@ test('missing pages, invalid requests and navigation do not disclose URLs or inf
   const {send,read,env}=setup(t);
   for(const [path,kind] of [['/bad','page'],['/.env','config'],
     ['/.htpasswd','config'],['/directory/.HTACCESS','config'],['/.htpasswd.bak','config'],
-    ['/notes.htpasswd','page'],['/.htpasswdguide','page'],['/wp-login.php','cms'],['/admin/','admin'],['/old.css','asset']])
+    ['/notes.htpasswd','page'],['/.htpasswdguide','hidden'],['/wp-login.php','cms'],['/admin/','admin'],['/old.css','asset']])
     assert.equal(missingKind(path),kind);
   assert.equal(await send({type:'missing',kind:'config'}),204);
   assert.equal(await send({type:'missing',kind:'cms'},{'Sec-GPC':'1'}),204);
@@ -345,4 +346,53 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   const t2=(await read('all','days=7')).toolEvidence.find(r=>r.tool==='atip');
   assert.deepEqual([t2.activeDays,t2.busiestDay,t2.opens],[3,2,4]);
   assert.doesNotMatch(JSON.stringify(now),/NewExampleSpider|192\.0\.2\./);
+});
+
+test('every missing-page group survives minute expiry separately from views and API errors',async t=>{
+  const {send,read,sql}=setup(t);
+  await send();
+  for(const kind of missingKinds.keys())assert.equal(await send({type:'missing',kind}),204);
+  assert.equal(await send({type:'missing',kind:'/private-url?token=secret'}),400);
+  assert.equal(await send({type:'missing',kind:'hidden'},{DNT:'1'}),204);
+  t.mock.timers.tick(60000);
+  const recent=await read('all','hours=12');
+  const kinds=[...missingKinds.values(),'Rejected event'].sort();
+  assert.equal(recent.totalViews,1);
+  assert.ok(serviceKinds.has('Rejected event'));
+  assert.deepEqual(recent.diagnostics.anomalies.map(r=>r.kind).sort(),kinds);
+  for (const mode of ['all','opens','clear']) {
+    const report=await read(mode,'days=7');
+    assert.equal(report.requestsBegan,'2026-12-24T07:00:00.000Z');
+    assert.equal(report.totalViews,1);
+    assert.deepEqual(report.requestDays.map(r=>r.kind).sort(),kinds);
+    assert.ok(report.requestDays.every(r=>r.day==='2026-12-24' && r.views===1));
+  }
+  t.mock.timers.tick(49*3600000);
+  assert.equal((await read('all','hours=48')).diagnostics.anomalies.length,0);
+  assert.equal((await read('all','days=1')).requestDays.length,0);
+  assert.deepEqual((await read('all','days=7')).requestDays.map(r=>r.kind).sort(),kinds);
+  const saved=sql.prepare('SELECT * FROM unusual_days').all();
+  assert.doesNotMatch(JSON.stringify(saved),/private-url|token|secret|192\.0\.2|confidential/);
+});
+
+test('first daily request report imports available legacy minutes once, including overlapping live counts',async t=>{
+  const {send,read,sql,env}=setup(t);
+  t.mock.method(globalThis,'fetch',async()=>new Response('',{status:503}));
+  await send();
+  await send({type:'missing',kind:'page'});
+  sql.exec('DROP TABLE unusual_days');
+  const old=Math.floor(Date.now()/60000);
+  sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · missing asset',7)").run(old-600);
+  sql.prepare("INSERT INTO unusual_minutes VALUES(?,'404 · CMS path',8)").run(old-3000);
+  t.mock.timers.tick(60000);
+  await send({type:'missing',kind:'page'});
+  await worker.scheduled({cron:'*/15 * * * *'},env);
+  for(let i=0;i<2;i++){
+    const report=await read('all','days=7');
+    assert.equal(report.requestsBegan,'2026-12-23T21:00:00.000Z');
+    assert.deepEqual(report.requestDays.map(r=>[r.day,r.kind,r.views]),[
+      ['2026-12-24','404 · missing page',2],['2026-12-23','404 · missing asset',7]]);
+  }
+  await send({type:'missing',kind:'page'});
+  assert.equal((await read('all','days=1')).requestDays[0].views,3);
 });

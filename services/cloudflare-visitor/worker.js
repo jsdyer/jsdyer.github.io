@@ -4041,6 +4041,64 @@ function browserFamily(request) {
   ]))if(test.test(ua))return name;
   return 'Other';
 }
+// Shared with the generated visitor Worker. Keep the stored display labels
+// stable so older minute, incident and daily counts remain comparable.
+const missingKinds=new Map([
+  ['page','404 · missing page'],['asset','404 · missing asset'],
+  ['config','404 · configuration path'],['cms','404 · CMS path'],['admin','404 · admin path'],
+  ['repository','404 · version control'],['hidden','404 · hidden path'],
+  ['backup','404 · backup or dump'],['script','404 · server script'],
+  ['api','404 · API path'],['data','404 · data or document'],
+  ['discovery','404 · site discovery'],['malformed','404 · malformed path']
+]);
+const serviceKinds=new Set(['Worker error','Rate limited','Rejected event origin',
+  'Oversized event','Rejected event','Unknown route','Unsupported method']);
+
+// Daily counts by fixed category, separate from visits. No request value
+// other than an approved label is written to either table.
+const requestDaySchema=`CREATE TABLE IF NOT EXISTS unusual_days (
+  day TEXT NOT NULL,kind TEXT NOT NULL,views INTEGER NOT NULL,
+  PRIMARY KEY(day,kind)) WITHOUT ROWID`;
+const requestStartSchema='CREATE TABLE IF NOT EXISTS unusual_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)';
+const requestKinds=new Set([...missingKinds.values(),...serviceKinds]);
+async function recordUnusual(db,now,kind) {
+  if(!requestKinds.has(kind))return;
+  const minute=Math.floor(now.getTime()/minuteMs);
+  await db.batch([db.prepare(unusualSchema),db.prepare(requestDaySchema),
+    db.prepare('DELETE FROM unusual_minutes WHERE minute<?').bind(minute-retentionMinutes),
+    db.prepare(`INSERT INTO unusual_minutes(minute,kind,views) VALUES(?,?,1)
+      ON CONFLICT(minute,kind) DO UPDATE SET views=views+1`).bind(minute,kind),
+    db.prepare(`INSERT INTO unusual_days(day,kind,views) VALUES(?,?,1)
+      ON CONFLICT(day,kind) DO UPDATE SET views=views+1`).bind(dayOf(now),kind)]);
+}
+
+// Catch up once, while the oldest observations are still in the minute
+// buffer. Reconcile overlapping live writes by taking the larger total.
+// The start marker and import commit together. No historical reclassification.
+async function requestHistory(db,minute,start=null,end=null) {
+  const read=db.prepare('SELECT first_minute FROM unusual_start WHERE id=1');
+  const daily=start===null?[]:[db.prepare(`SELECT day,kind,views FROM unusual_days
+    WHERE day BETWEEN ? AND ? ORDER BY day DESC,views DESC,kind`).bind(start,end)];
+  let results=await db.batch([db.prepare(requestDaySchema),db.prepare(requestStartSchema),read,...daily]);
+  if(!results[2].results.length){
+    const oldest=minute-retentionMinutes;
+    results=await db.batch([db.prepare(unusualSchema),
+      db.prepare(`INSERT INTO unusual_days(day,kind,views)
+        SELECT date(minute*60,'unixepoch'),kind,sum(views) FROM unusual_minutes
+        WHERE minute>=? AND kind IN (SELECT value FROM json_each(?))
+        GROUP BY 1,2
+        ON CONFLICT(day,kind) DO UPDATE SET views=MAX(unusual_days.views,excluded.views)`)
+        .bind(oldest,JSON.stringify([...requestKinds])),
+      db.prepare(`INSERT OR IGNORE INTO unusual_start(id,first_minute)
+        SELECT 1,coalesce(min(minute),?) FROM unusual_minutes WHERE minute>=?`).bind(minute,oldest),
+      read,...daily]);
+  }
+  if(!daily.length)return;
+  const began=results.at(-2).results[0].first_minute;
+  return {requestsBegan:new Date(began*minuteMs).toISOString(),
+    requestDays:results.at(-1).results.filter(row=>requestKinds.has(row.kind))};
+}
+
 // For private aggregate reports only. This describes a declaration, never a verdict.
 // Order matters: a crawler can also claim Chrome, Safari and a script library.
 const agentProducts=new Map(`
@@ -4671,8 +4729,6 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   }
   return batch;
 }
-const missingKinds=new Map([['page','404 · missing page'],['asset','404 · missing asset'],
-  ['config','404 · configuration path'],['cms','404 · CMS path'],['admin','404 · admin path']]);
 function unusualRequest(route,code) {
   if(code>=500)return 'Worker error';
   if(code===429)return 'Rate limited';
@@ -4680,13 +4736,6 @@ function unusualRequest(route,code) {
   if(code===404)return 'Unknown route';
   if(code===405)return 'Unsupported method';
   return null;
-}
-async function recordUnusual(db,now,kind) {
-  const minute=Math.floor(now.getTime()/minuteMs);
-  await db.batch([db.prepare(unusualSchema),
-    db.prepare('DELETE FROM unusual_minutes WHERE minute<?').bind(minute-retentionMinutes),
-    db.prepare(`INSERT INTO unusual_minutes(minute,kind,views) VALUES(?,?,1)
-      ON CONFLICT(minute,kind) DO UPDATE SET views=views+1`).bind(minute,kind)]);
 }
 async function supplementalEvent(db,request,secret,input,now){
   if(!secret)return {status:204};
@@ -4975,6 +5024,7 @@ async function stats(db,url,now,secret) {
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries)
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
   Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
+  if(!rolling)Object.assign(extra,await requestHistory(db,minute,start,end).catch(()=>({requestDays:null})));
   extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
   if(extra.diagnostics){
     extra.diagnostics.bursts=extra.minuteTotals||[];
@@ -5246,7 +5296,8 @@ export default {
   async scheduled(event,env) {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
-    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute)]);
+    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
+      requestHistory(env.DB,minute)]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

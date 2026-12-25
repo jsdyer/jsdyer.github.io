@@ -1,5 +1,6 @@
 // Owner-only aggregate diagnostics. Compare the selected slice with the
 // corresponding graph bin. Never assign gaps to networks or devices.
+import {missingKinds,serviceKinds} from './request-kinds.mjs';
 import {isAutomationFamily} from './audience.mjs';
 import {filterLabel,modeOf} from './traffic-filter.mjs';
 
@@ -14,9 +15,7 @@ const asnName = asn => asn===-1 ? 'Other networks combined' : asn===0 ? 'No ASN 
 const networks = new Map([['access','Broadband or mobile'],['cloud','Cloud or hosting'],
   ['unknown','Network unavailable'],['other','Unclassified network'],['remaining','Outside the leading 100']]);
 const browsers = new Set(['Headless','Chrome','Safari','Firefox','Edge','Samsung Internet','Opera','Other','Unknown']);
-const unusual = new Set(['Worker error','Rate limited','Rejected event origin','Oversized event','Rejected event',
-  'Unknown route','Unsupported method','404 · missing page','404 · missing asset','404 · configuration path',
-  '404 · CMS path','404 · admin path']);
+const browserKinds = new Set(missingKinds.values());
 const reason = value => value==='clear' || text(value) && isAutomationFamily(value.replace(/^Verified bot · /,''));
 const navigation = new Map([['navigate','Navigation'],['history','Back or forward'],['reload','Reload'],['unknown','Unknown navigation']]);
 const sort = (a,b)=>b.views-a.views || a.label.localeCompare(b.label,'en-CA');
@@ -113,6 +112,83 @@ export function renderNetworks(target,m) {
   box.addEventListener('toggle',()=>{if (box.open) void addNames(list,rows);},{once:true});
 }
 
+// These two independent feeds can include reports even when the selected
+// traffic filter leaves no views. Dates are inclusive, minute windows half-open.
+export function requestReport(m,first,width) {
+  const hourly=Boolean(m.hours);
+  const rows=hourly?m.diagnostics?.anomalies:m.requestDays;
+  const start=Date.parse(m.from)/60000;
+  const end=Date.parse(m.through)/60000+(hourly?0:1440);
+  if (!Array.isArray(rows) || !valid(start) || !valid(end) || start>=end) return null;
+  const seen=new Set();
+  for (const r of rows) {
+    if (!valid(r?.views) || !r.views || !(browserKinds.has(r.kind) || serviceKinds.has(r.kind))) return null;
+    if (!hourly && (typeof r.day!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.day))) return null;
+    const at=hourly?r.minute:Date.parse(r.day)/60000;
+    if (!valid(at) || at<start || at>=end || (!hourly && new Date(at*60000).toISOString().slice(0,10)!==r.day)) return null;
+    const key=at+'|'+r.kind;
+    if (seen.has(key)) return null;
+    seen.add(key);
+  }
+  const selected=first===undefined?rows:rows.filter(r=>r.minute>=first && r.minute<first+width);
+  const kinds=grouped(selected,r=>r.kind);
+  if (!valid(sum(kinds))) return null;
+  const missing=kinds.filter(r=>browserKinds.has(r.code));
+  const errors=kinds.filter(r=>serviceKinds.has(r.code));
+  const days=[];
+  if (!hourly) {
+    const byDay=new Map();
+    for (const r of rows) {
+      if (!byDay.has(r.day)) byDay.set(r.day,{label:r.day,views:0,missing:0,errors:0});
+      const day=byDay.get(r.day);
+      day.views+=r.views;
+      day[browserKinds.has(r.kind)?'missing':'errors']+=r.views;
+    }
+    days.push(...byDay.values());
+    days.sort((a,b)=>b.label.localeCompare(a.label));
+  }
+  return {kinds,missing,errors,days};
+}
+
+function requestGroups(target,{missing,errors,days}) {
+  target.append(el('p','These reports are separate from pageviews. Traffic filters leave both totals unchanged.'));
+  const groups=el('div',undefined,'request-groups');
+  for (const [name,rows,note] of [
+    ['Browser 404 reports',missing,'A missing page normally sends a report through JavaScript. Requests that skip the script go unseen here. Older reports use broader categories.'],
+    ['Visitor API errors',errors,'Requests the counting service rejected or could not serve, including rate limits.']
+  ]) {
+    const part=el('div');
+    part.append(el('h4',name+' · '+n(sum(rows))),el('small',note));
+    if (rows.length) part.append(bars(rows));
+    groups.append(part);
+  }
+  target.append(groups,el('small','We keep categories without the requested paths. A broken link or a scanner can produce the same report. These counts alone cannot establish intent.'));
+  if (days.length>1) {
+    const list=el('details');
+    list.append(el('summary','Days with reports · UTC'),bars(days.map(day=>({
+      ...day,note:n(day.missing)+' browser 404 · '+n(day.errors)+' API'
+    }))));
+    target.append(list);
+  }
+}
+
+export function renderRequests(target,m) {
+  const box=el('details',undefined,'traffic-detail request-report');
+  const head=el('summary','Missing pages and API errors');
+  box.append(head);
+  target.append(box);
+  const data=requestReport(m);
+  const began=Date.parse(m.hours?m.diagnostics?.began:m.requestsBegan)/60000;
+  if (!data || (!data.kinds.length && !valid(began))) {
+    head.append(el('small','No request data available for this period.'));
+    return;
+  }
+  head.append(el('small',units(sum(data.missing),'browser 404 report')+' · '+units(sum(data.errors),'API error')+' · All traffic'));
+  if (!m.hours && valid(began) && began>Date.parse(m.from)/60000)
+    box.append(el('small','Partial period · Available history starts '+stamp(began)+' UTC.'));
+  requestGroups(box,data);
+}
+
 function matches(r,mode) {
   return mode==='all' || (r.reason==='clear' && (mode==='clear' || r.nav==='navigate' || r.nav==='history'));
 }
@@ -138,9 +214,8 @@ export function detailSlice(m,first,width,expected) {
   }
   const covered=sum(included);
   if (covered>(expected??0) || sum(d.rows)>(m.screening?.recorded??m.totalViews)) return null;
-  const anomalies=Array.isArray(d.anomalies) && d.anomalies.every(r=>good(r) && unusual.has(r.kind))
-    ? grouped(d.anomalies.filter(inRange),r=>r.kind) : null;
-  return {included,excluded,covered,anomalies,expected,first,width,truncated:d.truncated};
+  const requests=requestReport(m,first,width);
+  return {included,excluded,covered,anomalies:requests?.kinds??null,requests,expected,first,width,truncated:d.truncated};
 }
 
 // Reach estimates refer to one complete minute across tools. Never sum them
@@ -260,7 +335,7 @@ export function inspectSpikes(target,m,rows,report,width) {
       output.append(el('p','Traffic details are incomplete or inconsistent. Refresh the report to compare again.'));
       return;
     }
-    const {included,excluded,covered,anomalies}=data;
+    const {included,excluded,covered,requests}=data;
     output.append(el('p',expected===null?'The graph has no coverage here.':
       n(covered)+' of '+units(expected,'view')+' in the chart have browser and network details.'),
       el('small',(d.began?'Details began '+stamp(Date.parse(d.began)/60000)+' UTC. ':'No browser or network readings yet. ')+
@@ -294,11 +369,9 @@ export function inspectSpikes(target,m,rows,report,width) {
       show();
       output.append(comparison,el('small','These controls change only this comparison. Changing the main traffic filter also updates rankings, reach and exports.'));
     }
-    if (anomalies && (anomalies.length || first+span>Date.parse(d.began)/60000)) {
-      output.append(el('h4','Unusual requests · all traffic'),
-        el('small','Separate from views. These counts cover reported missing pages and requests the visitor service rejected or could not serve. They do not identify visitors or explain a spike by themselves.'));
-      if (anomalies.length) output.append(bars(anomalies));
-      else output.append(el('p','No unusual requests reported in this interval.'));
+    if (requests && (requests.kinds.length || first+span>Date.parse(d.began)/60000)) {
+      output.append(el('h4','Missing pages and API errors · All traffic'));
+      requestGroups(output,requests);
     }
   }
   range.onchange=draw;

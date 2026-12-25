@@ -943,8 +943,6 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   }
   return batch;
 }
-const missingKinds=new Map([['page','404 · missing page'],['asset','404 · missing asset'],
-  ['config','404 · configuration path'],['cms','404 · CMS path'],['admin','404 · admin path']]);
 function unusualRequest(route,code) {
   if(code>=500)return 'Worker error';
   if(code===429)return 'Rate limited';
@@ -952,13 +950,6 @@ function unusualRequest(route,code) {
   if(code===404)return 'Unknown route';
   if(code===405)return 'Unsupported method';
   return null;
-}
-async function recordUnusual(db,now,kind) {
-  const minute=Math.floor(now.getTime()/minuteMs);
-  await db.batch([db.prepare(unusualSchema),
-    db.prepare('DELETE FROM unusual_minutes WHERE minute<?').bind(minute-retentionMinutes),
-    db.prepare(`INSERT INTO unusual_minutes(minute,kind,views) VALUES(?,?,1)
-      ON CONFLICT(minute,kind) DO UPDATE SET views=views+1`).bind(minute,kind)]);
 }
 async function supplementalEvent(db,request,secret,input,now){
   if(!secret)return {status:204};
@@ -1247,6 +1238,7 @@ async function stats(db,url,now,secret) {
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries)
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
   Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
+  if(!rolling)Object.assign(extra,await requestHistory(db,minute,start,end).catch(()=>({requestDays:null})));
   extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
   if(extra.diagnostics){
     extra.diagnostics.bursts=extra.minuteTotals||[];
@@ -1518,7 +1510,8 @@ export default {
   async scheduled(event,env) {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
-    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute)]);
+    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
+      requestHistory(env.DB,minute)]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

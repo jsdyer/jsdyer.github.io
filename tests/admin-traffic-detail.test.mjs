@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {asnReport,detailSlice,busyMinutes} from '../admin/traffic-detail.mjs';
+import {missingKinds,serviceKinds} from '../admin/request-kinds.mjs';
+import {asnReport,detailSlice,busyMinutes,requestReport} from '../admin/traffic-detail.mjs';
 import {filterLabel,modeOf,matchesFilter,trafficSelection} from '../admin/traffic-filter.mjs';
 import {toolTraffic,orderTraffic,trafficFields} from '../admin/tool-traffic.mjs';
 import {rankingCsv} from '../admin/traffic-export.mjs';
@@ -101,4 +102,37 @@ test('a dashboard selection updates both controls and resets for a new owner ses
   assert.equal(count,2);
   trafficSelection({availableFilters:['clear','opens']})(a,new AbortController().signal,()=>{});
   assert.equal(a.value,'clear');
+});
+
+test('the overview and spike inspector separate browser reports from service failures without relying on pageviews',()=>{
+  const anomalies=[...missingKinds.values(),...serviceKinds].map((kind,i)=>({minute:start+i,kind,views:i+1}));
+  const data={...metrics,totalViews:0,diagnostics:{...diagnostics,rows:[],anomalies}};
+  const report=requestReport(data);
+  assert.equal(report.missing.length,missingKinds.size);
+  assert.equal(report.errors.length,serviceKinds.size);
+  assert.deepEqual(requestReport({...data,screening:null}),report);
+  const slice=detailSlice(data,start+missingKinds.size-1,2,0);
+  assert.equal(slice.requests.missing.length,1);
+  assert.equal(slice.requests.errors.length,1);
+  assert.deepEqual(slice.anomalies,slice.requests.kinds);
+  for (const patch of [{minute:start-1},{minute:start+60},{views:0},{kind:'/private'}]) {
+    const bad={...data,diagnostics:{...data.diagnostics,anomalies:[{...anomalies[0],...patch}]}};
+    assert.equal(requestReport(bad),null);
+    assert.equal(detailSlice(bad,start,5,0).anomalies,null);
+  }
+});
+
+test('daily request reports include the end date and keep older grouped categories without exposing raw paths',()=>{
+  const day='2026-12-24';
+  const first={day,kind:'404 · configuration path',views:2};
+  const report={from:day,through:'2026-12-25',requestsBegan:from,totalViews:0,
+    requestDays:[first,{day,kind:'Unknown route',views:1},{day:'2026-12-25',kind:'404 · hidden path',views:3}]};
+  assert.deepEqual(requestReport(report).days,[
+    {label:'2026-12-25',views:3,missing:3,errors:0},
+    {label:day,views:3,missing:2,errors:1}
+  ]);
+  assert.deepEqual(requestReport({...report,requestDays:[]}).kinds,[]);
+  for (const requestDays of [null,[first,first],[{...first,kind:'404 · /private'}],
+    [{...first,day:'2026-12-26'}],[{...first,day:'2026-12-23'}],[{...first,day:from}]])
+    assert.equal(requestReport({...report,requestDays}),null);
 });

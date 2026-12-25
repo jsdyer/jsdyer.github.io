@@ -53,11 +53,11 @@ export function reportGuide(section) {
   grid.className='report-history';
   const daily=add(grid,'div');
   add(daily,'h4','Saved by day');
-  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks.');
+  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks. Overview shows separate daily counts of missing pages and visitor API errors by category.');
   add(daily,'p','Pick a period of up to 365 days. Each measure starts on its own launch date. A day starts at midnight UTC.');
   const recent=add(grid,'div');
   add(recent,'h4','48-hour buffer');
-  add(recent,'p','Minute charts, estimated network addresses, unusual request counts and the breakdown of a spike by tool, network, browser and type of visit.');
+  add(recent,'p','Minute charts, estimated network addresses, missing pages and API errors by minute, and the breakdown of a spike by tool, network, browser and type of visit.');
   add(recent,'p','The buffer gives the scanner time to catch up if it misses a run. Routine detail expires as each minute ages. Daily totals remain.');
   const kept=add(section,'p');
   const cases=add(kept,'a','The private incident archive');

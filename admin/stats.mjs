@@ -2,7 +2,7 @@ import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
 import {renderAudience} from './audience.mjs';
 import {renderCountryMap} from './country-map.mjs';
-import {renderNetworks, inspectSpikes} from './traffic-detail.mjs';
+import {renderNetworks, renderRequests, inspectSpikes} from './traffic-detail.mjs';
 import {renderSignals} from './signals.mjs';
 import {reportGuide, reportNavigation, reports as views} from './report-guide.mjs';
 import {renderReferrals} from './referrals.mjs';
@@ -916,6 +916,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives and matches the chosen filter. Filtered opens exclude reloads. Same-tool repeats can include later visits and different people on a shared connection. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       overview.append(counting);
+      renderRequests(overview,metrics);
       if(!metrics.hours) {
         const start=button("Inspect the last 12 hours");
         start.onclick=()=>{period.value="12h";selectPeriod();period.focus();};
