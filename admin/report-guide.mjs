@@ -36,12 +36,21 @@ export function reportGuide(section) {
   }
   const intro=add(section,'p');
   add(intro,'strong','You don’t have to check in to save daily totals. ');
-  intro.append('The counter saves them automatically. A background job saves unusual bursts automatically, even if you never open Admin.');
+  intro.append('The counter also saves unusual bursts automatically, even if you never open Admin.');
+  add(section,'h4','Why are there three view counts?');
+  const counters=add(section,'dl');
+  add(counters,'dt','Filtered opens');
+  add(counters,'dd','The homepage number. It excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown.');
+  add(counters,'dt','Filtered pageviews');
+  add(counters,'dd','Choose “Exclude detected automation” to include refreshes and other loads without a known navigation type. Detected bots are still excluded.');
+  add(counters,'dt','All recorded views');
+  add(counters,'dd','Every pageview recorded by the counter, including detected bots, refreshes and older views that predate screening.');
+  add(section,'p','For example, opening a tool and refreshing it twice gives 1 filtered open and 3 pageviews in each of the other two counts, assuming all three loads arrive, have a known navigation type and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
   const grid=add(section,'div');
   grid.className='report-history';
   const daily=add(grid,'div');
   add(daily,'h4','Saved by day');
-  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions and signs of automation. We also keep separate totals for software names and major versions, referrers, countries and networks.');
+  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks.');
   add(daily,'p','Pick a period of up to 365 days. Each measure starts on its own launch date. A day starts at midnight UTC.');
   const recent=add(grid,'div');
   add(recent,'h4','48-hour buffer');
@@ -58,14 +67,15 @@ export function reportGuide(section) {
   add(section,'h4','What do the numbers mean?');
   const entries=add(section,'dl');
   for (const [name,detail] of [
-    ['Filtered opens','A page opened without a recognised bot signal. We leave out refreshes and loads where the browser didn’t say how the page opened. A return by back or forward can count.'],
     ['First interaction','The first tap, mouse press or key press reported on an eligible tool page within 30 minutes. A reader can find an answer without touching anything. A script can mimic a click.'],
     ['Estimated IPs','An estimate of distinct network addresses. People on the same Wi-Fi can share one. One person can use several. We keep combined counters without saving exact addresses.'],
     ['Network (ASN)','An autonomous system number identifies a network, such as an internet provider or a hosting company. It can serve many customers.'],
     ['User agent','The software name a browser or program reports. We check the full text for signs of automation, keep a recognised product and major version such as Googlebot/2 when available and discard the text. These names can be imitated.'],
+    ['Crawler network check','We compare the connection with the address list published for the claimed crawler name when available. A match supports the claim but cannot establish who sent the request or why. Cloudflare’s separate bot signal can recognise automation without confirming the name.'],
     ['Referrer','The last site the browser shared before a page opened. We count by day across CoolCode, so a site name can’t explain a particular tool or minute.']
   ]) {
     add(entries,'dt',name);
     add(entries,'dd',detail);
   }
+  add(section,'a','See crawler checks under User agents').href='#user-agents';
 }

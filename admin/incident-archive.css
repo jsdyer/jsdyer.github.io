@@ -68,3 +68,8 @@
   .ia-plot i, .ia-chart figcaption span::before { forced-color-adjust:none }
   .ia-plot .ia-current { outline:2px solid Highlight }
 }
+.ia-detail { container-type:inline-size }
+.ia-detail .ia-checks {
+  margin:.55rem 0 .2rem; text-align:left; border-color:#a7cabc; color:#145546; background:#e5f5ee
+}
+.ia-detail .ia-checks:hover { background:#d3ece2 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {incidentCsv,incidentGroups,incidentMinutes} from '../admin/incident-archive.mjs';
+import {incidentChecks,incidentCsv,incidentGroups,incidentMinutes} from '../admin/incident-archive.mjs';
 
 const t = Date.parse('2026-11-18T23:59Z')/60000;
 const count = (label,views)=>({label,views});
@@ -23,6 +23,23 @@ test('incident timeline restores quiet minutes without inferring reach, flags or
   assert.deepEqual(incidentGroups(rows,'agents'),[count('Googlebot/2',7),count('Safari/19',2)]);
   assert.deepEqual(incidentGroups([rows[2]],'agents'),[]);
   assert.deepEqual(incidentGroups([row,row],'networks'),[count('AS852',14),count('Unknown',4)]);
+});
+
+test('network checks stay with the incident and minute, and grouped results have no inferred outcome',()=>{
+  const checks=[count('Googlebot · match',4),count('OAI-SearchBot · outside',2),count('Others combined',1)];
+  const rows=incidentMinutes({item,minutes:[{...row,checks},last]});
+  assert.deepEqual(rows.map(r=>r.checks),[checks,[],[]]);
+  assert.deepEqual(incidentGroups([last],'checks'),[]);
+  const report=incidentChecks(incidentGroups(rows,'checks'));
+  assert.deepEqual([report.reported,report.pooled,report.matched,report.compared],[6,1,4,6]);
+  assert.equal(report.rows[0].family,'Googlebot');
+  const csv=incidentCsv(item,rows);
+  assert.match(csv,/Crawler network checks/);
+  assert.match(csv,/Googlebot · match \(4\) \| OAI-SearchBot · outside \(2\) \| Others combined \(1\)/);
+  for(const bad of [null,[null],[count('Unknown name · match',1)],[count('Googlebot · verified',1)],
+    [count('Googlebot · match',10)],[checks[0],checks[0]],[checks[2],checks[2]]]){
+    assert.equal(incidentMinutes({item,minutes:[{...row,checks:bad},last]}),null);
+  }
 });
 
 test('mismatched, invalid or overlapping minute records are unavailable',()=>{

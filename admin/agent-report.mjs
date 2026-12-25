@@ -1,4 +1,5 @@
 import {filterLabel,modeOf} from './traffic-filter.mjs';
+import {isAutomationFamily} from './audience.mjs';
 
 const grouped='Other products combined';
 const n=value=>value.toLocaleString('en-CA');
@@ -48,6 +49,112 @@ function el(tag,text,cls) {
   return node;
 }
 
+const outcomes=new Map([
+  ['match','On list'],['outside','Outside list'],['unavailable','Unavailable'],['unsupported','Unsupported']
+]);
+
+// One outcome per reported crawler load. Only the first two outcomes used a
+// source list. This series is independent of filtered traffic and software rows.
+export function crawlerReport(rows) {
+  if (!Array.isArray(rows))return null;
+  const families=new Map();
+  let reported=0,compared=0,matched=0;
+  for(const r of rows) {
+    if(!isAutomationFamily(r?.family) || !outcomes.has(r.status) || !valid(r.views) || !r.views) return null;
+    const {family,status,views}=r;
+    if (!families.has(family)) families.set(family,{family,total:0,match:0,outside:0,unavailable:0,unsupported:0});
+    const item=families.get(family);
+    if (item[status]) return null;
+    item[status]=views;
+    item.total+=views;
+    reported+=views;
+    if (status==='match'||status==='outside') compared+=views;
+    if (status==='match') matched+=views;
+  }
+  if(!valid(reported))return null;
+  return {reported,compared,matched,rows:[...families.values()].sort((a,b)=>
+    b.total-a.total||a.family.localeCompare(b.family,'en-CA'))};
+}
+
+export function renderCrawlerRows(box,{reported,compared,matched,rows}) {
+  const summary=el('p',null,'ua-verdict');
+  summary.append(el('strong',compared ? n(matched)+' of '+n(compared)+' checked '+(compared===1?'load':'loads')+
+    ' came from a listed address.' : 'No addresses could be checked.'),
+    el('span',' Crawler claims · '+n(reported)+'. Unchecked · '+n(reported-compared)+'.'));
+  const table=el('table',null,'ua-check-table');
+  table.setAttribute('aria-label','Network check results by reported crawler name');
+  const header=el('thead'),heading=el('tr'),body=el('tbody');
+  for (const text of ['Crawler name','Loads',...outcomes.values()]) {
+    const th=el('th',text);
+    th.scope='col';
+    heading.append(th);
+  }
+  header.append(heading);
+  for(const r of rows) {
+    const tr=el('tr'),th=el('th',r.family);
+    th.scope='row';
+    tr.append(th);
+    for(const [key,text] of [['total','Loads'],...outcomes]) {
+      const td=el('td',n(r[key]));
+      td.setAttribute('data-heading',text);
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  table.append(header,body);
+  const guide=el('details');
+  guide.append(el('summary','How to read the checks'),
+    el('p','On list means the connection used an address published for that crawler. A match supports its claim but cannot establish who sent the request or why. Outside list means the address was absent. Lists can change, so this alone cannot prove impersonation.'),
+    el('p','Unavailable means the counter lacked a usable address or current list. Unsupported means CoolCode has no check for that name.'),
+    el('p','Cloudflare’s separate verified bot signal can recognise a bot without confirming the particular name it claims. We keep totals without saving the addresses.'));
+  box.append(summary,table,guide);
+}
+
+const checkDate=value=>typeof value==='string' && Number.isFinite(Date.parse(value))
+  ? new Date(value).toISOString().slice(0,16).replace('T',' ') : '';
+
+// Only allowlisted family names, counts, scope and normalized dates leave
+// this panel. Do not serialize API objects or mix in the main traffic filter.
+export function crawlerCsv(metrics) {
+  const report=crawlerReport(metrics.crawlerChecks);
+  const began=checkDate(metrics.crawlerChecksBegan);
+  if(!report?.reported || !began)return '';
+  const lines=[['Crawler name','Loads',...outcomes.values(),'From UTC',
+    metrics.hours?'Until UTC (exclusive)':'Through UTC date (inclusive)','Checks began UTC','Scope']];
+  for(const row of report.rows)lines.push([row.family,row.total,...[...outcomes.keys()].map(key=>row[key]),
+    checkDate(metrics.from),checkDate(metrics.through).slice(0,metrics.hours?16:10),began,'All recorded crawler claims across CoolCode']);
+  return lines.map(line=>line.join(',')).join('\r\n')+'\r\n';
+}
+
+function sitewideChecks(root,metrics,period) {
+  const box=el('div',null,'ua-checks');
+  const heading=el('div',null,'ua-heading');
+  heading.append(el('h4','Crawler network checks'),el('span',['All recorded views',period].filter(Boolean).join(' · ')));
+  box.append(heading,el('p','When software claims a crawler name, does its connection match the address list published for that crawler?'),
+    el('p','Includes claims on site pages and tools, even those excluded by the traffic filter. Searching the user agent list does not change these counts.','ua-scope'));
+  const report=crawlerReport(metrics.crawlerChecks);
+  const began=checkDate(metrics.crawlerChecksBegan);
+  if(!report || !began) {
+    box.append(el('p','Network check data is unavailable. Earlier crawler names cannot be checked retroactively.'));
+  } else {
+    if (report.reported) {
+      renderCrawlerRows(box,report);
+      const download=el('button','Download crawler checks CSV');
+      download.type='button';
+      download.onclick=()=>{
+        const file=new Blob(['\uFEFF',crawlerCsv(metrics)],{type:'text/csv;charset=utf-8'});
+        const a=el('a');
+        a.href=URL.createObjectURL(file);
+        a.download='coolcode-crawler-checks-'+checkDate(metrics.through).slice(0,10)+'.csv';
+        try { a.click(); } finally { setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+      };
+      box.append(download);
+    } else box.append(el('p','No crawler claims were recorded by these checks during this period.'));
+    box.append(el('small','Checks began '+began+' UTC. Earlier loads have no result.'));
+  }
+  root.append(box);
+}
+
 function ranking(panel,{rows,measured}) {
   const controls=el('div',null,'ua-controls');
   const find=el('input'), search=el('label','Find software ');
@@ -89,6 +196,7 @@ export function renderAgents(root,metrics) {
   const panel=el('div',null,'agent-report'), header=el('div',null,'ua-heading');
   const period=metrics.hours?'Last '+metrics.hours+(metrics.hours===1?' hour':' hours'):
     metrics.days===1?'Today (UTC)':metrics.days?'Last '+metrics.days+' days':'';
+  sitewideChecks(root,metrics,period);
   header.append(el('h4','User agents'),el('span',[filterLabel(mode),period].filter(Boolean).join(' · ')));
   panel.append(header,el('p','A user agent is how software describes itself. We keep the recognised name and major version when available, then discard the full description.'));
   const filter=el('p',mode==='all'?'“All recorded views” includes detected bots and refreshes.':

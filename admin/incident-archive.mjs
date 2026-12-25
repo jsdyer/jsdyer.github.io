@@ -1,5 +1,6 @@
 // Private, aggregate reports. Keep the selected incident in this tab only.
 // Sitewide context and per-incident numbers have independent coverage.
+import {crawlerReport,renderCrawlerRows} from './agent-report.mjs';
 const n = value => value.toLocaleString('en-CA');
 const units = (value, word) => n(value)+' '+word+(value===1?'':'s');
 const stamp = minute => new Date(minute*60000).toISOString().slice(0,16).replace('T',' ');
@@ -9,7 +10,8 @@ const total = rows => rows.reduce((v,r)=>v+r.views,0);
 const signals = ['measured','checked','verified','declared','automated'];
 const labels = {
   agents:'User agents', reasons:'Automation signals', browsers:'Browser families',
-  networks:'Networks (ASN)', navigation:'How pages opened', tools:'Tools', errors:'Unusual requests across the site'
+  networks:'Networks (ASN)', navigation:'How pages opened', tools:'Tools', errors:'Unusual requests across the site',
+  checks:'Crawler network checks'
 };
 const dimensions = Object.keys(labels);
 const title = (tool,tools) => tool==='*'?'Across tools':tool==='!'?'Unusual requests':
@@ -27,12 +29,16 @@ function validItem(item) {
 export function incidentMinutes({item,minutes}={}) {
   if (!validItem(item) || !Array.isArray(minutes) || !minutes.length) return null;
   const byTime = new Map();
-  for (const r of minutes) {
+  for (const entry of minutes) {
+    // Older snapshots have no check series. Missing checks are never inferred
+    // from the software names or Cloudflare's independent sitewide totals.
+    const r=entry?.checks===undefined?{...entry,checks:[]}:entry;
     if (!validCounts(r) || !time(r.minute) || r.minute<item.first || r.minute>item.last ||
         byTime.has(r.minute) || !count(r.allTools) ||
         !signals.every(key=>count(r.signals?.[key])) ||
         !dimensions.every(key=>Array.isArray(r[key]) && r[key].every(x=>typeof x?.label==='string' &&
           !!x.label && x.label.length<=160 && count(x.views) && x.views>0))) return null;
+    if (total(r.checks)>r.views || !incidentChecks(r.checks))return null;
     byTime.set(r.minute,r);
   }
   const sum = key => minutes.reduce((v,r)=>v+r[key],0);
@@ -48,8 +54,28 @@ export function incidentMinutes({item,minutes}={}) {
 
 export function incidentGroups(rows,key) {
   const sums = new Map();
-  for (const r of rows) for (const {label,views} of r[key]) sums.set(label,(sums.get(label)||0)+views);
+  for (const r of rows) for (const {label,views} of r[key]??[]) sums.set(label,(sums.get(label)||0)+views);
   return Array.from(sums,([label,views])=>({label,views})).sort((a,b)=>b.views-a.views || a.label.localeCompare(b.label));
+}
+
+export function incidentChecks(groups) {
+  if (!Array.isArray(groups)) return null;
+  const rows=[];
+  let pooled=0;
+  for (const entry of groups) {
+    if (typeof entry?.label!=='string') return null;
+    const {label,views}=entry;
+    if (label==='Others combined') {
+      if (pooled || !count(views) || !views)return null;
+      pooled=views;
+      continue;
+    }
+    const parts=label.split(' · ');
+    if (parts.length!==2)return null;
+    rows.push({family:parts[0],status:parts[1],views});
+  }
+  const report=crawlerReport(rows);
+  return report?{...report,pooled}:null;
 }
 
 // Export only named aggregate columns, never the server object. Label counts
@@ -67,7 +93,7 @@ export function incidentCsv(item,rows) {
   for (const row of rows) {
     data.push([item.tool,stamp(row.minute),row.views,row.screened,row.screened?row.flagged:null,row.estimate,
       row.allTools,...signals.map(key=>row.signals[key]),
-      ...dimensions.map(key=>row[key].map(r=>r.label+' ('+r.views+')').join(' | '))]);
+      ...dimensions.map(key=>(row[key]??[]).map(r=>r.label+' ('+r.views+')').join(' | '))]);
   }
   return data.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }
@@ -142,7 +168,15 @@ function breakdown(box,item,rows,tools) {
     const when=scope.value==='minute' ? stamp(rows[selected].minute)+' UTC' : 'Whole incident';
     const shown=total(data);
     body.replaceChildren(el('h5',labels[key]+' · '+when));
-    if (key==='errors') {
+    if (key==='checks') {
+      const report=incidentChecks(data);
+      if (!shown) body.append(el('p','No crawler checks were saved for this selection. The views may predate checks or have no reported crawler name.'));
+      if (report?.reported) {
+        body.append(el('p','These counts compare the connections in this selection with the address lists published for the claimed crawler names.'));
+        renderCrawlerRows(body,report);
+      }
+      if (report?.pooled) body.append(el('p',units(report.pooled,'additional load')+' grouped together without individual names or results.'));
+    } else if (key==='errors') {
       body.append(el('p',units(shown,'recorded request')+' across the site. This includes selected visitor service errors and missing pages reported by browsers. These requests are counted separately from pageviews.'));
     } else if (!total(group)) {
       body.append(el('p','No recorded views in this minute.'));
@@ -159,7 +193,19 @@ function breakdown(box,item,rows,tools) {
     if (key==='agents' && group.some(r=>r.flagged && r.reasons.length)) {
       body.append(el('small','Choose Automation signals to see why views were flagged.'));
     }
-    if (data.length) {
+    if (key!=='checks' && !unusual) {
+      const recorded=total(incidentGroups(group,'checks'));
+      if (recorded) {
+        const jump=button('Show crawler network checks · '+units(recorded,'claim'),()=>{
+          field.value='checks';
+          field.focus({preventScroll:true});
+          draw();
+        });
+        jump.className='ia-checks';
+        body.append(jump);
+      }
+    }
+    if (data.length && key!=='checks') {
       const list=el('ol',undefined,'ia-groups');
       for (const {label,views} of data) {
         const bar=el('i');
@@ -293,6 +339,7 @@ export function initializeIncidents(root,session,request,tools) {
   guide.append(el('summary','What gets saved and how do we recognise bots?'),
     el('p','In any five minutes, 10 views on one tool or on the combined site pages, 20 views across at least five tools, or 10 unusual requests trigger a record. Bursts that cross the hour appear in parts. Some records overlap, so avoid adding them together.'),
     el('p','The counter checks the user agent, the name a program reports, before discarding the full text. It also checks for browser automation and Cloudflare’s bot verdict when available. An unflagged view can still be automated.'),
+    el('p','Choose Crawler network checks under Compare by to see whether a connection matched the named crawler’s published address list. This uses only the selected incident or minute. The separate Cloudflare comparison covers all tools.'),
     el('p','The archive keeps grouped counts for these incidents. It stores no exact IPs. A shared address can represent several people. A network and a software name are separate totals.'));
   const status=el('p',undefined,'ia-status'), pages=el('div',undefined,'ia-head');
   status.setAttribute('role','status');

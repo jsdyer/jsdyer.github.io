@@ -108,6 +108,7 @@ function incidentSummary(piece,indices) {
       signals:{measured:signals.measured||0,checked:signals.checked||0,verified:signals.verified||0,
         declared:signals.declared||0,automated:signals.automated||0},
       agents:incidentCounts(byMinute('agents').filter(match),r=>r.label),
+      checks:incidentCounts(byMinute('checks').filter(match),r=>r.family+' · '+r.status),
       browsers:incidentCounts(evidence,r=>r.browser),reasons:incidentCounts(evidence,r=>r.reason),
       networks:incidentCounts(evidence,r=>r.asn?'AS'+r.asn:'Unknown'),
       navigation:incidentCounts(evidence,r=>r.nav),
@@ -125,7 +126,7 @@ function incidentSummary(piece,indices) {
 async function archiveTraffic(db,now) {
   const through=now-2,oldest=now-retentionMinutes;
   const setup=await db.batch([...incidentSchema.map(s=>db.prepare(s)),
-    db.prepare(agentSchema[0]),db.prepare('SELECT * FROM traffic_archive_state WHERE id=1')]);
+    db.prepare(agentSchema[0]),db.prepare(crawlerSchema[0]),db.prepare('SELECT * FROM traffic_archive_state WHERE id=1')]);
   const prior=setup.at(-1).results[0];
   if(prior && prior.through>=through)return;
   // Re-read the last open hour plus enough history for overlapping windows.
@@ -145,10 +146,11 @@ async function archiveTraffic(db,now) {
     select('minute,measured,checked,verified,declared,automated','automation_minutes'),
     select('minute,tool,asn,browser,reason,nav,views','detail_minutes'),
     select('minute,tool,label,raw AS views','agent_minutes'),
+    select('minute,tool,family,status,views','crawler_minutes'),
     select('minute,tool,measured,'+column+' AS bits','reach_minutes')
   ]);
-  const [loads,errors,signals,details,agents,reach]=batch.map(r=>r.results);
-  const indices=Object.fromEntries(Object.entries({loads,errors,signals,details,agents,reach})
+  const [loads,errors,signals,details,agents,checks,reach]=batch.map(r=>r.results);
+  const indices=Object.fromEntries(Object.entries({loads,errors,signals,details,agents,checks,reach})
     .map(([key,rows])=>[key,incidentIndex(rows)]));
   const pieces=incidentWindows(loads,errors,from);
   const records=pieces.map(piece=>incidentSummary(piece,indices));

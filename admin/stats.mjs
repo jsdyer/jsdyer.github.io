@@ -894,7 +894,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         const opens=modeOf(metrics)==="opens";
         box.append(el("strong",number.format(included)+(opens?" filtered opens":" pageviews without a recognised automation signal")),
           el("p",opens ? number.format(recorded)+" recorded · "+number.format(metrics.screening.flagged)+" flagged for automation · "+
-            number.format(metrics.screening.reloads)+" other reloads · "+number.format(recorded-measured)+" without navigation data. These three groups are excluded." :
+            number.format(metrics.screening.reloads)+" other reloads · "+number.format(recorded-measured)+" before open counting or without navigation data. These three groups are excluded." :
             number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
             number.format(measured-included)+" excluded · "+number.format(recorded-measured)+" unmeasured and left out."),
           el("p",(began?(opens?"Open counting":"Screening")+" began "+utc(began)+" UTC. ":"No screening data yet. ")+

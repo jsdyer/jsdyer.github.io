@@ -1,6 +1,6 @@
 # CoolCode visitor Worker
 
-`worker.template.js`, `agent-label.js`, `incident-archive.js`, `gateway.js`, `halifax-gateway.js`,
+`worker.template.js`, `agent-label.js`, `crawler-networks.js`, `incident-archive.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
 `planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.
 The two app-owned adapters record their upstream path and SHA-256 in
@@ -590,3 +590,20 @@ The first scheduled pass reads up to 48 hours of available counters. Subsequent 
 `traffic_incidents` stores private, permanent counts when five minutes contain at least 10 loads on one tool or combined site pages, 20 loads across at least five tools, or 10 unusual requests. Detection crosses UTC hour and day boundaries. A record holds up to one UTC hour of a burst. The first or last piece may therefore be below threshold. Incident and minute reach estimates require full coverage and use a single generation of rotating marks. The archive retains only scalar estimates. It stores separate minute tallies by software, browser, network, navigation, signal, tool or unusual request category, grouping after 40 values per dimension. No saved marks, exact IP addresses, visitor keys, URLs, countries or referrers. Signals measured across tools are context only. Raw counts never change due to an archive scan.
 
 Check that signed-out GET requests to `/admin/incidents` return 401. The owner list uses the same session check as stats and pages through 50 records with `before`. The `id` query selects one private record. Verify the newest scan in [Incident archive](https://coolcode.ca/admin/#incidents) and compare coverage with [User agents](https://coolcode.ca/admin/#user-agents). Keep records and exports private. Never seed production views to test the scanner.
+
+### Crawler network checks
+
+The visitor Worker checks the network of the counter report for an existing crawler declaration. The three traffic counts retain their definitions. The network result never grants access or changes classification. This cannot identify crawlers that never report a view. No individual request address is saved, passed to SQL, sent to a publisher or included in a report. Cloudflare’s optional verified bot verdict remains independent.
+
+The existing 15-minute scanner refreshes each public list when six hours have elapsed since a successful fetch. No visitor triggers a download. Only fixed HTTPS locations in [crawler-networks.js](crawler-networks.js) are used. The private crawler_lists table holds only the publishers’ public networks, edition text and download minute. Publisher creation dates may be much older than the most recent fetch. Failed or invalid downloads leave the last good edition intact. No edition is used 24 hours after its last successful retrieval. Review freshness with the following read-only query.
+
+```sql
+SELECT source, edition, datetime(fetched*60,'unixepoch') AS fetched_utc,
+       json_array_length(prefixes) AS ranges FROM crawler_lists ORDER BY source;
+```
+
+The 13 feeds cover [OpenAI](https://developers.openai.com/api/docs/bots) search, GPTBot and user fetches separately, [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) common and special crawlers separately, [Bingbot](https://www.bing.com/toolbox/bingbot.json), [Applebot](https://support.apple.com/en-us/119829), [Anthropic](https://claude.com/crawling/bots.json) shared by its three supported names, [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) search and user fetches separately, [Common Crawl](https://commoncrawl.org/ccbot), [DuckDuckBot](https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot) and [Amazonbot](https://developer.amazon.com/docs/amazonbot/amazonbot). Some operators share ranges between products. A matching range supports the source network only.
+
+Each eligible claim increments a family and outcome in crawler_days and temporarily in crawler_minutes by tool. A match and an outside result require a valid connection address and current list. A missing list or unusable address is unavailable. Missing product mappings are unsupported. Daily totals and selected private incident summaries persist. No historical labels are inferred. Robot Watch reads the grouped minute outcomes, publishes only complete reconciled counts and suppresses both counts if one would expose a group of one to nine.
+
+For a new list verify the official URL and actual schema, test exact product selection and both address families, and review the public family allowlists in Robot Watch. Run `node --test tests/crawler-networks.test.mjs tests/cloudflare-open-diagnostics.test.mjs tests/admin-agent-report.test.mjs tests/admin-incident-archive.test.mjs` after regeneration. Follow the content-only procedure and verify list freshness, the archive cursor and all three original totals. The independent Robot Watch collector also needs its own content-only deployment for any publication rule changes. No extra trigger or VPS change is needed.

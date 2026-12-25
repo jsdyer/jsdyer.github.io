@@ -232,3 +232,50 @@ test('cross-hour and sitewide bursts survive retries, no invented UA or missing-
   await worker.scheduled({},env);
   assert.deepEqual(all(),before);
 });
+
+test('crawler checks stay separate from counting and persist as anonymous incident and daily totals',async t=>{
+  const {sql,send,read,env}=setup(t);
+  const minute=Date.now()/60000;
+  const ua={'User-Agent':'OAI-SearchBot/1.2 https://example.test/hidden'};
+  const tick=async()=>worker.scheduled({cron:'*/15 * * * *'},env);
+  let broken=false;
+  await send({},ua); // cold cache
+  const calls=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    calls.push(url);
+    assert.ok(!JSON.stringify(options).includes('192.0.2.57'));
+    return Response.json({creationTime:'2026-01-01T00:00:00Z',
+      prefixes:broken?[]:[{ipv4Prefix:url.endsWith('/searchbot.json')?'192.0.2.0/24':'198.51.100.0/24'}]});
+  });
+  await tick();
+  assert.equal(new Set(calls).size,13);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM crawler_lists').get().n,13);
+  for(let i=0;i<10;i++)assert.equal(await send({},ua),204);
+  await send({},{'User-Agent':'GPTBot/2.0'});
+  await send({},{'User-Agent':'Bytespider'});
+  await send();
+  assert.equal(calls.length,13);
+  t.mock.timers.tick(4*60000);
+  await tick();
+  const all=await read('all');
+  assert.equal(all.totalViews,14);
+  assert.equal((await read('clear')).totalViews,1);
+  assert.equal((await read('opens')).totalViews,1);
+  assert.deepEqual(all.crawlerChecks.map(r=>[r.family,r.status,r.views]),[
+    ['Bytespider','unsupported',1],['GPTBot','outside',1],['OAI-SearchBot','match',10],['OAI-SearchBot','unavailable',1]
+  ]);
+  assert.deepEqual((await read('opens','days=1')).crawlerChecks,all.crawlerChecks);
+  assert.equal(Date.parse(all.crawlerChecksBegan),minute*60000);
+  const stored=sql.prepare('SELECT * FROM traffic_incidents').get();
+  assert.deepEqual(JSON.parse(stored.minutes)[0].checks[0],{label:'OAI-SearchBot · match',views:10});
+  const totals=['crawler_days','crawler_minutes'].map(table=>sql.prepare('SELECT * FROM '+table).all());
+  assert.doesNotMatch(JSON.stringify([stored,totals,all]),/192\.0\.2\.57|192\.0\.2\.0|hidden|OAI-SearchBot\/1\.2/);
+  broken=true;
+  t.mock.timers.tick(7*3600000);
+  await tick();
+  assert.equal(sql.prepare('SELECT min(fetched) AS original FROM crawler_lists').get().original,minute);
+  t.mock.timers.tick(42*3600000);
+  assert.equal((await read('all','hours=48')).crawlerChecks.length,0);
+  assert.deepEqual((await read('all','days=7')).crawlerChecks,all.crawlerChecks);
+  assert.equal(sql.prepare('SELECT minutes FROM traffic_incidents').get().minutes,stored.minutes);
+});
