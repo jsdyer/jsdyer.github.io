@@ -158,6 +158,7 @@ RENDER = """() => {
 
 async def screen(browser, slug, width):
     context = await browser.new_context(viewport={'width': width, 'height': 860},
+                                        user_agent=f'CoolCodeCheck/1.0 HeadlessChrome/{browser.version} (render)',
                                         service_workers='block', accept_downloads=False,
                                         extra_http_headers={'Sec-GPC': '1'})
     target = ORIGIN + '/' + slug + '/'

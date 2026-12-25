@@ -2361,6 +2361,7 @@ RESULTS = PASSED | {"load", "task", "layout", "timeout", "unavailable"}
 def check_screen(browser, expect, slug, width, *, verbose=False):
     """Do not include page content, browser diagnostics or query strings in saved results."""
     context = browser.new_context(viewport={"width": width, "height": 860},
+                                  user_agent=f"CoolCodeCheck/1.0 HeadlessChrome/{browser.version} (task)",
                                   service_workers="block", extra_http_headers={"Sec-GPC": "1"})
     stage = "load"
     try:

@@ -8,6 +8,8 @@ Open **Admin → HTTP requests**, choose UTC dates and select a day. Rank hours,
 
 Robot Watch imports the last 60 eligible UTC days through its existing six-hour job. Only closed days with a further 24-hour hold can appear. The public projection excludes groups below ten and small complements. Tool labels appear only for selected automated names. These are agent claims. The existing browser reports have separate network checks. Automated checks by the operator can appear in HTTP totals too.
 
+From the December 25 update, **CoolCode checks** identifies requests that declare one of our catalogue, delivery, maintenance or browser test names. The render and visitor checks set a dedicated user agent and keep their existing privacy opt-out. Earlier headless traffic cannot reliably be assigned to our tests. These totals are included in automation names. No name grants a reporting exemption, access or a verified identity. A deployment during a day gives partial label coverage. Do not recalculate earlier snapshots from the new names.
+
 ### Verified categories, error responses and Security Events
 
 Under **Compare bot names**, search for ShapBot. The name comes from a user agent. A category such as AI Search comes from Cloudflare on the same request. An empty category is unclassified and can include automation. The category describes a purpose and cannot authenticate a specific company on its own. The category report has its own denominator because adaptive sampling can differ by query.

@@ -40,6 +40,11 @@ function declaredFamily(userAgent) {
   if (!userAgent || typeof userAgent !== 'string') return null;
   // Ignore contact URLs. A software declaration alone cannot verify an operator.
   const agent = userAgent.slice(0,1024).replace(/https?:\/\/[^\s;)]+/gi, '');
+  // Separate our declared probes from generic headless browsers. This
+  // label is for reporting only, never for access or trust decisions.
+  if (/^CoolCodeCheck\/\d/i.test(agent) ||
+      /^CoolCode (?:catalogue dates|catalogue link audit|delivery check|provider health|edition comparison|public data highlights|deployment verification|release verification)(?:[/\s]|$)/i.test(agent) ||
+      /^CoolCode-(?:Publication-Check|RobotWatch)\/\d/i.test(agent)) return 'CoolCode checks';
   // Frequently seen in HTTP requests without a corresponding page event.
   if (/\bShapBot\b/i.test(agent)) return 'ShapBot';
   if (/\bMirendilBot\b/i.test(agent)) return 'MirendilBot';

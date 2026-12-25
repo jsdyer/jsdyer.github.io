@@ -39,7 +39,7 @@ const tables={
   tools:['Tools','Tool',[...delivery,'missing'],'All requests under each tool, including data, scripts and broken links. Shared site assets can fall outside these totals.'],
   watched:['Large files','Watched file',fileColumns,'Reviewed large files and compact alternatives. Rank by crawler claims and expand a watched file to see reported names.'+methodHelp],
   files:['Files','Path or file group',fileColumns,'An asterisk groups files. Only recognised public paths are shown individually.'+methodHelp],
-  bots:['Crawlers','Reported program',['requests','bytes','large','missing'],'Names come from user agents and can be imitated. Scripts and headless browsers count too. Expand a name to see its tools. Watched requests cover the large files and their alternatives.'],
+  bots:['Crawlers','Reported program',['requests','bytes','large','missing'],'Names come from user agents and can be imitated. Search for “CoolCode checks” to see labelled site tests. Earlier checks may appear as headless browsers or have no label. Expand a name to see its tools. Watched requests cover the large files and their alternatives.'],
   verification:[evidence.verification.title,'Category',['requests'],evidence.verification.note+' Choose “Name and category” and search a crawler name to see how many requests had a verified category.'],
   responses:[evidence.responses.title,'Error type',['events'],evidence.responses.note+' These totals cover HTTP traffic independently of the firewall sample.'],
   firewall:[evidence.firewall.title,'Event type',['events'],evidence.firewall.note+' Each grouping describes the same events. A network number (ASN) identifies a network. Referring sites and program names are self-reported. You cannot link rows across groups.'],

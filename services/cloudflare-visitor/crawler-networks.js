@@ -201,16 +201,23 @@ async function crawlerVerdict(db,request,key,minute) {
     return crawlerMatch(address,JSON.parse(row.prefixes));
   }catch{return 'unavailable'}
 }
+// One row supplies both the tool breakdown and its sitewide sum. Preserve
+// the old tables independently so historical days never need a rewrite.
+const combinedCrawlerSchema=`CREATE TABLE IF NOT EXISTS crawler_rollups (
+  day TEXT NOT NULL, tool TEXT NOT NULL, family TEXT NOT NULL, status TEXT NOT NULL,
+  views INTEGER NOT NULL, PRIMARY KEY(day,tool,family,status)) WITHOUT ROWID`;
 async function crawlerTally(db,request,minute,day,tool,family,product) {
   if(!family||!crawlerFamilies.some(([key])=>key===family))return [];
   const status=await crawlerVerdict(db,request,crawlerList(family,product),minute);
-  return [
-    db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
-      ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status),
-    ...(tool==='site'?[]:[db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
+  const rows=[db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
+    ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status)];
+  if(day>=compactCounterDay || tool!=='site'){
+    const table=day>=compactCounterDay?'crawler_rollups':'crawler_tool_days';
+    rows.push(db.prepare(`INSERT INTO ${table}(day,tool,family,status,views)
       VALUES(?,?,?,?,1) ON CONFLICT(day,tool,family,status) DO UPDATE SET views=views+1`)
-      .bind(day,tool,family,status)]),
-    db.prepare(`INSERT INTO crawler_days(day,family,status,views) VALUES(?,?,?,1)
-      ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status)
-  ];
+      .bind(day,tool,family,status));
+  }
+  if(day<compactCounterDay)rows.push(db.prepare(`INSERT INTO crawler_days(day,family,status,views)
+    VALUES(?,?,?,1) ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status));
+  return rows;
 }

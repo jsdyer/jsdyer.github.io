@@ -3417,6 +3417,13 @@ async function manageHomepage(request,db) {
   return homepageState(db,true,changes);
 }
 
+// Start with a new salt and a complete five-minute window. API/report limits
+// have variable durations and continue using their original expiration index.
+const compactCounterDay='2026-12-26';
+const eventLimitSchema=`CREATE TABLE IF NOT EXISTS event_limits (
+  bucket INTEGER NOT NULL,kind TEXT NOT NULL,client TEXT NOT NULL,hits INTEGER NOT NULL,
+  PRIMARY KEY(bucket,kind,client)) WITHOUT ROWID`;
+
 // Discard prior daily salts and expired counters the first time a new UTC day is used.
 async function allowed(db, request, now, kind) {
   const day = dayOf(now);
@@ -3427,12 +3434,27 @@ async function allowed(db, request, now, kind) {
       db.prepare('INSERT OR IGNORE INTO salts(day,secret) VALUES(?,?)').bind(day,crypto.randomUUID()),
       db.prepare('DELETE FROM salts WHERE day<?').bind(day),
       db.prepare('DELETE FROM limits WHERE expiry<=?').bind(ms),
+      db.prepare(eventLimitSchema),
+      db.prepare('DELETE FROM event_limits WHERE bucket<?').bind(Math.floor(ms/300000)),
     ]);
     salt = await db.prepare('SELECT secret FROM salts WHERE day=?').bind(day).first('secret');
   }
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+  if((kind==='event'||kind==='interaction') && day>=compactCounterDay){
+    // The primary key also supports expiry. No second index or row ID.
+    // A partially upgraded database might already have today's salt.
+    const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
+      ON CONFLICT(bucket,kind,client) DO UPDATE SET hits=hits+1 WHERE hits<240 RETURNING hits`)
+      .bind(Math.floor(ms/300000),kind,client).first();
+    try{return Boolean(await take())}
+    catch(e){
+      if(!/no such table: (?:main\.)?event_limits\b/i.test(String(e)))throw e;
+      await db.prepare(eventLimitSchema).run();
+      return Boolean(await take());
+    }
+  }
   if(kind==='label-check') return takeLimit(db,ms,kind,client,3600000,3);
   if(kind==='ingenium-search') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
@@ -4023,7 +4045,7 @@ function screenedStatements(db,row,now,clear,nav) {
   // classification. They cannot establish coverage or silently become opens.
   if(nav!=='unknown'){
     batch.push(db.prepare(`INSERT INTO open_start(id,first_minute) VALUES(1,?)
-      ON CONFLICT(id) DO UPDATE SET first_minute=min(first_minute,excluded.first_minute)`).bind(minute));
+      ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute`).bind(minute));
     for(const unit of ['day','minute']) {
       batch.push(db.prepare(`INSERT INTO open_${unit}s(${unit},tool,experiment,measured,total,flagged,reloads)
         VALUES(?,?,?,1,?,?,?) ON CONFLICT(${unit},tool,experiment)
@@ -4356,18 +4378,25 @@ async function crawlerVerdict(db,request,key,minute) {
     return crawlerMatch(address,JSON.parse(row.prefixes));
   }catch{return 'unavailable'}
 }
+// One row supplies both the tool breakdown and its sitewide sum. Preserve
+// the old tables independently so historical days never need a rewrite.
+const combinedCrawlerSchema=`CREATE TABLE IF NOT EXISTS crawler_rollups (
+  day TEXT NOT NULL, tool TEXT NOT NULL, family TEXT NOT NULL, status TEXT NOT NULL,
+  views INTEGER NOT NULL, PRIMARY KEY(day,tool,family,status)) WITHOUT ROWID`;
 async function crawlerTally(db,request,minute,day,tool,family,product) {
   if(!family||!crawlerFamilies.some(([key])=>key===family))return [];
   const status=await crawlerVerdict(db,request,crawlerList(family,product),minute);
-  return [
-    db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
-      ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status),
-    ...(tool==='site'?[]:[db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
+  const rows=[db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
+    ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status)];
+  if(day>=compactCounterDay || tool!=='site'){
+    const table=day>=compactCounterDay?'crawler_rollups':'crawler_tool_days';
+    rows.push(db.prepare(`INSERT INTO ${table}(day,tool,family,status,views)
       VALUES(?,?,?,?,1) ON CONFLICT(day,tool,family,status) DO UPDATE SET views=views+1`)
-      .bind(day,tool,family,status)]),
-    db.prepare(`INSERT INTO crawler_days(day,family,status,views) VALUES(?,?,?,1)
-      ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status)
-  ];
+      .bind(day,tool,family,status));
+  }
+  if(day<compactCounterDay)rows.push(db.prepare(`INSERT INTO crawler_days(day,family,status,views)
+    VALUES(?,?,?,1) ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status));
+  return rows;
 }
 
 // Persist low-volume claims as well as bursts. Day-level reports never need
@@ -4400,9 +4429,10 @@ async function preserveToolClaims(db,minute) {
     db.prepare(crawlerSchema[0]),db.prepare(crawlerSchema[2]),
     db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
       SELECT date(minute*60,'unixepoch'),tool,family,status,sum(views) FROM (${minuteClaims})
+      WHERE date(minute*60,'unixepoch') < ?4
       GROUP BY 1,2,3,4
       ON CONFLICT(day,tool,family,status) DO UPDATE SET views=excluded.views
-      WHERE excluded.views>crawler_tool_days.views`).bind(from,minute+1,crawlerNames),
+      WHERE excluded.views>crawler_tool_days.views`).bind(from,minute+1,crawlerNames,compactCounterDay),
     db.prepare(`INSERT INTO crawler_tool_start(id,first_minute)
       SELECT 1,max(?,first_minute) FROM detail_start WHERE id=1
       ON CONFLICT(id) DO UPDATE SET first_minute=min(excluded.first_minute,first_minute)`).bind(from),
@@ -4410,7 +4440,9 @@ async function preserveToolClaims(db,minute) {
 }
 function toolClaimsQuery(db,start,end,rolling) {
   const source=rolling?`SELECT date(minute*60,'unixepoch') AS day,tool,family,status,views FROM (${minuteClaims})`:
-    'SELECT * FROM crawler_tool_days WHERE day BETWEEN ? AND ?';
+    `SELECT day,tool,family,status,views FROM crawler_tool_days WHERE day BETWEEN ?1 AND ?2
+     UNION ALL SELECT day,tool,family,status,views FROM crawler_rollups
+     WHERE day BETWEEN ?1 AND ?2 AND tool<>'site'`;
   return db.prepare(`SELECT tool,family,status,sum(views) AS views,count(DISTINCT day) AS days
     FROM (${source}) GROUP BY tool,family,status ORDER BY views DESC,tool,family,status`)
     .bind(start,end,...(rolling?[crawlerNames]:[]));
@@ -4439,12 +4471,12 @@ function evidenceQuery(db,start,end,rolling) {
 }
 
 async function toolEvidence(db,start,end,rolling) {
-  const rows=await db.batch([db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
+  const rows=await db.batch([db.prepare(combinedCrawlerSchema),db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
     db.prepare('SELECT first_minute FROM crawler_tool_start WHERE id=1'),
     toolClaimsQuery(db,start,end,rolling),evidenceQuery(db,start,end,rolling)]);
-  const began=rows[2].results[0]?.first_minute;
+  const began=rows[3].results[0]?.first_minute;
   return {crawlerToolsBegan:Number.isSafeInteger(began)?new Date(began*minuteMs).toISOString():null,
-    crawlerTools:rows[3].results,toolEvidence:rows[4].results};
+    crawlerTools:rows[4].results,toolEvidence:rows[5].results};
 }
 
 // Private, aggregate evidence only. Never feed this table to public Robot Watch.
@@ -4671,7 +4703,7 @@ const retentionMinutes=48*60;
 const unusualSchema=`CREATE TABLE IF NOT EXISTS unusual_minutes (minute INTEGER NOT NULL,kind TEXT NOT NULL,
     views INTEGER NOT NULL, PRIMARY KEY(minute,kind)) WITHOUT ROWID`;
 const detailSchemas=[
-  ...agentSchema,...crawlerSchema,toolCrawlerSchema,toolCrawlerStart,
+  ...agentSchema,...crawlerSchema,toolCrawlerSchema,toolCrawlerStart,combinedCrawlerSchema,
   'CREATE TABLE IF NOT EXISTS detail_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)',
   `CREATE TABLE IF NOT EXISTS detail_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, asn INTEGER NOT NULL, browser TEXT NOT NULL,
@@ -4705,7 +4737,7 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   const reason=detection.signal[1]?'Verified bot · '+detection.family:detection.family||'clear';
   const batch=detailMaintenance(db,minute);
   batch.push(db.prepare(`INSERT INTO detail_start(id,first_minute) VALUES(1,?)
-    ON CONFLICT(id) DO UPDATE SET first_minute=min(first_minute,excluded.first_minute)`).bind(minute));
+    ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute`).bind(minute));
   batch.push(db.prepare(`INSERT INTO detail_minutes(minute,tool,asn,browser,reason,nav,views)
     VALUES(?,?,?,?,?,?,1) ON CONFLICT(minute,tool,asn,browser,reason,nav) DO UPDATE SET views=views+1`)
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
@@ -4805,7 +4837,8 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
     countryQuery(db,rolling,field,start,end),
     agentQuery(db,rolling,field,start,end),
     db.prepare(`SELECT family,status,sum(views) AS views FROM ${rolling?'crawler_minutes WHERE minute>=? AND minute<?':
-      'crawler_days WHERE day BETWEEN ? AND ?'} GROUP BY family,status ORDER BY family,status`).bind(start,end),
+      `(SELECT family,status,views FROM crawler_days WHERE day BETWEEN ?1 AND ?2
+        UNION ALL SELECT family,status,views FROM crawler_rollups WHERE day BETWEEN ?1 AND ?2)`} GROUP BY family,status ORDER BY family,status`).bind(start,end),
     ...(rolling?[
       db.prepare(`SELECT minute,tool,asn,browser,reason,nav,views FROM detail_minutes
         WHERE minute>=? AND minute<? ORDER BY minute DESC,tool,asn,browser,reason,nav LIMIT 10001`).bind(start,end),
@@ -4844,41 +4877,83 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
 // A separate map per segment allows a minimum of five estimated addresses
 // before disclosing any geography or network breakdown. Marks are never
 // exported and are cleared on the first later tool measurement or daily read.
+// Keep the original per-segment rows through their last complete UTC date.
+// One daily row thereafter, with an independently keyed map for each segment.
+// Never rewrite the indexed live flag while adding a view to an active day.
 const segmentNames=['clear','access','canada','canadaAccess'];
+const compactAudienceSchema=`CREATE TABLE IF NOT EXISTS audience_rollups (
+  day TEXT PRIMARY KEY, measured INTEGER NOT NULL, live INTEGER NOT NULL,
+  ${segmentNames.map(g=>g+'_views INTEGER NOT NULL DEFAULT 0,'+
+    g+'_occupied INTEGER NOT NULL DEFAULT 0,'+g+'_marks TEXT').join(',')}) WITHOUT ROWID`;
 function audienceMaintenance(db,day) {
   return [
     db.prepare(`CREATE TABLE IF NOT EXISTS audience_days (
       day TEXT NOT NULL, segment TEXT NOT NULL, views INTEGER NOT NULL,
       occupied INTEGER NOT NULL, marks TEXT, PRIMARY KEY(day,segment)) WITHOUT ROWID`),
-    db.prepare("CREATE INDEX IF NOT EXISTS current_audience_marks ON audience_days(day) WHERE marks IS NOT NULL"),
-    db.prepare("UPDATE audience_days SET marks=NULL WHERE day<? AND marks IS NOT NULL").bind(day)
+    db.prepare('CREATE INDEX IF NOT EXISTS current_audience_marks ON audience_days(day) WHERE marks IS NOT NULL'),
+    db.prepare(compactAudienceSchema),
+    db.prepare('CREATE INDEX IF NOT EXISTS live_audience_rollups ON audience_rollups(day) WHERE live=1'),
+    // An older request may finish after a new UTC date has already retired
+    // its maps. Even a segment never seen before must not recreate old marks.
+    db.prepare('CREATE TABLE IF NOT EXISTS audience_clock (id INTEGER PRIMARY KEY, day TEXT NOT NULL)'),
+    db.prepare(`INSERT INTO audience_clock(id,day) VALUES(1,?)
+      ON CONFLICT(id) DO UPDATE SET day=excluded.day WHERE day<excluded.day`).bind(day),
+    db.prepare('UPDATE audience_days SET marks=NULL WHERE day<? AND marks IS NOT NULL').bind(day),
+    db.prepare(`UPDATE audience_rollups SET live=0,${segmentNames.map(g=>g+'_marks=NULL').join(',')}
+      WHERE day<? AND live=1`).bind(day)
   ];
 }
 async function recordAudience(db,day,addr,secret,clear,canadian,access) {
   const batch=audienceMaintenance(db,day);
-  batch.push(db.prepare(`INSERT INTO audience_days(day,segment,views,occupied,marks)
-    VALUES(?,'measured',1,0,NULL) ON CONFLICT(day,segment) DO UPDATE SET views=views+1`).bind(day));
+  const bits=[];
   if(clear) {
     const key=await cohortKey(secret);
     const include=[true,access,canadian,canadian&&access];
     for(const [i,group] of segmentNames.entries()) {
       if(!include[i])continue;
       const bit=await cohortBin(key,'audience-v1|'+day+'|'+group+'|'+addr);
-      const word='w'+(bit>>>5), mask=2**(bit%32);
+      bits.push({group,word:'w'+(bit>>>5),mask:2**(bit%32)});
+    }
+  }
+  if(day<compactCounterDay) {
+    batch.push(db.prepare(`INSERT INTO audience_days(day,segment,views,occupied,marks)
+      VALUES(?,'measured',1,0,NULL) ON CONFLICT(day,segment) DO UPDATE SET views=views+1`).bind(day));
+    for(const {group,word,mask} of bits) {
       batch.push(db.prepare(`INSERT INTO audience_days(day,segment,views,occupied,marks)
-          VALUES(?,?,1,1,json_object(?,?))
+          SELECT day,?,1,1,json_object(?,?) FROM audience_clock WHERE id=1 AND day=?
         ON CONFLICT(day,segment) DO UPDATE SET views=views+1,
           occupied=occupied+CASE WHEN (coalesce(json_extract(marks,?),0) & ?)=0 THEN 1 ELSE 0 END,
           marks=json_set(marks,?,coalesce(json_extract(marks,?),0) | ?)
-        WHERE marks IS NOT NULL`).bind(day,group,word,mask,'$.'+word,mask,'$.'+word,'$.'+word,mask));
+        WHERE marks IS NOT NULL`).bind(group,word,mask,day,'$.'+word,mask,'$.'+word,'$.'+word,mask));
     }
+  } else {
+    // Only measured advances after retirement, as for a cleared legacy map.
+    // Use an atomic upsert so concurrent loads cannot overwrite each other.
+    const columns=['day','measured','live'],initial=['?1','1','day=?1'],updates=['measured=measured+1'];
+    const params=[day],bind=value=>'?'+params.push(value);
+    for(const {group,word,mask} of bits) {
+      const views=group+'_views',occupied=group+'_occupied',marks=group+'_marks';
+      const w=bind(word),m=bind(mask),path=bind('$.'+word);
+      const prior=`coalesce(json_extract(${marks},${path}),0)`;
+      columns.push(views,occupied,marks);
+      initial.push('day=?1','day=?1',`CASE WHEN day=?1 THEN json_object(${w},${m}) END`);
+      updates.push(`${views}=${views}+live`,
+        `${occupied}=${occupied}+CASE WHEN live=1 AND (${prior} & ${m})=0 THEN 1 ELSE 0 END`,
+        `${marks}=CASE WHEN live=1 THEN json_set(coalesce(${marks},'{}'),${path},${prior} | ${m}) END`);
+    }
+    batch.push(db.prepare(`INSERT INTO audience_rollups(${columns.join(',')})
+      SELECT ${initial.join(',')} FROM audience_clock WHERE id=1
+      ON CONFLICT(day) DO UPDATE SET ${updates.join(',')}`).bind(...params));
   }
   await db.batch(batch);
 }
 async function readAudience(db,start,end) {
   const res=await db.batch([...audienceMaintenance(db,end),db.prepare(`
     SELECT day,segment,views,occupied FROM audience_days
-    WHERE day BETWEEN ? AND ? AND (segment IN ('measured','clear') OR occupied>=5)
+    WHERE day BETWEEN ?1 AND ?2 AND (segment IN ('measured','clear') OR occupied>=5)
+    UNION ALL SELECT day,'measured',measured,0 FROM audience_rollups WHERE day BETWEEN ?1 AND ?2
+    ${segmentNames.map(g=>`UNION ALL SELECT day,'${g}',${g}_views,${g}_occupied FROM audience_rollups
+      WHERE day BETWEEN ?1 AND ?2 AND ${g}_occupied>=${g==='clear'?1:5}`).join('\n')}
     ORDER BY day`).bind(start,end)]);
   const days=new Map();
   for(const {day,segment,views,occupied} of res.at(-1).results) {

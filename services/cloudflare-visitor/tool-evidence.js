@@ -28,9 +28,10 @@ async function preserveToolClaims(db,minute) {
     db.prepare(crawlerSchema[0]),db.prepare(crawlerSchema[2]),
     db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
       SELECT date(minute*60,'unixepoch'),tool,family,status,sum(views) FROM (${minuteClaims})
+      WHERE date(minute*60,'unixepoch') < ?4
       GROUP BY 1,2,3,4
       ON CONFLICT(day,tool,family,status) DO UPDATE SET views=excluded.views
-      WHERE excluded.views>crawler_tool_days.views`).bind(from,minute+1,crawlerNames),
+      WHERE excluded.views>crawler_tool_days.views`).bind(from,minute+1,crawlerNames,compactCounterDay),
     db.prepare(`INSERT INTO crawler_tool_start(id,first_minute)
       SELECT 1,max(?,first_minute) FROM detail_start WHERE id=1
       ON CONFLICT(id) DO UPDATE SET first_minute=min(excluded.first_minute,first_minute)`).bind(from),
@@ -38,7 +39,9 @@ async function preserveToolClaims(db,minute) {
 }
 function toolClaimsQuery(db,start,end,rolling) {
   const source=rolling?`SELECT date(minute*60,'unixepoch') AS day,tool,family,status,views FROM (${minuteClaims})`:
-    'SELECT * FROM crawler_tool_days WHERE day BETWEEN ? AND ?';
+    `SELECT day,tool,family,status,views FROM crawler_tool_days WHERE day BETWEEN ?1 AND ?2
+     UNION ALL SELECT day,tool,family,status,views FROM crawler_rollups
+     WHERE day BETWEEN ?1 AND ?2 AND tool<>'site'`;
   return db.prepare(`SELECT tool,family,status,sum(views) AS views,count(DISTINCT day) AS days
     FROM (${source}) GROUP BY tool,family,status ORDER BY views DESC,tool,family,status`)
     .bind(start,end,...(rolling?[crawlerNames]:[]));
@@ -67,10 +70,10 @@ function evidenceQuery(db,start,end,rolling) {
 }
 
 async function toolEvidence(db,start,end,rolling) {
-  const rows=await db.batch([db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
+  const rows=await db.batch([db.prepare(combinedCrawlerSchema),db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
     db.prepare('SELECT first_minute FROM crawler_tool_start WHERE id=1'),
     toolClaimsQuery(db,start,end,rolling),evidenceQuery(db,start,end,rolling)]);
-  const began=rows[2].results[0]?.first_minute;
+  const began=rows[3].results[0]?.first_minute;
   return {crawlerToolsBegan:Number.isSafeInteger(began)?new Date(began*minuteMs).toISOString():null,
-    crawlerTools:rows[3].results,toolEvidence:rows[4].results};
+    crawlerTools:rows[4].results,toolEvidence:rows[5].results};
 }

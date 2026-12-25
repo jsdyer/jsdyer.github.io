@@ -422,3 +422,54 @@ test('first daily request report imports available legacy minutes once, includin
   await send({type:'missing',kind:'page'});
   assert.equal((await read('all','days=1')).requestDays[0].views,2);
 });
+test('first-minute markers only write when coverage actually moves earlier',async t=>{
+  const {send,sql}=setup(t);
+  assert.equal(await send(),204);
+  const began=Date.now()/60000;
+  sql.exec(`CREATE TEMP TABLE changes_seen(name TEXT);
+    UPDATE open_start SET first_minute=first_minute+1;
+    CREATE TEMP TRIGGER track_open AFTER UPDATE ON open_start BEGIN INSERT INTO changes_seen VALUES ('open'); END;
+    CREATE TEMP TRIGGER track_detail AFTER UPDATE ON detail_start BEGIN INSERT INTO changes_seen VALUES ('detail'); END`);
+  assert.equal(await send(),204);
+  t.mock.timers.tick(60000);
+  assert.equal(await send(),204);
+  for(const table of ['open_start','detail_start'])
+    assert.equal(sql.prepare('SELECT first_minute FROM '+table).get().first_minute,began);
+  assert.deepEqual(sql.prepare('SELECT name FROM changes_seen').all().map(r=>r.name),['open']);
+});
+test('old and compact daily crawler totals agree with minutes across midnight, including site loads',async t=>{
+  const {send,sql,read}=setup(t);
+  t.mock.timers.tick(41*3600000-60000);
+  for(let day=0;day<2;day++){
+    for(const tool of ['atip','site'])assert.equal(await send({tool},{'User-Agent':'OAI-SearchBot/1.0'}),204);
+    t.mock.timers.tick(60000);
+  }
+  for(const [period,n] of [['days=7',2],['hours=1',2],['days=1',1]]){
+    const m=await read('all',period);
+    assert.equal(m.totalViews,2*n);
+    assert.deepEqual(m.crawlerChecks.map(r=>[r.family,r.status,r.views]),[['OAI-SearchBot','unavailable',2*n]]);
+    assert.deepEqual(m.crawlerTools.map(r=>[r.tool,r.family,r.status,r.views,r.days]),[['atip','OAI-SearchBot','unavailable',n,n]]);
+  }
+  for(const [table,n] of [['crawler_days',2],['crawler_tool_days',1],['crawler_rollups',2]])
+    assert.equal(sql.prepare('SELECT sum(views) AS n FROM '+table).get().n,n);
+});
+test('compact limiter preserves separate event and interaction quotas, window boundaries and expiry',async t=>{
+  const {send,sql}=setup(t);
+  t.mock.timers.tick(41*3600000);
+  assert.equal(await send(),204);
+  sql.exec("UPDATE event_limits SET hits=239 WHERE kind='event'");
+  assert.equal(await send(),204);
+  assert.equal(await send(),429);
+  assert.equal(await send({type:'engaged'}),204);
+  assert.deepEqual(sql.prepare('SELECT kind,hits FROM event_limits ORDER BY kind').all().map(r=>[r.kind,r.hits]),
+    [['event',240],['interaction',1]]);
+  t.mock.timers.tick(300000);
+  assert.equal(await send(),204);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM event_limits').get().n,3);
+  t.mock.timers.tick(86400000);
+  assert.equal(await send(),204);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM event_limits').get().n,1);
+  sql.exec('DROP TABLE event_limits');
+  assert.equal(await send(),204);
+  assert.equal(sql.prepare('SELECT hits FROM event_limits').get().hits,1);
+});

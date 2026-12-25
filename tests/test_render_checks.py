@@ -143,6 +143,8 @@ class RenderSamples(unittest.IsolatedAsyncioTestCase):
         session.send = AsyncMock()
         self.assertEqual(await rc.screen(browser, 'demo', 360), 'pass')
         self.assertEqual(browser.new_context.call_args.kwargs['service_workers'], 'block')
+        self.assertTrue(browser.new_context.call_args.kwargs['user_agent'].startswith('CoolCodeCheck/1.0 '))
+        self.assertEqual(browser.new_context.call_args.kwargs['extra_http_headers']['Sec-GPC'], '1')
         context.close.assert_awaited_once()
         page.evaluate.return_value['width'] = False
         self.assertEqual(await rc.screen(browser, 'demo', 360), 'layout')
