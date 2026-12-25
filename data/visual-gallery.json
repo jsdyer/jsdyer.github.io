@@ -6005,6 +6005,66 @@
       "action": "Explore the plane",
       "alt": "The plane shows 26 decisions for Flair F81100. Twenty-two green seats stand for compensation orders and four peach seats show dismissals.",
       "title": "Same flight, different decisions?"
+    },
+    {
+      "id": "same-wind",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/buoybench/?sea=4400150.202612082305.202612171405#seas",
+      "image": "same-wind.webp",
+      "project": "Buoy Bench · La Have Bank",
+      "title": "Same wind at the same buoy. How different could the waves be?",
+      "description": "Off Nova Scotia, the wind was blowing from 282° at 42.5 km/h in both reports. Rewind six hours to see what the buoy recorded earlier each day.",
+      "action": "Rewind the wind",
+      "alt": "The La Have Bank buoy measured significant wave heights of 3.9 m on December 8 and 7.5 m on December 17, 2026. Wind speed and direction matched."
+    },
+    {
+      "id": "frost-gap",
+      "group": "sky",
+      "kind": "time",
+      "href": "/plantatlas/?thaw=1018611.2014-1018611.2016#thaw",
+      "image": "frost-gap.webp",
+      "project": "Plant Atlas · Victoria",
+      "title": "Fourteen freezing days in each year. How far apart were they?",
+      "description": "In 2014 and 2016 the Victoria Gonzales station recorded 14 days with lows at or below 0°C. Switch between the count and the longest stretch above zero. Try Winnipeg next.",
+      "action": "Compare the calendars",
+      "alt": "In Victoria, daily lows stayed above zero for 277 consecutive days in 2014 and 337 in 2016. The longest stretches differed by 60 days."
+    },
+    {
+      "id": "langley-trains",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/railcrossings/?area=BC&line=600458.17592.17590&count=trains#passing",
+      "image": "langley-trains.webp",
+      "project": "Rail Crossings · Langley",
+      "title": "Which crossing on 96 Avenue saw the most trains?",
+      "description": "Three crossings share a road in Langley, B.C. Switch from trains to vehicles and see which one moves from last to first in Transport Canada’s 2023 estimates.",
+      "action": "Count vehicles and trains",
+      "alt": "From west to east, the three Langley crossings averaged an estimated 4, 39.86 and 39.86 trains a day. The first had the highest vehicle count at 18,004 a day."
+    },
+    {
+      "id": "march-closing",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/winterroadcalendar/?pair=D.1997.2003&match=close#winters",
+      "image": "march-closing.webp",
+      "project": "Winter Road Calendar · N.W.T.",
+      "title": "The road closed on March 16 twice. How long was each season?",
+      "description": "Follow the winter road from Wrigley to Tulita. One winter it opened in December, the other in February. Compare the dates, then try matching openings instead.",
+      "action": "Compare two winters",
+      "alt": "The Wrigley to Tulita dates span 38 days from February 6 to March 16, 1998 and 88 days from December 19, 2003 to March 16, 2004."
+    },
+    {
+      "id": "one-run",
+      "group": "play",
+      "kind": "time",
+      "href": "/ballparkdiary/#rematch=MON198006150.MON198908230&inning=9",
+      "image": "one-run.webp",
+      "project": "Ballpark Diary · Montréal",
+      "title": "Two 1–0 games in Montréal. Which lasted over six hours?",
+      "description": "In both games the Dodgers beat the Expos by a single run at Olympic Stadium. Stop at the ninth inning, then jump to the final out. Open either scorecard to print it.",
+      "action": "Replay both games",
+      "alt": "At the end of nine innings the Dodgers had won 1–0 on June 15, 1980. On August 23, 1989 it was still 0–0 and the teams played 13 more innings."
     }
   ]
 }

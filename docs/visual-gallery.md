@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Matching records
+
+Capture the linked example with both records and the controls visible. Keep the source credit with each preview.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| same-wind | 1100 | `#seas` | La Have Bank on December 8 and 17, 2026. Both reports at 42.5 km/h from 282°, significant wave heights 3.9 and 7.5 m |
+| frost-gap | 1120 | `#thaw` | Victoria Gonzales in 2014 and 2016. Both had 14 lows at or below zero, above-zero runs of 277 and 337 days |
+| langley-trains | 940 | `#passing` | Langley, 96 Avenue, estimated trains per day from west to east in the 2023 inventory, 4, 39.86 and 39.86 |
+| march-closing | 845 | `#winters` | Wrigley to Tulita, same March 16 close, elapsed spans 38 and 88 days |
+| one-run | 984 | `#rematch` | Dodgers at Expos after nine innings on June 15, 1980 and August 23, 1989. Show 1–0 final and 0–0 in progress |
+
 ## Five Canadian comparisons
 
 Capture each linked view with the controls and answer visible. Check that the time, unit and comparison are unchanged after the latest data refresh.

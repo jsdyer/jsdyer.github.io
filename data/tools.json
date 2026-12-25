@@ -16862,14 +16862,14 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-24 20:22 UTC",
-          "count": 3146
+          "value": "2026-12-25 00:52 UTC",
+          "count": 3162
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab. Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text."
+      "note": "At La Have Bank off Nova Scotia, two reports show 42.5 km/h winds from 282°. Significant wave height was 3.9 m in one report and 7.5 m in the other. Step back six hours, try a third day or check the original buoy reports. Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab. Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text."
     },
     "task_label": "Canadian Marine Buoy and Forecast Comparison"
   },
@@ -24970,7 +24970,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records. Try red maple in Nova Scotia. Compare each named variety’s status, then follow the links to the Halifax tree inventory or the recorded first bloom. Choose Newfoundland and Labrador to see separately labelled statements for each area where available. In Seed to frost, try the 65-day and 85-day tomatoes in Fort Langley and Halifax. Move the August 1 transplant back one week. Open the year table to see which seasons had missing days. Print the planner or read a packet on your device."
+      "note": "Victoria’s Gonzales station recorded 14 days at or below freezing in both 2014 and 2016. Switch from **Cold days** to **Longest stretch** to see why one year had 60 more consecutive days above zero. Tap February 24 to check the two lows, or compare Winnipeg’s two calendars. Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records. Try red maple in Nova Scotia. Compare each named variety’s status, then follow the links to the Halifax tree inventory or the recorded first bloom. Choose Newfoundland and Labrador to see separately labelled statements for each area where available. In Seed to frost, try the 65-day and 85-day tomatoes in Fort Langley and Halifax. Move the August 1 transplant back one week. Open the year table to see which seasons had missing days. Print the planner or read a packet on your device."
     }
   },
   {
@@ -25363,7 +25363,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try Langley or Halifax and choose Load street map. If the wrong region is selected, choose Check other regions, then a match to keep the search and access filter. Any region that could not be checked is named separately. Select a numbered group to zoom in, then a dot to see the crossing’s reported daily train and vehicle traffic. The list also includes crossings without usable coordinates. Check the displayed inventory edition before interpreting the historical estimates. Some crossings are private."
+      "note": "Which of three crossings on Langley’s 96 Avenue had the most trains? Switch from Trains to Vehicles to see the order change. Choose See both counts for the figures and their source. Follow a TC number to inspect a single crossing, or pick another region and comparison. The search below works independently. Try Langley or Halifax and choose Load street map. If the wrong region is selected, choose Check other regions, then a match to keep the search and access filter. Any region that could not be checked is named separately. Select a numbered group to zoom in, then a dot to see the crossing’s reported daily train and vehicle traffic. The list also includes crossings without usable coordinates. Check the displayed inventory edition before interpreting the historical estimates. Some crossings are private."
     }
   },
   {
@@ -29922,13 +29922,13 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-10"
+          "value": "2026-12-25"
         }
       ],
-      "cadence": "Monthly link checks for the GNWT PDF reference. Historical workbook imported after review."
+      "cadence": "Monthly GNWT workbook checks. Historical editions imported after review."
     },
     "readme": {
-      "note": "Compare routes in one winter, or read one crossing across winters. Each route guide lists the original dates and flags missing or inconsistent records."
+      "note": "Find two winters with the same closing date. Wrigley to Tulita closed March 16 twice, after 38 and 88 days. Check the dates in the 2026 Infrastructure workbook or explore the separate Bureau of Statistics route histories."
     },
     "sync_manifest": true,
     "task_label": "Northwest Territories winter road opening and closing history",
@@ -33311,7 +33311,7 @@
     "sync_manifest": true,
     "task_label": "Find Blue Jays and Expos Games and Standings",
     "readme": {
-      "note": "Choose Playoffs to open Toronto’s 1993 World Series win. Use the numbered links to work back through the series. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard. In the 1992 season review, compare Toronto’s four one-run World Series wins with Atlanta’s five-run win in Game 5. Open any score for the inning totals."
+      "note": "Two Dodgers visits to Montréal ended 1–0. Stop at the ninth inning, then drag the slider to the final out and compare the hit totals. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard. In the 1992 season review, compare Toronto’s four one-run World Series wins with Atlanta’s five-run win in Game 5. Open any score for the inning totals."
     },
     "use_cases": [
       {

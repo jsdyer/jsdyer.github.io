@@ -278,6 +278,11 @@ PREVIEW_CREDITS = {
     'gateclock': 'Illustrative times entered in the CoolCode calculator.',
     'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
+    'same-wind': FULL_NOTICES['buoybench'],
+    'frost-gap': FULL_NOTICES['buoybench'],
+    'langley-trains': 'Transport Canada, <a href="https://tc.canada.ca/en/rail-transportation/grade-crossings/grade-crossings-inventory">2023 Grade Crossings Inventory</a>. ' + OGL_CANADA,
+    'march-closing': '© Government of the Northwest Territories, Department of Infrastructure. <a href="https://gnwt.ca/resources/historical-open-and-close-dates-winter-roads-ice-roads-and-ice-crossings">Winter road dates</a>, December 16, 2026. Intervals calculated from the dates.',
+    'one-run': FULL_NOTICES['ballparkdiary'],
     'fiona-tides': FULL_NOTICES['tidedial'],
     'garry-footsteps': ('Story and historical account from <a href="https://parks.canada.ca/lhn-nhs/mb/fortgarry/'
                         'culture/blog/effrayante-spooky">Parks Canada</a>. Map from '

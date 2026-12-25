@@ -1051,6 +1051,13 @@
         "selection": "?view=standards&port=douglas-peace-arch&month=2025-08",
         "preview": "border-standards",
         "fact": "travel-peace-arch"
+      },
+      {
+        "tool": "railcrossings",
+        "selection": "?area=BC&line=600458.17592.17590&count=trains#passing",
+        "label": "Which crossing on 96 Avenue saw the most trains?",
+        "help": "Three crossings share a road in Langley, B.C. Switch from trains to vehicles and see which one moves from last to first in Transport Canada’s 2023 estimates.",
+        "preview": "langley-trains"
       }
     ]
   },
@@ -3318,6 +3325,13 @@
     "tasks": [
       {
         "tool": "ballparkdiary",
+        "selection": "#rematch=MON198006150.MON198908230&inning=9",
+        "label": "Two 1–0 games in Montréal. Which lasted over six hours?",
+        "help": "In both games the Dodgers beat the Expos by a single run at Olympic Stadium. Stop at the ninth inning, then jump to the final out. Open either scorecard to print it.",
+        "preview": "one-run"
+      },
+      {
+        "tool": "ballparkdiary",
         "label": "Which inning finally settled the all-Canadian game?",
         "help": "Start at SkyDome on July 2, 1997. Read across the scoreboard to the 13th inning. Compare the finish with the Canada Day game, then print a souvenir for the game you would have picked.",
         "preview": "ballparkdiary",
@@ -3490,6 +3504,13 @@
       },
       {
         "tool": "plantatlas",
+        "selection": "?thaw=1018611.2014-1018611.2016#thaw",
+        "label": "Fourteen freezing days in each year. How far apart were they?",
+        "help": "In 2014 and 2016 the Victoria Gonzales station recorded 14 days with lows at or below 0°C. Switch between the count and the longest stretch above zero. Try Winnipeg next.",
+        "preview": "frost-gap"
+      },
+      {
+        "tool": "plantatlas",
         "label": "Which red maple varieties are native to Nova Scotia?",
         "help": "Check the Halifax example, then look up red maple in Nova Scotia. Compare the varieties listed and follow each source link. An unreported status leaves the question open.",
         "preview": "plantatlas"
@@ -3601,6 +3622,13 @@
         "label": "When does low tide overlap with daylight?",
         "help": "Choose a photography preset and check which tide station it uses. Adjust the interval around a predicted low and read the overlap with daylight. Check local access and conditions separately.",
         "preview": "tide-and-dark"
+      },
+      {
+        "tool": "buoybench",
+        "selection": "?sea=4400150.202612082305.202612171405#seas",
+        "label": "Same wind at the same buoy. How different could the waves be?",
+        "help": "Off Nova Scotia, the wind was blowing from 282° at 42.5 km/h in both reports. Rewind six hours to see what the buoy recorded earlier each day.",
+        "preview": "same-wind"
       },
       {
         "tool": "buoybench",
@@ -3888,6 +3916,13 @@
         "label": "What does a 90-minute Saturday parking stop cost?",
         "help": "Start in Halifax at 11 a.m. Check which zones require registration during the free first hour. Keep the same times and compare the prices in Vancouver.",
         "preview": "metermath"
+      },
+      {
+        "tool": "winterroadcalendar",
+        "selection": "?pair=D.1997.2003&match=close#winters",
+        "label": "The road closed on March 16 twice. How long was each season?",
+        "help": "Follow the winter road from Wrigley to Tulita. One winter it opened in December, the other in February. Compare the dates, then try matching openings instead.",
+        "preview": "march-closing"
       },
       {
         "tool": "winterroadcalendar",
