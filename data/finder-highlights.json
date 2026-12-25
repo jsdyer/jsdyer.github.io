@@ -6745,6 +6745,93 @@
     ]
   },
   {
+    "href": "/observatory/#detective",
+    "title": "How can one missing slash cause a 404 error?",
+    "aliases": [
+      "relative links",
+      "trailing slash",
+      "missing page",
+      "broken URL",
+      "crawler mistakes"
+    ]
+  },
+  {
+    "href": "/observatory/#checks",
+    "title": "How much traffic does CoolCode send to itself?",
+    "aliases": [
+      "monitoring traffic",
+      "website checks",
+      "bandwidth",
+      "data transfer",
+      "automated checks"
+    ]
+  },
+  {
+    "href": "/observatory/#delivery",
+    "title": "Why can a file get bigger after a download?",
+    "aliases": [
+      "file compression",
+      "unpacked size",
+      "transfer size"
+    ]
+  },
+  {
+    "href": "/observatory/#robots",
+    "title": "Which crawlers request files without appearing on the page counter?",
+    "aliases": [
+      "web robots",
+      "crawler names",
+      "requests versus visits"
+    ]
+  },
+  {
+    "href": "/observatory/#network",
+    "title": "When does the internet go quiet in Canada, the US and the UK?",
+    "aliases": [
+      "Cloudflare Radar",
+      "internet traffic by hour",
+      "daily rhythms"
+    ]
+  },
+  {
+    "href": "/observatory/#database",
+    "title": "How can one page open cost five database writes?",
+    "aliases": [
+      "D1 row limits",
+      "index updates",
+      "database simulator"
+    ]
+  },
+  {
+    "href": "/observatory/#attention",
+    "title": "Can a website tell if you actually read a story?",
+    "aliases": [
+      "scroll depth",
+      "visitor interactions",
+      "reading time",
+      "click map"
+    ]
+  },
+  {
+    "href": "/observatory/#changes",
+    "title": "Which CoolCode tools changed overnight?",
+    "aliases": [
+      "tool history",
+      "data check results",
+      "catalogue changes"
+    ]
+  },
+  {
+    "href": "/observatory/#archive",
+    "title": "What changed behind the scenes at CoolCode?",
+    "aliases": [
+      "website history",
+      "Observatory field log",
+      "website monitoring archive",
+      "daily site measurements"
+    ]
+  },
+  {
     "title": "How many payphones are left in Canada?",
     "aliases": [
       "For every 100 payphones reported in 2013, how many did providers report in 2025?",

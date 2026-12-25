@@ -5,7 +5,7 @@
 .direct-pages a[data-finder-kind]::before{display:inline-block;width:1.6rem;height:1.6rem;margin-right:.55rem;vertical-align:middle}
 .tool-group li[data-tool] .tool-icon::before{width:100%;height:100%}
 [data-featured-card] .cover .tool-icon::before{width:3.5rem;height:3.5rem}
-.tool-group li[data-tool] .tool-icon::before,[data-featured-card] .tool-icon::before,#matches a[data-finder-kind]::before,.direct-pages a[data-finder-kind]::before,.dir-mark,.finder-preview{content:"";mask:none;background:url(catalogue-marks.webp?v=8ce4586e69a6) var(--cc-pos,0% 0%)/2400% 2300% no-repeat}
+.tool-group li[data-tool] .tool-icon::before,[data-featured-card] .tool-icon::before,#matches a[data-finder-kind]::before,.direct-pages a[data-finder-kind]::before,.dir-mark,.finder-preview{content:"";mask:none;background:url(catalogue-marks.webp?v=56799c7c5d8d) var(--cc-pos,0% 0%)/2400% 2300% no-repeat}
 :where([data-finder-kind="install"]){--cc-pos:100.000000% 95.454545%}
 :where([data-finder-kind="field-note"]){--cc-pos:0.000000% 100.000000%}
 :where([data-finder-kind="topic"]){--cc-pos:4.347826% 100.000000%}
@@ -319,6 +319,7 @@
 [data-tool-id="nightfinder"],[data-featured-card="nightfinder"],[data-finder-tool="nightfinder"]{--cc-pos:52.173913% 54.545455%}
 [data-tool-id="noticegarage"],[data-featured-card="noticegarage"],[data-finder-tool="noticegarage"]{--cc-pos:56.521739% 54.545455%}
 [data-tool-id="noticeguide"],[data-featured-card="noticeguide"],[data-finder-tool="noticeguide"]{--cc-pos:60.869565% 54.545455%}
+[data-tool-id="observatory"],[data-featured-card="observatory"],[data-finder-tool="observatory"]{--cc-pos:39.130435% 100.000000%}
 [data-tool-id="observatoryatlas"],[data-featured-card="observatoryatlas"],[data-finder-tool="observatoryatlas"]{--cc-pos:65.217391% 54.545455%}
 [data-tool-id="obsiledger"],[data-featured-card="obsiledger"],[data-finder-tool="obsiledger"]{--cc-pos:69.565217% 54.545455%}
 [data-tool-id="occurrenceatlas"],[data-featured-card="occurrenceatlas"],[data-finder-tool="occurrenceatlas"]{--cc-pos:73.913043% 54.545455%}

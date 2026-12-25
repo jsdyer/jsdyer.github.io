@@ -6796,6 +6796,15 @@
           ],
           "label": "Source checked",
           "precision": "timestamp"
+        },
+        {
+          "url": "https://coolcode.ca/radarscope/data/observatory/history.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "Observatory public measurements checked",
+          "precision": "timestamp",
+          "max_age_seconds": 172800
         }
       ]
     },

@@ -304,6 +304,7 @@ export const browserTools=new Set([
   "nightfinder",
   "noticegarage",
   "noticeguide",
+  "observatory",
   "observatoryatlas",
   "obsiledger",
   "occurrenceatlas",

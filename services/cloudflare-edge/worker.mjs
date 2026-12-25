@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import {collect,observe,publicHistory,analytics} from './collector.mjs';
+import {archiveResources} from './resource.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
 // work, including on retries. No requests to any of the tools go through it.
@@ -45,6 +46,11 @@ export class ArchiveClock extends DurableObject {
     }
     await this.env.ARCHIVE.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
       .bind(now,result).run();
+    try {
+      await archiveResources(this.env,this.ctx.storage,now);
+    } catch {
+      console.error('Private resource history deferred.');
+    }
   }
 }
 let checked=0;

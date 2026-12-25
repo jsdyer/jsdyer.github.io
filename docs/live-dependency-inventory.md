@@ -133,6 +133,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
 | noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
+| observatory | - | - | Reads Radar Scope’s published daily archive on CoolCode. A bundled dated copy covers outages. The simulations run in the browser. |
 | observatoryatlas | - | - | Public programs and station codes use a reviewed directory. Operators provide current viewing conditions and booking. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |

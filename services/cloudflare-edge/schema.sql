@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS edge_clock (
 CREATE TABLE IF NOT EXISTS edge_signal_state (
   day TEXT PRIMARY KEY, through_ms INTEGER NOT NULL, checked_ms INTEGER NOT NULL, status TEXT NOT NULL
 ) WITHOUT ROWID;
+-- Private service usage. A NULL group is unavailable, not a measured zero.
+CREATE TABLE IF NOT EXISTS edge_resource_days (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL,
+  batches INTEGER, read_queries INTEGER, write_queries INTEGER,
+  rows_read INTEGER, rows_written INTEGER,
+  invocations INTEGER, subrequests INTEGER,
+  CHECK (batches IS NOT NULL OR invocations IS NOT NULL)
+) WITHOUT ROWID;

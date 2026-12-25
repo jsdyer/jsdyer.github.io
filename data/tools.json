@@ -14895,6 +14895,59 @@
     }
   },
   {
+    "id": "observatory",
+    "title": "CoolCode Observatory",
+    "description": "See how a website works. Trace a missing page, replay a busy day of checks and find out how much data a web check actually moves.",
+    "category": "liminal-tools",
+    "tags": [
+      "observatory",
+      "crawler",
+      "monitoring",
+      "404",
+      "cache",
+      "GitHub Actions",
+      "Cloudflare",
+      "database",
+      "website",
+      "traffic",
+      "network",
+      "D1",
+      "automation",
+      "robots",
+      "data changes"
+    ],
+    "icon": "network",
+    "url": "/observatory/",
+    "source": "https://github.com/jsdyer/observatory",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "cadence": "Daily",
+      "detail": "Daily public CoolCode checks, GitHub Actions, Robot Watch and Cloudflare Radar. Interactive examples run locally.",
+      "probes": [
+        {
+          "label": "Daily archive checked",
+          "url": "https://coolcode.ca/radarscope/data/observatory/history.json",
+          "path": [
+            "checked"
+          ],
+          "precision": "minute",
+          "value": "2026-12-25 22:24 UTC"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Why would a robot get lost on a working website? Try the same relative link with and without the last slash in the directory address. Then replay 19 monitoring runs to see why CoolCode sent so much traffic to itself."
+    },
+    "task_label": "How much work does a website do to check itself?",
+    "dataset": {
+      "title": "CoolCode monitoring, crawler and web traffic measurements",
+      "section": "archive"
+    }
+  },
+  {
     "id": "museumdrawer",
     "title": "Museum Drawer",
     "description": "Explore historic specimens and modern records near six Canadian cities. Check species names, trace synonyms and search natural history books.",

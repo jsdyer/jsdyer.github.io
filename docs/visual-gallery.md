@@ -76,6 +76,10 @@ Open the exact gallery link with reduced motion. Wait for the records and fonts,
 | gc-subdomain-watch | 892 | `#history` | The directory changed the Bank of Canada link from HTTP to HTTPS |
 | peyto-summers | 1040 | `#winters` | Equal winter gains in 1966 and 1982 and opposite annual balances |
 
+## CoolCode Observatory
+
+Open the [Christmas Day monitoring replay](https://coolcode.ca/observatory/#checks) in Chromium at 1166 × 1050 CSS pixels, 1.5 device scale and reduced motion. Leave Full rounds and the first start selected. Confirm that 17 full rounds ran and that the replay shows four. Capture `#case .panel` and resize to 720 × 450 WebP at quality 92. The dated case keeps its original 19 starts as new daily measurements arrive.
+
 ## Robot Watch
 
 In Chromium, open the [December 24 Data Drawer case](https://coolcode.ca/robotwatch/#case=2026-12-24-datadrawer-1) at 1160 × 1200 CSS pixels, double device resolution and reduced motion. Wait for the archive and fonts to load. Keep the initial Fit case scale and check for 15 views followed by a peak of 301. Capture 720 × 450 CSS pixels centred on the `.scope` figure and resize to 720 × 450 WebP at quality 96. This case has indirect evidence only.

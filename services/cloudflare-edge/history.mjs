@@ -36,6 +36,26 @@ function jobName(ua) {
   return 'Other checks';
 }
 
+// Private discovery record. Save only a fixed label and the program group
+// already assigned to the request. A shape match cannot identify a referrer.
+function surface(input, tool, watched, status) {
+  if (input.length>8192) return 'Other request';
+  const path=input.split(/[?#]/,1)[0];
+  if(!path.startsWith('/') || /[%\\\x00-\x1f]/.test(path) || /(?:^|\/)\.{1,2}(?:\/|$)/.test(path))return 'Other request';
+  if (path==='/robots.txt' || (tool && path==='/'+tool+'/robots.txt')) return 'Crawler rules';
+  if (/^\/(?:[a-z0-9-]+\/)?sitemap(?:[._-][a-z0-9_-]+)?\.xml(?:\.gz)?$/i.test(path)) return 'Site map';
+  if (path==='/' || path==='/index.html') return 'Home page';
+  if (tool && (path==='/'+tool || path==='/'+tool+'/' || path==='/'+tool+'/index.html'))return 'Tool front page';
+  if (status===404) {
+    if (/^\/lakeprofiles\/[0-9a-f]{16}\/?$/.test(path))return 'Short lake record address';
+    if (/^\/planetpapers\/(?:planets|records)\/[a-z0-9-]{1,100}\/?$/.test(path))return 'Short planet record address';
+  }
+  if (watched || /\.(?:jsonl?|csv|tsv|geojson|zip|gz|sqlite|parquet)(?:\.gz)?$/i.test(path))return 'Data file';
+  if (/\.(?:jpe?g|png|svg|ico|avif|webp|css|js|mjs|woff2?|ttf|wasm|map)$/i.test(path))return 'Page asset';
+  if (/\/$|\.html?$/i.test(path))return 'Other page';
+  return 'Other request';
+}
+
 // Advance one contiguous, half-open UTC interval. Only finite labels pass
 // through to storage. A report never contains client identifiers or samples.
 export function advance(previous, from, end, rows, limited=false) {
@@ -54,6 +74,8 @@ export function advance(previous, from, end, rows, limited=false) {
   if (Math.floor(from/3600000)!==Math.floor((end-1)/3600000)) throw Error('Window spans two hours');
   r.checksFrom??=iso(from);
   const job=index(r.checks??=[],'job');
+  r.discoveryFrom??=iso(from);
+  const discovery=new Map((r.discovery??=[]).map(row=>[row.label+'|'+row.family,row]));
   const nested=new Map();
   for (const row of rows) {
     const d=limited?row:row.dimensions;
@@ -71,6 +93,16 @@ export function advance(previous, from, end, rows, limited=false) {
       add(target,'requests',n);add(target,'bytes',bytes);add(target,'missing',missing);
       add(target,'crawlers',crawlers);add(target,'large',watched?n:0);
     }
+    const label=surface(d.clientRequestPath,id,watched,code);
+    const program=family || 'No recognised name';
+    const key=label+'|'+program;
+    let group=discovery.get(key);
+    if (!group) {
+      group={label,family:program,requests:0,bytes:0,missing:0};
+      discovery.set(key,group);
+      r.discovery.push(group);
+    }
+    add(group,'requests',n);add(group,'bytes',bytes);add(group,'missing',missing);
     add(status(code),'requests',n);
     if (!r.limited) {
       add(r,'hits',hits);

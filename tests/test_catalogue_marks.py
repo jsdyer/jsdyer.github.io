@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from mark_registry import sources, GROUPS, group_icon
+from catalogue_marks import previous_keys, stylesheet
 
 
 class CatalogueMarks(unittest.TestCase):
@@ -24,3 +25,12 @@ class CatalogueMarks(unittest.TestCase):
         for key in sources():
             self.assertIn(f'[data-tool-id="{key}"]', css)
             self.assertIn(f'[data-finder-tool="{key}"]', css)
+
+    def test_append_preserves_layout_across_releases_and_rejects_stale_inputs(self):
+        keys = ["one", "two", *("@" + kind for kind in (*GROUPS, "site")), "added-later"]
+        css = stylesheet(keys, b"sheet")
+        self.assertEqual(previous_keys(css, b"sheet", [*keys, "another"]), keys)
+        with self.assertRaises(ValueError):
+            previous_keys(css, b"different sheet", keys)
+        with self.assertRaises(ValueError):
+            previous_keys(css, b"sheet", keys[1:])

@@ -188,6 +188,37 @@ export function evidenceCoverage(report,key) {
   return notes.join(' · ')+'.'+(report.behind?' This report ends earlier than the HTTP totals for at least one day.':'');
 }
 
+// Private HTTP table only. The two labels were observed together, so grouping
+// by one alone would lose which program requested which kind of address.
+export function discoveryReport(rows) {
+  const days=rows.filter(day=>!day.gap && day.discovery!=null);
+  if (!days.length) return null;
+  const groups=new Map();
+  let partial=0;
+  for (const day of days) {
+    const from=Date.parse(day.discoveryFrom??day.from), until=Date.parse(day.until);
+    requireValid(Array.isArray(day.discovery) && from>=Date.parse(day.from) && from<until);
+    if (until-from<dayMs) partial++;
+    const seen=new Set();
+    for (const row of day.discovery) {
+      requireValid([row?.label,row?.family].every(s=>typeof s==='string' && s.trim() && s.length<=512));
+      const key=JSON.stringify([row.label,row.family]);
+      requireValid(!seen.has(key) && row.missing<=row.requests);
+      seen.add(key);
+      const item=groups.get(key)||{label:row.label,family:row.family,requests:0,bytes:0,missing:0};
+      for (const field of ['requests','bytes','missing']) item[field]=total([item,row],field);
+      groups.set(key,item);
+    }
+  }
+  return {items:[...groups.values()],first:days[0].discoveryFrom??days[0].from,last:days.at(-1).until,
+    partial,gaps:rows.length-days.length,sampled:days.some(d=>d.sampled)};
+}
+
+export function discoveryMatch(row,query) {
+  const text=(row.label+' '+row.family).toLowerCase();
+  return query.toLowerCase().trim().split(/\s+/).every(word=>text.includes(word));
+}
+
 export function summarize(rows) {
   const days=rows.filter(r=>!r.gap);
   if (!days.length) return null;

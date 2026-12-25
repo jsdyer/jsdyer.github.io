@@ -184,8 +184,10 @@ single icon. Other page families use `assets/result-icons/` or the site mark.
 The sheet keeps individual queries private and supplies the first match
 inside the search field. Clearing the field brings back the five suggestions.
 
-After publishing any new project artwork, run
-`python scripts/catalogue_marks.py` with Pillow, Playwright and Chromium.
+For new tools, run `python scripts/catalogue_marks.py --append` with Pillow,
+Playwright and Chromium. It reads just the new icons and reuses the existing
+sheet. For changed or retired icons run `python scripts/catalogue_marks.py`
+to refresh the entire collection and check all original artwork for duplicates.
 Use `--local paths.json` to substitute local image files by tool ID for a
 coordinated release. Review and commit both catalogue-marks.css and
 catalogue-marks.webp. Normal builds work offline.

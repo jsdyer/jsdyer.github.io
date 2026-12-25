@@ -308,3 +308,32 @@ test('HTTP job coverage starts at deployment, suppresses small residuals and pub
   const small=advance(null,ms,ms+1000,[row('/','CoolCode catalogue link audit/1.0',200,40),row('/','CoolCode delivery check/1.0',200,7)]);
   assert.deepEqual(release(small).checks,[]);
 });
+
+test('discovery only keeps fixed private labels, with coverage starting at upgrade',()=>{
+  const before=advance(null,ms,ms+1000,[row('/','Googlebot',200,2)]);
+  delete before.discovery;delete before.discoveryFrom;
+  const day=advance(before,ms+1000,ms+2000,[
+    row('/robots.txt','Googlebot',200,16),
+    row('/planetpapers/sitemap.xml','Googlebot',200,20),
+    row('/lakeprofiles/1122334455667788?foo=private','ShapBot',404,13),
+    row('/planetpapers/planets/foobar-b','ShapBot',404,22),
+    row('/planetpapers/records/foobar-b/','ShapBot',200,4),
+    row('/planetpapers/','unknown UA with an address',200,5),
+    row('/planetpapers/data/example.csv','CoolCodeCheck/1.0 (task)',200,8),
+    row('/observatory/app.mjs','Googlebot',200,2)
+  ]);
+  assert.equal(day.discoveryFrom,new Date(ms+1000).toISOString());
+  const next=advance(day,ms+2000,ms+3000,[row('/robots.txt','Googlebot',200,3)]);
+  assert.equal(next.discovery.length,8);
+  assert.equal(next.discovery.find(d=>d.label==='Crawler rules').requests,19);
+  const total=k=>next.discovery.reduce((n,r)=>n+r[k],0);
+  assert.equal(total('requests'),next.requests-2);
+  assert.equal(total('missing'),35);
+  assert.equal(total('bytes'),next.bytes-160);
+  assert.equal(next.discovery.find(d=>d.label==='Tool front page').family,'No recognised name');
+  assert.equal(next.discovery.find(d=>d.label==='Data file').family,'CoolCode checks');
+  assert.equal(next.discovery.find(d=>d.label==='Short planet record address').missing,22);
+  assert.equal(next.discovery.find(d=>d.label==='Short lake record address').missing,13);
+  assert.doesNotMatch(JSON.stringify(next),/11223344|private|foobar|unknown UA|example\.csv/);
+  assert.doesNotMatch(JSON.stringify(release(next)),/discovery|Site map|Short lake|Crawler rules/);
+});

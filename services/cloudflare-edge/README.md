@@ -47,19 +47,28 @@ The existing Analytics SQL binding reads events.rumPageloadEvents and events.rum
 
 On December 25, 2026 at 21:18 UTC, enabled Smart Tiered Cache and one zone cache rule, CoolCode public data trial. Make only GET and HEAD at coolcode.ca with an empty query eligible for /carecompass/data/latest.json and /govtrackercensus/data/current.json. Keep origin Cache-Control (currently max-age=600) and cache keys intact. Compare recorded HITs with requests for each file, and check ETag and edition against each new publication. Bytes delivered do not measure origin transfer. To undo, disable this rule in Cache Rules, purge only these two URLs and turn off Tiered Cache in Caching if no other experiment needs it.
 
+## Private resource history
+
+After 01:00 UTC the same clock archives one closed UTC date at a time. `edge_resource_days` retains D1 batches, read and write queries, rows read and rows written for the reporting database, plus invocations and outbound subrequests for the visitor Worker. These counts include maintenance and administration. Keep them separate from account quotas and page opens. No resource fields go to the public feed.
+
+The collector considers the last seven closed dates. Backfill steps are ten minutes apart. Missing groups remain NULL and are retried after six hours within that window. A completely unavailable day has no row. A normal date costs one D1 row write. An incomplete date can receive one more write to fill its missing group. Completed observations never expire or get overwritten.
+
+The SQL binding lists up to 64 distinct database IDs for the day in memory. Only a match to the SHA-256 digest of the reporting database’s lowercase UUID permits a query for database totals. No IDs are saved. If the reporting database changes, verify the replacement and update `reportsDigest` in `resource.mjs` and the synthetic digest fixture in the resource test.
+
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs and inventory.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all nine as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs and inventory.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all ten as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
 For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
 
-1. Apply schema.sql to coolcode-reports. Its independent tables are edge_days, edge_repairs, edge_signal_state and edge_clock. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed records. Run its normal deployment and receipt checks after changing its source.
+1. Apply schema.sql to coolcode-reports before deploying. For an existing installation, apply the new `CREATE TABLE IF NOT EXISTS edge_resource_days` statement once. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed HTTP records. Run its normal deployment and receipt checks after changing its source.
 2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
 3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
 4. Inspect the latest heartbeat and cursor privately in D1. A healthy zone collection reports zone. A limited or no_secret result means the SQL fallback is in use. Check permissions for permission or http_403. Check the source query and bindings for fields or sql_failed. Never repair by clearing an existing day. Repeated alarms resume at the stored boundary.
 
 ```sql
 SELECT day,datetime(through_ms/1000,'unixepoch'),status FROM edge_signal_state ORDER BY day DESC LIMIT 5;
+SELECT day,rows_read,rows_written,invocations,subrequests FROM edge_resource_days ORDER BY day DESC LIMIT 7;
 SELECT datetime(tick_ms/1000,'unixepoch'),result FROM edge_clock;
 SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed),
        json_extract(summary,'$.until')=until_ms AS comparison_current
@@ -75,9 +84,13 @@ Run these commands at the site root. Regenerate after changing the catalogue, mi
 ```sh
 python3 services/cloudflare-edge/generate_inventory.py
 python3 services/cloudflare-edge/generate_inventory.py --check
-node --test tests/cloudflare-edge.test.mjs tests/admin-edge.test.mjs
+node --test tests/cloudflare-edge.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
 python3 scripts/check_integration.py
 python3 scripts/build.py
 python3 scripts/check_integration.py --built --deployment
 python3 scripts/check_live_registry.py
 ```
+
+### How crawlers discover content
+
+From the first interval recorded after installation, the private packed day carries a separate `discoveryFrom` and a list of `discovery` groups. Each request contributes once per interval to a fixed address shape and a reported program group. Compare site maps, crawler rules, tool front pages, deeper pages, assets, data files and the short addresses seen in Lake Profiles and Planet Papers 404s. Short address groups describe syntax only. They do not establish which link was followed, the order of requests or a crawler’s identity. Unknown traffic can include browsers and robots. The public projection excludes these groups. This uses the same analytics results and database update as the daily HTTP totals. The new fields add no requests or row writes per visit.

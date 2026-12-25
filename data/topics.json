@@ -4742,6 +4742,13 @@
         "help": "Replay the Data Drawer burst. Compare the busiest five minutes with the whole case, then check which evidence came from the sitewide counter. A network address can represent a crawler or many people.",
         "selection": "#case=2026-12-24-datadrawer-1",
         "preview": "robotwatch"
+      },
+      {
+        "tool": "observatory",
+        "label": "How often did the backup timer make extra work?",
+        "help": "Replay the 19 Christmas Day monitoring runs. Switch from Full rounds to Page checks to see what reusing recent results would have saved. Select a start to see the report.",
+        "selection": "#checks",
+        "preview": "observatory"
       }
     ]
   },

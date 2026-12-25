@@ -311,6 +311,10 @@
     "status": "live",
     "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts."
   },
+  "observatory": {
+    "status": "live",
+    "reason": "Reads daily public measurements from Radar Scope on demand. Its collection and the Observatory archive timestamp are monitored under radarscope/pages.yml. A dated local example is available during outages."
+  },
   "observatoryatlas": {
     "status": "curated",
     "reason": "A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions."

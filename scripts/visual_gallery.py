@@ -215,6 +215,7 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'observatory': 'CoolCode’s <a href="/observatory/data/case.json">19 monitoring runs on December 25, 2026</a>. The replay simulates reusing recent results.',
     'robotwatch': 'CoolCode, Robot Watch archive. Aggregate pageview counts for Data Drawer, December 24, 2026.',
     'junkdrawer': 'Adapted from Statistics Canada, Table 38-10-0154-01. Each percentage refers to households with that type of item to dispose of.',
     'daybudget': 'Adapted from Statistics Canada, Table 45-10-0104-01. Population averages in hours multiplied by 60.',

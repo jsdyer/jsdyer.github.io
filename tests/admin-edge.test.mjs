@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
-import {unpack,recent,calendar,dateRange,summarize,coverage,drawerHttp} from '../admin/edge-model.mjs';
+import {discoveryMatch,discoveryReport,evidenceCoverage,unpack,recent,calendar,dateRange,summarize,coverage,drawerHttp} from '../admin/edge-model.mjs';
 
 const range={start:'2026-12-25',end:'2026-12-27'};
 function day(day,limited=false) {
@@ -130,4 +130,41 @@ test('old captures, missing dates, and observed zero have distinct meanings',()=
   b.firewall.events=0;
   b.verification.from=b.verification.until;
   assert.throws(()=>summarize(data));
+});
+
+test('discovery preserves reported program and address pairs across packed, mixed windows',async()=>{
+  const a=day(range.start,true),b=day(range.end),prior=day('2026-12-26');
+  a.discoveryFrom=a.day+'T07:15:00Z';
+  const first={label:'Site map',family:'CoolCode checks',requests:3,bytes:50,missing:0};
+  a.discovery=[first,{...first,family:'No recognised name',requests:2}];
+  b.discovery=[first,{...first,label:'Short lake record address',missing:2}];
+  const packed=[b,prior,a].map(d=>gzipSync(JSON.stringify(d)).toString('base64'));
+  const data=calendar(await unpack({...range,packed}),range);
+  const result=discoveryReport(data);
+  assert.equal(result.gaps,1);
+  assert.equal(result.partial,2);
+  assert.equal(result.sampled,true);
+  assert.match(evidenceCoverage(result,'discovery'),/07:15.*2 partial days.*1 day without a capture.*estimated/);
+  assert.equal(result.items.length,3);
+  assert.deepEqual(result.items[0],{...first,requests:6,bytes:100});
+  const matches=query=>result.items.filter(r=>discoveryMatch(r,query));
+  assert.equal(matches('SITE map').length,2);
+  assert.equal(matches('Coolcode').length,2);
+  assert.equal(matches('checks lake')[0].missing,2);
+  assert.equal(matches('No recognised name')[0].requests,2);
+  assert.equal(matches('site lake').length,0);
+  assert.equal(summarize(data).requests,30);
+  assert.deepEqual(drawerHttp(data,[]),drawerHttp(rows(day(range.start,true),prior,day(range.end)),[]));
+});
+
+test('discovery distinguishes pre-start dates from empty observations and rejects invalid pairs',()=>{
+  const a=day(range.start);
+  assert.equal(discoveryReport(rows(a)),null);
+  a.discovery=[];
+  assert.deepEqual(discoveryReport(rows(a)).items,[]);
+  assert.equal(discoveryReport(rows(a)).first,a.from);
+  const row={label:'Page asset',family:'CoolCode checks',requests:2,bytes:80,missing:0};
+  for (const discovery of [[row,row],[{...row,missing:3}],[{...row,bytes:-1}],[{...row,family:''}]])
+    assert.throws(()=>discoveryReport(rows({...a,discovery})));
+  assert.throws(()=>discoveryReport(rows({...a,discoveryFrom:a.until})));
 });

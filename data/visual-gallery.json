@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-24",
+  "modified": "2026-12-25",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -5537,6 +5537,18 @@
       "description": "Replay the December 24 Data Drawer burst. Check the five-minute peak and the separate evidence that points to automated traffic.",
       "action": "Replay this burst",
       "alt": "The chart shows 15 Data Drawer pageviews in one five-minute block, then 301 in the next."
+    },
+    {
+      "id": "observatory",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/observatory/#checks",
+      "image": "observatory.webp",
+      "project": "CoolCode Observatory",
+      "title": "Did CoolCode need to check 527 pages 17 times?",
+      "description": "Two timers checked the site on Christmas Day. Replay 19 monitoring runs to see how reusing recent results could have cut 17 full scans to four.",
+      "action": "Replay the checks",
+      "alt": "Of 19 monitoring runs, 17 checked the entire catalogue. The replay shows four full scans by reusing recent results."
     },
     {
       "id": "lastpayphone",
