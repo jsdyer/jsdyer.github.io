@@ -14,6 +14,18 @@ Capture each section after loading the linked selection, with the default browse
 | [last-floppy](https://coolcode.ca/sharewareshelf/#disk=1&speed=53.2&eff=90&edition=2026-12-24) | 1020 | `#floppy` | One disk holds any one of 19,163 default files. The closest margins are 14 and 95 bytes. |
 | [winamp-day](https://coolcode.ca/skinparade/#day=2019-02-28) | 1280 | `#calendar` | The selected date has 14,317 records. Leave the title list closed. |
 
+## Five Canadian discoveries
+
+Open each saved selection with reduced motion and wait for its records. Capture the full component with the controls visible. Keep the gallery credits with each preview. The pet tags use the fixed December 7 capture, independent of later monthly updates.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| simba-tags | 860 | `#tags` | Partial 2026, Simba on the rank side, 3rd for cats and 64th for dogs |
+| nicomekl-days | 915 | `#flow-replay` | Day 3 at 203 Street. August 29 and October 19, 2024, at 0.401 and 41.3 m³/s |
+| spawn-width | 1000 | `#ruler` | Willemar Bluff, across shore, 69.9 m in 2015 and 343.6 m in 2022 |
+| gilford-sign | 1130 | `#signs` | 1879 selected with both spellings and the full atlas detail |
+| maple-street | 990 | `#streets` | Count selected, 154 maple records on Maple St and 366 on Oak St |
+
 ## Canadian records in pairs and sequences
 
 Use the loaded examples at their linked dates. Capture full controls, units and results. Keep the credit for each source with its preview.

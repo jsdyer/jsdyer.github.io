@@ -16675,7 +16675,10 @@
       "NSW dams",
       "Burrendong",
       "Burrinjuck",
-      "Carcoar"
+      "Carcoar",
+      "Nicomekl River",
+      "Sackville River",
+      "Langley"
     ],
     "icon": "map",
     "url": "/riverpulse/",
@@ -16729,7 +16732,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "River Pulse starts with real captures for the Nicomekl River in Langley, the Fraser River at Hope and the Sackville River at Bedford. Search a station name or ECCC number, choose recent days and two comparison years, then select **Fetch this station**. For a closed gauge or empty period, select **Find archive dates**, then **Use available years** and **Fetch this station**. This checks actual measured records, so a historical gauge does not leave you guessing which years to try. Switch between discharge (m³/s) and water level (metres at that gauge's datum). Recent unit observations and historical daily means have separate charts; gaps stay empty. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data. In New South Wales, select a month to compare storage at Carcoar, Burrendong and Burrinjuck with the same month a year earlier. Switch between the percentage of accessible capacity and megalitres to see how dam size changes the comparison."
+      "note": "On the Nicomekl in Langley, two days in 2024 both averaged 1.23 cubic metres per second. Step forward one day, then three. The lead changes hands. Select a reading to find its date in the observation table or switch to the Sackville River in Bedford. For a different gauge, search by station name or ECCC number. Choose **Find archive dates** and **Use available years** for a closed station, then **Fetch this station**. Save a JSON receipt to reopen later, export the station's observations as CSV, or import a receipt into the current tab. Dated published captures can be compared for changed values and qualifiers at overlapping observation times. A first capture establishes a record; it does not invent earlier history. Use the linked official station for source context. Water levels are not comparable flood-risk scores across stations. To expand the automatically collected stations, edit `stationIds` and `defaultStation` in `web/config.json`; no code or API key is needed. Change `historicalYears` and `realtimeDays` there as well. The refresh workflow runs daily, manually, and after configuration/collector changes on main. Every successful capture is retained. A failed refresh preserves the previous public data. Choose Urula in Norway and compare two years of daily discharge. Jump to the peak of each year, then check the selected day for unchecked, interpolated or corrected data. In New South Wales, select a month to compare storage at Carcoar, Burrendong and Burrinjuck with the same month a year earlier. Switch between the percentage of accessible capacity and megalitres to see how dam size changes the comparison."
     },
     "task_label": "Canadian River Water Levels and Flow",
     "use_cases": [
@@ -26212,7 +26215,9 @@
       "public trees",
       "urban forestry",
       "street trees",
-      "municipal inventories"
+      "municipal inventories",
+      "Vancouver maples",
+      "Maple Street and Oak Street"
     ],
     "icon": "map",
     "url": "/canopycensus/",
@@ -26273,7 +26278,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety. In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures."
+      "note": "Which has more maples in Vancouver, Maple St or Oak St? Switch from Count to Share to see the answer flip. Try Spruce St, then switch from maples to spruces. Select a bar to see the matching records. Search for Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety. In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures."
     }
   },
   {
@@ -26835,7 +26840,11 @@
       "Québec",
       "Montréal",
       "street names",
-      "history"
+      "history",
+      "Gilford",
+      "Joseph Guibord",
+      "Verdun",
+      "Dunver"
     ],
     "icon": "map",
     "url": "/streetnamesakes/",
@@ -26870,7 +26879,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Meaux to find the French town behind a street name in Saint-Léonard. Filter to a borough or a municipal topic such as women’s history. Names can recur in multiple boroughs. Each entry shows the city’s original French account, its cited reference, documented former name and available designation date."
+      "note": "Watch the gold letters in Guibord change as you move from the 1876 plan to the 1879 atlas. Zoom in on Gilford, then compare the birth years Montréal gives the printer. Try the frigate to follow Verdun’s name to Vancouver Island, or the tunnel to see two streets trade names. Search separately by borough, former name or words in the city’s French accounts."
     },
     "use_cases": [
       {
@@ -29654,7 +29663,9 @@
       "names",
       "licences",
       "rankings",
-      "Ontario"
+      "Ontario",
+      "Simba",
+      "Toronto Animal Services"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/petnamewaves/",
@@ -29692,7 +29703,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change. Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled. Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart."
+      "note": "The December 2026 snapshot has 98 Toronto cat licences and 98 dog licences for Simba. Flip both tags, then find the dog name tied with Simba. Try Princess and George, or follow a name through the yearly lists. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change. Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled. Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart."
     },
     "use_cases": [
       {
@@ -29778,7 +29789,9 @@
       "British Columbia",
       "Fisheries and Oceans Canada",
       "Salish Sea",
-      "Haida Gwaii"
+      "Haida Gwaii",
+      "Willemar Bluff",
+      "Gunboat Pass"
     ],
     "icon": "map-pin",
     "url": "/herringshore/",
@@ -29830,7 +29843,7 @@
       }
     ],
     "readme": {
-      "note": "The calendar opens on the Strait of Georgia. Search a location or select a mark to see its original survey method, dates and shoreline dimensions. Records without start dates remain in the table."
+      "note": "At Willemar Bluff, two herring spawns began on March 3 and stretched 3,375 m along the shore. Choose “Across shore” to compare 69.9 m in 2015 with 343.6 m in 2022. Select “Find a matching width” to visit Gunboat Pass. Try “End dates” there, then select either year to inspect its survey."
     },
     "sync_manifest": true,
     "task_label": "British Columbia herring spawn dates by place"

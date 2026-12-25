@@ -523,9 +523,23 @@
       },
       {
         "tool": "streetnamesakes",
+        "selection": "#sign=gilford.1879",
+        "label": "How did Guibord become Gilford on a Montréal map?",
+        "help": "Compare the 1876 plan with the 1879 atlas. Zoom in on the street above Mount Royal and see where the city and a local historian differ.",
+        "preview": "gilford-sign"
+      },
+      {
+        "tool": "streetnamesakes",
         "record": "boulevard-saint-laurent",
         "label": "How did boulevard Saint-Laurent get its name?",
         "help": "Follow the Montréal naming record, its date and the city’s account of the boulevard."
+      },
+      {
+        "tool": "petnamewaves",
+        "selection": "#tags=2026.SIMBA&face=rank",
+        "label": "98 cats and 98 dogs named Simba. Where did that put them?",
+        "help": "Flip the tags to see how Toronto ranked Simba on each list. Find the dog name with exactly the same count, then try Princess or George.",
+        "preview": "simba-tags"
       },
       {
         "tool": "petnamewaves",
@@ -1003,6 +1017,13 @@
         "record": "rail-british-columbia",
         "label": "Read reported rail accidents and incidents in B.C.",
         "help": "Compare the available counts and reported categories by year, then open the filtered explorer. Use Collision Ledger for separate road casualty rates."
+      },
+      {
+        "tool": "canopycensus",
+        "selection": "#streets",
+        "label": "Does Maple Street have more maples than Oak Street?",
+        "help": "Count the maples in Vancouver’s public tree inventory. Switch to Share to see which street has the higher proportion. Then try spruces on Spruce Street.",
+        "preview": "maple-street"
       },
       {
         "tool": "canopycensus",
@@ -3650,6 +3671,13 @@
       },
       {
         "tool": "riverpulse",
+        "selection": "?flow=08MH155.2024-08-26.2024-10-16.3&capture=20261225T164929Z-9dd44b6c.json#flow-replay",
+        "label": "Two days with identical river flow. What happened three days later?",
+        "help": "At Langley’s 203 Street gauge, August 26 and October 16 both averaged 1.23 cubic metres per second in 2024. Return to Start, then step forward a day at a time.",
+        "preview": "nicomekl-days"
+      },
+      {
+        "tool": "riverpulse",
         "label": "How did Nicomekl River flow change between years?",
         "help": "Choose Nicomekl River at 203 Street, Langley. Compare 2023 and 2024 discharge. Check the units and any gaps before comparing the same season.",
         "preview": "riverpulse"
@@ -3730,6 +3758,13 @@
         "selection": "#ll=486",
         "preview": "lightkeeper-history",
         "fact": "travel-wharf"
+      },
+      {
+        "tool": "herringshore",
+        "selection": "#pair=1558-2015-1.1558-2022-1&axis=width",
+        "label": "Same date and length. How wide was the herring spawn?",
+        "help": "Two dive records at Willemar Bluff start on March 3 and cover 3,375 metres alongshore. Turn the ruler across the shore, then find a pair that also matches in width.",
+        "preview": "spawn-width"
       },
       {
         "tool": "herringshore",

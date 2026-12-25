@@ -175,6 +175,30 @@
       "alt": "The IT-02 file is open beside the list of 12 matching federal advertisements."
     },
     {
+      "id": "maple-street",
+      "group": "maps",
+      "kind": "compare",
+      "href": "/canopycensus/#streets",
+      "image": "maple-street.webp",
+      "project": "Canopy Census · Vancouver",
+      "title": "Does Maple Street have more maples than Oak Street?",
+      "description": "Count the maples in Vancouver’s public tree inventory. Switch to Share to see which street has the higher proportion. Then try spruces on Spruce Street.",
+      "action": "Compare the street signs",
+      "alt": "Maple St has 154 maple records out of 414 public tree records. Oak St has 366 out of 2,609."
+    },
+    {
+      "id": "gilford-sign",
+      "group": "maps",
+      "kind": "map",
+      "href": "/streetnamesakes/#sign=gilford.1879",
+      "image": "gilford-sign.webp",
+      "project": "Street Namesakes · Montréal",
+      "title": "How did Guibord become Gilford on a Montréal map?",
+      "description": "Compare the 1876 plan with the 1879 atlas. Zoom in on the street above Mount Royal and see where the city and a local historian differ.",
+      "action": "Read the street signs",
+      "alt": "Two street signs highlight the letters that changed from Guibord in 1876 to Gilford in 1879, beside a detail of the Hopkins atlas."
+    },
+    {
       "id": "whichbin",
       "group": "maps",
       "kind": "model",
@@ -257,6 +281,30 @@
       "description": "Look for the one March survey in six when a dozen large eggs cost less in Iqaluit than the Nunavut figure. Then try another food.",
       "action": "Compare grocery prices",
       "alt": "Paired bars show $4.12 in Iqaluit and $4.20 for Nunavut in March 2017. The Iqaluit bar is longer in the other five surveys."
+    },
+    {
+      "id": "spawn-width",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/herringshore/#pair=1558-2015-1.1558-2022-1&axis=width",
+      "image": "spawn-width.webp",
+      "project": "Herring Shore · Willemar Bluff",
+      "title": "Same date and length. How wide was the herring spawn?",
+      "description": "Two dive records at Willemar Bluff start on March 3 and cover 3,375 metres alongshore. Turn the ruler across the shore, then find a pair that also matches in width.",
+      "action": "Turn the ruler",
+      "alt": "At Willemar Bluff, survey widths measured 69.9 metres in 2015 and 343.6 metres in 2022. Both records start on March 3."
+    },
+    {
+      "id": "nicomekl-days",
+      "group": "coasts",
+      "kind": "time",
+      "href": "/riverpulse/?flow=08MH155.2024-08-26.2024-10-16.3&capture=20261225T164929Z-9dd44b6c.json#flow-replay",
+      "image": "nicomekl-days.webp",
+      "project": "River Pulse · Langley",
+      "title": "Two days with identical river flow. What happened three days later?",
+      "description": "At Langley’s 203 Street gauge, August 26 and October 16 both averaged 1.23 cubic metres per second in 2024. Return to Start, then step forward a day at a time.",
+      "action": "Replay both dates",
+      "alt": "On the Nicomekl River, October 19 averaged 41.3 cubic metres per second and August 29 averaged 0.401, a difference of about 103 times."
     },
     {
       "id": "welllayers",
@@ -1217,6 +1265,18 @@
       "description": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals.",
       "action": "Browse the store",
       "alt": "A Commodore 64 at its historical US price beside a spending limit in 2025 dollars."
+    },
+    {
+      "id": "simba-tags",
+      "group": "play",
+      "kind": "compare",
+      "href": "/petnamewaves/#tags=2026.SIMBA&face=rank",
+      "image": "simba-tags.webp",
+      "project": "Pet Name Waves · Toronto",
+      "title": "98 cats and 98 dogs named Simba. Where did that put them?",
+      "description": "Flip the tags to see how Toronto ranked Simba on each list. Find the dog name with exactly the same count, then try Princess or George.",
+      "action": "Flip the tags",
+      "alt": "Toronto’s partial 2026 lists place Simba third among cats and 64th among dogs. Benji also had 98 dog licences."
     },
     {
       "id": "puzzlepress",

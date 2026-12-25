@@ -19,6 +19,15 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'nicomekl-days': 'Environment and Climate Change Canada, <a href="https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?STATION_NUMBER=08MH155&amp;datetime=2024-01-01%2F2024-12-31&amp;limit=366&amp;sortby=DATE&amp;f=json">daily mean discharge at 203 Street</a>, 2024. ' + OGL_CANADA,
+    'simba-tags': 'City of Toronto, <a href="https://open.toronto.ca/dataset/licensed-dog-and-cat-names/">Licensed Dog and Cat Names</a>, December 1, 2026. Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.',
+    'spawn-width': 'Fisheries and Oceans Canada, Pacific herring spawn index, 2026 edition. ' + OGL_CANADA,
+    'maple-street': 'City of Vancouver, <a href="https://opendata.vancouver.ca/explore/dataset/public-trees/">Public Trees</a>. Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a>.',
+    'gilford-sign': ('Adapted from Ville de Montréal, <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-toponymes">Répertoire historique des toponymes</a>, '
+                     '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. H. W. Hopkins, 1879, BAnQ. '
+                     'Resized <a href="https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_1879._Le_Plateau_Mont_Royal._(5242596027).jpg">atlas detail by Philippe Du Berger</a>, '
+                     '<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.'),
+
     'snow-melt': 'Province of British Columbia, <a href="https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228">manual snow surveys</a>. ' + OGL_BC,
     'coast-fog': 'Canadian airport weather reports archived from the <a href="https://aviationweather.gov/data/api/">NOAA Aviation Weather Center</a>. The views are illustrations.',
     'woodside-ferry': 'Halifax Regional Municipality, Halifax Transit Ferry Passenger Counts. <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
