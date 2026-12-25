@@ -46,6 +46,9 @@ export function reportGuide(section) {
   add(counters,'dt','All recorded views');
   add(counters,'dd','Every pageview recorded by the counter, including detected bots, refreshes and older views that predate screening.');
   add(section,'p','For example, opening a tool and refreshing it twice gives 1 filtered open and 3 pageviews in each of the other two counts, assuming all three loads arrive, have a known navigation type and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
+  add(section,'h4','What can the counter miss?');
+  add(section,'p','The counter receives browser reports. A page request with JavaScript off, a blocked report or a direct file download can be invisible in every view count. GitHub Pages serves the site. The visitor API sees only requests sent to it.');
+  add(section,'p','A browser that runs the missing-page script can report a category such as a configuration path. A scanner that simply reads the response is invisible here. An error on the visitor API is a separate event and can be unrelated to a burst.');
   const grid=add(section,'div');
   grid.className='report-history';
   const daily=add(grid,'div');
@@ -64,10 +67,13 @@ export function reportGuide(section) {
   const link=add(archive,'a','Robot Watch');
   link.href='/robotwatch/';
   archive.append(' keeps summaries of major bursts on eligible public tools. Its threshold is 100 views on one tool in five minutes. Its public summaries omit the private minute records.');
+  const dailyBots=add(section,'p');
+  add(dailyBots,'a','Everyday crawlers').href='/robotwatch/#crawlers';
+  dailyBots.append(' also covers quiet days. Choose a company to see which crawler names it includes. Daily public figures wait at least 24 hours after midnight UTC and require ten tool views per name.');
   add(section,'h4','What do the numbers mean?');
   const entries=add(section,'dl');
   for (const [name,detail] of [
-    ['First interaction','The first tap, mouse press or key press reported on an eligible tool page within 30 minutes. A reader can find an answer without touching anything. A script can mimic a click.'],
+    ['First interaction','The first browser-trusted press on a visible tool page within 30 minutes of an eligible open. A swipe start, right-click or Tab key counts, even on blank space. Moving the pointer or scrolling with the wheel alone does not. Opens and presses are counted separately. Matching totals cannot tell us that every visitor interacted.'],
     ['Estimated IPs','An estimate of distinct network addresses. People on the same Wi-Fi can share one. One person can use several. We keep combined counters without saving exact addresses.'],
     ['Network (ASN)','An autonomous system number identifies a network, such as an internet provider or a hosting company. It can serve many customers.'],
     ['User agent','The software name a browser or program reports. We check the full text for signs of automation, keep a recognised product and major version such as Googlebot/2 when available and discard the text. These names can be imitated.'],

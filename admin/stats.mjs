@@ -332,7 +332,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   if (report.hasInputs) {
     const info=el("div",undefined,"traffic-inputs");
     info.append(el("strong","Which tools are people trying?"),
-      el("p","Choose Most first interactions to compare tools by the first tap, click or key press reported on each eligible page. This count always uses screened, non-reload tool pages, regardless of the view filter."),
+      el("p","Choose Most first interactions to compare tools by the first mouse, touch or key press on a visible page. Starting a swipe or pressing Tab counts. Changing the view filter leaves this measure on filtered opens."),
       el("small","Counting began "+utc(metrics.interactionsBegan)+" UTC. It covers the first 30 minutes after loading. Counts use the action time, which can fall in a different period from the open. Some people just read. Automated browsers can interact too."));
     target.append(info);
   } else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));

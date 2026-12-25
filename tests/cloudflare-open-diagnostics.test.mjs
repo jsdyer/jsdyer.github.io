@@ -124,7 +124,9 @@ test('country pooling is per date, selected traffic mode and exact window; short
 });
 test('missing pages, invalid requests and navigation do not disclose URLs or inflate usage',async t=>{
   const {send,read,env}=setup(t);
-  for(const [path,kind] of [['/bad','page'],['/.env','config'],['/wp-login.php','cms'],['/admin/','admin'],['/old.css','asset']])
+  for(const [path,kind] of [['/bad','page'],['/.env','config'],
+    ['/.htpasswd','config'],['/directory/.HTACCESS','config'],['/.htpasswd.bak','config'],
+    ['/notes.htpasswd','page'],['/.htpasswdguide','page'],['/wp-login.php','cms'],['/admin/','admin'],['/old.css','asset']])
     assert.equal(missingKind(path),kind);
   assert.equal(await send({type:'missing',kind:'config'}),204);
   assert.equal(await send({type:'missing',kind:'cms'},{'Sec-GPC':'1'}),204);

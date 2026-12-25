@@ -3,7 +3,7 @@ import {SERVICE} from './service.mjs';
 // Only classify the path locally. The server receives a fixed category.
 // The error page has no normal pageview or engagement counter.
 export function missingKind(path) {
-  if (/(?:^|\/)(?:\.env(?:\.|$)|\.git(?:\/|$)|wp-config\.php|web\.config|config\.php)/i.test(path)) return 'config';
+  if (/(?:^|\/)(?:\.(?:env|htpasswd|htaccess)(?:[./]|$)|\.git(?:\/|$)|wp-config\.php|web\.config|config\.php)/i.test(path)) return 'config';
   if (/(?:^|\/)(?:wp-(?:admin|login|content|includes|json)\b|xmlrpc\.php|wordpress\b)/i.test(path)) return 'cms';
   if (/(?:^|\/)(?:admin|phpmyadmin|manager|administrator)(?:\/|$|\.)/i.test(path)) return 'admin';
   if (/\.(?:js|mjs|css|png|jpeg|jpg|webp|svg|ico|woff2?|map|json)$/i.test(path)) return 'asset';

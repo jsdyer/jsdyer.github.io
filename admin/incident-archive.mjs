@@ -63,7 +63,8 @@ export function incidentInteractions(item,rows) {
   const presses=measured.reduce((sum,r)=>sum+r.interactions,0);
   return units(presses,'first interaction')+(item.tool==='*'?' across eligible tools':' on this tool')+
     '. Interaction counts cover '+n(measured.length)+' of '+units(rows.length,'minute')+'. '+
-    'An open and the first tap, click or key press can fall in different minutes. A press cannot prove a person was using the tool.';
+    'A press anywhere on the page counts, even the start of a swipe or pressing Tab. Opens and first presses can fall in different minutes. '+
+    'The two totals are recorded separately. Even equal totals cannot prove every open led to a press or that a person made it.';
 }
 
 export function incidentGroups(rows,key) {

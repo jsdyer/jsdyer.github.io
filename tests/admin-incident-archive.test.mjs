@@ -81,7 +81,8 @@ test('first interactions use press time, preserve measured zero and leave missin
   assert.match(summary,/5 first interactions on this tool/);
   assert.match(summary,/cover 2 of 3 minutes/);
   assert.match(summary,/different minutes/);
-  assert.match(summary,/cannot prove/);
+  assert.match(summary,/start of a swipe/);
+  assert.match(summary,/equal totals cannot prove every open led to a press/);
   assert.match(incidentInteractions({...item,tool:'*'},rows),/across eligible tools/);
   for(const tool of ['site','!'])assert.equal(incidentInteractions({...item,tool},rows),null);
   assert.match(incidentInteractions(item,[rows[0]]),/^0 first interactions/);
