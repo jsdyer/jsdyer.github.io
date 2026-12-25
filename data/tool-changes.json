@@ -593,8 +593,8 @@
   },
   "crownlosses": {
     "date": "2026-12-24",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/crownlosses/commit/c5d6a31b34b546e9eeb11609c7a8b1a6388f73cb"
+    "path": "web/game.mjs",
+    "url": "https://github.com/jsdyer/crownlosses/commit/7c930592b5009734b211be8d7026bef7f00bb496"
   },
   "crtcfile": {
     "date": "2026-12-21",
@@ -819,8 +819,8 @@
   },
   "evreceipts": {
     "date": "2026-12-24",
-    "path": "scripts/refresh.py",
-    "url": "https://github.com/jsdyer/evreceipts/commit/f831ba4115ddff0c096fc923ff2c39de8c41c8e2"
+    "path": "web/race.mjs",
+    "url": "https://github.com/jsdyer/evreceipts/commit/d25576f5de7916dd04c1a5bcaa21b644c8988e93"
   },
   "expensereceipt": {
     "date": "2026-12-24",
@@ -2347,8 +2347,8 @@
   },
   "streetworkdiary": {
     "date": "2026-12-24",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/streetworkdiary/commit/22fdfd67f8bb77e8477c6e43d1d268940241d3b1"
+    "path": "web/race.mjs",
+    "url": "https://github.com/jsdyer/streetworkdiary/commit/de9e109b8d944f82c9c3ec9411e5781f46c90c4b"
   },
   "strikewatch": {
     "date": "2026-12-21",
@@ -2626,6 +2626,11 @@
     "date": "2026-12-20",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/welllayers/commit/d9ff598cebc1b78a395fe457449ae5281abfa1a0"
+  },
+  "whalegrid": {
+    "date": "2026-12-24",
+    "path": "web/replay.mjs",
+    "url": "https://github.com/jsdyer/whalegrid/commit/d303f0be0df4d27ab9ce2eccbd8ac45eb3954a35"
   },
   "whichbin": {
     "date": "2026-12-24",

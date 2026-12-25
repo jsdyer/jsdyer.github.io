@@ -8117,7 +8117,7 @@
   {
     "id": "streetworkdiary",
     "title": "Streetwork Diary",
-    "description": "Map service requests in Halifax, Vancouver and Toronto or explore five years of Edmonton pothole claims and payouts.",
+    "description": "Guess Edmonton’s pothole claims, or map street requests in Halifax, Vancouver and Toronto.",
     "category": "places",
     "tags": [
       "halifax",
@@ -8133,7 +8133,11 @@
       "wards",
       "Edmonton",
       "pothole payouts",
-      "road damage claims"
+      "road damage claims",
+      "pothole game",
+      "street repairs",
+      "pothole claims",
+      "claims calendar"
     ],
     "icon": "map",
     "url": "/streetworkdiary/",
@@ -8194,9 +8198,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Halifax, choose Street Surface Maintenance for April 1–7, 2025 and open Time to closure. At day 7, 136 of 142 requests were marked closed. At day 30 the count reaches 141. Move the slider to see when the last request closed. Compare a newer intake week to see how many requests have had too little follow-up. Choose Vancouver and keep the April 1–7, 2025 pothole cases. Compare the number marked “Close” with the smaller group labelled “Service provided”. Use Outcome to find cases where further action was planned. In Toronto, “Closed” and “Completed” are separate statuses. In Halifax, a populated resolution field can describe a referral. Select a shaded area or a name in the table to inspect its records and download a CSV. Open Edmonton pothole payouts and try 2012. The most claims were recorded in April, the most payouts in May and the most dollars in July. Select March 2013 to inspect the $98,843.77 in CSV row 40."
+      "note": "Guess how many pothole claims Edmonton recorded in April 2013 after 34 the previous April. Race the two trucks again with paid claims or dollars. Check the busiest months in 2012, then pick two months of your own. On the Halifax map, try Street Surface Maintenance for April 1–7, 2025. The city marked 136 of 142 requests closed by day 7, rising to 141 by day 30. A closure may mean a referral."
     },
-    "task_label": "Halifax, Vancouver and Toronto Street Request Maps"
+    "task_label": "How many pothole claims did Edmonton get in April?"
   },
   {
     "id": "routemirror",
@@ -35075,7 +35079,7 @@
   {
     "id": "crownlosses",
     "title": "Crown Losses",
-    "description": "Follow federal losses and recoveries, compare claims paid and rank federal debt decisions by cases or dollars.",
+    "description": "Play the $100 game with federal debt decisions. Follow missing money, check recoveries and compare payments for claims.",
     "category": "disclosures",
     "tags": [
       "public accounts",
@@ -35092,7 +35096,10 @@
       "debt forgiveness",
       "remissions",
       "waivers",
-      "write-offs"
+      "write-offs",
+      "debt game",
+      "federal debt decisions",
+      "Public Accounts of Canada"
     ],
     "icon": "landmark",
     "url": "/crownlosses/",
@@ -35138,9 +35145,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Misdirected payment and switch between the last two reports. Recovery to date rose by six dollars. In Crown Claims, switch 2025–26 from Payment rows to Dollars. Two rows together account for $386,112,000. Open the bar to find both CSV rows. In Debt decisions, switch 2025–26 from cases to dollars. Remissions lead with 7,830,198 cases. Write-offs lead at $10,857,812,010. Open a bar to check each department, law and approval column."
+      "note": "Play the $100 game. In 2025–26, remissions made up 73.54% of federal debt cases. Guess their share of each $100, then inspect CSV row 1475. Choose Crown Losses to track a misdirected payment or Crown Claims to compare payment rows with dollars."
     },
-    "task_label": "Trace Federal Losses, Recoveries and Claim Payments",
+    "task_label": "What did 74 in 100 debt cases mean in dollars?",
     "dataset": {
       "title": "Public Accounts losses of money and property, 2005–06 to 2025–26",
       "section": "method",
@@ -35318,7 +35325,7 @@
   {
     "id": "evreceipts",
     "title": "EV Receipts",
-    "description": "Compare EV incentive requests by model and region. Track Canada’s quota for EV imports from China and explore registrations by assembly region.",
+    "description": "Race EV models using Canadian incentive requests. Compare purchases and leases, track the China import quota and explore registrations.",
     "category": "money",
     "tags": [
       "EVAP",
@@ -35334,7 +35341,12 @@
       "vehicle imports",
       "registrations",
       "Global Affairs Canada",
-      "assembly"
+      "assembly",
+      "EV race",
+      "electric car quiz",
+      "vehicle models",
+      "Tesla Model Y",
+      "Toyota bZ"
     ],
     "icon": "receipt-text",
     "url": "/evreceipts/",
@@ -35372,9 +35384,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare British Columbia with Nova Scotia. Tesla Model Y leads in B.C. with 2,791 requests. Toyota Prius PHEV leads in Nova Scotia with 168. Try Lease or choose a bar to see that model by month and find its CSV records. In the China import quota panel, switch to Running total to see how both periods contribute to the annual figure."
+      "note": "Guess which EV led lease requests in British Columbia. Switch to purchases to see the lead change, then try July 2026 leases for a tie. After the race, pick any car to inspect the exact CSV records. Compare regions opens the complete rankings. The import quota and registration charts use separate sources."
     },
-    "task_label": "EV Incentives, Assembly Regions and Import Quotas",
+    "task_label": "Which electric car led lease requests in B.C.?",
     "dataset": {
       "title": "EVAP requests grouped by model and recipient region, March–November 2026",
       "section": "method",
@@ -37757,7 +37769,7 @@
   {
     "id": "whalegrid",
     "title": "Whale Grid",
-    "description": "Follow Atlantic right whale fishery notices. Explore which areas were named in closures, reopenings and other changes during the season.",
+    "description": "Pick an Atlantic fishing grid, guess how often it appeared in right whale notices and replay the season on a calendar and map.",
     "category": "places",
     "tags": [
       "right",
@@ -37768,7 +37780,12 @@
       "DFO",
       "grid",
       "lobster",
-      "crab"
+      "crab",
+      "North Atlantic right whale",
+      "Gulf of St. Lawrence",
+      "fishing notices",
+      "replay",
+      "quiz"
     ],
     "icon": "anchor",
     "url": "/whalegrid/",
@@ -37793,14 +37810,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions."
+      "note": "Guess how many notices named GZ40 in 2026. Play the nine publication dates to find five temporary restrictions and four revocations. Choose June 3 and compare the listed June 6 start. Inspect map opens the full notice and its GPX boundaries. Check current DFO orders for fishing decisions."
     },
     "dataset": {
       "title": "Whale Grid — Fisheries and Oceans Canada publishes dated notices, grid references and selected boundary files",
       "file": "data.json",
       "format": "JSON"
     },
-    "task_label": "Can a fishing closure and reopening happen at the same time?"
+    "task_label": "How often did one patch of ocean appear in right whale notices?"
   },
   {
     "id": "millshift",

@@ -3178,7 +3178,7 @@
       "id": "streetworkdiary",
       "group": "public-records",
       "kind": "time",
-      "href": "/streetworkdiary/",
+      "href": "/streetworkdiary/?city=halifax&days=7#closures",
       "image": "streetworkdiary.webp",
       "project": "Streetwork Diary",
       "title": "How quickly did Halifax close street requests?",
@@ -5002,7 +5002,7 @@
       "id": "crownlosses",
       "group": "public-records",
       "kind": "time",
-      "href": "/crownlosses/",
+      "href": "/crownlosses/#tab=losses",
       "image": "crownlosses.webp",
       "project": "Crown Losses",
       "title": "How much came back after a $2.85 million payment went astray?",
@@ -5074,13 +5074,13 @@
       "id": "evreceipts",
       "group": "money",
       "kind": "compare",
-      "href": "/evreceipts/",
+      "href": "/evreceipts/#race=show&region=British+Columbia&agreement=Lease",
       "image": "evreceipts.webp",
       "project": "EV Receipts",
-      "title": "Do the same electric cars lead in B.C. and Nova Scotia?",
-      "description": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
-      "action": "Compare EV requests",
-      "alt": "Tesla Model Y leads B.C. with 2,791 incentive requests and Toyota Prius PHEV leads Nova Scotia with 168."
+      "title": "Which electric car led lease requests in B.C.?",
+      "description": "Race the leading models in federal incentive requests. Switch to purchases or try July 2026 for a tie. Pick a car to check the source rows.",
+      "action": "Race the EVs",
+      "alt": "Among B.C. lease requests in the November 2026 file, Toyota bZ finishes first with 568, ahead of Chevrolet Bolt with 470 and Nissan Leaf with 442."
     },
     {
       "id": "shipcheck",
@@ -5746,13 +5746,13 @@
       "id": "whalegrid",
       "group": "coasts",
       "kind": "map",
-      "href": "/whalegrid/",
+      "href": "/whalegrid/#grid=GZ40&year=2026&view=replay",
       "image": "whalegrid.webp",
       "project": "Whale Grid",
-      "title": "Where did right whale protections change fishing?",
-      "description": "Step through Atlantic fishery notices and see which fishing areas were affected. The historical map is for exploring past decisions only.",
-      "action": "Follow the notices",
-      "alt": "An outlined area in the Gulf of St. Lawrence sits beside the April 29, 2026 notice listing nine grids affected by a temporary restriction."
+      "title": "How often did one patch of ocean appear in right whale notices?",
+      "description": "Follow grid GZ40 through the 2026 season. Play the dates, compare publication and start times, and check the full boundaries in each notice.",
+      "action": "Replay the season",
+      "alt": "A right whale surfaces near a lighthouse beside nine notice dates for GZ40. Five announce temporary restrictions and four announce revocations."
     },
     {
       "id": "millshift",
@@ -6065,6 +6065,30 @@
       "description": "In both games the Dodgers beat the Expos by a single run at Olympic Stadium. Stop at the ninth inning, then jump to the final out. Open either scorecard to print it.",
       "action": "Replay both games",
       "alt": "At the end of nine innings the Dodgers had won 1–0 on June 15, 1980. On August 23, 1989 it was still 0–0 and the teams played 13 more innings."
+    },
+    {
+      "id": "potholerace",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "potholerace.webp",
+      "project": "Streetwork Diary",
+      "href": "/streetworkdiary/?road=2012-04,2013-04&measure=reported&view=reveal",
+      "description": "Compare April 2012 with April 2013. Switch from reported claims to paid claims and dollars, then choose your own months and check the city records.",
+      "action": "Compare two Aprils",
+      "alt": "Two pickup trucks show 34 reported pothole claims in April 2012 and 624 in April 2013. The longer stripe represents 18.4 times as many claims.",
+      "title": "How many pothole claims did Edmonton get in April?"
+    },
+    {
+      "id": "debtgame",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "debtgame.webp",
+      "project": "Crown Losses",
+      "href": "/crownlosses/#tab=game&year=2025&kind=C&view=answer",
+      "description": "Guess the share of $100 for remissions in 2025–26. Switch years or follow a case count to the department and approval column in the Public Accounts.",
+      "action": "Play the $100 game",
+      "alt": "Of 100 folders, 74 light up for remissions. One of 100 coins lights up for $0.87 out of every $100, rounded to the nearest dollar.",
+      "title": "What did 74 in 100 debt cases mean in dollars?"
     }
   ]
 }

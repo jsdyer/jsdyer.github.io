@@ -3402,7 +3402,8 @@
         "tool": "streetworkdiary",
         "label": "How quickly did Halifax close street requests?",
         "help": "Choose Halifax, a request type and an intake week. Open Time to closure and move the day marker. A recorded closure can reflect a referral, so check the resolution field before inferring a repair.",
-        "preview": "streetworkdiary"
+        "preview": "streetworkdiary",
+        "selection": "?city=halifax&days=7#closures"
       },
       {
         "tool": "forgottenplaces",
@@ -5231,7 +5232,8 @@
         "tool": "crownlosses",
         "label": "How much came back after a $2.85 million payment went astray?",
         "help": "Compare the last two entries for loss 2011-0090. Recovered money rose from $1,892,090 to $1,892,096. The six-dollar difference is easy to miss. Each update includes earlier recoveries.",
-        "preview": "crownlosses"
+        "preview": "crownlosses",
+        "selection": "#tab=losses"
       },
       {
         "tool": "testedshelf",
@@ -5267,9 +5269,10 @@
       },
       {
         "tool": "evreceipts",
-        "label": "Do the same electric cars lead in B.C. and Nova Scotia?",
-        "help": "Switch between purchases and leases. Pick a model to see its monthly share of federal incentive requests. A request does not establish approval or payment.",
-        "preview": "evreceipts"
+        "label": "Which electric car led lease requests in B.C.?",
+        "help": "Race the leading models in federal incentive requests. Switch to purchases or try July 2026 for a tie. Pick a car to check the source rows.",
+        "preview": "evreceipts",
+        "selection": "#race=show&region=British+Columbia&agreement=Lease"
       },
       {
         "tool": "plateflip",
@@ -5431,9 +5434,10 @@
       },
       {
         "tool": "crownlosses",
-        "label": "Which category is biggest by number of cases and which is biggest by dollars?",
-        "help": "Rank four federal debt decisions by cases or dollars and inspect the approval columns behind each bar.",
-        "selection": "#tab=debt"
+        "label": "What did 74 in 100 debt cases mean in dollars?",
+        "help": "Guess the share of $100 for remissions in 2025–26. Switch years or follow a case count to the department and approval column in the Public Accounts.",
+        "selection": "#tab=game&year=2025&kind=C&view=answer",
+        "preview": "debtgame"
       },
       {
         "tool": "sameflight",
@@ -5479,9 +5483,10 @@
       },
       {
         "tool": "streetworkdiary",
-        "label": "What happened to all those pothole claims?",
-        "help": "Roll through Edmonton’s 60-month pothole calendar and switch between claims, payouts and dollars.",
-        "selection": "#potholes"
+        "label": "How many pothole claims did Edmonton get in April?",
+        "help": "Compare April 2012 with April 2013. Switch from reported claims to paid claims and dollars, then choose your own months and check the city records.",
+        "selection": "?road=2012-04,2013-04&measure=reported&view=reveal",
+        "preview": "potholerace"
       },
       {
         "tool": "libraryworkbench",
@@ -5729,9 +5734,10 @@
       },
       {
         "tool": "whalegrid",
-        "label": "Can a fishing closure and reopening happen at the same time?",
-        "help": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions.",
-        "preview": "whalegrid"
+        "label": "How often did one patch of ocean appear in right whale notices?",
+        "help": "Follow grid GZ40 through the 2026 season. Play the dates, compare publication and start times, and check the full boundaries in each notice.",
+        "preview": "whalegrid",
+        "selection": "#grid=GZ40&year=2026&view=replay"
       },
       {
         "tool": "millshift",
@@ -5848,7 +5854,8 @@
       {
         "tool": "evreceipts",
         "label": "How much of the China EV quota has been used?",
-        "help": "Open the quota report and compare the dated import figures with the separate quarterly registration series."
+        "help": "Open the quota report and compare the dated import figures with the separate quarterly registration series.",
+        "selection": "#view=quota"
       },
       {
         "tool": "borderpulse",
@@ -6388,6 +6395,82 @@
           "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810050401",
           "link": "Compare the peaks in Arrival Clock"
         }
+      },
+      {
+        "tool": "whalegrid",
+        "label": "How many right whale fishing notices named the same patch of Atlantic water, grid GZ40, in 2026?",
+        "selection": "#grid=GZ40&year=2026&view=replay",
+        "help": "Five notices listed a temporary restriction for GZ40 and four announced a revocation. No other grid appeared as often in the 83 notices through November 16. Each date marks a publication. The June 3 notice listed a June 6 start.",
+        "round": {
+          "category": "Whale watch",
+          "choices": [
+            "3",
+            "6",
+            "9"
+          ],
+          "answer": 2,
+          "source": "Fisheries and Oceans Canada · Atlantic right whale notices · GZ40 · June–November 2026",
+          "download": "DFO notice index",
+          "url": "https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html",
+          "link": "Play the season in Whale Grid"
+        }
+      },
+      {
+        "tool": "streetworkdiary",
+        "label": "Edmonton recorded 34 pothole claims in April 2012. How many did it record the following April?",
+        "selection": "?road=2012-04,2013-04&measure=reported&view=reveal",
+        "help": "In April 2013, the city recorded 624 claims, over 18 times the previous April’s count. The row lists 343 paid and 281 unpaid. One pothole can damage several cars, so these totals count claims.",
+        "round": {
+          "category": "Pothole claims",
+          "choices": [
+            "62",
+            "624",
+            "1,240"
+          ],
+          "answer": 1,
+          "source": "City of Edmonton · Pothole claims · 2012 and 2013 · CSV rows 29 and 41",
+          "download": "Claims table (CSV)",
+          "url": "https://data.edmonton.ca/api/v3/views/t2dn-x2z2/export.csv",
+          "link": "Compare both Aprils in Streetwork Diary"
+        }
+      },
+      {
+        "tool": "crownlosses",
+        "label": "Remissions made up about 74 of every 100 federal debt decisions in 2025–26. What was their share of each $100?",
+        "selection": "#tab=game&year=2025&kind=C&view=answer",
+        "help": "A remission reduces a debt or obligation. Remissions accounted for 7,830,198 of 10,647,740 cases but just $110,989,528 of the $12.69 billion recorded across all four categories. Write-offs had the largest dollar share.",
+        "round": {
+          "category": "Public accounts",
+          "choices": [
+            "$0.87",
+            "$23.00",
+            "$73.54"
+          ],
+          "answer": 0,
+          "source": "Public Accounts of Canada · 2025–26 · Codes A–D · All three approval columns",
+          "download": "Debt decisions (CSV)",
+          "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/ba1/creancerenon-debtforgive/creancerenon-debtforgive.csv",
+          "link": "Play the $100 game in Crown Losses"
+        }
+      },
+      {
+        "tool": "evreceipts",
+        "label": "The Tesla Model Y led B.C. purchase requests for federal EV incentives. Which model led the leases?",
+        "selection": "#race=show&region=British+Columbia&agreement=Lease",
+        "help": "The Toyota bZ led with 568 lease requests, ahead of the Chevrolet Bolt with 470 and the Nissan Leaf with 442. These are requests from B.C. recipients in the March–November 2026 file. A request alone cannot confirm a sale or payment.",
+        "round": {
+          "category": "EV race",
+          "choices": [
+            "Chevrolet Bolt",
+            "Nissan Leaf",
+            "Toyota bZ"
+          ],
+          "answer": 2,
+          "source": "Transport Canada · Electric Vehicle Affordability Program · November 2026 file · B.C. recipients",
+          "download": "Requests (CSV)",
+          "url": "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv",
+          "link": "Race the cars in EV Receipts"
+        }
       }
     ],
     "sets": [
@@ -6396,7 +6479,8 @@
       "Tapes & tech",
       "Daily life",
       "Flights & TV",
-      "Sea & city"
+      "Sea & city",
+      "Whales & EVs"
     ]
   }
 }
