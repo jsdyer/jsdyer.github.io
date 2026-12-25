@@ -39,6 +39,8 @@ def check_sampler(browser, base):
                  ('adreceipt', 2, '$71.44'), ('lastpayphone', 1, '1,250')]),
             (4, [('aircheckdiary', 2, '12 minutes 55 seconds'), ('parkingledger', 1, '157,398'),
                  ('rainbarrel', 0, '13 to 23'), ('libraryperks', 2, 'Yukon')]),
+            (5, [('sameflight', 2, '22 decisions'), ('channelbooks', 0, '$144,822,704'),
+                 ('stayregister', 1, '2,551'), ('droughtclock', 1, '23 consecutive months')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:

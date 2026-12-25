@@ -9936,7 +9936,7 @@
   {
     "id": "sameflight",
     "title": "Same Flight",
-    "description": "Compare Canadian air complaint decisions on one departure or compare two airlines by complaints per 100 flights.",
+    "description": "Guess how Canadian air complaints ended on one flight. Tap a seat to read the decision, find a departure or compare complaint rates by airline.",
     "category": "explorers",
     "tags": [
       "airlines",
@@ -9947,7 +9947,12 @@
       "orders",
       "airline complaints",
       "flights operated",
-      "complaint rates"
+      "complaint rates",
+      "flight game",
+      "remedies",
+      "dismissals",
+      "air travel quiz",
+      "seat map"
     ],
     "icon": "plane",
     "url": "/sameflight/",
@@ -10003,9 +10008,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for AC186 or AC 186 to see that flight across dates. Add YVR or 2025-05-01 to narrow the list. Full flight numbers exclude longer ones such as AC1865. Open the archived Air Canada AC186 report for Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item. The timeline measures days from the flight to each published completion. It includes any time before filing. Choose Complaints per 100 flights and compare Flair with Porter. Their rates fell from 11.5 and 3.7 in January–March 2026 to 6.2 and 1.5 in April–June. Select a quarter to open each source row."
+      "note": "Try three flights. Move the slider to predict the outcome, then tap a seat to open the decision. On Flair F81100 from Montréal to Fort Lauderdale, 22 of 26 published decisions ordered compensation for inconvenience. Each seat represents a decision number. The records give neither passenger counts nor proof of payment. Search for AC186 or AC 186 to see that flight across dates. Add YVR or 2025-05-01 to narrow the list. Full flight numbers exclude longer ones such as AC1865. Open the archived Air Canada AC186 report for Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item. The timeline measures days from the flight to each published completion. It includes any time before filing. Choose Complaints per 100 flights and compare Flair with Porter. Their rates fell from 11.5 and 3.7 in January–March 2026 to 6.2 and 1.5 in April–June. Select a quarter to open each source row."
     },
-    "task_label": "Air Complaint Outcomes by Flight",
+    "task_label": "Same flight, different decisions?",
     "result_directory": {
       "path": "departures/",
       "title": "Air travel complaint decisions by departure year"
@@ -10023,7 +10028,12 @@
         "path": "departures/f81100-2024-01-27/",
         "title": "F81100 · compare different decisions on one departure"
       }
-    ]
+    ],
+    "dataset": {
+      "title": "Air complaint outcomes for three archived departures, by decision number",
+      "file": "cabin.json",
+      "format": "JSON"
+    }
   },
   {
     "id": "strikewatch",
@@ -34950,7 +34960,7 @@
   {
     "id": "channelbooks",
     "title": "Channel Books",
-    "description": "Put two Canadian TV channels side by side. Explore revenue, operating income and Canadian programming expenses from 2021 to 2025.",
+    "description": "Guess which Canadian TV channel led after expenses. Watch the costs come off, compare each $100 of revenue or rank services from 2021 to 2025.",
     "category": "media",
     "tags": [
       "television",
@@ -34960,7 +34970,11 @@
       "revenues",
       "CRTC",
       "Canadian programming",
-      "CBC"
+      "CBC",
+      "TV quiz",
+      "operating income",
+      "operating expenses",
+      "channel margins"
     ],
     "icon": "tv-minimal",
     "url": "/channelbooks/",
@@ -34991,9 +35005,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Sportsnet and TSN in 2025. Switch from revenue to operating income to see which service led after operating expenses. A blank figure means the workbook gives no usable amount for that service and year."
+      "note": "Guess whether Sportsnet or TSN had higher operating income in 2025. Press Show revenue and then Subtract costs to see the lead change hands. Switch to Per $100 to compare margins, or try News for an example with an operating loss. Check the figures opens the workbook cell references."
     },
-    "task_label": "Compare Canadian TV Channel Finances",
+    "task_label": "Who kept more of every $100 in TV revenue?",
     "dataset": {
       "title": "CRTC individual service financial results, 2021–2025",
       "section": "method",
@@ -36401,7 +36415,7 @@
   {
     "id": "droughtclock",
     "title": "Drought Clock",
-    "description": "Compare drought history in two Canadian communities. Find the longest dry spells and see how this month compares with earlier years.",
+    "description": "Pick two Canadian communities. Replay the monthly drought maps or guess which place had the longer drought in five rounds.",
     "category": "explorers",
     "tags": [
       "Canadian Drought Monitor",
@@ -36412,7 +36426,10 @@
       "agriculture",
       "rainfall",
       "soil moisture",
-      "dry spells"
+      "dry spells",
+      "drought replay",
+      "drought quiz",
+      "community drought comparison"
     ],
     "icon": "map",
     "url": "/droughtclock/",
@@ -36442,9 +36459,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In November 2026, the Kamloops point had been in moderate or worse drought for 18 consecutive months, starting in June 2025. Kelowna’s longest observed run through that edition was 23 months, from September 2022 to July 2024. Try the severe threshold to see which months still qualify. A blank background cell has no assigned dry class. A dash means the map is unavailable, outside the frame or explicitly unanalysed there."
+      "note": "Press Replay longest or play five rounds. The Kamloops point had 18 consecutive months of moderate or worse drought from June 2025 through November 2026. The Kelowna point had 23 from September 2022 through July 2024. Choose Explore all places to compare two hometowns and change the threshold. A dot marks a background cell with no assigned dry class. A dash means the map is unavailable, outside the frame or explicitly unanalysed there."
     },
-    "task_label": "Canadian Drought History by Community"
+    "task_label": "Where did drought last longer?",
+    "dataset": {
+      "title": "Monthly Canadian Drought Monitor categories at community points in the fixed 2022–26 game",
+      "file": "data/duel-2026-11.json",
+      "format": "JSON"
+    }
   },
   {
     "id": "campusshift",
@@ -37474,7 +37496,7 @@
   {
     "id": "stayregister",
     "title": "Stay Register",
-    "description": "Explore Toronto’s short-term rental registrations by ward. Compare raw counts and registrations per 1,000 occupied homes in 2021.",
+    "description": "Guess a Toronto ward’s share of short-term rental registrations with 100 suitcases. Explore the map or compare wards per 1,000 homes.",
     "category": "places",
     "tags": [
       "Toronto",
@@ -37485,7 +37507,13 @@
       "ward",
       "map",
       "housing",
-      "registration"
+      "registration",
+      "100 suitcases",
+      "quiz",
+      "Spadina-Fort York",
+      "Toronto Centre",
+      "University-Rosedale",
+      "short-term rental registration"
     ],
     "icon": "building-2",
     "url": "/stayregister/",
@@ -37510,14 +37538,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Find Spadina-Fort York, then compare its total with a second ward using the housing benchmark. Registrations can tell you where permits are concentrated, but cannot measure nights booked."
+      "note": "Tap a suitcase to guess how many of every 100 registrations were in Spadina-Fort York on December 24, 2026. The five-round game awards a stamp for getting within one bag. In Compare two, try a rank reversal. Toronto Centre led University-Rosedale in registrations that day. University-Rosedale led per 1,000 occupied homes in the 2021 Census."
     },
     "dataset": {
       "title": "Stay Register — Toronto’s register supplies ward totals. The 2021 Census supplies a fixed housing benchmark",
       "file": "data.json",
       "format": "JSON"
     },
-    "task_label": "Which Toronto ward stands out for short-term rentals?"
+    "task_label": "How many of Toronto’s 100 suitcases go to one ward?"
   },
   {
     "id": "forcescount",

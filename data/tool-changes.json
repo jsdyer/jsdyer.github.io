@@ -407,9 +407,9 @@
     "url": "https://github.com/jsdyer/certtrail/commit/f8ffeb1497069847618e03c13d83b5ed5e2c1d33"
   },
   "channelbooks": {
-    "date": "2026-12-23",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/channelbooks/commit/a244d3d78111db5bf44a2f31268ea52770449a0e"
+    "date": "2026-12-24",
+    "path": "web/studio.mjs",
+    "url": "https://github.com/jsdyer/channelbooks/commit/cab179b904db5f3779b225aecc6a28139006ab82"
   },
   "channelqueue": {
     "date": "2026-12-20",
@@ -764,8 +764,8 @@
   },
   "droughtclock": {
     "date": "2026-12-24",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/droughtclock/commit/5bb61e6b829e111fb265e2d1e47518eb6fb844e6"
+    "path": "web/replay.mjs",
+    "url": "https://github.com/jsdyer/droughtclock/commit/1211491c60aaa81a51a880bbcc065d646121b107"
   },
   "dutycheck": {
     "date": "2026-12-22",
@@ -2072,8 +2072,8 @@
   },
   "sameflight": {
     "date": "2026-12-24",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/sameflight/commit/6e3e5618a992fd04b6165d592cf64fef581d9ba6"
+    "path": "web/cabin.mjs",
+    "url": "https://github.com/jsdyer/sameflight/commit/917fc6f188fb0c9d02d3ea12ba5eb4c6e260102a"
   },
   "sanctionsledger": {
     "date": "2026-12-20",
@@ -2309,6 +2309,11 @@
     "date": "2026-12-20",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/statusledger/commit/c44cd663d6cbccdd1f41407970737db5f6dbeeea"
+  },
+  "stayregister": {
+    "date": "2026-12-24",
+    "path": "web/game.mjs",
+    "url": "https://github.com/jsdyer/stayregister/commit/405f993210239ef36233939bdee188257867e484"
   },
   "stillplayable": {
     "date": "2026-12-24",

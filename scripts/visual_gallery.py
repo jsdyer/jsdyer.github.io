@@ -42,6 +42,7 @@ FULL_NOTICES = {
                       'of Glaciers (FoG) Database</a>. World Glacier Monitoring Service (WGMS), Zurich, Switzerland.'),
     'steelquota': 'Global Affairs Canada, steel tariff rate quota utilization reports.',
     'premiumshift': 'Alberta Automobile Insurance Rate Board, September 2026 profile estimates.',
+    'sameflight': 'Canadian Transportation Agency, decisions on air travel complaints. Seats represent distinct decision numbers.',
     'stayregister': 'City of Toronto ward boundaries, registrations and profiles based on the 2021 Census. Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a>.',
     'forcescount': 'National Defence, Canadian Armed Forces personnel statistics. ' + OGL_CANADA,
     'remandwatch': 'Adapted from Statistics Canada, table 35-10-0154-01, under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.',

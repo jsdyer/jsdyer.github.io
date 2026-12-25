@@ -2515,6 +2515,13 @@
       },
       {
         "tool": "sameflight",
+        "preview": "sameflight",
+        "label": "Same flight, different decisions?",
+        "help": "Guess how many complaints led to compensation orders on one Montréal to Fort Lauderdale flight. Pick a seat to read the decision or play two more flights.",
+        "selection": "#cabin=f81100-2024-01-27&show=1"
+      },
+      {
+        "tool": "sameflight",
         "label": "Why are there several decisions for the same flight?",
         "help": "Follow AC186 from Vancouver to Toronto on May 1, 2025. Open the decisions to see what happened to each complaint.",
         "example": "departures/ac186-2025-05-01/"
@@ -5173,9 +5180,10 @@
     "tasks": [
       {
         "tool": "channelbooks",
-        "label": "Did TSN or Sportsnet earn more in 2025?",
-        "help": "Start with revenue and choose Operating income. Sportsnet led by $141.8 million before expenses. TSN led by $144.8 million after operating expenses. Pick another year to check whether the comparison holds.",
-        "preview": "channelbooks"
+        "label": "Who kept more of every $100 in TV revenue?",
+        "help": "Start with Sportsnet and TSN. Subtract operating expenses, see the lead switch and compare the channels per $100. Play five rounds or pick your own pair.",
+        "preview": "channelbooks",
+        "selection": "#a=305417265&b=314600537&m=income&year=2025&view=studio"
       },
       {
         "tool": "crownlosses",
@@ -5647,9 +5655,10 @@
       },
       {
         "tool": "stayregister",
-        "label": "Which Toronto ward stands out for short-term rentals?",
-        "help": "Find Spadina-Fort York, then compare its total with a second ward using the housing benchmark. Registrations can tell you where permits are concentrated, but cannot measure nights booked.",
-        "preview": "stayregister"
+        "label": "How many of Toronto’s 100 suitcases go to one ward?",
+        "help": "Guess the share of short-term rental registrations in Spadina-Fort York. Try another ward or switch from totals to registrations per 1,000 occupied homes in 2021.",
+        "preview": "stayregister",
+        "selection": "#ward=10&date=2026-12-24&view=answer"
       },
       {
         "tool": "forcescount",
@@ -5708,10 +5717,10 @@
       },
       {
         "tool": "droughtclock",
-        "label": "Which community has spent more consecutive months in drought?",
-        "help": "Compare Kamloops and Kelowna in November 2026. Change the drought threshold to see which runs still qualify.",
+        "label": "Where did drought last longer?",
+        "help": "Replay Kamloops and Kelowna month by month. Compare the current stretch with the longest run, then play five rounds or choose two locations of your own.",
         "preview": "droughtclock",
-        "selection": "#a=5989045&b=5990579&m=2026-11&t=1"
+        "selection": "#a=5989045&b=5990579&m=2026-11&t=1&edition=2026-11"
       },
       {
         "tool": "claimqueue",
@@ -6186,13 +6195,88 @@
           "url": "https://www.fvrl.bc.ca/bc-historical-newspapers",
           "link": "Browse unexpected benefits in Library Perks"
         }
+      },
+      {
+        "tool": "sameflight",
+        "label": "One Montréal to Fort Lauderdale flight had 26 complaint decisions. How many ordered compensation?",
+        "selection": "#cabin=f81100-2024-01-27&show=1",
+        "help": "On Flair F81100 on January 27, 2024, 22 decisions ordered compensation for inconvenience. The other four show only dismissals. Each seat represents one decision number. The table doesn’t tell us how many people were paid.",
+        "round": {
+          "category": "Same flight",
+          "choices": [
+            "4",
+            "13",
+            "22"
+          ],
+          "answer": 2,
+          "source": "Canadian Transportation Agency · F81100 · January 27, 2024",
+          "download": "Filtered results",
+          "url": "https://portail-portal.otc-cta.gc.ca/en/listing-8514-decisions?flightNumber=F81100&flightDate=2024-01-27",
+          "link": "Tap a seat in Same Flight"
+        }
+      },
+      {
+        "tool": "channelbooks",
+        "label": "Sportsnet brought in more revenue in 2025. Which channel had more operating income?",
+        "selection": "#a=305417265&b=314600537&m=income&year=2025&view=studio",
+        "help": "TSN led by $144,822,704 after operating expenses. Out of every $100 of revenue, TSN reported $24.28 of operating income and Sportsnet reported $0.67.",
+        "round": {
+          "category": "Sports TV",
+          "choices": [
+            "TSN",
+            "Sportsnet"
+          ],
+          "answer": 0,
+          "source": "CRTC · 2025 financial summaries · Individuals · K2681, K2687–88, K5649, K5655–56",
+          "download": "Workbook (XLSX)",
+          "url": "https://applications.crtc.gc.ca/OpenData/CASP/Financial%20Broadcasting%20Summaries/Books%202025/2025%20Broadcasting%20Statistical%20and%20Financial%20Summaries%20-%20Individual%20Discretionary%20and%20On-Demand%20Services/English/2025%20Individual%20Discretionary%20and%20On-Demand%20Statistical%20and%20Financial%20Summaries.xlsx",
+          "link": "Switch to $100 in Channel Books"
+        }
+      },
+      {
+        "tool": "stayregister",
+        "label": "Out of every 100 short-term rental registrations in Toronto, about how many were in Spadina-Fort York?",
+        "selection": "#ward=10&date=2026-12-24&view=answer",
+        "help": "On December 24, 2026, the ward had 2,551 of Toronto’s 8,462 registrations, or 30.1%. These can cover rooms or entire homes. The register doesn’t count bookings.",
+        "round": {
+          "category": "Toronto rentals",
+          "choices": [
+            "8",
+            "30",
+            "52"
+          ],
+          "answer": 1,
+          "source": "City of Toronto · Short Term Rentals Registration · Ward 10 · December 24, 2026",
+          "download": "Ward counts (CSV)",
+          "url": "https://coolcode.ca/stayregister/registrations.csv",
+          "link": "Try another ward in Stay Register"
+        }
+      },
+      {
+        "tool": "droughtclock",
+        "label": "From January 2022 to November 2026, which B.C. location had the longest stretch of moderate drought or worse?",
+        "selection": "#a=5989045&b=5990579&m=2026-11&t=1&edition=2026-11",
+        "help": "The Kelowna point had 23 consecutive months from September 2022 through July 2024. Kamloops had 18 from June 2025 through November 2026. Monthly maps describe conditions at one point per community.",
+        "round": {
+          "category": "Drought replay",
+          "choices": [
+            "Kamloops",
+            "Kelowna"
+          ],
+          "answer": 1,
+          "source": "Agriculture and Agri-Food Canada · Canadian Drought Monitor · D1–D4 · 59 monthly maps",
+          "download": "Map archive",
+          "url": "https://agriculture.canada.ca/atlas/data_donnees/canadianDroughtMonitor/data_donnees/tif/",
+          "link": "Replay the two streaks in Drought Clock"
+        }
       }
     ],
     "sets": [
       "Canoes & TV",
       "Radio & cash",
       "Tapes & tech",
-      "Daily life"
+      "Daily life",
+      "Flights & TV"
     ]
   }
 }

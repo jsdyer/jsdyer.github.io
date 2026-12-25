@@ -4990,13 +4990,13 @@
       "id": "channelbooks",
       "group": "arts",
       "kind": "compare",
-      "href": "/channelbooks/",
+      "href": "/channelbooks/#a=305417265&b=314600537&m=income&year=2025&view=studio",
       "image": "channelbooks.webp",
       "project": "Channel Books",
-      "title": "Did TSN or Sportsnet earn more in 2025?",
-      "description": "Compare the networks on revenue, then switch to operating income and watch the lead change.",
-      "action": "Compare the networks",
-      "alt": "A two-colour scoreboard shows 2025 revenue of $759.17 million for Sportsnet and $617.41 million for TSN."
+      "title": "Who kept more of every $100 in TV revenue?",
+      "description": "Start with Sportsnet and TSN. Subtract operating expenses, see the lead switch and compare the channels per $100. Play five rounds or pick your own pair.",
+      "action": "Compare two TV channels",
+      "alt": "Two TV screens show Sportsnet at $5.11 million in operating income and TSN at $149.94 million in 2025. The striped portions show each service’s expenses."
     },
     {
       "id": "crownlosses",
@@ -5386,13 +5386,13 @@
       "id": "droughtclock",
       "group": "coasts",
       "kind": "compare",
-      "href": "/droughtclock/#a=5989045&b=5990579&m=2026-11&t=1",
+      "href": "/droughtclock/#a=5989045&b=5990579&m=2026-11&t=1&edition=2026-11",
       "image": "droughtclock.webp",
       "project": "Drought Clock",
-      "title": "Which community has spent more consecutive months in drought?",
-      "description": "Compare Kamloops and Kelowna in November 2026. Change the drought threshold to see which runs still qualify.",
-      "action": "Compare two places",
-      "alt": "Concentric calendar rings show the monthly drought classes for Kamloops and Kelowna."
+      "title": "Where did drought last longer?",
+      "description": "Replay Kamloops and Kelowna month by month. Compare the current stretch with the longest run, then play five rounds or choose two locations of your own.",
+      "action": "Replay two places",
+      "alt": "The January 2022 to November 2026 replay shows two farm scenes above monthly strips. The longest runs of moderate drought or worse were 18 months at Kamloops and 23 at Kelowna."
     },
     {
       "id": "campusshift",
@@ -5686,13 +5686,13 @@
       "id": "stayregister",
       "group": "maps",
       "kind": "map",
-      "href": "/stayregister/",
+      "href": "/stayregister/#ward=10&date=2026-12-24&view=answer",
       "image": "stayregister.webp",
       "project": "Stay Register",
-      "title": "Where are Toronto’s short-term rentals registered?",
-      "description": "Choose a ward and compare registrations across the city. Switch to registrations per 1,000 occupied homes to see how the ranking changes.",
-      "action": "Explore the wards",
-      "alt": "Toronto ward map with Spadina-Fort York selected, showing 2,551 short-term rental registrations and a city share of 30.1%."
+      "title": "How many of Toronto’s 100 suitcases go to one ward?",
+      "description": "Guess the share of short-term rental registrations in Spadina-Fort York. Try another ward or switch from totals to registrations per 1,000 occupied homes in 2021.",
+      "action": "Count the suitcases",
+      "alt": "For Spadina-Fort York, 30 of 100 illustrated suitcases light up for 2,551 of 8,462 Toronto short-term rental registrations on December 24, 2026."
     },
     {
       "id": "forcescount",
@@ -5993,6 +5993,18 @@
       "description": "On September 23 the two gauges were both about 39 cm above their local tide predictions. Ten hours later they were on opposite sides. Replay the readings in 15-minute steps.",
       "action": "Follow both gauges",
       "alt": "At 08:15 UTC on September 24, 2022, water was 0.271 m below prediction at the Bedford Institute gauge and 1.567 m above prediction in Charlottetown."
+    },
+    {
+      "id": "sameflight",
+      "group": "travel",
+      "kind": "model",
+      "project": "Same Flight",
+      "image": "sameflight.webp",
+      "href": "/sameflight/#cabin=f81100-2024-01-27&show=1",
+      "description": "Guess how many complaints led to compensation orders on one Montréal to Fort Lauderdale flight. Pick a seat to read the decision or play two more flights.",
+      "action": "Explore the plane",
+      "alt": "The plane shows 26 decisions for Flair F81100. Twenty-two green seats stand for compensation orders and four peach seats show dismissals.",
+      "title": "Same flight, different decisions?"
     }
   ]
 }
