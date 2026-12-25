@@ -13,6 +13,9 @@ function setup(identity = Response.json({tools: [], experiments: []})) {
     COLLECTOR: {async fetch(request) { calls.push(request); return identity; }},
     ANALYTICS_SQL: {async query(input) {
       queries.push(input);
+      if (input.query.includes('events.workersInvocations') && !input.params.script) {
+        return {data: [{invocations: '17003', scriptName: 'redact'}]};
+      }
       if (input.query.includes('events.workersInvocations')) return {data: [
         {status: 'exception', requests: '1', subrequests: 0},
         {status: 'success', requests: 5, subrequests: 3},
@@ -39,7 +42,7 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.equal(calls[0].url, 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/stats?days=7');
   assert.equal(calls[0].redirect, 'manual');
   assert.deepEqual(Object.fromEntries(calls[0].headers), {authorization: headers.Authorization, origin});
-  assert.equal(queries.length, 3);
+  assert.equal(queries.length, 4);
   for (const {query, params} of queries) {
     assert.match(query, /timestamp >= \$start AND timestamp < \$end/);
     assert.equal(params.start, params.db || params.script ? data.start : data.account.start);
@@ -54,6 +57,10 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.deepEqual(queries[2].params, {start: data.account.start, end: data.end});
   assert.match(queries[2].query, /FROM events\.d1BackendRequest/);
   assert.doesNotMatch(queries[2].query, /databaseId|GROUP BY|scriptName/i);
+  assert.deepEqual(queries[3].params, queries[2].params);
+  assert.match(queries[3].query, /COUNT\(\*\) AS invocations\s+FROM events\.workersInvocations/);
+  assert.doesNotMatch(queries[3].query, /databaseId|GROUP BY|scriptName/i);
+  assert.deepEqual(data.accountWorkers, {start: data.account.start, end: data.end, invocations: 17003});
   assert.doesNotMatch(JSON.stringify(data), /fixed-db|redact/);
 });
 
@@ -64,6 +71,8 @@ test('account allowance resets at UTC midnight independently of the rolling repo
     const data = await (await companion.fetch(new Request(path, {headers}), env)).json();
     assert.equal(data.account.start, day + 'T00:00:00.000Z');
     assert.equal(queries[2].params.start, data.account.start);
+    assert.equal(data.accountWorkers.start, data.account.start);
+    assert.equal(data.accountWorkers.end, data.end);
     assert.equal(data.account.end, new Date(Date.now()).toISOString());
     assert.equal(Date.parse(data.end) - Date.parse(data.start), 86400000);
     now.mock.mockImplementation(() => Date.parse('2027-01-01T00:00:00.001Z'));
@@ -107,11 +116,13 @@ test('owner check failures never trigger analytics or forward private response c
 });
 
 test('partial analytics leave only the failed metric group unavailable', async () => {
-  for (const failed of ['worker', 'database', 'account']) {
+  for (const failed of ['worker', 'database', 'account', 'accountWorkers']) {
     const {env} = setup();
     const original = env.ANALYTICS_SQL.query;
     env.ANALYTICS_SQL.query = input => {
-      if ((input.params.script ? 'worker' : input.params.db ? 'database' : 'account') === failed) {
+      const group = input.params.script ? 'worker' : input.params.db ? 'database' :
+        input.query.includes('workersInvocations') ? 'accountWorkers' : 'account';
+      if (group === failed) {
         throw Error('secret SQL error');
       }
       return original(input);
@@ -123,6 +134,7 @@ test('partial analytics leave only the failed metric group unavailable', async (
     assert.deepEqual(data.issues, {[failed]: 'query_failed'});
     assert.ok(data[failed === 'worker' ? 'database' : 'worker']);
     if (failed !== 'account') assert.equal(data.account.rowsWritten, 68002);
+    if (failed !== 'accountWorkers') assert.equal(data.accountWorkers.invocations, 17003);
     assert.doesNotMatch(JSON.stringify(data), /secret SQL error/);
   }
 });
@@ -155,6 +167,26 @@ test('missing, contradictory or malformed account data never becomes a false zer
   }
 });
 
+test('an account-wide invocation count can survive independently and rejects broken measurements', async () => {
+  for (const rows of [[], [{invocations: -1}], [{invocations: null}], [{invocations: 1}, {invocations: 2}], [{invocations: 0}]]) {
+    const {env} = setup();
+    env.ANALYTICS_SQL.query = ({query}) => {
+      if (query.includes('AS invocations')) return {data: rows};
+      throw Error('private details');
+    };
+    const response = await companion.fetch(new Request(path, {headers}), env);
+    const data = await response.json();
+    if (rows[0]?.invocations === 0) {
+      assert.equal(response.status, 200);
+      assert.equal(data.accountWorkers.invocations, 0);
+      assert.equal(data.account, null);
+    } else {
+      assert.equal(response.status, 503);
+      assert.equal(data.issues.accountWorkers, 'invalid_result');
+    }
+  }
+});
+
 test('empty time windows are distinguishable from missing or invalid metrics', async () => {
   const {env} = setup();
   env.ANALYTICS_SQL.query = async input => input.query.includes('events.workersInvocations')
@@ -169,7 +201,7 @@ test('empty time windows are distinguishable from missing or invalid metrics', a
   const failed = await companion.fetch(new Request(path, {headers}), incomplete);
   assert.equal(failed.status, 503);
   assert.deepEqual(await failed.json(), {code:'analytics_unavailable', error: 'Cloudflare analytics are unavailable.',
-    issues:{worker:'invalid_result', database:'invalid_result', account:'invalid_result'}});
+    issues:{worker:'invalid_result', database:'invalid_result', account:'invalid_result', accountWorkers:'invalid_result'}});
 });
 
 test('reports missing bindings and retryable errors only after checking the owner', async () => {
@@ -180,11 +212,12 @@ test('reports missing bindings and retryable errors only after checking the owne
   assert.equal(response.status, 503);
   assert.equal(calls.length, 1);
   assert.deepEqual((await response.json()).issues, {worker:'analytics_binding_missing', database:'database_id_missing',
-    account:'analytics_binding_missing'});
+    account:'analytics_binding_missing', accountWorkers:'analytics_binding_missing'});
   const second = setup().env;
   second.ANALYTICS_SQL.query = async () => { throw Object.assign(Error('private provider detail'), {retryable: true}); };
   const data = await (await companion.fetch(new Request(path, {headers}), second)).json();
-  assert.deepEqual(data.issues, {worker:'query_retryable', database:'query_retryable', account:'query_retryable'});
+  assert.deepEqual(data.issues, {worker:'query_retryable', database:'query_retryable', account:'query_retryable',
+    accountWorkers:'query_retryable'});
   assert.doesNotMatch(JSON.stringify(data), /private provider detail/);
 });
 

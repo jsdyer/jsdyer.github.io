@@ -3,7 +3,8 @@ import {ownerFetch} from './session.mjs';
 const endpoint = 'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
 const numbers = new Intl.NumberFormat('en-CA');
 const utc = date => new Date(date).toISOString().slice(0, 16).replace('T', ' ');
-const freeLimits = [['rowsWritten', 'Rows written', 100000], ['rowsRead', 'Rows read', 5000000]];
+const freeLimits = [['invocations', 'Worker requests · estimate', 100000],
+  ['rowsWritten', 'D1 rows written', 100000], ['rowsRead', 'D1 rows read', 5000000]];
 
 function counts(report, fields) {
   return report && fields.every(field => Number.isSafeInteger(report[field]) && report[field] >= 0);
@@ -41,20 +42,21 @@ function datasetIssue(label, code) {
   return Object.hasOwn(reasons, code) ? message + ' ' + reasons[code] : message;
 }
 
-function dailyUsage({account, end, issues}) {
+function dailyUsage({account, accountWorkers, end, issues}) {
   const box = element('section', '');
   box.className = 'infra-efficiency';
-  box.append(element('h4', 'D1 Free limits · All databases in this account'));
-  if (!counts(account, ['rowsWritten', 'rowsRead']) || account.end !== end ||
-      account.start !== new Date(end).toISOString().slice(0, 10) + 'T00:00:00.000Z') {
-    box.append(element('p', datasetIssue('Account-wide D1', issues?.account)));
-    return box;
-  }
+  box.append(element('h4', 'Free plan · All Workers and D1 databases in this account'));
+  const start = new Date(end).toISOString().slice(0, 10) + 'T00:00:00.000Z';
+  const valid = (row, fields) => counts(row, fields) && row.start === start && row.end === end;
+  const hasD1 = valid(account, ['rowsWritten', 'rowsRead']);
+  const hasWorkers = valid(accountWorkers, ['invocations']);
   const list = element('dl', '');
   for (const [field, label, limit] of freeLimits) {
-    const used = account[field];
+    const estimate = field === 'invocations';
+    if (estimate ? !hasWorkers : !hasD1) continue;
+    const used = (estimate ? accountWorkers : account)[field];
     const item = element('div', '');
-    const value = element('dd', numbers.format(used) + ' of ' + numbers.format(limit));
+    const value = element('dd', (estimate ? '≈' : '') + numbers.format(used) + ' of ' + numbers.format(limit));
     const bar = element('meter', '');
     bar.max = limit;
     bar.value = Math.min(limit, used);
@@ -64,13 +66,17 @@ function dailyUsage({account, end, issues}) {
     bar.high = 0.95 * limit;
     bar.setAttribute('aria-label', label + ' against daily limit');
     const percent = Math.floor(used * 1000 / limit) / 10;
-    const status = used >= limit ? 'Daily limit reached' :
-      (used && !percent ? 'Under 0.1' : numbers.format(percent)) + '% used · ' + numbers.format(limit - used) + ' left';
+    const share = (used && !percent ? 'Under 0.1' : numbers.format(percent)) + '%';
+    const status = estimate ? share + ' · Estimated invocations' :
+      used >= limit ? 'Daily limit reached' : share + ' used · ' + numbers.format(limit - used) + ' left';
     value.append(element('small', status), bar);
     item.append(element('dt', label), value);
     list.append(item);
   }
-  box.append(list, element('small', utc(account.start) + ' to ' + utc(end).slice(11) +
+  if (list.childElementCount) box.append(list);
+  if (!hasWorkers) box.append(element('p', datasetIssue('Account-wide Workers', issues?.accountWorkers)));
+  if (!hasD1) box.append(element('p', datasetIssue('Account-wide D1', issues?.account)));
+  box.append(element('small', utc(start) + ' to ' + utc(end).slice(11) +
     ' UTC. Resets at 00:00 UTC. Recent usage may take a few minutes to appear.'));
   return box;
 }
@@ -82,7 +88,8 @@ export function usageFailure(status, body) {
   if (status === 503 && (body?.code === 'analytics_unavailable' || body?.error === 'Cloudflare analytics are unavailable.')) {
     return 'Sign-in succeeded. Cloudflare usage queries failed (HTTP 503). ' +
       [datasetIssue('Worker', body?.issues?.worker), datasetIssue('D1', body?.issues?.database),
-        datasetIssue('Account-wide D1', body?.issues?.account)].join(' ');
+        datasetIssue('Account-wide D1', body?.issues?.account),
+        datasetIssue('Account-wide Workers', body?.issues?.accountWorkers)].join(' ');
   }
   if (status === 403) return 'The metrics Worker denied access. Check the owner account used for this admin session.';
   if (status === 429) return 'The metrics Worker reached a request limit. Try refreshing in a moment.';

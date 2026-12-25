@@ -142,6 +142,8 @@ def check_admin_traffic(browser, url):
                 from datetime import datetime, timedelta, timezone
                 payload["account"] = {"start": "2026-11-19T00:00:00.000Z", "end": payload["end"],
                                       "rowsRead": 1200000, "rowsWritten": 68002}
+                payload["accountWorkers"] = {"start": payload["account"]["start"], "end": payload["end"],
+                                             "invocations": 17003}
                 start = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
                 payload["hourly"] = {"worker": [], "database": []}
                 for i in range(24):
@@ -156,18 +158,22 @@ def check_admin_traffic(browser, url):
         page.get_by_role("link", name="Cloudflare usage", exact=True).click()
         page.get_by_text("D1 measurements unavailable for this interval.", exact=True).wait_for()
         page.get_by_text("Account-wide D1 measurements unavailable for this interval.", exact=True).wait_for()
+        page.get_by_text("Account-wide Workers measurements unavailable for this interval.", exact=True).wait_for()
         assert not page.locator("#cloudflare-results meter").count()
         assert "10" in page.get_by_role("table", name="Visitor API", exact=True).inner_text()
         page.get_by_role("button", name="Refresh Cloudflare usage").click()
         page.get_by_role("table", name="D1 reporting database").wait_for()
         daily = page.locator("#cloudflare-results section").first
-        expect(daily).to_contain_text("All databases in this account")
+        expect(daily).to_contain_text("All Workers and D1 databases in this account")
+        expect(daily).to_contain_text("≈17,003 of 100,000")
+        expect(daily).to_contain_text("Estimated invocations")
+        expect(daily.get_by_role("meter", name="Worker requests · estimate against daily limit")).to_have_attribute("value", "17003")
         expect(daily).to_contain_text("2026-11-19 00:00 to 12:00 UTC")
         expect(daily).to_contain_text("68,002 of 100,000")
         expect(daily).to_contain_text("31,998 left")
         expect(daily).to_contain_text("1,200,000 of 5,000,000")
-        expect(daily.get_by_role("meter", name="Rows written against daily limit")).to_have_attribute("value", "68002")
-        expect(daily.get_by_role("meter", name="Rows read against daily limit")).to_have_attribute("max", "5000000")
+        expect(daily.get_by_role("meter", name="D1 rows written against daily limit")).to_have_attribute("value", "68002")
+        expect(daily.get_by_role("meter", name="D1 rows read against daily limit")).to_have_attribute("max", "5000000")
         chart = page.locator("#cloudflare-results .infra-chart").first
         assert chart.locator(".infra-bars button").count() == 24
         chart.locator("select").select_option(label="ok")
