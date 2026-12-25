@@ -1,3 +1,4 @@
+import {upgradeTraffic} from './traffic-schema.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -15,6 +16,7 @@ function setup(t) {
     CREATE TABLE reports(status TEXT);
     CREATE TABLE salts(day TEXT PRIMARY KEY,secret TEXT);
     CREATE TABLE limits(bucket INTEGER,kind TEXT,client TEXT,hits INTEGER,expiry INTEGER,PRIMARY KEY(bucket,kind,client));`);
+  upgradeTraffic(sql);
   const db={prepare(q){return {
     args:[],bind(...args){this.args=args;return this},
     run(){return {results:sql.prepare(q).all(...this.args)}},
@@ -125,7 +127,7 @@ test('the traffic filter rebuilds reach, rankings, totals and coverage from unfl
     assert.equal((await worker.fetch(req,env)).status,204);
   };
   const date=new Date().toISOString().slice(0,10);
-  sql.prepare("INSERT INTO counts VALUES(?,'atip','','','pageview',24)").run(date);
+  sql.prepare("INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,'atip','','','pageview',24)").run(date);
   const get=async q=>(await stats(db,new URL(origin+'/admin/stats?'+q),new Date(),secret)).body;
   const absent=await get('days=1&traffic=clear');
   assert.equal(absent.screening.measured,0);

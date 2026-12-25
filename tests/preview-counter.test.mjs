@@ -8,6 +8,8 @@ function fixture(t) {
   db.exec(`CREATE TABLE counts(day TEXT, type TEXT, tool TEXT, total INTEGER);
     CREATE TABLE screened_days(day TEXT,tool TEXT,measured INTEGER,total INTEGER);
     CREATE TABLE open_days(day TEXT,tool TEXT,measured INTEGER,total INTEGER);
+    CREATE VIEW traffic_screened_days AS SELECT * FROM screened_days;
+    CREATE VIEW traffic_open_days AS SELECT * FROM open_days;
     INSERT INTO open_days VALUES('2026-12-03','tool',1,1);
     INSERT INTO counts VALUES('2026-11-19','pageview','old',1700),
       ('2026-12-02','pageview','site',29),('2026-12-03','pageview','tool',1),
@@ -19,7 +21,7 @@ function fixture(t) {
   t.after(()=>{db.close();if (original)globalThis.caches=original;else delete globalThis.caches;});
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-03T10:00Z')});
   const env={COUNTS:{prepare(sql) {
-    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM (counts WHERE type='pageview' AND|screened_days WHERE|open_days WHERE) day (<|>=) \?$/);
+    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM (counts WHERE type='pageview' AND|traffic_screened_days WHERE|traffic_open_days WHERE) day (<|>=) \?$/);
     return {bind:split=>({first:async()=>{
       reads.push([sql,split]);
       return {...db.prepare(sql).get(split),other:'must stay private'};

@@ -19,8 +19,8 @@ function totals(row) {
 // The filtered series begins on the first day with coverage, even if every
 // load that day was flagged. Sum included loads directly, never infer past ones.
 const recordedSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM counts WHERE type='pageview' AND day";
-const filteredSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM screened_days WHERE day";
-const opensSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM open_days WHERE day";
+const filteredSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM traffic_screened_days WHERE day";
+const opensSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM traffic_open_days WHERE day";
 async function count(db, cache, origin, ctx, split, sql, name) {
   const older = new Request(origin + '/' + name + 'subtotal-v1/' + split);
   const cached = await cache.match(older);

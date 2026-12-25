@@ -1,3 +1,4 @@
+import {compareTraffic} from "./traffic-comparison.mjs";
 import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
 import {renderAudience} from './audience.mjs';
@@ -6,7 +7,7 @@ import {renderNetworks, renderRequests, inspectSpikes} from './traffic-detail.mj
 import {renderSignals} from './signals.mjs';
 import {reportGuide, reportNavigation, reports as views} from './report-guide.mjs';
 import {renderReferrals} from './referrals.mjs';
-import {filters, filterLabel, matchesFilter, modeOf} from './traffic-filter.mjs';
+import {filters, filterHelp as filterNotes, filterLabel, isBreakdown, matchesFilter, modeOf} from './traffic-filter.mjs';
 import {rankingExport} from './traffic-export.mjs';
 import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
 import {renderTrafficLab} from './traffic-lab.mjs';
@@ -327,7 +328,9 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   const site = metrics.tools.find(row => row.tool === "site")?.views || 0;
   const {rows:all,total}=report;
   const {columns,sorts}=trafficFields(report,metrics);
-  target.append(el("p", `${number.format(total + site)} ${modeOf(metrics)==="opens"?"filtered opens":"recorded pageviews"} in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
+  const mode=modeOf(metrics);
+  const unit=({opens:"filtered opens",clear:"filtered pageviews",automation:"flagged pageviews",reloads:"unflagged refreshes"})[mode] || "recorded pageviews";
+  target.append(el("p", `${number.format(total + site)} ${unit} in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
   renderSitePages(target, metrics, site, pageState);
   if (report.hasInputs) {
     const info=el("div",undefined,"traffic-inputs");
@@ -335,7 +338,8 @@ function renderTraffic(target, metrics, tools, pageState, report) {
       el("p","Choose Most first interactions to compare tools by the first mouse, touch or key press on a visible page. Starting a swipe or pressing Tab counts. Changing the view filter leaves this measure on filtered opens."),
       el("small","Counting began "+utc(metrics.interactionsBegan)+" UTC. It covers the first 30 minutes after loading. Counts use the action time, which can fall in a different period from the open. Some people just read. Automated browsers can interact too."));
     target.append(info);
-  } else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));
+  } else if (isBreakdown(mode)) target.append(el("p","First interactions apply to filtered opens. Select Filtered opens to compare interactions by tool.","traffic-key"));
+  else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));
   const search = el("input");
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
@@ -374,7 +378,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
       && (display.value === "all" || row.views || row.inputs)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     if (filtered.length) {
-      const wrap=table((modeOf(metrics)==="opens" ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
+      const wrap=table((mode==="opens" || isBreakdown(mode) ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
         orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report)));
       for(const row of wrap.querySelectorAll("tbody tr")) {
         for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
@@ -382,7 +386,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
       }
       output.replaceChildren(rankingExport(filtered,report,metrics),wrap);
     }
-    else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
+    else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool views matched this period and filter."));
   }
   display.addEventListener("change",()=>{pageState.toolShow=display.value;show();});
   search.addEventListener("input",()=>{pageState.toolQuery=search.value;show();});
@@ -469,7 +473,7 @@ function renderTrend(target, metrics, report) {
   const frequency = fine ? minutes + "-minute" : rolling ? "Hourly" : "Daily";
   const title = frequency + " pageviews";
   details.append(el("summary", title + " · " + rows[0].label + " to " + utc(metrics.through) + " (UTC)"));
-  details.append(el("p", "Includes tool views and the shared site total. A dash means the interval predates the first available count. A zero means no opens were recorded." +
+  details.append(el("p", "Includes tool views and the shared site total. A dash means the interval predates the first available count. A zero means no views matched this filter." +
     (rolling ? " Each row starts a " + minutes + "-minute interval." : " The current UTC day is still accumulating.")));
   details.append(table(frequency + " recorded pageviews",
     [rolling ? "Start (UTC)" : "UTC date", "Pageviews", rolling ? "Relative to busiest interval" : "Relative to busiest day"], rows.map(row => {
@@ -523,13 +527,13 @@ function renderGenres(target, catalog, metrics, tools) {
   }
   const groups = genreUsage(catalog, metrics.tools);
   target.append(table("Usage by catalogue genre · " + labelPeriod(metrics),
-    ["Genre", "Tool opens", "Active / listed browser tools", "Leading tool", "Leader’s share"],
+    ["Genre", "Tool views", "Active / listed browser tools", "Leading tool", "Leader’s share"],
     groups.map(group => [
       group.genre, number.format(group.total), group.active + " / " + group.size,
       leaders(group.leaders),
       rate(group.peak, group.total),
     ])));
-  target.append(el("p", "An active tool had at least one recorded open. The leader’s share is its fraction of opens within that genre. Only currently listed browser tools are grouped."));
+  target.append(el("p", "An active tool had at least one view matching the selected filter. The leader’s share is its fraction of matching views within that genre. Only currently listed browser tools are grouped."));
 }
 
 // The comparison is independent of the changing pageview window. Loading or
@@ -550,7 +554,7 @@ function githubPanel(target, catalog, metrics, session) {
   tool.setAttribute("aria-label", "Comparison tool");
   filters.append(field("Comparison genre", genre), field("Comparison tool", tool), load);
   const notice = status();
-  details.append(el("summary", "Compare tool opens with GitHub interest"),
+  details.append(el("summary", "Compare tool views with GitHub interest"),
     el("p", "GitHub counts activity on the repository over the last 14 days. Changing the CoolCode period only changes the site figures."),
     filters, siteCount, insight, notice, output);
   target.append(details);
@@ -567,7 +571,7 @@ function githubPanel(target, catalog, metrics, session) {
       if (Number.isSafeInteger(metrics?.totalViews)) local = number.format(metrics.totalViews) + " CoolCode site and tool views · " + labelPeriod(metrics) + ". ";
     } else if (project?.access === "browser" && metrics) {
       const opens = metrics.tools.find(row => row.tool === project.id)?.views || 0;
-      local = number.format(opens) + " recorded CoolCode opens · " + labelPeriod(metrics) + ". ";
+      local = number.format(opens) + " CoolCode views · " + labelPeriod(metrics) + ". ";
     } else if (project?.access === "install") local = "Install-only project. ";
     const shared = repo === hub ? " Counts cover the entire shared site repository." : "";
     siteCount.textContent = local + (repo ? "GitHub · jsdyer/" + repo + "." + shared : "No supported GitHub repository is listed.");
@@ -780,7 +784,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     access.hidden=!referrals.hidden || !guide.hidden || !archive.hidden;
     access.dataset.report=view;
     access.firstElementChild.hidden=view==="country-map" || view==="user-agents";
-    filterHelp.hidden=!overview;
+    filterHelp.hidden=!overview && (view==="user-agents" || !isBreakdown(filter.value));
     access.firstElementChild.textContent=overview?"Traffic overview":views.get(view);
     retention.hidden=!overview && view!=="spikes";
     access.querySelector("#github-traffic").hidden=!overview;
@@ -860,7 +864,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         const replacement=section(document.createDocumentFragment(),"Genre usage");
         replacement.classList.add("traffic-genres");
         if (!metrics.screening || metrics.screening.measured) renderGenres(replacement,catalog,metrics,tools);
-        else replacement.append(el("p","No screened views for this period."));
+        else replacement.append(el("p","No measurements for this period and filter."));
         genre.replaceWith(replacement);
       }
       selectView();
@@ -887,20 +891,26 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         return box;
       }
       const overview=group("statistics");
+      compareTraffic(overview,metrics.comparison);
       const report=toolTraffic(metrics,tools);
       if (metrics.screening) {
         const {recorded,measured,included,began}=metrics.screening;
         const box=el("div",undefined,"partial-window");
-        const opens=modeOf(metrics)==="opens";
-        box.append(el("strong",number.format(included)+(opens?" filtered opens":" pageviews without a recognised automation signal")),
-          el("p",opens ? number.format(recorded)+" recorded · "+number.format(metrics.screening.flagged)+" flagged for automation · "+
-            number.format(metrics.screening.reloads)+" other reloads · "+number.format(recorded-measured)+" before open counting or without navigation data. These three groups are excluded." :
+        const mode=modeOf(metrics);
+        const navigation=mode==="opens" || mode==="reloads";
+        const label=({opens:"filtered opens",automation:"pageviews flagged as automated",reloads:"unflagged refreshes",
+          clear:"pageviews without a recognised automation signal"})[mode];
+        box.append(el("strong",number.format(included)+" "+label),
+          el("p",mode==="opens" ? number.format(recorded)+" recorded · "+number.format(metrics.screening.flagged)+" flagged with known navigation · "+
+            number.format(metrics.screening.reloads)+" unflagged refreshes · "+number.format(recorded-measured)+" before open counting or without navigation data. These three groups are excluded." :
+            mode==="reloads" ? number.format(measured)+" of "+number.format(recorded)+" pageviews had known navigation · "+
+            number.format(measured-included)+" were flagged or were not refreshes · "+number.format(recorded-measured)+" lacked navigation data." :
             number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
-            number.format(measured-included)+" excluded · "+number.format(recorded-measured)+" unmeasured and left out."),
-          el("p",(began?(opens?"Open counting":"Screening")+" began "+utc(began)+" UTC. ":"No screening data yet. ")+
-            "Page and tool totals, graphs, IP estimates and CSV use this filter. Choose All recorded views for daily bot names and audience groups."));
+            number.format(measured-included)+(mode==="automation"?" unflagged":" excluded")+" · "+number.format(recorded-measured)+" unmeasured and left out."),
+          el("p",(began?(navigation?"Navigation reporting":"Screening")+" began "+utc(began)+" UTC. ":"No coverage yet. ")+
+            "Page and tool totals, graphs, available IP estimates and the tool CSV use this filter. Choose All recorded views for daily bot names and audience groups."));
         overview.append(box);
-        if(!measured) overview.append(el("p","No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
+        if(!measured) overview.append(el("p",navigation?"No known navigation data for this period.":"No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
       }
       if(!metrics.screening || metrics.screening.measured) trafficSummary(overview,report,metrics,()=>{
         period.value="48h";
@@ -931,7 +941,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       renderCountryMap(map,metrics,modeOf(metrics));
       const empty=map.querySelector(".cm-empty");
       if (empty && metrics.screening) {
-        empty.append(el("p","For a wider comparison, choose All recorded views above. That adds bots and refreshes and also changes Data Drawer."));
+        empty.append(el("p","For a wider comparison, choose All recorded views above. This includes bots and refreshes and also changes Data Drawer."));
       }
       renderAgents(group("user-agents"),metrics);
       const networks=group("networks");
@@ -952,11 +962,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   }
   async function refresh(savedMetrics) {
     const request = ++serial;
-    filterHelp.textContent=({
-      opens:"Leaves out detected bots, refreshes and loads with no known navigation type. Back and forward visits can count. Some bots may get through.",
-      clear:"Leaves out detected automation. Includes refreshes and loads with no known navigation type. Some bots may get through.",
-      all:"Includes refreshes, detected bots and older loads from before screening began."
-    })[filter.value]+" This choice also applies to Data Drawer.";
+    filterHelp.textContent=filterNotes.get(filter.value)+" This choice also applies to Data Drawer.";
     load.disabled = true;
     lastTick.textContent="";
     notice.classList.remove("report-ready");
@@ -974,7 +980,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const genre=section(results, "Genre usage");
       genre.classList.add("traffic-genres");
       if (!metrics.screening || metrics.screening.measured) renderGenres(genre,catalog,metrics,tools);
-      else genre.append(el("p","No screened views for this period."));
+      else genre.append(el("p","No measurements for this period and filter."));
       if(!metrics.screening){
         const features = section(results, "Featured lineup performance");
         renderExperiments(features, metrics.experiments, metrics.cards, tools);

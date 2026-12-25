@@ -378,16 +378,20 @@ async function publishedPage(id, now, read=fetch) {
 // ONE generation for the entire window. Never sum daily unique estimates.
 const reachSize=4096, minutesPerDay=1440;
 const reachExcluded=new Set(['site','noticeguide','pwncheck-kanon']);
-const reachTable=filtered=>filtered==='opens'?'open_reach_minutes':filtered?'screened_reach_minutes':'reach_minutes';
-const reachSecret=(secret,filtered)=>secret&&filtered ? (filtered==='opens'?'opens-v1|':'screened-v1|')+secret : secret;
-function reachMaintenance(db,minute,filtered=/** @type {boolean|string} */(false)) {
-  return [
-    db.prepare(`CREATE TABLE IF NOT EXISTS ${reachTable(filtered)} (
+// Keep the raw fields at the root. The incident scanner and Robot Watch
+// read those words directly. Each filtered map has an independent purpose.
+const reachTables={all:'reach_minutes',clear:'screened_reach_minutes',opens:'open_reach_minutes'};
+const reachPurposes={all:'',clear:'screened-v1|',opens:'opens-v1|',
+  automation:'automation-reach-v1|',reloads:'reloads-reach-v1|'};
+const reachSecret=(secret,mode)=>secret && reachPurposes[mode]+secret;
+function reachMaintenance(db,minute) {
+  return Object.values(reachTables).flatMap(table=>[
+    db.prepare(`CREATE TABLE IF NOT EXISTS ${table} (
       minute INTEGER NOT NULL, tool TEXT NOT NULL, measured INTEGER NOT NULL,
       a TEXT NOT NULL, b TEXT NOT NULL, c TEXT NOT NULL,
       PRIMARY KEY(minute,tool)) WITHOUT ROWID`),
-    db.prepare('DELETE FROM '+reachTable(filtered)+' WHERE minute < ?').bind(minute-48*60),
-  ];
+    db.prepare('DELETE FROM '+table+' WHERE minute < ?').bind(minute-48*60),
+  ]);
 }
 
 async function reachBits(secret,addr,tool,day) {
@@ -423,29 +427,53 @@ async function breadthBits(secret,addr,tool,day) {
   }));
 }
 
-async function recordReach(db,row,now,addr,secret) {
-  await db.batch(await reachStatements(db,row,now,addr,secret,false));
-}
-async function reachStatements(db,row,now,addr,secret,filtered) {
-  const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=reachMaintenance(db,minute,filtered);
-  secret=reachSecret(secret,filtered);
-  if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
-    const day=Math.floor(minute/minutesPerDay);
-    const [tools,shared]=await Promise.all([reachBits(secret,addr,row.tool,day),breadthBits(secret,addr,row.tool,day)]);
-    const masks=tools.map(([word,mask],i)=>[word,mask,...shared[i]]);
-    // One atomic update per tool and minute. n records only views with both
-    // measurements, so legacy rows and a mid-minute rollout remain usable.
-    const update=['a','b','c'].map(col=>
-      col+"=json_set("+col+",'$.n',coalesce(json_extract("+col+",'$.n'),0)+1,"+
-      "?,coalesce(json_extract("+col+",?),0) | ?,?,coalesce(json_extract("+col+",?),0) | ?)").join(',');
-    const initial="json_object('n',1,?,?,?,?)";
-    batch.push(db.prepare(`INSERT INTO ${reachTable(filtered)}(minute,tool,measured,a,b,c)
-      VALUES(?,?,1,${initial},${initial},${initial})
-      ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,`+update)
-      .bind(minute,row.tool,...masks.flat(),...masks.flatMap(([w,m,b,v])=>['$.'+w,'$.'+w,m,'$.'+b,'$.'+b,v])));
+// One atomic change to a tool/minute. Each map has its own covered view
+// count (n). A missing nested map is unmeasured, never a zero-IP estimate.
+function reachUpsert(db,table,minute,tool,groups) {
+  const args=[];
+  const initial=[],updates=[];
+  for(const [i,col] of ['a','b','c'].entries()){
+    const fields={},changes=[];
+    for(const {mode,tools,shared} of groups){
+      const nested=mode!=='all' && table===reachTables.all;
+      const path=nested?'$.'+mode:'$';
+      const bits=nested?(fields[mode]={}):fields;
+      bits.n=1;
+      changes.push(`'${path}.n',coalesce(json_extract(${col},'${path}.n'),0)+1`);
+      for(const [word,mask] of [tools[i],shared[i]]){
+        bits[word]=mask;
+        changes.push(`?,coalesce(json_extract(${col},?),0) | ?`);
+        args.push(path+'.'+word,path+'.'+word,mask);
+      }
+    }
+    initial.push(JSON.stringify(fields));
+    updates.push(col+'=json_set('+col+','+changes.join(',')+')');
   }
-  return batch;
+  return db.prepare(`INSERT INTO ${table}(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)
+    ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,${updates.join(',')}`)
+    .bind(minute,tool,...initial,...args);
+}
+
+async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown') {
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const batch=reachMaintenance(db,minute);
+  if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
+    const compact=dayOf(now)>=compactCounterDay,day=Math.floor(minute/minutesPerDay);
+    const modes=['all'];
+    if(clear){
+      modes.push('clear');
+      if(isOpen(clear,nav))modes.push('opens');
+      if(compact && nav==='reload')modes.push('reloads');
+    } else if(compact && clear===false)modes.push('automation');
+    const groups=await Promise.all(modes.map(async mode=>{
+      const key=reachSecret(secret,mode);
+      const [tools,shared]=await Promise.all([reachBits(key,addr,row.tool,day),breadthBits(key,addr,row.tool,day)]);
+      return {mode,tools,shared};
+    }));
+    if(compact)batch.push(reachUpsert(db,reachTables.all,minute,row.tool,groups));
+    else for(const group of groups)batch.push(reachUpsert(db,reachTables[group.mode],minute,row.tool,[group]));
+  }
+  await db.batch(batch);
 }
 
 function reachEstimate(words,measured) {
@@ -492,13 +520,24 @@ async function breadthSummary(maps,tools,day,secret) {
 }
 
 async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=/** @type {boolean|string} */(false),slotMinutes=0) {
-  secret=reachSecret(secret,filtered);
+  const mode=filtered===true?'clear':filtered||'all';
+  if(!Object.hasOwn(reachPurposes,mode))throw Error('Unknown reach filter');
+  secret=reachSecret(secret,mode);
   const column=['a','b','c'][Math.floor(dayMinute/minutesPerDay)%3];
-  // Limit each group to one hour of minute maps. Merge on the Worker only.
+  // Read one generation across the window, including any surviving legacy
+  // maps. Never infer distinct reach by subtracting two overlapping sets.
+  const window='minute>=?1 AND minute<?2';
+  const raw=`SELECT minute,tool,measured,json_remove(${column},'$.clear','$.opens','$.automation','$.reloads') bits
+    FROM reach_minutes WHERE ${window}`;
+  const sources=mode==='all'?[raw]:[
+    `SELECT minute,tool,json_extract(${column},'$.${mode}.n') measured,json_extract(${column},'$.${mode}') bits
+     FROM reach_minutes WHERE ${window} AND json_extract(${column},'$.${mode}.n')>0`];
+  if(mode==='opens'||mode==='clear')sources.push(
+    `SELECT minute,tool,measured,${column} bits FROM ${reachTables[mode]} WHERE ${window}`);
   const query=db.prepare(`SELECT tool,SUM(measured) measured,
-      json_group_array(json_set(${column},'$.minute',minute)) maps FROM ${reachTable(filtered)}
-      WHERE minute>=? AND minute<? GROUP BY tool,CAST(minute/60 AS INTEGER)`).bind(start,end);
-  const result=await db.batch([...reachMaintenance(db,dayMinute,filtered),query]);
+      json_group_array(json_set(bits,'$.minute',minute)) maps FROM (${sources.join(' UNION ALL ')})
+      GROUP BY tool,CAST(minute/30 AS INTEGER)`).bind(start,end);
+  const result=await db.batch([...reachMaintenance(db,dayMinute),query]);
   const maps=new Map(), byMinute=new Map(), bySlot=new Map(), offsets=new Map();
   const day=Math.floor(dayMinute/minutesPerDay);
   const key=secret&&extra?await cohortKey(secret):null;
@@ -838,7 +877,8 @@ function screenedStatements(db,row,now,clear,nav) {
   batch.push(db.prepare(`INSERT INTO screening_start(id,first_minute) VALUES(1,?)
     ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute
     WHERE excluded.first_minute<first_minute`).bind(minute));
-  for(const unit of ['day','minute']) {
+  const compact=dayOf(now)>=compactCounterDay;
+  if(!compact)for(const unit of ['day','minute']) {
     batch.push(db.prepare(`INSERT INTO screened_${unit}s(${unit},tool,experiment,measured,total)
       VALUES(?,?,?,1,?) ON CONFLICT(${unit},tool,experiment)
       DO UPDATE SET measured=measured+1,total=total+excluded.total`)
@@ -850,7 +890,7 @@ function screenedStatements(db,row,now,clear,nav) {
   if(nav!=='unknown'){
     batch.push(db.prepare(`INSERT INTO open_start(id,first_minute) VALUES(1,?)
       ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute`).bind(minute));
-    for(const unit of ['day','minute']) {
+    if(!compact)for(const unit of ['day','minute']) {
       batch.push(db.prepare(`INSERT INTO open_${unit}s(${unit},tool,experiment,measured,total,flagged,reloads)
         VALUES(?,?,?,1,?,?,?) ON CONFLICT(${unit},tool,experiment)
         DO UPDATE SET measured=measured+1,total=total+excluded.total,
@@ -884,10 +924,10 @@ function browserFamily(request) {
 const agentSchema=[
   `CREATE TABLE IF NOT EXISTS agent_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, label TEXT NOT NULL,
-    raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL, reloads INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY(minute,tool,label)) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS agent_days (
-    day TEXT NOT NULL, label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    day TEXT NOT NULL, label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL, reloads INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY(day,label)) WITHOUT ROWID`,
   'CREATE TABLE IF NOT EXISTS agent_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'
 ];
@@ -910,11 +950,11 @@ const detailSchemas=[
     // appears beside a tool, ASN or browser, even for a busy minute.
     `CREATE TABLE IF NOT EXISTS region_${unit}s (
       ${unit} ${unit==='day'?'TEXT':'INTEGER'} NOT NULL, bucket TEXT NOT NULL,
-      label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+      label TEXT NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL, reloads INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY(${unit},bucket)) WITHOUT ROWID`
   ]),
   `CREATE TABLE IF NOT EXISTS asn_days (
-    day TEXT NOT NULL, asn INTEGER NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL,
+    day TEXT NOT NULL, asn INTEGER NOT NULL, raw INTEGER NOT NULL, clear INTEGER NOT NULL, opens INTEGER NOT NULL, reloads INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY(day,asn)) WITHOUT ROWID`
 ];
 function detailMaintenance(db,minute) {
@@ -933,21 +973,22 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   batch.push(db.prepare(`INSERT INTO detail_minutes(minute,tool,asn,browser,reason,nav,views)
     VALUES(?,?,?,?,?,?,1) ON CONFLICT(minute,tool,asn,browser,reason,nav) DO UPDATE SET views=views+1`)
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
-  const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens';
+  const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens,reloads=reloads+excluded.reloads';
+  const refresh=Number(clear && nav==='reload');
   const labelUA=agentLabel(request);
   batch.push(db.prepare('INSERT OR IGNORE INTO crawler_tool_start(id,first_minute) VALUES(1,?)').bind(minute),
     db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
     ...await crawlerTally(db,request,minute,day,row.tool,detection.family,labelUA));
   batch.push(
     db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
-    db.prepare(`INSERT INTO agent_minutes(minute,tool,label,raw,clear,opens)
-      VALUES(?,?,?,1,?,?) ON CONFLICT(minute,tool,label) DO UPDATE SET ${increment}`)
-      .bind(minute,row.tool,labelUA,Number(clear),Number(opens)),
-    db.prepare(`INSERT INTO agent_days(day,label,raw,clear,opens)
-      VALUES(?,?,1,?,?) ON CONFLICT(day,label) DO UPDATE SET ${increment}`)
-      .bind(day,labelUA,Number(clear),Number(opens)));
-  batch.push(db.prepare(`INSERT INTO asn_days(day,asn,raw,clear,opens) VALUES(?,?,1,?,?)
-    ON CONFLICT(day,asn) DO UPDATE SET ${increment}`).bind(day,asn,Number(clear),Number(opens)));
+    db.prepare(`INSERT INTO agent_minutes(minute,tool,label,raw,clear,opens,reloads)
+      VALUES(?,?,?,1,?,?,?) ON CONFLICT(minute,tool,label) DO UPDATE SET ${increment}`)
+      .bind(minute,row.tool,labelUA,Number(clear),Number(opens),refresh),
+    db.prepare(`INSERT INTO agent_days(day,label,raw,clear,opens,reloads)
+      VALUES(?,?,1,?,?,?) ON CONFLICT(day,label) DO UPDATE SET ${increment}`)
+      .bind(day,labelUA,Number(clear),Number(opens),refresh));
+  batch.push(db.prepare(`INSERT INTO asn_days(day,asn,raw,clear,opens,reloads) VALUES(?,?,1,?,?,?)
+    ON CONFLICT(day,asn) DO UPDATE SET ${increment}`).bind(day,asn,Number(clear),Number(opens),refresh));
   const country=request.cf?.country;
   let bucket='unknown', label='';
   if(typeof country==='string' && /^[A-Z]{2}$/.test(country) && !['XX','ZZ','T1'].includes(country)){
@@ -958,10 +999,10 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   }
   for(const unit of ['day','minute']){
     // No readable country at minute granularity or before five daily views.
-    batch.push(db.prepare(`INSERT INTO region_${unit}s(${unit},bucket,label,raw,clear,opens)
-      VALUES(?,?,'',1,?,?) ON CONFLICT(${unit},bucket) DO UPDATE SET ${increment},
+    batch.push(db.prepare(`INSERT INTO region_${unit}s(${unit},bucket,label,raw,clear,opens,reloads)
+      VALUES(?,?,'',1,?,?,?) ON CONFLICT(${unit},bucket) DO UPDATE SET ${increment},
       label=CASE WHEN raw=4 THEN ? ELSE label END`)
-      .bind(unit==='day'?day:minute,bucket,Number(clear),Number(opens),unit==='day'?label:''));
+      .bind(unit==='day'?day:minute,bucket,Number(clear),Number(opens),refresh,unit==='day'?label:''));
   }
   return batch;
 }
@@ -998,7 +1039,8 @@ function countryQuery(db,rolling,field,start,end) {
       WHERE w.n>0 GROUP BY code ORDER BY views DESC,code`).bind(start,end);
 }
 function asnQuery(db,rolling,field,start,end) {
-  const filter=field==='raw'?'':" AND reason='clear'"+(field==='opens'?" AND nav IN ('navigate','history')":'');
+  const filter=field==='raw'?'':field==='raw-clear'?" AND reason<>'clear'":
+    " AND reason='clear'"+(field==='opens'?" AND nav IN ('navigate','history')":field==='reloads'?" AND nav='reload'":'');
   const grouped=rolling?
     `SELECT asn,sum(views) AS n FROM detail_minutes WHERE minute>=? AND minute<?${filter} GROUP BY asn`:
     `SELECT asn,sum(${field}) AS n FROM asn_days WHERE day BETWEEN ? AND ? GROUP BY asn`;
@@ -1014,8 +1056,8 @@ function agentQuery(db,rolling,field,start,end) {
     SELECT CASE WHEN place>100 THEN 'Other products combined' ELSE label END AS product,sum(n) AS views
     FROM ranked GROUP BY product ORDER BY product='Other products combined',views DESC,product`).bind(start,end);
 }
-async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
-  const field=mode==='all'?'raw':mode==='clear'?'clear':'opens';
+async function trafficDetail(db,start,end,minute,rolling,mode,countries,selected) {
+  const field=mode==='all'?'raw':mode==='automation'?'raw-clear':mode;
   const maintenance=detailMaintenance(db,minute);
   const results=await db.batch([...maintenance,
     db.prepare('CREATE TABLE IF NOT EXISTS open_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'),
@@ -1042,7 +1084,7 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
   const info=coverage.results[0];
   const iso=n=>Number.isSafeInteger(n)?new Date(n*minuteMs).toISOString():null;
   const began=iso(info.began), interactionsBegan=iso(info.opens);
-  const since=mode==='opens'?interactionsBegan:began;
+  const since=mode==='opens'||mode==='reloads'?interactionsBegan:began;
   const extra={
     crawlerChecksBegan:iso(info.checks),crawlerChecks:checks.results,
     agentsBegan:iso(info.agents),agents:agents.results.map(({product,views})=>({label:product,views})),
@@ -1057,6 +1099,13 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries) {
     for(const r of countries)totals.set(r.code,(totals.get(r.code)||0)+r.views);
     extra.mapCountries=Array.from(totals,([code,views])=>({code,views}));
     extra.mapBegan=countries[0].day+'T00:00:00.000Z';
+  }
+  // Do not report a false zero for older reloads with no dimension split.
+  if(mode==='reloads'){
+    const incomplete=rows=>!rows||rows.reduce((n,r)=>n+r.views,0)!==selected;
+    if(incomplete(extra.agents))extra.agents=null;
+    if(!rolling && incomplete(extra.asns))extra.asns=null;
+    if(incomplete(extra.mapCountries))extra.mapCountries=null;
   }
   if(rolling)extra.diagnostics={began,truncated:details.results.length>10000,
     rows:details.results.slice(0,10000).map(row=>({...row,network:networkGroup(row.asn)})),
@@ -1162,14 +1211,24 @@ async function readAudience(db,start,end) {
     ...(start===end?{audience:days.get(end)||null}:{})};
 }
 
-async function countEvent(db,row,now,additional=[]) {
+// Keep raw and screened increments in the same two atomic upserts. The
+// measured columns count only events actually screened by this writer.
+async function countEvent(db,row,now,additional=[],classification=null) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const fields=[row.tool,row.experiment,row.variant,row.type];
+  const compact=classification && dayOf(now)>=compactCounterDay;
+  const measures=compact ? [1,Number(classification.clear),Number(classification.nav!=='unknown'),
+    Number(isOpen(classification.clear,classification.nav)),Number(classification.clear && classification.nav==='reload')] : [];
+  const columns=compact?',screened,included,known,opened,refreshed':'';
+  const increments=compact?`,screened=screened+1,included=included+excluded.included,
+      known=known+excluded.known,opened=opened+excluded.opened,refreshed=refreshed+excluded.refreshed`:'';
+  const tally=(table,unit,stamp)=>db.prepare(`INSERT INTO ${table}(${unit},tool,experiment,variant,type,total${columns})
+    VALUES(?,?,?,?,?,1${compact?',?,?,?,?,?':''}) ON CONFLICT(${unit},tool,experiment,variant,type)
+    DO UPDATE SET total=total+1${increments}`).bind(stamp,...fields,...measures);
   await db.batch([
     ...recentMaintenance(db,minute),
     db.prepare('INSERT INTO count_coverage(id,first_minute) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute').bind(minute),
-    db.prepare('INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1) ON CONFLICT(minute,tool,experiment,variant,type) DO UPDATE SET total=total+1').bind(minute,...fields),
-    db.prepare('INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1) ON CONFLICT(day,tool,experiment,variant,type) DO UPDATE SET total=total+1').bind(dayOf(now),...fields),
+    tally('count_minutes','minute',minute),tally('counts','day',dayOf(now)),
     ...additional,
   ]);
 }
@@ -1218,17 +1277,21 @@ async function stats(db,url,now,secret) {
   const range=trafficWindow(url,now);
   if (!range) return errorResponse(400,'Choose one supported reporting period.');
   const modes=url.searchParams.getAll('traffic');
-  if(modes.length>1 || (modes.length && !['clear','opens'].includes(modes[0])))return errorResponse(400,'Unknown traffic filter.');
-  const opens=modes[0]==='opens', filtered=opens || modes[0]==='clear';
+  if(modes.length>1 || (modes.length && !['clear','opens','automation','reloads'].includes(modes[0])))return errorResponse(400,'Unknown traffic filter.');
+  const mode=modes[0]??'all', filtered=mode!=='all';
+  const opens=mode==='opens'||mode==='reloads';
+  // Flagged loads with unknown navigation are still automation. Reloads
+  // include only screened, unflagged loads with a reported reload.
+  const metric=mode==='automation'?'measured-total':mode==='reloads'?'reloads':'total';
   const rolling='hours' in range;
   const start=rolling ? Date.parse(range.from)/minuteMs : range.from;
   const end=rolling ? Date.parse(range.through)/minuteMs : range.through;
   const dimension=rolling ? 'minute' : 'day';
   const bounds=rolling ? ' WHERE minute>=? AND minute<?' : ' WHERE day BETWEEN ? AND ?';
   const original=(rolling?'count_minutes':'counts')+bounds;
-  const screened=(opens?'open_':'screened_')+dimension+'s';
-  const source=filtered ? `(SELECT ${dimension},tool,experiment,total,'pageview' AS type,'' AS variant
-    FROM ${screened} WHERE total>0)`+bounds : original;
+  const screened=(opens?'traffic_open_':'traffic_screened_')+dimension+'s';
+  const source=filtered ? `(SELECT ${dimension},tool,experiment,${metric} AS total,'pageview' AS type,'' AS variant
+    FROM ${screened} WHERE ${metric}>0)`+bounds : original;
   const run=sql=>db.prepare(sql).bind(start,end);
   const slotMinutes=range.hours<=2 ? 5 : range.hours<=12 ? 15 : 60;
   const minute=Math.floor(now.getTime()/minuteMs);
@@ -1265,7 +1328,7 @@ async function stats(db,url,now,secret) {
     db.prepare(filtered ? "SELECT MIN(first_minute) first FROM "+(opens?'open_start':'screening_start') :
       rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
     filtered ? db.prepare(`SELECT (SELECT coalesce(SUM(total),0) FROM ${original} AND type='pageview') recorded,
-      coalesce(SUM(measured),0) measured,coalesce(SUM(total),0) included
+      coalesce(SUM(measured),0) measured,coalesce(SUM(${metric}),0) included
       ${opens?',coalesce(SUM(flagged),0) flagged,coalesce(SUM(reloads),0) reloads':''} FROM ${screened}${bounds}`).bind(start,end,start,end)
       : rolling ? lifetime : lifetime.bind(start,end),
   ]);
@@ -1277,7 +1340,7 @@ async function stats(db,url,now,secret) {
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   const extra={};
   if(filtered) {
-    extra.screening={...all.results[0],...(opens?{mode:"opens"}:{}),began,requestedAt:now.toISOString()};
+    extra.screening={...all.results[0],...(mode==='clear'?{}:{mode}),began,requestedAt:now.toISOString()};
   } else if (!rolling) {
     extra.botDays=await readBotDays(db,start,end).catch(()=>null);
     Object.assign(extra,await readAudience(db,start,end).catch(()=>({audienceDays:null,audience:null})));
@@ -1290,14 +1353,16 @@ async function stats(db,url,now,secret) {
       rolling?end:minute+1,minute).catch(()=>null);
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
-      rolling?end:minute+1,minute,tools.results,secret,extra,opens?'opens':filtered,rolling?slotMinutes:0).catch(()=>null);
+      rolling?end:minute+1,minute,tools.results,secret,extra,mode,rolling?slotMinutes:0).catch(()=>null);
   }
-  const mode=opens?'opens':filtered?'clear':'all';
-  Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries)
+  const totalViews=tools.results.reduce((n,row)=>n+row.views,0);
+  Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries,totalViews)
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
   Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
   if(!rolling)Object.assign(extra,await requestHistory(db,minute,start,end).catch(()=>({requestDays:null})));
   extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
+  // Always use the same five populations, independent of the active filter.
+  extra.comparison=await trafficComparison(db,Date.parse(range.from)/minuteMs,minute).catch(()=>null);
   if(extra.diagnostics){
     extra.diagnostics.bursts=extra.minuteTotals||[];
     extra.diagnostics.slotReach=extra.slotTotals||[];
@@ -1308,7 +1373,7 @@ async function stats(db,url,now,secret) {
     && (!filtered || rolling || first<prior);
   const breakdown=tools.results.filter(r=>r.tool!=='site').map(({tool,peak,earlier,later,timeline})=>
     ({tool,peak,...(compare?{earlier,later}:{}),...(rolling?{minutes:JSON.parse(timeline)}:{})}));
-  return {body:{...range,available_from,availableFilters:['clear','opens'],...extra,breakdown,compare,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results.map(({tool,views})=>({tool,views})),
+  return {body:{...range,available_from,availableFilters:['clear','opens','automation','reloads'],...extra,breakdown,compare,totalViews,openReports:reportCount.results[0].count,tools:tools.results.map(({tool,views})=>({tool,views})),
     ...(!filtered?{lifetime:{...all.results[0],requestedAt:now.toISOString()}}:{}),
     ...series,sitePages:sitePages.results,experiments:experiments.results,cards:cards.results}};
 }
@@ -1554,10 +1619,9 @@ async function handle(request,env,ctx) {
     const batch=screenedStatements(db,row,now,clear,nav);
     if(row.tool==='site'||!reachExcluded.has(row.tool))
       batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection));
-    await countEvent(db,row,now,batch);
+    await countEvent(db,row,now,batch,{clear,nav});
     const work=[recordOrigins(db,dayOf(now),request.cf?.country,network,secret),
-      reachStatements(db,row,now,clear?addr:null,secret,true).then(q=>db.batch(q)),
-      reachStatements(db,row,now,isOpen(clear,nav)?addr:null,secret,'opens').then(q=>db.batch(q))];
+      recordReach(db,row,now,addr,secret,clear,nav)];
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
         recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));
@@ -1572,7 +1636,7 @@ async function handle(request,env,ctx) {
     else await tally;
   }
   // Keep the existing transaction and response independent of the estimate.
-  if (env.TOOL_REACH_KEY) {
+  if (env.TOOL_REACH_KEY && row.type!=='pageview') {
     const work=recordReach(db,row,now,request.headers.get('CF-Connecting-IP'),env.TOOL_REACH_KEY)
       .catch(()=>{ /* The owner sees how many views were covered. */ });
     if (ctx?.waitUntil) ctx.waitUntil(work);

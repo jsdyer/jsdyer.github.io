@@ -1,4 +1,5 @@
 import {renderTrafficTrend} from './traffic-trend.mjs';
+import {isBreakdown,modeOf} from './traffic-filter.mjs';
 
 // Derived from the owner's counts. Use the aggregate overlap report, never sum per-tool reach.
 const valid = n => Number.isSafeInteger(n) && n >= 0;
@@ -25,7 +26,9 @@ function inputs(metrics) {
 }
 
 export function toolTraffic(metrics, tools) {
-  const interactions=inputs(metrics);
+  // Interactions belong to filtered opens. Including them in a narrow
+  // ranking adds unrelated tools with no automation or refreshes at all.
+  const interactions=isBreakdown(modeOf(metrics)) ? null : inputs(metrics);
   const views = byTool(metrics.tools);
   views.delete("site");
   const recent = Boolean(metrics.hours || metrics.days === 1);
@@ -211,7 +214,8 @@ export function trafficSummary(target, report, metrics, jump) {
   const {active,total,leaders,recent,compare,earlier,later}=report;
   const box=make("div",undefined,"traffic-summary");
   const cards=make("div",undefined,"traffic-cards");
-  cards.append(metric(metrics.screening?.mode==="opens" ? "Tool opens" : "Tool pageviews",n(total),n(active.length)+" active "+(active.length===1?"tool":"tools")));
+  const title=({opens:"Tool opens",automation:"Flagged tool views",reloads:"Tool refreshes"})[modeOf(metrics)];
+  cards.append(metric(title || "Tool pageviews",n(total),n(active.length)+" active "+(active.length===1?"tool":"tools")));
   if (total) {
     const lead=active[0];
     cards.append(metric("Top "+Math.min(5,active.length)+" share",pct(leaders/total),
@@ -248,8 +252,9 @@ export function trafficSummary(target, report, metrics, jump) {
 }
 
 export function trafficFields(report,metrics) {
-  const columns=["Tool",metrics.screening?.mode==="opens" ? "Opens" : "Pageviews"];
-  const sorts=[["views",metrics.screening?.mode==="opens" ? "Most opens" : "Most pageviews"]];
+  const label=({opens:"Opens",automation:"Flagged views",reloads:"Refreshes"})[modeOf(metrics)] || "Pageviews";
+  const columns=["Tool",label];
+  const sorts=[["views","Most "+label.toLowerCase()]];
   if (report.hasInputs) {
     columns.push("First interactions");
     sorts.push(["inputs","Most first interactions"]);

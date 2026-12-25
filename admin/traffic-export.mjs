@@ -28,7 +28,7 @@ export function rankingCsv(rows, report, metrics) {
   if (report.hasPulse) headers.push("Active minutes","Covered minutes","Busiest five minutes (views)","Five-minute share (%)","Busiest five minutes start UTC");
   headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
     "Pageview coverage","Recorded from UTC","Report requested UTC");
-  if(metrics.screening)headers.push("Traffic filter","All pageviews screened","Pageviews excluded","Unmeasured pageviews");
+  if(metrics.screening)headers.push("Traffic filter",mode==="reloads"?"Pageviews with known navigation":"All pageviews screened","Pageviews excluded","Unmeasured pageviews");
   if (mode==="opens") headers.push("Flagged with known navigation","Other reloads");
   const lines = [line(headers)];
   rows.forEach((row,i) => {
@@ -67,7 +67,9 @@ export function rankingExport(rows, report, metrics) {
     const file = new Blob(["\uFEFF",rankingCsv(rows,report,metrics)],{type:"text/csv;charset=utf-8"});
     const link = document.createElement("a");
     const stamp = String(metrics.through || "").replace(/[^0-9T-]/g,"").slice(0,15);
-    link.download = "coolcode-tools" + (modeOf(metrics)==="opens" ? "-opens" : metrics.screening ? "-screened" : "") + (stamp ? "-"+stamp : "") + ".csv";
+    const mode=modeOf(metrics);
+    const suffix=mode==="all" ? "" : "-"+(mode==="clear" ? "screened" : mode);
+    link.download = "coolcode-tools" + suffix + (stamp ? "-"+stamp : "") + ".csv";
     link.href = URL.createObjectURL(file);
     try { link.click(); }
     finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000); }

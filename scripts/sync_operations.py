@@ -244,7 +244,7 @@ def outputs(root, tools, registry, overrides):
     if template.count('/* PRIVATE_TRAFFIC_ARCHIVE */') != 1:
         raise ValueError('Worker template must have one private traffic archive marker')
     kinds = (root / 'admin/request-kinds.mjs').read_text().replace('export const ', 'const ')
-    private_reports = ('request-history.js', 'agent-label.js', 'crawler-networks.js', 'tool-evidence.js', 'incident-archive.js')
+    private_reports = ('request-history.js', 'agent-label.js', 'crawler-networks.js', 'tool-evidence.js', 'edge-period.js', 'traffic-comparison.js', 'incident-archive.js')
     template = template.replace('/* PRIVATE_TRAFFIC_ARCHIVE */', kinds + '\n' +
         '\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in private_reports))
     suffixes = (root / 'metrics/referral-suffixes.mjs').read_text().replace('export const ', 'const ')

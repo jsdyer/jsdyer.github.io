@@ -1,11 +1,12 @@
+import {upgradeTraffic} from './traffic-schema.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFile} from "node:fs/promises";
 
 const source=await readFile(new URL("../services/cloudflare-visitor/worker.js",import.meta.url),"utf8");
-const {default:worker,stats,recordReach,countEvent,reachBits,reachEstimate}=await import(
-  "data:text/javascript;base64,"+Buffer.from(source+"\nexport {stats,recordReach,countEvent,reachBits,reachEstimate};").toString("base64"));
+const {default:worker,stats,recordReach,readReach,countEvent,reachBits,reachEstimate,compactCounterDay,incidentSummary}=await import(
+  "data:text/javascript;base64,"+Buffer.from(source+"\nexport {stats,recordReach,readReach,countEvent,reachBits,reachEstimate,compactCounterDay,incidentSummary};").toString("base64"));
 const secret="test only / not a deployed secret";
 const origin="https://coolcode.ca";
 const base="https://example.org";
@@ -20,6 +21,7 @@ function setup(t) {
     CREATE TABLE reports(status TEXT);
     CREATE TABLE salts(day TEXT PRIMARY KEY,secret TEXT);
     CREATE TABLE limits(bucket INTEGER,kind TEXT,client TEXT,hits INTEGER,expiry INTEGER,PRIMARY KEY(bucket,kind,client));`);
+  upgradeTraffic(sql);
   const db={
     prepare(query) {
       return {args:[],bind(...args){this.args=args;return this;},
@@ -164,4 +166,80 @@ test("one-hour single-address rows distinguish one explorer from many, including
   const partial=await read("2026-12-24T00:03Z","hours=1");
   assert.equal(partial.breadth.measured,1);
   assert.equal(partial.breadth.singleTools,0);
+});
+
+const boundary=Date.parse(compactCounterDay)/60000;
+const atMinute=minute=>new Date(minute*60000);
+
+test('one reach write per accepted load, independent masks for browser, reload and automation views',async t=>{
+  const {db,sql}=setup(t);
+  const add=(ip,clear=true,nav='navigate')=>
+    recordReach(db,view('atip'),atMinute(boundary),ip,secret,clear,nav);
+  const changes=()=>sql.prepare('SELECT total_changes() AS n').get().n;
+  await add(addr);
+  const before=changes();
+  await Promise.all([add(addr),add(addr,true,'history'),add('192.0.2.18',true,'reload'),
+    add('192.0.2.19',false,'reload'),add('192.0.2.20',false,'unknown'),add(addr,true,'unknown')]);
+  assert.equal(changes()-before,6);
+  for(const table of ['screened_reach_minutes','open_reach_minutes'])
+    assert.equal(sql.prepare('SELECT count(*) n FROM '+table).get().n,0);
+  const saved=sql.prepare('SELECT * FROM reach_minutes').all();
+  assert.equal(saved.length,1);
+  assert.equal(saved[0].measured,7);
+  assert.doesNotMatch(JSON.stringify(saved),/192\.0\.2\.|test only/);
+  for(const col of 'abc'){
+    const map=JSON.parse(saved[0][col]);
+    assert.deepEqual([map.n,map.clear.n,map.opens.n,map.reloads.n,map.automation.n],[7,5,3,1,2]);
+    const words=m=>Object.fromEntries(Object.entries(m).filter(([k])=>/^w\d+$/.test(k)));
+    assert.notDeepEqual(words(map.clear),words(map.opens));
+    assert.notDeepEqual(words(map),words(map.clear));
+  }
+  for(const [mode,views,estimate] of [['all',7,4],['clear',5,2],['opens',3,1],['automation',2,2],['reloads',1,1]]){
+    const extra={};
+    const result=await readReach(db,boundary,boundary+1,boundary+1,[{tool:'atip',views}],secret,extra,mode,15);
+    assert.deepEqual(result,[{tool:'atip',measured:views,estimate}]);
+    assert.deepEqual([extra.breadth.measured,extra.breadth.total],[views,estimate]);
+    assert.deepEqual(extra.minuteTotals,[{minute:boundary,views,tools:1,estimate}]);
+    assert.deepEqual(extra.slotTotals,extra.minuteTotals);
+    assert.doesNotMatch(JSON.stringify([result,extra]),/192\.0\.2\.|\b(?:slots|offset|bits|spots)\b/);
+  }
+  // The private scanner and Robot Watch select only root w<number> words.
+  const tool='atip', minute=boundary, bits=saved[0]['abc'[Math.floor(minute/1440)%3]];
+  const indices=Object.fromEntries(['signals','uses','errors','details','agents','checks','loads','reach']
+    .map(name=>[name,new Map()]));
+  indices.loads.set(minute,[{tool,minute,views:7,screened:7,flagged:2}]);
+  indices.reach.set(minute,[{tool,minute,bits,measured:7}]);
+  const incident=incidentSummary({tool,first:minute,last:minute},indices,minute);
+  assert.equal(incident.item.estimate,4);
+  assert.equal(incident.minutes[0].estimate,4);
+  assert.doesNotMatch(JSON.stringify(incident),/\b(?:bits|reloads|opens)\b/);
+});
+
+test('legacy and compact estimates deduplicate across UTC dates and never backfill new filters',async t=>{
+  const {db,sql}=setup(t);
+  const read=async(mode,views,end=boundary+1441)=>{
+    const extra={};
+    const result=await readReach(db,end-2880,end,end,[{tool:'atip',views}],secret,extra,mode,60);
+    return {result,extra};
+  };
+  for(const minute of [boundary-1,boundary]){
+    for(const [clear,nav] of [[true,'navigate'],[true,'reload'],[false,'reload']])
+      await recordReach(db,view('atip'),atMinute(minute),addr,secret,clear,nav);
+  }
+  for(const [mode,views,measured] of [['all',6,6],['clear',4,4],['opens',2,2],['automation',2,1],['reloads',2,1]]){
+    const {result,extra}=await read(mode,views);
+    assert.deepEqual(result,[{tool:'atip',measured,estimate:1}]);
+    assert.deepEqual([extra.breadth.measured,extra.breadth.total],[measured,1]);
+    assert.equal(extra.minuteTotals.length,measured===1?1:2);
+    if(measured===1)assert.equal(extra.minuteTotals[0].minute,boundary);
+  }
+  for(const mode of ['automation','reloads']){
+    const {result,extra}=await read(mode,1,boundary);
+    assert.deepEqual(result,[]);
+    assert.equal(extra.breadth,null);
+    assert.deepEqual(extra.minuteTotals,[]);
+  }
+  await read('clear',0,boundary+2881);
+  for(const table of ['reach_minutes','screened_reach_minutes','open_reach_minutes'])
+    assert.equal(sql.prepare('SELECT count(*) n FROM '+table).get().n,0);
 });

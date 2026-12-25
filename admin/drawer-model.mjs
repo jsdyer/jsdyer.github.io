@@ -1,7 +1,7 @@
 // Only reduce aggregate counts and public catalogue fields. Never retain the
 // underlying owner report, request metadata, experiment IDs or visitor estimates.
 import {repoFromSource} from './interest.mjs';
-import {filterLabel, modeOf} from './traffic-filter.mjs';
+import {filterHelp, filterLabel, modeOf} from './traffic-filter.mjs';
 import {balances} from './count-check.mjs';
 
 const DAY = 86400000;
@@ -98,11 +98,11 @@ export function website(report, catalog) {
   return {
     period:filterLabel(mode)+' · '+period, days, mode,
     notice: f ? number(f.included)+' of '+number(f.recorded)+' pageviews included · '+number(f.measured-f.included)+' excluded · '+
-      number(f.recorded-f.measured)+' unmeasured. '+(f.began?'Filter available since '+f.began.slice(0,16).replace('T',' ')+' UTC.':'') : '',
+      number(f.recorded-f.measured)+(mode==='reloads'?' without navigation data. ':' unmeasured. ')+
+      (f.began?'Filter available since '+f.began.slice(0,16).replace('T',' ')+' UTC.':'') : '',
     metrics: [[totalViews,'Window views'],counter,[active,'Tools viewed']],
     source: 'CoolCode page counter · '+period+'. '+(start>from ? 'Counting starts partway through this range. ' : '')+
-      'Today is still in progress. '+(mode==='opens' ? 'Filtered opens exclude recognised automation, reloads and unknown navigation. ' :
-      mode==='clear' ? 'Recognised automation is excluded. Reloads count. ' : 'Repeat loads and automated traffic can count. ')+
+      'Today is still in progress. '+filterHelp.get(mode)+' '+
       'A covered date without a count shows zero. ' +
       'Daily totals include site pages and tools. Subject and concentration charts cover '+number(matched)+' views of '+
       number(browser.length)+' currently listed browser tools. The other '+number(totalViews-matched)+' views stay outside that breakdown.',

@@ -1,4 +1,4 @@
-import {filterLabel,modeOf} from './traffic-filter.mjs';
+import {filterHelp,filterLabel,isBreakdown,modeOf} from './traffic-filter.mjs';
 import {isAutomationFamily} from './audience.mjs';
 
 const grouped='Other products combined';
@@ -223,17 +223,19 @@ export function renderAgents(root,metrics) {
   sitewideChecks(root,metrics,period);
   header.append(el('h4','User agents'),el('span',[filterLabel(mode),period].filter(Boolean).join(' · ')));
   panel.append(header,el('p','A user agent is how software describes itself. We keep the recognised name and major version when available, then discard the full description.'));
-  const filter=el('p',mode==='all'?'“All recorded views” includes detected bots and refreshes.':
+  const filter=el('p',isBreakdown(mode)?filterHelp.get(mode):mode==='all'?'“All recorded views” includes detected bots and refreshes.':
     'Choose “All recorded views” in the traffic filter to include detected bots. Automated browsers can still appear here.','ua-filter');
   panel.append(filter);
   if (!report) {
-    panel.append(el('p','Software counts are unavailable for this report. Older views can have a bot flag even when the software name was never saved.'));
+    panel.append(el('p',mode==='reloads'?'Separate software counts for refreshes are unavailable for this period. Older views may lack this breakdown.':
+      'Software counts are unavailable for this report. Older views can have a bot flag even when the software name was never saved.'));
   } else {
     const began=new Date(metrics.agentsBegan).toISOString().slice(0,16).replace('T',' ');
     const unit=mode==='opens'?'open':'view';
     const coverage=el('p');
     coverage.append(el('strong',n(report.measured)+' of '+n(metrics.totalViews)+' site and tool '+unit+
-      (metrics.totalViews===1?'':'s')+' covered. '),el('span','Counting began '+began+' UTC.'));
+      (metrics.totalViews===1?'':'s')+' covered. '));
+    if(mode!=='reloads')coverage.append(el('span','Counting began '+began+' UTC.'));
     panel.append(coverage);
     if (report.measured) {
       ranking(panel,report);

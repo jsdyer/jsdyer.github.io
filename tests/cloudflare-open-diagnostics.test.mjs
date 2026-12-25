@@ -1,3 +1,4 @@
+import {upgradeTraffic} from './traffic-schema.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -21,8 +22,10 @@ function setup(t) {
     CREATE TABLE reports(status TEXT);
     CREATE TABLE salts(day TEXT PRIMARY KEY,secret TEXT);
     CREATE TABLE limits(bucket INTEGER,kind TEXT,client TEXT,hits INTEGER,expiry INTEGER,PRIMARY KEY(bucket,kind,client));`);
+  upgradeTraffic(sql);
   const db={prepare(q){return {args:[],bind(...args){this.args=args;return this},
     run(){return {results:sql.prepare(q).all(...this.args)}},
+    async all(){return this.run()},
     async first(field){const row=this.run().results[0];return field ? row?.[field] : row;}
   }},async batch(rows){
     sql.exec('BEGIN');
@@ -221,9 +224,9 @@ test('cross-hour and sitewide bursts survive retries, no invented UA or missing-
   t.mock.timers.tick(60*60000);
   const m=Date.now()/60000;
   for (const tool of ['atip','tuitiontrail','priceatlas','businessbench','planetpapers']){
-    sql.prepare("INSERT INTO count_minutes VALUES(?,?,'','','pageview',4)").run(m-2,tool);
+    sql.prepare("INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES(?,?,'','','pageview',4)").run(m-2,tool);
   }
-  sql.prepare("INSERT INTO count_minutes VALUES(?,'atip','','','pageview',6)").run(m+1);
+  sql.prepare("INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES(?,'atip','','','pageview',6)").run(m+1);
   sql.prepare("INSERT INTO unusual_minutes VALUES(?,'Rate limited',10)").run(m);
   t.mock.timers.tick(6*60000);
   await worker.scheduled({},env);
@@ -313,9 +316,9 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   sql.exec(`DELETE FROM crawler_tool_days; DELETE FROM crawler_tool_start;
     UPDATE detail_start SET first_minute=${current-2};
     INSERT INTO detail_minutes VALUES(${current-2},'planetpapers',0,'Other','Bingbot','navigate',2);
-    INSERT INTO count_minutes VALUES(${current-2},'planetpapers','','','pageview',2);
+    INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES(${current-2},'planetpapers','','','pageview',2);
     INSERT INTO screened_minutes VALUES(${current-2},'planetpapers','',2,0);
-    INSERT INTO counts VALUES('2026-12-24','planetpapers','','','pageview',2);
+    INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES('2026-12-24','planetpapers','','','pageview',2);
     INSERT INTO screened_days VALUES('2026-12-24','planetpapers','',2,0);`);
   t.mock.method(globalThis,'fetch',async()=>Response.json({creationTime:'2026-12-23T11:00:00Z',prefixes:[{ipv4Prefix:'192.0.2.0/24'}]}));
   const tick=async()=>worker.scheduled({cron:'*/15 * * * *'},env);
@@ -472,4 +475,79 @@ test('compact limiter preserves separate event and interaction quotas, window bo
   sql.exec('DROP TABLE event_limits');
   assert.equal(await send(),204);
   assert.equal(sql.prepare('SELECT hits FROM event_limits').get().hits,1);
+});
+
+test('all five filters keep time, ranking, map and coverage across compact and historical pageviews',async t=>{
+  const {send,read,sql}=setup(t);
+  t.mock.timers.tick(41*3600000-60000);
+  for(let i=0;i<2;i++){
+    for(const nav of ['navigate','history','unknown','reload'])assert.equal(await send({nav}),204);
+    for(const nav of ['navigate','unknown','reload'])
+      assert.equal(await send({nav,tool:'priceatlas'},{'User-Agent':'OAI-SearchBot/1.0'}),204);
+    assert.equal(await send({type:'engaged'}),204);
+    t.mock.timers.tick(60000);
+  }
+  for(const [q,multiplier] of [['hours=1',2],['days=7',2],['days=1',1]]){
+    for(const [mode,perDay] of Object.entries({all:7,clear:4,opens:2,automation:3,reloads:1})){
+      const m=await read(mode,q);
+      assert.deepEqual(m.availableFilters,['clear','opens','automation','reloads']);
+      assert.equal(m.totalViews,perDay*multiplier,mode+' '+q);
+      assert.equal((m.daily??m.intervals).reduce((n,r)=>n+r.views,0),m.totalViews);
+      assert.equal(m.tools.reduce((n,r)=>n+r.views,0),m.totalViews);
+      assert.equal(m.asns.reduce((n,r)=>n+r.views,0),m.totalViews);
+      assert.equal(m.agents.reduce((n,r)=>n+r.views,0),m.totalViews);
+      assert.equal(m.mapCountries.reduce((n,r)=>n+r.views,0),m.totalViews);
+      assert.equal(m.interactions[0].views,multiplier);
+      if(mode==='automation'||mode==='reloads'){
+        assert.equal(m.tools.length,1);
+        assert.equal(m.tools[0].tool,mode==='automation'?'priceatlas':'atip');
+        if(q==='hours=1')assert.equal(m.reach[0].measured,perDay);
+      }
+    }
+  }
+  // Legacy rows remain unchanged and the compatibility views add the
+  // independent compact increments exactly once.
+  for(const [table,n] of [['counts',14],['screened_days',4],['traffic_screened_days',8],
+    ['traffic_open_days',4],['traffic_open_minutes',4],['open_minutes',2]])
+    assert.equal(sql.prepare('SELECT sum(total) AS n FROM '+table).get().n,n,table);
+  sql.exec('UPDATE agent_minutes SET reloads=0; UPDATE region_minutes SET reloads=0');
+  const earlier=await read('reloads','hours=1');
+  assert.equal(earlier.totalViews,2);
+  assert.equal(earlier.agents,null);
+  assert.equal(earlier.mapCountries,null);
+  assert.equal(earlier.asns[0].views,2);
+});
+
+test('five-way comparison counts one common window across days and remains stable under filters',async t=>{
+  const {send,read,sql}=setup(t);
+  const first=Date.parse('2026-12-26T00:00:00Z');
+  t.mock.timers.tick(first-Date.now());
+  sql.exec('CREATE TABLE edge_days(day TEXT PRIMARY KEY,until_ms INTEGER,limited INTEGER,summary TEXT)');
+  const edge=(ms,n,cuts)=>sql.prepare('INSERT INTO edge_days VALUES(?,?,0,?)').run(
+    new Date(ms-1).toISOString().slice(0,10),ms,JSON.stringify({until:ms,requests:n,cuts,sampled:true}));
+  await send();
+  await send({nav:'reload'});
+  await send({nav:undefined});
+  await send({automated:true});
+  await send({type:'engaged'});
+  edge(first+86400000,1000,[[1440,1000]]);
+  t.mock.timers.tick(86400000);
+  await send({nav:'history'});
+  edge(first+86400000+2*60000,40,[[2,40]]);
+  t.mock.timers.tick(2*60000);
+  await send();
+  t.mock.timers.tick(8*60000);
+  for(const mode of ['all','clear','opens','automation','reloads']){
+    const m=await read(mode,'days=2');
+    assert.deepEqual(m.comparison,{from:'2026-12-26T00:00:00.000Z',through:'2026-12-27T00:02:00.000Z',
+      trimStart:false,trimEnd:true,requests:1040,sampled:true,limited:false,recorded:5,screened:5,
+      clear:4,automation:1,opens:2,reloads:1,interactions:1});
+  }
+  const today=await read('opens','days=1');
+  assert.equal(today.comparison.opens,1);
+  assert.equal(today.totalViews,2);
+  sql.exec('UPDATE edge_days SET summary=NULL');
+  const unavailable=await read('all','days=2');
+  assert.equal(unavailable.comparison.requests,null);
+  assert.equal(unavailable.comparison.recorded,6);
 });

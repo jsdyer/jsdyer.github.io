@@ -2,11 +2,13 @@
 
 The read-only `coolcode-preview-counter` Worker returns three sitewide totals in one anonymous GET to <https://coolcode-preview-counter.jeffdyer.workers.dev/total>. No query string, additional endpoints, user-controlled SQL, writes, per-tool breakdowns or request details are supported.
 
-- The homepage displays only **Filtered opens**. Its Site stats link jumps to this one counter. `opens.views` sums `open_days.total` across the site and tools. Eligible loads have no detected automation and a browser-reported navigation type of `navigate` or `history`. Reloads and unknown navigation types stay out. An absent referrer is independent of the navigation type. A bookmark can count as an open.
-- **Filtered pageviews** includes reloads and loads with no navigation information. `filtered.views` sums `screened_days.total` across the site and tools, excluding detected automation. The shared classifier and its limits are documented in [the visitor service](../cloudflare-visitor/README.md#screening-and-daily-audience-comparisons). Screening began December 24, 2026 at 05:52 UTC. Earlier loads and missed screening writes have no classification. No totals are backfilled.
+- The homepage displays only **Filtered opens**. Its Site stats link jumps to this one counter. `opens.views` sums `traffic_open_days.total` across the site and tools. Eligible loads have no detected automation and a browser-reported navigation type of `navigate` or `history`. Reloads and unknown navigation types stay out. An absent referrer is independent of the navigation type. A bookmark can count as an open.
+- **Filtered pageviews** includes reloads and loads with no navigation information. `filtered.views` sums `traffic_screened_days.total` across the site and tools, excluding detected automation. The shared classifier and its limits are documented in [the visitor service](../cloudflare-visitor/README.md#screening-and-daily-audience-comparisons). Screening began December 24, 2026 at 05:52 UTC. Earlier loads and missed screening writes have no classification. No totals are backfilled.
 - **All recorded views** preserves the original top-level `views` value from `counts` with `type='pageview'`, including older records and automation. The original dates and total remain available to earlier clients, the private reconciliation and the Data Drawer history collector. Keep the meaning of `views` stable for those readers.
 - Each series has its own `first` and `last` UTC dates. A measured day with zero included loads counts toward coverage. The client treats an absent or inconsistent series as unavailable. Display a dash while opens are unavailable, including during rollout to older clients. Never substitute pageviews or subtract the totals to estimate bots.
 - All three series can count someone reopening a page. None counts people. Network type and country do not affect inclusion. In browsers supporting the prerendering API the shared counter waits until activation, then checks privacy settings and eligibility as usual.
+
+The two read-only SQL views combine historical aggregates with the screened fields on new pageview rows. Apply the [counter migration](../cloudflare-visitor/counter-2026-12-26.sql) once to the reporting database before deploying this reader. A missing view is a coverage failure. Keep the compatibility views in place across releases.
 
 ## Publication and verification
 
@@ -16,8 +18,8 @@ Verify the response fields, CORS and cache headers with `curl -i https://coolcod
 
 ```sql
 SELECT MIN(day), MAX(day), SUM(total) FROM counts WHERE type='pageview';
-SELECT MIN(day), MAX(day), SUM(total) FROM screened_days;
-SELECT MIN(day), MAX(day), SUM(total) FROM open_days;
+SELECT MIN(day), MAX(day), SUM(total) FROM traffic_screened_days;
+SELECT MIN(day), MAX(day), SUM(total) FROM traffic_open_days;
 ```
 
 The homepage and Admin use `assets/page-count.mjs` with no credentials or referrer. One shared response is cached for up to a minute. Separate subtotals for completed UTC days advance at 00:05 UTC to let writes settle. Corrections to completed days may take until the next daily cutoff. The visible homepage refreshes every minute and on returning to the tab. The displayed read time is when the response arrived.

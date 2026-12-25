@@ -3,6 +3,7 @@
 import {isAutomationFamily} from './audience.mjs';
 import {catalogueLink} from './tool-link.mjs';
 import {number} from './drawer-model.mjs';
+import {modeOf} from './traffic-filter.mjs';
 
 // These tools keep headline counts but skip diagnostic and interaction reports.
 const privateTools=new Set(['noticeguide','pwncheck-kanon']);
@@ -11,7 +12,8 @@ const outcomes=new Map([['match','On list'],['outside','Outside list'],['unavail
   ['unsupported','Unsupported'],['unchecked','Before checks']]);
 const sorts=new Map([['opens','Filtered opens'],['activeDays','Days with opens'],
   ['outsidePeak','Opens outside busiest day'],['interactions','First interactions'],
-  ['recorded','All recorded views'],['flagged','Flagged automation'],['claims','Crawler claims'],['match','Network matches']]);
+  ['recorded','All recorded views'],['flagged','Flagged automation'],['reloads','Unflagged refreshes'],
+  ['claims','Crawler claims'],['match','Network matches']]);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const day=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
   new Date(s).toISOString().slice(0,10)===s;
@@ -64,7 +66,7 @@ export function trafficEvidence(report,catalog) {
   const rows=Array.from(tools.values()).filter(t=>t.recorded||t.interactions);
   if(rows.some(t=>t.signals.reduce((n,r)=>n+r.views,0)>t.flagged))measured=false;
   if(!measured)for(const row of rows)row.signals=[];
-  return {rows,measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),from:report.from,through:report.through,
+  return {rows,mode:modeOf(report),measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),from:report.from,through:report.through,
     began:date(report.interactionsBegan),families:[...new Set(rows.flatMap(t=>t.signals.map(r=>r.family)))].sort(order)};
 }
 
@@ -86,7 +88,7 @@ export function popularityRows(model,sort='opens',family='',query='') {
   }
   const key=sorts.has(sort)?sort:'opens';
   const covered=t=>key==='flagged'?Number(t.screened>0):
-    ['opens','activeDays'].includes(key)?Number(t.known>0):
+    ['opens','activeDays','reloads'].includes(key)?Number(t.known>0):
     ['interactions','claims','match'].includes(key)?Number(t.detail):0;
   return rows.sort((a,b)=>(b[key]??-1)-(a[key]??-1) || covered(b)-covered(a) || b.activeDays-a.activeDays || b.opens-a.opens || order(a.title,b.title));
 }
@@ -132,12 +134,12 @@ function button(text,action) {
   node.onclick=action;
   return node;
 }
-function evidenceCard(t,model,catalog) {
+function evidenceCard(t,model,catalog,sort) {
   const row=el('li'), heading=el('div',undefined,'dd-evidence-name');
   heading.append(catalogueLink(catalog.get(t.tool),t.title));
   const stats=el('dl');
   for(const [label,value] of [
-    ['Filtered opens',t.known?t.opens:null],['Days with opens',t.known?t.activeDays:null],
+    ['Filtered opens',t.known?t.opens:null],sort==='reloads'?['Refreshes',t.known?t.reloads:null]:['Days with opens',t.known?t.activeDays:null],
     ['First interactions',model.began&&t.detail?t.interactions:null],['Recorded views',t.recorded],
     ['Flagged',t.screened?t.flagged:null],['Crawler claims',model.measured&&t.detail?t.claims:null]
   ]) {
@@ -153,7 +155,7 @@ function evidenceCard(t,model,catalog) {
   more.append(el('summary',names.length ? names[0]+(names.length>1?' + '+number(names.length-1)+' more':'')+
     ' · '+ratio(t) : 'Check coverage and refreshes'));
   more.append(el('p',number(t.screened)+' of '+number(t.recorded)+' screened for automation · '+number(t.known)+
-    ' with known navigation'+(t.known?' · '+quantity(t.reloads,'unflagged reload'):'')+'.'));
+    ' with known navigation'+(t.known?' · '+(sort==='reloads'?quantity(t.activeDays,'day')+' with opens':quantity(t.reloads,'unflagged reload')):'')+'.'));
   if(!t.detail)more.append(el('p','For privacy, this tool skips interaction reports and crawler names.'));
   if(names.length) {
     const list=el('ul');
@@ -187,6 +189,8 @@ export function renderEvidence(model,catalog) {
   }
   const sort=select('Rank tools by',[...sorts].filter(([key])=>
     key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
+  if(model.mode==='automation')sort.value='flagged';
+  if(model.mode==='reloads')sort.value='reloads';
   const family=select('Crawler name',[['','All names'],...model.families.map(name=>[name,name])]);
   family.disabled=!model.families.length;
   const label=el('label','Find a tool'),query=el('input');
@@ -218,7 +222,7 @@ export function renderEvidence(model,catalog) {
     status.textContent=rows.length?(rows.length>size?'Showing '+number(range+1)+'–'+number(range+batch.length)+' of ':'')+quantity(rows.length,'tool')+
       (model.measured?' · '+quantity(totals.claims,'crawler claim')+' · '+ratio(totals):''):'No tools match this selection.';
     list.start=range+1;
-    list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings)));
+    list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings,sort.value)));
     prev.hidden=next.hidden=rows.length<=size;
     prev.disabled=!page;
     next.disabled=range+size>=rows.length;

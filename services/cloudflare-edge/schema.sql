@@ -1,7 +1,7 @@
 -- Independent of all browser counters. No expiry, no raw requests.
 CREATE TABLE IF NOT EXISTS edge_days (
   day TEXT PRIMARY KEY, until_ms INTEGER NOT NULL, limited INTEGER NOT NULL,
-  packed TEXT NOT NULL, published TEXT
+  packed TEXT NOT NULL, published TEXT, summary TEXT
 ) WITHOUT ROWID;
 -- One resumable full-analytics replacement while limited data remains visible.
 CREATE TABLE IF NOT EXISTS edge_repairs (

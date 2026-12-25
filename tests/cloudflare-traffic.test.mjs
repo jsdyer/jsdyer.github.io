@@ -1,3 +1,4 @@
+import {upgradeTraffic} from './traffic-schema.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -16,6 +17,7 @@ function store(t) {
       PRIMARY KEY(day,tool,experiment,variant,type));
     CREATE TABLE reports(status TEXT);
     INSERT INTO reports VALUES('open'),('closed');`);
+  upgradeTraffic(sql);
   const db={
     prepare(query) {
       return {args:[],bind(...args){this.args=args;return this;},
@@ -64,7 +66,7 @@ test('rolling counts include complete minutes, preserve daily counts and separat
 
 test('rolling windows never backfill historical totals or lose the first coverage minute',async t=>{
   const {sql,add,read}=store(t);
-  sql.exec("INSERT INTO counts VALUES('2026-12-03','site','','','pageview',400)");
+  sql.exec("INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES('2026-12-03','site','','','pageview',400)");
   const empty=await read('?hours=24');
   assert.equal(empty.available_from,null);
   assert.equal(empty.totalViews,0);

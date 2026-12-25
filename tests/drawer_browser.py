@@ -51,6 +51,7 @@ def check_drawer(browser):
                 periods.append(parse_qs(url.query)['days'][0])
                 stats = metrics_fixture(request.url)
                 if stats.get('days') == 7:
+                    breakdown = stats.get('screening',{}).get('mode') in ['automation','reloads']
                     stats.update(crawlerChecksBegan='2026-11-19T00:00:00Z',
                                  crawlerToolsBegan='2026-11-18T00:00:00Z',
                                  interactionsBegan='2026-11-18T00:00:00Z',
@@ -63,6 +64,11 @@ def check_drawer(browser):
                                      dict(tool='nightfinder', family='OAI-SearchBot', views=1, days=1, status='match'),
                                      dict(tool='nightfinder', family='OAI-SearchBot', views=1, days=1, status='outside'),
                                      dict(tool='atip', family='Googlebot', views=1, days=1, status='unchecked')])
+                    if breakdown:
+                        stats['toolEvidence'] = [
+                            dict(tool='nightfinder', recorded=9, screened=9, flagged=8, known=5,
+                                 opens=0, reloads=1, interactions=0, activeDays=0, busiestDay=0)]
+                        stats['crawlerTools'] = stats['crawlerTools'][:2]
                 route.fulfill(json=stats, headers=headers)
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
@@ -116,6 +122,17 @@ def check_drawer(browser):
         expect(page.locator('#dd-period')).to_have_value('7')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
+        for key, order, total in [('automation', 'flagged', 8), ('reloads', 'reloads', 1)]:
+            page.select_option('#dd-filter', key)
+            expect(page.locator('[aria-label="Traffic filter"]')).to_have_value(key)
+            expect(first).to_contain_text(str(total))
+            evidence = page.locator('#dd-evidence')
+            expect(evidence.get_by_label('Rank tools by')).to_have_value(order)
+            if key == 'reloads':
+                expect(evidence.locator('ol dt')).to_contain_text(['Refreshes'])
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.select_option('#dd-filter', 'all')
+        expect(first).to_contain_text('10')
         page.click('#dd-compare-tools')
         comparison = page.locator('#dd-evidence')
         expect(comparison).to_be_focused()

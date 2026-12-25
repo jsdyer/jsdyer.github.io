@@ -58,7 +58,7 @@ test('public projection suppresses rare labels, complements and user-requested t
 test('closed UTC publication waits 24h and omits the private payload',async()=>{
   const db=database();
   const summary={day:'2026-12-25',bots:[],partial:true,sampled:true};
-  db.prepare('INSERT INTO edge_days VALUES(?,?,?,?,?)').bind(summary.day,day+DAY,0,'private',JSON.stringify(summary)).run();
+  db.prepare('INSERT INTO edge_days(day,until_ms,limited,packed,published) VALUES(?,?,?,?,?)').bind(summary.day,day+DAY,0,'private',JSON.stringify(summary)).run();
   assert.deepEqual((await publicHistory(db,day+2*DAY-1)).days,[]);
   assert.deepEqual((await publicHistory(db,day+2*DAY)).days,[summary]);
 });
@@ -178,4 +178,91 @@ test('partial feed failure, saturation, retries and HTTP repairs preserve each i
   const previous=read(db);
   await observe(env,now,async()=>assert.fail('already caught up'));
   assert.deepEqual(read(db),previous);
+});
+
+const periodSource=await readFile(new URL('../services/cloudflare-visitor/edge-period.js',import.meta.url),'utf8');
+const {edgePeriod}=await import('data:text/javascript;base64,'+
+  Buffer.from(periodSource+'\nexport {edgePeriod}').toString('base64'));
+const launchDay=day/60000;
+const entries=db=>db.sqlite.prepare('SELECT total_changes() n').get().n;
+
+test('a live schema upgrade preserves legacy hours and adds aligned comparisons without another write',async()=>{
+  const db=database(), env={ARCHIVE:db,ZONE_ANALYTICS_TOKEN:'stub'};
+  db.sqlite.exec('ALTER TABLE edge_days DROP COLUMN summary');
+  const r=advance(null,ms,day+480*60000,[row('/robots.txt','ShapBot',200,30)]);
+  advance(r,day+480*60000,day+506*60000,[row('/old','ShapBot',200,10)]);
+  db.prepare('INSERT INTO edge_days VALUES(?,?,?,?,?)').bind(r.day,day+506*60000,0,await pack(r),null).run();
+  const compare=(a,b)=>edgePeriod(db,launchDay+a,launchDay+b);
+  assert.equal(await compare(0,516),null);
+  db.sqlite.exec('ALTER TABLE edge_days ADD COLUMN summary TEXT');
+  assert.equal(await compare(0,516),null);
+  const before=entries(db);
+  await collect(env,day+516*60000,async()=>[row('/new?private','private-agent',200,25)]);
+  assert.equal(entries(db),before+1);
+  const stored=read(db),s=JSON.parse(stored.summary);
+  assert.deepEqual(s.cuts,[[480,30],[506,40],[508,65]]);
+  assert.doesNotMatch(stored.summary,/new|private|ShapBot|agent|robots/);
+  assert.doesNotMatch(JSON.stringify(release(await unpack(stored.packed))),/requestCuts|summary/);
+  const expected={start:launchDay+480,end:launchDay+508,requests:35,sampled:false,limited:false};
+  assert.deepEqual(await compare(0,516),expected);
+  assert.deepEqual(await compare(481,516),{...expected,start:launchDay+506,requests:25});
+  assert.deepEqual(await compare(480,507),{...expected,end:launchDay+506,requests:10});
+  assert.equal(await compare(481,507),null); // No pair of full-minute cuts.
+  assert.equal(await compare(508,516),null);
+  assert.equal(entries(db),before+1); // All comparisons are read only.
+});
+
+function putPeriod(db,start,cuts,limited=0,sampled=false) {
+  const date=new Date(start*60000).toISOString().slice(0,10);
+  const [offset,requests]=cuts.at(-1),until=(start+offset)*60000;
+  db.prepare('INSERT INTO edge_days(day,until_ms,limited,packed,summary) VALUES(?,?,?,?,?)')
+    .bind(date,until,limited,'unneeded',JSON.stringify({until,requests,sampled,cuts})).run();
+}
+test('midnight, zero traffic, and a lagging end match exactly without retaining any private breakdown',async()=>{
+  const db=database(),today=launchDay+1440;
+  putPeriod(db,launchDay,[[480,20],[1435,210],[1440,222]]);
+  putPeriod(db,today,[[2,10],[4,10],[6,15]],1,true);
+  assert.deepEqual(await edgePeriod(db,today-5,today+14),
+    {start:today-5,end:today+6,requests:27,sampled:true,limited:true});
+  assert.deepEqual(await edgePeriod(db,today+2,today+5),
+    {start:today+2,end:today+4,requests:0,sampled:true,limited:true});
+  assert.deepEqual(await edgePeriod(db,today-5,today+1),
+    {start:today-5,end:today,requests:12,sampled:false,limited:false});
+  assert.deepEqual(await edgePeriod(db,today,today+7),
+    {start:today,end:today+6,requests:15,sampled:true,limited:true});
+  assert.equal(await edgePeriod(db,today,today),null);
+  assert.equal(await edgePeriod(db,today-3.5,today),null);
+});
+
+test('a year of calendar totals uses scalar summaries for complete interior days and omits expired launch minutes',async()=>{
+  const db=database(),start=launchDay+1440;
+  putPeriod(db,launchDay,[[480,20],[1440,100]]);
+  for(let i=0;i<365;i++)putPeriod(db,start+i*1440,[[2,1],[1440,10]],0,i===5);
+  const before=entries(db);
+  assert.deepEqual(await edgePeriod(db,launchDay,launchDay+4*1440),
+    {start,end:launchDay+4*1440,requests:30,sampled:false,limited:false});
+  assert.deepEqual(await edgePeriod(db,start,start+365*1440),
+    {start,end:start+365*1440,requests:3650,sampled:true,limited:false});
+  assert.equal(await edgePeriod(db,start,start+366*1440),null);
+  assert.equal(entries(db),before);
+});
+
+test('gaps, stale metadata, decreasing totals and incomplete interior days never appear as complete',async()=>{
+  const db=database(),start=launchDay+1440;
+  putPeriod(db,start,[[1440,100]]);
+  putPeriod(db,start+2880,[[1440,200]]);
+  const compare=()=>edgePeriod(db,start,start+4320);
+  assert.equal(await compare(),null);
+  putPeriod(db,start+1440,[[1300,100]]);
+  assert.equal(await compare(),null);
+  db.sqlite.exec(`DELETE FROM edge_days WHERE day='2026-12-27'`);
+  putPeriod(db,start+1440,[[1440,10]]);
+  assert.equal((await compare()).requests,310);
+  db.sqlite.exec(`UPDATE edge_days SET until_ms=until_ms-60000 WHERE day='2026-12-28'`);
+  assert.equal(await compare(),null);
+  db.sqlite.exec(`DELETE FROM edge_days WHERE day='2026-12-28'`);
+  putPeriod(db,start+2880,[[120,80],[180,50],[1440,200]]);
+  assert.equal(await compare(),null);
+  db.sqlite.exec(`UPDATE edge_days SET summary='unreadable' WHERE day='2026-12-27'`);
+  assert.equal(await compare(),null);
 });

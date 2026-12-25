@@ -52,14 +52,31 @@ export async function unpack(packed) {
   return new Response(new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'))).json();
 }
 
-const saveDay=`INSERT INTO edge_days (day,until_ms,limited,packed,published) VALUES (?,?,?,?,?)
+const saveDay=`INSERT INTO edge_days (day,until_ms,limited,packed,published,summary) VALUES (?,?,?,?,?,?)
  ON CONFLICT(day) DO UPDATE SET until_ms=excluded.until_ms, limited=excluded.limited,
- packed=excluded.packed, published=excluded.published
+ packed=excluded.packed, published=excluded.published, summary=excluded.summary
  WHERE (edge_days.until_ms=? AND edge_days.limited=? AND edge_days.packed=?)
  AND (edge_days.until_ms<excluded.until_ms OR (edge_days.limited=1 AND excluded.limited=0))`;
 const checkpoint=`INSERT INTO edge_repairs (day,until_ms,packed) VALUES (?,?,?)
  ON CONFLICT(day) DO UPDATE SET until_ms=excluded.until_ms, packed=excluded.packed
  WHERE edge_repairs.until_ms<excluded.until_ms`;
+
+// Cumulative request counts at known full-minute boundaries. This also
+// resumes a pre-upgrade day from its existing hourly sums. Never estimate
+// a fraction of a time bucket when aligning the browser and HTTP reports.
+function requestCuts(previous) {
+  if(previous?.requestCuts)return previous.requestCuts;
+  const points=[];
+  if(!previous)return points;
+  const through=Date.parse(previous.until)-Date.parse(previous.day);
+  let requests=0;
+  for(const hour of previous.hours) {
+    requests+=hour.requests;
+    const elapsed=Math.min(through,(Number(hour.hour)+1)*3600000);
+    if(elapsed%60000===0)points.push([elapsed/60000,requests]);
+  }
+  return points;
+}
 
 // Each UTC day has an exclusive high-water mark. Compare-and-swap the
 // aggregate and its cursor together, so a late retry cannot double count.
@@ -105,7 +122,12 @@ export async function collect(env, now=Date.now(), source=analytics) {
     if(until-from<=1000)throw Error('Group cap within one second. No data committed.');
     until=from+Math.max(1000,Math.floor((until-from)/2000)*1000);
   }
-  const r=advance(base?await unpack(base.packed):null,from,until,rows,!full);
+  const previous=base?await unpack(base.packed):null;
+  const cuts=requestCuts(previous);
+  const r=advance(previous,from,until,rows,!full);
+  if(until%60000===0)cuts.push([(until-Date.parse(key))/60000,r.requests]);
+  // Keep private checkpoints self-contained for both repairs and retries.
+  r.requestCuts=cuts;
   if(repair && until>=current.until_ms) {
     // A checkpoint can predate a successful secondary query.
     const latest=await unpack(current.packed);
@@ -123,7 +145,10 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const changes=[];
   if(!full && current && !current.limited)
     changes.push(db.prepare(checkpoint).bind(key,current.until_ms,current.packed));
-  changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,
+  // Save in the same row so a long comparison never has to download or
+  // decompress an entire year of file, crawler and security breakdowns.
+  const summary=JSON.stringify({until,requests:r.requests,sampled:r.sampled,cuts});
+  changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,summary,
     current?.until_ms??0,current?.limited??0,current?.packed??null));
   if(repair)changes.push(db.prepare(`DELETE FROM edge_repairs WHERE day=? AND
     EXISTS(SELECT 1 FROM edge_days WHERE day=? AND limited=0)`).bind(key,key));

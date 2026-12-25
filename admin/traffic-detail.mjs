@@ -104,8 +104,9 @@ export function renderNetworks(target,m) {
   const leader=rows.find(r=>r.asn>0);
   head.append(el('small',filterLabel(modeOf(m))+' · '+n(measured)+' of '+units(m.totalViews,'view')+' covered'+
     (leader?' · '+leader.label+' leads with '+pct(leader.views,measured):'')));
+  const began=modeOf(m)==='reloads'?'':'Coverage began '+stamp(Date.parse(m.asnsBegan)/60000)+' UTC. ';
   box.append(el('p','An ASN is a number for a network, such as an internet provider or a hosting company. Many people can share it. A hosting network alone can’t prove a visit was automated.'),
-    el('small','Coverage began '+stamp(Date.parse(m.asnsBegan)/60000)+' UTC. Shares use covered views. The bars compare network totals. Links open matching registrations in ASN Canada.'));
+    el('small',began+'Shares use covered views. The bars compare network totals. Links open matching registrations in ASN Canada.'));
   if (!measured) return;
   const list=bars(rows,measured);
   box.append(list);
@@ -196,7 +197,10 @@ export function renderRequests(target,m) {
 }
 
 function matches(r,mode) {
-  return mode==='all' || (r.reason==='clear' && (mode==='clear' || r.nav==='navigate' || r.nav==='history'));
+  if(mode==='all')return true;
+  if(r.reason!=='clear')return mode==='automation';
+  if(mode==='reloads')return r.nav==='reload';
+  return mode==='clear' || mode==='opens' && (r.nav==='navigate' || r.nav==='history');
 }
 
 // The diagnostic store starts later than the original counters, so fewer
@@ -350,17 +354,17 @@ export function inspectSpikes(target,m,rows,report,width) {
     if (included.length || excluded.length) {
       const totals=el('div',undefined,'detail-mix');
       const all=[...included,...excluded];
-      const known=all.filter(r=>r.nav!=='unknown');
-      const clear=known.filter(r=>r.reason==='clear');
+      const clear=all.filter(r=>matches(r,'clear'));
       for (const [name,value] of [['Filtered opens',sum(clear.filter(r=>matches(r,'opens')))],
-        ['Other reloads',sum(clear.filter(r=>r.nav==='reload'))],['Unknown navigation',sum(all)-sum(known)],
-        ['Flagged with known navigation',sum(known)-sum(clear)]]) {
+        ['Unflagged refreshes',sum(clear.filter(r=>matches(r,'reloads')))],
+        ['Unflagged, unknown navigation',sum(clear.filter(r=>r.nav==='unknown'))],
+        ['Detected automation',sum(all)-sum(clear)]]) {
         const metric=el('div');
         metric.append(el('strong',n(value)),el('span',name));
         totals.append(metric);
       }
       output.append(el('h4','All recorded loads with details'),totals,
-        el('small','Unknown navigation includes older counters, even if they showed an automation signal. Check the signal breakdown to see all flags.'));
+        el('small','Each load appears once. A flagged refresh or flagged load with unknown navigation counts under detected automation.'));
       const comparison=el('div');
       const mode=select(output,'Compare loads',[
         ['matched','In this chart · '+n(covered)],['excluded','Outside the filter · '+n(sum(excluded))],['all','All with details · '+n(sum(all))]]);

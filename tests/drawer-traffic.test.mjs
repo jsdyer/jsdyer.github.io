@@ -28,6 +28,8 @@ test('tool popularity keeps raw, flagged, opens, first interactions and crawler 
   assert.deepEqual([b.claims,b.checked,b.match],[1,0,0]);
   assert.equal(popularityRows(model,'recorded')[0].tool,'old');
   assert.equal(popularityRows(model,'activeDays')[0].tool,'data');
+  assert.deepEqual(popularityRows(model,'reloads').map(t=>[t.tool,t.known?t.reloads:null]),
+    [['sky',1],['data',0],['old',null]]);
   assert.deepEqual(popularityRows(model,'claims','Googlebot','TRAIL').map(r=>r.tool),['data']);
   const [selected]=popularityRows(model,'claims','Googlebot');
   assert.deepEqual([selected.tool,selected.claims,selected.checked,selected.opens],['sky',4,0,6]);

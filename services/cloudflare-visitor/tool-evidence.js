@@ -57,11 +57,11 @@ function evidenceQuery(db,start,end,rolling) {
   return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays,busiestDay) AS (
     SELECT tool,sum(total),0,0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
     UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0,0
-      FROM screened_${units}${where} GROUP BY tool
+      FROM traffic_screened_${units}${where} GROUP BY tool
     UNION ALL SELECT tool,0,0,0,sum(measured),sum(total),sum(reloads),0,
       sum(CASE WHEN total>0 THEN 1 ELSE 0 END),max(total)
       FROM (SELECT tool,sum(measured) measured,sum(total) total,sum(reloads) reloads
-            FROM open_${units}${where} GROUP BY tool,${bucket}) GROUP BY tool
+            FROM traffic_open_${units}${where} GROUP BY tool,${bucket}) GROUP BY tool
     UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0,0 FROM use_${units}${where} GROUP BY tool
   ) SELECT tool,sum(recorded) AS recorded,sum(screened) AS screened,sum(flagged) AS flagged,
       sum(known) AS known,sum(opens) AS opens,sum(reloads) AS reloads,

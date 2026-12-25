@@ -10,6 +10,14 @@ Robot Watch imports the last 60 eligible UTC days through its existing six-hour 
 
 From the December 25 update, **CoolCode checks** identifies requests that declare one of our catalogue, delivery, maintenance or browser test names. The render and visitor checks set a dedicated user agent and keep their existing privacy opt-out. Earlier headless traffic cannot reliably be assigned to our tests. These totals are included in automation names. No name grants a reporting exemption, access or a verified identity. A deployment during a day gives partial label coverage. Do not recalculate earlier snapshots from the new names.
 
+### Comparing HTTP requests and browser activity
+
+**Admin → Stats & reports → Pageviews** compares both sources over the same UTC minutes. HTTP reports lag while Cloudflare finishes processing requests. Each collection interval ending on a whole minute saves the cumulative request count with the existing day update. The comparison uses the first available boundary at or after the selected start and the last one at or before the selected end. For example, if the selected hour begins at 16:03 and the available boundaries run from 16:04 through 16:54, all measures in the comparison cover 16:04 up to but excluding 16:54. No partial interval is prorated. Check the dates shown beside the comparison.
+
+Older launch-day traffic has hourly boundaries. The first complete hour starts at 08:00 UTC on December 25. Once the earliest browser minutes expire after 48 hours, longer comparisons start on the first complete shared UTC date, December 26. Missing, incompatible or interrupted series can make the comparison unavailable. A valid interval with zero requests still shows zero.
+
+The private `edge_days.summary` field contains only the cursor, cumulative totals and sampling indicator. `requestCuts` in the compressed record preserves those same boundaries through repairs. The collector updates both with the existing single row write. No extra per-request logging, database table, scheduled job or public feed fields are needed.
+
 ### Verified categories, error responses and Security Events
 
 Under **Compare bot names**, search for ShapBot. The name comes from a user agent. A category such as AI Search comes from Cloudflare on the same request. An empty category is unclassified and can include automation. The category describes a purpose and cannot authenticate a specific company on its own. The category report has its own denominator because adaptive sampling can differ by query.
@@ -31,6 +39,8 @@ Each feed has independent, contiguous coverage and an exclusive cursor inside th
 
 The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, labels.mjs, signals.mjs and inventory.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all eight as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
+For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
+
 1. Apply schema.sql to coolcode-reports. Its independent tables are edge_days, edge_repairs, edge_signal_state and edge_clock. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed records. Run its normal deployment and receipt checks after changing its source.
 2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
 3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
@@ -39,7 +49,8 @@ The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as 
 ```sql
 SELECT day,datetime(through_ms/1000,'unixepoch'),status FROM edge_signal_state ORDER BY day DESC LIMIT 5;
 SELECT datetime(tick_ms/1000,'unixepoch'),result FROM edge_clock;
-SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed)
+SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed),
+       json_extract(summary,'$.until')=until_ms AS comparison_current
 FROM edge_days ORDER BY day DESC LIMIT 5;
 ```
 

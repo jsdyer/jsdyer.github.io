@@ -141,7 +141,7 @@ async function archiveTraffic(db,now) {
   const batch=await db.batch([
     db.prepare(`WITH r AS (SELECT minute,tool,sum(total) AS views FROM count_minutes
         WHERE minute>=?1 AND minute<?2 AND type='pageview' GROUP BY minute,tool),
-      s AS (SELECT minute,tool,sum(measured) AS screened,sum(measured-total) AS flagged FROM screened_minutes
+      s AS (SELECT minute,tool,sum(measured) AS screened,sum(measured-total) AS flagged FROM traffic_screened_minutes
         WHERE minute>=?1 AND minute<?2 GROUP BY minute,tool)
       SELECT minute,tool,views,coalesce(screened,0) AS screened,coalesce(flagged,0) AS flagged
       FROM r LEFT JOIN s USING(minute,tool) ORDER BY minute,tool`).bind(start,through),

@@ -151,7 +151,8 @@ export function renderCountryMap(container, metrics, mode = modeOf(metrics)) {
   title.append(el('h4','','Country map'),el('span','',[filterLabel(mode),period].filter(Boolean).join(' · ')));
   panel.append(title);
   const start = typeof metrics?.mapBegan === 'string' ? Date.parse(metrics.mapBegan) : NaN;
-  const began = Number.isFinite(start) && start > Date.parse(metrics.from)
+  // The general navigation start predates separate country totals for reloads.
+  const began = mode !== 'reloads' && Number.isFinite(start) && start > Date.parse(metrics.from)
     ? ' Coverage starts ' + new Date(start).toISOString().slice(0,16).replace('T',' ') + ' UTC.' : '';
   const {rows,measured,other,unknown} = report || {};
   const unit = mode === 'opens' ? 'opens' : 'views';

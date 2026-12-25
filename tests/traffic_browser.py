@@ -13,7 +13,8 @@ def metrics_fixture(url):
                          {"tool": "site", "views": 6}], "openReports": 0,
                "sitePages": [{"id": sha256(path.encode()).hexdigest()[:16], "views": n}
                              for path, n in [("/", 3), ("/field-notes/checking-langley-permits/", 2)]],
-               "totalViews": 10,
+               # Keep this fixture's initial unfiltered selection and advertise the new breakdowns.
+               "totalViews": 10, "availableFilters": ["automation", "reloads"],
                "lifetime": {"views":30,"tools":18,"site":12,"first":"2026-10-01","last":"2026-11-19",
                             "outside":None if "hours" in query else 20,"requestedAt":"2026-11-19T13:15:00Z"},
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
@@ -21,6 +22,10 @@ def metrics_fixture(url):
         hours = int(query["hours"][0])
         if hours == 1:
             payload["sitePages"] = []
+            payload["comparison"] = {"from":"2026-11-19T12:16:00.000Z","through":"2026-11-19T13:06:00.000Z",
+                                     "trimStart":True,"trimEnd":True,"requests":12842,"sampled":True,
+                                     "recorded":9,"screened":9,"clear":6,"opens":5,
+                                     "automation":3,"reloads":1,"interactions":2}
             payload["automation"] = dict(measured=4,checked=0,verified=0,declared=2,automated=1,total=2,flagged=1)
             start_minute = int((datetime(2026, 11, 19, 12, 15)-datetime(1970, 1, 1)).total_seconds()//60)
             payload["breadth"] = {"total":1,"measured":4,"bands":[0,1,0,0,0],
@@ -46,6 +51,17 @@ def metrics_fixture(url):
                 "through": "2026-11-19T13:15:00.000Z", "available_from": "2026-11-18T18:45:00.000Z",
                 "hourly": [{"slot": hours-1, "views": 10}]}
     through = date(2026, 11, 19)
+    if query.get("traffic") in (["automation"], ["reloads"]):
+        mode = query["traffic"][0]
+        measured, included = (9, 8) if mode == "automation" else (5, 1)
+        days = int(query["days"][0])
+        start = through - timedelta(days=days-1)
+        began = through.isoformat()+"T02:00:00.000Z"
+        return dict(tools=[dict(tool="nightfinder",views=included)],daily=[dict(day=through.isoformat(),views=included)],
+                    totalViews=included,openReports=0,experiments=[],cards=[],sitePages=[],available_from=through.isoformat(),
+                    days=days,through=through.isoformat(),**{"from":start.isoformat()},
+                    interactionsBegan=began,interactions=[dict(tool="atip",views=1)],
+                    screening=dict(mode=mode,measured=measured,recorded=10,included=included,began=began))
     if query.get("traffic") == ["clear"]:
         days = int(query["days"][0])
         start = through - timedelta(days=days-1)
@@ -77,6 +93,19 @@ def check_periods(page):
     expect(audience).to_contain_text("Googlebot")
     expect(audience).to_contain_text("2 of 4 measured tool views")
     mode = page.get_by_role("combobox",name="Traffic filter",exact=True)
+    for key, label, heading in [("automation", "Automation only", "Flagged views"),
+                                ("reloads", "Refreshes only", "Refreshes")]:
+        mode.select_option(label=label)
+        expect(page.locator("#dd-filter")).to_have_value(key)
+        ranking = page.locator(".traffic-ranking")
+        expect(ranking.locator("caption")).to_contain_text(label)
+        expect(ranking.locator("thead")).to_contain_text(heading)
+        expect(ranking.locator("tbody tr")).to_have_count(1)
+        expect(ranking.locator("tbody")).to_contain_text("Nightfinder")
+        with page.expect_download() as download:
+            page.get_by_role("button", name="Download filtered CSV").click()
+        assert download.value.suggested_filename.startswith("coolcode-tools-"+key+"-")
+        assert label in download.value.path().read_text(encoding="utf-8-sig")
     mode.select_option("clear")
     expect(page.get_by_text("9 of 10 pageviews screened",exact=False)).to_be_visible()
     expect(page.locator(".traffic-ranking tbody tr")).to_have_count(1)
@@ -174,6 +203,15 @@ def check_periods(page):
         title = "Last 1 hour ·" if hours == 1 else f"Last {hours} hours ·"
         expect(page.locator("#traffic-window")).to_contain_text(title)
         if hours == 1:
+            comparison = page.locator(".traffic-comparison")
+            expect(comparison).to_be_visible()
+            expect(comparison.locator("dt")).to_have_text(["HTTP requests", "All recorded views",
+                                                           "Filtered pageviews", "Filtered opens", "First interactions"])
+            expect(comparison.locator("dd:first-of-type")).to_have_text(["≈12,842", "9", "6", "5", "2"])
+            expect(comparison).to_contain_text("12:16 – 2026-11-19 13:06 UTC")
+            expect(comparison).to_contain_text("3 flagged as automation")
+            expect(comparison).to_contain_text("1 unflagged refresh")
+            expect(comparison.locator("a")).to_have_attribute("href", "#edge-requests")
             expect(signals.locator(".signal-highlights")).to_contain_text("1 of 2 · 50%")
             expect(signals.locator(".signal-highlights")).to_contain_text("3 of 4 · 75%")
             expect(signals).to_contain_text("Cloudflare verification unavailable")
@@ -203,6 +241,7 @@ def check_periods(page):
             expect(page.locator(".site-traffic summary")).to_contain_text("Page unknown 6")
             expect(page.locator(".site-traffic")).to_contain_text("No page ID saved · 6")
         if hours == 2:
+            expect(page.locator(".traffic-comparison")).to_have_count(0)
             expect(page.locator(".site-traffic")).to_contain_text("Page ID saved but missing from the current page list · 1")
             expect(page.locator(".site-traffic")).not_to_contain_text("No page ID saved ·")
         if hours == 4:

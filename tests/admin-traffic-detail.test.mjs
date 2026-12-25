@@ -83,25 +83,73 @@ test('Data Drawer marks the first incomplete day and never claims a raw mileston
   assert.throws(()=>website({...data,screening:{measured:0}},[]));
 });
 
+test('flagged reloads and flagged unknown loads appear only under automation, even when an unrelated tool had an interaction',()=>{
+  const detail=[...rows.slice(0,3),{...row,reason:'WebDriver',nav:'reload',views:4},
+    {...row,reason:'WebDriver',nav:'unknown',views:5}];
+  for(const [mode,measured,included,expected,column] of [
+    ['automation',15,9,detail.slice(3),'Flagged views'],['reloads',9,2,[detail[1]],'Refreshes']
+  ]) {
+    const data={...metrics,totalViews:included,tools:[{tool:'a',views:included}],intervals:[{slot:0,views:included}],
+      screening:{mode,recorded:15,measured,included,began:from},diagnostics:{...diagnostics,rows:detail},
+      interactionsBegan:from,interactions:[{tool:'c',views:5}]};
+    assert.equal(matchesFilter(data,mode),true);
+    assert.equal(matchesFilter(data,'opens'),false);
+    assert.equal(matchesFilter({...data,tools:[]},mode),false);
+    const slice=detailSlice(data,start,5,included);
+    assert.deepEqual(slice.included,expected);
+    assert.equal(slice.excluded.reduce((n,r)=>n+r.views,0),15-included);
+    const ranking=toolTraffic(data,new Map());
+    assert.equal(ranking.hasInputs,false);
+    assert.deepEqual(ranking.rows.map(t=>t.id),['a']);
+    assert.equal(trafficFields(ranking,data).columns[1],column);
+    const csv=rankingCsv(ranking.rows,ranking,data);
+    assert.ok(csv.includes(filterLabel(mode)));
+    assert.doesNotMatch(csv,/First interactions|WebDriver/);
+    const daily={...data,hours:undefined,from:'2026-12-24',through:'2026-12-24',available_from:'2026-12-24',
+      days:1,daily:[{day:'2026-12-24',views:included}]};
+    const model=website(daily,[]);
+    assert.ok(model.period.startsWith(filterLabel(mode)));
+    assert.match(model.source,mode==='reloads'?/marked as reloads/:/flagged as automated/);
+    if(mode==='reloads'){
+      assert.match(csv,/Pageviews with known navigation/);
+      assert.match(model.notice,/6 without navigation data/);
+      assert.equal(matchesFilter({...daily,screening:{...data.screening,reloads:9}},mode),false);
+    }
+    const zero={...daily,tools:[],daily:[],totalViews:0,screening:{...data.screening,included:0}};
+    assert.equal(matchesFilter(zero,mode),true);
+    assert.equal(website(zero,[]).metrics[0][0],0);
+    assert.throws(()=>website({...zero,screening:{...zero.screening,measured:0}},[]),/No measured traffic/);
+  }
+});
+
 test('a dashboard selection updates both controls and resets for a new owner session',t=>{
-  class Select extends EventTarget {replaceChildren(){}}
-  globalThis.Option = class {};
+  class Select extends EventTarget {replaceChildren(...options){this.options=options.map(o=>o.value)}}
+  globalThis.Option = class {constructor(label,value){this.value=value}};
   t.after(()=>delete globalThis.Option);
-  const bind=trafficSelection({availableFilters:['clear','opens'],interactionsBegan:from});
+  const bind=trafficSelection({availableFilters:['clear','opens','reloads','automation'],interactionsBegan:from});
   const session=new AbortController();
   const a=new Select(),b=new Select();
   let count=0;
   for(const s of [a,b]) bind(s,session.signal,()=>count++);
   assert.equal(a.value,'opens');
+  assert.deepEqual(a.options,['opens','clear','all','automation','reloads']);
+  assert.deepEqual(a.options,b.options);
+  a.value='automation';
+  a.dispatchEvent(new Event('change'));
+  assert.equal(b.value,'automation');
+  b.value='reloads';
+  b.dispatchEvent(new Event('change'));
+  assert.equal(a.value,'reloads');
   b.value='clear';
   b.dispatchEvent(new Event('change'));
   assert.equal(a.value,'clear');
-  assert.equal(count,2);
+  assert.equal(count,6);
   session.abort();
   a.value='all';a.dispatchEvent(new Event('change'));
-  assert.equal(count,2);
+  assert.equal(count,6);
   trafficSelection({availableFilters:['clear','opens']})(a,new AbortController().signal,()=>{});
   assert.equal(a.value,'clear');
+  assert.deepEqual(a.options,['opens','clear','all']);
 });
 
 test('the overview and spike inspector separate browser reports from service failures without relying on pageviews',()=>{

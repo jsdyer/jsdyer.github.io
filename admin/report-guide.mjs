@@ -41,7 +41,7 @@ export function reportGuide(section) {
   const intro=add(section,'p');
   add(intro,'strong','You don’t have to check in to save daily totals. ');
   intro.append('The counter also saves unusual bursts automatically, even if you never open Admin.');
-  add(section,'h4','Why are there three view counts?');
+  add(section,'h4','What does each traffic filter show?');
   const counters=add(section,'dl');
   add(counters,'dt','Filtered opens');
   add(counters,'dd','The homepage number. It excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown. The browser labels a refresh as a reload. Following a link normally counts as a navigation whether you use the same tab or open a new one. No tab ID is saved.');
@@ -49,10 +49,15 @@ export function reportGuide(section) {
   add(counters,'dd','Choose “Exclude detected automation” to include refreshes and other loads without a known navigation type. Detected bots are still excluded.');
   add(counters,'dt','All recorded views');
   add(counters,'dd','Every pageview recorded by the counter, including detected bots, refreshes and older views that predate screening.');
-  add(section,'p','For example, opening a tool and refreshing it twice gives 1 filtered open and 3 pageviews in each of the other two counts, assuming all three loads arrive, have a known navigation type and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
+  add(counters,'dt','Automation only');
+  add(counters,'dd','Browser reports flagged as automated. Includes flagged refreshes and flagged views with unknown navigation. Older views from before screening are left out.');
+  add(counters,'dt','Refreshes only');
+  add(counters,'dd','Browser reports marked as reloads that passed automation screening. Reopening a link can count as another open, even in the same tab.');
+  add(section,'p','The filters overlap. Opening a tool and refreshing twice gives 1 filtered open, 2 refreshes, 0 flagged views and 3 pageviews in both the filtered and all recorded totals, assuming all reports arrive with known navigation and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
+  add(section,'p','First interactions count the first mouse, touch or key press on a visible page within 30 minutes of a filtered open. We count the press when it happens, even if the page opened in the previous period.');
   const http=add(section,'p');
   add(http,'a','HTTP requests').href='#edge-requests';
-  http.append(' are a separate fourth measure. Cloudflare can see direct downloads, requests with JavaScript off and 404 responses. A single page can make many requests. The browser filters leave this series unchanged.');
+  http.append(' are measured separately. Cloudflare can see direct downloads, requests with JavaScript off and 404 responses. A single page can make many requests. The browser filters leave this series unchanged.');
   add(section,'h4','What can the counter miss?');
   add(section,'p','The counter receives browser reports. A page request with JavaScript off, a blocked report or a direct file download can be invisible in every view count. GitHub Pages serves the site. The visitor API sees only requests sent to it.');
   add(section,'p','Browser 404 reports ended on December 25, 2026. HTTP requests now shows missing pages and files that reached Cloudflare. It cannot tell whether the error page ran JavaScript.');
