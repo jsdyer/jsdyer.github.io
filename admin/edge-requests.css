@@ -1,0 +1,82 @@
+#edge-panel {
+  --ink:#143351;
+  --accent:#126557;
+  --muted:#435969;
+  --line:#cedbdc;
+  font-variant-numeric:tabular-nums;
+  container-type:inline-size;
+  overflow-wrap:anywhere
+}
+#edge-panel > summary small {color:var(--muted)}
+#edge-panel .edge-intro {
+  margin:1rem 0; padding:clamp(1rem,3cqw,1.8rem); color:#e1edfa; background:#143351;
+  border-radius:.65rem; border-top:5px solid #51af9d
+}
+#edge-panel .edge-intro h3 {color:white;font-size:clamp(1.35rem,3.5cqw,2rem);margin:0;letter-spacing:-.035em}
+#edge-panel .edge-intro :is(a,summary) {color:#a8f5df}
+#edge-panel .edge-intro details {margin:0}
+#edge-panel :is(.edge-shortcuts,.edge-flex,#edge-choices) {
+  display:flex;align-items:end;flex-wrap:wrap;gap:.55rem;margin:.55rem 0
+}
+#edge-panel label {display:grid;gap:.2rem;margin:0;max-width:100%;color:var(--ink)}
+#edge-panel :is(input,select) {min-width:0;width:100%}
+#edge-panel :is(.edge-shortcuts,#edge-choices) button,#edge-reset {
+  border-color:#88a6aa;background:white;color:var(--ink);font-weight:650
+}
+#edge-panel :is(.edge-shortcuts,#edge-choices) button:hover,#edge-reset:enabled:hover {background:#e0eee9}
+#edge-panel #edge-choices button[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+#edge-panel #edge-status {margin:1rem 0;font-weight:600;color:var(--ink)}
+#edge-totals {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem 0;margin:1rem 0 1.4rem}
+#edge-totals > div {display:grid;align-content:start;border-left:3px solid #399683;padding-left:.6rem}
+#edge-totals > div:nth-child(n+4) {border-color:#c2883c}
+#edge-totals strong {color:var(--ink);font-size:clamp(1.15rem,2.1cqw,1.65rem);letter-spacing:-.04em}
+#edge-totals span,#edge-reading,#edge-summary {font-size:.925rem;color:var(--muted)}
+#edge-history {background:#f2f8f8;padding:.8rem 1rem;border-radius:.6rem;border:1px solid var(--line);margin-bottom:1.3rem}
+#edge-history .edge-flex,#edge-axis {display:flex;justify-content:space-between;margin:0}
+#edge-axis {font-size:.85rem;color:var(--muted);margin-bottom:.45rem}
+#edge-reading {margin:.65rem 0;font-weight:650}
+#edge-plot {
+  display:flex;gap:clamp(0px,.2cqw,4px);height:8rem;align-items:stretch;border-bottom:1px solid #486773;
+  background:repeating-linear-gradient(#d4e0e1 0px 1px,transparent 1px 25%)
+}
+#edge-plot button {
+  flex:1 1 0;min-width:0;display:flex;align-items:end;justify-content:center;
+  border:none;border-radius:0;padding:0;background:transparent
+}
+#edge-plot button:disabled {background:repeating-linear-gradient(45deg,#80919b 0px 2px,transparent 2px 6px)}
+#edge-plot button::after {content:"";width:min(100%,4rem);height:var(--height);background:var(--accent)}
+#edge-plot button.edge-partial::after {background:#a55c18}
+#edge-plot button[aria-pressed=true],#edge-plot button:enabled:hover {background:#c7e1f8;box-shadow:0 0 0 2px var(--ink)}
+#edge-plot button[aria-pressed=true]::after {background:var(--ink)}
+#edge-table table {display:table;table-layout:fixed;margin:0 0 1rem}
+#edge-table :is(th,td) {padding:.65rem .45rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+#edge-table th:first-child {width:32%;line-height:1.35;text-align:left}
+#edge-table thead th {background:#e9f2f0;color:var(--ink)}
+#edge-table :is(thead th:not(:first-child),td) {text-align:right}
+#edge-table .edge-path {font-family:ui-monospace,monospace;font-size:.825rem}
+#edge-table details {margin:0}
+#edge-table ol {margin:.5rem 0;padding-left:1.4rem;font-weight:400;font-size:.9rem}
+#edge-table td:nth-child(2) {font-weight:700;color:var(--ink)}
+#edge-table .edge-meter {
+  display:block;margin-top:.45rem;height:.27rem;border-radius:.2rem;
+  background:linear-gradient(to right,#237f70 var(--share),#e2edec var(--share))
+}
+#dd-preview :is(.dd-ranks li,#dd-table th,#dd-metrics strong) {overflow-wrap:anywhere}
+@container (max-width:54rem) {
+  #edge-totals {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #edge-table table,#edge-table tbody {display:block}
+  #edge-table thead {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+  #edge-table tbody tr {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));border-bottom:1px solid var(--line);padding-block:.35rem}
+  #edge-table tbody tr:nth-child(odd) {background:#f1f7f6}
+  #edge-table tbody tr :is(th,td),#edge-table tbody tr td {text-align:left;border:0;padding:.35rem .45rem;line-height:1.25}
+  #edge-table tbody tr th:first-child {width:auto;grid-column:1/-1}
+  #edge-table td::before {display:block;content:attr(data-column);color:var(--muted);font-size:.8rem;font-weight:400;margin-bottom:.2rem}
+}
+@container (max-width:28rem) {
+  #edge-totals {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #edge-panel :is(.edge-flex,.edge-shortcuts,#edge-choices) {display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  #edge-panel #edge-range .edge-flex,#edge-panel #edge-results .edge-flex {grid-template-columns:1fr}
+  #edge-panel :is(.edge-flex,.edge-shortcuts,#edge-choices) button {padding:.48rem .3rem}
+}
+#edge-story {border-left:4px solid #b16724;background:#fff3df;padding:.65rem .85rem;max-width:none}
+#edge-story button {background:none;color:#145746;font-weight:650;text-decoration:underline;border:0;padding:0;text-underline-offset:.2rem}

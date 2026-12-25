@@ -1,0 +1,59 @@
+import { DurableObject } from 'cloudflare:workers';
+import {collect,publicHistory,analytics} from './collector.mjs';
+
+// A single SQLite-backed timer. Arm the next tick before doing network
+// work, including on retries. No requests to any of the tools go through it.
+export class ArchiveClock extends DurableObject {
+  async arm() {
+    const storage=this.ctx.storage;
+    if(await storage.getAlarm()===null || !await storage.get('v3')) {
+      await storage.setAlarm(Date.now()+1000);
+      await storage.put('v3',true);
+    }
+  }
+  async alarm() {
+    const now=Date.now();
+    await this.ctx.storage.setAlarm(now+120000);
+    let result='idle';
+    const observed=async(env,from,end,full)=>{
+      if(!full && result==='idle')result=env.ZONE_ANALYTICS_TOKEN?'limited':'no_secret';
+      try {
+        const rows=await analytics(env,from,end,full);
+        if(full)result='zone';
+        return rows;
+      } catch(error) {
+        result=!full?'sql_failed':
+          /^(?:http_[1-5]\d\d|permission|range|quota|fields|provider|non_json|format)$/.test(error.message)?error.message:
+          /redirect/i.test(error.message)?'redirect':/header/i.test(error.message)?'headers':
+          /forbidden|denied|disallowed/i.test(error.message)?'denied':error instanceof TypeError?'fetch_type':'network';
+        throw error;
+      }
+    };
+    try {
+      // Catch up after an outage or a field upgrade without waiting a full
+      // interval per window. Leave the original timer in place on errors.
+      if (await collect(this.env,now,observed)) await this.ctx.storage.setAlarm(Date.now()+20000);
+    } catch {
+      if(['zone','limited','no_secret','idle'].includes(result))result='commit_failed';
+      // Fail closed. Never put a query result or raw request into logs.
+      console.error('HTTP history has not advanced. Retrying at the next tick.');
+    }
+    await this.env.ARCHIVE.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
+      .bind(now,result).run();
+  }
+}
+let checked=0;
+export default {
+  async fetch(request,env,ctx) {
+    const u=new URL(request.url);
+    if(request.method!=='GET'||u.pathname!=='/public/crawlers'||u.search)
+      return new Response('Not found',{status:404});
+    // Recheck on the scheduled public import if an alarm was ever lost.
+    if(Date.now()-checked>3600000) {
+      checked=Date.now();
+      ctx.waitUntil(env.CLOCK.getByName('coolcode.ca').arm());
+    }
+    return Response.json(await publicHistory(env.ARCHIVE,Date.now()),
+      {headers:{'Cache-Control':'public, max-age=600','X-Content-Type-Options':'nosniff'}});
+  }
+};

@@ -18,6 +18,10 @@ export function reportNavigation(root) {
     if (id!=='statistics') link.id=id;
     nav.append(link);
   }
+  const edge=document.createElement('a');
+  edge.href='#edge-requests';
+  edge.textContent='HTTP requests';
+  nav.append(edge);
   root.append(nav);
   return id=>{
     for (const item of nav.children) {
@@ -46,6 +50,9 @@ export function reportGuide(section) {
   add(counters,'dt','All recorded views');
   add(counters,'dd','Every pageview recorded by the counter, including detected bots, refreshes and older views that predate screening.');
   add(section,'p','For example, opening a tool and refreshing it twice gives 1 filtered open and 3 pageviews in each of the other two counts, assuming all three loads arrive, have a known navigation type and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
+  const http=add(section,'p');
+  add(http,'a','HTTP requests').href='#edge-requests';
+  http.append(' are a separate fourth measure. Cloudflare can see direct downloads, requests with JavaScript off and 404 responses. A single page can make many requests. The browser filters leave this series unchanged.');
   add(section,'h4','What can the counter miss?');
   add(section,'p','The counter receives browser reports. A page request with JavaScript off, a blocked report or a direct file download can be invisible in every view count. GitHub Pages serves the site. The visitor API sees only requests sent to it.');
   add(section,'p','A browser that runs the missing-page script can report a category such as a configuration path. A scanner that simply reads the response is invisible here. An error on the visitor API is a separate event and can be unrelated to a burst.');

@@ -1,0 +1,118 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {advance,release,FIRST,DAY} from '../services/cloudflare-edge/history.mjs';
+import {analytics,collect,publicHistory,unpack,pack} from '../services/cloudflare-edge/collector.mjs';
+import '../services/cloudflare-edge/test-labels.mjs';
+
+const ms=Date.parse(FIRST);
+const day=Date.parse('2026-12-25');
+const script=await readFile(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
+const visitor=(await import('data:text/javascript;base64,'+Buffer.from(script).toString('base64'))).default;
+const schema=await readFile(new URL('../services/cloudflare-edge/schema.sql',import.meta.url),'utf8');
+function database(){
+  const sqlite=new DatabaseSync(':memory:');
+  sqlite.exec(schema);
+  return {sqlite,prepare(q){
+    const st=sqlite.prepare(q);let params=[];
+    return {bind(...args){params=args;return this;},all(){return {results:st.all(...params)};},
+      first(){return st.get(...params);},run(){return st.run(...params);}};
+  },batch(seq){return seq.map(s=>s.run());}};
+}
+const row=(path,agent='ShapBot/1.0',status=404,n=1,method='GET')=>({
+  count:n,dimensions:{clientRequestPath:path,userAgent:agent,edgeResponseStatus:status,
+    clientRequestHTTPMethodName:method,cacheStatus:'hit',clientCountryName:'CA'},
+  sum:{edgeResponseBytes:n*80},avg:{sampleInterval:1}});
+const read=db=>db.sqlite.prepare('SELECT * FROM edge_days ORDER BY day DESC LIMIT 1').get();
+const sqlRow={clientRequestPath:'/planetpapers/',userAgent:'Googlebot',edgeResponseStatus:200,
+  sampleInterval:2,requests:'30',bytes:'3100'};
+test('non-JS 404s and automation are independent of a filename list, with no raw request retained',async()=>{
+  const path='/spectrumatlas/terrestrial-on.columns.gz';
+  const r=advance(null,ms,ms+10000,[
+    row('/planetpapers/secret-customer?x=sensitive','ShapBot/1.0 secret-UA',404,40),
+    row('/anything/else','Mozilla/5.0',404,2),row('/abc/.env','curl/8.0'),
+    row(path,'GPTBot',206,3),row(path,'Mozilla/5.0',200,1,'HEAD')
+  ]);
+  assert.equal(r.missing,43);
+  assert.equal(r.requests,47);assert.equal(r.crawlers,44);assert.equal(r.large,4);
+  assert.deepEqual(r.files[0].agents,[{family:'GPTBot',requests:3}]);
+  assert.equal(r.files[0].gets,3);assert.equal(r.files[0].heads,1);assert.equal(r.files[0].partialGets,3);
+  assert.equal(r.tools[0].missing,40);assert.equal(r.bots[0].tools[0].missing,40);
+  assert.equal(r.errors.find(e=>e.kind==='config').requests,1);
+  assert.doesNotMatch(JSON.stringify(r),/secret|sensitive|anything|\.env|Mozilla|curl|1\.0/);
+  assert.deepEqual(await unpack(await pack(r)),r);
+  assert.throws(()=>advance(r,ms,ms+20000,[]));
+  assert.throws(()=>advance(null,ms,ms+20000,Array(10000).fill({})));
+});
+test('public projection suppresses rare labels, complements and user-requested tool names',()=>{
+  const pub=release(advance(null,ms,ms+3000,[
+    row('/planetpapers/', 'ShapBot',404,12),row('/','ShapBot',200,1),
+    row('/robotwatch/','Googlebot',200,20),row('/','Bingbot',200,9),
+    row('/planetpapers/', 'ChatGPT-User',200,27)
+  ]));
+  assert.equal(pub.bots.length,3);
+  assert.equal(pub.bots.find(b=>b.family==='ShapBot').missing,null);
+  assert.doesNotMatch(JSON.stringify(pub),/planetpapers|robotwatch|country|bytes|Bingbot/);
+});
+test('closed UTC publication waits 24h and omits the private payload',async()=>{
+  const db=database();
+  const summary={day:'2026-12-25',bots:[],partial:true,sampled:true};
+  db.prepare('INSERT INTO edge_days VALUES(?,?,?,?,?)').bind(summary.day,day+DAY,0,'private',JSON.stringify(summary)).run();
+  assert.deepEqual((await publicHistory(db,day+2*DAY-1)).days,[]);
+  assert.deepEqual((await publicHistory(db,day+2*DAY)).days,[summary]);
+});
+test('limited mode resumes, then repairs the whole day without adding the same requests twice',async()=>{
+  const db=database(), env={ARCHIVE:db}, now=day+440*60000;
+  const source=async(_env,start,end,full)=>full?[row('/planetpapers/', 'Googlebot',200,30)]:[sqlRow];
+  await collect(env,now,source);
+  const limited=await unpack(read(db).packed);
+  assert.equal(limited.limited,true);assert.equal(limited.sampled,true);assert.equal(limited.hits,null);
+  assert.equal(limited.requests,30);assert.equal(limited.tools[0].missing,0);
+  await collect(env,now,source);assert.equal(read(db).until_ms,day+432*60000);
+  env.ZONE_ANALYTICS_TOKEN='test';
+  await collect(env,now,source);
+  const repaired=await unpack(read(db).packed);
+  assert.equal(repaired.requests,30);assert.equal(repaired.hits,30);assert.equal(repaired.limited,false);
+  const before=read(db);
+  await collect(env,now,source);assert.deepEqual(read(db),before);
+  await assert.rejects(collect(env,now+60000,async()=>{throw Error('offline');}));
+  assert.deepEqual(read(db),before);
+});
+test('overlapping ticks and a full query page never duplicate or silently truncate traffic',async()=>{
+  const db=database(),env={ARCHIVE:db},now=day+480*60000;
+  const source=async(_env,start,end)=>end-start>150000?Array(5000).fill(sqlRow):[sqlRow];
+  await Promise.all([collect(env,now,source),collect(env,now,source)]);
+  assert.equal(read(db).until_ms,ms+150000);assert.equal((await unpack(read(db).packed)).requests,30);
+});
+test('edge reads require owner authorization, validate bounded UTC dates and never write browser counters',async t=>{
+  const DB=database(),url='https://example.test/admin/edge?start=2026-12-25&end=';
+  const get=(d,headers)=>visitor.fetch(new Request(url+d,{headers}),{DB});
+  assert.equal((await get('2026-12-25',{})).status,401);
+  const headers={Origin:'https://coolcode.ca',Authorization:'Bearer test-ephemeral'};
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id:911357}));
+  for(const d of ['2026-12-24','2026-12-32','2027-03-28','']) assert.equal((await get(d,headers)).status,400);
+  await collect({ARCHIVE:DB},day+440*60000,async()=>[sqlRow]);
+  const res=await get('2026-12-25',headers);
+  assert.equal(res.status,200);assert.equal(res.headers.get('Cache-Control'),'no-store');
+  const {packed}=await res.json();
+  assert.equal((await unpack(packed[0])).requests,30);
+});
+test('zone request goes only to the GraphQL endpoint and never follows a redirect',async t=>{
+  const env={ZONE:'demo',ZONE_ANALYTICS_TOKEN:'  demo-credential\n'};
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');
+    assert.equal(init.redirect,'manual');
+    assert.equal(init.headers.Authorization,'Bearer demo-credential');
+    const request=JSON.parse(init.body);
+    assert.equal(request.variables.zone,'demo');
+    assert.doesNotMatch(request.query,/clientIP|clientRequestQuery/i);
+    if(calls++)return new Response('',{status:302});
+    return Response.json({data:{viewer:{zones:[{httpRequestsAdaptiveGroups:[]}]}}});
+  });
+  assert.deepEqual(await analytics(env,ms,ms+1000,true),[]);
+  await assert.rejects(analytics(env,ms,ms+1000,true),/http_302/);
+  await assert.rejects(analytics({...env,ZONE_ANALYTICS_TOKEN:'bad\nheader'},ms,ms+1000,true),/format/);
+  assert.equal(calls,2);
+});

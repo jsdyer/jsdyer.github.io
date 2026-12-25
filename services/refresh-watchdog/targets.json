@@ -7614,7 +7614,8 @@
         }
       ],
       "collection_steps": [
-        "Archive delayed Robot Watch summaries"
+        "Archive delayed Robot Watch summaries",
+        "Preserve delayed Cloudflare request summaries independently"
       ]
     },
     {

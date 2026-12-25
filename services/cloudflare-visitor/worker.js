@@ -5175,13 +5175,25 @@ async function outcomeReport(db,url,now) {
     daily:partial?[]:daily,daily_truncated:partial}};
 }
 
+// Read only, behind the same owner and session checks as /admin/stats.
+// Pass compressed summaries straight through. The browser unpacks each day.
+async function edgeHistory(db,url) {
+  const first='2026-12-25', start=url.searchParams.get('start'), end=url.searchParams.get('end');
+  const valid=x=>/^\d{4}-\d\d-\d\d$/.test(x) && Number.isFinite(Date.parse(x)) && dayOf(new Date(x))===x;
+  if(!valid(start)||!valid(end)||start<first||start>end||Date.parse(end)-Date.parse(start)>=93*dayMs)
+    return errorResponse(400,'Choose up to 93 UTC days from December 25, 2026.');
+  const {results}=await db.prepare('SELECT packed FROM edge_days WHERE day BETWEEN ? AND ? ORDER BY day')
+    .bind(start,end).all();
+  return {body:{start,end,first,packed:results.map(row=>row.packed)}};
+}
+
 async function handle(request,env,ctx) {
   const db=env.DB, url=new URL(request.url),path=url.pathname;
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/edge','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -5224,6 +5236,7 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/edge'&&request.method==='GET') return edgeHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="./country-map.css"><link rel="stylesheet" href="./traffic-detail.css">
 <link rel="stylesheet" href="./agent-report.css"><link rel="stylesheet" href="./incident-archive.css">
 <link rel="stylesheet" href="./schedule-insights.css">
-<link rel="stylesheet" href="./data-drawer.css">
+<link rel="stylesheet" href="./data-drawer.css"><link rel="stylesheet" href="./edge-requests.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
@@ -40,7 +40,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -198,17 +198,19 @@
     <div class="dd-row">
       <div id="dd-groups" class="dd-switch" role="group" aria-label="Explore CoolCode">
         <button type="button" data-dd-group="website" aria-pressed="true">Website</button>
+        <button type="button" data-dd-group="http" aria-pressed="false">HTTP requests</button>
         <button type="button" data-dd-group="catalogue" aria-pressed="false">Catalogue</button>
         <button type="button" data-dd-group="github" aria-pressed="false">GitHub</button>
         <button type="button" data-dd-group="history" aria-pressed="false">History</button>
       </div>
       <div class="dd-actions">
         <select id="dd-filter" aria-label="Data Drawer traffic filter"></select>
+        <select id="dd-http-period" aria-label="HTTP request date range" hidden><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select>
         <select id="dd-period" aria-label="Website date range"><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">365 days</option></select>
         <button type="button" id="dd-refresh">Refresh</button>
       </div>
     </div>
-    <p class="dd-report-links">More traffic reports · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#user-agents">User agents</a> · <a href="#incidents">Incident archive</a> · <a href="#counting">What we keep</a></p>
+    <p class="dd-report-links">More traffic reports · <a href="#edge-requests">HTTP requests and files</a> · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#user-agents">User agents</a> · <a href="#incidents">Incident archive</a> · <a href="#counting">What we keep</a></p>
     <p id="dd-status" role="status"></p>
     <div id="dd-results" hidden>
       <div id="dd-metrics"></div>
@@ -235,6 +237,60 @@
 </details></section>
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
+<section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Files, bandwidth, crawlers and missing paths</small></summary>
+<div class="edge-intro">
+  <h3>What reached Cloudflare?</h3>
+  <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A crawler fetching a file directly counts here too.</p>
+  <details><summary>How does this compare with the homepage number?</summary>
+    <p><strong>HTTP requests</strong> count traffic for the proxied site. A browser can reuse local files, so some visits may make no new request. Tests and monitoring can count here.</p>
+    <p><strong>All recorded views</strong> count browser reports, including recognised automation. <strong>Filtered pageviews</strong> remove detected automation. <strong>Filtered opens</strong> also remove refreshes and unknown navigation types. The homepage shows filtered opens.</p>
+    <p>A first interaction is a separate signal such as pressing a key or starting a swipe. No request is linked to a person or matched to a browser event. Subtracting the counts cannot tell us how many bots visited.</p>
+    <a href="#statistics">Explore browser reports</a> · <a href="#counting">Read the counting rules</a>
+  </details>
+</div>
+<form id="edge-range">
+  <div class="edge-shortcuts" role="group" aria-label="HTTP reporting periods">
+    <button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button>
+    <button type="button" data-days="30">30 days</button><button type="button" data-days="90">90 days</button>
+  </div>
+  <div class="edge-flex">
+    <label>From UTC <input id="edge-start" type="date" required></label>
+    <label>Through UTC <input id="edge-end" type="date" required></label>
+    <button type="submit">Load dates</button>
+  </div>
+  <small>Choose up to 93 days at a time, starting December 25, 2026. Newest figures can lag.</small>
+</form>
+<p id="edge-status" role="status"></p>
+<div id="edge-results" hidden>
+  <div id="edge-totals"></div>
+  <div id="edge-history">
+    <div class="edge-flex">
+      <label>Daily trend <select id="edge-measure"><option value="requests">HTTP requests</option><option value="bytes">Data sent</option><option value="crawlers">Crawler claims</option><option value="large">Watched file requests</option><option value="missing">404 responses</option><option value="hits">Cache hits</option></select></label>
+      <label>Inspect UTC day <select id="edge-day"></select></label>
+      <button type="button" id="edge-reset">Show all dates</button>
+    </div>
+    <p id="edge-reading" aria-live="polite"></p><div id="edge-plot"></div>
+    <div id="edge-axis"></div>
+    <small>Select a day to inspect its totals and tables. A striped column marks a missing day. Amber bars cover part of a day.</small>
+  </div>
+  <p id="edge-story" hidden></p>
+  <div id="edge-choices" role="group" aria-label="HTTP breakdown"></div>
+  <p id="edge-note"></p>
+  <div class="edge-flex">
+    <label>Search this table <input id="edge-find" type="search" maxlength="128" autocomplete="off"></label>
+    <label>Rank by <select id="edge-sort"></select></label>
+  </div>
+  <p id="edge-summary" role="status"></p>
+  <div id="edge-table"></div>
+  <button id="edge-more" type="button">Show more</button>
+</div>
+<details><summary>What gets saved?</summary>
+  <p>Cloudflare’s HTTP analytics supply daily totals even for requests without JavaScript. The archive keeps recognised paths and groups other files by type. Missing addresses are reduced to categories. It retains no exact IPs, query strings or raw user agents.</p>
+  <p>A crawler name is a software claim. <a href="#user-agents">Crawler network checks</a> and <a href="#networks">network numbers (ASNs)</a> come from the separate browser counter. The Cloudflare Free request data here omit those network numbers.</p>
+  <p>Data sent includes response headers. A cache hit means Cloudflare served a saved copy. Other cache results can include rechecking an existing copy. These totals cannot tell you how much data GitHub served or how many unique people visited.</p>
+  <a href="#data-drawer">Compare trends in Data Drawer</a> · <a href="#cloudflare">Check the visitor API’s own usage</a>
+</details>
+</details></section>
 <section id="homepage"><details id="homepage-panel"><summary>Homepage &amp; polls <small>Read results, ask a new question or publish a notice and links</small></summary>
 <p>Changes appear when visitors load the <a href="/#poll" target="_blank" rel="noopener">homepage</a> or <a href="/v1/#poll" target="_blank" rel="noopener">V1</a>. For separate selections, edit <a href="#main-home">homepage visuals and tools</a> or <a href="#featured">the four V1 cards</a>.</p>
 <button type="button" id="home-refresh">Refresh results and settings</button>
@@ -291,7 +347,7 @@
 <p id="save-status" role="status"></p></details></section>
 <h2>Infrastructure and history</h2>
 <section id="cloudflare"><details id="cloudflare-panel"><summary>Cloudflare usage <small>Requests, Worker activity and database usage in the last 24 hours</small></summary>
-<p>Cloudflare measures requests to the visitor API and queries against its reporting database. For visits to individual tools, use <a href="#statistics">Stats &amp; reports</a><a href="#data-drawer">Data Drawer</a>.</p>
+<p>Cloudflare measures requests to the visitor API and queries against its reporting database. For site files and bandwidth, see <a href="#edge-requests">HTTP requests</a>. For browser visits, use <a href="#statistics">Stats &amp; reports</a> or <a href="#data-drawer">Data Drawer</a>.</p>
 <button id="refresh-cloudflare" type="button">Refresh Cloudflare usage</button>
 <p role="status" id="cloudflare-message"></p><div id="cloudflare-results"></div>
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>

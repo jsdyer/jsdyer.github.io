@@ -1,3 +1,5 @@
+import {loadHttp} from './edge-requests.mjs';
+import {drawerHttp, recent} from './edge-model.mjs';
 import {getMetrics} from './stats.mjs';
 import {trafficEvidence,renderEvidence} from './drawer-traffic.mjs';
 import {loadPublicRepos} from './drawer-repos.mjs';
@@ -61,7 +63,9 @@ function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
   } else {
     const width = Math.min(104,850/rows.length);
     if (min<0) svg(graph,'line',{x1:0,x2:1000,y1:zero,y2:zero,stroke:'#132348'});
-    rows.forEach((r,i)=>svg(graph,'rect',{x:x(i)-width/2,y:Math.min(zero,y(i)),width,height:Math.abs(zero-y(i)),
+    rows.forEach((r,i)=>r.value===null?
+      svg(graph,'rect',{x:x(i)-width/2,y:10,width,height:170,fill:'#e5e7ef'}):
+      svg(graph,'rect',{x:x(i)-width/2,y:Math.min(zero,y(i)),width,height:Math.abs(zero-y(i)),
       fill:r.value<0?'#bc630b':r.partial?'#3b8f89':'#5365d8',rx:Math.min(4,width/4)}));
   }
   const pointer = el('span', '', 'dd-pointer'), marker = el('span','','dd-marker');
@@ -82,13 +86,15 @@ function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
     index = Math.max(0,Math.min(last,i));
     slider.value=String(index);
     const row = rows[index];
-    current.textContent=number(row.value)+' '+unit;
+    current.textContent=row.value===null?'No capture':number(row.value)+' '+unit;
+    pointer.hidden=row.value===null;
+    pin.disabled=row.value===null && pinned===null;
     label.textContent=stamp(index)+(share?' · '+number(row.value*100/max)+'%':'');
     slider.setAttribute('aria-valuetext',label.textContent+', '+current.textContent);
     pointer.style.left=x(index)/10+'%';
     pointer.style.setProperty('--at',y(index)/180*100+'%');
     marker.hidden=pinned===null;
-    if (pinned!==null) {
+    if (pinned!==null && row.value!==null) {
       marker.style.left=x(pinned)/10+'%';
       const delta=row.value-rows[pinned].value;
       change.textContent='Pinned '+stamp(pinned)+' · '+number(rows[pinned].value)+' → '+number(row.value)+
@@ -142,7 +148,7 @@ function figures(target, chart) {
   for (const r of chart.rows) {
     const name=el('th',r.label+(r.partial?' (partial)':''));
     name.scope='row';
-    body.insertRow().append(name,el('td',number(r.value)));
+    body.insertRow().append(name,el('td',r.value===null?'No capture':number(r.value)));
   }
   target.replaceChildren(table);
 }
@@ -151,7 +157,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const root=document.getElementById('dd-preview');
   const panel=root.closest('details');
   const $=id=>root.querySelector('#dd-'+id);
-  const filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
+  const httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
   let group='website', selected, request=0, pending, opened=false, history;
@@ -245,11 +251,12 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     const signal=AbortSignal.any([session.signal,pending.signal]);
     for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
     filter.hidden=period.hidden=group!=='website';
+    httpPeriod.hidden=group!=='http';
     refresh.hidden=group==='catalogue';
     status.textContent='';
     refresh.disabled=false;
     const current=saved.get(group);
-    if (!fresh && current && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
+    if (!fresh && current && group!=='http' && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
     status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
@@ -257,6 +264,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     try {
       let model;
       if (group==='website') model=websiteModel(await getMetrics(session,Number(period.value),filter.value));
+      else if (group==='http') model=drawerHttp(await loadHttp(session,recent(Number(httpPeriod.value))),catalog);
       else if (group==='catalogue') model=catalogue(catalog);
       else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
       else if (group==='history') {
@@ -287,7 +295,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   bindTraffic(filter,session.signal,()=>{
     if (group==='website' && opened) load();
   });
-  period.onchange=()=>load();
+  period.onchange=httpPeriod.onchange=()=>load();
   windowDays.onchange=()=>load();
   refresh.onclick=()=>load(true);
   panel.addEventListener('toggle',()=>{

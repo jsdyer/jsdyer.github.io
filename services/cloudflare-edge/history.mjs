@@ -1,0 +1,136 @@
+import {classify} from './labels.mjs';
+
+export const FIRST = '2026-12-25T07:09:07.000Z';
+export const DAY = 86400000;
+export const iso = ms => new Date(ms).toISOString();
+export const dayOf = ms => iso(ms).slice(0,10);
+export const LIMIT = 10000;
+const cacheStates = new Set(['hit','miss','expired','bypass','dynamic','revalidated','stale',
+  'updating','none','unknown','ignored','deferred','uncacheable','stream','none/unknown']);
+function count(n) {
+  if (typeof n==='string' && /^\d+$/.test(n)) n=Number(n);
+  if (!Number.isSafeInteger(n) || n<0) throw Error('Bad analytics count');
+  return n;
+}
+function index(list,key) {
+  const entries=new Map(list.map(item=>[item[key],item]));
+  return value=>{
+    if (!entries.has(value)) {
+      const item={[key]:value,requests:0};
+      entries.set(value,item);
+      list.push(item);
+    }
+    return entries.get(value);
+  };
+}
+function add(row,field,value) { row[field]=(row[field]??0)+value; }
+function byRequests(a,b) { return b.requests-a.requests; }
+
+// Advance one contiguous, half-open UTC interval. Only finite labels pass
+// through to storage. A report never contains client identifiers or samples.
+export function advance(previous, from, end, rows, limited=false) {
+  const day=dayOf(from);
+  if (end<=from || dayOf(end-1)!==day || !Array.isArray(rows) || rows.length>=LIMIT ||
+      from!== (previous ? Date.parse(previous.until) : Math.max(Date.parse(FIRST),Date.parse(day))))
+    throw Error('Invalid interval, discontinuity or truncated response');
+  const r=previous??{day,from:iso(from),sampled:false,limited:false,requests:0,bytes:0,hits:0,
+    missing:0,crawlers:0,large:0,tools:[],files:[],bots:[],countries:[],errors:[],statuses:[],cache:[],hours:[]};
+  r.until=iso(end);
+  r.partial=r.from!==iso(Date.parse(day)) || end!==Date.parse(day)+DAY;
+  r.limited ||= limited;
+  const tool=index(r.tools,'tool'), file=index(r.files,'path'), bot=index(r.bots,'family'),
+    country=index(r.countries,'country'), error=index(r.errors,'kind'), status=index(r.statuses,'status'),
+    cache=index(r.cache,'status'), hour=index(r.hours,'hour')(iso(from).slice(11,13));
+  if (Math.floor(from/3600000)!==Math.floor((end-1)/3600000)) throw Error('Window spans two hours');
+  const nested=new Map();
+  for (const row of rows) {
+    const d=limited?row:row.dimensions;
+    const n=count(limited?row.requests:row.count), bytes=count(limited?row.bytes:row.sum.edgeResponseBytes);
+    const code=count(d.edgeResponseStatus), sample=Number(limited?row.sampleInterval:row.avg.sampleInterval);
+    if (!(sample>=1) || !Number.isFinite(sample) || typeof d.clientRequestPath!=='string' ||
+        typeof d.userAgent!=='string' || (!limited && (!d.clientRequestHTTPMethodName ||
+        typeof d.cacheStatus!=='string'||typeof d.clientCountryName!=='string'))) throw Error('Missing analytics field');
+    r.sampled ||= sample>1;
+    const {tool:id,file:path,watched,family,kind}=classify(d.clientRequestPath,d.userAgent,code);
+    const missing=code===404?n:0, crawlers=family?n:0;
+    const state=cacheStates.has(d.cacheStatus)?d.cacheStatus:'unknown';
+    const hits=state==='hit'?n:0;
+    for(const target of [r,hour]) {
+      add(target,'requests',n);add(target,'bytes',bytes);add(target,'missing',missing);
+      add(target,'crawlers',crawlers);add(target,'large',watched?n:0);
+    }
+    add(status(code),'requests',n);
+    if (!r.limited) {
+      add(r,'hits',hits);
+      add(cache(state),'requests',n);
+      const c=country(/^[A-Z]{2}$/.test(d.clientCountryName)?d.clientCountryName:'XX');
+      add(c,'requests',n);add(c,'bytes',bytes);
+    }
+    if (code===404) {
+      const category=error(kind||'other');
+      add(category,'requests',n);add(category,'crawlers',crawlers);
+    }
+    if (id) {
+      const t=tool(id);
+      add(t,'requests',n);add(t,'bytes',bytes);add(t,'crawlers',crawlers);add(t,'missing',missing);
+      if (!r.limited) add(t,'hits',hits);
+    }
+    if (path) {
+      const f=file(path);
+      f.watched=watched;
+      // Only the reviewed inventory can link a named agent to a file.
+      if (watched && family) {
+        f.agents??=[];
+        if(!nested.has(f)) nested.set(f,index(f.agents,'family'));
+        add(nested.get(f)(family),'requests',n);
+      }
+      add(f,'requests',n);add(f,'bytes',bytes);add(f,'crawlers',crawlers);add(f,'missing',missing);
+      if (!r.limited) {
+        const method=d.clientRequestHTTPMethodName;
+        add(f,'hits',hits);add(f,'gets',method==='GET'?n:0);add(f,'heads',method==='HEAD'?n:0);
+        add(f,'partialGets',method==='GET'&&code===206?n:0);
+      }
+    }
+    if (family) {
+      const b=bot(family);
+      add(b,'requests',n);add(b,'bytes',bytes);add(b,'large',watched?n:0);add(b,'missing',missing);
+      b.tools??=[];
+      if (id) {
+        if(!nested.has(b)) nested.set(b,index(b.tools,'tool'));
+        const bt=nested.get(b)(id);
+        add(bt,'requests',n);add(bt,'missing',missing);
+      }
+    }
+  }
+  if(r.limited) {
+    r.hits=null;r.cache=[];r.countries=[];
+    for(const t of r.tools)t.hits=null;
+    for(const f of r.files)f.hits=f.gets=f.heads=f.partialGets=null;
+  }
+  return r;
+}
+
+// No host, country, network, time of day, arbitrary request target or
+// cross-filtering data crosses this boundary. Never release a small residual.
+const automatic=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
+  'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
+  'DuckDuckGo','ShapBot','MirendilBot','RiverBot']);
+const omit=new Set(['site','robotwatch','noticeguide','pwncheck-kanon']);
+export function release(r) {
+  const bots=[];
+  for (const b of r.bots) {
+    if(b.requests<10) continue;
+    const safe=n=>n===0 || n>=10;
+    const publish=n=>safe(n)&&safe(b.requests-n)?n:null;
+    const tools=[];
+    let left=b.requests;
+    if(automatic.has(b.family)) for(const {tool,requests} of [...b.tools].sort(byRequests)) {
+      if(!omit.has(tool) && requests>=10 && safe(left-requests)) {
+        tools.push({tool,requests});left-=requests;
+      }
+      if(tools.length===30) break;
+    }
+    bots.push({family:b.family,requests:b.requests,large:publish(b.large),missing:publish(b.missing),tools});
+  }
+  return {day:r.day,sampled:r.sampled,partial:r.partial,bots:bots.sort(byRequests)};
+}

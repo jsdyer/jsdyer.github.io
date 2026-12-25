@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {missingKind} from '../../assets/missing-page.mjs';
+import {classify} from './labels.mjs';
+import {assets, browserTools, companions, originals} from './inventory.mjs';
+
+test('only public browser routes are eligible for attribution', () => {
+  const tools = JSON.parse(readFileSync(new URL('../../data/tools.json', import.meta.url)));
+  assert.deepEqual(browserTools, new Set(tools.filter(t => t.access === 'browser').map(t => t.id)));
+  for (const id of browserTools) {
+    assert.equal(classify('/' + id, null).tool, id);
+    assert.equal(classify('/' + id + '/sub/page/', null).tool, id);
+  }
+  for (const path of ['/', '/admin/', '/unknown/?id=recallradar', '/spectrumatlas.fake/', '/private/carecompass/x']) {
+    assert.equal(classify(path, '').tool, null);
+  }
+});
+
+test('a real HTTP status controls missing-path classification using the same groups as the page', () => {
+  for (const path of ['/.env', '/%2ehtpasswd', '/x/database.ini', '/backups/x', '/.git/config',
+    '/wp-login.php', '/api/x', '/old.asp', '/login', '/.well-known/other', '/hidden/.vscode/',
+    '/index.html', '/there', '/a.json', '/images/private.svg', '/x/%ff', '/.SECRET/../', '/x'.repeat(5000)]) {
+    assert.equal(classify(path, '', 404).kind, missingKind(path));
+    assert.equal(classify(path, '', 200).kind, null);
+  }
+  assert.equal(classify('/.env', null).kind, 'config');
+  assert.equal(classify('/broken-link', null).kind, 'page');
+  assert.equal(classify(undefined, null).kind, 'malformed');
+});
+
+test('each watched path maps to a stable label with no query, fragment, build hash or partition', () => {
+  for (const path of originals) {
+    const result = classify(path + '?user=private#secret', 'GPTBot/1.0', 206);
+    assert.equal(result.watched, true);
+    assert.equal(result.file, path);
+    assert.equal(result.tool, path.split('/')[1]);
+    assert.equal(result.family, 'GPTBot');
+  }
+  for (const pattern of companions) {
+    const path = pattern.replace('library/*/*.', 'library/67793422f601/b227.')
+      .replace('stations/*.', 'stations/CYVR.').replace('months/*.', 'months/2026-12.')
+      .replace('search-*.', 'search-a9f90b810b7f687a07b3.').replace('.*.', '.abcd123456789abc.');
+    const result = classify(path, '', 200);
+    assert.equal(result.watched, true, path);
+    assert.equal(result.file, pattern, path);
+    if (path !== pattern) assert.equal(classify(pattern, '', 404).watched, false);
+  }
+  for (const path of ['/tradelicence/data/search-private.json',
+    '/carecompass/data/latest.private.compact.gz', '/spectrumatlas/terrestrial-on.columns.gz.tmp',
+    '/unknown/terrestrial-on.columns.gz', '/museumdrawer/library/invalid/b1.json']) {
+    assert.equal(classify(path, '').watched, false);
+  }
+  for (const path of assets) assert.equal(classify(path, '').file, path);
+});
+
+test('untrusted names, credentials, private paths and arbitrary suffixes never become stored labels', () => {
+  for (const [path, expected] of [
+    ['/carecompass/PRIVATE?email=PRIVATE', null],
+    ['/carecompass/PRIVATE/app.js', '/carecompass/*.js'],
+    ['/carecompass/app.js?PRIVATE', '/carecompass/app.js'],
+    ['/admin/PRIVATE.key', null],
+    ['/private/PRIVATE.txt', '/*.txt'],
+    ['/private/PRIVATE.dat', null],
+    ['/private/PRIVATE.geojson', '/*.geojson'],
+    ['https://PRIVATE.example/spectrumatlas/', null],
+    ['/carecompass/%2e%2e/PRIVATE.csv', null],
+    ['/spectrumatlas/terrestrial-on.columns.gz%3FPRIVATE', null],
+    ['/spectrumatlas%2fterrestrial-on.columns.gz', null],
+    ['/carecompass/%252FPRIVATE.js', null],
+    ['/carecompass/%5cPRIVATE.js', null],
+    ['/carecompass/%3FPRIVATE.js', null],
+    ['/carecompass/%23PRIVATE.js', null],
+    ['/PRIVATE?url=/carecompass/app.js', null],
+    ['/PRIVATE#/carecompass/app.js', null],
+  ]) {
+    for (const status of [200, 404]) {
+      const result = classify(path, 'PRIVATE/1.0 (https://example.org/GPTBot)', status);
+      assert.equal(result.file, expected);
+      assert.equal(result.family, null);
+      assert(!JSON.stringify(result).includes('PRIVATE'));
+    }
+  }
+});
+
+test('declared crawler labels are separate from verification or evidence of a person', () => {
+  for (const [agent, family] of [
+    ['Googlebot-Image/1.0', 'Googlebot'], ['bingbot/2.0', 'Bingbot'], ['ChatGPT-User/1.0', 'ChatGPT-User'],
+    ['Claude-SearchBot/1.0', 'Claude-SearchBot'], ['Amzn-SearchBot/1.0', 'Amzn-SearchBot'],
+    ['curl/8.4.2 (compatible; OAI-SearchBot/1.0)', 'OAI-SearchBot'], ['NewBot/3', 'Other crawler'],
+    ['Mozilla/5.0 (compatible; ShapBot/1.0)', 'ShapBot'], ['shapbot', 'ShapBot'],
+    ['URL https://example.org/ShapBot', null], ['ShapBotUser', null],
+    ['Go-http-client/1.1', 'Script'], ['HeadlessChrome/158.0', 'Headless browser'], ['CUBOT X20', null],
+    ['Mozilla/5.0 Chrome/158.0 Safari/537.36', null], ['https://example.org/Googlebot', null],
+    ['', null], [null, null],
+  ]) assert.equal(classify('/robots.txt', agent, 200).family, family, agent);
+});
+
+test('new products in the private agent vocabulary need a matching HTTP decision', () => {
+  const source = readFileSync(new URL('../cloudflare-visitor/agent-label.js', import.meta.url), 'utf8');
+  const products = source.split('\x60')[1].trim().split(/\s+/);
+  const unclassified = products.filter(name => !classify('/', name + '/1.0', 200).family);
+  assert.deepEqual(unclassified, ['Edge', 'Opera', 'SamsungBrowser', 'Firefox', 'Chromium', 'Chrome', 'Safari']);
+});

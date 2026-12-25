@@ -1,0 +1,47 @@
+# Proxied HTTP requests
+
+Cloudflare started serving coolcode.ca on December 25, 2026 at 07:09:07 UTC. This collector reads aggregate analytics after the request, outside the delivery path. It has no zone routes. It never changes how a tool loads or writes to the browser counter. A 404 qualifies by response status, even for a path nobody anticipated. The classifier helps describe that response. A category or an agent name cannot establish intent.
+
+## Read a spike
+
+Open **Admin → HTTP requests**, choose UTC dates and select a day. Rank hours, programs and tools by 404s. Expand a program to inspect tool totals. Under **Large files**, expand a watched file to see reported program names. File groups with an asterisk combine paths. A HEAD checks headers, a GET may return only part of a file, and bytes include response headers. HIT counts responses from cache. Other outcomes are not all origin downloads. **Data Drawer → HTTP requests** compares days separately from browser reports and GitHub repository traffic.
+
+Robot Watch imports the last 60 eligible UTC days through its existing six-hour job. Only closed days with a further 24-hour hold can appear. The public projection excludes groups below ten and small complements. Tool labels appear only for selected automated names. These are agent claims. The existing browser reports have separate network checks. Automated checks by the operator can appear in HTTP totals too.
+
+## Data boundaries
+
+* Scope covers external requests for coolcode.ca and www.coolcode.ca. Cloudflare calls these eyeball requests, including robots. Requests to other hosts, browser-local cache reads and direct origin traffic are out of scope.
+* The main source is httpRequestsAdaptiveGroups. Sampled estimates use the provider's counts and byte sums. Never multiply them by sample interval a second time. The built-in Analytics SQL fallback uses events.httpRequests, which lacks cache, country and method here. A limited day omits those fields until rebuilt. Neither source supplies the zone's ASN or referrer on this plan. Never infer a missing field from a separate browser observation.
+* We request no IP or query field. Raw paths and user agents are classified only in memory. Store approved tool slugs, known static file names or file groups, 404 categories, broad software labels, status, cache, country, method counts and byte totals. Never log provider responses. Hourly totals and UTC day summaries have no expiry. Older days remain readable in 93-day windows.
+* The first day starts at activation. Use an eight-minute ingestion delay, a two-minute alarm and smaller half-open windows for high cardinality. A full page is retried with a shorter interval. An unresolvable second stops progress rather than silently dropping traffic. A cursor and its replacement report commit together. Concurrent retries compare the previous cursor. A staged rich checkpoint protects an earlier breakdown while limited collection continues. A corrected full day replaces the limited version. Missing days remain gaps. Automatic recovery looks back 30 UTC days within the observed 31-day analytics retention.
+
+## Deployment and recovery
+
+The Worker is coolcode-edge-history. Upload worker.mjs as the entry module alongside collector.mjs, history.mjs, labels.mjs and inventory.mjs as JavaScript modules. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+
+1. Apply schema.sql to coolcode-reports. Its independent tables are edge_days, edge_repairs and edge_clock. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed records. Run its normal deployment and receipt checks after changing its source.
+2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
+3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
+4. Inspect the latest heartbeat and cursor privately in D1. A healthy zone collection reports zone. A limited or no_secret result means the SQL fallback is in use. Check permissions for permission or http_403. Check the source query and bindings for fields or sql_failed. Never repair by clearing an existing day. Repeated alarms resume at the stored boundary.
+
+```sql
+SELECT datetime(tick_ms/1000,'unixepoch'),result FROM edge_clock;
+SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed)
+FROM edge_days ORDER BY day DESC LIMIT 5;
+```
+
+Monitor database size against the plan limit. Before capacity is reached, export and verify older summaries privately and migrate to a larger store. No scheduled purge exists. Retain the release projection for the Robot Watch import horizon. Keep private data out of public repositories.
+
+## Changes and checks
+
+Run these commands at the site root. Regenerate after changing the catalogue, missing-page logic, recognized browser agents, shared assets or reviewed file inventory. Ship the collector before the UI. Keep prior file labels when adding compact alternatives. New public program names need a corresponding Robot Watch importer review.
+
+```sh
+python3 services/cloudflare-edge/generate_inventory.py
+python3 services/cloudflare-edge/generate_inventory.py --check
+node --test tests/cloudflare-edge.test.mjs tests/admin-edge.test.mjs
+python3 scripts/check_integration.py
+python3 scripts/build.py
+python3 scripts/check_integration.py --built --deployment
+python3 scripts/check_live_registry.py
+```
