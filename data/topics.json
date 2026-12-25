@@ -2373,6 +2373,13 @@
       },
       {
         "tool": "rinkweather",
+        "selection": "?ice=2015-02-21.2025-02-21#ice-days",
+        "label": "Same date, same high. Were the same rinks open?",
+        "help": "Montréal-Trudeau recorded a high of −7.6°C on February 21 in both 2015 and 2025. Compare the same 148 rinks, then show just the ones whose reports changed.",
+        "preview": "rink-twins"
+      },
+      {
+        "tool": "rinkweather",
         "label": "How many days did your rink open?",
         "help": "Compare two Montréal outdoor rinks, day by day. Move the temperature cutoff to see how often each reported opening on warmer days."
       },
@@ -3500,6 +3507,13 @@
       },
       {
         "tool": "dawnchorus",
+        "selection": "?turn=BC.NS.BCCH.WTSP&period=long#opposites",
+        "label": "Which bird gained ground where chickadees declined?",
+        "help": "From 1970 to 2024, Black-capped Chickadees became less common on B.C. survey routes and more common in Nova Scotia. Check the White-throated Sparrow, then switch to the last ten years of the survey.",
+        "preview": "bird-reversal"
+      },
+      {
+        "tool": "dawnchorus",
         "label": "Does a Song Sparrow sound different on each coast?",
         "help": "Pick Song Sparrow and play a recording from each coast. Compare recording dates and try another pair from the same month. Clear the two-coast filter to include birds recorded on just one side.",
         "preview": "dawnchorus"
@@ -3680,6 +3694,13 @@
           "slug": "comox-herring-three-beaches",
           "label": "Three Comox herring walks and two ways to date a spawn"
         }
+      },
+      {
+        "tool": "shipwrecks",
+        "selection": "?log=erg&entry=5#logbook",
+        "label": "How did one Halifax tug sink three times?",
+        "help": "The tug was called Sambro when it sank in the Halifax Explosion. Follow it through two recoveries and a new name, Erg, to find out why the final two records are only 49 days apart.",
+        "preview": "three-sinkings"
       },
       {
         "tool": "shipwrecks",
@@ -4926,6 +4947,13 @@
         "label": "Which Winamp skins mentioned your favourite bands?",
         "help": "Search 106,369 records for Metallica and Linkin Park. Pick an archive year or open the original design records.",
         "selection": "#a=Metallica&b=Linkin+Park"
+      },
+      {
+        "tool": "charttimemachine",
+        "selection": "#titles=1985-08-24&week=9",
+        "label": "Who took The Power of Love to No. 1 the fastest?",
+        "help": "Huey Lewis and the News, Jennifer Rush and Céline Dion all topped Canada’s RPM singles chart with that title. Follow their first 13 chart weeks and see which two sang the same song.",
+        "preview": "three-titles"
       }
     ]
   },
@@ -5521,6 +5549,13 @@
         "label": "Which beach drew the biggest crowd?",
         "help": "Pick a Nova Scotia beach and guess its rank. In 2023 Martinique ranked third with a count of 12,035. Slide back to see earlier summers. Repeat visitors can count more than once.",
         "selection": "#crowds"
+      },
+      {
+        "tool": "parkvisits",
+        "selection": "?tie=atlantic&at=2012-13#near-ties",
+        "label": "Could two historic sites finish just one visit apart?",
+        "help": "Grand-Pré in Nova Scotia and L’Anse aux Meadows in Newfoundland almost tied in 2012–13. Try the years on either side, then see what happened to two historic ships.",
+        "preview": "one-visit"
       }
     ]
   },

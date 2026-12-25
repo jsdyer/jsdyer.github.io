@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Canadian records in pairs and sequences
+
+Use the loaded examples at their linked dates. Capture full controls, units and results. Keep the credit for each source with its preview.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| bird-reversal | 1134 | `#opposites` | 1970–2024, B.C. and Nova Scotia. Chickadee −1.04% and +2.46%, sparrow +2.48% and −2.43% per year |
+| one-visit | 1120 | `#near-ties` | 2012–13. Grand-Pré 24,249 visits and L’Anse aux Meadows 24,248 visits |
+| three-sinkings | 1140 | `#logbook` | Erg, last timeline entry selected. July 6 to August 24, 1943, 49 days |
+| rink-twins | 1100 | `#ice-days` | February 21, 2015 and 2025. Montréal-Trudeau airport high −7.6°C, 108 and 148 open of 148 rink labels |
+| three-titles | 1100 | `#titles` | The Power of Love. Week nine of each chart run. Huey Lewis and the News at No. 1, Jennifer Rush at No. 19, Céline Dion at No. 2 |
+
 ## Matching records
 
 Capture the linked example with both records and the controls visible. Keep the source credit with each preview.

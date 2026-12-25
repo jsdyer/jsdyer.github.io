@@ -285,6 +285,19 @@ PREVIEW_CREDITS = {
     'gateclock': 'Illustrative times entered in the CoolCode calculator.',
     'ns-ferries': 'Crown copyright © Government of Nova Scotia. Independent comparison by CoolCode.',
     **OBSERVATION_CREDITS, **FULL_NOTICES,
+    'bird-reversal': ('Environment and Climate Change Canada, Smith et al. (2026), '
+                      '<a href="https://doi.org/10.18164/2422905c-2d82-4035-8217-252f62823a6e">Canadian Breeding Bird Survey trends</a>, '
+                      'version 2024. ' + OGL_CANADA),
+    'one-visit': ('Parks Canada, <a href="https://open.canada.ca/data/en/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb">'
+                  'attendance from 2001–02 to 2018–19</a>. ' + OGL_CANADA),
+    'three-sinkings': ('Maritime Museum of the Atlantic, <a href="https://news.novascotia.ca/en/2003/11/13/new-shipwreck-display-opens-maritime-museum">'
+                        'the story of Erg</a>. Contains information licensed under the '
+                        '<a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>.'),
+    'rink-twins': ('Adapted from Ville de Montréal, <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-patinoires-historique">'
+                   'Patinoires</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ' + FULL_NOTICES['buoybench']),
+    'three-titles': ('RPM chart positions from <a href="https://archive.org/details/rpm_dataset">RPMD scans</a>, Library and Archives Canada. '
+                     'Adapted <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_in_Canada">annual lists by Wikipedia contributors</a>, '
+                     '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.'),
     'same-wind': FULL_NOTICES['buoybench'],
     'frost-gap': FULL_NOTICES['buoybench'],
     'langley-trains': 'Transport Canada, <a href="https://tc.canada.ca/en/rail-transportation/grade-crossings/grade-crossings-inventory">2023 Grade Crossings Inventory</a>. ' + OGL_CANADA,
