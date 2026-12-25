@@ -103,11 +103,13 @@ test('names retain each observed category, security events and errors never infl
   assert.equal(s.verification.byAgent.find(r=>r.family==='SampleCrawler'&&r.category==='Unclassified').requests,4);
   assert.equal(s.firewall.count,22);
   assert.equal(s.responses.count,14);
+  assert.equal(s.responses.behind,true);
   const model=drawerHttp(data,[{id:'planetpapers',title:'Planet Papers'}]);
   const chart=id=>model.charts.find(c=>c.id==='http-'+id);
   const choice=(id,group)=>chart(id).choices.find(c=>c.id==='http-'+id+'-'+group);
   assert.deepEqual(chart('verification').rows.map(r=>r.value),[3,null,3]);
   assert.match(chart('firewall').insight,/07:30:00|07:30/);
+  assert.match(chart('firewall').insight,/ends earlier than the HTTP totals/);
   assert.deepEqual(choice('firewall','networks').rows,[{label:'AS64500',value:18},{label:'Unknown network',value:4}]);
   assert.equal(choice('responses','tools').rows[0].label,'Planet Papers');
   assert.equal(choice('responses','kinds').unit,'error responses');

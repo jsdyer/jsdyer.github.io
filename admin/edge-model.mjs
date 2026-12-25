@@ -157,7 +157,8 @@ function collect(rows,key) {
   const {unit,groups}=evidence[key];
   const report={count:total(captures,unit),first:captures[0].from,last:captures.at(-1).until,
     gaps:rows.length-days.length,partial:days.filter(r=>dailyPoint(r,key).partial).length,
-    sampled:captures.some(r=>r.sampled)};
+    sampled:captures.some(r=>r.sampled),
+    behind:days.some(r=>Date.parse(r[key].until)<Date.parse(r.until))};
   for (const [field,[,id]] of Object.entries(groups)) {
     report[field]=combine(captures,field,id,[unit]).sort((a,b)=>b[unit]-a[unit]);
   }
@@ -181,7 +182,7 @@ export function evidenceCoverage(report,key) {
   if (report.partial) notes.push(number(report.partial)+' partial '+(report.partial===1?'day':'days'));
   if (report.gaps) notes.push(number(report.gaps)+' '+(report.gaps===1?'day':'days')+' without a capture');
   if (report.sampled) notes.push(key==='firewall'?'observed events only':'estimated requests');
-  return notes.join(' · ')+'.';
+  return notes.join(' · ')+'.'+(report.behind?' This report ends earlier than the HTTP totals for at least one day.':'');
 }
 
 export function summarize(rows) {

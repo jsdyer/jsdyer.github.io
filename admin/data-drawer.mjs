@@ -86,7 +86,8 @@ function timeline(parent, {rows, unit, type, id, line:trend, milestones=[]}) {
     index = Math.max(0,Math.min(last,i));
     slider.value=String(index);
     const row = rows[index];
-    current.textContent=row.value===null?'No capture':number(row.value)+' '+unit;
+    const labelUnit=row.value===1 && ['requests','error responses','events'].includes(unit)?unit.slice(0,-1):unit;
+    current.textContent=row.value===null?'No capture':number(row.value)+' '+labelUnit;
     pointer.hidden=row.value===null;
     pin.disabled=row.value===null && pinned===null;
     label.textContent=stamp(index)+(share?' · '+number(row.value*100/max)+'%':'');
