@@ -31640,7 +31640,7 @@
   {
     "id": "mintmarks",
     "title": "Mint Marks",
-    "description": "Pick a coin and a year. See how many Canada made, compare nearby years and try a pocket change quiz.",
+    "description": "Flip the tray from coin counts to face value. Guess the share of each coin and explore Canadian mintages by year.",
     "category": "money",
     "tags": [
       "numismatics",
@@ -31652,7 +31652,11 @@
       "mintage",
       "Numista",
       "loonie",
-      "toonie"
+      "toonie",
+      "face value",
+      "coin tray",
+      "pocket change",
+      "Royal Canadian Mint"
     ],
     "icon": "wallet",
     "url": "/mintmarks/",
@@ -31661,13 +31665,18 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Selected Royal Canadian Mint circulation figures, checked December 9, 2026. Optional searches use Numista on request."
+      "detail": "Selected Royal Canadian Mint circulation counts for 1908–2024, checked December 24, 2026. Optional Numista searches run on request."
     },
     "readme": {
-      "note": "Compare the 1991 quarter with 1990 and 1992, the first loonie in 1987 or the first toonie in 1996. The selected Mint circulation totals are independent of the live search quota. Type any year in the separate Numista search. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin."
+      "note": "Pick the 1997 toonie and guess its share of every $100. Flip between the number of coins and their face value, then try the penny in the same year. Open the Mint figures to see the exact totals and the source for each denomination. Look up a coin to compare two years or search Numista separately."
     },
-    "task_label": "Look up a Canadian coin by year",
-    "sync_manifest": true
+    "task_label": "How much of the money came from toonies?",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Royal Canadian Mint circulation counts and face values for six selected denominations, 1908–2024",
+      "file": "mintages.csv",
+      "format": "CSV"
+    }
   },
   {
     "id": "stampshelf",
@@ -35479,7 +35488,7 @@
   {
     "id": "starlisten",
     "title": "Star Listen",
-    "description": "Pick a target on the radio sky. Explore telescope pointings, event frequencies and the travel time of a hypothetical reply.",
+    "description": "Could a radio reply from Vega reach you by age 50? Send a pretend message at birth, then explore the real telescope logs.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -35490,7 +35499,11 @@
       "Milky Way",
       "Parkes",
       "Green Bank",
-      "Proxima Centauri"
+      "Proxima Centauri",
+      "Vega",
+      "birthday",
+      "light years",
+      "radio travel time"
     ],
     "icon": "sparkles",
     "url": "/starlisten/",
@@ -35503,9 +35516,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select ProxCen for 24 Parkes entries. At 1.3 parsecs, an immediate reply takes about 8.5 years for the round trip. Try GJ699 to compare event groups with pointings. The paper reports zero candidates after interference screening. Pick HIP105932 to see 64 groups. Choose a frequency bar to open the original group numbers. Use the map or keyboard-accessible list to switch positions."
+      "note": "Try Vega at age 50, then move the slider ahead one year. The simulated reply crosses between birthdays. Open the timing list to see which targets could have replied. In Telescope logs, pick HIP105932 for 64 event groups and select a bar to inspect the original rows. The study found zero candidates after screening."
     },
-    "task_label": "Explore Radio Telescope Observations by Star",
+    "task_label": "Would a reply from Vega reach you by your 50th birthday?",
     "dataset": {
       "title": "Breakthrough Listen target labels, pointings and radio event groups from the 2019 release",
       "file": "data/targets.json",
@@ -36176,7 +36189,7 @@
   {
     "id": "firstonline",
     "title": "First Online",
-    "description": "Compare what Canadians did online in 2003 by region or age. See how dial-up and broadband households used the Internet from 2001 to 2003.",
+    "description": "Fax or cellphone? Guess which Canadians used more in 2003 on a retro map. Compare Internet habits by age, region and connection speed.",
     "category": "explorers",
     "tags": [
       "Internet history",
@@ -36186,7 +36199,14 @@
       "online games",
       "CD-ROM",
       "chat rooms",
-      "home Internet"
+      "home Internet",
+      "dial-up",
+      "broadband",
+      "fax",
+      "cellphones",
+      "device game",
+      "2003",
+      "technology history"
     ],
     "icon": "mail",
     "url": "/firstonline/",
@@ -36199,9 +36219,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Nova Scotia with British Columbia for saving music, then switch to email. The higher estimate changes sides. Try Dial-up vs broadband to compare online purchases in 2003. High-use dial-up households reported more buying than low-use broadband households. Choose Both high use and the order reverses. Household results cover 2001–03 and are separate from the individual surveys."
+      "note": "Pick fax or cellphone in Nunavut in 2003, then reveal Canada. Fax use led in all three territories and cellphone use led in all ten provinces. Pick another matchup or compare the selected device with the national estimate. Open Survey explorer to see music, email and the separate dial-up and broadband household surveys."
     },
-    "task_label": "Explore Canadian Internet Use and Compare Dial-Up with Broadband",
+    "task_label": "Where did fax machines beat cellphones in 2003?",
     "dataset": {
       "title": "Statistics Canada historical computer access and Internet use survey tables",
       "file": "data/survey.json",
@@ -37720,7 +37740,7 @@
   {
     "id": "tenancyclock",
     "title": "Tenancy Clock",
-    "description": "How long do Ontario tenants and landlords wait for a first hearing? Compare application types and explore monthly counts of published orders.",
+    "description": "How long did Ontario renters wait for a repair hearing? Flip through the calendar, compare issues and explore published order counts.",
     "category": "places",
     "tags": [
       "Ontario",
@@ -37732,7 +37752,12 @@
       "rent",
       "arrears",
       "tribunal",
-      "orders"
+      "orders",
+      "maintenance",
+      "repairs",
+      "wait times",
+      "calendar",
+      "first hearing"
     ],
     "icon": "calendar-days",
     "url": "/tenancyclock/",
@@ -37757,14 +37782,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records."
+      "note": "Guess the average wait for a repair hearing in Ontario after a 449.66-day wait in July–September 2023. Each full page represents 30 days. Pick Change issue or dates to try other quarters, then Compare issues for a side-by-side look at rent and repairs. Final orders are a separate count of published records."
     },
     "dataset": {
       "title": "Tenancy Clock — Tribunals Ontario publishes time to first hearing. Ontario’s LTB catalogue lists final orders separately",
       "file": "data.json",
       "format": "JSON"
     },
-    "task_label": "How long is the wait for a first tenancy hearing?"
+    "task_label": "How long did tenants wait for a repair hearing?"
   },
   {
     "id": "whalegrid",

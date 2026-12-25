@@ -233,6 +233,10 @@ PREVIEW_CREDITS = {
                   'Cruise Line Agencies of Alaska schedules for the 2027 season. Calls can change.'),
     'starlisten': ('Breakthrough Listen, <a href="https://seti.berkeley.edu/listen2019/opendata.html">'
                    '2019 data release</a>. The round trip assumes an immediate reply.'),
+    'faxmap': 'Adapted from Statistics Canada, Adult Literacy and Life Skills Survey, 2003, Table 6. ' + OGL_CANADA,
+    'cointray': 'Source · Royal Canadian Mint circulation figures for six denominations, 1997.',
+    'birthdayradio': ('Breakthrough Listen, <a href="https://seti.berkeley.edu/listen2019/opendata.html">'
+                      '2019 data release</a>. Simulated return time using the distance in Table 2.'),
     'potholerace': 'City of Edmonton, monthly pothole claims, 2010–2014.',
     'debtgame': 'Public Accounts of Canada, 2025–26 debt decisions, all three approval columns. ' + OGL_CANADA,
     'evreceipts': 'Transport Canada, November 2026 EVAP requests, by recipient region. ' + OGL_CANADA,

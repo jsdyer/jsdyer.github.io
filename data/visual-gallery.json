@@ -4858,7 +4858,7 @@
       "id": "mintmarks",
       "group": "money",
       "kind": "compare",
-      "href": "/mintmarks/",
+      "href": "/mintmarks/?coin=25&year=1991&vs=1992",
       "image": "mintmarks.webp",
       "project": "Mint Marks",
       "title": "How unusual was the 1991 Canadian quarter?",
@@ -5734,13 +5734,13 @@
       "id": "tenancyclock",
       "group": "public-records",
       "kind": "time",
-      "href": "/tenancyclock/",
+      "href": "/tenancyclock/#form=T6&from=2023-07&to=2026-04&view=answer",
       "image": "tenancyclock.webp",
       "project": "Tenancy Clock",
-      "title": "How long is the wait for a rental hearing?",
-      "description": "Compare Ontario’s average time to a first hearing for repairs and unpaid rent. Choose a quarter or try a different type of application.",
-      "action": "Compare hearing waits",
-      "alt": "Two lines track Ontario hearing waits from early 2023 to spring 2026. The repairs line peaks at about 450 days before declining."
+      "title": "How long did tenants wait for a repair hearing?",
+      "description": "Flip through Ontario’s quarterly averages for maintenance and repair applications. Compare two periods or change the issue to see a different wait.",
+      "action": "Flip the calendar",
+      "alt": "The average time from processing a T6 application to a first hearing fell from 449.66 days in July–September 2023 to 171.7 days in April–June 2026."
     },
     {
       "id": "whalegrid",
@@ -6089,6 +6089,42 @@
       "action": "Play the $100 game",
       "alt": "Of 100 folders, 74 light up for remissions. One of 100 coins lights up for $0.87 out of every $100, rounded to the nearest dollar.",
       "title": "What did 74 in 100 debt cases mean in dollars?"
+    },
+    {
+      "id": "faxmap",
+      "group": "internet",
+      "kind": "compare",
+      "image": "faxmap.webp",
+      "project": "First Online",
+      "href": "/firstonline/#map=NU&pair=fax-mobile&mode=all",
+      "description": "Guess the more popular device in Nunavut. Colour the map with your guesses or switch to bank machines and calculators.",
+      "action": "Explore the map",
+      "alt": "Fax use in Nunavut reached 46.4% and cellphone use reached 16.5%. Fax led in all three territories.",
+      "title": "Where did fax machines beat cellphones in 2003?"
+    },
+    {
+      "id": "birthdayradio",
+      "group": "sky",
+      "kind": "model",
+      "image": "birthdayradio.webp",
+      "project": "Star Listen",
+      "href": "/starlisten/#radio=50&target=HIP91262&view=answer",
+      "description": "Send an imaginary birthday message. Watch the signal travel at light speed, change the age and find the targets close enough for a reply.",
+      "action": "Send a signal",
+      "alt": "A signal takes 25.3 years to reach Vega. At age 50 the reply is still on its way. The full trip takes 50.6 years.",
+      "title": "Would a reply from Vega reach you by your 50th birthday?"
+    },
+    {
+      "id": "cointray",
+      "group": "money",
+      "kind": "compare",
+      "image": "cointray.webp",
+      "project": "Mint Marks",
+      "href": "/mintmarks/?tray=1997&coin=200&view=answer",
+      "description": "Flip the 1997 coin tray from pieces to face value. Try another year or open the six mintages to check the arithmetic.",
+      "action": "Flip the tray",
+      "alt": "Toonies accounted for 2.66% of the coins in the six featured 1997 mintages and 75.19% of their combined face value.",
+      "title": "How much of the money came from toonies?"
     }
   ]
 }

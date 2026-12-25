@@ -37,14 +37,18 @@
 [data-tool="streetworkdiary"] .scene { background:#ffdfab }
 [data-tool="crownlosses"] .scene { background:#c7efcd }
 [data-tool="evreceipts"] .scene { background:#c8dbff }
-#sets { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.48rem; margin-bottom:.65rem }
+[data-tool="firstonline"] .scene { background:#a8f2df }
+[data-tool="mintmarks"] .scene { background:#ffe6a8 }
+[data-tool="starlisten"] .scene { background:#182852 }
+[data-tool="tenancyclock"] .scene { background:#d8d4fe }
+#sets { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.48rem; margin-bottom:.65rem }
 #main #sets button { background:white; color:#20312b; font-size:.91rem; padding:.5rem .18rem }
 #sets span { display:block; font-size:.84rem }
 #main #sets [aria-pressed="true"],#main #other-set { color:#20312b; background:#ccf599 }
 #sets [aria-pressed="true"]::before { content:"✓ " }
 #other-set { margin-top:.7rem }
 @media(max-width:1040px) {
-  #sets { gap:.3rem }
+  #sets { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.3rem }
   #main #sets button { flex:1; padding:.32rem .12rem; font-size:.82rem }
   #sets span { font-size:clamp(.70rem,1.72vw,.81rem) }
 }
@@ -84,8 +88,8 @@
 .more { font-size:.94rem; margin:1.25rem 0 0 }
 @media(max-width:640px) {
   .invitation p { font-size:.96rem }
-  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"]) .choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"]) button { font-size:clamp(.8rem,3.6vw,.98rem); height:100%; padding:.34rem .14rem; text-align:center }
+  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"]) .choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"]) button { font-size:clamp(.8rem,3.6vw,.98rem); height:100%; padding:.34rem .14rem; text-align:center }
   #main .playing .round[data-tool="aircheckdiary"] .choices { grid-template-columns:1fr 1.38fr .87fr }
   #main .playing .round:is([data-tool="channelbooks"],[data-tool="droughtclock"]) .choices { grid-template-columns:repeat(2,minmax(0,1fr)) }
   #main .playing .round:is([data-tool="channelbooks"],[data-tool="droughtclock"]) button { height:100%; padding:.34rem .14rem; text-align:center }

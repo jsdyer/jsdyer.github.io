@@ -45,6 +45,8 @@ def check_sampler(browser, base):
                  ('brandtrail', 2, 'Videotron'), ('arrivalclock', 1, '1,595')]),
             (7, [('whalegrid', 2, 'four announced'), ('streetworkdiary', 1, '624 claims'),
                  ('crownlosses', 0, '7,830,198'), ('evreceipts', 2, '568 lease requests')]),
+            (8, [('firstonline', 2, '46.4%'), ('mintmarks', 0, '16,942,000 toonies'),
+                 ('starlisten', 1, '50.6 years'), ('tenancyclock', 1, '171.7 days')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -55,7 +57,7 @@ def check_sampler(browser, base):
                     "(answers) => answers.every(b => b.scrollWidth <= b.clientWidth + 1)")
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
-                marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary'} else '#'
+                marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks'} else '#'
                 assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/' + marker)
                 assert active.locator('small a').get_attribute('href').startswith('https://')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

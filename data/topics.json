@@ -3039,6 +3039,13 @@
       },
       {
         "tool": "firstonline",
+        "preview": "faxmap",
+        "label": "Where did fax machines beat cellphones in 2003?",
+        "help": "Guess the more popular device in Nunavut. Colour the map with your guesses or switch to bank machines and calculators.",
+        "selection": "#map=NU&pair=fax-mobile&mode=all"
+      },
+      {
+        "tool": "firstonline",
         "label": "Where did more Internet users save music in 2003, Nova Scotia or BC?",
         "help": "Compare the share of Internet users who obtained or saved music in a typical month. Switch to email to see how the comparison changes.",
         "selection": "#activity=music&left=NS&right=BC"
@@ -3779,6 +3786,13 @@
         "label": "Will the Moon be up when Andromeda is highest?",
         "help": "Follow Andromeda over Halifax on the night of December 19, 2026. Jump to its highest plotted point and check the Moon’s altitude and the shading for astronomical darkness.",
         "preview": "nightfinder"
+      },
+      {
+        "tool": "starlisten",
+        "preview": "birthdayradio",
+        "label": "Would a reply from Vega reach you by your 50th birthday?",
+        "help": "Send an imaginary birthday message. Watch the signal travel at light speed, change the age and find the targets close enough for a reply.",
+        "selection": "#radio=50&target=HIP91262&view=answer"
       },
       {
         "tool": "starlisten",
@@ -5035,9 +5049,17 @@
       },
       {
         "tool": "mintmarks",
+        "preview": "cointray",
+        "label": "How much of the money came from toonies?",
+        "help": "Flip the 1997 coin tray from pieces to face value. Try another year or open the six mintages to check the arithmetic.",
+        "selection": "?tray=1997&coin=200&view=answer"
+      },
+      {
+        "tool": "mintmarks",
         "label": "How unusual was the 1991 Canadian quarter?",
         "help": "Choose the quarter and select 1991. Compare the totals for 1990 and 1992, then look at another denomination in 1991. Production figures alone cannot tell you what a coin is worth.",
-        "preview": "mintmarks"
+        "preview": "mintmarks",
+        "selection": "?coin=25&year=1991&vs=1992"
       },
       {
         "tool": "stampshelf",
@@ -5728,9 +5750,10 @@
       },
       {
         "tool": "tenancyclock",
-        "label": "How long is the wait for a first tenancy hearing?",
-        "help": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records.",
-        "preview": "tenancyclock"
+        "label": "How long did tenants wait for a repair hearing?",
+        "help": "Flip through Ontario’s quarterly averages for maintenance and repair applications. Compare two periods or change the issue to see a different wait.",
+        "preview": "tenancyclock",
+        "selection": "#form=T6&from=2023-07&to=2026-04&view=answer"
       },
       {
         "tool": "whalegrid",
@@ -6471,6 +6494,82 @@
           "url": "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv",
           "link": "Race the cars in EV Receipts"
         }
+      },
+      {
+        "tool": "firstonline",
+        "label": "Cellphones beat fax machines in every province in 2003. In how many territories did fax use lead?",
+        "selection": "#map=NU&pair=fax-mobile&mode=all",
+        "help": "All three territories. In Nunavut, 46.4% reported using a fax in a typical month and 16.5% used a cellphone. Respondents aged 16–65 could report both. Pick another tile to check Yukon or the Northwest Territories.",
+        "round": {
+          "category": "Back in 2003",
+          "choices": [
+            "None",
+            "One",
+            "All three"
+          ],
+          "answer": 2,
+          "source": "Statistics Canada · Adult Literacy and Life Skills Survey · 2003 · Table 6",
+          "download": "Device use by region",
+          "url": "https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/tbl/tbl6-eng.htm",
+          "link": "Reveal Canada in First Online"
+        }
+      },
+      {
+        "tool": "mintmarks",
+        "label": "Toonies made up under 3% of the coins in six 1997 mintages. How much of every $100 in face value came from toonies?",
+        "selection": "?tray=1997&coin=200&view=answer",
+        "help": "About $75. The Mint made 16,942,000 toonies, worth $33,884,000 of the $45,062,980 in this selection. The tray covers pennies, nickels, dimes, quarters, loonies and toonies. It measures production, so it can’t tell you what’s in a pocket today.",
+        "round": {
+          "category": "Pocket change",
+          "choices": [
+            "$75",
+            "$3",
+            "$34"
+          ],
+          "answer": 0,
+          "source": "Royal Canadian Mint · 1997 circulation figures · Six denominations linked in Mint Marks",
+          "download": "Toonie mintages",
+          "url": "https://www.mint.ca/en/discover/canadian-circulation/2-dollars",
+          "link": "Flip the tray in Mint Marks"
+        }
+      },
+      {
+        "tool": "starlisten",
+        "label": "Send a radio message to Vega at birth. If someone replied instantly, how old would you be when the reply reached Earth?",
+        "selection": "#radio=50&target=HIP91262&view=answer",
+        "help": "About 50.6 years old. The study lists Vega at 7.75 parsecs, about 25.3 light-years each way. A reply would miss your 50th birthday by about seven months. This is a simulation using a telescope catalogue.",
+        "round": {
+          "category": "Birthday radio",
+          "choices": [
+            "8.5 years",
+            "50.6 years",
+            "25.3 years"
+          ],
+          "answer": 1,
+          "source": "Breakthrough Listen · 2019 · Table 2, page 35 · HIP91262",
+          "download": "Target tables (PDF)",
+          "url": "https://seti.berkeley.edu/listen2019/listen2019_tables.pdf#page=35",
+          "link": "Replay the signal in Star Listen"
+        }
+      },
+      {
+        "tool": "tenancyclock",
+        "label": "Ontario repair applications averaged 450 days to a first hearing in July–September 2023. What was the average in April–June 2026?",
+        "selection": "#form=T6&from=2023-07&to=2026-04&view=answer",
+        "help": "The average fell from 449.66 to 171.7 days, about 40 weeks shorter. The clock starts when the application is processed and stops at the first hearing. These quarterly averages can’t predict an individual hearing date.",
+        "round": {
+          "category": "Waiting for repairs",
+          "choices": [
+            "49.5 days",
+            "171.7 days",
+            "306.2 days"
+          ],
+          "answer": 1,
+          "source": "Tribunals Ontario · Average Days to First Hearing · Maintenance and repairs · T6",
+          "download": "Hearing workbooks",
+          "url": "https://tribunalsontario.ca/en/about/open-data/",
+          "link": "Flip the calendar in Tenancy Clock"
+        }
       }
     ],
     "sets": [
@@ -6480,7 +6579,8 @@
       "Daily life",
       "Flights & TV",
       "Sea & city",
-      "Whales & EVs"
+      "Whales & EVs",
+      "Fax & stars"
     ]
   }
 }
