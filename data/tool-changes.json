@@ -240,7 +240,7 @@
   "borderpulse": {
     "date": "2026-12-24",
     "path": "scripts/build.py",
-    "through": "84ae57cc878a610e27f33fd3c26f9095c001c77a",
+    "through": "35e466b61428f038ab8cb930fab345697f59767e",
     "url": "https://github.com/jsdyer/borderpulse/commit/a0beb66105bc661e64262a24f3adab29bdefcbe0"
   },
   "brandtrail": {
@@ -604,10 +604,9 @@
     "url": "https://github.com/jsdyer/crtcfile/commit/27a9688e8a0d98967f103efae092434ad1c72d2f"
   },
   "datadrawer": {
-    "date": "2026-12-24",
-    "path": "web/app.mjs",
-    "through": "b1ba5a8ab9b30654e0a15400aa429ac1ad31ccbe",
-    "url": "https://github.com/jsdyer/datadrawer/commit/c554d8589a3c3342fd43a7084d6d04d44a8859a8"
+    "date": "2026-12-25",
+    "path": "web/check-model.mjs",
+    "url": "https://github.com/jsdyer/datadrawer/commit/c0e2525319eb7f121012cfcd00fb334d7dde45d3"
   },
   "datasetdiff": {
     "date": "2026-12-20",
@@ -1923,9 +1922,9 @@
     "url": "https://github.com/jsdyer/radarscenes/commit/6274233182a02c65e50c5ac9b5d1fe05cd75c386"
   },
   "radarscope": {
-    "date": "2026-12-21",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/radarscope/commit/8b08a7c1a49b7606a286cb2ce17bb3c9778878bf"
+    "date": "2026-12-25",
+    "path": "scripts/collect.py",
+    "url": "https://github.com/jsdyer/radarscope/commit/3e3eab30de8d457dd142e94c5732accd3630cc27"
   },
   "radioid": {
     "date": "2026-12-20",
@@ -2074,8 +2073,8 @@
   },
   "robotwatch": {
     "date": "2026-12-25",
-    "path": "scripts/refresh.py",
-    "url": "https://github.com/jsdyer/robotwatch/commit/9d8f588b5ec7e026ef1a315f05a414e0f4864aa6"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/robotwatch/commit/1eb6e6b1d58ddce5f43a85ffe4e83fbe251d7517"
   },
   "routearchaeologist": {
     "date": "2026-12-12",
@@ -2488,6 +2487,7 @@
   "tidereceipt": {
     "date": "2026-12-20",
     "path": "web/app.mjs",
+    "through": "ece59738e59051a1dc22a69ec1141ff427625f3a",
     "url": "https://github.com/jsdyer/tidereceipt/commit/af7dbe2f3de01509795b23320714d114ce9165d5"
   },
   "timefold": {
@@ -2564,7 +2564,7 @@
   "translink": {
     "date": "2026-12-23",
     "path": "scripts/network.py",
-    "through": "96ad2668c72bfec3a7420718291c35ce09ffb66f",
+    "through": "5b8a52a91ac5354e597d7ec95b8943caaee12141",
     "url": "https://github.com/jsdyer/translink/commit/da6d6b6a116be8a27572b933682ee26ced8fcfcf"
   },
   "trawldeck": {
