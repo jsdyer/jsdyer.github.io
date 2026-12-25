@@ -116,11 +116,26 @@ def rinks(d):
 
 
 def road_reference(d):
-    a, b = d['latest_winter'].split('–')
-    end = int(a)+1
-    return (str(end)[-2:]==b and str(end) in urlsplit(d['pdf']).path
-            and urlsplit(d['pdf']).netloc==urlsplit(d['index']).netloc=='www.inf.gov.nt.ca'
-            and date.fromisoformat(d['updated']) <= date.fromisoformat(d['checked_at']))
+    from import_checks import count, digest
+    start, suffix = d['latest_winter'].split('–')
+    end = int(start) + 1
+    checked = date.fromisoformat(d['checked_at'])
+    index = urlsplit(d['index'])
+    if not re.fullmatch(r'\d{4}', start) or str(end)[-2:] != suffix or index.scheme != 'https':
+        return False
+    # Older captures refer to the Infrastructure PDF. The current reference
+    # is a dated GNWT workbook with a separately published JSON extract.
+    if 'workbook' not in d:
+        pdf = urlsplit(d['pdf'])
+        return (pdf.scheme == 'https' and pdf.netloc == index.netloc == 'www.inf.gov.nt.ca'
+                and str(end) in pdf.path and date.fromisoformat(d['updated']) <= checked)
+    workbook = urlsplit(d['workbook'])
+    issued = date.fromisoformat(d['issued'])
+    return ('pdf' not in d and workbook.scheme == 'https' and workbook.netloc == index.netloc == 'gnwt.ca'
+            and workbook.path.endswith('.xlsx') and str(issued.year) in workbook.path
+            and 0 < count(d['first']) <= count(d['last']) == int(start)
+            and end <= issued.year and issued <= checked
+            and d['archive'] == f'infrastructure-{issued}.json' and digest(d['sha256']))
 
 
 def rolling(doc):
@@ -328,7 +343,7 @@ CHECKS = {
     'meetbytime/status.json': ('Halifax service dates, trips and minimum stop calls', transit_feed),
     'servicepromise/status.json': ('service and standard file identities, fiscal years and coverage limits', promise),
     'rinkweather/data/status.json': ('rink date range and weather station handoff', rinks),
-    'winterroadcalendar/data/reference-status.json': ('winter season, government PDF year and date of issue', road_reference),
+    'winterroadcalendar/data/reference-status.json': ('winter season, GNWT source edition and date of issue', road_reference),
     'orbitalcensus/data/index.json': ('orbital catalogue snapshots, file IDs and selected records',
         lambda d: d['schema']=='coolcode.orbitalcensus.v1' and rolling(d)),
     'chargegaps/data/index.json': ('charging station snapshots, source commits and file dates',

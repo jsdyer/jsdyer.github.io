@@ -103,6 +103,19 @@ class Records(unittest.TestCase):
                    dict(index=base,pdf=base+'2026.pdf',latest_winter='2025–26',updated=DAY,checked_at=DAY),
                    latest_winter='2024–25')
 
+    def test_winter_workbook_edition_and_archive(self):
+        base = 'https://gnwt.ca/'
+        reference = dict(index=base+'resources/winter-roads', workbook=base+'documents/roads%202026.xlsx',
+                         issued='2026-12-16', first=1993, last=2025, latest_winter='2025–26',
+                         archive='infrastructure-2026-12-16.json', checked_at='2026-12-25', sha256='a'*64)
+        for change in (dict(last=2024), dict(first=2026), dict(latest_winter='2025–27'),
+                       dict(index='https://example.org/'), dict(workbook=base+'2026.pdf'),
+                       dict(workbook=base+'2025.xlsx'), dict(workbook='https://example.org/2026.xlsx'),
+                       dict(issued='2026-12-17'), dict(checked_at='2026-12-15'),
+                       dict(archive='../infrastructure-2026-12-16.json'), dict(sha256='a'*63)):
+            with self.subTest(change=change):
+                self.check('winterroadcalendar/data/reference-status.json', reference, **change)
+
     def test_snapshots_verify_more_than_filename_prefix(self):
         row=dict(capturedAt=T,sourceUpdatedAt=OLD,sourceSha256='b'*64,sourceRecordCount=9,
                  coverage=dict(owners=[],objectTypes=[]),recordCount=9,bytes=500,

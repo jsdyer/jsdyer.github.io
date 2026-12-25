@@ -908,10 +908,19 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                         raise ValueError('Future directory check')
                     if 'retained' in source:
                         detail = source['retained']
-                        if (source['id'] != 'ab-schools' or detail['http_status'] != 503
-                                or not checked <= wd.timestamp(detail['attempted_at']) <= now + dt.timedelta(minutes=5)):
+                        if not isinstance(detail, dict):
+                            raise ValueError('Invalid school directory receipt')
+                        if (source['id'] == 'ab-schools' and detail.get('http_status') == 503
+                                and set(detail) == {'attempted_at', 'http_status'}):
+                            area = 'Alberta schools'
+                        elif (source['id'] == 'nl-schools' and detail.get('reason') == 'timeout'
+                                and set(detail) == {'attempted_at', 'reason'}):
+                            area = 'Newfoundland and Labrador · NLSchools'
+                        else:
                             raise ValueError('Unverified retained school directory')
-                        kept.append(dict(area='Alberta schools', checked_at=wd.stamp(checked)))
+                        if not checked < wd.timestamp(detail['attempted_at']) <= now + dt.timedelta(minutes=5):
+                            raise ValueError('Invalid school directory check time')
+                        kept.append(dict(area=area, checked_at=wd.stamp(checked)))
             row['output'].update(retained_areas=[item['area'] for item in kept], retained_checks=kept)
         except (KeyError, TypeError, ValueError, OverflowError):
             row['output']['source_status_error'] = True

@@ -65,6 +65,17 @@ class OutcomeTests(unittest.TestCase):
         http.document['records'] = 1
         self.assertTrue(read('schoolcompass','status')['output']['source_status_error'])
         http.document['records'] = 3
+        current.update(id='nl-schools',retained={'attempted_at':'2026-11-24T11:50:00Z','reason':'timeout'})
+        both = read('schoolcompass','status')
+        self.assertEqual(both['status'], 'attention')
+        self.assertEqual(both['output']['retained_checks'], [
+            dict(area='Alberta schools', checked_at=alberta['retrieved_at']),
+            dict(area='Newfoundland and Labrador · NLSchools', checked_at=current['retrieved_at'])])
+        for extra in (dict(reason='unverified'), dict(http_status=503),
+                      dict(attempted_at=current['retrieved_at']),dict(attempted_at='2030-01-01T01:00:00Z')):
+            current['retained'] = dict({'attempted_at':'2026-11-24T11:50:00Z','reason':'timeout'}, **extra)
+            self.assertTrue(read('schoolcompass','status')['output']['source_status_error'])
+        current.pop('retained')
         alberta.pop('retained')
         self.assertEqual(read('schoolcompass','status',row)['output']['retained_checks'], [])
 

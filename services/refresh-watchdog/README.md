@@ -740,3 +740,7 @@ Check the next private report for both targets and any access errors.
 ```sh
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -E -C 12 'jsdyer/(aidatlas|projectimpact)'
 ```
+
+## School directory checks
+
+The status report identifies the original capture and attempted check separately for each retained directory. Alberta can retain its workbook after HTTP 503. NLSchools can retain the English-language directory after a timeout. A successful publication still flags each affected source under Tool updates. The oldest retrieval date continues to govern freshness. A change of source, missing records or an unrecognised failure requires review. After an update, check `/schoolcompass/data/status.json` and the next service monitor result. Both notices clear when those directories are successfully checked again.

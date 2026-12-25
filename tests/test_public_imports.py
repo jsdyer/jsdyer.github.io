@@ -169,3 +169,36 @@ class PublicChecks(unittest.TestCase):
                    *(dict(issues=[extra, dict(first, contents=[dict(item, **change)])])
                      for change in [dict(kind='Published instrument'), dict(url=item['url'].replace('01-11', '01-18')),
                                     dict(comment_deadline='2025-02-30')]))
+
+    def test_gazette_direct_extras_match_the_official_instruments(self):
+        base = 'https://gazette.gc.ca/rp-pr/p2/2026/2026-12-07-x2/html/'
+        a, b = [dict(url=base + f'sor-dors{n}-eng.html', kind='Extra edition') for n in (242, 243)]
+        extra = dict(part=2, date='2026-12-07', extra=True, url=a['url'],
+                     additional_urls=[b['url']], contents=[a, b])
+        first = dict(part=1, date='2026-12-21', extra=True,
+                     url='https://gazette.gc.ca/rp-pr/p1/2026/2026-12-21-x10/html/extra10-eng.html')
+        first['contents'] = [dict(url=first['url'], kind='Extra edition')]
+        other = b['url'].replace('12-07-x2', '12-08-x3')
+        changes = [dict(contents=[]), dict(contents=[a]), dict(contents=[a, a]),
+                   dict(contents=[a, dict(b, kind='Published instrument')]),
+                   dict(contents=[a, dict(b, comment_deadline='2027-01-01')]),
+                   dict(additional_urls=[other], contents=[a, dict(b, url=other)]),
+                   dict(date='2026-12-08'), dict(extra=False), dict(extra='true')]
+        self.check('oicdiary/data/gazette.json', dict(issues=[first, extra]),
+                   *(dict(issues=[first, dict(extra, **change)]) for change in changes))
+
+    def test_gazette_indexed_extra_does_not_displace_a_regular_issue(self):
+        root = 'https://gazette.gc.ca/rp-pr/'
+        extra = dict(part=1, date='2026-12-21', extra=True,
+                     url=root + 'p1/2026/2026-12-21-x10/html/index-eng.html')
+        second = dict(part=2, date='2026-12-07', extra=True,
+                      url=root + 'p2/2026/2026-12-07-x2/html/index-eng.html')
+        regular = []
+        for day in ('2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19'):
+            base = root + f'p1/2026/{day}/html/'
+            item = dict(url=base + 'reg1-eng.html', kind='Proposed regulation')
+            regular.append(dict(part=1, date=day, url=base + 'index-eng.html', contents=[item]))
+        doc = dict(issues=[extra, second, *regular])
+        missing = deepcopy(doc)
+        del missing['issues'][2]['contents']
+        self.check('oicdiary/data/gazette.json', doc, missing)

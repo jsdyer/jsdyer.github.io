@@ -266,18 +266,39 @@ def gazette(d):
     detailed = set()
     for part in (1, 2):
         regular = sorted((i['date'], i['url']) for i in d['issues']
-                         if i['part'] == part and i['url'].endswith('/index-eng.html'))
+                         if i['part'] == part and i.get('extra', False) is False
+                         and i['url'].endswith('/index-eng.html'))
         detailed.update(url for _, url in regular[-4:])
     parts = set()
     for issue in d['issues']:
         part, url = count(issue['part']), issue['url']
         parts.add(part)
         link = urlsplit(url)
-        date.fromisoformat(issue['date'])
-        if (link.scheme != 'https' or link.hostname not in {'gazette.gc.ca', 'www.gazette.gc.ca'}
+        day = date.fromisoformat(issue['date'])
+        if (link.scheme != 'https' or link.netloc not in {'gazette.gc.ca', 'www.gazette.gc.ca'}
                 or not link.path.startswith(f'/rp-pr/p{part}/')):
             return False
-        # Special issues and older regular issues have no extracted contents.
+        # Direct extras list their instruments in the annual table. Check the
+        # exact set of links instead of treating them as a regular index.
+        if issue.get('extra') is True:
+            if not re.fullmatch(rf'/rp-pr/p{part}/{day.year}/{day}-x\d+/html/[a-z0-9_-]+-eng\.html', link.path):
+                return False
+            if url.endswith('/index-eng.html'):
+                if 'contents' in issue:
+                    return False
+                continue
+            expected = unique([url, *issue.get('additional_urls', [])])
+            if unique(r['url'] for r in issue['contents']) != expected:
+                return False
+            for r in issue['contents']:
+                folder, filename = r['url'].rsplit('/', 1)
+                if (folder != url.rsplit('/', 1)[0] or not re.fullmatch(r'[a-z0-9_-]+-eng\.html', filename)
+                        or r['kind'] != 'Extra edition' or 'comment_deadline' in r):
+                    return False
+            continue
+        # Older captures have unmarked extras without extracted contents.
+        if issue.get('extra', False) is not False:
+            return False
         if 'contents' not in issue:
             if url in detailed:
                 return False
