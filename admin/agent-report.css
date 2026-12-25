@@ -61,3 +61,7 @@
   #statistics .ua-check-table td::before { display:block; content:attr(data-heading); color:#456255; font-weight:500; font-size:.81rem }
   #statistics .ua-check-table td:nth-child(2)::before { display:inline; margin-right:.25rem }
 }
+
+#statistics .ua-sources ul {list-style:none; margin:.5rem 0; padding:0}
+#statistics .ua-sources li {display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; padding:.55rem 0; border-bottom:1px solid #bdcdd5; overflow-wrap:anywhere}
+#statistics .ua-sources small {flex-basis:100%; font-variant-numeric:tabular-nums}

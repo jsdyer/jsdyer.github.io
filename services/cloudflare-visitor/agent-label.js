@@ -4,7 +4,7 @@ const agentProducts=new Map(`
   Googlebot Googlebot-Image Googlebot-Video GoogleOther Google-InspectionTool Mediapartners-Google
   AdsBot-Google AdsBot-Google-Mobile APIs-Google Google-Read-Aloud Google-CloudVertexBot Google-Safety
   Storebot-Google Bingbot BingPreview adidxbot MicrosoftPreview msnbot
-  OAI-SearchBot GPTBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User
+  OAI-SearchBot OAI-AdsBot GPTBot ChatGPT-User Amzn-SearchBot Amzn-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User
   Amazonbot Applebot Bytespider facebookexternalhit meta-externalagent meta-externalfetcher CCBot
   archive.org_bot ia_archiver DuckDuckBot DuckAssistBot Baiduspider PetalBot YandexBot Slurp Qwantbot
   MojeekBot Bravebot AhrefsBot AhrefsSiteAudit SemrushBot MJ12bot DotBot DataForSeoBot

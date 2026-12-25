@@ -603,6 +603,9 @@ const crawlerFamilies=Object.entries({
   'Bingbot': /\bbingbot\b/i,
   'Other Bing': /\b(?:bingpreview|adidxbot|MicrosoftPreview|msnbot)\b/i,
   'OAI-SearchBot': /\bOAI-SearchBot\b/i,
+  'OAI-AdsBot': /\bOAI-AdsBot\b/i,
+  'Amzn-SearchBot': /\bAmzn-SearchBot\b/i,
+  'Amzn-User': /\bAmzn-User\b/i,
   'GPTBot': /\bGPTBot\b/i,
   'ChatGPT-User': /\bChatGPT-User\b/i,
   'ClaudeBot': /\bClaudeBot\b/i,
@@ -620,7 +623,9 @@ const crawlerFamilies=Object.entries({
   'Other search': /\b(?:Baiduspider|PetalBot|YandexBot|Slurp|Qwantbot|MojeekBot|Bravebot)\b/i,
   'SEO crawlers': /\b(?:AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot)\b/i,
   'Link previews': /\b(?:Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|Pinterestbot|SkypeUriPreview)\b/i,
-  'Other crawler': /\b(?:bot|crawler|spider)\b/i
+  // Explicit versioned product tokens catch newly declared bots. A phone
+  // model such as CUBOT X20 or a contact URL alone is not such a token.
+  'Other crawler': /\b(?:bot|crawler|spider)\b|(?:^|[\s(;,])(?!(?:cubot|robot)\/)[a-z][a-z0-9._-]{1,47}(?:bot|crawler|spider)\/\d{1,4}(?=[.\s);,]|$)/i
 });
 const scriptFamilies=Object.entries({
   'Headless browser': /\b(?:HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Chrome-Lighthouse|Lighthouse)\b/i,
@@ -868,7 +873,7 @@ const retentionMinutes=48*60;
 const unusualSchema=`CREATE TABLE IF NOT EXISTS unusual_minutes (minute INTEGER NOT NULL,kind TEXT NOT NULL,
     views INTEGER NOT NULL, PRIMARY KEY(minute,kind)) WITHOUT ROWID`;
 const detailSchemas=[
-  ...agentSchema,...crawlerSchema,
+  ...agentSchema,...crawlerSchema,toolCrawlerSchema,toolCrawlerStart,
   'CREATE TABLE IF NOT EXISTS detail_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)',
   `CREATE TABLE IF NOT EXISTS detail_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, asn INTEGER NOT NULL, browser TEXT NOT NULL,
@@ -908,7 +913,8 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
   const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens';
   const labelUA=agentLabel(request);
-  batch.push(db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
+  batch.push(db.prepare('INSERT OR IGNORE INTO crawler_tool_start(id,first_minute) VALUES(1,?)').bind(minute),
+    db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
     ...await crawlerTally(db,request,minute,day,row.tool,detection.family,labelUA));
   batch.push(
     db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
@@ -1240,6 +1246,8 @@ async function stats(db,url,now,secret) {
   const mode=opens?'opens':filtered?'clear':'all';
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries)
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
+  Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
+  extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
   if(extra.diagnostics){
     extra.diagnostics.bursts=extra.minuteTotals||[];
     extra.diagnostics.slotReach=extra.slotTotals||[];
@@ -1510,7 +1518,7 @@ export default {
   async scheduled(event,env) {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
-    if(event?.cron)await refreshCrawlerLists(env.DB,minute);
+    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute)]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

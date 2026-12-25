@@ -2,6 +2,9 @@
 // request header, visitor address or page URL to a list publisher.
 const crawlerSources=new Map(Object.entries({
   search:'https://openai.com/searchbot.json',
+  ads:'https://openai.com/adsbot.json',
+  amznsearch:'https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json',
+  amznuser:'https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json',
   gpt:'https://openai.com/gptbot.json',
   chatgpt:'https://openai.com/chatgpt-user.json',
   google:'https://developers.google.com/static/crawling/ipranges/common-crawlers.json',
@@ -16,6 +19,7 @@ const crawlerSources=new Map(Object.entries({
   amazon:'https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json'
 }));
 const crawlerLists=new Map(Object.entries({
+  'OAI-AdsBot':'ads','Amzn-SearchBot':'amznsearch','Amzn-User':'amznuser',
   'OAI-SearchBot':'search', GPTBot:'gpt', 'ChatGPT-User':'chatgpt',
   Googlebot:'google', Bingbot:'bing', Applebot:'apple', 'Common Crawl':'cc',
   ClaudeBot:'claude','Claude-User':'claude','Claude-SearchBot':'claude',
@@ -89,24 +93,49 @@ function crawlerEdition(key,data) {
     const v4=Object.hasOwn(row,'ipv4Prefix');
     let text=v4?row.ipv4Prefix:row.ipv6Prefix;
     if(typeof text!=='string')return null;
-    if(key==='amazon'&&v4&&!text.includes('/'))text+='/32';
+    if(['amazon','amznsearch','amznuser'].includes(key)&&v4&&!text.includes('/'))text+='/32';
     if(!crawlerPrefix(text,v4?32:128))return null;
     entries.add(text);
   }
   return {edition:data.creationTime,prefixes:JSON.stringify([...entries])};
+}
+const crawlerReference='https://coolcode.ca/robotwatch/reference/ccbot.json';
+const crawlerProviderNames=new Map(Object.entries({
+  google:'Google common crawlers',special:'Google special crawlers',search:'OAI-SearchBot',
+  chatgpt:'ChatGPT-User',ads:'OAI-AdsBot',gpt:'GPTBot',claude:'Anthropic crawlers',apple:'Applebot',
+  bing:'Bingbot',duck:'DuckDuckBot',cc:'Common Crawl',perplexity:'PerplexityBot',puser:'Perplexity-User',
+  amazon:'Amazonbot',amznsearch:'Amzn-SearchBot',amznuser:'Amzn-User'
+}));
+async function sourceHealth(db,minute) {
+  const [{results}]=await db.batch([db.prepare(`SELECT r.source,r.outcome,r.attempt,l.fetched,
+      json_array_length(l.prefixes) AS ranges FROM crawler_refresh r LEFT JOIN crawler_lists l USING(source)`)]);
+  const records=new Map(results.map(r=>[r.source,r]));
+  return [...crawlerSources.keys()].map(key=>{
+    const row=records.get(key),ago=minute-row?.fetched;
+    return {name:crawlerProviderNames.get(key),ready:Number.isSafeInteger(row?.fetched)&&ago>=0&&ago<crawlerExpiry,
+      fetched:row?.fetched??null,attempt:row?.attempt??null,ranges:row?.ranges??0,
+      state:row?.outcome==='ok'?'direct':row?.outcome==='reference'?'reference':row?'retry':'pending'};
+  });
+}
+function publicReference(data,minute) {
+  if(data?.source!==crawlerSources.get('cc')||!Number.isSafeInteger(data.fetched)||
+    data.fetched>minute||minute-data.fetched>=crawlerExpiry)return null;
+  const edition=crawlerEdition('cc',data);
+  if(!edition||!data.prefixes.some(p=>p.ipv4Prefix)||!data.prefixes.some(p=>p.ipv6Prefix))return null;
+  return {...edition,fetched:data.fetched};
 }
 async function refreshCrawlerLists(db,minute) {
   const [,,state]=await db.batch([db.prepare(crawlerCacheSchema),
     db.prepare(`CREATE TABLE IF NOT EXISTS crawler_refresh
       (source TEXT PRIMARY KEY,attempt INTEGER NOT NULL,outcome TEXT NOT NULL) WITHOUT ROWID`),
     db.prepare(`SELECT l.source,l.fetched FROM crawler_lists l JOIN crawler_refresh r USING(source)
-      WHERE r.outcome='ok' AND l.fetched=r.attempt`)]);
+      WHERE r.outcome IN ('ok','reference')`)]);
   const last=new Map(state.results.map(r=>[r.source,r.fetched]));
   const due=[...crawlerSources].filter(([key])=>!last.has(key)||minute-last.get(key)>=crawlerRenew);
   // Keep the previous copy after a failed parse. Record only fixed outcomes
   // of scheduled public downloads. Retry failures at the next scan.
   async function loadList(key,url) {
-    let outcome='download failed',edition;
+    let outcome='download failed',edition,fetched=minute;
     try{
       // This Worker predates fetch_redirect_error. Reject every non-200
       // without following a redirect or forwarding headers to another host.
@@ -121,13 +150,25 @@ async function refreshCrawlerLists(db,minute) {
         if(response.body)await response.body.cancel();
       }
     }catch{/* Store no headers, content or exception details. */}
+    // Some networks cannot reach the index server. The independent
+    // Pages build validates the same publisher's file every six hours.
+    // Re-reading the copy must never reset its original 24-hour expiry.
+    if(key==='cc'&&!edition){
+      try{
+        const copy=await fetch(crawlerReference,{redirect:'manual',signal:AbortSignal.timeout(8000)});
+        if(copy.status===200){
+          const valid=publicReference(await body(copy,512000),minute);
+          if(valid){edition=valid;fetched=valid.fetched;outcome='reference';}
+        }else if(copy.body)await copy.body.cancel();
+      }catch{/* Keep the failed direct status and the last good cache. */}
+    }
     const writes=[db.prepare(`INSERT INTO crawler_refresh(source,attempt,outcome) VALUES(?,?,?)
       ON CONFLICT(source) DO UPDATE SET attempt=excluded.attempt,outcome=excluded.outcome
       WHERE excluded.attempt>=crawler_refresh.attempt`).bind(key,minute,outcome)];
     if(edition)writes.push(db.prepare(`INSERT INTO crawler_lists(source,fetched,edition,prefixes) VALUES(?,?,?,?)
       ON CONFLICT(source) DO UPDATE SET fetched=excluded.fetched,edition=excluded.edition,
       prefixes=excluded.prefixes WHERE excluded.fetched>crawler_lists.fetched`)
-      .bind(key,minute,edition.edition,edition.prefixes));
+      .bind(key,fetched,edition.edition,edition.prefixes));
     await db.batch(writes);
   }
   for(let i=0;i<due.length;i+=4){
@@ -166,6 +207,9 @@ async function crawlerTally(db,request,minute,day,tool,family,product) {
   return [
     db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
       ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status),
+    ...(tool==='site'?[]:[db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
+      VALUES(?,?,?,?,1) ON CONFLICT(day,tool,family,status) DO UPDATE SET views=views+1`)
+      .bind(day,tool,family,status)]),
     db.prepare(`INSERT INTO crawler_days(day,family,status,views) VALUES(?,?,?,1)
       ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status)
   ];

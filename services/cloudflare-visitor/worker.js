@@ -3759,6 +3759,9 @@ const crawlerFamilies=Object.entries({
   'Bingbot': /\bbingbot\b/i,
   'Other Bing': /\b(?:bingpreview|adidxbot|MicrosoftPreview|msnbot)\b/i,
   'OAI-SearchBot': /\bOAI-SearchBot\b/i,
+  'OAI-AdsBot': /\bOAI-AdsBot\b/i,
+  'Amzn-SearchBot': /\bAmzn-SearchBot\b/i,
+  'Amzn-User': /\bAmzn-User\b/i,
   'GPTBot': /\bGPTBot\b/i,
   'ChatGPT-User': /\bChatGPT-User\b/i,
   'ClaudeBot': /\bClaudeBot\b/i,
@@ -3776,7 +3779,9 @@ const crawlerFamilies=Object.entries({
   'Other search': /\b(?:Baiduspider|PetalBot|YandexBot|Slurp|Qwantbot|MojeekBot|Bravebot)\b/i,
   'SEO crawlers': /\b(?:AhrefsBot|AhrefsSiteAudit|SemrushBot|MJ12bot|DotBot|DataForSeoBot)\b/i,
   'Link previews': /\b(?:Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|Pinterestbot|SkypeUriPreview)\b/i,
-  'Other crawler': /\b(?:bot|crawler|spider)\b/i
+  // Explicit versioned product tokens catch newly declared bots. A phone
+  // model such as CUBOT X20 or a contact URL alone is not such a token.
+  'Other crawler': /\b(?:bot|crawler|spider)\b|(?:^|[\s(;,])(?!(?:cubot|robot)\/)[a-z][a-z0-9._-]{1,47}(?:bot|crawler|spider)\/\d{1,4}(?=[.\s);,]|$)/i
 });
 const scriptFamilies=Object.entries({
   'Headless browser': /\b(?:HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Chrome-Lighthouse|Lighthouse)\b/i,
@@ -4042,7 +4047,7 @@ const agentProducts=new Map(`
   Googlebot Googlebot-Image Googlebot-Video GoogleOther Google-InspectionTool Mediapartners-Google
   AdsBot-Google AdsBot-Google-Mobile APIs-Google Google-Read-Aloud Google-CloudVertexBot Google-Safety
   Storebot-Google Bingbot BingPreview adidxbot MicrosoftPreview msnbot
-  OAI-SearchBot GPTBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User
+  OAI-SearchBot OAI-AdsBot GPTBot ChatGPT-User Amzn-SearchBot Amzn-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User
   Amazonbot Applebot Bytespider facebookexternalhit meta-externalagent meta-externalfetcher CCBot
   archive.org_bot ia_archiver DuckDuckBot DuckAssistBot Baiduspider PetalBot YandexBot Slurp Qwantbot
   MojeekBot Bravebot AhrefsBot AhrefsSiteAudit SemrushBot MJ12bot DotBot DataForSeoBot
@@ -4082,6 +4087,9 @@ function agentLabel(request) {
 // request header, visitor address or page URL to a list publisher.
 const crawlerSources=new Map(Object.entries({
   search:'https://openai.com/searchbot.json',
+  ads:'https://openai.com/adsbot.json',
+  amznsearch:'https://amzndevresources.com/amazonbot/searchbot-ip-addresses.json',
+  amznuser:'https://amzndevresources.com/amazonbot/amznuser-ip-addresses.json',
   gpt:'https://openai.com/gptbot.json',
   chatgpt:'https://openai.com/chatgpt-user.json',
   google:'https://developers.google.com/static/crawling/ipranges/common-crawlers.json',
@@ -4096,6 +4104,7 @@ const crawlerSources=new Map(Object.entries({
   amazon:'https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json'
 }));
 const crawlerLists=new Map(Object.entries({
+  'OAI-AdsBot':'ads','Amzn-SearchBot':'amznsearch','Amzn-User':'amznuser',
   'OAI-SearchBot':'search', GPTBot:'gpt', 'ChatGPT-User':'chatgpt',
   Googlebot:'google', Bingbot:'bing', Applebot:'apple', 'Common Crawl':'cc',
   ClaudeBot:'claude','Claude-User':'claude','Claude-SearchBot':'claude',
@@ -4169,24 +4178,49 @@ function crawlerEdition(key,data) {
     const v4=Object.hasOwn(row,'ipv4Prefix');
     let text=v4?row.ipv4Prefix:row.ipv6Prefix;
     if(typeof text!=='string')return null;
-    if(key==='amazon'&&v4&&!text.includes('/'))text+='/32';
+    if(['amazon','amznsearch','amznuser'].includes(key)&&v4&&!text.includes('/'))text+='/32';
     if(!crawlerPrefix(text,v4?32:128))return null;
     entries.add(text);
   }
   return {edition:data.creationTime,prefixes:JSON.stringify([...entries])};
+}
+const crawlerReference='https://coolcode.ca/robotwatch/reference/ccbot.json';
+const crawlerProviderNames=new Map(Object.entries({
+  google:'Google common crawlers',special:'Google special crawlers',search:'OAI-SearchBot',
+  chatgpt:'ChatGPT-User',ads:'OAI-AdsBot',gpt:'GPTBot',claude:'Anthropic crawlers',apple:'Applebot',
+  bing:'Bingbot',duck:'DuckDuckBot',cc:'Common Crawl',perplexity:'PerplexityBot',puser:'Perplexity-User',
+  amazon:'Amazonbot',amznsearch:'Amzn-SearchBot',amznuser:'Amzn-User'
+}));
+async function sourceHealth(db,minute) {
+  const [{results}]=await db.batch([db.prepare(`SELECT r.source,r.outcome,r.attempt,l.fetched,
+      json_array_length(l.prefixes) AS ranges FROM crawler_refresh r LEFT JOIN crawler_lists l USING(source)`)]);
+  const records=new Map(results.map(r=>[r.source,r]));
+  return [...crawlerSources.keys()].map(key=>{
+    const row=records.get(key),ago=minute-row?.fetched;
+    return {name:crawlerProviderNames.get(key),ready:Number.isSafeInteger(row?.fetched)&&ago>=0&&ago<crawlerExpiry,
+      fetched:row?.fetched??null,attempt:row?.attempt??null,ranges:row?.ranges??0,
+      state:row?.outcome==='ok'?'direct':row?.outcome==='reference'?'reference':row?'retry':'pending'};
+  });
+}
+function publicReference(data,minute) {
+  if(data?.source!==crawlerSources.get('cc')||!Number.isSafeInteger(data.fetched)||
+    data.fetched>minute||minute-data.fetched>=crawlerExpiry)return null;
+  const edition=crawlerEdition('cc',data);
+  if(!edition||!data.prefixes.some(p=>p.ipv4Prefix)||!data.prefixes.some(p=>p.ipv6Prefix))return null;
+  return {...edition,fetched:data.fetched};
 }
 async function refreshCrawlerLists(db,minute) {
   const [,,state]=await db.batch([db.prepare(crawlerCacheSchema),
     db.prepare(`CREATE TABLE IF NOT EXISTS crawler_refresh
       (source TEXT PRIMARY KEY,attempt INTEGER NOT NULL,outcome TEXT NOT NULL) WITHOUT ROWID`),
     db.prepare(`SELECT l.source,l.fetched FROM crawler_lists l JOIN crawler_refresh r USING(source)
-      WHERE r.outcome='ok' AND l.fetched=r.attempt`)]);
+      WHERE r.outcome IN ('ok','reference')`)]);
   const last=new Map(state.results.map(r=>[r.source,r.fetched]));
   const due=[...crawlerSources].filter(([key])=>!last.has(key)||minute-last.get(key)>=crawlerRenew);
   // Keep the previous copy after a failed parse. Record only fixed outcomes
   // of scheduled public downloads. Retry failures at the next scan.
   async function loadList(key,url) {
-    let outcome='download failed',edition;
+    let outcome='download failed',edition,fetched=minute;
     try{
       // This Worker predates fetch_redirect_error. Reject every non-200
       // without following a redirect or forwarding headers to another host.
@@ -4201,13 +4235,25 @@ async function refreshCrawlerLists(db,minute) {
         if(response.body)await response.body.cancel();
       }
     }catch{/* Store no headers, content or exception details. */}
+    // Some networks cannot reach the index server. The independent
+    // Pages build validates the same publisher's file every six hours.
+    // Re-reading the copy must never reset its original 24-hour expiry.
+    if(key==='cc'&&!edition){
+      try{
+        const copy=await fetch(crawlerReference,{redirect:'manual',signal:AbortSignal.timeout(8000)});
+        if(copy.status===200){
+          const valid=publicReference(await body(copy,512000),minute);
+          if(valid){edition=valid;fetched=valid.fetched;outcome='reference';}
+        }else if(copy.body)await copy.body.cancel();
+      }catch{/* Keep the failed direct status and the last good cache. */}
+    }
     const writes=[db.prepare(`INSERT INTO crawler_refresh(source,attempt,outcome) VALUES(?,?,?)
       ON CONFLICT(source) DO UPDATE SET attempt=excluded.attempt,outcome=excluded.outcome
       WHERE excluded.attempt>=crawler_refresh.attempt`).bind(key,minute,outcome)];
     if(edition)writes.push(db.prepare(`INSERT INTO crawler_lists(source,fetched,edition,prefixes) VALUES(?,?,?,?)
       ON CONFLICT(source) DO UPDATE SET fetched=excluded.fetched,edition=excluded.edition,
       prefixes=excluded.prefixes WHERE excluded.fetched>crawler_lists.fetched`)
-      .bind(key,minute,edition.edition,edition.prefixes));
+      .bind(key,fetched,edition.edition,edition.prefixes));
     await db.batch(writes);
   }
   for(let i=0;i<due.length;i+=4){
@@ -4246,9 +4292,87 @@ async function crawlerTally(db,request,minute,day,tool,family,product) {
   return [
     db.prepare(`INSERT INTO crawler_minutes(minute,tool,family,status,views) VALUES(?,?,?,?,1)
       ON CONFLICT(minute,tool,family,status) DO UPDATE SET views=views+1`).bind(minute,tool,family,status),
+    ...(tool==='site'?[]:[db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
+      VALUES(?,?,?,?,1) ON CONFLICT(day,tool,family,status) DO UPDATE SET views=views+1`)
+      .bind(day,tool,family,status)]),
     db.prepare(`INSERT INTO crawler_days(day,family,status,views) VALUES(?,?,?,1)
       ON CONFLICT(day,family,status) DO UPDATE SET views=views+1`).bind(day,family,status)
   ];
+}
+
+// Persist low-volume claims as well as bursts. Day-level reports never need
+// to join visits, identify a tab or reconstruct people from address estimates.
+const toolCrawlerSchema=`CREATE TABLE IF NOT EXISTS crawler_tool_days(
+  day TEXT NOT NULL,tool TEXT NOT NULL,family TEXT NOT NULL,status TEXT NOT NULL,
+  views INTEGER NOT NULL,PRIMARY KEY(day,tool,family,status)) WITHOUT ROWID`;
+const toolCrawlerStart='CREATE TABLE IF NOT EXISTS crawler_tool_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)';
+const crawlerNames=JSON.stringify(crawlerFamilies.map(([name])=>name));
+const minuteClaims=`
+  SELECT minute,tool,family,status,views FROM crawler_minutes
+    WHERE minute>=?1 AND minute<?2 AND tool<>'site'
+  UNION ALL
+  SELECT minute,tool,replace(reason,'Verified bot · ','') AS family,'unchecked' AS status,views
+    FROM detail_minutes WHERE minute>=?1 AND minute<?2 AND tool<>'site'
+    AND minute<coalesce((SELECT min(first_minute) FROM crawler_start),?2)
+    AND replace(reason,'Verified bot · ','') IN (SELECT value FROM json_each(?3))`;
+
+// Run after deployment to preserve any remaining pre-upgrade minutes. This
+// also repairs an overlap during rollout. Never add a minute to a daily row
+// twice, or replace a full date with the tail still in the rolling buffer.
+async function preserveToolClaims(db,minute) {
+  // Later claims are written in the same transaction as the view. The
+  // one-time import can be repeated safely if a deployment is interrupted.
+  const [,state]=await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS crawler_history_import(id INTEGER PRIMARY KEY,completed INTEGER NOT NULL)'),
+    db.prepare('SELECT completed FROM crawler_history_import WHERE id=1')]);
+  if(state.results.length)return;
+  const from=minute-retentionMinutes;
+  await db.batch([db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
+    db.prepare(crawlerSchema[0]),db.prepare(crawlerSchema[2]),
+    db.prepare(`INSERT INTO crawler_tool_days(day,tool,family,status,views)
+      SELECT date(minute*60,'unixepoch'),tool,family,status,sum(views) FROM (${minuteClaims})
+      GROUP BY 1,2,3,4
+      ON CONFLICT(day,tool,family,status) DO UPDATE SET views=excluded.views
+      WHERE excluded.views>crawler_tool_days.views`).bind(from,minute+1,crawlerNames),
+    db.prepare(`INSERT INTO crawler_tool_start(id,first_minute)
+      SELECT 1,max(?,first_minute) FROM detail_start WHERE id=1
+      ON CONFLICT(id) DO UPDATE SET first_minute=min(excluded.first_minute,first_minute)`).bind(from),
+    db.prepare('INSERT OR IGNORE INTO crawler_history_import(id,completed) VALUES(1,?)').bind(minute)]);
+}
+function toolClaimsQuery(db,start,end,rolling) {
+  const source=rolling?`SELECT date(minute*60,'unixepoch') AS day,tool,family,status,views FROM (${minuteClaims})`:
+    'SELECT * FROM crawler_tool_days WHERE day BETWEEN ? AND ?';
+  return db.prepare(`SELECT tool,family,status,sum(views) AS views,count(DISTINCT day) AS days
+    FROM (${source}) GROUP BY tool,family,status ORDER BY views DESC,tool,family,status`)
+    .bind(start,end,...(rolling?[crawlerNames]:[]));
+}
+
+// Use the same inclusive date or half-open UTC minute window as /admin/stats.
+// Aggregate each stream separately to prevent multiplication on joins.
+function evidenceQuery(db,start,end,rolling) {
+  const units=rolling?'minutes':'days';
+  const bucket=rolling?"date(minute*60,'unixepoch')":'day';
+  const scope=rolling?'minute>=?1 AND minute<?2': 'day BETWEEN ?1 AND ?2';
+  const where=" WHERE tool<>'site' AND "+scope;
+  return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays) AS (
+    SELECT tool,sum(total),0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
+    UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0
+      FROM screened_${units}${where} GROUP BY tool
+    UNION ALL SELECT tool,0,0,0,sum(measured),sum(total),sum(reloads),0,
+      count(DISTINCT CASE WHEN total>0 THEN ${bucket} END) FROM open_${units}${where} GROUP BY tool
+    UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0 FROM use_${units}${where} GROUP BY tool
+  ) SELECT tool,sum(recorded) AS recorded,sum(screened) AS screened,sum(flagged) AS flagged,
+      sum(known) AS known,sum(opens) AS opens,sum(reloads) AS reloads,
+      sum(interactions) AS interactions,sum(activeDays) AS activeDays
+    FROM totals GROUP BY tool ORDER BY opens DESC,recorded DESC,tool`).bind(start,end);
+}
+
+async function toolEvidence(db,start,end,rolling) {
+  const rows=await db.batch([db.prepare(toolCrawlerSchema),db.prepare(toolCrawlerStart),
+    db.prepare('SELECT first_minute FROM crawler_tool_start WHERE id=1'),
+    toolClaimsQuery(db,start,end,rolling),evidenceQuery(db,start,end,rolling)]);
+  const began=rows[2].results[0]?.first_minute;
+  return {crawlerToolsBegan:Number.isSafeInteger(began)?new Date(began*minuteMs).toISOString():null,
+    crawlerTools:rows[3].results,toolEvidence:rows[4].results};
 }
 
 // Private, aggregate evidence only. Never feed this table to public Robot Watch.
@@ -4470,7 +4594,7 @@ const retentionMinutes=48*60;
 const unusualSchema=`CREATE TABLE IF NOT EXISTS unusual_minutes (minute INTEGER NOT NULL,kind TEXT NOT NULL,
     views INTEGER NOT NULL, PRIMARY KEY(minute,kind)) WITHOUT ROWID`;
 const detailSchemas=[
-  ...agentSchema,...crawlerSchema,
+  ...agentSchema,...crawlerSchema,toolCrawlerSchema,toolCrawlerStart,
   'CREATE TABLE IF NOT EXISTS detail_start (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)',
   `CREATE TABLE IF NOT EXISTS detail_minutes (
     minute INTEGER NOT NULL, tool TEXT NOT NULL, asn INTEGER NOT NULL, browser TEXT NOT NULL,
@@ -4510,7 +4634,8 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
     .bind(minute,row.tool,asn,browserFamily(request),reason,nav));
   const increment='raw=raw+1,clear=clear+excluded.clear,opens=opens+excluded.opens';
   const labelUA=agentLabel(request);
-  batch.push(db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
+  batch.push(db.prepare('INSERT OR IGNORE INTO crawler_tool_start(id,first_minute) VALUES(1,?)').bind(minute),
+    db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
     ...await crawlerTally(db,request,minute,day,row.tool,detection.family,labelUA));
   batch.push(
     db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
@@ -4842,6 +4967,8 @@ async function stats(db,url,now,secret) {
   const mode=opens?'opens':filtered?'clear':'all';
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries)
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
+  Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
+  extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
   if(extra.diagnostics){
     extra.diagnostics.bursts=extra.minuteTotals||[];
     extra.diagnostics.slotReach=extra.slotTotals||[];
@@ -5112,7 +5239,7 @@ export default {
   async scheduled(event,env) {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
-    if(event?.cron)await refreshCrawlerLists(env.DB,minute);
+    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute)]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

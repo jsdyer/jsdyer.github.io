@@ -250,13 +250,13 @@ test('crawler checks stay separate from counting and persist as anonymous incide
       prefixes:broken?[]:[{ipv4Prefix:url.endsWith('/searchbot.json')?'192.0.2.0/24':'198.51.100.0/24'}]});
   });
   await tick();
-  assert.equal(new Set(calls).size,13);
-  assert.equal(sql.prepare('SELECT count(*) AS n FROM crawler_lists').get().n,13);
+  assert.equal(new Set(calls).size,16);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM crawler_lists').get().n,16);
   for(let i=0;i<10;i++)assert.equal(await send({},ua),204);
   await send({},{'User-Agent':'GPTBot/2.0'});
   await send({},{'User-Agent':'Bytespider'});
   await send();
-  assert.equal(calls.length,13);
+  assert.equal(calls.length,16);
   t.mock.timers.tick(4*60000);
   await tick();
   const all=await read('all');
@@ -278,15 +278,61 @@ test('crawler checks stay separate from counting and persist as anonymous incide
   assert.equal(sql.prepare('SELECT min(fetched) AS original FROM crawler_lists').get().original,minute);
   assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='search'").get().outcome,'HTTP 302');
   assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='gpt'").get().outcome,'invalid list');
-  assert.equal(calls.length,26);
+  assert.equal(calls.length,33);
   broken=false;
   await tick();
-  assert.equal(calls.length,39);
-  assert.equal(sql.prepare("SELECT count(*) n FROM crawler_refresh WHERE outcome='ok'").get().n,13);
+  assert.equal(calls.length,49);
+  assert.equal(sql.prepare("SELECT count(*) n FROM crawler_refresh WHERE outcome='ok'").get().n,16);
   await tick();
-  assert.equal(calls.length,39);
+  assert.equal(calls.length,49);
   t.mock.timers.tick(42*3600000);
   assert.equal((await read('all','hours=48')).crawlerChecks.length,0);
   assert.deepEqual((await read('all','days=7')).crawlerChecks,all.crawlerChecks);
   assert.equal(sql.prepare('SELECT minutes FROM traffic_incidents').get().minutes,stored.minutes);
+});
+
+test('drawer retains daily per-tool evidence across low-volume days, including pre-check signals',async t=>{
+  const {sql,send,read,env}=setup(t);
+  const current=Date.now()/60000;
+  await send({},{'User-Agent':'OAI-SearchBot/1.2'});
+  await send({nav:'reload'});
+  await send({nav:'history'});
+  await send({type:'engaged'});
+  await send({nav:'unknown'});
+  await send({},{'User-Agent':'NewExampleSpider/3.9'});
+  await send({tool:'site'},{'User-Agent':'Googlebot'});
+  // Recreate a database from before daily tool breakdowns existed.
+  sql.exec(`DELETE FROM crawler_tool_days; DELETE FROM crawler_tool_start;
+    UPDATE detail_start SET first_minute=${current-2};
+    INSERT INTO detail_minutes VALUES(${current-2},'planetpapers',0,'Other','Bingbot','navigate',2);
+    INSERT INTO count_minutes VALUES(${current-2},'planetpapers','','','pageview',2);
+    INSERT INTO screened_minutes VALUES(${current-2},'planetpapers','',2,0);
+    INSERT INTO counts VALUES('2026-12-24','planetpapers','','','pageview',2);
+    INSERT INTO screened_days VALUES('2026-12-24','planetpapers','',2,0);`);
+  t.mock.method(globalThis,'fetch',async()=>Response.json({creationTime:'2026-12-23T11:00:00Z',prefixes:[{ipv4Prefix:'192.0.2.0/24'}]}));
+  const tick=async()=>worker.scheduled({cron:'*/15 * * * *'},env);
+  t.mock.timers.tick(60000);
+  await tick(); await tick();
+  const selected=await read('all','days=7');
+  assert.equal(Date.parse(selected.crawlerToolsBegan), (current-2)*60000);
+  assert.equal(selected.crawlerSources.filter(t=>t.ready).length,16);
+  assert.deepEqual({...selected.toolEvidence.find(t=>t.tool==='atip')},{tool:'atip',recorded:5,screened:5,flagged:2,known:4,opens:1,reloads:1,interactions:1,activeDays:1});
+  assert.deepEqual({...selected.crawlerTools.find(t=>t.tool==='planetpapers')},{tool:'planetpapers',family:'Bingbot',status:'unchecked',views:2,days:1});
+  assert.equal(selected.crawlerTools.length,3);
+  for(const mode of ['opens','clear','all']) {
+    const q=await read(mode,'hours=12');
+    assert.deepEqual(q.toolEvidence,selected.toolEvidence);
+    assert.deepEqual(q.crawlerTools,selected.crawlerTools);
+  }
+  t.mock.timers.tick(24*3600000);
+  await send({},{'User-Agent':'OAI-SearchBot/1.2'});
+  await send();
+  await tick();
+  t.mock.timers.tick(49*3600000);
+  assert.equal((await read('opens','hours=48')).crawlerTools.length,0);
+  const now=await read('opens','days=7');
+  assert.deepEqual({...now.crawlerTools.find(r=>r.family==='OAI-SearchBot')},
+    {tool:'atip',family:'OAI-SearchBot',status:'unavailable',views:2,days:2});
+  assert.equal(now.toolEvidence.find(r=>r.tool==='atip').activeDays,2);
+  assert.doesNotMatch(JSON.stringify(now),/NewExampleSpider|192\.0\.2\./);
 });

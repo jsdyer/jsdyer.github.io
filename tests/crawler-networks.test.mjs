@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
-const {crawlerList,crawlerSources,crawlerEdition,crawlerAddress,crawlerMatch,crawlerVerdict}=await import(
-  'data:text/javascript;base64,'+Buffer.from(source+'\nexport {crawlerList,crawlerSources,crawlerEdition,crawlerAddress,crawlerMatch,crawlerVerdict}').toString('base64'));
+const {publicReference,crawlerList,crawlerSources,crawlerEdition,crawlerAddress,crawlerMatch,crawlerVerdict}=await import(
+  'data:text/javascript;base64,'+Buffer.from(source+'\nexport {publicReference,crawlerList,crawlerSources,crawlerEdition,crawlerAddress,crawlerMatch,crawlerVerdict}').toString('base64'));
 test('the declared product chooses the exact feed, not a union of a provider’s networks',()=>{
   for(const [family,key] of Object.entries({
-    'OAI-SearchBot':'search',GPTBot:'gpt','ChatGPT-User':'chatgpt',Googlebot:'google',Bingbot:'bing',
+    'Amzn-SearchBot':'amznsearch','Amzn-User':'amznuser','OAI-AdsBot':'ads','OAI-SearchBot':'search',GPTBot:'gpt','ChatGPT-User':'chatgpt',Googlebot:'google',Bingbot:'bing',
     'PerplexityBot':'perplexity','Perplexity-User':'puser','Common Crawl':'cc',Amazonbot:'amazon',
     Applebot:'apple',ClaudeBot:'claude','Claude-SearchBot':'claude','Claude-User':'claude'
   })){
@@ -51,4 +51,12 @@ test('only the edge address and fresh lists qualify, no forwarding headers or re
   assert.equal(await check('192.0.2.1',100,{'CF-Worker':'worker.test'}),'unavailable');
   for(const a of ['2a06:98c0:3600::103','240.0.0.1','invalid',''])assert.equal(await check(a),'unavailable');
   assert.equal(globalThis.fetch.mock.callCount(),0);
+});
+test('the CCBot fallback must have a genuine recent fetch time and both address families',()=>{
+  const sample={source:crawlerSources.get('cc'),fetched:5000,creationTime:'2026-09-01T12:00:00Z',
+    prefixes:[{ipv4Prefix:'192.0.2.0/24'},{ipv6Prefix:'2001:db8::/32'}]};
+  assert.equal(publicReference(sample,5001).fetched,5000);
+  for(const override of [{fetched:5002},{fetched:3561},{source:'https://unrelated.test'},{prefixes:sample.prefixes.slice(1)}]){
+    assert.equal(publicReference({...sample,...override},5001),null);
+  }
 });

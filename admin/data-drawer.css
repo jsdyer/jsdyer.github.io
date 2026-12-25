@@ -95,3 +95,46 @@
   #dd-preview .dd-scale span:nth-child(2) { grid-column:1/-1; grid-row:2; text-align:center }
   #dd-preview .dd-controls { display:grid; grid-template-columns:1fr 1fr }
 }
+
+/* Private comparison. Each tool keeps its counts together on a narrow screen. */
+#dd-preview #dd-compare-tools { background:#e0f4ef; border-color:#8bbcb4; color:#154f49 }
+#dd-preview .dd-evidence { scroll-margin-top:1rem; overflow-wrap:anywhere; line-height:1.4 }
+#dd-preview .dd-evidence :is(.dd-coverage,details p,ul) {
+  color:#455375; font-size:.89rem; margin-top:.5rem
+}
+#dd-preview .dd-evidence-controls {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; margin:1rem 0 .8rem
+}
+#dd-preview .dd-evidence-controls label {
+  display:grid; gap:.32rem; color:#273a5f; font-size:.87rem; font-weight:650; margin:0
+}
+#dd-preview .dd-evidence-controls :is(select,input) { width:100%; margin:0 }
+#dd-preview .dd-evidence-controls input {
+  padding:.45rem .6rem; border:1px solid #b3c1dc; border-radius:.55rem; background:white; min-height:2.65rem;
+}
+#dd-preview .dd-evidence-summary { color:#293b81; font-weight:650; padding:.55rem .75rem; background:#edf1ff; border-radius:.5rem }
+#dd-preview .dd-evidence ol { padding:0 0 0 1.8rem; margin:.25rem 0 .9rem }
+#dd-preview .dd-evidence ol>li { padding:.85rem 0; border-bottom:1px solid var(--dd-line) }
+#dd-preview .dd-evidence ol>li::marker { color:#435a92; font-weight:700 }
+#dd-preview .dd-evidence-name { font-weight:700 }
+#dd-preview .dd-evidence-name a { color:#273a8f; text-underline-offset:.17em }
+#dd-preview .dd-evidence dl { margin:.65rem 0; display:grid; grid-template-columns:repeat(6,1fr); gap:.5rem }
+#dd-preview .dd-evidence dl div { padding-inline-start:.5rem; border-left:3px solid #268478; display:flex; flex-direction:column-reverse; justify-content:flex-end }
+#dd-preview .dd-evidence dl div:nth-child(4) { border-color:#6679c1 }
+#dd-preview .dd-evidence dl div:nth-child(n+5) { border-color:#b86a17 }
+#dd-preview .dd-evidence dt { color:#40547b; font-size:.8rem; font-weight:500 }
+#dd-preview .dd-evidence dd { font-size:1.08rem; font-weight:700; margin:0 }
+#dd-preview .dd-evidence ul { padding:0 0 0 1.2rem; margin-bottom:0 }
+#dd-preview .dd-evidence details { padding:0; margin:0; border:0 }
+#dd-preview .dd-evidence>details { margin-top:.85rem }
+@container (max-width: 49rem) {
+  #dd-preview .dd-evidence dl { grid-template-columns:repeat(3,1fr) }
+  #dd-preview .dd-evidence-controls { grid-template-columns:1fr 1fr }
+  #dd-preview .dd-evidence-controls label:last-child { grid-column:1/-1 }
+}
+@container (max-width: 31rem) {
+  #dd-preview .dd-evidence dl { grid-template-columns:repeat(2,1fr) }
+  #dd-preview .dd-evidence-controls { grid-template-columns:1fr }
+  #dd-preview .dd-evidence ol { padding-left:1.45rem }
+  #dd-preview .dd-evidence .dd-actions { display:grid; grid-template-columns:repeat(2,1fr) }
+}

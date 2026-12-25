@@ -1,7 +1,7 @@
 // Only fixed family labels may reach the dashboard, even on a malformed reply.
 // Keep these in step with the Worker. Never render a client-supplied agent.
 const families = new Set([
-  'Googlebot','Other Google','Bingbot','Other Bing','OAI-SearchBot','GPTBot','ChatGPT-User',
+  'Googlebot','Other Google','Bingbot','Other Bing','OAI-SearchBot','OAI-AdsBot','Amzn-SearchBot','Amzn-User','GPTBot','ChatGPT-User',
   'ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Amazonbot',
   'Applebot','Bytespider','Meta','Common Crawl','Internet Archive','DuckDuckGo','Other search',
   'SEO crawlers','Link previews','Other crawler','Headless browser','Script','WebDriver','Unnamed verified bot'

@@ -21,6 +21,8 @@ test('fixed bot labels preserve separate search, training, preview and user fetc
     ['GPTBot','GPTBot/1.4'],['ChatGPT-User','ChatGPT-User/1.0; +https://openai.com/bot'],
     ['ClaudeBot','ClaudeBot/1.0'],['Claude-SearchBot','Claude-SearchBot/1.0'],['Claude-User','Claude-User'],
     ['PerplexityBot','PerplexityBot/1.0'],['Perplexity-User','Perplexity-User/1.0'],
+    ['OAI-AdsBot','OAI-AdsBot/1.0'],['Amzn-SearchBot','Amzn-SearchBot/0.1'],['Amzn-User','Amzn-User/1.0'],
+    ['Other crawler','Mozilla/5.0 FutureSearchBot/1.0 (+https://example.org)'],
     ['Amazonbot','Amazonbot'],['Applebot','Applebot/0.1'],['Bytespider','Bytespider'],
     ['Meta','meta-externalagent/1.1'],['Meta','facebookexternalhit/1.1'],
     ['Common Crawl','CCBot/2.0'],['Internet Archive','archive.org_bot'],
@@ -43,7 +45,7 @@ test('each load counts once even when several markers occur. Verification alone 
   assert.deepEqual(automationDetection(request(mixed,true)),{signal:[1,1,0,0],family:'Googlebot'});
   assert.deepEqual(automationDetection(request(mixed)),{signal:[0,0,1,0],family:'Googlebot'});
   assert.deepEqual(automationDetection(request('',true)),{signal:[1,1,0,0],family:'Unnamed verified bot'});
-  for(const agent of ['','CUBOT X20 Chrome/129','Google Chrome ChatGPT','NewGooglebotClient/5',
+  for(const agent of ['','CUBOT X20 Chrome/129','CUBOT/11 Chrome/129','Robot/3.2','Mozilla Chrome/155 (+https://example.org/QuickBot/3.0)','Google Chrome ChatGPT','NewGooglebotClient/5',
     'Generic/1.0 (+https://example.com/Googlebot)','z'.repeat(1024)+' Bingbot']) {
     assert.deepEqual(automationDetection(request(agent)),{signal:[0,0,0,0],family:null});
   }

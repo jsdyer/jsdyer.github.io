@@ -49,7 +49,21 @@ def check_drawer(browser):
                 route.fulfill(status=403, headers=headers, json={})
             elif url.path == '/admin/stats':
                 periods.append(parse_qs(url.query)['days'][0])
-                route.fulfill(json=metrics_fixture(request.url), headers=headers)
+                stats = metrics_fixture(request.url)
+                if stats.get('days') == 7:
+                    stats.update(crawlerChecksBegan='2026-11-19T00:00:00Z',
+                                 crawlerToolsBegan='2026-11-18T00:00:00Z',
+                                 interactionsBegan='2026-11-18T00:00:00Z',
+                                 toolEvidence=[
+                                     dict(tool='nightfinder', recorded=3, screened=3, flagged=2, known=3,
+                                          opens=1, reloads=0, interactions=1, activeDays=1),
+                                     dict(tool='atip', recorded=1, screened=1, flagged=1, known=0,
+                                          opens=0, reloads=0, interactions=0, activeDays=0)],
+                                 crawlerTools=[
+                                     dict(tool='nightfinder', family='OAI-SearchBot', views=1, days=1, status='match'),
+                                     dict(tool='nightfinder', family='OAI-SearchBot', views=1, days=1, status='outside'),
+                                     dict(tool='atip', family='Googlebot', views=1, days=1, status='unchecked')])
+                route.fulfill(json=stats, headers=headers)
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
@@ -102,6 +116,24 @@ def check_drawer(browser):
         expect(page.locator('#dd-period')).to_have_value('7')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
+        page.click('#dd-compare-tools')
+        comparison = page.locator('#dd-evidence')
+        expect(comparison).to_be_focused()
+        expect(comparison.locator('.dd-evidence-summary')).to_contain_text('3 crawler claims · 1 of 2 checked loads matched (50%)')
+        comparison.get_by_label('Rank tools by').select_option('claims')
+        comparison.get_by_label('Crawler name').select_option('OAI-SearchBot')
+        expect(comparison.locator('ol > li')).to_have_count(1)
+        expect(comparison.locator('ol a')).to_have_attribute('href', '/nightfinder/')
+        comparison.locator('ol summary').click()
+        expect(comparison.locator('ul')).to_contain_text('Outside list · 1 load on 1 UTC day')
+        with page.expect_download() as saved:
+            comparison.get_by_text('Crawler details CSV', exact=True).click()
+        csv = saved.value.path().read_text()
+        assert 'OAI-SearchBot' in csv and 'Googlebot' not in csv and token not in csv
+        comparison.get_by_label('Find a tool').fill('no-matches-expected')
+        expect(comparison.locator('.dd-evidence-summary')).to_contain_text('No tools match')
+        comparison.get_by_label('Find a tool').fill('')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         slider = page.locator('#dd-slider')
         slider.press('Home')
         page.click('#dd-pin')
@@ -113,6 +145,7 @@ def check_drawer(browser):
         page.select_option('#dd-period', '30')
         expect(slider).to_have_attribute('max', '29')
         assert '30' in periods and not github
+        expect(comparison).to_have_count(0)
 
         page.click('[data-dd-group="github"]')
         expect(page.locator('#dd-status')).to_contain_text('503')

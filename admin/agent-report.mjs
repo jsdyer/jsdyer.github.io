@@ -126,6 +126,29 @@ export function crawlerCsv(metrics) {
   return lines.map(line=>line.join(',')).join('\r\n')+'\r\n';
 }
 
+function listStatus(root,metrics) {
+  const sources=metrics.crawlerSources;
+  if(!Array.isArray(sources)||!sources.length||sources.length>80)return;
+  const stamp=minute=>Number.isSafeInteger(minute)&&minute>=0&&minute<4e9?
+    new Date(minute*60000).toISOString().slice(0,16).replace('T',' '):'—';
+  const states=new Map([['direct','Publisher'],['reference','Publisher via Pages'],['retry','Retrying'],['pending','Awaiting first check']]);
+  if(sources.some(r=>!r||typeof r.name!=='string'||!states.has(r.state)||!valid(r.ranges)||typeof r.ready!=='boolean'))return;
+  const box=el('details',null,'ua-sources'),ready=sources.filter(r=>r.ready).length;
+  box.append(el('summary',ready+' of '+sources.length+' network lists usable now · How detection changes'));
+  box.append(el('p','The counter downloads known lists every six hours. It retries failures every 15 minutes and stops using a list after 24 hours. These are current checks, independent of your report dates. Times are UTC.'));
+  const ul=el('ul');
+  for(const r of [...sources].sort((a,b)=>Number(a.ready)-Number(b.ready)||a.name.localeCompare(b.name))){
+    const line=el('li');
+    line.append(el('b',r.name),el('span',r.ready?n(r.ranges)+' ranges':'Unavailable'),
+      el('small',states.get(r.state)+' · Last download '+stamp(r.fetched)+' · Last attempt '+stamp(r.attempt)));
+    ul.append(line);
+  }
+  box.append(ul,el('p','New crawler names need review. A new version number usually needs no change. The counter groups unfamiliar names with explicit versioned endings such as “ExampleCrawler/1.0” under Other crawler. It discards the full description. A bot that claims to be an ordinary browser may pass screening.'));
+  const other=metrics.crawlerChecks?.find?.(r=>r.family==='Other crawler'&&r.status==='unsupported');
+  if(other&&valid(other.views))box.append(el('p',n(other.views)+' loads were grouped under Other crawler in this period. Compare those counts with the incident archive before changing the rules.'));
+  root.append(box);
+}
+
 function sitewideChecks(root,metrics,period) {
   const box=el('div',null,'ua-checks');
   const heading=el('div',null,'ua-heading');
@@ -152,6 +175,7 @@ function sitewideChecks(root,metrics,period) {
     } else box.append(el('p','No crawler claims were recorded by these checks during this period.'));
     box.append(el('small','Checks began '+began+' UTC. Earlier loads have no result.'));
   }
+  listStatus(box,metrics);
   root.append(box);
 }
 

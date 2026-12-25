@@ -40,7 +40,7 @@ export function reportGuide(section) {
   add(section,'h4','Why are there three view counts?');
   const counters=add(section,'dl');
   add(counters,'dt','Filtered opens');
-  add(counters,'dd','The homepage number. It excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown.');
+  add(counters,'dd','The homepage number. It excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown. The browser labels a refresh as a reload. Following a link normally counts as a navigation whether you use the same tab or open a new one. No tab ID is saved.');
   add(counters,'dt','Filtered pageviews');
   add(counters,'dd','Choose “Exclude detected automation” to include refreshes and other loads without a known navigation type. Detected bots are still excluded.');
   add(counters,'dt','All recorded views');
@@ -77,5 +77,8 @@ export function reportGuide(section) {
     add(entries,'dt',name);
     add(entries,'dd',detail);
   }
+  const interest=add(section,'p','To compare steady use with one busy day, open ');
+  add(interest,'a','Data Drawer').href='#data-drawer';
+  interest.append(' and rank tools by days with filtered opens, first interactions or crawler traffic. Private tool counts include small numbers that Robot Watch leaves out.');
   add(section,'a','See crawler checks under User agents').href='#user-agents';
 }

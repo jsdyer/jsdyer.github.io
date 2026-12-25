@@ -1,4 +1,5 @@
 import {getMetrics} from './stats.mjs';
+import {trafficEvidence,renderEvidence} from './drawer-traffic.mjs';
 import {loadPublicRepos} from './drawer-repos.mjs';
 import {loadHistory, historyModel} from './drawer-history.mjs';
 import {website, catalogue, github, number} from './drawer-model.mjs';
@@ -155,8 +156,16 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const groups=root.querySelectorAll('[data-dd-group]');
   let group='website', selected, request=0, pending, opened=false, history;
   const saved=new Map();
+  function websiteModel(report) {
+    const evidence=trafficEvidence(report,catalog);
+    // A quiet period for the selected filter can still have crawler activity.
+    if (report.screening?.measured===0 && evidence?.rows.length) {
+      return {evidence,notice:'No measured traffic for this filter. The tool comparison uses all recorded views.'};
+    }
+    return {...website(report,catalog),evidence};
+  }
   // Capture only the reduced chart model from the seven-day owner check.
-  try { saved.set('website',website(initialMetrics,catalog)); } catch { /* Retry on open. */ }
+  try { saved.set('website',websiteModel(initialMetrics)); } catch { /* Retry on open. */ }
   initialMetrics=null;
 
   function show(base, choice) {
@@ -188,6 +197,27 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
 
   function display(model) {
     status.textContent=model.notice||'';
+    $('evidence')?.remove();
+    $('compare-tools')?.remove();
+    const results=$('results');
+    for (const child of results.children) child.hidden=!model.charts;
+    if (model.evidence) {
+      const panel=renderEvidence(model.evidence,catalog);
+      results.append(panel);
+      if (model.charts) {
+        const jump=button('Compare tools and crawlers ↓',()=>{
+          panel.focus({preventScroll:true});
+          panel.scrollIntoView({block:'start'});
+        });
+        jump.id='dd-compare-tools';
+        jump.setAttribute('aria-controls',panel.id);
+        $('shuffle').before(jump);
+      }
+    }
+    if (!model.charts) {
+      results.hidden=false;
+      return;
+    }
     $('metrics').replaceChildren(...model.metrics.map(([value,text])=>{
       const tile=el('div');
       tile.append(el('strong',number(value)),el('span',text));
@@ -226,7 +256,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     refresh.disabled=true;
     try {
       let model;
-      if (group==='website') model=website(await getMetrics(session,Number(period.value),filter.value),catalog);
+      if (group==='website') model=websiteModel(await getMetrics(session,Number(period.value),filter.value));
       else if (group==='catalogue') model=catalogue(catalog);
       else if (group==='github') model=github(await loadPublicRepos(catalog,signal),new Date().toISOString().slice(0,10));
       else if (group==='history') {

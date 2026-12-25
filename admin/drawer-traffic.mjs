@@ -1,0 +1,231 @@
+// The drawer can compare three independent series in the same time window.
+// Retain only reviewed aggregates and public catalogue labels in its cache.
+import {isAutomationFamily} from './audience.mjs';
+import {catalogueLink} from './tool-link.mjs';
+import {number} from './drawer-model.mjs';
+
+// These tools keep headline counts but skip diagnostic and interaction reports.
+const privateTools=new Set(['noticeguide','pwncheck-kanon']);
+const fields=['recorded','screened','flagged','known','opens','reloads','interactions','activeDays'];
+const outcomes=new Map([['match','On list'],['outside','Outside list'],['unavailable','Unavailable'],
+  ['unsupported','Unsupported'],['unchecked','Before checks']]);
+const sorts=new Map([['opens','Filtered opens'],['activeDays','Days with opens'],['interactions','First interactions'],
+  ['recorded','All recorded views'],['flagged','Flagged automation'],['claims','Crawler claims'],['match','Network matches']]);
+const count=n=>Number.isSafeInteger(n)&&n>=0;
+const day=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
+  new Date(s).toISOString().slice(0,10)===s;
+const date=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))?new Date(s).toISOString().slice(0,16).replace('T',' '):'';
+const order=(a,b)=>a.localeCompare(b,'en-CA');
+const quantity=(n,term)=>number(n)+' '+term+(n===1?'':'s');
+
+export function trafficEvidence(report,catalog) {
+  if (!Array.isArray(report?.toolEvidence) || !day(report.from) || !day(report.through) ||
+      !count(report.days) || !report.days || report.days>365 ||
+      Date.parse(report.through)-Date.parse(report.from)!==(report.days-1)*86400000) return null;
+  const listings=new Map(catalog.filter(t=>t.access==='browser').map(t=>[t.id,t]));
+  const tools=new Map();
+  for(const item of report.toolEvidence) {
+    const tool=item?.tool;
+    if(!listings.has(tool) || tool==='site')continue;
+    if(tools.has(tool) || !fields.every(k=>count(item[k])))return null;
+    const {recorded,screened,known,opens,flagged,reloads,activeDays}=item;
+    if(screened>recorded || known>screened || opens+reloads>known || opens+reloads+flagged>screened ||
+        activeDays>Math.min(opens,report.days) || Boolean(activeDays)!==Boolean(opens))return null;
+    const title=listings.get(tool).title||tool;
+    const values=Object.fromEntries(fields.map(k=>[k,item[k]]));
+    const detail=!privateTools.has(tool);
+    if(!detail)values.interactions=0;
+    tools.set(tool,{tool,title,...values,detail,signals:[]});
+  }
+  const declared=date(report.crawlerToolsBegan), checked=date(report.crawlerChecksBegan);
+  let measured=Boolean(declared && declared.slice(0,10)<=report.through && Array.isArray(report.crawlerTools));
+  if(measured) {
+    const seen=new Set();
+    for(const item of report.crawlerTools) {
+      const tool=item?.tool;
+      if(!listings.has(tool)||tool==='site')continue;
+      const {family,status,views,days}=item;
+      if(!tools.get(tool)?.detail||!isAutomationFamily(family)||!outcomes.has(status)||
+         !count(views)||!count(days)||!days||days>Math.min(views,report.days)) {measured=false;break}
+      const key=[tool,family,status].join('|');
+      if(seen.has(key)){measured=false;break}
+      seen.add(key);
+      tools.get(tool).signals.push({family,status,views,days});
+    }
+  }
+  const rows=Array.from(tools.values()).filter(t=>t.recorded||t.interactions);
+  if(rows.some(t=>t.signals.reduce((n,r)=>n+r.views,0)>t.flagged))measured=false;
+  if(!measured)for(const row of rows)row.signals=[];
+  return {rows,measured,declared,checked,from:report.from,through:report.through,
+    began:date(report.interactionsBegan),families:[...new Set(rows.flatMap(t=>t.signals.map(r=>r.family)))].sort(order)};
+}
+
+export function popularityRows(model,sort='opens',family='',query='') {
+  const needle=query.trim().toLocaleLowerCase('en-CA');
+  const rows=[];
+  for(const t of model.rows){
+    if(needle && !(t.title+' '+t.tool).toLocaleLowerCase('en-CA').includes(needle))continue;
+    const signals=t.signals.filter(s=>!family||s.family===family)
+      .sort((a,b)=>order(a.family,b.family)||order(a.status,b.status));
+    if(family&&!signals.length)continue;
+    const counts={claims:0,checked:0,match:0};
+    for(const row of signals){
+      counts.claims+=row.views;
+      if(row.status==='match'||row.status==='outside')counts.checked+=row.views;
+      if(row.status==='match')counts.match+=row.views;
+    }
+    rows.push({...t,signals,...counts});
+  }
+  const key=sorts.has(sort)?sort:'opens';
+  const covered=t=>key==='flagged'?Number(t.screened>0):
+    ['opens','activeDays'].includes(key)?Number(t.known>0):
+    ['interactions','claims','match'].includes(key)?Number(t.detail):0;
+  return rows.sort((a,b)=>b[key]-a[key] || covered(b)-covered(a) || b.activeDays-a.activeDays || b.opens-a.opens || order(a.title,b.title));
+}
+
+const percent=(m,n)=>m>0&&m/n<.0005?'<0.1%':m<n&&m/n>=.9995?'>99.9%':number(m*100/n)+'%';
+function ratio({checked,match}) {
+  return checked?number(match)+' of '+quantity(checked,'checked load')+' matched ('+percent(match,checked)+')':'None checked';
+}
+
+function csvCell(value) {
+  if(typeof value==='number')return String(value);
+  const text=String(value??'').replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu,' ');
+  return '"'+(/^[\s\p{Cf}]*[=+@-]/u.test(text.normalize('NFKC'))?"'":'')+text.replaceAll('"','""')+'"';
+}
+// Keep one line per tool in the popularity file. A second file lists the
+// separate crawler outcomes, whose distinct day counts can overlap.
+export function evidenceCsv(model,rows,family='',breakdown=false) {
+  const scope=['From UTC','Through UTC (including today)','Tool','Tool ID'];
+  const head=breakdown?['Crawler','Outcome','Views','Distinct UTC days for this outcome','Crawler names by tool began UTC','Checks began UTC']:
+    ['Recorded','Screened','Flagged automation','Navigation known','Filtered opens','Unflagged reloads','First interactions',
+      'Days with filtered opens','Crawler selection','Claims','Checked','On list','Filtered opens began UTC','Crawler names by tool began UTC','Checks began UTC'];
+  const lines=[[...scope,...head]];
+  for(const t of rows){
+    const base=[model.from,model.through,t.title,t.tool];
+    if(breakdown)for(const r of t.signals)lines.push([...base,r.family,outcomes.get(r.status),r.views,r.days,model.declared,model.checked]);
+    else lines.push([...base,t.recorded,t.screened,t.screened?t.flagged:null,t.known,t.known?t.opens:null,
+      t.known?t.reloads:null,model.began&&t.detail?t.interactions:null,t.known?t.activeDays:null,family||'All names',
+      ...['claims','checked','match'].map(k=>model.measured&&t.detail?t[k]:null),model.began,model.declared,model.checked]);
+  }
+  return lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+}
+function button(text,action) {
+  const node=el('button',text);
+  node.type='button';
+  node.onclick=action;
+  return node;
+}
+function evidenceCard(t,model,catalog) {
+  const row=el('li'), heading=el('div',undefined,'dd-evidence-name');
+  heading.append(catalogueLink(catalog.get(t.tool),t.title));
+  const stats=el('dl');
+  for(const [label,value] of [
+    ['Filtered opens',t.known?t.opens:null],['Days with opens',t.known?t.activeDays:null],
+    ['First interactions',model.began&&t.detail?t.interactions:null],['Recorded views',t.recorded],
+    ['Flagged',t.screened?t.flagged:null],['Crawler claims',model.measured&&t.detail?t.claims:null]
+  ]) {
+    const pair=el('div');
+    pair.append(el('dt',label),el('dd',value===null?'—':number(value)));
+    stats.append(pair);
+  }
+  row.append(heading,stats);
+  const more=el('details');
+  const names=[...new Set(t.signals.map(s=>s.family))];
+  more.append(el('summary',names.length ? names[0]+(names.length>1?' + '+number(names.length-1)+' more':'')+
+    ' · '+ratio(t) : 'Check coverage and refreshes'));
+  more.append(el('p',number(t.screened)+' of '+number(t.recorded)+' screened for automation · '+number(t.known)+
+    ' with known navigation'+(t.known?' · '+quantity(t.reloads,'unflagged reload'):'')+'.'));
+  if(!t.detail)more.append(el('p','For privacy, this tool skips interaction reports and crawler names.'));
+  if(names.length) {
+    const list=el('ul');
+    for(const r of t.signals){
+      const li=el('li');
+      li.append(el('b',r.family),document.createTextNode(' · '+outcomes.get(r.status)+' · '+
+        quantity(r.views,'load')+' on '+quantity(r.days,'UTC day')));
+      list.append(li);
+    }
+    more.append(list,el('p','Each line counts distinct dates separately. The dates can overlap.'));
+  }
+  row.append(more);
+  return row;
+}
+
+export function renderEvidence(model,catalog) {
+  const panel=el('div',undefined,'dd-paper dd-evidence');
+  panel.id='dd-evidence';
+  panel.tabIndex=-1;
+  panel.append(el('p',model.from+' to '+model.through+' UTC · Owner only','dd-kicker'),
+    el('h4','Tool use and crawler visits'),
+    el('p','Look for tools opened on several days with taps, clicks or key presses. Some automation can imitate readers. A crawler claim means the software identified itself as a crawler. We check its network against published IP ranges when available.'));
+  panel.append(el('p','This comparison uses the same dates as the charts. It always shows all traffic alongside filtered opens.','dd-coverage'));
+  const selectors=el('div',undefined,'dd-evidence-controls');
+  function select(title,options) {
+    const label=el('label',title),node=el('select');
+    for(const [key,text] of options)node.add(new Option(text,key));
+    label.append(node);
+    selectors.append(label);
+    return node;
+  }
+  const sort=select('Rank tools by',[...sorts].filter(([key])=>model.measured||!['claims','match'].includes(key)));
+  const family=select('Crawler name',[['','All names'],...model.families.map(name=>[name,name])]);
+  family.disabled=!model.families.length;
+  const label=el('label','Find a tool'),query=el('input');
+  query.type='search';
+  query.autocomplete='off';
+  label.append(query);selectors.append(label);
+  const status=el('p',undefined,'dd-evidence-summary');
+  status.setAttribute('role','status');
+  const listings=new Map(catalog.map(t=>[t.id,t]));
+  const list=el('ol'),actions=el('div',undefined,'dd-actions');
+  let page=0,rows=[];
+  const size=6;
+  function download(detail) {
+    const csv=evidenceCsv(model,rows,family.value,detail);
+    const link=el('a');
+    link.download='coolcode-'+(detail?'crawler-outcomes':'popularity')+'-'+model.from+'-'+model.through+'.csv';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+    try{link.click()}finally{setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+  }
+  const prev=button('Previous',()=>draw(page-1)),next=button('Next',()=>draw(page+1));
+  const summary=button('Tool totals CSV',()=>download(false)),details=button('Crawler details CSV',()=>download(true));
+  actions.append(prev,next,summary,details);
+  function draw(index=0) {
+    page=index;
+    rows=popularityRows(model,sort.value,family.value,query.value);
+    const batch=rows.slice(page*size,page*size+size);
+    const totals=rows.reduce((out,t)=>{for(const k of Object.keys(out))out[k]+=t[k];return out},{claims:0,checked:0,match:0});
+    const range=page*size;
+    status.textContent=rows.length?(rows.length>size?'Showing '+number(range+1)+'–'+number(range+batch.length)+' of ':'')+quantity(rows.length,'tool')+
+      (model.measured?' · '+quantity(totals.claims,'crawler claim')+' · '+ratio(totals):''):'No tools match this selection.';
+    list.start=range+1;
+    list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings)));
+    prev.hidden=next.hidden=rows.length<=size;
+    prev.disabled=!page;
+    next.disabled=range+size>=rows.length;
+    summary.disabled=!rows.length;
+    details.disabled=!totals.claims;
+  }
+  sort.onchange=family.onchange=query.oninput=()=>draw();
+  const help=el('details');
+  help.append(el('summary','How to compare the columns'),
+    el('p','The list covers current browser tools. Picking a crawler shows the tools where it was reported and narrows only the claim and check totals. Both CSV files cover every matching tool, including later pages.'),
+    el('p','Filtered opens exclude detected automation, reloads and unknown navigation. Days with opens count separate UTC dates with at least one filtered open. Several readers can share a date. We count the first tap, click or key press within 30 minutes of a filtered open. We count it when it happens, even if the open was yesterday.'),
+    el('p','Flagged includes other signals such as browser automation. The crawler name comes from software and can be imitated. A matching network supports the claim without proving the sender or purpose. Only on-list and outside-list results enter the percentage. Unavailable means the address or list could not be used. Unsupported means we have no list for that name.'),
+    el('p','A dash means no measurement for that column. Open a row to see how much of its history had screening and navigation data. Zero means no reports in the measured portion. Today is still in progress.'));
+  const coverage=el('p',[
+    model.began?'Open and interaction counting began '+model.began+' UTC.':'Open and interaction start time unavailable.',
+    model.measured?'Crawler names by tool began '+model.declared+' UTC.':'Crawler breakdown unavailable for this period.',
+    model.checked?'Network checks began '+model.checked+' UTC.':''
+  ].filter(Boolean).join(' '),'dd-coverage');
+  panel.append(coverage,selectors,status,list,actions,help);
+  draw();
+  return panel;
+}
