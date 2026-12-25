@@ -5813,6 +5813,66 @@
       "description": "Peyto Glacier gained the same amount of mass per square metre in two winters. Compare the summer losses and check how the researchers calculated them. Choose another pair to test your guess.",
       "action": "Compare two summers",
       "alt": "After equal winter gains, Peyto gained 150 litres of water equivalent per square metre over 1966 and lost 560 over 1982."
+    },
+    {
+      "id": "rink-waves",
+      "group": "internet",
+      "kind": "model",
+      "href": "/spectrum-explorer/?mhz=99.1#rink",
+      "image": "rink-waves.webp",
+      "project": "Spectrum Explorer · Radio waves",
+      "title": "How many radio waves fit on a hockey rink?",
+      "description": "At Toronto’s 99.1 FM, about 20 wavelengths fit from end to end. Try 590 AM. Will even one fit? Then switch to Wi-Fi for a close-up of the spacing.",
+      "action": "Try a different frequency",
+      "alt": "A 200-foot rink spans about 20.15 wavelengths at 99.1 MHz. Each wavelength measures about 3.03 metres in free space."
+    },
+    {
+      "id": "muon-pairs",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/masspeaks/#twins-9.49084",
+      "image": "muon-pairs.webp",
+      "project": "Mass Peaks · CERN",
+      "title": "Two particle pairs, one mass. Which could come from a neutral particle?",
+      "description": "Look at the plus and minus signs in two CERN collisions. Pick the pair whose charges cancel, then check what that clue can tell you about the bump in the chart.",
+      "action": "Try the charge challenge",
+      "alt": "Both muon pairs have a recorded mass of 9.49084 GeV/c². Pair A has a plus and a minus. Pair B has two plus signs."
+    },
+    {
+      "id": "two-norths",
+      "group": "maps",
+      "kind": "model",
+      "href": "/magneticnorth/?left=langley&right=halifax&metres=1000&year=2026#walk",
+      "image": "two-norths.webp",
+      "project": "Magnetic North · Canada",
+      "title": "Would your compass point the same way in Halifax and Langley?",
+      "description": "Draw a kilometre towards compass north in each city. See how far east or west you end up from the true north line. Try a shorter distance or two nearby places.",
+      "action": "Compare compass directions",
+      "alt": "In a flat drawing for November 28, 2026, the endpoints fall 263 metres east of the true north line in Langley and 277 metres west in Halifax."
+    },
+    {
+      "id": "shop-search",
+      "group": "internet",
+      "kind": "model",
+      "href": "/queryplan/?bc=2&paid=3#shop",
+      "image": "shop-search.webp",
+      "project": "Query Plan Lab · Online shop",
+      "title": "How can a shop find 3,000 paid orders with 58,000 fewer checks?",
+      "description": "Find paid orders from B.C. in a fictional shop. Change who qualifies until both searches examine the same number of rows. Inspect the two database plans to see where the savings went.",
+      "action": "Change the shop’s orders",
+      "alt": "For 2% of customers in B.C. and three paid orders each, one search examines 62,000 rows and the other examines 4,000. Both find 3,000 orders."
+    },
+    {
+      "id": "request-deadlines",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/atipmetrics/#law=ati&year=2025-26&lens=others&focus=deadlines",
+      "image": "request-deadlines.webp",
+      "project": "ATIP Metrics · Request deadlines",
+      "title": "Can one department reverse a national trend?",
+      "description": "Compare how often federal offices closed access requests on time. Leave out the immigration department, then put it back. Step back one year and watch which way the trend flips.",
+      "action": "Compare on-time rates",
+      "alt": "With immigration excluded, 64.5% of files closed on time in 2024–25 and 67.9% in 2025–26. Including immigration, the rate fell by 22.4 percentage points."
     }
   ]
 }

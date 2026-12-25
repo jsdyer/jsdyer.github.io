@@ -233,6 +233,13 @@
       },
       {
         "tool": "spectrum-explorer",
+        "selection": "?mhz=99.1#rink",
+        "label": "How many radio waves fit on a hockey rink?",
+        "help": "At Toronto’s 99.1 FM, about 20 wavelengths fit from end to end. Try 590 AM. Will even one fit? Then switch to Wi-Fi for a close-up of the spacing.",
+        "preview": "rink-waves"
+      },
+      {
+        "tool": "spectrum-explorer",
         "selection": "?mhz=3550&province=NS#sites",
         "label": "Where does the 3,500 MHz band show up around Halifax?",
         "help": "Start at 3,550 MHz. Open the local map, pick a radio filing and follow its transmit or receive frequency back to the Canadian allocation table."
@@ -1068,6 +1075,13 @@
         "tool": "pipeda-findings",
         "label": "What did the Privacy Commissioner find in a published investigation?",
         "help": "Search the published findings and check the outcome for each issue in the original decision."
+      },
+      {
+        "tool": "atipmetrics",
+        "selection": "#law=ati&year=2025-26&lens=others&focus=deadlines",
+        "label": "Can one department reverse a national trend?",
+        "help": "Compare how often federal offices closed access requests on time. Leave out the immigration department, then put it back. Step back one year and watch which way the trend flips.",
+        "preview": "request-deadlines"
       },
       {
         "tool": "atipmetrics",
@@ -1933,6 +1947,13 @@
           "slug": "reading-worked-tool-examples",
           "label": "Work through the prefilled examples and their results"
         }
+      },
+      {
+        "tool": "queryplan",
+        "selection": "?bc=2&paid=3#shop",
+        "label": "How can a shop find 3,000 paid orders with 58,000 fewer checks?",
+        "help": "Find paid orders from B.C. in a fictional shop. Change who qualifies until both searches examine the same number of rows. Inspect the two database plans to see where the savings went.",
+        "preview": "shop-search"
       },
       {
         "tool": "queryplan",
@@ -3346,6 +3367,13 @@
         "label": "Where could you go for a swim or skate?",
         "help": "Open the Toronto schedule and pick a date. Filter by district and activity, then check the facility’s listing before you travel.",
         "preview": "recreationatlas"
+      },
+      {
+        "tool": "magneticnorth",
+        "selection": "?left=langley&right=halifax&metres=1000&year=2026#walk",
+        "label": "Would your compass point the same way in Halifax and Langley?",
+        "help": "Draw a kilometre towards compass north in each city. See how far east or west you end up from the true north line. Try a shorter distance or two nearby places.",
+        "preview": "two-norths"
       },
       {
         "tool": "magneticnorth",
@@ -4952,6 +4980,13 @@
         "label": "Can you hear the pitch rise as two black holes merge?",
         "help": "Play the chirp and watch the bright curve on the frequency map. Listen to Hanford and Livingston separately, then try lining up their signals.",
         "preview": "chirproom"
+      },
+      {
+        "tool": "masspeaks",
+        "selection": "#twins-9.49084",
+        "label": "Two particle pairs, one mass. Which could come from a neutral particle?",
+        "help": "Look at the plus and minus signs in two CERN collisions. Pick the pair whose charges cancel, then check what that clue can tell you about the bump in the chart.",
+        "preview": "muon-pairs"
       },
       {
         "tool": "masspeaks",

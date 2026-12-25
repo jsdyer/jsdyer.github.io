@@ -19,6 +19,11 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'two-norths': 'NOAA and British Geological Survey, <a href="https://www.ncei.noaa.gov/products/world-magnetic-model">World Magnetic Model 2025</a>. Flat drawing for November 28, 2026.',
+    'shop-search': 'Fictional shop with uniform orders. The bars count modelled row checks. They do not measure time.',
+    'request-deadlines': 'Treasury Board of Canada Secretariat, Access to Information and Privacy Statistics. ' + OGL_CANADA,
+    'muon-pairs': 'McCauley, Thomas (2014). <a href="https://doi.org/10.7483/OPENDATA.CMS.4M97.3SQ9">Events with two muons from 2010</a>. CERN Open Data Portal, CC0.',
+    'rink-waves': 'ISED, Canadian Table of Frequency Allocations (2026). CRTC 2011-369. Rink length from NHL Rule 1.2. ' + OGL_CANADA,
     'phone-bills': ('<a href="https://www.ccts-cprst.ca/report/annual-report-2024-2025/#:~:text=CCTS%20Data%20Licence">'
                     'Contains information licensed by CCTS under its data license.</a>'),
     'ix-pair': ('The CAIDA UCSD <a href="https://www.caida.org/catalog/datasets/peeringdb/">PeeringDB Dataset</a>, December 21, 2026.'),

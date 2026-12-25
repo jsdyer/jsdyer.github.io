@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Five ways into technical topics
+
+Load each gallery link in Chromium with reduced motion and wait for the figures to populate before capturing. Use the dates in the link for a reproducible comparison. Modelled values and recorded values have separate credits.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| rink-waves | 951 | `#rink` | 99.1 MHz yields about 20.15 free-space wavelengths along the rink |
+| muon-pairs | 782 | `#twins` | Both pairs have a recorded mass of 9.49084 GeV/c². Leave the answer unselected |
+| request-deadlines | 1220 | `#deadlines` | Access requests for 2024–25 and 2025–26 with IRCC excluded |
+| two-norths | 1100 | `#walk-pair` | Langley and Halifax, 1,000 m on November 28, 2026 |
+| shop-search | 1012 | `#shop` | 2% in B.C., three paid orders each and 58,000 fewer checks |
+
 ## Five comparisons for first-time visitors
 
 Open the exact gallery link with reduced motion. Wait for the records and fonts, then centre the illustration on the component below. Keep the matching notices in the gallery and the topic preview. The network pair uses distinct network numbers. The telecom denominator is the number of in-mandate issues for each service.

@@ -2222,7 +2222,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Treasury Board workbooks report access and privacy requests by institution and fiscal year. The historical comparison uses UK Cabinet Office annual returns and four Canadian fiscal years.",
+      "detail": "Treasury Board workbooks cover federal access and privacy requests. The separate comparison with UK Cabinet Office returns uses four Canadian fiscal years.",
       "probes": [
         {
           "url": "https://coolcode.ca/atipmetrics/data.json",
@@ -2230,7 +2230,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-21",
+          "value": "2026-12-24",
           "count_at": {
             "path": [
               "years"
@@ -2238,13 +2238,13 @@
             "unit": "fiscal years",
             "measure": "length"
           },
-          "count": 4
+          "count": 5
         }
       ],
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Select “Check year-end totals” to compare the reported carryover with open requests plus receipts minus closures. Try Canada Revenue Agency in 2024–25 and compare its opening count with the previous close. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years. In the ESDC history, compare 63 more access requests closed than received in 2024–25 with a drop of 29 open requests between year-ends. The new workbook starts with 550 open, while the previous one ended with 516."
+      "note": "How often did Ottawa close records requests on time? Compare 2024–25 with 2025–26 and choose “Leave it out” to see how Canada’s immigration department changes the answer. With all offices included, the share fell from 78.0% to 55.6%. Without Immigration, Refugees and Citizenship Canada (IRCC), it rose from 64.5% to 67.9%. Try another office or switch to personal information requests. Check the exact counts in Treasury Board’s workbooks, follow an office over time, or compare Canada with the UK."
     },
     "sync_manifest": true,
     "task_label": "Federal ATIP Request Statistics",
@@ -9207,7 +9207,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CERN’s CMS outreach sample supplies the reconstructed mass and charges of two muons in 100,000 collision events.",
+      "detail": "The CMS outreach sample at CERN gives the mass, charges and directions of muon pairs in 100,000 selected collisions.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9229,7 +9229,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the J/ψ peak and tap a neighbouring bar. From 2.90 to under 3.00 GeV/c² there are 1,081 opposite-charge pairs. The next interval jumps to 4,512 while same-charge pairs fall from 594 to 558. Try Upsilon or the Z boson to see subtler peaks. The chart link preserves the selected interval and scale."
+      "note": "Two different collisions gave the same recorded mass of 9.49084 GeV/c². Pick the pair whose charges cancel. Then open the chart to see 590 more opposite-charge pairs and just one more matching-charge pair than in the interval below. Try another pair to see whether the pattern holds elsewhere."
     },
     "task_label": "Find Particle Peaks in CERN Collision Data"
   },
@@ -10921,7 +10921,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare 14.200 and 14.300 MHz on the 20 m band. The amateur-satellite allocation ends at 14.250 MHz while ISED’s operator requirements stay the same. Hear VE7SAR in Morse code one character at a time or follow 145.800 MHz to an ISS pass. Try 146.520 MHz for RAC calling guidance, AM or FM to map broadcast records, or 3,550 MHz with Nova Scotia to inspect sites around Halifax in Spectrum Atlas."
+      "note": "Count radio wavelengths along a hockey rink, from Toronto’s 590 AM and 99.1 FM to GPS and Wi-Fi. Compare 14.200 and 14.300 MHz on the 20 m band. The amateur-satellite allocation ends at 14.250 MHz while ISED’s operator requirements stay the same. Hear VE7SAR in Morse code one character at a time or follow 145.800 MHz to an ISS pass. Try 146.520 MHz for RAC calling guidance, AM or FM to map broadcast records, or 3,550 MHz with Nova Scotia to inspect sites around Halifax in Spectrum Atlas."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
@@ -15334,7 +15334,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The illustrative Before and After plans open with a completed comparison. Start with the worked MySQL table-scan/index example, then replace the JSON or choose Clear plans. Paste a MySQL or MariaDB JSON execution plan, or open a local JSON file, then choose **Visualize plan**. Add a second plan to compare access types, chosen indexes, row estimates, filtering and reported cost. Select any tree node to inspect the source JSON and any available MariaDB `r_rows` / `r_loops` measurements. The built-in comparison is an explicitly hand-written illustration, not a benchmark. Plans stay in memory in your browser; JSON and CSV downloads are optional. No account, API key or database connection is needed. Supports the traditional `query_block` JSON layout, including EXPLAIN-column exports; text/TREE output and MySQL JSON format version 2 are not supported."
+      "note": "Try the fictional shop. Both paths find 3,000 paid B.C. orders, but one checks 62,000 customer and order rows while the other checks 4,000. Make everyone match both conditions to see why that advantage can disappear. Open the matching plans to inspect the per-customer estimates. The illustrative Before and After plans open with a completed comparison. Start with the worked MySQL table-scan/index example, then replace the JSON or choose Clear plans. Paste a MySQL or MariaDB JSON execution plan, or open a local JSON file, then choose **Visualize plan**. Add a second plan to compare access types, chosen indexes, row estimates, filtering and reported cost. Select any tree node to inspect the source JSON and any available MariaDB `r_rows` / `r_loops` measurements. The built-in comparison is an explicitly hand-written illustration, not a benchmark. Plans stay in memory in your browser; JSON and CSV downloads are optional. No account, API key or database connection is needed. Supports the traditional `query_block` JSON layout, including EXPLAIN-column exports; text/TREE output and MySQL JSON format version 2 are not supported."
     },
     "task_label": "MySQL and MariaDB Query Plan Analyzer",
     "use_cases": [
@@ -17384,7 +17384,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The calculator opens with Langley and the current date. Worked Langley and Halifax pages use a fixed, visible date and prefilled coordinates so their published bearing calculations can be reproduced. Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them."
+      "note": "Try walking one kilometre on paper using a compass in Langley and Halifax. Change the distance, compare two of nine Canadian places or choose 28 November in a different model year. Check either point in the calculator to see the exact inputs and uncertainty. The separate calculator initially uses Langley and the current date. Worked Langley and Halifax pages use a fixed, visible date and prefilled coordinates so their published bearing calculations can be reproduced. Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them."
     },
     "task_label": "Magnetic Declination and Bearing Calculator",
     "use_cases": [
