@@ -130,7 +130,7 @@ export const evidence={
     groups:{
       kinds:['Security service','kind','Which Cloudflare services logged events?'],
       networks:['Network (ASN)','asn','Which networks appear in the sample?'],
-      referrers:['Referring domain','domain','What referring sites did these requests report?'],
+      referrers:['Referring domain','domain','Which referrers appeared in these firewall events?'],
       agents:['Reported name','family','Which programs appear in the sample?'],
       statuses:['HTTP status','status','What response codes accompanied events?'],
       tools:['Tool','tool','Which tools appear in the sample?']

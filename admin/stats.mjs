@@ -342,10 +342,13 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));
   const search = el("input");
   search.type = "search";
-  const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
+  const options=[["active", "Tools with activity"]];
+  if(report.outsideLabel) options.push(["outsidePeak","Active outside peak"]);
+  options.push(["all", "Every tool"]);
+  const display = choice(options);
   const output = el("div"), bar = el("div", undefined, "stats-toolbar");
   search.value=pageState.toolQuery??"";
-  display.value=pageState.toolShow??"active";
+  display.value=options.some(([key])=>key===pageState.toolShow) ? pageState.toolShow : "active";
   const subjects = new Map();
   for (const row of all) subjects.set(row.subject, (subjects.get(row.subject) || 0) + row.views);
   const subject = choice([["", "All subjects (" + number.format(total) + " views)"],
@@ -371,12 +374,40 @@ function renderTraffic(target, metrics, tools, pageState, report) {
     key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
   }
   output.className="traffic-ranking";
-  target.append(key,bar,output);
+  target.append(key);
+  let peakCount,rank;
+  if(report.outsideLabel) {
+    const peakNote=el("div",undefined,"peak-note");
+    peakCount=el("strong");
+    peakCount.setAttribute("role","status");
+    rank=button("Rank outside peak");
+    rank.addEventListener("click",()=>{
+      sort.value=sort.value==="outsidePeak"?"views":"outsidePeak";
+      pageState.order=sort.value;
+      show();
+    });
+    const text=el("div");
+    text.append(peakCount,el("span","Set aside each tool’s busiest "+(metrics.hours?"five consecutive minutes":"UTC day")+
+      " to see which tools still get traffic. A spike can also come from a shared link. Totals stay unchanged."));
+    peakNote.append(text,rank);
+    target.append(peakNote);
+  }
+  target.append(bar,output);
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
-    const filtered = all.filter(row => (!subject.value || row.subject === subject.value)
-      && (display.value === "all" || row.views || row.inputs)
+    const matches = all.filter(row => (!subject.value || row.subject === subject.value)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
+    const filtered=matches.filter(row=>display.value==="outsidePeak" ? row.outsidePeak>0 :
+      display.value==="all" || row.views || row.inputs);
+    if(peakCount) {
+      const measured=matches.filter(r=>r.outsidePeak!==null);
+      const outside=measured.filter(r=>r.outsidePeak>0).length;
+      peakCount.textContent=measured.length ? "Tools active outside the peak · "+number.format(outside)+" of "+number.format(measured.length)+" measured" : "No peak comparison for these tools";
+      const ranked=sort.value==="outsidePeak";
+      output.classList.toggle("rank-outside",ranked);
+      rank.textContent=ranked?"Rank by total":"Rank outside peak";
+      rank.disabled=!measured.length && !ranked;
+    }
     if (filtered.length) {
       const wrap=table((mode==="opens" || isBreakdown(mode) ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
         orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report)));
@@ -386,7 +417,8 @@ function renderTraffic(target, metrics, tools, pageState, report) {
       }
       output.replaceChildren(rankingExport(filtered,report,metrics),wrap);
     }
-    else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool views matched this period and filter."));
+    else output.replaceChildren(el("p", display.value==="outsidePeak" ? "No matching tools had measured activity outside the peak. Choose Tools with activity to see all spikes." :
+      q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool views matched this period and filter."));
   }
   display.addEventListener("change",()=>{pageState.toolShow=display.value;show();});
   search.addEventListener("input",()=>{pageState.toolQuery=search.value;show();});
@@ -688,7 +720,12 @@ function referralPanel(root,session,initial) {
   const toolbar = el("div",undefined,"stats-toolbar");
   toolbar.append(field("Referrer period",period),reload);
   const note = status(), output = el("div");
-  panel.append(el("p","All recorded views · Includes bots and refreshes. Referrers are saved by UTC day across CoolCode. This report has its own dates and leaves your traffic filter unchanged."),toolbar,note,output);
+  const scope=el("p","Browser pageviews across CoolCode · Includes bots and refreshes. This report uses its own UTC dates. The traffic filter does not apply here.");
+  const edge=el("a","Cloudflare HTTP totals");
+  edge.href="#edge-requests";
+  const context=el("p","We keep the referring site separately from the tool opened. ");
+  context.append(edge," have no referrers. The firewall report can show some for security events only.");
+  panel.append(scope,context,toolbar,note,output);
   let serial=0;
   async function read(saved) {
     const ticket=++serial;
@@ -784,7 +821,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     access.hidden=!referrals.hidden || !guide.hidden || !archive.hidden;
     access.dataset.report=view;
     access.firstElementChild.hidden=view==="country-map" || view==="user-agents";
-    filterHelp.hidden=!overview && (view==="user-agents" || !isBreakdown(filter.value));
+    filterHelp.hidden=!overview && view!=="tool-rankings" && (view==="user-agents" || !isBreakdown(filter.value));
     access.firstElementChild.textContent=overview?"Traffic overview":views.get(view);
     retention.hidden=!overview && view!=="spikes";
     access.querySelector("#github-traffic").hidden=!overview;

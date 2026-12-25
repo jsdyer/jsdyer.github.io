@@ -290,7 +290,7 @@
 </div>
 <details><summary>What gets saved?</summary>
   <p>Cloudflare’s HTTP analytics supply daily totals even for requests without JavaScript. The archive keeps recognised paths and groups other files by type. Missing addresses are reduced to categories. It retains no exact IPs, query strings or raw user agents.</p>
-  <p>A crawler name is a software claim. <a href="#user-agents">Crawler network checks</a> and <a href="#networks">network numbers (ASNs)</a> come from the separate browser counter. The HTTP totals have no ASNs or referrers. The firewall report groups these separately for security events, using network numbers and broad referrer labels or approved domains. It cannot link a specific crawler to a network or a site.</p>
+  <p>A crawler name is a software claim. The browser counter supplies <a href="#user-agents">crawler network checks</a>, <a href="#networks">network numbers (ASNs)</a> and <a href="#referrers">daily referrers</a>. The HTTP totals have no ASNs or referrers. Firewall events have their own network and referrer groups. A domain needs at least three reports in one collection batch to appear by name. These groups cannot link a specific crawler to a network or a site.</p>
   <p>Data sent includes response headers. A cache hit means Cloudflare served a saved copy. Other cache results can include rechecking an existing copy. These totals cannot tell you how much data GitHub served or how many unique people visited.</p>
   <a href="#data-drawer">Compare trends in Data Drawer</a> · <a href="#cloudflare">Check the visitor API’s own usage</a>
 </details>

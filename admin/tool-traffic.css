@@ -17,14 +17,23 @@
 .reach-scope.partial { background:#fff2d7; color:#68440c }
 .reach-scope.partial strong { flex:1 1 13rem }
 #statistics .traffic-key { max-width:90ch; font-size:.94rem; color:#314c40; margin-bottom:.6rem }
-#statistics .traffic-filters { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:.45rem .65rem }
+#statistics .traffic-filters { display:grid; grid-template-columns:1.16fr .83fr 1fr 1.1fr; gap:.45rem .65rem }
 #statistics .traffic-filters label { margin:.45rem 0 0; min-width:0; font-size:.92rem }
 #statistics .traffic-filters :is(input, select) { display:block; width:100%; margin-top:.25rem }
+.peak-note { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1rem; margin:1rem 0; padding:.8rem 1rem;
+  border-left:4px solid #217260; background:#eaf5ef; color:#194136; font-size:.93rem }
+.peak-note div { flex:1 1 26rem }
+.peak-note strong { display:block; font-size:1rem; margin-bottom:.2rem }
+.peak-note button { margin:0 }
+.rank-outside .outside-peak { display:block; padding:.25rem .4rem; color:#113f32; background:#d6eee0; border-radius:.25rem; font-weight:700 }
+.traffic-ranking .outside-peak small { white-space:nowrap }
 #statistics .traffic-ranking table { display:table; font-size:.94rem; overflow:visible }
 .traffic-ranking caption { font-size:1.05rem; padding:.6rem 0 }
 .traffic-ranking thead th { background:#e2ede7; font-size:.85rem; vertical-align:middle; line-height:1.25; overflow-wrap:normal }
 .traffic-ranking :is(th,td) { padding:.7rem .58rem }
 .traffic-ranking thead th:first-child { width:28% }
+.traffic-ranking:has(.outside-peak) thead th:first-child { width:19% }
+.traffic-ranking .ip-estimate { display:inline-block; min-width:5.8rem }
 .traffic-ranking :is(th:not(:first-child),td) { text-align:right }
 .traffic-ranking tbody tr:nth-child(even) { background:#f6f8f5 }
 .traffic-ranking tbody tr:is(:hover,:focus-within) { background:#e9f3eb }
@@ -37,7 +46,7 @@
 #statistics #counter-check { font-size:.92rem; padding:.85rem 1rem; margin:1rem 0; background:#f7f6ef; border-radius:.5rem }
 #statistics #counter-check :is(p,h4) { max-width:none; margin:.25rem 0 }
 #statistics #counter-check small { display:block; font-size:.86rem }
-@media(max-width:56rem) {
+@media(max-width:61rem) {
   #statistics .traffic-filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
   #statistics .stats-section { padding:.8rem }
   #statistics .traffic-ranking table { display:block }
@@ -67,7 +76,7 @@
 .traffic-ranking tbody .hour-row td { text-align:left; padding:1rem; background:#e9f3eb }
 .traffic-ranking .hour-row :is(p,figure) { margin:.35rem 0 }
 .traffic-ranking tbody .hour-row td::before { display:none }
-@media(max-width:56rem) {
+@media(max-width:61rem) {
   .traffic-ranking tbody tr.hour-row { display:block; padding:0 }
   .traffic-ranking tbody .hour-row td { padding:.45rem }
   .traffic-ranking .hour-button { min-height:2.4rem }
@@ -107,7 +116,7 @@
 .pulse-strip i { flex:1; background:#1b775f; border-radius:1px }
 .pulse-strip i.empty { height:2px; background:#91ada1 }
 .pulse-strip i.gap { height:100%; background:repeating-linear-gradient(135deg,#aebdb6 0 2px,transparent 2px 4px) }
-@media(max-width:56rem) { .pulse-strip { margin-left:0 } }
+@media(max-width:61rem) { .pulse-strip { margin-left:0 } }
 @media(max-width:35rem) {
   .mix-legend { grid-template-columns:1fr; gap:.45rem }
   .mix-legend div { display:flex; align-items:baseline; gap:.4rem }
@@ -122,6 +131,9 @@
 .referral-note { color:#364e45; font-size:.92rem }
 .referral-report label { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .65rem }
 .referral-report select { max-width:100% }
+.referral-coverage { display:grid; gap:.2rem; margin:.8rem 0; padding:.7rem .85rem; background:#e5f3ee; border-left:4px solid #217260; font-variant-numeric:tabular-nums }
+.referral-coverage span { font-size:.94rem }
+.referral-coverage small { color:#354c46; font-size:.86rem }
 .referral-stack { display:flex; overflow:hidden; height:1rem; border-radius:.3rem }
 .referral-stack span { flex-basis:0; background:var(--tint) }
 .ref-external { --tint:#006f59 }

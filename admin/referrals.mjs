@@ -58,8 +58,8 @@ export function renderReferrals(root,m) {
     return;
   }
   const all=sourceSummary(m);
-  if(!all||!all.measured) {
-    box.append(el('p',all?'No referrer data for these dates. We can’t recover sources for older views.':'Referrer totals are unavailable for this report. Pageview counts are separate.'));
+  if(!all) {
+    box.append(el('p','Referrer totals are unavailable for this report. Pageview counts are separate.'));
     return;
   }
   const day=el('select'), label=el('label','Filter by date (UTC) ');
@@ -85,10 +85,17 @@ export function renderReferrals(root,m) {
     const v=day.value?sourceSummary(m,day.value):all;
     const {views,measured,totals,sites,other}=v;
     body.replaceChildren();
-    if(!measured){
-      body.append(el('p',views?'No source data for this date.':'No pageviews on this date.'));
+    if(!views){
+      body.append(el('p','No recorded pageviews for these dates.'));
       return;
     }
+    const gap=views-measured;
+    const coverage=el('div',undefined,'referral-coverage');
+    coverage.append(el('strong',number(measured)+' of '+number(views)+' pageviews covered · '+share(measured,views)),
+      el('span',number(gap)+' without a source measurement · '+number(totals.unknown)+' measured with an unknown source'));
+    if(gap)coverage.append(el('small','Some reports arrive without source data, including reports from older scripts. We leave these out of the breakdown. Neither group proves someone typed the address.'));
+    body.append(coverage);
+    if(!measured)return;
     body.append(el('h5',number(totals.external)+(totals.external===1?' view':' views')+' from other sites'));
     const rows=other?[...sites,['Other external sites',other]]:sites;
     if(rows.length){
@@ -107,9 +114,7 @@ export function renderReferrals(root,m) {
       body.append(list,
         el('p','Each percentage is a share of views from other sites. We only name a site on days it sends at least 3 views (UTC). Smaller daily counts go into “Other external sites”.','referral-note'));
     }else body.append(el('p','No browser reported an outside site for these views.','referral-note'));
-    body.append(el('h5','How all measured pageviews started'),
-      el('p',number(measured)+' of '+number(views)+' pageviews covered · '+share(measured,views)+'.'+
-        (views>measured?' We left out '+number(views-measured)+(views-measured===1?' view':' views')+' with no measurement.':''),'referral-note'));
+    body.append(el('h5','How the '+number(measured)+' measured '+(measured===1?'pageview':'pageviews')+' started'));
     const stack=el('div',undefined,'referral-stack'), key=el('div',undefined,'referral-key');
     stack.setAttribute('aria-hidden','true');
     for(const [kind,label] of Object.entries(labels)){

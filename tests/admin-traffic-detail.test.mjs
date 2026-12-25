@@ -67,6 +67,9 @@ test('independent interaction rankings retain first inputs from earlier page loa
   assert.equal(trafficFields(report,data).columns[1],'Opens');
   const csv=rankingCsv(report.rows,report,data);
   assert.match(csv,/First interactions \(independent, filtered opens\)/);
+  assert.match(csv,/Pageviews with known navigation/);
+  assert.match(csv,/Unflagged refreshes/);
+  assert.doesNotMatch(csv,/All pageviews screened/);
   assert.match(csv,/"Filtered opens",10,6,1,4,2/);
   assert.doesNotMatch(csv,/Chrome|852|WebDriver|Rate limited/);
   assert.equal(toolTraffic({...data,interactions:null},new Map()).hasInputs,false);

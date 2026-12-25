@@ -49,7 +49,10 @@ def check_drawer(browser):
                 route.fulfill(status=403, headers=headers, json={})
             elif url.path == '/admin/stats':
                 periods.append(parse_qs(url.query)['days'][0])
-                stats = metrics_fixture(request.url)
+                opens = parse_qs(url.query).get('traffic') == ['opens']
+                stats = metrics_fixture(request.url.replace('traffic=opens', 'traffic=clear') if opens else request.url)
+                if opens:
+                    stats['screening'].update(mode='opens', measured=3, flagged=2, reloads=0)
                 if stats.get('days') == 7:
                     breakdown = stats.get('screening',{}).get('mode') in ['automation','reloads']
                     stats.update(crawlerChecksBegan='2026-11-19T00:00:00Z',
@@ -122,12 +125,17 @@ def check_drawer(browser):
         expect(page.locator('#dd-period')).to_have_value('7')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
-        for key, order, total in [('automation', 'flagged', 8), ('reloads', 'reloads', 1)]:
+        for key, order, total in [('opens', 'opens', 1), ('clear', 'clear', 1),
+                                  ('automation', 'flagged', 8), ('reloads', 'reloads', 1)]:
             page.select_option('#dd-filter', key)
             expect(page.locator('[aria-label="Traffic filter"]')).to_have_value(key)
             expect(first).to_contain_text(str(total))
             evidence = page.locator('#dd-evidence')
             expect(evidence.get_by_label('Rank tools by')).to_have_value(order)
+            if key == 'clear':
+                expect(evidence.locator('ol > li').first.locator('dt').nth(1)).to_have_text('Unflagged views')
+                expect(evidence.locator('ol > li').first.locator('dd').nth(1)).to_have_text('1')
+                expect(evidence.locator('ol > li').last.locator('dd').nth(1)).to_have_text('0')
             if key == 'reloads':
                 expect(evidence.locator('ol dt')).to_contain_text(['Refreshes'])
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -136,8 +144,10 @@ def check_drawer(browser):
         page.click('#dd-compare-tools')
         comparison = page.locator('#dd-evidence')
         expect(comparison).to_be_focused()
+        expect(comparison.get_by_label('Rank tools by')).to_have_value('recorded')
         expect(comparison.locator('.dd-evidence-summary')).to_contain_text('3 crawler claims · 1 of 2 checked loads matched (50%)')
         comparison.get_by_label('Rank tools by').select_option('claims')
+        expect(page.locator('#dd-filter')).to_have_value('all')
         comparison.get_by_label('Crawler name').select_option('OAI-SearchBot')
         expect(comparison.locator('ol > li')).to_have_count(1)
         expect(comparison.locator('ol a')).to_have_attribute('href', '/nightfinder/')

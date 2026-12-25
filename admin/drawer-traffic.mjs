@@ -12,8 +12,9 @@ const outcomes=new Map([['match','On list'],['outside','Outside list'],['unavail
   ['unsupported','Unsupported'],['unchecked','Before checks']]);
 const sorts=new Map([['opens','Filtered opens'],['activeDays','Days with opens'],
   ['outsidePeak','Opens outside busiest day'],['interactions','First interactions'],
-  ['recorded','All recorded views'],['flagged','Flagged automation'],['reloads','Unflagged refreshes'],
+  ['recorded','All recorded views'],['clear','Unflagged views'],['flagged','Flagged automation'],['reloads','Unflagged refreshes'],
   ['claims','Crawler claims'],['match','Network matches']]);
+const initialRank=new Map([['opens','opens'],['clear','clear'],['all','recorded'],['automation','flagged'],['reloads','reloads']]);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const day=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
   new Date(s).toISOString().slice(0,10)===s;
@@ -37,6 +38,8 @@ export function trafficEvidence(report,catalog) {
         activeDays>Math.min(opens,report.days) || Boolean(activeDays)!==Boolean(opens))return null;
     const title=listings.get(tool).title||tool;
     const values=Object.fromEntries(fields.map(k=>[k,item[k]]));
+    // Only screened loads can be classified. Unscreened history stays unknown.
+    values.clear=screened ? screened-flagged : null;
     // Subtract exactly one peak date, even if several days tied. Older reports
     // cannot recover the peak from the active-day count alone.
     const peak=item.busiestDay;
@@ -110,14 +113,14 @@ export function evidenceCsv(model,rows,family='',breakdown=false) {
   const head=breakdown?['Crawler','Outcome','Views','Distinct UTC days for this outcome','Crawler names by tool began UTC','Checks began UTC']:
     ['Recorded','Screened','Flagged automation','Navigation known','Filtered opens','Unflagged reloads','First interactions',
       'Days with filtered opens','Crawler selection','Claims','Checked','On list','Filtered opens began UTC','Crawler names by tool began UTC','Checks began UTC'];
-  if(!breakdown)head.push(sorts.get('outsidePeak'));
+  if(!breakdown)head.push(sorts.get('outsidePeak'),sorts.get('clear'));
   const lines=[[...scope,...head]];
   for(const t of rows){
     const base=[model.from,model.through,t.title,t.tool];
     if(breakdown)for(const r of t.signals)lines.push([...base,r.family,outcomes.get(r.status),r.views,r.days,model.declared,model.checked]);
     else lines.push([...base,t.recorded,t.screened,t.screened?t.flagged:null,t.known,t.known?t.opens:null,
       t.known?t.reloads:null,model.began&&t.detail?t.interactions:null,t.known?t.activeDays:null,family||'All names',
-      ...['claims','checked','match'].map(k=>model.measured&&t.detail?t[k]:null),model.began,model.declared,model.checked,t.outsidePeak]);
+      ...['claims','checked','match'].map(k=>model.measured&&t.detail?t[k]:null),model.began,model.declared,model.checked,t.outsidePeak,t.clear]);
   }
   return lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }
@@ -138,8 +141,10 @@ function evidenceCard(t,model,catalog,sort) {
   const row=el('li'), heading=el('div',undefined,'dd-evidence-name');
   heading.append(catalogueLink(catalog.get(t.tool),t.title));
   const stats=el('dl');
+  const second=sort==='reloads'?['Refreshes',t.known?t.reloads:null]:
+    sort==='clear'?['Unflagged views',t.clear]:['Days with opens',t.known?t.activeDays:null];
   for(const [label,value] of [
-    ['Filtered opens',t.known?t.opens:null],sort==='reloads'?['Refreshes',t.known?t.reloads:null]:['Days with opens',t.known?t.activeDays:null],
+    ['Filtered opens',t.known?t.opens:null],second,
     ['First interactions',model.began&&t.detail?t.interactions:null],['Recorded views',t.recorded],
     ['Flagged',t.screened?t.flagged:null],['Crawler claims',model.measured&&t.detail?t.claims:null]
   ]) {
@@ -154,8 +159,13 @@ function evidenceCard(t,model,catalog,sort) {
   const names=[...new Set(t.signals.map(s=>s.family))];
   more.append(el('summary',names.length ? names[0]+(names.length>1?' + '+number(names.length-1)+' more':'')+
     ' · '+ratio(t) : 'Check coverage and refreshes'));
-  more.append(el('p',number(t.screened)+' of '+number(t.recorded)+' screened for automation · '+number(t.known)+
-    ' with known navigation'+(t.known?' · '+(sort==='reloads'?quantity(t.activeDays,'day')+' with opens':quantity(t.reloads,'unflagged reload')):'')+'.'));
+  more.append(el('p',[
+    number(t.screened)+' of '+number(t.recorded)+' screened for automation',
+    t.clear!==null && sort!=='clear' && quantity(t.clear,'unflagged view'),
+    number(t.known)+' with known navigation',
+    t.known && sort!=='reloads' && quantity(t.reloads,'unflagged reload'),
+    t.known && (sort==='reloads'||sort==='clear') && quantity(t.activeDays,'day')+' with opens'
+  ].filter(Boolean).join(' · ')+'.'));
   if(!t.detail)more.append(el('p','For privacy, this tool skips interaction reports and crawler names.'));
   if(names.length) {
     const list=el('ul');
@@ -177,8 +187,8 @@ export function renderEvidence(model,catalog) {
   panel.tabIndex=-1;
   panel.append(el('p',model.from+' to '+model.through+' UTC · Owner only','dd-kicker'),
     el('h4','Tool use and crawler visits'),
-    el('p','Look for tools opened on several days with taps, clicks or key presses. Some automation can imitate readers. A crawler claim means the software identified itself as a crawler. We check its network against published IP ranges when available.'));
-  panel.append(el('p','This comparison uses the same dates as the charts. It always shows all traffic alongside filtered opens.','dd-coverage'));
+    el('p','Look for filtered opens on several days. First interactions offer another clue, though automated browsers can also tap or press keys.'));
+  panel.append(el('p','The ranking starts with your traffic filter. Each tool shows all recorded views alongside filtered opens for the same dates. Changing the ranking here leaves the charts alone.','dd-coverage'));
   const selectors=el('div',undefined,'dd-evidence-controls');
   function select(title,options) {
     const label=el('label',title),node=el('select');
@@ -189,8 +199,7 @@ export function renderEvidence(model,catalog) {
   }
   const sort=select('Rank tools by',[...sorts].filter(([key])=>
     key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
-  if(model.mode==='automation')sort.value='flagged';
-  if(model.mode==='reloads')sort.value='reloads';
+  sort.value=initialRank.get(model.mode)??'opens';
   const family=select('Crawler name',[['','All names'],...model.families.map(name=>[name,name])]);
   family.disabled=!model.families.length;
   const label=el('label','Find a tool'),query=el('input');
@@ -220,6 +229,7 @@ export function renderEvidence(model,catalog) {
     const totals=rows.reduce((out,t)=>{for(const k of Object.keys(out))out[k]+=t[k];return out},{claims:0,checked:0,match:0});
     const range=page*size;
     status.textContent=rows.length?(rows.length>size?'Showing '+number(range+1)+'–'+number(range+batch.length)+' of ':'')+quantity(rows.length,'tool')+
+      ' · Ranked by '+sorts.get(sort.value).toLowerCase()+
       (model.measured?' · '+quantity(totals.claims,'crawler claim')+' · '+ratio(totals):''):'No tools match this selection.';
     list.start=range+1;
     list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings,sort.value)));
@@ -233,6 +243,7 @@ export function renderEvidence(model,catalog) {
   const help=el('details');
   help.append(el('summary','How to compare the columns'),
     el('p','The list covers current browser tools. Picking a crawler shows the tools where it was reported and narrows only the claim and check totals. Both CSV files cover every matching tool, including later pages.'),
+    el('p','Unflagged views are the screened views left after excluding detected automation. They can include refreshes and loads with unknown navigation. Older views without screening appear only in the recorded total.'),
     el('p','Filtered opens exclude detected automation, reloads and unknown navigation. Days with opens count separate UTC dates with at least one filtered open. Several readers can share a date. The first press on a visible page within 30 minutes can include starting a swipe or pressing Tab. We count it when it happens, even if the open was yesterday. Equal totals cannot tell us that every open led to a press.'),
     el('p','Flagged includes other signals such as browser automation. The crawler name comes from software and can be imitated. A matching network supports the claim without proving the sender or purpose. Only on-list and outside-list results enter the percentage. Unavailable means the address or list could not be used. Unsupported means we have no list for that name.'),
     el('p','A dash means no measurement for that column. Open a row to see how much of its history had screening and navigation data. Zero means no reports in the measured portion. Today is still in progress.'));

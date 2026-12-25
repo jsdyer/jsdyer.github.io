@@ -49,8 +49,30 @@ test("tools can rank differently by activity and burst size, with the same aggre
   const report=toolTraffic(m,new Map());
   assert.equal(orderTraffic([...report.rows],"activeMinutes")[0].id,"y");
   assert.deepEqual(orderTraffic([...report.rows],"fiveViews").map(r=>r.id),["x","y","z"]);
+  assert.deepEqual(orderTraffic([...report.rows],"outsidePeak").map(r=>[r.id,r.outsidePeak]),
+    [["y",2],["x",0],["z",null]]);
+  assert.equal(report.outsideLabel,"Outside busiest 5 min");
   assert.ok(trafficFields(report,m).columns.includes("Active minutes"));
   const csv=rankingCsv(report.rows,report,m);
   assert.match(csv,/8,2,60,10,100,"1970-01-01T00:14:00.000Z"/);
+  assert.deepEqual(csv.trim().split("\r\n").map(line=>line.split(",").at(-1)),
+    ['"Outside busiest 5 min (views)"','""','0','2']);
   assert.doesNotMatch(csv,/minutes":|\{16/);
+});
+
+test("the daily ranking removes only one peak day and leaves incomplete rows unranked",()=>{
+  const daily={days:3,from:"2026-12-23",through:"2026-12-25",available_from:"2026-12-23",
+    tools:[{tool:"a",views:22},{tool:"b",views:12},{tool:"c",views:9}],
+    breakdown:[{tool:"a",peak:22},{tool:"b",peak:6},{tool:"c",peak:2}]};
+  const report=toolTraffic(daily,new Map());
+  assert.equal(report.outsideLabel,"Outside busiest day");
+  assert.deepEqual(orderTraffic([...report.rows],"outsidePeak").map(r=>[r.id,r.outsidePeak]),
+    [["b",6],["a",0],["c",null]]);
+  assert.equal(report.total,43);
+  for(const patch of [{days:1},{available_from:daily.through},{screening:{began:"2026-12-25T01:00:00Z"}}]){
+    assert.equal(toolTraffic({...daily,...patch},new Map()).outsideLabel,null);
+  }
+  const partial={...window,available_from:iso(55),tools:[{tool:"a",views:1}],
+    breakdown:[{tool:"a",peak:1,minutes:{56:1}}]};
+  assert.equal(toolTraffic(partial,new Map()).outsideLabel,null);
 });

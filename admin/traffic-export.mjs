@@ -28,8 +28,9 @@ export function rankingCsv(rows, report, metrics) {
   if (report.hasPulse) headers.push("Active minutes","Covered minutes","Busiest five minutes (views)","Five-minute share (%)","Busiest five minutes start UTC");
   headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
     "Pageview coverage","Recorded from UTC","Report requested UTC");
-  if(metrics.screening)headers.push("Traffic filter",mode==="reloads"?"Pageviews with known navigation":"All pageviews screened","Pageviews excluded","Unmeasured pageviews");
-  if (mode==="opens") headers.push("Flagged with known navigation","Other reloads");
+  if(metrics.screening)headers.push("Traffic filter",mode==="reloads"||mode==="opens"?"Pageviews with known navigation":"All pageviews screened","Pageviews excluded","Unmeasured pageviews");
+  if (mode==="opens") headers.push("Flagged with known navigation","Unflagged refreshes");
+  if (report.outsideLabel) headers.push(report.outsideLabel+" (views)");
   const lines = [line(headers)];
   rows.forEach((row,i) => {
     const values = [i+1,row.title,row.id,row.subject,row.views,percent(row.views,report.total),report.total];
@@ -51,6 +52,7 @@ export function rankingCsv(rows, report, metrics) {
     values.push(from,through,coverage,began,metrics.lifetime?.requestedAt || f?.requestedAt);
     if(f)values.push(filterLabel(mode), f.measured, f.measured-f.included, f.recorded-f.measured);
     if (mode==="opens") values.push(f.flagged,f.reloads);
+    if (report.outsideLabel) values.push(row.outsidePeak);
     lines.push(line(values));
   });
   return lines.join("\r\n")+"\r\n";

@@ -35,6 +35,11 @@ export function toolTraffic(metrics, tools) {
   const reach = byTool(recent ? metrics.reach : []);
   const breakdown = byTool(metrics.breakdown);
   const compare = metrics.compare === true;
+  // Use each tool's own busiest interval in the selected series. One UTC
+  // day, or a buffer with only five minutes, has nothing to compare with.
+  const daily = !metrics.hours && valid(metrics.days) && metrics.days>1 &&
+    metrics.available_from!==null && (!metrics.available_from || metrics.available_from<metrics.through) &&
+    (!metrics.screening?.began || metrics.screening.began.slice(0,10)<metrics.through);
   const rows = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[])])].map(id => {
     const count = views.get(id)?.views || 0;
     const row = breakdown.get(id), sample = reach.get(id);
@@ -42,11 +47,14 @@ export function toolTraffic(metrics, tools) {
     const estimate = valid(sample?.estimate) && sample.estimate && sample.estimate <= measured ? sample.estimate : null;
     const paired = compare && valid(row?.earlier) && valid(row?.later) && row.earlier+row.later <= count;
     const pulse = count ? minutePulse(row?.minutes,count,metrics) : null;
+    const peak=valid(row?.peak) && row.peak <= count ? row.peak : null;
+    const outsidePeak = pulse?.covered>5 && pulse.five!==null ? count-pulse.five :
+      daily && peak>0 && peak>=Math.ceil(count/metrics.days) ? count-peak : null;
     const inputCount=interactions && !omitted.has(id) ? interactions.get(id) || 0 : null;
     return {inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
       id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
-      peak:valid(row?.peak) && row.peak <= count ? row.peak : null,
+      peak,outsidePeak,
       earlier:paired ? row.earlier : null, later:paired ? row.later : null,
       delta:paired ? row.later-row.earlier : null};
   }).sort(orderViews);
@@ -57,6 +65,7 @@ export function toolTraffic(metrics, tools) {
   return {rows, active, breadth, recent, hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
+    outsideLabel:active.some(r=>r.outsidePeak!==null) ? (metrics.hours?"Outside busiest 5 min":"Outside busiest day") : null,
     peak:breakdown.size>0 && metrics.days!==1, available:Array.isArray(metrics.reach)};
 }
 
@@ -255,6 +264,7 @@ export function trafficFields(report,metrics) {
   const label=({opens:"Opens",automation:"Flagged views",reloads:"Refreshes"})[modeOf(metrics)] || "Pageviews";
   const columns=["Tool",label];
   const sorts=[["views","Most "+label.toLowerCase()]];
+  if(report.outsideLabel)sorts.push(["outsidePeak",report.outsideLabel]);
   if (report.hasInputs) {
     columns.push("First interactions");
     sorts.push(["inputs","Most first interactions"]);
@@ -276,6 +286,7 @@ export function trafficFields(report,metrics) {
     sorts.push(["activeMinutes","Most active minutes"]);
     if(report.active.some(r=>r.fiveViews!==null))sorts.push(["fiveViews","Busiest five minutes"]);
   }
+  if(report.outsideLabel)columns.push(report.outsideLabel);
   columns.push("Share of tool views");
   sorts.push(["title","Tool name"]);
   return {columns,sorts};
@@ -302,6 +313,11 @@ export function trafficCells(r,link,report) {
   }
   if (report.peak) cells.push(r.peak===null ? "—" : n(r.peak));
   if(report.hasPulse) cells.push(r.pulse ? pulseCell(r) : "—");
+  if(report.outsideLabel) {
+    const cell=make("span",r.outsidePeak===null ? "—" : n(r.outsidePeak)+" ","outside-peak");
+    if(r.outsidePeak!==null)cell.append(make("small",pct(r.outsidePeak/r.views)+" of "+n(r.views)));
+    cells.push(cell);
+  }
   const share=make("span",report.total ? pct(r.views/report.total) : "—","tool-share");
   if (r.views) share.style.setProperty("--share",100*r.views/report.total+"%");
   cells.push(share);

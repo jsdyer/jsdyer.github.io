@@ -60,7 +60,7 @@ export function reportGuide(section) {
   http.append(' are measured separately. Cloudflare can see direct downloads, requests with JavaScript off and 404 responses. A single page can make many requests. The browser filters leave this series unchanged.');
   add(section,'h4','What can the counter miss?');
   add(section,'p','The counter receives browser reports. A page request with JavaScript off, a blocked report or a direct file download can be invisible in every view count. GitHub Pages serves the site. The visitor API sees only requests sent to it.');
-  add(section,'p','Browser 404 reports ended on December 25, 2026. HTTP requests now shows missing pages and files that reached Cloudflare. It cannot tell whether the error page ran JavaScript.');
+  add(section,'p','Browser 404 reports ended on December 25, 2026. The old error page sent a separate report when its script ran. The scheduled Cloudflare import now counts 404 responses for pages and files even when a crawler skips JavaScript. We save hourly totals and daily groups, which can be sampled. These reports overlap on the changeover date.');
   const grid=add(section,'div');
   grid.className='report-history';
   const daily=add(grid,'div');
@@ -95,7 +95,10 @@ export function reportGuide(section) {
     add(entries,'dt',name);
     add(entries,'dd',detail);
   }
-  const interest=add(section,'p','To compare steady use with one busy day, open ');
+  const ranking=add(section,'p','Start with ');
+  add(ranking,'a','Tool rankings').href='#tool-rankings';
+  ranking.append(' and choose Filtered opens. Rank outside peak sets aside each tool’s busiest UTC day or, for hourly reports, its busiest five minutes. This changes the order only. Even a legitimate share can cause a spike.');
+  const interest=add(section,'p','For a longer comparison, open ');
   add(interest,'a','Data Drawer').href='#data-drawer';
   interest.append(' and rank tools by days with filtered opens, first interactions or crawler traffic. Private tool counts include small numbers that Robot Watch leaves out.');
   add(section,'a','See crawler checks under User agents').href='#user-agents';

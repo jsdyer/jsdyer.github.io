@@ -53,6 +53,18 @@ test('overlapping date counts remain separate and the CSV excludes identifiers, 
   assert.doesNotMatch(all+details,/do-not-keep|Googlebot/);
   assert.match(all,/,26,18,11,15,6,1,4,1,"OAI-SearchBot",4,4,3,/);
 });
+test('unflagged views include unflagged refreshes and unknown navigation, never unscreened history',()=>{
+  const model=trafficEvidence({...report,crawlerTools:[],toolEvidence:[
+    tool('sky',10,7,2,4,1,2,0,1),
+    tool('data',8,8,8,0,0,0,0,0),
+    tool('old',45,0,0,0,0,0,0,0)
+  ]},catalog);
+  const rows=popularityRows(model,'clear');
+  assert.deepEqual(rows.map(t=>[t.tool,t.clear]),[['sky',5],['data',0],['old',null]]);
+  const cells=evidenceCsv(model,rows).trim().split('\r\n').map(row=>row.split(',').at(-1));
+  assert.deepEqual(cells,['"Unflagged views"','5','0','""']);
+  assert.doesNotMatch(evidenceCsv(model,rows,'',true),/Unflagged views/);
+});
 test('partial or contradictory evidence never silently becomes measured zero',()=>{
   assert.equal(trafficEvidence({},catalog),null);
   assert.equal(trafficEvidence({...report,toolEvidence:[tool('sky',1,2,1,1,0,0,0,0)]},catalog),null);
@@ -89,7 +101,7 @@ test('opens outside the busiest UTC date remove one tied peak and put missing co
   assert.equal(model.hasPeak,true);
   const rows=popularityRows(model,'outsidePeak');
   assert.deepEqual(rows.map(t=>[t.tool,t.outsidePeak]),[['data',2],['sky',0],['old',null]]);
-  const cells=evidenceCsv(model,rows).trim().split('\r\n').map(row=>row.split(',').at(-1));
+  const cells=evidenceCsv(model,rows).trim().split('\r\n').map(row=>row.split(',').at(-2));
   assert.deepEqual(cells,['"Opens outside busiest day"','2','0','""']);
 });
 
