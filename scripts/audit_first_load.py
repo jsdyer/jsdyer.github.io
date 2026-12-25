@@ -4,16 +4,16 @@ import asyncio
 from collections import Counter
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+import gzip
 import hashlib
 import json
 from pathlib import Path
 import re
 import time
+import zlib
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.parse import urljoin, urlsplit
-
-from playwright.async_api import Error, async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://coolcode.ca"
@@ -106,7 +106,8 @@ class KeepRedirect(HTTPRedirectHandler):
 
 class Captures:
     """Reuse a successful public response at both viewport sizes."""
-    def __init__(self, directory):
+    def __init__(self, directory, download_budget=None):
+        self.download_budget = download_budget
         self.directory = directory
         self.directory.mkdir(parents=True, exist_ok=True)
         self.running = {}
@@ -115,7 +116,10 @@ class Captures:
         self.queue = asyncio.Lock()
 
     def download(self, url):
-        request = Request(url, headers={"User-Agent": "CoolCode opening-screen review (+https://coolcode.ca/)"})
+        headers = {"User-Agent": "CoolCode opening-screen review (+https://coolcode.ca/)", "DNT": "1", "Sec-GPC": "1"}
+        if self.download_budget:
+            headers["Accept-Encoding"] = "gzip"
+        request = Request(url, headers=headers)
         try:
             response = build_opener(KeepRedirect()).open(request, timeout=25)
         except HTTPError as error:
@@ -149,7 +153,7 @@ class Captures:
         return {**meta, "body": data}
 
     async def response(self, url):
-        key = hashlib.sha256(url.encode()).hexdigest()
+        key = hashlib.sha256((('gzip:' if self.download_budget else '') + url).encode()).hexdigest()
         meta_path = self.directory / (key + ".json")
         body_path = self.directory / (key + ".body")
         if meta_path.exists():
@@ -162,6 +166,33 @@ class Captures:
         finally:
             if job.done():
                 self.running.pop(url, None)
+
+
+class Downloads:
+    """Count response bodies before HTTP decompression, even on a cached replay."""
+
+    def __init__(self):
+        self.parts = Counter()
+        self.count = 0
+        self.largest = 0
+
+    def record(self, response, resource_type, same_site):
+        # Chromium receives decoded HTTP bodies. Leave application-level files
+        # such as .compact.gz alone unless HTTP itself also applied gzip.
+        body = response["body"]
+        headers = response["headers"].copy()
+        encoding = headers.pop("content-encoding", "identity").lower()
+        if encoding not in ("identity", "gzip"):
+            raise OSError("Unexpected content encoding")
+        decoded = gzip.decompress(body) if encoding == "gzip" else body
+        self.count += 1
+        self.largest = max(self.largest, len(body))
+        self.parts[resource_type if same_site else "external"] += len(body)
+        return {**response, "body": decoded, "headers": headers}
+
+    def summary(self):
+        return {"bytes": sum(self.parts.values()), "by_type": dict(self.parts), "requests": self.count,
+                "largest_bytes": self.largest}
 
 
 def flags(row):
@@ -196,6 +227,8 @@ def flags(row):
 
 
 async def inspect(browser, record, view, out, screenshots, captures, documents, settle_ms):
+    from playwright.async_api import Error
+    downloads = Downloads()
     width, height = VIEWPORTS[view]
     path = urlsplit(record["url"]).path
     url = ORIGIN + path
@@ -224,6 +257,8 @@ async def inspect(browser, record, view, out, screenshots, captures, documents, 
                 response = await captures.response(target)
                 location = response["headers"].get("location")
                 if not (300 <= response["status"] < 400 and location):
+                    if captures.download_budget:
+                        response = downloads.record(response, resource_type, urlsplit(target).hostname == "coolcode.ca")
                     await route.fulfill(**response)
                     return
                 target = urljoin(target, location)
@@ -231,7 +266,7 @@ async def inspect(browser, record, view, out, screenshots, captures, documents, 
                     break
             capture_failures.add("redirected " + resource_type)
             await route.abort()
-        except (OSError, TimeoutError):
+        except (OSError, TimeoutError, EOFError, zlib.error):
             capture_failures.add(route.request.resource_type)
             await route.abort()
 
@@ -250,9 +285,18 @@ async def inspect(browser, record, view, out, screenshots, captures, documents, 
         else:
             # Allow early layout and local data rendering without waiting indefinitely on live feeds.
             await page.wait_for_timeout(settle_ms)
+            if captures.download_budget:
+                try:
+                    await page.wait_for_load_state("networkidle", timeout=45000)
+                except Error:
+                    capture_failures.add("unfinished downloads")
             row.update(await page.evaluate(OBSERVE))
         row.update(errors=sorted(errors), http_errors=sorted(http_errors), capture_failures=sorted(capture_failures), blocked=dict(blocked))
         row["flags"] = flags(row)
+        if captures.download_budget:
+            row["downloads"] = downloads.summary()
+            if row["downloads"]["bytes"] > captures.download_budget:
+                row["flags"].append("opening download over budget")
         if screenshots and row["flags"]:
             try:
                 await page.screenshot(path=out / f"{record['id']}-{view}.png", timeout=3500, animations="disabled")
@@ -266,7 +310,10 @@ async def inspect(browser, record, view, out, screenshots, captures, documents, 
 
 
 async def main():
+    from playwright.async_api import async_playwright
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--download-budget", type=int, metavar="BYTES",
+                        help="Measure gzip response bodies and flag opening totals above this many bytes")
     parser.add_argument("--viewport", default="all", choices=["all", *VIEWPORTS])
     parser.add_argument("--tool", action="append", help="Exact catalogue ID; repeat for a subset")
     parser.add_argument("--workers", type=int, default=3)
@@ -284,13 +331,15 @@ async def main():
         records = [r for r in records if r["id"] in args.tool]
         if set(args.tool) - {r["id"] for r in records}:
             parser.error("Unknown browser tool ID")
+    if args.download_budget is not None and (args.download_budget < 1 or args.documents):
+        parser.error("Provide a positive download budget and use live documents for transfer measurements")
     if not 0 <= args.settle_ms <= 30000:
         parser.error("Observation delay must be 0 to 30000 ms")
     if not 1 <= args.workers <= 6:
         parser.error("Use 1 to 6 workers")
     args.out.mkdir(parents=True, exist_ok=True)
     limit = asyncio.Semaphore(args.workers)
-    captures = Captures(args.cache or args.out / "responses")
+    captures = Captures(args.cache or args.out / "responses", args.download_budget)
     views = list(VIEWPORTS) if args.viewport == "all" else [args.viewport]
     results = {view: [] for view in views}
     async with async_playwright() as p:
@@ -313,6 +362,12 @@ async def main():
         totals = Counter(flag for row in rows for flag in row["flags"])
         report = {"finished_utc": datetime.now(timezone.utc).isoformat(), "chromium": version,
                   "viewport": VIEWPORTS[view], "settle_ms": args.settle_ms, "total": len(rows), "counts": dict(totals), "rows": rows}
+        if args.download_budget:
+            report["download_budget_bytes"] = args.download_budget
+            for row in sorted(rows, key=lambda r: r.get("downloads", {}).get("bytes", -1), reverse=True):
+                measured = row.get("downloads", {})
+                incomplete = any(row.get(k) for k in ("issue", "capture_failures", "http_errors", "errors"))
+                print(view, row["id"], measured.get("bytes", "unknown"), "bytes", "incomplete" if incomplete else "")
         (args.out / f"{view}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
         print(f"{view}: {len(rows)} tools, flags {json.dumps(totals, sort_keys=True)}")
 
