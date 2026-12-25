@@ -9630,7 +9630,7 @@
   {
     "id": "aircheckdiary",
     "title": "Aircheck Diary",
-    "description": "Find reruns across Canadian TV reporting codes, compare Halifax and Vancouver stations and read the original broadcast logs.",
+    "description": "Guess who got more ad time, replay Halifax and Vancouver TV logs side by side, or trace reruns across Canada.",
     "category": "media",
     "tags": [
       "television",
@@ -9642,7 +9642,11 @@
       "CTV",
       "The Littlest Hobo",
       "TV reruns",
-      "STAR2"
+      "STAR2",
+      "commercials",
+      "Dragons’ Den",
+      "TV advertising",
+      "quiz"
     ],
     "icon": "tv-minimal",
     "url": "/aircheckdiary/",
@@ -9651,7 +9655,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC television logs support local schedule comparisons and a national index of PGR program entries from September 2026.",
+      "detail": "CRTC television logs supply four stations’ schedules and commercial spots plus a national index of program starts from September 2026.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9688,15 +9692,20 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The heading identifies the television log month and both call signs. Times follow each station’s local clock. Compare September 1, 2026 at 8 p.m. Halifax’s CJCH logged Password while Vancouver’s CIVT logged Jeopardy! Masters. At 10 p.m. the titles trade places. Open a program’s source rows to see the commercial spots and segments filed inside its slot. The official catalogue is checked separately from the retained archive date; an unpublished next month is reported as awaiting publication. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. Select ASN and pick any day to inspect the filed line. A shared feed can appear on many codes."
+      "note": "Compare two local broadcasts of Dragons’ Den. Guess which station logged more ad time, then scrub the hour and tap a readout for the original line. Only COM seconds count. Change the stations or shuffle to try another evening. To see the CTV listings trade places, compare Password and Jeopardy! Masters at 8 and 10 p.m. on September 1, 2026. In Across the Dial, The Littlest Hobo had 832 distinct starts on 31 reporting codes in October 2026. A shared feed can appear on many codes."
     },
-    "task_label": "Canadian television schedules, station logs and reruns",
+    "task_label": "Which city got more ad time during Dragons’ Den?",
     "use_cases": [
       {
         "path": "across-the-dial/",
         "title": "How many times was The Littlest Hobo on Canadian TV?"
       }
-    ]
+    ],
+    "dataset": {
+      "title": "Canadian TV log inventory for Halifax and Vancouver, with station files and archive sources",
+      "file": "data/archive.json",
+      "format": "JSON"
+    }
   },
   {
     "id": "committeereceipt",
@@ -32656,7 +32665,7 @@
   {
     "id": "parkingledger",
     "title": "Parking Ledger",
-    "description": "Compare Toronto tickets by offence and listed fine or search Vancouver blocks by month, year and bylaw section.",
+    "description": "Spin Toronto’s 24-hour ticket clock, guess the busier hour, compare fines or find a Vancouver block.",
     "category": "places",
     "tags": [
       "Toronto",
@@ -32666,7 +32675,10 @@
       "Vancouver parking tickets",
       "Richards Street",
       "Canada Place",
-      "street blocks"
+      "street blocks",
+      "Ticket Clock",
+      "hourly parking tickets",
+      "quiz"
     ],
     "icon": "receipt-text",
     "url": "/parkingledger/",
@@ -32696,15 +32708,15 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Toronto parking tickets and set fines",
+    "task_label": "When does Toronto write the most parking tickets?",
     "dataset": {
-      "title": "Toronto parking tickets by year, offence, month and set fine",
+      "title": "Toronto parking tickets by year, offence, hour, month and set fine",
       "file": "data/ledger.json",
       "format": "JSON",
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50. Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections."
+      "note": "Play the Ticket Clock quiz or try Rush hour. In 2025, unpaid parking machines led at 3 pm and rush-hour stops led at 4 pm. Pick an offence to trace its history. In Vancouver, choose 800 Richards Street and compare the same nine months of 2025 and 2026."
     }
   },
   {
@@ -33868,7 +33880,7 @@
   {
     "id": "rainbarrel",
     "title": "Rain Barrel",
-    "description": "Replay Canadian rainfall on your roof, test a second barrel and compare how often households reported a barrel or cistern.",
+    "description": "Replay real Canadian rain on your roof. Grow flowers, compare one barrel with two and decide which garden gets the spare.",
     "category": "places",
     "tags": [
       "rainwater harvesting",
@@ -33889,7 +33901,9 @@
       "Vancouver",
       "rain barrel ownership",
       "cisterns",
-      "Households and the Environment Survey"
+      "Households and the Environment Survey",
+      "watering game",
+      "dry spells"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/rainbarrel/",
@@ -33919,7 +33933,7 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Compare Rain Barrel Sizes with Canadian Rainfall",
+    "task_label": "Which garden gets the spare rain barrel?",
     "dataset": {
       "title": "Daily rain at Canadian stations for the garden watering model",
       "section": "sources",
@@ -33927,7 +33941,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive. The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived. In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator."
+      "note": "Give one garden a spare barrel. Which gains more full watering days? In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. That adds ten full evenings, from 13 to 23. Halifax Stanfield supplied 600 L and 30 full evenings in both cases. Choose July 8 to watch the barrels spill. Jump to July 19 for the first extra full watering at Fort Langley. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive. The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived. In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator."
     },
     "use_cases": [
       {
@@ -35646,7 +35660,7 @@
   {
     "id": "libraryperks",
     "title": "Library Perks",
-    "description": "Compare what Canadian library cards unlock, from movies and newspapers to courses and family records. Check access rules and follow the library’s own link.",
+    "description": "Find repair diagrams, music, family records and films with a Canadian library card. Play five rounds, check access rules or compare film tickets.",
     "category": "places",
     "tags": [
       "libraries",
@@ -35658,7 +35672,11 @@
       "Libby",
       "courses",
       "genealogy",
-      "streaming"
+      "streaming",
+      "auto repair",
+      "library quiz",
+      "recipes",
+      "jazz"
     ],
     "icon": "library-big",
     "url": "/libraryperks/",
@@ -35667,13 +35685,13 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Selected digital services and access conditions from Canadian public library websites. Checked December 23, 2026. Availability can change."
+      "detail": "Selected digital services and access conditions from Canadian public library websites. Checked December 23–24, 2026. Availability can change."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Kanopy and change the ticket cost to four. A 16-ticket allowance covers four titles at that price, while a 10-ticket allowance covers two with two tickets left. The calculator leaves conflicting and missing limits out of the arithmetic. Check the actual cost on each title. Search Langley to find Fraser Valley, then look for Auto Repair Source or BC Historical Newspapers. Compare Ancestry to see which libraries require a visit. Use the official source beside each listing to check current access."
+      "note": "Pick a library and an activity or press Surprise me. Try Fix a car for repair diagrams or Read the news for old B.C. photos and ads. The five-round quiz asks which perks you can use from home. Save favourites and open See saved to export the list. Try Kanopy and change the ticket cost to four. A 16-ticket allowance covers four titles at that price, while a 10-ticket allowance covers two with two tickets left. The calculator leaves conflicting and missing limits out of the arithmetic. Check the actual cost on each title. In Directory, search Langley to find Fraser Valley, then look for Auto Repair Source or BC Historical Newspapers. Compare Ancestry to see which libraries require a visit. Use the official source beside each listing to check current access."
     },
-    "task_label": "Compare Digital Benefits at Canadian Libraries",
+    "task_label": "Who can read old B.C. newspapers online?",
     "dataset": {
       "title": "Digital resources and access conditions at selected Canadian public libraries",
       "file": "data/resources.json",

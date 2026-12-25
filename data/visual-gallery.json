@@ -970,13 +970,13 @@
       "id": "rainbarrel",
       "group": "sky",
       "kind": "model",
-      "href": "/rainbarrel/#edition=2026-12-18&a=1102912&b=8202251&month=2025-07&day=8&roof=50&draw=20&capacity=200&rate=80",
+      "href": "/rainbarrel/#a=1102912&b=8202251&month=2025-07&day=8&edition=2026-12-18&view=garden",
       "image": "rainbarrel.webp",
       "project": "Rain Barrel",
-      "title": "Would a second rain barrel help?",
-      "description": "Replay July 2025 at Fort Langley and Halifax Stanfield. Give both gardens the same roof and change how much water they need each evening.",
-      "action": "Change the garden",
-      "alt": "At a demand of 20 litres a day, doubling storage adds 200 litres of watering in Fort Langley and none at Halifax Stanfield."
+      "title": "Which garden gets the spare rain barrel?",
+      "description": "Compare two gardens using real July rain. Switch between one and two barrels to find the first evening when the extra water helps, then play five rounds.",
+      "action": "Try the spare barrel",
+      "alt": "In July 2025 a second barrel raised full watering days from 13 to 23 at Fort Langley and left Halifax Stanfield at 30 in the model."
     },
     {
       "id": "plaskettplates",
@@ -3718,13 +3718,13 @@
       "id": "parkingledger",
       "group": "public-records",
       "kind": "time",
-      "href": "/parkingledger/?code=207&label=PARK+MACHINE-REQD+FEE+NOT+PAID&from=2023&to=2025",
+      "href": "/parkingledger/?clock=2025&hour=12&vs=23",
       "image": "parkingledger.webp",
       "project": "Parking Ledger",
-      "title": "When did Toronto’s parking machine fine change?",
-      "description": "See how Toronto’s ticket counts split between fine amounts across three years.",
-      "action": "Explore parking fines",
-      "alt": "Ticket totals and average fines appear for Toronto’s unpaid parking machine offence in two years."
+      "title": "When does Toronto write the most parking tickets?",
+      "description": "Spin the 24-hour dial or guess which hour had more tickets. Compare the leading offences before and after the afternoon rush begins.",
+      "action": "Turn the ticket clock",
+      "alt": "Toronto’s 2025 Ticket Clock shows 157,398 parking tickets from noon to 1 p.m. and 17,209 from 11 p.m. to midnight."
     },
     {
       "id": "rentaldesk",
@@ -4642,13 +4642,13 @@
       "id": "aircheckdiary",
       "group": "arts",
       "kind": "compare",
-      "href": "/aircheckdiary/",
+      "href": "/aircheckdiary/?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads",
       "image": "aircheckdiary.webp",
       "project": "Aircheck Diary",
-      "title": "What aired at 8 p.m. in Halifax and Vancouver?",
-      "description": "Put two television logs side by side and see what each station reported at the same local hour.",
-      "action": "Compare broadcasts",
-      "alt": "At 8 p.m. on September 1, CJCH lists Password and CIVT lists Jeopardy! Masters."
+      "title": "Which city got more ad time during Dragons’ Den?",
+      "description": "Compare Halifax and Vancouver at 8 p.m. on October 1, 2026. Play the two station logs side by side and tap an ad to read the original entry.",
+      "action": "Replay the hour",
+      "alt": "Two Dragons’ Den timelines show 39 Halifax commercials and 38 Vancouver commercials, each totalling 12 minutes 55 seconds."
     },
     {
       "id": "streamatlas",
@@ -5170,13 +5170,13 @@
       "id": "libraryperks",
       "group": "arts",
       "kind": "compare",
-      "href": "/libraryperks/#service=kanopy",
+      "href": "/libraryperks/#perk=fraser-valley--bchistory",
       "image": "libraryperks.webp",
       "project": "Library Perks",
-      "title": "How many films can a library card cover?",
-      "description": "Compare monthly Kanopy allowances at six Canadian library systems. Change the ticket cost per film and check the borrowing rules for each card.",
-      "action": "Compare film allowances",
-      "alt": "At two tickets per film, the chart ranges from five films a month in Halifax and Vancouver to fifteen in Edmonton."
+      "title": "Who can read old B.C. newspapers online?",
+      "description": "Start with ads and photos from the archives. Try repair diagrams, jazz or family history, save your favourites and guess which perks need a branch visit.",
+      "action": "Discover a library perk",
+      "alt": "The illustrated activity picker opens BC Historical Newspapers. People in British Columbia or Yukon can use the collection through the library’s guide."
     },
     {
       "id": "mailhistory",

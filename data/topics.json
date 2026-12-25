@@ -2276,7 +2276,8 @@
         "tool": "rainbarrel",
         "label": "Would a second rain barrel help?",
         "help": "Replay July 2025 in Fort Langley and at Halifax Stanfield. Give each garden the same roof and watering demand. Check which rainy days fill both barrels and how much spills over.",
-        "fact": "compare-barrels"
+        "fact": "compare-barrels",
+        "selection": "#a=1102912&b=8202251&month=2025-07&day=8&edition=2026-12-18&view=garden"
       },
       {
         "tool": "rainbarrel",
@@ -3879,9 +3880,16 @@
       },
       {
         "tool": "parkingledger",
+        "label": "When does Toronto write the most parking tickets?",
+        "help": "Spin the 24-hour dial or guess which hour had more tickets. Compare the leading offences before and after the afternoon rush begins.",
+        "preview": "parkingledger",
+        "selection": "?clock=2025&hour=12&vs=23"
+      },
+      {
+        "tool": "parkingledger",
         "label": "When did Toronto’s parking machine fine change?",
         "help": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change.",
-        "preview": "parkingledger"
+        "selection": "?code=207&label=PARK+MACHINE-REQD+FEE+NOT+PAID&from=2023&to=2025"
       },
       {
         "tool": "premiumshift",
@@ -4671,9 +4679,15 @@
       },
       {
         "tool": "aircheckdiary",
+        "label": "Which city got more ad time during Dragons’ Den?",
+        "help": "Compare Halifax and Vancouver at 8 p.m. on October 1, 2026. Play the two station logs side by side and tap an ad to read the original entry.",
+        "preview": "aircheckdiary",
+        "selection": "?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads"
+      },
+      {
+        "tool": "aircheckdiary",
         "label": "What aired at 8 p.m. in Halifax and Vancouver?",
         "help": "Set September 1, 2026 and compare CJCH with CIVT at 8 p.m. Check what each logged before and after the show. Expand the source rows to see the entries inside a program.",
-        "preview": "aircheckdiary",
         "field_note": {
           "slug": "cbc-kids-halifax-vancouver-tv-clocks",
           "label": "When did Halifax and Vancouver get the same cartoon at the same time?"
@@ -4817,10 +4831,16 @@
       },
       {
         "tool": "libraryperks",
+        "label": "Who can read old B.C. newspapers online?",
+        "help": "Start with ads and photos from the archives. Try repair diagrams, jazz or family history, save your favourites and guess which perks need a branch visit.",
+        "selection": "#perk=fraser-valley--bchistory",
+        "preview": "libraryperks"
+      },
+      {
+        "tool": "libraryperks",
         "label": "How many movies can you watch with your library card?",
         "help": "Set a Kanopy film to four tickets. Compare allowances, check the tickets left over and follow a library’s own link. Look for a warning where two pages give different limits.",
-        "selection": "#service=kanopy",
-        "preview": "libraryperks"
+        "selection": "#service=kanopy"
       }
     ]
   },
@@ -6020,12 +6040,89 @@
           "url": "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Telecommunications%20Overview/English/open-data-local-ld.zip",
           "link": "Watch the lights go out in Last Payphone"
         }
+      },
+      {
+        "tool": "aircheckdiary",
+        "label": "Dragons’ Den had 39 commercials in Halifax and 38 in Vancouver. Which city logged more ad time?",
+        "selection": "?a=CBHT&b=CBUT&date=2026-10-01&t=72000&view=ads",
+        "help": "Both logged 12 minutes 55 seconds. Halifax had two extra 15-second spots and one fewer 30-second spot. Compare the 8 p.m. local hours on October 1, 2026. Station promotions are separate.",
+        "round": {
+          "category": "Commercial break",
+          "choices": [
+            "Halifax",
+            "Vancouver",
+            "A tie"
+          ],
+          "answer": 2,
+          "source": "CRTC · CBHT lines 462–509 and CBUT lines 465–511 · COM only",
+          "download": "October TV logs (ZIP)",
+          "url": "https://applications.crtc.gc.ca/OpenData/Television%20Logs/STAR2/2026/2026-10.zip",
+          "link": "Replay the two broadcasts in Aircheck Diary"
+        }
+      },
+      {
+        "tool": "parkingledger",
+        "label": "How much busier was Toronto’s noon hour than its 11 p.m. hour for parking tickets in 2025?",
+        "selection": "?clock=2025&hour=12&vs=23",
+        "help": "About nine times as many. Toronto recorded 157,398 tickets from noon to 1 p.m. and 17,209 from 11 p.m. to midnight. Another 422 lacked usable times. Without a count of parked cars, we can’t tell the odds of getting a ticket.",
+        "round": {
+          "category": "Parking tickets",
+          "choices": [
+            "About 3×",
+            "About 9×",
+            "About 20×"
+          ],
+          "answer": 1,
+          "source": "City of Toronto · Parking_Tags_Data_2025.csv · time_of_infraction",
+          "download": "Ticket records (ZIP)",
+          "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/8c233bc2-1879-44ff-a0e4-9b69a9032c54/resource/0c4aa89c-ec26-45f7-86a1-eee89e9e3fb1/download/parking-tickets-2025.zip",
+          "link": "Spin the 24-hour clock in Parking Ledger"
+        }
+      },
+      {
+        "tool": "rainbarrel",
+        "label": "Which garden gains more full watering days from a second barrel using July 2025 rain?",
+        "selection": "#a=1102912&b=8202251&month=2025-07&day=8&edition=2026-12-18&view=garden",
+        "help": "Fort Langley gains ten full evenings, from 13 to 23. Halifax Stanfield stays at 30. Each garden starts empty, collects 80% from a 50 m² roof and uses up to 20 L nightly. Each barrel holds 200 L.",
+        "round": {
+          "category": "Spare barrel",
+          "choices": [
+            "Fort Langley",
+            "Halifax Stanfield",
+            "Same gain"
+          ],
+          "answer": 0,
+          "source": "Environment and Climate Change Canada · daily rain · stations 1102912 and 8202251",
+          "download": "Rain data (JSON)",
+          "url": "https://coolcode.ca/rainbarrel/rain-2026-12-18.json",
+          "link": "Give a garden the spare in Rain Barrel"
+        }
+      },
+      {
+        "tool": "libraryperks",
+        "label": "Outside B.C., where can you still open BC Historical Newspapers through Fraser Valley’s library guide?",
+        "selection": "#perk=fraser-valley--bchistory",
+        "help": "Anyone in British Columbia or Yukon can log in through the guide on a computer or mobile device. You can search old ads, news stories and pictures across more than 125 years.",
+        "round": {
+          "category": "Library perks",
+          "choices": [
+            "Alberta",
+            "Ontario",
+            "Yukon"
+          ],
+          "answer": 2,
+          "source": "Fraser Valley Regional Library · BC Historical Newspapers",
+          "download": "Access instructions",
+          "url": "https://www.fvrl.bc.ca/bc-historical-newspapers",
+          "link": "Browse unexpected benefits in Library Perks"
+        }
       }
     ],
     "sets": [
       "Canoes & TV",
       "Radio & cash",
-      "Tapes & tech"
+      "Tapes & tech",
+      "Daily life"
     ]
   }
 }

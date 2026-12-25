@@ -37,15 +37,20 @@ def check_sampler(browser, base):
                  ('parkencounters', 1, '386 staff hours'), ('cashortap', 2, '$141')]),
             (3, [('householdrewind', 1, '54.5%'), ('tapechange', 0, 'January 1980'),
                  ('adreceipt', 2, '$71.44'), ('lastpayphone', 1, '1,250')]),
+            (4, [('aircheckdiary', 2, '12 minutes 55 seconds'), ('parkingledger', 1, '157,398'),
+                 ('rainbarrel', 0, '13 to 23'), ('libraryperks', 2, 'Yukon')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
                 active = page.locator('#game .round:visible')
                 expect(active).to_have_attribute('data-tool', tool)
                 expect(active.locator('.reveal')).not_to_be_visible()
+                assert active.locator('button').evaluate_all(
+                    "(answers) => answers.every(b => b.scrollWidth <= b.clientWidth + 1)")
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
-                assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/#')
+                marker = '?' if tool in {'aircheckdiary', 'parkingledger'} else '#'
+                assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/' + marker)
                 assert active.locator('small a').get_attribute('href').startswith('https://')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.tap('#advance')
