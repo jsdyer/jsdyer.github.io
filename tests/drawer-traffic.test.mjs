@@ -77,3 +77,26 @@ test('privacy-excluded browser tools have headline counts and blank diagnostics'
   assert.equal(rows.length,1);
   assert.match(evidenceCsv(model,rows),/,5,5,1,5,4,0,"",1,"All names","","","",/);
 });
+
+test('opens outside the busiest UTC date remove one tied peak and put missing coverage after measured zeros',()=>{
+  const model=trafficEvidence({...report,toolEvidence:[
+    {...report.toolEvidence[0],busiestDay:6},
+    {...report.toolEvidence[1],busiestDay:1}, // one open on each of three tied dates
+    tool('old',20,20,0,20,20,0,5,5)
+  ]},catalog);
+  assert.equal(model.hasPeak,true);
+  const rows=popularityRows(model,'outsidePeak');
+  assert.deepEqual(rows.map(t=>[t.tool,t.outsidePeak]),[['data',2],['sky',0],['old',null]]);
+  const cells=evidenceCsv(model,rows).trim().split('\r\n').map(row=>row.split(',').at(-1));
+  assert.deepEqual(cells,['"Opens outside busiest day"','2','0','""']);
+});
+
+test('old, single-day, rolling or impossible peak counts leave the comparison unknown',()=>{
+  const withPeak=busiestDay=>({...report,toolEvidence:[{...report.toolEvidence[0],busiestDay}]});
+  for(const packet of [report,{...withPeak(6),days:1,from:report.through},{...withPeak(6),hours:12},
+    withPeak(-1),withPeak(7),withPeak(null),withPeak(1)]) {
+    const model=trafficEvidence(packet,catalog);
+    assert.equal(model.hasPeak,false);
+    assert.equal(popularityRows(model)[0].outsidePeak,null);
+  }
+});

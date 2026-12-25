@@ -51,16 +51,18 @@ function evidenceQuery(db,start,end,rolling) {
   const bucket=rolling?"date(minute*60,'unixepoch')":'day';
   const scope=rolling?'minute>=?1 AND minute<?2': 'day BETWEEN ?1 AND ?2';
   const where=" WHERE tool<>'site' AND "+scope;
-  return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays) AS (
-    SELECT tool,sum(total),0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
-    UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0
+  return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays,busiestDay) AS (
+    SELECT tool,sum(total),0,0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
+    UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0,0
       FROM screened_${units}${where} GROUP BY tool
     UNION ALL SELECT tool,0,0,0,sum(measured),sum(total),sum(reloads),0,
-      count(DISTINCT CASE WHEN total>0 THEN ${bucket} END) FROM open_${units}${where} GROUP BY tool
-    UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0 FROM use_${units}${where} GROUP BY tool
+      sum(CASE WHEN total>0 THEN 1 ELSE 0 END),max(total)
+      FROM (SELECT tool,sum(measured) measured,sum(total) total,sum(reloads) reloads
+            FROM open_${units}${where} GROUP BY tool,${bucket}) GROUP BY tool
+    UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0,0 FROM use_${units}${where} GROUP BY tool
   ) SELECT tool,sum(recorded) AS recorded,sum(screened) AS screened,sum(flagged) AS flagged,
       sum(known) AS known,sum(opens) AS opens,sum(reloads) AS reloads,
-      sum(interactions) AS interactions,sum(activeDays) AS activeDays
+      sum(interactions) AS interactions,sum(activeDays) AS activeDays,max(busiestDay) AS busiestDay
     FROM totals GROUP BY tool ORDER BY opens DESC,recorded DESC,tool`).bind(start,end);
 }
 

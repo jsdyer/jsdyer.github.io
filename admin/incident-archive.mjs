@@ -35,6 +35,7 @@ export function incidentMinutes({item,minutes}={}) {
     const r=entry?.checks===undefined?{...entry,checks:[]}:entry;
     if (!validCounts(r) || !time(r.minute) || r.minute<item.first || r.minute>item.last ||
         byTime.has(r.minute) || !count(r.allTools) ||
+        (r.interactions!=null && !count(r.interactions)) ||
         !signals.every(key=>count(r.signals?.[key])) ||
         !dimensions.every(key=>Array.isArray(r[key]) && r[key].every(x=>typeof x?.label==='string' &&
           !!x.label && x.label.length<=160 && count(x.views) && x.views>0))) return null;
@@ -42,6 +43,7 @@ export function incidentMinutes({item,minutes}={}) {
     byTime.set(r.minute,r);
   }
   const sum = key => minutes.reduce((v,r)=>v+r[key],0);
+  if (!count(minutes.reduce((v,r)=>v+(r.interactions??0),0)))return null;
   if (sum('views')!==item.views || sum('screened')!==item.screened || sum('flagged')!==item.flagged ||
       minutes.reduce((v,r)=>v+total(r.errors),0)!==item.unusual) return null;
   return Array.from({length:item.last-item.first+1},(_,i)=>{
@@ -50,6 +52,18 @@ export function incidentMinutes({item,minutes}={}) {
       signals:Object.fromEntries(signals.map(key=>[key,0])),
       ...Object.fromEntries(dimensions.map(key=>[key,[]]))};
   });
+}
+
+// Interactions belong to the minute of the press, independently of opens.
+// An absent minute or a historical record is not a measured zero.
+export function incidentInteractions(item,rows) {
+  if (item.tool==='!' || item.tool==='site')return null;
+  const measured=rows.filter(r=>count(r.interactions));
+  if (!measured.length)return null;
+  const presses=measured.reduce((sum,r)=>sum+r.interactions,0);
+  return units(presses,'first interaction')+(item.tool==='*'?' across eligible tools':' on this tool')+
+    '. Interaction counts cover '+n(measured.length)+' of '+units(rows.length,'minute')+'. '+
+    'An open and the first tap, click or key press can fall in different minutes. A press cannot prove a person was using the tool.';
 }
 
 export function incidentGroups(rows,key) {
@@ -89,11 +103,12 @@ function csvCell(value) {
 export function incidentCsv(item,rows) {
   const data = [['Scope','Minute UTC','Views','Screened','Flagged','Estimated IPs this minute',
     'All tool views','All tools measured','All tools checked by Cloudflare','All tools verified bots',
-    'All tools declared crawlers or previews','All tools other automation',...Object.values(labels)]];
+    'All tools declared crawlers or previews','All tools other automation',...Object.values(labels),'First interactions']];
   for (const row of rows) {
     data.push([item.tool,stamp(row.minute),row.views,row.screened,row.screened?row.flagged:null,row.estimate,
       row.allTools,...signals.map(key=>row.signals[key]),
-      ...dimensions.map(key=>(row[key]??[]).map(r=>r.label+' ('+r.views+')').join(' | '))]);
+      ...dimensions.map(key=>(row[key]??[]).map(r=>r.label+' ('+r.views+')').join(' | ')),
+      count(row.interactions)?row.interactions:null]);
   }
   return data.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }
@@ -267,6 +282,7 @@ function minuteChart(container,item,rows,selectTime) {
       text+=r.screened?' · '+n(r.flagged)+' flagged out of '+n(r.screened)+' screened':' · No screening data';
       if (r.estimate!=null) text+=' · ≈'+units(r.estimate,'IP');
     }
+    if (!unusual && item.tool!=='site' && count(r.interactions))text+=' · '+units(r.interactions,'first interaction');
     read.textContent=text;
     slider.setAttribute('aria-valuetext',text);
     selectTime(index);
@@ -307,13 +323,17 @@ function renderItem(parent,output,tools) {
     const evidence=lead?'The most common flag was “'+lead.label+'” ('+units(lead.views,'view')+'). ':'';
     parent.append(el('p',note+evidence+'A crawler can use many addresses. A burst alone cannot establish a DDoS attack or an outage.'));
   }
+  const interactions=incidentInteractions(item,rows);
+  if (interactions)parent.append(el('p',interactions));
   const detail=el('div',undefined,'ia-detail');
   minuteChart(parent,item,rows,breakdown(detail,item,rows,tools));
   const fold=el('details'), table=el('table');
   fold.append(el('summary','Show the minute totals'));
   table.append(el('caption','All minutes · UTC'));
   const header=table.createTHead().insertRow();
-  for (const label of unusual?['Minute','Unusual requests']:['Minute','Views','Screened','Flagged','Est. IPs']) {
+  const columns=unusual?['Minute','Unusual requests']:['Minute','Views','Screened','Flagged','Est. IPs'];
+  if (interactions)columns.push('First interactions');
+  for (const label of columns) {
     const th=el('th',label);
     th.scope='col';
     header.append(th);
@@ -323,10 +343,14 @@ function renderItem(parent,output,tools) {
     const row=body.insertRow(), th=el('th',stamp(r.minute));
     th.scope='row';
     row.append(th);
-    for (const value of unusual?[total(r.errors)]:[r.views,r.screened,r.screened?r.flagged:null,r.estimate]) {
+    const cells=unusual?[total(r.errors)]:[r.views,r.screened,r.screened?r.flagged:null,r.estimate];
+    if (interactions)cells.push(r.interactions);
+    for (const value of cells) {
       row.insertCell().textContent=value==null?'—':n(value);
     }
   }
+  // The table has its own horizontal scroll area on small screens.
+  table.tabIndex=0;
   fold.append(table);
   if (!unusual) fold.append(el('small','A dash means no measurement. Adding the IP column can count an address more than once.'));
   parent.append(fold,detail,button('Download incident CSV',()=>download(item,rows)),

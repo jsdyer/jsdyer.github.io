@@ -9,7 +9,8 @@ const privateTools=new Set(['noticeguide','pwncheck-kanon']);
 const fields=['recorded','screened','flagged','known','opens','reloads','interactions','activeDays'];
 const outcomes=new Map([['match','On list'],['outside','Outside list'],['unavailable','Unavailable'],
   ['unsupported','Unsupported'],['unchecked','Before checks']]);
-const sorts=new Map([['opens','Filtered opens'],['activeDays','Days with opens'],['interactions','First interactions'],
+const sorts=new Map([['opens','Filtered opens'],['activeDays','Days with opens'],
+  ['outsidePeak','Opens outside busiest day'],['interactions','First interactions'],
   ['recorded','All recorded views'],['flagged','Flagged automation'],['claims','Crawler claims'],['match','Network matches']]);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const day=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
@@ -22,6 +23,7 @@ export function trafficEvidence(report,catalog) {
   if (!Array.isArray(report?.toolEvidence) || !day(report.from) || !day(report.through) ||
       !count(report.days) || !report.days || report.days>365 ||
       Date.parse(report.through)-Date.parse(report.from)!==(report.days-1)*86400000) return null;
+  const dailyComparison=report.days>1 && !report.hours;
   const listings=new Map(catalog.filter(t=>t.access==='browser').map(t=>[t.id,t]));
   const tools=new Map();
   for(const item of report.toolEvidence) {
@@ -33,6 +35,12 @@ export function trafficEvidence(report,catalog) {
         activeDays>Math.min(opens,report.days) || Boolean(activeDays)!==Boolean(opens))return null;
     const title=listings.get(tool).title||tool;
     const values=Object.fromEntries(fields.map(k=>[k,item[k]]));
+    // Subtract exactly one peak date, even if several days tied. Older reports
+    // cannot recover the peak from the active-day count alone.
+    const peak=item.busiestDay;
+    const validPeak=count(peak) && peak<=opens && (activeDays
+      ? peak>=Math.ceil(opens/activeDays) && peak<=opens-activeDays+1 : peak===0);
+    values.outsidePeak=dailyComparison && known && validPeak ? opens-peak : null;
     const detail=!privateTools.has(tool);
     if(!detail)values.interactions=0;
     tools.set(tool,{tool,title,...values,detail,signals:[]});
@@ -56,7 +64,7 @@ export function trafficEvidence(report,catalog) {
   const rows=Array.from(tools.values()).filter(t=>t.recorded||t.interactions);
   if(rows.some(t=>t.signals.reduce((n,r)=>n+r.views,0)>t.flagged))measured=false;
   if(!measured)for(const row of rows)row.signals=[];
-  return {rows,measured,declared,checked,from:report.from,through:report.through,
+  return {rows,measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),from:report.from,through:report.through,
     began:date(report.interactionsBegan),families:[...new Set(rows.flatMap(t=>t.signals.map(r=>r.family)))].sort(order)};
 }
 
@@ -80,7 +88,7 @@ export function popularityRows(model,sort='opens',family='',query='') {
   const covered=t=>key==='flagged'?Number(t.screened>0):
     ['opens','activeDays'].includes(key)?Number(t.known>0):
     ['interactions','claims','match'].includes(key)?Number(t.detail):0;
-  return rows.sort((a,b)=>b[key]-a[key] || covered(b)-covered(a) || b.activeDays-a.activeDays || b.opens-a.opens || order(a.title,b.title));
+  return rows.sort((a,b)=>(b[key]??-1)-(a[key]??-1) || covered(b)-covered(a) || b.activeDays-a.activeDays || b.opens-a.opens || order(a.title,b.title));
 }
 
 const percent=(m,n)=>m>0&&m/n<.0005?'<0.1%':m<n&&m/n>=.9995?'>99.9%':number(m*100/n)+'%';
@@ -100,13 +108,14 @@ export function evidenceCsv(model,rows,family='',breakdown=false) {
   const head=breakdown?['Crawler','Outcome','Views','Distinct UTC days for this outcome','Crawler names by tool began UTC','Checks began UTC']:
     ['Recorded','Screened','Flagged automation','Navigation known','Filtered opens','Unflagged reloads','First interactions',
       'Days with filtered opens','Crawler selection','Claims','Checked','On list','Filtered opens began UTC','Crawler names by tool began UTC','Checks began UTC'];
+  if(!breakdown)head.push(sorts.get('outsidePeak'));
   const lines=[[...scope,...head]];
   for(const t of rows){
     const base=[model.from,model.through,t.title,t.tool];
     if(breakdown)for(const r of t.signals)lines.push([...base,r.family,outcomes.get(r.status),r.views,r.days,model.declared,model.checked]);
     else lines.push([...base,t.recorded,t.screened,t.screened?t.flagged:null,t.known,t.known?t.opens:null,
       t.known?t.reloads:null,model.began&&t.detail?t.interactions:null,t.known?t.activeDays:null,family||'All names',
-      ...['claims','checked','match'].map(k=>model.measured&&t.detail?t[k]:null),model.began,model.declared,model.checked]);
+      ...['claims','checked','match'].map(k=>model.measured&&t.detail?t[k]:null),model.began,model.declared,model.checked,t.outsidePeak]);
   }
   return lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }
@@ -137,6 +146,8 @@ function evidenceCard(t,model,catalog) {
     stats.append(pair);
   }
   row.append(heading,stats);
+  if(model.hasPeak)row.append(el('p',sorts.get('outsidePeak')+' · '+
+    (t.outsidePeak===null?'—':number(t.outsidePeak)),'dd-coverage'));
   const more=el('details');
   const names=[...new Set(t.signals.map(s=>s.family))];
   more.append(el('summary',names.length ? names[0]+(names.length>1?' + '+number(names.length-1)+' more':'')+
@@ -174,7 +185,8 @@ export function renderEvidence(model,catalog) {
     selectors.append(label);
     return node;
   }
-  const sort=select('Rank tools by',[...sorts].filter(([key])=>model.measured||!['claims','match'].includes(key)));
+  const sort=select('Rank tools by',[...sorts].filter(([key])=>
+    key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
   const family=select('Crawler name',[['','All names'],...model.families.map(name=>[name,name])]);
   family.disabled=!model.families.length;
   const label=el('label','Find a tool'),query=el('input');
@@ -220,6 +232,7 @@ export function renderEvidence(model,catalog) {
     el('p','Filtered opens exclude detected automation, reloads and unknown navigation. Days with opens count separate UTC dates with at least one filtered open. Several readers can share a date. We count the first tap, click or key press within 30 minutes of a filtered open. We count it when it happens, even if the open was yesterday.'),
     el('p','Flagged includes other signals such as browser automation. The crawler name comes from software and can be imitated. A matching network supports the claim without proving the sender or purpose. Only on-list and outside-list results enter the percentage. Unavailable means the address or list could not be used. Unsupported means we have no list for that name.'),
     el('p','A dash means no measurement for that column. Open a row to see how much of its history had screening and navigation data. Zero means no reports in the measured portion. Today is still in progress.'));
+  if(model.hasPeak)help.append(el('p','Opens outside busiest day shows how many filtered opens remain after dropping each tool’s busiest UTC date. A low count can point to a single spike. If dates tie, we drop just one.'));
   const coverage=el('p',[
     model.began?'Open and interaction counting began '+model.began+' UTC.':'Open and interaction start time unavailable.',
     model.measured?'Crawler names by tool began '+model.declared+' UTC.':'Crawler breakdown unavailable for this period.',

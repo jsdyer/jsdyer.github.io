@@ -4353,16 +4353,18 @@ function evidenceQuery(db,start,end,rolling) {
   const bucket=rolling?"date(minute*60,'unixepoch')":'day';
   const scope=rolling?'minute>=?1 AND minute<?2': 'day BETWEEN ?1 AND ?2';
   const where=" WHERE tool<>'site' AND "+scope;
-  return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays) AS (
-    SELECT tool,sum(total),0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
-    UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0
+  return db.prepare(`WITH totals(tool,recorded,screened,flagged,known,opens,reloads,interactions,activeDays,busiestDay) AS (
+    SELECT tool,sum(total),0,0,0,0,0,0,0,0 FROM ${rolling?'count_minutes':'counts'}${where} AND type='pageview' GROUP BY tool
+    UNION ALL SELECT tool,0,sum(measured),sum(measured-total),0,0,0,0,0,0
       FROM screened_${units}${where} GROUP BY tool
     UNION ALL SELECT tool,0,0,0,sum(measured),sum(total),sum(reloads),0,
-      count(DISTINCT CASE WHEN total>0 THEN ${bucket} END) FROM open_${units}${where} GROUP BY tool
-    UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0 FROM use_${units}${where} GROUP BY tool
+      sum(CASE WHEN total>0 THEN 1 ELSE 0 END),max(total)
+      FROM (SELECT tool,sum(measured) measured,sum(total) total,sum(reloads) reloads
+            FROM open_${units}${where} GROUP BY tool,${bucket}) GROUP BY tool
+    UNION ALL SELECT tool,0,0,0,0,0,0,sum(views),0,0 FROM use_${units}${where} GROUP BY tool
   ) SELECT tool,sum(recorded) AS recorded,sum(screened) AS screened,sum(flagged) AS flagged,
       sum(known) AS known,sum(opens) AS opens,sum(reloads) AS reloads,
-      sum(interactions) AS interactions,sum(activeDays) AS activeDays
+      sum(interactions) AS interactions,sum(activeDays) AS activeDays,max(busiestDay) AS busiestDay
     FROM totals GROUP BY tool ORDER BY opens DESC,recorded DESC,tool`).bind(start,end);
 }
 
@@ -4454,7 +4456,7 @@ function incidentWindows(counts,errors,from) {
   return pieces;
 }
 
-function incidentSummary(piece,indices) {
+function incidentSummary(piece,indices,interactionStart) {
   const {tool,first,last}=piece;
   const match=r=>tool==='*'?!reachExcluded.has(r.tool):r.tool===tool;
   const combined=new Uint32Array(128);
@@ -4481,6 +4483,9 @@ function incidentSummary(piece,indices) {
     const signals=byMinute('signals')[0]||{};
     minutes.push({minute,views,screened:incidentSum(local,'screened'),flagged:incidentSum(local,'flagged'),
       estimate:sampled===views&&views?reachEstimate(words,views):null,
+      // Count presses in their own minute. We never link a press to an open.
+      interactions:tool!=='!'&&!reachExcluded.has(tool)&&Number.isSafeInteger(interactionStart)&&minute>=interactionStart?
+        incidentSum(byMinute('uses').filter(match),'views'):null,
       allTools:incidentSum(loads.filter(r=>!reachExcluded.has(r.tool)),'views'),
       signals:{measured:signals.measured||0,checked:signals.checked||0,verified:signals.verified||0,
         declared:signals.declared||0,automated:signals.automated||0},
@@ -4524,13 +4529,15 @@ async function archiveTraffic(db,now) {
     select('minute,tool,asn,browser,reason,nav,views','detail_minutes'),
     select('minute,tool,label,raw AS views','agent_minutes'),
     select('minute,tool,family,status,views','crawler_minutes'),
-    select('minute,tool,measured,'+column+' AS bits','reach_minutes')
+    select('minute,tool,measured,'+column+' AS bits','reach_minutes'),
+    select('minute,tool,views','use_minutes'),
+    db.prepare('SELECT first_minute FROM open_start WHERE id=1')
   ]);
-  const [loads,errors,signals,details,agents,checks,reach]=batch.map(r=>r.results);
-  const indices=Object.fromEntries(Object.entries({loads,errors,signals,details,agents,checks,reach})
+  const [loads,errors,signals,details,agents,checks,reach,uses,baseline]=batch.map(r=>r.results);
+  const indices=Object.fromEntries(Object.entries({loads,errors,signals,details,agents,checks,reach,uses})
     .map(([key,rows])=>[key,incidentIndex(rows)]));
   const pieces=incidentWindows(loads,errors,from);
-  const records=pieces.map(piece=>incidentSummary(piece,indices));
+  const records=pieces.map(piece=>incidentSummary(piece,indices,baseline[0]?.first_minute));
   // Optimistic guard prevents a late or overlapping scan from rolling back
   // the high water mark or overwriting a newer copy of a case.
   const match='coalesce((SELECT through FROM traffic_archive_state WHERE id=1),0)=?';

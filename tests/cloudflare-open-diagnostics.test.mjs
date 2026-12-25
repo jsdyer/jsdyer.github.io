@@ -163,6 +163,8 @@ test('scheduled cases persist minute evidence, no raw headers or reach sketches,
   for(let i=0;i<4;i++)assert.equal(await send({nav:'reload'},bot),204);
   await send();
   await send({automated:true});
+  await send({type:'engaged',tool:'tuitiontrail'});
+  await send({type:'engaged'});
   const get=async(query='',auth=true)=>worker.fetch(new Request(origin+'/admin/incidents'+query,{
     headers:auth?{Authorization:'Bearer fake-credential',Origin:origin}:{}}),env);
   assert.equal((await get('',false)).status,401);
@@ -187,6 +189,7 @@ test('scheduled cases persist minute evidence, no raw headers or reach sketches,
   assert.equal(detail.minutes.length,2);
   assert.deepEqual(detail.minutes[0].agents,[{label:'OAI-SearchBot/1',views:6}]);
   assert.equal(detail.minutes[0].allTools,7);
+  assert.deepEqual(detail.minutes.map(r=>r.interactions),[0,1]);
   assert.deepEqual(detail.minutes[0].networks,[{label:'AS852',views:6}]);
   assert.equal(detail.minutes[1].signals.declared,4);
   assert.equal(detail.minutes[1].signals.automated,1);
@@ -226,6 +229,7 @@ test('cross-hour and sitewide bursts survive retries, no invented UA or missing-
   assert.equal(rows.filter(r=>r.tool==='atip').reduce((n,r)=>n+r.views,0),10);
   assert.equal(rows.filter(r=>r.tool==='*').reduce((n,r)=>n+r.views,0),26);
   assert.ok(rows.some(r=>r.tool==='!'&&r.unusual===10));
+  assert.equal(JSON.parse(before.find(r=>JSON.parse(r.summary).tool==='!').minutes)[0].interactions,null);
   assert.ok(rows.every(r=>!r.screened&&r.estimate===null));
   assert.ok(before.every(r=>JSON.parse(r.minutes).every(m=>!m.agents.length)));
   t.mock.timers.tick(15*60000);
@@ -316,7 +320,7 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   const selected=await read('all','days=7');
   assert.equal(Date.parse(selected.crawlerToolsBegan), (current-2)*60000);
   assert.equal(selected.crawlerSources.filter(t=>t.ready).length,16);
-  assert.deepEqual({...selected.toolEvidence.find(t=>t.tool==='atip')},{tool:'atip',recorded:5,screened:5,flagged:2,known:4,opens:1,reloads:1,interactions:1,activeDays:1});
+  assert.deepEqual({...selected.toolEvidence.find(t=>t.tool==='atip')},{tool:'atip',recorded:5,screened:5,flagged:2,known:4,opens:1,reloads:1,interactions:1,activeDays:1,busiestDay:1});
   assert.deepEqual({...selected.crawlerTools.find(t=>t.tool==='planetpapers')},{tool:'planetpapers',family:'Bingbot',status:'unchecked',views:2,days:1});
   assert.equal(selected.crawlerTools.length,3);
   for(const mode of ['opens','clear','all']) {
@@ -333,6 +337,10 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   const now=await read('opens','days=7');
   assert.deepEqual({...now.crawlerTools.find(r=>r.family==='OAI-SearchBot')},
     {tool:'atip',family:'OAI-SearchBot',status:'unavailable',views:2,days:2});
-  assert.equal(now.toolEvidence.find(r=>r.tool==='atip').activeDays,2);
+  const t1=now.toolEvidence.find(r=>r.tool==='atip');
+  assert.deepEqual([t1.activeDays,t1.busiestDay,t1.opens],[2,1,2]);
+  await send();await send();await send({nav:'reload'});
+  const t2=(await read('all','days=7')).toolEvidence.find(r=>r.tool==='atip');
+  assert.deepEqual([t2.activeDays,t2.busiestDay,t2.opens],[3,2,4]);
   assert.doesNotMatch(JSON.stringify(now),/NewExampleSpider|192\.0\.2\./);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {incidentChecks,incidentCsv,incidentGroups,incidentMinutes} from '../admin/incident-archive.mjs';
+import {incidentInteractions,incidentChecks,incidentCsv,incidentGroups,incidentMinutes} from '../admin/incident-archive.mjs';
 
 const t = Date.parse('2026-11-18T23:59Z')/60000;
 const count = (label,views)=>({label,views});
@@ -71,4 +71,27 @@ test('CSV crosses midnight, never serializes extra properties and protects sprea
   assert.equal(csv.trim().split('\r\n').length,4);
   const hostile=incidentCsv(item,[{...row,agents:[count('=1+2',1)]}]);
   assert.match(hostile,/"'=1\+2 \(1\)"/);
+});
+
+test('first interactions use press time, preserve measured zero and leave missing minutes unmeasured',()=>{
+  const minutes=[{...row,interactions:0},{...last,interactions:5}];
+  const rows=incidentMinutes({item,minutes});
+  assert.deepEqual(rows.map(r=>r.interactions),[0,undefined,5]);
+  const summary=incidentInteractions(item,rows);
+  assert.match(summary,/5 first interactions on this tool/);
+  assert.match(summary,/cover 2 of 3 minutes/);
+  assert.match(summary,/different minutes/);
+  assert.match(summary,/cannot prove/);
+  assert.match(incidentInteractions({...item,tool:'*'},rows),/across eligible tools/);
+  for(const tool of ['site','!'])assert.equal(incidentInteractions({...item,tool},rows),null);
+  assert.match(incidentInteractions(item,[rows[0]]),/^0 first interactions/);
+  const csv=incidentCsv(item,rows).trim().split('\r\n');
+  assert.deepEqual(csv.map(line=>line.split(',').at(-1)),['"First interactions"','0','""','5']);
+  const older=incidentMinutes({item,minutes:[row,{...last,interactions:null}]});
+  assert.equal(incidentInteractions(item,older),null);
+  assert.ok(incidentCsv(item,older).trim().split('\r\n').slice(1).every(line=>line.endsWith(',""')));
+  for(const interactions of [-1,1.2,false,'1',{},Infinity,Number.MAX_SAFE_INTEGER+1]){
+    assert.equal(incidentMinutes({item,minutes:[{...row,interactions},last]}),null);
+  }
+  assert.equal(incidentMinutes({item,minutes:[{...row,interactions:Number.MAX_SAFE_INTEGER},minutes[1]]}),null);
 });

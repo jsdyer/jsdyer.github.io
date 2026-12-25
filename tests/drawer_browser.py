@@ -56,7 +56,7 @@ def check_drawer(browser):
                                  interactionsBegan='2026-11-18T00:00:00Z',
                                  toolEvidence=[
                                      dict(tool='nightfinder', recorded=3, screened=3, flagged=2, known=3,
-                                          opens=1, reloads=0, interactions=1, activeDays=1),
+                                          opens=1, reloads=0, interactions=1, activeDays=1, busiestDay=1),
                                      dict(tool='atip', recorded=1, screened=1, flagged=1, known=0,
                                           opens=0, reloads=0, interactions=0, activeDays=0)],
                                  crawlerTools=[
