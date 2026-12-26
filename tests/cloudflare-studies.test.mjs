@@ -172,3 +172,23 @@ test('entry evidence survives privately, independently of the airport report',as
   assert.doesNotMatch(JSON.stringify(data),/private|contact|hidden|sitemap.xml/);
   assert.doesNotMatch(JSON.stringify(await publicStudies(db,start+2*DAY)),/GET304|rootMap|airportMap|rules/);
 });
+
+test('a missed midday edition check stays partial and query sampling includes unrecognised agents',async t=>{
+  const {tick,saved}=setup(t);
+  const hour=60*minute;
+  const read=p=>[row('/crawl-study/', 'Browser',Date.parse(p.start)+minute,3,2)];
+  for(const offset of [1,2,3]){
+    for(const h of [0,4,8,12,16,20]){
+      if(offset===3 && h===12)continue;
+      await tick(start+offset*DAY+h*hour,read);
+    }
+  }
+  await tick(start+4*DAY+12*minute,read);
+  const full=JSON.parse(saved(start+2*DAY).published);
+  assert.equal(full.partial,false);
+  assert.equal(full.sampled,true);
+  const gap=JSON.parse(saved(start+3*DAY).published);
+  assert.equal(gap.partial,true);
+  assert.equal(gap.sampled,true);
+  assert.deepEqual(gap.bots,[]);
+});

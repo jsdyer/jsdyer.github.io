@@ -68,15 +68,17 @@ function sourceTarget(d) {
 function ingest(record,rows,{from,end,lab,entry}) {
   const start=Date.parse(record.day);
   for(const {count,dimensions:d,avg} of rows) {
+    // Sampling can also hide a name, so flag the whole query before filtering.
+    if(!(avg?.sampleInterval>=1))throw Error('Unknown sampling interval');
+    if(avg.sampleInterval>1)record.sampled=true;
     const slot=entry?sourceTarget(d):target(d.clientRequestPath,lab);
     if(!slot)continue;
     const name=identify(d.userAgent);
     if(!name)continue;
     const stamp=Date.parse(d.datetimeMinute);
-    if(!Number.isSafeInteger(count) || count<1 || !(avg?.sampleInterval>=1) ||
+    if(!Number.isSafeInteger(count) || count<1 ||
        !Number.isFinite(stamp) || stamp%minute || stamp+minute<=from || stamp>=end)
       throw Error('Invalid study observation');
-    if(avg.sampleInterval>1)record.sampled=true;
     const [group,id]=slot;
     const groups=record.totals[name]??={};
     const cells=groups[group]??={};
@@ -209,8 +211,9 @@ export async function archiveStudies(env,storage,now=Date.now(),edition=liveEdit
       const weekly=await edition(now);
       await db.prepare(`INSERT INTO edge_study_editions(day,first_ms,checked_ms,edition,changed)
         VALUES(?,?,?,?,0) ON CONFLICT(day) DO UPDATE SET checked_ms=excluded.checked_ms,
-        changed=MAX(changed,edition<>excluded.edition),edition=excluded.edition`)
-        .bind(dayOf(today),now,now,weekly).run();
+        changed=MAX(changed,edition<>excluded.edition,excluded.checked_ms-checked_ms>?),
+        edition=excluded.edition`)
+        .bind(dayOf(today),now,now,weekly,5*hour).run();
       state.edition=Math.min(today+DAY,now+4*hour);
     } catch {
       state.edition=now+15*minute;
