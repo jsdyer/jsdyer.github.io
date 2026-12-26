@@ -57,7 +57,7 @@ The SQL binding lists up to 64 distinct database IDs for the day in memory. Only
 
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, trails.mjs and studies.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all fifteen as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, trails.mjs, studies.mjs, behaviour.mjs and directory-reference.mjs in that folder, plus metrics/referral-site.mjs and metrics/referral-suffixes.mjs at their original paths. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all fifteen as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
 For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
 
@@ -125,4 +125,31 @@ FROM edge_study_editions ORDER BY day DESC LIMIT 7;
 SELECT day, length(packed), published IS NOT NULL AS closed, datetime(captured_ms/1000,'unixepoch')
 FROM edge_study_days ORDER BY day DESC LIMIT 7;
 SELECT day, length(packed), finished FROM edge_study_sources ORDER BY day DESC LIMIT 7;
+```
+
+### Following crawler behaviour over time
+
+[Robot Watch](https://coolcode.ca/robotwatch/#behaviour) compares names and [Observatory](https://coolcode.ca/observatory/#behaviour) follows one through time. Their earlier field experiments remain separate. The new panels share [one archive](https://coolcode.ca/robotwatch/data/behaviour.json). Keep the ordinary counter, tool rankings, routing, robots rules and measurement registry unchanged.
+
+* The existing clock conditionally checks the public browser catalogue every 30 minutes. The first successful check establishes the baseline. The additions table stores only new approved IDs and the UTC minute of observation. Reappearing IDs keep their original start. Discovery times measure the delay to the first published successful homepage GET since that check. The same name needs ten successful GETs to that tool on the same day. Private evidence includes earlier small groups. One qualifying result per tool, name and day lets the reader compare first observations through any end date.
+* From 00:15 UTC the timer revisits closed days independently of the main HTTP series. It retries missing days for seven days. Four analytics queries per pass are allowed. At 5,000 groups the job replaces the full interval with two smaller intervals and never ingests the truncated result. It saves its compressed observations and pending work together. A failed pass retries. A single saturated second fails closed. Finished projections are immutable. Missing days stay missing. No extra code or write runs when a visitor opens a page.
+* The study uses the two site hosts and the same named crawlers as the field experiments. These are reported names. HTTP status totals include every method. Redirects cover 301, 302, 303, 307 and 308. Successful downloads are GET requests with status 200. Group them by path ending for HTML (including a trailing slash), JSON (including GeoJSON and JSONL), CSV (including TSV), XML (including RSS and Atom) and other. Transfer includes headers. Independent queries can differ due to sampling.
+* For Flight Weather, Gambling Regulator Watch and Lake Profiles the fixed directory references contain the December 25, 2026 airport, operator and fish stocking records. The directory paths use their public slugs. The reference marks the matching sitemap subset and assigns a position to each page. Validate every match by exact path. Store only position, reported family, UTC minute and count for successful requests. Repeat requests are additional hits on the same records that day. Overlap is the distinct intersection with yesterday under the same name. A gap flag requires at least 100 distinct unlisted records and zero listed. There is no assumption about intent or the page that supplied a link.
+* Feed checks count GETs and HEADs at /latest/feed.xml, /news/feed.xml and /field-notes/feed.xml regardless of status. Multiple requests in the same minute count toward volume but give a single timing observation. Median gaps in minutes require ten active minutes. The hour bins include zeroes and withheld cells.
+* Suppress names and positive groups below ten and check remainders within partitions. A missing day, a withheld count and a measured zero have different meanings. Only a public projection can leave the Worker. The /public/behaviour endpoint waits a full day after UTC close. The 60-day feed is a transport window. Robot Watch keeps every validated release in Git via the existing six-hour job. There is no automatic deletion from D1. Monitor capacity and export private records before approaching storage limits.
+* The December 25 case is separate. The private evidence contains counts and ordinals across nine directories for two names, including the small groups. The reviewed public comparison uses the end minute of each group of at least ten first-seen records. It contains no visitor identifiers. Keep its exact digest in both behaviour.mjs and the Robot Watch comparison validator. The case also requires the delayed MirendilBot HTTP release. Never commit an early copy or use the private supporting evidence as the public payload.
+
+#### Refresh and release
+
+1. Apply the four additive definitions at the end of schema.sql to the existing ARCHIVE database. Upload the existing Worker module graph plus behaviour.mjs and directory-reference.mjs, keeping the module paths and all five bindings, including the existing secret and ArchiveClock namespace. Do not add a zone route or a new timer.
+2. In the hub run `node --test tests/cloudflare-behaviour.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-edge.test.mjs` and the integration checks above. In Robot Watch run `python3 scripts/behaviour.py --check-only` and use its normal Pages workflow. Deploy both readers after the feed is reachable. To change the groups or add a tool, introduce a reference version with its own denominators in the collector, validator and readers. Preserve the current positions and earlier editions. Never regenerate a historical reference from today's sitemap.
+3. Check the baseline and the most recent checkpoint. A growing private row with a null public column means collection is still running. An empty public response is expected during the hold. A completed day with missing public data after the hold needs a check of the six-hour import. Recover old days beyond the feed window only from validated, delayed published columns.
+
+```sql
+SELECT datetime(observed_ms/1000,'unixepoch'),json_array_length(additions)
+FROM edge_catalogue_arrivals ORDER BY observed_ms DESC LIMIT 5;
+SELECT day,datetime(captured_ms/1000,'unixepoch'),length(packed),published IS NOT NULL AS ready
+FROM edge_behaviour_days ORDER BY day DESC LIMIT 7;
+SELECT day,length(reviewed) FROM edge_comparisons;
+SELECT day,study,length(packed) FROM edge_case_evidence;
 ```

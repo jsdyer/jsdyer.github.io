@@ -10,7 +10,7 @@ const sql = `SELECT clientRequestPath, userAgent, edgeResponseStatus, sampleInte
  WHERE timestamp >= $start AND timestamp < $end AND requestSource = 'eyeball'
  AND clientRequestHttpHost IN ('coolcode.ca','www.coolcode.ca')
  GROUP BY clientRequestPath, userAgent, edgeResponseStatus, sampleInterval LIMIT 5000`;
-const query = `query Traffic($zone:String!, $start:Time!, $end:Time!) {
+export const trafficQuery = `query Traffic($zone:String!, $start:Time!, $end:Time!) {
  viewer { zones(filter:{zoneTag:$zone}) { httpRequestsAdaptiveGroups(limit:5000,
  filter:{datetime_geq:$start,datetime_lt:$end,requestSource:"eyeball",clientRequestHTTPHost_in:["coolcode.ca","www.coolcode.ca"]}) {
  count dimensions{datetimeMinute clientRequestPath userAgent edgeResponseStatus clientRequestHTTPMethodName cacheStatus clientCountryName}
@@ -20,11 +20,11 @@ export async function analytics(env,from,end,full) {
   const params={start:iso(from),end:iso(end)};
   if(!full) return (await env.ANALYTICS_SQL.query({query:sql,params})).data;
   try {
-    return await zoneRows(env,params,query,'httpRequestsAdaptiveGroups');
+    return await zoneRows(env,params,trafficQuery,'httpRequestsAdaptiveGroups');
   } catch (error) {
     // If the optional time grouping disappears, preserve the original totals.
     if(!['fields','permission'].includes(error.message))throw error;
-    return zoneRows(env,params,query.replace('datetimeMinute ',''),'httpRequestsAdaptiveGroups');
+    return zoneRows(env,params,trafficQuery.replace('datetimeMinute ',''),'httpRequestsAdaptiveGroups');
   }
 }
 export async function zoneRows(env,params,query,dataset) {

@@ -44,3 +44,20 @@ CREATE TABLE IF NOT EXISTS edge_study_sources (
   day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, packed TEXT NOT NULL,
   finished INTEGER NOT NULL
 ) WITHOUT ROWID;
+
+-- Independent, append-only once sealed. No raw traffic or client identifiers.
+CREATE TABLE IF NOT EXISTS edge_behaviour_days (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL,
+  packed TEXT NOT NULL, published TEXT
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS edge_catalogue_arrivals (
+  observed_ms INTEGER PRIMARY KEY, additions TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS edge_comparisons (
+  day TEXT PRIMARY KEY, reviewed TEXT NOT NULL
+) WITHOUT ROWID;
+-- Private supporting evidence for reviewed case files, never queried by a public handler.
+CREATE TABLE IF NOT EXISTS edge_case_evidence (
+  day TEXT NOT NULL, study TEXT NOT NULL, packed TEXT NOT NULL,
+  PRIMARY KEY (day,study)
+) WITHOUT ROWID;

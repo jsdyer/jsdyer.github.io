@@ -33,7 +33,7 @@ const sourceQuery=`query Sources($zone:String!, $start:Time!, $end:Time!) {
     count dimensions{datetimeMinute clientRequestPath userAgent clientRequestHTTPMethodName edgeResponseStatus} avg{sampleInterval}
   } } } }`;
 
-function identify(agent) {
+export function identify(agent) {
   if(typeof agent!=='string')return;
   const family=classify('/',agent,200).family;
   if(automatic.has(family))return family;
