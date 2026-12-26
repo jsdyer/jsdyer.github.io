@@ -21,6 +21,15 @@ def check_christmas(browser, base):
             page.goto(base + guide)
             assert page.locator('[data-mail-year]').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            race = page.locator('#try-earthrace .topic-preview img')
+            race.scroll_into_view_if_needed()
+            race.evaluate('img => img.decode()')
+            assert race.evaluate('''img => {
+                const box = img.getBoundingClientRect();
+                const card = img.closest('section').getBoundingClientRect();
+                return box.width > 0 && box.left >= card.left && box.right <= card.right
+                    && Math.abs(box.height - box.width * 450 / 720) < 1;
+            }''')
             for service in ["porter-airlines", "canada-post"]:
                 assert page.locator(f'a[href="/strikewatch/{service}/"]').first.is_visible()
             for link in ['/parcelbench/christmas/', '/maplelabel/records/gift-guide/', '#gift-tags']:
