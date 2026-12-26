@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-25T23:31:22Z",
+  "checked": "2026-12-26T03:30:16Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-25T23:31:22Z",
+      "ok": "2026-12-26T03:30:16Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-d16be134f074a2fe74",
+      "tool": "buoybench",
+      "when": "2026-12-26T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 6.3 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 3.40 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261226/WXO-DD/observations/swob-ml/marine/moored-buoys/20261226/4400258/2026-12-26-0105-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-26T03:30:16Z"
+    },
+    {
+      "id": "item-43bed06acf3ba4e7fc",
+      "tool": "buoybench",
+      "when": "2026-12-25T23:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 5.9 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.75 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400258/2026-12-25-2305-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-25T03:28:35Z"
+    },
     {
       "id": "item-739aa3e46af102874b",
       "tool": "buoybench",
@@ -90,7 +116,7 @@
       "when": "2026-12-25T21:55:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 50-minute traveller wait",
-      "detail": "At 2026-12-25 16:55 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 259 saved numeric reports for 2026-12-25 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-25 16:55 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 267 saved numeric reports for 2026-12-25 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-25#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -109,19 +135,6 @@
       "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-25T15:30:32Z"
-    },
-    {
-      "id": "item-43bed06acf3ba4e7fc",
-      "tool": "buoybench",
-      "when": "2026-12-25T20:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 5.6 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.55 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261225/WXO-DD/observations/swob-ml/marine/moored-buoys/20261225/4400258/2026-12-25-2005-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-25T03:28:35Z"
     },
     {
       "id": "item-afdb6a05e87b80ceae",
@@ -5007,175 +5020,6 @@
       "detail": "Department of National Defence (DND) listed this opportunity among 13 notices in the open file with this publication date. The file gives a closing time of 2027-01-06 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-871-12705531#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275277%2FB",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-230c31bb4fb59b8f17",
-      "tool": "buoybench",
-      "when": "2026-11-26T23:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.6 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.80 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261126/WXO-DD/observations/swob-ml/marine/moored-buoys/20261126/4400150/2026-11-26-2305-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-7c91fd50307ed1db56",
-      "tool": "borderpulse",
-      "when": "2026-11-26T19:40:00Z",
-      "kind": "Border wait reported",
-      "title": "Peace Arch (Douglas) reported a 80-minute traveller wait",
-      "detail": "At 2026-11-26 12:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 271 saved numeric reports for 2026-11-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-26#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ae083b49b4e06fafa0",
-      "tool": "dockdiary",
-      "when": "2026-11-26T17:53:01Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Rogers Tower went from 0 to 11 available return spaces",
-      "detail": "Nov 26 at 09:54 MST · 17 bikes, 0 return spaces. Nov 26 at 10:53 MST · 6 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=f3708906ec71348f5a42579fede36a0d#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-2e9051cffbc66c8fb1",
-      "tool": "hotspotledger",
-      "when": "2026-11-26T11:53:00Z",
-      "kind": "Bird checklist",
-      "title": "Quidi Vidi Lake · East end · American Herring Gull count of 100",
-      "detail": "An eBird checklist in St. John’s reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=nl&b=west",
-      "source": "https://ebird.org/checklist/S413232083",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-2cc05ec7f6763e35a1",
-      "tool": "statusledger",
-      "when": "2026-11-26T00:43:01Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · LFS degradation for some customers",
-      "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-25T19%3A20%3A34Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
-      "source": "https://www.githubstatus.com/incidents/m0wvf9pt3l0l",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-5839312414a97c5ff8",
-      "tool": "flightweather",
-      "when": "2026-11-26T00:00:00Z",
-      "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 14°C apart",
-      "detail": "At the same observation time, CYVR reported 12°C and CYHZ reported -2°C. These are airport temperatures.",
-      "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261126_0000",
-      "publisher": "NOAA Aviation Weather Center",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-eef358214797cb5bc6",
-      "tool": "voterecord",
-      "when": "2026-11-26",
-      "kind": "House vote",
-      "title": "Commons vote 209 splits 196 to 130 on C-28",
-      "detail": "2nd reading of Bill C-28, An Act to amend the Aeronautics Act and other Acts · Agreed To. 4 paired. Open the roll to see how each MP voted.",
-      "url": "/voterecord/#q=45-1+%23209",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/209",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ef2b8788b90d4dbc52",
-      "tool": "consultationwatch",
-      "when": "2026-11-26",
-      "kind": "Consultation opened",
-      "title": "Consultation on Bacillus thuringiensis subsp. aizawai Strain ABTS-1857 and B402 Biological Larvicide Certan, Proposed…",
-      "detail": "Health Canada listed 2026-12-26 as the end of the comment period. Check the original consultation for changes.",
-      "url": "/consultationwatch/?scope=all&q=C-0001190",
-      "source": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/consultations/proposed-registration-decisions/2026/bacillus-thuringiensis-subsp-aizawai-strain-abts-1857-b402-biological-larvicide-certan.html",
-      "publisher": "Federal consultation",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b5d64eecfb0b946475",
-      "tool": "consultationwatch",
-      "when": "2026-11-26",
-      "kind": "Consultation opened",
-      "title": "Notice of intent to implement red tape reduction measures for non-prescription drugs",
-      "detail": "Health Canada listed 2027-01-25 as the end of the comment period. Check the original consultation for changes.",
-      "url": "/consultationwatch/?scope=all&q=C-0001195",
-      "source": "https://www.canada.ca/en/health-canada/programs/consultation-notice-intent-implement-red-tape-reduction-measures-non-prescription-drugs.html",
-      "publisher": "Federal consultation",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b39f8f07d22d33ec64",
-      "tool": "recallradar",
-      "when": "2026-11-26",
-      "kind": "Safety notice updated",
-      "title": "Origami Extraction Inc. recalls Smoke Ops Shatter 1.0 g due to labelling issue",
-      "detail": "The notice lists “Labelling and packaging”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/origami-extraction-inc-recalls-smoke-ops-shatter-10-g-due-labelling-issue",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b2fec457f20d23fe1d",
-      "tool": "recallradar",
-      "when": "2026-11-26",
-      "kind": "Safety notice updated",
-      "title": "Winter Proof, Kleen-Flo, MotoMaster and Prestone Lock De-Icers recalled due to potential leakage and fire hazard",
-      "detail": "The notice lists “Fire hazard”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/winter-proof-kleen-flo-motomaster-and-prestone-lock-icers-recalled-due-potential",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d5ee33a98662c42754",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-26",
-      "kind": "Notice updated",
-      "title": "PostgreSQL security advisory",
-      "detail": "Canada’s Cyber Centre updated AV26-1211.",
-      "url": "/exploitgraveyard/?ca=AV26-1211",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/postgresql-security-advisory-av26-1211",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-47b800bd55948a73f3",
-      "tool": "bidwindow",
-      "when": "2026-11-26",
-      "kind": "Tender published",
-      "title": "Lunar Surface Logistics Architecture Study",
-      "detail": "Canadian Space Agency (CSA) listed this opportunity among 6 notices in the open file with this publication date. The file gives a closing time of 2027-01-18 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-351-45339845#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=9F055-20260122",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
