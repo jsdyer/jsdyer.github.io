@@ -22,6 +22,7 @@ from news_preview import latest_notes, newest_timestamp
 from tool_layout import write_layout, write_finder
 from site_pages import write_site_pages
 import connections
+import crawl_study
 import curiosity
 import interactive_canada
 import visual_gallery
@@ -42,7 +43,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"places", "sources", "api", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "404.html", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
-RESERVED = PUBLIC_PATHS | {"feed", "connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
+RESERVED = PUBLIC_PATHS | {"crawl-study", "feed", "connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
 
 def require(condition, message):
@@ -756,6 +757,8 @@ def write_search_files(stage, tools, gallery=None):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
+    if (stage / "crawl-study/index.html").is_file():
+        routes.update(crawl_study.sitemap_routes())
     for section in ("feed", "places", "sources", "api", "v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
@@ -800,7 +803,8 @@ def write_search_files(stage, tools, gallery=None):
         ElementTree.SubElement(ElementTree.SubElement(index, "sitemap"), "loc").text = url
     ElementTree.indent(index)
     ElementTree.ElementTree(index).write(stage / "sitemap.xml", encoding="utf-8", xml_declaration=True)
-    (stage / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n", encoding="utf-8")
+    (stage / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nDisallow: /crawl-study/excluded/\nSitemap: {origin}/sitemap.xml\n", encoding="utf-8")
 
 
 def write_original_home(stage, page):
@@ -922,6 +926,7 @@ def build(root=ROOT):
         site_feed.write_feed(stage, root, tools, categories)
         write_layout(stage, root, tools)
         write_finder(stage, root, tools, home_sections)
+        crawl_study.build(stage)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
         write_site_pages(stage, tools)
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")

@@ -163,7 +163,8 @@ class SearchFilesTests(unittest.TestCase):
                  ["/", "/ask/", "/datasets/", "/directory/", "/field-notes/", "/field-notes/reading/", "/from-another-repo/", "/from-another-repo/common/", "/guide/", "/shared/", "/topics/money/"]],
             )
             self.assertEqual((stage / "robots.txt").read_text().splitlines(),
-                             ["User-agent: *", "Allow: /", "Sitemap: https://coolcode.ca/sitemap.xml"])
+                             ["User-agent: *", "Allow: /", "Disallow: /crawl-study/excluded/",
+                              "Sitemap: https://coolcode.ca/sitemap.xml"])
             dated_pages = {node.findtext("s:loc", namespaces=ns): node.findtext("s:lastmod", namespaces=ns)
                            for node in sitemap.findall("s:url[s:lastmod]", ns)}
             self.assertEqual(dated_pages, {

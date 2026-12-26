@@ -301,7 +301,7 @@ def write_finder(stage, root, tools, home_sections):
     names.update({"feed": "The Feed", "places": "PlaceFile", "sources": "SourceWatch", "about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
                   "ask": "Ask", "connections": "Connections", "updates": "Updates",
-                  "v1": "Classic directory", "news": "Site News"})
+                  "v1": "Classic directory", "news": "Site News", "crawl-study": "Crawl study"})
     for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()
