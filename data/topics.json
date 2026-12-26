@@ -523,6 +523,13 @@
       },
       {
         "tool": "streetnamesakes",
+        "preview": "tansley",
+        "label": "Can you rename a Montréal street by moving one letter?",
+        "help": "Move the S in Stanley. Read why Montréal kept all seven letters in 1894, then try 15 more old street names.",
+        "selection": "#puzzle=stanley&view=answer"
+      },
+      {
+        "tool": "streetnamesakes",
         "selection": "#sign=gilford.1879",
         "label": "How did Guibord become Gilford on a Montréal map?",
         "help": "Compare the 1876 plan with the 1879 atlas. Zoom in on the street above Mount Royal and see where the city and a local historian differ.",
@@ -1751,7 +1758,8 @@
         "field_note": {
           "slug": "toronto-elevators",
           "label": "Two top marks and a 50-day elevator outage in between"
-        }
+        },
+        "selection": "#building=45+RAILROAD+ST,+BRAMPTON,+L6X+1S7&year=2026"
       },
       {
         "tool": "holidayclock",
@@ -2197,7 +2205,8 @@
       {
         "tool": "measuredhere",
         "label": "What does zero mean on a tide gauge?",
-        "help": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation."
+        "help": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation.",
+        "selection": "#series=hfx"
       },
       {
         "tool": "oceanobservatory",
@@ -2842,6 +2851,13 @@
         "tool": "charityflows",
         "label": "Give to a Canadian charity",
         "help": "Look up a familiar charity name, check the registered organization and follow its grants to other charities in past filings."
+      },
+      {
+        "tool": "measuredhere",
+        "preview": "earthrace",
+        "label": "Which Christmas lasted longer?",
+        "help": "Race two spinning Earths to compare Christmas Day 1972 with 2022. Pick your birthday to find the years when Earth turned fastest and slowest on that date.",
+        "selection": "#spin=christmas&view=answer"
       }
     ]
   },
@@ -3411,9 +3427,17 @@
       },
       {
         "tool": "cameracabinet",
+        "preview": "eightprints",
+        "label": "Can you trust this Polaroid counter?",
+        "help": "Take eight instant photos across Canada and check the dial. Tap the prints you’d keep to see what each one would cost.",
+        "selection": "#counter=answer"
+      },
+      {
+        "tool": "cameracabinet",
         "label": "What does a photograph you keep actually cost?",
         "help": "Check where a Sun 660 gets its power. Compare it with an instax mini 12. At $24 for eight exposures, mark one missed shot and check the cost of the seven you keep.",
-        "preview": "cameracabinet"
+        "preview": "cameracabinet",
+        "selection": "#sun-660"
       },
       {
         "tool": "photolab",
@@ -4175,6 +4199,13 @@
         "help": "Look up 10 Glen Everest Rd. Compare the July 2026 evaluation with the dates of later Toronto orders. Expand a file and check the status of each issue before your viewing.",
         "example": "toronto-rental-orders/",
         "preview": "toronto-rental-orders"
+      },
+      {
+        "tool": "elevatordiary",
+        "preview": "liftgap",
+        "label": "Two elevators, 43 days. How many elevator-days?",
+        "help": "Slide through two reports at a Brampton building. Watch both elevator clocks tick up at once, then explore other Ontario addresses.",
+        "selection": "#lifts=brampton&view=answer"
       },
       {
         "tool": "elevatordiary",
@@ -6977,6 +7008,82 @@
           "url": "https://books.google.com/ngrams/graph?content=Toronto%2CMontreal%2Ctelephone%2Ctelegraph&year_start=1890&year_end=2022&corpus=en&smoothing=0",
           "link": "Turn the page in Word Timeline"
         }
+      },
+      {
+        "tool": "streetnamesakes",
+        "label": "In 1894 Montréal needed a new name for a second Stanley street. Where did the city move the S?",
+        "selection": "#puzzle=stanley&view=answer",
+        "help": "Stanley became Tansley. The city kept all seven letters to respect the original owners’ choice. Entry 2138 tells the story in French even though the field for the former name is blank.",
+        "round": {
+          "category": "Street signs",
+          "choices": [
+            "After T",
+            "After N",
+            "After Y"
+          ],
+          "answer": 1,
+          "source": "Ville de Montréal · Répertoire historique des toponymes · 2138 · CC BY 4.0",
+          "download": "City directory",
+          "url": "https://www.donneesquebec.ca/recherche/dataset/vmtl-toponymes",
+          "link": "Rearrange the sign in Street Namesakes"
+        }
+      },
+      {
+        "tool": "cameracabinet",
+        "label": "A vintage Polaroid counter started at 10. After eight prints with modern 600 film, the dial reads 2. How many shots are left?",
+        "selection": "#counter=answer",
+        "help": "The pack is empty. Today’s thicker film fits eight sheets in a pack. The Sun 660 still counts down from ten, so those last two shots exist only on the dial.",
+        "round": {
+          "category": "Instant film",
+          "choices": [
+            "0 shots",
+            "1 shot",
+            "2 shots"
+          ],
+          "answer": 0,
+          "source": "Polaroid Support · Eight photos per pack",
+          "download": "Film packs",
+          "url": "https://support.polaroid.com/hc/en-us/articles/115012554988-Why-are-there-only-8-photos-in-a-Polaroid-film-pack",
+          "link": "Take eight pictures in Camera Cabinet"
+        }
+      },
+      {
+        "tool": "elevatordiary",
+        "label": "At 45 Railroad St in Brampton, one elevator was reported out for 43 days. A second was out for 27 of those same days. How many elevator-days is that?",
+        "selection": "#lifts=brampton&view=answer",
+        "help": "70 elevator-days fit into 43 calendar days. Each of the 27 days when both were out counts twice. The building lists seven elevators. These two reports don’t say whether the others worked.",
+        "round": {
+          "category": "Two elevators",
+          "choices": [
+            "16",
+            "43",
+            "70"
+          ],
+          "answer": 2,
+          "source": "Ontario TSSA · Elevator outage records · Brampton · October and November 2026",
+          "download": "Outage reports",
+          "url": "https://ea.tssa.org/view-elevator-outage-records",
+          "link": "Move through the overlap in Elevator Diary"
+        }
+      },
+      {
+        "tool": "measuredhere",
+        "label": "Earth turned a little more slowly on Christmas Day 1972 than in 2022. About how much longer was the day?",
+        "selection": "#spin=christmas&view=answer",
+        "help": "About 3.82 milliseconds. Subtracting the two published estimates gives 3.8225 ms. The 1972 estimate was 3.6260 ms above 24 hours and the 2022 estimate was 0.1965 ms below. This measures rotation, independently of daylight.",
+        "round": {
+          "category": "Earth’s spin",
+          "choices": [
+            "3.82 min",
+            "3.82 ms",
+            "3.82 sec"
+          ],
+          "answer": 1,
+          "source": "International Earth Rotation and Reference Systems Service · EOP 20u24 C04 · Length of day",
+          "download": "Daily data (text)",
+          "url": "https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt",
+          "link": "Race two dates in Measured Here"
+        }
       }
     ],
     "sets": [
@@ -6989,7 +7096,8 @@
       "Whales & EVs",
       "Fax & stars",
       "Camp & ghosts",
-      "Pets & print"
+      "Pets & print",
+      "Small clues"
     ]
   }
 }

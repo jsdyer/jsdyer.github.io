@@ -237,6 +237,10 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'tansley': 'Adapted from Ville de Montréal, <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-toponymes">Répertoire historique des toponymes</a>, entry 2138, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrated sign and English summary by CoolCode.',
+    'eightprints': 'Original illustrations based on the Sun 660 and Polaroid’s explanation of eight-sheet film packs. Prices are editable examples.',
+    'liftgap': 'Ontario Technical Standards and Safety Authority, elevator outage records. Two reports from 45 Railroad St in Brampton.',
+    'earthrace': 'Daily length-of-day estimates from the International Earth Rotation and Reference Systems Service, EOP 20u24 C04. The replay magnifies the finish gap 200 times.',
     'mangotags': 'Contains information licensed under the Open Government Licence – Toronto. City of Toronto, Licensed Dog and Cat Names.',
     'firegap': 'Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510019301">Table 35-10-0193-01</a>. Counts of reported residential fires.',
     'guestbook': 'MDN Browser Compatibility Data, CC0. The guestbook is a simulation in your browser.',

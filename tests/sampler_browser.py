@@ -51,6 +51,8 @@ def check_sampler(browser, base):
                  ('signalrelics', 0, '1982'), ('hauntatlas', 1, '1984')]),
             (10, [('petnamewaves', 0, '84th'), ('fireorigin', 1, '1,876'),
                   ('browserwars', 2, 'IE 10'), ('wordtimeline', 1, '23.44')]),
+            (11, [('streetnamesakes', 1, 'Tansley'), ('cameracabinet', 0, 'Sun 660'),
+                  ('elevatordiary', 2, '70 elevator-days'), ('measuredhere', 1, '3.8225')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:

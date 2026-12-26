@@ -26673,7 +26673,7 @@
   {
     "id": "measuredhere",
     "title": "Measured Here",
-    "description": "Find out how long the day you were born lasted. Explore Earth’s rotation, Canadian harbour levels, airport temperatures and official time.",
+    "description": "Race two spinning Earths to see which day lasted longer. Compare birthdays, harbour levels, airport temperatures and Canada’s official time.",
     "category": "field-kit",
     "tags": [
       "Canada",
@@ -26691,7 +26691,12 @@
       "Earth rotation",
       "length of day",
       "IERS",
-      "birthday"
+      "birthday",
+      "Christmas day",
+      "Canada Day",
+      "spin race",
+      "leap day",
+      "day length game"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/measuredhere/",
@@ -26713,7 +26718,7 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Trace a measurement to its source",
+    "task_label": "Which Christmas lasted longer?",
     "dataset": {
       "title": "Selected Canadian water, temperature and clock observations with source references",
       "file": "data/readings.json",
@@ -26721,7 +26726,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Earth rotation to compare any two days since 1962 and trace the same calendar date across years. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together."
+      "note": "Race two spinning Earths to guess which day lasted longer. Pick a birthday to find the longest and shortest readings for that date since 1962, then check the reported errors and chart every year. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together."
     }
   },
   {
@@ -26842,7 +26847,7 @@
   {
     "id": "streetnamesakes",
     "title": "Street Namesakes",
-    "description": "Find the origins, former names and designation dates of Montréal streets, parks and public places.",
+    "description": "Fix a Montréal street sign with one move. Find old names hidden in city records.",
     "category": "places",
     "tags": [
       "Canada",
@@ -26853,7 +26858,12 @@
       "Gilford",
       "Joseph Guibord",
       "Verdun",
-      "Dunver"
+      "Dunver",
+      "Stanley",
+      "Tansley",
+      "street sign puzzle",
+      "Montreal street names",
+      "former names"
     ],
     "icon": "map",
     "url": "/streetnamesakes/",
@@ -26888,7 +26898,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Watch the gold letters in Guibord change as you move from the 1876 plan to the 1879 atlas. Zoom in on Gilford, then compare the birth years Montréal gives the printer. Try the frigate to follow Verdun’s name to Vancouver Island, or the tunnel to see two streets trade names. Search separately by borough, former name or words in the city’s French accounts."
+      "note": "Montréal had two streets called Stanley. Drag one letter on the sign, or tap the letter and then its new spot. Check the city’s French account for a name missing from the former-name field. Try another old sign, or open Map stories to see Guibord turn into Gilford on an 1879 atlas."
     },
     "use_cases": [
       {
@@ -26908,7 +26918,8 @@
       "title": "Montréal street and park name histories",
       "file": "data/records.json",
       "format": "JSON"
-    }
+    },
+    "task_label": "Can you rename a Montréal street by moving one letter?"
   },
   {
     "id": "respiratoryseasons",
@@ -30066,7 +30077,7 @@
   {
     "id": "elevatordiary",
     "title": "Elevator Diary",
-    "description": "Search Ontario residential and long-term care elevator outages by address, postal code or installation number. Compare two buildings and see when each elevator was out.",
+    "description": "Two elevators went out at the same address. Can you count the days? Replay overlapping Ontario outages or look up an apartment or care home.",
     "category": "places",
     "tags": [
       "Ontario",
@@ -30076,7 +30087,14 @@
       "accessibility",
       "apartment",
       "condo",
-      "housing"
+      "housing",
+      "elevator days",
+      "Brampton",
+      "outage timeline",
+      "lift puzzle",
+      "residential elevators",
+      "long-term care",
+      "postal code"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/elevatordiary/",
@@ -30106,7 +30124,7 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Compare elevator outages by address",
+    "task_label": "Two elevators, 43 days. How many elevator-days?",
     "dataset": {
       "title": "Ontario elevator outage records",
       "file": "data/outages.json",
@@ -30114,7 +30132,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try 150 Dan Leckie, open an outage and pin the address. Search a second Ontario building to compare timelines. The days count overlapping intervals once per installation."
+      "note": "Try the two-lift puzzle at 45 Railroad St in Brampton. Move the clock to see why the count climbs twice as fast when both lifts are out. Choose See building to check the two reports, then pin the address to compare it with another Ontario building."
     }
   },
   {
@@ -33456,7 +33474,7 @@
   {
     "id": "cameracabinet",
     "title": "Camera Cabinet",
-    "description": "Find film and batteries for Polaroid and Fujifilm instax cameras. Compare image sizes and calculate the cost of each photo you keep.",
+    "description": "Try a vintage shutter, find Polaroid or instax film and batteries, or price your prints.",
     "category": "field-kit",
     "tags": [
       "photography",
@@ -33476,7 +33494,11 @@
       "i-Type",
       "SQUARE",
       "WIDE",
-      "mini"
+      "mini",
+      "counter game",
+      "Sun 660",
+      "photo road trip",
+      "film counter"
     ],
     "icon": "camera",
     "url": "/cameracabinet/",
@@ -33488,9 +33510,9 @@
       "detail": "Manufacturer guides and manuals identify film and power requirements. Prices and missed shots come from you."
     },
     "sync_manifest": true,
-    "task_label": "Find Film and Batteries for an Instant Camera",
+    "task_label": "Can you trust this Polaroid counter?",
     "readme": {
-      "note": "The Polaroid Sun 660 draws power from its film pack and the instax mini 12 takes two AA alkaline batteries. At $24 for eight shots with one missed, each of the seven photos you keep costs $3.43."
+      "note": "Take eight virtual photos with a Polaroid Sun 660 and guess how many shots remain. Choose the cartridge that powers the camera. Drop one print from a $24 pack to see the cost rise from $3 to $3.43 per keeper."
     }
   },
   {

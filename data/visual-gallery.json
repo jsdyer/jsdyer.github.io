@@ -826,7 +826,7 @@
       "id": "measuredhere",
       "group": "coasts",
       "kind": "model",
-      "href": "/measuredhere/",
+      "href": "/measuredhere/#series=hfx",
       "image": "measuredhere.webp",
       "project": "Measured Here",
       "title": "What does zero mean on a tide gauge?",
@@ -1222,7 +1222,7 @@
       "id": "elevatordiary",
       "group": "health",
       "kind": "time",
-      "href": "/elevatordiary/",
+      "href": "/elevatordiary/#building=45+RAILROAD+ST,+BRAMPTON,+L6X+1S7&year=2026",
       "image": "elevatordiary.webp",
       "project": "Elevator Diary",
       "title": "How long was the elevator out?",
@@ -6449,6 +6449,54 @@
       "action": "Read the front page",
       "alt": "The Word Gazette shows two changes in 1901. Toronto passed Montreal and telephone passed telegraph in English books. A table compares the annual figures with 1900.",
       "title": "When did Toronto and the telephone take the lead?"
+    },
+    {
+      "id": "tansley",
+      "group": "maps",
+      "kind": "compare",
+      "image": "tansley.webp",
+      "project": "Street Namesakes",
+      "href": "/streetnamesakes/#puzzle=stanley&view=answer",
+      "description": "Move the S in Stanley. Read why Montréal kept all seven letters in 1894, then try 15 more old street names.",
+      "action": "See the new sign",
+      "alt": "A Montréal street sign at sunset shows Tansley with the S highlighted in fourth place. Moving that one letter turns Stanley into Tansley.",
+      "title": "Can you rename a Montréal street by moving one letter?"
+    },
+    {
+      "id": "eightprints",
+      "group": "arts",
+      "kind": "model",
+      "image": "eightprints.webp",
+      "project": "Camera Cabinet",
+      "href": "/cameracabinet/#counter=answer",
+      "description": "Take eight instant photos across Canada and check the dial. Tap the prints you’d keep to see what each one would cost.",
+      "action": "Check the counter",
+      "alt": "The Sun 660 dial shows 2 beside eight illustrated Canadian prints. The camera has no film left.",
+      "title": "Can you trust this Polaroid counter?"
+    },
+    {
+      "id": "liftgap",
+      "group": "health",
+      "kind": "time",
+      "image": "liftgap.webp",
+      "project": "Elevator Diary",
+      "href": "/elevatordiary/#lifts=brampton&view=answer",
+      "description": "Slide through two reports at a Brampton building. Watch both elevator clocks tick up at once, then explore other Ontario addresses.",
+      "action": "Replay the overlap",
+      "alt": "Two elevator shafts and a timeline show outages of 43 and 27 days at 45 Railroad St. Both lifts were out for the same 27 days.",
+      "title": "Two elevators, 43 days. How many elevator-days?"
+    },
+    {
+      "id": "earthrace",
+      "group": "sky",
+      "kind": "compare",
+      "image": "earthrace.webp",
+      "project": "Measured Here",
+      "href": "/measuredhere/#spin=christmas&view=answer",
+      "description": "Race two spinning Earths to compare Christmas Day 1972 with 2022. Pick your birthday to find the years when Earth turned fastest and slowest on that date.",
+      "action": "Compare the Christmases",
+      "alt": "Two globes show December 25 in 1972 and 2022. The day in 1972 was an estimated 3.8225 milliseconds longer. White marks show the reported errors.",
+      "title": "Which Christmas lasted longer?"
     }
   ]
 }
