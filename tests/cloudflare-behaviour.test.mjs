@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
-import {archiveBehaviour,capture,publicBehaviour,project,ingest} from '../services/cloudflare-edge/behaviour.mjs';
+import {archiveBehaviour,archiveOwner,capture,publicBehaviour,project,ingest} from '../services/cloudflare-edge/behaviour.mjs';
 import {directories} from '../services/cloudflare-edge/directory-reference.mjs';
 import {DAY,FIRST,dayOf,iso} from '../services/cloudflare-edge/history.mjs';
 import {unpack} from '../services/cloudflare-edge/collector.mjs';
@@ -27,7 +27,7 @@ function setup(t) {
   const state=new Map(),storage={get:k=>state.get(k),put:(k,v)=>state.set(k,v)};
   const tick=(at,ids,get=()=>[])=>archiveBehaviour({ARCHIVE:db,ZONE_ANALYTICS_TOKEN:'test'},storage,at,()=>({ids}),get);
   const saved=at=>sqlite.prepare('SELECT * FROM edge_behaviour_days WHERE day=?').get(dayOf(at));
-  return {db,sqlite,tick,saved};
+  return {db,sqlite,tick,saved,storage};
 }
 
 test('three exact v1 cohorts, first-day gap, repeats, return and feed spacing',async t=>{
@@ -168,4 +168,78 @@ test('protect a small residual without unnecessarily concealing the main page an
     assert.equal(counts.xml,undefined);
     assert.equal(counts.other,undefined);
   }
+});
+
+test('live owner studies cover successive slices once, keep small groups and do not bypass release',async t=>{
+  const {db,storage,sqlite,tick,saved}=setup(t), today=start+DAY;
+  const p=[...directories().get('lakeprofiles').paths.keys()][0];
+  const owner=ms=>JSON.parse(sqlite.prepare('SELECT summary FROM edge_behaviour_private WHERE day=?').get(dayOf(ms)).summary);
+  const env={ZONE_ANALYTICS_TOKEN:'test',ARCHIVE:db};
+  await tick(start+8*3600000,['baseline']);
+  await capture(db,dayOf(start),today+minute,()=>[item(p,today-minute)]);
+  const old=saved(start);
+  const calls=[];
+  const live=(offset,items)=>archiveOwner(env,storage,today+offset*minute,({start,end})=>{
+    calls.push([Date.parse(start)-today,Date.parse(end)-today]);
+    return items;
+  });
+  await live(12,[item(p,today+minute),item('/latest/feed.xml',today+minute,1,304),item('/secret',today+minute,1,302)]);
+  assert.deepEqual(saved(start),old);
+  assert.equal(owner(start).closed,true);
+  assert.equal(owner(start).from,FIRST);
+  assert.equal(owner(start).bots[0].requests,1);
+  assert.equal(owner(today).closed,false);
+  assert.equal(owner(today).through,iso(today+4*minute));
+  assert.equal(saved(today).published,null);
+  await live(13,[]);
+  await tick(today+10*minute,['baseline','new-record']);
+  await live(20,[item('/latest/feed.xml',today+6*minute),item('/new-record/',today+11*minute)]);
+  assert.deepEqual(calls,[[0,4*minute],[4*minute,12*minute]]);
+  const row=owner(today),bot=row.bots[0];
+  assert.equal(bot.requests,5);
+  assert.equal(bot.redirects,1);
+  assert.equal(bot.status[304],1);
+  assert.equal(bot.formats.xml,1);
+  assert.equal(bot.feeds.latest.bins[0],2);
+  assert.equal(bot.feeds.latest.median,5);
+  assert.equal(bot.directories.lakeprofiles.returning,1);
+  assert.equal(bot.directories.lakeprofiles.medianReturn,2);
+  assert.deepEqual(row.races,[{family:name,tool:'new-record',since:iso(today+10*minute),minutes:1}]);
+  assert.doesNotMatch(JSON.stringify(row),/secret|pending|recent|tools|additions|packed/);
+  await tick(today+DAY+16*minute,['baseline','new-record'],params=>{
+    assert.equal(params.start,row.through);
+    assert.equal(params.end,iso(today+DAY));
+    return [item('/extra/',today+DAY-minute)];
+  });
+  await live(1440+16,[]);
+  assert.equal(owner(today).closed,true);
+  assert.equal(owner(today).bots[0].requests,6);
+  assert.deepEqual(JSON.parse(saved(today).published).bots,[]);
+  assert.equal((await publicBehaviour(db,today+DAY+16*minute)).days.length,1);
+  assert.equal((await publicBehaviour(db,today+DAY+16*minute)).days[0].bots.length,0);
+});
+
+test('owner catches up in bounded batches without holes or duplicate observations after failure',async t=>{
+  const {db,storage,sqlite,saved}=setup(t), today=start+DAY;
+  let delay=0;
+  const boot=read=>archiveOwner({ARCHIVE:db,ZONE_ANALYTICS_TOKEN:'test'},storage,today+68*minute+(delay+=20000),read);
+  let cursor=today;
+  const read=params=>{
+    assert.equal(params.start,iso(cursor));
+    const row=item('/data.json',cursor);
+    cursor=Date.parse(params.end);
+    return [row];
+  };
+  assert.equal(await boot(read),true);
+  const firstPass=saved(today);
+  assert.equal(cursor,today+40*minute);
+  await assert.rejects(boot(()=>{throw Error('provider');}));
+  assert.deepEqual(firstPass,saved(today));
+  assert.equal(await boot(read),false);
+  assert.equal(cursor,today+60*minute);
+  const row=JSON.parse(sqlite.prepare('SELECT summary FROM edge_behaviour_private').get().summary);
+  assert.equal(row.through,iso(cursor));
+  assert.equal(row.bots[0].requests,6);
+  assert.equal(row.previous,false);
+  assert.equal(saved(today).published,null);
 });

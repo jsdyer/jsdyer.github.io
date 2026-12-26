@@ -2,7 +2,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {collect,observe,publicHistory,analytics} from './collector.mjs';
 import {publicTrails} from './trails.mjs';
 import {archiveStudies,publicStudies} from './studies.mjs';
-import {archiveBehaviour,publicBehaviour} from './behaviour.mjs';
+import {archiveBehaviour,archiveOwner,publicBehaviour} from './behaviour.mjs';
 import {archiveResources} from './resource.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
@@ -63,6 +63,11 @@ export class ArchiveClock extends DurableObject {
       await archiveBehaviour(this.env,this.ctx.storage,now);
     } catch {
       console.error('Crawler behaviour deferred.');
+    }
+    try {
+      if(await archiveOwner(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
+    } catch {
+      console.error('Owner crawler summary deferred.');
     }
   }
 }

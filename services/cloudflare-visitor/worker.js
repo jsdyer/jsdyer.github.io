@@ -5429,16 +5429,81 @@ async function outcomeReport(db,url,now) {
     daily:partial?[]:daily,daily_truncated:partial}};
 }
 
+const edgeLaunchDay='2026-12-25';
+const validEdgeDay=x=>/^\d{4}-\d\d-\d\d$/.test(x) && Number.isFinite(Date.parse(x)) && dayOf(new Date(x))===x;
+
 // Read only, behind the same owner and session checks as /admin/stats.
 // Pass compressed summaries straight through. The browser unpacks each day.
 async function edgeHistory(db,url) {
-  const first='2026-12-25', start=url.searchParams.get('start'), end=url.searchParams.get('end');
-  const valid=x=>/^\d{4}-\d\d-\d\d$/.test(x) && Number.isFinite(Date.parse(x)) && dayOf(new Date(x))===x;
-  if(!valid(start)||!valid(end)||start<first||start>end||Date.parse(end)-Date.parse(start)>=93*dayMs)
+  const first=edgeLaunchDay, start=url.searchParams.get('start'), end=url.searchParams.get('end');
+  if(!validEdgeDay(start)||!validEdgeDay(end)||start<first||start>end||Date.parse(end)-Date.parse(start)>=93*dayMs)
     return errorResponse(400,'Choose up to 93 UTC days from December 25, 2026.');
   const {results}=await db.prepare('SELECT packed FROM edge_days WHERE day BETWEEN ? AND ? ORDER BY day')
     .bind(start,end).all();
   return {body:{start,end,first,packed:results.map(row=>row.packed)}};
+}
+
+// Reject damaged or unrecognised projections as a whole, including accidental
+// checkpoint fields. Leave missing days out so the dashboard can show gaps.
+function validBehaviourSummary(row) {
+  const entries=(value,test)=>value && typeof value==='object' && !Array.isArray(value) &&
+    Object.entries(value).every(([key,n])=>test(key,n));
+  const fields=(value,keys)=>entries(value,key=>keys.includes(key)) && Object.keys(value).length===keys.length;
+  const count=n=>Number.isSafeInteger(n) && n>=0;
+  const total=values=>Object.values(values).reduce((sum,n)=>sum+n,0);
+  const optional=n=>n===null || count(n);
+  const time=s=>typeof s==='string' && Number.isFinite(Date.parse(s)) &&
+    new Date(s).toISOString()===s.replace(/(:\d\d)Z$/,'$1.000Z');
+  const tool=s=>typeof s==='string' && s.length<=80 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+  if(!fields(row,['day','from','through','captured','closed','partial','sampled','previous','bots','races']) ||
+     ![row.closed,row.partial,row.sampled,row.previous].every(v=>typeof v==='boolean') ||
+     ![row.from,row.through,row.captured].every(time) || row.from.slice(0,10)!==row.day ||
+     Date.parse(row.from)>=Date.parse(row.through) || Date.parse(row.through)>Date.parse(row.day)+dayMs ||
+     Date.parse(row.through)>Date.parse(row.captured) || Date.parse(row.captured)>Date.now() ||
+     !Array.isArray(row.bots) || !Array.isArray(row.races))return false;
+  const families=new Set();
+  for(const bot of row.bots) {
+    if(!fields(bot,['family','requests','bytes','redirects','success','status','formats','directories','feeds']) ||
+       typeof bot.family!=='string' || !/^[a-zA-Z][a-zA-Z0-9 -]{0,63}$/.test(bot.family) || families.has(bot.family) ||
+       ![bot.requests,bot.bytes,bot.redirects,bot.success].every(count) ||
+       bot.success+bot.redirects>bot.requests ||
+       !entries(bot.status,(code,n)=>/^(?:0|[1-9]\d?|[1-5]\d\d)$/.test(code) && count(n)) ||
+       !entries(bot.formats,(key,n)=>['html','json','xml','csv','download','other'].includes(key) && count(n)) ||
+       total(bot.status)!==bot.requests || total(bot.formats)!==bot.success ||
+       !entries(bot.feeds,(key,f)=>['latest','news','notes'].includes(key) && fields(f,['checks','bins','median']) &&
+         count(f.checks) && optional(f.median) && Array.isArray(f.bins) && f.bins.length===24 &&
+         f.bins.every(count) && total(f.bins)===f.checks) ||
+       !entries(bot.directories,(key,d)=>tool(key) &&
+         fields(d,['listed','unlisted','distinct','hits','repeats','medianReturn','returning','gap']) &&
+         [d.listed,d.unlisted,d.distinct,d.hits,d.repeats].every(count) &&
+         d.listed+d.unlisted===d.distinct && d.hits===d.distinct+d.repeats &&
+         optional(d.medianReturn) && optional(d.returning) && typeof d.gap==='boolean'))return false;
+    families.add(bot.family);
+  }
+  return row.races.every(r=>fields(r,['tool','since','family','minutes']) && tool(r.tool) &&
+    families.has(r.family) && time(r.since) && count(r.minutes));
+}
+
+// Owner summaries are already projected by the edge collector. Never read a
+// checkpoint or fall back to a public release if the private archive fails.
+async function behaviourHistory(db,url) {
+  const params=url.searchParams,start=params.get('start'),end=params.get('end');
+  if([...params].length!==2 || !validEdgeDay(start) || !validEdgeDay(end) || start<edgeLaunchDay ||
+     end<start || end>dayOf(new Date(Date.now())) || Date.parse(end)-Date.parse(start)>=31*dayMs)
+    return errorResponse(400,'Choose up to 31 UTC days from December 25, 2026 through today.');
+  try {
+    const {results}=await db.prepare('SELECT day,summary FROM edge_behaviour_private WHERE day BETWEEN ? AND ? ORDER BY day')
+      .bind(start,end).all();
+    const days=results.map(({day,summary})=>{
+      const row=JSON.parse(summary);
+      if(!validEdgeDay(day) || day<start || day>end || row.day!==day || !validBehaviourSummary(row))
+        throw Error('Invalid crawler summary');
+      return row;
+    });
+    return {body:{version:1,days}};
+  } catch {
+    return errorResponse(503,'Crawler summaries are unavailable.');
+  }
 }
 
 async function handle(request,env,ctx) {
@@ -5447,7 +5512,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/edge','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/edge','/admin/behaviour','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -5491,6 +5556,7 @@ async function handle(request,env,ctx) {
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
     if (path==='/admin/edge'&&request.method==='GET') return edgeHistory(db,url);
+    if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);

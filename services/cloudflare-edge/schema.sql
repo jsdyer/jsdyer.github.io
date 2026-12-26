@@ -61,3 +61,9 @@ CREATE TABLE IF NOT EXISTS edge_case_evidence (
   day TEXT NOT NULL, study TEXT NOT NULL, packed TEXT NOT NULL,
   PRIMARY KEY (day,study)
 ) WITHOUT ROWID;
+
+-- Only the authenticated visitor service reads these small, unmasked summaries.
+CREATE TABLE IF NOT EXISTS edge_behaviour_private (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, previous_ms INTEGER NOT NULL,
+  summary TEXT NOT NULL
+) WITHOUT ROWID;

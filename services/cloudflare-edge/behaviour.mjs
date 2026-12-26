@@ -79,7 +79,7 @@ function partition(values,total) {
   }
   return masked;
 }
-function feedReport(bins) {
+function feedReport(bins,owner=false) {
   const times=Object.keys(bins).map(Number).sort((a,b)=>a-b);
   const hours=Array(24).fill(0);
   let checks=0;
@@ -87,10 +87,11 @@ function feedReport(bins) {
     checks+=bins[at];
     hours[Math.floor(at/60)]+=bins[at];
   }
-  if(checks<10)return;
+  if(!owner && checks<10)return;
   const gaps=times.slice(1).map((t,i)=>t-times[i]).sort((a,b)=>a-b);
   const mid=Math.floor(gaps.length/2);
-  const median=times.length<10?null:Math.round((gaps[mid]+gaps[Math.floor((gaps.length-1)/2)])/2);
+  const median=times.length<(owner?2:10)?null:Math.round((gaps[mid]+gaps[Math.floor((gaps.length-1)/2)])/2);
+  if(owner)return {checks,median,bins:hours};
   const report={checks,median,bins:partition(hours,checks)};
   // A regular ten-minute poll can leave no visible hour. Coarsen only
   // when no positive hourly cell is disclosed, so the charts cannot be
@@ -119,9 +120,9 @@ function remember(record,previous) {
   record.recent=recent;
 }
 
-function directoryReport(id,cells,old,recent,zero) {
+function directoryReport(id,cells,old,recent,zero,owner=false) {
   const distinct=Object.keys(cells).length;
-  if(distinct<10)return;
+  if(!owner && distinct<10)return;
   let listed=0, returning=0, hits=0;
   const gaps=[];
   for(const [index,bins] of Object.entries(cells)) {
@@ -135,13 +136,14 @@ function directoryReport(id,cells,old,recent,zero) {
     else if(times.length>1)gaps.push(Number(times[1])-Number(times[0]));
     for(const n of Object.values(bins))hits+=n;
   }
-  const l=protect(listed,distinct),u=protect(distinct-listed,distinct);
-  const repeats=visible(hits-distinct)?hits-distinct:null;
+  const guard=n=>owner?n:protect(n,distinct);
+  const l=guard(listed),u=guard(distinct-listed);
+  const repeats=owner||visible(hits-distinct)?hits-distinct:null;
   gaps.sort((a,b)=>a-b);
   const middle=Math.floor(gaps.length/2);
-  const medianReturn=gaps.length<10?null:Math.round((gaps[middle]+gaps[Math.floor((gaps.length-1)/2)])/2);
+  const medianReturn=gaps.length<(owner?1:10)?null:Math.round((gaps[middle]+gaps[Math.floor((gaps.length-1)/2)])/2);
   return {listed:l,unlisted:u,distinct,hits:repeats===null?null:hits,repeats,medianReturn,
-    returning:old?protect(returning,distinct):null,
+    returning:old?guard(returning):null,
     gap:l===null||u===null?null:l===0 && u>=100};
 }
 
@@ -194,6 +196,35 @@ export function project(record,yesterday) {
   return {day,sampled,partial,previous,bots,races};
 }
 
+// Build the owner response separately. The public projection has no mode
+// switch. Neither response includes request strings or record positions.
+export function ownerSummary(record,yesterday,through,now) {
+  const {day,sampled}=record, start=Date.parse(day), closed=through===start+DAY;
+  const previous=!!yesterday && yesterday.day===dayOf(start-DAY);
+  const bots=[], races=[];
+  for(const family of Object.keys(record.bots).sort()) {
+    const bot=record.bots[family], {requests,bytes,redirects,success,status}=bot;
+    const formats={html:0,json:0,csv:0,xml:0,other:0};
+    if(record.version>=2)formats.download=0;
+    for(const key of Object.keys(formats))formats[key]=bot.formats[key]??0;
+    const out={family,requests,bytes,redirects,success,status,formats,directories:{},feeds:{}};
+    for(const [id,cells] of Object.entries(bot.directories)) {
+      const old=previous?(yesterday.bots[family]?.directories[id]??{}):null;
+      const recent=previous?yesterday.recent?.[family]?.[id]:null;
+      out.directories[id]=directoryReport(id,cells,old,recent,start/minute,true);
+    }
+    for(const [id,bins] of Object.entries(bot.feeds))out.feeds[id]=feedReport(bins,true);
+    for(const [tool,obs] of Object.entries(bot.tools)) {
+      if(obs.at===undefined || !possibleTool(tool))continue;
+      const since=record.additions[tool], minutes=(start+obs.at*minute-since)/minute;
+      if(minutes>=0)races.push({tool,since:iso(since),family,minutes});
+    }
+    bots.push(out);
+  }
+  return {day,partial:!closed||!!record.partial,sampled,previous,bots,races,
+    from:iso(Math.max(first,start)),through:iso(through),captured:iso(now),closed};
+}
+
 async function liveCatalogue(tag) {
   const headers={'User-Agent':'CoolCodeCheck/1.0 (catalogue arrivals)'};
   if(tag)headers['If-None-Match']=tag;
@@ -224,22 +255,29 @@ async function checkCatalogue(db,now,state,read) {
 }
 
 const metricsQuery=trafficQuery.replace(' cacheStatus clientCountryName','');
-export async function capture(db,day,now,read) {
+export async function capture(db,day,now,read,until=Date.parse(day)+DAY) {
   const old=await db.prepare('SELECT packed,captured_ms,published FROM edge_behaviour_days WHERE day=?').bind(day).first();
   if(old?.published)return true;
   const start=Date.parse(day), end=start+DAY;
-  let record;
-  if(old) record=await unpack(old.packed);
-  else {
-    const {results}=await db.prepare('SELECT observed_ms,additions FROM edge_catalogue_arrivals WHERE observed_ms<? ORDER BY observed_ms').bind(end).all();
-    const additions={};
-    // Omit the original inventory so its release date is never fabricated.
+  if(until>Math.min(now,end) || until<=Math.max(first,start))throw Error('Invalid coverage');
+  const record=old?await unpack(old.packed):
+    {version:2,day,partial:start<first,sampled:false,bots:{},additions:{},pending:[]};
+  // The final pass resumes the same cursor after midnight. Pending splits
+  // already cover their entire parent, including legacy all-day checkpoints.
+  let next=record.pending.at(-1)?.[1]??record.through??Math.max(first,start);
+  if(next<until) {
+    const {results}=await db.prepare('SELECT observed_ms,additions FROM edge_catalogue_arrivals WHERE observed_ms<? ORDER BY observed_ms').bind(until).all();
+    // The first inventory is a baseline. Pick up new tools during the day.
     for(const {observed_ms,additions:items} of results.slice(1)) {
-      for(const id of JSON.parse(items))if(possibleTool(id))additions[id]=observed_ms;
+      for(const id of JSON.parse(items))if(possibleTool(id))record.additions[id]=observed_ms;
     }
-    record={version:2,day,partial:start<first,sampled:false,bots:{},additions,
-      pending:[[Math.max(first,start),end]]};
+    while(next<until) {
+      const to=until===end?end:Math.min(next+10*minute,until);
+      record.pending.push([next,to]);
+      next=to;
+    }
   }
+  if(!record.pending.length)return true;
   // Split saturated pages. Keep only complete, non-overlapping half-open slices.
   // A failed batch has no effects. Retry from the last committed checkpoint.
   for(let i=0;i<4 && record.pending.length;i++) {
@@ -252,7 +290,8 @@ export async function capture(db,day,now,read) {
       record.pending.unshift([from,mid],[mid,to]);
     } else ingest(record,rows,from,to);
   }
-  const done=!record.pending.length;
+  record.through=record.pending[0]?.[0]??next;
+  const done=record.through===end && !record.pending.length;
   let published=null;
   if(done) {
     const previous=await db.prepare('SELECT packed FROM edge_behaviour_days WHERE day=? AND published IS NOT NULL')
@@ -265,7 +304,56 @@ export async function capture(db,day,now,read) {
     ON CONFLICT(day) DO UPDATE SET captured_ms=excluded.captured_ms,packed=excluded.packed,published=excluded.published
     WHERE edge_behaviour_days.published IS NULL AND edge_behaviour_days.captured_ms=?`)
     .bind(day,now,await pack(record),published,old?.captured_ms??null).run();
-  return done;
+  return !record.pending.length;
+}
+
+// Materialize only changed summaries. A failed write can be retried from
+// the archive without fetching the same traffic or changing public data.
+// Re-evaluate overlap when a late previous day finally seals.
+async function refreshSummaries(db,today) {
+  const {results}=await db.prepare(`SELECT a.day,a.captured_ms,
+      coalesce(p.captured_ms,0) previous_ms
+    FROM edge_behaviour_days a
+    LEFT JOIN edge_behaviour_days p ON p.day=date(a.day,'-1 day') AND p.published IS NOT NULL
+    LEFT JOIN edge_behaviour_private s ON s.day=a.day
+    WHERE a.day BETWEEN ? AND ? AND (s.day IS NULL OR s.captured_ms<>a.captured_ms
+       OR s.previous_ms<>coalesce(p.captured_ms,0)) ORDER BY a.day DESC LIMIT 3`)
+    .bind(dayOf(today-8*DAY),dayOf(today)).all();
+  for(const {day,captured_ms,previous_ms} of results) {
+    const row=await db.prepare('SELECT packed,published FROM edge_behaviour_days WHERE day=? AND captured_ms=?')
+      .bind(day,captured_ms).first();
+    if(!row)continue;
+    const record=await unpack(row.packed),start=Date.parse(day);
+    const through=row.published?start+DAY:record.pending[0]?.[0]??record.through;
+    if(!(through>Math.max(first,start) && through<=Math.min(start+DAY,captured_ms)))continue;
+    const previous=previous_ms?await db.prepare('SELECT packed FROM edge_behaviour_days WHERE day=? AND captured_ms=? AND published IS NOT NULL')
+      .bind(dayOf(start-DAY),previous_ms).first():null;
+    if(previous_ms && !previous)continue;
+    const summary=ownerSummary(record,previous?await unpack(previous.packed):null,through,captured_ms);
+    await db.prepare(`INSERT INTO edge_behaviour_private(day,captured_ms,previous_ms,summary) VALUES(?,?,?,?)
+      ON CONFLICT(day) DO UPDATE SET captured_ms=excluded.captured_ms,previous_ms=excluded.previous_ms,summary=excluded.summary
+      WHERE edge_behaviour_private.captured_ms<=excluded.captured_ms AND edge_behaviour_private.previous_ms<=excluded.previous_ms`)
+      .bind(day,captured_ms,previous_ms,JSON.stringify(summary)).run();
+  }
+}
+
+// Poll completed four-minute boundaries, allowing eight minutes for ingestion.
+// Never seal or project a public day here, even at the midnight boundary.
+export async function archiveOwner(env,storage,now=Date.now(),
+  read=params=>zoneRows(env,params,metricsQuery,'httpRequestsAdaptiveGroups')) {
+  if(!env.ZONE_ANALYTICS_TOKEN)return;
+  const db=env.ARCHIVE,today=now-now%DAY,key='owner-behaviour-v1';
+  const until=Math.floor((now-8*minute)/(4*minute))*4*minute;
+  const last=await storage.get(key);
+  if(last===until)return;
+  let caughtUp=true;
+  try {
+    if(until>Math.max(first,today))caughtUp=await capture(db,dayOf(today),now,read,until);
+  } finally {
+    await refreshSummaries(db,today);
+  }
+  if(caughtUp)await storage.put(key,until);
+  return !caughtUp;
 }
 
 export async function archiveBehaviour(env,storage,now=Date.now(),catalogue=liveCatalogue,

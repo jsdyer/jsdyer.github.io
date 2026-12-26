@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./agent-report.css"><link rel="stylesheet" href="./incident-archive.css">
 <link rel="stylesheet" href="./schedule-insights.css">
 <link rel="stylesheet" href="./data-drawer.css"><link rel="stylesheet" href="./edge-requests.css">
+<link rel="stylesheet" href="./crawler-behaviour.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
@@ -42,7 +43,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -279,9 +280,26 @@
   <button type="button" id="radar-more" hidden>Show more entries</button>
   <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
 </details></section>
+<section id="crawler-behaviour"><details id="cb-panel"><summary>Crawler behaviour <small>Six private studies · includes today’s captures</small></summary>
+<p>Explore requests by the name in the user agent. A name can be copied or shared across machines. Check <a href="#edge-requests">HTTP requests</a> for verified categories and <a href="#crawler-directory">Crawler directory</a> for operators.</p>
+<form id="cb-range" class="cb-controls">
+  <label>Study date (UTC) <input id="cb-date" type="date" required></label>
+  <button type="submit">Refresh</button><button id="cb-today" type="button">Today</button>
+  <label>Reported name <select id="cb-name" disabled><option value="">All names</option></select></label>
+</form>
+<p id="cb-status" role="status"></p>
+<div id="cb-results" hidden>
+  <div id="cb-days" role="group" aria-label="Study dates and request totals"></div>
+  <div id="cb-studies" role="group" aria-label="Crawler studies"></div>
+  <p id="cb-summary" role="status"></p>
+  <div id="cb-study"></div>
+</div>
+<p><small>Private archive · Includes single requests. The collector checks four-minute windows after allowing eight minutes for Cloudflare to report traffic. Refresh to see the latest capture. <a href="/robotwatch/#behaviour">Robot Watch</a> and <a href="/observatory/#behaviour">Observatory</a> delay publication and hide small counts.</small></p>
+</details></section>
 <section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Our checks, file caching, verified bots and firewall events</small></summary>
 <div class="edge-intro">
   <h3>What reached Cloudflare?</h3>
+  <a href="#crawler-behaviour">Explore six crawler studies, including today’s captures</a>
   <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A single crawler trying thousands of missing addresses can cause a spike here without opening a single tool in a browser.</p>
   <details><summary>How does this compare with the homepage number?</summary>
     <p><strong>HTTP requests</strong> count traffic for the proxied site. A browser can reuse local files, so some visits may make no new request. Tests and monitoring can count here.</p>
