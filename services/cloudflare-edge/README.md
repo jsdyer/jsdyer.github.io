@@ -57,11 +57,11 @@ The SQL binding lists up to 64 distinct database IDs for the day in memory. Only
 
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, sweeps.mjs and trails.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all thirteen as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, trails.mjs and studies.mjs in that folder. Include metrics/referral-site.mjs and metrics/referral-suffixes.mjs. Upload all fifteen as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
 For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
 
-1. Apply schema.sql to coolcode-reports before deploying. For an existing installation, apply the additive `CREATE TABLE IF NOT EXISTS edge_resource_days` and `CREATE TABLE IF NOT EXISTS edge_trails` statements once. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed HTTP records. Run its normal deployment and receipt checks after changing its source.
+1. Apply schema.sql to coolcode-reports before deploying. For an existing installation, apply the additive `CREATE TABLE IF NOT EXISTS edge_resource_days`, `edge_trails`, `edge_study_editions`, `edge_study_days` and `edge_study_sources` statements once. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed HTTP records. Run its normal deployment and receipt checks after changing its source.
 2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
 3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
 4. Inspect the latest heartbeat and cursor privately in D1. A healthy zone collection reports zone. A limited or no_secret result means the SQL fallback is in use. Check permissions for permission or http_403. Check the source query and bindings for fields or sql_failed. Never repair by clearing an existing day. Repeated alarms resume at the stored boundary.
@@ -84,7 +84,7 @@ Run these commands at the site root. Regenerate after changing the catalogue, mi
 ```sh
 python3 services/cloudflare-edge/generate_inventory.py
 python3 services/cloudflare-edge/generate_inventory.py --check
-node --test tests/cloudflare-edge.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
+node --test tests/cloudflare-edge.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
 python3 scripts/check_integration.py
 python3 scripts/build.py
 python3 scripts/check_integration.py --built --deployment
@@ -105,3 +105,24 @@ Open HTTP requests → Crawler runs in Admin or private Data Drawer. The optiona
 * The original /public/crawlers feed is unchanged. /public/trails adds redacted daily highlights subject to the same UTC date hold, matching published name and tool totals and residual checks. If a reviewed replay is available for the December 25 MirendilBot case, the endpoint verifies an exact content digest and the published Flight Weather count before release. The private upload contains only public ordinal numbers, grouped request counts and directory facts. Do not put the unreleased replay or any private investigation file into a public repository. Normal daily writes leave this reviewed field intact.
 
 Expand a run in private Admin to inspect its UTC start and minute counts. When the fixed airport order matches, the private day keeps the directory positions for each minute so a subsequent review can reconstruct the chart. For other runs it keeps only counts. Sitewide 429 and 5xx responses cover the same minute buckets. They may be sampled and cannot attribute disruption to a particular program. Absent impact observations are unknown. The public run list never includes this evidence. The airport case is a separate, approved release.
+
+### Six experiments, one delayed archive
+
+Compare [Robot Watch](https://coolcode.ca/robotwatch/#experiments) against [Observatory](https://coolcode.ca/observatory/#experiments). [The field cards](../../docs/crawl-study.md) describe the assignments. Keep the two airport lists pinned to 2026-12-25. Every airport in the sitemap also had a directory link. Only non-closed records with an ICAO or IATA code qualified, so the original comparison mixes discovery with airport characteristics.
+
+* The existing timer checks the public edition and robots rule on launch and at roughly four-hour intervals. It marks late starts, missing checks and edition transitions as partial days. Missing confirmation leaves the cards unavailable. An edition is an observed example date, not evidence that a crawler saw the revision or the latest robots rules. Allow time for robots caches.
+* Shortly after 00:10 UTC, two independent path filters collect successful external GET requests on the two site hosts for the preceding UTC day. A saturated result splits into smaller half-open intervals. At most five queries per collection run on a tick, with an unfinished queue saved privately. The timer retries recent gaps for up to seven days, subject to provider availability. Failed queries never turn into measured zeroes.
+* A separate private collection saves minute counts of GET and HEAD responses for the crawler rules, root and pages sitemaps, airport sitemap, airport directory and study index. Only the six fixed labels, declared name, minute, method and status remain. This includes cache validations. Compare earlier observations with later page requests while allowing for an old copy of a map, parallel work and missing samples. These counts never join the public report.
+* In addition to the normal indexing names, this study distinguishes KeenableBot and SemrushBot. All names are unverified claims. Keep the KeenableBot and SemrushBot labels separate from the existing traffic series. Cloudflare can sample the results. Distinct means different reference records seen in this query, and requests are the provider counts. Order considers pairs of distinct cards whose first observations fell in different minutes, with at least ten pairs and ten cards.
+* The private database retains compressed minute counts per ordinal, group and name, including small counts. There is no scheduled deletion. No raw URLs, IP addresses or identifying headers enter the study tables. The public summary is sealed at close. It needs at least ten different records in a group to display a positive count. A zero needs qualifying evidence in the same domain of observation (airports or cards). An omitted cell is unknown. Use the daily query only with the measurement rules in that version.
+* GET /public/studies returns the last 60 eligible days after one further UTC day. Robot Watch preserves the validated results permanently in its six-hour import, then exports the separate data/studies.json file used by both tools. If a gap outlasts the feed, recover only the delayed published columns using the Robot Watch validator. Never publish the packed rows. No Worker route, counter change or additional scheduler is needed.
+
+Check the private archive after deployment with these queries.
+
+```sql
+SELECT day, edition, changed, datetime(first_ms/1000,'unixepoch'), datetime(checked_ms/1000,'unixepoch')
+FROM edge_study_editions ORDER BY day DESC LIMIT 7;
+SELECT day, length(packed), published IS NOT NULL AS closed, datetime(captured_ms/1000,'unixepoch')
+FROM edge_study_days ORDER BY day DESC LIMIT 7;
+SELECT day, length(packed), finished FROM edge_study_sources ORDER BY day DESC LIMIT 7;
+```

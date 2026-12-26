@@ -27,7 +27,7 @@ export async function analytics(env,from,end,full) {
     return zoneRows(env,params,query.replace('datetimeMinute ',''),'httpRequestsAdaptiveGroups');
   }
 }
-async function zoneRows(env,params,query,dataset) {
+export async function zoneRows(env,params,query,dataset) {
   const credential=env.ZONE_ANALYTICS_TOKEN.trim().replace(/^Bearer +/i,'');
   if(!credential || /[^!-~]/.test(credential)) throw Error('format');
   const response=await fetch('https://api.cloudflare.com/client/v4/graphql',{

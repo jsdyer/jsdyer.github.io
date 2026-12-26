@@ -29,3 +29,18 @@ CREATE TABLE IF NOT EXISTS edge_resource_days (
 CREATE TABLE IF NOT EXISTS edge_trails (
   day TEXT PRIMARY KEY, runs TEXT, replay TEXT
 ) WITHOUT ROWID;
+
+-- The 60-day transport window never deletes any observations.
+CREATE TABLE IF NOT EXISTS edge_study_editions (
+  day TEXT PRIMARY KEY, first_ms INTEGER NOT NULL, checked_ms INTEGER NOT NULL,
+  edition TEXT NOT NULL, changed INTEGER NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS edge_study_days (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, packed TEXT NOT NULL,
+  published TEXT
+) WITHOUT ROWID;
+-- Supporting evidence only. Never joined to the public projections.
+CREATE TABLE IF NOT EXISTS edge_study_sources (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, packed TEXT NOT NULL,
+  finished INTEGER NOT NULL
+) WITHOUT ROWID;
