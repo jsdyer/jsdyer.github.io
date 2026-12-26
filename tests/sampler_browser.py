@@ -64,7 +64,10 @@ def check_sampler(browser, base):
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
-                assert active.locator('.explore').get_attribute('href').startswith('/' + tool + '/' + marker)
+                route = '/tariffbench/applianceplate/' if tool == 'applianceplate' else '/' + tool + '/'
+                assert active.locator('.explore').get_attribute('href').startswith(route + marker)
+                assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
+                assert page.locator('#scene-' + tool).count() == 1
                 assert active.locator('small a').get_attribute('href').startswith('https://')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.tap('#advance')

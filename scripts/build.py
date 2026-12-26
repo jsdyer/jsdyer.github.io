@@ -28,7 +28,7 @@ import interactive_canada
 import visual_gallery
 import site_feed
 import update_display
-from measurement import unlisted_tools
+from measurement import record_owner, unlisted_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_MODES = {
@@ -565,14 +565,13 @@ def topic_schema(route, title, intro, links):
     return json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 
 
-def quiz_round(item, destination, number):
+def quiz_round(item, destination, number, key):
     info = item["round"]
     choices, answer = info["choices"], info["answer"]
     require(len(set(choices)) == len(choices) >= 2 and 0 <= answer < len(choices)
             and all(nonempty(choice) for choice in choices), "Check quiz choices")
     require(info["url"].startswith("https://"), "Use the public quiz source URL")
     options = "".join(f'<li>{escape(choice)}</li>' for choice in choices)
-    key = item["tool"]
     return (f'<section class="round" data-tool="{key}" data-answer="{answer}" aria-labelledby="question-{number}">'
             f'<div class="scene"><svg aria-hidden="true" viewBox="0 0 240 160"><use href="#scene-{key}"/></svg></div>'
             f'<div class="question"><span class="category">{(number-1) % 4 + 1:02d} · {escape(info["category"])}</span>'
@@ -667,7 +666,7 @@ def write_topics(stage, tools, root):
                     destination = card["href"]
             links.append((item["label"], destination))
             if slug == "canadian-data-quiz":
-                entries.append(quiz_round(item, destination, len(links)))
+                entries.append(quiz_round(item, destination, len(links), record_owner(root, tools, destination)))
                 continue
             entries.append(f'<section{anchor}><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
                            f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
