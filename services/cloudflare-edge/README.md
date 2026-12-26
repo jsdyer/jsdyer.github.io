@@ -187,6 +187,29 @@ The behaviour collector reuses its existing analytics rows and private checkpoin
 
 Treat gaps as missing evidence. Counts can be weighted. A match documents a pattern under a reported name. Neither an operator nor a cause can be inferred. The launch dates are partial. Where available, a one-time reduced supplement covers earlier disjoint checks and record totals from the initial investigations. It stays in D1. The detectors use no additional GraphQL queries and never send supplementary records to the public endpoint.
 
+#### Following matches before release
+
+[Admin → Crawler matches & replays](https://coolcode.ca/admin/#crawler-patterns) can show the four reviewed replays and detector results as soon as the authenticated visitor service reads them. The existing clock collects traffic at four-minute boundaries with eight minutes for reporting. A refresh can show the same checkpoint twice. Each new checkpoint updates one private row for its date. There are no additional analytics queries or writes per visitor.
+
+The six private behaviour studies and four private checks recognize additional declarations from the first capture after the December 26, 2026 update. Treat that UTC date as partial for the new names. Earlier captures keep their original classifications. The additional names are SERankingBacklinksBot, ExaSearchBot, Baiduspider-render, Baiduspider, SeltzSitemapFetcher, SofyaBot, Reflectionbot, PetalBot, YandexBot, MJ12bot, AhrefsBot, YouBot, GoogleOther and ChatGPT-User. DuckAssistBot stays in the existing DuckDuckGo group. The collector ignores contact URLs and gives existing classifications priority. Names can be copied and user-triggered fetches can appear here.
+
+To add another private declaration, check the existing classification first. Add an exact token to `ownerOnlyFamilies` in `patterns.mjs` and update the visitor service's pattern allowlist and tests in the same release. Deploy the reader before the collector. Keep `studyFamilies` and the earlier experiments unchanged. Test that the private behaviour and pattern reports accept the label and that published reports omit it even when counts exceed their thresholds.
+
+The collector evaluates the same four rules over the available portion of each UTC day. For example, a name that initially reaches only Manitoba records may visit enough Ontario pages later to fall below the required difference in coverage. The original match stays in the owner archive with its last qualifying figures and `active` set to false. If it qualifies again that day, the rule, tool and reported name or ordered pair identify the same match. The collector updates its figures and keeps the first qualifying checkpoint. Public results still come exclusively from the separate closed-day calculation.
+
+`firstSeen` and `lastSeen` give the exclusive coverage boundaries of the first and latest saved checks that qualified. These times describe the checks. They cannot establish when requests arrived or how long the crawler was active. On backfill the first available checkpoint may be the end of the day. An interrupted write retries from the latest available checkpoint, so a brief match between saved checks can be missed. The collector checks today and the preceding eight dates for changes and keeps every saved date indefinitely.
+
+Apply the additive `edge_pattern_private` statement from `schema.sql` to coolcode-reports before updating either Worker. Follow the [visitor service release checks](../cloudflare-visitor/README.md) to update the reader first. Use the existing content-only deployment procedure for coolcode-edge-history next. Confirm that an unauthenticated request to `/admin/patterns` is refused. After a clock tick compare the saved boundaries in D1. A first checkpoint with no processed interval can take an additional tick.
+
+```sql
+SELECT b.day, b.captured_ms = p.captured_ms AS current_capture,
+       datetime(json_extract(p.summary,'$.through') / 1000,'unixepoch') AS through_utc,
+       json_extract(p.summary,'$.closed') AS closed,
+       json_array_length(p.summary,'$.signals') AS matches_including_lapsed
+FROM edge_behaviour_days b LEFT JOIN edge_pattern_private p ON p.day=b.day
+ORDER BY b.day DESC LIMIT 7;
+```
+
 #### Release checks
 
 1. Apply the additive edge_pattern_days and edge_pattern_cases statements in schema.sql to coolcode-reports. Preserve all existing tables. Deploy via the content-only procedure above and confirm the downloaded modules, bindings and active version. No new trigger, credential, VPS permission or zone route is needed.

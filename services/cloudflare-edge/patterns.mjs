@@ -1,10 +1,17 @@
 // Same classified observations as the six daily behaviour studies. No new
 // analytics requests, page events, client identifiers or arbitrary URLs.
-import {automatic,DAY,dayOf} from './history.mjs';
+import {automatic,DAY,dayOf,FIRST} from './history.mjs';
 import {unpack} from './collector.mjs';
 import {directories} from './directory-reference.mjs';
 
-const known=new Set([...automatic,'KeenableBot','SemrushBot']);
+export const studyFamilies=new Set([...automatic,'KeenableBot','SemrushBot']);
+// DuckAssistBot stays in the existing DuckDuckGo family for continuity.
+export const ownerOnlyFamilies=Object.freeze([
+  'SERankingBacklinksBot','ExaSearchBot','Baiduspider-render','Baiduspider',
+  'SeltzSitemapFetcher','SofyaBot','Reflectionbot','PetalBot','YandexBot',
+  'MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User'
+]);
+const ownerFamilies=new Set([...studyFamilies,...ownerOnlyFamilies]);
 const roots=new Set(['flightweather','gamblingregulatorwatch','lakeprofiles','importtrail','lightkeeper','planetpapers']);
 const firstDay='2026-12-25';
 const reviewed=new Map(Object.entries({
@@ -77,7 +84,7 @@ function cadence(signals,family,minutes) {
   if(3*close>=2*gaps.length)signals.push(entry('rhythm',family,null,times.length,Math.round(mid)));
 }
 
-function contrasts(best,blocks) {
+function contrasts(best,blocks,known) {
   for(const [tool,quarters] of Object.entries(blocks)) {
     if(!roots.has(tool))continue;
     for(const block of Object.values(quarters)) {
@@ -98,6 +105,10 @@ function contrasts(best,blocks) {
 }
 
 export function detect(record,supplement=null) {
+  return detectFor(studyFamilies,record,supplement);
+}
+
+function detectFor(known,record,supplement) {
   const {day,bots,patterns}=record;
   const signals=[], best=new Map();
   const rules={};
@@ -108,7 +119,7 @@ export function detect(record,supplement=null) {
     if(!data)continue;
     for(const [family,times] of Object.entries(data.rules))
       if(known.has(family))Object.assign(rules[family]??={},times);
-    contrasts(best,data.blocks);
+    contrasts(best,data.blocks,known);
   }
   for(const [family,bot] of Object.entries(bots)) {
     if(!known.has(family))continue;
@@ -120,6 +131,54 @@ export function detect(record,supplement=null) {
     (a.tool??'').localeCompare(b.tool??'')||(a.other??'').localeCompare(b.other??''));
   return {day,sampled:!!record.sampled,
     partial:!!record.partial||patterns?.since!==Date.parse(day),signals};
+}
+
+// A match is a test of the day so far. Its observation times are checkpoint
+// boundaries, never the times of individual requests. A later sample can
+// break a match and a subsequent one can restore it under the same key.
+const identity=hit=>[hit.kind,hit.family,hit.other,hit.tool].join('/');
+function ownerSignals(matches,previous,through) {
+  const older=new Map((previous?.signals??[]).map(hit=>[identity(hit),hit]));
+  const signals=matches.map(hit=>{
+    const key=identity(hit), firstSeen=older.get(key)?.firstSeen??through;
+    older.delete(key);
+    return {...hit,firstSeen,lastSeen:through,active:true};
+  });
+  for(const {kind,family,tool,volume,metric,other,firstSeen,lastSeen} of older.values())
+    signals.push({...entry(kind,family,tool,volume,metric,other),firstSeen,lastSeen,active:false});
+  return signals;
+}
+
+// Follow the same backfill horizon as the private behaviour studies. Retry
+// interrupted projections independently of ingestion and the public archive.
+export async function archiveOwnerPatterns(db,now) {
+  const {results}=await db.prepare(`SELECT b.day,b.captured_ms,b.packed,b.published IS NOT NULL AS closed,
+      p.supplement,s.captured_ms AS prior_ms,s.summary
+    FROM edge_behaviour_days b
+    LEFT JOIN edge_pattern_private s ON s.day=b.day
+    LEFT JOIN edge_pattern_days p ON p.day=b.day
+    WHERE b.day BETWEEN ? AND ? AND (s.day IS NULL OR s.captured_ms<b.captured_ms)
+    ORDER BY b.day DESC LIMIT 3`).bind(dayOf(now-8*DAY),dayOf(now)).all();
+  for(const row of results) {
+    const {day,captured_ms:captured,packed,prior_ms,supplement}=row;
+    const record=await unpack(packed),start=Date.parse(day),closed=!!row.closed;
+    const through=closed?start+DAY:record.pending?.[0]?.[0]??record.through;
+    const prior=row.summary?JSON.parse(row.summary):null;
+    // Splitting a saturated page can leave the coverage boundary unchanged.
+    if(!closed && through===(prior?.through??Math.max(start,Date.parse(FIRST))))continue;
+    if(record.day!==day || !Number.isSafeInteger(through) || through<=start ||
+       through>Math.min(start+DAY,captured) || closed!==(through===start+DAY) ||
+       (closed && (record.pending?.length || (record.through??through)!==through)) ||
+       (prior && (prior.day!==day || prior.through>=through)))
+      throw Error('Invalid owner pattern checkpoint');
+    const result=detectFor(ownerFamilies,record,supplement?JSON.parse(supplement):null);
+    const summary={day,through,captured,sampled:result.sampled,partial:!closed||result.partial,closed,
+      signals:ownerSignals(result.signals,prior,through)};
+    await db.prepare(`INSERT INTO edge_pattern_private(day,captured_ms,summary) VALUES(?,?,?)
+      ON CONFLICT(day) DO UPDATE SET captured_ms=excluded.captured_ms,summary=excluded.summary
+      WHERE edge_pattern_private.captured_ms=? AND edge_pattern_private.captured_ms<excluded.captured_ms`)
+      .bind(day,captured,JSON.stringify(summary),prior_ms).run();
+  }
 }
 
 // Read sealed records only. One indexed check per hour. Resume the oldest

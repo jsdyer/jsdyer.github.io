@@ -1,6 +1,6 @@
 # CoolCode visitor Worker
 
-`worker.template.js`, `request-history.js`, `../../admin/request-kinds.mjs`, `agent-label.js`, `crawler-networks.js`, `tool-evidence.js`, `incident-archive.js`, `gateway.js`, `halifax-gateway.js`,
+`worker.template.js`, `request-history.js`, `../../admin/request-kinds.mjs`, `agent-label.js`, `crawler-networks.js`, `tool-evidence.js`, `incident-archive.js`, `old-web.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
 `planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.
 The two app-owned adapters record their upstream path and SHA-256 in
@@ -635,3 +635,24 @@ For a new list verify the official URL and actual schema, test exact product sel
 ## Private crawler studies
 
 `GET /admin/behaviour?start=2026-12-25&end=2026-12-26` accepts both forms of owner sign-in and up to 31 inclusive UTC dates through today. The [collector](../cloudflare-edge/README.md#private-crawler-studies) prepares the daily summaries on its existing timer. The dashboard fetches seven dates when opened or refreshed. Sign-out clears the view. Missing captures remain gaps. The reader validates every summary, has no public fallback, and never returns the private archive of record positions. Run `node --test tests/cloudflare-visitor-behaviour.test.mjs tests/cloudflare-behaviour.test.mjs tests/admin-behaviour.test.mjs` before release.
+
+### Owner access to recurring patterns and replays
+
+`GET /admin/patterns?start=2026-12-25&end=2026-12-26` accepts the same two sign-in methods and 31-day UTC range as the behaviour studies. It returns `{version:1,start,end,days,cases}` with owner-only matches through the latest completed capture. A missing date is a gap. A present date can have an empty signal list. The response also includes approved interactive cases across all dates, before their public release. Send `&cases=0` on subsequent refreshes to skip the replay query and get an empty cases array. Keep the original replays only in the signed-in view.
+
+A signal’s firstSeen and lastSeen are the exclusive UTC capture boundaries where the rule first and most recently matched. All timestamps use epoch milliseconds. An inactive signal matched earlier that day but no longer qualifies. Sampling and incomplete days can change results. The collector seals a day after midnight. The [public release](../cloudflare-edge/README.md#recognizing-recurring-crawler-patterns) keeps its own hold and uses the final matches.
+
+1. Apply the additive `edge_pattern_private` and `edge_pattern_cases` definitions from [the collector schema](../cloudflare-edge/schema.sql) to the existing shared D1 database. Update the visitor reader before enabling new collector labels. The visitor reads only these two tables for this report. It never reads raw evidence or compressed checkpoints.
+2. Keep the reviewed IDs, SHA-256 pins and recognized names in `worker.template.js` aligned with [the collector](../cloudflare-edge/patterns.mjs). Unapproved, missing or altered replays are skipped individually. Keep real observations, credentials and response bodies out of public assets, fixtures and logs.
+3. Run `python3 scripts/sync_operations.py`, then `node --test tests/cloudflare-visitor-patterns.test.mjs tests/cloudflare-visitor-behaviour.test.mjs tests/cloudflare-visitor.test.mjs` and `npm run check --prefix services/cloudflare-visitor` after installing the locked development dependencies. Use the content-only deployment and receipt procedure at the top of this file.
+4. Confirm an unsigned GET receives HTTP 401. In a signed-in dashboard check the latest capture, replays and subsequent refreshes. Sign out and confirm the panel clears. The public release schedule, Worker bindings and VPS checks stay unchanged.
+
+[Crawler matches and replays](https://coolcode.ca/admin/#crawler-patterns) loads 14 UTC dates on demand. While this panel is open and visible, Today checks for new results every four minutes. Picking an earlier end date pauses polling. The latest matching check may have occurred before a day closed. Earlier-only matches and private-only names can therefore be absent from the public archive. The replay selector keeps the original windows separate from the date filter.
+
+After changing the charts, check the case IDs and directory snapshot against Robot Watch. Build from the root with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`. The pattern test uses synthetic data to exercise owner sign-in, all four charts, polling, filters and expiry. Publish the dashboard through the normal catalogue Pages workflow after verifying both Workers.
+
+## Existing Old Web reporting
+
+The deployed `old-web` event remains separate from pageviews. The existing `old_web_daily` table holds choice totals by day, experience and dimension. `GET /admin/old-web?days=7` reads the totals after owner sign-in. The pattern change preserves that path and its separate rate limit.
+
+When updating the Old Web extracts, run `python3 scripts/sync_operations.py` to rebuild the city allowlist in the generated Worker from Canada by Year and Evening Online. Keep the city keys and subdivision rules consistent with [the evening model](../../assets/old-web/evening-model.mjs). Check them with `node --test tests/cloudflare-visitor-old-web.test.mjs` before using the content-only deployment procedure above.

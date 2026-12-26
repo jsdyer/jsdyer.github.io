@@ -274,7 +274,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction') && day>=compactCounterDay){
+  if((kind==='event'||kind==='interaction'||kind==='old-web') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -1589,13 +1589,102 @@ async function behaviourHistory(db,url) {
   }
 }
 
+// Only reviewed replay projections can cross this boundary. Keep the exact
+// digest and classifier lists in step with the collector, checked in tests.
+const patternCases=new Map(Object.entries({
+  "2026-12-25-shapbot": "911d7dc59959849c641254ccfad7aa5283271185596e572dd712b274ddd1793a",
+  "2026-12-26-perplexitybot": "b8203fffc40072a0eb4ad36685ee027edcd8bfc389b011aceb628211b227bb96",
+  "2026-12-26-riverbot": "febfe543ef84b89c2423384e9936ce36fb63774ecfa91fba6258a7ef3c5b16f7",
+  "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a"
+}));
+const patternFamilies=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
+  'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
+  'DuckDuckGo','ShapBot','MirendilBot','RiverBot','KeenableBot','SemrushBot',
+  'SERankingBacklinksBot','ExaSearchBot','Baiduspider-render','Baiduspider','SeltzSitemapFetcher','SofyaBot',
+  'Reflectionbot','PetalBot','YandexBot','MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User']);
+
+async function reviewedPatterns(db) {
+  const ids=[...patternCases.keys()];
+  const {results}=await db.prepare('SELECT id,day,reviewed FROM edge_pattern_cases WHERE id IN ('+
+    ids.map(()=>'?').join(',')+')').bind(...ids).all();
+  const cases=[];
+  for(const id of ids) {
+    const item=results.find(row=>row.id===id);
+    if(!item || item.day!==id.slice(0,10) || typeof item.reviewed!=='string' || item.reviewed.length>100000)continue;
+    const bytes=await crypto.subtle.digest('SHA-256',encoder.encode(item.reviewed));
+    const digest=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==patternCases.get(id))continue;
+    const c=JSON.parse(item.reviewed);
+    if(c.id===id && c.day===item.day)cases.push(c);
+  }
+  return cases;
+}
+
+function validPatternSummary(row,day,captured) {
+  const start=Date.parse(day),end=start+dayMs;
+  const fields=(obj,keys)=>obj && typeof obj==='object' && !Array.isArray(obj) &&
+    Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k));
+  if(!fields(row,['day','through','captured','partial','sampled','closed','signals']) ||
+     row.day!==day || row.captured!==captured || !Number.isSafeInteger(captured) || captured>Date.now() ||
+     !Number.isSafeInteger(row.through) || row.through<=start || row.through>Math.min(end,captured) ||
+     row.closed!==(row.through===end) || typeof row.partial!=='boolean' ||
+     typeof row.sampled!=='boolean' || !Array.isArray(row.signals))return false;
+  const directories={flightweather:[489,2880],gamblingregulatorwatch:[186,4217],lakeprofiles:[2527,192]};
+  const seen=new Set();
+  return row.signals.every(s=>{
+    if(!fields(s,['kind','family','other','tool','volume','metric','firstSeen','lastSeen','active']) ||
+       !patternFamilies.has(s.family) || typeof s.kind!=='string' ||
+       !(s.tool===null || typeof s.tool==='string') ||
+       !(s.other===null || patternFamilies.has(s.other)) ||
+       ![s.volume,s.metric,s.firstSeen,s.lastSeen].every(Number.isSafeInteger) ||
+       s.firstSeen<=start || s.firstSeen>s.lastSeen || s.lastSeen>row.through ||
+       s.active!==(s.lastSeen===row.through))return false;
+    const {kind,family,other,tool,metric,volume}=s;
+    const key=[kind,family,other,tool].join('|');
+    if(seen.has(key))return false;
+    seen.add(key);
+    if(kind==='rhythm')return tool===null && other===null && volume>=10 && volume<=1440 && metric>=5 && metric<1440;
+    if(!tool || metric>100 || metric%10!==0)return false;
+    const directory=Object.hasOwn(directories,tool);
+    if(kind==='split')return other!==null && other!==family && metric>=30 && volume>=100 &&
+      (directory || ['planetpapers','lightkeeper','importtrail'].includes(tool));
+    if(!directory || other!==null)return false;
+    if(kind==='boundary')return tool==='lakeprofiles' && metric>=70 &&
+      volume>=Math.ceil(594*.8) && volume<=594+Math.floor(2125*.05);
+    const [listed,outside]=directories[tool];
+    return kind==='sitemap' && metric>=80 &&
+      volume>=Math.ceil(listed*.9) && volume<=listed+Math.floor(outside*.05);
+  });
+}
+
+async function patternHistory(db,url) {
+  const params=url.searchParams,start=params.get('start'),end=params.get('end');
+  const skipCases=params.get('cases')==='0';
+  if([...params].length!==(skipCases?3:2) || !validEdgeDay(start) || !validEdgeDay(end) ||
+     start<edgeLaunchDay || end<start || end>dayOf(new Date(Date.now())) || Date.parse(end)-Date.parse(start)>=31*dayMs)
+    return errorResponse(400,'Choose up to 31 UTC days from December 25, 2026 through today.');
+  try {
+    const {results}=await db.prepare('SELECT day,captured_ms,summary FROM edge_pattern_private WHERE day BETWEEN ? AND ? ORDER BY day')
+      .bind(start,end).all();
+    const days=results.map(({day,captured_ms,summary})=>{
+      const row=JSON.parse(summary);
+      if(!validEdgeDay(day) || day<start || day>end || !validPatternSummary(row,day,captured_ms))
+        throw Error('Invalid pattern summary');
+      return row;
+    });
+    return {body:{version:1,start,end,days,cases:skipCases?[]:await reviewedPatterns(db)}};
+  } catch {
+    return errorResponse(503,'Crawler patterns are unavailable.');
+  }
+}
+
 async function handle(request,env,ctx) {
   const db=env.DB, url=new URL(request.url),path=url.pathname;
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/edge','/admin/behaviour','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1638,8 +1727,10 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/old-web'&&request.method==='GET') return oldWebReport(db,url,new Date());
     if (path==='/admin/edge'&&request.method==='GET') return edgeHistory(db,url);
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
+    if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
@@ -1662,6 +1753,7 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
+  if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
   }

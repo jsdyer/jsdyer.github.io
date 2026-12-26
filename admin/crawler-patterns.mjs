@@ -1,0 +1,184 @@
+import {privateRequest} from './stats.mjs';
+import {firstDay} from './edge-model.mjs';
+import {patterns,tools,fortnight,captures,filtered,identity,describe} from './pattern-monitor.mjs';
+import {renderReplay} from './pattern-replay.mjs';
+
+const $=name=>document.getElementById('cp-'+name);
+const today=()=>new Date().toISOString().slice(0,10);
+const clock=(ms,day)=>ms===Date.parse(day)+86400000?'24:00':new Date(ms).toISOString().slice(11,16);
+const el=(tag,text,cls)=>{
+  const x=document.createElement(tag);
+  if (text!=null) x.textContent=text;
+  if (cls) x.className=cls;
+  return x;
+};
+function button(text,action) {
+  const b=el('button',text);
+  b.type='button';
+  b.onclick=action;
+  return b;
+}
+const matches=n=>n===1?'1 match':n+' matches';
+const pairs=Object.entries(patterns);
+
+export function initializePatterns(session) {
+  const {signal}=session;
+  const panel=$('panel'),date=$('date'),name=$('name'),kind=$('kind');
+  let days=[],cases=[],selected='',replay='',cleanup,serial=0,timer,follow=true;
+  let fresh=new Set();
+  date.min=firstDay;
+  date.max=date.value=today();
+  for(const [key,p] of pairs) {
+    kind.add(new Option(p.label,key));
+    $('rules').append(el('b',p.label),el('p',p.rule));
+  }
+  function showCase(key,jump=false) {
+    cleanup?.();
+    replay=key;
+    const p=patterns[key],c=cases.find(v=>v.id===p.caseId);
+    for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.value===key));
+    $('caption').textContent=c?p.name+' · '+c.day+' UTC · '+p.label:'This case could not be loaded. Refresh to try again.';
+    if(c)cleanup=renderReplay($('chart'),c);
+    if(jump){
+      $('replays').focus({preventScroll:true});
+      $('replays').scrollIntoView({block:'start'});
+    }
+  }
+  function showCases(items) {
+    cases=items;
+    $('choices').replaceChildren(...pairs.map(([key,p])=>{
+      const b=button(null,()=>showCase(key));
+      b.value=key;
+      b.disabled=!cases.some(c=>c.id===p.caseId);
+      b.append(el('b',p.name),el('span',b.disabled?'Unavailable':p.label));
+      return b;
+    }));
+    const available=pairs.filter(([,p])=>cases.some(c=>c.id===p.caseId));
+    if(available.length)showCase(available.find(([k])=>k===replay)?.[0]||available[0][0]);
+    else {
+      cleanup?.();
+      $('caption').textContent='No reviewed cases returned. Refresh to retry.';
+    }
+  }
+  function card(day,s) {
+    const box=el('article',null,'cp-hit');
+    if(!s.active)box.classList.add('cp-earlier');
+    const now=fresh.has(identity(day.day,s));
+    const state=s.active?(day.closed?'Final match':'Matches so far'):'Earlier only';
+    box.append(el('b',(now?'New · ':'')+state,'cp-state'),el('h4',[s.family,s.other].filter(Boolean).join(' and ')),
+      el('strong',patterns[s.kind].label+' · '+(tools[s.tool]||'robots.txt')),el('p',describe(s)));
+    const dateTime=t=>clock(t,day.day);
+    const timing=s.firstSeen===s.lastSeen?'Matching check at '+dateTime(s.firstSeen):
+      'First matching check '+dateTime(s.firstSeen)+' · Last '+dateTime(s.lastSeen);
+    box.append(el('small',timing+' UTC'));
+    if(!s.active)box.append(el('small','The latest check no longer meets this rule.'));
+    if(cases.some(c=>c.id===patterns[s.kind].caseId))
+      box.append(button('Replay the original '+patterns[s.kind].name+' case',()=>showCase(s.kind,true)));
+    return box;
+  }
+  function render() {
+    const shown=filtered(days,kind.value,name.value);
+    const active=shown.find(d=>d.day===selected)||shown.at(-1);
+    const hits=shown.filter(d=>d.signals.length).length,recorded=shown.filter(d=>!d.missing).length;
+    $('overview').textContent=hits+' of '+recorded+' captured days with matches · '+shown[0].day+' to '+shown.at(-1).day+' UTC';
+    const scale=Math.max(1,...shown.map(d=>d.signals.length));
+    const previousFocus=$('days').contains(document.activeElement)?document.activeElement.value:null;
+    $('days').replaceChildren(...shown.map(day=>{
+      const count=day.signals.length;
+      const b=button(null,()=>{selected=day.day;render();});
+      b.value=day.day;
+      b.setAttribute('aria-label',day.day+' UTC · '+(day.missing?'No capture':matches(count)));
+      b.setAttribute('aria-pressed',String(day===active));
+      const bar=el('i');
+      bar.style.height=Math.round(count/scale*28)+'px';
+      b.append(el('b',day.missing?'—':count),bar,el('span',day.day.slice(5).replace('-','/')));
+      return b;
+    }));
+    if(previousFocus)[...$('days').children].find(b=>b.value===previousFocus)?.focus({preventScroll:true});
+    const list=$('matches');
+    const label=[active.day+' UTC'];
+    if(active.missing)label.push('No capture');
+    else {
+      label.push(active.closed?'Closed':'Through '+clock(active.through,active.day),matches(active.signals.length));
+      if(active.sampled)label.push('Sampled');
+      if(active.closed&&active.partial)label.push('Partial coverage');
+    }
+    list.replaceChildren(el('h4',label.join(' · ')));
+    if(active.missing)list.append(el('p','No capture is available for this date. Check another day.'));
+    else if(!active.signals.length)list.append(el('p','No matches for this selection. Try another date or filter.'));
+    else {
+      const grid=el('div',null,'cp-grid');
+      grid.append(...active.signals.map(s=>card(active,s)));
+      list.append(grid);
+    }
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if(!signal.aborted && follow && panel.open && !document.hidden)
+      timer=setTimeout(()=>load(today(),true),240000);
+  }
+  async function load(end,auto=false) {
+    if(signal.aborted || !panel.open || document.hidden)return;
+    clearTimeout(timer);
+    const id=++serial;
+    date.max=today();
+    date.value=end;
+    if(!auto)$('status').textContent='Reading private checks…';
+    try {
+      const range=fortnight(end);
+      const query=new URLSearchParams(range);
+      const skip=auto && cases.length===pairs.length;
+      if(skip)query.set('cases','0');
+      const packet=await privateRequest('/admin/patterns?'+query,session);
+      if(signal.aborted || id!==serial)return;
+      const rows=captures(packet,range);
+      const prior=new Set(days.flatMap(d=>d.signals.map(s=>identity(d.day,s))));
+      fresh=new Set(auto && days.length?rows.flatMap(d=>d.signals.map(s=>identity(d.day,s))).filter(key=>!prior.has(key)):[]);
+      const oldEnd=days.at(-1)?.day;
+      if(!auto || !selected || selected===oldEnd)selected=end;
+      days=rows;
+      const names=new Set(days.flatMap(d=>d.signals.flatMap(s=>[s.family,s.other].filter(Boolean))));
+      const oldName=name.value;
+      name.replaceChildren(new Option('All matching names',''),...[...names].sort().map(v=>new Option(v,v)));
+      if(names.has(oldName))name.value=oldName;
+      if(!skip && (!replay || cases.length!==pairs.length || packet.cases.length!==pairs.length))showCases(packet.cases);
+      const last=days.findLast(d=>!d.missing);
+      const status=[follow?'Auto-refresh on · Every 4 minutes':'Viewing history · Select Today to resume'];
+      if(last)status.push('Latest capture through '+last.day+' '+clock(last.through,last.day)+' UTC');
+      if(fresh.size)status.unshift(fresh.size+' new '+(fresh.size===1?'match':'matches')+' across all filters');
+      $('status').textContent=status.join(' · ');
+      render();
+      $('results').hidden=false;
+    } catch(error) {
+      if(signal.aborted || id!==serial)return;
+      if([401,403].includes(error.status))return session.lock();
+      $('status').textContent=(error.status===429?'Reporting limit reached.':'Could not read the private checks.')+
+        (days.length?' Showing the previous capture.':'')+' Refresh to retry.';
+    } finally {
+      if(id===serial)schedule();
+    }
+  }
+  const bind=(node,event,callback)=>node.addEventListener(event,callback,{signal});
+  const choose=()=>{if(date.validity.valid){follow=date.value===today();load(date.value);}};
+  bind(date,'change',choose);
+  bind($('range'),'submit',e=>{e.preventDefault();choose();});
+  bind($('today'),'click',()=>{follow=true;load(today());});
+  for(const field of [name,kind])bind(field,'change',()=>{if(days.length)render();});
+  function visible() {
+    clearTimeout(timer);
+    if(panel.open && !document.hidden)load(follow?today():date.value,days.length>0);
+  }
+  bind(panel,'toggle',visible);
+  bind(document,'visibilitychange',visible);
+  signal.addEventListener('abort',()=>{
+    ++serial;
+    clearTimeout(timer);
+    cleanup?.();
+    cleanup=null;
+    days=[];cases=[];fresh.clear();
+    for(const id of ['days','overview','status','matches','choices','caption','chart','rules'])$(id).replaceChildren();
+    for(const field of [name,kind])field.length=1;
+    $('results').hidden=true;
+  },{once:true});
+  if(panel.open)visible();
+}

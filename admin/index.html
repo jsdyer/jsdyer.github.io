@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="./schedule-insights.css">
 <link rel="stylesheet" href="./data-drawer.css"><link rel="stylesheet" href="./edge-requests.css">
 <link rel="stylesheet" href="./crawler-behaviour.css">
+<link rel="stylesheet" href="./crawler-patterns.css">
+<link rel="stylesheet" href="./pattern-replay.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
@@ -43,7 +45,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -281,6 +283,7 @@
   <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
 </details></section>
 <section id="crawler-behaviour"><details id="cb-panel"><summary>Crawler behaviour <small>Six private studies · includes today’s captures</small></summary>
+<p><a href="#crawler-patterns">See the four case replays and new pattern matches</a></p>
 <p>Explore requests by the name in the user agent. A name can be copied or shared across machines. Check <a href="#edge-requests">HTTP requests</a> for verified categories and <a href="#crawler-directory">Crawler directory</a> for operators.</p>
 <form id="cb-range" class="cb-controls">
   <label>Study date (UTC) <input id="cb-date" type="date" required></label>
@@ -295,6 +298,40 @@
   <div id="cb-study"></div>
 </div>
 <p><small>Private archive · Includes single requests. The collector checks four-minute windows after allowing eight minutes for Cloudflare to report traffic. Refresh to see the latest capture. <a href="/robotwatch/#behaviour">Robot Watch</a> and <a href="/observatory/#behaviour">Observatory</a> delay publication and hide small counts.</small></p>
+</details></section>
+<section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s captures</small></summary>
+<div class="cp-head">
+  <h3>What matched?</h3>
+  <a href="#cp-replays">Jump to the four replays ↓</a>
+</div>
+<p class="cp-copy">The collector checks traffic every four minutes, allowing eight minutes for reporting. A match describes a pattern under a reported name. Several machines can share a name, and anyone can copy it.</p>
+<form id="cp-range">
+  <label>Through date · UTC<input id="cp-date" type="date" required></label>
+  <button type="submit">Refresh</button><button id="cp-today" type="button">Today</button>
+  <label>Pattern<select id="cp-kind"><option value="">All patterns</option></select></label>
+  <label>Reported name<select id="cp-name"><option value="">All matching names</option></select></label>
+</form>
+<p id="cp-status" role="status"></p>
+<div id="cp-results" hidden>
+  <p id="cp-overview"></p>
+  <div id="cp-days" role="group" aria-label="Daily matches, including earlier matches"></div>
+  <p class="cp-copy">Select a UTC date. A dash means no capture. Zero means the available checks found no match for this selection.</p>
+  <div id="cp-matches"></div>
+  <details class="cp-method"><summary>How do the automatic checks work?</summary>
+    <p>A check looks at the UTC day so far. A rule can stop matching as the day fills in. We keep earlier matches in Admin. The public charts use the final day and hide small groups.</p>
+    <p>First and last checks refer to the end of the capture window. For older dates the first available check may be the end of the day. A brief match between checks can be missed. Sampling can also miss records or change estimates.</p>
+    <div id="cp-rules"></div>
+    <p>Directory checks use the December 25 snapshot. Additional reported names entered the private monitor partway through December 26. <a href="#crawler-behaviour">Inspect the six underlying studies</a></p>
+  </details>
+</div>
+<div id="cp-replays" tabindex="-1">
+  <h3>Replay the original cases</h3>
+  <p class="cp-copy">These four reviewed windows stay fixed when you change the dates above. Compare each with new matches to see what repeated. Replays use grouped observations and can cover a different interval from a daily check.</p>
+  <div id="cp-choices" role="group" aria-label="Choose a case replay"></div>
+  <p id="cp-caption"></p>
+  <div id="cp-chart"></div>
+</div>
+<p class="cp-copy">Only signed-in owners see these captures here. <a href="/robotwatch/#patterns">Robot Watch</a> and <a href="/observatory/#patterns">Observatory</a> wait at least 24 hours after each UTC day closes. Publishing a new case also requires review.</p>
 </details></section>
 <section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Our checks, file caching, verified bots and firewall events</small></summary>
 <div class="edge-intro">

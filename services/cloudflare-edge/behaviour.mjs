@@ -2,8 +2,9 @@
 // ordinals survive a query. Unrecognised request strings never leave memory.
 import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
-import {watchPath} from './patterns.mjs';
+import {watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
 import {identify} from './studies.mjs';
+import {classify} from './labels.mjs';
 import {directories} from './directory-reference.mjs';
 
 const minute=60000, hour=60*minute, first=Date.parse(FIRST);
@@ -28,13 +29,26 @@ function add(bins,key,n) {
   if(!Number.isSafeInteger(bins[key]))throw Error('Bad behaviour total');
 }
 
+const extensions=new Map(ownerOnlyFamilies.map(label=>[label.toLowerCase(),label]));
+function identifyOwner(agent) {
+  const existing=identify(agent);
+  if(existing || typeof agent!=='string')return existing;
+  // Match entire product tokens, including hyphenated variants. Ignore links,
+  // preserve self-check exclusions and never use the supplied spelling as a key.
+  const declared=agent.slice(0,1024).replace(/https?:\/\/[^\s)]+/gi,' ');
+  for(const [,word] of declared.matchAll(/(?:^|[\s(;,+])([\w-]+)(?=$|[\s/;,)])/g)) {
+    const label=extensions.get(word.toLowerCase());
+    if(label)return classify('/',agent,200).family==='CoolCode checks'?undefined:label;
+  }
+}
+
 export function ingest(record,rows,from,end) {
   const zero=Date.parse(record.day), names=new Map();
   const patterns=record.patterns??={since:from,rules:{},blocks:{}};
   for(const {count:n,dimensions:d,avg,sum} of rows) {
     if(!(avg?.sampleInterval>=1))throw Error('Missing sample interval');
     if(avg.sampleInterval>1)record.sampled=true;
-    if(!names.has(d.userAgent))names.set(d.userAgent,identify(d.userAgent));
+    if(!names.has(d.userAgent))names.set(d.userAgent,identifyOwner(d.userAgent));
     const family=names.get(d.userAgent);
     if(!family)continue;
     const p=d.clientRequestPath, stamp=Date.parse(d.datetimeMinute), code=d.edgeResponseStatus;
@@ -156,6 +170,7 @@ export function project(record,yesterday) {
   const bots=[], races=[];
   const previous=!!yesterday && yesterday.day===dayOf(Date.parse(day)-DAY);
   for(const family of Object.keys(record.bots).sort()) {
+    if(!studyFamilies.has(family))continue;
     const bot=record.bots[family], {requests,bytes}=bot;
     if(requests<10)continue;
     const success=protect(bot.success,requests);

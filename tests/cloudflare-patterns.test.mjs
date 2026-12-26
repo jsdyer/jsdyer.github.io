@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {DAY,iso} from '../services/cloudflare-edge/history.mjs';
-import {ingest,project,ownerSummary} from '../services/cloudflare-edge/behaviour.mjs';
-import {archivePatterns,detect,publicPatterns} from '../services/cloudflare-edge/patterns.mjs';
+import {archiveOwner,capture,ingest,project,ownerSummary} from '../services/cloudflare-edge/behaviour.mjs';
+import {archiveOwnerPatterns,archivePatterns,detect,ownerOnlyFamilies,publicPatterns} from '../services/cloudflare-edge/patterns.mjs';
+import {identify} from '../services/cloudflare-edge/studies.mjs';
 import {directories} from '../services/cloudflare-edge/directory-reference.mjs';
 import {pack} from '../services/cloudflare-edge/collector.mjs';
 
@@ -63,7 +64,7 @@ test('root and detail split requires the same quarter, distinct pages, successfu
     assert.equal(detect(run([root,...sample])).signals.length,0);
 });
 
-test('sealing is required, repeats cannot overwrite history, two UTC boundaries and editorial pins are enforced',async t=>{
+function setup(t) {
   const sql=new DatabaseSync(':memory:');
   t.after(()=>sql.close());
   sql.exec(readFileSync(new URL('../services/cloudflare-edge/schema.sql',import.meta.url),'utf8'));
@@ -71,6 +72,12 @@ test('sealing is required, repeats cannot overwrite history, two UTC boundaries 
     all:()=>({results:s.all(...p)}),first:()=>s.get(...p),run:()=>s.run(...p)
   }}}}};
   const cache=new Map(),storage={get:k=>cache.get(k),put:(k,v)=>cache.set(k,v)};
+  const owner=d=>JSON.parse(sql.prepare('SELECT summary FROM edge_pattern_private WHERE day=?').get(d).summary);
+  return {sql,db,storage,owner};
+}
+
+test('sealing is required, repeats cannot overwrite history, two UTC boundaries and editorial pins are enforced',async t=>{
+  const {sql,db,storage}=setup(t);
   const rec=run(Array.from({length:15},(_,i)=>item(other,i*15,'/robots.txt')));
   sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,NULL)').run(day,start+DAY,await pack(rec));
   await archivePatterns(db,storage,start+DAY);
@@ -84,4 +91,123 @@ test('sealing is required, repeats cannot overwrite history, two UTC boundaries 
   assert.deepEqual(await publicPatterns(db,start+2*DAY),{version:1,days:[detect(rec)],cases:[]});
   assert.equal((await publicPatterns(db,start+62*DAY)).days.length,0);
   assert.equal(sql.prepare('SELECT count(*) n FROM edge_pattern_days').get().n,1);
+});
+
+test('owner sees new, lapsed and returning matches at each checkpoint and retains them after closing',async t=>{
+  const {sql,db,storage,owner}=setup(t);
+  const at=m=>start+m*60000;
+  const calls=[];
+  const collect=async (m,items)=>{
+    const now=at(m+8);
+    await archiveOwner({ZONE_ANALYTICS_TOKEN:'test',ARCHIVE:db},storage,now,params=>{
+      calls.push(params);
+      return items;
+    });
+    await archiveOwnerPatterns(db,now);
+    return owner(day);
+  };
+  const split=(minute,volume)=>[item(bot,minute,'/planetpapers/',volume),
+    ...Array.from({length:10},(_,i)=>item(other,minute,'/planetpapers/records/test-'+i+'/',5))];
+  const first=await collect(4,split(1,70));
+  const hit={kind:'split',family:bot,other,tool:'planetpapers',volume:120,metric:100,
+    active:true,firstSeen:at(4),lastSeen:at(4)};
+  assert.deepEqual(first,{day,captured:at(12),through:at(4),closed:false,partial:true,sampled:false,signals:[hit]});
+  const before=sql.prepare('SELECT total_changes() n').get().n;
+  await archiveOwnerPatterns(db,at(14));
+  assert.equal(sql.prepare('SELECT total_changes() n').get().n,before);
+  assert.deepEqual((await collect(8,[])).signals,[{...hit,lastSeen:at(8)}]);
+  const fade=minute=>item(other,minute,'/planetpapers/',150);
+  assert.deepEqual((await collect(12,[fade(11)])).signals,[{...hit,lastSeen:at(8),active:false}]);
+  const revived={...hit,volume:150,lastSeen:at(16)};
+  assert.deepEqual((await collect(16,split(15,100))).signals,[revived]);
+  assert.equal(calls.length,4);
+  assert.equal(sql.prepare('SELECT count(*) n FROM edge_pattern_days').get().n,0);
+  assert.deepEqual(await publicPatterns(db,start+3*DAY),{version:1,days:[],cases:[]});
+  await capture(db,day,start+DAY+60000,()=>[fade(17)]);
+  await archiveOwnerPatterns(db,start+DAY+60000);
+  const end=owner(day);
+  assert.deepEqual(end,{day,captured:start+DAY+60000,through:start+DAY,closed:true,
+    partial:false,sampled:false,signals:[{...revived,active:false}]});
+  assert.doesNotMatch(JSON.stringify(end),/test-|slots|blocks|packed|rules/);
+  await archivePatterns(db,storage,start+DAY+60000);
+  assert.deepEqual((await publicPatterns(db,start+2*DAY)).days,[{day,sampled:false,partial:false,signals:[]}]);
+  await archiveOwnerPatterns(db,start+91*DAY);
+  assert.deepEqual(owner(day),end);
+});
+
+test('owner backfill uses disjoint launch evidence and retries without another traffic query',async t=>{
+  const {sql,db,owner}=setup(t);
+  const now=start+DAY+8*3600000;
+  const next='2027-01-11';
+  const seed=d=>JSON.stringify({day:d,until:Date.parse(d)+6*3600000,blocks:{},
+    rules:{[bot]:Object.fromEntries(Array.from({length:10},(_,i)=>[30*i,1]))}});
+  for(const d of [day,next]) {
+    const until=Date.parse(d)+(d===day?DAY:7*3600000);
+    const record={...fixture(),day:d,sampled:true};
+    // A legacy sealed checkpoint only has the published column as its boundary.
+    if(d===next) {
+      record.through=until;
+      record.patterns={since:until-60000,rules:{},blocks:{}};
+    }
+    sql.prepare('INSERT INTO edge_pattern_days(day,supplement) VALUES(?,?)').run(d,seed(d));
+    sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)')
+      .run(d,now,await pack(record),d===day?'{}':null);
+  }
+  sql.exec("CREATE TRIGGER fail BEFORE INSERT ON edge_pattern_private BEGIN SELECT RAISE(FAIL,'offline'); END");
+  await assert.rejects(archiveOwnerPatterns(db,now),/offline/);
+  sql.exec('DROP TRIGGER fail');
+  await archiveOwnerPatterns(db,now+60000);
+  for(const d of [day,next]) {
+    const row=owner(d);
+    assert.equal(row.captured,now);
+    assert.equal(row.closed,d===day);
+    assert.equal(row.sampled,true);
+    assert.equal(row.partial,true);
+    assert.deepEqual(row.signals,[{kind:'rhythm',family:bot,other:null,tool:null,volume:10,metric:30,
+      active:true,firstSeen:row.through,lastSeen:row.through}]);
+  }
+  assert.deepEqual((await publicPatterns(db,now+3*DAY)).days,[]);
+});
+
+test('owner labels are exact, URL-free and separate from the existing public studies',()=>{
+  const record=run(ownerOnlyFamilies.map(name=>item(
+    'Mozilla/5.0 (compatible; '+name.toLowerCase()+'/1.0; +https://example.test/Googlebot)',1,'/robots.txt',19)));
+  assert.equal(ownerOnlyFamilies.length,14);
+  assert.deepEqual(Object.keys(record.bots),ownerOnlyFamilies);
+  for(const family of ownerOnlyFamilies) {
+    assert.equal(identify(family+'/1.0'),undefined);
+    assert.equal(record.bots[family].requests,19);
+  }
+  assert.equal(ownerSummary(record,null,start+DAY,start+DAY).bots.length,14);
+  assert.deepEqual(project(record).bots,[]);
+  const mixed=run(['DuckAssistBot/1.0','DuckDuckBot','Googlebot/2.1 ExaSearchBot',
+    'Baiduspider-render-test','prefix-Petalbot','ChatGPT-User-Suffix','CoolCodeCheck/1.0 (YouBot)',
+    'Chrome https://example.test/AhrefsBot','GoogleOther.com','FooYouBot','X'.repeat(1024)+' SofyaBot']
+    .map(x=>item(x,1,'/robots.txt',10)));
+  assert.deepEqual(Object.keys(mixed.bots),['DuckDuckGo','Googlebot']);
+  assert.equal(mixed.bots.DuckDuckGo.requests,20);
+  assert.deepEqual(project(mixed).bots.map(x=>x.family),['DuckDuckGo','Googlebot']);
+});
+
+test('new labels participate in all four owner checks without exposing families or pairs on release',async t=>{
+  const {sql,db,storage,owner}=setup(t);
+  const flights=directories().get('flightweather');
+  const record=run([
+    ...[...directories().get('lakeprofiles').paths.keys()].slice(0,500).map(p=>item('SofyaBot',1,p)),
+    ...[...flights.paths].filter(([,id])=>flights.listed.has(id)).map(([p])=>item('PetalBot',2,p)),
+    ...Array.from({length:10},(_,i)=>item('YouBot',i*5,'/robots.txt')),
+    item(bot,3,'/planetpapers/',75),
+    ...Array.from({length:10},(_,i)=>item('Baiduspider-render',3,'/planetpapers/records/p'+i+'/',6)),
+    item('SERankingBacklinksBot',3,'/brandnew/',35)
+  ]);
+  record.additions.brandnew=start;
+  record.bots.SERankingBacklinksBot.tools.brandnew={at:3,requests:35};
+  assert.equal(ownerSummary(record,null,start+DAY,start+DAY).races.length,1);
+  assert.deepEqual(project(record).races,[]);
+  assert.deepEqual(project(record).bots.map(x=>x.family),[bot]);
+  sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)').run(day,start+DAY,await pack(record),'{}');
+  await archiveOwnerPatterns(db,start+DAY);
+  assert.deepEqual(owner(day).signals.map(hit=>hit.kind),['boundary','rhythm','sitemap','split']);
+  await archivePatterns(db,storage,start+DAY);
+  assert.deepEqual((await publicPatterns(db,start+2*DAY)).days[0].signals,[]);
 });

@@ -4,6 +4,7 @@ import {sameSettings, makeSettings} from './lineup.mjs';
 import {trafficSelection} from './traffic-filter.mjs';
 import {initializeStats} from './stats.mjs';
 import {initializePerformance,initializeRadar} from './tool-performance.mjs';
+import {initializePatterns} from './crawler-patterns.mjs';
 import {initializeBehaviour} from './crawler-behaviour.mjs';
 import {initializeEdge} from './edge-requests.mjs';
 import {initializeDrawer} from './data-drawer.mjs';
@@ -118,6 +119,7 @@ export async function openDashboard(session, initialMetrics) {
   initializeDrawer(catalog, session, initialMetrics, bindTraffic);
   initializeEdge(catalog,session);
   initializeBehaviour(session);
+  initializePatterns(session);
   initializePerformance(catalog,session);
   initializeRadar(session);
   initializeActivity(session.signal);

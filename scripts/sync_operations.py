@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from http.client import IncompleteRead
 from urllib.error import HTTPError
@@ -195,6 +196,39 @@ def refresh_registry(tools, previous, fetch=read_api, root=ROOT):
         return list(pool.map(inspect, wanted))
 
 
+def old_web_source(root):
+    """Build the deployed city allowlist from Canada by Year and Evening Online."""
+    data = root / 'assets/old-web/data'
+
+    def read(name):
+        return json.loads((data / (name + '.json')).read_text())
+
+    def key(label):
+        return 'city' + re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', label).lower())
+
+    cities = {p['id'] for p in read('canada')['directory']['places'] if p['group'] == 'city'}
+    cities.update(key(p['label']) for p in read('evening-fido')['places'])
+    cities.update(key(label) for p in read('evening-providers') for label in p['cities'])
+    cities.update(key(s['city']) for s in read('evening-stops') if s.get('city'))
+    cities.update(key(row[0]) for row in read('evening-folders')['rows'])
+    cities.update(key(row[0]) for row in read('evening-broadband')['places'])
+    coverage = read('evening-coverage')
+    cities.update(key(row[0]) for row in coverage['quotes'])
+    # Match evening-model.mjs when two subdivisions share a normalized label.
+    codes = {}
+    for label, code, _, _ in coverage['regions']:
+        codes.setdefault(key(label), set()).add(code)
+    for label, code, _, series in coverage['regions']:
+        if any(n is not None for n in series):
+            name = key(label)
+            cities.add(name + code if len(codes[name]) > 1 else name)
+    source = (root / 'services/cloudflare-visitor/old-web.js').read_text()
+    if source.count('"OLD_WEB_CITIES"') != 1 or not cities or any(
+            not re.fullmatch(r'city[a-z0-9]{3,70}', city) for city in cities):
+        raise ValueError('Invalid Old Web city vocabulary')
+    return source.replace('"OLD_WEB_CITIES"', json.dumps(' '.join(sorted(cities))))
+
+
 def outputs(root, tools, registry, overrides):
     wanted = source_repositories(tools)
     recorded = [r['repo'] for r in registry]
@@ -246,7 +280,8 @@ def outputs(root, tools, registry, overrides):
     kinds = (root / 'admin/request-kinds.mjs').read_text().replace('export const ', 'const ')
     private_reports = ('request-history.js', 'agent-label.js', 'crawler-networks.js', 'tool-evidence.js', 'edge-period.js', 'traffic-comparison.js', 'incident-archive.js')
     template = template.replace('/* PRIVATE_TRAFFIC_ARCHIVE */', kinds + '\n' +
-        '\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in private_reports))
+        '\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in private_reports) +
+        '\n' + old_web_source(root))
     suffixes = (root / 'metrics/referral-suffixes.mjs').read_text().replace('export const ', 'const ')
     domains = (root / 'metrics/referral-site.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
     if template.count('/* REFERRAL_RULES */') != 1:

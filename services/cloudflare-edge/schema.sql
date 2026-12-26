@@ -77,3 +77,7 @@ CREATE TABLE IF NOT EXISTS edge_pattern_days (
 CREATE TABLE IF NOT EXISTS edge_pattern_cases (
   id TEXT PRIMARY KEY, day TEXT NOT NULL, reviewed TEXT NOT NULL
 ) WITHOUT ROWID;
+-- Owner-only checkpoints retain matches that stopped qualifying before close.
+CREATE TABLE IF NOT EXISTS edge_pattern_private (
+  day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, summary TEXT NOT NULL
+) WITHOUT ROWID;

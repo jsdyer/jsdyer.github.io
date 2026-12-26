@@ -3,7 +3,7 @@ import {collect,observe,publicHistory,analytics} from './collector.mjs';
 import {publicTrails} from './trails.mjs';
 import {archiveStudies,publicStudies} from './studies.mjs';
 import {archiveBehaviour,archiveOwner,publicBehaviour} from './behaviour.mjs';
-import {archivePatterns,publicPatterns} from './patterns.mjs';
+import {archiveOwnerPatterns,archivePatterns,publicPatterns} from './patterns.mjs';
 import {archiveResources} from './resource.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
@@ -69,6 +69,11 @@ export class ArchiveClock extends DurableObject {
       if(await archiveOwner(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
     } catch {
       console.error('Owner crawler summary deferred.');
+    }
+    try {
+      await archiveOwnerPatterns(this.env.ARCHIVE,now);
+    } catch {
+      console.error('Owner pattern summary deferred.');
     }
     try {
       await archivePatterns(this.env.ARCHIVE,this.ctx.storage,now);
