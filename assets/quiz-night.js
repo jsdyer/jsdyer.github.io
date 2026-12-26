@@ -126,4 +126,10 @@
   document.querySelector('#game').classList.add('playing');
   $('sets').hidden=false;
   choose(readSet());
+  // Shared sets can start below a long fact or navigation on a small phone.
+  // Keep the invitation and set picker in reach without moving keyboard focus.
+  if (readSet() && window.scrollY === 0) requestAnimationFrame(()=>{
+    if (window.scrollY === 0 && rounds[index]?.getBoundingClientRect().bottom > innerHeight)
+      document.querySelector('.invitation').scrollIntoView({block:'start'});
+  });
 })();

@@ -224,6 +224,10 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'mangotags': 'Contains information licensed under the Open Government Licence – Toronto. City of Toronto, Licensed Dog and Cat Names.',
+    'firegap': 'Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510019301">Table 35-10-0193-01</a>. Counts of reported residential fires.',
+    'guestbook': 'MDN Browser Compatibility Data, CC0. The guestbook is a simulation in your browser.',
+    'missingyear': 'Annual frequencies from Google Books Ngram Viewer, July 2024 edition. The illustrated front page is fictional.',
     'fridgegame': 'ENERGY STAR, certified residential refrigerators available in Canada. Annual costs use an example rate.',
     'camprace': 'Adapted from Nova Scotia Open Data, <a href="https://data.novascotia.ca/datasets/4zt7-x443">Natural Resources Camping Parks Reservation Data</a>.',
     'techdates': 'Object dates from the <a href="https://collection.sciencemuseumgroup.org.uk/">Science Museum Group</a>. Illustrations by CoolCode.',

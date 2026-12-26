@@ -536,6 +536,13 @@
       },
       {
         "tool": "petnamewaves",
+        "preview": "mangotags",
+        "label": "Was Mango a bigger hit with cats or dogs?",
+        "help": "Guess which Toronto list ranked Mango higher in 2025. Flip from ranks to licence counts and see why the answer changes.",
+        "selection": "#pet=MANGO&year=2025&view=answer"
+      },
+      {
+        "tool": "petnamewaves",
         "selection": "#tags=2026.SIMBA&face=rank",
         "label": "98 cats and 98 dogs named Simba. Where did that put them?",
         "help": "Flip the tags to see how Toronto ranked Simba on each list. Find the dog name with exactly the same count, then try Princess or George.",
@@ -544,7 +551,8 @@
       {
         "tool": "petnamewaves",
         "label": "Was Luna more popular with cat or dog owners?",
-        "help": "Compare two names across Toronto licence years. Select a year to see each list and its original city file."
+        "help": "Compare two names across Toronto licence years. Select a year to see each list and its original city file.",
+        "selection": "#name=Luna&year=2025&mode=count"
       },
       {
         "tool": "petnamewaves",
@@ -5069,9 +5077,17 @@
       },
       {
         "tool": "wordtimeline",
+        "preview": "missingyear",
+        "label": "When did Toronto and the telephone take the lead?",
+        "help": "Find the missing year on a newspaper front page. Two pairs of words changed places in English books in the same year. Check the annual figures for both.",
+        "selection": "#issue=double&view=answer"
+      },
+      {
+        "tool": "wordtimeline",
         "label": "Which city name appeared more often in books?",
         "help": "Start with the saved Montreal and Toronto pair. Turn smoothing off to see individual years, then compare the peaks. Counts depend on spelling and case and can include other meanings of a place name.",
-        "preview": "wordtimeline"
+        "preview": "wordtimeline",
+        "selection": "#first=Montreal&second=Toronto&lang=en&start=1800&end=2022&smooth=3&year=1967"
       },
       {
         "tool": "wordweave",
@@ -5377,7 +5393,7 @@
   },
   "buried-in-the-reports": {
     "title": "Buried in the reports",
-    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Try 43 questions from Canadian public records. Each example opens on real figures and links to the original report.",
+    "intro": "What can you learn from a spreadsheet, a municipal payment schedule or an inspection table? Pick a question about Canadian public records. Each example opens on real figures and links to the original report.",
     "tasks": [
       {
         "tool": "channelbooks",
@@ -5467,9 +5483,17 @@
       },
       {
         "tool": "fireorigin",
+        "preview": "firegap",
+        "label": "Which two groups were three fire reports apart?",
+        "help": "Compare cooking equipment with smoking materials and open flames in Ontario. Zoom in on the three reports that separated them, then see which led in 2019.",
+        "selection": "#compare=answer&place=2&year=2021&type=2"
+      },
+      {
+        "tool": "fireorigin",
         "label": "Which ignition sources were five fires apart in BC?",
         "help": "Pick the stove and the candle to compare cooking equipment with the broader smoking materials and open flames group. See which of the 2,817 residential fires reported in 2021 had an unknown source.",
-        "preview": "fireorigin"
+        "preview": "fireorigin",
+        "selection": "#place=6&year=2021&type=2&source=7&act=1"
       },
       {
         "tool": "expensereceipt",
@@ -5776,6 +5800,13 @@
         "label": "How long would Winamp take to download on dial-up?",
         "help": "Try the 4,565,928-byte Winamp file on a 56 kbps connection. Lower the efficiency or pick Netscape to see how much longer the line would be busy.",
         "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24"
+      },
+      {
+        "tool": "browserwars",
+        "preview": "guestbook",
+        "label": "Could your old browser draw this guestbook button?",
+        "help": "Try a text shadow on a 2003 Mac browser and a 2011 Windows browser. Add rounded corners or a tilt and find the first month both could draw the design.",
+        "selection": "#button=shadow&view=answer"
       },
       {
         "tool": "browserwars",
@@ -6834,6 +6865,82 @@
           "url": "https://www.tourismpei.com/attractions/west-point-lighthouse-museum",
           "link": "Open the West Point case in Haunt Atlas"
         }
+      },
+      {
+        "tool": "petnamewaves",
+        "label": "Toronto licensed 37 dogs named Mango and 24 cats named Mango in 2025. Which list ranked Mango closer to the top?",
+        "selection": "#pet=MANGO&year=2025&view=answer",
+        "help": "Mango ranked 84th for cats and 200th for dogs. A rank depends on how common the other names are on that list. Across the 120 shared names, dogs had more licences every time, but cats ranked higher 43 times.",
+        "round": {
+          "category": "Cat or dog?",
+          "choices": [
+            "Cats",
+            "Dogs",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "City of Toronto · Licensed dog and cat names · 2025",
+          "download": "Licence lists",
+          "url": "https://open.toronto.ca/dataset/licensed-dog-and-cat-names/",
+          "link": "Try more names in Pet Name Waves"
+        }
+      },
+      {
+        "tool": "fireorigin",
+        "label": "In Ontario in 2021, cooking equipment was the ignition source in 1,067 residential fire reports. How many listed smoking materials or open flames?",
+        "selection": "#compare=answer&place=2&year=2021&type=2",
+        "help": "Just three reports separated the groups. Smoking materials and open flames accounted for 1,070 of 5,686 reports. Another 1,876 listed an unknown source. These totals can’t tell you the risk of using a particular item.",
+        "round": {
+          "category": "Fire reports",
+          "choices": [
+            "667",
+            "1,070",
+            "1,876"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · Table 35-10-0193-01 · Residential fires in Ontario",
+          "download": "Fire reports",
+          "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510019301",
+          "link": "Inspect the difference in Fire Origin"
+        }
+      },
+      {
+        "tool": "browserwars",
+        "label": "Which browser could put a shadow behind the letters on a guestbook button with the standard text-shadow rule?",
+        "selection": "#button=shadow&view=answer",
+        "help": "Safari 1.1 understood the rule in 2003. Internet Explorer 9 still didn’t in 2011. Microsoft added support in IE 10 in 2012. The demo draws the difference in your current browser.",
+        "round": {
+          "category": "The early web",
+          "choices": [
+            "IE 9 only",
+            "Both",
+            "Safari 1.1 only"
+          ],
+          "answer": 2,
+          "source": "MDN Browser Compatibility Data · 8.1.14 · text-shadow",
+          "download": "Support history",
+          "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/css/properties/text-shadow.json",
+          "link": "Restyle the guestbook in Browser Wars"
+        }
+      },
+      {
+        "tool": "wordtimeline",
+        "label": "In English books, “Toronto” passed “Montreal” and “telephone” passed “telegraph”. Both leads held through 2022. When did they begin?",
+        "selection": "#issue=double&view=answer",
+        "help": "In 1901, Toronto appeared 23.44 times per million words and Montreal 22.92. Telephone and telegraph came in at 16.99 and 16.32. These are annual frequencies for the exact spellings in the question, before smoothing.",
+        "round": {
+          "category": "The missing year",
+          "choices": [
+            "1888",
+            "1901",
+            "1927"
+          ],
+          "answer": 1,
+          "source": "Google Books Ngram Viewer · English corpus · July 2024 edition",
+          "download": "Annual frequencies",
+          "url": "https://books.google.com/ngrams/graph?content=Toronto%2CMontreal%2Ctelephone%2Ctelegraph&year_start=1890&year_end=2022&corpus=en&smoothing=0",
+          "link": "Turn the page in Word Timeline"
+        }
       }
     ],
     "sets": [
@@ -6845,7 +6952,8 @@
       "Sea & city",
       "Whales & EVs",
       "Fax & stars",
-      "Camp & ghosts"
+      "Camp & ghosts",
+      "Pets & print"
     ]
   }
 }

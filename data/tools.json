@@ -29653,7 +29653,7 @@
   {
     "id": "petnamewaves",
     "title": "Pet Name Waves",
-    "description": "Look up a pet name in Toronto’s licence records. See when it peaked, compare cats with dogs and explore the favourites each year.",
+    "description": "Cat, dog or tie? Guess which Toronto list ranks a pet name higher. Watch the animals switch places, compare licence counts and follow names through the years.",
     "category": "explorers",
     "tags": [
       "Toronto",
@@ -29665,7 +29665,12 @@
       "rankings",
       "Ontario",
       "Simba",
-      "Toronto Animal Services"
+      "Toronto Animal Services",
+      "pet name game",
+      "Mango",
+      "pet names by year",
+      "cat names",
+      "dog names"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/petnamewaves/",
@@ -29695,7 +29700,7 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Toronto dog and cat names by year",
+    "task_label": "Was Mango a bigger hit with cats or dogs?",
     "dataset": {
       "title": "Toronto licensed cat and dog name rankings",
       "file": "data/names.json",
@@ -29703,7 +29708,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "The December 2026 snapshot has 98 Toronto cat licences and 98 dog licences for Simba. Flip both tags, then find the dog name tied with Simba. Try Princess and George, or follow a name through the yearly lists. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change. Choose 2020 and follow Luna into Canada’s baby name history. A link shows the year and birth series it opens. If that year has no published count, the latest available year is labelled. Browse the 2025 top 25 for each species, check shared spellings or see when Luna passed Charlie. Select a name or year in a table to open the matching chart."
+      "note": "Guess which Toronto list ranks Mango higher. Flip between licence counts and positions, then try Sunny in 2021 and 2022. Pick any name on both lists or follow a pet name through the years. Missing names have unknown counts and the current year can change. Flip the saved tags to compare equal counts for Simba, Princess and George. For Luna, choose 2020 to see the Canadian baby name links."
     },
     "use_cases": [
       {
@@ -32232,7 +32237,7 @@
   {
     "id": "wordtimeline",
     "title": "Word Timeline",
-    "description": "Compare words and short phrases across centuries of books. Follow Canadian place names, spelling changes and inventions, or try a pair of your own.",
+    "description": "Guess the missing year on a newspaper front page, then check the words in centuries of English and French books.",
     "category": "explorers",
     "tags": [
       "words",
@@ -32260,7 +32265,12 @@
       "compare words",
       "word history",
       "phrase history",
-      "Ngrams"
+      "Ngrams",
+      "newspaper game",
+      "guess the year",
+      "Montreal",
+      "telephone",
+      "telegraph"
     ],
     "icon": "scroll-text",
     "url": "/wordtimeline/",
@@ -32272,9 +32282,9 @@
       "detail": "Google Books Ngram Viewer supplies historical frequencies for saved word pairs and optional custom comparisons."
     },
     "sync_manifest": true,
-    "task_label": "Compare words and phrases across centuries",
+    "task_label": "When did Toronto and the telephone take the lead?",
     "readme": {
-      "note": "Compare Montreal with Toronto in English books. Move the year slider, switch off smoothing or open the table for the original values. Try hockey and lacrosse, then compare Montréal and Québec in French. Enter your own words or short phrases and choose Compare. For searches outside the saved collection, you can load the Google Books chart or follow the direct link."
+      "note": "Guess the year Toronto passed Montreal in English books. A second pair of words changed places in the very same year. Compare the figures on the front page, then open either chart to check the year and follow the lead through 2022. Play eight stories or try your own comparison. For words outside the saved collection you can choose to load the Google Books chart or follow its link."
     }
   },
   {
@@ -36104,7 +36114,7 @@
   {
     "id": "fireorigin",
     "title": "Fire Origin",
-    "description": "Explore reported residential and structural fires by ignition source, contributing circumstances, place and year. Compare Canadian records from 2005 to 2021.",
+    "description": "Which ignition source appeared more often? Zoom in on the difference, then explore Canadian fire reports from 2005 to 2021 in an illustrated house.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -36116,7 +36126,12 @@
       "National Fire Information Database",
       "fire history",
       "NFID",
-      "fire incidents"
+      "fire incidents",
+      "cooking fires",
+      "smoking materials",
+      "open flames",
+      "ignition source quiz",
+      "Ontario fire reports"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/fireorigin/",
@@ -36148,9 +36163,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick the stove in British Columbia in 2021. Cooking equipment accounted for 656 of 2,817 reported residential fires. Select the candle to find 661 reports in the broader smoking materials and open flames group. Select Lightning to see what the source table calls “No igniting object”. Choose an act or omission to follow that combination over time."
+      "note": "Which appeared more often in Ontario’s 2021 residential fire reports, cooking equipment or smoking materials and open flames? Pick a picture or a tie. Count the three dots that separate the groups, switch to full bars and try 2019. Select a picture again to explore its entire category in the house, then pick a circumstance and follow it over time. In British Columbia in 2021 the stove opens 656 reports and the candle opens 661."
     },
-    "task_label": "Which ignition sources were five fires apart in BC?",
+    "task_label": "Which two groups were three fire reports apart?",
     "dataset": {
       "title": "Ignition sources and circumstances of reported fires, 2005–2021",
       "section": "method",
@@ -36237,7 +36252,7 @@
   {
     "id": "browserwars",
     "title": "Browser Wars",
-    "description": "Compare two browsers on the same guestbook button, or pick a month and see which CSS effects worked across browsers.",
+    "description": "Style a guestbook button and guess which browsers could draw it. Compare web history month by month.",
     "category": "media",
     "tags": [
       "CSS",
@@ -36249,7 +36264,13 @@
       "Safari",
       "Opera",
       "Edge",
-      "MDN"
+      "MDN",
+      "vendor prefixes",
+      "time machine",
+      "guestbook game",
+      "text shadow",
+      "retro web",
+      "CSS quiz"
     ],
     "icon": "scan-search",
     "url": "/browserwars/",
@@ -36262,9 +36283,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Opera 12.1 beside Opera 15 with prefixes off. The tilted guestbook button straightens out in the newer release. Open the time machine at July 2013 and choose Next change to see when Opera regained support for plain CSS transform."
+      "note": "Give the guestbook button a shadow and guess which browser could draw it. Compare Safari 1.1 from 2003 with Internet Explorer 9 from 2011, then try all six pairs. Add round corners and a tilt, switch browser-specific spellings on and watch the first matching month change. Choose two desktop releases in the lab and use Quiz this pair to make your own challenge."
     },
-    "task_label": "Compare Old Web Browser Support for CSS Features",
+    "task_label": "Could your old browser draw this guestbook button?",
     "dataset": {
       "title": "Desktop browser releases and selected CSS support from MDN browser compatibility data",
       "file": "data/compat.json",

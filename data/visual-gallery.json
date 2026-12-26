@@ -1318,7 +1318,7 @@
       "id": "petnamewaves",
       "group": "play",
       "kind": "time",
-      "href": "/petnamewaves/",
+      "href": "/petnamewaves/#name=Luna&year=2025&mode=count",
       "image": "petnamewaves.webp",
       "project": "Pet Name Waves",
       "title": "Was Luna more popular with cat or dog owners?",
@@ -4822,7 +4822,7 @@
       "id": "wordtimeline",
       "group": "arts",
       "kind": "time",
-      "href": "/wordtimeline/",
+      "href": "/wordtimeline/#first=Montreal&second=Toronto&lang=en&start=1800&end=2022&smooth=3&year=1967",
       "image": "wordtimeline.webp",
       "project": "Word Timeline",
       "title": "Which city name appeared more often in books?",
@@ -5314,7 +5314,7 @@
       "id": "fireorigin",
       "group": "public-records",
       "kind": "compare",
-      "href": "/fireorigin/",
+      "href": "/fireorigin/#place=6&year=2021&type=2&source=7&act=1",
       "image": "fireorigin.webp",
       "project": "Fire Origin",
       "title": "Which ignition sources were five fires apart in BC?",
@@ -6341,6 +6341,54 @@
       "action": "Investigate the lighthouse",
       "alt": "A burning ship sails past West Point Lighthouse. The tower dates to 1875 and the museum to 1984. The story gives no date for the sighting.",
       "title": "Can you date the phantom ship story at West Point?"
+    },
+    {
+      "id": "mangotags",
+      "group": "play",
+      "kind": "compare",
+      "image": "mangotags.webp",
+      "project": "Pet Name Waves",
+      "href": "/petnamewaves/#pet=MANGO&year=2025&view=answer",
+      "description": "Guess which Toronto list ranked Mango higher in 2025. Flip from ranks to licence counts and see why the answer changes.",
+      "action": "Compare Mango’s rankings",
+      "alt": "Mango ranked 84th with 24 cat licences and 200th with 37 dog licences. The cat and dog stand on different steps in front of the Toronto skyline.",
+      "title": "Was Mango a bigger hit with cats or dogs?"
+    },
+    {
+      "id": "firegap",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "firegap.webp",
+      "project": "Fire Origin",
+      "href": "/fireorigin/#compare=answer&place=2&year=2021&type=2",
+      "description": "Compare cooking equipment with smoking materials and open flames in Ontario. Zoom in on the three reports that separated them, then see which led in 2019.",
+      "action": "Count the difference",
+      "alt": "Ontario recorded 1,067 residential fire reports for cooking equipment and 1,070 for smoking materials and open flames in 2021. Dots show the final 17 and 20 reports after 1,050 in each group.",
+      "title": "Which two groups were three fire reports apart?"
+    },
+    {
+      "id": "guestbook",
+      "group": "internet",
+      "kind": "compare",
+      "image": "guestbook.webp",
+      "project": "Browser Wars",
+      "href": "/browserwars/#button=shadow&view=answer",
+      "description": "Try a text shadow on a 2003 Mac browser and a 2011 Windows browser. Add rounded corners or a tilt and find the first month both could draw the design.",
+      "action": "Try the guestbook",
+      "alt": "On a pixel sunset, the guestbook button has shadowed lettering in Safari 1.1 and plain text in Internet Explorer 9.",
+      "title": "Could your old browser draw this guestbook button?"
+    },
+    {
+      "id": "missingyear",
+      "group": "arts",
+      "kind": "time",
+      "image": "missingyear.webp",
+      "project": "Word Timeline",
+      "href": "/wordtimeline/#issue=double&view=answer",
+      "description": "Find the missing year on a newspaper front page. Two pairs of words changed places in English books in the same year. Check the annual figures for both.",
+      "action": "Read the front page",
+      "alt": "The Word Gazette shows two changes in 1901. Toronto passed Montreal and telephone passed telegraph in English books. A table compares the annual figures with 1900.",
+      "title": "When did Toronto and the telephone take the lead?"
     }
   ]
 }
