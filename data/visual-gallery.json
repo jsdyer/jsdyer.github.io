@@ -19,6 +19,66 @@
   },
   "cards": [
     {
+      "id": "sunletter",
+      "group": "sky",
+      "kind": "model",
+      "href": "/sunletter/",
+      "image": "sunletter.webp",
+      "project": "Sun Letter",
+      "title": "Can the Sun spell NOVA?",
+      "description": "Try Halifax at 13:15 on Canada Day 2027. Move the clock ten minutes and the two patterns slip more than 4 mm apart. Pick your own word and print the card and film.",
+      "action": "Move the shadow",
+      "alt": "NOVA appears between two aligned crosses in the shadow preview for Halifax at 13:15 on July 1, 2027."
+    },
+    {
+      "id": "ferrywindow",
+      "group": "travel",
+      "kind": "map",
+      "href": "/ferrywindow/#crossing",
+      "image": "ferrywindow.webp",
+      "project": "Ferry Window",
+      "title": "Which ferry window faces the old warehouses?",
+      "description": "Start in Halifax and watch for the peaked roofs just past the terminal. Switch windows to look for Georges Island, then make subtitles for your own crossing video.",
+      "action": "Choose a window",
+      "alt": "The left window on the way to Alderney shows five numbered landmarks, starting with the peaked roofs of Historic Properties."
+    },
+    {
+      "id": "blinklog",
+      "group": "internet",
+      "kind": "time",
+      "href": "/blinklog/#demo",
+      "image": "blinklog.webp",
+      "project": "Blink Log",
+      "title": "Which modem light went dark first?",
+      "description": "Stop the simulated outage at 3.8 seconds. The fibre light is out, but the Internet light is still on. Open a steady video of your own and track up to three lights.",
+      "action": "Replay the outage",
+      "alt": "Three brightness traces show steady power, fibre dimming at 3.2 seconds and Internet dimming at 4.7 seconds."
+    },
+    {
+      "id": "printproof",
+      "group": "arts",
+      "kind": "model",
+      "href": "/printproof/",
+      "image": "printproof.webp",
+      "project": "Print Proof",
+      "title": "How much of your photo gets cut off?",
+      "description": "Order one lighthouse test print. The numbered bars show where the lab trimmed each edge. Enter those readings to leave room around your next photo.",
+      "action": "Make a test print",
+      "alt": "A landscape 4 × 6 inch test chart surrounds a lighthouse and sailboats with stepped millimetre marks on all four edges."
+    },
+    {
+      "id": "thatone",
+      "group": "internet",
+      "kind": "model",
+      "href": "/thatone/",
+      "image": "thatone.webp",
+      "project": "That One",
+      "title": "Which jar did you mean?",
+      "description": "Two jars of cherry jam, or berry if cherry is gone. Try Sold out on the practice shelf, then mark a photo of your own and invite someone to choose with you.",
+      "action": "Pick a backup",
+      "alt": "A six-jar shelf has a red A × 2 on Cherry and a blue B on Berry. The controls let the shopper report a sold-out item."
+    },
+    {
       "id": "garry-footsteps",
       "group": "maps",
       "kind": "map",

@@ -585,6 +585,12 @@
     ]
   },
   {
+    "repo": "jsdyer/blinklog",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/blockedorgone",
     "branch": "main",
     "workflows": [
@@ -2280,6 +2286,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/ferrywindow",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/filingdelta",
@@ -5006,6 +5018,12 @@
     ]
   },
   {
+    "repo": "jsdyer/printproof",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/prizepaths",
     "branch": "main",
     "workflows": [
@@ -6513,6 +6531,12 @@
     ]
   },
   {
+    "repo": "jsdyer/sunletter",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/sunshineledger",
     "branch": "main",
     "workflows": [
@@ -6651,6 +6675,12 @@
   },
   {
     "repo": "jsdyer/tfsaroom",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/thatone",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

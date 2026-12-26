@@ -19,6 +19,9 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'ferrywindow': ('CoolCode illustration. Route and scheduled crossing time from Halifax Regional Municipality '
+                    'under the <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>. '
+                    'Warehouse history from <a href="https://www.historicproperties.ca/history">Historic Properties</a>.'),
     'rosie-century': ('Government of Ontario, <a href="https://data.ontario.ca/dataset/ontario-top-baby-names-female">Ontario top baby names, female</a>, 1924 and 2024. '
                       'Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.'),
     'frozen-berries': ('Statistics Canada, customs imports by country of origin, <a href="https://open.canada.ca/data/en/dataset/b1126a07-fd85-4d56-8395-143aba1747a4">2022</a> and '
@@ -247,6 +250,11 @@ FULL_NOTICES = {
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
 PREVIEW_CREDITS = {
+    'blinklog': 'Simulated outage. The light timings alone cannot establish a cause.',
+    'sunletter': ('CoolCode shadow model using <a href="https://aa.usno.navy.mil/faq/sun_approx">US Naval Observatory equations</a> '
+                  'and <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA’s refraction correction</a>.'),
+    'printproof': 'CoolCode test chart. The amount trimmed depends on the printer and order settings.',
+    'thatone': 'Illustrated practice shelf with fictional products and prices.',
     'tansley': 'Adapted from Ville de Montréal, <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-toponymes">Répertoire historique des toponymes</a>, entry 2138, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Illustrated sign and English summary by CoolCode.',
     'eightprints': 'Original illustrations based on the Sun 660 and Polaroid’s explanation of eight-sheet film packs. Prices are editable examples.',
     'liftgap': 'Ontario Technical Standards and Safety Authority, elevator outage records. Two reports from 45 Railroad St in Brampton.',

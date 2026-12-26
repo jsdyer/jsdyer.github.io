@@ -38104,5 +38104,167 @@
       "format": "JSON"
     },
     "task_label": "Can two annual reports give different totals for the same year?"
+  },
+  {
+    "id": "blinklog",
+    "title": "Blink Log",
+    "description": "Measure flashing lights in a video, compare up to three signals and save a timeline.",
+    "category": "field-kit",
+    "tags": [
+      "modem",
+      "LED",
+      "lighthouse",
+      "timing",
+      "video",
+      "blink",
+      "signal",
+      "flash",
+      "lightkeeper",
+      "diagnostic",
+      "CSV"
+    ],
+    "icon": "activity",
+    "url": "/blinklog/",
+    "source": "https://github.com/jsdyer/blinklog",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Sample video brightness on your device. Compare the timing with Canadian Coast Guard records from Lightkeeper."
+    },
+    "task_label": "Measure flashing lights in a video",
+    "sync_manifest": true,
+    "install_url": "https://github.com/jsdyer/blinklog/tree/main/recorder",
+    "requirements": "Python 3.11+, OpenCV and a webcam or local video",
+    "readme": {
+      "note": "In the simulated outage, fibre dims at 3.2 seconds and Internet follows at 4.7. Select the Peggy’s Cove example and load Lightkeeper to see other Canadian lights with similar timing. Neither a cause nor an identity can be inferred from timing alone."
+    }
+  },
+  {
+    "id": "ferrywindow",
+    "title": "Ferry Window",
+    "description": "Pick a side of the Alderney ferry to spot Halifax Harbour landmarks. Follow along offline or make subtitles for your crossing video.",
+    "category": "places",
+    "tags": [
+      "Halifax",
+      "Dartmouth",
+      "Alderney",
+      "ferry",
+      "Nova Scotia",
+      "landmarks",
+      "offline",
+      "video subtitles",
+      "harbour",
+      "GPS",
+      "SRT"
+    ],
+    "icon": "anchor",
+    "url": "/ferrywindow/",
+    "source": "https://github.com/jsdyer/ferrywindow",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Halifax Transit supplies the route endpoints and scheduled duration. Local museums, Parks Canada and waterfront groups document the sights."
+    },
+    "task_label": "Halifax–Dartmouth ferry window guide and subtitles",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Leave Halifax and choose the right window. Select Georges Island to find out what lies beneath the hill. On the return trip, switch to the left window to see the same shore in reverse. Enter your full crossing video’s length to make subtitles, then adjust the cue times to match the footage."
+    }
+  },
+  {
+    "id": "printproof",
+    "title": "Print Proof",
+    "description": "Measure how much a photo lab trims from each edge. Print a test JPEG, preview the crop and save padded copies of your photos.",
+    "category": "field-kit",
+    "tags": [
+      "photography",
+      "printing",
+      "photo lab",
+      "borderless",
+      "crop",
+      "JPEG",
+      "calibration",
+      "4x6",
+      "padding",
+      "batch"
+    ],
+    "icon": "camera",
+    "url": "/printproof/",
+    "source": "https://github.com/jsdyer/printproof",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your measurements and photos stay in the browser. Save a lab preset on this device if you choose."
+    },
+    "task_label": "Photo lab crop test and print padding",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Order the test JPEG with your usual print settings. If the first whole bar at the top is 3, enter 3 mm there. Try the sample trim on a 4 × 6 print. Centred fill could lose 6.6% of the sample picture. Switch to Padded to preview the full frame with an extra millimetre of room on each side."
+    }
+  },
+  {
+    "id": "thatone",
+    "title": "That One",
+    "description": "Mark the exact item in a photo, pick a backup and send your choice to someone else.",
+    "category": "projects",
+    "tags": [
+      "photo",
+      "choose",
+      "two phones",
+      "groceries",
+      "mark",
+      "shopping",
+      "annotations",
+      "sharing",
+      "pair"
+    ],
+    "icon": "messages-square",
+    "url": "/thatone/",
+    "source": "https://github.com/jsdyer/thatone",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Mark a picture on this device. An optional two-person session sends a reduced photo and selections through a relay."
+    },
+    "task_label": "Pick an item together in a photo",
+    "sync_manifest": true,
+    "install_url": "https://github.com/jsdyer/thatone#optional-self-hosted-relay",
+    "requirements": "Static web server for local use. Live sessions also require a Cloudflare Worker and a Durable Object.",
+    "readme": {
+      "note": "Tap First pick and choose a jar on the practice shelf. Set the quantity, select a backup and try Sold out. Save the marked picture or open a photo and invite someone to pick with you."
+    }
+  },
+  {
+    "id": "sunletter",
+    "title": "Sun Letter",
+    "description": "Turn a short word into a paper card that sunlight reveals at a time and place you choose.",
+    "category": "field-kit",
+    "tags": [
+      "sundial",
+      "sun position",
+      "shadow art",
+      "Halifax",
+      "printable template",
+      "transparency",
+      "optical illusion"
+    ],
+    "icon": "lightbulb",
+    "url": "/sunletter/",
+    "source": "https://github.com/jsdyer/sunletter",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your word, coordinates and local time drive a solar position calculation in the browser."
+    },
+    "task_label": "Print a hidden message revealed by sunlight",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try NOVA in Halifax at 13:15 local time on July 1, 2027. Its 101.2 mm walls put the shadow 40 mm from the film pattern. Move the preview ten minutes later to see about 4.37 mm of drift. Before folding anything, lay the film ink-side down and centre the crosses inside the rings to check that the two patterns reveal the word."
+    }
   }
 ]

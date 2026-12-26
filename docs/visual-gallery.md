@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Five tools to try
+
+Use a fresh Chromium tab with reduced motion. Each linked page opens the example pictured. Capture the complete component at the indicated viewport width and 1.25 device scale factor. Centre the result inside 700 × 430 pixels on the standard 720 × 450 canvas. Use the built-in examples without selecting a personal photo, starting a live invitation or requesting location.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| sunletter | 1110 | `.work` | Halifax, July 1, 2027 at 13:15 local time. NOVA aligned with both crosses. |
+| ferrywindow | 1110 | `#crossing` | Halifax to Alderney, left window at 00:00, Historic Properties selected. |
+| blinklog | 939 | `#demo` | Simulated modem outage paused at 3.8 seconds. Power and Internet bright, fibre dim. |
+| printproof | 923 | `.grid` | Unmeasured 4 × 6 inch landscape chart, 1800 × 1200 pixels at 300 ppi. |
+| thatone | 995 | `.board` | Practice shelf with Cherry × 2 and Berry as the backup. |
+
 ## Archive dates and download sizes
 
 Capture each section after loading the linked selection, with the default browser zoom. Scale the complete section to fit inside 700 × 430 and centre it on the 720 × 450 canvas.

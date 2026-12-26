@@ -7134,5 +7134,36 @@
       "Pets & print",
       "Small clues"
     ]
+  },
+  "make-and-test": {
+    "title": "Make & Test",
+    "intro": "Use a phone, a printer or a spare webcam to try a hands-on experiment. Start with a sample and take home a photo, a timing log, subtitles or a printable design.",
+    "tasks": [
+      {
+        "tool": "blinklog",
+        "label": "What blinked first on the modem?",
+        "help": "Play the simulated outage. Scrub to 3.8 seconds and see which light went dark first. Try your own clip, then compare the two lights at Peggy’s Cove with the Canadian Coast Guard list."
+      },
+      {
+        "tool": "ferrywindow",
+        "label": "Which window faces Georges Island?",
+        "help": "Start in Halifax and take the right window. Find the island, turn the boat around and look for it on the way back. Save a set of subtitles for a video of your crossing."
+      },
+      {
+        "tool": "printproof",
+        "label": "Will the lab trim the top of your photo?",
+        "help": "Order a numbered test print. Enter the first whole bar on each edge to preview the crop. Switch to Padded and check whether your whole photo fits."
+      },
+      {
+        "tool": "thatone",
+        "label": "Can you point to the right jar?",
+        "help": "Choose two jars of cherry jam and a backup. Press Sold out to see which one to bring home. Save the marked picture, or share a private invitation with one person."
+      },
+      {
+        "tool": "sunletter",
+        "label": "Can sunlight reveal a secret word?",
+        "help": "Try NOVA in Halifax on Canada Day 2027. Move the clock ten minutes past 1:15 p.m. to see the shadow shift, then print your own design or try the indoor alignment test."
+      }
+    ]
   }
 }
