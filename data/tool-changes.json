@@ -214,8 +214,8 @@
   },
   "blinklog": {
     "date": "2026-12-26",
-    "path": "recorder/blink.py",
-    "url": "https://github.com/jsdyer/blinklog/commit/25b3ab4b267ca7db3dff9fa4d1a81911b1311d92"
+    "path": "common-pages/hum.html",
+    "url": "https://github.com/jsdyer/blinklog/commit/4298d914bcc9a94793a9e35a6f9aa78544356fd9"
   },
   "blockedorgone": {
     "date": "2026-12-23",
@@ -615,9 +615,9 @@
     "url": "https://github.com/jsdyer/daybudget/commit/63a8168d7e3d42dcb9565a411deecc190da3de89"
   },
   "decadebox": {
-    "date": "2026-12-18",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/decadebox/commit/708332777a6c123bd869afabd7c1bcd64a3a0a67"
+    "date": "2026-12-26",
+    "path": "common-pages/date-the-tape.html",
+    "url": "https://github.com/jsdyer/decadebox/commit/334ba62dfea08187dd45b8584707ad240bc79cc2"
   },
   "defencebench": {
     "date": "2026-12-24",
@@ -703,6 +703,7 @@
   "documenttrail": {
     "date": "2026-12-21",
     "path": "scripts/collect.py",
+    "through": "9e45b3f8893b90f3efa9f448603973c5922540e8",
     "url": "https://github.com/jsdyer/documenttrail/commit/b0be740f5eeedec57a8c8b8b0cdb5435ef620c46"
   },
   "domain-biography": {
@@ -1520,8 +1521,8 @@
   },
   "observatory": {
     "date": "2026-12-26",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/observatory/commit/be24f361a572d2f9591c07f117f0c57cdfca0ace"
+    "path": "web/index.html",
+    "url": "https://github.com/jsdyer/observatory/commit/d55c7edf78b9a6cf4141bc41b8feab1dbd49cf2d"
   },
   "observatoryatlas": {
     "date": "2026-12-18",
@@ -2047,8 +2048,8 @@
   },
   "robotwatch": {
     "date": "2026-12-26",
-    "path": "web/field-cases.css",
-    "url": "https://github.com/jsdyer/robotwatch/commit/1a453683a704061f28528d92433bf6d0e5f53c57"
+    "path": "scripts/pattern_pages.py",
+    "url": "https://github.com/jsdyer/robotwatch/commit/7485e55d6ae36abbc7002b6e6ac8514032899fc7"
   },
   "routearchaeologist": {
     "date": "2026-12-12",
@@ -2091,9 +2092,9 @@
     "url": "https://github.com/jsdyer/saraatlas/commit/37954a5b9853fbfb2d520c7bd6072235ee1b57b5"
   },
   "satpasses": {
-    "date": "2026-12-24",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/satpasses/commit/b811c3f28a9033302db8b54ced6a66874eee0807"
+    "date": "2026-12-26",
+    "path": "web/calendar.mjs",
+    "url": "https://github.com/jsdyer/satpasses/commit/0a0acc0a480f88e1c13d813db04edee68b46232c"
   },
   "scamtrace": {
     "date": "2026-12-21",
@@ -2636,9 +2637,9 @@
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/819c8958935dfc346f2498a741d5d828089eae1d"
   },
   "weatherarchive": {
-    "date": "2026-12-25",
-    "path": "climate/climate.mjs",
-    "url": "https://github.com/jsdyer/weatherarchive/commit/75aeef3b5d45e98dce936650226fc61909ccd831"
+    "date": "2026-12-26",
+    "path": "index.html",
+    "url": "https://github.com/jsdyer/weatherarchive/commit/060c8cbcce6d2dd9bdd413c496d6a887e605e716"
   },
   "weatherwindow": {
     "date": "2026-12-12",

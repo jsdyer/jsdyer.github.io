@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-26T18:14:55Z",
+  "checked": "2026-12-26T21:29:40Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-26T18:14:55Z",
+      "ok": "2026-12-26T21:29:40Z",
       "failed": false
     }
   },
@@ -74,24 +74,50 @@
     {
       "id": "item-b022810fa0b03a1d09",
       "tool": "borderpulse",
-      "when": "2026-12-26T17:42:00Z",
+      "when": "2026-12-26T21:14:00Z",
       "kind": "Border wait reported",
-      "title": "Lacolle: Route 221 reported a 40-minute traveller wait",
-      "detail": "At 2026-12-26 12:42 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 195 saved numeric reports for 2026-12-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "title": "Lacolle: Route 221 reported a 90-minute traveller wait",
+      "detail": "At 2026-12-26 16:14 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 259 saved numeric reports for 2026-12-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-26#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
-      "weight": 2,
+      "weight": 4,
       "first": "2026-12-26T18:14:55Z"
+    },
+    {
+      "id": "item-78c83a2d2654978e00",
+      "tool": "nasa",
+      "when": "2026-12-26T21:01:00Z",
+      "kind": "Calculated close approach",
+      "title": "2009 DT10 · 29,079,940 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 75.62 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-26 snapshot.",
+      "url": "/nasa/?capture=2026-12-26#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3448069",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-26T21:29:40Z"
+    },
+    {
+      "id": "item-51693665f4fad537c3",
+      "tool": "buoybench",
+      "when": "2026-12-26T19:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.7 m at Halibut Bank",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 0.80 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261226/WXO-DD/observations/swob-ml/marine/moored-buoys/20261226/4600146/2026-12-26-1905-4600146-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-26T21:29:40Z"
     },
     {
       "id": "item-b746843c18678ac349",
       "tool": "dockdiary",
-      "when": "2026-12-26T16:51:20Z",
+      "when": "2026-12-26T18:50:22Z",
       "kind": "Bike-share availability",
-      "title": "Toronto, ON · Mutual St / Shuter St went from 0 to 14 available bikes",
-      "detail": "Dec 26 at 10:51 EST · 0 bikes, 23 return spaces. Dec 26 at 11:51 EST · 14 bikes, 9 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=87993785b064793256d8c4d6a9330198#station-name",
+      "title": "Toronto, ON · Bleecker St / St James Ave went from 0 to 16 available bikes",
+      "detail": "Dec 26 at 12:52 EST · 0 bikes, 23 return spaces. Dec 26 at 13:50 EST · 16 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=8502630b8e52fcdf52b5ae7b28671f74#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-toronto",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
