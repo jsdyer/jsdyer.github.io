@@ -67,3 +67,13 @@ CREATE TABLE IF NOT EXISTS edge_behaviour_private (
   day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, previous_ms INTEGER NOT NULL,
   summary TEXT NOT NULL
 ) WITHOUT ROWID;
+
+-- Permanent signal series. An optional, partial first-day supplement contains
+-- only reduced counters observed before the live detector was installed.
+CREATE TABLE IF NOT EXISTS edge_pattern_days (
+  day TEXT PRIMARY KEY, supplement TEXT, published TEXT
+) WITHOUT ROWID;
+-- Independent editorial approvals, separate from private edge_case_evidence.
+CREATE TABLE IF NOT EXISTS edge_pattern_cases (
+  id TEXT PRIMARY KEY, day TEXT NOT NULL, reviewed TEXT NOT NULL
+) WITHOUT ROWID;

@@ -14888,7 +14888,7 @@
       }
     ],
     "readme": {
-      "note": "Try Sitemap gaps. Look for a crawler that reached at least 100 records outside a sitemap and none inside. Switch directories to see whether it made the same choices elsewhere."
+      "note": "Try Sitemap gaps to spot crawlers that reached pages outside a sitemap. Look for returning patterns across dates, then open a reviewed case to replay the evidence."
     },
     "task_label": "How can hundreds of IP addresses appear in a crawler burst?",
     "dataset": {
@@ -14943,7 +14943,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a crawler name and an end date. Trace repeat visits, redirects and feed checks across 14 UTC days. Open a flagged directory to compare its sitemap with the pages reached."
+      "note": "Choose Crawler case files to see which patterns returned across 14 UTC days. Select a day to inspect the reported names and follow a published case to its interactive replay."
     },
     "task_label": "How much work does a website do to check itself?",
     "dataset": {

@@ -2,6 +2,7 @@
 // ordinals survive a query. Unrecognised request strings never leave memory.
 import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
+import {watchPath} from './patterns.mjs';
 import {identify} from './studies.mjs';
 import {directories} from './directory-reference.mjs';
 
@@ -29,6 +30,7 @@ function add(bins,key,n) {
 
 export function ingest(record,rows,from,end) {
   const zero=Date.parse(record.day), names=new Map();
+  const patterns=record.patterns??={since:from,rules:{},blocks:{}};
   for(const {count:n,dimensions:d,avg,sum} of rows) {
     if(!(avg?.sampleInterval>=1))throw Error('Missing sample interval');
     if(avg.sampleInterval>1)record.sampled=true;
@@ -48,6 +50,7 @@ export function ingest(record,rows,from,end) {
     add(bot,'bytes',bytes);
     add(bot.status,code,n);
     if(redirects.has(code))add(bot,'redirects',n);
+    if(p==='/robots.txt' && (method==='GET'||method==='HEAD'))(patterns.rules[family]??={})[at]=1;
     const feed=feedPaths.get(p);
     if(feed && (method==='GET'||method==='HEAD'))add(bot.feeds[feed]??={},at,n);
     if(method!=='GET'||code!==200)continue;
@@ -55,6 +58,7 @@ export function ingest(record,rows,from,end) {
     add(bot.formats,format(p,record.version),n);
     const id=p.split('/',2)[1], dir=directories().get(id);
     const index=dir?.paths.get(p);
+    watchPath(patterns,family,at,id,p,index,n);
     if(index!==undefined) {
       const cells=bot.directories[id]??={};
       add(cells[index]??={},at,n);
