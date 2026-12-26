@@ -155,3 +155,17 @@ test('four-hour fallback, download grouping and safe redirect ranges, including 
     assert.equal(exact.redirectBand,undefined);
   }
 });
+
+test('protect a small residual without unnecessarily concealing the main page and data comparison',()=>{
+  const at=start+DAY/2;
+  for(const version of [1,2]) {
+    const record={version,day:dayOf(start),bots:{},additions:{}};
+    ingest(record,[item('/record/',at,130),item('/table.json',at,22),
+      item('/index.xml',at,25),item('/icon.svg',at,4)],launch,start+DAY);
+    const counts=project(record).bots[0].formats;
+    assert.equal(counts.html,130);
+    assert.equal(counts.json,22);
+    assert.equal(counts.xml,undefined);
+    assert.equal(counts.other,undefined);
+  }
+});

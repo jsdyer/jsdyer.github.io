@@ -8,7 +8,6 @@ import {directories} from './directory-reference.mjs';
 const minute=60000, hour=60*minute, first=Date.parse(FIRST);
 const feedPaths=new Map([['/latest/feed.xml','latest'],['/news/feed.xml','news'],['/field-notes/feed.xml','notes']]);
 const redirects=new Set([301,302,303,307,308]);
-const formats=['html','json','csv','xml','other','download'];
 const reviewed='961ae95ea4a7c48cd6578a1c5424c1b7fe24f8c957e10c1b144250842a239f68';
 const firstDay=dayOf(first);
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -166,7 +165,11 @@ export function project(record,yesterday) {
     if(success!==null) {
       // Keep the original five buckets for any v1 checkpoint already
       // under way when downloads were separated from other assets.
-      const categories=record.version>=2?formats:formats.slice(0,-1);
+      // If a second cell must be withheld, prefer an ancillary category.
+      // Keep page vs structured data comparable wherever that is safe.
+      const categories=record.version>=2
+        ? ['other','download','xml','csv','json','html']
+        : ['other','xml','csv','json','html'];
       partition(categories.map(key=>bot.formats[key]??0),success).forEach((n,i)=>{
         if(n!==null)out.formats[categories[i]]=n;
       });
