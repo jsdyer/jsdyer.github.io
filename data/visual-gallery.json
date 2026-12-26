@@ -31,18 +31,6 @@
       "alt": "Manitoba is selected on a map beside the three-step ghost story and two dates from the fort’s history."
     },
     {
-      "id": "sunflower-switch",
-      "group": "money",
-      "kind": "compare",
-      "href": "/prairiegrain/?seed=2024-2025#sunflowers",
-      "image": "sunflower-switch.webp",
-      "project": "Prairie Grain · Manitoba",
-      "title": "Winkler or Deloraine? Follow Manitoba’s sunflowers",
-      "description": "Winkler took 86.8% of Manitoba’s reported sunflower deliveries in 2024–25. How much of Winkler’s grain was sunflower? Switch to each station’s mix and watch the seeds change.",
-      "action": "Compare the sunflowers",
-      "alt": "In 2024–25 Winkler received 86.8% and Deloraine 6.6% of Manitoba’s reported sunflower deliveries at primary elevators. Dark seeds show rounded shares."
-    },
-    {
       "id": "tickercheck",
       "group": "money",
       "kind": "compare",
@@ -329,6 +317,18 @@
       "description": "A 30-minute research tow on July 20, 2020 brought up both. Switch to kilograms. Then try the 1993 tow where the herring and halibut entries weighed exactly the same.",
       "action": "Weigh the catch",
       "alt": "The July 2020 catch table reports 234 short-fin squid and 41 American lobsters. The piece-count bar is longer for squid."
+    },
+    {
+      "id": "sunflower-switch",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/prairiegrain/?seed=2024-2025#sunflowers",
+      "image": "sunflower-switch.webp",
+      "project": "Prairie Grain · Manitoba",
+      "title": "Winkler or Deloraine? Follow Manitoba’s sunflowers",
+      "description": "Winkler took 86.8% of Manitoba’s reported sunflower deliveries in 2024–25. How much of Winkler’s grain was sunflower? Switch to each station’s mix and watch the seeds change.",
+      "action": "Compare the sunflowers",
+      "alt": "In 2024–25 Winkler received 86.8% and Deloraine 6.6% of Manitoba’s reported sunflower deliveries at primary elevators. Dark seeds show rounded shares."
     },
     {
       "id": "spawn-width",
