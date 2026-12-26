@@ -318,6 +318,14 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
+            # A gallery card can lead to a directory feature with its own counter.
+            for feature in json.loads((ROOT / "data/unlisted-tools.json").read_text()):
+                if feature.get("parent") != "directory":
+                    continue
+                route = "/directory/" + feature["id"] + "/"
+                assert (ROOT / "dist" / route.strip("/") / "index.html").is_file()
+                assert "https://coolcode.ca" + route in routes
+                registered.add(route)
             for lesson in (ROOT / "topics/how-canada-works").glob("*/index.html"):
                 path = lesson.relative_to(ROOT)
                 assert (ROOT / "dist" / path).is_file()
@@ -339,7 +347,7 @@ def main():
             assert len(set(section_ids)) == len(section_ids)
             assert jump_ids == section_ids
             for href in hrefs:
-                assert href.split("#", 1)[0].split("?", 1)[0] in registered
+                assert href.split("#", 1)[0].split("?", 1)[0] in registered, href
             # With scripting disabled Chromium loads gallery images eagerly.
             # Decode every thumbnail without scrolling through hundreds of cards.
             print(f"Checking {len(hrefs)} gallery previews", flush=True)
