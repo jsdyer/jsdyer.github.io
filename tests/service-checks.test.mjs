@@ -88,7 +88,7 @@ async function sample(replies) {
     if (item instanceof Uint8Array) return new Response(item,{headers:cors});
     return Response.json(item,{headers:{'Access-Control-Allow-Origin':'https://coolcode.ca'}});
   }, {includeExternal:true});
-  return rows.filter(r => r.tool && r.id !== 'inspection');
+  return rows.filter(r => r.tool && r.id !== 'inspection' && new URL(r.url).origin !== 'https://coolcode.ca');
 }
 
 test('public samples accept usable records, including real zeroes and an overnight feed without vehicles', async () => {
@@ -119,6 +119,52 @@ test('a 200 can still fail because of browser access, damaged data, or stale obs
   assert.match(rows.find(r => r.id === 'represent').detail,/JSON/);
   assert.match(rows.find(r => r.id === 'research').detail,/5 MB/);
   assert.doesNotMatch(JSON.stringify(rows),/PRIVATE_BODY/);
+});
+
+test('scheduled project pages require working markup on a direct same-origin GET without CORS', async () => {
+  const pages = [
+    ['hum-hunt','blinklog','hum','../hunt/hum.mjs',['rise','band','bursts','levels']],
+    ['yarn-weather','weatherarchive','yarn-weather','./app.mjs',['location','year','fitted','day']],
+    ['same-sky','satpasses','same-sky','./sky.mjs',['object','instant','invite','calendar']],
+    ['date-the-tape','decadebox','date-the-tape','../studio/tape.mjs',['clues','opponent','tolerance','matrix']],
+    ['dial-a-day','decadebox','dial-a-day','../studio/dial.mjs',['digits','dial','call','memo']],
+  ];
+  const examples = new Map();
+  for (const [id,tool,path,modulePath,controls] of pages) {
+    const url = 'https://coolcode.ca/' + tool + '/' + path + '/';
+    const body = '<html><head><link rel="canonical" href="' + url + '">' +
+      '<script type="module" src="' + modulePath + '"></script></head><body>' +
+      controls.map(key => '<button id="' + key + '"></button>').join('') + '</body></html>';
+    examples.set(url,{id,tool,body});
+  }
+  for (const [expected, change] of [
+    [true, body => body],
+    [false, body => body.replace('canonical','alternate')],
+    [false, body => body.replace('.mjs','.missing')],
+    [false, body => body.replace('id="','data-key="')],
+    [false, body => body.slice(0, -10)],
+    [false, () => '<html><body>PRIVATE_BODY</body></html>'],
+    [false, () => null],
+  ]) {
+    const rows = await runChecks(new AbortController().signal, async (url, init) => {
+      if (!examples.has(url)) return new Response('',{status:404});
+      assert.equal(init.credentials, 'omit');
+      assert.equal(init.method, 'GET');
+      assert.equal(init.redirect, 'error');
+      assert.equal(init.headers.Origin, undefined);
+      assert.match(init.headers['User-Agent'], /CoolCode-ServiceChecks/);
+      const body = change(examples.get(url).body);
+      return body === null ? Response.redirect('https://example.com/') : new Response(body);
+    }, {includeExternal:true, retryDelay:0});
+    for (const [url, {id,tool}] of examples) {
+      const row = rows.find(r => r.id === id);
+      assert.equal(row.url,url);
+      assert.equal(row.tool,tool);
+      assert.equal(row.ok,expected, id + ' ' + row.detail);
+      assert.doesNotMatch(row.detail,/PRIVATE_BODY/);
+    }
+    assert.equal(new Set(rows.map(r => r.id)).size,22);
+  }
 });
 
 test('history records first failures, changes and recoveries while keeping streaks and at most 100 events', () => {
@@ -160,7 +206,7 @@ test('a failed runner still produces a publishable report without response bodie
   assert.equal(readFileSync(output,'utf8'),'report=ready\n');
   const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
   assert.equal(report.ok,false);
-  assert.equal(report.events.length,17);
+  assert.equal(report.events.length,22);
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });
@@ -193,7 +239,7 @@ test('scheduled samples space out reads of a shared host and preserve the result
   assert.equal(started.filter(s=>s==='api.weather.gc.ca').length,1);
   assert.ok(started.includes('api.crossref.org'));
   const rows = await pending;
-  assert.equal(started.length,17);
+  assert.equal(started.length,22);
   assert.deepEqual(rows.filter(r=>new URL(r.url).host==='api.weather.gc.ca').map(r=>r.id),
     ['weather','climate','river']);
   assert.ok(rows.every(r=>r.status===429 && !r.ok));

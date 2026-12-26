@@ -57,6 +57,36 @@ function transitHeader(bytes) {
   return /^\d+\.\d+$/.test(version) && finite(timestamp) && Math.abs(Date.now() - timestamp * 1000) <= 30 * 60000;
 }
 
+// Check the actual project pages without loading scripts, counting a visit,
+// requesting an input file or executing an external lookup. A missing page
+// can return an HTTP 200 fallback with a perfectly valid CoolCode title.
+function projectPage(tool, slug, name, modulePath, controls, id = slug) {
+  const url = site + '/' + tool + '/' + slug + '/';
+  return {
+    id, tool, name, url, html:true,
+    expected:'Expected the canonical page, application controls and module for ' + name,
+    valid(body) {
+      return body.includes('rel="canonical" href="' + url + '"') &&
+        body.includes('type="module" src="' + modulePath + '"') &&
+        controls.every(key => body.includes('id="' + key + '"')) &&
+        body.includes('</body>') && body.includes('</html>');
+    },
+  };
+}
+
+const projectChecks = [
+  projectPage('blinklog', 'hum', 'Blink Log · Hum Hunt', '../hunt/hum.mjs',
+    ['rise', 'band', 'bursts', 'levels'], 'hum-hunt'),
+  projectPage('weatherarchive', 'yarn-weather', 'Weather Archive · Yarn Weather', './app.mjs',
+    ['location', 'year', 'fitted', 'day']),
+  projectPage('satpasses', 'same-sky', 'Satellite Pass · Same Sky', './sky.mjs',
+    ['object', 'instant', 'invite', 'calendar']),
+  projectPage('decadebox', 'date-the-tape', 'Decade Box · Date the Tape', '../studio/tape.mjs',
+    ['clues', 'opponent', 'tolerance', 'matrix']),
+  projectPage('decadebox', 'dial-a-day', 'Decade Box · Dial a Day', '../studio/dial.mjs',
+    ['digits', 'dial', 'call', 'memo']),
+];
+
 const lookupChecks = [
   {
     id:'domain-archive', tool:'domain-biography', name:'Domain Biography · CIRA homepage captures',
@@ -195,21 +225,23 @@ function networkReason(error) {
 }
 
 export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000, originSpacing = 0} = {}) {
-  const selected = includeExternal ? [...checks, ...lookupChecks] : checks;
-  async function attempt({id, tool = null, name, url, valid, expected, binary, seconds = 25}) {
+  const selected = includeExternal ? [...checks, ...lookupChecks, ...projectChecks] : checks;
+  async function attempt({id, tool = null, name, url, valid, expected, binary, html, seconds = 25}) {
     const start = performance.now();
     const timeout = AbortSignal.timeout((tool ? seconds : 12) * 1000);
     let status = null, detail;
     try {
       // Node's fetch has no browser CORS enforcement. Ask for the public site's
       // origin and check the returned permission explicitly on cross-origin reads.
-      const headers = tool ? {Origin:site, 'User-Agent':'CoolCode-ServiceChecks/1.0 (+https://coolcode.ca/about/)'} : {};
+      const crossOriginLookup = tool && new URL(url).origin !== site;
+      const headers = tool ? {'User-Agent':'CoolCode-ServiceChecks/1.0 (+https://coolcode.ca/about/)'} : {};
+      if (crossOriginLookup) headers.Origin = site;
       if(includeExternal && url.startsWith(SERVICE+'/api/'))headers['X-CoolCode-Sample']='service-check';
       const response = await request(url, {signal: AbortSignal.any([timeout, signal]), method:'GET', headers,
         credentials:'omit', redirect:'error', cache:'no-store', referrerPolicy:'no-referrer'});
       status = response.status;
       if (!response.ok) detail = 'HTTP ' + status;
-      else if (tool && !['*',site].includes(response.headers.get('Access-Control-Allow-Origin'))) {
+      else if (crossOriginLookup && !['*',site].includes(response.headers.get('Access-Control-Allow-Origin'))) {
         detail = 'Browser access missing for coolcode.ca (CORS)';
       }
       if (detail) await response.body?.cancel();
@@ -222,7 +254,8 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
         if (!bytes) detail = 'Response exceeded 5 MB';
         else {
           let payload = bytes;
-          if (!binary) {
+          if (html) payload = new TextDecoder().decode(bytes);
+          else if (!binary) {
             try { payload = JSON.parse(new TextDecoder().decode(bytes)); }
             catch { detail = 'Expected JSON but could not read it'; }
           }

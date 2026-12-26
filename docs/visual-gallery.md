@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Make & Test in existing tools
+
+Capture the populated panels on the routes in `data/visual-gallery.json`. Keep the 720 × 450 pixel frame and retain the full source notes for previews using published records. The ISS example is a dated prediction. The two sites and the shared duration are more useful than a fixed date when refreshing it.
+
+| Card | Component | Selection |
+| --- | --- | --- |
+| datethetape | Tape A, `#studio` | Pick TV sports and Radio. Two possible dates remain on the 1995 calendar. |
+| samesky | `#overlap` | ISS from Halifax and St. John’s, time slider midway through the pass. The December 28, 2026 example has 277 seconds in common. |
+| yarnweather | `.spread` | Width 1120, Toronto 1995, five sample yarn colours, Fitted selected and September 16 marked. |
+| humhunt | `.meter` | Simulated ceiling hum, first peak selected. Five bursts repeat every 54 seconds. |
+| dialaday | `#studio .panels` | Toronto station 6158350 on July 23, 1995. Enter 072395 and choose Call date. |
+
 ## Five tools to try
 
 Use a fresh Chromium tab with reduced motion. Each linked page opens the example pictured. Capture the complete component at the indicated viewport width and 1.25 device scale factor. Centre the result inside 700 × 430 pixels on the standard 720 × 450 canvas. Use the built-in examples without selecting a personal photo, starting a live invitation or requesting location.

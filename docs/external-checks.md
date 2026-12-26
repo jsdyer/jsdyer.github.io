@@ -4,13 +4,39 @@ Open [Admin → Service status](https://coolcode.ca/admin/#services) for the lat
 
 [CoolCode service checks](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml) requests one public example per check at minute 37 each hour, on relevant changes to main and on manual runs. GitHub can delay or skip a run. Loading Admin reads the saved report. Its separate browser check repeats only the four site checks, so opening the dashboard does not spend third-party lookup quotas.
 
-The monitor staggers the first requests to the same external host by 1.2 seconds. This spaces out the Halifax weather, climate and river requests to api.weather.gc.ca. Elapsed time excludes this initial delay. If two or more checks on a host get no HTTP response during the same run, the dashboard groups them and keeps each result visible. A shared host alone cannot locate the fault.
+The monitor staggers scheduled tool requests to the same host by 1.2 seconds, except for the shared Worker. This spaces out the Halifax weather, climate and river requests to api.weather.gc.ca. Elapsed time excludes this initial delay. If two or more checks on a host get no HTTP response during the same run, the dashboard groups them and keeps each result visible. A shared host alone cannot locate the fault.
 
 If a scheduled request fails before receiving an HTTP response, the runner waits two seconds and retries once. The result shows both attempts and uses the final outcome for the streak. HTTP failures, rate limits and invalid data are reported immediately. A connection failure is specific to the runner’s network until independently confirmed.
 
 ## What the runner tests
 
-The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1. The thirteen lookups below also send the production origin and check whether the response permits an anonymous read from `https://coolcode.ca`. A successful HTTP status alone is insufficient.
+The scheduled run includes 22 checks. The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1.
+
+### Five project pages
+
+The runner requests each public page directly. Each page must return its own canonical URL, application module reference, four control or result IDs and closing document tags. This catches a missing project page even if the host serves a fallback with HTTP 200. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
+
+| Service check ID | Page | Parent tool ID | Required controls or results |
+| --- | --- | --- | --- |
+| `hum-hunt` | [Hum Hunt](https://coolcode.ca/blinklog/hum/) | `blinklog` | Rise, band, bursts and level export |
+| `yarn-weather` | [Yarn Weather](https://coolcode.ca/weatherarchive/yarn-weather/) | `weatherarchive` | Location, year, fitted pattern and day |
+| `same-sky` | [Same Sky](https://coolcode.ca/satpasses/same-sky/) | `satpasses` | Satellite, instant, invitation and calendar |
+| `date-the-tape` | [Date the Tape](https://coolcode.ca/decadebox/date-the-tape/) | `decadebox` | Clues, opponent, temperature tolerance and date matrix |
+| `dial-a-day` | [Dial a Day](https://coolcode.ca/decadebox/dial-a-day/) | `decadebox` | Digits, dial, call and voice memo |
+
+The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `projectChecks`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#five-project-pages-in-the-hourly-report) reads the resulting sample report.
+
+The separate [browser tasks](data-integrity.md) exercise all five examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
+
+```sh
+python3 scripts/replay_litmus.py --tool blinklog --tool weatherarchive --tool satpasses --tool decadebox
+```
+
+The browser report and traffic totals use the four parent IDs. The hourly checks above keep separate histories for all five pages.
+
+### Thirteen public lookups
+
+These requests send the production origin and check whether the response permits an anonymous read from `https://coolcode.ca`. A successful HTTP status alone is insufficient.
 
 | Tool | Sample and required evidence |
 | --- | --- |
@@ -28,7 +54,7 @@ The four site checks look for homepage markup, readable catalogue entries, the s
 | Research Ledger | Crossref must supply a work title and DOI. |
 | Wiki Trails | Wikipedia must return a titled article with coordinates near the public Halifax example. |
 
-The runner uses fixed GET requests without credentials. It rejects redirects and limits lookup bodies to 5 MB. Site requests have 12 seconds, ordinary lookups 25 seconds, Halifax Next 35 seconds and Inspection Trail 40 seconds. The public report contains sample URLs, timing, status and fixed diagnostic messages. It contains no visitor data, returned records, response headers or exception text. A scheduled request to the Worker can itself contribute to Worker error counts.
+The runner uses fixed GET requests without credentials. It rejects redirects and limits project pages and lookup bodies to 5 MB each. Site requests have 12 seconds, project pages and ordinary lookups 25 seconds, Halifax Next 35 seconds and Inspection Trail 40 seconds. The public report contains sample URLs, timing, status and fixed diagnostic messages. It contains no visitor data, returned records, response headers or exception text. A scheduled request to the Worker can itself contribute to Worker error counts.
 
 These are samples from one network. A provider can block a runner, change a sample record or serve cached data. A passing result cannot guarantee a browser's content policy, preflight, rendering, secondary provider, every query or every minute between checks. Historical examples check continued access to known data. The separate collector report tracks saved dataset refreshes.
 

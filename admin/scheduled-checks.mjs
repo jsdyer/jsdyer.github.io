@@ -49,6 +49,7 @@ export function sampleRoute(row) {
   if (!row.tool) return 'Site check';
   try {
     const url = new URL(row.url);
+    if (url.origin === 'https://coolcode.ca' && !url.username && !url.password) return 'CoolCode page';
     if (url.protocol === 'https:') return url.origin === new URL(SERVICE).origin ?
       'Via shared Worker' : 'Outside shared Worker';
   } catch { /* Older reports may omit the source URL. */ }

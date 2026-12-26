@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-25",
+  "modified": "2026-12-26",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -18,6 +18,66 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "datethetape",
+      "group": "arts",
+      "kind": "time",
+      "href": "/decadebox/date-the-tape/",
+      "image": "datethetape.webp",
+      "project": "Date the Tape",
+      "title": "Which Sunday was on the tape?",
+      "description": "In 1995 the Blue Jays lost 6–4 six times. Use a radio countdown and the Toronto weather report to narrow the dates on a fictional home movie.",
+      "action": "Test the clues",
+      "alt": "The Tape A calendar shows two possible days after the Toronto score and the number one single are selected."
+    },
+    {
+      "id": "samesky",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/satpasses/same-sky/",
+      "image": "samesky.webp",
+      "project": "Same Sky",
+      "title": "Can two cities watch the ISS together?",
+      "description": "Pair Halifax with St. John’s. Slide through a shared pass and compare where each person needs to look at the same instant. Save the overlap to a calendar.",
+      "action": "Compare the skies",
+      "alt": "Paired sky charts for Halifax and St. John’s show the same ISS pass, with 4 minutes and 37 seconds of shared viewing in this example."
+    },
+    {
+      "id": "yarnweather",
+      "group": "arts",
+      "kind": "model",
+      "href": "/weatherarchive/yarn-weather/",
+      "image": "yarnweather.webp",
+      "project": "Yarn Weather",
+      "title": "Will the yarn last the whole year?",
+      "description": "Knit Toronto’s 1995 weather one day at a time. Honey runs short on September 16. Move 76 rows to other colours by adjusting the temperature ranges, then print the pattern.",
+      "action": "Fit the blanket",
+      "alt": "A striped blanket marks September 16, row 259. All 365 Toronto days fit the five yarn colours after adjusting the ranges."
+    },
+    {
+      "id": "humhunt",
+      "group": "internet",
+      "kind": "time",
+      "href": "/blinklog/hum/",
+      "image": "humhunt.webp",
+      "project": "Hum Hunt",
+      "title": "When will that hum start again?",
+      "description": "Five bursts, four gaps. Listen to a simulated bedroom hum, then compare the intervals with a recording from your own room. The audio stays on your device.",
+      "action": "Hear the pattern",
+      "alt": "Five peaks in a simulated ceiling hum repeat every 54 seconds. The next burst is predicted 4 minutes and 36 seconds into the recording."
+    },
+    {
+      "id": "dialaday",
+      "group": "arts",
+      "kind": "time",
+      "href": "/decadebox/dial-a-day/",
+      "image": "dialaday.webp",
+      "project": "Dial a Day",
+      "title": "What did your birthday sound like in 1995?",
+      "description": "Dial 072395 for a July 23 bulletin. Hear the local high, Canada’s chart leader and the baseball scores. Try another date and save the spoken bulletin as a WAV.",
+      "action": "Call a date",
+      "alt": "A rotary dial reads 072395 beside a Toronto bulletin for July 23, 1995."
+    },
     {
       "id": "sunletter",
       "group": "sky",

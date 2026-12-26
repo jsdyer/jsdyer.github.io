@@ -340,7 +340,7 @@ def bricktimeline(page, expect):
 
 
 def decadebox(page, expect):
-    """Compare Canada Day 1995 at Vancouver and Halifax airports, then turn the calendar to the next Saturday."""
+    """Compare Canada Day 1995 at Vancouver and Halifax airports, then solve Tape A and hear the matching date."""
     high = page.locator("#high")
     artist = page.locator("#artist")
     expect(artist).to_contain_text("Bryan Adams")
@@ -369,6 +369,19 @@ def decadebox(page, expect):
     expect(page.locator("#timer")).to_have_text("13 min 20 s")
     expect(page.locator("#bookmark")).to_have_attribute(
         "href", re.compile(r"#date=1995-07-08&station=8202250&kb=1440&bps=14400&"))
+
+    page.locator('a[href$="date-the-tape/"]').first.click()
+    for i, remaining in enumerate([6, 2, 2, 1]):
+        page.locator(".clue").nth(i).click()
+        expect(page.locator("#matrix .yes, #matrix .last")).to_have_count(remaining)
+    page.locator("#solution a").click()
+    expect(page.locator("#digits")).to_have_value("072395")
+    expect(page.locator("#station")).to_have_value("6158350")
+    expect(page.locator("#script")).to_contain_text("28.1°C")
+    page.click("#call")
+    page.wait_for_function('document.getElementById("voice").duration > 5', timeout=15000)
+    page.click("#hang")
+    expect(page.locator("#voice")).to_be_hidden()
 
 
 def hardwarebench(page, expect):
@@ -789,7 +802,7 @@ def auroratrace(page, expect):
 
 
 def satpasses(page, expect):
-    """Replay an ISS radio pass over Surrey and compare approaching and receding Doppler shifts."""
+    """Replay an ISS radio pass over Surrey and compare shared visibility from Halifax and St. John’s."""
     page.locator(".try-radio").click()
     expect(page.locator("#place")).to_have_value("surrey")
     expect(page.locator("#radio-mode")).to_be_checked()
@@ -806,6 +819,23 @@ def satpasses(page, expect):
             shifts.append(float(value.inner_text().split()[1].replace("−", "-")))
         # Both readouts round to 0.01 kHz. Use the same range rate at each frequency.
         assert abs(shifts[1] - shifts[0] * 437.8 / 145.8) < 0.021
+
+    page.locator('a[href$="same-sky/"]').first.click()
+    expect(page.locator("#results")).to_be_visible(timeout=20000)
+    expect(page.locator("#a")).to_have_value("halifax")
+    expect(page.locator("#b")).to_have_value("st-johns")
+    if page.is_visible("#overlap"):
+        before = page.locator("#utc").inner_text()
+        page.click("#last")
+        expect(page.locator("#utc")).not_to_have_text(before)
+        expect(page.locator("#calendar")).to_be_enabled()
+    else:
+        # Some 14-day predictions genuinely have no simultaneous viewing window.
+        expect(page.locator("#separate .panel")).to_have_count(2)
+        expect(page.locator("#calendar")).to_be_hidden()
+    page.select_option("#a", "st-johns")
+    page.click("#go")
+    expect(page.locator("#message")).to_contain_text("different observing sites")
 
 
 def breaches(page, expect):
@@ -2300,7 +2330,35 @@ def rfctrail(page, expect):
     expect(page.locator("#links a").first).to_have_attribute("href", "https://www.rfc-editor.org/rfc/rfc9110.html")
 
 
-CASES = {"gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
+def blinklog(page, expect):
+    """Time a simulated hum, exclude a burst, then switch to seven-second chirps."""
+    page.locator('.hum-card a[href$="hum/"]').click()
+    expect(page.locator("#period")).to_have_text("Every 54 s")
+    expect(page.locator("#bursts tr")).to_have_count(5)
+    expect(page.locator("#next")).to_have_text("04:36")
+    page.locator("#bursts input").nth(2).uncheck()
+    expect(page.locator("#period")).to_have_text("Uneven gaps")
+    page.get_by_role("button", name="Quick chirps").click()
+    expect(page.locator("#period")).to_have_text("Every 7 s")
+    expect(page.locator("#next")).to_have_text("00:44")
+
+
+def weatherarchive(page, expect):
+    """Compare saved 1995 blanket patterns for Toronto and Halifax and inspect a December row."""
+    page.locator('a[href$="yarn-weather/"]:visible').first.click()
+    expect(page.locator("#explain")).to_contain_text("76 rows")
+    expect(page.locator("#info")).to_contain_text("September 16")
+    page.click("#initial")
+    expect(page.locator("#totalsTitle")).to_have_text("Original pattern")
+    page.click("#fitted")
+    page.locator("#day").press("End")
+    expect(page.locator("#info")).to_contain_text("December 31")
+    page.click('[data-id="8202250"]')
+    expect(page.locator("#explain")).to_contain_text("133 rows")
+
+
+CASES = {"blinklog": blinklog, "weatherarchive": weatherarchive,
+         "gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
          "beachsheet": beachsheet,
          "warningreplay": warningreplay,
          "bankrates": bankrates, "fxreceipt": fxreceipt,

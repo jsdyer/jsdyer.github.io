@@ -66,6 +66,21 @@ class ServiceChecks(unittest.TestCase):
                 self.assertEqual(report['targets'][0]['status'], 'current')
                 self.assertEqual(http.writes, [])
 
+    def test_sibling_pages_share_a_tool_but_keep_separate_service_results(self):
+        public = feed(ok=False)
+        public['checks'] = [
+            dict(id='date-the-tape', tool='decadebox', ok=True, status=200, consecutive=3),
+            dict(id='dial-a-day', tool='decadebox', ok=False, status=200, consecutive=1),
+        ]
+        http = Fake(runs=[completed(created=w.stamp(NOW))], public=public)
+        report = w.run(monitored(), {}, http, NOW, apply=True)
+        summary = report['service_checks']
+        self.assertEqual(summary['total'], 2)
+        self.assertEqual(summary['failed'], [dict(id='dial-a-day', http_status=200, consecutive=1)])
+        self.assertEqual(report['service_errors'], 1)
+        self.assertEqual(report['watchdog_health'], 'healthy')
+        self.assertFalse(http.writes)
+
     def test_freshness_boundary_and_recovery(self):
         state = {}
         for age, expected in ((7201, 'stale'), (7200, 'passed'), (-301, 'invalid'), (0, 'passed')):

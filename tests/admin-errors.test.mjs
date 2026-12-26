@@ -33,6 +33,7 @@ test('hourly examples distinguish external lookups from Worker routes and site c
   assert.equal(sampleRoute({tool:'inspectiontrail',url:SERVICE+'/api/inspectiontrail/search'}),'Via shared Worker');
   assert.equal(sampleRoute({tool:'nightfinder',url:'https://api.open-meteo.com/'}),'Outside shared Worker');
   assert.equal(sampleRoute({tool:null,url:SERVICE+'/health'}),'Site check');
+  assert.equal(sampleRoute({tool:'blinklog',url:'https://coolcode.ca/blinklog/hum/'}),'CoolCode page');
   assert.equal(sampleRoute({tool:'unknown'}),'Tool check');
 });
 

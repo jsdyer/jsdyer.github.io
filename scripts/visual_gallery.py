@@ -249,7 +249,23 @@ FULL_NOTICES = {
                      'Retrosheet. Interested parties may contact Retrosheet at '
                      '"<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".',
 }
+# These subpages reuse the same 1995 scores, RPM listings and Toronto observations.
+DECADE_NOTICE = (
+    FULL_NOTICES['ballparkdiary'] + ' RPM chart credits adapted from '
+    '<a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">Wikipedia contributors</a>, '
+    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+    'Environment and Climate Change Canada daily highs. ' + OGL_CANADA)
+FULL_NOTICES.update({
+    'datethetape': DECADE_NOTICE,
+    'dialaday': DECADE_NOTICE,
+    'samesky': (FULL_NOTICES['satpasses'] + ' City coordinates adapted from '
+                '<a href="https://www.geonames.org/">GeoNames</a> under '
+                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'),
+    'yarnweather': ('Environment and Climate Change Canada, Toronto station 6158350, '
+                    '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
+})
 PREVIEW_CREDITS = {
+    'humhunt': 'Simulated ceiling hum. Repetition alone cannot identify a sound source.',
     'blinklog': 'Simulated outage. The light timings alone cannot establish a cause.',
     'sunletter': ('CoolCode shadow model using <a href="https://aa.usno.navy.mil/faq/sun_approx">US Naval Observatory equations</a> '
                   'and <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA’s refraction correction</a>.'),

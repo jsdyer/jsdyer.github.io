@@ -7147,8 +7147,43 @@
   },
   "make-and-test": {
     "title": "Make & Test",
-    "intro": "Use a phone, a printer or a spare webcam to try a hands-on experiment. Start with a sample and take home a photo, a timing log, subtitles or a printable design.",
+    "intro": "Try a mystery, a telephone from 1995 or a project with a friend. Start with a working example, then use your own dates, places, recordings or supplies.",
     "tasks": [
+      {
+        "tool": "decadebox",
+        "example": "date-the-tape/",
+        "preview": "datethetape",
+        "label": "Can a Blue Jays score date a home movie?",
+        "help": "Start with the final score on Tape A. A hit by The Rembrandts narrows six games to two. Which weather report settles it? Try the Montréal mystery or enter your own clues."
+      },
+      {
+        "tool": "decadebox",
+        "example": "dial-a-day/",
+        "preview": "dialaday",
+        "label": "What did your birthday sound like in 1995?",
+        "help": "Dial 072395. Hear the Toronto high, the number one single and both baseball scores. Save your birthday as a WAV or put the offline player inside a telephone exhibit."
+      },
+      {
+        "tool": "blinklog",
+        "example": "hum/",
+        "preview": "humhunt",
+        "label": "What keeps humming every 54 seconds?",
+        "help": "Play the sample, inspect the five bursts and predict the next one. Open a recording on your device or use a log of sound levels to look for the same pattern."
+      },
+      {
+        "tool": "weatherarchive",
+        "example": "yarn-weather/",
+        "preview": "yarnweather",
+        "label": "Can you finish a temperature blanket with the yarn you have?",
+        "help": "Try Toronto in 1995. Find the first colour that runs out, then change the temperature bands to make the yarn last. Save a row for every day."
+      },
+      {
+        "tool": "satpasses",
+        "example": "same-sky/",
+        "preview": "samesky",
+        "label": "Can two friends see the same ISS pass?",
+        "help": "Compare Halifax with St. John’s. Slide along a shared pass and see where each person should look in their own local time. Add the overlap to a calendar."
+      },
       {
         "tool": "blinklog",
         "label": "What blinked first on the modem?",

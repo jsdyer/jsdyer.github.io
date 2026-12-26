@@ -3792,7 +3792,11 @@
       "days above and below zero",
       "community freezing",
       "Visual Crossing",
-      "across zero in Canada"
+      "across zero in Canada",
+      "Yarn Weather",
+      "temperature blanket",
+      "knitting",
+      "crochet"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3911,11 +3915,15 @@
       "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps and station days, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Across zero in Canada and choose Toronto & Victoria. In March 1970, Toronto had 17 days with temperatures on both sides of freezing and Victoria had six. Compare Halifax and Vancouver and choose First pair to see where their shared history begins. Open Both sides of zero and select December. In 2025 Halifax Stanfield had 15 days with a low below freezing and a high above it. Vancouver International had four. Choose another pair and see which years had complete records at both stations. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast. Open Madrid & Oslo to compare daily mean temperatures at both stations. Select Closest or Largest gap to inspect a date, then use the arrows to see the surrounding days."
+      "note": "Open Yarn Weather for Toronto in 1995. Honey runs short on September 16. Change 76 row colours to fit the whole year, then print the pattern. Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Across zero in Canada and choose Toronto & Victoria. In March 1970, Toronto had 17 days with temperatures on both sides of freezing and Victoria had six. Compare Halifax and Vancouver and choose First pair to see where their shared history begins. Open Both sides of zero and select December. In 2025 Halifax Stanfield had 15 days with a low below freezing and a high above it. Vancouver International had four. Choose another pair and see which years had complete records at both stations. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Jump to 1996 to see the high and low. Try 2025, then follow the link to Stanfield’s later climate ID to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast. Open Madrid & Oslo to compare daily mean temperatures at both stations. Select Closest or Largest gap to inspect a date, then use the arrows to see the surrounding days."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
     "use_cases": [
+      {
+        "path": "yarn-weather/",
+        "title": "Yarn Weather · Plan a temperature blanket with your yarn"
+      },
       {
         "path": "climate/history/",
         "title": "Compare historical temperature anomalies in two regions since 1880"
@@ -5081,7 +5089,11 @@
       "Surrey",
       "ARISS",
       "145.800 MHz",
-      "437.800 MHz"
+      "437.800 MHz",
+      "Same Sky",
+      "shared satellite pass",
+      "two cities",
+      "joint viewing"
     ],
     "icon": "satellite",
     "url": "/satpasses/",
@@ -5118,6 +5130,10 @@
     "sync_manifest": true,
     "task_label": "ISS and Satellite Pass Calculator",
     "use_cases": [
+      {
+        "path": "same-sky/",
+        "title": "Same Sky · Watch a satellite from two places"
+      },
       {
         "title": "48-hour ISS observing outlook for 13 Canadian capitals",
         "path": "canadian-iss-outlook/"
@@ -34155,7 +34171,14 @@
       "modems",
       "dial-up internet",
       "Vancouver",
-      "Halifax"
+      "Halifax",
+      "Date the Tape",
+      "Dial a Day",
+      "Blue Jays",
+      "Expos",
+      "rotary telephone",
+      "home movies",
+      "Raspberry Pi"
     ],
     "icon": "cassette-tape",
     "url": "/decadebox/",
@@ -34193,8 +34216,20 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The sample grocery basket still costs $5.59 because prices are monthly national averages."
-    }
+      "note": "On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news."
+    },
+    "install_url": "https://github.com/jsdyer/decadebox/tree/main/phone",
+    "requirements": "Python 3.9+ to save WAV files. The offline telephone player uses Linux with aplay and a keyboard or USB dial adapter.",
+    "use_cases": [
+      {
+        "path": "date-the-tape/",
+        "title": "Date the Tape · Find the date of a 1995 home movie"
+      },
+      {
+        "path": "dial-a-day/",
+        "title": "Dial a Day · Call any date in 1995"
+      }
+    ]
   },
   {
     "id": "hardwarebench",
@@ -37916,7 +37951,7 @@
   {
     "id": "blinklog",
     "title": "Blink Log",
-    "description": "Measure flashing lights in a video, compare up to three signals and save a timeline.",
+    "description": "Time blinking lights in a video or find a repeating hum in an audio clip. Inspect individual bursts and save a timeline.",
     "category": "field-kit",
     "tags": [
       "modem",
@@ -37929,7 +37964,14 @@
       "flash",
       "lightkeeper",
       "diagnostic",
-      "CSV"
+      "CSV",
+      "Hum Hunt",
+      "sound",
+      "repeating noise",
+      "audio",
+      "beep",
+      "frequency",
+      "microphone"
     ],
     "icon": "activity",
     "url": "/blinklog/",
@@ -37938,15 +37980,21 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Sample video brightness on your device. Compare the timing with Canadian Coast Guard records from Lightkeeper."
+      "detail": "Measure video brightness or sound on your device. Compare light timings with Canadian Coast Guard records from Lightkeeper."
     },
-    "task_label": "Measure flashing lights in a video",
+    "task_label": "Measure blinking lights and repeating sounds",
     "sync_manifest": true,
     "install_url": "https://github.com/jsdyer/blinklog/tree/main/recorder",
-    "requirements": "Python 3.11+, OpenCV and a webcam or local video",
+    "requirements": "Python 3.11+ with OpenCV for video or NumPy for sound. A live microphone also needs sounddevice and PortAudio.",
     "readme": {
       "note": "In the simulated outage, fibre dims at 3.2 seconds and Internet follows at 4.7. Select the Peggy’s Cove example and load Lightkeeper to see other Canadian lights with similar timing. In Hum Hunt, five simulated bursts start 54 seconds apart. Listen at 00:06 and check the next expected start at 04:36."
-    }
+    },
+    "use_cases": [
+      {
+        "path": "hum/",
+        "title": "Hum Hunt · Time a repeating sound"
+      }
+    ]
   },
   {
     "id": "ferrywindow",
