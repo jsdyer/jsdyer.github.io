@@ -3,17 +3,58 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {missingKind} from '../../assets/missing-page.mjs';
 import {classify} from './labels.mjs';
-import {assets, browserTools, companions, originals} from './inventory.mjs';
+import {assets, browserTools, mergedRoots, companions, originals} from './inventory.mjs';
+import {summarizeBrowser} from './browser.mjs';
+import {advance, FIRST} from './history.mjs';
+import {ingest} from './behaviour.mjs';
+
+const moved = JSON.parse(readFileSync(new URL('../../data/unlisted-tools.json', import.meta.url)))
+  .filter(entry => Object.hasOwn(entry, 'parent'));
 
 test('only public browser routes are eligible for attribution', () => {
   const tools = JSON.parse(readFileSync(new URL('../../data/tools.json', import.meta.url)));
-  assert.deepEqual(browserTools, new Set(tools.filter(t => t.access === 'browser').map(t => t.id)));
+  const listed=tools.filter(t => t.access === 'browser');
+  assert.deepEqual(browserTools, new Set([...listed, ...moved].map(t => t.id)));
+  assert.deepEqual(mergedRoots, new Set(moved.map(t => '/' + t.parent + '/' + t.id)));
   for (const id of browserTools) {
     assert.equal(classify('/' + id, null).tool, id);
     assert.equal(classify('/' + id + '/sub/page/', null).tool, id);
   }
   for (const path of ['/', '/admin/', '/unknown/?id=recallradar', '/spectrumatlas.fake/', '/private/carecompass/x']) {
     assert.equal(classify(path, '').tool, null);
+  }
+});
+
+test('merged pages, resources and browser performance retain each historical ID exactly once', () => {
+  for (const {parent,id} of moved) {
+    const nested='/'+parent+'/'+id, legacy='/'+id;
+    for (const suffix of ['', '/', '/index.html', '/app.mjs', '/data/PRIVATE.json?secret', '/topics/one/']) {
+      const result=classify(nested+suffix,'Googlebot',200);
+      assert.deepEqual(result, classify(legacy+suffix,'Googlebot',200));
+      assert.equal(result.tool, id);
+      assert.doesNotMatch(JSON.stringify(result), /PRIVATE|secret/);
+    }
+    assert.equal(classify(nested+'-other/', '', 200).tool, parent);
+    assert.equal(classify('/'+parent+'/other/'+id+'/', '', 200).tool, parent);
+    assert.equal(classify(nested+'/%2e%2e/app.js', '', 200).tool, null);
+    assert.equal(classify('/'+parent+'%2f'+id+'/', '', 200).tool, null);
+    const paths=[legacy+'/', nested+'/', nested+'/index.html', nested+'/private/', nested+'/?secret'];
+    const loads=paths.map(requestPath=>({requestPath,refererHost:'google.ca',n:1}));
+    const vitals=paths.map(requestPath=>({requestPath,n:4,lcp:1000,inp:2000}));
+    const report=summarizeBrowser(FIRST, FIRST, loads, vitals);
+    assert.deepEqual(report.tools.map(t=>[t.tool,t.views,t.samples]),[[id,3,12]]);
+
+    const from=Date.parse('2026-12-26T00:00:00Z'), end=from+60000;
+    const rows=paths.slice(0,3).map(clientRequestPath=>({
+      dimensions:{clientRequestPath,datetimeMinute:new Date(from).toISOString(),userAgent:'Googlebot',
+        edgeResponseStatus:200,clientRequestHTTPMethodName:'GET',cacheStatus:'hit',clientCountryName:'CA'},
+      sum:{edgeResponseBytes:80},avg:{sampleInterval:1},count:1}));
+    const day=advance(null,from,end,rows);
+    assert.deepEqual(day.tools.map(t=>[t.tool,t.requests]), [[id,3]]);
+    assert.deepEqual(day.discovery.map(t=>[t.label,t.requests]), [['Tool front page',3]]);
+    const record={day:'2026-12-26',bots:{},additions:{[id]:from,[parent]:from}};
+    ingest(record,rows.slice(1),from,end);
+    assert.deepEqual(record.bots.Googlebot.tools,{[id]:{requests:2,at:0}});
   }
 });
 

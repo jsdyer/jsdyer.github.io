@@ -81,10 +81,20 @@ export async function openDashboard(session, initialMetrics) {
   if(responses.some(r=>!r.ok)) throw Error('Catalogue data is unavailable. Reload to try again.');
   const loaded=await Promise.all(responses.map(r=>r.json()));
   [catalog,baseline]=loaded;
+  // Keep one row per counter ID. Listings and integrity checks cover current hosts alone.
+  const measured=[];
+  function updateMeasured() {
+    const parents=new Map(catalog.map(t=>[t.id,t]));
+    const features=loaded[2].filter(t=>parents.has(t.parent) && !parents.has(t.id)).map(t=>({
+      ...t,access:'browser',genre:parents.get(t.parent).genre,url:'/'+t.parent+'/'+t.id+'/'
+    }));
+    measured.splice(0, measured.length, ...catalog, ...features);
+  }
+  updateMeasured();
   if (session.signal.aborted) return;
   function describe() {
     const browser=catalog.filter(t=>t.access==='browser').length;
-    $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects';
+    $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects · '+(measured.length-catalog.length)+' merged features with separate traffic history';
   }
   describe();
   bind();
@@ -102,6 +112,7 @@ export async function openDashboard(session, initialMetrics) {
           !next.every(t=>t && typeof t.id==='string' && typeof t.title==='string' && typeof t.url==='string') ||
           JSON.stringify(next)===JSON.stringify(catalog)) return;
         catalog.splice(0,catalog.length,...next);
+        updateMeasured();
         describe();
         const sorted=catalog.filter(x=>x.access==='browser').sort((a,b)=>a.title.localeCompare(b.title,'en-CA'));
         valid=new Set(sorted.map(t=>t.id));
@@ -115,16 +126,16 @@ export async function openDashboard(session, initialMetrics) {
   }
   const overview=initializeOverview(session);
   const bindTraffic=trafficSelection(initialMetrics);
-  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames,bindTraffic);
-  initializeDrawer(catalog, session, initialMetrics, bindTraffic);
-  initializeEdge(catalog,session);
+  const reports=initializeStats(measured, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames,bindTraffic);
+  initializeDrawer(measured, session, initialMetrics, bindTraffic);
+  initializeEdge(measured,session);
   initializeBehaviour(session);
   initializePatterns(session);
-  initializePerformance(catalog,session);
+  initializePerformance(measured,session);
   initializeRadar(session);
   initializeActivity(session.signal);
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
-  const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);
+  const errors=initializeErrors(session, measured, samples,overview.observe('worker'),refreshNames);
   const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
   const verification=initializeVerification(session,catalog,overview.observe('verification'));
   const providers=initializeProviders(session,catalog,overview.observe('credentials'));

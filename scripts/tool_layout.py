@@ -1,6 +1,7 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
 from collections import Counter
 
+from measurement import unlisted_tools
 import update_display
 import curiosity
 import public_questions
@@ -45,6 +46,18 @@ BAR_LABELS = {
 }
 
 
+def compact_script(source):
+    """Compact common JS statements before interpolating the data and user-visible text."""
+    source = re.sub(r"(?m)^[ \t]*// .*$", "", source)
+    if "`" in source or "\\\n" in source:
+        return source
+    source = re.sub(r"(?m)^[ \t]+", "", source)
+    source = re.sub(r"\n{2,}", "\n", source)
+    # Only rewrite statement prefixes. Keep literal strings and expressions intact.
+    source = re.sub(r"(?m)^((?:const|let) \w+) = ", r"\1=", source)
+    return re.sub(r"(?m)^(if|for|while) \(", r"\1(", source)
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -79,6 +92,8 @@ def write_layout(stage, root, tools):
         # Every subject works offline. Load the remaining cards only on request.
         if len(cards) < 2:
             cards.append([key, item["fact"]])
+    # Pack related slugs together for gzip. Keep the original card order within each topic.
+    groups = dict(sorted(groups.items(), reverse=True))
     # Link sources back to their own findings. Pack indices into the existing ordered lists.
     bank = stage / "facts/bank.json"
     subjects = {}
@@ -131,6 +146,7 @@ def write_layout(stage, root, tools):
                                for item in connections.comparisons(root)]
     # A single link per participating tool. All examples live on the connections page.
     handoffs = {}
+    feature_parents = {t['id']: t['parent'] for t in unlisted_tools(root, tools) if t.get('parent')}
     for row in connections.handoffs(root, tools):
         for side in ('from_id', 'to_id'):
             handoffs.setdefault(ids.index(row[side]), row['id'])
@@ -155,6 +171,8 @@ def write_layout(stage, root, tools):
     marks = set()
     rules = []
     for file in sorted((root / "assets/tool-marks").glob("*.svg")):
+        if file.stem in feature_parents:
+            continue  # Retain the previous icon URL while the host supplies navigation.
         svg = ElementTree.parse(file).getroot()
         colours = [shape.get("fill", "") for shape in list(svg)[:2]]
         if (file.stem not in ids or svg.get("viewBox") != "0 0 64 64" or len(colours) != 2
@@ -182,25 +200,14 @@ def write_layout(stage, root, tools):
     if not deck.startswith("export default function ") or source.count("/*FACT_DECK*/null") != 1:
         raise ValueError("Check the shared fact deck export and placeholder")
     source = source.replace("/*FACT_DECK*/null", deck.removeprefix("export default ").strip())
-    # Drop standalone explanatory comments in the two owned scripts on the
-    # critical path. Preserve block notices and the readable sources.
-    source = re.sub(r"(?m)^[ \t]*// .*$", "", source)
-    # Strip indentation before inserting JSON. Preserve literal whitespace
-    # if either owned source starts using templates or continued strings.
-    if "`" not in source and "\\\n" not in source:
-        source = re.sub(r"(?m)^[ \t]+", "", source)
-        source = re.sub(r"\n{2,}", "\n", source)
+    source = compact_script(source)
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"
-    routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER))
-    counter = re.sub(r"(?m)^[ \t]*// .*$", "", legacy.read_text())
-    # This counter ships on every tool visit. Omit source indentation while
-    # retaining line boundaries. Leave whitespace intact if a future version
-    # contains template literals or continued strings.
-    if "`" not in counter and "\\\n" not in counter:
-        counter = re.sub(r"(?m)^[ \t]+", "", counter)
-        counter = re.sub(r"\n{2,}", "\n", counter)
+    # Keep the feature's original ID across both paths. Match only registered pairs.
+    merged = feature_parents
+    routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER), merged=merged)
+    counter = compact_script(legacy.read_text())
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
     standalone = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
@@ -220,7 +227,7 @@ def write_layout(stage, root, tools):
         raise ValueError("Missing shared layout declaration")
     sections = json.dumps(COUNT_SECTIONS, separators=(",", ":"))
     excluded = json.dumps(sorted(NO_COUNTER), separators=(",", ":"))
-    shared = f"{{sections:{sections},tools:tools.filter(id=>!{excluded}.includes(id))}}"
+    shared = f"{{sections:{sections},merged:{json.dumps(merged, separators=(',',':'))},tools:tools.filter(id=>!{excluded}.includes(id))}}"
     legacy.write_text("\n".join((
         "(() => {",
         declaration.replace("/*LAYOUT*/null", payload),

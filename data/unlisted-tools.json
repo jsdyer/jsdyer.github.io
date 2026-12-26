@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "noticegarage",
+    "title": "Notice Garage · Recall Radar",
+    "parent": "recallradar",
+    "source": "https://github.com/jsdyer/noticegarage"
+  },
+  {
+    "id": "colocheck",
+    "title": "Colo Check · Edge Map",
+    "parent": "edge-map",
+    "source": "https://github.com/jsdyer/colocheck"
+  },
+  {
+    "id": "domainsales",
+    "title": "Domain Sales · Domain Market Almanac",
+    "parent": "domainalmanac",
+    "source": "https://github.com/jsdyer/domainsales"
+  },
+  {
+    "id": "plancost",
+    "title": "Internet & Mobile Plan Cost Calculator · Internet Bills",
+    "parent": "internetbills",
+    "source": "https://github.com/jsdyer/plancost"
+  },
+  {
+    "id": "oldnews-oddities",
+    "title": "Old News Oddities · Headline Vault",
+    "parent": "headlinevault",
+    "source": "https://github.com/jsdyer/oldnews-oddities"
+  }
+]

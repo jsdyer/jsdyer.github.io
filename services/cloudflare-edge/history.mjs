@@ -1,4 +1,4 @@
-import {classify} from './labels.mjs';
+import {archivePath,classify} from './labels.mjs';
 
 export const FIRST = '2026-12-25T07:09:07.000Z';
 export const DAY = 86400000;
@@ -40,7 +40,7 @@ function jobName(ua) {
 // already assigned to the request. A shape match cannot identify a referrer.
 function surface(input, tool, watched, status) {
   if (input.length>8192) return 'Other request';
-  const path=input.split(/[?#]/,1)[0];
+  const path=archivePath(input.split(/[?#]/,1)[0]);
   if(!path.startsWith('/') || /[%\\\x00-\x1f]/.test(path) || /(?:^|\/)\.{1,2}(?:\/|$)/.test(path))return 'Other request';
   if (path==='/robots.txt' || (tool && path==='/'+tool+'/robots.txt')) return 'Crawler rules';
   if (/^\/(?:[a-z0-9-]+\/)?sitemap(?:[._-][a-z0-9_-]+)?\.xml(?:\.gz)?$/i.test(path)) return 'Site map';

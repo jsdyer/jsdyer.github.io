@@ -64,7 +64,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
-| colocheck | - | Cloudflare | Connection measurements |
 | commonslens | - | Wikimedia Commons | Media search |
 | consolechronicle | - | - | A local guide matches console revisions and display inputs. Manuals open on request. |
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
@@ -79,7 +78,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | domain-biography | domain-biography | RDAP, crt.sh | Worker handles archive lookup |
 | drifttracks | - | - | Replays archived buoy positions on a local coastline map and computes distances in the browser. |
 | drivecohort | - | - | Saved Backblaze records and local imports |
-| edge-map | - | Cloudflare | Connection measurements |
+| edge-map | - | Cloudflare | Map requests and Colo Check timing runs |
 | eventradar | - | Has Things | City feeds alongside saved listings |
 | explainthelight | - | Fireball Ledger, Satellite Pass, NOAA | Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | federalcompetitions | - | - | Saved Public Service Commission files. Comparison runs in the browser. |
@@ -101,7 +100,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | hardwarebench | - | - | Parses benchmark files and compares job times and measured power on this device. |
 | harvestcompare | - | NRCan GeoNames, Agriculture and Agri-Food Canada Annual Crop Inventory | Search a Canadian location and read annual crop pixels. Regional trends and sample fields use saved editions. |
 | hauntatlas | - | - | Reviewed stories and historical evidence are included locally. Open archival links on request. |
-| headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
+| headlinevault | newspapers, headlinevault | - | Library of Congress including Oddities, Trove and weekly U.S. Media Cloud counts |
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
@@ -132,11 +131,9 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
-| noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
 | observatory | - | - | Reads Radar Scope’s published daily archive on CoolCode. A bundled dated copy covers outages. The simulations run in the browser. |
 | observatoryatlas | - | - | Public programs and station codes use a reviewed directory. Operators provide current viewing conditions and booking. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
-| oldnews-oddities | newspapers | - | Library of Congress search |
 | openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
 | outagescope | - | Georgia Tech IODA | Outage observations |
 | packagepulse | - | npm, jsDelivr, Packagist, Hex, NuGet | Find packages and compare release histories by registry. |
@@ -209,3 +206,5 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | wordweave | - | Datamuse, FreeDictionaryAPI.com | Word searches, multilingual definitions and pronunciation |
 | workplacesafety | - | - | The tool compares archived Ontario visits and orders. British Columbia penalties have their own separate historical view and link to the official search. |
 <!-- routes:end -->
+
+Recall Radar’s Notice Garage uses the same monthly vehicle files. A saved garage stays in the browser.

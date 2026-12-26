@@ -36,7 +36,6 @@
   "Compare domain costs and renewal dates": [
     "registrarwatch",
     "renewalboard",
-    "domainsales",
     "domainalmanac"
   ],
   "Check a domain’s configuration": [
@@ -82,7 +81,6 @@
     "backbonecompare"
   ],
   "See where your requests go": [
-    "colocheck",
     "edge-map",
     "anycastcompass",
     "atlas-canada"
@@ -118,11 +116,9 @@
     "tariffxray",
     "ccts-ledger",
     "crtcfile",
-    "internetbills",
-    "plancost"
+    "internetbills"
   ],
   "Compare beyond the advertised monthly price": [
-    "plancost",
     "internetbills",
     "subscriptionaudit"
   ],
@@ -445,7 +441,6 @@
   ],
   "Look for the story in an old newspaper": [
     "headlinevault",
-    "oldnews-oddities",
     "wordtimeline",
     "ephemeraatlas"
   ],
@@ -843,9 +838,8 @@
     "premiumshift"
   ],
   "Check a vehicle and its recalls": [
-    "noticegarage",
-    "maplegarage",
-    "recallradar"
+    "recallradar",
+    "maplegarage"
   ],
   "See what a product costs to bring into Canada": [
     "dutycheck",
@@ -1131,7 +1125,7 @@
   ],
   "Plan a year of home entertainment": [
     "cordcutbench",
-    "plancost",
+    "internetbills",
     "subscriptionaudit"
   ],
   "Plan a public observing night": [
@@ -1240,7 +1234,7 @@
   "Make a first paycheque last through the year": [
     "moneyplayground",
     "subscriptionaudit",
-    "plancost",
+    "internetbills",
     "inflation-basket"
   ],
   "Explore the history of a collection": [

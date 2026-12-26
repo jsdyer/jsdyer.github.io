@@ -41,6 +41,9 @@ class ButtonArtTests(unittest.TestCase):
         gallery.feed((BOARD / 'index.html').read_text())
         tools = {t['id']: t['url'] for t in json.loads((ROOT / 'data/tools.json').read_text())
                  if t['access'] == 'browser'}
+        for entry in json.loads((ROOT / 'data/unlisted-tools.json').read_text()):
+            if entry.get('parent') in tools:
+                tools[entry['id']] = tools[entry['parent']] + entry['id'] + '/'
         root = 'https://coolcode.ca'
         self.assertEqual(gallery.targets['harbour'], root + '/lightkeeper/play/')
         self.assertEqual(gallery.targets['canada'], root + '/')

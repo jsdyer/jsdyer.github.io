@@ -536,6 +536,14 @@ export const browserTools=new Set([
   "yesterdaysgroceries"
 ]);
 
+export const mergedRoots=new Set([
+  "/domainalmanac/domainsales",
+  "/edge-map/colocheck",
+  "/headlinevault/oldnews-oddities",
+  "/internetbills/plancost",
+  "/recallradar/noticegarage"
+]);
+
 export const originals=new Set([
   "/carecompass/data/latest.json",
   "/charityflows/index.json",

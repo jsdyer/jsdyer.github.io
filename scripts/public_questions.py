@@ -78,7 +78,7 @@ TOOL_SUBJECTS = {
     "Space, weather and the ground": "cratershelf quakeecho satpasses weatherarchive planetpapers nightfinder flightweather radonregions",
     "Maps and movement": "pipepulse depotfinder terminalpulse borderpulse sameflight bridgeledger lastrefill dockdiary roadpulse trailglass strangeskies",
     "How statistics work": "respiratoryseasons violationsheet archive-shelf",
-    "Nature and local history": "forgottenplaces beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary oldnews-oddities halifaxtimelens",
+    "Nature and local history": "forgottenplaces beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary headlinevault halifaxtimelens",
 }
 
 

@@ -54,7 +54,13 @@
   function restore() {
     if (!location.hash.startsWith('#tool=')) return;
     const id = location.hash.slice(6);
-    picker.value = '/' + id + '/';
+    const parent = new Map(/*MERGED_IDS*/[]).get(id);
+    const path = parent ? '/' + parent + '/' + id + '/' : '/' + id + '/';
+    if (parent && !Array.from(picker.options).some(option => option.value === path)) {
+      const host = Array.from(picker.options).find(option => option.value === '/' + parent + '/');
+      if (host) picker.add(new Option(host.text + ' · ' + id, path));
+    }
+    picker.value = path;
     if (!picker.value) picker.value = '/';
     render();
     if (picker.value === '/') status.textContent = 'That tool was unavailable. Choose another destination below.';
@@ -62,7 +68,7 @@
   }
   picker.onchange = () => {
     render();
-    history.replaceState(null, '', picker.value === '/' ? '#bookmark' : '#tool=' + picker.value.split('/')[1]);
+    history.replaceState(null, '', picker.value === '/' ? '#bookmark' : '#tool=' + picker.value.split('/').at(-2));
   };
   fetch('/assets/tool-catalog.json', {credentials:'omit'}).then(r => r.json()).then(rows => {
     for (const row of rows.sort((a,b) => a.title.localeCompare(b.title))) {

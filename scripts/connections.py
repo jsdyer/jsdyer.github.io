@@ -49,6 +49,8 @@ def handoffs(root, tools):
     path = root / 'connections/handoffs.json'
     if not path.is_file():
         return []
+    from measurement import unlisted_tools
+    merged = [t for t in unlisted_tools(root, tools) if t.get('parent')]
     browser = {t['url']: t for t in tools if t['access'] == 'browser'}
     seen, rows = set(), []
     for entry in json.loads(path.read_text()):
@@ -67,9 +69,12 @@ def handoffs(root, tools):
             tool = browser.get('/' + route.split('/')[1] + '/')
             if not tool:
                 raise ValueError('Review handoff catalogue paths')
+            feature = next((t for t in merged if route.startswith('/'+t['parent']+'/'+t['id']+'/')), None)
             data[side + '_id'] = tool['id']
-            data[side + '_title'] = tool['title']
-        if data['from_id'] == data['to_id'] or not all(
+            if feature:
+                data[side + '_feature'] = feature['id']
+            data[side + '_title'] = feature['title'].split(' · ')[0] if feature else tool['title']
+        if (data['from_id'] == data['to_id'] and data.get('from_feature') == data.get('to_feature')) or not all(
                 entry[field].strip() for field in ('label', 'question', 'action', 'example')):
             raise ValueError('Invalid handoff example')
         rows.append(data)
@@ -101,7 +106,7 @@ def related(root):
     links = {}
     for item in comparisons(root):
         for _, path in item['tools']:
-            links.setdefault(urlsplit(path).path.strip('/'), []).append(dict(label=item['question'], href=item['href']))
+            links.setdefault(urlsplit(path).path.split('/')[1], []).append(dict(label=item['question'], href=item['href']))
     return links
 
 
@@ -147,6 +152,7 @@ def listing(pairs):
 
 def write_connections(stage, root, tools):
     valid = {t['url'] for t in tools if t['access'] == 'browser'}
+    valid.update(t['url'] + c['path'] for t in tools for c in t.get('use_cases', []))
     items = comparisons(root)
     if not items:
         return

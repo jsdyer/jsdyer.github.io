@@ -1,3 +1,4 @@
+import {archivePath} from './labels.mjs';
 import {browserTools} from './inventory.mjs';
 
 // Separate Cloudflare browser datasets. No cross-product of sources and timings,
@@ -39,7 +40,7 @@ export function summarizeBrowser(from,until,loads,vitals){
     if(!Array.isArray(rows)||rows.length>=5000)throw Error('Incomplete browser query');
     for(const row of rows) {
       if(typeof row.requestPath!=='string')throw Error('Missing path field');
-      const tool=/^\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(row.requestPath)?.[1];
+      const tool=/^\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(archivePath(row.requestPath))?.[1];
       if(!browserTools.has(tool)||excluded.has(tool))continue;
       const n=Number(row.n);
       if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid volume');

@@ -119,7 +119,7 @@ class ReferenceChecks(unittest.TestCase):
         topic = dict(id='test', query='blue sea', operator='PHRASE', fromYear=1890, toYear=1910, total=20,
                      sourceUrl='https://www.loc.gov/?qs=blue+sea&ops=PHRASE&start_date=1890-01-01&end_date=1910-12-31',
                      records=[row], sourceSha256=HASH)
-        self.verify('oldnews-oddities/data/shelf.json', dict(topics=[topic]), dict(topics=[dict(topic,query='fish')]),
+        self.verify('headlinevault/oldnews-oddities/data/shelf.json', dict(topics=[topic]), dict(topics=[dict(topic,query='fish')]),
                     dict(topics=[dict(topic,records=[dict(row,date='1901-02-05')])]))
 
     def test_canada_observance_can_move_earlier_and_federal_only_is_valid(self):

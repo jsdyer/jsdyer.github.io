@@ -10,6 +10,7 @@ from audit_repositories import audit
 from audit_navigation import audit as audit_navigation
 from sync_operations import sync
 from measurement import unlisted_tools
+from catalogue_api import merged_catalogue_records
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,23 +49,25 @@ def check_built(root, tools):
     expected = [{k: t[k] for k in fields} for t in tools]
     if [{k: t.get(k) for k in fields} for t in published] != expected:
         raise ValueError('Built search/report catalogue differs from data/tools.json')
-    # The static developer API must mirror the public catalogue only.
+    # The index is public-only. A known merged ID has a detail endpoint
+    # without contributing a second entry to search, totals or categories.
+    unlisted = unlisted_tools(root, tools)
+    aliases = merged_catalogue_records(tools, unlisted)
     base = dist / "api" / "v1"
     public_index = json.loads((base / "tools.json").read_text())
     if (public_index["schema"] != "coolcode.catalogue.v1" or public_index["count"] != len(tools)
             or [{k: t[k] for k in fields} for t in public_index["tools"]] != expected):
         raise ValueError("Public API differs from the tool catalogue")
-    if {p.stem for p in (base / "tools").glob("*.json")} != {t["id"] for t in tools}:
-        raise ValueError("API records differ from publicly listed tools")
-    for item in public_index["tools"]:
+    if {p.stem for p in (base / "tools").glob("*.json")} != {t["id"] for t in tools} | set(aliases):
+        raise ValueError("API records differ from listed tools and merged aliases")
+    for item in [*public_index["tools"], *aliases.values()]:
         if json.loads((base / "tools" / (item["id"] + ".json")).read_text()) != item:
-            raise ValueError("API record differs from index")
+            raise ValueError("API record differs from its public entry or merged destination")
     if "https://coolcode.ca/api/" not in locations or "page-views.js" in (dist / "api/index.html").read_text():
         raise ValueError("Check API documentation routing and counter exclusion")
     shared_search = root / "services/catalogue-mcp/search.mjs"
     if (dist / "api/search.mjs").read_bytes() != shared_search.read_bytes():
         raise ValueError("Published catalogue search differs from the local MCP server")
-    unlisted = unlisted_tools(root, tools)
     if unlisted:
         hidden_routes = {'https://coolcode.ca/' + t['id'] + '/' for t in unlisted}
         if any(url.startswith(prefix) for prefix in hidden_routes for url in locations):

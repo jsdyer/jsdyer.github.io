@@ -12,15 +12,15 @@
     return;
   }
   const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(location.pathname);
-  const match = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/|$)/.exec(location.pathname);
   const routes = /*COUNT_ROUTES*/null;
   if (!routes || window.coolcodeCounterStarted) return;
-  const section = match?.[1];
+  const [, parent, child] = location.pathname.split('/');
+  const section = routes.merged?.[child] === parent ? child : parent;
   // Only the build can supply a page label. Never derive one from the visitor address.
   const page = document.querySelector('meta[name="coolcode-page"]')?.content;
   const named = typeof page === 'string' && /^[a-f0-9]{16}$/.test(page);
   const hub = home || routes.sections.includes(section) || named;
-  if (!hub && !routes.tools.includes(section)) return;
+  if (!hub && !routes.tools.includes(section) && !Object.hasOwn(routes.merged || {}, section)) return;
   const tool = hub ? 'site' : section;
   if (document.querySelector('html[data-coolcode-redirect], meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
 
@@ -113,7 +113,7 @@
       ['welllayers', [...economicFiles, 'columns.mjs', 'probe.mjs', 'shared.mjs']],
       ['halifaxtimelens', [...economicFiles, 'common.mjs', 'photo-research.mjs', 'stories.mjs']],
     ]);
-    const tool = home ? 'catalogue' : match[1];
+    const tool = home ? 'catalogue' : parent;
     const sources = tools.get(home ? '/' : tool);
     if (!sources || (!home && !['/' + tool + '/', '/' + tool + '/index.html'].includes(location.pathname))) return;
     const files = new Set(sources.map(file => home ? file : '/' + tool + '/' + file));

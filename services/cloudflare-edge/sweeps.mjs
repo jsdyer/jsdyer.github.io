@@ -1,6 +1,6 @@
 // Read the same half-open GraphQL windows as the site totals. Never group by
 // a visitor. An agent name can cover a fleet, a spoof, or several clients.
-import {classify} from './labels.mjs';
+import {archivePath,classify} from './labels.mjs';
 import {browserTools} from './inventory.mjs';
 import {automatic,omit,dayOf,DAY} from './history.mjs';
 import {airportIds} from './airport-order.mjs';
@@ -30,7 +30,7 @@ function target(d,labels) {
   if(d.clientRequestHTTPMethodName!=='GET' || d.edgeResponseStatus!==200)return;
   const {tool,family}=labels??classify(d.clientRequestPath,d.userAgent,200);
   if(!allowed(family,tool))return;
-  const path=d.clientRequestPath.split(/[?#]/,1)[0];
+  const path=archivePath(d.clientRequestPath.split(/[?#]/,1)[0]);
   if(path.length>512 || !/^\/[a-z0-9-]+\/[A-Za-z0-9._/-]+$/.test(path) ||
       path.includes('//') || !/(?:\/|\.(?:html?|jsonl?|geojson|csv|tsv|xml|parquet|sqlite)(?:\.gz)?)$/i.test(path))return;
   if(path==='/'+tool+'/index.html')return;

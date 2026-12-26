@@ -1,4 +1,4 @@
-import {agentFamilies, assets, browserTools, companions, missingKind, originals} from './inventory.mjs';
+import {agentFamilies, assets, browserTools, mergedRoots, companions, missingKind, originals} from './inventory.mjs';
 
 // Only allowlisted names or finite groups may reach the archive. In particular,
 // never retain arbitrary path segments, search terms, filenames, or build hashes.
@@ -8,6 +8,17 @@ const toolFiles = new Set(['index.html', 'app.js', 'app.mjs', 'model.mjs', 'styl
 const extensions = new Set(('js mjs cjs css map wasm html json jsonl geojson csv tsv xml yaml txt md ' +
   'png gif jpg jpeg webp avif svg ico woff woff2 ttf otf mp3 mp4 webm ogg wav pdf xlsx parquet ' +
   'sqlite db zip gz tgz tar bz2 xz zst').split(' '));
+
+// Collapse only exact, reviewed parent/child prefixes to their historical
+// identity. This internal path is never emitted as a label without validation.
+export function archivePath(path) {
+  if (!path.startsWith('/')) return path;
+  const child = path.indexOf('/', 1);
+  if (child < 0) return path;
+  const rest = path.indexOf('/', child + 1);
+  const root = rest < 0 ? path : path.slice(0, rest);
+  return mergedRoots.has(root) ? path.slice(child) : path;
+}
 
 function watchedName(path) {
   if (originals.has(path)) return path;
@@ -70,6 +81,7 @@ export function classify(path, userAgent, status = 404) {
   if (/[\x00-\x1f\x7f-\x9f\\]|(?:^|\/)\.{1,2}(?:\/|$)/.test(clean)) {
     return {tool:null, file:null, watched:false, family, kind};
   }
+  clean = archivePath(clean);
   const segment = clean.split('/', 2)[1];
   const tool = browserTools.has(segment) ? segment : null;
   const watched = tool && !clean.includes('*') ? watchedName(clean) : null;

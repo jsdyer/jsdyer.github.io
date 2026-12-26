@@ -91,9 +91,9 @@ class Connections(unittest.TestCase):
             self.assertNotIn('{{', guide)
             main = guide.split('<article class="choices">')[1].split('</article>')[0]
             self.assertCountEqual(re.findall(r'<h2><a href="([^"]+)"', main), [
-                '/plancost/phone-deal/', '/fuelwindow/gas-detour/',
+                '/internetbills/plancost/phone-deal/', '/fuelwindow/gas-detour/',
                 '/accountcheck/savings-promo/', '/basketmath/second-grocery-stop.html'])
-            self.assertNotIn('/plancost/internet-promotion/', main)
+            self.assertNotIn('/internetbills/plancost/internet-promotion/', main)
 
     def test_handoffs_are_direct_local_examples_with_real_tool_ids(self):
         tools = json.loads((ROOT / 'data/tools.json').read_text())

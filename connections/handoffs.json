@@ -168,7 +168,7 @@
     "action": "Compare the two Civic years and choose Shared. Open either year below a recall to check that model’s history. For your own vehicle, confirm its VIN with the manufacturer.",
     "example": "See the 2017 Civic",
     "to": "/recallradar/vehicle-history/?make=HONDA&model=CIVIC&year=2017",
-    "from": "/noticegarage/#civics",
+    "from": "/recallradar/noticegarage/#civics",
     "topics": "cars vehicles"
   },
   {
@@ -234,10 +234,10 @@
     "id": "resale-period",
     "label": "Two domain extensions",
     "question": "Does the highest sale change the order?",
-    "action": "Set aside one top sale in each extension. Carry the extensions and time window into a second capture. Check the dates because each tool refreshes independently.",
+    "action": "Set aside one top sale in each extension. Carry the extensions and time window into a second capture. Compare the date of the retail edition with the latest Almanac refresh.",
     "example": "Open both extensions",
     "from": "/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier",
-    "to": "/domainsales/?extensions=.com%2C.ca&period=1y#extensions"
+    "to": "/domainalmanac/domainsales/?extensions=.com%2C.ca&period=1y#extensions"
   },
   {
     "id": "street-reports",
@@ -904,7 +904,7 @@
     "id": "phone-service-study",
     "label": "Data allowance and study area",
     "question": "How does the plan required for a phone deal compare with Canadian study prices?",
-    "from": "/plancost/phone-deal/",
+    "from": "/internetbills/plancost/phone-deal/",
     "to": "/internetbills/#service=mobile&level=4&region=Canada&year=2025",
     "action": "Choose the data allowance and study area below the phone comparison. Open Internet Bills to compare the before-tax service charge with ISED’s 2025 study. Your prices and credits stay in Plan Cost.",
     "example": "See 50+ GB in Canada",

@@ -13,7 +13,9 @@ export function catalogueLink(tool, fallback) {
   if (!tool) return fallback;
   const id = tool.id;
   const path = tool.url ?? "/" + id + "/";
-  if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) return tool.title;
+  const merged = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.parent || '') &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && path === '/' + tool.parent + '/' + id + '/';
+  if (!merged && !/^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) return tool.title;
   const link = document.createElement("a");
   link.textContent = tool.title;
   link.href = path;

@@ -3398,7 +3398,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Compare a food barcode and lot with selected Canadian recall notices. Search brands or vehicle models, chart issues and compare U.S. reports.",
+    "description": "Compare vehicle recalls across model years in Notice Garage. Check food barcodes and lots, search brands, chart issues and compare U.S. reports.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -3435,7 +3435,14 @@
       "barcode",
       "food safety",
       "best before",
-      "CFIA"
+      "CFIA",
+      "Notice Garage",
+      "vehicle",
+      "car",
+      "year",
+      "history",
+      "comparison",
+      "noticegarage"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -3505,12 +3512,20 @@
           },
           "value": "2026-12-26",
           "count": 24544
+        },
+        {
+          "url": "https://coolcode.ca/recallradar/vehicle-history/data/index.json",
+          "path": [
+            "retrieved"
+          ],
+          "label": "Vehicle history retrieved",
+          "value": "2026-12-16"
         }
       ],
       "cadence": "Daily notices and batches of food tables, weekly child-seat source check and monthly vehicle history"
     },
     "readme": {
-      "note": "Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety. Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer. Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
+      "note": "Compare two Honda Civic years in Notice Garage or take a model from Vehicle history into the garage without entering a VIN. Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety. Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer. Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
@@ -3550,6 +3565,10 @@
       {
         "path": "food/",
         "title": "Compare a food barcode and lot code with Canadian recall notices"
+      },
+      {
+        "title": "Compare recalls across vehicles and model years",
+        "path": "noticegarage/"
       }
     ],
     "result_directory": {
@@ -12340,38 +12359,6 @@
     "task_label": "Canadian Internet Routing and Exchange Evidence"
   },
   {
-    "id": "colocheck",
-    "title": "Colo Check",
-    "description": "See which Cloudflare data centres answer your browser. Compare IPv4 and IPv6 timings, inspect each request and track changes between networks.",
-    "category": "liminal-tools",
-    "tags": [
-      "cloudflare",
-      "colo",
-      "data centre",
-      "latency",
-      "ipv6",
-      "routing",
-      "boomerang",
-      "cdn",
-      "peering",
-      "canada"
-    ],
-    "icon": "radar",
-    "url": "/colocheck/",
-    "source": "https://github.com/jsdyer/colocheck",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "live",
-      "detail": "Your browser reads Cloudflare's /cdn-cgi/trace page from several addresses; data-centre names come from Cloudflare's published location list."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Try a simulated Vancouver and Seattle comparison, or check your connection and expand a timing bar to inspect each request. Save two labelled runs to compare endpoint medians. A foreign answering centre identifies the edge that replied. The intermediate route remains unknown. Full client addresses stay hidden unless revealed."
-    },
-    "task_label": "Cloudflare Edge Location and Latency Check"
-  },
-  {
     "id": "hosted-where",
     "title": "Hosted Where",
     "description": "Compare published hosting and data-residency disclosures from Canadian institutions, inspect public DNS and routing networks, and follow dated DNS changes.",
@@ -15768,7 +15755,7 @@
   {
     "id": "headlinevault",
     "title": "Headline Vault",
-    "description": "Browse historic newspapers, search U.S. news and compare how often places and topics appear together in global reporting.",
+    "description": "Search historic newspapers, explore Old News Oddities, compare U.S. news coverage and follow places and topics in world news.",
     "category": "media",
     "tags": [
       "newspapers",
@@ -15781,7 +15768,14 @@
       "GDELT",
       "world news",
       "news topics",
-      "country mentions"
+      "country mentions",
+      "Media Cloud",
+      "news coverage",
+      "Old News Oddities",
+      "oldnews-oddities",
+      "curiosities",
+      "sea serpents",
+      "mystery airships"
     ],
     "icon": "folder-search",
     "url": "/headlinevault/",
@@ -15806,12 +15800,38 @@
           },
           "value": "2026-12-20",
           "count": 12000
+        },
+        {
+          "label": "Oldest newspaper source response",
+          "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
+          "path": [
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "topics"
+            ],
+            "unit": "newspaper topics",
+            "measure": "length"
+          },
+          "value": "2026-12-23 16:46 UTC",
+          "count": 5
+        },
+        {
+          "label": "All newspaper shelf responses checked",
+          "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
+          "path": [
+            "collectionCheckedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-23 16:49 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Keep the result in this tab and compare a second topic across the same weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks. In World news, try Election for Canada and the United Kingdom. Each bar shows the fraction of articles mentioning that place that also carry the tag. Change either place or search the week’s GDELT tags. Check how often both places appear together and which days account for their coverage. The locations come from article text and may differ from the publisher’s country."
+      "note": "In Old News Oddities, open the sea serpent reports and choose Surprise me. Compare the wording with the original scan, save a clipping and try the same phrase across a different decade. Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Keep the result in this tab and compare a second topic across the same weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks. In World news, try Election for Canada and the United Kingdom. Each bar shows the fraction of articles mentioning that place that also carry the tag. Change either place or search the week’s GDELT tags. Check how often both places appear together and which days account for their coverage. The locations come from article text and may differ from the publisher’s country."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -15838,76 +15858,22 @@
       {
         "title": "Which countries appear together in world news?",
         "path": "world/"
-      }
-    ]
-  },
-  {
-    "id": "oldnews-oddities",
-    "title": "Old News Oddities",
-    "description": "Follow curious historical newspaper reports, search your own phrases and save a trail of original pages.",
-    "category": "media",
-    "tags": [
-      "newspapers",
-      "archives",
-      "history",
-      "OCR",
-      "curiosities"
-    ],
-    "icon": "scroll-text",
-    "url": "/oldnews-oddities/",
-    "source": "https://github.com/jsdyer/oldnews-oddities",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Curated shelves, reusable Headline Vault captures and live full-text searches from Library of Congress Chronicling America.",
-      "cadence": "Weekly",
-      "probes": [
-        {
-          "label": "Oldest newspaper source response",
-          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
-          "path": [
-            "capturedAt"
-          ],
-          "precision": "minute",
-          "count_at": {
-            "path": [
-              "topics"
-            ],
-            "unit": "newspaper topics",
-            "measure": "length"
-          },
-          "value": "2026-12-23 16:46 UTC",
-          "count": 5
-        },
-        {
-          "label": "All newspaper shelf responses checked",
-          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
-          "path": [
-            "collectionCheckedAt"
-          ],
-          "precision": "minute",
-          "value": "2026-12-23 16:49 UTC"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Choose a topic, reuse a retained Headline Vault newspaper search, or search your own phrase, then open the original page to check the OCR and surrounding columns. Topic matches are historical reports, not verified events; save useful pages and export their source links. If a live request fails, import an official Library JSON response with its exact search URL; clippings stay usable and imports are clearly dated as imports."
-    },
-    "task_label": "Historical Newspaper Phrase Search",
-    "use_cases": [
+      },
+      {
+        "title": "Historical Newspaper Phrase Search",
+        "path": "oldnews-oddities/"
+      },
       {
         "title": "Mystery Airship Reports in Historic Newspapers",
-        "path": "topics/mystery-airship-reports/"
+        "path": "oldnews-oddities/topics/mystery-airship-reports/"
       },
       {
         "title": "Perpetual Motion Machines in Historic Newspapers",
-        "path": "topics/perpetual-motion-machines/"
+        "path": "oldnews-oddities/topics/perpetual-motion-machines/"
       },
       {
         "title": "Sea Serpent Reports in Historic Newspapers",
-        "path": "topics/sea-serpent-sightings/"
+        "path": "oldnews-oddities/topics/sea-serpent-sightings/"
       }
     ]
   },
@@ -18121,7 +18087,7 @@
   {
     "id": "edge-map",
     "title": "Edge Map",
-    "description": "Did the closest Cloudflare centre answer? Compare IPv4 and IPv6 on a world map, measure distances from your town and decode Canadian airport codes.",
+    "description": "Compare Cloudflare centres and request times over IPv4 and IPv6. Explore the map, measure distances from your town and save labelled timing runs.",
     "category": "liminal-tools",
     "tags": [
       "cloudflare",
@@ -18132,7 +18098,14 @@
       "canada",
       "world map",
       "data centres",
-      "airport codes"
+      "airport codes",
+      "Colo Check",
+      "colo",
+      "data centre",
+      "latency",
+      "boomerang",
+      "peering",
+      "colocheck"
     ],
     "icon": "radar",
     "url": "/edge-map/",
@@ -18144,7 +18117,7 @@
       "detail": "Your browser asks Cloudflare's public /cdn-cgi/trace endpoints which data centre answered."
     },
     "readme": {
-      "note": "Measure from Langley, another city or coordinates you enter locally. Compare the nearest airport points with the centres that answered, then follow a Canadian code to its airport record. The large labelled dots show which Cloudflare centres answered your browser over IPv4 or IPv6. Choose World or North America, then select a dot or a city for a closer look. Locations use nearby airports. Turn on “Remember my results in this browser” to compare checks over time and download a CSV. Saved history excludes your IP address."
+      "note": "Check the response time next to each centre, then use Colo Check to compare several requests on two networks. Measure from Langley, another city or coordinates you enter locally. Compare the nearest airport points with the centres that answered, then follow a Canadian code to its airport record. The large labelled dots show which Cloudflare centres answered your browser over IPv4 or IPv6. Choose World or North America, then select a dot or a city for a closer look. Locations use nearby airports. Turn on “Remember my results in this browser” to compare checks over time and download a CSV. Saved history excludes your IP address."
     },
     "sync_manifest": true,
     "task_label": "Map Cloudflare Centres and Compare Distances",
@@ -18153,6 +18126,10 @@
       {
         "title": "Canadian Cloudflare centre codes and their airports",
         "path": "canadian-codes/"
+      },
+      {
+        "title": "Cloudflare Edge Location and Latency Check",
+        "path": "colocheck/"
       }
     ]
   },
@@ -21446,54 +21423,6 @@
     ]
   },
   {
-    "id": "plancost",
-    "title": "Internet & Mobile Plan Cost Calculator",
-    "description": "Compare internet and mobile offers over time. Check the cost of keeping a financed phone, losing an old rate or returning the device.",
-    "category": "money",
-    "tags": [
-      "internet",
-      "mobile plans",
-      "promotions",
-      "Canada",
-      "calculator",
-      "bill credits",
-      "break-even",
-      "BYOD",
-      "device return",
-      "phone financing",
-      "store card",
-      "phone buyout",
-      "Boxing Day"
-    ],
-    "icon": "wallet",
-    "url": "/plancost/",
-    "source": "https://github.com/jsdyer/plancost",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "User-entered offer terms and illustrative examples are calculated in the browser."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Replace the sample internet or mobile prices, including any example fees and credits. Try 12, 24 or 36 months to see when bills change and which offer costs less overall. The flat monthly target rounds the lowest total divided by the term down to a whole cent. Keep taxes consistent and adjust any final buyout when changing the term. Expand each offer for installation, device payments, end-of-term buyouts, credits and taxes. Compare up to ten offers and see the cheapest alternative against your baseline. Monthly costs export as CSV. JSON export/import preserves the entered offer terms. Saving is optional and stays in your browser. For a phone deal, enter the service price the carrier requires and your current price. Slide the share of a gift card you would use. Compare cash paid, the buyout versus the phone’s remaining value and a year of paying a different rate after the offer."
-    },
-    "use_cases": [
-      {
-        "title": "Internet Promotion Cost Calculator",
-        "path": "internet-promotion/"
-      },
-      {
-        "title": "Mobile Device Financing vs BYOD Calculator",
-        "path": "mobile-device-financing/"
-      },
-      {
-        "path": "phone-deal/",
-        "title": "Buy a phone outright, finance it or return it?"
-      }
-    ]
-  },
-  {
     "id": "salestax",
     "title": "Canadian Sales Tax Calculator",
     "description": "Add or remove sales tax, compare the same purchase across Canada and see how past rate changes affect a receipt.",
@@ -22220,7 +22149,7 @@
   {
     "id": "domainalmanac",
     "title": "Domain Market Almanac",
-    "description": "Compare reported domain resale counts, prices and dollar volume by extension and time window.",
+    "description": "Compare reported domain sales by extension or keyword. Check retail prices, earlier figures and the impact of one high sale.",
     "category": "money",
     "tags": [
       "domain names",
@@ -22230,7 +22159,16 @@
       "Canada",
       "registrar fees",
       "ICANN",
-      "Verisign"
+      "Verisign",
+      "Domain Sales",
+      "NameBio",
+      "retail keywords",
+      "domain prices",
+      "Linux",
+      "domainsales",
+      "domains",
+      "sales",
+      "retail sales"
     ],
     "icon": "chart-candlestick",
     "url": "/domainalmanac/",
@@ -22239,8 +22177,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension. A separate calculator uses dated Verisign and ICANN fees.",
-      "cadence": "Daily resale data, manually reviewed fee scenarios",
+      "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures.",
+      "cadence": "Daily extension totals, separately reviewed keywords and fees",
       "probes": [
         {
           "label": "NameBio totals checked",
@@ -22256,6 +22194,21 @@
           },
           "value": "2026-12-26",
           "count": 749
+        },
+        {
+          "url": "https://coolcode.ca/domainalmanac/domainsales/data/index.json",
+          "path": [
+            "retrieved"
+          ],
+          "label": "Retail keyword edition",
+          "count_at": {
+            "path": [
+              "extensions"
+            ],
+            "unit": "extensions"
+          },
+          "value": "2026-12-06",
+          "count": 746
         }
       ]
     },
@@ -22265,7 +22218,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Check the counts and math, then carry the extensions and time window into Domain Sales to compare its separately dated snapshot. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
+      "note": "Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
     },
     "use_cases": [
       {
@@ -22275,6 +22228,22 @@
       {
         "title": ".im domain sales",
         "path": "records/tld-im/"
+      },
+      {
+        "title": "Reported Domain Sales by Extension and Keyword",
+        "path": "domainsales/"
+      },
+      {
+        "title": "What did one large sale do to the average Linux domain price?",
+        "path": "domainsales/records/linux/"
+      },
+      {
+        "title": "Browse reported retail domain sales by keyword",
+        "path": "domainsales/records/"
+      },
+      {
+        "title": "Domain sales containing Canada",
+        "path": "domainsales/records/canada/"
       }
     ]
   },
@@ -23977,61 +23946,6 @@
       {
         "path": "records/endeavour-south/",
         "title": "Oxygen readings at Endeavour South"
-      }
-    ]
-  },
-  {
-    "id": "domainsales",
-    "title": "Domain Sales",
-    "description": "Compare reported domain sales by extension or keyword. See how much one big sale changes the average price.",
-    "category": "money",
-    "tags": [
-      "domains",
-      "NameBio",
-      "sales",
-      "Linux",
-      "domain prices",
-      "retail sales"
-    ],
-    "icon": "history",
-    "url": "/domainsales/",
-    "source": "https://github.com/jsdyer/domainsales",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "NameBio publishes aggregate domain sales by extension and retail sales by keyword.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/domainsales/data/index.json",
-          "path": [
-            "retrieved"
-          ],
-          "label": "Data retrieved",
-          "count_at": {
-            "path": [
-              "extensions"
-            ],
-            "unit": "extensions"
-          },
-          "value": "2026-12-06",
-          "count": 746
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Choose **Compare with Domain Market Almanac** for two dated views of the same reporting window. A rolling year can lose older sales as the date moves. Try **linux**. Switch between the whole name and longer names. See the share of the money from one highest sale and how much the average changes when you remove it."
-    },
-    "task_label": "Reported Domain Sales by Extension and Keyword",
-    "result_directory": {
-      "path": "records/",
-      "title": "Domain keyword sales by position"
-    },
-    "use_cases": [
-      {
-        "path": "records/linux/",
-        "title": "What did one large sale do to the average Linux domain price?"
       }
     ]
   },
@@ -28899,7 +28813,7 @@
   {
     "id": "internetbills",
     "title": "Internet Bills",
-    "description": "Compare Canadian internet and mobile price studies. Explore dated internet offers and see how setup fees and expiring promotions affect a two-year bill.",
+    "description": "Compare Canadian internet and mobile prices, check when a promotion stops saving money or weigh a phone buyout against keeping your plan.",
     "category": "money",
     "tags": [
       "Canada",
@@ -28915,7 +28829,21 @@
       "equipment fees",
       "CRTC",
       "internet plan history",
-      "ISP offers"
+      "ISP offers",
+      "Plan Cost",
+      "mobile plans",
+      "promotions",
+      "bill credits",
+      "break-even",
+      "calculator",
+      "BYOD",
+      "device return",
+      "phone financing",
+      "store card",
+      "phone buyout",
+      "Boxing Day",
+      "Internet & Mobile Plan Cost Calculator",
+      "plancost"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/internetbills/",
@@ -28953,12 +28881,28 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try After the promo and move from month 12 to 13 to see a discount expire. Compare dated offers, then check the separate ISED study prices by year and region. Broadband history goes back to 2008."
+      "note": "Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008."
     },
     "use_cases": [
       {
         "path": "offers/",
         "title": "Check advertised internet offers and two-year costs"
+      },
+      {
+        "title": "Internet & Mobile Plan Cost Calculator",
+        "path": "plancost/"
+      },
+      {
+        "title": "Internet Promotion Cost Calculator",
+        "path": "plancost/internet-promotion/"
+      },
+      {
+        "title": "Mobile Device Financing vs BYOD Calculator",
+        "path": "plancost/mobile-device-financing/"
+      },
+      {
+        "title": "Buy a phone outright, finance it or return it?",
+        "path": "plancost/phone-deal/"
       }
     ]
   },
@@ -31207,47 +31151,6 @@
       "file": "data/premises.json",
       "format": "JSON"
     }
-  },
-  {
-    "id": "noticegarage",
-    "title": "Notice Garage",
-    "description": "Build a small garage by make, model and year. Compare Canadian recall histories and open the original checks without entering a VIN.",
-    "category": "disclosures",
-    "tags": [
-      "vehicle",
-      "car",
-      "recalls",
-      "transport",
-      "canada",
-      "model",
-      "year",
-      "history",
-      "comparison"
-    ],
-    "icon": "shield-alert",
-    "url": "/noticegarage/",
-    "source": "https://github.com/jsdyer/noticegarage",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "live",
-      "detail": "Reads Transport Canada records from Recall Radar when you choose a make. The date on screen identifies its monthly file.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/recallradar/vehicle-history/data/index.json",
-          "path": [
-            "retrieved"
-          ],
-          "label": "Vehicle history retrieved",
-          "value": "2026-12-16"
-        }
-      ]
-    },
-    "readme": {
-      "note": "Choose Compare two Civic years. In the combined list, filter to Shared or one year only. Expand a recall for the official lookup or follow a vehicle link to its history in Recall Radar. Save the list on this device only if useful. Confirm exact applicability and outstanding repairs with the manufacturer."
-    },
-    "task_label": "Compare recalls across vehicles and model years",
-    "sync_manifest": true
   },
   {
     "id": "petitionpulse",

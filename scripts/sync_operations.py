@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
 from audit_repositories import NoRedirect, fetch_repositories
-from measurement import measurement_ids
+from measurement import measurement_ids, unlisted_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'data/operations/repositories.json'
@@ -268,8 +268,9 @@ def outputs(root, tools, registry, overrides):
     if template.count('/* OWNER_SESSIONS */') != 1:
         raise ValueError('Worker template must have exactly one owner session marker')
     owner = (root / 'services/cloudflare-visitor/admin-session.js').read_text()
-    # Only repositories behind the public catalogue and the shared site.
-    traffic_repos = sorted(repo.split('/')[1] for repo in wanted | {HUB})
+    # Retain GitHub traffic history for merged features under the original public repo.
+    legacy = {t['id'] for t in unlisted_tools(root, tools) if t.get('parent')}
+    traffic_repos = sorted({repo.split('/')[1] for repo in wanted | {HUB}} | legacy)
     if owner.count('/* TRAFFIC_REPOSITORIES */') != 1:
         raise ValueError('Owner session code must have one traffic repository marker')
     owner = owner.replace('/* TRAFFIC_REPOSITORIES */', json.dumps(traffic_repos))

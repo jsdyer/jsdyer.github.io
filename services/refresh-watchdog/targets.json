@@ -3945,6 +3945,7 @@
         "39 7 * * 4"
       ],
       "inputs": {
+        "offline": "false",
         "refresh_data": "true"
       },
       "freshness": [
@@ -3993,6 +3994,39 @@
       ],
       "collection_steps": [
         "Refresh official collection"
+      ]
+    },
+    {
+      "repo": "jsdyer/headlinevault",
+      "branch": "main",
+      "workflow": "refresh-oddities.yml",
+      "crons": [
+        "27 9 * * 3"
+      ],
+      "inputs": {
+        "refresh_data": "true"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
+          "json_path": [
+            "capturedAt"
+          ],
+          "precision": "timestamp",
+          "label": "Oldest newspaper source response",
+          "cache_max_age_seconds": 3600
+        },
+        {
+          "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
+          "json_path": [
+            "collectionCheckedAt"
+          ],
+          "precision": "timestamp",
+          "label": "All newspaper shelf responses checked"
+        }
+      ],
+      "collection_steps": [
+        "Collect and verify newspaper shelf sources"
       ]
     },
     {
@@ -5666,39 +5700,6 @@
       ],
       "collection_steps": [
         "Collect public source evidence"
-      ]
-    },
-    {
-      "repo": "jsdyer/oldnews-oddities",
-      "branch": "main",
-      "workflow": "pages.yml",
-      "crons": [
-        "27 9 * * 3"
-      ],
-      "inputs": {
-        "refresh_data": "true"
-      },
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
-          "json_path": [
-            "capturedAt"
-          ],
-          "precision": "timestamp",
-          "label": "Oldest newspaper source response",
-          "cache_max_age_seconds": 3600
-        },
-        {
-          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
-          "json_path": [
-            "collectionCheckedAt"
-          ],
-          "precision": "timestamp",
-          "label": "All newspaper shelf responses checked"
-        }
-      ],
-      "collection_steps": [
-        "Collect and verify newspaper shelf sources"
       ]
     },
     {

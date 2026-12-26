@@ -107,7 +107,9 @@
   function sync() {
     const hash = location.hash;
     if (hash.startsWith('#tool=')) {
-      const tool = lookup.get(hash.slice(6));
+      const id = hash.slice(6);
+      const parent = new Map(/*MERGED_IDS*/[]).get(id);
+      const tool = lookup.get(parent || id);
       if (tool) return show(tool);
       field.value = '';
       search();

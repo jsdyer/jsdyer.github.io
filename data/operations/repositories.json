@@ -1402,12 +1402,6 @@
     ]
   },
   {
-    "repo": "jsdyer/colocheck",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/committeereceipt",
     "branch": "main",
     "workflows": [],
@@ -1874,12 +1868,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/domainsales",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/donairafterdark",
@@ -3013,6 +3001,7 @@
           "39 7 * * 4"
         ],
         "inputs": {
+          "offline": "false",
           "refresh_data": "true"
         }
       },
@@ -3022,11 +3011,21 @@
           "11 9 5 * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-oddities.yml",
+        "crons": [
+          "27 9 * * 3"
+        ],
+        "inputs": {
+          "refresh_data": "true"
+        }
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
       ".github/workflows/refresh-feature.yml",
+      ".github/workflows/refresh-oddities.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -4209,12 +4208,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/noticegarage",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/noticeguide",
     "branch": "main",
     "workflows": [],
@@ -4288,25 +4281,6 @@
           "53 8 * * 1"
         ],
         "inputs": {}
-      }
-    ],
-    "guarded_paths": [
-      ".github/workflows/pages.yml",
-      ".github/workflows/schedule-guard.yml"
-    ]
-  },
-  {
-    "repo": "jsdyer/oldnews-oddities",
-    "branch": "main",
-    "workflows": [
-      {
-        "workflow": "pages.yml",
-        "crons": [
-          "27 9 * * 3"
-        ],
-        "inputs": {
-          "refresh_data": "true"
-        }
       }
     ],
     "guarded_paths": [
@@ -4745,12 +4719,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/plancost",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/planehere",

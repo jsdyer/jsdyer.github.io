@@ -157,3 +157,22 @@ An unlisted prototype may use the shared aggregate counter when requested by the
 - For published figures, check the source, date, coverage, units and link. For a formula, show which inputs and assumptions produced the result. Keep basic directions and source links readable without JavaScript. Check the first visit on a phone and keep new requests and page weight proportionate to the task.
 - For public-sector or community outreach, describe the actual benefit in plain words. For a local calculator: “Free to use, no account or ads. Your figures stay in this tab.” For a directory: “Free to search, with links to the original records.”
 - Before publishing commits by jsdyer, inspect both raw identity fields with `git log --format='%h %ae %ce' origin/main..HEAD`. Use `911357+jsdyer@users.noreply.github.com` for each. Push the verified native Git objects. An API that chooses its own commit email cannot inherit the workstation's Git configuration.
+
+## Moving a tool into a host project
+
+Keep the original repository and its history available. Keep a single public
+host card with a use case at `/<host>/<original>/`. Preserve the full suffix
+under that prefix, including data files, examples, links into records, and
+local browser storage keys. Keep previous change evidence in
+`data/merged-tool-changes.json`. Register the original ID with its
+`parent` in `data/unlisted-tools.json`. The detail API, share links,
+update anchors, Admin, and counters use this mapping. The original and nested
+paths share one measurement ID. A host visit keeps the host's own ID.
+
+Publish the nested pages first. Verify the data and any replacement schedules,
+move freshness and dispatch checks, then deploy the catalogue and edge labels.
+Use the zone's CoolCode tool mergers redirect rules to prepend the host path
+without changing the query or supplying a new fragment. Check bookmarks,
+deep links and JSON in production before disabling a superseded collector and
+its guard. Keep historical data in the private Data Drawer calendar and match
+the nested path before the host prefix in Search Console reporting.

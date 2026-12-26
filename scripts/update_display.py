@@ -3,6 +3,7 @@ import json
 import re
 from datetime import date
 from html import escape
+from measurement import unlisted_tools
 
 
 def load_changes(root):
@@ -48,7 +49,7 @@ def stamp_link(tid, labels):
     return f'<small class="update-line"><a href="/updates/#{escape(tid)}">{escape(text)}</a></small>' if text else ''
 
 
-def entry(tool, change):
+def entry(tool, change, features=()):
     lines = []
     if change:
         url = change['url']
@@ -56,6 +57,10 @@ def entry(tool, change):
             raise ValueError('Invalid tool change link')
         day = change['date']
         lines.append(f'<a href="{url}">Tool last updated <time datetime="{day}">{pretty(day)}</time></a>')
+    for feature in features:
+        key = escape(feature["id"])
+        href = escape(tool["url"]) + key + "/"
+        lines.append(f'<span id="{key}"><a href="{href}">{escape(feature["title"])}</a></span>')
     info = tool['data_info']
     if info.get('cadence'):
         lines.append('Schedule · ' + escape(info['cadence']))
@@ -76,7 +81,11 @@ def write_updates(stage, root, tools):
     changes = load_changes(root)
     ordered = sorted(tools, key=lambda t: t['title'].casefold())
     ordered.sort(key=lambda t: changes.get(t['id'], {}).get('date', ''), reverse=True)
-    rows = '\n'.join(entry(t, changes.get(t['id'])) for t in ordered)
+    features = {}
+    for feature in unlisted_tools(root, tools):
+        if feature.get('parent'):
+            features.setdefault(feature['parent'], []).append(feature)
+    rows = '\n'.join(entry(t, changes.get(t['id']), features.get(t['id'], ())) for t in ordered)
     target = stage / 'updates'
     target.mkdir(exist_ok=True)
     page = (root / 'templates/updates.html').read_text()

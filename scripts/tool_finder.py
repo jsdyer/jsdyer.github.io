@@ -62,7 +62,7 @@ PICKS = ("priceatlas", "businessbench", "carecompass", "namewaves", "portwindow"
 # Small subject groups disambiguate broad categories and overlapping place names.
 # Each link works both ways. Retired or unpublished tools never enter the pool.
 RELATED = (
-    "townheritage museumatlas halifaxtimelens oldnews-oddities archive-shelf ephemeraatlas",
+    "townheritage museumatlas halifaxtimelens headlinevault archive-shelf ephemeraatlas",
     "planetpapers otherworldnames skyarchive missionmedia skygeometry nightfinder",
     "salmonlines herringshore trawldeck occurrenceatlas saraatlas riverpulse",
     "charityflows granttrail researchgrants researchledger disclosureatlas donationradar",

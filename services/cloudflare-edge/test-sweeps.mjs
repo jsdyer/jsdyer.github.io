@@ -4,6 +4,7 @@ import {airportIds} from './airport-order.mjs';
 import {DAY} from './history.mjs';
 import {advanceSweeps,releaseSweeps} from './sweeps.mjs';
 import {classify} from './labels.mjs';
+import {mergedRoots} from './inventory.mjs';
 
 const day='2027-01-01', start=Date.parse(day), minute=60000;
 const time=i=>start+i*minute;
@@ -217,4 +218,16 @@ test('only the strongest qualifying subwindow retains evidence, not a weaker lat
   assert.equal(final.best[0].evidence.errors,800);
   assert.equal(final.best[0].evidence.bins.at(-1).positions.at(-1),680);
   assert.equal(second.best[0].evidence.errors,0);
+});
+
+
+test('merged roots do not count as records and duplicate routes share a sweep slot',()=>{
+  for (const root of mergedRoots) {
+    const legacy=root.slice(root.lastIndexOf('/'));
+    const records=sequence(3,45,(m,i)=>row(m,legacy+'/records/'+m+'-'+i+'/'));
+    const moved=sequence(3,45,(m,i)=>row(m,root+'/records/'+m+'-'+i+'/'));
+    const fronts=[row(0,root+'/'),row(1,root+'/index.html')];
+    assert.deepEqual(run([...moved,...fronts]),run(records));
+    assert.equal(run(moved).best[0].tool,legacy.slice(1));
+  }
 });

@@ -19,6 +19,11 @@ def sources(root=ROOT):
     manifest = root / 'data/catalogue-marks.json'
     if manifest.exists():
         paths.update(json.loads(manifest.read_text()))
+    retained = root / 'data/unlisted-tools.json'
+    if retained.exists():
+        for entry in json.loads(retained.read_text()):
+            if entry.get('parent'):
+                paths.pop(entry['id'], None)
     for key, path in paths.items():
         if not re.fullmatch(r'[a-z0-9-]+',key) or not re.fullmatch(r'/[a-zA-Z0-9_./-]+\.(svg|png|webp)(\?v=[\w-]+)?',path) or '..' in path:
             raise ValueError((key,path))

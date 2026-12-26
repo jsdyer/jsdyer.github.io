@@ -4,7 +4,7 @@ import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
 import {watchMinute,watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
 import {identify} from './studies.mjs';
-import {classify} from './labels.mjs';
+import {archivePath,classify} from './labels.mjs';
 import {directories} from './directory-reference.mjs';
 
 const minute=60000, hour=60*minute, first=Date.parse(FIRST);
@@ -72,9 +72,10 @@ export function ingest(record,rows,from,end) {
     if(method!=='GET'||code!==200)continue;
     add(bot,'success',n);
     add(bot.formats,format(p,record.version),n);
-    const id=p.split('/',2)[1], dir=directories().get(id);
-    const index=dir?.paths.get(p);
-    watchPath(patterns,family,at,id,p,index,n);
+    const path=archivePath(p);
+    const id=path.split('/',2)[1], dir=directories().get(id);
+    const index=dir?.paths.get(path);
+    watchPath(patterns,family,at,id,path,index,n);
     if(index!==undefined) {
       const cells=bot.directories[id]??={};
       add(cells[index]??={},at,n);
@@ -83,7 +84,7 @@ export function ingest(record,rows,from,end) {
     if(Object.hasOwn(record.additions,id) && stamp>=record.additions[id]) {
       const tool=bot.tools[id]??={requests:0};
       add(tool,'requests',n);
-      if(p==='/'+id+'/')tool.at=Math.min(tool.at??1440,at);
+      if(path==='/'+id+'/')tool.at=Math.min(tool.at??1440,at);
     }
   }
 }

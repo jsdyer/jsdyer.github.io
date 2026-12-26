@@ -68,9 +68,10 @@
         "preview": "salestax"
       },
       {
-        "tool": "plancost",
+        "tool": "internetbills",
         "label": "Compare two internet or mobile offers",
-        "help": "Enter the promotional months, regular price, credits and fees to compare full-term costs and the first month a switch pays off."
+        "help": "Enter the promotional months, regular price, credits and fees to compare full-term costs and the first month a switch pays off.",
+        "example": "plancost/"
       },
       {
         "tool": "renewalbench",
@@ -196,16 +197,16 @@
     "intro": "Compare a speed measurement with other Canadian tests, look up your public IP or investigate a possible outage. Choose the question that matches what you see.",
     "tasks": [
       {
-        "tool": "plancost",
+        "tool": "internetbills",
         "label": "Would you give up a $35 plan for a phone at $5 a month?",
         "help": "Try the same phone with and without a store card. Check the highest service price you could accept and see how a higher rate after the term changes the answer.",
-        "example": "phone-deal/"
+        "example": "plancost/phone-deal/"
       },
       {
-        "tool": "plancost",
+        "tool": "internetbills",
         "label": "What will a promotional internet plan cost over two years?",
         "help": "Change the introductory discount and see what happens after it expires. Compare the total with a second offer.",
-        "example": "internet-promotion/"
+        "example": "plancost/internet-promotion/"
       },
       {
         "tool": "cordcutbench",
@@ -393,14 +394,14 @@
         "help": "Search the domain and open the regulator’s dated notice to check where it applies and what it says."
       },
       {
-        "tool": "domainsales",
-        "record": "canada",
+        "tool": "domainalmanac",
         "label": "Find reported domain sales with “Canada” in the name",
         "help": "Compare placements and read the sample count beside the average price. Use the extension history for a different market view.",
         "field_note": {
           "slug": "reading-canadian-domain-sales",
           "label": "See how a high-priced sale moves a keyword average"
-        }
+        },
+        "example": "domainsales/records/canada/"
       },
       {
         "tool": "headerautopsy",
@@ -460,10 +461,11 @@
         "help": "Search by a place or an event, choose a year on the timeline, then open the original New York Public Library record."
       },
       {
-        "tool": "oldnews-oddities",
+        "tool": "headlinevault",
         "label": "Trace an unusual story through the newspapers",
         "help": "Choose a saved topic and read the original pages. Compare the papers, towns and publication dates to follow how the account spread.",
-        "preview": "oldnews-oddities"
+        "preview": "oldnews-oddities",
+        "example": "oldnews-oddities/"
       },
       {
         "tool": "freenet-echo",
@@ -4185,10 +4187,11 @@
         "preview": "chargegaps"
       },
       {
-        "tool": "noticegarage",
+        "tool": "recallradar",
         "label": "Which recalls do two Civic model years share?",
         "help": "Choose Compare two Civic years and filter the combined list to Shared. Expand one notice to check affected vehicles. Confirm applicability and outstanding repairs with the manufacturer.",
-        "preview": "noticegarage"
+        "preview": "noticegarage",
+        "example": "noticegarage/"
       },
       {
         "tool": "collisionledger",
@@ -4732,10 +4735,11 @@
         "preview": "signalwalk"
       },
       {
-        "tool": "colocheck",
+        "tool": "edge-map",
         "label": "Does IPv6 reach a different city than IPv4?",
         "help": "Expand a timing bar in the “Vancouver or Seattle?” simulation. Compare the median times for the two cities. The reply identifies a centre but leaves the intermediate route unknown.",
-        "preview": "colocheck"
+        "preview": "colocheck",
+        "example": "colocheck/"
       },
       {
         "tool": "edge-map",
@@ -5468,10 +5472,10 @@
     "intro": "Try four Canadian examples with your own prices. See when a phone deal, cheaper gas, a savings promo or a second grocery stop pays off.",
     "tasks": [
       {
-        "tool": "plancost",
+        "tool": "internetbills",
         "label": "Would you give up a $35 plan for a phone at $5 a month?",
         "help": "A required $55 plan adds $480 over two years. With the fees and buyout, you pay $170 more to own the same phone. Count the whole $200 store card and you come out $30 ahead. Try ignoring the card.",
-        "example": "phone-deal/"
+        "example": "plancost/phone-deal/"
       },
       {
         "tool": "fuelwindow",

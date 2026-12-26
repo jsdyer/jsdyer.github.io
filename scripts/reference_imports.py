@@ -416,7 +416,7 @@ CHECKS = {
     'researchledger/data/open-copies.json': ('open copy identifiers and article links', open_copies),
     'researchledger/data/datasets.json': ('dataset countries, publication years and creators', datasets),
     'packagepulse/data/defaults.json': ('package release histories and daily CDN totals', packages),
-    'oldnews-oddities/data/shelf.json': ('newspaper search dates and issue links', newspapers),
+    'headlinevault/oldnews-oddities/data/shelf.json': ('newspaper search dates and issue links', newspapers),
     'accessreceipt/data/index.json': ('accessibility receipt dates and successful page counts', access_history),
     'dockdiary/data/index.json': ('network identifiers and dated bike station files', docks),
     'restroomreach/data/index.json': ('restroom archive dates and latest record count', restroom_history),

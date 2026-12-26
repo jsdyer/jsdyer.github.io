@@ -7,7 +7,7 @@ import button_art as b
 DESIGNS = {
     'halifaxtimelens': ('halifaxtimelens', 'Halifax Time Lens', [160] * 20),
     'donairafterdark': ('donairafterdark', 'Donair After Dark', [2200, 130, 130, 130, 130, 130, 130]),
-    'oldnews-oddities': ('oldnews-oddities', 'Old News Oddities', [190] * 16),
+    'oldnews-oddities': ('headlinevault/oldnews-oddities', 'Old News Oddities', [190] * 16),
     'postmarkplaces': ('postmarkplaces', 'Postmark Places', []),
     'railcrossings': ('railcrossings', 'Rail Crossings', [700, 700]),
     'bikecounts': ('bikecounts', 'Bike Counts', [140] * 10),

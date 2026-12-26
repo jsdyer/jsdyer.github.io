@@ -2116,10 +2116,10 @@
       "Refresh archive and transparency sources"
     ]
   },
-  "jsdyer/oldnews-oddities/pages.yml": {
+  "jsdyer/headlinevault/refresh-oddities.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
+        "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
         "json_path": [
           "capturedAt"
         ],
@@ -2128,7 +2128,7 @@
         "cache_max_age_seconds": 3600
       },
       {
-        "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
+        "url": "https://coolcode.ca/headlinevault/oldnews-oddities/data/shelf.json",
         "json_path": [
           "collectionCheckedAt"
         ],

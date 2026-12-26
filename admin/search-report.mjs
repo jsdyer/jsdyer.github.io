@@ -86,12 +86,14 @@ export function readSearchReport(input, catalog) {
     throw new Error("Choose Pages.csv from a Search Console Performance export. It must include page URLs, clicks and impressions.");
 
   const titles = new Map(catalog.filter(t => t.access === "browser").map(t => [t.id, t.title]));
+  const nested = new Map(catalog.filter(t=>t.parent && titles.has(t.parent)).map(t=>[t.parent+'/'+t.id,t.id]));
   const groups = new Map();
   let unmatched = 0, invalid = 0;
   for (const row of rows) {
     let url;
     try { url = new URL(row[page]); } catch { invalid++; continue; }
-    const slug = url.pathname.split("/")[1];
+    const [,parent,child] = url.pathname.split("/");
+    const slug = nested.get(parent+'/'+child) || parent;
     if (!["http:", "https:"].includes(url.protocol) || !["coolcode.ca", "www.coolcode.ca"].includes(url.hostname)
         || url.port || url.username || url.password || !titles.has(slug)) { unmatched++; continue; }
     const c = count(row[clicks]), n = count(row[impressions]);

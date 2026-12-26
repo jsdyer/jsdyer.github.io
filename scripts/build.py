@@ -871,8 +871,9 @@ def build(root=ROOT):
         catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source", "url")},
                     "genre": category_titles[tool["category"]]} for tool in tools]
         (stage / "assets/tool-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
-        write_catalogue_api(stage, categories, tools)
-        (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted_tools(root, tools), ensure_ascii=False), encoding="utf-8")
+        unlisted = unlisted_tools(root, tools)
+        write_catalogue_api(stage, categories, tools, unlisted)
+        (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted, ensure_ascii=False), encoding="utf-8")
         activity_tools = [{
             "id": tool["id"], "title": tool["title"], "source": tool["source"],
             "unavailable": [probe["label"] for probe in tool["data_info"].get("probes", [])
@@ -934,6 +935,15 @@ def build(root=ROOT):
         crawl_study.build(stage)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
         write_site_pages(stage, tools)
+        # Resolve historical share and connection fragments offline. Leave prototypes out.
+        parents = [[row["id"], row["parent"]] for row in unlisted if row.get("parent")]
+        for relative in ("assets/link-back.js", "v2/assets/link-back.js", "assets/tool-paths.js"):
+            js = stage / relative
+            if not js.is_file():
+                continue
+            source = js.read_text()
+            require(source.count("/*MERGED_IDS*/[]") == 1, "Check merged destinations in " + relative)
+            js.write_text(source.replace("/*MERGED_IDS*/[]", json.dumps(parents)))
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")
         for tool in tools:
             if tool["hosting"] == "local":

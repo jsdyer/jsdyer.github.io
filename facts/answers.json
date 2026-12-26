@@ -1477,7 +1477,6 @@
     "title": "Did the average Linux domain really sell for US$68,416?",
     "group": "Internet and infrastructure",
     "tools": [
-      "domainsales",
       "domainalmanac"
     ],
     "answer": [
@@ -1499,11 +1498,11 @@
     "explore": [
       [
         "Remove the largest sale or change the word position",
-        "/domainsales/?keyword=linux&position=exact#retail"
+        "/domainalmanac/domainsales/?keyword=linux&position=exact#retail"
       ],
       [
         "See the Linux figures together",
-        "/domainsales/records/linux/"
+        "/domainalmanac/domainsales/records/linux/"
       ]
     ],
     "aliases": [

@@ -419,7 +419,7 @@ COMPANIONS = {
     'maplephish/data/index.json': ('maplephish/data/current.json','monthly source counts and unique record IDs',lambda d,doc: summary_records('maplephish',d,doc)),
     'scanreceipt/data/index.json': ('scanreceipt/data/current.json','saved capture IDs, timestamps and request totals',lambda d,doc: summary_records('scanreceipt',d,doc)),
     'asn-canada/data/status.json': ('asn-canada/data/networks.json','unique registry IDs, routed networks and address families',network_summary),
-    'domainsales/data/index.json': ('domainsales/data/extensions.json','normalized extensions, retail and wholesale subtotals and highs',extensions),
+    'domainalmanac/domainsales/data/index.json': ('domainalmanac/domainsales/data/extensions.json','normalized extensions, retail and wholesale subtotals and highs',extensions),
     'museumatlas/data/status.json': ('museumatlas/data/survey.json','survey IDs, institution totals, regions and observation dates',museums),
     'missionmedia/collection-records.json': ('missionmedia/collections.json','media IDs, dates and collection membership',media),
 }
