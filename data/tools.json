@@ -22214,7 +22214,10 @@
     },
     "result_directory": {
       "title": "Reported domain sales by extension",
-      "path": "records/"
+      "path": "records/",
+      "additional_paths": [
+        "domainsales/"
+      ]
     },
     "sync_manifest": true,
     "readme": {
