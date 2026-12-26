@@ -19,6 +19,19 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'toronto-midnight': ('Toronto Parking Authority, <a href="https://open.toronto.ca/dataset/bike-share-toronto-ridership-data/">Bike Share Toronto Ridership Data</a>, 2025. '
+                         'Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. '
+                         'System-wide trip starts. The records do not identify event attendance.'),
+    'same-votes': ('Elections Canada, official 2025 general election results for districts 59016 and 47014. '
+                   '<a href="https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/table_tableau11.csv">Table 11</a> and '
+                   '<a href="https://www.elections.ca/res/rep/off/ovrGE45/62/data_donnees/table_tableau12.csv">Table 12</a>.'),
+    'squid-lobster': ('Fisheries and Oceans Canada, <a href="https://open.canada.ca/data/en/dataset/1366e1f1-e2c8-4905-89ae-e10f1be0a164">Maritimes summer research survey</a>. '
+                      'Tow NED2020025-67, July 20, 2020, species codes 4511 and 2550. ' + OGL_CANADA),
+    'anthem-labels': ('CoolCode illustrations from <a href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/gramophone-phonograph.html">Library and Archives Canada catalogue records</a> '
+                      '<a href="https://bac-lac.on.worldcat.org/oclc/1007622412?lang=en">1007622412</a> and <a href="https://bac-lac.on.worldcat.org/oclc/1056967251?lang=en">1056967251</a>. '
+                      'The archive holds the audio and scans.'),
+    'sunflower-switch': ('Canadian Grain Commission, <a href="https://grainscanada.gc.ca/en/grain-research/statistics/grain-deliveries/2024-25/gdpp-2024-25-en.csv">Grain Deliveries at Prairie Points, 2024–25</a>. '
+                         'Reported deliveries to primary elevators in Manitoba. Dark seeds show rounded percentages.'),
     'nicomekl-days': 'Environment and Climate Change Canada, <a href="https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?STATION_NUMBER=08MH155&amp;datetime=2024-01-01%2F2024-12-31&amp;limit=366&amp;sortby=DATE&amp;f=json">daily mean discharge at 203 Street</a>, 2024. ' + OGL_CANADA,
     'simba-tags': 'City of Toronto, <a href="https://open.toronto.ca/dataset/licensed-dog-and-cat-names/">Licensed Dog and Cat Names</a>, December 1, 2026. Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.',
     'spawn-width': 'Fisheries and Oceans Canada, Pacific herring spawn index, 2026 edition. ' + OGL_CANADA,

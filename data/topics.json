@@ -1432,6 +1432,13 @@
       },
       {
         "tool": "prairiegrain",
+        "selection": "?seed=2024-2025#sunflowers",
+        "label": "Winkler or Deloraine? Follow Manitoba’s sunflowers",
+        "help": "Winkler took 86.8% of Manitoba’s reported sunflower deliveries in 2024–25. How much of Winkler’s grain was sunflower? Switch to each station’s mix and watch the seeds change.",
+        "preview": "sunflower-switch"
+      },
+      {
+        "tool": "prairiegrain",
         "label": "Which grain matters most at a smaller shipping point?",
         "help": "Choose two stations in the same crop year. Compare tonnes delivered, then switch the bins to crop shares. Which crop makes up more of the smaller station’s deliveries?",
         "preview": "prairiegrain",
@@ -2090,6 +2097,13 @@
         "label": "What does a beach reading of 54 mean?",
         "help": "Compare five stations at Campbell Point on the same day. Check the indicator and units, then follow the local swimming notices for current conditions.",
         "example": "results/reading-beach-samples/"
+      },
+      {
+        "tool": "trawldeck",
+        "selection": "?year=2020&tow=NED2020025-67&measure=pieces&pair=4511.2550",
+        "label": "Which weighed more, 234 squid or 41 lobsters?",
+        "help": "A 30-minute research tow on July 20, 2020 brought up both. Switch to kilograms. Then try the 1993 tow where the herring and halibut entries weighed exactly the same.",
+        "preview": "squid-lobster"
       },
       {
         "tool": "trawldeck",
@@ -3952,13 +3966,21 @@
   },
   "taking-transit-and-getting-around": {
     "title": "A bus, a ferry or a drive?",
-    "intro": "Compare trip options in Halifax and Vancouver. Look for service changes, traffic cameras and railway crossings before you choose a route.",
+    "intro": "Compare trip options in Halifax and Vancouver, or replay a night of bike sharing in Toronto. Look for service changes, traffic cameras and railway crossings before you choose a route.",
     "tasks": [
       {
         "tool": "ferryrecord",
         "label": "Can you drive to Nanaimo without a reservation?",
         "help": "Start with an unbooked vehicle. Compare the Horseshoe Bay and Tsawwassen boarding rules, then switch to the booked example. Check current conditions with BC Ferries before leaving.",
         "example": "nanaimo/"
+      },
+      {
+        "tool": "bikecounts",
+        "selection": "#nights",
+        "label": "Game 7 or Nuit Blanche? Count the bike rides at midnight",
+        "help": "Toronto’s two busiest midnight hours for bike-share starts in 2025 came four weeks apart. Step back an hour to see the order flip. Then try 1 a.m. and look for the stripes.",
+        "preview": "toronto-midnight",
+        "example": "bike-share/"
       },
       {
         "tool": "ferryrecord",
@@ -4411,6 +4433,13 @@
         "label": "What happened after Vancouver voted on speaker updates?",
         "help": "Open file A47 and check who voted. Compare the request for another way to get speaker updates with the staff response, then follow the link to the City’s own instructions.",
         "preview": "afterthevote"
+      },
+      {
+        "tool": "ballothistory",
+        "selection": "#match=winner.28702.top",
+        "label": "Two winners got exactly 28,702 votes. Who had the closer race?",
+        "help": "Compare Kelowna and Yorkton—Melville in 2025. Check the runner-up in each riding, then find a third winner who got exactly the same count in 2021.",
+        "preview": "same-votes"
       },
       {
         "tool": "ballothistory",
@@ -4991,6 +5020,13 @@
         "label": "How did Rush’s Moving Pictures change formats?",
         "help": "Open two Moving Pictures editions and compare their formats and release dates. Use the decade chart to narrow the loaded records. The selection covers eight editions and gives no sales figures.",
         "preview": "formatshift"
+      },
+      {
+        "tool": "canadian78s",
+        "selection": "#duet=1007622412",
+        "label": "Which “O Canada” has the anthem music?",
+        "help": "Choose between a military band in 1916 and Joseph Saucier in 1919. Reveal the credits, try two more pairs and find the museum disc that lists both songs.",
+        "preview": "anthem-labels"
       },
       {
         "tool": "chartwatch",

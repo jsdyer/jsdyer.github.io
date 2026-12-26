@@ -14,6 +14,18 @@ Capture each section after loading the linked selection, with the default browse
 | [last-floppy](https://coolcode.ca/sharewareshelf/#disk=1&speed=53.2&eff=90&edition=2026-12-24) | 1020 | `#floppy` | One disk holds any one of 19,163 default files. The closest margins are 14 and 95 bytes. |
 | [winamp-day](https://coolcode.ca/skinparade/#day=2019-02-28) | 1280 | `#calendar` | The selected date has 14,317 records. Leave the title list closed. |
 
+## Two answers in one set of records
+
+Load the linked selection and capture the full component with reduced motion. Preserve the source notice for each preview and keep the labelled comparisons visible.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| toronto-midnight | 970 | `#nights` | Toronto, midnight on November 2 and October 5, 2025. Check 2,520 vs 1,353 and the striped bar at 01. |
+| same-votes | 980 | `#coincidence` | Top two candidates. Both 2025 winners have 28,702 votes with leads of 1,082 and 23,364. |
+| squid-lobster | 950 | `#weigh-in` | Tow NED2020025-67 in piece count mode, 234 squid and 41 lobsters. |
+| anthem-labels | 910 | `#duet` | First pair before revealing the credits. The illustrated labels show 1916 and 1919. |
+| sunflower-switch | 940 | `#sunflowers` | Manitoba, 2024–25, provincial sunflower shares of 86.8% and 6.6%. |
+
 ## Five Canadian discoveries
 
 Open each saved selection with reduced motion and wait for its records. Capture the full component with the controls visible. Keep the gallery credits with each preview. The pet tags use the fixed December 7 capture, independent of later monthly updates.

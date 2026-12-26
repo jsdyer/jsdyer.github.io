@@ -21352,7 +21352,10 @@
       "78rpm",
       "phonograph",
       "labels",
-      "composers"
+      "composers",
+      "O Canada",
+      "Calixa Lavallée",
+      "J. B. Labelle"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/canadian78s/",
@@ -21372,7 +21375,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Search by title, performer, composer, label or release year. Surprise me chooses another matching record. Listen in the Library and Archives Canada viewer or try changing the speed of an illustrated disc."
+      "note": "Pick the O Canada that credits the anthem composer. Turn over each pair of labels, then inspect a release for the full wording and links to the archive. Find the museum disc that lists both songs. Search by title, performer, composer, label or release year. Surprise me chooses another matching record. Listen in the Library and Archives Canada viewer or try changing the speed of an illustrated disc."
     }
   },
   {
@@ -25797,7 +25800,10 @@
       "British-Columbia",
       "Ontario",
       "redistribution",
-      "transposition"
+      "transposition",
+      "Kelowna",
+      "Yorkton—Melville",
+      "winning margins"
     ],
     "url": "/ballothistory/",
     "source": "https://github.com/jsdyer/ballothistory",
@@ -25848,7 +25854,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election. Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first. From a **Federal 2025** result, follow the same district into Civic Lookup for census figures or Vote Record for House decisions. If more than one MP appears, choose the person you want to follow."
+      "note": "In 2025 the federal winners in Kelowna and Yorkton—Melville each received 28,702 votes. Pick the closer finish, reveal the runners-up and find a third winner with that exact count in 2021. Try Lead for two races decided by 153 votes. Each result uses the boundaries of its election. Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first. From a **Federal 2025** result, follow the same district into Civic Lookup for census figures or Vote Record for House decisions. If more than one MP appears, choose the person you want to follow."
     }
   },
   {
@@ -26304,7 +26310,10 @@
       "Argentina",
       "Bike Share Toronto",
       "station pairs",
-      "bike journeys"
+      "bike journeys",
+      "Toronto after dark",
+      "Nuit Blanche",
+      "World Series Game 7"
     ],
     "icon": "route",
     "url": "/bikecounts/",
@@ -26411,7 +26420,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a city and a street, bridge or trail. Try Macdonald Bridge Bikeway in Halifax and switch between inbound and outbound. The optional search ignores accents. Show all clears the filters for the selected city. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week. Bike share compares local trip starts in Toronto and Buenos Aires. Choose the same months or shift six months to put the two summers together. Filter to weekends and select a month to see the busiest local hours. The index sets each system’s daily average to 100 across matched month pairs. The networks have different sizes and coverage. In Toronto bike journeys, choose a station, switch between origins and destinations, then pick another station to compare both directions. Morning and evening use trip start times. Returning to the same station is counted separately. Open matched stations in Dock Diary for recent availability."
+      "note": "In Toronto after dark, compare World Series Game 7 and Nuit Blanche. They were the two busiest midnight hours for Bike Share Toronto in 2025. Step back to 23:00 to see the order reverse. Choose 01:00 to see why one bar is striped. Look up another night or select a count to check its source. Choose a city and a street, bridge or trail. Try Macdonald Bridge Bikeway in Halifax and switch between inbound and outbound. The optional search ignores accents. Show all clears the filters for the selected city. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week. Bike share compares local trip starts in Toronto and Buenos Aires. Choose the same months or shift six months to put the two summers together. Filter to weekends and select a month to see the busiest local hours. The index sets each system’s daily average to 100 across matched month pairs. The networks have different sizes and coverage. In Toronto bike journeys, choose a station, switch between origins and destinations, then pick another station to compare both directions. Morning and evening use trip start times. Returning to the same station is counted separately. Open matched stations in Dock Diary for recent availability."
     },
     "task_label": "Explore bicycle counters and compare bike-share trips"
   },
@@ -29543,7 +29552,10 @@
       "wheat",
       "canola",
       "Prairies",
-      "Canadian Grain Commission"
+      "Canadian Grain Commission",
+      "sunflowers",
+      "Winkler",
+      "Deloraine"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/prairiegrain/",
@@ -29582,7 +29594,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript. Open the Dawson Creek history to see why the highest tonnage of peas and their largest share of deliveries fell in different years. Select a year to compare Dawson Creek with Fort St John."
+      "note": "Follow the sunflowers to Winkler and Deloraine. Switch from Manitoba’s sunflower deliveries to each station’s crop mix. Pick a letter in the timeline to see who led that year and compare both points in the grain bins. Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript. Open the Dawson Creek history to see why the highest tonnage of peas and their largest share of deliveries fell in different years. Select a year to compare Dawson Creek with Fort St John."
     },
     "sync_manifest": true,
     "task_label": "Compare grain deliveries at Canadian shipping points",
@@ -29875,7 +29887,14 @@
       "haddock",
       "Global Fishing Watch",
       "apparent fishing hours",
-      "AIS"
+      "AIS",
+      "short-fin squid",
+      "capelin",
+      "sea cucumber",
+      "fishing hours",
+      "Pacific coast",
+      "fishing gear",
+      "Atlantic herring"
     ],
     "icon": "map",
     "url": "/trawldeck/",
@@ -29920,7 +29939,7 @@
       "title": "Maritimes survey tow logs"
     },
     "readme": {
-      "note": "Try American lobster in 1970 and 2023. Pick a bar to change summers, then open the largest recorded weight or choose a dot to read the tow log. Follow any catch table name across the archive. Check how many tows underlie each percentage, especially the two in 2021. For a different view, open Fishing hours and choose a coast, gear type and two years. Tap a month to compare estimated hours in the same rectangle."
+      "note": "A 30-minute tow off Nova Scotia lists 234 short-fin squid and 41 American lobsters. Try Kilograms to see which weighed more. Open “A 1993 tie” for one Atlantic halibut and 34 Atlantic herring, each entry weighing 8 kg. Four more pairs in that tow also match on weight. Select either number for the full catch table or choose a dot on the map to try another tow."
     },
     "sync_manifest": true,
     "task_label": "Explore 54 Summers of Atlantic Fish and Lobster Survey Catches",

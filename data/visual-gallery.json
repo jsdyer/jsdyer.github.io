@@ -31,6 +31,18 @@
       "alt": "Manitoba is selected on a map beside the three-step ghost story and two dates from the fort’s history."
     },
     {
+      "id": "sunflower-switch",
+      "group": "money",
+      "kind": "compare",
+      "href": "/prairiegrain/?seed=2024-2025#sunflowers",
+      "image": "sunflower-switch.webp",
+      "project": "Prairie Grain · Manitoba",
+      "title": "Winkler or Deloraine? Follow Manitoba’s sunflowers",
+      "description": "Winkler took 86.8% of Manitoba’s reported sunflower deliveries in 2024–25. How much of Winkler’s grain was sunflower? Switch to each station’s mix and watch the seeds change.",
+      "action": "Compare the sunflowers",
+      "alt": "In 2024–25 Winkler received 86.8% and Deloraine 6.6% of Manitoba’s reported sunflower deliveries at primary elevators. Dark seeds show rounded shares."
+    },
+    {
       "id": "tickercheck",
       "group": "money",
       "kind": "compare",
@@ -103,6 +115,18 @@
       "alt": "In the overnight example, ultra-low overnight has the lowest energy charge, followed by time-of-use and tiered."
     },
     {
+      "id": "toronto-midnight",
+      "group": "travel",
+      "kind": "time",
+      "href": "/bikecounts/bike-share/#nights",
+      "image": "toronto-midnight.webp",
+      "project": "Bike Counts · Toronto",
+      "title": "Game 7 or Nuit Blanche? Count the bike rides at midnight",
+      "description": "Toronto’s two busiest midnight hours for bike-share starts in 2025 came four weeks apart. Step back an hour to see the order flip. Then try 1 a.m. and look for the stripes.",
+      "action": "Replay the two nights",
+      "alt": "Toronto recorded 2,520 bike-share starts in the midnight hour on November 2 and 1,353 on October 5. The striped bar combines the two 1 a.m. hours on November 2."
+    },
+    {
       "id": "nanaimo-ferries",
       "group": "travel",
       "kind": "model",
@@ -149,6 +173,18 @@
       "description": "Move the sale date from month 23 to 24. The example changes by more than $1,500 when the lender lets you keep the cash back.",
       "action": "Try both sale dates",
       "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
+    },
+    {
+      "id": "same-votes",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/ballothistory/#match=winner.28702.top",
+      "image": "same-votes.webp",
+      "project": "Ballot History · Federal elections",
+      "title": "Two winners got exactly 28,702 votes. Who had the closer race?",
+      "description": "Compare Kelowna and Yorkton—Melville in 2025. Check the runner-up in each riding, then find a third winner who got exactly the same count in 2021.",
+      "action": "Compare the finishes",
+      "alt": "The two 2025 federal winners each received 28,702 votes. Kelowna’s margin was 1,082 votes and Yorkton—Melville’s was 23,364."
     },
     {
       "id": "toronto-rental-orders",
@@ -281,6 +317,18 @@
       "description": "Look for the one March survey in six when a dozen large eggs cost less in Iqaluit than the Nunavut figure. Then try another food.",
       "action": "Compare grocery prices",
       "alt": "Paired bars show $4.12 in Iqaluit and $4.20 for Nunavut in March 2017. The Iqaluit bar is longer in the other five surveys."
+    },
+    {
+      "id": "squid-lobster",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/trawldeck/?year=2020&tow=NED2020025-67&measure=pieces&pair=4511.2550",
+      "image": "squid-lobster.webp",
+      "project": "Trawl Deck · Nova Scotia",
+      "title": "Which weighed more, 234 squid or 41 lobsters?",
+      "description": "A 30-minute research tow on July 20, 2020 brought up both. Switch to kilograms. Then try the 1993 tow where the herring and halibut entries weighed exactly the same.",
+      "action": "Weigh the catch",
+      "alt": "The July 2020 catch table reports 234 short-fin squid and 41 American lobsters. The piece-count bar is longer for squid."
     },
     {
       "id": "spawn-width",
@@ -509,6 +557,18 @@
       "description": "Follow the weekly prime lending rate dots alongside the Bank of Canada’s daily policy target. Choose a Wednesday to read both values.",
       "action": "Inspect the rates",
       "alt": "The weekly prime observations sit above the policy target. Both series rise near the end of the chart."
+    },
+    {
+      "id": "anthem-labels",
+      "group": "arts",
+      "kind": "compare",
+      "href": "/canadian78s/#duet=1007622412",
+      "image": "anthem-labels.webp",
+      "project": "Canadian 78s · Listening room",
+      "title": "Which “O Canada” has the anthem music?",
+      "description": "Choose between a military band in 1916 and Joseph Saucier in 1919. Reveal the credits, try two more pairs and find the museum disc that lists both songs.",
+      "action": "Turn over the labels",
+      "alt": "Two illustrated discs show the same title clue, O Canada, on a 1916 Victor and a 1919 Columbia release."
     },
     {
       "id": "skilloverlap",
