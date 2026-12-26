@@ -1,88 +1,114 @@
 {
-  "checked": "2026-12-26T21:29:40Z",
+  "checked": "2026-12-26T22:54:34Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-26T21:29:40Z",
+      "ok": "2026-12-26T22:54:34Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-717063c0c18059862e",
+      "tool": "dockdiary",
+      "when": "2026-12-26T21:42:21Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Parc du Mont-Royal (Remembrance) went from 0 to 11 available bikes",
+      "detail": "Dec 26 at 15:34 EST · 0 bikes, 23 return spaces. Dec 26 at 16:42 EST · 11 bikes, 13 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=f0e85c6fd422faa1c2ad058a111a5258#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-26T22:54:34Z"
+    },
     {
       "id": "item-b022810fa0b03a1d09",
       "tool": "borderpulse",
       "when": "2026-12-26T21:14:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 90-minute traveller wait",
-      "detail": "At 2026-12-26 16:14 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 259 saved numeric reports for 2026-12-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-26 16:14 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 281 saved numeric reports for 2026-12-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-26#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-26T18:14:55Z"
+    },
+    {
+      "id": "item-04201a3f6a67e30658",
+      "tool": "buoybench",
+      "when": "2026-12-26T21:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.3 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.10 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261226/WXO-DD/observations/swob-ml/marine/moored-buoys/20261226/4600131/2026-12-26-2105-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-26T22:54:34Z"
     },
     {
       "id": "item-78c83a2d2654978e00",
@@ -95,19 +121,6 @@
       "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3448069",
       "publisher": "NASA JPL",
       "weight": 2,
-      "first": "2026-12-26T21:29:40Z"
-    },
-    {
-      "id": "item-51693665f4fad537c3",
-      "tool": "buoybench",
-      "when": "2026-12-26T19:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.7 m at Halibut Bank",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 0.80 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261226/WXO-DD/observations/swob-ml/marine/moored-buoys/20261226/4600146/2026-12-26-1905-4600146-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
       "first": "2026-12-26T21:29:40Z"
     },
     {
@@ -135,19 +148,6 @@
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 2,
       "first": "2026-12-26T18:14:55Z"
-    },
-    {
-      "id": "item-b77dd15fb00a998c15",
-      "tool": "dockdiary",
-      "when": "2026-12-26T04:40:23Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Garnier / du Mont-Royal went from 0 to 17 available bikes",
-      "detail": "Dec 25 at 22:39 EST · 0 bikes, 23 return spaces. Dec 25 at 23:40 EST · 17 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=bde04ef3459c5b0a53c33f33f75a7308#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-25T19:24:33Z"
     },
     {
       "id": "item-d16be134f074a2fe74",
