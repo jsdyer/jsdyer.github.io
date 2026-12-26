@@ -52,13 +52,13 @@ test('three exact v1 cohorts, first-day gap, repeats, return and feed spacing',a
   assert.equal(row.sampled,true);
   assert.equal(row.partial,true);
   assert.deepEqual(bot.directories.gamblingregulatorwatch,
-    {listed:0,unlisted:110,distinct:110,hits:220,repeats:110,returning:null,gap:true});
+    {listed:0,unlisted:110,distinct:110,hits:220,repeats:110,medianReturn:null,returning:null,gap:true});
   assert.equal(bot.feeds.latest.checks,15);
   assert.equal(bot.feeds.latest.median,11);
   assert.ok(bot.feeds.latest.bins.every(n=>!n));
   assert.equal(bot.redirects,10);
   assert.equal(bot.bytes,29000);
-  assert.deepEqual(bot.formats,{html:220,json:12,csv:33,xml:0,other:0});
+  assert.deepEqual(bot.formats,{html:220,json:12,csv:33,xml:0,other:0,download:0});
   await capture(db,dayOf(start+DAY),start+2*DAY+20*minute,()=>outside.slice(15,120).map(p=>item(p,at+DAY)));
   const next=JSON.parse(saved(start+DAY).published);
   assert.equal(next.bots[0].directories.gamblingregulatorwatch.returning,95);
@@ -116,4 +116,42 @@ test('suppression covers small residuals, missing day cannot imply zero revisits
   const published=Object.values(row.bots[0].formats);
   assert.ok(published.every(n=>n===0||n>=10));
   assert.ok(30-published.reduce((s,n)=>s+n,0)>=10);
+});
+
+test('median time to return spans quiet days, including ordinary repeats but never an archive gap',async t=>{
+  const {db,saved}=setup(t);
+  const paths=[...directories().get('flightweather').paths.keys()].slice(0,10);
+  const run=async(day,offset,twice=false)=>{
+    const base=start+day*DAY;
+    const records=paths.map(path=>item(path,base+offset*minute));
+    if(twice)records.push(...paths.map(path=>item(path,base+(offset+11)*minute)));
+    await capture(db,dayOf(base),base+DAY+minute,()=>records);
+    return JSON.parse(saved(base).published).bots[0].directories.flightweather;
+  };
+  assert.equal((await run(0,900,true)).medianReturn,11);
+  await capture(db,dayOf(start+DAY),start+2*DAY+minute,()=>[]);
+  const third=await run(2,30);
+  assert.equal(third.returning,0);
+  assert.equal(third.medianReturn,2*1440+30-911);
+  assert.equal((await run(4,45)).medianReturn,null);
+});
+
+test('four-hour fallback, download grouping and safe redirect ranges, including legacy partially collected days',()=>{
+  const at=start+DAY/2;
+  const items=[item('/file.xlsx',at,220),item('/file.pdf',at,50),item('/data.csv.gz',at,84),
+    item('/files',at,500,301),item('/files',at,3,500),item('/index.html',at,200)];
+  for(let i=0;i<48;i++)items.push(item('/latest/feed.xml',at+i*10*minute));
+  for(const version of [1,2]) {
+    const record={day:dayOf(start),version,bots:{},additions:{}};
+    ingest(record,items,launch,start+DAY);
+    const bot=project(record).bots[0];
+    assert.deepEqual(bot.feeds.latest.groups,[0,0,0,24,24,0]);
+    assert.equal(bot.redirects,null);
+    assert.equal(bot.redirectBand,4);
+    assert.equal(bot.formats.download,version===1?undefined:354);
+    assert.equal(bot.formats.other,version===1?354:0);
+    ingest(record,[item('/files',at,105,301)],launch,start+DAY);
+    const exact=project(record).bots[0];
+    assert.equal(exact.redirectBand,undefined);
+  }
 });

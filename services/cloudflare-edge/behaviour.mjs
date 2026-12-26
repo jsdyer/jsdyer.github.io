@@ -8,17 +8,18 @@ import {directories} from './directory-reference.mjs';
 const minute=60000, hour=60*minute, first=Date.parse(FIRST);
 const feedPaths=new Map([['/latest/feed.xml','latest'],['/news/feed.xml','news'],['/field-notes/feed.xml','notes']]);
 const redirects=new Set([301,302,303,307,308]);
-const formats=['html','json','csv','xml','other'];
+const formats=['html','json','csv','xml','other','download'];
 const reviewed='961ae95ea4a7c48cd6578a1c5424c1b7fe24f8c957e10c1b144250842a239f68';
 const firstDay=dayOf(first);
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const possibleTool=id=>typeof id==='string' && id.length<=80 && slug.test(id) && !omit.has(id);
 
-function format(p) {
+function format(p,version) {
   if(/(?:\/|\.html?)$/i.test(p))return 'html';
   if(/\.(?:geojson|jsonl?)$/i.test(p))return 'json';
   if(/\.[ct]sv$/i.test(p))return 'csv';
   if(/\.(?:xml|rss|atom)$/i.test(p))return 'xml';
+  if(version>=2 && /\.(?:pdf|docx?|xlsx?|pptx?|od[stp]|zip|gz|tgz|tar|bz2|xz|7z|zst|sqlite3?|db|parquet)$/i.test(p))return 'download';
   return 'other';
 }
 
@@ -52,7 +53,7 @@ export function ingest(record,rows,from,end) {
     if(feed && (method==='GET'||method==='HEAD'))add(bot.feeds[feed]??={},at,n);
     if(method!=='GET'||code!==200)continue;
     add(bot,'success',n);
-    add(bot.formats,format(p),n);
+    add(bot.formats,format(p,record.version),n);
     const id=p.split('/',2)[1], dir=directories().get(id);
     const index=dir?.paths.get(p);
     if(index!==undefined) {
@@ -91,20 +92,56 @@ function feedReport(bins) {
   const gaps=times.slice(1).map((t,i)=>t-times[i]).sort((a,b)=>a-b);
   const mid=Math.floor(gaps.length/2);
   const median=times.length<10?null:Math.round((gaps[mid]+gaps[Math.floor((gaps.length-1)/2)])/2);
-  return {checks,median,bins:partition(hours,checks)};
+  const report={checks,median,bins:partition(hours,checks)};
+  // A regular ten-minute poll can leave no visible hour. Coarsen only
+  // when no positive hourly cell is disclosed, so the charts cannot be
+  // differenced to recover a hidden hourly count.
+  if(!report.bins.some(n=>n>0)) {
+    const coarse=Array(6).fill(0);
+    hours.forEach((n,h)=>coarse[Math.floor(h/4)]+=n);
+    const groups=partition(coarse,checks);
+    if(groups.some(n=>n>0))report.groups=groups;
+  }
+  return report;
 }
-function directoryReport(id,cells,old) {
+// One most recent UTC minute per exact ordinal. An absent archive date
+// resets continuity, even if a much older row remains in the database.
+function remember(record,previous) {
+  const recent=structuredClone(previous?.recent??{});
+  const zero=Date.parse(record.day)/minute;
+  for(const [family,bot] of Object.entries(record.bots)) {
+    const ref=recent[family]??={};
+    for(const [id,cells] of Object.entries(bot.directories)) {
+      const group=ref[id]??={};
+      for(const [key,bins] of Object.entries(cells))
+        group[key]=zero+Number(Object.keys(bins).at(-1));
+    }
+  }
+  record.recent=recent;
+}
+
+function directoryReport(id,cells,old,recent,zero) {
   const distinct=Object.keys(cells).length;
   if(distinct<10)return;
   let listed=0, returning=0, hits=0;
+  const gaps=[];
   for(const [index,bins] of Object.entries(cells)) {
     if(directories().get(id).listed.has(Number(index)))listed++;
     if(old?.[index])returning++;
+    // Integer keys enumerate in ascending order. At most one gap per
+    // record, so a single hot page cannot dominate the typical interval.
+    const times=Object.keys(bins);
+    const last=recent?.[index];
+    if(last!=null)gaps.push(zero+Number(times[0])-last);
+    else if(times.length>1)gaps.push(Number(times[1])-Number(times[0]));
     for(const n of Object.values(bins))hits+=n;
   }
   const l=protect(listed,distinct),u=protect(distinct-listed,distinct);
   const repeats=visible(hits-distinct)?hits-distinct:null;
-  return {listed:l,unlisted:u,distinct,hits:repeats===null?null:hits,repeats,
+  gaps.sort((a,b)=>a-b);
+  const middle=Math.floor(gaps.length/2);
+  const medianReturn=gaps.length<10?null:Math.round((gaps[middle]+gaps[Math.floor((gaps.length-1)/2)])/2);
+  return {listed:l,unlisted:u,distinct,hits:repeats===null?null:hits,repeats,medianReturn,
     returning:old?protect(returning,distinct):null,
     gap:l===null||u===null?null:l===0 && u>=100};
 }
@@ -119,14 +156,24 @@ export function project(record,yesterday) {
     const success=protect(bot.success,requests);
     const redirects=success!==null&&!visible(requests-success-bot.redirects)?null:protect(bot.redirects,requests);
     const out={family,requests,bytes,redirects,success,formats:{},directories:{},feeds:{}};
+    // If an exact redirect total discloses a small remainder, publish
+    // only a broad range when every possible remainder gives that range.
+    if(requests>=1000 && success!==null && redirects===null && requests-success>=19) {
+      const band=n=>Math.floor(10*n/requests);
+      if(band(requests-success-9)===band(requests-success-1) &&
+         band(requests-success-1)===band(bot.redirects))out.redirectBand=band(bot.redirects);
+    }
     if(success!==null) {
-      partition(formats.map(key=>bot.formats[key]??0),success).forEach((n,i)=>{
-        if(n!==null)out.formats[formats[i]]=n;
+      // Keep the original five buckets for any v1 checkpoint already
+      // under way when downloads were separated from other assets.
+      const categories=record.version>=2?formats:formats.slice(0,-1);
+      partition(categories.map(key=>bot.formats[key]??0),success).forEach((n,i)=>{
+        if(n!==null)out.formats[categories[i]]=n;
       });
     }
     for(const [key,cells] of Object.entries(bot.directories)) {
       const old=previous?(yesterday.bots[family]?.directories[key]??{}):null;
-      const result=directoryReport(key,cells,old);
+      const result=directoryReport(key,cells,old,previous?yesterday.recent?.[family]?.[key]:null,Date.parse(day)/minute);
       if(result)out.directories[key]=result;
     }
     for(const [key,bins] of Object.entries(bot.feeds)) {
@@ -187,7 +234,7 @@ export async function capture(db,day,now,read) {
     for(const {observed_ms,additions:items} of results.slice(1)) {
       for(const id of JSON.parse(items))if(possibleTool(id))additions[id]=observed_ms;
     }
-    record={version:1,day,partial:start<first,sampled:false,bots:{},additions,
+    record={version:2,day,partial:start<first,sampled:false,bots:{},additions,
       pending:[[Math.max(first,start),end]]};
   }
   // Split saturated pages. Keep only complete, non-overlapping half-open slices.
@@ -207,7 +254,9 @@ export async function capture(db,day,now,read) {
   if(done) {
     const previous=await db.prepare('SELECT packed FROM edge_behaviour_days WHERE day=? AND published IS NOT NULL')
       .bind(dayOf(start-DAY)).first();
-    published=JSON.stringify(project(record,previous?await unpack(previous.packed):null));
+    const priorDay=previous?await unpack(previous.packed):null;
+    published=JSON.stringify(project(record,priorDay));
+    remember(record,priorDay);
   }
   await db.prepare(`INSERT INTO edge_behaviour_days(day,captured_ms,packed,published) VALUES(?,?,?,?)
     ON CONFLICT(day) DO UPDATE SET captured_ms=excluded.captured_ms,packed=excluded.packed,published=excluded.published

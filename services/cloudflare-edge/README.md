@@ -153,3 +153,9 @@ FROM edge_behaviour_days ORDER BY day DESC LIMIT 7;
 SELECT day,length(reviewed) FROM edge_comparisons;
 SELECT day,study,length(packed) FROM edge_case_evidence;
 ```
+
+#### Reading a return interval
+
+The private record carries forward the last observed UTC minute for each known directory position and reported name. A missing archive date resets this calculation. For every record seen today, use the time since its preceding observation on an earlier day, or the gap between the first two active minutes today when no prior observation is available. Publish the median rounded to minutes only with at least ten different records contributing, one interval per record. Multiple requests in a single minute cannot supply that interval. Compare with yesterday’s overlap for a second perspective. The readers can flag a wider discrepancy even with some listed hits when at least 100 unlisted records appeared and unlisted coverage exceeded listed coverage by at least 30 percentage points.
+
+When all positive hourly feed counts are withheld, a second partition may show six four-hour groups. Those groups pass the same threshold and remainder checks. A redirect share can appear as a ten-percentage-point interval if the exact count is withheld, there are at least 1,000 requests and all possible small residuals yield that same interval. The first in-progress collection retains its original five file groups. Starting with the next collection, documents, spreadsheets, compressed archives and database downloads are split out of other. Prior days remain usable without the optional measurements.
