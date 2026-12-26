@@ -4,6 +4,8 @@ This is the interactive version of CoolCode’s old-web guide. It keeps the orig
 
 ## Try it
 
+- [Canada by Year](https://coolcode.ca/topics/what-happened-to-old-websites/#canada=2002) pairs dated Canadian accounts with series, local directories and hands-on comparisons. [Sources and maintenance](old-web-canada.md).
+
 - [GeoCities](https://coolcode.ca/topics/what-happened-to-old-websites/#q=GeoCities) brings together an acquisition record, a service closure outside Japan and a directory of neighbourhoods. Select **Earliest first** to put the dated records in order.
 - [Winamp](https://coolcode.ca/topics/what-happened-to-old-websites/#q=Winamp) connects Nullsoft’s acquisition, Tucows packages and days in the Winamp archive. Clip two results, run another search and save the combined CSV. Clippings are in memory only. A shared search contains the filters but never the clippings.
 - [1999](https://coolcode.ca/topics/what-happened-to-old-websites/#year=1999) returns records with that year. Changing the year can reveal a different Usenet directory observation of the same group. Clear the year to include undated references.

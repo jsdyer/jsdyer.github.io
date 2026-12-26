@@ -11,13 +11,14 @@
 <script type="application/ld+json">{{TOPIC_SCHEMA}}</script>
 <link rel="icon" href="/assets/old-web/disc.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/old-web/desk.css">
+<link rel="stylesheet" href="/assets/old-web/canada.css">
 <script type="application/json" id="toolNames">{{TOOL_NAMES}}</script>
 <script type="module" src="/assets/old-web/desk.mjs"></script>
 </head><body>
 <a class="skip" href="#main">Skip to explorer</a>
 <main id="main">
 <section id="desk" aria-labelledby="explorer">
-<div class="ribbon"><span><i></i> INTERNET HISTORY</span><nav aria-label="Old web"><a href="#collections">Collections</a><a href="#guide">Field guide</a></nav></div>
+<div class="ribbon"><span><i></i> INTERNET HISTORY</span><nav aria-label="Old web"><a href="#canada=2002">Canada by Year</a><a href="#collections">Collections</a><a href="#guide">Field guide</a></nav></div>
 <div class="intro">
   <div><h1 id="explorer">Old Web <em>Explorer</em></h1><p>Search the software, communities and companies that shaped the early internet.</p></div>
   <svg id="pc" viewBox="0 0 250 122" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round">
@@ -49,11 +50,47 @@
 <div id="offline" role="alert" hidden>Search could not start. Reload the page or <a href="#guide">open the field guide</a>.</div>
 </section>
 
+<div id="caEntry" class="between">
+ <div><p class="over">Canada by Year &nbsp; / &nbsp; 1948–2026</p>
+ <h2>What was it like to get online?</h2>
+ <p>Start with early radio links, dial a local bulletin board or price a home connection.</p></div>
+ <form id="caOpen" class="buttons" hidden><label for="caStart">Pick a year<select id="caStart"><option>1948</option><option>1949</option><option>1950</option><option>1951</option><option>1952</option><option>1953</option><option>1954</option><option>1955</option><option>1956</option><option>1957</option><option>1958</option><option>1959</option><option>1960</option><option>1961</option><option>1962</option><option>1963</option><option>1964</option><option>1965</option><option>1966</option><option>1967</option><option>1968</option><option>1969</option><option>1970</option><option>1971</option><option>1972</option><option>1973</option><option>1974</option><option>1975</option><option>1976</option><option>1977</option><option>1978</option><option>1979</option><option>1980</option><option>1981</option><option>1982</option><option>1983</option><option>1984</option><option>1985</option><option>1986</option><option>1987</option><option>1988</option><option>1989</option><option>1990</option><option>1991</option><option>1992</option><option>1993</option><option>1994</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option>2000</option><option>2001</option><option selected>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label><button>Explore →</button></form>
+ <div class="ca-links"><a href="#canada=1948">1948 · A naval proposal</a><a href="#canada=1955">1955 · Ten programs</a><a href="#canada=1993&amp;place=citylangleybc">1993 · Langley</a><a href="#canada=2002">2002 · Dial-up or broadband?</a><a href="#canada=2026">2026 · Nunavut</a></div>
+ <noscript><a href="/assets/old-web/data/canada-stories.json">Read the Canadian source records</a></noscript>
+</div>
+<section id="canada" hidden aria-labelledby="caTitle">
+ <div class="ca-console">
+  <div class="between"><h2 id="caTitle" tabindex="-1">Canada by Year</h2><a href="#main">Back to search ↑</a></div>
+  <div class="ca-controls">
+   <div class="ca-wheel">
+    <button id="caPrev" aria-label="Previous recorded year"><span aria-hidden="true"></span></button>
+    <label><span class="over" id="caEra">Choose a year</span><select id="caYear" aria-label="Canadian history year"></select></label>
+    <button id="caNext" aria-label="Next recorded year"><span aria-hidden="true"></span></button>
+   </div>
+   <div class="ca-track">
+    <input type="range" min="0" id="caDial" aria-label="Move between recorded years">
+    <div class="ca-ticks"><a href="#canada=1948">1948</a><a href="#canada=1968">1968</a><a href="#canada=1987">1987</a><a href="#canada=2007">2007</a><a href="#canada=2026">2026</a></div>
+   </div>
+  </div>
+ </div>
+ <div id="caContent"></div>
+ <div class="ca-foot between">
+  <div class="buttons"><button id="caCopy">Copy link</button><button id="caSave">Stories &amp; figures CSV</button></div>
+  <a id="caCross" href="#year=2002">Search all collections →</a>
+ </div>
+ <details class="ca-sources"><summary>About the years, sources and gaps</summary>
+  <p>The earliest entries describe proposed and experimental networks. The dial moves through years with evidence. Telephone lines, households, individuals, subscriptions and FidoNet entries answer different questions. Missing observations stay blank. The national series for people using the internet runs from 1990 through 2024. Some household surveys change their geographical coverage between years. Comparisons use a single published series. Prices are in Canadian dollars of the day.</p>
+  <p>Adapted from Statistics Canada surveys and CRTC reports cited with the figures. This does not constitute an endorsement by Statistics Canada. ITU indicators via World Bank, World Development Indicators (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), selected for Canada and rounded for display. The chart highlights the selected year in orange. Bars start at zero.</p>
+  <p><a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/old-web-canada.md">Sources and methods</a> · <a href="/assets/old-web/data/canada-stories.json">Story records</a> · <a href="/assets/old-web/data/canada-stats.json">Surveys</a> · <a href="/assets/old-web/data/canada.json">Series and archive extracts</a></p>
+ </details>
+</section>
+
 <section id="results" hidden aria-labelledby="found">
  <div class="between">
   <div><p class="over" id="kicker">Search results</p><h2 id="found" tabindex="-1"></h2></div>
   <div class="buttons"><a href="#term">Edit search ↑</a><button id="copy">Copy link</button><button id="reset">Clear search</button></div>
  </div>
+ <a id="caAsk" hidden href="#canada=2002"></a>
  <progress id="progress" aria-label="Collections checked"></progress>
  <p id="status" role="status"></p>
  <div id="failures" hidden></div>

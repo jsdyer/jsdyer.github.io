@@ -1,3 +1,4 @@
+import {initCanada,syncCanada} from './canada.mjs'
 import {groups,keys,extraTitles,examples,reference,settings} from './config.mjs'
 import {sources,arrange,matcher,state,encode} from './engine.mjs'
 
@@ -161,6 +162,11 @@ function startupError(){
 }
 function openSearch(){
   const hash=location.hash.slice(1)
+  if(syncCanada(hash)){
+    ticket++;finished=false
+    $('results').hidden=$('stories').hidden=$('offline').hidden=true
+    return
+  }
   if(hash && hash!=='browse' && !/^(q|year|c|order)=/.test(hash)){
     if(hash.startsWith('try-')&&$(hash)&&$(hash).hidden){
       $('filter').value='';$('filter').oninput();$(hash).scrollIntoView()
@@ -225,5 +231,6 @@ $('filter').oninput=()=>{
 }
 $('filterLabel').hidden=false
 addSources()
+initCanada()
 window.addEventListener('hashchange',openSearch)
 openSearch()
