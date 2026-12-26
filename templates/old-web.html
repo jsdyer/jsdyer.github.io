@@ -12,13 +12,14 @@
 <link rel="icon" href="/assets/old-web/disc.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/old-web/desk.css">
 <link rel="stylesheet" href="/assets/old-web/canada.css">
+<link rel="stylesheet" href="/assets/old-web/evening.css">
 <script type="application/json" id="toolNames">{{TOOL_NAMES}}</script>
 <script type="module" src="/assets/old-web/desk.mjs"></script>
 </head><body>
 <a class="skip" href="#main">Skip to explorer</a>
 <main id="main">
 <section id="desk" aria-labelledby="explorer">
-<div class="ribbon"><span><i></i> INTERNET HISTORY</span><nav aria-label="Old web"><a href="#canada=2002">Canada by Year</a><a href="#collections">Collections</a><a href="#guide">Field guide</a></nav></div>
+<div class="ribbon"><span><i></i> INTERNET HISTORY</span><nav aria-label="Old web"><a href="#evening=1999">An Evening Online</a><a href="#canada=2002">Canada by Year</a><a href="#collections">Collections</a><a href="#guide">Field guide</a></nav></div>
 <div class="intro">
   <div><h1 id="explorer">Old Web <em>Explorer</em></h1><p>Search the software, communities and companies that shaped the early internet.</p></div>
   <svg id="pc" viewBox="0 0 250 122" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round">
@@ -50,6 +51,92 @@
 <div id="offline" role="alert" hidden>Search could not start. Reload the page or <a href="#guide">open the field guide</a>.</div>
 </section>
 
+<div id="evEntry">
+  <div>
+    <p class="over">Interactive evening &nbsp; / &nbsp; 1984–2026</p>
+    <h2>It’s 7 pm. Who’s on the phone?</h2>
+    <p>Dial in, check your inbox and try to finish a download before someone needs the line.</p>
+  </div>
+  <div class="ev-start"><a href="#evening=1999" class="ev-start-main">Spend an evening in 1999 →</a>
+    <div><a href="#evening=1984">1984</a><a href="#evening=1993&amp;city=citylangleybc">1993</a><a href="#evening=2004">2004</a><a href="#evening=2026">2026</a></div></div>
+</div>
+
+<section id="evening" hidden aria-labelledby="evTitle">
+ <div class="ev-heading">
+   <div class="between"><p class="over">Old Web Explorer</p><a href="#main">Back to search ↑</a></div>
+   <h2 id="evTitle" tabindex="-1">An Evening Online</h2>
+   <p>Choose a place, connect and see how much you can do before signing off.</p>
+   <div id="evSetup" hidden>
+     <label>Year<select id="evYear"></select></label>
+     <label>Province or territory<select id="evRegion"></select></label>
+     <label>Find a place<input id="evFind" type="search" placeholder="Type a town or city…" autocomplete="off" maxlength="85"></label>
+     <label>City or community<select id="evCity"></select></label>
+     <div class="ev-caption"><span id="evCount" role="status"></span> <span id="evHint"></span> <button type="button" id="evJump">Go to connection ↓</button></div>
+   </div>
+   <button id="evChange" hidden>Change year or place</button>
+   <div id="evConfirm" hidden>Changing your setup ends this session. <button id="evRestart">Start over</button> <button id="evCancel">Keep playing</button></div>
+   <div id="evLoading" role="status"></div>
+ </div>
+ <div id="evConsole" hidden>
+  <div class="ev-status"><strong id="evDate"></strong><span id="evOnline"></span><span id="evLine"></span><strong id="evClock"></strong></div>
+  <div class="ev-wall">
+   <svg class="ev-sky" viewBox="0 0 660 440" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="evTwilight" x1="0" y1="0" x2="0" y2="1">
+       <stop stop-color="#112349"/><stop offset=".48" stop-color="#625390"/><stop offset=".72" stop-color="#f59074"/><stop offset="1" stop-color="#f5c790"/>
+      </linearGradient>
+      <pattern id="evLights" width="22" height="16" patternUnits="userSpaceOnUse">
+       <path d="M3 2h4v4H3zM13 10h4v4h-4z" fill="#fbd18d"/><path d="M3 10h4v4H3z" fill="#6997ad"/>
+      </pattern>
+      <pattern id="evStars" width="140" height="96" patternUnits="userSpaceOnUse">
+       <path d="M7 18h1v1H7zM100 30h2v2h-2zM44 10h2v2h-2zM132 81h1v1h-1zM22 64h2v2h-2zM62 81h1v1h-1zM89 68h1v1h-1z" fill="#fff3c9"/>
+      </pattern>
+    </defs>
+    <path fill="url(#evTwilight)" d="M0 0h660v440H0z"/><path fill="url(#evStars)" d="M0 0h660v224H0z"/>
+    <path fill="#ffe5ae" d="M62 80a26 26 0 1 0 32-30 28 28 0 0 1-32 30"/>
+    <g fill="none" stroke="#94ffd2" stroke-width="11" opacity=".5" class="ev-lights"><path d="M-20 92q100 106 166-8T410 112"/><path opacity=".5" d="M-20 62q100 106 166-8T410 82"/></g>
+    <path fill="#d6adc7" opacity=".5" d="M6 156h48v-4h34v4h26v3H6zm82 46h42v-5h27v5h100v4H88z"/>
+    <g class="ev-ridge"><path fill="#524f88" d="M0 284l94-65 38 12 46-48 76 71 60-52 80 80 100-70 83 66 84-26v125H0z"/>
+    <path fill="#c5bedc" d="m134 231 44-48 44 42-30-17-4 10-11-18-11 15-5-3zm-70 9 30-21 22 9-22-2z"/></g>
+    <path fill="#263b61" d="M0 310q80-76 154-33t143 2t170 7t193-1v100H0z"/>
+    <path fill="#162d4d" d="M0 355v-50h18v-25h30v76h6v-45h21v-45h32v67h18v-24h32v33h24v-45h37v40h80v20z"/>
+    <path fill="url(#evLights)" d="M21 285h23v61H21zM80 270h22v75H80zM129 313h23v28h-23zM184 304h30v41h-30z"/>
+    <g class="ev-coast"><path fill="#ffe9c6" d="m106 341 10-76h13l11 76z"/><path fill="#de685b" d="M114 282h17l2 16h-21zm-5 31h26l3 16h-31zm3-48v-16l10-8 11 8v16z"/><path fill="#ffe19b" d="m122 255-117-28v48z" opacity=".6"/></g>
+    <path fill="#15506a" d="M0 350h660v90H0z"/>
+    <path d="M0 358h50m-21 4h72m18-4h36M15 391h62m35-15h29m-22 5h9m-87 37h35m64-26h87" fill="none" stroke="#77adb2" stroke-width="3"/>
+    <path d="M68 355h21m-35 12h42m-26 8h13m14 17h-44m24 11h14" stroke="#f7b989" fill="none" stroke-width="3"/>
+    <path fill="#0e233a" d="M0 386 26 370l64 70H0zm153 54 58-42 38 15 28-39 61 66zM0 387v-49l11-18-5 1 14-22-5 2 9-23 11 24-6-3 15 24-9-3 15 22H34l12 19H28v25z"/>
+   </svg>
+   <div class="ev-desk">
+    <div id="evTabs" aria-label="Evening activities" role="group"></div>
+    <div class="ev-window">
+      <div class="ev-title"><span id="evWindowTitle" tabindex="-1"></span><span aria-hidden="true">▤</span></div>
+      <div id="evTask" hidden>
+       <div class="between"><button id="evShowFile"><span id="evTaskTitle">Transfer</span></button><strong id="evRemain"></strong></div>
+       <progress id="evProgress" max="1" aria-label="Transfer progress"></progress>
+       <button id="evFinish">Skip the wait →</button>
+      </div>
+      <div id="evCall"></div><div id="evContent"></div>
+    </div>
+   </div>
+  </div>
+  <div class="ev-bottom">
+    <span>Simulated time · action times are estimates</span>
+    <label>Clock speed<select id="evPace"><option value="1">Real time</option><option value="15" selected>15×</option><option value="60">60×</option></select></label>
+  </div>
+  <div class="ev-sr" id="evAnnounce" role="status"></div>
+ </div>
+ <div id="evTools" hidden>
+   <div class="between"><div class="buttons"><button id="evCopy">Copy setup link</button><a id="evCanada" href="#canada=1999">Canada by Year →</a></div>
+   <a href="#evening=1999&amp;city=cityhalifaxns">Halifax in 1999</a></div>
+   <details><summary>What’s real and what’s simulated?</summary>
+   <p>Each place has a dated directory entry, local service account, web activity, survey or mapped coverage record. A bulletin board listing does not establish an internet subscription. Telephone exchanges, historical names and geographic labels can overlap. Map cells and surveyed offers do not guarantee service at an address.</p>
+   <p>The room, messages, chat, clock, dial sounds and phone interruption are recreations. Line speeds are choices. File times use actual bytes at 90% of that rate. The MP3 is an original CoolCode recording made for this exercise. Historical software is never fetched. Use Line for local sources, or open the source under each completed stop.</p>
+   <p>This is a browser-only session. Shared links contain your starting year, place and line speed. Reloading, changing setups or leaving the experience clears progress. The timer pauses while this tab is hidden.</p>
+   <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/old-web-evening.md">Coverage, credits &amp; methods</a></details>
+ </div>
+</section>
+
 <div id="caEntry" class="between">
  <div><p class="over">Canada by Year &nbsp; / &nbsp; 1948–2026</p>
  <h2>What was it like to get online?</h2>
@@ -73,6 +160,7 @@
    </div>
   </div>
  </div>
+ <a href="#evening=1999" id="caEvening" hidden></a>
  <div id="caContent"></div>
  <div class="ca-foot between">
   <div class="buttons"><button id="caCopy">Copy link</button><button id="caSave">Stories &amp; figures CSV</button></div>

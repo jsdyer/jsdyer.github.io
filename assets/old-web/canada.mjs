@@ -260,6 +260,12 @@ function show(data,hash,focus) {
   const {years,y}=state
   const root=$('canada'),content=$('caContent'),pick=$('caYear'),range=$('caDial')
   const idx=years.indexOf(y)
+  $('caEvening').hidden=idx<0||y<1984
+  if(idx>=0&&y>=1984){
+    const city=state.place?.group==='city'&&state.place.values[data.directory.dates.findIndex(d=>d.startsWith(String(y)))]?state.place.id:null
+    $('caEvening').textContent='Spend an evening online in '+y+(city?' · '+state.place.label:'')+' →'
+    $('caEvening').href='#evening='+y+(city?'&city='+city:'')
+  }
   if(idx<0){
     content.replaceChildren(p('There is no record for that year in this edition. Choose a listed year or start in 1948.'))
     pick.value='';range.disabled=true
@@ -350,7 +356,7 @@ async function fetchData() {
 }
 export function syncCanada(hash) {
   const active=hash.startsWith('canada=')
-  if(!active&&hash&&hash!=='browse'&&!/^(q|year|c|order)=/.test(hash))return false
+  if(!active&&hash&&hash!=='browse'&&!/^(evening|q|year|c|order)=/.test(hash))return false
   const request=++serial
   $('canada').hidden=!active
   $('caEntry').hidden=!!hash

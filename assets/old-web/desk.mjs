@@ -1,3 +1,4 @@
+import {initialiseEvening,syncEvening} from './evening.mjs'
 import {initCanada,syncCanada} from './canada.mjs'
 import {groups,keys,extraTitles,examples,reference,settings} from './config.mjs'
 import {sources,arrange,matcher,state,encode} from './engine.mjs'
@@ -162,7 +163,9 @@ function startupError(){
 }
 function openSearch(){
   const hash=location.hash.slice(1)
-  if(syncCanada(hash)){
+  const evening=syncEvening(hash)
+  if(!hash||hash==='browse'||/^(evening|canada|q|year|c|order)=/.test(hash))$('evEntry').hidden=!!hash
+  if(syncCanada(hash)||evening){
     ticket++;finished=false
     $('results').hidden=$('stories').hidden=$('offline').hidden=true
     return
@@ -232,5 +235,6 @@ $('filter').oninput=()=>{
 $('filterLabel').hidden=false
 addSources()
 initCanada()
+initialiseEvening()
 window.addEventListener('hashchange',openSearch)
 openSearch()

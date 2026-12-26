@@ -200,6 +200,9 @@ def write_index(stage, root, tools):
             add(route, topic["title"], "Topic", aliases=["What happened to the old web?", "internet time machine",
                 "retro internet", "internet archaeology", "web history search", "old internet"])
             for fragment, title, terms in [
+                ("evening=1999", "An Evening Online in Canada", ["1999 dial-up simulator", "old internet", "Old Web Explorer", "modem sounds", "retro desktop", "Canadian ISP", "download an MP3"]),
+                ("evening=1993&city=citylangleybc", "Call a bulletin board in 1993", ["Langley BBS", "dial up a modem", "FidoNet"]),
+                ("evening=1999&city=cityhalifaxns", "Spend an evening in Halifax in 1999", ["Chebucto Community Net", "Nova Scotia internet"]),
                 ("canada=2002", "What was it like to get online in Canada?", ["Canada by Year", "Canadian internet history", "dial-up share", "home broadband", "internet time machine"]),
                 ("canada=1948", "Before the internet in Canada", ["DATAR", "teletype", "early computer networks", "Lake Ontario"]),
                 ("canada=1993", "Dial into a Canadian bulletin board", ["FidoNet", "local BBS", "dial-up directory", "1993"]),

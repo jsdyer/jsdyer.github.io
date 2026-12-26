@@ -4,6 +4,8 @@ This is the interactive version of CoolCode’s old-web guide. It keeps the orig
 
 ## Try it
 
+- [An Evening Online](https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1999) puts you at a Canadian keyboard at 7 pm. [Sources, design and maintenance](old-web-evening.md).
+
 - [Canada by Year](https://coolcode.ca/topics/what-happened-to-old-websites/#canada=2002) pairs dated Canadian accounts with series, local directories and hands-on comparisons. [Sources and maintenance](old-web-canada.md).
 
 - [GeoCities](https://coolcode.ca/topics/what-happened-to-old-websites/#q=GeoCities) brings together an acquisition record, a service closure outside Japan and a directory of neighbourhoods. Select **Earliest first** to put the dated records in order.
