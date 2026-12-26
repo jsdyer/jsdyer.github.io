@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-26T03:30:16Z",
+  "checked": "2026-12-26T07:27:36Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-26T03:30:16Z",
+      "ok": "2026-12-26T07:27:36Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-b77dd15fb00a998c15",
+      "tool": "dockdiary",
+      "when": "2026-12-26T04:40:23Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Garnier / du Mont-Royal went from 0 to 17 available bikes",
+      "detail": "Dec 25 at 22:39 EST · 0 bikes, 23 return spaces. Dec 25 at 23:40 EST · 17 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=bde04ef3459c5b0a53c33f33f75a7308#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-25T19:24:33Z"
+    },
     {
       "id": "item-d16be134f074a2fe74",
       "tool": "buoybench",
@@ -146,19 +159,6 @@
       "url": "/nasa/?capture=2026-12-25#asteroids",
       "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3959221",
       "publisher": "NASA JPL",
-      "weight": 2,
-      "first": "2026-12-25T19:24:33Z"
-    },
-    {
-      "id": "item-b77dd15fb00a998c15",
-      "tool": "dockdiary",
-      "when": "2026-12-25T17:41:38Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · St-Dominique / Rachel went from 0 to 14 available bikes",
-      "detail": "Dec 25 at 11:40 EST · 0 bikes, 22 return spaces. Dec 25 at 12:41 EST · 14 bikes, 8 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=38b98e717ad09ebd996affd8b8c6e233#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-25T19:24:33Z"
     },
@@ -5027,6 +5027,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-26",
+      "title": "Starry Night by Jean-François Millet",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+      "credit": "Digital reproduction: Yale University Art Gallery - Text Acknowledgement: Letty Bonnell",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg"
+    },
+    {
       "date": "2026-12-25",
       "title": "Star Forming Region S106: The Celestial Snow Angel",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
@@ -5129,14 +5137,6 @@
       "credit": "Marcin Rosadziński",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "Phaethon's Brood",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-      "credit": "Mikiya Sato ( Nippon Meteor Society )",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg"
     }
   ]
 }
