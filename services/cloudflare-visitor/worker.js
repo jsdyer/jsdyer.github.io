@@ -5575,7 +5575,8 @@ const patternFamilies=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','C
   'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
   'DuckDuckGo','ShapBot','MirendilBot','RiverBot','KeenableBot','SemrushBot',
   'SERankingBacklinksBot','ExaSearchBot','Baiduspider-render','Baiduspider','SeltzSitemapFetcher','SofyaBot',
-  'Reflectionbot','PetalBot','YandexBot','MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User']);
+  'Reflectionbot','PetalBot','YandexBot','MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User',
+  'meta-webindexer','meta-externalagent']);
 
 async function reviewedPatterns(db) {
   const ids=[...patternCases.keys()];

@@ -9,7 +9,8 @@ export const studyFamilies=new Set([...automatic,'KeenableBot','SemrushBot']);
 export const ownerOnlyFamilies=Object.freeze([
   'SERankingBacklinksBot','ExaSearchBot','Baiduspider-render','Baiduspider',
   'SeltzSitemapFetcher','SofyaBot','Reflectionbot','PetalBot','YandexBot',
-  'MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User'
+  'MJ12bot','AhrefsBot','YouBot','GoogleOther','ChatGPT-User',
+  'meta-webindexer','meta-externalagent'
 ]);
 const ownerFamilies=new Set([...studyFamilies,...ownerOnlyFamilies]);
 const roots=new Set(['flightweather','gamblingregulatorwatch','lakeprofiles','importtrail','lightkeeper','planetpapers']);

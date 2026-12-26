@@ -172,13 +172,13 @@ test('owner backfill uses disjoint launch evidence and retries without another t
 test('owner labels are exact, URL-free and separate from the existing public studies',()=>{
   const record=run(ownerOnlyFamilies.map(name=>item(
     'Mozilla/5.0 (compatible; '+name.toLowerCase()+'/1.0; +https://example.test/Googlebot)',1,'/robots.txt',19)));
-  assert.equal(ownerOnlyFamilies.length,14);
+  assert.equal(ownerOnlyFamilies.length,16);
   assert.deepEqual(Object.keys(record.bots),ownerOnlyFamilies);
   for(const family of ownerOnlyFamilies) {
     assert.equal(identify(family+'/1.0'),undefined);
     assert.equal(record.bots[family].requests,19);
   }
-  assert.equal(ownerSummary(record,null,start+DAY,start+DAY).bots.length,14);
+  assert.equal(ownerSummary(record,null,start+DAY,start+DAY).bots.length,ownerOnlyFamilies.length);
   assert.deepEqual(project(record).bots,[]);
   const mixed=run(['DuckAssistBot/1.0','DuckDuckBot','Googlebot/2.1 ExaSearchBot',
     'Baiduspider-render-test','prefix-Petalbot','ChatGPT-User-Suffix','CoolCodeCheck/1.0 (YouBot)',
