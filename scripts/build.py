@@ -673,6 +673,11 @@ def write_topics(stage, tools, root):
                            f'<p>{escape(item["help"])}</p>{illustration}{reading}{more}</section>')
         route = f"/topics/{slug}/"
         layout = template
+        if slug == "what-happened-to-old-websites":
+            layout = (root / "templates/old-web.html").read_text(encoding="utf-8")
+            names = {key: by_id[key]["title"] for key in sorted(participants)}
+            safe_names = json.dumps(names, ensure_ascii=False).replace("<", "\\u003c")
+            layout = layout.replace("{{TOOL_NAMES}}", safe_names).replace("{{QUESTION_COUNT}}", str(len(entries)))
         if slug == "canadian-data-quiz":
             sets = topic["sets"]
             require(len(sets) >= 2 and len(entries) == len(sets)*4 and all(nonempty(label) for label in sets),

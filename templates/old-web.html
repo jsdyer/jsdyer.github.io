@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · CoolCode</title>
+<meta name="description" content="{{INTRO}}">
+<link rel="canonical" href="https://coolcode.ca{{ROUTE}}">
+<meta property="og:title" content="{{TITLE}} · CoolCode"><meta property="og:description" content="{{INTRO}}">
+<meta property="og:site_name" content="CoolCode"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://coolcode.ca{{ROUTE}}"><meta property="og:type" content="website">
+<meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+<script type="application/ld+json">{{TOPIC_SCHEMA}}</script>
+<link rel="icon" href="/assets/old-web/disc.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/old-web/desk.css">
+<script type="application/json" id="toolNames">{{TOOL_NAMES}}</script>
+<script type="module" src="/assets/old-web/desk.mjs"></script>
+</head><body>
+<a class="skip" href="#main">Skip to explorer</a>
+<main id="main">
+<section id="desk" aria-labelledby="explorer">
+<div class="ribbon"><span><i></i> INTERNET HISTORY</span><nav aria-label="Old web"><a href="#collections">Collections</a><a href="#guide">Field guide</a></nav></div>
+<div class="intro">
+  <div><h1 id="explorer">Old Web <em>Explorer</em></h1><p>Search the software, communities and companies that shaped the early internet.</p></div>
+  <svg id="pc" viewBox="0 0 250 122" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round">
+    <path d="M8 111H241M26 117H49M186 117H219" stroke="#91cac0"/>
+    <path d="M43 74H21V49H62M197 43H226V80H175" stroke="#efe1bf" stroke-dasharray="4 5"/>
+    <g fill="#ffbd4d"><path d="M29 11L33 21 43 24 33 27 29 37 26 27 16 24 26 21Z"/><path d="M218 6V20M211 13H225M58 53V63M53 58H63"/></g>
+    <path d="M94 86V100H150V86" fill="#c1a99e"/><path d="M72 99H170L186 112H59Z" fill="#ffe6be"/>
+    <path d="M78 103H163M88 107H151M113 99V90" stroke-width="2"/>
+    <rect x="68" y="7" width="116" height="85" rx="8" fill="#bdabb4"/>
+    <rect x="68" y="7" width="106" height="85" rx="8" fill="#fbe1b9"/>
+    <rect x="76" y="15" width="90" height="60" rx="6" fill="#193450"/>
+    <rect x="81" y="19" width="81" height="51" rx="5" fill="#224963"/>
+    <path d="M82 84H101M151 84H161" stroke-width="4"/><path d="M140 84H145" stroke="#088268" stroke-width="4"/>
+    <g stroke="#86efd1" stroke-width="2"><circle cx="120" cy="44" r="21"/><ellipse cx="120" cy="44" rx="10" ry="21"/><path d="M99 44H141M120 23V65M102 33Q120 39 138 33M102 55Q120 49 138 55"/></g>
+    <path d="M129 44L154 56 143 59 149 71 142 74 136 62 129 69Z" fill="#ffb041"/>
+    <g transform="rotate(9 193 59)"><rect x="172" y="42" width="48" height="36" rx="3" fill="#f4f1d6"/><path d="M172 44L196 64 220 44M172 76L189 59M220 76L203 59"/></g>
+    <path d="M19 75H46L51 80V108H19Z" fill="#f88461"/><path d="M25 76H43V86H25ZM25 94H45V108H25Z" fill="#ffefcf"/><path d="M38 76V86M28 99H42"/>
+    <path d="M216 107C202 104 205 92 216 92S230 104 221 107Z" fill="#ffdda9"/><path d="M217 99V92C218 83 237 88 236 98"/>
+  </svg>
+</div>
+<form id="search" hidden role="search" aria-label="Search the old web">
+  <label for="term">Search the archives<input id="term" type="search" placeholder="Try Winamp, Montréal or a domain…" maxlength="90" autocomplete="off"></label>
+  <label for="when">Year<input id="when" type="text" inputmode="numeric" maxlength="4" pattern="[1-9][0-9]{3}" placeholder="Any year" title="Use a four-digit year"></label>
+  <label for="which">Collection<select id="which"></select></label>
+  <button class="go" type="submit">Search <span aria-hidden="true">↗</span></button>
+</form>
+<div class="examples" id="examples" hidden><span>Try</span><span id="picks"></span><button id="random" type="button">Surprise me</button></div>
+<noscript>Search needs JavaScript. The questions below link directly to the original collections.</noscript>
+<div id="offline" role="alert" hidden>Search could not start. Reload the page or <a href="#guide">open the field guide</a>.</div>
+</section>
+
+<section id="results" hidden aria-labelledby="found">
+ <div class="between">
+  <div><p class="over" id="kicker">Search results</p><h2 id="found" tabindex="-1"></h2></div>
+  <div class="buttons"><a href="#term">Edit search ↑</a><button id="copy">Copy link</button><button id="reset">Clear search</button></div>
+ </div>
+ <progress id="progress" aria-label="Collections checked"></progress>
+ <p id="status" role="status"></p>
+ <div id="failures" hidden></div>
+ <div id="matches" hidden>
+  <div id="filterbar" class="between"><label>Show <select id="narrow"></select></label>
+   <label>Order <select id="order"><option value="best">Best from each</option><option value="early">Earliest first</option><option value="late">Latest first</option></select></label></div>
+  <p id="context"></p>
+  <ol id="hits"></ol>
+  <div class="between" id="pager"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+ </div>
+ <div id="empty" hidden><h3>No matching records here</h3><p>Try fewer words or clear the year to include undated collections.</p><div id="ease" class="buttons"></div></div>
+</section>
+<section id="saved" hidden aria-labelledby="clipTitle">
+ <div class="between"><h2 id="clipTitle">My clippings</h2><div class="buttons"><button id="export">Save CSV</button><button id="clearPins">Clear clippings</button></div></div>
+ <p>Kept in this tab until you reload. Clippings stay out of shared links. Export the records and source links to keep a copy.</p>
+ <ul id="clippings"></ul>
+</section>
+<section id="stories" aria-labelledby="storiesTitle">
+ <div class="between"><h2 id="storiesTitle">Follow a thread</h2><a href="#guide">All {{QUESTION_COUNT}} questions ↓</a></div>
+ <div class="storyGrid">
+  <a href="#q=GeoCities"><span class="stamp">01 / HOME PAGES</span><h3>Where did GeoCities go?</h3><p>Visit its themed neighbourhoods, see who bought it in 1999 and follow the closure a decade later.</p><span class="out">Trace GeoCities →</span></a>
+  <a href="#q=Winamp"><span class="stamp">02 / DIGITAL MUSIC</span><h3>Remember Winamp?</h3><p>Time a dial-up download, see who bought the player and browse the days its skins entered the archive.</p><span class="out">Find Winamp →</span></a>
+  <a href="#q=Langley"><span class="stamp">03 / LOCAL HISTORY</span><h3>What was online in Langley?</h3><p>Look up Langley in a dial-up directory, then jump to the web links filed under Langley in 2015.</p><span class="out">Look up Langley →</span></a>
+ </div>
+</section>
+
+<section id="cabinet" aria-labelledby="cabinetTitle">
+ <p class="over">Five more ways in</p><h2 id="cabinetTitle">Open the archive drawers</h2>
+ <p>Explore the building blocks of old homepages, music and messages.</p>
+ <div class="drawers">
+  <a href="#c=neighbourhoods"><b>GeoCities</b><span>Find the games in TimesSquare.</span></a>
+  <a href="#c=ansi&amp;year=1996"><b>ANSI art</b><span>See the art packs of 1996.</span></a>
+  <a href="#c=modules"><b>Tracker music</b><span>Count files that fit on a floppy.</span></a>
+  <a href="#c=emoji&amp;q=%E2%9D%A4%EF%B8%8F"><b>Emoji origins</b><span>One heart, three carrier codes.</span></a>
+  <a href="#c=bytes&amp;q=0x80"><b>Code pages</b><span>Why is € also a line?</span></a>
+ </div>
+</section>
+<section id="collections" aria-labelledby="allTitle">
+ <h2 id="allTitle">Collections &amp; sources</h2>
+ <p>Search by one or more words, or pick a collection to browse. Words can appear in any order. Leave the year blank for undated records. Dates can mean a release, a survey, a directory snapshot or an archive upload. Counts describe different kinds of records and can overlap.</p>
+ <p>Search runs in your browser. The page loads public indexes from CoolCode on demand. Archive titles and external pages can contain mature material. Historical software can be unsafe to run.</p>
+ <div id="sourceGroups"></div>
+ <p class="note">The five archive drawers use December 25, 2026 reference tables and your browser’s text decoder. <a href="/assets/old-web/Unicode-LICENSE.txt">Unicode licence</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/old-web.md">Coverage &amp; methods</a></p>
+</section>
+<section id="guide" aria-labelledby="guideTitle">
+  <p class="over">{{QUESTION_COUNT}} questions</p>
+  <h2 id="guideTitle">What happened to the old web?</h2>
+  <label id="filterLabel" hidden>Filter the field guide<input id="filter" type="search" placeholder="Try FidoNet or a floppy disk" autocomplete="off"></label>
+  <p id="count" role="status"></p>
+  <article id="questions">{{TASKS}}</article>
+</section>
+</main>
+<footer><a href="#main">↑ Back to search</a><a href="/">CoolCode.ca</a><a href="/about/">About the project</a></footer>
+</body></html>

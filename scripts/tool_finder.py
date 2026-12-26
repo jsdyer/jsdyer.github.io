@@ -195,6 +195,20 @@ def write_index(stage, root, tools):
             aliases=["Christmas card", "Christmas lights", "Christmas village"])
     for slug, topic in read(data / "topics.json", {}).items():
         add("/topics/" + slug + "/", topic["title"], "Topic", topic["intro"])
+        if slug == "what-happened-to-old-websites":
+            route = "/topics/" + slug + "/"
+            add(route, topic["title"], "Topic", aliases=["What happened to the old web?", "internet time machine",
+                "retro internet", "internet archaeology", "web history search", "old internet"])
+            for fragment, title, terms in [
+                ("q=Winamp", "Trace Winamp across the old web", ["Winamp skins", "MP3", "Tucows"]),
+                ("q=GeoCities", "What happened to GeoCities?", ["homepage neighbourhoods", "OoCities", "TimesSquare"]),
+                ("c=ansi&year=1996", "Browse the ANSI art packs of 1996", ["16colo.rs", "ASCII art", "BBS art"]),
+                ("c=modules", "Which tracker music files fit on a floppy?", ["Modland", "Protracker", "chiptune"]),
+                ("c=emoji", "Trace emoji to early Japanese mobile carriers", ["emoji origins", "SoftBank", "DoCoMo"]),
+                ("c=bytes&q=0x80", "See a byte in 13 character encodings", ["code pages", "mojibake", "Windows-1252"]),
+            ]:
+                add(route + "#" + fragment, title, "Topic", aliases=terms)
+
         for task in topic["tasks"]:
             key = task["tool"]
             if key not in browser:
