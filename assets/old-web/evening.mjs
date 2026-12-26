@@ -1,3 +1,4 @@
+import {choose,routeChoice} from './choices.mjs'
 import {FIRST,LAST,advance,clock,duration,era,eveningLink,fold,formatTime,lineOptions,localities,rateLabel,rooms,session,startTransfer,startingTown,trackBytes,yearOf} from './evening-model.mjs'
 
 const $=id=>document.getElementById(id)
@@ -95,6 +96,9 @@ function showStep(i){
 }
 function connect(){
   if(dialId||s.online)return
+  // Filtering can select a single result without firing the city menu.
+  // Wait until the visitor actually connects to that result.
+  if(!s.joined&&fold($('evFind').value))choose('evening',s.y,s.town.id)
   const modem=s.kbps<=56
   const status=$('evDialStatus')
   const btn=$('evConnect')
@@ -490,6 +494,7 @@ export function syncEvening(hash){
     reset(t,rates.includes(k)?k:rates[0])
     filterTowns(t.id)
     const match=!wanted||wanted===t.id||'city'+fold(wanted)===t.id
+    routeChoice('evening',y,wanted&&match?t.id:null)
     $('evHint').textContent=match?'': 'No matching record for that place in '+y+'. Showing '+t.label+' instead.'
     loading.hidden=true
     $('evTools').hidden=false
@@ -503,7 +508,10 @@ export function initialiseEvening(){
   $('evCity').onchange=()=>{
     const t=towns.find(t=>t.id===$('evCity').value)
     $('evHint').textContent=''
-    if(t)reset(t,lineOptions(t,s.y)[0])
+    if(t){
+      reset(t,lineOptions(t,s.y)[0])
+      choose('evening',s.y,t.id)
+    }
   }
   $('evFind').oninput=$('evRegion').onchange=()=>{
     $('evHint').textContent=''

@@ -72,10 +72,32 @@ function watchTool(parent,tool,nav,sent) {
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
   let counted=false;
+  let oldWebPage;
+  const choices=new Set();
+  function oldWeb(event) {
+    if(!oldWebPage||event.tool!=='site'||parent.navigator.webdriver===true||
+        parent.document.visibilityState!=='visible')return;
+    const {experience,open,year,city}=event;
+    if(!['explorer','canada','evening'].includes(experience))return;
+    const data={type:'old-web',tool:'site',experience};
+    const fresh=key=>{
+      const id=experience+'|'+key;
+      if(choices.has(id))return false;
+      choices.add(id);
+      return true;
+    };
+    if(open===true&&fresh('open'))data.open=true;
+    if(Number.isInteger(year)&&year>=(experience==='evening'?1984:1948)&&year<=2026&&fresh(year))data.year=year;
+    if(experience!=='explorer'&&typeof city==='string'&&/^city[a-z0-9]{3,70}$/.test(city)&&fresh(city))data.city=city;
+    if(data.open||data.year||data.city)oldWebPage.then(response=>{
+      if(response?.ok&&permitted(parent))return post(data);
+    }).catch(()=>{});
+  }
   const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   window.countToolEvent = event => {
     if(!permitted(parent))return;
     if (!event || typeof event.tool !== 'string' || event.tool.length > 64 || !slug.test(event.tool)) return;
+    if(event.type==='old-web')return oldWeb(event);
     const data = {type:event.type, tool:event.tool};
     if (event.type === 'impression' || event.type === 'click') {
       if (!['a','b'].includes(event.variant) || typeof event.experiment !== 'string' ||
@@ -90,6 +112,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
         /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
     const sent=post(data);
+    if(data.type==='pageview'&&data.page==='9be80506c7b5b08a'&&!data.automated)oldWebPage=sent;
     if(data.type==='pageview' && data.tool!=='site' && !data.automated &&
         (data.nav==='navigate'||data.nav==='history')) {
       watchTool(parent,data.tool,data.nav,sent);

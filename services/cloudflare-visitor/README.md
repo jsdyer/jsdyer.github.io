@@ -656,3 +656,11 @@ After changing the charts, check the case IDs and directory snapshot against Rob
 The deployed `old-web` event remains separate from pageviews. The existing `old_web_daily` table holds choice totals by day, experience and dimension. `GET /admin/old-web?days=7` reads the totals after owner sign-in. The pattern change preserves that path and its separate rate limit.
 
 When updating the Old Web extracts, run `python3 scripts/sync_operations.py` to rebuild the city allowlist in the generated Worker from Canada by Year and Evening Online. Keep the city keys and subdivision rules consistent with [the evening model](../../assets/old-web/evening-model.mjs). Check them with `node --test tests/cloudflare-visitor-old-web.test.mjs` before using the content-only deployment procedure above.
+
+## Old Web choices
+
+Apply [old-web.sql](old-web.sql) once on the existing reports D1 binding before deploying the generated Worker. This creates only the daily aggregate table. Regenerate with the [Old Web steps](../../docs/old-web.md#measuring-the-three-experiences) and use the content-only deployment procedure above. Verify the deployed module digest, configuration and receipt before publishing the site. No new binding, route, scheduled task or watchdog permission is needed.
+
+The existing metrics bridge waits for the guide’s pageview to succeed. It sends a separate `old-web` event to `POST /event` containing just the experience and new choices. The handler in [old-web.js](old-web.js) validates fixed experience codes, year bounds and public city IDs. It screens automation and uses the existing origin and privacy checks. A separate rate bucket keeps choices from consuming the pageview allowance. The writer returns before the standard count, reach, audience, referral and pageview processing. Each request increments one to three independent totals in a single statement. The daily table contains no visitor identifier, full URL, local search text, event log or combined year and city rows.
+
+Only the owner can read `GET /admin/old-web?days=7` with the normal dashboard credentials. An unauthenticated GET should return 401. A new deployment can be verified by reading the table and running the intercepted browser tests. Keep synthetic choices out of the live counter. For an empty interval expect a zero for each experience and empty year and city lists.

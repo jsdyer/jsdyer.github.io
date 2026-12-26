@@ -55,6 +55,13 @@
   frame.src = '/metrics/bridge.html';
   document.body.appendChild(frame);
   send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
+  // This surface shares one page ID across all three activities.
+  if (page === '9be80506c7b5b08a') {
+    window.coolcodeOldWebChoice = choice => send({
+      type:'old-web', tool:'site', experience:choice.experience,
+      open:choice.open, year:choice.year, city:choice.city
+    });
+  }
   /*HOME_START*/
   if (!home) return;
 

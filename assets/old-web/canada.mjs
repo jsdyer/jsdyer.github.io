@@ -1,4 +1,6 @@
 // Canada by Year. URL fragments refer only to observations in the published edition.
+import {choose,routeChoice} from './choices.mjs'
+
 const $ = id => document.getElementById(id)
 const text = (tag, value, cls) => {
   const el = document.createElement(tag)
@@ -337,6 +339,9 @@ function show(data,hash,focus) {
   content.replaceChildren(main)
   if(cards.childElementCount)content.append(cards)
   if(state.records.length>1)content.append(allFacts(state))
+  const city=line&&state.place.group==='city'?state.place.id:null
+  if(focus==='caPlace')choose('canada',y,city)
+  if(!focus)routeChoice('canada',y,city)
   if(focus)$(focus)?.focus({preventScroll:true})
   else{
     if(!['caPrev','caNext','caYear','caDial'].includes(document.activeElement?.id))

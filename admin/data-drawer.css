@@ -138,3 +138,34 @@
   #dd-preview .dd-evidence ol { padding-left:1.45rem }
   #dd-preview .dd-evidence .dd-actions { display:grid; grid-template-columns:repeat(2,1fr) }
 }
+
+/* Old Web activity is independent from the Website view filters. */
+#dd-old-web-report { overflow-wrap:anywhere }
+#dd-old-web-report .dd-ow-note { color:#455375; font-size:.92rem; line-height:1.45 }
+#dd-old-web-report .dd-ow-note+.dd-ow-note { margin-top:.3rem }
+#dd-old-web-report .dd-ow-cards { margin:1.2rem 0 .7rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem }
+#dd-old-web-report .dd-ow-cards button {
+  display:grid; grid-template-rows:1fr auto auto; gap:.4rem; text-align:left;
+  padding:clamp(.6rem,1.7cqw,1rem); background-color:#f5f7ff
+}
+#dd-old-web-report .dd-ow-cards button[aria-pressed=true] { background-color:#203a88; border-color:#203a88 }
+#dd-old-web-report .dd-ow-cards button:hover { border-color:var(--dd-blue) }
+#dd-old-web-report .dd-ow-cards strong { font-size:clamp(1.1rem,2.8cqw,1.65rem); letter-spacing:-.03em }
+#dd-old-web-report .dd-ow-cards [aria-pressed=true] .dd-bar { background:linear-gradient(to right,#b0f8d9 var(--fill),#506ba8 var(--fill)) }
+#dd-old-web-report .dd-row { margin:1rem 0 .8rem }
+#dd-old-web-report .dd-ow-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+#dd-old-web-report .dd-ow-rank { border-top:2px solid var(--dd-line); padding-top:.7rem }
+#dd-old-web-report h5 { margin:0; font-size:1.1rem; letter-spacing:-.02em }
+#dd-old-web-report .dd-ow-total { color:#146259; font-size:.97rem; font-weight:650 }
+#dd-old-web-report input { display:block; width:100%; margin:.8rem 0 .45rem; border:1px solid #b3c1dc; padding:.45rem .6rem; min-height:2.65rem; border-radius:.55rem; background:white; font:inherit }
+#dd-old-web-report .dd-ranks { margin-top:.85rem }
+#dd-old-web-report .dd-ranks li { grid-template-columns:minmax(0,1fr) auto; gap:.25rem .5rem }
+#dd-old-web-report .dd-bar { height:.55rem }
+#dd-old-web-report .dd-ranks .dd-bar { grid-column:1/-1; grid-row:2; background:linear-gradient(to right,#187366 var(--fill),#e8edf9 var(--fill)) }
+#dd-old-web-report .dd-actions { margin-top:.9rem }
+#dd-old-web-report details { padding:.8rem 0 0; border:0; margin:1rem 0 0; border-top:1px solid var(--dd-line) }
+@container (max-width: 42rem) {
+  #dd-old-web-report :is(.dd-ow-grid,.dd-ow-cards) { grid-template-columns:1fr }
+  #dd-old-web-report .dd-ow-cards button { grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center }
+  #dd-old-web-report .dd-ow-cards .dd-bar { grid-column:1/-1 }
+}

@@ -1,3 +1,4 @@
+import {beginRoute,choose,initChoices,routeChoice} from './choices.mjs'
 import {initialiseEvening,syncEvening} from './evening.mjs'
 import {initCanada,syncCanada} from './canada.mjs'
 import {groups,keys,extraTitles,examples,reference,settings} from './config.mjs'
@@ -162,6 +163,7 @@ function startupError(){
   worker?.terminate();worker=null
 }
 function openSearch(){
+  beginRoute()
   const hash=location.hash.slice(1)
   const evening=syncEvening(hash)
   if(!hash||hash==='browse'||/^(evening|canada|q|year|c|order)=/.test(hash))$('evEntry').hidden=!!hash
@@ -171,6 +173,7 @@ function openSearch(){
     return
   }
   if(hash && hash!=='browse' && !/^(q|year|c|order)=/.test(hash)){
+    if(hash==='guide'||hash==='collections'||(hash.startsWith('try-')&&$(hash)))routeChoice('explorer')
     if(hash.startsWith('try-')&&$(hash)&&$(hash).hidden){
       $('filter').value='';$('filter').oninput();$(hash).scrollIntoView()
     }
@@ -183,6 +186,7 @@ function openSearch(){
   $('results').hidden=!hash
   $('offline').hidden=true
   if(!hash)return
+  if(hash==='browse'||s.year||s.collection||s.q)routeChoice('explorer',s.year)
   batches={};failed=[];rows=[]
   totalSources=s.collection?1:keys.length
   $('matches').hidden=$('failures').hidden=$('empty').hidden=true
@@ -226,7 +230,8 @@ for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{
 $('export').onclick=saveCSV
 $('clearPins').onclick=()=>{pins.clear();showPins();syncButtons()}
 const questions=Array.from($('questions').children)
-$('filter').oninput=()=>{
+$('filter').oninput=event=>{
+  if(event?.isTrusted)choose('explorer')
   const match=matcher($('filter').value)
   let n=0
   for(const item of questions){item.hidden=!match(item.textContent);if(!item.hidden)n++}
@@ -234,6 +239,7 @@ $('filter').oninput=()=>{
 }
 $('filterLabel').hidden=false
 addSources()
+initChoices()
 initCanada()
 initialiseEvening()
 window.addEventListener('hashchange',openSearch)

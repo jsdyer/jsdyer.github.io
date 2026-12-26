@@ -2,7 +2,8 @@ import {browserCharts} from './field-model.mjs';
 import {readBrowser} from './browser-source.mjs';
 import {loadHttp} from './edge-requests.mjs';
 import {drawerHttp, recent} from './edge-model.mjs';
-import {getMetrics} from './stats.mjs';
+import {getMetrics, privateRequest} from './stats.mjs';
+import {oldWebReport, renderOldWeb} from './drawer-old-web.mjs';
 import {trafficEvidence,renderEvidence} from './drawer-traffic.mjs';
 import {loadPublicRepos} from './drawer-repos.mjs';
 import {loadHistory, historyModel} from './drawer-history.mjs';
@@ -163,7 +164,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const browserPeriod=$('browser-period'),httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
-  let group='website', selected, request=0, pending, opened=false, history;
+  let group=location.hash==='#dd-old-web'?'old-web':'website', selected, request=0, pending, opened=false, history;
   const saved=new Map();
   function websiteModel(report) {
     const evidence=trafficEvidence(report,catalog);
@@ -208,8 +209,10 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     status.textContent=model.notice||'';
     $('evidence')?.remove();
     $('compare-tools')?.remove();
+    $('old-web-report')?.remove();
     const results=$('results');
     for (const child of results.children) child.hidden=!model.charts;
+    if (model.oldWeb) results.append(renderOldWeb(model.oldWeb));
     if (model.evidence) {
       const panel=renderEvidence(model.evidence,catalog);
       results.append(panel);
@@ -253,7 +256,9 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     pending=new AbortController();
     const signal=AbortSignal.any([session.signal,pending.signal]);
     for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
-    filter.hidden=period.hidden=group!=='website';
+    filter.hidden=group!=='website';
+    period.hidden=group!=='website' && group!=='old-web';
+    period.setAttribute('aria-label',group==='old-web'?'Old Web date range':'Website date range');
     httpPeriod.hidden=group!=='http';
     browserPeriod.hidden=group!=='browser';
     refresh.hidden=group==='catalogue';
@@ -261,6 +266,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     refresh.disabled=false;
     const current=saved.get(group);
     if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
+        (group!=='old-web'||current.oldWeb.days===Number(period.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
     status.textContent=group==='github'?'Matching public repositories to the catalogue…':'Reading figures…';
@@ -268,6 +274,11 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     try {
       let model;
       if (group==='website') model=websiteModel(await getMetrics(session,Number(period.value),filter.value));
+      else if (group==='old-web') {
+        const days=Number(period.value);
+        const report=await privateRequest('/admin/old-web?days='+days,{...session,signal});
+        model={oldWeb:await oldWebReport(report,days,signal)};
+      }
       else if (group==='browser') {
         const range=recent(Number(browserPeriod.value));
         model=browserCharts(await readBrowser(range.start,range.end,session),range,catalog);
@@ -290,6 +301,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
       if ([401,403].includes(error.status)) return session.lock();
       if (signal.aborted || serial!==request) return;
       if (group==='history') { history=null; saved.delete(group); }
+      if (group==='old-web') saved.delete(group);
       status.textContent=error.message || 'Figures are unavailable. Try refreshing.';
     } finally {
       if (!signal.aborted && serial===request) refresh.disabled=false;
@@ -300,6 +312,12 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     group=b.dataset.ddGroup;
     load();
   };
+  window.addEventListener('hashchange',()=>{
+    if (location.hash==='#dd-old-web' && group!=='old-web') {
+      group='old-web';
+      if (opened) load();
+    }
+  },{signal:session.signal});
   bindTraffic(filter,session.signal,()=>{
     if (group==='website' && opened) load();
   });

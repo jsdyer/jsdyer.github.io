@@ -53,3 +53,24 @@ python3 tests/old-web-browser.py
 ```
 
 The optional browser smoke test needs Playwright with Chromium and the public project indexes. It serves the new guide and archive assets locally. For an offline pass set OLD_WEB_INDEX_DIR to a mirror of the public indexes, with paths such as brandtrail/data/events.json. Push reviewed sources to main and verify the Pages workflow, the guide, its examples and the finder on desktop and mobile. Never publish the staging directory or source downloads.
+
+## Measuring the three experiences
+
+[Data Drawer → Old Web](https://coolcode.ca/admin/#dd-old-web) is available only to the signed-in site owner. Choose 7, 30, 90 or 365 UTC days, including the partial current day. Select an experience to narrow both rankings. The first day of collection is December 26, 2026. Earlier page loads contain no recoverable choices.
+
+A passive visit to the guide adds no experience use. Searching, opening a collection or using the field guide can register an Explorer use. Canada by Year and An Evening Online register on opening a valid edition. A direct link to a named year or city registers its explicit choices. The counter ignores passive reloads, suggested cities, automatic playback, area codes and place-filter typing. If the visitor connects to a filtered result, only its public city ID is eligible. The structured year range is 1948–2026, with evenings starting in 1984. The browser waits for a selection to settle for 450 ms.
+
+One document can register each experience once, each year once per experience and each city once per experience. A visitor who opens Halifax in 1999, tries Toronto, returns to Halifax, then changes to 2000 in the same evening view contributes one activity use, one selection for each of the two cities and one for each of the two years. The existing pageview counter still receives one load. Comparing two experiences can count the same year in both. The rankings measure choices. They cannot identify people, reconstruct sessions or determine the most popular year in a specific city.
+
+[Collector setup and verification](../services/cloudflare-visitor/README.md#old-web-choices) covers the isolated totals and the admin API. When the selectable places change, regenerate the name dictionary and Worker, then verify both before release.
+
+```sh
+node scripts/old_web/choice-cities.mjs
+python scripts/sync_operations.py
+node scripts/old_web/choice-cities.mjs --check
+node --test tests/old-web-choices.test.mjs tests/cloudflare-old-web.test.mjs tests/drawer-old-web.test.mjs
+python scripts/build.py
+python tests/old-web-choices-browser.py
+python tests/old-web-counter-browser.py
+python tests/drawer-old-web-browser.py
+```
