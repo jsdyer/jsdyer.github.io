@@ -124,7 +124,7 @@ export function project({day,sampled,partial,edition,totals}) {
 async function liveEdition(now) {
   async function get(path) {
     const response=await fetch('https://coolcode.ca/'+path,{
-      headers:{'User-Agent':'CoolCodeCheck/1.0 (crawl study edition)'},redirect:'error'});
+      headers:{'User-Agent':'CoolCodeCheck/1.0 (crawl study edition)'},redirect:'manual'});
     if(!response.ok)throw Error('Study not published');
     return response;
   }
@@ -200,7 +200,7 @@ export async function archiveStudies(env,storage,now=Date.now(),edition=liveEdit
   read=params=>zoneRows(env,params,query,'httpRequestsAdaptiveGroups'),
   readSources=params=>zoneRows(env,params,sourceQuery,'httpRequestsAdaptiveGroups')) {
   if(!env.ZONE_ANALYTICS_TOKEN)return;
-  const today=now-now%DAY,key='study-wake-v2', db=env.ARCHIVE;
+  const today=now-now%DAY,key='study-wake-v3', db=env.ARCHIVE;
   const state=await storage.get(key)??{};
   if(state.next>now)return;
   let failed=false;

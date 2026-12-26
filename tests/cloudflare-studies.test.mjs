@@ -127,6 +127,7 @@ test('edition requires the scoped live rule, marks changes and sends independent
   let rule='',version=weekly;
   const calls=[];
   t.mock.method(globalThis,'fetch',async (url,opts)=>{
+    assert.equal(opts.redirect,'manual');
     if(url.endsWith('edition.json'))return Response.json({version:1,recordsPerGroup:24,changing:version,stable:'2026-12-14'});
     if(url.endsWith('robots.txt'))return new Response(rule);
     const {query,variables}=JSON.parse(opts.body);
