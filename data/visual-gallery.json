@@ -31,6 +31,30 @@
       "alt": "Manitoba is selected on a map beside the three-step ghost story and two dates from the fort’s history."
     },
     {
+      "id": "music-publishers",
+      "group": "money",
+      "kind": "compare",
+      "href": "/businessbench/?books=51223.00.full#books",
+      "image": "music-publishers.webp",
+      "project": "Business Bench · Music publishers",
+      "title": "Can four in five turn a profit and still average a loss?",
+      "description": "Of 334 Canadian music publishers with $30,000 to $5 million in revenue in 2024, 80.2% made a profit. Compare the gains and losses, then try another industry.",
+      "action": "Compare gains and losses",
+      "alt": "The profitable group averaged a $110,400 gain and the other group a $490,600 loss. The overall average was an $8,400 loss."
+    },
+    {
+      "id": "frozen-berries",
+      "group": "money",
+      "kind": "compare",
+      "href": "/importtrail/?aisle=strawberries&pick=2025#aisle",
+      "image": "frozen-berries.webp",
+      "project": "Import Trail · Strawberries",
+      "title": "Which country led Canada’s frozen strawberry imports by value?",
+      "description": "From 2022 to 2025, one country led every year for fresh strawberries. Four different countries led for frozen. Pick a year to see the runner-up and the gap in dollars.",
+      "action": "Compare the berries",
+      "alt": "The United States led by import value for fresh strawberries in all four years. Frozen leaders were Chile, Peru, Mexico and Türkiye, in order."
+    },
+    {
       "id": "tickercheck",
       "group": "money",
       "kind": "compare",
@@ -103,6 +127,18 @@
       "alt": "In the overnight example, ultra-low overnight has the lowest energy charge, followed by time-of-use and tiered."
     },
     {
+      "id": "gate-gap",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/terminalpulse/?gates=YHZ.YWG.2019-04.3#gates",
+      "image": "gate-gap.webp",
+      "project": "Terminal Pulse · Halifax and Winnipeg",
+      "title": "Who else went through airport security?",
+      "description": "Winnipeg screened 73 more passengers than Halifax in April 2019. Add the non-passengers screened at the same checkpoints. Which airport comes out ahead?",
+      "action": "Add the last group",
+      "alt": "Passenger screenings totalled 147,749 in Halifax and 147,822 in Winnipeg. The final step adds non-passengers."
+    },
+    {
       "id": "toronto-midnight",
       "group": "travel",
       "kind": "time",
@@ -161,6 +197,30 @@
       "description": "Move the sale date from month 23 to 24. The example changes by more than $1,500 when the lender lets you keep the cash back.",
       "action": "Try both sale dates",
       "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
+    },
+    {
+      "id": "alberta-names",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/gamblingregulatorwatch/?sites=2026-12-25&count=names#site-names",
+      "image": "alberta-names.webp",
+      "project": "Gambling Regulator Watch · Alberta",
+      "title": "How many operator names are listed for 53 Alberta gambling sites?",
+      "description": "Group Alberta’s December 25, 2026 directory by the name listed beside each site. Find the one name that appears six times. A shared name alone cannot establish ownership.",
+      "action": "Group the listings",
+      "alt": "The Alberta directory shows 34 distinct operator names on 53 listings. Nine names appear on 28 listings between them."
+    },
+    {
+      "id": "rosie-century",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/namewaves/?view=century&name=Rosie&sex=F&year=1924",
+      "image": "rosie-century.webp",
+      "project": "Name Waves · Ontario",
+      "title": "How did Rosie slip 145 places with the same number of babies?",
+      "description": "Ontario recorded 46 girls named Rosie in 1924 and exactly 46 a century later. Turn the calendars back one year together. Does it happen again?",
+      "action": "Turn the calendars",
+      "alt": "Ontario recorded 46 girls named Rosie in 1924 and 46 in 2024. The name ranked 128th and 273rd respectively."
     },
     {
       "id": "same-votes",

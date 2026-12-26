@@ -14,6 +14,18 @@ Capture each section after loading the linked selection, with the default browse
 | [last-floppy](https://coolcode.ca/sharewareshelf/#disk=1&speed=53.2&eff=90&edition=2026-12-24) | 1020 | `#floppy` | One disk holds any one of 19,163 default files. The closest margins are 14 and 95 bytes. |
 | [winamp-day](https://coolcode.ca/skinparade/#day=2019-02-28) | 1280 | `#calendar` | The selected date has 14,317 records. Leave the title list closed. |
 
+## Five comparisons to try
+
+Open the exact linked selection with reduced motion and capture the full component, including its controls. Keep the date and units visible. Each preview describes a specific edition.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| rosie-century | 950 | `#century-card` | Ontario, female series. Both calendars show 46 registrations, with different ranks. |
+| frozen-berries | 970 | `#aisle` | 2025 selected. Keep all four years and the fresh and frozen leaders by value. |
+| gate-gap | 980 | `#gates` | Halifax and Winnipeg in April 2019. Stop at all passengers with a gap of 73. |
+| alberta-names | 980 | `#site-names` | Saved December 25, 2026 directory grouped into 34 names. The six-site group is selected. |
+| music-publishers | 950 | `#books` | Canada, 2024, music publishers. Show the answer with both group averages and the overall loss. |
+
 ## Two answers in one set of records
 
 Load the linked selection and capture the full component with reduced motion. Preserve the source notice for each preview and keep the labelled comparisons visible.

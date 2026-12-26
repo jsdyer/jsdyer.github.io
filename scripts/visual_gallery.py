@@ -19,6 +19,16 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'rosie-century': ('Government of Ontario, <a href="https://data.ontario.ca/dataset/ontario-top-baby-names-female">Ontario top baby names, female</a>, 1924 and 2024. '
+                      'Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.'),
+    'frozen-berries': ('Statistics Canada, customs imports by country of origin, <a href="https://open.canada.ca/data/en/dataset/b1126a07-fd85-4d56-8395-143aba1747a4">2022</a> and '
+                       '<a href="https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde">2023 through 2025</a>. HS 081010 and 081110. ' + OGL_CANADA),
+    'gate-gap': ('Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201">Table 23-10-0312-01</a>, April 2019. '
+                 '<a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.'),
+    'alberta-names': ('Alberta iGaming Corporation, <a href="https://www.abigaming.ca/operators/registered-igaming-sites">registered iGaming sites</a>, observed December 25, 2026. '
+                      'CoolCode grouped the listings by the operator name shown.'),
+    'music-publishers': ('Innovation, Science and Economic Development Canada, <a href="https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d">Financial Performance Data</a>, '
+                         '2024, NAICS 51223, $30,000 to $5 million in annual revenue. ' + OGL_CANADA),
     'toronto-midnight': ('Toronto Parking Authority, <a href="https://open.toronto.ca/dataset/bike-share-toronto-ridership-data/">Bike Share Toronto Ridership Data</a>, 2025. '
                          'Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. '
                          'System-wide trip starts. The records do not identify event attendance.'),

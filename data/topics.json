@@ -381,6 +381,13 @@
       },
       {
         "tool": "gamblingregulatorwatch",
+        "selection": "?sites=2026-12-25&count=names#site-names",
+        "label": "How many operator names are listed for 53 Alberta gambling sites?",
+        "help": "Group Alberta’s December 25, 2026 directory by the name listed beside each site. Find the one name that appears six times. A shared name alone cannot establish ownership.",
+        "preview": "alberta-names"
+      },
+      {
+        "tool": "gamblingregulatorwatch",
         "record": "warnings",
         "label": "Has a regulator published a warning about this gambling domain?",
         "help": "Search the domain and open the regulator’s dated notice to check where it applies and what it says."
@@ -509,6 +516,13 @@
           "slug": "northern-canada-museum-collections",
           "label": "Explore three museums in Yukon, the Northwest Territories and Nunavut"
         }
+      },
+      {
+        "tool": "namewaves",
+        "selection": "?view=century&name=Rosie&sex=F&year=1924",
+        "label": "How did Rosie slip 145 places with the same number of babies?",
+        "help": "Ontario recorded 46 girls named Rosie in 1924 and exactly 46 a century later. Turn the calendars back one year together. Does it happen again?",
+        "preview": "rosie-century"
       },
       {
         "tool": "namewaves",
@@ -1344,6 +1358,13 @@
         "record": "region-saskatchewan",
         "label": "Which Saskatchewan communities have employers in my industry?",
         "help": "Choose an industry and compare census subdivisions in the same Statistics Canada edition. Employee-size bands show the mix of smaller and larger locations."
+      },
+      {
+        "tool": "businessbench",
+        "selection": "?books=51223.00.full#books",
+        "label": "Can four in five turn a profit and still average a loss?",
+        "help": "Of 334 Canadian music publishers with $30,000 to $5 million in revenue in 2024, 80.2% made a profit. Compare the gains and losses, then try another industry.",
+        "preview": "music-publishers"
       },
       {
         "tool": "businessbench",
@@ -2572,6 +2593,13 @@
       },
       {
         "tool": "terminalpulse",
+        "selection": "?gates=YHZ.YWG.2019-04.3#gates",
+        "label": "Who else went through airport security?",
+        "help": "Winnipeg screened 73 more passengers than Halifax in April 2019. Add the non-passengers screened at the same checkpoints. Which airport comes out ahead?",
+        "preview": "gate-gap"
+      },
+      {
+        "tool": "terminalpulse",
         "label": "When did Vancouver pass its 2019 traffic level?",
         "help": "Start with Vancouver’s annual passenger movements. Select a year for the exact count and add a second airport to compare recoveries. A passenger who arrives and departs can count twice.",
         "selection": "?group=Annual+passenger+movements&q=YVR#traffic"
@@ -3034,6 +3062,13 @@
         "example": "interprovincial/",
         "label": "Compare trade between two provinces",
         "help": "Try British Columbia to Alberta, then reverse the route. Compare goods and services separately. Switch from current dollars to the price-adjusted series to see whether the direction of change holds."
+      },
+      {
+        "tool": "importtrail",
+        "selection": "?aisle=strawberries&pick=2025#aisle",
+        "label": "Which country led Canada’s frozen strawberry imports by value?",
+        "help": "From 2022 to 2025, one country led every year for fresh strawberries. Four different countries led for frozen. Pick a year to see the runner-up and the gap in dollars.",
+        "preview": "frozen-berries"
       },
       {
         "tool": "importtrail",
