@@ -51,7 +51,7 @@ class VerificationImports(unittest.TestCase):
             ('cardchronicle/data/sets.json', 'CARD_EDITION',
              dict(count=1, sets=[dict(code='ARN', baseSetSize=78)]),
              dict(sets=[dict(code='ARN', baseSetSize=92)])),
-            ('mealreceipt/backup.json', 'MEAL_BACKUP',
+            ('priceatlas/mealreceipt/backup.json', 'MEAL_BACKUP',
              dict(count=1, prices=[4.18]), dict(prices=[4.81])),
         ):
             slug = path.split('/')[0]

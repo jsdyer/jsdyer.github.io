@@ -610,7 +610,7 @@ CHECKS = {
     'atip/data/manifest.json': ('access request monthly totals and archive files',
         lambda d: files(d['shards'], 'records', d['total'])
         and sum(map(count, d['countsByMonth'].values())) == d['total']),
-    'atippopularity/data/manifest.json': ('request package files and row counts',
+    'atip/atippopularity/data/manifest.json': ('request package files and row counts',
         lambda d: files(d['chunks'], 'rows', d['rows'])),
     'briefings/data/manifest.json': ('briefing files and record counts',
         lambda d: files(d['shards'], 'rows', d['records'])),

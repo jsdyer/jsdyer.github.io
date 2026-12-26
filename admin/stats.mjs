@@ -757,7 +757,7 @@ function referralPanel(root,session,initial) {
 export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}, bindTraffic) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
-  const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
+  const tools = new Map([...unlisted, ...catalog.filter(t => t.access === "browser")].map(t => [t.id, t]));
   const markView=reportNavigation(root);
   const referrals=referralPanel(root,session,initialMetrics);
   const archive=section(root,"Incident archive");

@@ -33,7 +33,7 @@ def check_community_directory(browser, url):
             page.locator('#halifax-municipal-archives').wait_for()
             assert not field.input_value()
             for term, anchor, dest in (
-                ('Lumo', 'lumo-meals', '/mealreceipt/'),
+                ('Lumo', 'lumo-meals', '/priceatlas/mealreceipt/'),
                 ('Toronto racks', 'toronto-asset-ids', '/datasetdiff/?example=bike-racks'),
                 ('W3C', 'accessible-tables', '/accessreceipt/'),
                 ('MTGJSON', 'mtgjson-set-list', '/cardchronicle/'),

@@ -10,6 +10,11 @@ const expected = {
   domainsales: 'domainalmanac',
   plancost: 'internetbills',
   'oldnews-oddities': 'headlinevault',
+  applianceplate: 'tariffbench',
+  mealreceipt: 'priceatlas',
+  consolechronicle: 'analogbench',
+  atippopularity: 'atip',
+  opendatagraveyard: 'datasetexplorer',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

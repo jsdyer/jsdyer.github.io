@@ -28,12 +28,12 @@
     remembrance:['Search the Canadian Virtual War Memorial','https://www.veterans.gc.ca/en/remembrance/memorials/canadian-virtual-war-memorial'],
     television:['Try the render race','/renderlab/'],
     oceans:['See Canadian tides','/tides/'],
-    cookie:['Compare the cost of ingredients','/mealreceipt/'],
+    cookie:['Compare the cost of ingredients','/priceatlas/mealreceipt/'],
     christmas:['Christmas guide and printable gift tags','/topics/christmas-in-canada/'],
     february:['Compare Canadian holiday calendars','/holidays/'],
     victoria:['Explore the sky with Night Finder','/nightfinder/'],
-    thanksgiving:['Price your ingredients in Meal Receipt','/mealreceipt/'],
-    august:['Plan your food shopping in Meal Receipt','/mealreceipt/'],
+    thanksgiving:['Price your ingredients in Meal Receipt','/priceatlas/mealreceipt/'],
+    august:['Plan your food shopping in Meal Receipt','/priceatlas/mealreceipt/'],
     'new-year':['Compare the time through city windows','/windows/'],
     'boxing-day':['Look up a product recall','/recallradar/']
   };

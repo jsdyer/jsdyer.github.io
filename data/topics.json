@@ -1128,10 +1128,10 @@
         "help": "Try CRA PPU 718 to see how CRA describes monitoring access to tax files. Read the retention rule and edit a sample request. This code describes a group of files. Each completed request has its own number."
       },
       {
-        "tool": "atippopularity",
+        "tool": "atip",
         "label": "Which records kept attracting copy requests?",
         "help": "Compare a tree plan with visa officer training records. Switch between total requests, the busiest month and the number of months with requests. One person can ask more than once.",
-        "example": "request-patterns/"
+        "example": "atippopularity/request-patterns/"
       },
       {
         "tool": "evidencelab",
@@ -1140,9 +1140,10 @@
         "example": "cite-a-pdf/"
       },
       {
-        "tool": "opendatagraveyard",
+        "tool": "datasetexplorer",
         "label": "What happened to a missing federal dataset?",
-        "help": "Check the earlier catalogue entry and its identifiers before looking for a replacement or requesting a copy."
+        "help": "Check the earlier catalogue entry and its identifiers before looking for a replacement or requesting a copy.",
+        "example": "opendatagraveyard/"
       },
       {
         "tool": "pipeda-findings",
@@ -1320,20 +1321,22 @@
         "help": "Compare the same ten packages in 2008. Check why a grocery bill can differ from the cost of keeping up with inflation."
       },
       {
-        "tool": "applianceplate",
+        "tool": "tariffbench",
         "preview": "fridgegame",
         "label": "Can a mini fridge use more electricity than a big one?",
         "help": "Open both doors to see the ratings. Set your own electricity price, check the cost gap and try two labels with the same model code.",
-        "selection": "#fridge=2399464,4518603&view=answer"
+        "selection": "#fridge=2399464,4518603&view=answer",
+        "example": "applianceplate/"
       },
       {
-        "tool": "applianceplate",
+        "tool": "tariffbench",
         "label": "Will the more efficient fridge pay for itself?",
-        "help": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time."
+        "help": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time.",
+        "example": "applianceplate/"
       },
       {
-        "tool": "applianceplate",
-        "example": "compare/frigidaire-ffht1820v/",
+        "tool": "tariffbench",
+        "example": "applianceplate/compare/frigidaire-ffht1820v/",
         "label": "Why are there two energy ratings for the Frigidaire FFHT1820V family?",
         "help": "Match the ice maker and certification ID to the right listing. Compare the cost of 368 and 452 kWh a year at your own electricity price."
       }
@@ -3287,12 +3290,13 @@
         }
       },
       {
-        "tool": "consolechronicle",
+        "tool": "analogbench",
         "label": "Which version of the console do you have?",
         "help": "Open the DOL-101 from the question above or the DOL-001 from the preview below. Check which console has Digital AV Out, then switch the TV input to composite and trace both audio channels.",
         "selection": "#model=gc-us-101&display=component",
         "preview": "consolechronicle",
-        "fact": "try-gamecube"
+        "fact": "try-gamecube",
+        "example": "consolechronicle/"
       },
       {
         "tool": "analogbench",
@@ -4304,11 +4308,12 @@
         "example": "second-grocery-stop.html"
       },
       {
-        "tool": "mealreceipt",
+        "tool": "priceatlas",
         "label": "Why does the sixth rice bowl cost an extra $4.18 at checkout?",
         "help": "Start with five servings at October 2026 Canadian prices. Add one and see which package runs out. Check the cost per serving against the amount you pay at the till.",
         "selection": "?meal=rice&portions=5&area=CA&month=2026-10",
-        "preview": "mealreceipt"
+        "preview": "mealreceipt",
+        "example": "mealreceipt/"
       },
       {
         "tool": "marketweekend",
@@ -6897,7 +6902,7 @@
         }
       },
       {
-        "tool": "applianceplate",
+        "tool": "tariffbench",
         "label": "A 4.4 ft³ Hisense mini fridge faces an 11.8 ft³ LG. Which has the higher annual electricity rating?",
         "selection": "#fridge=2399464,4518603&view=answer",
         "help": "The Hisense uses 329 kWh a year on its label. The LG has 2.68 times the capacity and a rating of 285 kWh. That 44 kWh gap comes to $6.60 a year at 15¢ per kWh. The two designs serve different needs.",
@@ -6913,7 +6918,8 @@
           "download": "Fridge ratings",
           "url": "https://data.energystar.gov/d/p5st-her9",
           "link": "Try your rate in Appliance Plate"
-        }
+        },
+        "example": "applianceplate/"
       },
       {
         "tool": "campcalendar",

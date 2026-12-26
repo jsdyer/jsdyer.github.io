@@ -289,6 +289,28 @@
       ]
     },
     {
+      "repo": "jsdyer/atip",
+      "branch": "main",
+      "workflow": "refresh-popularity.yml",
+      "crons": [
+        "27 11 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/atip/atippopularity/data/manifest.json",
+          "json_path": [
+            "built"
+          ],
+          "precision": "timestamp",
+          "label": "Source snapshot generated"
+        }
+      ],
+      "collection_steps": [
+        "Collect and verify informal requests"
+      ]
+    },
+    {
       "repo": "jsdyer/atipdecisions",
       "branch": "main",
       "workflow": "pages.yml",
@@ -331,25 +353,6 @@
           ],
           "precision": "date",
           "label": "Research sources retrieved"
-        }
-      ]
-    },
-    {
-      "repo": "jsdyer/atippopularity",
-      "branch": "main",
-      "workflow": "pages.yml",
-      "crons": [
-        "27 11 * * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/atippopularity/data/manifest.json",
-          "json_path": [
-            "built"
-          ],
-          "precision": "timestamp",
-          "label": "Source snapshot generated"
         }
       ]
     },
@@ -2086,6 +2089,28 @@
       "collection_steps": [
         "Build the static application",
         "Check Singapore dataset metadata"
+      ]
+    },
+    {
+      "repo": "jsdyer/datasetexplorer",
+      "branch": "main",
+      "workflow": "refresh-removals.yml",
+      "crons": [
+        "34 12 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/datasetexplorer/opendatagraveyard/data/manifest.json",
+          "json_path": [
+            "built"
+          ],
+          "precision": "date",
+          "label": "Source checked"
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate removed Canadian listings"
       ]
     },
     {
@@ -5718,25 +5743,6 @@
           ],
           "precision": "date",
           "label": "Tor Metrics retrieved"
-        }
-      ]
-    },
-    {
-      "repo": "jsdyer/opendatagraveyard",
-      "branch": "main",
-      "workflow": "pages.yml",
-      "crons": [
-        "34 12 * * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/opendatagraveyard/data/manifest.json",
-          "json_path": [
-            "built"
-          ],
-          "precision": "date",
-          "label": "Source checked"
         }
       ]
     },

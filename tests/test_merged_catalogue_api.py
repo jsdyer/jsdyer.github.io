@@ -26,7 +26,9 @@ class MergedAPI(unittest.TestCase):
             self.assertEqual(index["count"], len(tools))
             self.assertEqual(sum(x["count"] for x in index["categories"]), len(tools))
             moved = {entry["id"]: entry["parent"] for entry in merged if "parent" in entry}
-            self.assertLessEqual({"noticegarage", "domainsales", "colocheck", "plancost", "oldnews-oddities"}, set(moved))
+            self.assertLessEqual({"noticegarage", "domainsales", "colocheck", "plancost", "oldnews-oddities",
+                                  "applianceplate", "mealreceipt", "consolechronicle", "atippopularity",
+                                  "opendatagraveyard"}, set(moved))
             for key, host in moved.items():
                 row = json.loads((folder / "tools" / (key + ".json")).read_text())
                 self.assertNotIn(key, public)

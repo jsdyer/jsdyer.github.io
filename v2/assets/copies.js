@@ -54,7 +54,7 @@
       if (!counts.length) line.append('No count listed');
       counts.forEach(([m,n],index) => {
         const link = element('a',names[Number(m.slice(5))-1]+' · '+number(n)+(n===1?' request':' requests'));
-        link.href = '/atippopularity/#'+new URLSearchParams({from:m,to:m});
+        link.href = '/atip/atippopularity/#'+new URLSearchParams({from:m,to:m});
         link.setAttribute('aria-label',link.textContent+' for '+titles[i]+'. Rank all records in '+label(m));
         if (index) line.append(', ');
         line.append(link);

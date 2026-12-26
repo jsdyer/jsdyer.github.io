@@ -14,7 +14,7 @@ def mine(raw):
     assert (d['requests'],d['packages'],d['singleRequest'],d['topTen']) == (146935,58806,26940,1581)
     cards, add = collection('copy-requests','Federal record requests','Treasury Board of Canada Secretariat',
                             d['source'],'September 2019 to September 2026 · October 7 file')
-    guide = 'atippopularity/request-patterns/'
+    guide = 'atip/atippopularity/request-patterns/'
     note = 'Count informal requests for copies of previously released records. The totals cannot identify individual readers or explain a spike.'
     add('tree',guide+'#tree','One remarkable month in Port Hope',
         'A Port Hope tree protection plan had 1,000 recorded copy requests in the October 2026 federal file. Of those, 999 were in February 2025.',

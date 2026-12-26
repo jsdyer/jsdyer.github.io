@@ -9,6 +9,9 @@ import unittest
 from urllib.parse import urlsplit
 
 FACTS = Path(__file__).resolve().parents[1] / "facts"
+sys.path.insert(0, str(FACTS.parent / "scripts"))
+from measurement import record_owner
+TOOLS = json.loads((FACTS.parent / "data/tools.json").read_text())
 SUBJECTS = ("five-comparisons", "five-to-try", "nunavut-basket", "public-snapshots", "travel-records")
 CARDS = {row["id"]: row for slug in SUBJECTS
          for row in json.loads((FACTS / "data" / (slug + ".json")).read_text())}
@@ -34,7 +37,7 @@ class DecemberFacts(unittest.TestCase):
             rows = json.loads((FACTS / "data" / (slug + ".json")).read_text())
             self.assertEqual(len(rows), 5)
             for row in rows:
-                tool = urlsplit(row["record"]).path.split("/")[1]
+                tool = record_owner(FACTS.parent, TOOLS, row["record"])
                 self.assertRegex(row["input"], rf"^https://github.com/jsdyer/{tool}/blob/[a-f0-9]{{40}}/")
                 self.assertTrue(all(e["url"].startswith("https://") for e in row["evidence"]))
 

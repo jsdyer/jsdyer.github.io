@@ -113,7 +113,7 @@
     "published": "2026-12-18T07:54:29-04:00",
     "title": "Two GameCubes, one component cable",
     "summary": "Look at the back of Nintendo’s North American DOL-001. Keep the TV on component and switch to DOL-101. The later console lacks Digital AV Out. Try composite to find the port both models share.",
-    "path": "/consolechronicle/#model=gc-us-001&display=component",
+    "path": "/analogbench/consolechronicle/#model=gc-us-001&display=component",
     "series": "Five things to try"
   },
   {
@@ -376,7 +376,7 @@
     "published": "2026-12-07T11:52:01-07:00",
     "title": "Appliance Plate · Will the more efficient fridge pay for itself?",
     "summary": "Look up two Canadian-market models, set the electricity price and compare the extra purchase cost with the savings over time.",
-    "path": "/applianceplate/"
+    "path": "/tariffbench/applianceplate/"
   },
   {
     "id": "places",
@@ -999,7 +999,7 @@
     "published": "2026-12-04T18:14:27-07:00",
     "title": "Which federal records do people keep asking for?",
     "summary": "Start with a topic such as ransomware or Halifax. Open a result to read the original request and see when people asked for copies.",
-    "path": "/atippopularity/"
+    "path": "/atip/atippopularity/"
   },
   {
     "id": "actors-by-town",
@@ -1020,7 +1020,7 @@
     "published": "2026-12-04T17:26:19-07:00",
     "title": "One busy month or years of requests?",
     "summary": "Compare two federal releases, then choose any pair in the ATIP Popularity Index. Select a month to see what else people requested.",
-    "path": "/atippopularity/request-patterns/"
+    "path": "/atip/atippopularity/request-patterns/"
   },
   {
     "id": "linux-installer-comparison",

@@ -193,16 +193,19 @@
       }
     ]
   },
-  "jsdyer/atippopularity/pages.yml": {
+  "jsdyer/atip/refresh-popularity.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/atippopularity/data/manifest.json",
+        "url": "https://coolcode.ca/atip/atippopularity/data/manifest.json",
         "json_path": [
           "built"
         ],
         "precision": "timestamp",
         "label": "Source snapshot generated"
       }
+    ],
+    "collection_steps": [
+      "Collect and verify informal requests"
     ]
   },
   "jsdyer/atlanticdial/episodes.yml": {
@@ -2152,16 +2155,19 @@
       }
     ]
   },
-  "jsdyer/opendatagraveyard/pages.yml": {
+  "jsdyer/datasetexplorer/refresh-removals.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/opendatagraveyard/data/manifest.json",
+        "url": "https://coolcode.ca/datasetexplorer/opendatagraveyard/data/manifest.json",
         "json_path": [
           "built"
         ],
         "precision": "date",
         "label": "Source checked"
       }
+    ],
+    "collection_steps": [
+      "Collect and validate removed Canadian listings"
     ]
   },
   "jsdyer/openseed/pages.yml": {

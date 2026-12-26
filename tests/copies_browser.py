@@ -14,7 +14,7 @@ def check_copies(browser, url):
         page.wait_for_selector('#cp-years button')
         assert '1,000 requests' in page.inner_text('#cp-bars')
         assert 'February · 999' in page.inner_text('#cp-detail')
-        assert page.locator('#cp-detail a').first.get_attribute('href') == '/atippopularity/#from=2025-02&to=2025-02'
+        assert page.locator('#cp-detail a').first.get_attribute('href') == '/atip/atippopularity/#from=2025-02&to=2025-02'
         page.click('#cp-compare [data-measure=months]')
         assert '26 months' in page.inner_text('#cp-bars')
         page.click('#cp-compare [data-measure=peak]')

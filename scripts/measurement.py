@@ -24,3 +24,19 @@ def unlisted_tools(root, tools):
 
 def measurement_ids(root, tools):
     return sorted([t['id'] for t in tools] + [t['id'] for t in unlisted_tools(root, tools)])
+
+
+def feature_routes(root, tools):
+    """Map historical public IDs to their registered nested paths, excluding prototypes."""
+    return {entry['id']: '/' + entry['parent'] + '/' + entry['id'] + '/'
+            for entry in unlisted_tools(root, tools) if entry.get('parent')}
+
+
+def record_owner(root, tools, url):
+    """A moved record retains its original source and measurement identity."""
+    from urllib.parse import urlsplit
+    path = urlsplit(url).path
+    for key, route in feature_routes(root, tools).items():
+        if path.startswith(route):
+            return key
+    return path.split('/')[1]

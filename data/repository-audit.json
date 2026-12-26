@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-26T20:13:32+00:00",
+  "checked_at": "2026-12-26T20:59:46+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 539,
+  "catalogue_tools": 534,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 530,
+  "listed_source_repositories": 525,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -569,6 +569,18 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "applianceplate",
+      "status": "merged",
+      "reason": "Published by tariffbench under /tariffbench/applianceplate/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "atippopularity",
+      "status": "merged",
+      "reason": "Published by atip under /atip/atippopularity/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "b0x-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -578,6 +590,12 @@
       "repo": "colocheck",
       "status": "merged",
       "reason": "Published by edge-map under /edge-map/colocheck/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "consolechronicle",
+      "status": "merged",
+      "reason": "Published by analogbench under /analogbench/consolechronicle/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-26"
     },
     {
@@ -647,6 +665,12 @@
       "reviewed_at": "2026-11-28"
     },
     {
+      "repo": "mealreceipt",
+      "status": "merged",
+      "reason": "Published by priceatlas under /priceatlas/mealreceipt/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -662,6 +686,12 @@
       "repo": "oldnews-oddities",
       "status": "merged",
       "reason": "Published by headlinevault under /headlinevault/oldnews-oddities/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "opendatagraveyard",
+      "status": "merged",
+      "reason": "Published by datasetexplorer under /datasetexplorer/opendatagraveyard/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-26"
     },
     {

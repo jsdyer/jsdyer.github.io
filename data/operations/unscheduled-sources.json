@@ -15,10 +15,6 @@
     "status": "curated",
     "reason": "Playback exceptions, signal directions and connector advice require manual review against equipment documentation. The guide runs locally."
   },
-  "applianceplate": {
-    "status": "live",
-    "reason": "Reads the existing Tariff Bench refrigeration catalogue on demand. Its monthly collection is monitored there. An explicitly dated local sample covers outages. Historical 2016 scale data is a fixed edition supplied with data-only permission."
-  },
   "arcadechronicle": {
     "status": "curated",
     "reason": "Control layouts and original cabinet configurations are verified individually against operator documentation and machine records."
@@ -114,10 +110,6 @@
   "committeereceipt": {
     "status": "curated",
     "reason": "The selected transcripts and linked written replies need editorial matching and review."
-  },
-  "consolechronicle": {
-    "status": "curated",
-    "reason": "Model revisions, regional outputs and display assumptions are checked against individual manuals and specialist references. Review each entry before publication."
   },
   "cratershelf": {
     "status": "edition",
@@ -282,10 +274,6 @@
   "marketweekend": {
     "status": "curated",
     "reason": "Market schedules and holiday closures are checked against each operator before extending the calendar."
-  },
-  "mealreceipt": {
-    "status": "live",
-    "reason": "Reads the Canadian Price Atlas snapshot on demand. That project monitors price releases. Meal Receipt includes a dated backup if the main file is unavailable."
   },
   "measurebench": {
     "status": "live",

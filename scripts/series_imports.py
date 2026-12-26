@@ -542,7 +542,7 @@ CHECKS = {
     'wrongdoings/data/manifest.json': ('disclosure files and source identity',
         lambda d: disclosures(d, 'wrongdoing', 'search')),
     'algorithmwatch/register.json': ('bilingual records and organization codes', register),
-    'opendatagraveyard/data/manifest.json': ('deletion index coverage and publication dates', removals),
+    'datasetexplorer/opendatagraveyard/data/manifest.json': ('deletion index coverage and publication dates', removals),
     'trailglass/data/status.json': ('municipal trail coverage and retained dates', trails),
     'shipwrecks/data/nearby.json': ('wreck IDs, mapped rows and guide entries', wrecks),
     'forgottenplaces/data/manifest.json': ('heritage resource identity and Canadian coverage', heritage),

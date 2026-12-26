@@ -162,7 +162,7 @@ class SeriesImports(unittest.TestCase):
         self.accepts(path, doc, False)
 
     def test_removal_index_boundary(self):
-        path = 'opendatagraveyard/data/manifest.json'
+        path = 'datasetexplorer/opendatagraveyard/data/manifest.json'
         doc = dict(mode='graveyard', newest=DAY, built=DAY, publisherDate=DAY, count=12000,
                    shards=[], index=['index-0.json.gz'])
         self.accepts(path, doc)

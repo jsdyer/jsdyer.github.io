@@ -1889,7 +1889,7 @@
   {
     "id": "atip",
     "title": "ATIP Records Explorer",
-    "description": "Find released records, request copies, or draft an access request.",
+    "description": "Find released federal records, compare monthly copy requests and draft an access request.",
     "category": "explorers",
     "tags": [
       "foi",
@@ -1906,7 +1906,17 @@
       "Excel",
       "CSV",
       "zero pages",
-      "disclosure packages"
+      "disclosure packages",
+      "The ATIP Popularity Index",
+      "atippopularity",
+      "ati",
+      "statistics",
+      "informal",
+      "ATIP",
+      "access to information",
+      "popular requests",
+      "request history",
+      "informal requests"
     ],
     "icon": "files",
     "url": "/atip/",
@@ -1915,7 +1925,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Federal departments publish summaries of completed access-to-information requests in English and French.",
+      "detail": "Search completed federal access requests in English and French. A separate report counts informal requests for copies by month.",
       "probes": [
         {
           "url": "https://coolcode.ca/atip/data/manifest.json",
@@ -1942,12 +1952,48 @@
             "maxDate"
           ],
           "value": "2011-01–2026-12"
+        },
+        {
+          "url": "https://coolcode.ca/atip/atippopularity/data/manifest.json",
+          "path": [
+            "built"
+          ],
+          "label": "Copy requests · Snapshot generated",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "distinct packages"
+          },
+          "value": "2026-12-26",
+          "count": 58806
+        },
+        {
+          "url": "https://coolcode.ca/atip/atippopularity/data/manifest.json",
+          "path": [
+            "sourceUpdated"
+          ],
+          "label": "Copy requests · Source updated",
+          "value": "2026-10-07"
+        },
+        {
+          "url": "https://coolcode.ca/atip/atippopularity/data/manifest.json",
+          "path": [
+            "months",
+            0
+          ],
+          "label": "Copy requests · Reported months",
+          "end_path": [
+            "months",
+            -1
+          ],
+          "value": "2019-09–2026-09"
         }
       ],
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Save a summary, then open **Saved records**. After requesting a copy separately, choose **Log a request** to record dates, your reference and package filenames. Pick an institution and use **Outstanding CSV** for requests still awaiting a package. Summary exports omit your private log fields."
+      "note": "Choose **Most requested again** and expand a count to see monthly copy requests. Compare two packages on the Popularity Index calendars. One person can request several copies. To track your own requests, save a summary and choose **Log a request** under **Saved records**. Use **Outstanding CSV** for packages still due. Summary exports omit private log fields."
     },
     "sync_manifest": true,
     "dataset": {
@@ -1957,8 +2003,21 @@
     "task_label": "Canadian Access to Information Records Search",
     "result_directory": {
       "path": "institutions/",
-      "title": "Published federal ATIP request summaries by institution"
-    }
+      "title": "Published federal ATIP request summaries by institution",
+      "additional_paths": [
+        "atippopularity/"
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "Explore the Most Requested Federal Records",
+        "path": "atippopularity/"
+      },
+      {
+        "title": "Compare a one-month surge with years of repeat ATIP requests",
+        "path": "atippopularity/request-patterns/"
+      }
+    ]
   },
   {
     "id": "governmentmemory",
@@ -2111,82 +2170,6 @@
       {
         "path": "cite-a-pdf/",
         "title": "How to cite a page in a long PDF"
-      }
-    ]
-  },
-  {
-    "id": "atippopularity",
-    "title": "The ATIP Popularity Index",
-    "description": "See which federal records people ask to read again. Pick a topic, read the original request summary and explore monthly copy counts.",
-    "category": "explorers",
-    "tags": [
-      "ati",
-      "foi",
-      "statistics",
-      "informal",
-      "ATIP",
-      "access to information",
-      "popular requests",
-      "request history"
-    ],
-    "icon": "list-ordered",
-    "url": "/atippopularity/",
-    "source": "https://github.com/jsdyer/atippopularity",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Treasury Board records how often people request copies of previously released access-to-information packages.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/atippopularity/data/manifest.json",
-          "path": [
-            "built"
-          ],
-          "label": "Snapshot generated",
-          "count_at": {
-            "path": [
-              "rows"
-            ],
-            "unit": "distinct packages"
-          },
-          "value": "2026-12-26",
-          "count": 58806
-        },
-        {
-          "url": "https://coolcode.ca/atippopularity/data/manifest.json",
-          "path": [
-            "sourceUpdated"
-          ],
-          "label": "Source updated",
-          "value": "2026-10-07"
-        },
-        {
-          "url": "https://coolcode.ca/atippopularity/data/manifest.json",
-          "path": [
-            "months",
-            0
-          ],
-          "label": "Reported months",
-          "end_path": [
-            "months",
-            -1
-          ],
-          "value": "2019-09–2026-09"
-        }
-      ],
-      "cadence": "Daily"
-    },
-    "readme": {
-      "note": "Pick Halifax or ransomware to see which federal records people asked to read again. Open a title to read the original request summary and see how many copies people requested each month. Select **Compare** on two records for side-by-side calendars. One person can make multiple requests."
-    },
-    "sync_manifest": true,
-    "task_label": "Explore the Most Requested Federal Records",
-    "project_sitemap": true,
-    "use_cases": [
-      {
-        "path": "request-patterns/",
-        "title": "Compare a one-month surge with years of repeat ATIP requests"
       }
     ]
   },
@@ -2443,7 +2426,7 @@
   {
     "id": "datasetexplorer",
     "title": "The Government Dataset Explorer",
-    "description": "Search Canadian open data, find Singapore datasets by year of coverage and compare public catalogues worldwide.",
+    "description": "Search Canadian open data and removed listings, find Singapore datasets by coverage year and compare catalogues worldwide.",
     "category": "explorers",
     "tags": [
       "catalogue",
@@ -2466,7 +2449,13 @@
       "data.gov.sg",
       "Singapore Open Data Licence",
       "housing resale prices",
-      "rainfall"
+      "rainfall",
+      "The Open Data Graveyard",
+      "opendatagraveyard",
+      "deleted",
+      "archive",
+      "Open Data Graveyard",
+      "removed listings"
     ],
     "icon": "database",
     "url": "/datasetexplorer/",
@@ -2475,7 +2464,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Daily Canadian catalogue and selected Singapore metadata. On-demand searches cover U.S. Data.gov and other international portals.",
+      "detail": "Daily Canadian catalogue, separate federal deletion log and Singapore metadata. On-demand searches cover Data.gov and other international portals.",
       "probes": [
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2518,12 +2507,35 @@
           },
           "value": "2026-12-26 15:58 UTC",
           "count": 23
+        },
+        {
+          "url": "https://coolcode.ca/datasetexplorer/opendatagraveyard/data/manifest.json",
+          "path": [
+            "built"
+          ],
+          "label": "Removed listings · Snapshot generated",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "removed entries"
+          },
+          "value": "2026-12-26",
+          "count": 3934
+        },
+        {
+          "url": "https://coolcode.ca/datasetexplorer/opendatagraveyard/data/manifest.json",
+          "path": [
+            "publisherDate"
+          ],
+          "label": "Removed listings · Source updated",
+          "value": "2026-05-09"
         }
       ],
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate. Choose Compare catalogues for two live searches. Try water in British Columbia and the UK, or flood in Ontario and inondation in Québec. Pin records to compare their publishers, licences and file formats. Choose Singapore and search resale. Compare the approval-date files with the registration-date files. A year filter checks the reported coverage, while Updated shows a catalogue edit."
+      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Choose Include removed listings and search for water quality or paste an old record ID. Open a removal for its original timestamp, archive links and possible newer releases. A removal only documents a catalogue change. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate. Choose Compare catalogues for two live searches. Try water in British Columbia and the UK, or flood in Ontario and inondation in Québec. Pin records to compare their publishers, licences and file formats. Choose Singapore and search resale. Compare the approval-date files with the registration-date files. A year filter checks the reported coverage, while Updated shows a catalogue edit."
     },
     "sync_manifest": true,
     "task_label": "Canadian Open Dataset Search",
@@ -2535,59 +2547,12 @@
       {
         "title": "Find Singapore datasets by year of coverage",
         "path": "singapore/"
+      },
+      {
+        "title": "Removed Federal Dataset Lookup",
+        "path": "opendatagraveyard/"
       }
     ]
-  },
-  {
-    "id": "opendatagraveyard",
-    "title": "The Open Data Graveyard",
-    "description": "Investigate datasets removed from the federal catalogue.",
-    "category": "explorers",
-    "tags": [
-      "deleted",
-      "archive",
-      "datasets"
-    ],
-    "icon": "archive-x",
-    "url": "/opendatagraveyard/",
-    "source": "https://github.com/jsdyer/opendatagraveyard",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Treasury Board lists records removed from the federal open-data portal.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/opendatagraveyard/data/manifest.json",
-          "path": [
-            "built"
-          ],
-          "label": "Snapshot generated",
-          "count_at": {
-            "path": [
-              "count"
-            ],
-            "unit": "removed entries"
-          },
-          "value": "2026-12-26",
-          "count": 3934
-        },
-        {
-          "url": "https://coolcode.ca/opendatagraveyard/data/manifest.json",
-          "path": [
-            "publisherDate"
-          ],
-          "label": "Source updated",
-          "value": "2026-05-09"
-        }
-      ],
-      "cadence": "Daily"
-    },
-    "readme": {
-      "note": "Search a removed listing and follow its original URL, archive search and related-current-release links. A catalogue deletion supplies a timestamp and identifier, but does not explain the removal or prove the underlying data was destroyed."
-    },
-    "sync_manifest": true,
-    "task_label": "Removed Federal Dataset Lookup"
   },
   {
     "id": "canadaanalytics",
@@ -5536,7 +5501,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare prices across provinces and months, check flyer deals and smaller packages, and measure grocery costs in minutes of work.",
+    "description": "Compare grocery prices, flyer deals and package sizes across Canada. Price a meal with pantry supplies and see what you’ll pay for whole packs.",
     "category": "money",
     "tags": [
       "statcan",
@@ -5579,7 +5544,19 @@
       "multi-buy deals",
       "Revised Northern Food Basket",
       "northern food costs",
-      "Old Crow"
+      "Old Crow",
+      "Meal Receipt",
+      "mealreceipt",
+      "meal planning",
+      "recipe cost",
+      "grocery budget",
+      "servings",
+      "portions",
+      "Statistics Canada",
+      "pantry",
+      "leftovers",
+      "food prices",
+      "pack sizes"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5588,7 +5565,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Nutrition North weekly basket estimates cover March 2025 to March 2026 with a March 2011 reference. Shipment subsidies are separate. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Nutrition North weekly basket estimates cover March 2025 to March 2026 with a March 2011 reference. Shipment subsidies are separate. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index. Meal Receipt uses the same monthly prices with a dated backup. Pantry amounts and price overrides stay in your tab.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -5729,12 +5706,29 @@
           },
           "value": "2026-11-12",
           "count": 78
+        },
+        {
+          "label": "Backup prices through",
+          "url": "https://coolcode.ca/priceatlas/mealreceipt/backup.json",
+          "path": [
+            "integrity",
+            "latestMonth"
+          ],
+          "count_at": {
+            "path": [
+              "integrity",
+              "observedRows"
+            ],
+            "unit": "backup prices"
+          },
+          "value": "2026-10",
+          "count": 144008
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Choose a grocery price and open Price a meal. Enter how much you need per portion, what you have on hand and any local price. Compare the value of the ingredients used with the full packs you need to buy. Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5806,6 +5800,10 @@
       {
         "path": "flyer-deals/",
         "title": "Compare grocery flyer deals by unit price and whole packs"
+      },
+      {
+        "title": "Calculate Meal Costs and Grocery Checkout Totals",
+        "path": "mealreceipt/"
       }
     ]
   },
@@ -18346,7 +18344,7 @@
   {
     "id": "tariffbench",
     "title": "Tariff Bench",
-    "description": "Compare Ontario electricity plans using Green Button data or an EV schedule. Check device costs in BC, Manitoba, Saskatchewan and Nova Scotia.",
+    "description": "Compare electricity plans and device costs, or see which fridge uses more power and add its rating to a household bill.",
     "category": "money",
     "tags": [
       "electricity",
@@ -18362,7 +18360,19 @@
       "tiered rates",
       "Green Button XML",
       "hydro bill",
-      "EV charging"
+      "EV charging",
+      "Appliance Plate",
+      "applianceplate",
+      "Canada",
+      "ENERGY STAR",
+      "refrigerators",
+      "appliance model lookup",
+      "electricity cost",
+      "energy labels",
+      "fridge game",
+      "appliance comparison",
+      "mini fridge",
+      "kWh"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -18371,7 +18381,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly.",
+      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016.",
       "cadence": "Monthly appliance checks; tariffs reviewed manually",
       "probes": [
         {
@@ -18389,12 +18399,28 @@
           },
           "value": "2026-12-23 20:25 UTC",
           "count": 4417
+        },
+        {
+          "label": "Historical labelling scale edition",
+          "url": "https://coolcode.ca/tariffbench/applianceplate/benchmarks/scales-2016.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "measure": "length",
+            "unit": "historical appliance classes"
+          },
+          "value": "2016",
+          "count": 137
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
+      "note": "Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
@@ -18409,6 +18435,30 @@
       {
         "path": "ontario/",
         "title": "Ontario time-of-use, tiered and ultra-low overnight hydro calculator"
+      },
+      {
+        "title": "Can a mini fridge use more electricity than a big one?",
+        "path": "applianceplate/"
+      },
+      {
+        "title": "Fisher & Paykel RF210ADJX1 vs RF210ADX1 energy cost",
+        "path": "applianceplate/compare/fisher-paykel-rf210/"
+      },
+      {
+        "title": "Frigidaire FFHT1820V ice maker and annual electricity use",
+        "path": "applianceplate/compare/frigidaire-ffht1820v/"
+      },
+      {
+        "title": "How much electricity does a 4.4 cubic foot mini fridge use?",
+        "path": "applianceplate/compare/mini-fridge-4-4/"
+      },
+      {
+        "title": "25.6 ft³ side-by-side refrigerators compared by width and energy use",
+        "path": "applianceplate/compare/side-by-side-25-6/"
+      },
+      {
+        "title": "2016 Canadian appliance energy rating ranges and annual cost",
+        "path": "applianceplate/benchmarks/"
       }
     ]
   },
@@ -28910,78 +28960,6 @@
     ]
   },
   {
-    "id": "applianceplate",
-    "title": "Appliance Plate",
-    "description": "Which fridge uses more electricity? Guess from the size, open the doors and compare Canadian energy ratings at your own price per kWh.",
-    "category": "money",
-    "tags": [
-      "Canada",
-      "ENERGY STAR",
-      "refrigerators",
-      "appliance model lookup",
-      "electricity cost",
-      "energy labels",
-      "fridge game",
-      "appliance comparison",
-      "mini fridge",
-      "kWh"
-    ],
-    "icon": "wallet",
-    "url": "/applianceplate/",
-    "source": "https://github.com/jsdyer/applianceplate",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Appliance Plate reads Tariff Bench’s Canadian-market ENERGY STAR refrigeration catalogue and compares published ratings at a price you choose. A small dated sample is available if the catalogue cannot load. Includes 137 historical Canadian appliance rating ranges from ECCC’s 2016 edition (data-only permission).",
-      "probes": [
-        {
-          "label": "Historical labelling scale edition",
-          "url": "https://coolcode.ca/applianceplate/benchmarks/scales-2016.json",
-          "path": [
-            "edition"
-          ],
-          "count_at": {
-            "path": [
-              "rows"
-            ],
-            "measure": "length",
-            "unit": "historical appliance classes"
-          },
-          "value": "2016",
-          "count": 137
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "task_label": "Can a mini fridge use more electricity than a big one?",
-    "readme": {
-      "note": "Which fridge uses more electricity, a mini fridge or one with 2.68 times the space? Pick a door, see both annual ratings and try your price per kWh. Use Compare costs to carry the pair into the calculator, or find two fridges by model and quiz a friend. Check layout, dimensions and features before buying. The two Frigidaire FFHT1820V records show why the ice maker matters. You can also explore 2016 labels, compare bills in Tariff Bench or try a repair quote in Repair Receipt."
-    },
-    "use_cases": [
-      {
-        "path": "compare/fisher-paykel-rf210/",
-        "title": "Fisher & Paykel RF210ADJX1 vs RF210ADX1 energy cost"
-      },
-      {
-        "path": "compare/frigidaire-ffht1820v/",
-        "title": "Frigidaire FFHT1820V ice maker and annual electricity use"
-      },
-      {
-        "path": "compare/mini-fridge-4-4/",
-        "title": "How much electricity does a 4.4 cubic foot mini fridge use?"
-      },
-      {
-        "path": "compare/side-by-side-25-6/",
-        "title": "25.6 ft³ side-by-side refrigerators compared by width and energy use"
-      },
-      {
-        "path": "benchmarks/",
-        "title": "2016 Canadian appliance energy rating ranges and annual cost"
-      }
-    ]
-  },
-  {
     "id": "enforcementledger",
     "title": "Enforcement Ledger",
     "description": "Explore federal environmental convictions by place, law or year. Follow Ontario drinking water tests, inspections, orders and industrial exceedance reports by site.",
@@ -33254,7 +33232,7 @@
   {
     "id": "analogbench",
     "title": "Analog Bench",
-    "description": "Check which player can read a home video tape, then plan the cables for a camcorder, VCR or retro console.",
+    "description": "Identify a tape or a vintage console model and check which player, cable or converter works with your TV.",
     "category": "media",
     "tags": [
       "VHS",
@@ -33276,7 +33254,28 @@
       "component video",
       "S-Video",
       "RF",
-      "FireWire"
+      "FireWire",
+      "Console Chronicle",
+      "consolechronicle",
+      "vintage consoles",
+      "model numbers",
+      "Nintendo",
+      "GameCube",
+      "DOL-001",
+      "DOL-101",
+      "Wii",
+      "NES",
+      "SNES",
+      "N64",
+      "Sega Genesis",
+      "Mega Drive",
+      "Sega Saturn",
+      "PlayStation",
+      "PS2",
+      "PS3",
+      "RGB SCART",
+      "NTSC",
+      "PAL"
     ],
     "icon": "tv-minimal",
     "url": "/analogbench/",
@@ -33285,13 +33284,19 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Playback rules and connection diagrams draw on equipment manuals and Canadian Conservation Institute guidance."
+      "detail": "Equipment manuals, the Canadian Conservation Institute and console references document tape formats, regional console revisions and video signals."
     },
     "sync_manifest": true,
     "task_label": "Check Tape Playback and Connect Vintage Video Gear",
     "readme": {
-      "note": "A Hi8 cassette can fit a Sony DCR-TRV280 even though that player only reads Digital8 recordings. Try a Hi8 camcorder instead, then choose TV & capture to check the outputs on the working player."
-    }
+      "note": "A Hi8 cassette can fit a Sony DCR-TRV280 even though that player only reads Digital8 recordings. Try a Hi8 camcorder instead, then choose TV & capture to check the outputs on the working player. For a retro console, compare the Wii mini with the original Wii and follow the composite output to an HDMI television."
+    },
+    "use_cases": [
+      {
+        "title": "Identify a Vintage Console and Find a TV Cable",
+        "path": "consolechronicle/"
+      }
+    ]
   },
   {
     "id": "accountcheck",
@@ -33814,57 +33819,6 @@
     "task_label": "Compare Appliance Repair and Replacement Costs",
     "readme": {
       "note": "Try the refrigerator example. A $240 repair adds four years. A $1,200 replacement lasts ten years and saves $30 in electricity each year. That puts the break-even repair quote at $360. Change the quote to $400, then try five extra years. The cheaper option changes. Use the guide finder to look up a model and symptom on iFixit without sending your quote."
-    }
-  },
-  {
-    "id": "consolechronicle",
-    "title": "Console Chronicle",
-    "description": "Identify a vintage game console by its model number, compare regional versions and find the right cable for your TV.",
-    "category": "media",
-    "tags": [
-      "retro gaming",
-      "vintage consoles",
-      "model numbers",
-      "Nintendo",
-      "GameCube",
-      "DOL-001",
-      "DOL-101",
-      "Wii",
-      "NES",
-      "SNES",
-      "N64",
-      "Sega Genesis",
-      "Mega Drive",
-      "Sega Saturn",
-      "PlayStation",
-      "PS2",
-      "PS3",
-      "RGB SCART",
-      "NTSC",
-      "PAL",
-      "HDMI",
-      "CRT",
-      "composite video",
-      "component video",
-      "S-Video"
-    ],
-    "icon": "gamepad-2",
-    "url": "/consolechronicle/",
-    "source": "https://github.com/jsdyer/consolechronicle",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Nintendo and Sony manuals, ConsoleMods and HD Retrovision document the selected stock models and video signals."
-    },
-    "sync_manifest": true,
-    "task_label": "Identify a Vintage Console and Find a TV Cable",
-    "dataset": {
-      "title": "Vintage console models and video connections",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "A North American GameCube DOL-001 takes Nintendo’s component cable from Digital AV Out and stereo sound from Analog AV Out. The DOL-101 dropped the digital socket. Compare them, then switch the TV input to composite to see what both models can use. For an imported Nintendo 64, check the market before assuming that an S-Video cable will work."
     }
   },
   {
@@ -34503,58 +34457,6 @@
     },
     "readme": {
       "note": "Compare 1993 with 2023. MTGJSON lists four core or expansion codes in 1993 and five in 2023. Choose All types to see why two collectors’ editions raise the 1993 count to six. Search for ARN to see why Arabian Nights has a base size of 78 and a total size of 92."
-    }
-  },
-  {
-    "id": "mealreceipt",
-    "title": "Meal Receipt",
-    "description": "Plan a meal, use up pantry staples and compare whole-pack checkout costs with the cost per serving across Canada.",
-    "category": "money",
-    "tags": [
-      "Canada",
-      "meal planning",
-      "recipe cost",
-      "grocery budget",
-      "servings",
-      "portions",
-      "Statistics Canada",
-      "pantry",
-      "leftovers",
-      "food prices",
-      "pack sizes"
-    ],
-    "icon": "shopping-basket",
-    "url": "/mealreceipt/",
-    "source": "https://github.com/jsdyer/mealreceipt",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Meal Receipt loads Statistics Canada monthly prices from Canadian Price Atlas, with a dated backup. Portions, pantry amounts and custom prices stay in your tab.",
-      "probes": [
-        {
-          "label": "Backup prices through",
-          "url": "https://coolcode.ca/mealreceipt/backup.json",
-          "path": [
-            "integrity",
-            "latestMonth"
-          ],
-          "count_at": {
-            "path": [
-              "integrity",
-              "observedRows"
-            ],
-            "unit": "backup prices"
-          },
-          "value": "2026-10",
-          "count": 144008
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "task_label": "Calculate Meal Costs and Grocery Checkout Totals",
-    "readme": {
-      "note": "Try five egg and rice bowls with Canadian prices for October 2026. The ingredients you use cost $9.95, but buying whole packs costs $18.50. One more portion needs a second bag of vegetables, bringing checkout to $22.68. Enter 150 g of vegetables in the pantry to bring it back to $18.50. Compare how many portions $50 buys in two different months."
     }
   },
   {

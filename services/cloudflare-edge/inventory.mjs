@@ -537,11 +537,16 @@ export const browserTools=new Set([
 ]);
 
 export const mergedRoots=new Set([
+  "/analogbench/consolechronicle",
+  "/atip/atippopularity",
+  "/datasetexplorer/opendatagraveyard",
   "/domainalmanac/domainsales",
   "/edge-map/colocheck",
   "/headlinevault/oldnews-oddities",
   "/internetbills/plancost",
-  "/recallradar/noticegarage"
+  "/priceatlas/mealreceipt",
+  "/recallradar/noticegarage",
+  "/tariffbench/applianceplate"
 ]);
 
 export const originals=new Set([

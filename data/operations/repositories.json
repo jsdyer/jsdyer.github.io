@@ -193,12 +193,6 @@
     ]
   },
   {
-    "repo": "jsdyer/applianceplate",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/arcadechronicle",
     "branch": "main",
     "workflows": [],
@@ -243,10 +237,18 @@
           "23 10 * * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-popularity.yml",
+        "crons": [
+          "27 11 * * *"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/refresh-popularity.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -275,23 +277,6 @@
         "workflow": "pages.yml",
         "crons": [
           "23 12 3 * *"
-        ],
-        "inputs": {}
-      }
-    ],
-    "guarded_paths": [
-      ".github/workflows/pages.yml",
-      ".github/workflows/schedule-guard.yml"
-    ]
-  },
-  {
-    "repo": "jsdyer/atippopularity",
-    "branch": "main",
-    "workflows": [
-      {
-        "workflow": "pages.yml",
-        "crons": [
-          "27 11 * * *"
         ],
         "inputs": {}
       }
@@ -1420,12 +1405,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/consolechronicle",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/consultationwatch",
     "branch": "main",
     "workflows": [
@@ -1601,10 +1580,18 @@
           "55 13 * * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-removals.yml",
+        "crons": [
+          "34 12 * * *"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/refresh-removals.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -3874,12 +3861,6 @@
     ]
   },
   {
-    "repo": "jsdyer/mealreceipt",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/measurebench",
     "branch": "main",
     "workflows": [],
@@ -4296,23 +4277,6 @@
         "workflow": "pages.yml",
         "crons": [
           "14 12 * * *"
-        ],
-        "inputs": {}
-      }
-    ],
-    "guarded_paths": [
-      ".github/workflows/pages.yml",
-      ".github/workflows/schedule-guard.yml"
-    ]
-  },
-  {
-    "repo": "jsdyer/opendatagraveyard",
-    "branch": "main",
-    "workflows": [
-      {
-        "workflow": "pages.yml",
-        "crons": [
-          "34 12 * * *"
         ],
         "inputs": {}
       }

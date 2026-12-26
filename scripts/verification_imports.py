@@ -223,7 +223,7 @@ def translink(status, book):
 CHECKS = {
     'cardchronicle/data/sets.json': ('MTGJSON set dates, sizes and previews against the reviewed edition',
         lambda d: fingerprint(d) == CARD_EDITION),
-    'mealreceipt/backup.json': ('saved Statistics Canada prices and package units against the reviewed backup',
+    'priceatlas/mealreceipt/backup.json': ('saved Statistics Canada prices and package units against the reviewed backup',
         lambda d: fingerprint(d) == MEAL_BACKUP),
     'welllayers/data/ab/edition.json': ('Alberta log exclusions, material codes and chunk manifest', alberta_wells),
     'transitreceipt/data/world/halifax/index.json': ('Halifax timetable, route links and GPS window', lambda d: network(d, 'halifax')),

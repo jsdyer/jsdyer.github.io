@@ -30,9 +30,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | afterthevote | - | - | Curated Vancouver votes and dated evidence with local search. |
 | aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
 | airpair | - | Open-Meteo, Environment and Climate Change Canada (MSC GeoMet) | Optional forecasts and ERA5 wind at a public monitor. Check AQHI requests observations and forecasts by public reporting area from aqhi-observations-realtime and aqhi-forecasts-realtime. The place list, NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
-| analogbench | - | - | The local guide matches recording formats, player compatibility and video connections. Manuals open on request. |
+| analogbench | - | - | The guide matches tape formats, console revisions and signal paths. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
-| applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
 | arcadechronicle | - | - | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
@@ -65,7 +64,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | clamcounter | - | - | Dated menu records and personal quotes |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | commonslens | - | Wikimedia Commons | Media search |
-| consolechronicle | - | - | A local guide matches console revisions and display inputs. Manuals open on request. |
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
@@ -118,7 +116,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
-| mealreceipt | - | - | Loads Price Atlas or a dated local backup. Custom prices and pantry quantities stay in the browser. |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |
@@ -186,7 +183,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
-| tariffbench | - | - | Bundled utility data including Ontario rates and holiday dates. Green Button files, household inputs and EV schedules stay in the browser. |
+| tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs and EV schedules stay in the browser. |
 | tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
 | tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
@@ -208,3 +205,5 @@ When adding a tool or changing its data sources, follow the public page’s scri
 <!-- routes:end -->
 
 Recall Radar’s Notice Garage uses the same monthly vehicle files. A saved garage stays in the browser.
+
+Price Atlas serves Meal Receipt and its dated fallback. Pantry and custom price inputs stay in the browser. ATIP Records Explorer retains separate monthly copy requests. Dataset Explorer includes dated evidence for removed catalogue entries.

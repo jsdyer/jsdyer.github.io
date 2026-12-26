@@ -134,9 +134,15 @@ class VisitorChecks(unittest.TestCase):
 
     def test_cases_are_public_tools_with_a_named_task(self):
         tools = json.loads((monitor.ROOT / 'data/tools.json').read_text())
-        routes = {t['id']: t['url'] for t in tools if t['access'] == 'browser'}
+        routes = replay.case_routes(monitor.ROOT)
+        public = {t['id']: t for t in tools if t['access'] == 'browser'}
         for key, fn in CASES.items():
-            self.assertIn(routes[key], ('/' + key + '/', 'https://coolcode.ca/' + key + '/'))
+            if key in public:
+                self.assertIn(routes[key], ('/' + key + '/', 'https://coolcode.ca/' + key + '/'))
+            else:
+                host = public[routes[key].split('/')[1]]
+                self.assertIn(key + '/', [c['path'] for c in host['use_cases']])
+                self.assertEqual(routes[key], host['url'] + key + '/')
             self.assertTrue(fn.__doc__ and len(fn.__doc__) <= 300)
 
     @patch.object(monitor, 'browser_results')

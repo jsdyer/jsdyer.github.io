@@ -2353,6 +2353,14 @@ def public_file(route):
     return route.continue_()
 
 
+def case_routes(root):
+    from measurement import feature_routes
+    tools = json.loads((root / 'data/tools.json').read_text())
+    routes = {t['id']: t['url'] for t in tools if t['access'] == 'browser'}
+    routes.update(feature_routes(root, tools))
+    return routes
+
+
 WIDTHS = (360, 1280)
 PASSED = {"pass", "retry"}
 RESULTS = PASSED | {"load", "task", "layout", "timeout", "unavailable"}
@@ -2369,7 +2377,8 @@ def check_screen(browser, expect, slug, width, *, verbose=False):
         context.route("**/*", public_file)
         context.route_web_socket("**/*", lambda socket: socket.close())
         page = context.new_page()
-        response = page.goto(f"https://coolcode.ca/{slug}/", wait_until="domcontentloaded", timeout=45000)
+        route = case_routes(Path(__file__).resolve().parents[1])[slug]
+        response = page.goto("https://coolcode.ca" + route if route.startswith("/") else route, wait_until="domcontentloaded", timeout=45000)
         if response is None or not response.ok:
             return stage
         stage = "task"
