@@ -2,6 +2,7 @@ import {privateRequest} from './stats.mjs';
 import {firstDay} from './edge-model.mjs';
 import {patterns,tools,fortnight,captures,filtered,identity,describe} from './pattern-monitor.mjs';
 import {renderReplay} from './pattern-replay.mjs';
+import {renderRhythm} from './rhythm-charts.mjs';
 
 const $=name=>document.getElementById('cp-'+name);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -38,7 +39,7 @@ export function initializePatterns(session) {
     const p=patterns[key],c=cases.find(v=>v.id===p.caseId);
     for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.value===key));
     $('caption').textContent=c?p.name+' · '+c.day+' UTC · '+p.label:'This case could not be loaded. Refresh to try again.';
-    if(c)cleanup=renderReplay($('chart'),c);
+    if(c)cleanup=(p.chart==='rhythm'?renderRhythm:renderReplay)($('chart'),c);
     if(jump){
       $('replays').focus({preventScroll:true});
       $('replays').scrollIntoView({block:'start'});
@@ -66,7 +67,7 @@ export function initializePatterns(session) {
     const now=fresh.has(identity(day.day,s));
     const state=s.active?(day.closed?'Final match':'Matches so far'):'Earlier only';
     box.append(el('b',(now?'New · ':'')+state,'cp-state'),el('h4',[s.family,s.other].filter(Boolean).join(' and ')),
-      el('strong',patterns[s.kind].label+' · '+(tools[s.tool]||'robots.txt')),el('p',describe(s)));
+      el('strong',patterns[s.kind].label+' · '+(tools[s.tool]|| (s.kind==='rhythm'?'robots.txt':'Sitewide'))),el('p',describe(s)));
     const dateTime=t=>clock(t,day.day);
     const timing=s.firstSeen===s.lastSeen?'Matching check at '+dateTime(s.firstSeen):
       'First matching check '+dateTime(s.firstSeen)+' · Last '+dateTime(s.lastSeen);

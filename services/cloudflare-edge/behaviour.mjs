@@ -2,7 +2,7 @@
 // ordinals survive a query. Unrecognised request strings never leave memory.
 import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
-import {watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
+import {watchMinute,watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
 import {identify} from './studies.mjs';
 import {classify} from './labels.mjs';
 import {directories} from './directory-reference.mjs';
@@ -45,6 +45,7 @@ function identifyOwner(agent) {
 export function ingest(record,rows,from,end) {
   const zero=Date.parse(record.day), names=new Map();
   const patterns=record.patterns??={since:from,rules:{},blocks:{}};
+  const pulse=record.pulse??={since:from,minutes:{},files:{}};
   for(const {count:n,dimensions:d,avg,sum} of rows) {
     if(!(avg?.sampleInterval>=1))throw Error('Missing sample interval');
     if(avg.sampleInterval>1)record.sampled=true;
@@ -58,6 +59,7 @@ export function ingest(record,rows,from,end) {
         stamp+minute<=from||stamp>=end||typeof p!=='string'||typeof method!=='string'||
         !Number.isInteger(code)||code<0||code>599)throw Error('Invalid behaviour sample');
     const at=(stamp-zero)/minute;
+    watchMinute(pulse,family,at,p,n);
     const bot=record.bots[family]??={requests:0,bytes:0,redirects:0,success:0,
       formats:{},directories:{},feeds:{},tools:{},status:{}};
     add(bot,'requests',n);

@@ -155,3 +155,19 @@ test('invalid projections fail closed, with no raw details in errors',async t=>{
   db.exec('DROP TABLE edge_pattern_private');
   await unavailable();
 });
+
+test('accept seven match types and reject impossible rhythm observations',async t=>{
+  const {read,save}=setup(t);
+  const a={...mark,kind:'continuous',family:'meta-webindexer',tool:null,other:null,volume:993,metric:1000};
+  const b={...a,kind:'pauses',family:'SERankingBacklinksBot',volume:45,metric:50};
+  const c={...a,kind:'render',family:'Baiduspider',other:'Baiduspider-render',volume:40,metric:60};
+  const signals=[...today.signals,a,b,c];
+  save({...today,signals});
+  assert.deepEqual((await (await read()).json()).days.at(-1).signals,signals);
+  for(const s of [{...a,volume:989},{...a,metric:990},{...a,metric:1441,volume:1441},{...a,volume:710,metric:710},
+    {...b,metric:51},{...b,volume:44},{...b,volume:120,metric:121},{...c,other:'Googlebot'},
+    {...c,family:'SofyaBot'},{...c,metric:65},{...c,volume:39},{...b,tool:'planetpapers'}]){
+    save({...today,signals:[s]});
+    assert.equal((await read()).status,503);
+  }
+});

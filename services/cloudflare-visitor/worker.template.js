@@ -1595,7 +1595,10 @@ const patternCases=new Map(Object.entries({
   "2026-12-25-shapbot": "911d7dc59959849c641254ccfad7aa5283271185596e572dd712b274ddd1793a",
   "2026-12-26-perplexitybot": "b8203fffc40072a0eb4ad36685ee027edcd8bfc389b011aceb628211b227bb96",
   "2026-12-26-riverbot": "febfe543ef84b89c2423384e9936ce36fb63774ecfa91fba6258a7ef3c5b16f7",
-  "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a"
+  "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a",
+  "2026-12-26-meta-webindexer": "34ac2ce3dbc86412dd9d9d862bca6be6b62e5ef6fb45e2d834165bcff6ae38d9",
+  "2026-12-26-seranking": "bf724a29563c834ec84a4edb265b8ae89f2219b841a50079aa4151e635b1ca4b",
+  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597"
 }));
 const patternFamilies=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
   'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
@@ -1645,6 +1648,12 @@ function validPatternSummary(row,day,captured) {
     if(seen.has(key))return false;
     seen.add(key);
     if(kind==='rhythm')return tool===null && other===null && volume>=10 && volume<=1440 && metric>=5 && metric<1440;
+    if(kind==='continuous')return tool===null && other===null && volume>=720 && volume<=metric &&
+      metric<=1440 && volume*100>=99*metric;
+    if(kind==='pauses')return tool===null && other===null && volume>=45 && volume<=120 &&
+      metric>=45 && metric<=120 && Math.abs(volume-metric)<=5;
+    if(kind==='render')return tool===null && family==='Baiduspider' && other==='Baiduspider-render' &&
+      volume>=40 && metric>=60 && metric<=100 && metric%10===0;
     if(!tool || metric>100 || metric%10!==0)return false;
     const directory=Object.hasOwn(directories,tool);
     if(kind==='split')return other!==null && other!==family && metric>=30 && volume>=100 &&

@@ -211,3 +211,72 @@ test('new labels participate in all four owner checks without exposing families 
   await archivePatterns(db,storage,start+DAY);
   assert.deepEqual((await publicPatterns(db,start+2*DAY)).days[0].signals,[]);
 });
+
+const steady=(family,first,count)=>Array.from({length:count},(_,i)=>item(family,first+i,'/unretained/',1,'HEAD',404));
+test('minute coverage uses the full denominator, ignores partial minutes and keeps private labels private',()=>{
+  const name='meta-webindexer';
+  const check=(n,minutes)=>detect({...run(steady(name,0,n)),through:start+60000*minutes}).signals;
+  assert.deepEqual(check(719,719),[]);
+  assert.deepEqual(check(720,728),[]);
+  assert.deepEqual(check(720,727.5),[{kind:'continuous',family:name,other:null,tool:null,volume:720,metric:727}]);
+  assert.deepEqual(detect(run(steady('SofyaBot',0,1440))).signals,[]);
+  const r=run(steady(bot,720,720));
+  r.pulse.since=start+720*60000+1000;
+  assert.deepEqual(detect(r).signals,[]);
+  assert.doesNotMatch(JSON.stringify([project(r),ownerSummary(r,null,start+DAY,start+DAY)]),/pulse|unretained/);
+});
+
+test('repeated pauses require two bounded quiet intervals with activity in all three stretches',()=>{
+  const name='SERankingBacklinksBot';
+  const check=(a,b,x=30,y=30,z=30)=>detect(run([
+    ...steady(name,3,x),...steady(name,3+x+a,y),...steady(name,3+x+a+y+b,z)
+  ])).signals;
+  assert.deepEqual(check(115,120),[{kind:'pauses',family:name,other:null,tool:null,volume:115,metric:120}]);
+  for(const args of [[44,45],[116,121],[45,51],[45,45,29],[45,45,30,29],[45,45,30,30,29]])
+    assert.deepEqual(check(...args),[]);
+});
+
+test('paired file roles include all statuses, both script extensions and an all-request denominator',async t=>{
+  const a='Baiduspider',b=a+'-render';
+  const rows=[item(a,1,'/unretained/',10),item(a,2,'/private.html',6,'GET',403),item(a,2,'/img.png',4),
+    item(b,3,'/raw.json',6),item(b,4,'/app.js',5),item(b,5,'/view.mjs',5),item(b,6,'/index.HTML',4)];
+  const record=run(rows);
+  assert.doesNotMatch(JSON.stringify(record.pulse),/unretained|raw|private|\.js|\.png/);
+  for(const bad of [rows.slice(1),[...rows,item(a,1,'/favicon.ico')],[...rows,item(b,2,'/x.geojson')]])
+    assert.deepEqual(detect(run(bad)).signals,[]);
+  const expected=[{kind:'render',family:a,other:b,tool:null,volume:40,metric:60}];
+  assert.deepEqual(detect(record).signals,expected);
+  const {sql,db,storage,owner}=setup(t);
+  sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)').run(day,start+DAY,await pack(record),'{}');
+  await archiveOwnerPatterns(db,start+DAY);
+  assert.equal(owner(day).signals[0].kind,'render');
+  await archivePatterns(db,storage,start+DAY);
+  assert.deepEqual((await publicPatterns(db,start+2*DAY-1)).days,[]);
+  assert.deepEqual((await publicPatterns(db,start+2*DAY)).days[0].signals,expected);
+});
+
+test('overnight matches need a sealed, adjacent date and never infer silence across missing coverage',async t=>{
+  const prev='2027-01-09';
+  for(const [sealed,since,match] of [[true,0,true],[false,0,false],[true,1,false]]) {
+    const {sql,db,owner}=setup(t);
+    const a=run([...steady(bot,780,660),...steady(other,1260,30),...steady(other,1350,30)]);
+    a.day=prev;
+    a.through=start;
+    a.pulse.since=start-DAY+780*60000;
+    a.sampled=true;
+    const b=run([...steady(bot,0,60),...steady(other,0,30)]);
+    b.through=start+3600000;
+    b.pulse.since=start+since*60000;
+    const add=sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)');
+    add.run(prev,start,await pack(a),sealed?'{}':null);
+    // An open previous checkpoint has incomplete coverage.
+    if(!sealed)sql.prepare('UPDATE edge_behaviour_days SET packed=? WHERE day=?')
+      .run(await pack({...a,through:start-60000}),prev);
+    add.run(day,b.through,await pack(b),null);
+    await archiveOwnerPatterns(db,b.through);
+    const found=owner(day);
+    assert.equal(found.sampled,match);
+    assert.deepEqual(found.signals.map(s=>s.kind),match?['continuous','pauses']:[]);
+    if(match)assert.deepEqual(found.signals.map(s=>[s.volume,s.metric]),[[720,720],[60,60]]);
+  }
+});

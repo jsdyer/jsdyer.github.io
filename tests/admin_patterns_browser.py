@@ -9,6 +9,11 @@ from traffic_browser import metrics_fixture
 
 def examples():
     first, second = '2026-12-25', '2026-12-26'
+    window = {'from': first+'T23:00:00Z', 'until': second+'T04:00:00Z', 'ends': list(range(15,301,15))}
+    def series(name, pauses=False):
+        active = [0 if pauses and i in (4,5,6,11,12,13) else 15 for i in range(20)]
+        return dict(family=name, counts=[2*n for n in active], active=active, peak=2, peakAt=0,
+                    gaps=[[60,45],[165,45]] if pauses else [])
     return [
         dict(id=first+'-shapbot', day=first, steps=[[5, 30], [8, 58]], redirects=55, missing=11,
              listedBand=90, outsideBand=0),
@@ -18,7 +23,12 @@ def examples():
              high=88, regular=11, median=33),
         dict(id=second+'-planet-papers', day=second, start=20, series=[
             dict(family='GPTBot', minutes=[12]*8, rootBand=90, distinct=None),
-            dict(family='OAI-SearchBot', minutes=[13]*8, rootBand=40, distinct=11)])
+            dict(family='OAI-SearchBot', minutes=[13]*8, rootBand=40, distinct=11)]),
+        dict(id=second+'-meta-webindexer', day=second, **window, series=[series('Swift'),series('Wren')]),
+        dict(id=second+'-seranking', day=second, **window, series=[series('Pipit',True),series('Swift')]),
+        {'id': second+'-baiduspider', 'day': second, 'from': second+'T01:00:00Z', 'until': second+'T02:28:00Z',
+         'series': [dict(family='Finch', pages=125, json=None, scripts=10, pageBand=80, assetBand=10),
+                    dict(family='Finch-render', pages=10, json=40, scripts=60, pageBand=0, assetBand=90)]}
     ]
 
 
@@ -34,7 +44,9 @@ def check_patterns(browser, width=360, dist=None):
     signal = dict(kind='rhythm', family='Example', other=None, tool=None, volume=12,
                   metric=30, firstSeen=through-240000, lastSeen=through, active=True)
     row = dict(day='2026-12-26', through=through, captured=through+480000,
-               sampled=True, closed=False, partial=True, signals=[signal])
+               sampled=True, closed=False, partial=True, signals=[
+                   signal, dict(signal, kind='continuous',family='Swift',volume=998,metric=1000),
+                   dict(signal,kind='render',family='Finch',other='Finch-render',volume=160,metric=70)])
     def serve(route):
         req = route.request
         u = urlsplit(req.url)
@@ -76,7 +88,9 @@ def check_patterns(browser, width=360, dist=None):
         p.click('#unlock')
         block = p.locator('#cp-panel')
         expect(block).to_contain_text('12 distinct minutes')
-        expect(p.locator('#cp-choices button')).to_have_count(4)
+        expect(p.locator('#cp-choices button')).to_have_count(7)
+        expect(p.locator('#cp-kind option')).to_have_count(8)
+        expect(p.locator('#cp-matches')).to_contain_text('998 of 1,000 minutes')
         chart = p.locator('#cp-chart')
         for index, label in enumerate(('New in each group','Long route','Per minute','Cumulative')):
             choice = p.locator('#cp-choices button').nth(index)
@@ -88,12 +102,37 @@ def check_patterns(browser, width=360, dist=None):
         expect(p.locator('#cp-matches')).to_contain_text('No capture')
         p.locator('#cp-days button').last.click()
         signal.update(active=False,lastSeen=through-240000)
-        row['signals'].append(dict(signal,family='Second',firstSeen=through,lastSeen=through,active=True))
+        row['signals'].append(dict(signal,kind='pauses',family='Pipit',volume=45,metric=45,
+                                   firstSeen=through,lastSeen=through,active=True))
         p.clock.fast_forward(241000)
         expect(p.locator('#cp-matches')).to_contain_text('Earlier only')
         expect(p.locator('#cp-status')).to_contain_text('1 new match')
         assert requests[-1]['cases']==['0']
         expect(chart.get_by_role('button',name='Cumulative')).to_have_attribute('aria-pressed','true')
+        for kind,evidence in [('pauses','45 and 45 minutes'),('continuous','998 of 1,000 minutes'),
+                              ('render','70 to under 80 percentage points')]:
+            p.select_option('#cp-kind',kind)
+            card=p.locator('.cp-hit')
+            expect(card).to_contain_text('Sitewide')
+            expect(card).to_contain_text(evidence)
+            if kind=='pauses':
+                expect(card).to_contain_text('New · Matches so far')
+            if kind=='render':
+                p.select_option('#cp-name','Finch-render')
+            card.locator('button').click()
+            expect(p.locator('#cp-choices button[aria-pressed=true]')).to_have_attribute("value",kind)
+            expect(chart.locator('figure.rhythm-chart')).to_have_count(1)
+            if kind=='render':
+                chart.get_by_role('button',name='Requests',exact=True).click()
+                expect(chart).to_contain_text('Hidden')
+            else:
+                chart.get_by_role('button',name='Zoom in',exact=True).click()
+                expect(chart.get_by_role('button',name='Zoom out',exact=True)).to_be_visible()
+                slider=chart.get_by_role('slider')
+                slider.press('End')
+                expect(slider).to_have_value('19')
+            assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        p.select_option('#cp-kind','')
         p.select_option('#cp-name','Example')
         expect(p.locator('.cp-hit')).to_have_count(1)
         p.select_option('#cp-kind','boundary')

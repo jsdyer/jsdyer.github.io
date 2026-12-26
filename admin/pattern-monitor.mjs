@@ -10,7 +10,13 @@ export const patterns={
   rhythm:{label:'Regular rules checks',caseId:'2026-12-26-riverbot',name:'RiverBot',
     rule:'A name checks robots.txt in at least ten different minutes. The median gap is at least five minutes. Two thirds or more of the gaps fall within 10% of the median or two minutes, whichever is larger.'},
   split:{label:'Different routes',caseId:'2026-12-26-planet-papers',name:'GPTBot & OAI-SearchBot',
-    rule:'In one UTC quarter hour, two names each make at least 50 successful page requests. One sends at least 90% to the front page. The other sends at most 60% there and reaches at least ten records. We keep the busiest qualifying block for each pair and tool. This checks the three sitemap directories plus Import Trail, Lightkeeper and Planet Papers.'}
+    rule:'In one UTC quarter hour, two names each make at least 50 successful page requests. One sends at least 90% to the front page. The other sends at most 60% there and reaches at least ten records. We keep the busiest qualifying block for each pair and tool. This checks the three sitemap directories plus Import Trail, Lightkeeper and Planet Papers.'},
+  continuous:{label:'Near-continuous activity',caseId:'2026-12-26-meta-webindexer',name:'meta-webindexer',chart:'rhythm',
+    rule:'A name appears in at least 720 minutes and at least 99% of the minutes observed in the last 24 hours. One or many requests in a minute count equally.'},
+  pauses:{label:'Paired pauses',caseId:'2026-12-26-seranking',name:'SERankingBacklinksBot',chart:'rhythm',
+    rule:'Two gaps of 45 to 120 minutes differ by at most five minutes in the last 24 hours. We require at least 30 active minutes before, between and after the gaps. The second gap must end on the selected UTC day. Sampling can make a gap look longer.'},
+  render:{label:'Pages and files',caseId:'2026-12-26-baiduspider',name:'Baiduspider & Baiduspider-render',chart:'rhythm',
+    rule:'Both names make at least 20 requests. At least 80% of Baiduspider requests target pages and at least 80% of Baiduspider-render requests target JSON or scripts. Paths include all response codes and cannot show whether a script ran.'}
 };
 export const tools={lakeprofiles:'Lake Profiles',gamblingregulatorwatch:'Gambling Regulator Watch',flightweather:'Flight Weather',
   importtrail:'Import Trail',lightkeeper:'Lightkeeper',planetpapers:'Planet Papers'};
@@ -55,5 +61,8 @@ export function describe(s) {
     case 'boundary': return n(s.volume)+' distinct stocking histories. Manitoba coverage exceeded Ontario coverage by '+gap+'.';
     case 'rhythm': return 'Checks in '+n(s.volume)+' distinct minutes. The median gap was '+n(s.metric)+' minutes.';
     case 'split': return n(s.volume)+' successful page requests in a quarter hour. '+s.family+' sent a greater share to the tool’s front page than '+s.other+' did. The gap was '+gap+'.';
+    case 'continuous': return 'Requests in '+n(s.volume)+' of '+n(s.metric)+' minutes observed up to this check. '+n(s.metric-s.volume)+(s.metric-s.volume===1?' minute':' minutes')+' with no observed requests.';
+    case 'pauses': return 'Two gaps without observed requests lasted '+n(s.volume)+' and '+n(s.metric)+' minutes. Activity resumed after each.';
+    case 'render': return n(s.volume)+' requests across both names. The share targeting pages was higher for '+s.family+' than for '+s.other+' by '+gap+'.';
   }
 }

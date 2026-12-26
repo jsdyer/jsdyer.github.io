@@ -19,7 +19,10 @@ const reviewed=new Map(Object.entries({
   "2026-12-25-shapbot": "911d7dc59959849c641254ccfad7aa5283271185596e572dd712b274ddd1793a",
   "2026-12-26-perplexitybot": "b8203fffc40072a0eb4ad36685ee027edcd8bfc389b011aceb628211b227bb96",
   "2026-12-26-riverbot": "febfe543ef84b89c2423384e9936ce36fb63774ecfa91fba6258a7ef3c5b16f7",
-  "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a"
+  "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a",
+  "2026-12-26-meta-webindexer": "34ac2ce3dbc86412dd9d9d862bca6be6b62e5ef6fb45e2d834165bcff6ae38d9",
+  "2026-12-26-seranking": "bf724a29563c834ec84a4edb265b8ae89f2219b841a50079aa4151e635b1ca4b",
+  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597"
 }));
 
 // Stop accumulating as soon as ten different records are established. Collisions
@@ -105,11 +108,80 @@ function contrasts(best,blocks,known) {
   }
 }
 
+// Classify only recognized declarations, including failed requests and HEADs.
+// The raw path is used here in memory only. Arrays compress well, including
+// idle minutes. The per-name denominator includes unclassified file types.
+const publicRhythms=new Set([...studyFamilies,'meta-webindexer','SERankingBacklinksBot',
+  'Baiduspider','Baiduspider-render']);
+const minute=60000;
+export function watchMinute(pulse,family,at,path,count) {
+  if(!ownerFamilies.has(family))return;
+  const series=pulse.minutes[family]??=Array(1440).fill(0);
+  series[at]+=count;
+  if(family!=='Baiduspider'&&family!=='Baiduspider-render')return;
+  const types=pulse.files[family]??={total:0,pages:0,json:0,scripts:0};
+  types.total+=count;
+  const p=path.split(/[?#]/,1)[0].toLowerCase();
+  if(p.endsWith('/')||p.endsWith('.html'))types.pages+=count;
+  else if(p.endsWith('.json'))types.json+=count;
+  else if(p.endsWith('.js')||p.endsWith('.mjs'))types.scripts+=count;
+}
+
+function timing(signals,family,series,today) {
+  // Ignore leading and trailing silence. The two gaps must have an observed
+  // request on both sides and a substantial active run in between.
+  let active=0,last=-1;
+  const gaps=[];
+  for(let i=0;i<series.length;i++)if(series[i]>0) {
+    const length=i-last-1;
+    if(last>=0&&length>=45&&length<=120&&active>=30)gaps.push({length,active,end:i});
+    last=i;
+    active++;
+  }
+  if(last<today)return;
+  if(active>=720 && active*100>=99*series.length)
+    signals.push(entry('continuous',family,null,active,series.length));
+  for(const a of gaps)for(const b of gaps) {
+    if(b.end>=today && b.active-a.active>=30 && active-b.active>=30 &&
+       Math.abs(a.length-b.length)<=5) {
+      signals.push(entry('pauses',family,null,a.length,b.length));
+      return;
+    }
+  }
+}
+
+function rhythms(signals,known,record,through,prior) {
+  const {pulse,day}=record;
+  if(!pulse)return false;
+  const start=Date.parse(day);
+  // Only use fully covered minutes. A previous date contributes only its
+  // contiguous, sealed tail, never an unobserved interval across midnight.
+  const end=Math.floor((through-start)/minute);
+  const from=Math.ceil((pulse.since-start)/minute);
+  const join=pulse.since===start && end<1440 && prior?.pulse &&
+    Date.parse(prior.day)===start-DAY && !prior.pending?.length &&
+    prior.through===start && prior.pulse.since>=start-DAY && prior.pulse.since<start;
+  const tail=join?Math.min(1440-end,Math.floor((start-prior.pulse.since)/minute)):0;
+  for(const [family,values] of Object.entries(pulse.minutes)) {
+    if(!known.has(family))continue;
+    const previous=tail && prior.pulse.minutes[family];
+    const series=previous?previous.slice(-tail):Array(tail).fill(0);
+    timing(signals,family,series.concat(values.slice(from,end)),tail);
+  }
+  const a=pulse.files.Baiduspider,b=pulse.files['Baiduspider-render'];
+  if(a?.total>=20 && b?.total>=20 && a.pages*5>=a.total*4 &&
+      (b.json+b.scripts)*5>=b.total*4) {
+    const band=Math.floor(10*(a.pages*b.total-b.pages*a.total)/(a.total*b.total))*10;
+    signals.push(entry('render','Baiduspider',null,a.total+b.total,band,'Baiduspider-render'));
+  }
+  return !!(tail && prior.sampled);
+}
+
 export function detect(record,supplement=null) {
   return detectFor(studyFamilies,record,supplement);
 }
 
-function detectFor(known,record,supplement) {
+function detectFor(known,record,supplement,prior=null) {
   const {day,bots,patterns}=record;
   const signals=[], best=new Map();
   const rules={};
@@ -127,11 +199,13 @@ function detectFor(known,record,supplement) {
     for(const [tool,rows] of Object.entries(bot.directories))coverage(signals,family,tool,rows);
   }
   for(const [family,minutes] of Object.entries(rules))cadence(signals,family,minutes);
+  const through=record.pending?.[0]?.[0]??record.through??Date.parse(day)+DAY;
+  const sampledBefore=rhythms(signals,known===studyFamilies?publicRhythms:known,record,through,prior);
   signals.push(...best.values());
   signals.sort((a,b)=>a.kind.localeCompare(b.kind)||a.family.localeCompare(b.family)||
     (a.tool??'').localeCompare(b.tool??'')||(a.other??'').localeCompare(b.other??''));
-  return {day,sampled:!!record.sampled,
-    partial:!!record.partial||patterns?.since!==Date.parse(day),signals};
+  return {day,sampled:!!record.sampled||sampledBefore,
+    partial:!!record.partial||patterns?.since!==Date.parse(day)||record.pulse?.since!==Date.parse(day),signals};
 }
 
 // A match is a test of the day so far. Its observation times are checkpoint
@@ -154,9 +228,10 @@ function ownerSignals(matches,previous,through) {
 // interrupted projections independently of ingestion and the public archive.
 export async function archiveOwnerPatterns(db,now) {
   const {results}=await db.prepare(`SELECT b.day,b.captured_ms,b.packed,b.published IS NOT NULL AS closed,
-      p.supplement,s.captured_ms AS prior_ms,s.summary
+      p.supplement,s.captured_ms AS prior_ms,s.summary,y.packed AS previous_day
     FROM edge_behaviour_days b
     LEFT JOIN edge_pattern_private s ON s.day=b.day
+    LEFT JOIN edge_behaviour_days y ON y.day=date(b.day,'-1 day') AND y.published IS NOT NULL AND b.published IS NULL
     LEFT JOIN edge_pattern_days p ON p.day=b.day
     WHERE b.day BETWEEN ? AND ? AND (s.day IS NULL OR s.captured_ms<b.captured_ms)
     ORDER BY b.day DESC LIMIT 3`).bind(dayOf(now-8*DAY),dayOf(now)).all();
@@ -172,7 +247,8 @@ export async function archiveOwnerPatterns(db,now) {
        (closed && (record.pending?.length || (record.through??through)!==through)) ||
        (prior && (prior.day!==day || prior.through>=through)))
       throw Error('Invalid owner pattern checkpoint');
-    const result=detectFor(ownerFamilies,record,supplement?JSON.parse(supplement):null);
+    const previous=row.previous_day && record.pulse?.since===start?await unpack(row.previous_day):null;
+    const result=detectFor(ownerFamilies,record,supplement?JSON.parse(supplement):null,previous);
     const summary={day,through,captured,sampled:result.sampled,partial:!closed||result.partial,closed,
       signals:ownerSignals(result.signals,prior,through)};
     await db.prepare(`INSERT INTO edge_pattern_private(day,captured_ms,summary) VALUES(?,?,?)
