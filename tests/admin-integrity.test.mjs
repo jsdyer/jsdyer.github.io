@@ -110,3 +110,21 @@ test('missing or stale browser evidence never converts to an all clear',()=>{
   assert.equal(retried.visitors.checks.get('bus').screens[360],'retry');
   assert.equal(integritySummary(retried,now).level,'quiet');
 });
+
+test('Doctor Compass keeps a guide reading without a second directory listing',()=>{
+  const input=make();
+  const row={id:'doctorcompass',section:'directory',mode:'reference',reconciled:true,
+    checks:[{...check,key:'guide',label:'Guide reviewed',unit:'regions',url:'https://coolcode.ca/directory/doctorcompass/config.json',
+      observed:['2026-12-08',13],baseline:['2026-12-08',13]}]};
+  input.integrity.tools.push(row);
+  input.integrity.expected_checks++;
+  const data=integrityData(input,catalog);
+  assert.equal(data.warnings.length,0);
+  assert.equal(data.measured,2);
+  assert.equal(data.rows.find(r=>r.id===row.id).tool.url,'/directory/doctorcompass/');
+  assert.match(integritySummary(data,now).note,/tools and guides/);
+  assert.equal(catalog.length,2);
+  assert.match(integrityData(input,catalog.slice(1)).warnings.join(),/different tools/);
+  row.id='unrelated';
+  assert.equal(integrityData(input,catalog),null);
+});

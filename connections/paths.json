@@ -330,7 +330,7 @@
   "Find research behind a project": [
     "researchgrants",
     "researchledger",
-    "labnextdoor",
+    "sciencearcade",
     "prizepaths"
   ],
   "Explore corporate and political ties": [
@@ -422,7 +422,7 @@
   "Explore films and production locations": [
     "screenradar",
     "screenplaces",
-    "unreleased",
+    "screencredits",
     "mediaechoes"
   ],
   "Find public images for a project": [
@@ -482,11 +482,10 @@
   "Start a collection": [
     "collectorcatalogue",
     "mintmarks",
-    "stampshelf",
     "pinballyears"
   ],
   "Trace an old Canadian letter": [
-    "stampshelf",
+    "collectorcatalogue",
     "postmarkplaces",
     "ephemeraatlas",
     "parcelbench"
@@ -1005,7 +1004,7 @@
     "paymentrail"
   ],
   "Explore health services and hospital data": [
-    "doctorcompass",
+    "directory",
     "waitatlas",
     "carehomeatlas",
     "respiratoryseasons",
@@ -1195,7 +1194,7 @@
     "plaskettplates",
     "observatoryatlas",
     "skygeometry",
-    "labnextdoor"
+    "sciencearcade"
   ],
   "Follow a drifting instrument across the Atlantic": [
     "drifttracks",
@@ -1234,8 +1233,7 @@
   "Explore the history of a collection": [
     "bricktimeline",
     "cardchronicle",
-    "collectorcatalogue",
-    "stampshelf"
+    "collectorcatalogue"
   ],
   "Follow a federal job from advertisement to pay": [
     "federalcompetitions",
@@ -1449,7 +1447,6 @@
     "tuitiontrail"
   ],
   "What happened to the public phone?": [
-    "lastpayphone",
     "telecompulse",
     "householdrewind"
   ],

@@ -3,7 +3,7 @@ import json
 import re
 from datetime import date
 from html import escape
-from measurement import unlisted_tools
+from measurement import DIRECTORY, unlisted_tools
 
 
 def load_changes(root):
@@ -85,6 +85,8 @@ def write_updates(stage, root, tools):
     for feature in unlisted_tools(root, tools):
         if feature.get('parent'):
             features.setdefault(feature['parent'], []).append(feature)
+    if 'directory' in features:
+        ordered.append(DIRECTORY)
     rows = '\n'.join(entry(t, changes.get(t['id']), features.get(t['id'], ())) for t in ordered)
     target = stage / 'updates'
     target.mkdir(exist_ok=True)

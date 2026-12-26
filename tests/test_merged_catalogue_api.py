@@ -28,13 +28,14 @@ class MergedAPI(unittest.TestCase):
             moved = {entry["id"]: entry["parent"] for entry in merged if "parent" in entry}
             self.assertLessEqual({"noticegarage", "domainsales", "colocheck", "plancost", "oldnews-oddities",
                                   "applianceplate", "mealreceipt", "consolechronicle", "atippopularity",
-                                  "opendatagraveyard"}, set(moved))
+                                  "opendatagraveyard", "stampshelf", "doctorcompass", "unreleased",
+                                  "labnextdoor", "lastpayphone"}, set(moved))
             for key, host in moved.items():
                 row = json.loads((folder / "tools" / (key + ".json")).read_text())
                 self.assertNotIn(key, public)
                 self.assertEqual(row["id"], key)
                 self.assertEqual(row["url"], f"https://coolcode.ca/{host}/{key}/")
-                self.assertEqual(row["source"], f"https://github.com/jsdyer/{host}/tree/main/merged/{key}")
+                self.assertEqual(row["source"], f"https://github.com/jsdyer/{'jsdyer.github.io' if host == 'directory' else host}/tree/main/merged/{key}")
                 self.assertEqual(set(row), set(index["tools"][0]))
                 self.assertIn(row["category"], {x["id"] for x in categories})
 

@@ -64,7 +64,8 @@ def check_sampler(browser, base):
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
-                route = '/tariffbench/applianceplate/' if tool == 'applianceplate' else '/' + tool + '/'
+                route = {'applianceplate': '/tariffbench/applianceplate/',
+                         'lastpayphone': '/telecompulse/lastpayphone/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
                 assert page.locator('#scene-' + tool).count() == 1
@@ -142,7 +143,7 @@ def check_sampler(browser, base):
             ('junkdrawer/#device=phones&action=depot', '64%'),
             ('daybudget/#age=8&activity=5', '210 min'),
             ('dialback/#audience=teens&year=2007&format=contemporary', '27.3%'),
-            ('lastpayphone/#year=2025&mode=revenue', '$96.91'),
+            ('telecompulse/lastpayphone/#year=2025&mode=revenue', '$96.91'),
             ('parkencounters/#year=2024', '2,654 h'),
             ('adreceipt/#year=2023-2024', '$8,553,474.73'),
             ('tapechange/#month=1979-11&mode=ship', '1,129,025'),

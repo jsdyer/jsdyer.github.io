@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/how-canada-works/previews"
 CARDS = [
-    ("labnextdoor", "labnextdoor", "#diagram", ".frame"),
+    ("labnextdoor", "sciencearcade/labnextdoor", "#diagram", ".frame"),
     ("measuredhere", "measuredhere", "#diagram", ".frame"),
     ("canadian78s", "canadian78s", ".deck svg", ".frame"),
     ("wheel", "maplegarage", ".wheels", "#wheel .band"),
@@ -23,7 +23,8 @@ CARDS = [
 
 
 def capture(browser, name, repo, selector, background):
-    folder = ROOT.parent / repo / "dist"
+    project, _, section = repo.partition("/")
+    folder = ROOT.parent / project / "dist" / section
     if not (folder / "index.html").is_file():
         raise ValueError(f"Build {repo} before capturing previews")
     handler = partial(SimpleHTTPRequestHandler, directory=folder)

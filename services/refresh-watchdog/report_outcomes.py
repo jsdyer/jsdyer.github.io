@@ -1184,6 +1184,7 @@ def main():
         # integrity pass also covers unscheduled tools and bypasses old cached reads.
         integrity = integrity_monitor.run(tools, report['checked_at'], (previous or {}).get('integrity'),
                                           fetch=partial(fetch_metadata, measure=transfer.measure),
+                                          sections=integrity_monitor.SECTION_PROBES,
                                           shared=public_reads, budget=min(360, 720 - (monotonic() - started)))
     transfer.publish(report)
     if browser:

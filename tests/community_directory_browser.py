@@ -9,6 +9,18 @@ def check_community_directory(browser, url):
             page.goto(base)
             for tool in ('feedharbour', 'channelqueue'):
                 assert page.locator(f'#science a[href="/{tool}/?subject=science"]').count() == 1
+            select = page.locator('#primary-care select')
+            assert select.locator('option').count() == 14
+            select.select_option('NS')
+            assert page.locator('#primary-care a[data-goal="care"]').get_attribute('href').endswith('#goal=care&region=NS')
+            page.locator('#primary-care a[data-goal="check"]').click()
+            page.wait_for_selector('#ready')
+            assert page.locator('#region').input_value() == 'NS'
+            assert page.locator('#goal').input_value() == 'check'
+            assert page.locator('meta[name="coolcode-page"]').count() == 0
+            assert page.locator('script[src="/assets/tool-metrics.js"]').count() == 1
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.goto(base)
             field = page.locator('#directory-search')
             field.wait_for()
             visible = page.locator('.resource:visible')
@@ -57,5 +69,6 @@ def check_community_directory(browser, url):
         assert page.locator('.resource:visible').count() == total
         assert page.locator('.resource:has(.related a:visible)').count() == total
         assert page.locator('#directory-search').is_hidden()
+        assert page.locator('#primary-care a:visible').count() == 2
     finally:
         page.close()

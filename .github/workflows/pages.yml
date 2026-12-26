@@ -36,6 +36,11 @@ jobs:
         run: python3 scripts/sync_guides.py --local --check
       - name: Test catalogue validation and rendering
         run: python3 -m unittest discover -s tests -v
+      - name: Test the Community Directory guide
+        working-directory: merged/doctorcompass
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.test.mjs
       - name: Build static site
         run: python3 scripts/build.py
       - name: Check built catalogue and sitemap coverage

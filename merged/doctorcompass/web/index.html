@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Find a family doctor and check physician registration · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="frame">
+        <nav>
+          <a href="/directory/#primary-care">← Community Directory</a
+          ><a href="{{SOURCE_URL}}">Code and methods ↗</a>
+        </nav>
+        <div class="kicker">Primary care · Canada</div>
+        <h1><img src="./mark.svg" alt="" width="54" height="54" />{{TITLE}}</h1>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <div id="error" role="alert"></div>
+      <section class="fields">
+        <label>Where will you receive care?<select id="region"></select></label
+        ><label
+          >What do you need?<select id="goal">
+            <option value="care">Find ongoing primary care</option>
+            <option value="check">Verify a physician</option>
+          </select></label
+        ><label
+          >Compare another region<select id="other">
+            <option value="">One region only</option>
+          </select></label
+        >
+      </section>
+      <div class="grid" id="cards"></div>
+      <section>
+        <h2>Questions for the clinic</h2>
+        <p>
+          Use this checklist during a call. Checks clear when you leave. No
+          medical information is needed here.
+        </p>
+        <div id="checklist"></div>
+        <p id="progress" role="status"></p>
+        <div class="row">
+          <button id="copy">Copy questions and official links</button
+          ><button id="print">Print this plan</button>
+        </div>
+        <textarea
+          id="fallback"
+          readonly
+          hidden
+          aria-label="Plan to copy"
+        ></textarea>
+      </section>
+      <p id="review"></p>
+      <details>
+        <summary>All official routes</summary>
+        <div id="all"></div>
+      </details>
+      <noscript
+        >Enable JavaScript to use the interactive controls. The original sources
+        are linked below.</noscript
+      ><!-- common-use-links -->
+      <aside class="notes">
+        <h2>What each check tells you</h2>
+        <p>
+          The official service explains how to seek ongoing care. Only the
+          clinic or matching program can confirm a place. A register can help
+          verify identity, licence status and published conditions. A matching
+          name or a directory address alone does not confirm identity or intake.
+        </p>
+        <p>
+          Use the physician regulator for doctors. Nurse practitioners have
+          separate nursing regulators. Enter personal information only at the
+          official service. This independent guide cannot register you, book a
+          visit or check live vacancies. For urgent help use local emergency
+          services.
+        </p>
+        <a href="https://fmrac.ca/about-members/"
+          >Canadian medical regulators</a
+        >
+        ·
+        <a href="https://coolcode.ca/registrationcheck/">Registration Check</a>
+      </aside>
+    </main>
+    <footer class="frame">
+      By Jeffrey Dyer ·
+      <a href="https://coolcode.ca/datadrawer/">Explore Data Drawer</a> ·
+      {{ISSUE_LINK}}
+    </footer>
+  </body>
+</html>

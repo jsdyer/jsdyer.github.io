@@ -2379,9 +2379,10 @@
         "example": "open-copies/"
       },
       {
-        "tool": "labnextdoor",
+        "tool": "sciencearcade",
         "label": "What happens inside a Canadian research lab?",
-        "help": "Put a truck in a wind tunnel, scan a faded portrait, listen for a tagged crab or count particles. Follow each experiment to a real study."
+        "help": "Put a truck in a wind tunnel, scan a faded portrait, listen for a tagged crab or count particles. Follow each experiment to a real study.",
+        "example": "labnextdoor/"
       }
     ]
   },
@@ -3252,9 +3253,10 @@
         }
       },
       {
-        "tool": "labnextdoor",
+        "tool": "sciencearcade",
         "label": "How do other Canadian instruments make measurements?",
-        "help": "Try an instrument and follow the links to the research facility and the original study."
+        "help": "Try an instrument and follow the links to the research facility and the original study.",
+        "example": "labnextdoor/"
       },
       {
         "tool": "burstboard",
@@ -4361,10 +4363,11 @@
     "intro": "Locate primary care resources, check a device licence and explore what public workplace inspections can tell you.",
     "tasks": [
       {
-        "tool": "doctorcompass",
+        "tool": "directory",
         "label": "Where can you register for primary care after a move?",
         "help": "Choose Find ongoing primary care and add Nova Scotia as the comparison. Follow the registration link for the province where you will receive care. Use the college directory to verify a doctor and ask the practice about availability.",
-        "preview": "doctorcompass"
+        "preview": "doctorcompass",
+        "example": "doctorcompass/"
       },
       {
         "tool": "deviceledger",
@@ -5286,10 +5289,11 @@
         "preview": "lostcode"
       },
       {
-        "tool": "lastpayphone",
+        "tool": "telecompulse",
         "label": "How many payphones are left in Canada?",
         "help": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
-        "selection": "#year=2019&mode=count"
+        "selection": "#year=2019&mode=count",
+        "example": "lastpayphone/"
       }
     ]
   },
@@ -5325,14 +5329,15 @@
         "selection": "?coin=25&year=1991&vs=1992"
       },
       {
-        "tool": "stampshelf",
+        "tool": "collectorcatalogue",
         "label": "Can you spend exactly one dollar on stamps in 1892?",
         "help": "Start with Try $1 and compare cost per variety. Add three different packets and filter by what is left. Advertised variety totals can include duplicates across packets.",
         "preview": "stampshelf",
         "field_note": {
           "slug": "london-stamp-packet-2",
           "label": "What happened to Packet No. 2 in London, Ontario?"
-        }
+        },
+        "example": "stampshelf/"
       },
       {
         "tool": "collectorcatalogue",
@@ -5365,10 +5370,11 @@
         "preview": "mediaechoes"
       },
       {
-        "tool": "unreleased",
+        "tool": "screencredits",
         "label": "Can one game appear in two funding years?",
         "help": "Choose Try a fictional project list and search for Fogbound. Pin both rows and compare their activities and years. Look for separate evidence before drawing conclusions about release or cancellation.",
-        "preview": "unreleased"
+        "preview": "unreleased",
+        "example": "unreleased/"
       }
     ]
   },
@@ -5673,11 +5679,12 @@
         "selection": "#place=ab&year=2007&format=country&vs=ns"
       },
       {
-        "tool": "lastpayphone",
+        "tool": "telecompulse",
         "label": "How many payphones were there per 10,000 households?",
         "help": "Press Play to watch the lights go out from 2013 to 2025. Compare two years or guess when large phone companies reported fewer than ten payphones per 10,000 households.",
         "selection": "#year=2025&mode=homes&from=2013",
-        "preview": "lastpayphone"
+        "preview": "lastpayphone",
+        "example": "lastpayphone/"
       },
       {
         "tool": "parkencounters",
@@ -6505,7 +6512,7 @@
         }
       },
       {
-        "tool": "lastpayphone",
+        "tool": "telecompulse",
         "label": "Canada’s large incumbent phone companies reported 61 payphones per 10,000 households in 2013. How many in 2025?",
         "selection": "#year=2025&mode=homes&from=2013",
         "help": "Just eight per 10,000, or about one per 1,250 households. The CRTC gives a rounded rate of 0.8 per 1,000 in 2025. Multiply by ten to see the same rate per 10,000.",
@@ -6521,7 +6528,8 @@
           "download": "CRTC ZIP",
           "url": "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Telecommunications%20Overview/English/open-data-local-ld.zip",
           "link": "Watch the lights go out in Last Payphone"
-        }
+        },
+        "example": "lastpayphone/"
       },
       {
         "tool": "aircheckdiary",

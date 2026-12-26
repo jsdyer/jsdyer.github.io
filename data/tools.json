@@ -702,7 +702,7 @@
   {
     "id": "telecompulse",
     "title": "Telecom Pulse",
-    "description": "Compare Canadian broadband and mobile coverage, plan prices and surveyed towns. Explore internet use and subscriptions across countries and regions.",
+    "description": "Compare Canadian coverage and plan prices, track worldwide internet use or play the timeline of Canada’s disappearing payphones.",
     "category": "liminal-tools",
     "tags": [
       "crtc",
@@ -728,7 +728,20 @@
       "ITU",
       "internet use",
       "fixed broadband",
-      "mobile subscriptions"
+      "mobile subscriptions",
+      "Last Payphone",
+      "lastpayphone",
+      "telephone",
+      "booth",
+      "coins",
+      "Bell",
+      "wireline",
+      "TTY",
+      "payphones",
+      "households",
+      "payphone density",
+      "quiz",
+      "phone booth"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/telecompulse/",
@@ -737,7 +750,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC local coverage and regional plan prices. World Bank and ITU annual figures via Data Drawer.",
+      "detail": "CRTC local coverage and regional plan prices. World Bank and ITU annual figures via Data Drawer. Last Payphone is a separate historical edition of CRTC wireline tables LLD6 and LLD7 for large incumbent providers, 2013–2025.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -754,11 +767,19 @@
           },
           "value": "2026-12-22",
           "count": 6634
+        },
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/telecompulse/lastpayphone/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
     "readme": {
-      "note": "Compare Langley Township with Halifax. Zoom in to see small coverage differences. For the 2025 urban 50/10 Mbps plan, the BC offers came from Victoria and the Nova Scotia offers came from Halifax. Choose a survey year and open the offers to see who quoted each price. Try two example quotes to see how the cheaper offer changes between one and two years. Check your plan against a matching survey, then download both offers for Plan Cost or open CCTS Ledger for that province and service. Switch to World comparisons to see how internet use or subscriptions differ between two places in the same year."
+      "note": "Open Last Payphone to watch the national rate fall from 61 to 8 payphones per 10,000 households from 2013 to 2025. Try Guess the year, inspect phone counts or check annual revenue per phone. The CRTC series covers large incumbent providers. Compare Langley Township with Halifax. Zoom in to see small coverage differences. For the 2025 urban 50/10 Mbps plan, the BC offers came from Victoria and the Nova Scotia offers came from Halifax. Choose a survey year and open the offers to see who quoted each price. Try two example quotes to see how the cheaper offer changes between one and two years. Check your plan against a matching survey, then download both offers for Plan Cost or open CCTS Ledger for that province and service. Switch to World comparisons to see how internet use or subscriptions differ between two places in the same year."
     },
     "sync_manifest": true,
     "task_label": "Canadian Broadband Availability and Plan Prices",
@@ -778,6 +799,10 @@
       {
         "path": "areas/ns/1211012/",
         "title": "Oxford broadband and mobile coverage history"
+      },
+      {
+        "title": "How many payphones were there per 10,000 households?",
+        "path": "lastpayphone/"
       }
     ]
   },
@@ -6385,35 +6410,6 @@
     "project_sitemap": true
   },
   {
-    "id": "unreleased",
-    "title": "The Unreleased Worlds Index",
-    "description": "Trace games, films and digital projects through Canada Media Fund exports. Try fictional rows or save selected columns to reopen in this browser.",
-    "category": "media",
-    "tags": [
-      "cmf",
-      "archived",
-      "projects",
-      "games",
-      "XLSX",
-      "film funding",
-      "Canada Media Fund"
-    ],
-    "icon": "gamepad-2",
-    "url": "/unreleased/",
-    "source": "https://github.com/jsdyer/unreleased",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Open a CMF export on your device. Saving a local copy is optional. The practice projects are fictional."
-    },
-    "readme": {
-      "note": "Try the fictional project list and search Fogbound to follow one game from prototype to production. For real records, open a Canada Media Fund XLSX or CSV export. Review Column settings and select Remember in this browser to reopen the matched fields next time. Searches and pins stay in the tab. Verify release history separately."
-    },
-    "sync_manifest": true,
-    "task_label": "Canada Media Fund Project Search"
-  },
-  {
     "id": "clamground",
     "title": "Clam Grounds",
     "description": "Explore Maritime clam habitat, reported and confidential landings, and Nova Scotia’s 1931 returns.",
@@ -9011,7 +9007,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Try 28 science experiments and four field challenges. Predict Canadian tides, find a planet, follow a seal or compare Québec rocks.",
+    "description": "Try 28 guided simulations, four Canadian research instruments and four field challenges. Test a wind tunnel or track a seal.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -9103,7 +9099,27 @@
       "Solar System OpenData",
       "NASA JPL",
       "Uranus",
-      "planetary years"
+      "planetary years",
+      "Lab Next Door",
+      "labnextdoor",
+      "science",
+      "laboratories",
+      "research",
+      "tours",
+      "Canada",
+      "TRIUMF",
+      "Saskatoon",
+      "wind",
+      "tunnel",
+      "glider",
+      "schools",
+      "Canadian laboratories",
+      "research tours",
+      "wind tunnel",
+      "synchrotron",
+      "Ocean Tracking Network",
+      "snow crab",
+      "muon"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -9112,7 +9128,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Simulations and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
+      "detail": "Simulations, Canadian facility and visitor guides, published studies and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
       "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately.",
       "probes": [
         {
@@ -9221,10 +9237,14 @@
       {
         "path": "field-lab/",
         "title": "Four challenges with Canadian tide gauges, spaceflight results, seal tracks and rock chemistry"
+      },
+      {
+        "title": "Explore Canadian labs and experiments",
+        "path": "labnextdoor/"
       }
     ],
     "readme": {
-      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes."
+      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical."
     }
   },
   {
@@ -26629,46 +26649,6 @@
     }
   },
   {
-    "id": "labnextdoor",
-    "title": "Lab Next Door",
-    "description": "Explore four Canadian research instruments. Try a measurement, meet the facility behind it and follow a real study or a visitor programme.",
-    "category": "field-kit",
-    "tags": [
-      "science",
-      "laboratories",
-      "research",
-      "tours",
-      "Canada",
-      "TRIUMF",
-      "Saskatoon",
-      "wind",
-      "tunnel",
-      "glider",
-      "physics",
-      "schools"
-    ],
-    "icon": "chart-no-axes-combined",
-    "url": "/labnextdoor/",
-    "source": "https://github.com/jsdyer/labnextdoor",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Reviewed facility descriptions, research reports and visitor information. Teaching diagrams use illustrative inputs."
-    },
-    "sync_manifest": true,
-    "task_label": "Explore Canadian labs and experiments",
-    "dataset": {
-      "title": "Canadian facilities, experiments, studies and access links",
-      "file": "data/labs.json",
-      "format": "JSON",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "Pick a truck, photograph, tagged animal or cold material. Change the illustrated experiment, then read the actual finding and check public tours or research access with the Canadian facility."
-    }
-  },
-  {
     "id": "measuredhere",
     "title": "Measured Here",
     "description": "Race two spinning Earths to see which day lasted longer. Compare birthdays, harbour levels, airport temperatures and Canada’s official time.",
@@ -31279,56 +31259,6 @@
     ]
   },
   {
-    "id": "doctorcompass",
-    "title": "Doctor Compass",
-    "description": "Choose a province or territory to find the official route to primary care. Check a physician separately with the regulator that covers the practice.",
-    "category": "places",
-    "tags": [
-      "doctor",
-      "family",
-      "physician",
-      "registration",
-      "licences",
-      "primary",
-      "care",
-      "waitlist",
-      "nurse",
-      "practitioner"
-    ],
-    "icon": "hand-heart",
-    "url": "/doctorcompass/",
-    "source": "https://github.com/jsdyer/doctorcompass",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Reviewed provincial and territorial links open official care services and professional registers.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/doctorcompass/config.json",
-          "path": [
-            "reviewed"
-          ],
-          "label": "Guide reviewed",
-          "count_at": {
-            "path": [
-              "regions"
-            ],
-            "measure": "length",
-            "unit": "regions"
-          },
-          "value": "2026-12-08",
-          "count": 13
-        }
-      ]
-    },
-    "readme": {
-      "note": "Compare BC and Nova Scotia. Open the matching service for each, then switch to verification to find the physician register or licensing contact. Availability must be confirmed with the practice."
-    },
-    "task_label": "Find a family doctor and check physician registration",
-    "sync_manifest": true
-  },
-  {
     "id": "marketweekend",
     "title": "Market Weekend",
     "description": "Pick a date to see published farmers’ market hours in Vancouver, Ottawa and Halifax. Check closures and save a visit to your calendar.",
@@ -31718,37 +31648,9 @@
     }
   },
   {
-    "id": "stampshelf",
-    "title": "Stamp Shelf",
-    "description": "Spend an imaginary dollar at a London, Ontario stamp dealer in the winter of 1891–92. Build an order from the original advertised packets.",
-    "category": "explorers",
-    "tags": [
-      "philately",
-      "stamps",
-      "postal history",
-      "Canadian Philatelist",
-      "collectibles",
-      "1892"
-    ],
-    "icon": "mail",
-    "url": "/stampshelf/",
-    "source": "https://github.com/jsdyer/stampshelf",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected advertised packet prices from page two of the January 1892 Canadian Philatelist."
-    },
-    "readme": {
-      "note": "Try to spend exactly one 1892 dollar on at least three stamp packets. Sort by cost per variety, compare Canadian postage with revenue stamps and check the original London, Ontario advertisement."
-    },
-    "task_label": "Spend a dollar at an 1892 stamp dealer",
-    "sync_manifest": true
-  },
-  {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Keep a personal inventory, track purchase costs and look up coin specifications and available photos on Numista.",
+    "description": "Catalogue collectibles, track purchase costs and look up coins on Numista. Try spending one imaginary dollar on a stamp dealer’s 1892 offers.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -31759,7 +31661,13 @@
       "banknotes",
       "personal catalogue",
       "Numista",
-      "coin photos"
+      "coin photos",
+      "Stamp Shelf",
+      "stampshelf",
+      "philately",
+      "postal history",
+      "Canadian Philatelist",
+      "1892"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -31768,13 +31676,19 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory."
+      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January 1892 Canadian Philatelist, page 2. Imaginary purchases stay separate from the inventory."
     },
     "readme": {
-      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
+      "note": "Open the 1892 dollar challenge. Spend exactly $1 on at least three of the 22 packets in a London, Ontario stamp advertisement. Check the original scan or return to record a stamp you own. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
     },
     "task_label": "Keep an inventory of a personal collection",
-    "sync_manifest": true
+    "sync_manifest": true,
+    "use_cases": [
+      {
+        "title": "Spend a dollar at an 1892 stamp dealer",
+        "path": "stampshelf/"
+      }
+    ]
   },
   {
     "id": "harvestcompare",
@@ -35274,7 +35188,7 @@
   {
     "id": "screencredits",
     "title": "Screen Credits",
-    "description": "Which Canadian shows list the same company? Play a six-question quiz or follow company names through federal film and TV tax credit records.",
+    "description": "Find Canadian film and TV production companies, play Double Feature or compare a Canada Media Fund export with federal tax credit records.",
     "category": "media",
     "tags": [
       "Canadian TV",
@@ -35286,7 +35200,19 @@
       "television",
       "cinema",
       "Canadian TV quiz",
-      "Double Feature"
+      "Double Feature",
+      "The Unreleased Worlds Index",
+      "unreleased",
+      "cmf",
+      "archived",
+      "projects",
+      "games",
+      "XLSX",
+      "film funding",
+      "Canada Media Fund",
+      "funded projects",
+      "interactive media",
+      "Unreleased Worlds"
     ],
     "icon": "film",
     "url": "/screencredits/",
@@ -35294,8 +35220,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Canadian Heritage lists certified productions in two files covering 1995–2010 and since 2010. The newer list is dated July 13, 2026.",
+      "mode": "mixed",
+      "detail": "Canadian Heritage certification lists cover 1995–2010 and since 2010. The newer list is dated July 13, 2026. Optional CMF exports stay on your device.",
       "probes": [
         {
           "label": "Data checked",
@@ -35316,7 +35242,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Double Feature with Degrassi, then follow Epitome Pictures Inc. to 27 entries. Select a bar to see the 17 entries in the 1995–2010 list or the 10 in the newer file. The lists overlap in 2010 and may include several rows for one show."
+      "note": "Try Double Feature with Degrassi, then follow Epitome Pictures Inc. to 27 entries. Select a bar to see the 17 entries in the 1995–2010 list or the 10 in the newer file. The lists overlap in 2010 and may include several rows for one show. Choose Import a CMF export and open a project to compare its title and applicant with certified productions. Try Fogbound to follow a fictional game through two funding stages. Saving selected columns in this browser is optional."
     },
     "task_label": "Find Canadian TV and Film Production Companies",
     "dataset": {
@@ -35324,7 +35250,13 @@
       "section": "method",
       "file": "records.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Canada Media Fund Project Search",
+        "path": "unreleased/"
+      }
+    ]
   },
   {
     "id": "evreceipts",
@@ -37026,57 +36958,6 @@
       "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution."
     },
     "task_label": "Adult Criminal Case Duration by Jurisdiction and Offence"
-  },
-  {
-    "id": "lastpayphone",
-    "title": "Last Payphone",
-    "description": "How fast did payphones disappear? Play the timeline or guess the year.",
-    "category": "explorers",
-    "tags": [
-      "CRTC",
-      "telephone",
-      "booth",
-      "coins",
-      "Bell",
-      "wireline",
-      "TTY",
-      "payphones",
-      "telecom",
-      "households",
-      "payphone density",
-      "quiz",
-      "phone booth"
-    ],
-    "icon": "radio-tower",
-    "url": "/lastpayphone/",
-    "source": "https://github.com/jsdyer/lastpayphone",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "CRTC wireline tables report equipment and revenue for large incumbent providers, 2013–2025.",
-      "probes": [
-        {
-          "label": "Source checked",
-          "url": "https://coolcode.ca/lastpayphone/series.json",
-          "path": [
-            "checked"
-          ],
-          "value": "2026-12-24"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Press Play to watch the rate fall from 61 to 8 payphones per 10,000 households between 2013 and 2025. Tap Guess the year for five questions. Choose Phone count for the original 100-phone wall or Revenue for annual dollars per phone."
-    },
-    "task_label": "How many payphones were there per 10,000 households?",
-    "dataset": {
-      "title": "Payphones and revenue at large Canadian incumbent telephone companies, 2013–25",
-      "section": "sources",
-      "file": "series.csv",
-      "format": "CSV"
-    }
   },
   {
     "id": "parkencounters",

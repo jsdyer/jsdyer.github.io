@@ -59,6 +59,7 @@
     if (parent && !Array.from(picker.options).some(option => option.value === path)) {
       const host = Array.from(picker.options).find(option => option.value === '/' + parent + '/');
       if (host) picker.add(new Option(host.text + ' · ' + id, path));
+      else if (parent === 'directory' && id === 'doctorcompass') picker.add(new Option('Doctor Compass', path));
     }
     picker.value = path;
     if (!picker.value) picker.value = '/';

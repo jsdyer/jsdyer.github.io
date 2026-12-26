@@ -77,3 +77,18 @@ window.addEventListener('pageshow', restoreSearch);
 if (window.matchMedia('(max-width: 43rem)').matches) subjects.open = false;
 input.closest('[role="search"]').hidden = false;
 restoreSearch();
+
+const regionSelect = document.querySelector('#primary-care select');
+if (regionSelect) {
+  const updateGuide = () => {
+    const region = regionSelect.value;
+    for (const link of document.querySelectorAll('#primary-care a[data-goal]')) {
+      const query = new URLSearchParams({goal: link.dataset.goal});
+      if (region) query.set('region', region);
+      link.hash = query.toString();
+    }
+  };
+  regionSelect.hidden = false;
+  regionSelect.addEventListener('change', updateGuide);
+  updateGuide();
+}

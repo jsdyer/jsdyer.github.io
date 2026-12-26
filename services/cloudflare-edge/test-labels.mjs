@@ -34,8 +34,9 @@ test('merged pages, resources and browser performance retain each historical ID 
       assert.equal(result.tool, id);
       assert.doesNotMatch(JSON.stringify(result), /PRIVATE|secret/);
     }
-    assert.equal(classify(nested+'-other/', '', 200).tool, parent);
-    assert.equal(classify('/'+parent+'/other/'+id+'/', '', 200).tool, parent);
+    const expectedParent = parent === 'directory' ? null : parent;
+    assert.equal(classify(nested+'-other/', '', 200).tool, expectedParent);
+    assert.equal(classify('/'+parent+'/other/'+id+'/', '', 200).tool, expectedParent);
     assert.equal(classify(nested+'/%2e%2e/app.js', '', 200).tool, null);
     assert.equal(classify('/'+parent+'%2f'+id+'/', '', 200).tool, null);
     const paths=[legacy+'/', nested+'/', nested+'/index.html', nested+'/private/', nested+'/?secret'];

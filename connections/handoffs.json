@@ -383,7 +383,7 @@
     "label": "A province",
     "question": "Where can I check a doctor’s registration in this province?",
     "from": "/waitatlas/?province=NS",
-    "to": "/doctorcompass/#region=NS&goal=check",
+    "to": "/directory/doctorcompass/#region=NS&goal=check",
     "action": "Open the registration guide from a provincial wait comparison. Only the province travels. The guide points to the official register for that jurisdiction.",
     "example": "Find the Nova Scotia register",
     "topics": "health doctors physicians"

@@ -539,14 +539,19 @@ export const browserTools=new Set([
 export const mergedRoots=new Set([
   "/analogbench/consolechronicle",
   "/atip/atippopularity",
+  "/collectorcatalogue/stampshelf",
   "/datasetexplorer/opendatagraveyard",
+  "/directory/doctorcompass",
   "/domainalmanac/domainsales",
   "/edge-map/colocheck",
   "/headlinevault/oldnews-oddities",
   "/internetbills/plancost",
   "/priceatlas/mealreceipt",
   "/recallradar/noticegarage",
-  "/tariffbench/applianceplate"
+  "/sciencearcade/labnextdoor",
+  "/screencredits/unreleased",
+  "/tariffbench/applianceplate",
+  "/telecompulse/lastpayphone"
 ]);
 
 export const originals=new Set([

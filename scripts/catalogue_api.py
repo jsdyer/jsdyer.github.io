@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import re
 from urllib.parse import urljoin
+from measurement import with_sections
 
 ORIGIN = "https://coolcode.ca/"
 VERSION = "coolcode.catalogue.v1"
@@ -48,7 +49,7 @@ def public_record(tool):
 
 def merged_catalogue_records(tools, merged):
     """Keep previously published detail links without indexing the same feature twice."""
-    public = {tool["id"]: tool for tool in tools}
+    public = {tool["id"]: tool for tool in with_sections(tools)}
     aliases = {}
     for entry in merged:
         if "parent" not in entry:

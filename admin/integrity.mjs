@@ -1,4 +1,4 @@
-import {catalogueLink,verificationLink} from './tool-link.mjs';
+import {catalogueLink,verificationLink,measuredFeatures} from './tool-link.mjs';
 import {elapsed} from './report-time.mjs';
 
 const dateOK = value => typeof value==='string' && Number.isFinite(Date.parse(value));
@@ -71,6 +71,13 @@ export function integrityData(report, catalog) {
       row.directory!==undefined&&!text(row.directory))return null;
     if(row.reconciled!==undefined && (typeof row.reconciled!=='boolean'||(row.reconciled&&!row.checks.length)))return null;
     seen.add(row.id);
+    // Only this known directory feature has a source check outside the
+    // catalogue. Keep the destination local and reject arbitrary report paths.
+    if(row.section!==undefined) {
+      if(row.section!=='directory'||row.id!=='doctorcompass'||!row.checks.length)return null;
+      const [guide]=measuredFeatures(catalog,[{id:'doctorcompass',parent:'directory',title:'Doctor Compass · Community Directory'}]);
+      if(guide)names.set(guide.id,guide);
+    }
     const tool=names.get(row.id), title=tool?.title||row.id;
     for(const check of row.checks) {
       if(keys.has(check.key))return null;
@@ -93,7 +100,7 @@ export function integrityData(report, catalog) {
   if(data.changed_definitions.length)warnings.push('Removed or redefined checks · '+data.changed_definitions.map(r=>r.id+' / '+r.label).join(', '));
   if(rows.length!==names.size||rows.some(r=>!r.tool))warnings.push('The directory and the saved report cover different tools. Check the latest deployment.');
   rows.sort((a,b)=>Number(b.flagged)-Number(a.flagged)||a.title.localeCompare(b.title,'en-CA'));
-  return {checked_at:data.checked_at,rows,flagged:rows.filter(r=>r.flagged),active:[...active,...warnings],
+  return {checked_at:data.checked_at,rows,subjects:rows.some(r=>r.section)?'tools and guides':'tools',flagged:rows.filter(r=>r.flagged),active:[...active,...warnings],
     visitors,warnings,recovered:data.recovered,measured:rows.filter(r=>r.checks.length).length,
     counted:rows.filter(r=>r.counts).length,deep:rows.filter(r=>r.reconciled).length,
     pending:rows.filter(r=>r.pending).length,partial:rows.filter(r=>r.partial).length,
@@ -109,7 +116,7 @@ export function integritySummary(data,now=Date.now()) {
   return {level:warning?'review':n?'urgent':data.warnings.length?'review':'quiet',
     label:warning?'Unknown':n?n+' to review':data.warnings.length?'Check scope':'None flagged',
     text:[...data.warnings,...names,n>3?(n-3)+' more':'',!warning&&!data.active.length?okay:''].filter(Boolean).join('\n'),
-    note:data.measured+' of '+data.rows.length+' tools with data checks · '+when(data.checked_at),warning};
+    note:data.measured+' of '+data.rows.length+' '+data.subjects+' with data checks · '+when(data.checked_at),warning};
 }
 
 function node(tag,label) {
@@ -159,8 +166,10 @@ function toolCard(row) {
     row.reconciled?'Import checks':row.pending?'No import check':'';
   const what=[modes[row.mode],row.scheduled?'Scheduled':'',imports,row.counts?'Record counts':'',
     row.checks.some(c=>!c.undated)?'Dates':'',!row.checks.length?'Directory entry only':''].filter(Boolean);
-  const map=node('div');map.append(verificationLink(row.tool));
-  box.append(title,node('small',what.join(' · ')),map);
+  box.append(title,node('small',what.join(' · ')));
+  if(!row.section) {
+    const map=node('div');map.append(verificationLink(row.tool));box.append(map);
+  }
   if(row.directory)box.append(node('strong',row.directory),node('p','Compare the published directory with the latest Pages deployment.'));
   if(row.visitor) {
     const {task,screens,at,stale,failed}=row.visitor;
@@ -292,7 +301,7 @@ export function initializeIntegrity(session,catalog,notify) {
     }
     summary();
     const coverage=$('integrity-coverage');
-    coverage.append(node('span',data.measured+' of '+data.rows.length+' tools have data checks. '+data.counted+
+    coverage.append(node('span',data.measured+' of '+data.rows.length+' '+data.subjects+' have data checks. '+data.counted+
       ' include counts. '+(data.rows.length-data.measured)+' have directory checks only.'));
     if(data.visitors) {
       const {checks,at,stale}=data.visitors;

@@ -19,13 +19,14 @@ class ToolPaths(unittest.TestCase):
 
     def test_catalogue_coverage_and_safe_destinations(self):
         groups = tool_paths.paths(ROOT, self.tools)
-        self.assertEqual({t['id'] for t in self.tools}, {key for keys in groups.values() for key in keys})
+        self.assertEqual({t['id'] for t in self.tools} | {'directory'}, {key for keys in groups.values() for key in keys})
         for label, keys in groups.items():
             self.assertGreaterEqual(len(self.browser.keys() & set(keys)), 2, label)
         html = tool_paths.directory(ROOT, self.tools)
         self.assertEqual(html.count('</script>'), 1)
         payload = json.loads(html.split('id="path-data">')[1].split('</script>')[0])
         self.assertEqual(payload[1], groups)
+        self.assertEqual(payload[0]['directory'][:2], ['Community Directory', '/directory/'])
         for t in self.tools:
             name, href, hint, install = payload[0][t['id']]
             self.assertTrue(name and hint)

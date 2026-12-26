@@ -49,9 +49,9 @@ def handoffs(root, tools):
     path = root / 'connections/handoffs.json'
     if not path.is_file():
         return []
-    from measurement import unlisted_tools
+    from measurement import unlisted_tools, with_sections
     merged = [t for t in unlisted_tools(root, tools) if t.get('parent')]
-    browser = {t['url']: t for t in tools if t['access'] == 'browser'}
+    browser = {t['url']: t for t in with_sections(tools) if t['access'] == 'browser'}
     seen, rows = set(), []
     for entry in json.loads(path.read_text()):
         key = entry['id']

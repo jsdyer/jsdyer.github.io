@@ -20,7 +20,7 @@ def page_id(route):
     return sha256(stable.encode()).hexdigest()[:16]
 
 
-def write_site_pages(stage, tools):
+def write_site_pages(stage, tools, feature_routes=()):
     # API examples, MCP downloads and the passive crawl study never emit pageviews.
     excluded = {"api", "admin", "report", "metrics", "tools", "crawl-study"} | {t["id"] for t in tools}
     pages = {}
@@ -28,7 +28,7 @@ def write_site_pages(stage, tools):
         folder = file.parent.relative_to(stage).as_posix()
         route = "/" if folder == "." else "/" + folder + "/"
         section = route.split("/")[1]
-        if section in excluded:
+        if section in excluded or route.startswith(tuple(feature_routes)):
             continue
         html = file.read_text(encoding="utf-8")
         head = html.partition("</head>")[0]

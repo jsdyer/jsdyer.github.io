@@ -3,6 +3,7 @@ from datetime import date
 from hashlib import sha256
 from html import escape as h
 import connections
+from measurement import with_sections
 from interactive_canada import OBSERVATION_CREDITS
 import json
 import re
@@ -392,7 +393,7 @@ def options(items):
 
 def guided_examples(topics, cards, tools):
     """Resolve an explicitly illustrated task to one public example in the same tool."""
-    by_id = {tool['id']: tool for tool in tools if tool['access'] == 'browser'}
+    by_id = {tool['id']: tool for tool in with_sections(tools) if tool['access'] == 'browser'}
     guides = {}
     for slug, topic in topics.items():
         for task in topic['tasks']:
@@ -443,7 +444,7 @@ def build(stage, root, tools):
     data = json.loads((root/'data/visual-gallery.json').read_text())
     date.fromisoformat(data['modified'])
     groups = data['groups']
-    known = {t['url'] + suffix for t in tools if t['access']=='browser'
+    known = {t['url'] + suffix for t in with_sections(tools) if t['access']=='browser'
              for suffix in ['', *(case['path'] for case in t.get('use_cases', []))]}
     known.update(guide['href'] for guide in connections.guides(root))
     known.update("/" + page.parent.relative_to(root).as_posix() + "/"

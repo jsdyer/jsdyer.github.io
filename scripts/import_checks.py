@@ -636,6 +636,7 @@ def import_rule(tool_id, url):
     # Notice Garage reads its index from Recall Radar. The file is shared,
     # but the make and campaign checks still apply.
     if (path.split('/')[0] == tool_id or (tool_id == 'noticegarage' and path == MEMBER_INDEX)
+            or (tool_id == 'doctorcompass' and path == 'directory/doctorcompass/config.json')
             or (tool_id == 'harbournow' and path == 'portwindow/data/status.json')):
         return CHECKS.get(path)
 

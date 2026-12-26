@@ -397,7 +397,7 @@ CHECKS = {
     'asn-canada/data/reports.json': ('unique report rows, report counts and column order', visitor_reports),
     'asn-canada/data/footprint.json': ('database month, download identity and source hashes', footprint),
     'marinenames/data/index.json': ('marine name capture order, file identities and counts', marine),
-    'doctorcompass/config.json': ('care and registration resources in all 13 jurisdictions', doctor_regions),
+    'directory/doctorcompass/config.json': ('care and registration resources in all 13 jurisdictions', doctor_regions),
 }
 
 

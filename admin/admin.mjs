@@ -1,3 +1,4 @@
+import {measuredFeatures} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
 import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
@@ -84,10 +85,7 @@ export async function openDashboard(session, initialMetrics) {
   // Keep one row per counter ID. Listings and integrity checks cover current hosts alone.
   const measured=[];
   function updateMeasured() {
-    const parents=new Map(catalog.map(t=>[t.id,t]));
-    const features=loaded[2].filter(t=>parents.has(t.parent) && !parents.has(t.id)).map(t=>({
-      ...t,access:'browser',genre:parents.get(t.parent).genre,url:'/'+t.parent+'/'+t.id+'/'
-    }));
+    const features=measuredFeatures(catalog,loaded[2]);
     measured.splice(0, measured.length, ...catalog, ...features);
   }
   updateMeasured();

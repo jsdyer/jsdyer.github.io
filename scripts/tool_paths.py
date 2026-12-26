@@ -1,5 +1,6 @@
 """Editorial paths are separate from examples that actually transfer a result."""
 from collections import defaultdict
+from measurement import with_sections
 import json
 import re
 from urllib.parse import urlsplit
@@ -9,7 +10,7 @@ def paths(root, tools):
     src = root / 'connections/paths.json'
     if not src.exists():
         return {}
-    ids = {t['id'] for t in tools}
+    ids = {t["id"] for t in with_sections(tools)}
 
     def distinct(pairs):
         if len(dict(pairs)) != len(pairs):
@@ -54,7 +55,7 @@ def directory(root, tools):
     # Include installations in this directory only. Their URLs are reviewed
     # catalogue entries. No typed input, URL or fragment becomes a link.
     records = {}
-    for t in tools:
+    for t in with_sections(tools):
         key = t['id']
         install = t['access'] == 'install'
         url = t['url']

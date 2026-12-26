@@ -1,0 +1,122 @@
+{
+  "reviewed": "2026-12-08",
+  "regions": [
+    {
+      "code": "BC",
+      "name": "British Columbia",
+      "care": "Health Connect Registry",
+      "url": "hcr.healthlinkbc.ca/",
+      "note": "Enter your community on the provincial registration site. If you have already registered, check the instructions before registering again. HealthLink BC also provides help at 8-1-1.",
+      "register": "College directory",
+      "directory": "www.cpsbc.ca/directory"
+    },
+    {
+      "code": "AB",
+      "name": "Alberta",
+      "care": "Alberta Find a Provider",
+      "url": "albertafindaprovider.ca/",
+      "note": "Search by community. Check the practice listing and confirm current intake with the clinic.",
+      "register": "College physician search",
+      "directory": "search.cpsa.ca/"
+    },
+    {
+      "code": "SK",
+      "name": "Saskatchewan",
+      "care": "Provincial physician guide",
+      "url": "www.saskatchewan.ca/Residents/Health/Accessing-Health-Care-Services/Physicians-Surgeons-or-Specialists",
+      "note": "Use the province’s care options to locate practices. Ask the clinic whether it offers ongoing care to new patients.",
+      "register": "College physician search",
+      "directory": "www.cps.sk.ca/imis/PhysicianSearch"
+    },
+    {
+      "code": "MB",
+      "name": "Manitoba",
+      "care": "Family Doctor Finder",
+      "url": "www.gov.mb.ca/health/familydoctorfinder/",
+      "note": "Check the provincial matching instructions and how to update an existing request.",
+      "register": "College directory",
+      "directory": "cpsm.mb.ca/physicians-directory"
+    },
+    {
+      "code": "ON",
+      "name": "Ontario",
+      "care": "Health Care Connect",
+      "url": "www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner",
+      "note": "Read the eligibility rules before joining the matching program, especially if you already have a provider.",
+      "register": "College public register",
+      "directory": "register.cpso.on.ca/"
+    },
+    {
+      "code": "QC",
+      "name": "Quebec",
+      "care": "Family doctor registration",
+      "url": "www.quebec.ca/en/health/finding-a-resource/registering-with-a-family-doctor",
+      "note": "Follow the provincial instructions for the Québec Family Doctor Finder (GAMF) and keeping your request current.",
+      "register": "Collège des médecins directory",
+      "directory": "www.cmq.org/en/directory"
+    },
+    {
+      "code": "NB",
+      "name": "New Brunswick",
+      "care": "NB Health Link",
+      "url": "nbhealthlink.ca/",
+      "note": "Check the current registration route and instructions for people already waiting for a provider.",
+      "register": "College public directory",
+      "directory": "cpsnb.alinityapp.com/Client/PublicDirectory"
+    },
+    {
+      "code": "NS",
+      "name": "Nova Scotia",
+      "care": "Need a Family Practice Registry",
+      "url": "needafamilypractice.nshealth.ca/",
+      "note": "Check eligibility or update a previous registration. Nova Scotia Health also lists 811 as a way to reach the registry.",
+      "register": "College physician search",
+      "directory": "cpsnsphysiciansearch.azurewebsites.net/"
+    },
+    {
+      "code": "PE",
+      "name": "Prince Edward Island",
+      "care": "Patient Registry",
+      "url": "www.princeedwardisland.ca/en/service/find-a-family-doctor-or-nurse-practitioner",
+      "note": "Check how to join the provincial registry or keep your contact information current.",
+      "register": "College physician directory",
+      "directory": "cpspei.alinityapp.com/client/publicdirectory"
+    },
+    {
+      "code": "NL",
+      "name": "Newfoundland and Labrador",
+      "care": "Patient Connect NL",
+      "url": "patientconnect.nlchi.nl.ca/",
+      "note": "Check the matching program for your area and how to update your details.",
+      "register": "College public directory",
+      "directory": "cpsnl.alinityapp.com/Client/PublicDirectory/"
+    },
+    {
+      "code": "YT",
+      "name": "Yukon",
+      "care": "Find a primary care provider",
+      "url": "yukon.ca/find-primary-care-provider",
+      "note": "Read the current community and eligibility rules. Options outside Whitehorse can differ.",
+      "register": "Yukon Medical Council licence check",
+      "directory": "www.yukonmedicalcouncil.ca/index.php/public/check-if-a-physician-is-licensed"
+    },
+    {
+      "code": "NT",
+      "name": "Northwest Territories",
+      "care": "Regional health authority contacts",
+      "url": "www.nthssa.ca/en/contacts",
+      "note": "Contact your regional service or local health centre about ongoing care. For registration, ask the territorial licensing office to confirm the physician’s current standing.",
+      "register": "Professional licensing office",
+      "directory": "www.hss.gov.nt.ca/en/services/professional-licensing"
+    },
+    {
+      "code": "NU",
+      "name": "Nunavut",
+      "care": "Community health services",
+      "url": "www.gov.nu.ca/en/department-health/health-care-service-delivery",
+      "note": "Start with the community health centre. For a licence check, ask the Department of Health to direct you to the medical registrar.",
+      "register": "Contact the Department of Health",
+      "directory": "www.gov.nu.ca/en/department-health/contact-health"
+    }
+  ]
+}

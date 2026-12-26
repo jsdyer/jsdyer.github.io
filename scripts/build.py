@@ -28,7 +28,7 @@ import interactive_canada
 import visual_gallery
 import site_feed
 import update_display
-from measurement import record_owner, unlisted_tools
+from measurement import record_owner, unlisted_tools, with_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_MODES = {
@@ -585,6 +585,7 @@ def quiz_round(item, destination, number, key):
 
 
 def write_topics(stage, tools, root):
+    tools = with_sections(tools)
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     previews = {}
     if any("preview" in t for topic in topics.values() for t in topic["tasks"]):
@@ -774,7 +775,7 @@ def write_search_files(stage, tools, gallery=None):
         modified = newest_timestamp(stage / "news/feed.xml")
         if modified:
             modification_dates["/news/"] = modified
-    for folder in ("field-notes", "topics", "facts", "connections"):
+    for folder in ("field-notes", "topics", "facts", "connections", "directory"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
             routes.add(route)
@@ -933,7 +934,8 @@ def build(root=ROOT):
         write_finder(stage, root, tools, home_sections)
         crawl_study.build(stage)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
-        write_site_pages(stage, tools)
+        write_site_pages(stage, tools, {"/" + row["parent"] + "/" + row["id"] + "/"
+                                        for row in unlisted if row.get("parent")})
         # Resolve historical share and connection fragments offline. Leave prototypes out.
         parents = [[row["id"], row["parent"]] for row in unlisted if row.get("parent")]
         for relative in ("assets/link-back.js", "v2/assets/link-back.js", "assets/tool-paths.js"):

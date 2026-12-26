@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-26T20:59:46+00:00",
+  "checked_at": "2026-12-26T21:35:56+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 534,
+  "catalogue_tools": 529,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 525,
+  "listed_source_repositories": 520,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -611,6 +611,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "doctorcompass",
+      "status": "merged",
+      "reason": "Published by jsdyer.github.io under /directory/doctorcompass/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "domainsales",
       "status": "merged",
       "reason": "Published by domainalmanac under /domainalmanac/domainsales/. Retain the original repository and measurement history.",
@@ -665,6 +671,18 @@
       "reviewed_at": "2026-11-28"
     },
     {
+      "repo": "labnextdoor",
+      "status": "merged",
+      "reason": "Published by sciencearcade under /sciencearcade/labnextdoor/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "lastpayphone",
+      "status": "merged",
+      "reason": "Published by telecompulse under /telecompulse/lastpayphone/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "mealreceipt",
       "status": "merged",
       "reason": "Published by priceatlas under /priceatlas/mealreceipt/. Retain the original repository and measurement history.",
@@ -713,10 +731,22 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "stampshelf",
+      "status": "merged",
+      "reason": "Published by collectorcatalogue under /collectorcatalogue/stampshelf/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "superapp-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "unreleased",
+      "status": "merged",
+      "reason": "Published by screencredits under /screencredits/unreleased/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
     }
   ],
   "stale_exclusions": [],

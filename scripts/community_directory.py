@@ -3,6 +3,8 @@ from html import escape
 import json
 import re
 from string import Template
+import subprocess
+import sys
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
@@ -66,6 +68,21 @@ def write_community_directory(stage, root):
     categories, entries = data['categories'], data['entries']
     tools = json.loads((root / 'data/tools.json').read_text(encoding='utf-8'))
     tool_paths = {urlsplit(t['url']).path for t in tools if t['url'].startswith('/')}
+    guide = root / 'merged/doctorcompass'
+    menu = ''
+    if guide.is_dir():
+        tool_paths.add('/directory/doctorcompass/')
+        config = json.loads((guide / 'web/config.json').read_text())
+        options = ''.join(f'<option value="{escape(r["code"])}">{escape(r["name"])}</option>'
+                          for r in sorted(config['regions'], key=lambda r: r['name']))
+        menu = f'''<aside id="primary-care" aria-label="Doctor Compass">
+          <strong>Find primary care</strong>
+          <p>Choose a province or territory for local services or the official physician register.</p>
+          <select aria-label="Province or territory" hidden><option value="">Choose a region</option>{options}</select>
+          <a data-goal="care" href="/directory/doctorcompass/#goal=care">Find care</a>
+          <a data-goal="check" href="/directory/doctorcompass/#goal=check">Check a physician</a>
+        </aside>'''
+
     sections = {category['id']: [] for category in categories}
     if not entries or not sections or len(sections) != len(categories):
         raise ValueError('The directory requires resources and distinct subjects')
@@ -100,6 +117,10 @@ def write_community_directory(stage, root):
     template = Template((root / 'templates/community-directory.html').read_text(encoding='utf-8'))
     page = template.substitute(navigation='\n'.join(navigation), groups='\n'.join(groups),
                                count=len(entries), category_count=len(categories))
+    page = page.replace('<!-- PRIMARY_CARE -->', menu)
     destination = stage / 'directory'
     destination.mkdir()
+    if guide.is_dir():
+        subprocess.run([sys.executable, str(guide / 'scripts/build.py'), str(destination / 'doctorcompass')],
+                       check=True)
     (destination / 'index.html').write_text(page, encoding='utf-8')

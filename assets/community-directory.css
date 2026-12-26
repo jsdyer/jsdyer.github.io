@@ -78,3 +78,8 @@
   .resource { border-width: 0 0 1px; break-inside: avoid; }
   .directory-search, .permalink, .subjects { display: none; }
 }
+
+#primary-care { margin: 1rem 0; padding: .85rem 1rem; border: 1px solid currentColor; border-radius: .6rem; }
+#primary-care p { margin: .3rem 0 .65rem; font-size: .95rem; }
+#primary-care select { max-width: 100%; font: inherit; padding: .4rem; }
+#primary-care a { display: inline-block; font-weight: 650; padding: .5rem .4rem; }

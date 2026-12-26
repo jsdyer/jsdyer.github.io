@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from integrity_monitor import run, CATALOGUE_URL, check_catalogue
+from integrity_monitor import run, CATALOGUE_URL, SECTION_PROBES, check_catalogue, identity
 from refresh_dates import check_url
 from static_checks import SUPPORTED
 from import_checks import CHECKS
@@ -159,8 +159,46 @@ class Hourly(unittest.TestCase):
         self.assertFalse(warning)
         self.assertTrue(check_catalogue([a], [a,b])[1])
 
+    def test_directory_guide_remains_monitored_without_a_catalogue_listing(self):
+        root = Path(__file__).resolve().parents[1]
+        doc = json.loads((root / 'merged/doctorcompass/web/config.json').read_text())
+        url = 'https://coolcode.ca/directory/doctorcompass/config.json'
+        calls = []
+        def fetch(address):
+            calls.append(address)
+            return {CATALOGUE_URL: [], url: doc}[address]
+
+        report = run([], AT, fetch=fetch, sections=SECTION_PROBES)
+        self.assertEqual(calls, [CATALOGUE_URL, url])
+        self.assertFalse(report['directory_warning'])
+        self.assertEqual(report['expected_checks'], 1)
+        row, = report['tools']
+        self.assertEqual((row['id'], row['section']), ('doctorcompass', 'directory'))
+        self.assertNotIn('directory', row)
+        self.assertTrue(row['reconciled'])
+        check, = row['checks']
+        self.assertEqual(check['observed'], [doc['reviewed'], 13])
+        self.assertEqual(check['unit'], 'regions')
+        self.assertNotIn('issues', check)
+        legacy = dict(SECTION_PROBES[0]['data_info']['probes'][0],
+                      url='https://coolcode.ca/doctorcompass/config.json')
+        self.assertEqual(check['key'], identity('doctorcompass', legacy))
+
+        # A complete-looking count can hide a lost jurisdiction. Neither that
+        # mistake nor an older date can replace the accepted report baseline.
+        doc['regions'][0] = doc['regions'][1]
+        doc['reviewed'] = '2001-01-01'
+        result = run([], LATER, report, fetch, sections=SECTION_PROBES)
+        reading = result['tools'][0]['checks'][0]
+        self.assertEqual(reading['baseline'], check['observed'])
+        self.assertIn('reported date moved backwards', reading['issues'])
+        self.assertTrue(any('13 jurisdictions' in issue for issue in reading['issues']))
+        self.assertFalse(result['changed_definitions'])
+
     def test_real_catalogue_checks_point_to_published_files(self):
         tools=json.loads((Path(__file__).resolve().parents[1]/'data/tools.json').read_text())
+        self.assertFalse({t['id'] for t in tools} & {s['id'] for s in SECTION_PROBES})
+        tools.extend(SECTION_PROBES)
         paths={p['url'].removeprefix('https://coolcode.ca/') for tool in tools
                for p in tool['data_info'].get('probes', [])}
         self.assertFalse(CHECKS.keys()-paths)

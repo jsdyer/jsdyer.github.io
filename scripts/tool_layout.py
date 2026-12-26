@@ -149,7 +149,8 @@ def write_layout(stage, root, tools):
     feature_parents = {t['id']: t['parent'] for t in unlisted_tools(root, tools) if t.get('parent')}
     for row in connections.handoffs(root, tools):
         for side in ('from_id', 'to_id'):
-            handoffs.setdefault(ids.index(row[side]), row['id'])
+            if row[side] not in EDITORIAL:
+                handoffs.setdefault(ids.index(row[side]), row['id'])
     settings["handoffs"] = [handoffs.get(i) for i in range(len(ids))]
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
     # Send only the current tool's examples. Never include visitor input in the URL.

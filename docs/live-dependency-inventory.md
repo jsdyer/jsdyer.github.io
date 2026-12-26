@@ -170,6 +170,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | scamtrace | - | - | Saved notices and local timeline |
 | scanreceipt | - | - | Published receipts and imported reports |
 | schoolorbus | - | HRCE, Environment and Climate Change Canada | HRCE notices and ECCC City Page Weather on request. A missing or undated announcement leaves the decision unverified. |
+| screencredits | - | - | Reviewed tax credit lists and local comparisons with a visitor-selected CMF export. Imported rows stay in the browser. |
 | sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |

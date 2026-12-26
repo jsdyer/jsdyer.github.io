@@ -151,10 +151,6 @@
     "status": "curated",
     "reason": "Inquiry and legal casefiles are selected, sourced and updated by editorial review."
   },
-  "doctorcompass": {
-    "status": "curated",
-    "reason": "Reviewed official care and licensing routes. Intake stays with providers."
-  },
   "donairafterdark": {
     "status": "curated",
     "reason": "The scheduled workflow flags changing restaurant pages. Prices and portions require manual review."
@@ -242,14 +238,6 @@
   "labelcompare": {
     "status": "live",
     "reason": "Open Food Facts lookups and optional NutriGraphAPI checks run on demand. Starter labels are dated examples. Receipt history stays local."
-  },
-  "labnextdoor": {
-    "status": "curated",
-    "reason": "Review each facility, study, teaching diagram and visitor link together before publication."
-  },
-  "lastpayphone": {
-    "status": "edition",
-    "reason": "Annual CRTC editions can move the payphone tables within the archive. Review provider scope and both tables together."
   },
   "libraryperks": {
     "status": "curated",
@@ -434,10 +422,6 @@
   "springclock": {
     "status": "edition",
     "reason": "Archived PlantWatch, FrogWatch and IceWatch editions closed August 31, 2026. Seasonal comparisons use saved records."
-  },
-  "stampshelf": {
-    "status": "curated",
-    "reason": "A dated historical advertisement. Recheck transcription when adding another edition."
   },
   "starlisten": {
     "status": "edition",

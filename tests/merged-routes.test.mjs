@@ -15,12 +15,17 @@ const expected = {
   consolechronicle: 'analogbench',
   atippopularity: 'atip',
   opendatagraveyard: 'datasetexplorer',
+  stampshelf: 'collectorcatalogue',
+  doctorcompass: 'directory',
+  unreleased: 'screencredits',
+  labnextdoor: 'sciencearcade',
+  lastpayphone: 'telecompulse',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))
   .filter(t => t.parent).map(t => [t.id, t.parent]));
 const counter = new Script(read('assets/tool-metrics.js').replace('/*COUNT_ROUTES*/null',
-  JSON.stringify({tools, merged, sections:['about']})));
+  JSON.stringify({tools, merged, sections:['about','directory']})));
 
 // Exercise the same page twice, including a slow counter bridge that fires load twice.
 function open(path, {redirect = false, privacy = {}} = {}) {
@@ -56,7 +61,7 @@ function open(path, {redirect = false, privacy = {}} = {}) {
 for (const [id, parent] of Object.entries(expected)) {
   test(id + ' keeps one historical pageview on both routes, separate from ' + parent, () => {
     assert.equal(merged[id], parent);
-    assert.ok(tools.includes(parent) && !tools.includes(id));
+    assert.ok((tools.includes(parent) || parent === 'directory') && !tools.includes(id));
     const original = '/' + id + '/';
     const nested = '/' + parent + original;
     const view = [{type:'pageview', tool:id}];
@@ -66,7 +71,7 @@ for (const [id, parent] of Object.entries(expected)) {
       }
     }
     for (const path of ['/' + parent + '/', nested.slice(0, -1) + '-other/', '/' + parent + '/other/' + id + '/']) {
-      assert.deepEqual(open(path), [{type:'pageview', tool:parent}], path);
+      assert.deepEqual(open(path), [{type:'pageview', tool:parent === 'directory' ? 'site' : parent}], path);
     }
     assert.deepEqual(open('/other/' + id + '/'), []);
     const redirect = open(original + '?q=private#selection', {redirect:true});

@@ -19,6 +19,15 @@ from refresh_dates import TIMEOUT, check_url, fetch_metadata, refresh, update_pr
 
 CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
 
+# Editorial sections have public source files but no standalone catalogue listing.
+CARE_GUIDE = 'https://coolcode.ca/directory/doctorcompass/config.json'
+SECTION_PROBES = (
+    dict(id='doctorcompass', section='directory', data_info=dict(mode='reference', probes=[
+        dict(url=CARE_GUIDE, path=['reviewed'], label='Guide reviewed', value='2026-12-08',
+             count_at=dict(path=['regions'], measure='length', unit='regions'), count=13)
+    ])),
+)
+
 
 def spectrum_disagreement(responses):
     """Monthly releases can overlap. Compare only matching source editions."""
@@ -41,6 +50,10 @@ def identity(tool_id, probe):
     # A new file, coverage definition, counter, unit or explicit scope revision
     # starts its own series. Labels and the position in an array are cosmetic.
     spec = {k: probe[k] for k in ('url', 'path', 'precision', 'end_path', 'count_at', 'integrity_revision') if k in probe}
+    # This relocation kept the same guide, selectors and coverage. Compare
+    # against its previous accepted reading while fetching only the new URL.
+    if tool_id == 'doctorcompass' and spec['url'] == CARE_GUIDE:
+        spec['url'] = 'https://coolcode.ca/doctorcompass/config.json'
     return sha256(json.dumps([tool_id, spec], sort_keys=True).encode()).hexdigest()[:24]
 
 
@@ -183,7 +196,7 @@ def reconcile_outage_edition(probe, responses, index_url, validate, fetch, deadl
     return True
 
 
-def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360):
+def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360, *, sections=()):
     """Reuse only responses read this run. Never reuse a previous run's HTTP cache."""
     tools = deepcopy(tools)
     prior = previous or {}
@@ -208,6 +221,7 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
     except (HTTPException, OSError, ValueError, RecursionError):
         directory = None
     directory_errors, warning = check_catalogue(tools, directory)
+    tools.extend(deepcopy(sections))
     # Seed before refreshing, including the first run after adding a new probe.
     for tool in tools:
         for p in tool['data_info'].get('probes', []):
@@ -251,6 +265,8 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
         slug = tool['id']
         info = tool['data_info']
         row = dict(id=slug, mode=info['mode'], checks=[])
+        if 'section' in tool:
+            row['section'] = tool['section']
         if slug in directory_errors:
             row['directory'] = directory_errors[slug]
         evidence = {}

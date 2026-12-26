@@ -98,7 +98,7 @@ def generate():
         if "parent" not in entry:
             continue
         parent, child = entry["parent"], entry["id"]
-        if (not isinstance(parent, str) or parent not in public_ids
+        if (not isinstance(parent, str) or (parent not in public_ids and (parent, child) != ('directory', 'doctorcompass'))
                 or not isinstance(child, str) or child in ids or child == "site"
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", child)):
             raise ValueError("Review the parent and legacy ID of the merged tool")

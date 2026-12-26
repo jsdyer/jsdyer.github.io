@@ -113,7 +113,9 @@ def main():
             assert coast in routes and "/rack-recipes/" in routes and "/rackrecipes/" not in routes
             assert "/updates/" in routes
             plain.goto(url + "/updates/#atipdecisions")
-            assert plain.locator("#dates section").count() == len(tools)
+            assert plain.locator("#dates section:not(#directory)").count() == len(tools)
+            assert plain.locator('#dates #directory #doctorcompass a').get_attribute("href") == "/directory/doctorcompass/"
+            assert "https://coolcode.ca/directory/doctorcompass/" in routes
             assert "Sources checked" in plain.locator("#atipdecisions").inner_text()
             assert plain.evaluate("document.documentElement.scrollWidth <= innerWidth")
             dates = browser.new_page(viewport={"width": 320, "height": 780})

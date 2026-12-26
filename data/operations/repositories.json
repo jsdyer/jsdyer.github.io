@@ -1811,12 +1811,6 @@
     ]
   },
   {
-    "repo": "jsdyer/doctorcompass",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/documenttrail",
     "branch": "main",
     "workflows": [
@@ -3377,12 +3371,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/labnextdoor",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/lakeprofiles",
     "branch": "main",
     "workflows": [
@@ -3467,12 +3455,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/lastpayphone",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/lastrefill",
@@ -6266,12 +6248,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/stampshelf",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/starlisten",
     "branch": "main",
     "workflows": [],
@@ -6934,12 +6910,6 @@
       ".github/workflows/api-refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/unreleased",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/usenetatlas",

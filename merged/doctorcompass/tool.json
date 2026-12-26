@@ -1,0 +1,27 @@
+{
+  "id": "doctorcompass",
+  "title": "Doctor Compass",
+  "description": "Choose a province or territory to find the official route to primary care. Check a physician separately with the regulator that covers the practice.",
+  "category": "places",
+  "tags": [
+    "doctor",
+    "family",
+    "physician",
+    "registration",
+    "licences",
+    "primary",
+    "care",
+    "waitlist",
+    "nurse",
+    "practitioner"
+  ],
+  "icon": "hand-heart",
+  "url": "/doctorcompass/",
+  "source": "https://github.com/jsdyer/doctorcompass",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Reviewed provincial and territorial links open official care services and professional registers."
+  }
+}

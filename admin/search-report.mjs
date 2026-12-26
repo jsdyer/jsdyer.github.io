@@ -1,3 +1,5 @@
+import {featurePaths} from './tool-link.mjs';
+
 // Google Search Console's Performance export has a separate CSV for each dimension.
 function csvRows(input) {
   const text = input.replace(/^\uFEFF/, "");
@@ -86,7 +88,7 @@ export function readSearchReport(input, catalog) {
     throw new Error("Choose Pages.csv from a Search Console Performance export. It must include page URLs, clicks and impressions.");
 
   const titles = new Map(catalog.filter(t => t.access === "browser").map(t => [t.id, t.title]));
-  const nested = new Map(catalog.filter(t=>t.parent && titles.has(t.parent)).map(t=>[t.parent+'/'+t.id,t.id]));
+  const nested = featurePaths(catalog);
   const groups = new Map();
   let unmatched = 0, invalid = 0;
   for (const row of rows) {
