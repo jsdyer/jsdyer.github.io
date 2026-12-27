@@ -1,5 +1,6 @@
 import {firstDay} from './edge-model.mjs';
 const DAY=86400000;
+const studyStart='2026-12-27';
 const iso=ms=>new Date(ms).toISOString().slice(0,10);
 const n=v=>v.toLocaleString('en-CA');
 export const patterns={
@@ -16,7 +17,15 @@ export const patterns={
   pauses:{label:'Paired pauses',caseId:'2026-12-26-seranking',name:'SERankingBacklinksBot',chart:'rhythm',
     rule:'Two gaps of 45 to 120 minutes differ by at most five minutes in the last 24 hours. We require at least 30 active minutes before, between and after the gaps. The second gap must end on the selected UTC day. Sampling can make a gap look longer.'},
   render:{label:'Pages and files',caseId:'2026-12-26-baiduspider',name:'Baiduspider & Baiduspider-render',chart:'rhythm',
-    rule:'Both names make at least 20 requests. At least 80% of Baiduspider requests target pages and at least 80% of Baiduspider-render requests target JSON or scripts. Paths include all response codes and cannot show whether a script ran.'}
+    rule:'Both names make at least 20 requests. At least 80% of Baiduspider requests target pages and at least 80% of Baiduspider-render requests target JSON or scripts. Paths include all response codes and cannot show whether a script ran.'},
+  backoff:{label:'Pause after an error',caseId:'2026-12-26-seranking-errors',name:'SERankingBacklinksBot',chart:'study',from:studyStart,
+    rule:'A name makes at least 20 requests in the 15 minutes ending with a 4xx or 5xx response. Its next request appears 15 minutes to six hours later. We show the longest qualifying pause ending that UTC day. Silence does not prove the error caused it.'},
+  batches:{label:'Similar bursts',caseId:'2026-12-26-mj12bot',name:'MJ12bot',chart:'study',from:studyStart,
+    rule:'Look for at least three completed bursts of 40 or more requests. More than two minutes of silence separates bursts. The largest has at most 10% more requests than the smallest. We keep the group with the most bursts, then the most requests.'},
+  cutoff:{label:'Same stopping point',caseId:'2026-12-26-ahrefsbot',name:'AhrefsBot',chart:'study',from:studyStart,
+    rule:'At least two passes include the same child sitemap in their final second. We cannot order requests within that second. Each starts with a successful GET of the sitemap index, reaches at least 20 distinct child sitemaps with successful GETs and closes after more than two minutes without a sitemap request.'},
+  redirect:{label:'Redirect pairs',caseId:'2026-12-26-keenable-redirects',name:'KeenableBot',chart:'study',from:studyStart,
+    rule:'At least 50 GET requests for tool paths without a trailing slash receive a 301, 302, 303, 307 or 308. At least 80% pair with a 200 GET for that path plus a slash under the same name in the same second or the next two. We pair observations one to one before sample weighting. Timing alone cannot identify the client.'}
 };
 export const tools={lakeprofiles:'Lake Profiles',gamblingregulatorwatch:'Gambling Regulator Watch',flightweather:'Flight Weather',
   importtrail:'Import Trail',lightkeeper:'Lightkeeper',planetpapers:'Planet Papers'};
@@ -24,6 +33,14 @@ export function fortnight(end) {
   const t=Date.parse(end);
   if (!Number.isFinite(t) || iso(t)!==end || end<firstDay) throw Error('Invalid end date');
   return {start:iso(Math.max(Date.parse(firstDay),t-13*DAY)),end};
+}
+function validStudy(s,day) {
+  if(day<studyStart || s.tool!==null || s.other!==null)return false;
+  const {volume,metric}=s;
+  if(s.kind==='backoff')return volume>=20 && metric>=900 && metric<=21600;
+  if(s.kind==='batches')return metric>=3 && volume>=40*metric;
+  if(s.kind==='cutoff')return metric>=2 && volume>=20*metric;
+  return s.kind==='redirect' && volume>=50 && [80,90,100].includes(metric);
 }
 export function captures(packet,range) {
   if (packet?.version!==1 || packet.start!==range.start || packet.end!==range.end ||
@@ -39,6 +56,7 @@ export function captures(packet,range) {
           ![s.firstSeen,s.lastSeen,s.volume,s.metric].every(Number.isSafeInteger) ||
           s.lastSeen>row.through || s.firstSeen>s.lastSeen || (s.lastSeen===row.through)!==s.active)
         throw Error('Invalid match');
+      if(patterns[s.kind].chart==='study' && !validStudy(s,row.day))throw Error('Invalid study match');
     }
     seen.set(row.day,row);
   }
@@ -48,8 +66,12 @@ export function captures(packet,range) {
   return result;
 }
 export function filtered(days,kind,name) {
-  return days.map(d=>({...d,signals:d.signals.filter(s=>(!kind || kind===s.kind) && (!name || name===s.family || name===s.other))
-    .sort((a,b)=>Number(b.active)-Number(a.active)||b.firstSeen-a.firstSeen||b.volume-a.volume)}));
+  const start=patterns[kind]?.from;
+  return days.map(d=>{
+    if(start && d.day<start)return {...d,missing:true,beforeStart:true,signals:[]};
+    return {...d,signals:d.signals.filter(s=>(!kind || kind===s.kind) && (!name || name===s.family || name===s.other))
+      .sort((a,b)=>Number(b.active)-Number(a.active)||b.firstSeen-a.firstSeen||b.volume-a.volume)};
+  });
 }
 export function identity(day,s) {
   return [day,s.kind,s.family,s.other,s.tool].join('|');
@@ -63,6 +85,10 @@ export function describe(s) {
     case 'split': return n(s.volume)+' successful page requests in a quarter hour. '+s.family+' sent a greater share to the tool’s front page than '+s.other+' did. The gap was '+gap+'.';
     case 'continuous': return 'Requests in '+n(s.volume)+' of '+n(s.metric)+' minutes observed up to this check. '+n(s.metric-s.volume)+(s.metric-s.volume===1?' minute':' minutes')+' with no observed requests.';
     case 'pauses': return 'Two gaps without observed requests lasted '+n(s.volume)+' and '+n(s.metric)+' minutes. Activity resumed after each.';
+    case 'backoff': return n(s.volume)+' requests in the 15 minutes ending with an error. The longest pause that followed lasted '+Math.floor(s.metric/60)+' min '+(s.metric%60)+' s.';
+    case 'batches': return n(s.metric)+' similar bursts totalled '+n(s.volume)+' requests. The largest was within 10% of the smallest.';
+    case 'cutoff': return n(s.metric)+' passes included the same child sitemap in their final second. They covered '+n(s.volume)+' child sitemaps, counting each once per pass.';
+    case 'redirect': return (s.metric===100?'100%':s.metric+'% to under '+(s.metric+10)+'%')+' of '+n(s.volume)+' redirects paired with a successful request for the path plus a slash within two seconds.';
     case 'render': return n(s.volume)+' requests across both names. The share targeting pages was higher for '+s.family+' than for '+s.other+' by '+gap+'.';
   }
 }

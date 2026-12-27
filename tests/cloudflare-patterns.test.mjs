@@ -280,3 +280,100 @@ test('overnight matches need a sealed, adjacent date and never infer silence acr
     if(match)assert.deepEqual(found.signals.map(s=>[s.volume,s.metric]),[[720,720],[60,60]]);
   }
 });
+
+const precise=(family,t,path='/private-path/',code=200,count=1,method='GET')=>{
+  const e=item(family,0,path,count,method,code);
+  delete e.dimensions.datetimeMinute;
+  e.dimensions.datetime=iso(start+t*1000);
+  return e;
+};
+function captureSeconds(items,until=86400,offset=0) {
+  const a=start+offset*1000;
+  const x={...fixture(),day:iso(a).slice(0,10),through:a+until*1000};
+  ingest(x,[...items].reverse(),a,x.through);
+  return x;
+}
+const selected=(r,k,y)=>detect(r,null,y).signals.filter(s=>s.kind===k).map(s=>[s.volume,s.metric]);
+
+test('a wait needs a preceding error, recent volume and an observed return, including across UTC dates',()=>{
+  const check=(status=429,gap=900,count=20)=>[precise(bot,0,'/excluded/',200,500),
+    precise(bot,900,'/private-path/',status,count),precise(bot,900+gap)];
+  assert.deepEqual(selected(captureSeconds(check()),'backoff'),[[20,900]]);
+  assert.deepEqual(selected(captureSeconds(check(503,21600)),'backoff'),[[20,21600]]);
+  for(const v of [check(200),check(503,899),check(404,21601),check(503,901,19),check().slice(0,-1),
+    [...check(),precise(bot,900)],[...check(),precise(bot,1060)]])
+    assert.deepEqual(selected(captureSeconds(v),'backoff'),[]);
+  const past=captureSeconds([precise(bot,-50,'/b/',503,21)],86400,-86400);
+  const now=captureSeconds([precise(bot,960)]);
+  assert.deepEqual(selected(now,'backoff',past),[[21,1010]]);
+  assert.deepEqual(selected(now,'backoff',{...past,through:start-1000}),[]);
+  assert.deepEqual(selected(now,'backoff',{...past,pending:[[start-1000,start]]}),[]);
+  assert.deepEqual(selected(now,'backoff'),[]);
+});
+
+test('batches use all members of the size band, wait for silence and carry unfinished bursts',()=>{
+  const burst=(t,n)=>precise('MJ12bot',t,'/abc/',200,n);
+  const events=[burst(200,40),burst(321,44),burst(442,42),burst(700,130)];
+  assert.deepEqual(selected(captureSeconds(events),'batches'),[[126,3]]);
+  assert.deepEqual(selected(captureSeconds(events.slice(0,3),562),'batches'),[]);
+  assert.deepEqual(selected(captureSeconds([events[0],burst(320,44),events[2]]),'batches'),[]);
+  assert.deepEqual(selected(captureSeconds([events[0],burst(321,45),events[2]]),'batches'),[]);
+  const previous=captureSeconds([burst(-45,22)],86400,-86400);
+  const b=captureSeconds([burst(10,18),...events.slice(1)]);
+  assert.deepEqual(selected(b,'batches',previous),[[126,3]]);
+  assert.deepEqual(selected(b,'batches'),[]);
+});
+
+const {browserTools}=await import('../services/cloudflare-edge/inventory.mjs');
+const mapNames=[...browserTools].filter(k=>!['importtrail','lakeprofiles'].includes(k)).slice(0,25);
+const sweep=(t,finish='importtrail',length=20)=>[
+  precise('AhrefsBot',t,'/sitemap.xml'),
+  ...Array.from({length:length-1},(_,i)=>precise('AhrefsBot',t+i,'/'+mapNames[i]+'/sitemap.xml')),
+  precise('AhrefsBot',t+length,'/'+finish+'/sitemap.xml')];
+test('a finish is shared by time, independent of row order, and an incomplete pass stays open',async()=>{
+  const first=sweep(310),second=sweep(550,'lakeprofiles'),tie=precise('AhrefsBot',570,'/importtrail/sitemap.xml');
+  assert.deepEqual(selected(captureSeconds([...first,...second]),'cutoff'),[]);
+  assert.deepEqual(selected(captureSeconds([...first,...second,tie]),'cutoff'),[[41,2]]);
+  assert.deepEqual(selected(captureSeconds([...first,...second,tie],690),'cutoff'),[]);
+  assert.deepEqual(selected(captureSeconds([...first,...sweep(550,'importtrail',19)]),'cutoff'),[]);
+  assert.deepEqual(selected(captureSeconds([...first,...sweep(550).slice(1)]),'cutoff'),[]);
+  const both=sweep(-10),a=captureSeconds(both.filter(x=>Date.parse(x.dimensions.datetime)<start),86400,-86400);
+  const b=captureSeconds([...both.filter(x=>Date.parse(x.dimensions.datetime)>=start),...first]);
+  assert.deepEqual(selected(b,'cutoff',a),[[40,2]]);
+});
+
+test('redirect matches are one-to-one in observed groups and survive the two-second checkpoint edge',async()=>{
+  const path=i=>'/importtrail/private-'+i;
+  const red=(t,i)=>precise(bot,t,path(i),301,5);
+  const success=(t,i)=>precise(bot,t,path(i)+'/',200,7);
+  const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+  const a=many(50,i=>red(200,i)),b=many(40,i=>success(202,i));
+  const r=fixture();
+  ingest(r,a,start,start+201000);
+  assert.deepEqual(selected({...r,through:start+201000},'redirect'),[]);
+  const restored=JSON.parse(JSON.stringify(r));
+  ingest(restored,[...b,success(203,41)],start+201000,start+500000);
+  assert.deepEqual(selected({...restored,through:start+500000},'redirect'),[[50,80]]);
+  assert.doesNotMatch(JSON.stringify(restored),/private-/);
+  assert.deepEqual(selected(captureSeconds([...a,...b.slice(0,-1),success(202,0)]),'redirect'),[]);
+  assert.deepEqual(selected(captureSeconds([...a,...many(50,i=>success(200,i))]),'redirect'),[[50,100]]);
+  assert.deepEqual(selected(captureSeconds([...a,...many(50,i=>success(203,i))]),'redirect'),[]);
+  const y=captureSeconds(many(50,i=>red(-1,i)),86400,-86400);
+  const z=captureSeconds(many(40,i=>success(1,i)));
+  assert.deepEqual(selected(z,'redirect',y),[[50,80]]);
+  assert.deepEqual(selected(z,'redirect'),[]);
+  assert.throws(()=>ingest(r,[],start+202000,start+203000),/Discontinuous/);
+});
+
+test('private sequence names remain private and both archives recover from the same frozen checkpoint',async t=>{
+  const {sql,db,storage,owner}=setup(t);
+  const record=captureSeconds(['SofyaBot','SERankingBacklinksBot'].flatMap(name=>[
+    precise(name,700,'/sensitive/?test',404,27),precise(name,1750)]));
+  sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)').run(day,start+DAY,await pack(record),'{}');
+  await archiveOwnerPatterns(db,start+DAY);
+  await archivePatterns(db,storage,start+DAY);
+  assert.deepEqual(owner(day).signals.map(s=>s.family),['SERankingBacklinksBot','SofyaBot']);
+  const visible=await publicPatterns(db,start+2*DAY);
+  assert.deepEqual(visible.days[0].signals.map(s=>s.family),['SERankingBacklinksBot']);
+  assert.doesNotMatch(JSON.stringify([visible,owner(day),project(record)]),/sequence|firstHits|sensitive|\.xml/);
+});

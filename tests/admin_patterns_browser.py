@@ -14,7 +14,21 @@ def examples():
         active = [0 if pauses and i in (4,5,6,11,12,13) else 15 for i in range(20)]
         return dict(family=name, counts=[2*n for n in active], active=active, peak=2, peakAt=0,
                     gaps=[[60,45],[165,45]] if pauses else [])
+    study = dict(day=second, **{'from':second+'T02:00:00Z','until':second+'T05:00:00Z'})
     return [
+        dict(id=second+'-seranking-errors', **study, bins=[10]*3+[0]*8+[45]*7+[0]*7+[26]*11,
+             gaps=[dict(tool='telecompulse',at=15,quiet=40,status=429,adjacent=True,jump=-60),
+                   dict(tool='carecompass',at=90,quiet=35,status=404,adjacent=None,jump=None)]),
+        dict(id=second+'-mj12bot', **study, bursts=[
+            dict(at=3,duration=108,count=52,tool='terminalpulse',top=20),
+            dict(at=93,duration=130,count=50,tool='lobbytrail',top=18),
+            dict(at=131,duration=114,count=51,tool='bidwindow',top=21)]),
+        dict(id=second+'-ahrefsbot', **study, passes=[
+            dict(at=4,duration=18,size=35,last=22,seen=21,missing=[3]),
+            dict(at=74,duration=26,size=36,last=23,seen=23,missing=[])]),
+        dict(id=second+'-keenable-redirects', **study, groups=[
+            dict(at=0,until=90,redirects=40,paired=33),
+            dict(at=90,until=180,redirects=20,paired=18)]),
         dict(id=first+'-shapbot', day=first, steps=[[5, 30], [8, 58]], redirects=55, missing=11,
              listedBand=90, outsideBand=0),
         dict(id=second+'-perplexitybot', day=second, listed=10, unlisted=10,
@@ -40,13 +54,16 @@ def check_patterns(browser, width=360, dist=None):
     requests, errors = [], []
     status = 200
     token = 'fictional-owner'
-    through = int(datetime(2026, 12, 26, 6, tzinfo=timezone.utc).timestamp()*1000)
+    through = int(datetime(2026, 12, 27, 6, tzinfo=timezone.utc).timestamp()*1000)
     signal = dict(kind='rhythm', family='Example', other=None, tool=None, volume=12,
                   metric=30, firstSeen=through-240000, lastSeen=through, active=True)
-    row = dict(day='2026-12-26', through=through, captured=through+480000,
+    row = dict(day='2026-12-27', through=through, captured=through+480000,
                sampled=True, closed=False, partial=True, signals=[
                    signal, dict(signal, kind='continuous',family='Swift',volume=998,metric=1000),
-                   dict(signal,kind='render',family='Finch',other='Finch-render',volume=160,metric=70)])
+                   dict(signal,kind='render',family='Finch',other='Finch-render',volume=160,metric=70),
+                   dict(signal,kind='batches',family='Skylark',volume=153,metric=3),
+                   dict(signal,kind='cutoff',family='Heron',volume=44,metric=2),
+                   dict(signal,kind='redirect',family='Owl',volume=60,metric=80)])
     def serve(route):
         req = route.request
         u = urlsplit(req.url)
@@ -81,15 +98,15 @@ def check_patterns(browser, width=360, dist=None):
         ctx.route('**/*',serve)
         p = ctx.new_page()
         p.on('pageerror',lambda err: errors.append(str(err)))
-        p.clock.install(time=datetime(2026,12,26,6,11,tzinfo=timezone.utc))
+        p.clock.install(time=datetime(2026,12,27,6,11,tzinfo=timezone.utc))
         p.goto(site+'/admin/#crawler-patterns')
         p.fill('#owner-token', token)
         assert not requests
         p.click('#unlock')
         block = p.locator('#cp-panel')
         expect(block).to_contain_text('12 distinct minutes')
-        expect(p.locator('#cp-choices button')).to_have_count(7)
-        expect(p.locator('#cp-kind option')).to_have_count(8)
+        expect(p.locator('#cp-choices button')).to_have_count(11)
+        expect(p.locator('#cp-kind option')).to_have_count(12)
         expect(p.locator('#cp-matches')).to_contain_text('998 of 1,000 minutes')
         chart = p.locator('#cp-chart')
         for index, label in enumerate(('New in each group','Long route','Per minute','Cumulative')):
@@ -104,9 +121,11 @@ def check_patterns(browser, width=360, dist=None):
         signal.update(active=False,lastSeen=through-240000)
         row['signals'].append(dict(signal,kind='pauses',family='Pipit',volume=45,metric=45,
                                    firstSeen=through,lastSeen=through,active=True))
+        row['signals'].append(dict(signal,kind='backoff',family='Robin',volume=52,metric=2421,
+                                   firstSeen=through,lastSeen=through,active=True))
         p.clock.fast_forward(241000)
         expect(p.locator('#cp-matches')).to_contain_text('Earlier only')
-        expect(p.locator('#cp-status')).to_contain_text('1 new match')
+        expect(p.locator('#cp-status')).to_contain_text('2 new matches')
         assert requests[-1]['cases']==['0']
         expect(chart.get_by_role('button',name='Cumulative')).to_have_attribute('aria-pressed','true')
         for kind,evidence in [('pauses','45 and 45 minutes'),('continuous','998 of 1,000 minutes'),
@@ -132,6 +151,38 @@ def check_patterns(browser, width=360, dist=None):
                 slider.press('End')
                 expect(slider).to_have_value('19')
             assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        p.select_option('#cp-name','')
+        for kind,evidence in [('backoff','40 min 21 s'),('batches','3 similar bursts'),
+                              ('cutoff','2 passes included'),('redirect','80% to under 90%')]:
+            p.select_option('#cp-kind',kind)
+            expect(p.locator('#cp-rule')).to_contain_text('2026-12-27')
+            expect(p.locator('#cp-overview')).to_contain_text('1 of 1')
+            card=p.locator('.cp-hit')
+            expect(card).to_contain_text('Sitewide')
+            expect(card).to_contain_text(evidence)
+            if kind=='backoff':
+                expect(card).to_contain_text('New · Matches so far')
+            card.locator('button').click()
+            figure=chart.locator(f'figure.study-chart[data-study="{kind}"]')
+            expect(figure).to_be_visible()
+            before=figure.locator('.sc-status').inner_text()
+            figure.locator('.sc-choices button').nth(1).click()
+            expect(figure.locator('.sc-status')).not_to_have_text(before)
+            if kind=='cutoff':
+                scale=figure.get_by_role('slider')
+                scale.press('End')
+                expect(scale).to_have_value('36')
+            else:
+                toggle={'backoff':'Sitemap order','batches':'Busiest path','redirect':'Pair rate'}[kind]
+                control=figure.get_by_role('button',name=toggle,exact=True)
+                control.click()
+                expect(control).to_have_attribute('aria-pressed','true')
+            assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        p.locator('#cp-days button').first.click()
+        expect(p.locator('#cp-matches')).to_contain_text('Before monitoring')
+        p.locator('#cp-rule button').click()
+        expect(chart.locator('figure.study-chart[data-study="redirect"]')).to_be_visible()
+        p.locator('#cp-days button').last.click()
         p.select_option('#cp-kind','')
         p.select_option('#cp-name','Example')
         expect(p.locator('.cp-hit')).to_have_count(1)

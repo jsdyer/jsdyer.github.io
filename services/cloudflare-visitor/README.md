@@ -649,7 +649,7 @@ A signal’s firstSeen and lastSeen are the exclusive UTC capture boundaries whe
 
 [Crawler matches and replays](https://coolcode.ca/admin/#crawler-patterns) loads 14 UTC dates on demand. While this panel is open and visible, Today checks for new results every four minutes. Picking an earlier end date pauses polling. The latest matching check may have occurred before a day closed. Earlier-only matches and private-only names can therefore be absent from the public archive. The replay selector keeps the original windows separate from the date filter.
 
-After changing the charts, check the case IDs and directory snapshot against Robot Watch. Build from the root with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`. The pattern test uses synthetic data to exercise owner sign-in, all seven charts, polling, filters and expiry. Publish the dashboard through the normal catalogue Pages workflow after verifying both Workers.
+After changing the charts, check the case IDs and directory snapshot against Robot Watch. Build from the root with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`. The pattern test uses synthetic data to exercise owner sign-in, all eleven charts, polling, filters and expiry. Publish the dashboard through the normal catalogue Pages workflow after verifying both Workers.
 
 ## Existing Old Web reporting
 

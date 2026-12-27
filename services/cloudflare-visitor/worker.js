@@ -5572,7 +5572,11 @@ const patternCases=new Map(Object.entries({
   "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a",
   "2026-12-26-meta-webindexer": "34ac2ce3dbc86412dd9d9d862bca6be6b62e5ef6fb45e2d834165bcff6ae38d9",
   "2026-12-26-seranking": "bf724a29563c834ec84a4edb265b8ae89f2219b841a50079aa4151e635b1ca4b",
-  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597"
+  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597",
+  "2026-12-26-seranking-errors": "9f84961c08d94d582ddb8110ca57af1108f9f61b6b74cb15a54ecbf9435f4ea4",
+  "2026-12-26-mj12bot": "4eb7c2983294c5d98042a83d29d1a5fe4902eeae44fb0b9201ad96ed76dd585a",
+  "2026-12-26-ahrefsbot": "07d1de0e25b9128e04289562d0664f1b150907bc193b0bf7707cda8e22a94007",
+  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf"
 }));
 const patternFamilies=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
   'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
@@ -5628,6 +5632,11 @@ function validPatternSummary(row,day,captured) {
       metric>=45 && metric<=120 && Math.abs(volume-metric)<=5;
     if(kind==='render')return tool===null && family==='Baiduspider' && other==='Baiduspider-render' &&
       volume>=40 && metric>=60 && metric<=100 && metric%10===0;
+    if(kind==='backoff')return tool===null && other===null && volume>=20 && metric>=900 && metric<=21600;
+    if(kind==='batches')return tool===null && other===null && metric>=3 && volume>=40*metric;
+    if(kind==='cutoff')return tool===null && other===null && metric>=2 && volume>=20*metric;
+    if(kind==='redirect')return tool===null && other===null && volume>=50 &&
+      metric>=80 && metric<=100 && metric%10===0;
     if(!tool || metric>100 || metric%10!==0)return false;
     const directory=Object.hasOwn(directories,tool);
     if(kind==='split')return other!==null && other!==family && metric>=30 && volume>=100 &&

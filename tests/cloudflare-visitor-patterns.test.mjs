@@ -171,3 +171,18 @@ test('accept seven match types and reject impossible rhythm observations',async 
     assert.equal((await read()).status,503);
   }
 });
+
+test('validate pause, batch, sitemap and redirect metrics on every private refresh',async t=>{
+  const {read,save}=setup(t);
+  const make=(kind,family,volume,metric)=>({...mark,kind,family,volume,metric,other:null,tool:null});
+  const signals=[make('backoff','ClaudeBot',20,900),make('batches','MJ12bot',120,3),
+    make('cutoff','AhrefsBot',40,2),make('redirect','Googlebot',50,80)];
+  save({...today,signals});
+  assert.deepEqual((await (await read(range+'&cases=0')).json()).days.at(-1).signals,signals);
+  for(const [s,patch] of [[0,{metric:899}],[0,{metric:21601}],[0,{volume:19}],[1,{metric:2}],
+    [1,{volume:119}],[2,{volume:39}],[2,{metric:1}],[3,{volume:49}],[3,{metric:81}],
+    [3,{metric:110}],[3,{tool:'importtrail'}],[3,{other:'Googlebot'}],[0,{q:[]}]]) {
+    save({...today,signals:[{...signals[s],...patch}]});
+    assert.equal((await read()).status,503);
+  }
+});

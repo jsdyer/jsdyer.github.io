@@ -28,6 +28,8 @@
 .cp-hit p{margin:.4rem 0 .7rem}
 .cp-hit small{display:block}
 .cp-hit button{font-size:.94rem;text-align:left}
+#cp-caption{scroll-margin:1rem}
+#cp-rule button{display:block;margin-top:.6rem;font-size:.94rem;text-align:left;max-width:100%;white-space:normal}
 #cp-replays{scroll-margin:1rem;margin-top:1.4rem}
 #cp-chart{max-width:48rem;margin-inline:auto}
 @container (min-width:50rem){#cp-days{grid-template-columns:repeat(auto-fit,minmax(3rem,1fr))}}

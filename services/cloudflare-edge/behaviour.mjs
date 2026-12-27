@@ -2,6 +2,7 @@
 // ordinals survive a query. Unrecognised request strings never leave memory.
 import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
+import {accumulate} from './sequences.mjs';
 import {watchMinute,watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
 import {identify} from './studies.mjs';
 import {archivePath,classify} from './labels.mjs';
@@ -43,7 +44,10 @@ function identifyOwner(agent) {
 }
 
 export function ingest(record,rows,from,end) {
-  const zero=Date.parse(record.day), names=new Map();
+  const zero=Date.parse(record.day), names=new Map(),events=[];
+  // Historical fixtures and saved minute-only captures cannot establish
+  // order within a minute. Never fabricate timestamps for those groups.
+  const precise=rows.every(r=>r.dimensions.datetime!==undefined);
   const patterns=record.patterns??={since:from,rules:{},blocks:{}};
   const pulse=record.pulse??={since:from,minutes:{},files:{}};
   for(const {count:n,dimensions:d,avg,sum} of rows) {
@@ -52,13 +56,16 @@ export function ingest(record,rows,from,end) {
     if(!names.has(d.userAgent))names.set(d.userAgent,identifyOwner(d.userAgent));
     const family=names.get(d.userAgent);
     if(!family)continue;
-    const p=d.clientRequestPath, stamp=Date.parse(d.datetimeMinute), code=d.edgeResponseStatus;
+    const p=d.clientRequestPath, code=d.edgeResponseStatus;
+    const second=Date.parse(d.datetime);
+    const stamp=precise?Math.floor(second/minute)*minute:Date.parse(d.datetimeMinute);
     const bytes=sum?.edgeResponseBytes, method=d.clientRequestHTTPMethodName;
     if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(bytes)||bytes<0||
         !Number.isFinite(stamp)||stamp%minute||stamp<zero||stamp>=zero+DAY||
         stamp+minute<=from||stamp>=end||typeof p!=='string'||typeof method!=='string'||
         !Number.isInteger(code)||code<0||code>599)throw Error('Invalid behaviour sample');
     const at=(stamp-zero)/minute;
+    if(precise)events.push({family,t:(second-zero)/1000,n,p:p.split(/[?#]/,1)[0],code,method});
     watchMinute(pulse,family,at,p,n);
     const bot=record.bots[family]??={requests:0,bytes:0,redirects:0,success:0,
       formats:{},directories:{},feeds:{},tools:{},status:{}};
@@ -87,6 +94,8 @@ export function ingest(record,rows,from,end) {
       if(path==='/'+id+'/')tool.at=Math.min(tool.at??1440,at);
     }
   }
+  if(precise)accumulate(record,events,from,end);
+  else if(record.sequence)delete record.sequence;
 }
 
 const visible=n=>n===0 || n>=10;
@@ -276,7 +285,7 @@ async function checkCatalogue(db,now,state,read) {
   state.tag=tag;
 }
 
-const metricsQuery=trafficQuery.replace(' cacheStatus clientCountryName','');
+const metricsQuery=trafficQuery.replace(' cacheStatus clientCountryName','').replace('datetimeMinute','datetime');
 export async function capture(db,day,now,read,until=Date.parse(day)+DAY) {
   const old=await db.prepare('SELECT packed,captured_ms,published FROM edge_behaviour_days WHERE day=?').bind(day).first();
   if(old?.published)return true;

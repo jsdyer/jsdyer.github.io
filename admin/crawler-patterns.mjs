@@ -3,6 +3,7 @@ import {firstDay} from './edge-model.mjs';
 import {patterns,tools,fortnight,captures,filtered,identity,describe} from './pattern-monitor.mjs';
 import {renderReplay} from './pattern-replay.mjs';
 import {renderRhythm} from './rhythm-charts.mjs';
+import {renderStudy} from './study-charts.mjs';
 
 const $=name=>document.getElementById('cp-'+name);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -39,10 +40,12 @@ export function initializePatterns(session) {
     const p=patterns[key],c=cases.find(v=>v.id===p.caseId);
     for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.value===key));
     $('caption').textContent=c?p.name+' · '+c.day+' UTC · '+p.label:'This case could not be loaded. Refresh to try again.';
-    if(c)cleanup=(p.chart==='rhythm'?renderRhythm:renderReplay)($('chart'),c);
+    const draw=p.chart==='study'?renderStudy:p.chart==='rhythm'?renderRhythm:renderReplay;
+    if(c)cleanup=draw($('chart'),c);
     if(jump){
-      $('replays').focus({preventScroll:true});
-      $('replays').scrollIntoView({block:'start'});
+      $('caption').tabIndex=-1;
+      $('caption').focus({preventScroll:true});
+      $('caption').scrollIntoView({block:'start'});
     }
   }
   function showCases(items) {
@@ -74,21 +77,33 @@ export function initializePatterns(session) {
     box.append(el('small',timing+' UTC'));
     if(!s.active)box.append(el('small','The latest check no longer meets this rule.'));
     if(cases.some(c=>c.id===patterns[s.kind].caseId))
-      box.append(button('Replay the original '+patterns[s.kind].name+' case',()=>showCase(s.kind,true)));
+      box.append(button('Replay '+patterns[s.kind].name+' · '+patterns[s.kind].label,()=>showCase(s.kind,true)));
     return box;
   }
   function render() {
     const shown=filtered(days,kind.value,name.value);
     const active=shown.find(d=>d.day===selected)||shown.at(-1);
     const hits=shown.filter(d=>d.signals.length).length,recorded=shown.filter(d=>!d.missing).length;
-    $('overview').textContent=hits+' of '+recorded+' captured days with matches · '+shown[0].day+' to '+shown.at(-1).day+' UTC';
+    const match=patterns[kind.value], early=shown.some(d=>d.beforeStart);
+    $('overview').textContent=(early&&!recorded?'No captures for this rule':hits+' of '+recorded+' captured days with matches')+
+      ' · '+shown[0].day+' to '+shown.at(-1).day+' UTC';
+    const rule=$('rule');
+    rule.hidden=!match;
+    rule.replaceChildren();
+    if(match){
+      rule.append(el('span',match.rule));
+      if(match.from && shown[0].day<=match.from)
+        rule.append(el('strong',' Automated checks began partway through '+match.from+' UTC. Earlier dates are excluded.'));
+      if(cases.some(c=>c.id===match.caseId))
+        rule.append(button('Replay '+match.name+' · '+match.label,()=>showCase(kind.value,true)));
+    }
     const scale=Math.max(1,...shown.map(d=>d.signals.length));
     const previousFocus=$('days').contains(document.activeElement)?document.activeElement.value:null;
     $('days').replaceChildren(...shown.map(day=>{
       const count=day.signals.length;
       const b=button(null,()=>{selected=day.day;render();});
       b.value=day.day;
-      b.setAttribute('aria-label',day.day+' UTC · '+(day.missing?'No capture':matches(count)));
+      b.setAttribute('aria-label',day.day+' UTC · '+(day.beforeStart?'Before monitoring':day.missing?'No capture':matches(count)));
       b.setAttribute('aria-pressed',String(day===active));
       const bar=el('i');
       bar.style.height=Math.round(count/scale*28)+'px';
@@ -98,14 +113,16 @@ export function initializePatterns(session) {
     if(previousFocus)[...$('days').children].find(b=>b.value===previousFocus)?.focus({preventScroll:true});
     const list=$('matches');
     const label=[active.day+' UTC'];
-    if(active.missing)label.push('No capture');
+    if(active.beforeStart)label.push('Before monitoring');
+    else if(active.missing)label.push('No capture');
     else {
       label.push(active.closed?'Closed':'Through '+clock(active.through,active.day),matches(active.signals.length));
       if(active.sampled)label.push('Sampled');
       if(active.closed&&active.partial)label.push('Partial coverage');
     }
     list.replaceChildren(el('h4',label.join(' · ')));
-    if(active.missing)list.append(el('p','No capture is available for this date. Check another day.'));
+    if(active.beforeStart)list.append(el('p','This rule was not running yet. Earlier dates are excluded.'));
+    else if(active.missing)list.append(el('p','No capture is available for this date. Check another day.'));
     else if(!active.signals.length)list.append(el('p','No matches for this selection. Try another date or filter.'));
     else {
       const grid=el('div',null,'cp-grid');
@@ -177,7 +194,7 @@ export function initializePatterns(session) {
     cleanup?.();
     cleanup=null;
     days=[];cases=[];fresh.clear();
-    for(const id of ['days','overview','status','matches','choices','caption','chart','rules'])$(id).replaceChildren();
+    for(const id of ['days','overview','rule','status','matches','choices','caption','chart','rules'])$(id).replaceChildren();
     for(const field of [name,kind])field.length=1;
     $('results').hidden=true;
   },{once:true});

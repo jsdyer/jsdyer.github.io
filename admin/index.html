@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="./crawler-patterns.css">
 <link rel="stylesheet" href="./pattern-replay.css">
 <link rel="stylesheet" href="./rhythm-charts.css">
+<link rel="stylesheet" href="./study-charts.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
@@ -285,7 +286,7 @@
   <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
 </details></section>
 <section id="crawler-behaviour"><details id="cb-panel"><summary>Crawler behaviour <small>Six private studies · includes today’s captures</small></summary>
-<p><a href="#crawler-patterns">See the seven case replays and new pattern matches</a></p>
+<p><a href="#crawler-patterns">See the 11 case replays and new pattern matches</a></p>
 <p>Explore requests by the name in the user agent. A name can be copied or shared across machines. Check <a href="#edge-requests">HTTP requests</a> for verified categories and <a href="#crawler-directory">Crawler directory</a> for operators.</p>
 <form id="cb-range" class="cb-controls">
   <label>Study date (UTC) <input id="cb-date" type="date" required></label>
@@ -304,7 +305,7 @@
 <section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s captures</small></summary>
 <div class="cp-head">
   <h3>What matched?</h3>
-  <a href="#cp-replays">Jump to the seven replays ↓</a>
+  <a href="#cp-replays">Jump to the 11 replays ↓</a>
 </div>
 <p class="cp-copy">The collector checks traffic every four minutes, allowing eight minutes for reporting. A match describes a pattern under a reported name. Several machines can share a name, and anyone can copy it.</p>
 <form id="cp-range">
@@ -316,19 +317,20 @@
 <p id="cp-status" role="status"></p>
 <div id="cp-results" hidden>
   <p id="cp-overview"></p>
+  <p class="cp-copy" id="cp-rule" hidden></p>
   <div id="cp-days" role="group" aria-label="Daily matches, including earlier matches"></div>
-  <p class="cp-copy">Select a UTC date. A dash means no capture. Zero means the available checks found no match for this selection.</p>
+  <p class="cp-copy">Select a UTC date. A dash means no coverage for your selection. Zero means the available checks found no match for this selection.</p>
   <div id="cp-matches"></div>
   <details class="cp-method"><summary>How do the automatic checks work?</summary>
-    <p>Near-continuous activity and paired pauses look back up to 24 hours from each check, sometimes across midnight. The other checks use the UTC day so far. A provisional match can drop out. Admin keeps those earlier matches. Public charts use the check at day’s end and hide small groups.</p>
+    <p>Near-continuous activity and paired pauses look back up to 24 hours. A pause after an error can cross midnight and counts on the date requests resume. A provisional match can drop out. Admin keeps those earlier matches. Public charts use the check at day’s end and hide small groups.</p>
     <p>First and last checks refer to the end of the capture window. For older dates the first available check may be the end of the day. A brief match between checks can be missed. Sampling can also miss records or change estimates.</p>
     <div id="cp-rules"></div>
-    <p>Directory checks use the December 25 snapshot. Additional reported names entered the private monitor partway through December 26. <a href="#crawler-behaviour">Inspect the six underlying studies</a></p>
+    <p>Directory checks use the December 25 snapshot. Additional names entered the private monitor partway through December 26. Checks for pauses after errors, similar bursts, repeated stopping points and redirect pairs began during December 27 UTC. Their case replays cover earlier observations. <a href="#crawler-behaviour">Inspect the six underlying studies</a></p>
   </details>
 </div>
 <div id="cp-replays" tabindex="-1">
   <h3>Replay the original cases</h3>
-  <p class="cp-copy">These seven reviewed windows stay fixed when you change the dates above. Compare each with new matches to see what repeated. Replays use grouped observations and can cover a different interval from a daily check.</p>
+  <p class="cp-copy">These 11 reviewed windows stay fixed when you change the dates above. Compare each with new matches to see what repeated. Replays use grouped observations and can cover a different interval from a daily check.</p>
   <div id="cp-choices" role="group" aria-label="Choose a case replay"></div>
   <p id="cp-caption"></p>
   <div id="cp-chart"></div>

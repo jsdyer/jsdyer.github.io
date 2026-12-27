@@ -2,6 +2,7 @@
 // analytics requests, page events, client identifiers or arbitrary URLs.
 import {automatic,DAY,dayOf,FIRST} from './history.mjs';
 import {unpack} from './collector.mjs';
+import {sequences} from './sequences.mjs';
 import {directories} from './directory-reference.mjs';
 
 export const studyFamilies=new Set([...automatic,'KeenableBot','SemrushBot']);
@@ -22,7 +23,11 @@ const reviewed=new Map(Object.entries({
   "2026-12-26-planet-papers": "4d08e32182989c4aae5edd775b2d1f692e2bb161f656c87fcb999ceed5b0718a",
   "2026-12-26-meta-webindexer": "34ac2ce3dbc86412dd9d9d862bca6be6b62e5ef6fb45e2d834165bcff6ae38d9",
   "2026-12-26-seranking": "bf724a29563c834ec84a4edb265b8ae89f2219b841a50079aa4151e635b1ca4b",
-  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597"
+  "2026-12-26-baiduspider": "a9e6669ec51a8105f62c527b575b98563220a4a5024f66d8b982ee227804e597",
+  "2026-12-26-seranking-errors": "9f84961c08d94d582ddb8110ca57af1108f9f61b6b74cb15a54ecbf9435f4ea4",
+  "2026-12-26-mj12bot": "4eb7c2983294c5d98042a83d29d1a5fe4902eeae44fb0b9201ad96ed76dd585a",
+  "2026-12-26-ahrefsbot": "07d1de0e25b9128e04289562d0664f1b150907bc193b0bf7707cda8e22a94007",
+  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf"
 }));
 
 // Stop accumulating as soon as ten different records are established. Collisions
@@ -113,6 +118,7 @@ function contrasts(best,blocks,known) {
 // idle minutes. The per-name denominator includes unclassified file types.
 const publicRhythms=new Set([...studyFamilies,'meta-webindexer','SERankingBacklinksBot',
   'Baiduspider','Baiduspider-render']);
+const publicSequences=new Set([...publicRhythms,'MJ12bot','AhrefsBot']);
 const minute=60000;
 export function watchMinute(pulse,family,at,path,count) {
   if(!ownerFamilies.has(family))return;
@@ -177,8 +183,8 @@ function rhythms(signals,known,record,through,prior) {
   return !!(tail && prior.sampled);
 }
 
-export function detect(record,supplement=null) {
-  return detectFor(studyFamilies,record,supplement);
+export function detect(record,supplement=null,prior=null) {
+  return detectFor(studyFamilies,record,supplement,prior);
 }
 
 function detectFor(known,record,supplement,prior=null) {
@@ -201,11 +207,13 @@ function detectFor(known,record,supplement,prior=null) {
   for(const [family,minutes] of Object.entries(rules))cadence(signals,family,minutes);
   const through=record.pending?.[0]?.[0]??record.through??Date.parse(day)+DAY;
   const sampledBefore=rhythms(signals,known===studyFamilies?publicRhythms:known,record,through,prior);
-  signals.push(...best.values());
+  const extraChecks=sequences(record,prior,known===studyFamilies?publicSequences:known,through);
+  signals.push(...best.values(),...extraChecks);
   signals.sort((a,b)=>a.kind.localeCompare(b.kind)||a.family.localeCompare(b.family)||
     (a.tool??'').localeCompare(b.tool??'')||(a.other??'').localeCompare(b.other??''));
-  return {day,sampled:!!record.sampled||sampledBefore,
-    partial:!!record.partial||patterns?.since!==Date.parse(day)||record.pulse?.since!==Date.parse(day),signals};
+  return {day,sampled:!!record.sampled||sampledBefore||!!(extraChecks.length&&prior?.sampled),
+    partial:!!record.partial||patterns?.since!==Date.parse(day)||record.pulse?.since!==Date.parse(day)||
+      !!(record.sequence&&record.sequence.since!==Date.parse(day)),signals};
 }
 
 // A match is a test of the day so far. Its observation times are checkpoint
@@ -231,7 +239,7 @@ export async function archiveOwnerPatterns(db,now) {
       p.supplement,s.captured_ms AS prior_ms,s.summary,y.packed AS previous_day
     FROM edge_behaviour_days b
     LEFT JOIN edge_pattern_private s ON s.day=b.day
-    LEFT JOIN edge_behaviour_days y ON y.day=date(b.day,'-1 day') AND y.published IS NOT NULL AND b.published IS NULL
+    LEFT JOIN edge_behaviour_days y ON y.day=date(b.day,'-1 day') AND y.published IS NOT NULL
     LEFT JOIN edge_pattern_days p ON p.day=b.day
     WHERE b.day BETWEEN ? AND ? AND (s.day IS NULL OR s.captured_ms<b.captured_ms)
     ORDER BY b.day DESC LIMIT 3`).bind(dayOf(now-8*DAY),dayOf(now)).all();
@@ -263,14 +271,17 @@ export async function archiveOwnerPatterns(db,now) {
 export async function archivePatterns(db,storage,now) {
   const key='pattern-scan-v1';
   if(await storage.get(key)>now)return;
-  const {results}=await db.prepare(`SELECT b.day,b.packed,p.supplement FROM edge_behaviour_days b
+  const {results}=await db.prepare(`SELECT b.day,b.packed,p.supplement,y.packed AS previous_day
+    FROM edge_behaviour_days b
+    LEFT JOIN edge_behaviour_days y ON y.day=date(b.day,'-1 day') AND y.published IS NOT NULL
     LEFT JOIN edge_pattern_days p ON p.day=b.day
     WHERE b.published IS NOT NULL AND p.published IS NULL AND b.day<?
     ORDER BY b.day LIMIT 2`).bind(dayOf(now)).all();
-  for(const {day,packed,supplement} of results) {
+  for(const {day,packed,supplement,previous_day} of results) {
     const record=await unpack(packed);
     if(record.day!==day||record.pending?.length)throw Error('Invalid day');
-    const row=detect(record,supplement?JSON.parse(supplement):null);
+    const prior=previous_day && record.sequence?.since===Date.parse(day)?await unpack(previous_day):null;
+    const row=detect(record,supplement?JSON.parse(supplement):null,prior);
     await db.prepare(`INSERT INTO edge_pattern_days(day,published) VALUES(?,?)
       ON CONFLICT(day) DO UPDATE SET published=excluded.published
       WHERE edge_pattern_days.published IS NULL`).bind(day,JSON.stringify(row)).run();
