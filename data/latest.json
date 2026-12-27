@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-27T21:30:29Z",
+  "checked": "2026-12-27T23:00:37Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-27T21:30:29Z",
+      "ok": "2026-12-27T23:00:37Z",
       "failed": false
     }
   },
@@ -77,7 +77,7 @@
       "when": "2026-12-27T20:15:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 90-minute traveller wait",
-      "detail": "At 2026-12-27 15:15 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 280 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-27 15:15 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 309 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
