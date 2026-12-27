@@ -20201,7 +20201,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Find stars that light from your birth year could be reaching. Follow targets on a star wheel and convert sky coordinates to compass bearings.",
+    "description": "Follow a star on the sky wheel, convert coordinates or see how far light and a radio reply could travel in your lifetime.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -20228,7 +20228,22 @@
       "round trip light",
       "light years",
       "Proxima Centauri",
-      "interstellar message"
+      "interstellar message",
+      "Star Listen",
+      "starlisten",
+      "SETI",
+      "telescope",
+      "radio",
+      "stars",
+      "Milky Way",
+      "Parkes",
+      "Green Bank",
+      "Vega",
+      "birthday",
+      "radio travel time",
+      "Birthday radio",
+      "Breakthrough Listen",
+      "telescope logs"
     ],
     "icon": "moon-star",
     "url": "/skygeometry/",
@@ -20237,13 +20252,19 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Fixed IAU star names, nearby HYG 4.1 stars and local Astronomy Engine position calculations. Your year and searches stay on this device."
+      "detail": "Fixed IAU names, HYG 4.1 stars, local Astronomy Engine positions and Breakthrough Listen 2019 telescope logs. Dates and searches stay on your device."
     },
     "readme": {
-      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Try a round trip to Proxima Centauri from an event date, then see how the return year changes for Vega. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally. Try **Orion over Banff** from Sun Ledger’s Terrain sunrise page on December 21, 2026. The nebula starts above level but behind a ridge. Choose **Next point above the ridge** to see when the gap opens. To use your own terrain, select **Load skyline JSON** below the chart."
+      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Try a round trip to Proxima Centauri from an event date, then see how the return year changes for Vega. Open **Birthday radio** to test a reply from Vega at age 50, then check the telescope logs. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally. Try **Orion over Banff** from Sun Ledger’s Terrain sunrise page on December 21, 2026. The nebula starts above level but behind a ridge. Choose **Next point above the ridge** to see when the gap opens. To use your own terrain, select **Load skyline JSON** below the chart."
     },
     "sync_manifest": true,
-    "task_label": "RA and Declination to Altitude and Azimuth Calculator"
+    "task_label": "RA and Declination to Altitude and Azimuth Calculator",
+    "use_cases": [
+      {
+        "title": "Would a reply from Vega reach you by your 50th birthday?",
+        "path": "starlisten/"
+      }
+    ]
   },
   {
     "id": "budgetmirror",
@@ -23421,7 +23442,7 @@
   {
     "id": "subscriptionaudit",
     "title": "Subscription Audit",
-    "description": "Calculate subscription costs per month, year and use, or compare the fees and time involved in paying a recurring bill automatically or manually.",
+    "description": "Add recurring bills to see your monthly and annual costs. Compare a cable bundle with seasonal streaming, or check payment fees.",
     "category": "money",
     "tags": [
       "subscriptions",
@@ -23431,7 +23452,23 @@
       "budget",
       "manual EFT",
       "card fees",
-      "payment method"
+      "payment method",
+      "Cord Cut Bench",
+      "cordcutbench",
+      "cord cutting",
+      "cable TV",
+      "streaming",
+      "internet",
+      "sports",
+      "season pass",
+      "bundle",
+      "monthly budget",
+      "promotion",
+      "break-even",
+      "Canada",
+      "cable",
+      "streaming calendar",
+      "bundle prices"
     ],
     "icon": "wallet",
     "url": "/subscriptionaudit/",
@@ -23449,12 +23486,16 @@
     "task_label": "Calculate Subscription Costs and Cost per Use",
     "sync_manifest": true,
     "readme": {
-      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually."
+      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually. Choose a monthly TV bill under Cable or streaming to see two years of budget totals, including one-time switching costs."
     },
     "use_cases": [
       {
         "path": "examples/automatic-card-vs-manual-bank-payment/",
         "title": "Automatic card fees versus manual bank payments"
+      },
+      {
+        "title": "Compare Cable and Streaming Costs by Month",
+        "path": "cordcutbench/"
       }
     ]
   },
@@ -31916,45 +31957,6 @@
     }
   },
   {
-    "id": "pinballyears",
-    "title": "Pinball Years",
-    "description": "Compare pinball machines by decade, manufacturer and collection, then test your memory of release years.",
-    "category": "media",
-    "tags": [
-      "pinball",
-      "arcades",
-      "museum",
-      "Canada",
-      "manufacturers",
-      "decades",
-      "Bally",
-      "Williams",
-      "Stern",
-      "Gottlieb",
-      "CSV",
-      "quiz",
-      "pinball machines",
-      "collections",
-      "pinball history",
-      "release year",
-      "pinball museum"
-    ],
-    "icon": "gamepad-2",
-    "url": "/pinballyears/",
-    "source": "https://github.com/jsdyer/pinballyears",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected Canadian, US and Dutch collection lists supply model years. You can also explore your own CSV locally."
-    },
-    "sync_manifest": true,
-    "task_label": "Explore pinball machines by decade and maker",
-    "readme": {
-      "note": "Choose Canada only and search for Eight Ball Deluxe. Two Canadian collections list the same 1981 Bally design, so the chart counts two listings and the results show one model. A listing gives no guarantee of present availability."
-    }
-  },
-  {
     "id": "mapeditions",
     "title": "Map Editions",
     "description": "Compare historical maps of Ontario. Slide between two editions to see how railways, streets and shorelines changed.",
@@ -32059,7 +32061,7 @@
   {
     "id": "webhistory",
     "title": "Web History",
-    "description": "Compare web page sizes, JavaScript and HTTP adoption over time. Choose two dates and try downloading a page at dial-up speeds.",
+    "description": "Compare page sizes, JavaScript, HTTPS and browser support over time. Try dial-up speeds or play the Browser Wars guestbook quiz.",
     "category": "explorers",
     "tags": [
       "web history",
@@ -32085,7 +32087,27 @@
       "website history",
       "JavaScript size",
       "protocol adoption",
-      "historical page size"
+      "historical page size",
+      "Browser Wars",
+      "browserwars",
+      "CSS",
+      "browser history",
+      "web design",
+      "Internet Explorer",
+      "Firefox",
+      "Chrome",
+      "Safari",
+      "Opera",
+      "Edge",
+      "MDN",
+      "vendor prefixes",
+      "time machine",
+      "guestbook game",
+      "text shadow",
+      "retro web",
+      "CSS quiz",
+      "browser compatibility",
+      "guestbook quiz"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/webhistory/",
@@ -32094,7 +32116,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026.",
+      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN.",
       "cadence": "Historical edition",
       "probes": [
         {
@@ -32122,8 +32144,14 @@
     "sync_manifest": true,
     "task_label": "Explore how the web grew at different connection speeds",
     "readme": {
-      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. The sample of sites changes over time."
-    }
+      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. The sample of sites changes over time."
+    },
+    "use_cases": [
+      {
+        "title": "Could your old browser draw this guestbook button?",
+        "path": "browserwars/"
+      }
+    ]
   },
   {
     "id": "wordtimeline",
@@ -33397,40 +33425,6 @@
     }
   },
   {
-    "id": "cordcutbench",
-    "title": "Cord Cut Bench",
-    "description": "Compare your cable bundle with internet and streaming. Pick the months you’ll subscribe and see when switching pays off.",
-    "category": "money",
-    "tags": [
-      "cord cutting",
-      "cable TV",
-      "streaming",
-      "subscriptions",
-      "internet",
-      "sports",
-      "season pass",
-      "bundle",
-      "monthly budget",
-      "promotion",
-      "break-even",
-      "Canada"
-    ],
-    "icon": "tv-minimal",
-    "url": "/cordcutbench/",
-    "source": "https://github.com/jsdyer/cordcutbench",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Your monthly prices, switching costs and viewing calendar stay in the browser. The starting prices are examples."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare Cable and Streaming Costs by Month",
-    "readme": {
-      "note": "Enter the price of your whole TV and internet bundle and a quote for internet alone. Select the months you plan to pay for each streaming service. In the example, keeping sports for six months saves $180 in year one compared with the bundle. Selecting All year on the sports pass lowers that saving to $60. The chart and the bill table show which months change. Print the two-year plan with your viewing checklist or download the bills as CSV."
-    }
-  },
-  {
     "id": "observatoryatlas",
     "title": "Observatory Atlas",
     "description": "Find Canadian observatories with public telescope nights, tours or online viewing. Check admission and booking before you go.",
@@ -34051,7 +34045,7 @@
   {
     "id": "arcadechronicle",
     "title": "Arcade Chronicle",
-    "description": "Identify an arcade machine by its controls, screen and player count. Compare possible matches with original operator manuals.",
+    "description": "Identify arcade games by controls and screen, then find pinball machines from the same year. Compare designs or try a release-year quiz.",
     "category": "media",
     "tags": [
       "arcade machines",
@@ -34069,7 +34063,27 @@
       "operators manuals",
       "Centipede",
       "Millipede",
-      "Gauntlet"
+      "Gauntlet",
+      "Pinball Years",
+      "pinballyears",
+      "pinball",
+      "arcades",
+      "museum",
+      "Canada",
+      "manufacturers",
+      "decades",
+      "Bally",
+      "Stern",
+      "Gottlieb",
+      "CSV",
+      "quiz",
+      "pinball machines",
+      "collections",
+      "pinball history",
+      "release year",
+      "pinball museum",
+      "model years",
+      "flippers"
     ],
     "icon": "gamepad-2",
     "url": "/arcadechronicle/",
@@ -34078,7 +34092,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years."
+      "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years. Pinball model years come from selected public collections or your own local CSV."
     },
     "sync_manifest": true,
     "task_label": "Identify Vintage Arcade Machines by Their Controls",
@@ -34087,8 +34101,14 @@
       "section": "sources"
     },
     "readme": {
-      "note": "A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness."
-    }
+      "note": "A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness. Choose a cabinet and open its pinball link to see designs from the same year."
+    },
+    "use_cases": [
+      {
+        "title": "Explore pinball machines by decade and maker",
+        "path": "pinballyears/"
+      }
+    ]
   },
   {
     "id": "decadebox",
@@ -35442,46 +35462,6 @@
     }
   },
   {
-    "id": "starlisten",
-    "title": "Star Listen",
-    "description": "Could a radio reply from Vega reach you by age 50? Send a pretend message at birth, then explore the real telescope logs.",
-    "category": "field-kit",
-    "tags": [
-      "astronomy",
-      "SETI",
-      "telescope",
-      "radio",
-      "stars",
-      "Milky Way",
-      "Parkes",
-      "Green Bank",
-      "Proxima Centauri",
-      "Vega",
-      "birthday",
-      "light years",
-      "radio travel time"
-    ],
-    "icon": "sparkles",
-    "url": "/starlisten/",
-    "source": "https://github.com/jsdyer/starlisten",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Breakthrough Listen 2019 observation tables and event group files. Target labels can include calibrators and objects other than stars."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Try Vega at age 50, then move the slider ahead one year. The simulated reply crosses between birthdays. Open the timing list to see which targets could have replied. In Telescope logs, pick HIP105932 for 64 event groups and select a bar to inspect the original rows. The study found zero candidates after screening."
-    },
-    "task_label": "Would a reply from Vega reach you by your 50th birthday?",
-    "dataset": {
-      "title": "Breakthrough Listen target labels, pointings and radio event groups from the 2019 release",
-      "file": "data/targets.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "brandtrail",
     "title": "Brand Trail",
     "description": "Match brands to buyers, check the original deals and make a challenge with two names. Follow WIND, Freedom Mobile and Shaw.",
@@ -35801,7 +35781,7 @@
   {
     "id": "householdrewind",
     "title": "Household Rewind",
-    "description": "Guess when most Canadian households went online. Watch ten provinces light up by year and explore the technology in a retro living room.",
+    "description": "Guess when most Canadian households went online. Light up ten provinces, explore a retro living room or play the 2003 fax and cellphone game.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -35821,7 +35801,21 @@
       "DVD player",
       "technology milestones",
       "Canadian provinces",
-      "guess the year"
+      "guess the year",
+      "First Online",
+      "firstonline",
+      "Internet history",
+      "Canada",
+      "email",
+      "online games",
+      "CD-ROM",
+      "chat rooms",
+      "dial-up",
+      "broadband",
+      "fax",
+      "cellphones",
+      "device game",
+      "2003"
     ],
     "icon": "cassette-tape",
     "url": "/householdrewind/",
@@ -35830,7 +35824,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s equipment surveys span 1997–2009 and 2010–2023. The separate international student survey covers 1990, 1994 and 1998.",
+      "detail": "Statistics Canada’s household surveys span 1997–2009 and 2010–2023. First Online compares personal access and Internet habits in 2000–2003. The student survey covers 1990, 1994 and 1998.",
       "probes": [
         {
           "label": "Source checked",
@@ -35851,7 +35845,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see that province’s history, then try home computers or DVD players. Room opens the illustrated living room. Quiz and Tapes vs. games have more questions."
+      "note": "Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see its history. First Online compares people with access and households using the Internet at home. Try fax versus cellphone in the 2003 device game."
     },
     "task_label": "When did most Canadian households go online?",
     "dataset": {
@@ -35864,6 +35858,10 @@
       {
         "path": "tapes-vs-games/",
         "title": "Tapes or games? Guess 1990s screen time."
+      },
+      {
+        "title": "Where did fax machines beat cellphones in 2003?",
+        "path": "firstonline/"
       }
     ]
   },
@@ -36109,91 +36107,6 @@
     "dataset": {
       "title": "Tucows package sizes, image-only records and unmatched titles by archive ID",
       "file": "data/files-2026-12-24.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "browserwars",
-    "title": "Browser Wars",
-    "description": "Style a guestbook button and guess which browsers could draw it. Compare web history month by month.",
-    "category": "media",
-    "tags": [
-      "CSS",
-      "browser history",
-      "web design",
-      "Internet Explorer",
-      "Firefox",
-      "Chrome",
-      "Safari",
-      "Opera",
-      "Edge",
-      "MDN",
-      "vendor prefixes",
-      "time machine",
-      "guestbook game",
-      "text shadow",
-      "retro web",
-      "CSS quiz"
-    ],
-    "icon": "scan-search",
-    "url": "/browserwars/",
-    "source": "https://github.com/jsdyer/browserwars",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "MDN Browser Compatibility Data supplies release dates and support records for 30 CSS properties across 641 desktop releases. Your browser draws the illustrations."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Give the guestbook button a shadow and guess which browser could draw it. Compare Safari 1.1 from 2003 with Internet Explorer 9 from 2011, then try all six pairs. Add round corners and a tilt, switch browser-specific spellings on and watch the first matching month change. Choose two desktop releases in the lab and use Quiz this pair to make your own challenge."
-    },
-    "task_label": "Could your old browser draw this guestbook button?",
-    "dataset": {
-      "title": "Desktop browser releases and selected CSS support from MDN browser compatibility data",
-      "file": "data/compat.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "firstonline",
-    "title": "First Online",
-    "description": "Fax or cellphone? Guess which Canadians used more in 2003 on a retro map. Compare Internet habits by age, region and connection speed.",
-    "category": "explorers",
-    "tags": [
-      "Internet history",
-      "Canada",
-      "Statistics Canada",
-      "email",
-      "online games",
-      "CD-ROM",
-      "chat rooms",
-      "home Internet",
-      "dial-up",
-      "broadband",
-      "fax",
-      "cellphones",
-      "device game",
-      "2003",
-      "technology history"
-    ],
-    "icon": "mail",
-    "url": "/firstonline/",
-    "source": "https://github.com/jsdyer/firstonline",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Statistics Canada survey tables on Internet use, computers, home access and connection speed from 2000 to 2003."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Pick fax or cellphone in Nunavut in 2003, then reveal Canada. Fax use led in all three territories and cellphone use led in all ten provinces. Pick another matchup or compare the selected device with the national estimate. Open Survey explorer to see music, email and the separate dial-up and broadband household surveys."
-    },
-    "task_label": "Where did fax machines beat cellphones in 2003?",
-    "dataset": {
-      "title": "Statistics Canada historical computer access and Internet use survey tables",
-      "file": "data/survey.json",
       "format": "JSON"
     }
   },

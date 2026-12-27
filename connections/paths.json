@@ -469,7 +469,7 @@
   "Explore games and gaming history": [
     "openingdiary",
     "achievementatlas",
-    "pinballyears",
+    "arcadechronicle",
     "mediaechoes",
     "retrocomputerstore"
   ],
@@ -482,7 +482,7 @@
   "Start a collection": [
     "collectorcatalogue",
     "mintmarks",
-    "pinballyears"
+    "arcadechronicle"
   ],
   "Trace an old Canadian letter": [
     "collectorcatalogue",
@@ -1115,9 +1115,9 @@
     "bankrates"
   ],
   "Plan a year of home entertainment": [
-    "cordcutbench",
+    "subscriptionaudit",
     "internetbills",
-    "subscriptionaudit"
+    "renewalbench"
   ],
   "Plan a public observing night": [
     "observatoryatlas",
@@ -1199,7 +1199,6 @@
   ],
   "Identify an old arcade machine": [
     "arcadechronicle",
-    "pinballyears",
     "analogbench",
     "retrocomputerstore"
   ],
@@ -1329,7 +1328,7 @@
     "achievementatlas"
   ],
   "Explore radio astronomy results": [
-    "starlisten",
+    "skygeometry",
     "sparecycles",
     "skyarchive",
     "planetpapers"
@@ -1364,21 +1363,20 @@
   "Revisit a dial-up connection": [
     "sharewareshelf",
     "mailhistory",
-    "firstonline",
+    "householdrewind",
     "freenet-echo"
   ],
   "Trace online communities": [
     "usenetatlas",
     "internetgraveyard",
-    "firstonline",
+    "householdrewind",
     "bbsatlas",
     "directorydays"
   ],
   "Explore the desktop web": [
-    "browserwars",
+    "webhistory",
     "sharewareshelf",
-    "brandtrail",
-    "webhistory"
+    "brandtrail"
   ],
   "Compare early Internet companies": [
     "dotcomledger",
@@ -1386,7 +1384,7 @@
     "internetgraveyard"
   ],
   "See how music moved online": [
-    "firstonline",
+    "householdrewind",
     "streaminghistory",
     "sharewareshelf",
     "skinparade"
@@ -1477,11 +1475,10 @@
     "sharewareshelf",
     "skinparade",
     "pluginera",
-    "browserwars"
+    "webhistory"
   ],
   "Compare browser and plug-in history": [
     "pluginera",
-    "browserwars",
     "webhistory"
   ],
   "Follow a domain from the root to the directory": [

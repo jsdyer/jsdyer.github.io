@@ -68,7 +68,12 @@ def check_sampler(browser, base):
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
                 route = {'stampshelf': '/collectorcatalogue/stampshelf/',
                          'applianceplate': '/tariffbench/applianceplate/',
-                         'lastpayphone': '/telecompulse/lastpayphone/'}.get(tool, '/' + tool + '/')
+                         'lastpayphone': '/telecompulse/lastpayphone/',
+                         'starlisten': '/skygeometry/starlisten/',
+                         'pinballyears': '/arcadechronicle/pinballyears/',
+                         'firstonline': '/householdrewind/firstonline/',
+                         'cordcutbench': '/subscriptionaudit/cordcutbench/',
+                         'browserwars': '/webhistory/browserwars/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
                 assert page.locator('#scene-' + tool).count() == 1

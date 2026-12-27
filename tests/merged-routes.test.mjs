@@ -25,6 +25,11 @@ const expected = {
   torontofireplates: 'mapeditions',
   chirproom: 'sciencearcade',
   printproof: 'photolab',
+  starlisten: 'skygeometry',
+  pinballyears: 'arcadechronicle',
+  firstonline: 'householdrewind',
+  cordcutbench: 'subscriptionaudit',
+  browserwars: 'webhistory',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

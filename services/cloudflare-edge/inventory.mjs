@@ -538,6 +538,7 @@ export const browserTools=new Set([
 
 export const mergedRoots=new Set([
   "/analogbench/consolechronicle",
+  "/arcadechronicle/pinballyears",
   "/atip/atippopularity",
   "/collectorcatalogue/stampshelf",
   "/datasetexplorer/opendatagraveyard",
@@ -547,6 +548,7 @@ export const mergedRoots=new Set([
   "/edge-map/colocheck",
   "/ferrycountss/seabusclock",
   "/headlinevault/oldnews-oddities",
+  "/householdrewind/firstonline",
   "/internetbills/plancost",
   "/mapeditions/torontofireplates",
   "/photolab/printproof",
@@ -555,8 +557,11 @@ export const mergedRoots=new Set([
   "/sciencearcade/chirproom",
   "/sciencearcade/labnextdoor",
   "/screencredits/unreleased",
+  "/skygeometry/starlisten",
+  "/subscriptionaudit/cordcutbench",
   "/tariffbench/applianceplate",
-  "/telecompulse/lastpayphone"
+  "/telecompulse/lastpayphone",
+  "/webhistory/browserwars"
 ]);
 
 export const originals=new Set([
@@ -647,6 +652,9 @@ export const companions=new Set([
 
 export const assets=new Set([
   "/assets/about.css",
+  "/assets/activity-commercial.mjs",
+  "/assets/activity-explorers.mjs",
+  "/assets/activity-tracker.mjs",
   "/assets/cab-broadband.png",
   "/assets/cab-broadband.svg",
   "/assets/cab-camping.png",
@@ -694,6 +702,9 @@ export const assets=new Set([
   "/assets/desk.css",
   "/assets/discover-results.js",
   "/assets/drawer-sun-1700-2025.svg",
+  "/assets/experience-marks.svg",
+  "/assets/explore.css",
+  "/assets/explore.js",
   "/assets/fact-deck.mjs",
   "/assets/facts.css",
   "/assets/facts.mjs",

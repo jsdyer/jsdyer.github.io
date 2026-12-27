@@ -45,8 +45,11 @@ export function arrange(batches,order){
   const orderBy=compare(order)
   return rows.sort((a,b)=>(order==='best'?a.slot-b.slot:0)||orderBy(a,b))
 }
+const moved = {firstonline:'/householdrewind/firstonline/', browserwars:'/webhistory/browserwars/'}
+const toolRoot = key => moved[key] || '/'+key+'/'
+
 export function filePath(key,file){
-  return (sources[key].local?'/assets/old-web/':'/'+key+'/')+file
+  return (sources[key].local?'/assets/old-web/':toolRoot(key))+file
 }
 export function search(key,data,selection){
   const {q,year,order}=selection,rows=[],limit=settings.limit
@@ -55,7 +58,7 @@ export function search(key,data,selection){
   const clip=()=>{rows.sort(sort);if(rows.length>limit)rows.length=limit}
   sources[key].search(data,match,row=>{
     if(year && row.year!==year)return
-    const dest=row.link || ('/'+key+'/'+row.hash)
+    const dest=row.link || (toolRoot(key)+row.hash)
     if(!row.title || (!row.link && !row.hash?.startsWith('#')))throw Error('Invalid archive entry')
     if(row.link && !/^https:\/\/(16colo\.rs|modland\.com|www\.oocities\.org|www\.unicode\.org|encoding\.spec\.whatwg\.org)\//.test(row.link))throw Error('Unknown destination')
     rows.push({...row,rank:row.rank||0,key,href:dest})

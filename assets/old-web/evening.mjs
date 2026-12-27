@@ -285,7 +285,7 @@ function browse(){
     button('Next stop →',()=>go((s.board+1)%all.length)),button('Meet in chat',()=>showStep(3)))
   const view=div('ev-column',strong(title),make('label','',all.length+' dated stops',pick),visit,more,
     small('Recreated from dated accounts. Some stops describe events elsewhere in Canada. The source links open outside the simulation.'))
-  if(browser)view.append(a('/browserwars/#left='+browser[2]+'&right=ie-8&feature=border-radius&prefix=1','Try '+browser[0]+' in Browser Wars →'))
+  if(browser)view.append(a('/webhistory/browserwars/#left='+browser[2]+'&right=ie-8&feature=border-radius&prefix=1','Try '+browser[0]+' in Browser Wars →'))
   return view
 }
 function chat(){

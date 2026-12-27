@@ -738,12 +738,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/browserwars",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/budgetmirror",
     "branch": "main",
     "workflows": [
@@ -1420,12 +1414,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/cordcutbench",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/corporateghosts",
@@ -2326,12 +2314,6 @@
   },
   {
     "repo": "jsdyer/fireorigin",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/firstonline",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -4601,12 +4583,6 @@
     ]
   },
   {
-    "repo": "jsdyer/pinballyears",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/pipeda-findings",
     "branch": "main",
     "workflows": [
@@ -6194,12 +6170,6 @@
   },
   {
     "repo": "jsdyer/springclock",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/starlisten",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

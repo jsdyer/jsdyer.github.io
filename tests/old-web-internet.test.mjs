@@ -1,6 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {sources} from '../assets/old-web/internet.mjs'
+import {filePath} from '../assets/old-web/engine.mjs'
+
+test('Old Web reads archived technology series directly from their new hosts', () => {
+  assert.equal(filePath('firstonline', 'data/survey.json'), '/householdrewind/firstonline/data/survey.json')
+  assert.equal(filePath('browserwars', 'data/compat.json'), '/webhistory/browserwars/data/compat.json')
+})
 
 function find(id, data, query = '', year = null) {
   const words = query.toLowerCase().split(' ')

@@ -132,7 +132,7 @@ function activity(data,y) {
   return panel('Statistics Canada  /  typical month','Who shopped online?',
     p('Of high-use households, '+v.LH+'% on dial-up and '+v.HH+'% on broadband made an online purchase. Among lower-use broadband households the figure was '+v.HL+'%.'),
     note('High use meant seven or more visits a week and over 39 hours a month across the household. The groups also differed in ways other than speed.'),
-    link('/firstonline/#view=connection&activity=buy&left=LH&right=HH&year='+y,'Compare activities in First Online →'),
+    link('/householdrewind/firstonline/#view=connection&activity=buy&left=LH&right=HH&year='+y,'Compare activities in First Online →'),
     link(buy.source,'Statistics Canada · Table '+buy.table+' ↗','ca-source'))
 }
 function local(data,{y,place},change) {
@@ -230,7 +230,7 @@ function releases(data,y) {
   const links=wrap('ca-links')
   for(const [name,date,key] of Object.values(rows)){
     const peer=key==='ie-8'?'firefox-3':'ie-8'
-    links.append(link('/browserwars/#left='+key+'&right='+peer+'&feature=border-radius&prefix=1',name))
+    links.append(link('/webhistory/browserwars/#left='+key+'&right='+peer+'&feature=border-radius&prefix=1',name))
   }
   return panel('International  /  Browser Wars','Could it draw rounded corners?',links,
     note('Try the last release listed for each browser in '+y+'. These are release dates from MDN. Canadian market share is a separate question.'),

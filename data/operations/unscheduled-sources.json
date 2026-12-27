@@ -43,10 +43,6 @@
     "status": "curated",
     "reason": "Company announcements and filings require review to separate renames, changes of control and completed deals."
   },
-  "browserwars": {
-    "status": "edition",
-    "reason": "A fixed edition of MDN browser compatibility data paired with manually designed illustrations of selected CSS properties."
-  },
   "businesssurvival": {
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
@@ -183,10 +179,6 @@
     "status": "edition",
     "reason": "Fixed National Fire Information Database edition. Reconcile source totals and review jurisdiction coverage before adopting an update."
   },
-  "firstonline": {
-    "status": "edition",
-    "reason": "Fixed Statistics Canada tables for the 2003 Adult Literacy and Life Skills Survey, 2001–2003 household connection types and earlier home access comparisons."
-  },
   "foodlabledger": {
     "status": "edition",
     "reason": "Six CFIA monitoring files plus six authenticity files and the food fraud report for 2024–25. Review commodity definitions, sample IDs and published totals before changing editions."
@@ -319,10 +311,6 @@
     "status": "curated",
     "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
   },
-  "pinballyears": {
-    "status": "curated",
-    "reason": "Selected collection listings document machines and their release years. They make no claim about current playability. Local CSV files stay in the browser."
-  },
   "plaskettplates": {
     "status": "edition",
     "reason": "A fixed transcription of plates in Tables 1 and A2 of the 2025 study. Verify line identifications and phases against the paper on revision."
@@ -418,10 +406,6 @@
   "springclock": {
     "status": "edition",
     "reason": "Archived PlantWatch, FrogWatch and IceWatch editions closed August 31, 2026. Seasonal comparisons use saved records."
-  },
-  "starlisten": {
-    "status": "edition",
-    "reason": "The observation tables, radio event files and study definitions are tied to the 2019 Breakthrough Listen release."
   },
   "stationkit": {
     "status": "live",

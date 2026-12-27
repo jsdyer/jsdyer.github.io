@@ -32,7 +32,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | airpair | - | Open-Meteo, Environment and Climate Change Canada (MSC GeoMet) | Optional forecasts and ERA5 wind at a public monitor. Check AQHI requests observations and forecasts by public reporting area from aqhi-observations-realtime and aqhi-forecasts-realtime. The place list, NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
 | analogbench | - | - | The guide matches tape formats, console revisions and signal paths. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
-| arcadechronicle | - | - | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. |
+| arcadechronicle | - | - | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. Pinball Years uses curated lists or a local CSV. |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
@@ -63,7 +63,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | civiclookup | - | Open North Represent | Representative search |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | commonslens | - | Wikimedia Commons | Media search |
-| cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
 | decadebox | - | - | Looks up the day in a saved Canadian edition and runs a dial-up transfer estimate locally. |
@@ -139,7 +138,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | parkingtimeline | - | - | Saved sign and street files with local schedule and image processing. |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
-| pinballyears | - | - | Curated collection lists and an optional local CSV power the timeline and quiz. No Pinball Map connection. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | plaskettplates | - | - | Compares the published plate table with a trial orbital period in the browser. |
@@ -182,6 +180,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | sliptoline | - | - | Saved 2025 directions with links to CRA instructions and benefit calendars. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
 | streamatlas | - | Radio Browser | Station search |
+| subscriptionaudit | - | - | Subscription lists and TV bundle previews stay in the browser, including switching costs. |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs and EV schedules stay in the browser. |
@@ -196,7 +195,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | unexplainedfiles | - | - | The case files, timelines and comparisons use a reviewed set of Canadian records. Source documents open on request. |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. Madrid and Oslo use saved AEMET and MET Norway readings and a separate check status for each source. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
-| webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. |
+| webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. Browser Wars uses saved compatibility tables. |
 | welllayers | - | Ontario well records | Well logs |
 | whichbin | - | - | Saved Toronto item catalogue and local label recognition. |
 | wikitrails | - | Wikipedia | Article search |

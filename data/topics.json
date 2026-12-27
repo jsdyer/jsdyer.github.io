@@ -209,10 +209,11 @@
         "example": "plancost/internet-promotion/"
       },
       {
-        "tool": "cordcutbench",
+        "tool": "subscriptionaudit",
         "label": "What if you kept the sports channels all year?",
         "help": "Start with the six-month sports pass. Turn on the other six months and check the annual comparison again. Use the month-by-month bills to find the $120 switching charge.",
-        "preview": "cordcutbench"
+        "preview": "cordcutbench",
+        "example": "cordcutbench/"
       },
       {
         "tool": "routearchaeologist",
@@ -3203,17 +3204,19 @@
         "fact": "exchanges-coasts"
       },
       {
-        "tool": "firstonline",
+        "tool": "householdrewind",
         "preview": "faxmap",
         "label": "Where did fax machines beat cellphones in 2003?",
         "help": "Guess the more popular device in Nunavut. Colour the map with your guesses or switch to bank machines and calculators.",
-        "selection": "#map=NU&pair=fax-mobile&mode=all"
+        "selection": "#map=NU&pair=fax-mobile&mode=all",
+        "example": "firstonline/"
       },
       {
-        "tool": "firstonline",
+        "tool": "householdrewind",
         "label": "Where did more Internet users save music in 2003, Nova Scotia or BC?",
         "help": "Compare the share of Internet users who obtained or saved music in a typical month. Switch to email to see how the comparison changes.",
-        "selection": "#activity=music&left=NS&right=BC"
+        "selection": "#activity=music&left=NS&right=BC",
+        "example": "firstonline/"
       },
       {
         "tool": "bbsatlas",
@@ -3331,13 +3334,14 @@
         "preview": "achievementatlas"
       },
       {
-        "tool": "pinballyears",
+        "tool": "arcadechronicle",
         "label": "Can you date a pinball machine?",
         "help": "Pick a decade and a manufacturer. Compare the dates of machines in the collection before testing your memory.",
         "field_note": {
           "slug": "fredericton-flippins-trackball",
           "label": "Which Atari trackball fills a gap in Fredericton’s pinball years?"
-        }
+        },
+        "example": "pinballyears/"
       },
       {
         "tool": "analogbench",
@@ -4056,18 +4060,20 @@
         "preview": "nightfinder"
       },
       {
-        "tool": "starlisten",
+        "tool": "skygeometry",
         "preview": "birthdayradio",
         "label": "Would a reply from Vega reach you by your 50th birthday?",
         "help": "Send an imaginary birthday message. Watch the signal travel at light speed, change the age and find the targets close enough for a reply.",
-        "selection": "#radio=50&target=HIP91262&view=answer"
+        "selection": "#radio=50&target=HIP91262&view=answer",
+        "example": "starlisten/"
       },
       {
-        "tool": "starlisten",
+        "tool": "skygeometry",
         "label": "Where do the 64 radio event groups for HIP105932 fall?",
         "help": "Choose a frequency bar to see its group numbers. Check the telescope before comparing two observations. The study found no candidates after interference screening.",
         "selection": "#record=HIP105932",
-        "preview": "starlisten"
+        "preview": "starlisten",
+        "example": "starlisten/"
       },
       {
         "tool": "sparecycles",
@@ -5118,10 +5124,11 @@
         "preview": "protocol-cabinet"
       },
       {
-        "tool": "browserwars",
+        "tool": "webhistory",
         "label": "Why did the same button look round in Firefox and square in Internet Explorer?",
         "help": "Compare Firefox 3 and Internet Explorer 8. Switch off vendor prefixes and watch what happens to the Firefox button. The previews illustrate support in a modern browser.",
-        "selection": "#left=firefox-3&right=ie-8&feature=border-radius&prefix=1"
+        "selection": "#left=firefox-3&right=ie-8&feature=border-radius&prefix=1",
+        "example": "browserwars/"
       },
       {
         "tool": "pluginera",
@@ -6102,25 +6109,28 @@
         "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24"
       },
       {
-        "tool": "browserwars",
+        "tool": "webhistory",
         "preview": "guestbook",
         "label": "Could your old browser draw this guestbook button?",
         "help": "Try a text shadow on a 2003 Mac browser and a 2011 Windows browser. Add rounded corners or a tilt and find the first month both could draw the design.",
-        "selection": "#button=shadow&view=answer"
+        "selection": "#button=shadow&view=answer",
+        "example": "browserwars/"
       },
       {
-        "tool": "browserwars",
+        "tool": "webhistory",
         "label": "Why did the same button look round in Firefox and square in Internet Explorer?",
         "help": "Compare Firefox 3 and Internet Explorer 8. Switch off vendor prefixes and watch what happens to the Firefox button. The previews illustrate support in a modern browser.",
         "selection": "#left=firefox-3&right=ie-8&feature=border-radius&prefix=1",
-        "preview": "browserwars"
+        "preview": "browserwars",
+        "example": "browserwars/"
       },
       {
-        "tool": "firstonline",
+        "tool": "householdrewind",
         "label": "Where did more Internet users save music in 2003, Nova Scotia or BC?",
         "help": "Compare the share of Internet users who obtained or saved music in a typical month. Switch to email to see how the comparison changes.",
         "selection": "#activity=music&left=NS&right=BC",
-        "preview": "firstonline"
+        "preview": "firstonline",
+        "example": "firstonline/"
       },
       {
         "tool": "dotcomledger",
@@ -6207,16 +6217,18 @@
         "selection": "#queue=pc&speed=56&eff=100&edition=2026-12-24"
       },
       {
-        "tool": "browserwars",
+        "tool": "webhistory",
         "label": "When did Opera need a prefix again?",
         "help": "Start in July 2013 with prefixes turned off. Compare Opera 12.1 and 15, then go to the next change to find when plain CSS transforms worked again.",
-        "selection": "#left=opera-12.1&right=opera-15&feature=transform&prefix=0&month=2013-07&view=history"
+        "selection": "#left=opera-12.1&right=opera-15&feature=transform&prefix=0&month=2013-07&view=history",
+        "example": "browserwars/"
       },
       {
-        "tool": "firstonline",
+        "tool": "householdrewind",
         "label": "Did broadband households shop online more often?",
         "help": "Compare frequent dial-up users with less frequent high-speed users in 2003. Select Both high use to hold usage intensity constant and see how the comparison changes.",
-        "selection": "#view=connection&activity=buy&left=LH&right=HL&year=2003"
+        "selection": "#view=connection&activity=buy&left=LH&right=HL&year=2003",
+        "example": "firstonline/"
       },
       {
         "tool": "dotcomledger",
@@ -7016,7 +7028,7 @@
         }
       },
       {
-        "tool": "firstonline",
+        "tool": "householdrewind",
         "label": "Cellphones beat fax machines in every province in 2003. In how many territories did fax use lead?",
         "selection": "#map=NU&pair=fax-mobile&mode=all",
         "help": "All three territories. In Nunavut, 46.4% reported using a fax in a typical month and 16.5% used a cellphone. Respondents aged 16–65 could report both. Pick another tile to check Yukon or the Northwest Territories.",
@@ -7032,7 +7044,8 @@
           "download": "Device use by region",
           "url": "https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/tbl/tbl6-eng.htm",
           "link": "Reveal Canada in First Online"
-        }
+        },
+        "example": "firstonline/"
       },
       {
         "tool": "mintmarks",
@@ -7054,7 +7067,7 @@
         }
       },
       {
-        "tool": "starlisten",
+        "tool": "skygeometry",
         "label": "Send a radio message to Vega at birth. If someone replied instantly, how old would you be when the reply reached Earth?",
         "selection": "#radio=50&target=HIP91262&view=answer",
         "help": "About 50.6 years old. The study lists Vega at 7.75 parsecs, about 25.3 light-years each way. A reply would miss your 50th birthday by about seven months. This is a simulation using a telescope catalogue.",
@@ -7070,7 +7083,8 @@
           "download": "Target tables (PDF)",
           "url": "https://seti.berkeley.edu/listen2019/listen2019_tables.pdf#page=35",
           "link": "Replay the signal in Star Listen"
-        }
+        },
+        "example": "starlisten/"
       },
       {
         "tool": "tenancyclock",
@@ -7207,7 +7221,7 @@
         }
       },
       {
-        "tool": "browserwars",
+        "tool": "webhistory",
         "label": "Which browser could put a shadow behind the letters on a guestbook button with the standard text-shadow rule?",
         "selection": "#button=shadow&view=answer",
         "help": "Safari 1.1 understood the rule in 2003. Internet Explorer 9 still didn’t in 2011. Microsoft added support in IE 10 in 2012. The demo draws the difference in your current browser.",
@@ -7223,7 +7237,8 @@
           "download": "Support history",
           "url": "https://github.com/mdn/browser-compat-data/blob/v8.1.14/css/properties/text-shadow.json",
           "link": "Restyle the guestbook in Browser Wars"
-        }
+        },
+        "example": "browserwars/"
       },
       {
         "tool": "wordtimeline",
