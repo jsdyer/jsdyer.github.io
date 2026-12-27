@@ -1,83 +1,96 @@
 {
-  "checked": "2026-12-27T03:32:16Z",
+  "checked": "2026-12-27T07:26:58Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-27T03:32:16Z",
+      "ok": "2026-12-27T07:26:58Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ae66630a3a17b8691e",
+      "tool": "dockdiary",
+      "when": "2026-12-27T06:51:19Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Queen St W / John St went from 22 to 0 available bikes",
+      "detail": "Dec 27 at 00:55 EST · 22 bikes, 1 return spaces. Dec 27 at 01:51 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=14971ec1c8aa07165b67710a2afb84c2#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-27T07:26:58Z"
+    },
     {
       "id": "item-0dbfb2e6c3c2a2579d",
       "tool": "borderpulse",
       "when": "2026-12-27T00:05:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 223 reported a 30-minute traveller wait",
-      "detail": "At 2026-12-26 19:05 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 47 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-26 19:05 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 87 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-223&day=2026-12-26#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -4817,6 +4830,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-f441ef6ea8ffa20296",
+      "tool": "dockdiary",
+      "when": "2026-11-29T23:49:26Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · 14th & Ontario went from 0 to 10 available bikes",
+      "detail": "Nov 29 at 15:51 MST · 0 bikes, 16 return spaces. Nov 29 at 16:49 MST · 10 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=521c2122c791ed038168c3b8ff24061b#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
+    {
       "id": "item-3de43f206394595ee8",
       "tool": "borderpulse",
       "when": "2026-11-29T20:40:00Z",
@@ -4828,19 +4854,6 @@
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f441ef6ea8ffa20296",
-      "tool": "dockdiary",
-      "when": "2026-11-29T14:51:21Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Robson & Granville went from 0 to 12 available bikes",
-      "detail": "Nov 29 at 06:49 MST · 0 bikes, 24 return spaces. Nov 29 at 07:51 MST · 12 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=6ddeafa873279951630a00191333c45d#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-07T03:31:57Z"
     },
     {
       "id": "item-d76a58ce645818c83f",
@@ -4975,6 +4988,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-27",
+      "title": "Geminid Meteors over the Mangyu Waterfall",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+      "credit": "Luo Hongyang",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg"
+    },
+    {
       "date": "2026-12-26",
       "title": "Starry Night by Jean-François Millet",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
@@ -5077,14 +5098,6 @@
       "credit": "Yaguang Wan",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "Geminid Meteors over MAGIC Telescopes",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-      "credit": "Marcin Rosadziński",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg"
     }
   ]
 }
