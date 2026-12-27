@@ -22115,7 +22115,8 @@
       "path": "records/",
       "title": "Website tasks tested with JavaScript off",
       "additional_paths": [
-        "modem-pool/"
+        "modem-pool/",
+        "pocket-freenet/"
       ]
     },
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
