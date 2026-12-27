@@ -311,3 +311,52 @@ The About page lives in `about/index.html` and `assets/about.css`. Preserve its
 section IDs when editing, especially the commitments, counting and diagnostics
 links used across tools. FunApps links are ordinary outbound links. Keep game
 assets and scripts on the destination site and verify any new game link there.
+
+### Product totals and optional traffic sections
+
+The listed tool owns the total. Its existing counter covers the main section,
+including every page without a more specific assignment. A page load sends
+one approved ID, even when an old URL redirects to a nested page. An embedded
+frame or an in-page tab change does not add a second pageview. The admin tool
+rankings and Data Drawer group those counts when you read a report. Expand the
+section count for the split or choose **Individual sections** to compare and
+export the underlying counters. The Community Directory remains a site page
+and Doctor Compass retains its separate tool counter.
+
+A merged tool keeps its existing ID and its parent in `data/unlisted-tools.json`.
+Do not register the same path a second time. To split an ordinary tool, add an
+entry to `data/traffic-sections.json`. No repository or extra catalogue entry
+is needed. This illustrative configuration would give one part of Border Pulse
+a separate count.
+
+```json
+[
+  {
+    "parent": "borderpulse",
+    "id": "border-daily",
+    "title": "Daily crossings",
+    "path": "crossings/daily/"
+  }
+]
+```
+
+Use a unique, stable lowercase ID and a relative directory ending in a slash.
+The match covers that directory and its descendants. Overlaps, private tools,
+install-only projects, and visitor-provided query strings are excluded. Keep the
+standard shared include on the section pages. Do not send a second counter or
+attach a visitor's URL. Leave the registry empty for ordinary single-section tools.
+
+Run `python3 scripts/sync_operations.py`, build the site and run the integration
+checks. For any new ID, publish the generated visitor Worker through the usual
+deployment and receipt process before exposing the route. Confirm the deployed
+allowlist with `python3 scripts/check_live_registry.py`. In a browser with a
+mock counter bridge, check one main page, the section and a neighbouring path.
+Confirm that tool and section views give the same total for each traffic filter.
+
+Grouping does not rewrite history. A merged ID contributes its earlier counts
+to the current product. A newly instrumented section can only be separated from
+the day its own counter starts. Keep past IDs stable. Do not attribute old main
+traffic to newly named sections. Saved comparisons require matching observation
+windows. Distinct addresses, active dates and separate peak counts cannot be
+added. A dash means the value is unavailable. Hourly peaks can be recomputed
+when the full minute counts for each active section are present.

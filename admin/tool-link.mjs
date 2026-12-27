@@ -8,7 +8,7 @@ export function measuredFeatures(catalog, entries) {
   const parents = new Map(catalog.map(t => [t.id, t]));
   return entries.filter(t => !parents.has(t.id) && (directoryFeature(t) ||
     parents.get(t.parent)?.access === 'browser')).map(t => ({
-    ...t, access: 'browser', url: '/' + t.parent + '/' + t.id + '/',
+    ...t, access: 'browser', url: '/' + t.parent + '/' + (t.path || t.id + '/'),
     genre: directoryFeature(t) ? 'Maps, trails & history' : parents.get(t.parent).genre,
   }));
 }
@@ -17,7 +17,7 @@ export function measuredFeatures(catalog, entries) {
 // are site traffic, even when their paths contain familiar tool names.
 export function featurePaths(catalog) {
   const ids = new Set(catalog.filter(t => t.access === 'browser').map(t => t.id));
-  return new Map(catalog.filter(t => t.access === 'browser' && t.parent &&
+  return new Map(catalog.filter(t => t.access === 'browser' && t.parent && !t.path &&
     (directoryFeature(t) || ids.has(t.parent))).map(t => [t.parent + '/' + t.id, t.id]));
 }
 
@@ -37,7 +37,9 @@ export function catalogueLink(tool, fallback) {
   const id = tool.id;
   const path = tool.url ?? "/" + id + "/";
   const merged = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.parent || '') &&
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && path === '/' + tool.parent + '/' + id + '/';
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) &&
+    (path === '/' + tool.parent + '/' + id + '/' ||
+     /^(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+$/.test(tool.path || '') && path === '/' + tool.parent + '/' + tool.path);
   if (!merged && !/^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) return tool.title;
   const link = document.createElement("a");
   link.textContent = tool.title;

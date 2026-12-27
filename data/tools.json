@@ -6522,7 +6522,7 @@
   {
     "id": "ferrycountss",
     "title": "Ferry Counts",
-    "description": "Compare hourly passenger patterns on Halifax ferries and Vancouver’s SeaBus, then check scheduled SeaBus crossings and gaps between sailings.",
+    "description": "Compare Halifax and Vancouver ferry crowds by hour. Pick an Alderney ferry window for the sights or check SeaBus sailing times.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -6542,7 +6542,16 @@
       "GTFS",
       "timetable",
       "Waterfront",
-      "Lonsdale Quay"
+      "Lonsdale Quay",
+      "Ferry Window",
+      "ferrywindow",
+      "Dartmouth",
+      "landmarks",
+      "offline",
+      "video subtitles",
+      "harbour",
+      "GPS",
+      "SRT"
     ],
     "icon": "route",
     "url": "/ferrycountss/",
@@ -6551,7 +6560,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Halifax Transit supplies dated boarding counts. TransLink publishes seasonal SeaBus averages and a separate timetable for both directions.",
+      "detail": "Halifax Transit reports boardings and crossing times. Local archives document harbour sights. TransLink publishes SeaBus averages and schedules.",
       "cadence": "Weekly Halifax · Monthly SeaBus passenger profiles · Daily SeaBus timetable",
       "probes": [
         {
@@ -6626,7 +6635,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates."
+      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates. Choose Alderney and try **From Halifax** or **From Dartmouth** to see the harbour through a ferry window. Switch sides to spot Georges Island and compare the morning and afternoon boardings for that direction."
     },
     "task_label": "Halifax and Vancouver Ferry Passenger Counts",
     "use_cases": [
@@ -6657,6 +6666,10 @@
       {
         "title": "Waterfront to Lonsdale Quay SeaBus Schedule",
         "path": "seabusclock/waterfront-to-lonsdale-quay.html"
+      },
+      {
+        "title": "Halifax–Dartmouth ferry window guide and subtitles",
+        "path": "ferrywindow/"
       }
     ]
   },
@@ -16298,14 +16311,30 @@
   {
     "id": "formatshift",
     "title": "Format Shift",
-    "description": "Trace an album through vinyl, tape, disc and digital editions with MusicBrainz metadata.",
+    "description": "Compare vinyl, tape, CD and digital editions of an album. See how many cassettes and 8-tracks Canadian factories made in its release month.",
     "category": "media",
     "tags": [
       "music",
       "formats",
       "vinyl",
       "discography",
-      "archives"
+      "archives",
+      "Tape Change",
+      "tapechange",
+      "1970s",
+      "1980s",
+      "8 track",
+      "Statistics Canada",
+      "records",
+      "manufacturing",
+      "cassette",
+      "calendar",
+      "cassette vs 8-track",
+      "music quiz",
+      "net shipments",
+      "8-track",
+      "Canadian manufacturing",
+      "tape deck"
     ],
     "icon": "film",
     "url": "/formatshift/",
@@ -16314,7 +16343,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "MusicBrainz release metadata, with a retained edition selection and on-demand artist and release searches.",
+      "detail": "MusicBrainz editions and on-demand searches, plus Statistics Canada’s monthly tape production and net shipments for 1978–1988.",
       "probes": [
         {
           "label": "Opening album comparison captured",
@@ -16332,14 +16361,28 @@
           "precision": "minute",
           "value": "2026-11-23 06:10 UTC",
           "count": 8
+        },
+        {
+          "label": "Tape Change source checked",
+          "url": "https://coolcode.ca/formatshift/tapechange/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any artist name, choose the matching MusicBrainz artist, and load additional pages as needed. You can also paste a **release** or **release-group** UUID or MusicBrainz link. A release is one edition; a release group joins editions of the same album. Format filters, date filters, a decade chart and two-edition comparison work on the records loaded into the page. Counts describe recorded editions, not sales, popularity, availability or the entire music industry. The opening view contains eight real selected Rush *Moving Pictures* editions, with capture time and source links. They are selected records rather than a complete discography. Fetch all album editions or search another artist to expand. **Save receipt** exports the current collection; **Import receipt** opens that JSON locally; **Export visible CSV** exports the filtered view. Imported files never leave the browser. Source failures preserve the current collection. The owner can also run the **Music metadata · Collect a receipt** workflow for any artist, release group or release UUID, then import its downloadable JSON. **Expand or customize:** edit `web/config.json`: `presets` changes example artists, `opening.releaseIds` changes retained editions, `opening.title` and `opening.releaseGroupId` describe that selection, and `pageSize` / `maxLoadedReleases` control browsing. Commit an edit to `web/config.json` on `main` and the Pages workflow automatically fetches the configured opening editions, records a successful API receipt in `web/data/opening.json`, and publishes it. A source failure keeps the last good receipt. You can also run `python3 scripts/collect.py` locally, review the JSON and commit it. New entries require no UI source changes. `apiBase` can point to the optional identified server adapter documented below. No MusicBrainz account or API key is needed for public reads; the hosted API's free use is for noncommercial applications."
+      "note": "Choose an edition month to see how many cassettes and 8-tracks Canadian factories made that month. Open Tape Change to compare net shipments, play the tape deck or find the months when the two measures had different leaders. The counts cover all recorded music tapes made in Canada. They tell you nothing about how many copies of a particular album sold. Search any artist name, choose the matching MusicBrainz artist, and load additional pages as needed. You can also paste a **release** or **release-group** UUID or MusicBrainz link. A release is one edition; a release group joins editions of the same album. Format filters, date filters, a decade chart and two-edition comparison work on the records loaded into the page. Counts describe recorded editions, not sales, popularity, availability or the entire music industry. The opening view contains eight real selected Rush *Moving Pictures* editions, with capture time and source links. They are selected records rather than a complete discography. Fetch all album editions or search another artist to expand. **Save receipt** exports the current collection; **Import receipt** opens that JSON locally; **Export visible CSV** exports the filtered view. Imported files never leave the browser. Source failures preserve the current collection. The owner can also run the **Music metadata · Collect a receipt** workflow for any artist, release group or release UUID, then import its downloadable JSON. **Expand or customize:** edit `web/config.json`: `presets` changes example artists, `opening.releaseIds` changes retained editions, `opening.title` and `opening.releaseGroupId` describe that selection, and `pageSize` / `maxLoadedReleases` control browsing. Commit an edit to `web/config.json` on `main` and the Pages workflow automatically fetches the configured opening editions, records a successful API receipt in `web/data/opening.json`, and publishes it. A source failure keeps the last good receipt. You can also run `python3 scripts/collect.py` locally, review the JSON and commit it. New entries require no UI source changes. `apiBase` can point to the optional identified server adapter documented below. No MusicBrainz account or API key is needed for public reads; the hosted API's free use is for noncommercial applications."
     },
-    "task_label": "Music Album Formats and Edition History"
+    "task_label": "Music Album Formats and Edition History",
+    "use_cases": [
+      {
+        "title": "How often did cassettes and eight-tracks split the lead?",
+        "path": "tapechange/"
+      }
+    ]
   },
   {
     "id": "malwarelineage",
@@ -32092,7 +32135,7 @@
   {
     "id": "webhistory",
     "title": "Web History",
-    "description": "Compare page sizes, JavaScript, HTTPS and browser support over time. Try dial-up speeds or play the Browser Wars guestbook quiz.",
+    "description": "Compare page sizes and browser support over time. Try dial-up speeds, play Browser Wars or find when HTML5 overtook Flash in an archive of games.",
     "category": "explorers",
     "tags": [
       "web history",
@@ -32138,7 +32181,18 @@
       "retro web",
       "CSS quiz",
       "browser compatibility",
-      "guestbook quiz"
+      "guestbook quiz",
+      "Plugin Era",
+      "pluginera",
+      "Flashpoint",
+      "Flash games",
+      "HTML5",
+      "Shockwave",
+      "Java applets",
+      "Newgrounds",
+      "Kongregate",
+      "Internet history",
+      "browser plug-ins"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/webhistory/",
@@ -32147,7 +32201,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN.",
+      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026.",
       "cadence": "Historical edition",
       "probes": [
         {
@@ -32175,12 +32229,16 @@
     "sync_manifest": true,
     "task_label": "Explore how the web grew at different connection speeds",
     "readme": {
-      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. The sample of sites changes over time."
+      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. The sample of sites changes over time."
     },
     "use_cases": [
       {
         "title": "Could your old browser draw this guestbook button?",
         "path": "browserwars/"
+      },
+      {
+        "title": "Compare Flash, Java and HTML5 Titles in the Flashpoint Archive",
+        "path": "pluginera/"
       }
     ]
   },
@@ -37037,56 +37095,6 @@
     }
   },
   {
-    "id": "tapechange",
-    "title": "Tape Change",
-    "description": "Cassettes or 8-tracks? Spot when the two factory measures disagree.",
-    "category": "media",
-    "tags": [
-      "music",
-      "1970s",
-      "1980s",
-      "8 track",
-      "Statistics Canada",
-      "records",
-      "manufacturing",
-      "cassette",
-      "calendar",
-      "cassette vs 8-track",
-      "music quiz",
-      "net shipments"
-    ],
-    "icon": "cassette-tape",
-    "url": "/tapechange/",
-    "source": "https://github.com/jsdyer/tapechange",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Statistics Canada table 16-10-0069-01 reports production and net shipments in thousands, 1978–1988.",
-      "probes": [
-        {
-          "label": "Source checked",
-          "url": "https://coolcode.ca/tapechange/series.json",
-          "path": [
-            "checked"
-          ],
-          "value": "2026-12-24"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Tap the two months with different winners. Read the top stripe for production and the bottom one for net shipments. Open Calendar to check November 1979 and January 1980 against all 93 months with complete figures. The 39 other months have confidential values."
-    },
-    "task_label": "How often did cassettes and eight-tracks split the lead?",
-    "dataset": {
-      "title": "Canadian production and net shipments of recorded tapes, 1978–88",
-      "section": "sources",
-      "file": "series.csv",
-      "format": "CSV"
-    }
-  },
-  {
     "id": "cashortap",
     "title": "Cash or Tap",
     "description": "Guess how often Canadians paid cash, compare two survey years or try your own checkouts.",
@@ -37237,42 +37245,6 @@
     "dataset": {
       "title": "Winamp skin titles, archive dates and selected colour counts",
       "file": "data/skins.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "pluginera",
-    "title": "Plugin Era",
-    "description": "Compare Flash, Java and HTML5 by release year or publisher. Trace how new records and revised dates changed the Flashpoint archive.",
-    "category": "media",
-    "tags": [
-      "Flashpoint",
-      "Flash games",
-      "HTML5",
-      "Shockwave",
-      "Java applets",
-      "Newgrounds",
-      "Kongregate",
-      "Internet history",
-      "browser plug-ins"
-    ],
-    "icon": "gamepad-2",
-    "url": "/pluginera/",
-    "source": "https://github.com/jsdyer/pluginera",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Flashpoint Archive database snapshots from March 2024 and December 2026, grouped by release year, platform and selected publisher labels."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Choose Flash and 2007 in the arcade library. The later edition has 699 more matching records. Of those entering the chart, 473 already had an ID but lacked a usable year. Follow the other changes to reconstruct both totals."
-    },
-    "task_label": "Compare Flash, Java and HTML5 Titles in the Flashpoint Archive",
-    "dataset": {
-      "title": "Flashpoint platform and publisher counts by release year for two archive editions",
-      "file": "data/catalogue.json",
       "format": "JSON"
     }
   },
@@ -37854,39 +37826,6 @@
       }
     ],
     "install_name": "Blink Log and Hum Hunt recorders"
-  },
-  {
-    "id": "ferrywindow",
-    "title": "Ferry Window",
-    "description": "Pick a side of the Alderney ferry to spot Halifax Harbour landmarks. Follow along offline or make subtitles for your crossing video.",
-    "category": "places",
-    "tags": [
-      "Halifax",
-      "Dartmouth",
-      "Alderney",
-      "ferry",
-      "Nova Scotia",
-      "landmarks",
-      "offline",
-      "video subtitles",
-      "harbour",
-      "GPS",
-      "SRT"
-    ],
-    "icon": "anchor",
-    "url": "/ferrywindow/",
-    "source": "https://github.com/jsdyer/ferrywindow",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Halifax Transit supplies the route endpoints and scheduled duration. Local museums, Parks Canada and waterfront groups document the sights."
-    },
-    "task_label": "Halifax–Dartmouth ferry window guide and subtitles",
-    "sync_manifest": true,
-    "readme": {
-      "note": "Leave Halifax and choose the right window. Select Georges Island to find out what lies beneath the hill. On the return trip, switch to the left window to see the same shore in reverse. Enter your full crossing video’s length to make subtitles, then adjust the cue times to match the footage."
-    }
   },
   {
     "id": "thatone",

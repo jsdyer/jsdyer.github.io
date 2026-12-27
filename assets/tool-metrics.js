@@ -21,7 +21,14 @@
   const named = typeof page === 'string' && /^[a-f0-9]{16}$/.test(page);
   const hub = home || routes.sections.includes(section) || named;
   if (!hub && !routes.tools.includes(section) && !Object.hasOwn(routes.merged || {}, section)) return;
-  const tool = hub ? 'site' : section;
+  // Resolve one pre-registered ID on load. Tab changes and embedded views
+  // never generate another pageview. No URL, query or fragment is sent.
+  const paths = routes.extra?.[parent];
+  const relative = location.pathname.slice(parent.length + 2);
+  const extra = !hub && parent === section && Array.isArray(paths)
+    ? paths.find(([prefix]) => relative.startsWith(prefix) || relative + '/' === prefix)
+    : null;
+  const tool = hub ? 'site' : extra ? extra[1] : section;
   if (document.querySelector('html[data-coolcode-redirect], meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
 
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
@@ -56,7 +63,7 @@
   document.body.appendChild(frame);
   send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
   if (tool !== 'site') window.coolcodeSuggestionEvent = event => {
-    if (event?.type === 'suggestion' && event.tool === tool && event.target !== tool &&
+    if (event?.type === 'suggestion' && event.tool === section && event.target !== tool && event.target !== section &&
         (routes.tools.includes(event.target) || Object.hasOwn(routes.merged || {}, event.target)) &&
         ['show','follow'].includes(event.kind))
       send({type:'suggestion', tool, target:event.target, kind:event.kind});

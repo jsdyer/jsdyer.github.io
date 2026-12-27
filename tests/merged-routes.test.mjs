@@ -30,18 +30,22 @@ const expected = {
   firstonline: 'householdrewind',
   cordcutbench: 'subscriptionaudit',
   browserwars: 'webhistory',
+  pluginera: 'webhistory',
+  tapechange: 'formatshift',
+  ferrywindow: 'ferrycountss',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))
   .filter(t => t.parent).map(t => [t.id, t.parent]));
 const counter = new Script(read('assets/tool-metrics.js').replace('/*COUNT_ROUTES*/null',
-  JSON.stringify({tools, merged, sections:['about','directory']})));
+  JSON.stringify({tools, merged, sections:['about','directory'],
+    extra:{borderpulse:[['crossings/daily/','border-daily'],['queues/','border-queues']]}})));
 
 // Exercise the same page twice, including a slow counter bridge that fires load twice.
-function open(path, {redirect = false, privacy = {}} = {}) {
+function open(path, {redirect = false, privacy = {}, embedded=false} = {}) {
   const frames = [], events = [];
   const window = {sessionStorage:{getItem:() => null}};
-  window.top = window;
+  window.top = embedded ? {} : window;
   const document = {
     querySelector: selector => redirect && selector.includes('html[data-coolcode-redirect]') ? {} : null,
     body: {appendChild(frame) { frames.push(frame); }},
@@ -90,3 +94,19 @@ for (const [id, parent] of Object.entries(expected)) {
     assert.deepEqual(open(nested, {privacy:{doNotTrack:'1'}}), []);
   });
 }
+
+test('a listed tool can split named subdirectories without a merger or second hit', () => {
+  for (const [path,tool] of [
+    ['/borderpulse/', 'borderpulse'],
+    ['/borderpulse/crossings/daily/?city=private#detail', 'border-daily'],
+    ['/borderpulse/crossings/daily/index.html', 'border-daily'],
+    ['/borderpulse/crossings/daily-other/', 'borderpulse'],
+    ['/borderpulse/?path=queues/#queues/', 'borderpulse'],
+    ['/borderpulse/queues', 'border-queues'],
+    ['/borderpulse/queues/one/', 'border-queues'],
+    ['/webhistory/queues/', 'webhistory'],
+  ]) assert.deepEqual(open(path), [{type:'pageview',tool}], path);
+  assert.deepEqual(open('/borderpulse/queues/', {embedded:true}), []);
+  assert.deepEqual(open('/borderpulse/queues/', {privacy:{globalPrivacyControl:true}}), []);
+  assert.deepEqual(open('/border-queues/'), []);
+});

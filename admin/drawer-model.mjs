@@ -1,3 +1,4 @@
+import {productViews} from './traffic-sections.mjs';
 // Only reduce aggregate counts and public catalogue fields. Never retain the
 // underlying owner report, request metadata, experiment IDs or visitor estimates.
 import {repoFromSource} from './interest.mjs';
@@ -85,13 +86,14 @@ export function website(report, catalog) {
   const complete = timeline.filter(row=>!row.partial);
   const cumulative = running(timeline);
   const high = peak(complete);
-  const browser = catalog.filter(t => t.access==='browser');
-  const byTool = browser.map(t => ({value:views.get(t.id) ?? 0})).sort(orderByCount);
+  const {tools:products,values:totals}=productViews(catalog,views);
+  const browser = products.filter(t => t.access==='browser');
+  const byTool = browser.map(t => ({value:totals.get(t.id) ?? 0})).sort(orderByCount);
   const matched = sum(byTool);
   const active = byTool.filter(r=>r.value>0).length;
   const shares = running(byTool);
   const half = matched && shares.findIndex(r => r.value >= matched/2) + 1;
-  const groupViews = grouped(browser, subject, t => views.get(t.id) ?? 0);
+  const groupViews = grouped(browser, subject, t => totals.get(t.id) ?? 0);
   const lead = groupViews[0];
   const period = start+' to '+through+' UTC';
   const counter = !f && balances(report) ? [report.lifetime.views,'All-time views'] : [sum(timeline.slice(0,-1)),'Before today'];
@@ -123,6 +125,7 @@ export function website(report, catalog) {
 function orderByCount(a,b) {return b.value-a.value;}
 
 export function catalogue(catalog) {
+  catalog=catalog.filter(t=>!t.parent);
   const browser = catalog.filter(t=>t.access==='browser');
   const install = catalog.filter(t=>t.access==='install');
   const repos = grouped(catalog.map(t=>repoFromSource(t.source)?.toLowerCase()).filter(Boolean), name=>name);

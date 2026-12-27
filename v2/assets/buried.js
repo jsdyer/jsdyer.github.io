@@ -94,7 +94,7 @@
       byId('source').textContent = source + ' ↗';
       byId('source').href = url;
       byId('open').textContent = 'Explore ' + title + ' →';
-      byId('open').href = 'https://coolcode.ca/' + (slug === 'lastpayphone' ? 'telecompulse/' : '') + slug + '/' + hash;
+      byId('open').href = 'https://coolcode.ca/' + ({lastpayphone:'telecompulse/',tapechange:'formatshift/'}[slug] || '') + slug + '/' + hash;
     }
     buttons(
       'toggle',

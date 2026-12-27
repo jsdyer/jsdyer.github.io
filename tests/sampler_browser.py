@@ -80,7 +80,8 @@ def check_sampler(browser, base):
                          'pinballyears': '/arcadechronicle/pinballyears/',
                          'firstonline': '/householdrewind/firstonline/',
                          'cordcutbench': '/subscriptionaudit/cordcutbench/',
-                         'browserwars': '/webhistory/browserwars/'}.get(tool, '/' + tool + '/')
+                         'browserwars': '/webhistory/browserwars/',
+                         'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
                 assert page.locator('#scene-' + tool).count() == 1
@@ -162,7 +163,7 @@ def check_sampler(browser, base):
             ('telecompulse/lastpayphone/#year=2025&mode=revenue', '$96.91'),
             ('parkencounters/#year=2024', '2,654 h'),
             ('adreceipt/#year=2023-2024', '$8,553,474.73'),
-            ('tapechange/#month=1979-11&mode=ship', '1,129,025'),
+            ('formatshift/tapechange/#month=1979-11&mode=ship', '1,129,025'),
             ('cashortap/#year=2025&mode=value', '9.6%'),
             ('aircheckdiary/across-the-dial/', '102'),
             ('backgrounddose/?round=TDS2019', '502.8727 Bq/kg'),

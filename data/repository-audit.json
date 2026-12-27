@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-27T03:06:38+00:00",
+  "checked_at": "2026-12-27T05:21:33+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 519,
+  "catalogue_tools": 516,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 510,
+  "listed_source_repositories": 507,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -653,6 +653,12 @@
       "reviewed_at": "2026-11-27"
     },
     {
+      "repo": "ferrywindow",
+      "status": "merged",
+      "reason": "Published by ferrycountss under /ferrycountss/ferrywindow/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
       "repo": "firstestimate",
       "status": "archived-template",
       "reason": "Archived unused starter. Unused template. Release Receipt and Data Drawer already explore GDP revisions.",
@@ -755,6 +761,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "pluginera",
+      "status": "merged",
+      "reason": "Published by webhistory under /webhistory/pluginera/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
       "repo": "printproof",
       "status": "merged",
       "reason": "Published by photolab under /photolab/printproof/. Retain the original repository and measurement history.",
@@ -795,6 +807,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "tapechange",
+      "status": "merged",
+      "reason": "Published by formatshift under /formatshift/tapechange/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
     },
     {
       "repo": "torontofireplates",

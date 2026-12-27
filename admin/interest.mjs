@@ -1,8 +1,9 @@
+import {productViews} from './traffic-sections.mjs';
 import {ownerFetch} from './session.mjs';
 export function genreUsage(catalog, rows) {
-  const views = new Map(rows.map(row => [row.tool, row.views]));
+  const {tools,values:views} = productViews(catalog,rows.map(row=>[row.tool,row.views]));
   const groups = new Map();
-  for (const tool of catalog) {
+  for (const tool of tools) {
     if (tool.access !== 'browser') continue;
     const genre = tool.genre || 'Unclassified';
     if (!groups.has(genre)) groups.set(genre, {genre, total:0, active:0, size:0, peak:0, leaders:[]});

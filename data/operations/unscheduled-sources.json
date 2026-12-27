@@ -171,10 +171,6 @@
     "status": "edition",
     "reason": "Dated Public Service Commission advertisement files. The partial 2026–27 edition and source suppression rules require review before adding a file."
   },
-  "ferrywindow": {
-    "status": "curated",
-    "reason": "The pilot pairs ten reviewed harbour landmarks with an illustrative crossing. Check route endpoints, transit schedules, sources and viewing order by hand when the route changes."
-  },
   "fireorigin": {
     "status": "edition",
     "reason": "Fixed National Fire Information Database edition. Reconcile source totals and review jurisdiction coverage before adopting an update."
@@ -323,10 +319,6 @@
     "status": "live",
     "reason": "The examples are dated receipts. Visitors can import their own or submit an explicit live solve."
   },
-  "pluginera": {
-    "status": "edition",
-    "reason": "Two reviewed Flashpoint Archive database editions. Platform labels and missing release years are checked when adding a version."
-  },
   "pwncheck-kanon": {
     "status": "live",
     "reason": "Pwned Passwords supplies a current hash range on demand. Matching runs locally."
@@ -422,10 +414,6 @@
   "streaminghistory": {
     "status": "curated",
     "reason": "Launches, catalogue moves and decisions come from separate primary sources. The market and event type need manual checks."
-  },
-  "tapechange": {
-    "status": "edition",
-    "reason": "Archived production and shipment vectors end in 1988. The November bulletin identifies the repeated labels."
   },
   "tariffxray": {
     "status": "curated",

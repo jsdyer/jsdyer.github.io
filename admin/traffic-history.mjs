@@ -1,5 +1,6 @@
-// Owner-only snapshots of one tool at a time. Each row describes a whole
-// reporting window. Adjacent days overlap, so never add rows together.
+// Owner-only snapshots. Adjacent dates overlap. Only add sections within
+// one reporting window when each section has a matching saved snapshot.
+import {families,sectionTitle} from './traffic-sections.mjs';
 const dayMs = 86_400_000;
 const windows = {'48h':2, '7d':7};
 const validTool = id => typeof id==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) &&
@@ -65,10 +66,63 @@ export function historyRows(packet, query) {
   return rows.sort((a,b)=>b.day.localeCompare(a.day));
 }
 
-export function historyCsv(rows,{tool,window}) {
+export function historyChoices(catalog) {
+  const tools=new Map([...catalog.values()].filter(t=>t.access!=='install' && validTool(t.id))
+    .map(t=>[t.id,{...t,title:t.title||t.id}]));
+  const groups=families(tools);
+  const sections=new Set([...groups.values()].flatMap(ids=>ids.slice(1)));
+  return [...tools.values()].filter(t=>!sections.has(t.id))
+    .sort((a,b)=>(a.title||a.id).localeCompare(b.title||b.id,'en'))
+    .flatMap(({id,title})=>{
+      const name=title||id, ids=groups.get(id);
+      if (!ids) return [{key:id,label:name,ids:[id]}];
+      return [
+        {key:id,label:name+' · All sections',ids,scope:'all-sections',
+          sections:ids.slice(1).map(child=>sectionTitle(tools.get(child),tools))},
+        {key:'main/'+id,label:name+' · Main section',ids:[id],scope:'main-section'},
+        ...ids.slice(1).map(child=>({key:child,ids:[child],scope:'section',
+          label:name+' · '+sectionTitle(tools.get(child),tools)}))
+      ];
+    });
+}
+
+// Estimates, peaks, busiest periods and active minutes cannot be recovered
+// from per-section summaries. toolViews is the same site total in each row.
+const additive=new Set(['opens','inputs','actionSignals','kept','held','measured','actionOpens','actionCovered']);
+export function sectionHistory(packets,ids,query) {
+  if (!ids.length || ids.length!==packets.length || new Set(ids).size!==ids.length ||
+      query.tool!==ids[0]) return null;
+  const sets=packets.map((packet,i)=>historyRows(packet,{...query,tool:ids[i]}));
+  if (sets.some(rows=>!rows) || packets.some(p=>p.from!==packets[0].from || p.through!==packets[0].through)) return null;
+  if (ids.length===1) return sets[0];
+  const others=sets.slice(1).map(rows=>new Map(rows.map(row=>[row.day,row])));
+  const fields=columns(query.window), combined=[];
+  for (const base of sets[0]) {
+    const {day,end,toolViews}=base;
+    const group=[base,...others.map(rows=>rows.get(day))];
+    if (group.some(row=>!row || row.end!==end || row.toolViews!==toolViews)) continue;
+    const row={day,end,partial:group.some(r=>r.partial)};
+    for (const [key] of fields) {
+      row[key]=null;
+      if (additive.has(key) && group.every(r=>r[key]!==null)) {
+        row[key]=group.reduce((n,r)=>n+r[key],0);
+        if (!count(row[key])) return null;
+      }
+    }
+    if (row.opens>toolViews) return null;
+    combined.push({...row,toolViews});
+  }
+  return combined;
+}
+
+export function historyCsv(rows,{tool,window,scope,ids}) {
   const fields=columns(window);
   const header=['Tool ID','Window','Last day UTC','Until UTC (exclusive)','Partial',...fields.map(([,label])=>label)];
   const lines=rows.map(row=>[tool,window,row.day,row.end,row.partial,...fields.map(([key])=>row[key])]);
+  if (scope) {
+    header.push('Scope','Included tool IDs');
+    for (const line of lines) line.push(scope,ids.join(' '));
+  }
   return [header,...lines].map(values=>values.join(',')+'\r\n').join('');
 }
 
@@ -76,7 +130,7 @@ function download(rows,query) {
   const file=new Blob(['\uFEFF',historyCsv(rows,query)],{type:'text/csv;charset=utf-8'});
   const link=el('a');
   link.href=URL.createObjectURL(file);
-  link.download='coolcode-'+query.tool+'-'+query.window+'-filtered-'+rows[0].day+'.csv';
+  link.download='coolcode-'+query.tool+(query.scope?'-'+query.scope:'')+'-'+query.window+'-filtered-'+rows[0].day+'.csv';
   document.body.append(link);
   link.click();
   link.remove();
@@ -198,8 +252,8 @@ export function rankingHistory(catalog,session,privateRequest) {
   panel.addEventListener('toggle',function start() {
     if (!panel.open || session.signal.aborted) return;
     panel.removeEventListener('toggle',start);
-    const options=[...catalog.values()].filter(t=>t.access!=='install' && validTool(t.id))
-      .map(t=>[t.id,t.title||t.id]).sort((a,b)=>a[1].localeCompare(b[1],'en'));
+    const choices=historyChoices(catalog);
+    const options=choices.map(({key,label})=>[key,label]);
     if (!options.length) return panel.append(el('p','No measured tools available.'));
     const controls=el('div'), status=el('p'), results=el('div');
     controls.className='rh-controls';
@@ -223,18 +277,23 @@ export function rankingHistory(catalog,session,privateRequest) {
       current?.abort();
       current=new AbortController();
       const signal=AbortSignal.any([session.signal,current.signal]);
-      const query={tool:tool.value,window:period.value,days:Number(days.value),...(through.value?{through:through.value}:{})};
+      const {ids,scope,sections}=choices[tool.selectedIndex];
+      const query={tool:ids[0],window:period.value,days:Number(days.value),...(through.value?{through:through.value}:{})};
       refresh.disabled=true;
       results.replaceChildren();
       status.textContent='Loading saved counts…';
       try {
-        const packet=await privateRequest('/admin/ranking-history?'+new URLSearchParams(query),{...session,signal});
+        const packets=await Promise.all(ids.map(tool=>privateRequest(
+          '/admin/ranking-history?'+new URLSearchParams({...query,tool}),{...session,signal})));
         if (signal.aborted) return;
-        const rows=historyRows(packet,query);
+        const packet=packets[0], rows=sectionHistory(packets,ids,query);
         if (!rows) return void (status.textContent='Saved counts did not match this request. Refresh history to try again.');
         status.textContent=tool.selectedOptions[0].textContent+' · '+period.selectedOptions[0].textContent+
           ' · '+packet.from+' to '+packet.through+' UTC · '+(rows.length?format(rows.length)+' saved '+(rows.length===1?'date':'dates'):'No saved dates in this range.');
-        if (rows.length) results.append(render(rows,query));
+        if (ids.length>1) results.append(el('p','Includes the main section and '+
+          sections.join(', ')+
+          '. Only dates with matching snapshots for every section appear. Select a section for other dates, IP estimates, peaks and active minutes.'));
+        if (rows.length) results.append(render(rows,{...query,scope,ids}));
       } catch(error) {
         if (signal.aborted) return;
         if ([401,403].includes(error.status)) return session.lock();

@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 from audit_repositories import audit
 from audit_navigation import audit as audit_navigation
 from sync_operations import sync
-from measurement import unlisted_tools
+from measurement import unlisted_tools, traffic_sections
 from catalogue_api import merged_catalogue_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,13 +76,14 @@ def check_built(root, tools):
     shared_search = root / "services/catalogue-mcp/search.mjs"
     if (dist / "api/search.mjs").read_bytes() != shared_search.read_bytes():
         raise ValueError("Published catalogue search differs from the local MCP server")
-    if unlisted:
+    sections = traffic_sections(root, tools)
+    if unlisted or sections:
         hidden_routes = {'https://coolcode.ca/' + t['id'] + '/' for t in unlisted}
         if any(url.startswith(prefix) for prefix in hidden_routes for url in locations):
             raise ValueError('Unlisted measurement tools leaked into the public sitemap')
         admin_tools = json.loads((root / 'dist/admin/measurement-tools.json').read_text())
-        if admin_tools != unlisted:
-            raise ValueError('Admin measurement names differ from the unlisted registry')
+        if admin_tools != unlisted + sections:
+            raise ValueError('Admin measurement names differ from the registered sections')
 
 
 def tool_list_ids(literal):

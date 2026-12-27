@@ -1,3 +1,4 @@
+import {productRows,combineTraffic,families} from './traffic-sections.mjs';
 import {actionEstimates,weeklyAvailable,actionRank,signalRank,burstRows,burstSorts} from './action-reach.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
 import {burstLabels} from './ranking-help.mjs';
@@ -28,7 +29,7 @@ function inputs(metrics) {
   return result;
 }
 
-export function toolTraffic(metrics, tools) {
+export function toolTraffic(metrics, tools, sections=false) {
   // Interactions belong to filtered opens. Including them in a narrow
   // ranking adds unrelated tools with no automation or refreshes at all.
   const interactions=isBreakdown(modeOf(metrics)) ? null : inputs(metrics);
@@ -46,7 +47,7 @@ export function toolTraffic(metrics, tools) {
   const daily = !metrics.hours && valid(metrics.days) && metrics.days>1 &&
     metrics.available_from!==null && (!metrics.available_from || metrics.available_from<metrics.through) &&
     (!metrics.screening?.began || metrics.screening.began.slice(0,10)<metrics.through);
-  const rows = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[]), ...(actions?.keys()||[])])].map(id => {
+  const individual = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[]), ...(actions?.keys()||[])])].map(id => {
     const count = views.get(id)?.views || 0;
     const row = breakdown.get(id), sample = reach.get(id);
     const measured = valid(sample?.measured) && sample.measured <= count ? sample.measured : 0;
@@ -67,6 +68,9 @@ export function toolTraffic(metrics, tools) {
       earlier:paired ? row.earlier : null, later:paired ? row.later : null,
       delta:paired ? row.later-row.earlier : null};
   }).sort(orderViews);
+  const parents=families(tools);
+  const rows=sections ? individual.map(r=>parents.has(r.id)?{...r,title:r.title+" · Main section"}:r) :
+    productRows(individual,tools,'id',parts=>combineTraffic(parts,metrics,minutePulse)).sort(orderViews);
   const total = key => rows.reduce((sum,r)=>sum+(r[key]||0),0);
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
@@ -322,7 +326,7 @@ export function trafficCells(r,link,report,order) {
   if (report.hasInputs) cells.push(r.inputs===null ? "—" : n(r.inputs));
   if (report.recent||report.weekly) {
     const unique=make("span",r.estimate ? "≈"+n(r.estimate) : "—","ip-estimate");
-    if (r.measured && !r.estimate) unique.append(make("small","Limit reached"));
+    if (r.measured && !r.estimate) unique.append(make("small",r.sections ? "See sections":"Limit reached"));
     else if (r.measured && r.measured<r.views) unique.append(make("small",n(r.measured)+(r.measured===1?" view covered":" views covered")));
     if(r.overlap) {
       unique.append(make("small","≈"+n(r.overlap.only)+" only here","unique-alone"),

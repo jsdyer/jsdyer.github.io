@@ -1,3 +1,4 @@
+import {productRows,combineEvidence,matchesName,breakdown,sectionNote,families} from './traffic-sections.mjs';
 // The drawer can compare three independent series in the same time window.
 // Retain only reviewed aggregates and public catalogue labels in its cache.
 import {actionEstimates,weeklyAvailable,actionRank,signalScope,signalRank,weekNote,weekHeaders,burstScope,burstSorts,burstRows,burstHeaders,burstValues,actionHeaders,actionValues,actionExplanation,actionScope,actionCoverage,waitingForActions} from './action-reach.mjs';
@@ -115,7 +116,10 @@ export function trafficEvidence(report,catalog) {
   }
   if(rows.some(t=>t.signals.reduce((n,r)=>n+r.views,0)>t.flagged))measured=false;
   if(!measured)for(const row of rows)row.signals=[];
-  return {rows,mode:modeOf(report),measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),
+  const grouped=productRows(rows,listings,'tool',combineEvidence);
+  const parents=families(listings);
+  const sectionRows=parents.size ? rows.map(r=>parents.has(r.tool)?{...r,title:r.title+" · Main section"}:r) : null;
+  return {rows:grouped,sectionRows,mode:modeOf(report),measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),
     minuteKeys:minuteSorts.map(([key])=>key).filter(key=>rows.some(r=>r[key]!=null)),
     hours:rolling?report.hours:null,from:rolling?date(report.from):report.from,through:rolling?date(report.through):report.through,
     hasViewIps:Array.isArray(samples),hasReview:rows.some(r=>r.kept!==undefined)||Boolean(days<=7&&modeOf(report)==='opens'&&Array.isArray(report.burstReview)),weeklyBegan:actions&&weeklyAvailable(report)?date(report.weeklyBegan):'',
@@ -128,7 +132,7 @@ export function popularityRows(model,sort='opens',family='',query='') {
   const needle=query.trim().toLocaleLowerCase('en-CA');
   const rows=[];
   for(const t of model.rows){
-    if(needle && !(t.title+' '+t.tool).toLocaleLowerCase('en-CA').includes(needle))continue;
+    if(!matchesName(t,needle))continue;
     const signals=t.signals.filter(s=>!family||s.family===family)
       .sort((a,b)=>order(a.family,b.family)||order(a.status,b.status));
     if(family&&!signals.length)continue;
@@ -198,7 +202,7 @@ function button(text,action) {
 }
 function evidenceCard(t,model,catalog,sort) {
   const row=el('li'), heading=el('div',undefined,'dd-evidence-name');
-  heading.append(catalogueLink(catalog.get(t.tool),t.title));
+  heading.append(catalogueLink({...catalog.get(t.tool), title:t.title},t.title));
   const stats=el('dl');
   const second=sort==='reloads'?['Refreshes',t.known?t.reloads:null]:
     sort==='clear'?['Unflagged views',t.clear]:
@@ -216,6 +220,10 @@ function evidenceCard(t,model,catalog,sort) {
     stats.append(pair);
   }
   row.append(heading,stats);
+  if(t.sections){
+    const field=initialRank.get(model.mode)??'recorded';
+    row.append(breakdown(t,catalog,field,sorts.get(field)));
+  }
   if(model.hasActions)row.append(el('p',t.actionOpens===undefined?'No meaningful action coverage.':
     (!model.hasActionIps||second[0]==='IPs with a meaningful action'?'':'IPs with a meaningful action · '+(t.actionIps===null?'—':t.actionIps?'≈'+number(t.actionIps):'0')+' · ')+
     quantity(t.actionOpens,'open')+' covered · '+quantity(t.actionSignals,'first meaningful action'),'dd-coverage'));
@@ -249,7 +257,7 @@ function evidenceCard(t,model,catalog,sort) {
     t.clear!==null && sort!=='clear' && quantity(t.clear,'unflagged view'),
     number(t.known)+' with known navigation',
     t.known && sort!=='reloads' && quantity(t.reloads,'unflagged reload'),
-    t.known && second[0]!=='Days with opens' && quantity(t.activeDays,'day')+' with opens'
+    t.known && t.activeDays!=null && second[0]!=='Days with opens' && quantity(t.activeDays,'day')+' with opens'
   ].filter(Boolean).join(' · ')+'.'));
   if(!t.detail)more.append(el('p','For privacy, this tool skips interaction reports and crawler names.'));
   if(names.length) {
@@ -290,6 +298,11 @@ export function renderEvidence(model,catalog) {
     selectors.append(label);
     return node;
   }
+  const view=model.sectionRows?select('Group counts by',[['tools','Tool totals'],['sections','Individual sections']]):null;
+  if(view){
+    panel.append(el('p',sectionNote,'dd-coverage'));
+    view.onchange=()=>draw();
+  }
   const sort=select('Rank tools by',[...sorts].filter(([key])=>
     minuteSorts.some(([name])=>name===key)?model.minuteKeys.includes(key):
     key==='viewIps'?model.hasViewIps:key.startsWith('kept')?model.hasReview:key==='actionSignals'?model.hasActions:key==='actionIps'?model.hasActionIps:key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
@@ -319,11 +332,14 @@ export function renderEvidence(model,catalog) {
   function draw(index=0) {
     for(const choice of picked)choice.update();
     page=index;
-    rows=popularityRows(model,sort.value,family.value,query.value);
+    const bySection=view?.value==='sections';
+    const scope=bySection?{...model,rows:model.sectionRows}:model;
+    rows=popularityRows(scope,sort.value,family.value,query.value);
+    summary.textContent=bySection?'Section totals CSV':'Tool totals CSV';
     const batch=rows.slice(page*size,page*size+size);
     const totals=rows.reduce((out,t)=>{for(const k of Object.keys(out))out[k]+=t[k];return out},{claims:0,checked:0,match:0});
     const range=page*size;
-    status.textContent=rows.length?(rows.length>size?'Showing '+number(range+1)+'–'+number(range+batch.length)+' of ':'')+quantity(rows.length,'tool')+
+    status.textContent=rows.length?(rows.length>size?'Showing '+number(range+1)+'–'+number(range+batch.length)+' of ':'')+quantity(rows.length,bySection?'section':'tool')+
       ' · Ranked by '+sorts.get(sort.value).toLowerCase()+
       (model.measured?' · '+quantity(totals.claims,'crawler claim')+' · '+ratio(totals):''):'No tools match this selection.';
     list.start=range+1;

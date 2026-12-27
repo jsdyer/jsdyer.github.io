@@ -29,7 +29,7 @@ import visual_gallery
 import site_feed
 import update_display
 import experiences
-from measurement import record_owner, unlisted_tools, with_sections
+from measurement import record_owner, unlisted_tools, with_sections, traffic_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_MODES = {
@@ -885,7 +885,7 @@ def build(root=ROOT):
         (stage / "assets/tool-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
         unlisted = unlisted_tools(root, tools)
         write_catalogue_api(stage, categories, tools, unlisted)
-        (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted, ensure_ascii=False), encoding="utf-8")
+        (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted + traffic_sections(root, tools), ensure_ascii=False), encoding="utf-8")
         activity_tools = [{
             "id": tool["id"], "title": tool["title"], "source": tool["source"],
             "unavailable": [probe["label"] for probe in tool["data_info"].get("probes", [])

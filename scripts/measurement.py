@@ -38,8 +38,38 @@ def unlisted_tools(root, tools):
     return entries
 
 
+# Keep additional routes separate from source repositories, public tool IDs
+# and redirects. The parent ID is always the fallback for unassigned pages.
+def traffic_sections(root, tools):
+    path = root / 'data/traffic-sections.json'
+    entries = json.loads(path.read_text()) if path.exists() else []
+    if not isinstance(entries, list):
+        raise ValueError('Traffic sections must be an array')
+    if not entries:
+        return []
+    merged = unlisted_tools(root, tools)
+    reserved = {'site', 'directory', 'about', 'topics', 'places', 'sources', 'results',
+                'datasets', 'facts', 'ask', 'field-notes', 'pwncheck-kanon', 'noticeguide'}
+    ids = reserved | {t['id'] for t in [*tools, *merged]}
+    parents = {t['id'] for t in tools if t.get('access') == 'browser'} - reserved
+    prefixes = list(feature_routes(root, tools).values())
+    for row in entries:
+        if (not isinstance(row, dict) or set(row) != {'parent', 'id', 'title', 'path'}
+                or not all(isinstance(s, str) and s.strip() == s and s for s in row.values())
+                or row['parent'] not in parents or row['id'] in ids
+                or len(row['id']) > 48 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', row['id'])
+                or not re.fullmatch(r'(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+', row['path'])):
+            raise ValueError('Invalid traffic section or reused ID')
+        prefix = '/' + row['parent'] + '/' + row['path']
+        if any(p.startswith(prefix) or prefix.startswith(p) for p in prefixes):
+            raise ValueError('Overlapping traffic sections at ' + prefix)
+        ids.add(row['id'])
+        prefixes.append(prefix)
+    return entries
+
+
 def measurement_ids(root, tools):
-    return sorted([t['id'] for t in tools] + [t['id'] for t in unlisted_tools(root, tools)])
+    return sorted(t['id'] for t in [*tools, *unlisted_tools(root, tools), *traffic_sections(root, tools)])
 
 
 def feature_routes(root, tools):

@@ -1,3 +1,4 @@
+import {breakdown,families,matchesName,sectionNote} from './traffic-sections.mjs';
 import {rankingHistory} from './traffic-history.mjs';
 import {actionExplanation,signalScope,weekNote,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {rankingHelp,wrappingChoice,fieldGlossary,columnHints} from './ranking-help.mjs';
@@ -89,8 +90,9 @@ function table(caption, columns, records) {
   return wrap;
 }
 
-function toolLink(tools, id) {
-  return catalogueLink(tools.get(id), id);
+function toolLink(tools, id, title) {
+  const tool=tools.get(id);
+  return catalogueLink(tool && title ? {...tool,title} : tool, id);
 }
 
 function searchConsole(parent, catalog, tools) {
@@ -335,7 +337,26 @@ async function renderSitePages(target, metrics, site, state) {
   draw();
 }
 
-function renderTraffic(target, metrics, tools, pageState, report, showRecentActions) {
+export function renderProductRanking(ranking, metrics, tools, pageState, report, showRecentActions) {
+  const tableArea=el("div");
+  const renderTable=()=>{
+    const data=pageState.bySection?toolTraffic(metrics,tools,true):report;
+    tableArea.replaceChildren();
+    renderTraffic(tableArea, metrics, tools, pageState, data, showRecentActions);
+  };
+  if(families(tools).size){
+    const level=choice([["tools","Tool totals"],["sections","Individual sections"]]);
+    level.value=pageState.bySection?"sections":"tools";
+    level.onchange=()=>{pageState.bySection=level.value==="sections";renderTable();};
+    const view=el("div",undefined,"section-view");
+    view.append(field("Group pageviews by",level),el("p",sectionNote));
+    ranking.append(view);
+  }
+  ranking.append(tableArea);
+  renderTable();
+}
+
+export function renderTraffic(target, metrics, tools, pageState, report, showRecentActions) {
   const site = metrics.tools.find(row => row.tool === "site")?.views || 0;
   const {rows:all,total}=report;
   const {columns,sorts}=trafficFields(report,metrics);
@@ -413,7 +434,7 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     review.append(exclude);
     target.append(review);
   }
-  if (report.recent||report.weekly) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
+  if (report.recent||report.weekly) target.append(el("p","Each measured section estimates distinct network addresses for the selected window. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
   output.className="traffic-ranking";
   let peakCount,rank;
   if(report.outsideLabel) {
@@ -437,7 +458,7 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     if(hint.textContent!==help.sorts[sort.value])hint.textContent=help.sorts[sort.value];
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const matches = all.filter(row => (!subject.value || row.subject === subject.value)
-      && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
+      && matchesName(row,q));
     const filtered=matches.filter(row=>display.value==="outsidePeak" ? row.outsidePeak>0 :
       display.value==="all" || row.views || row.inputs || row.actionSignals);
     output.classList.toggle("rank-actions",sort.value==="actionIps"||sort.value==="actionSignals");
@@ -452,12 +473,14 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
       rank.disabled=!measured.length && !ranked;
     }
     if (filtered.length) {
-      const wrap=table((mode==="opens" || isBreakdown(mode) ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
-        orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report,sort.value)));
+      const wrap=table((pageState.bySection?"Section ranking · ":mode==="opens" || isBreakdown(mode) ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
+        orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id,r.title),report,sort.value)));
       columnHints(wrap,help.fields);
       for(const row of wrap.querySelectorAll("tbody tr")) {
         for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
-        addBusyHour(row,filtered[row.sectionRowIndex],metrics);
+        const item=filtered[row.sectionRowIndex];
+        if(item.sections)row.cells[0].append(breakdown(item,tools,"views",unit));
+        addBusyHour(row,item,metrics);
       }
       output.replaceChildren(rankingExport(filtered,report,metrics),wrap);
     }
@@ -806,7 +829,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const referrals=referralPanel(root,session,initialMetrics);
   const archive=section(root,"Incident archive");
   const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
-  const savedRankings=rankingHistory(catalog,session,privateRequest);
+  const savedRankings=rankingHistory(tools,session,privateRequest);
   const guide=section(root,"What happens after 48 hours?");
   guide.classList.add("report-guide");
   reportGuide(guide);
@@ -1039,12 +1062,12 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       if(metrics.screening && !metrics.screening.measured && !report.interactionTotal && !report.hasActions) {
         ranking.append(el("p","No views were measured with this filter in this period."));
       } else {
-        renderTraffic(ranking, metrics, tools, pageState, report, ()=>{
-          pageState.order="actionIps";
-          pageState.toolShow="active";
-          period.value="48h";
-          selectPeriod();
-          period.focus();
+        renderProductRanking(ranking, metrics, tools, pageState, report, ()=>{
+            pageState.order="actionIps";
+            pageState.toolShow="active";
+            period.value="48h";
+            selectPeriod();
+            period.focus();
         });
         renderTrafficLab(traffic, report, metrics);
       }

@@ -82,7 +82,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Optional sailing lookup, including the four directions between Metro Vancouver and Nanaimo. Planning uses example or entered times until a visitor selects a departure. |
 | foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
-| formatshift | - | MusicBrainz | Release search |
+| formatshift | - | MusicBrainz | Release search. Tape Change uses a local Statistics Canada series. |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fuelwindow | - | - | The Canadian price series and NSW FuelCheck station prices use saved files. Australian station searches and fill estimates run locally. |
 | fxreceipt | - | Bank of Canada, Frankfurter | The separate baht calculator reads a dated Bank of Thailand summary. All round trips run locally. |
@@ -195,7 +195,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | unexplainedfiles | - | - | The case files, timelines and comparisons use a reviewed set of Canadian records. Source documents open on request. |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. Madrid and Oslo use saved AEMET and MET Norway readings and a separate check status for each source. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
-| webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. Browser Wars uses saved compatibility tables. |
+| webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. Browser Wars uses saved compatibility tables. Plugin Era uses Flashpoint snapshots. |
 | welllayers | - | Ontario well records | Well logs |
 | whichbin | - | - | Saved Toronto item catalogue and local label recognition. |
 | wikitrails | - | Wikipedia | Article search |

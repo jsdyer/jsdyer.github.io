@@ -93,7 +93,7 @@ export async function openDashboard(session, initialMetrics) {
   if (session.signal.aborted) return;
   function describe() {
     const browser=catalog.filter(t=>t.access==='browser').length;
-    $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects · '+(measured.length-catalog.length)+' merged features with separate traffic history';
+    $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects · '+(measured.length-catalog.length)+' additional sections included in tool totals';
   }
   describe();
   bind();

@@ -2219,12 +2219,6 @@
     ]
   },
   {
-    "repo": "jsdyer/ferrywindow",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/filingdelta",
     "branch": "main",
     "workflows": [
@@ -4694,12 +4688,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/pluginera",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/plumediary",
     "branch": "main",
     "workflows": [
@@ -6415,12 +6403,6 @@
       ".github/workflows/collect.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/tapechange",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tariffbench",

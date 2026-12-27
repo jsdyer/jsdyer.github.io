@@ -43,7 +43,7 @@ export function rankingCsv(rows, report, metrics) {
     if (report.hasInputs) values.push(row.inputs,metrics.interactionsBegan);
     if (report.recent||report.weekly) {
       const status = !report.available ? "Unavailable" : !row.views ? "No views" : !row.measured ? "No coverage" :
-        !row.estimate ? "Limit reached" : row.measured < row.views ? "Partial" : "Full";
+        !row.estimate ? (row.sections?"See sections":"Limit reached") : row.measured < row.views ? "Partial" : "Full";
       values.push(...(report.available ? [row.measured,percent(row.measured,row.views),row.estimate,
         row.perIp === null ? null : Number(row.perIp.toFixed(6))] : [null,null,null,null]),status);
     }

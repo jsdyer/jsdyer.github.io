@@ -546,7 +546,9 @@ export const mergedRoots=new Set([
   "/domainalmanac/domainsales",
   "/donairafterdark/clamcounter",
   "/edge-map/colocheck",
+  "/ferrycountss/ferrywindow",
   "/ferrycountss/seabusclock",
+  "/formatshift/tapechange",
   "/headlinevault/oldnews-oddities",
   "/householdrewind/firstonline",
   "/internetbills/plancost",
@@ -561,7 +563,8 @@ export const mergedRoots=new Set([
   "/subscriptionaudit/cordcutbench",
   "/tariffbench/applianceplate",
   "/telecompulse/lastpayphone",
-  "/webhistory/browserwars"
+  "/webhistory/browserwars",
+  "/webhistory/pluginera"
 ]);
 
 export const originals=new Set([

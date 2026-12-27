@@ -1,7 +1,7 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
 from collections import Counter
 
-from measurement import unlisted_tools
+from measurement import unlisted_tools, traffic_sections
 import update_display
 import curiosity
 import public_questions
@@ -281,7 +281,11 @@ def write_layout(stage, root, tools):
     legacy = stage / "assets/tool-metrics.js"
     # Keep the feature's original ID across both paths. Match only registered pairs.
     merged = feature_parents
-    routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER), merged=merged)
+    extra = {}
+    for row in traffic_sections(root, tools):
+        extra.setdefault(row['parent'], []).append([row['path'], row['id']])
+    extra_json = json.dumps(extra, separators=(",", ":"))
+    routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER), merged=merged, extra=extra)
     counter = compact_script(legacy.read_text())
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
@@ -302,7 +306,7 @@ def write_layout(stage, root, tools):
         raise ValueError("Missing shared layout declaration")
     sections = json.dumps(COUNT_SECTIONS, separators=(",", ":"))
     excluded = json.dumps(sorted(NO_COUNTER), separators=(",", ":"))
-    shared = f"{{sections:{sections},merged:settings.merged,tools:tools.filter(id=>!{excluded}.includes(id))}}"
+    shared = f"{{sections:{sections},merged:settings.merged,extra:{extra_json},tools:tools.filter(id=>!{excluded}.includes(id))}}"
     legacy.write_text("\n".join((
         "(() => {",
         declaration.replace("/*LAYOUT*/null", payload),
