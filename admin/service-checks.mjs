@@ -66,8 +66,11 @@ function projectPage(tool, slug, name, modulePath, controls, id = slug) {
     id, tool, name, url, html:true,
     expected:'Expected the canonical page, application controls and module for ' + name,
     valid(body) {
+      // Halifax Next uses a 16-digit hexadecimal build version. Ignore only
+      // that suffix and keep matching the full, relative application path.
+      const scripts = body.matchAll(/<script\s+type="module"\s+src="([^"]+)"/g);
       return body.includes('rel="canonical" href="' + url + '"') &&
-        body.includes('type="module" src="' + modulePath + '"') &&
+        [...scripts].some(([, src]) => src.replace(/\?v=[a-f0-9]{16}$/, '') === modulePath) &&
         controls.every(key => body.includes('id="' + key + '"')) &&
         body.includes('</body>') && body.includes('</html>');
     },

@@ -144,6 +144,9 @@ test('scheduled project pages require working markup on a direct same-origin GET
   }
   for (const [expected, change] of [
     [true, body => body],
+    [true, body => body.replace('.mjs"', '.mjs?v=7a1944c2812840cb"')],
+    [false, body => body.replace('.mjs"', '.mjs?v=missing"')],
+    [false, body => body.replace('.mjs"', '.mjs.bak?v=7a1944c2812840cb"')],
     [false, body => body.replace('canonical','alternate')],
     [false, body => body.replace('.mjs','.missing')],
     [false, body => body.replace('id="','data-key="')],
