@@ -430,7 +430,7 @@
       "id": "federalcompetitions",
       "group": "public-records",
       "kind": "compare",
-      "href": "/federalcompetitions/",
+      "href": "/federalcompetitions/?ad=2025-2313136",
       "image": "federalcompetitions.webp",
       "project": "Federal Competitions",
       "title": "How many applications made it through the initial filter?",
@@ -5230,7 +5230,7 @@
       "id": "stampshelf",
       "group": "play",
       "kind": "model",
-      "href": "/collectorcatalogue/stampshelf/",
+      "href": "/collectorcatalogue/stampshelf/#shop",
       "image": "stampshelf.webp",
       "project": "Stamp Shelf",
       "title": "Can you spend exactly one dollar on stamps in 1892?",
@@ -6737,6 +6737,54 @@
       "action": "Compare the Christmases",
       "alt": "Two globes show December 25 in 1972 and 2022. The day in 1972 was an estimated 3.8225 milliseconds longer. White marks show the reported errors.",
       "title": "Which Christmas lasted longer?"
+    },
+    {
+      "id": "stampduel",
+      "group": "play",
+      "kind": "model",
+      "image": "stampduel.webp",
+      "project": "Stamp Shelf",
+      "href": "/collectorcatalogue/stampshelf/#post=100&view=answer",
+      "description": "Open two envelopes from a London, Ontario dealer. Compare the winning order slips and see what the same packet numbers bought two months later.",
+      "action": "Open the envelopes",
+      "alt": "The 97¢ envelope lists 550 varieties beside 421 for a dollar. Bars compare advertised quantities before any duplicates.",
+      "title": "Would you spend the whole dollar at an 1892 stamp shop?"
+    },
+    {
+      "id": "dianacodes",
+      "group": "arts",
+      "kind": "compare",
+      "image": "dianacodes.webp",
+      "project": "CanCon Atlas",
+      "href": "/cancon-atlas/#jukebox=diana&view=answer",
+      "description": "Spin the jukebox for Diana and explore the 19 different running times in the CRTC file. Try the same question with another song.",
+      "action": "Play the jukebox",
+      "alt": "A gold and red jukebox lights up with 1,106 recording codes for Diana by Paul Anka. A striped bar separates 78 timed rows from 1,028 unknowns.",
+      "title": "How many recording codes can one Paul Anka song have?"
+    },
+    {
+      "id": "firstscreen",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "firstscreen.webp",
+      "project": "Federal Competitions",
+      "href": "/federalcompetitions/#funnel=2026-2450912&view=answer",
+      "description": "A federal job posting attracted 21,888 applications in seven days. Guess how many made the first cut, then check another posting.",
+      "action": "Check the first cut",
+      "alt": "The sorter splits 21,888 applications into 21,730 filtered in and 158 filtered out. The orange end of the bar represents the 0.72% filtered out.",
+      "title": "How many applications passed the first screen?"
+    },
+    {
+      "id": "planetbirthdays",
+      "group": "sky",
+      "kind": "time",
+      "image": "planetbirthdays.webp",
+      "project": "Planet Papers",
+      "href": "/planetpapers/#orbitgame=k2&view=answer",
+      "description": "Light a candle for each orbit of K2-137 b. Change the planet or enter your age to count the years you would have lived there.",
+      "action": "Count the candles",
+      "alt": "Five candles glow under an orbiting planet. K2-137 b completes five whole orbits and 56% of the next in 24 hours.",
+      "title": "How many birthdays could you have in one Earth day?"
     }
   ]
 }

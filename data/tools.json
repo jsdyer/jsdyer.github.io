@@ -8888,7 +8888,7 @@
   {
     "id": "planetpapers",
     "title": "Planet Papers",
-    "description": "Spot a real Kepler transit and predict its return. Explore Canadian discoveries, HR 8799, published measurements, orbital years, five discovery methods, Webb observing time and Canadian research grants.",
+    "description": "Guess how many birthdays fit into 24 hours on another planet. Find your age on other worlds, spot a real Kepler transit and explore Canadian discoveries.",
     "category": "field-kit",
     "tags": [
       "exoplanets",
@@ -8926,7 +8926,11 @@
       "Kepler light curves",
       "Kepler-6 b",
       "Kepler-7 b",
-      "TrES-2 b"
+      "TrES-2 b",
+      "planet birthdays",
+      "planet age",
+      "K2-137 b",
+      "orbit game"
     ],
     "icon": "telescope",
     "url": "/planetpapers/",
@@ -8957,9 +8961,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Find this planet, mark a dip in real Kepler starlight or choose Find the lowest dot. Add one orbit and check what the telescope saw. Try Kepler-6 b, Kepler-7 b or TrES-2 b. Take the same two crossings to Science Arcade to predict a third. Gaps stay visible and never count as misses. Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. See why two predictions missed, why d has no diamond and how astronomers estimated the companions’ masses. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. How close is TRAPPIST-1 e to Earth? Choose Mass and radius by study. The three paired estimates agree closely on radius and differ more on mass. Pick a dot or choose its number to see the source, orbit and exact measurements. Show uncertainty bars to compare the reported ranges. Open all source rows to see why some studies have no dot. Explore other planets lists the worlds with at least two pairs. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
+      "note": "Play planet birthdays. Guess how many years K2-137 b finishes in 24 hours and drag the time slider to light a candle for each birthday. Try your age on six planets or choose Your age here beside any measured orbit. Compare a weekend or an Earth year, then open the orbit clock to see both worlds side by side. In Find this planet, mark a dip in real Kepler starlight or choose Find the lowest dot. Add one orbit and check what the telescope saw. Try Kepler-6 b, Kepler-7 b or TrES-2 b. Take the same two crossings to Science Arcade to predict a third. Gaps stay visible and never count as misses. Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. See why two predictions missed, why d has no diamond and how astronomers estimated the companions’ masses. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. How close is TRAPPIST-1 e to Earth? Choose Mass and radius by study. The three paired estimates agree closely on radius and differ more on mass. Pick a dot or choose its number to see the source, orbit and exact measurements. Show uncertainty bars to compare the reported ranges. Open all source rows to see why some studies have no dot. Explore other planets lists the worlds with at least two pairs. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
     },
-    "task_label": "Exoplanet Measurement and Research Comparison",
+    "task_label": "How many birthdays could you have in one Earth day?",
     "result_directory": {
       "path": "records/",
       "title": "Published exoplanet measurements by planet",
@@ -11244,7 +11248,7 @@
   {
     "id": "cancon-atlas",
     "title": "CanCon Atlas",
-    "description": "Explore Canadian music by decade, language or artist. Compare published CanCon flags and playing times for recordings with the same title.",
+    "description": "Guess how many recording codes hide behind a hit. Search songs, compare playing times and check Canadian content flags.",
     "category": "media",
     "tags": [
       "Canada",
@@ -11257,7 +11261,13 @@
       "Canadian content",
       "duration",
       "00:00",
-      "Aquarius"
+      "Aquarius",
+      "jukebox",
+      "Diana",
+      "Paul Anka",
+      "song quiz",
+      "music game",
+      "recording codes"
     ],
     "icon": "disc-3",
     "url": "/cancon-atlas/",
@@ -11296,9 +11306,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the playing time chart to compare release decades and select one to inspect its recordings. Choose Different flags to find identical artist and title labels with both Yes and No CanCon rows. Choose the matching date and duration filter to narrow the list. Read the CRTC clarification for Classified’s 3 Foot Tall. The Duration filter separates supplied times from rows where the CRTC file says 00:00. The Atlas labels these unknown and keeps the raw values in downloads. Try French-language selections, narrow by decade and open a random match. Try Corey Hart’s Never Surrender. Select a Canadian number-one date to open the exact RPM listing in Chart Time Machine or take the artist to Setlist Atlas."
+      "note": "Guess how many codes Paul Anka’s Diana has in the CRTC file. Compare timed rows with unknowns and open a length to see a real recording. Shuffle the jukebox or search for a favourite and choose Try this song. Different flags finds identical credits marked both Yes and No. Try Corey Hart’s Never Surrender to follow Canadian number-one dates into Chart Time Machine."
     },
-    "task_label": "Canadian Content Music Recording Lookup",
+    "task_label": "How many recording codes can one Paul Anka song have?",
     "use_cases": [
       {
         "path": "mixed-decisions/",
@@ -31601,7 +31611,7 @@
   {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Catalogue collectibles, track purchase costs and look up coins on Numista. Try spending one imaginary dollar on a stamp dealer’s 1892 offers.",
+    "description": "Catalogue collectibles, track costs and look up coins on Numista. Pick a winning envelope in an 1892 stamp shop.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -31618,7 +31628,9 @@
       "philately",
       "postal history",
       "Canadian Philatelist",
-      "1892"
+      "1892",
+      "packet puzzle",
+      "1892 dollar challenge"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -31627,10 +31639,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January 1892 Canadian Philatelist, page 2. Imaginary purchases stay separate from the inventory."
+      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January and March 1892 Canadian Philatelist, page 2 of each issue. Imaginary purchases stay separate from the inventory."
     },
     "readme": {
-      "note": "Open the 1892 dollar challenge. Spend exactly $1 on at least three of the 22 packets in a London, Ontario stamp advertisement. Check the original scan or return to record a stamp you own. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
+      "note": "Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true,
@@ -34542,7 +34554,7 @@
   {
     "id": "federalcompetitions",
     "title": "Federal Competitions",
-    "description": "Look up a GC Jobs posting by number, see how many applications passed the initial filter and compare similar federal job advertisements.",
+    "description": "Guess how many applications a GC Jobs posting filtered out. Look up a competition or compare application counts across federal jobs.",
     "category": "money",
     "tags": [
       "GC Jobs",
@@ -34555,7 +34567,13 @@
       "process number",
       "PSC",
       "AS-02",
-      "recruitment"
+      "recruitment",
+      "first cut",
+      "job game",
+      "Apply in Minutes",
+      "screening funnel",
+      "filtered out",
+      "PM-01"
     ],
     "icon": "folder-search",
     "url": "/federalcompetitions/",
@@ -34564,10 +34582,10 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Public Service Commission advertisement records for 2024–25 and 2025–26, plus a partial 2026–27 file. Suppressed counts stay hidden."
+      "detail": "Public Service Commission ads for 2024–25 and 2025–26, plus a partial 2026–27 file. The game uses only published totals."
     },
     "sync_manifest": true,
-    "task_label": "Compare Federal Job Competitions",
+    "task_label": "How many applications passed the first screen?",
     "result_directory": {
       "path": "classifications/",
       "title": "Compare federal advertisements by job level"
@@ -34577,7 +34595,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "The opening IT-02 advertisement received 412 applications and 169 passed the initial filter. Pin it and choose another posting to compare the counts. The files do not show who interviewed or got hired."
+      "note": "Guess how many of the 21,888 applications to “Apply in Minutes” were filtered out. Sort the envelopes, see the posting or search for a job level and try a quiz on matching ads. The files do not show interviews or hires."
     }
   },
   {

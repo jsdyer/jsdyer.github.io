@@ -53,6 +53,8 @@ def check_sampler(browser, base):
                   ('browserwars', 2, 'IE 10'), ('wordtimeline', 1, '23.44')]),
             (11, [('streetnamesakes', 1, 'Tansley'), ('cameracabinet', 0, 'Sun 660'),
                   ('elevatordiary', 2, '70 elevator-days'), ('measuredhere', 1, '3.8225')]),
+            (12, [('stampshelf', 2, '550 varieties'), ('cancon-atlas', 1, '1,028'),
+                  ('federalcompetitions', 0, '21,730'), ('planetpapers', 1, '56%')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -64,7 +66,8 @@ def check_sampler(browser, base):
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
-                route = {'applianceplate': '/tariffbench/applianceplate/',
+                route = {'stampshelf': '/collectorcatalogue/stampshelf/',
+                         'applianceplate': '/tariffbench/applianceplate/',
                          'lastpayphone': '/telecompulse/lastpayphone/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool

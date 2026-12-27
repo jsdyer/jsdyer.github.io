@@ -4046,9 +4046,17 @@
       },
       {
         "tool": "planetpapers",
+        "preview": "planetbirthdays",
+        "label": "How many birthdays could you have in one Earth day?",
+        "help": "Light a candle for each orbit of K2-137 b. Change the planet or enter your age to count the years you would have lived there.",
+        "selection": "#orbitgame=k2&view=answer"
+      },
+      {
+        "tool": "planetpapers",
         "label": "Can you see a planet in the glare of its star?",
         "help": "Reduce the simulated glare on the infrared image of PDS 70. Look just outside the dark central mask, then turn on the marker to check where you placed the planet.",
-        "preview": "play-imaging"
+        "preview": "play-imaging",
+        "selection": "?method=imaging#play"
       }
     ]
   },
@@ -4603,7 +4611,8 @@
         "tool": "federalcompetitions",
         "label": "What does an external IT-02 hiring process attract?",
         "help": "Compare published application counts for regular advertisements in the same fiscal year. Check whether a count was withheld.",
-        "record": "it-02"
+        "record": "it-02",
+        "selection": "?ad=2025-2313136"
       },
       {
         "tool": "aidatlas",
@@ -5159,13 +5168,21 @@
       },
       {
         "tool": "cancon-atlas",
+        "preview": "dianacodes",
+        "label": "How many recording codes can one Paul Anka song have?",
+        "help": "Spin the jukebox for Diana and explore the 19 different running times in the CRTC file. Try the same question with another song.",
+        "selection": "#jukebox=diana&view=answer"
+      },
+      {
+        "tool": "cancon-atlas",
         "label": "Which decade had the longest typical recording?",
         "help": "Compare the median playing times in the CRTC index. Choose one language and check how many recordings have a duration in each decade. Did the order change?",
         "preview": "cancon-playing-time",
         "field_note": {
           "slug": "anne-murray-two-voices",
           "label": "One Anne Murray single, three charts and a hidden duet"
-        }
+        },
+        "selection": "#playing-time"
       },
       {
         "tool": "streaminghistory",
@@ -5363,6 +5380,14 @@
       },
       {
         "tool": "collectorcatalogue",
+        "preview": "stampduel",
+        "label": "Would you spend the whole dollar at an 1892 stamp shop?",
+        "help": "Open two envelopes from a London, Ontario dealer. Compare the winning order slips and see what the same packet numbers bought two months later.",
+        "selection": "#post=100&view=answer",
+        "example": "stampshelf/"
+      },
+      {
+        "tool": "collectorcatalogue",
         "label": "Can you spend exactly one dollar on stamps in 1892?",
         "help": "Start with Try $1 and compare cost per variety. Add three different packets and filter by what is left. Advertised variety totals can include duplicates across packets.",
         "preview": "stampshelf",
@@ -5370,7 +5395,8 @@
           "slug": "london-stamp-packet-2",
           "label": "What happened to Packet No. 2 in London, Ontario?"
         },
-        "example": "stampshelf/"
+        "example": "stampshelf/",
+        "selection": "#shop"
       },
       {
         "tool": "photolab",
@@ -5489,9 +5515,17 @@
       },
       {
         "tool": "federalcompetitions",
+        "preview": "firstscreen",
+        "selection": "#funnel=2026-2450912&view=answer",
+        "label": "How many applications passed the first screen?",
+        "help": "A federal job posting attracted 21,888 applications in seven days. Guess how many made the first cut, then check another posting."
+      },
+      {
+        "tool": "federalcompetitions",
         "label": "How many applications made it through the initial filter?",
         "help": "Pin the RCMP posting and open another IT-02 advertisement. Compare the counts at both stages. Only the initial filter is recorded here. Interviews and offers are separate decisions.",
-        "preview": "federalcompetitions"
+        "preview": "federalcompetitions",
+        "selection": "?ad=2025-2313136"
       },
       {
         "tool": "paygrid",
@@ -7177,6 +7211,83 @@
           "url": "https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt",
           "link": "Race two dates in Measured Here"
         }
+      },
+      {
+        "tool": "collectorcatalogue",
+        "label": "In January 1892, a London stamp dealer offered 22 packets. Pick at least three, each once. Which budget gets the most listed varieties if you spend it exactly?",
+        "selection": "#post=100&view=answer",
+        "help": "97¢ buys packets 13 to 16. Their labels add up to 550 varieties. The best of 45 orders costing exactly $1 lists 421. That leaves you 129 ahead with three cents to spare. Some packets may overlap. Postage is extra.",
+        "round": {
+          "category": "Stamp shop",
+          "choices": [
+            "$1",
+            "A tie",
+            "97¢"
+          ],
+          "answer": 2,
+          "source": "The Canadian Philatelist · January 1892 · L. M. Staebler · scan page 2",
+          "download": "Original ad (PDF)",
+          "url": "https://www.rpsc.org/CP_scans/Canadian%20Philatelist%2C%20Vol.%201.%20No.%206%2C%20January%2C%201892.pdf#page=2",
+          "link": "Compare the slips in Stamp Shelf"
+        },
+        "example": "stampshelf/"
+      },
+      {
+        "tool": "cancon-atlas",
+        "label": "How many different recording codes did the CRTC list for Paul Anka’s “Diana” in its October 2026 file?",
+        "selection": "#jukebox=diana&view=answer",
+        "help": "The file lists 1,106 distinct recording codes. Only 78 rows have a positive running time. The other 1,028 show 00:00. The codes can’t tell us how many performances or radio plays there were.",
+        "round": {
+          "category": "Canadian jukebox",
+          "choices": [
+            "11",
+            "1,106",
+            "109"
+          ],
+          "answer": 1,
+          "source": "CRTC · Canadian Music Selections Database · October 22, 2026",
+          "download": "Music data",
+          "url": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+          "link": "Try another song in CanCon Atlas"
+        }
+      },
+      {
+        "tool": "federalcompetitions",
+        "label": "A seven-day GC Jobs ad promised “Apply in Minutes”. Of 21,888 applications, how many were filtered out at the first screen?",
+        "selection": "#funnel=2026-2450912&view=answer",
+        "help": "158 applications were filtered out and 21,730 passed the first screen. The partial 2026–27 file gives both counts for posting 2450912. It doesn’t say who got an interview or a job.",
+        "round": {
+          "category": "The first cut",
+          "choices": [
+            "158",
+            "2,188",
+            "10,944"
+          ],
+          "answer": 0,
+          "source": "Public Service Commission of Canada · GC Jobs · 2026–27 partial file · November 10, 2026",
+          "download": "GC Jobs (CSV)",
+          "url": "https://open.canada.ca/data/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322/download/adv_2026_2027.csv",
+          "link": "Sort another posting in Federal Competitions"
+        }
+      },
+      {
+        "tool": "planetpapers",
+        "label": "Imagine getting a birthday every time planet K2-137 b circles its star. How many candles would you earn in 24 Earth hours?",
+        "selection": "#orbitgame=k2&view=answer",
+        "help": "Five whole years would pass. Each orbit takes about 4 hours and 19 minutes. At the end of one Earth day you’d be about 56% of the way to your sixth birthday.",
+        "round": {
+          "category": "Planet birthdays",
+          "choices": [
+            "1",
+            "5",
+            "24"
+          ],
+          "answer": 1,
+          "source": "NASA Exoplanet Archive · K2-137 b · Adams et al. (2021)",
+          "download": "Orbit study",
+          "url": "https://ui.adsabs.harvard.edu/abs/2021PSJ.....2..152A/abstract",
+          "link": "Check your age in Planet Papers"
+        }
       }
     ],
     "sets": [
@@ -7190,7 +7301,8 @@
       "Fax & stars",
       "Camp & ghosts",
       "Pets & print",
-      "Small clues"
+      "Small clues",
+      "Big numbers"
     ]
   },
   "make-and-test": {

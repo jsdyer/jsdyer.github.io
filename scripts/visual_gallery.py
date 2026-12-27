@@ -282,6 +282,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'stampduel': 'Packet offers from L. M. Staebler, The Canadian Philatelist, January 1892, scan page 2. Royal Philatelic Society of Canada. Original illustrated envelopes by CoolCode.',
+    'dianacodes': 'CRTC, Canadian Music Selections Database, October 22, 2026. Contains information licensed under the Open Government Licence – Canada.',
+    'firstscreen': 'Public Service Commission of Canada, GC Jobs, 2026–27 partial file. Contains information licensed under the Open Government Licence – Canada.',
+    'planetbirthdays': 'K2-137 b orbital period from Adams et al. (2021) via the NASA Exoplanet Archive. The orbit and cake are illustrations.',
     'humhunt': 'Simulated ceiling hum. Repetition alone cannot identify a sound source.',
     'blinklog': 'Simulated outage. The light timings alone cannot establish a cause.',
     'sunletter': ('CoolCode shadow model using <a href="https://aa.usno.navy.mil/faq/sun_approx">US Naval Observatory equations</a> '
