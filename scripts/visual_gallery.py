@@ -20,6 +20,20 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'eatons-parcel': ('Declared lengths from Internet Archive torrent metadata for the <a href="https://archive.org/details/eatons190700eatouoft">1907 Eaton’s catalogue</a> '
+                      '(Toronto Public Library, Toronto Reference Library) and <a href="https://archive.org/details/anneofgreengable00mont_11">Anne of Green Gables</a> '
+                      '(Fisher, University of Toronto). The percentages describe the packing list.'),
+    'toronto-twice': ('DigitalOcean, TOR1 storage network maintenance <a href="https://status.digitalocean.com/incidents/xbc94j0kdrng">first notice</a> and '
+                      '<a href="https://status.digitalocean.com/incidents/rc8fz6zchslb">continuation</a>, saved December 26, 2026. The clock measures time between posts.'),
+    'same-dial': ('Innovation, Science and Economic Development Canada, '
+                  '<a href="https://www.ic.gc.ca/engineering/SMS_TAFL_Files/TAFL_Broadcast-LTAF_RadioDiff.zip">broadcasting authorizations</a>, '
+                  'November 30, 2026. Mapped FM transmit records across all filing statuses. ' + OGL_CANADA),
+    'mounties': ('CoolCode illustrations based on Public Services and Procurement Canada, '
+                 '<a href="https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2">CanadaBuys open tender notices</a>, December 26, 2026. '
+                 'WS5967400952, WS5791878547 and WS5732602543. ' + OGL_CANADA),
+    'valentine-counter': ('CoolCode illustrations based on Library and Archives Canada, Postal history record cards, RG3-D-3, '
+                          '<a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=2440">record 2440</a>, '
+                          '28640 and 27836, December 18, 2026 extract. The premises notes are undated.'),
     'ferrywindow': ('CoolCode illustration. Route and scheduled crossing time from Halifax Regional Municipality '
                     'under the <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>. '
                     'Warehouse history from <a href="https://www.historicproperties.ca/history">Historic Properties</a>.'),

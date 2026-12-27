@@ -31,6 +31,18 @@
       "alt": "A Halifax departure chart shows the jump from an 8:12 to an 8:27 arrival and a suggested 7:33 departure."
     },
     {
+      "id": "valentine-counter",
+      "group": "maps",
+      "kind": "time",
+      "href": "/postmarkplaces/?counter=2440#shopfronts",
+      "image": "valentine-counter.webp",
+      "project": "Postmark Places · Québec",
+      "title": "Which shop appears on a Valentine’s Day post office card?",
+      "description": "Québec Sub no. 4 lists an opening on February 14, 1966. Guess the premises in its undated notes. Then find two other offices with openings recorded the very same day.",
+      "action": "Guess the storefront",
+      "alt": "The February 14, 1966 entry for Québec Sub no. 4 appears above three illustrated storefronts. Choose the coffee shop, florist or radio shop."
+    },
+    {
       "id": "routefold",
       "group": "maps",
       "kind": "map",
@@ -65,6 +77,42 @@
       "description": "Compare simulated meter readings with other nights matched by Toronto Pearson lows. Spot a 300-watt jump and send it to the appliance calculator.",
       "action": "Check the overnight draw",
       "alt": "Paired bars show the rise at 2 a.m. for mornings at home and away. The example uses 9.57 kWh while away."
+    },
+    {
+      "id": "same-dial",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/spectrumatlas/?dial=99.9.105.1#dial",
+      "image": "same-dial.webp",
+      "project": "Spectrum Atlas · FM radio",
+      "title": "Two FM dials, 79 records each. Which provinces are missing?",
+      "description": "Each dial shows 79 mapped records in 12 provinces and territories. Find the two gaps, then count coordinates instead. The filings alone cannot tell you what you’ll hear.",
+      "action": "Tune the dials",
+      "alt": "99.9 and 105.1 MHz each have 79 mapped records. The table shows zero for Nova Scotia at 99.9 and Prince Edward Island at 105.1."
+    },
+    {
+      "id": "toronto-twice",
+      "group": "internet",
+      "kind": "time",
+      "href": "/statusledger/?desk=switches.3#bulletins",
+      "image": "toronto-twice.webp",
+      "project": "Status Ledger · Toronto",
+      "title": "Why did Toronto maintenance finish twice?",
+      "description": "DigitalOcean marked a notice complete on November 13, 2026. A new message arrived less than 77 minutes later. Replay both reports in Toronto time or change the clock.",
+      "action": "Read the next update",
+      "alt": "Two DigitalOcean notices show completion at 14:00 and 20:04 Toronto time. The selected post explains that the work continued."
+    },
+    {
+      "id": "eatons-parcel",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/torrentlens/?parcel=eatons.count#parcel",
+      "image": "eatons-parcel.webp",
+      "project": "Torrent Lens · Eaton’s catalogue",
+      "title": "Why is half the packing list for a 1907 catalogue padding?",
+      "description": "Count the entries, then weigh the bytes in the digital edition. Compare the spacers alone with a PDF of Anne of Green Gables. You can try all three books without a download.",
+      "action": "Unpack the catalogue",
+      "alt": "The Internet Archive torrent for the 1907 Eaton’s catalogue lists 21 files and 21 padding entries. A striped bar shows half the entries are padding."
     },
     {
       "id": "pocketfreenet",
@@ -377,6 +425,18 @@
       "description": "Move the sale date from month 23 to 24. The example changes by more than $1,500 when the lender lets you keep the cash back.",
       "action": "Try both sale dates",
       "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
+    },
+    {
+      "id": "mounties",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/bidwindow/?desk=mounties#order-desk",
+      "image": "mounties.webp",
+      "project": "Bid Window · CanadaBuys",
+      "title": "Which two were for the Mounties?",
+      "description": "A two-horse carriage, a polar helicopter and a kennel truck box appear in notices from the same contracting department. Use the clues to find who each was for.",
+      "action": "Pick two requests",
+      "alt": "Three illustrated choices show a two-horse carriage, a polar helicopter and a truck fitted with kennels. The contracting department is the same in each notice."
     },
     {
       "id": "alberta-names",

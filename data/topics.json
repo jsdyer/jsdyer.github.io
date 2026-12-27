@@ -247,6 +247,13 @@
       },
       {
         "tool": "spectrumatlas",
+        "selection": "?dial=99.9.105.1#dial",
+        "label": "Two FM dials, 79 records each. Which provinces are missing?",
+        "help": "Each dial shows 79 mapped records in 12 provinces and territories. Find the two gaps, then count coordinates instead. The filings alone cannot tell you what you’ll hear.",
+        "preview": "same-dial"
+      },
+      {
+        "tool": "spectrumatlas",
         "example": "examples/montreal/",
         "label": "Can a rooftop be a cell site?",
         "help": "Look at Montréal radio filings by structure and provider. Open a location to check the licence holder and technology.",
@@ -477,6 +484,13 @@
         "tool": "freenet-echo",
         "label": "Revisit Canada’s early community networks",
         "help": "Choose a network such as the Vancouver Community Network or Chebucto Community Net and follow its dated archived pages."
+      },
+      {
+        "tool": "postmarkplaces",
+        "selection": "?counter=2440#shopfronts",
+        "label": "Which shop appears on a Valentine’s Day post office card?",
+        "help": "Québec Sub no. 4 lists an opening on February 14, 1966. Guess the premises in its undated notes. Then find two other offices with openings recorded the very same day.",
+        "preview": "valentine-counter"
       },
       {
         "tool": "postmarkplaces",
@@ -1429,6 +1443,13 @@
         "tool": "programshelf",
         "label": "Which Canadian providers list support for exporters?",
         "help": "Choose Sell abroad to find export programs. Print a shortlist and check application dates with each provider. For product research, try Develop a product and select Tax credits to find SR&ED."
+      },
+      {
+        "tool": "bidwindow",
+        "selection": "?desk=mounties#order-desk",
+        "label": "Which two were for the Mounties?",
+        "help": "A two-horse carriage, a polar helicopter and a kennel truck box appear in notices from the same contracting department. Use the clues to find who each was for.",
+        "preview": "mounties"
       },
       {
         "tool": "bidwindow",
@@ -4964,6 +4985,13 @@
       },
       {
         "tool": "statusledger",
+        "selection": "?desk=switches.3#bulletins",
+        "label": "Why did Toronto maintenance finish twice?",
+        "help": "DigitalOcean marked a notice complete on November 13, 2026. A new message arrived less than 77 minutes later. Replay both reports in Toronto time or change the clock.",
+        "preview": "toronto-twice"
+      },
+      {
+        "tool": "statusledger",
         "label": "What changed in the last cloud service report?",
         "help": "Choose a service and open a recent incident. Compare two collection dates to see which statements changed. Check the provider directly for its current status.",
         "preview": "statusledger"
@@ -5053,6 +5081,13 @@
     "title": "Files, reuse and copyright notices",
     "intro": "Check what a file describes, read a fictional provider notice and find images or audio with clear reuse conditions.",
     "tasks": [
+      {
+        "tool": "torrentlens",
+        "selection": "?parcel=eatons.count#parcel",
+        "label": "Why is half the packing list for a 1907 catalogue padding?",
+        "help": "Count the entries, then weigh the bytes in the digital edition. Compare the spacers alone with a PDF of Anne of Green Gables. You can try all three books without a download.",
+        "preview": "eatons-parcel"
+      },
       {
         "tool": "torrentlens",
         "label": "What does a torrent file actually list?",

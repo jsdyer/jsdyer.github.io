@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## Five ways into the records
+
+Use the exact selections in the gallery data, reduced motion and the full populated controls. Check the source credits when recapturing these panels.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| eatons-parcel | 960 | `#parcel` | 1907 catalogue, entry count, 21 files and 21 spacers. |
+| toronto-twice | 1050 | `#bulletins` | Third selected post, 15:16:43 in Toronto. Keep both report numbers visible. |
+| same-dial | 990 | `#dial` | Wait for the populated tuner. Both frequencies show 79 records, with separate gaps in NS and PE. |
+| mounties | 970 | `#order-desk` | Show the opening illustrations before revealing the two RCMP requests. |
+| valentine-counter | 960 | `#shopfronts` | February 14, 1966, Québec Sub no. 4, before displaying the premises note. |
+
 ## Make & Test in existing tools
 
 Capture the populated panels on the routes in `data/visual-gallery.json`. Keep the 720 × 450 pixel frame and retain the full source notes for previews using published records. The ISS example is a dated prediction. The two sites and the shared duration are more useful than a fixed date when refreshing it.

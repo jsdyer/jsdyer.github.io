@@ -4072,7 +4072,12 @@
       "ISED editions",
       "nearby changes",
       "historical cell sites",
-      "licence changes"
+      "licence changes",
+      "FM dial",
+      "Canadian radio stations",
+      "99.9 MHz",
+      "105.1 MHz",
+      "call signs"
     ],
     "icon": "radio-tower",
     "url": "/spectrumatlas/",
@@ -4104,7 +4109,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose Halifax, open **Compare editions** and select **Changed**. Inspect the two columns for the same licence and record ID. **Locate on map** shows both sets of coordinates. A missing ID alone cannot establish that a tower came down. Open a TX frequency to compare that band in Spectrum Explorer. Choose Broadcasting to look up AM, FM and TV call signs, or switch to land mobile, fixed, aviation, maritime or satellite earth stations."
+      "note": "Choose **Try the FM dial**. In the November 2026 broadcasting file, 99.9 and 105.1 MHz each have 79 mapped records. Look for a different zero in the Maritimes on each dial. Select **NS** to find two rows in Sydney at the same coordinates. Switch to **Coordinates** to see the national tie break. Choose Halifax, open **Compare editions** and select **Changed**. Inspect the two columns for the same licence and record ID. **Locate on map** shows both sets of coordinates. A missing ID alone cannot establish that a tower came down. Open a TX frequency to compare that band in Spectrum Explorer. Choose Broadcasting to look up AM, FM and TV call signs, or switch to land mobile, fixed, aviation, maritime or satellite earth stations."
     },
     "sync_manifest": true,
     "task_label": "Canadian Radio Sites, Licence Holders and Frequencies",
@@ -8346,7 +8351,12 @@
       "mail routes",
       "post office closures",
       "electoral districts",
-      "postmaster directory"
+      "postmaster directory",
+      "post office premises",
+      "Valentine’s Day",
+      "florist",
+      "post office opening dates",
+      "Prince Edward Island"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -8377,7 +8387,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown. Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date. Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened."
+      "note": "Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces. Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown. Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date. Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -15403,7 +15413,11 @@
       "status",
       "incidents",
       "cloud",
-      "history"
+      "history",
+      "Toronto",
+      "TOR1",
+      "maintenance notices",
+      "time zones"
     ],
     "icon": "network",
     "url": "/statusledger/",
@@ -15430,7 +15444,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open either provider’s latest incident, select a component bar to read the reports behind its count, or compare the two newest captures with one click. Each incident counts once per named component. A saved report link identifies the capture and expires when it leaves the archive. The two provider cards show the different feed windows; their incident counts are not a reliability ranking. Choose two retained captures to find newly observed records, changed text and records no longer present. The first capture establishes a baseline: earlier dates in an incident timeline are provider-supplied history, not earlier CoolCode captures. Download a filtered CSV or the complete selected capture JSON. Daily collection keeps the latest 90 successful captures; disappearance from a feed never implies resolution."
+      "note": "Replay Toronto’s two maintenance notices. Step past the first completion, switch between local time and UTC, and open the continuation to see what the engineers said. Try the cancellation next. Open either provider’s latest incident, select a component bar to read the reports behind its count, or compare the two newest captures with one click. Each incident counts once per named component. A saved report link identifies the capture and expires when it leaves the archive. The two provider cards show the different feed windows; their incident counts are not a reliability ranking. Choose two retained captures to find newly observed records, changed text and records no longer present. The first capture establishes a baseline: earlier dates in an incident timeline are provider-supplied history, not earlier CoolCode captures. Download a filtered CSV or the complete selected capture JSON. Daily collection keeps the latest 90 successful captures; disappearance from a feed never implies resolution."
     },
     "task_label": "Cloud Service Incident and Maintenance History"
   },
@@ -20163,7 +20177,11 @@
       "privacy",
       "files",
       "hash",
-      "BitTorrent"
+      "BitTorrent",
+      "Eaton’s",
+      "Anne of Green Gables",
+      "Internet Archive",
+      "padding"
     ],
     "icon": "scan-search",
     "url": "/torrentlens/",
@@ -20175,7 +20193,7 @@
       "detail": "Reads torrent metadata or magnet links locally. Does not contact trackers, join peers or download the described files."
     },
     "readme": {
-      "note": "Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict."
+      "note": "Unpack the 1907 Eaton’s catalogue without bringing a file. Half of the listed entries are padding. Choose Weigh bytes, inspect the last piece of each file and compare the padding with a PDF of Anne of Green Gables. Drop a .torrent file to see its declared files, sizes, tracker addresses and exact infohashes. A magnet normally supplies only identifiers and hints; Torrent Lens does not fetch its missing file list. Filename warnings help you review metadata but are not a malware or authenticity verdict."
     },
     "sync_manifest": true,
     "task_label": "Torrent File and Magnet Link Inspector"
@@ -28256,7 +28274,13 @@
       "bidding windows",
       "CITT",
       "bid protests",
-      "judicial review"
+      "judicial review",
+      "Mounties",
+      "RCMP",
+      "two-horse carriage",
+      "Parks Canada",
+      "tender quiz",
+      "end users"
     ],
     "icon": "calendar-days",
     "source": "https://github.com/jsdyer/bidwindow",
@@ -28295,7 +28319,7 @@
       ]
     },
     "readme": {
-      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Open a Shared Services Canada notice and choose Who has won contracts from this buyer? to rank suppliers by reported award value in Contract Patterns. These awards cover the department and can involve unrelated work. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time. Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments. Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had. Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results. Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence."
+      "note": "Which two notices named the Mounties as end user? Choose between a carriage, a helicopter and a kennel truck box. Check the original wording, then look through all 408 notices from that contracting department in the December 26, 2026 file. Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Open a Shared Services Canada notice and choose Who has won contracts from this buyer? to rank suppliers by reported award value in Contract Patterns. These awards cover the department and can involve unrelated work. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time. Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments. Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had. Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results. Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
