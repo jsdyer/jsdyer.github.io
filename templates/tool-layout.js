@@ -190,10 +190,10 @@
   // extra examples above depend on arriving without a saved selection.
   const child = path.split('/')[2];
   const source = settings.merged[child] === tool ? child : tool;
-  const slot = settings.featureCards[source] ?? settings.suggestions[tools.indexOf(tool)];
+  const cardIndex = settings.featureCards[source] ?? settings.suggestions[tools.indexOf(tool)];
   const question = settings.showFacts && (isTool || source !== tool) &&
     !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
-    settings.prompts[slot];
+    settings.prompts[cardIndex];
   const strip = discovery || question;
   if (!strip && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>

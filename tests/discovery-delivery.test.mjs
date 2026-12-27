@@ -9,3 +9,10 @@ test('the complete production include stays within the discovery delivery budget
   assert.ok(source.includes('tool-finder-index.js'));
   assert.ok(gzipSync(source,{level:9}).byteLength<72*1024);
 });
+
+test('all three generated toolbar and counter includes compile as classic scripts',()=>{
+  for(const file of ['tool-layout.js','tool-metrics.js','page-views.js']){
+    const source=readFileSync(new URL('../dist/assets/'+file,import.meta.url),'utf8');
+    assert.doesNotThrow(()=>new Function(source),file);
+  }
+});
