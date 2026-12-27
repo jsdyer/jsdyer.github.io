@@ -298,15 +298,15 @@ export function renderEvidence(model,catalog) {
     selectors.append(label);
     return node;
   }
+  const sort=select('Rank tools by',[...sorts].filter(([key])=>
+    minuteSorts.some(([name])=>name===key)?model.minuteKeys.includes(key):
+    key==='viewIps'?model.hasViewIps:key.startsWith('kept')?model.hasReview:key==='actionSignals'?model.hasActions:key==='actionIps'?model.hasActionIps:key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
+  sort.value=model.hasActionIps?'actionIps':model.hasActions?'actionSignals':initialRank.get(model.mode)??'opens';
   const view=model.sectionRows?select('Group counts by',[['tools','Tool totals'],['sections','Individual sections']]):null;
   if(view){
     panel.append(el('p',sectionNote,'dd-coverage'));
     view.onchange=()=>draw();
   }
-  const sort=select('Rank tools by',[...sorts].filter(([key])=>
-    minuteSorts.some(([name])=>name===key)?model.minuteKeys.includes(key):
-    key==='viewIps'?model.hasViewIps:key.startsWith('kept')?model.hasReview:key==='actionSignals'?model.hasActions:key==='actionIps'?model.hasActionIps:key==='outsidePeak'?model.hasPeak:model.measured||!['claims','match'].includes(key)));
-  sort.value=model.hasActionIps?'actionIps':model.hasActions?'actionSignals':initialRank.get(model.mode)??'opens';
   const family=select('Crawler name',[['','All names'],...model.families.map(name=>[name,name])]);
   family.disabled=!model.families.length;
   const label=el('label','Find a tool'),query=el('input');
