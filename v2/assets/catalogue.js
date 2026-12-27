@@ -8,10 +8,10 @@
   const list = dir.querySelector("#directory-results");
   const status = dir.querySelector("#directory-status");
   const subject = dir.querySelector("#directory-topic");
-  const pageSelect = dir.querySelector("#directory-page");
+  const letters = dir.querySelector("#directory-letters");
   const pager = dir.querySelector("#directory-pager");
-  const previous = dir.querySelector("#directory-prev");
-  const next = dir.querySelector("#directory-next");
+  const more = dir.querySelector("#directory-more");
+  const all = dir.querySelector("#directory-all");
   const reset = dir.querySelector("#directory-reset");
   const directorySearch = dir.querySelector("#directory-query");
   const modeButtons = [...dir.querySelectorAll("[data-mode]")];
@@ -49,7 +49,7 @@
     }
   });
 
-  const size = dir.querySelector("#directory-size");
+  const layouts = dir.querySelectorAll("[data-layout]");
   const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLocaleLowerCase("en-CA")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const byId = new Map(tools.map(tool => [tool.id, tool]));
@@ -71,7 +71,10 @@
   const featured = list.childElementCount;
   const mixed = entries.slice(0, featured).concat(entries.slice(featured)
     .sort((a,b) => a.name.localeCompare(b.name, "en-CA")));
-  let mode = "all", page = 1;
+  const batch = 12;
+  const byName = new Intl.Collator("en-CA", {sensitivity:"base", numeric:true});
+  let mode = "all", layout = "cards", limit = featured;
+  const label = tool => mode === "install" && tool.install_name || tool.name;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -212,7 +215,7 @@
     item.append(notes);
     return item;
   }
-  function render() {
+  function render(appendFrom = 0) {
     const phrase = clean(search.value);
     const words = phrase ? phrase.split(" ") : [];
     const condensed = phrase.replaceAll(" ", "");
@@ -224,7 +227,8 @@
         && (mode !== "experiences" || t.kind)
         && words.every(w => entry.haystack.includes(w));
     });
-    if (words.length) {
+    const compact = layout === "list";
+    if (words.length && !compact) {
       const score = e => (e.name === phrase || e.id === condensed ? 100 : 0)
         + (e.aliases.includes(phrase) ? 60 : 0)
         + (e.name.includes(phrase) ? 25 : 0) + (e.task.includes(phrase) ? 12 : 0)
@@ -233,66 +237,102 @@
         + words.reduce((sum,w) => sum + (e.name.includes(w) ? 3 : 0) + (e.task.includes(w) ? 2 : 0),0);
       matches.sort((a,b) => score(b) - score(a) || a.order - b.order);
     }
-    const pageSize = Number(size.value);
-    const pages = Math.ceil(matches.length / pageSize);
-    page = Math.min(Math.max(1, page), Math.max(1, pages));
-    const start = (page-1) * pageSize;
-    const slice = matches.slice(start,start+pageSize);
-    const shown = new Set(slice.filter(e => e.tool.kind).map(e => new URL(e.tool.url, "https://coolcode.ca").href));
-    list.replaceChildren(...slice.map(e => card(e, words, shown)));
+    const slice = compact ? matches.sort((a, b) => byName.compare(label(a.tool), label(b.tool)))
+                          : matches.slice(0, limit);
+    const jumps = new Map();
+    list.classList.toggle("dir-compact", compact);
+    letters.replaceChildren();
+    if (compact) {
+      list.replaceChildren(...slice.map(({tool}) => {
+        const install = mode === "install" || !tool.browser;
+        const name = label(tool);
+        const row = element("li");
+        const title = element("h3");
+        title.append(link(name, install ? tool.install : tool.url));
+        const hint = install ? "Install yourself" : tool.kind ? kinds[tool.kind] : tool.task;
+        row.append(title, element("small", hint && hint !== name ? hint : topics[tool.topic]));
+        const initial = clean(name).charAt(0).toUpperCase();
+        const key = /^[A-Z]$/.test(initial) ? initial : "0–9";
+        if (!jumps.has(key)) jumps.set(key, row);
+        return row;
+      }));
+      for (const [key, target] of jumps) {
+        const jump = element("button", key);
+        jump.type = "button";
+        jump.addEventListener("click", () => focusResult(target));
+        letters.append(jump);
+      }
+    } else {
+      const shown = new Set(slice.filter(e => e.tool.kind).map(e => new URL(e.tool.url, "https://coolcode.ca").href));
+      const cards = slice.slice(appendFrom).map(e => card(e, words, shown));
+      if (appendFrom) list.append(...cards);
+      else list.replaceChildren(...cards);
+    }
+    letters.hidden = slice.length < 30 || jumps.size < 2;
     list.hidden = !matches.length;
     dir.querySelector("#directory-empty").hidden = Boolean(matches.length);
     const noun = mode === "experiences" ? "experience" : mode === "install" ? "installation" : "result";
     const count = matches.length.toLocaleString("en-CA") + " " + noun + (matches.length === 1 ? "" : "s");
-    status.textContent = matches.length > 1
-      ? `Showing ${start+1}–${Math.min(start+pageSize,matches.length)} of ${count}` : count;
+    const remaining = matches.length - slice.length;
+    status.textContent = remaining ? `Showing 1–${slice.length} of ${count}` : count;
     reset.hidden = !(search.value || subject.value || mode !== "all");
-    if (activityPicks) activityPicks.hidden = !reset.hidden || page !== 1;
+    if (activityPicks) activityPicks.hidden = !reset.hidden || compact;
     for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-    pager.hidden = pages < 2;
-    previous.disabled = page === 1;
-    next.disabled = page === pages || !pages;
-    if (pageSelect.length !== pages) {
-      pageSelect.replaceChildren(...Array.from({length:pages},(_,i) => new Option(String(i+1),String(i+1))));
-    }
-    pageSelect.value = String(page);
-    dir.querySelector("#directory-total-pages").textContent = "of " + pages;
+    for (const button of layouts) button.setAttribute("aria-pressed", String(button.dataset.layout === layout));
+    pager.hidden = !remaining && slice.length <= featured;
+    more.hidden = !remaining;
+    more.textContent = "Show " + Math.min(batch, remaining) + " more";
+    all.hidden = !remaining;
+    all.textContent = "List all " + matches.length + " A–Z";
     dir.dispatchEvent(new Event("coolcode:directory-results"));
   }
 
+  function focusResult(row) {
+    row.querySelector("h3 a").focus({preventScroll:true});
+    row.scrollIntoView({block:"start"});
+  }
+  function refresh() {
+    limit = featured;
+    render();
+  }
   for (const field of [search, directorySearch]) {
     field.addEventListener("input", () => {
       // A new site-wide query must not inherit a filter hidden further down.
-      if (field === search) { subject.value=""; mode="all"; }
+      if (field === search) { subject.value=""; mode="all"; layout="cards"; }
       const otherField = field === search ? directorySearch : search;
       otherField.value = field.value;
-      page = 1;
-      render();
+      refresh();
     });
   }
   search.form?.addEventListener("submit", event => {
     event.preventDefault();
-    subject.value=""; mode="all"; page=1; render();
+    subject.value=""; mode="all"; layout="cards"; refresh();
     dir.querySelector("#directory-heading").focus({preventScroll:true});
     dir.scrollIntoView({block:"start"});
   });
-  subject.addEventListener("change", () => { page=1; render(); });
+  subject.addEventListener("change", refresh);
   for (const button of modeButtons) button.addEventListener("click", () => {
-    mode=button.dataset.mode; page=1; render();
+    mode=button.dataset.mode; refresh();
   });
   reset.addEventListener("click", () => {
-    search.value=""; directorySearch.value=""; subject.value=""; page=1; mode="all"; render(); directorySearch.focus();
+    search.value=""; directorySearch.value=""; subject.value=""; mode="all"; refresh(); directorySearch.focus();
   });
-  size.addEventListener("change", () => { page=1; render(); });
-  function turn(number) {
-    page=number;
-    render();
-    list.focus({preventScroll:true});
-    list.scrollIntoView({block:"start"});
-  }
-  previous.addEventListener("click", () => turn(page-1));
-  next.addEventListener("click", () => turn(page+1));
-  pageSelect.addEventListener("change", () => turn(Number(pageSelect.value)));
+  for (const button of layouts) button.addEventListener("click", () => {
+    layout = button.dataset.layout;
+    refresh();
+  });
+  more.addEventListener("click", () => {
+    const start = list.childElementCount;
+    limit += batch;
+    render(start);
+    focusResult(list.children[start]);
+  });
+  all.addEventListener("click", () => {
+    layout = "list";
+    refresh();
+    dir.querySelector('[data-layout="list"]').focus({preventScroll:true});
+    dir.scrollIntoView({block:"start"});
+  });
   render();
   dir.querySelector("#directory-controls").hidden = false;
 

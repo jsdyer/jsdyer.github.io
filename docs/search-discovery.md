@@ -56,17 +56,33 @@ Maintain the public question guide in `ask/index.html`. Give each question a sta
 
 ## Common tasks and configured examples
 
-The homepage lists all browser tools directly under **Browse all browser tools
-by subject**. Edit the existing records in `data/tools.json` and subject names
-in `data/categories.json`. `scripts/home_preview.py` uses each task label or
-tool name as the link text. The links work without JavaScript or a trip to V1.
-The homepage wordmark remains the page heading when the featured question
-changes. A bookmarked visual keeps its own heading and stays out of the sitemap.
+The V2 homepage keeps its four opening cards. Readers can append another 12,
+switch to a compact A–Z list of every match, or jump straight to
+[Browse the full collection](https://coolcode.ca/#browse-all). That section
+uses native HTML disclosure controls. Every link is in the original response
+even with the sections closed and scripting disabled. The separate installation
+list covers install-only projects and optional companions.
 
-After editing, run `python3 -m unittest discover -s tests -p test_home_preview.py`
-and `python3 scripts/build.py`. Preview `dist/` at phone width with JavaScript
-disabled, then check the subject links at `https://coolcode.ca/#tool-subjects`
-after the normal Pages deployment. No separate data refresh is needed.
+Edit tool names and task labels in `data/tools.json`, subject names in
+`data/categories.json`, activities in `data/experiences.json` and topic guides
+in `data/topics.json`. The build generates the grouped links and counts.
+For the small editorial selection of examples, edit `STARTING_POINTS` in
+`scripts/home_preview.py`. Each pair is the tool ID and an existing use-case
+path. Titles and destinations come from the catalogue. Retiring a case removes
+its link on the next build. The selection uses no private visitor data.
+
+The homepage wordmark remains the page heading when the featured question
+changes. A bookmarked visual keeps its own heading, links back to the main
+index and stays out of the sitemap.
+
+Run `python3 scripts/check_integration.py`, `python3 -m unittest discover -s tests -v`,
+`python3 scripts/build.py` and `python3 scripts/check_integration.py --built`.
+Use `python3 -m http.server 8000 --directory dist` to check the mobile view
+both with and without JavaScript. Push to main for the Pages build, then
+verify the initial HTML at `https://coolcode.ca/` and check `/v1/`. No separate
+refresh job is needed. Compare the same pages and queries in Search Console over
+complete weeks after Google recrawls the homepage. Track impressions, clicks
+and position separately.
 
 Use the hub's optional `task_label` to give a card a descriptive link while keeping its app name searchable. Add a `use_cases` array to a public browser tool's hub record after checking the deployed pages. Each item has a human-readable `title` and a relative `path` ending in a slash or `.html`. For example, a path of `usd-to-cad/` on FX Receipt points to `/fxreceipt/usd-to-cad/`. Use an ordinary HTML page with a self-referencing canonical, an example/result in the initial HTML and the calculator or lookup already configured. Keep personal searches and saved reports out of the list.
 

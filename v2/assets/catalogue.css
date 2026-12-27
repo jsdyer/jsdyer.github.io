@@ -14,14 +14,14 @@
 .dir-query { flex: 1 1 12rem; max-width: 23rem; }
 .dir-query input { width: 100%; min-height: 2.4rem; border: 1px solid #87998e; border-radius: .45rem; padding: .46rem .7rem; color: var(--dir-ink); background: white; }
 .dir-mode { display: inline-flex; flex-wrap: wrap; gap: .12rem; border: 1px solid var(--dir-line); border-radius: .52rem; padding: .14rem; }
-.dir-mode button, .dir-select select, .dir-reset, .dir-pager button, .dir-pager select {
+.dir-mode button, .dir-select select, .dir-reset, .dir-pager button {
   font: inherit; font-size: .875rem; line-height: 1.25; min-height: 2.4rem; color: var(--dir-ink); cursor: pointer;
 }
 .dir-mode button { border: 0; border-radius: .35rem; padding: .48rem .8rem; background: transparent; }
 .dir-mode button:hover, .dir-pager button:not(:disabled):hover { background: #e2eae1; }
 .dir-mode button[aria-pressed=true] { background: #1d4138; color: white; font-weight: 660; }
 .dir-select { display: inline-flex; max-width: 100%; }
-.dir-select select, .dir-pager select { max-width: 100%; border: 1px solid var(--dir-line); border-radius: .45rem; background-color: transparent; padding: .48rem .55rem; }
+.dir-select select { max-width: 100%; border: 1px solid var(--dir-line); border-radius: .45rem; background-color: transparent; padding: .48rem .55rem; }
 .dir-reset { background: transparent; border: 0; padding: .25rem .5rem; color: #315c4c; text-decoration: underline; text-underline-offset: .18em; }
 .dir-results { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(1rem,4vw,3rem); }
 .dir-card { min-width: 0; border-top: 1px solid var(--dir-line); padding: .9rem 0 1rem; }
@@ -36,11 +36,8 @@
 .dir-requires, .dir-example { display: block; margin-top: .4rem; font-size: .85rem; line-height: 1.3; color: #345849; }
 .dir-example a { color: inherit; text-underline-offset: .16em; }
 .dir-empty { margin: 1.15rem 0; }
-.dir-pager { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; margin-top: .2rem; padding-top: .7rem; border-top: 1px solid var(--dir-line); }
+.dir-pager { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: .55rem; margin-top: .2rem; padding-top: .7rem; border-top: 1px solid var(--dir-line); }
 .dir-pager button { background: transparent; border: 1px solid var(--dir-line); border-radius: .45rem; padding: .46rem .8rem; }
-.dir-pager button:disabled { opacity: .48; cursor: default; }
-.dir-pager label { display: flex; align-items: center; gap: .3rem; color: var(--dir-muted); font-size: .83rem; }
-.dir-pager select { min-height: 2.2rem; padding-inline: .36rem; }
 #directory :focus-visible { outline: 3px solid #248061; outline-offset: 3px; }
 .dir-visually-hidden { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 680px) {
@@ -63,13 +60,47 @@
 
 .finder-note { margin:.7rem 0 0; font-size:.85rem; line-height:1.5 }
 .guide-links { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:.85rem 0 }
-:is(.topic-guides,.tool-subjects) { margin-bottom:1.2rem }
-:is(.topic-guides,.tool-subjects) summary { width:fit-content; cursor:pointer; font-weight:650; padding:.3rem 0 }
-:is(.topic-guides,.tool-subjects) nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem 1.4rem; padding:.8rem 0; line-height:1.4 }
-#tool-subjects details { margin-inline-start:1rem; border-top:1px solid var(--dir-line) }
-#tool-subjects summary { padding-block:.6rem }
-#tool-subjects a { padding-block:.25rem; overflow-wrap:anywhere }
-.guide-links a,:is(.topic-guides,.tool-subjects) a { text-decoration:underline; text-underline-offset:.18em }
+/* The full collection is ordinary HTML, separate from the live search results. */
+#browse-all { border-top:1px solid var(--dir-line); padding-top:1rem; scroll-margin-top:1rem }
+#browse-all h3 { margin:0 0 .65rem; font-size:1.2rem; letter-spacing:-.03em }
+#browse-all details { border-top:1px solid var(--dir-line) }
+#browse-all summary { display:flex; align-items:center; gap:.6rem; min-height:3rem; padding:.55rem .2rem; font-weight:650; cursor:pointer; list-style:none }
+#browse-all summary::-webkit-details-marker { display:none }
+#browse-all summary::after { content:"+"; margin-left:auto; color:var(--accent); font:500 1.35rem/1 var(--body) }
+#browse-all details[open] > summary::after { content:"−" }
+#browse-all summary:hover, #browse-all summary:focus-visible { color:var(--accent); text-decoration:underline; text-underline-offset:.2em }
+#browse-all summary small { color:var(--dir-muted); font-weight:500; font-variant-numeric:tabular-nums }
+#browse-all details details { margin-left:.85rem; padding-left:.8rem; border-left:2px solid var(--dir-line) }
+#browse-all details details summary { font-size:.94rem; min-height:2.75rem }
+#browse-all nav, .dir-results.dir-compact {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));
+  gap:.15rem 1.4rem; padding:.35rem 0 1rem; line-height:1.35;
+}
+#browse-all nav a, .dir-compact li { min-width:0; overflow-wrap:anywhere; padding:.6rem .25rem; border-top:1px solid var(--dir-line) }
+#browse-all nav a { display:block; min-height:2.75rem; font-size:.935rem; font-weight:580; color:var(--accent); text-decoration:none }
+#browse-all nav a:hover, #browse-all nav a:focus-visible { text-decoration:underline; text-underline-offset:.18em }
+#browse-all nav span, .dir-compact small { display:block; margin-top:.14rem; font-weight:400; font-size:.85rem; color:var(--dir-muted) }
+.dir-index-link { display:inline-block; padding:.7rem .2rem; font-size:.92rem; font-weight:600; color:var(--accent) }
+.guide-links a { text-underline-offset:.18em }
+.dir-layout { display:flex; align-items:center; flex:none; gap:.15rem; border:1px solid var(--dir-line); padding:.15rem; border-radius:.52rem }
+.dir-layout button, #directory-letters button { min-height:2.4rem; border:0; color:var(--dir-ink); background:transparent; border-radius:.36rem; cursor:pointer; font:600 .88rem/1 var(--body); padding:.55rem .72rem }
+.dir-layout button[aria-pressed=true], #directory-letters button:hover { background:var(--ink); color:var(--paper) }
+.dir-layout button:hover { text-decoration:underline; text-underline-offset:.18em }
+#directory-letters { display:flex; flex-wrap:wrap; gap:.15rem; margin-top:.65rem }
+#directory-letters button { min-width:2.4rem; border:1px solid var(--dir-line) }
+.dir-shortcuts { display:none }
+#directory-letters:not([hidden]) + .dir-list-wrap .dir-shortcuts {
+  display:flex; justify-content:space-between; gap:.5rem; position:sticky; top:0; z-index:1;
+  background:var(--paper); padding:.15rem 0; font-size:.875rem; font-weight:600
+}
+.dir-shortcuts a { padding:.65rem 0; color:var(--accent); text-underline-offset:.18em }
+.dir-results.dir-compact li, .dir-compact a { scroll-margin-top:3.5rem }
+.dir-compact h3 { margin:0; font-size:1rem; line-height:1.35 }
+.dir-compact h3 a { color:var(--accent); text-underline-offset:.16em }
+.dir-results li { scroll-margin-top:1.2rem }
+.dir-pager a { margin-left:auto; font-size:.9rem; padding:.6rem 0 }
+#directory-more { background:var(--ink); color:var(--paper); font-weight:630 }
+#directory-more:hover { text-decoration:underline; text-underline-offset:.2em }
 .hero-copy .last-update { display: inline-block; margin: 0 0 .65rem .45rem; color: inherit; font: .83rem/1.4 ui-monospace, monospace; text-underline-offset: 3px; }
 .dir-card .update-line { display: block; font: .8rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 .dir-card .update-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -111,9 +142,7 @@
   .dir-notes[open] p { clear:both }
   .dir-pager { padding:0; border:0; margin-bottom:1rem }
   .dir-pager button { background:var(--card); min-height:2.75rem; padding-inline:1rem }
-  .dir-pager button:disabled { cursor:default }
   .guide-links { border-top:1px solid var(--dir-line); padding-top:1rem; font-size:.92rem; color:var(--dir-muted) }
-  :is(.topic-guides,.tool-subjects) { margin:0 }
   [data-mode=classic] .dir-card { border-radius:0; box-shadow:var(--inset) }
   [data-mode=classic] .dir-badge { border-radius:0 }
   [data-mode=classic] .dir-heading .dir-reset { color:var(--ink) }
@@ -122,7 +151,7 @@
   .dir-controls .dir-query { flex-basis:100% }
   .dir-mode { flex-grow:1 }
   .dir-mode button { flex:auto }
-  .dir-select:not(.dir-size) { flex:1 1 9rem; min-width:0 }
+  .dir-select { flex:1 1 9rem; min-width:0 }
   .dir-select select { width:100% }
   .dir-picks { gap:.5rem 1rem; justify-content:space-between }
   .dir-picks a:last-child { margin-left:0 }
@@ -135,7 +164,7 @@
 }
 @media(max-width:50rem) {
   .dir-controls .dir-mode { width:100% }
-  .dir-select:not(.dir-size) { flex-basis:0 }
+  .dir-select { flex-basis:0 }
 }
 @media(max-width:680px) {
   .dir-heading { flex-direction:row; gap:.35rem; align-items:center }
@@ -149,10 +178,15 @@
   .dir-picks a:not(:last-child) { flex-direction:column; justify-content:start; align-self:stretch; text-align:center; text-wrap:balance; line-height:1.25; padding:.25rem 0; gap:.35rem }
   .dir-picks .dir-mark { width:1.85rem; height:1.85rem }
   .dir-card { padding:.95rem .95rem .55rem }
-  .dir-pager { justify-content:space-between; gap:.35rem }
+  .dir-pager { gap:.45rem }
+  .dir-pager a { margin-left:0 }
+  .dir-layout button { padding-inline:.45rem; font-size:.82rem }
   .dir-pager button { padding-inline:.65rem }
 }
 @media(max-width:25rem) {
+  .dir-controls .dir-select { flex-basis:100% }
+  .dir-layout { width:100% }
+  .dir-layout button { flex:1 }
   .dir-mode { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
   .dir-heading h2 { font-size:1.45rem }
   .dir-heading .dir-count { font-size:.82rem }

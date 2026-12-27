@@ -185,24 +185,90 @@ def initial_card(item, topics):
 <p>{escape(item["intro"])}</p>{update_display.stamp_link(item["id"], item.get("updated", []))}{static_details(item)}</li>'''
 
 
-def browser_tool_index(catalogue, topics):
-    """Make the catalogue usable without paging, searching or running JavaScript."""
+# Point to public examples already in the catalogue. The current tool URL and
+# example title come from the same source as the sitemap, even after a merge.
+STARTING_POINTS = {
+    "Money & work": (
+        ("priceatlas", "nunavut-food-price-survey/"), ("paygrid", "it-02/"),
+        ("paygrid", "it-04/"), ("paygrid", "ec-05/"),
+        ("movebench", "vehicle-fees.html"), ("tuitiontrail", "records/international/"),
+        ("businessbench", "records/7225/"), ("priceatlas", "shrinkflation/"),
+    ),
+    "Around town": (
+        ("pickupday", "halifax/"), ("waternotice", "isc/"),
+        ("carecompass", "alberta-history/"), ("schoolcompass", "catchments/"),
+        ("canopycensus", "langley/"), ("halifaxtimelens", "cogswell.html"),
+        ("postmarkplaces", "archive/"), ("mainstreetcensus", "records/nova-scotia-fishing/"),
+    ),
+    "Travel & the outdoors": (
+        ("tripbrief", "entry/japan/"), ("ferryrecord", "nova-scotia/"),
+        ("weatherarchive", "climate/freezing/"), ("parkvisits", "international/"),
+        ("nightfinder", "canadian-dark-hours/"), ("lightkeeper", "keepers/"),
+        ("planetpapers", "canadian-discoveries/"), ("lakeprofiles", "stocking/29815fea97d7b3f8/"),
+    ),
+    "Behind the numbers": (
+        ("importtrail", "records/hs-900580/"), ("foodlabledger", "authenticity/"),
+        ("gamblingregulatorwatch", "regulators/tobique/"), ("cancon-atlas", "mixed-decisions/"),
+        ("charityflows", "nonprofits/"), ("spectrum-explorer", "amateur-call-signs/"),
+        ("ballparkdiary", "seasons/montreal-expos-1981/"), ("gridpulse", "flows/"),
+    ),
+}
+
+
+def browse_group(key, title, links):
+    heading = escape(key, quote=True)
+    return (f'<details><summary id="{heading}">{escape(title)} <small>{len(links)}</small></summary>'
+            f'<nav aria-labelledby="{heading}">{"".join(links)}</nav></details>')
+
+
+def browse_section(key, title, count, body):
+    return (f'<details id="{key}" name="directory-shelf"><summary>{escape(title)} '
+            f'<small>{count}</small></summary>{body}</details>')
+
+
+def browser_tool_index(catalogue, topics, activities):
+    """Build ordinary links on the root, independent of card filters and JavaScript."""
     groups = {key: [] for key in topics}
+    examples = {}
     for item in catalogue:
-        if item["access"] == "browser":
-            groups[item["category"]].append((item.get("task_label") or item["title"], item["url"]))
+        if item["access"] != "browser":
+            continue
+        groups[item["category"]].append(item)
+        for case in item.get("use_cases", []):
+            examples[item["id"], case["path"]] = (urljoin(item["url"], case["path"]), case["title"])
     total = sum(map(len, groups.values()))
     sections = []
     for key, entries in groups.items():
         if not entries:
             continue
-        links = "".join(f'<a href="{escape(url)}">{escape(label)}</a>'
-                        for label, url in sorted(entries, key=lambda pair: pair[0].casefold()))
-        heading = "subject-" + escape(key)
-        sections.append(f'<details><summary id="{heading}">{escape(topics[key])} ({len(entries)})</summary>'
-                        f'<nav aria-labelledby="{heading}">{links}</nav></details>')
-    return (f'<details id="tool-subjects" class="tool-subjects" data-no-print>'
-            f'<summary>Browse all {total} browser tools by subject</summary>{"".join(sections)}</details>')
+        links = []
+        for item in sorted(entries, key=lambda row: row["title"].casefold()):
+            title, task = item["title"], item.get("task_label")
+            subtitle = f' <span>{escape(task)}</span>' if task and task.casefold() != title.casefold() else ""
+            links.append(f'<a href="{escape(item["url"])}">{escape(title)}{subtitle}</a>')
+        sections.append(browse_group("subject-" + key, topics[key], links))
+    tools = browse_section("tool-subjects", "Browser tools by subject", total, "".join(sections))
+    kinds = []
+    activities = sorted(activities, key=lambda row: row["name"].casefold())
+    for kind, label in experiences.KINDS.items():
+        links = [f'<a href="{escape(row["href"])}">{escape(row["name"])}</a>'
+                 for row in activities if row["kind"] == kind]
+        if links:
+            kinds.append(browse_group("activity-" + kind, label, links))
+    activities_html = browse_section("experience-index", "Experiences", len(activities), "".join(kinds)) if kinds else ""
+    picks, count = [], 0
+    for i, (name, keys) in enumerate(STARTING_POINTS.items()):
+        links = []
+        for key in keys:
+            if key not in examples:
+                continue
+            url, title = examples[key]
+            links.append(f'<a href="{escape(url)}">{escape(title)}</a>')
+        if links:
+            picks.append(browse_group(f"example-group-{i}", name, links))
+            count += len(links)
+    cases = browse_section("example-index", "Selected examples", count, "".join(picks)) if count else ""
+    return tools + activities_html + cases
 
 
 def experience_picks(activities):
@@ -264,7 +330,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         f'<a href="{escape(tool["url"])}"><span class="dir-mark" data-tool-id="{escape(tool["id"])}" '
         f'aria-hidden="true"></span>{escape(hints.get(tool["id"]) or tool["name"])}</a>'
         for tool in popular)
-    tokens = {"READER_TOOLS": reader_tools, "LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
+    tokens = {"READER_TOOLS": reader_tools, "LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "GUIDE_COUNT": str(len(guides)), "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
               "RESULT_COUNT": str(len(ordered) + len(activities)),
               "EXPERIENCE_PICKS": experience_picks(activities),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
@@ -360,7 +426,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     page = page.replace("{{VISUAL_ASSETS}}", json.dumps(visuals, separators=(",", ":")))
     home_title = "CoolCode.ca · Canadian public data tools and calculators"
     metadata = (root / "templates/home-metadata.html").read_text().rstrip()
-    tool_index = browser_tool_index(catalogue, topics)
+    tool_index = browser_tool_index(catalogue, topics, activities)
     for route in (None, *EXHIBITS):
         selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
         prefix = "../" if route else "/"
@@ -381,7 +447,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
             "METADATA": '  <meta name="robots" content="noindex,follow">' if route else metadata,
             # Keep a stable homepage heading as the featured question changes.
             "BRAND_TAG": "span" if route else "h1", "QUESTION_TAG": "h1" if route else "h2",
-            "TOOL_INDEX": '<a href="/#tool-subjects">Browse tools by subject</a>' if route else tool_index,
+            "TOOL_INDEX": '<a class="dir-index-link" href="/#browse-all">Browse all tools, experiences and examples →</a>' if route else tool_index,
             "HOME_TITLE": home_title, "POSITION": f"{EXHIBITS.index(route or EXHIBITS[0]) + 1:02}",
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else

@@ -36,7 +36,7 @@
   window.addEventListener('beforeprint', () => {
     cleanup();
     const filtered = directory && (!directory.querySelector('#directory-reset')?.hidden ||
-      Number(directory.querySelector('#directory-page')?.value) > 1 ||
+      directory.querySelector('.dir-compact, #directory-results > :nth-child(5)') ||
       location.hash.startsWith('#directory'));
     root.dataset.printScope = requested || (desk ? (filtered ? 'both' : 'visual') : 'page');
     const panel = desk?.querySelector('[role="tabpanel"]:not([hidden])');

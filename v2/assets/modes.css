@@ -140,7 +140,7 @@
   }
   [data-mode=classic] :is(.finder,.conversation,.shelf,#directory,.retro-desk,.cc-map,#board,footer) a:not(.digits,.rss-chip):visited { color:#5e227d }
   [data-mode=classic] :is(.finder,.conversation,.shelf,#directory,.retro-desk,.cc-map,#board,footer) a:not(.digits,.rss-chip):hover { color:#9a1723 }
-  [data-mode=classic] :is(.finder .find-row,.dir-query input,.dir-select select,.dir-pager select,#board input,#board select,#board textarea,dialog input,dialog select,dialog textarea) {
+  [data-mode=classic] :is(.finder .find-row,.dir-query input,.dir-select select,#board input,#board select,#board textarea,dialog input,dialog select,dialog textarea) {
     box-shadow:var(--inset); background:white; color:#151624;
     border:1px solid; border-color:#383949 #fff #fff #383949; border-radius:0;
   }

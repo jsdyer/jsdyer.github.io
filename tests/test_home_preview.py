@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from urllib.parse import urljoin
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +26,12 @@ class PreviewMarkup(HTMLParser):
         self.visible_panels = []
         self.selected_tabs = []
         self.assets = []
-        self.subject = None
+        self.nav = ""
         self.subject_links = []
+        self.activity_links = []
+        self.examples = []
+        self.guides = []
+        self.hrefs = set()
         self.question_tag = None
         self.heading_count = 0
 
@@ -36,10 +41,19 @@ class PreviewMarkup(HTMLParser):
             self.heading_count += 1
         if attrs.get("id") == "hero-title":
             self.question_tag = tag
-        if tag == "nav" and attrs.get("aria-labelledby", "").startswith("subject-"):
-            self.subject = attrs["aria-labelledby"][len("subject-"):]
-        if self.subject and tag == "a":
-            self.subject_links.append((self.subject, attrs["href"]))
+        if tag == "nav":
+            self.nav = attrs.get("aria-labelledby") or attrs.get("aria-label", "")
+        if tag == "a" and attrs.get("href"):
+            href = attrs["href"]
+            self.hrefs.add(urljoin("https://coolcode.ca/", href))
+            if self.nav.startswith("subject-"):
+                self.subject_links.append((self.nav.removeprefix("subject-"), href))
+            elif self.nav.startswith("activity-"):
+                self.activity_links.append((self.nav.removeprefix("activity-"), href))
+            elif self.nav.startswith("example-group-"):
+                self.examples.append(href)
+            elif self.nav == "Topic guides":
+                self.guides.append(href)
         if tag == "meta" and attrs.get("name") == "robots":
             self.robots = set(attrs["content"].split(","))
         if tag == "script":
@@ -56,7 +70,7 @@ class PreviewMarkup(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "nav":
-            self.subject = None
+            self.nav = ""
         if tag == "script":
             self.in_directory = False
             self.in_manifest = False
@@ -97,7 +111,17 @@ class HomePreviewTests(unittest.TestCase):
             self.assertEqual((markup.heading_count, markup.question_tag), (1, "h2"))
             self.assertCountEqual(markup.subject_links, [
                 (item["category"], item["url"]) for item in tools if item["access"] == "browser"])
-            self.assertIn('href="/topics/"', landing)
+            for tool in markup.index["tools"]:
+                self.assertIn(tool["url"], markup.hrefs)
+                if tool.get("install"):
+                    self.assertIn(tool["install"], markup.hrefs)
+            guides = json.loads((ROOT / "data/topics.json").read_text())
+            self.assertCountEqual(markup.guides, ["/topics/"] + [f"/topics/{slug}/" for slug in guides])
+            examples = {urljoin(tool["url"], case["path"])
+                        for tool in tools for case in tool.get("use_cases", [])}
+            self.assertIn("/priceatlas/nunavut-food-price-survey/", markup.examples)
+            self.assertEqual(len(markup.examples), len(set(markup.examples)))
+            self.assertLessEqual(set(markup.examples), examples)
             self.assertIn('rel="canonical" href="https://coolcode.ca/"', landing)
             self.assertIn('href="/v1/"', landing)
             self.assertIn("location.search + location.hash", (stage / "v2/index.html").read_text())
@@ -129,6 +153,7 @@ class HomePreviewTests(unittest.TestCase):
             self.assertCountEqual([tool["id"] for tool in tools],
                                   [tool["id"] for tool in markup.index["tools"]])
             activities = json.loads((ROOT / "data/experiences.json").read_text())
+            self.assertCountEqual(markup.activity_links, [(row["kind"], row["href"]) for row in activities])
             self.assertEqual([row["href"] for row in activities],
                              [row["href"] for row in markup.index["experiences"]])
             for row in markup.index["experiences"]:
@@ -149,6 +174,8 @@ class HomePreviewTests(unittest.TestCase):
                     self.assertIn("noindex", exhibit.robots)
                     self.assertEqual((exhibit.heading_count, exhibit.question_tag), (1, "h1"))
                     self.assertFalse(exhibit.subject_links)
+                    self.assertFalse(exhibit.activity_links)
+                    self.assertFalse(exhibit.examples)
                     self.assertEqual(exhibit.visible_panels, ["dd-" + view])
                     [(panel, href)] = exhibit.selected_tabs
                     self.assertEqual(panel, "dd-" + view)
