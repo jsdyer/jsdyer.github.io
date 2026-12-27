@@ -57,8 +57,14 @@
 [data-tool="cancon-atlas"] .scene { background:#4c2242 }
 [data-tool="federalcompetitions"] .scene { background:#b2dff9 }
 [data-tool="planetpapers"] .scene { background:#19204b }
+[data-tool="eclipseatlas"] .scene { background:#25234f }
+[data-tool="paperchequetrail"] .scene { background:#19594f }
+[data-tool="pantryprices"] .scene { background:#b3edce }
+[data-tool="charttimemachine"] .scene { background:#553456 }
+#main #choose-set { display:block; width:100%; min-height:44px; margin-bottom:.55rem; background:#ccf599; color:#20312b; font-size:1rem; padding:.42rem }
+#main #choose-set[hidden] { display:none }
 #sets { display:flex; flex-wrap:wrap; gap:.48rem; margin-bottom:.65rem }
-#main #sets button { flex:1 1 15%; min-width:0; background:white; color:#20312b; font-size:.91rem; padding:.5rem .18rem }
+#main #sets button { flex:1 1 13%; min-width:0; background:white; color:#20312b; font-size:.91rem; padding:.5rem .18rem }
 #sets span { display:block; font-size:.84rem }
 #main #sets [aria-pressed="true"],#main #other-set { color:#20312b; background:#ccf599 }
 #sets [aria-pressed="true"]::before { content:"✓ " }
@@ -102,9 +108,11 @@
 #advance:hover { background:#20312b }
 .more { font-size:.94rem; margin:1.25rem 0 0 }
 @media(max-width:640px) {
-  .invitation p { font-size:.96rem }
-  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"],[data-tool="applianceplate"],[data-tool="campcalendar"],[data-tool="signalrelics"],[data-tool="hauntatlas"],[data-tool="petnamewaves"],[data-tool="fireorigin"],[data-tool="browserwars"],[data-tool="wordtimeline"],[data-tool="streetnamesakes"],[data-tool="cameracabinet"],[data-tool="elevatordiary"],[data-tool="measuredhere"],[data-tool="stampshelf"],[data-tool="cancon-atlas"],[data-tool="federalcompetitions"],[data-tool="planetpapers"]) .choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"],[data-tool="applianceplate"],[data-tool="campcalendar"],[data-tool="signalrelics"],[data-tool="hauntatlas"],[data-tool="petnamewaves"],[data-tool="fireorigin"],[data-tool="browserwars"],[data-tool="wordtimeline"],[data-tool="streetnamesakes"],[data-tool="cameracabinet"],[data-tool="elevatordiary"],[data-tool="measuredhere"],[data-tool="stampshelf"],[data-tool="cancon-atlas"],[data-tool="federalcompetitions"],[data-tool="planetpapers"]) button { font-size:clamp(.8rem,3.6vw,.98rem); height:100%; padding:.34rem .14rem; text-align:center }
+  .invitation { padding:.65rem 0 }
+  .invitation h1 { font-size:clamp(1.35rem,6.6vw,2rem) }
+  .invitation p { font-size:.9rem; margin-top:.26rem }
+  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"],[data-tool="applianceplate"],[data-tool="campcalendar"],[data-tool="signalrelics"],[data-tool="hauntatlas"],[data-tool="petnamewaves"],[data-tool="fireorigin"],[data-tool="browserwars"],[data-tool="wordtimeline"],[data-tool="streetnamesakes"],[data-tool="cameracabinet"],[data-tool="elevatordiary"],[data-tool="measuredhere"],[data-tool="stampshelf"],[data-tool="cancon-atlas"],[data-tool="federalcompetitions"],[data-tool="planetpapers"],[data-tool="eclipseatlas"],[data-tool="paperchequetrail"],[data-tool="pantryprices"],[data-tool="charttimemachine"]) .choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #main .playing .round:is([data-tool="aircheckdiary"],[data-tool="parkingledger"],[data-tool="libraryperks"],[data-tool="sameflight"],[data-tool="stayregister"],[data-tool="drifttracks"],[data-tool="testedshelf"],[data-tool="brandtrail"],[data-tool="arrivalclock"],[data-tool="whalegrid"],[data-tool="streetworkdiary"],[data-tool="crownlosses"],[data-tool="evreceipts"],[data-tool="firstonline"],[data-tool="mintmarks"],[data-tool="starlisten"],[data-tool="tenancyclock"],[data-tool="applianceplate"],[data-tool="campcalendar"],[data-tool="signalrelics"],[data-tool="hauntatlas"],[data-tool="petnamewaves"],[data-tool="fireorigin"],[data-tool="browserwars"],[data-tool="wordtimeline"],[data-tool="streetnamesakes"],[data-tool="cameracabinet"],[data-tool="elevatordiary"],[data-tool="measuredhere"],[data-tool="stampshelf"],[data-tool="cancon-atlas"],[data-tool="federalcompetitions"],[data-tool="planetpapers"],[data-tool="eclipseatlas"],[data-tool="paperchequetrail"],[data-tool="pantryprices"],[data-tool="charttimemachine"]) button { font-size:clamp(.8rem,3.6vw,.98rem); height:100%; padding:.34rem .14rem; text-align:center }
   #main .playing .round[data-tool="aircheckdiary"] .choices { grid-template-columns:1fr 1.38fr .87fr }
   #main .playing .round:is([data-tool="channelbooks"],[data-tool="droughtclock"]) .choices { grid-template-columns:repeat(2,minmax(0,1fr)) }
   #main .playing .round:is([data-tool="channelbooks"],[data-tool="droughtclock"]) button { height:100%; padding:.34rem .14rem; text-align:center }
@@ -120,7 +128,7 @@
   #game .round[hidden] { display:grid !important }
   #game .round { break-inside:avoid; grid-template-columns:20% 1fr; border:1px solid }
   #game .scene svg { max-width:100% }
-  #main #sets,#main .score,#advance,#result,.more { display:none }
+  #main #choose-set,#main #sets,#main .score,#advance,#result,.more { display:none }
   #game .reveal { display:none }
   #game .choices button::after { content:none }
   #game .choices button { color:black; background:none; min-height:0; padding:.3rem; border-width:1px }

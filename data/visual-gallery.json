@@ -6845,6 +6845,54 @@
       "action": "Count the candles",
       "alt": "Five candles glow under an orbiting planet. K2-137 b completes five whole orbits and 56% of the next in 24 hours.",
       "title": "How many birthdays could you have in one Earth day?"
+    },
+    {
+      "id": "eclipserace",
+      "group": "sky",
+      "kind": "compare",
+      "image": "eclipserace.webp",
+      "project": "Eclipse Atlas",
+      "href": "/eclipseatlas/#race=canada&view=answer",
+      "description": "Compare Calgary and Vancouver as the Moon crosses the Sun in 2044. Replay the two local peaks or change either city.",
+      "action": "Compare the skies",
+      "alt": "A solar eclipse simulation with Calgary at 100% and Vancouver at 96.4% coverage. The two cities reach their peaks at different times.",
+      "title": "Which city sees two total solar eclipses by 2100?"
+    },
+    {
+      "id": "chequepiles",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "chequepiles.webp",
+      "project": "Paper Cheque Trail",
+      "href": "/paperchequetrail/#piles=july&view=answer",
+      "description": "Pick a pile of federal paper cheques from July 2026. See both dollar totals, then look for months when the winner changed.",
+      "action": "Pick a pile",
+      "alt": "Two illustrated stacks of domestic paper cheques. The 57 accounts payable cheques total $248.1 million and the 166,450 Old Age Security cheques total $158.7 million.",
+      "title": "Can 57 cheques be worth more than 166,450?"
+    },
+    {
+      "id": "breadtill",
+      "group": "money",
+      "kind": "time",
+      "image": "breadtill.webp",
+      "project": "Pantry Prices",
+      "href": "/pantryprices/#till=bread&view=answer",
+      "description": "Slide through 20 years at the grocery counter. Find the price jump in the urban Canadian averages and see what changed in a basket with eggs and butter.",
+      "action": "Open the till",
+      "alt": "A loaf of bread beside an October 1947 price of 9.0¢ per pound. The monthly chart shows 81 months at 6.7¢ before the jump.",
+      "title": "How long did bread stay at 6.7¢ a pound?"
+    },
+    {
+      "id": "chartcomeback",
+      "group": "arts",
+      "kind": "time",
+      "image": "chartcomeback.webp",
+      "project": "Chart Time Machine",
+      "href": "/charttimemachine/#comeback=harrison&view=answer",
+      "description": "Turn over two calendar pages for January 16. Compare the RPM charts for both weeks, then try another of the 77 artists.",
+      "action": "Turn the calendar",
+      "alt": "Two records on January 16 in 1971 and 1988. A bar chart compares George Harrison’s 6,209-day gap with Cher and Eric Clapton.",
+      "title": "How long between George Harrison’s Canadian No. 1 hits?"
     }
   ]
 }

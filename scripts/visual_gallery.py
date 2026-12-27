@@ -296,6 +296,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'eclipserace': 'Eclipse Predictions by Fred Espenak, NASA GSFC. Place points adapted from GeoNames cities500 (CC BY 4.0). Discs show local eclipse geometry.',
+    'chequepiles': 'Receiver General for Canada, domestic paper cheques, July 2026. Contains information licensed under the Open Government Licence – Canada. Stack heights are illustrative.',
+    'breadtill': 'Dominion Bureau of Statistics, Urban Retail Food Prices, 1914–59. Urban Canada series, scan page 52. Original illustration by CoolCode.',
+    'chartcomeback': 'Library and Archives Canada, RPM, items 2376 and 768. Original record sleeves and calendar by CoolCode.',
     'stampduel': 'Packet offers from L. M. Staebler, The Canadian Philatelist, January 1892, scan page 2. Royal Philatelic Society of Canada. Original illustrated envelopes by CoolCode.',
     'dianacodes': 'CRTC, Canadian Music Selections Database, October 22, 2026. Contains information licensed under the Open Government Licence – Canada.',
     'firstscreen': 'Public Service Commission of Canada, GC Jobs, 2026–27 partial file. Contains information licensed under the Open Government Licence – Canada.',

@@ -7428,7 +7428,7 @@
   {
     "id": "pantryprices",
     "title": "Pantry Prices",
-    "description": "Price a Canadian grocery basket across time. Compare nine staples with US and UK prices, or trace coffee from commodity markets to provincial shelves.",
+    "description": "Guess how long bread stayed at 6.7¢ a pound. Scrub through 20 years of Canadian prices, compare grocery baskets or trace coffee from market to shelf.",
     "category": "money",
     "tags": [
       "Canada",
@@ -7443,7 +7443,10 @@
       "BLS",
       "ONS",
       "US",
-      "UK"
+      "UK",
+      "grocery quiz",
+      "bread",
+      "eggs"
     ],
     "icon": "wallet",
     "url": "/pantryprices/",
@@ -7513,9 +7516,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Price a Canadian basket by province or choose the monthly 1940–1959 series to see how bread, butter and eggs changed during the year. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces. Open a 1935 Year Book basket as a printable receipt in Yesterday’s Groceries. For monthly scanner prices, open a package’s price history in Price Atlas for the selected area and months."
+      "note": "Guess how many months bread stayed at 6.7¢ a pound. Pick eggs or butter for another round, drag along the chart to ring up a month from 1940 to 1959, or open the basket to compare adjacent months. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces. Open a 1935 Year Book basket as a printable receipt in Yesterday’s Groceries. For monthly scanner prices, open a package’s price history in Price Atlas for the selected area and months."
     },
-    "task_label": "Canadian Grocery Basket and Coffee Price History",
+    "task_label": "How long did bread stay at 6.7¢ a pound?",
     "result_directory": {
       "path": "provinces/",
       "title": "Grocery basket prices by province",
@@ -9955,7 +9958,7 @@
   {
     "id": "paperchequetrail",
     "title": "Paper Cheque Trail",
-    "description": "Compare monthly federal cheque payments and see how many cheques were returned, cancelled or issued again.",
+    "description": "Guess which pile of federal cheques is worth more, compare monthly totals and explore returned or cancelled cheques.",
     "category": "explorers",
     "tags": [
       "cheques",
@@ -9967,7 +9970,8 @@
       "paper payments",
       "returned cheques",
       "post-issue payments",
-      "payment attempts"
+      "payment attempts",
+      "quiz"
     ],
     "icon": "landmark",
     "url": "/paperchequetrail/",
@@ -10009,9 +10013,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Rank programs by cheque count, value or share. Choose the top 10, top 20 or every result, then select a program to chart its history. In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure. Open Return to sender for 2025–26 domestic cheques. GST/HST credits accounted for 105,433 returns. Switch to face value or open a month to check the exact post-issue CSV rows."
+      "note": "Which pile is worth more? Pick between 57 accounts payable cheques and 166,450 Old Age Security cheques issued in July 2026. Reveal the totals and average per cheque, then tap September to see the winner change. See both histories opens the exact rows in the ledger. Rank programs by cheque count, value or share. Choose the top 10, top 20 or every result, then select a program to chart its history. In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure. Open Return to sender for 2025–26 domestic cheques. GST/HST credits accounted for 105,433 returns. Switch to face value or open a month to check the exact post-issue CSV rows."
     },
-    "task_label": "Canadian Federal Cheque Payment Statistics",
+    "task_label": "Can 57 cheques be worth more than 166,450?",
     "project_sitemap": true,
     "use_cases": [
       {
@@ -21305,7 +21309,7 @@
   {
     "id": "charttimemachine",
     "title": "Chart Time Machine",
-    "description": "Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.",
+    "description": "Guess how long it took to top Canada’s RPM chart again or find your birthday song.",
     "category": "projects",
     "tags": [
       "music",
@@ -21317,7 +21321,9 @@
       "Canada",
       "songs",
       "radio",
-      "Last.fm"
+      "Last.fm",
+      "quiz",
+      "comebacks"
     ],
     "icon": "library-big",
     "url": "/charttimemachine/",
@@ -21329,7 +21335,7 @@
       "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes."
     },
     "sync_manifest": true,
-    "task_label": "Canadian number one songs on your birthday",
+    "task_label": "How long between George Harrison’s Canadian No. 1 hits?",
     "dataset": {
       "title": "Canadian RPM number-one singles by date, 1964–2000",
       "file": "data/charts.json",
@@ -21337,7 +21343,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists. Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas. Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over."
+      "note": "Guess how many years separate George Harrison’s two January 16 chart dates. Compare his wait with Cher’s, open both RPM records or try another artist. Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists. Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas. Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over."
     },
     "use_cases": [
       {
@@ -31565,7 +31571,7 @@
   {
     "id": "eclipseatlas",
     "title": "Eclipse Atlas",
-    "description": "Choose a place to find local solar eclipses from 1601 to 2100. Replay the Moon crossing the Sun and follow the shadow across Earth.",
+    "description": "Compare two cities, replay the Moon crossing the Sun and find local solar eclipses from 1601 to 2100.",
     "category": "field-kit",
     "tags": [
       "solar eclipse",
@@ -31575,7 +31581,9 @@
       "astronomy",
       "Canada",
       "shadow",
-      "history"
+      "history",
+      "city challenge",
+      "Sun coverage"
     ],
     "icon": "telescope",
     "url": "/eclipseatlas/",
@@ -31587,9 +31595,9 @@
       "detail": "NASA eclipse predictions support local geometric estimates. Timing and the edge of totality are approximate."
     },
     "readme": {
-      "note": "Try Halifax NS, Victoria BC or a city and country, then check the coordinates. Start in Montréal on April 8, 2024. Jump to the start of totality, then switch to Halifax and compare how much Sun remains. Replay the moving shadow, pick a city or enter coordinates. The local list finds previous and future total eclipses around a date you choose. Times are approximate Universal Time. For city selections and examples in 1900–2050 the browser also estimates local civil time. Open that instant in Clock Changes to compare clocks. Follow NASA’s eye safety guidance for observing a real eclipse."
+      "note": "Compare Montréal and Langley on April 8, 2024. Tap either city to change it or choose a year of totality. Replay lines up each city’s local peak, so the two clocks can differ. Open a city on the map for exact coordinates, a date search and an estimate of the local time for 1900–2050. Follow NASA’s eye safety guidance for observing a real eclipse."
     },
-    "task_label": "Find and replay solar eclipses at a chosen location",
+    "task_label": "Which city sees two total solar eclipses by 2100?",
     "sync_manifest": true,
     "dataset": {
       "title": "Solar eclipse elements, 1601–2100",

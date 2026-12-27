@@ -27,6 +27,7 @@ def check_sampler(browser, base):
         page.locator('#game .round:visible button').last.tap()
         expect(page.locator('#game .miss')).to_have_count(1)
         expect(page.locator('#tally')).to_have_text('0 correct')
+        page.tap('#choose-set')
         page.tap('[data-set="2"]')
         assert page.url.endswith('#set=2')
         expect(page.locator('#progress')).to_have_text('Question 1 of 4')
@@ -55,6 +56,8 @@ def check_sampler(browser, base):
                   ('elevatordiary', 2, '70 elevator-days'), ('measuredhere', 1, '3.8225')]),
             (12, [('stampshelf', 2, '550 varieties'), ('cancon-atlas', 1, '1,028'),
                   ('federalcompetitions', 0, '21,730'), ('planetpapers', 1, '56%')]),
+            (13, [('eclipseatlas', 2, '2044 and 2099'), ('paperchequetrail', 0, '$89.4 million'),
+                  ('pantryprices', 2, '81 months'), ('charttimemachine', 1, '17 years')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -86,6 +89,7 @@ def check_sampler(browser, base):
         assert '#' not in page.url
         expect(page.locator('#game .round:visible .miss')).to_have_count(1)
         expect(page.locator('#advance')).to_be_visible()
+        page.tap('#choose-set')
         page.tap('[data-set="2"]')
         expect(page.locator('#result h2')).to_contain_text('4 out of 4')
         page.reload()

@@ -76,6 +76,7 @@
     current=n;
     ({rounds,index,tally} = games[current]);
     sets.forEach((button,i)=>button.setAttribute('aria-pressed',String(n===i)));
+    $('choose-set').textContent = sets[n].textContent.trim() + ' · Change set ▾';
     $('other-set').textContent = 'Go to set '+(nextSet()+1)+' →';
     $('shared').textContent = '';
     all.forEach(round=>{round.hidden=true;});
@@ -86,8 +87,25 @@
     history.replaceState(null,'',location.pathname+location.search+hash(n));
     choose(n,focus);
   }
-  sets.forEach((button,i)=>button.addEventListener('click',()=>switchSet(i,false)));
-  $('other-set').addEventListener('click',()=>switchSet(nextSet(),true));
+  const picker = $('choose-set');
+  function toggleSets(open) {
+    $('sets').hidden = !open;
+    picker.setAttribute('aria-expanded',String(open));
+    if (open) sets[current].focus();
+  }
+  picker.addEventListener('click',()=>toggleSets($('sets').hidden));
+  $('sets').addEventListener('keydown',event=>{
+    if (event.key === 'Escape') {
+      toggleSets(false);
+      picker.focus();
+    }
+  });
+  sets.forEach((button,i)=>button.addEventListener('click',()=>{
+    toggleSets(false);
+    if (i === current) picker.focus();
+    else switchSet(i,true);
+  }));
+  $('other-set').addEventListener('click',()=>{toggleSets(false); switchSet(nextSet(),true);});
   window.addEventListener('hashchange',()=>choose(readSet()));
   all.forEach(round=>{
     round.querySelectorAll('li').forEach((option,i)=>{
@@ -124,7 +142,7 @@
   });
   score.hidden=false;
   document.querySelector('#game').classList.add('playing');
-  $('sets').hidden=false;
+  picker.hidden=false;
   choose(readSet());
   // Shared sets can start below a long fact or navigation on a small phone.
   // Keep the invitation and set picker in reach without moving keyboard focus.

@@ -162,7 +162,11 @@
   const slot = document.querySelector('[data-coolcode-header]');
   const body = document.body;
   const main = document.querySelector('main');
-  if (strip) strip.before(host);
+  // These open with a working example and put the fact slot below it.
+  // Keep the search bar at the top, including on a shared answer.
+  const exampleFirst = slot && ['eclipseatlas','paperchequetrail','pantryprices','charttimemachine'].includes(section);
+  if (exampleFirst) body.prepend(host);
+  else if (strip) strip.before(host);
   else if (slot) slot.prepend(host);
   else if (main && getComputedStyle(body).display.includes('grid')) main.prepend(host);
   else {

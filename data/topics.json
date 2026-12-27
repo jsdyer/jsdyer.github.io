@@ -1309,6 +1309,13 @@
       },
       {
         "tool": "pantryprices",
+        "preview": "breadtill",
+        "label": "How long did bread stay at 6.7¢ a pound?",
+        "help": "Slide through 20 years at the grocery counter. Find the price jump in the urban Canadian averages and see what changed in a basket with eggs and butter.",
+        "selection": "#till=bread&view=answer"
+      },
+      {
+        "tool": "pantryprices",
         "label": "How has the price of ground coffee changed in my province?",
         "help": "Open Commodity to shelf and compare two provinces for the same 340 g package. Use the same base month to compare price changes with the Arabica benchmark."
       },
@@ -1962,6 +1969,13 @@
         "label": "Compare tariffs and trade in ministerial briefing notes",
         "help": "Choose a year to read prepared responses. Follow the same phrases into Hansard to see what MPs said in the House.",
         "example": "phrases/tariffs/"
+      },
+      {
+        "tool": "paperchequetrail",
+        "preview": "chequepiles",
+        "label": "Can 57 cheques be worth more than 166,450?",
+        "help": "Pick a pile of federal paper cheques from July 2026. See both dollar totals, then look for months when the winner changed.",
+        "selection": "#piles=july&view=answer"
       },
       {
         "tool": "paperchequetrail",
@@ -4021,6 +4035,13 @@
     "tasks": [
       {
         "tool": "eclipseatlas",
+        "preview": "eclipserace",
+        "label": "Which city sees two total solar eclipses by 2100?",
+        "help": "Compare Calgary and Vancouver as the Moon crosses the Sun in 2044. Replay the two local peaks or change either city.",
+        "selection": "#race=canada&view=answer"
+      },
+      {
+        "tool": "eclipseatlas",
         "label": "How different was the 2024 eclipse in Montréal and Halifax?",
         "help": "Choose Montréal and jump to the start of totality. Switch to Halifax on the same date and check the covered percentage. The simulation gives approximate times in Universal Time.",
         "preview": "eclipseatlas",
@@ -5324,6 +5345,13 @@
       },
       {
         "tool": "charttimemachine",
+        "preview": "chartcomeback",
+        "label": "How long between George Harrison’s Canadian No. 1 hits?",
+        "help": "Turn over two calendar pages for January 16. Compare the RPM charts for both weeks, then try another of the 77 artists.",
+        "selection": "#comeback=harrison&view=answer"
+      },
+      {
+        "tool": "charttimemachine",
         "selection": "#titles=1985-08-24&week=9",
         "label": "Who took The Power of Love to No. 1 the fastest?",
         "help": "Huey Lewis and the News, Jennifer Rush and Céline Dion all topped Canada’s RPM singles chart with that title. Follow their first 13 chart weeks and see which two sang the same song.",
@@ -6498,7 +6526,7 @@
   },
   "canadian-data-quiz": {
     "title": "Canadian data quiz night",
-    "intro": "Pick a set. Four guesses, one point each. Open the records behind every answer.",
+    "intro": "Pick an answer. Four guesses, one point each. Open the records behind every reveal.",
     "tasks": [
       {
         "tool": "soldfor",
@@ -7411,6 +7439,82 @@
           "url": "https://ui.adsabs.harvard.edu/abs/2021PSJ.....2..152A/abstract",
           "link": "Check your age in Planet Papers"
         }
+      },
+      {
+        "tool": "eclipseatlas",
+        "label": "Which city centre gets two total solar eclipses from 2027 to 2100?",
+        "selection": "#race=canada&view=answer",
+        "help": "Calgary gets totality in 2044 and 2099. In the same two eclipses, Vancouver and Langley see only part of the Sun disappear. The estimates use one point per city.",
+        "round": {
+          "category": "Eclipse chase",
+          "choices": [
+            "Vancouver",
+            "Langley",
+            "Calgary"
+          ],
+          "answer": 2,
+          "source": "Eclipse Predictions by Fred Espenak, NASA GSFC · GeoNames city centres",
+          "download": "NASA elements (CSV)",
+          "url": "https://eclipse.gsfc.nasa.gov/eclipse_besselian_from_mysqldump2.csv",
+          "link": "Replay both cities in Eclipse Atlas"
+        }
+      },
+      {
+        "tool": "paperchequetrail",
+        "label": "In July 2026, which was worth more, 57 federal accounts payable cheques or 166,450 Old Age Security cheques?",
+        "selection": "#piles=july&view=answer",
+        "help": "The 57 accounts payable cheques for department 079 totalled $248.1 million. The 166,450 Old Age Security cheques added up to $158.7 million. That’s $89.4 million more in the smaller pile. This comparison covers domestic paper cheques only.",
+        "round": {
+          "category": "Paper money",
+          "choices": [
+            "57 cheques",
+            "166,450",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "Receiver General for Canada · Domestic payments · 2026–27, period 4",
+          "download": "Payment data",
+          "url": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+          "link": "Compare the piles in Paper Cheque Trail"
+        }
+      },
+      {
+        "tool": "pantryprices",
+        "label": "In January 1941, a pound of bread averaged 6.7¢ in an urban Canada price table. How many months in a row did it stay there?",
+        "selection": "#till=bread&view=answer",
+        "help": "The table showed 6.7¢ a pound for 81 months, through September 1947. October brought a jump to 9.0¢, up 34.3% in one month. These are published urban averages.",
+        "round": {
+          "category": "At the bakery",
+          "choices": [
+            "8",
+            "24",
+            "81"
+          ],
+          "answer": 2,
+          "source": "Dominion Bureau of Statistics · Urban Retail Food Prices, 1914–59 · scan page 52",
+          "download": "Price table (PDF)",
+          "url": "https://publications.gc.ca/collections/collection_2017/statcan/CS62-514-1960-eng.pdf#page=52",
+          "link": "Slide through the months in Pantry Prices"
+        }
+      },
+      {
+        "tool": "charttimemachine",
+        "label": "George Harrison was No. 1 in Canada on January 16, 1971. His next RPM No. 1 under his own name also fell on January 16. How many years later?",
+        "selection": "#comeback=harrison&view=answer",
+        "help": "17 years to the day. “Isn’t It a Pity” was at the top on January 16, 1971. “Got My Mind Set on You” got there on January 16, 1988. The saved RPM index counts exact artist credits, so group hits stay separate.",
+        "round": {
+          "category": "The comeback",
+          "choices": [
+            "7 years",
+            "17 years",
+            "27 years"
+          ],
+          "answer": 1,
+          "source": "Library and Archives Canada · RPM · items 2376 and 768",
+          "download": "1988 chart",
+          "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=768&app=rpm",
+          "link": "Compare both dates in Chart Time Machine"
+        }
       }
     ],
     "sets": [
@@ -7425,7 +7529,8 @@
       "Camp & ghosts",
       "Pets & print",
       "Small clues",
-      "Big numbers"
+      "Big numbers",
+      "Double takes"
     ]
   },
   "make-and-test": {

@@ -7,6 +7,8 @@ This includes directories, individual records, source notes, guides, maps and qu
 On tool subpages the tool name links home. Focusing search offers suggestions.
 Keep ordinary navigation links usable without JavaScript.
 
+Eclipse Atlas, Pantry Prices, Paper Cheque Trail and Chart Time Machine place their first activity above the optional facts. The shared finder stays at the top. To review a similar change, place the header slot below the activity, check its ID in templates/tool-finder.js and test at 320 pixels with tool-metrics.js loaded and measurement opted out. Check both the plain address and the related question link.
+
 The shared tool-metrics.js and tool-layout.js loaders already supply search.
 A page counter alone does not. For a standalone template that needs only navigation,
 include this once. It adds no visit counter.
