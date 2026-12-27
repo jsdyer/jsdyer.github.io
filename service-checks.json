@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T23:57:24.181Z",
-  "run_id": "52028135480",
-  "ok": true,
+  "checked_at": "2026-12-27T00:25:38.690Z",
+  "run_id": "52031144800",
+  "ok": false,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 549,
+      "ms": 482,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 567,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 568,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 228,
+      "ms": 330,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 273,
+      "ms": 304,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 241,
+      "ms": 301,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 4870,
+      "ms": 649,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 558,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 559,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1525,
+      "ms": 1639,
       "since": "2026-12-23T16:17:52.298Z",
-      "consecutive": 106,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 107,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-23T15:13:33.471Z"
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 885,
+      "ms": 874,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 506,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 507,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -107,14 +107,14 @@
       "tool": "labelcompare",
       "name": "Label Compare · Open Food Facts",
       "url": "https://world.openfoodfacts.org/api/v3/product/069000019832?fields=code,product_name,product_name_en,nutriments&lc=en&cc=ca",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 995,
-      "since": "2026-12-24T01:13:10.346Z",
-      "consecutive": 95,
+      "ok": false,
+      "status": null,
+      "detail": "Timed out after 25 s on first attempt. Retry · Timed out after 25 s",
+      "ms": 52002,
+      "since": "2026-12-27T00:25:38.690Z",
+      "consecutive": 1,
       "last_ok": "2026-12-26T23:57:24.181Z",
-      "last_failure": "2026-12-24T01:04:38.582Z"
+      "last_failure": "2026-12-27T00:25:38.690Z"
     },
     {
       "id": "books",
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 480,
+      "ms": 345,
       "since": "2026-12-25T20:11:15.643Z",
-      "consecutive": 38,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 39,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-25T19:10:15.344Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 319,
+      "ms": 465,
       "since": "2026-12-25T21:13:32.217Z",
-      "consecutive": 36,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 37,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-25T20:48:57.652Z"
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 82,
+      "ms": 85,
       "since": "2026-12-25T21:13:32.217Z",
-      "consecutive": 36,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 37,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-25T20:48:57.652Z"
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 80,
+      "ms": 91,
       "since": "2026-12-25T21:13:32.217Z",
-      "consecutive": 36,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 37,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-25T20:48:57.652Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 205,
+      "ms": 419,
       "since": "2026-12-23T20:17:57.315Z",
-      "consecutive": 102,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 103,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": "2026-12-23T19:13:30.734Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 286,
+      "ms": 459,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 662,
+      "ms": 793,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 3639,
+      "ms": 4883,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -236,10 +236,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 707,
+      "ms": 728,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 658,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 659,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -250,10 +250,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 562,
+      "ms": 583,
       "since": "2026-12-26T21:33:43.814Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -264,10 +264,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 132,
+      "ms": 121,
       "since": "2026-12-26T21:33:43.814Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -278,10 +278,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 134,
+      "ms": 233,
       "since": "2026-12-26T21:33:43.814Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -292,10 +292,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 162,
+      "ms": 151,
       "since": "2026-12-26T21:33:43.814Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     },
     {
@@ -306,14 +306,23 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 168,
+      "ms": 108,
       "since": "2026-12-26T21:33:43.814Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-26T23:57:24.181Z",
+      "consecutive": 7,
+      "last_ok": "2026-12-27T00:25:38.690Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "food-label",
+      "name": "Label Compare · Open Food Facts",
+      "at": "2026-12-27T00:25:38.690Z",
+      "ok": false,
+      "status": null,
+      "detail": "Timed out after 25 s on first attempt. Retry · Timed out after 25 s",
+      "run_id": "52031144800"
+    },
     {
       "id": "weather",
       "name": "Weather Window · Halifax conditions",
@@ -1204,15 +1213,6 @@
       "status": 200,
       "detail": "Passed",
       "run_id": "50607019228"
-    },
-    {
-      "id": "weather",
-      "name": "Weather Window · Halifax conditions",
-      "at": "2026-12-20T08:14:37.567Z",
-      "ok": false,
-      "status": null,
-      "detail": "Connection timed out on first attempt. Retry · Connection timed out",
-      "run_id": "50600575524"
     }
   ]
 }
