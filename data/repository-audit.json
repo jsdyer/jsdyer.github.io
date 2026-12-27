@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-26T21:35:56+00:00",
+  "checked_at": "2026-12-27T00:22:20+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 529,
+  "catalogue_tools": 524,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 520,
+  "listed_source_repositories": 515,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -587,6 +587,18 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "chirproom",
+      "status": "merged",
+      "reason": "Published by sciencearcade under /sciencearcade/chirproom/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "clamcounter",
+      "status": "merged",
+      "reason": "Published by donairafterdark under /donairafterdark/clamcounter/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "colocheck",
       "status": "merged",
       "reason": "Published by edge-map under /edge-map/colocheck/. Retain the original repository and measurement history.",
@@ -719,10 +731,22 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "printproof",
+      "status": "merged",
+      "reason": "Published by photolab under /photolab/printproof/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
+    },
+    {
       "repo": "public-apis",
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "seabusclock",
+      "status": "merged",
+      "reason": "Published by ferrycountss under /ferrycountss/seabusclock/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
     },
     {
       "repo": "slash-access",
@@ -741,6 +765,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "torontofireplates",
+      "status": "merged",
+      "reason": "Published by mapeditions under /mapeditions/torontofireplates/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-26"
     },
     {
       "repo": "unreleased",

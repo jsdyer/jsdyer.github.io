@@ -59,7 +59,10 @@ def merged_catalogue_records(tools, merged):
         if (not re.fullmatch(SLUG, key) or key in public or key in aliases or not host
                 or host["access"] != "browser" or host["url"] != f'/{host["id"]}/'):
             raise ValueError("Invalid merged catalogue alias")
-        case = next((row for row in host.get("use_cases", []) if row["path"] == key + "/"), None)
+        destinations = list(host.get("use_cases", []))
+        if "result_directory" in host:
+            destinations.append(host["result_directory"])
+        case = next((row for row in destinations if row["path"] == key + "/"), None)
         if case is None:
             raise ValueError("Missing public destination for merged catalogue alias " + key)
         # Only reuse a historical name that is itself published in the host's tags.

@@ -29,7 +29,8 @@ class MergedAPI(unittest.TestCase):
             self.assertLessEqual({"noticegarage", "domainsales", "colocheck", "plancost", "oldnews-oddities",
                                   "applianceplate", "mealreceipt", "consolechronicle", "atippopularity",
                                   "opendatagraveyard", "stampshelf", "doctorcompass", "unreleased",
-                                  "labnextdoor", "lastpayphone"}, set(moved))
+                                  "labnextdoor", "lastpayphone", "seabusclock", "clamcounter",
+                                  "torontofireplates", "chirproom", "printproof"}, set(moved))
             for key, host in moved.items():
                 row = json.loads((folder / "tools" / (key + ".json")).read_text())
                 self.assertNotIn(key, public)

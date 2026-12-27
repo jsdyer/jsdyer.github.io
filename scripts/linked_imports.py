@@ -274,7 +274,8 @@ COMPANIONS = {
     'donairafterdark/data/status.json': ('donairafterdark/data/shops.json', 'shop IDs, menu prices, opening hours and oldest review', shops),
     'hiddenwater/data/status.json': ('hiddenwater/data/crossing.json', 'crossing 1474 case study only, stage IDs and source layers', crossing),
     'transferwindow/data/status.json': ('transferwindow/data/schedule.json', 'GTFS calendar, route labels, transfer times and Route 555 directions', transfers),
-    'seabusclock/data/status.json': ('seabusclock/data/schedule.json', 'GTFS calendar, sailing times and both terminals', crossings),
-    'seabusclock/data/seabus-status.json': ('seabusclock/data/seabus.json', 'SeaBus passenger hours by year, season, day and direction', passenger_hours),
+    'ferrycountss/seabusclock/data/status.json': ('ferrycountss/seabusclock/data/schedule.json', 'GTFS calendar, sailing times and both terminals', crossings),
+    'ferrycountss/data/seabus-status.json': ('ferrycountss/data/seabus.json', 'SeaBus passenger hours by year, season, day and direction', passenger_hours),
+    'ferrycountss/seabusclock/data/seabus-status.json': ('ferrycountss/seabusclock/data/seabus.json', 'SeaBus passenger hours by year, season, day and direction', passenger_hours),
     'routemirror/data/loads-status.json': ('routemirror/data/loads.json', 'annual and directional route years, peak slots and count bounds', route_loads),
 }

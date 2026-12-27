@@ -21,7 +21,7 @@
       "rights": "Public domain in Canada and the United States; see the file's rights record."
     }
   },
-  "processing": "Each preview is cropped from the corresponding aligned WebP in jsdyer/torontofireplates/web/maps and resized to 768 by 384 pixels using Lanczos sampling. Crop coordinates refer to those aligned images. Local offsets remain in the original map linework.",
+  "processing": "Each preview is cropped from the corresponding aligned WebP in jsdyer/mapeditions/merged/torontofireplates/web/maps and resized to 768 by 384 pixels using Lanczos sampling. Crop coordinates refer to those aligned images. Local offsets remain in the original map linework.",
   "places": [
     {
       "slug": "front-street-rail-yards",

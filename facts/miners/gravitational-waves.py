@@ -56,7 +56,7 @@ def mine(raw):
         "gravitational-waves", "Gravitational waves", "Gravitational Wave Open Science Center",
         EVENT, f'GW150914 · September 14, 2015 · version 3 · retrieved {data["retrieved"]}',
     )
-    add("delay", "chirproom/#merger", "Which detector heard the chirp first?",
+    add("delay", "sciencearcade/chirproom/#merger", "Which detector heard the chirp first?",
         f"The gravitational wave from the September 2015 black hole merger reached LIGO in Louisiana about {delay} milliseconds before it reached Washington.",
         "LIGO reports the arrival order. To explore it, flip the Livingston trace and try each whole millisecond from −12 to +12. "
         "Moving it 7 ms later gives the highest correlation with Hanford from −150 to +20 ms on Chirp Room’s clock. "
@@ -67,7 +67,7 @@ def mine(raw):
          ("Best whole-millisecond shift", f"+{delay} ms"), ("LIGO", "Discovery account")])
     cards[-1]["evidence"][-1]["url"] = DISCOVERY
 
-    add("earlier", "chirproom/#earlier", "What happens a third of a second earlier?",
+    add("earlier", "sciencearcade/chirproom/#earlier", "What happens a third of a second earlier?",
         f"The aligned LIGO traces for GW150914 scored {near} near the merger. Just 330 milliseconds earlier, the same comparison scored {earlier}.",
         "Shift Livingston 7 ms later and reverse its sign. Compare Pearson correlations in two 170 ms windows. "
         "Near +1 the traces move together. Near zero they show little linear agreement. A single earlier window cannot establish detection significance.",
@@ -76,7 +76,7 @@ def mine(raw):
         [("Earlier, −480 to −310 ms", earlier), ("Near merger, −150 to +20 ms", near),
          ("Time reference", f'GPS {data["referenceGPS"]}')])
 
-    add("flip", "chirproom/#merger", "Turn one trace upside down",
+    add("flip", "sciencearcade/chirproom/#merger", "Turn one trace upside down",
         f"After a 7 ms shift, flipping one LIGO trace changes the GW150914 merger correlation from {opposite} to {near}.",
         "Use the −150 to +20 ms window. Move Livingston 7 ms later and toggle its polarity. "
         "The detectors have different orientations. Reversing one trace changes the sign of Pearson correlation while keeping its magnitude.",
@@ -85,7 +85,7 @@ def mine(raw):
         [("No adjustments", original), ("Shift only", opposite), ("Shift and reverse", near)])
 
     total = len(hanford["trace"]) + len(livingston["trace"])
-    add("second", "chirproom/#second", "Inside one second of gravity data",
+    add("second", "sciencearcade/chirproom/#second", "Inside one second of gravity data",
         f"Chirp Room’s one-second clip of the 2015 black hole merger contains {total:,} filtered measurements across two LIGO detectors.",
         "Count the saved samples before audio playback. Chirp Room filters each 32-second strain record and keeps one second per detector. "
         "The browser can resample those values to play them through your speakers.",

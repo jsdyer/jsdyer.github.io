@@ -101,7 +101,7 @@ class LinkedChecks(unittest.TestCase):
         s = dict(start=DAY, end=DAY, version='edition', retrieved=DAY)
         trips = [[1438, 1450, 'Waterfront'], [1460, 1472, 'Lonsdale Quay']]
         d = dict(s, calendar={DAY: ['1']}, events={'1': trips})
-        self.verify('seabusclock/data/status.json', s, d,
+        self.verify('ferrycountss/seabusclock/data/status.json', s, d,
                     (s, dict(d, calendar={DAY: ['2']})),
                     (s, dict(d, calendar={'2026-12-13': ['1']})),
                     (s, dict(d, events={'1': [[1438, 10, 'Waterfront'], trips[1]]})),
@@ -128,7 +128,7 @@ class LinkedChecks(unittest.TestCase):
     def test_seabus_null_is_a_reported_hour(self):
         hours = {'Southbound': {'5': 10}, 'Northbound': {'6': None}}
         s, d = self.profile('seabus', hours, 2)
-        self.verify('seabusclock/data/seabus-status.json', s, d, (dict(s, records=1), d),
+        self.verify('ferrycountss/seabusclock/data/seabus-status.json', s, d, (dict(s, records=1), d),
                     (s, dict(d, entries={'2025|Fall|MF': {'Southbound': {'5': 10, '6': None}}})),
                     (s, dict(d, entries={'2024|Fall|MF': hours})))
 

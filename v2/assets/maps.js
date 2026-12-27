@@ -44,7 +44,7 @@
       panel.querySelector("#dd-map-early").src = pair[0];
       panel.querySelector("#dd-map-late").src = pair[1];
       clue.textContent = choice.dataset.clue;
-      link.href = "https://coolcode.ca/torontofireplates/results/" + slug + "/";
+      link.href = "https://coolcode.ca/mapeditions/torontofireplates/results/" + slug + "/";
       link.textContent = "Toronto Fire Plates · plate " + choice.dataset.plate;
       [choice.dataset.earlyPage, choice.dataset.latePage].forEach((page, i) => {
         const scan = panel.querySelector("#dd-map-scan-" + years[i]);

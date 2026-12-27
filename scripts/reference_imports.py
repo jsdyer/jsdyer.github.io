@@ -6,7 +6,7 @@ import json
 import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
-CLAM = 'clamcounter/data/status.json'
+CLAM = 'donairafterdark/clamcounter/data/status.json'
 PORTS = 'portwindow/data/status.json'
 
 

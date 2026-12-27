@@ -48,7 +48,7 @@
     const [area, year = '1884'] = key.split('-');
     const [slug, name] = places[area], edition = atlas.editions[year];
     const source = atlas.places.find(p => p.slug === slug).sources[year];
-    const route = '/torontofireplates/results/' + slug + '/';
+    const route = '/mapeditions/torontofireplates/results/' + slug + '/';
     return {
       file:maps + slug + '-' + year + '.webp', place:'Toronto, ' + year, mark:'TORONTO',
       title:name + ' · ' + year, alt:'A detail of the fire insurance map of ' + name + '.',

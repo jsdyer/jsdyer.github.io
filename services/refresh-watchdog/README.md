@@ -140,6 +140,12 @@ The watchdog checks thirteen additional source refreshes. Consultation Watch, Bi
 
 Civic Lookup’s 343 profiles use a fixed 2021 Census edition on 2023 electoral boundaries. Its README identifies the source archive, checksum and manual rebuild command. The representative lookup queries Open North when a visitor searches.
 
+## Shared collection after the December 26 moves
+
+The Ferry Counts daily timetable and monthly SeaBus passenger checks run separately. The monthly job verifies the same passenger edition at both published URLs. Donair After Dark checks both menus weekly. Its Clam Counter receipt records the last successful source check, while editorial prices retain their own review dates. Science Arcade runs the monthly GWOSC comparison alongside the separate weekly planet check. Photo Lab and Map Editions publish their additional tools during the normal build.
+
+These hosts were already covered by the registry. An existing installation picks up the replacement targets during its regular sync.
+
 ## Earlier registry additions
 
 Park Ready and Clam Counter added scheduled work: park/advisory collection and menu
@@ -213,13 +219,12 @@ The separate weekly GitHub schedule guards are an immediate mitigation, not a do
 ## Published timestamp coverage
 
 Every scheduled data-publishing workflow has a published timestamp check. The catalogue refresh publishes the highlights check time at `/latest/status.json`.
-The remaining six jobs monitor credentials or audit existing material without publishing a
+The remaining five jobs monitor credentials or audit existing material without publishing a
 source-data snapshot.
 
 | Repository | Workflow | Purpose |
 | --- | --- | --- |
 | `atlanticdial` | `station-schedules.yml` | Check station schedule pages for changes |
-| `donairafterdark` | `watch.yml` | Check menu sources for editorial review |
 | `jsdyer.github.io` | `canada-probes.yml` | Check Canadian source access |
 | `jsdyer.github.io` | `catalogue-audit.yml` | Audit repository and deployment integration |
 | `jsdyer.github.io` | `service-monitor.yml` | Monitor services |

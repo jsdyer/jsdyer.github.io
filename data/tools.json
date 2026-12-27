@@ -5290,7 +5290,7 @@
   {
     "id": "photolab",
     "title": "Photo Lab",
-    "description": "Inspect metadata, edit and verify clean photos locally, or pick a pixel to find similar colours in Art Timeline.",
+    "description": "Edit photos locally, check metadata, match colours with Art Timeline, test print borders or measure stamps from a scan.",
     "category": "field-kit",
     "tags": [
       "exif",
@@ -5308,7 +5308,26 @@
       "content-credentials",
       "colour picker",
       "art timeline",
-      "hex"
+      "hex",
+      "Print Proof",
+      "printproof",
+      "photography",
+      "printing",
+      "photo lab",
+      "borderless",
+      "calibration",
+      "4x6",
+      "padding",
+      "batch",
+      "Stamp Tray",
+      "stamp scanner",
+      "perforation gauge",
+      "philately",
+      "Collector Catalogue",
+      "Postmark Places",
+      "trim",
+      "test prints",
+      "borders"
     ],
     "icon": "camera",
     "url": "/photolab/",
@@ -5317,13 +5336,23 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Files stay in your browser. JPEG/PNG exports are re-inspected for metadata; Content Credentials detection does not validate signatures. The included Earthrise photograph comes from NASA."
+      "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA."
     },
     "readme": {
-      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link."
+      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset."
     },
     "sync_manifest": true,
-    "task_label": "Photo Metadata Viewer and Remover"
+    "task_label": "Photo Metadata Viewer and Remover",
+    "use_cases": [
+      {
+        "title": "Photo lab crop test and print padding",
+        "path": "printproof/"
+      },
+      {
+        "path": "stamp-tray/",
+        "title": "Stamp Tray · Separate a stamp scan and measure perforations"
+      }
+    ]
   },
   {
     "id": "otherworldnames",
@@ -6477,7 +6506,7 @@
   {
     "id": "ferrycountss",
     "title": "Ferry Counts",
-    "description": "Compare hourly passenger patterns on Halifax harbour ferries and Vancouver’s SeaBus.",
+    "description": "Compare hourly passenger patterns on Halifax ferries and Vancouver’s SeaBus, then check scheduled SeaBus crossings and gaps between sailings.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -6489,7 +6518,15 @@
       "Nova Scotia",
       "Vancouver",
       "SeaBus",
-      "British Columbia"
+      "British Columbia",
+      "SeaBus Clock",
+      "seabusclock",
+      "TransLink",
+      "North Vancouver",
+      "GTFS",
+      "timetable",
+      "Waterfront",
+      "Lonsdale Quay"
     ],
     "icon": "route",
     "url": "/ferrycountss/",
@@ -6498,8 +6535,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Halifax Transit supplies dated boarding counts and TransLink publishes seasonal SeaBus averages by hour and direction.",
-      "cadence": "Weekly Halifax · Monthly SeaBus edition check",
+      "detail": "Halifax Transit supplies dated boarding counts. TransLink publishes seasonal SeaBus averages and a separate timetable for both directions.",
+      "cadence": "Weekly Halifax · Monthly SeaBus passenger profiles · Daily SeaBus timetable",
       "probes": [
         {
           "label": "Halifax retrieved",
@@ -6533,7 +6570,14 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-04"
+          "value": "2026-12-27",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "hourly volume records"
+          },
+          "count": 697
         },
         {
           "label": "SeaBus coverage",
@@ -6545,12 +6589,28 @@
             "end"
           ],
           "value": "2023–2025"
+        },
+        {
+          "label": "Shared SeaBus profile retrieved",
+          "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "value": "2026-12-27"
+        },
+        {
+          "label": "Timetable retrieved",
+          "url": "https://coolcode.ca/ferrycountss/seabusclock/data/status.json",
+          "path": [
+            "retrieved"
+          ],
+          "value": "2026-12-27"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour to compare SeaBus volumes by direction, season and day type."
+      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates."
     },
     "task_label": "Halifax and Vancouver Ferry Passenger Counts",
     "use_cases": [
@@ -6569,6 +6629,18 @@
       {
         "path": "hours/woodside-weekdays/",
         "title": "Woodside ferry morning and afternoon passenger counts"
+      },
+      {
+        "title": "Vancouver SeaBus Passenger Patterns and Sailing Gaps",
+        "path": "seabusclock/"
+      },
+      {
+        "title": "Lonsdale Quay to Waterfront SeaBus Schedule",
+        "path": "seabusclock/lonsdale-quay-to-waterfront.html"
+      },
+      {
+        "title": "Waterfront to Lonsdale Quay SeaBus Schedule",
+        "path": "seabusclock/waterfront-to-lonsdale-quay.html"
       }
     ]
   },
@@ -7760,81 +7832,6 @@
     "task_label": "Route 555 Bus Transfer Planner"
   },
   {
-    "id": "seabusclock",
-    "title": "SeaBus Clock",
-    "description": "Find the busiest SeaBus hours by direction and see the scheduled gap between sailings.",
-    "category": "places",
-    "tags": [
-      "TransLink",
-      "SeaBus",
-      "Vancouver",
-      "North Vancouver",
-      "ferry",
-      "ridership"
-    ],
-    "icon": "route",
-    "url": "/seabusclock/",
-    "source": "https://github.com/jsdyer/seabusclock",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "TransLink publishes seasonal hourly SeaBus volumes and a separate timetable for Waterfront and Lonsdale Quay.",
-      "cadence": "Daily timetable · Monthly performance check",
-      "probes": [
-        {
-          "label": "Data retrieved",
-          "url": "https://coolcode.ca/seabusclock/data/seabus-status.json",
-          "path": [
-            "retrieved"
-          ],
-          "count_at": {
-            "path": [
-              "records"
-            ],
-            "unit": "hourly volume records"
-          },
-          "value": "2026-12-04",
-          "count": 697
-        },
-        {
-          "label": "Coverage",
-          "url": "https://coolcode.ca/seabusclock/data/seabus-status.json",
-          "path": [
-            "start"
-          ],
-          "end_path": [
-            "end"
-          ],
-          "value": "2023–2025"
-        },
-        {
-          "label": "Timetable retrieved",
-          "url": "https://coolcode.ca/seabusclock/data/status.json",
-          "path": [
-            "retrieved"
-          ],
-          "value": "2026-12-26"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare fall weekday volumes in each direction, then select a terminal and service date to see the scheduled wait after a missed sailing. The opening service date follows Vancouver local time, even if you are travelling."
-    },
-    "task_label": "Vancouver SeaBus Passenger Patterns and Sailing Gaps",
-    "use_cases": [
-      {
-        "title": "Lonsdale Quay to Waterfront SeaBus Schedule",
-        "path": "lonsdale-quay-to-waterfront.html"
-      },
-      {
-        "title": "Waterfront to Lonsdale Quay SeaBus Schedule",
-        "path": "waterfront-to-lonsdale-quay.html"
-      }
-    ]
-  },
-  {
     "id": "dispatchledger",
     "title": "Dispatch Ledger",
     "description": "Compare Halifax police calls, tickets and recorded offences by agency or patrol division. Explore a separate archive of Surrey extortion reports and repeat victim counts.",
@@ -9007,7 +9004,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Try 28 guided simulations, four Canadian research instruments and four field challenges. Test a wind tunnel or track a seal.",
+    "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear black hole mergers in real LIGO and Virgo recordings.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -9119,7 +9116,20 @@
       "synchrotron",
       "Ocean Tracking Network",
       "snow crab",
-      "muon"
+      "muon",
+      "Chirp Room",
+      "chirproom",
+      "LIGO",
+      "audio",
+      "black holes",
+      "spectrogram",
+      "GW150914",
+      "GW170814",
+      "Virgo",
+      "University of Toronto",
+      "numerical relativity",
+      "listening challenge",
+      "chirp quiz"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -9127,9 +9137,9 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Simulations, Canadian facility and visitor guides, published studies and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
-      "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately.",
+      "mode": "mixed",
+      "detail": "Simulations, Canadian labs, GWOSC detector strain and reference data from NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Solar System OpenData checks planet years.",
+      "cadence": "Weekly planetary period comparison. Monthly check of the 2015 GWOSC pair. The 2017 recordings and discovery figure are fixed.",
       "probes": [
         {
           "url": "https://coolcode.ca/sciencearcade/planet-years/check.json",
@@ -9138,7 +9148,22 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-26 21:37 UTC"
+          "value": "2026-12-27 00:20 UTC"
+        },
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/sciencearcade/chirproom/data/edition.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "detector records"
+          },
+          "value": "2026-12-27",
+          "count": 2
         }
       ]
     },
@@ -9241,10 +9266,14 @@
       {
         "title": "Explore Canadian labs and experiments",
         "path": "labnextdoor/"
+      },
+      {
+        "title": "Gravitational Wave Signal Comparison",
+        "path": "chirproom/"
       }
     ],
     "readme": {
-      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical."
+      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical. Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge."
     }
   },
   {
@@ -9521,60 +9550,6 @@
       "note": "On June 21 and 28, 2021 the Hope gauge was 680 m³/s higher on the second date. Test all five travel-time assumptions, then compare the green-brown coastal band on June 21 with the lighter patch extending southwest on June 28. The June 14 image shows how cloud can hide the river mouth."
     },
     "task_label": "Fraser River Plume Satellite Image Comparison"
-  },
-  {
-    "id": "chirproom",
-    "title": "Chirp Room",
-    "description": "Hear two black hole mergers. Test your ear against real detector noise and a simulation, then explore Canada’s role in the discovery.",
-    "category": "field-kit",
-    "tags": [
-      "LIGO",
-      "gravitational waves",
-      "audio",
-      "science",
-      "black holes",
-      "spectrogram",
-      "GW150914",
-      "GW170814",
-      "Virgo",
-      "Canada",
-      "University of Toronto",
-      "numerical relativity",
-      "listening challenge",
-      "chirp quiz"
-    ],
-    "icon": "activity",
-    "url": "/chirproom/",
-    "source": "https://github.com/jsdyer/chirproom",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "GWOSC supplies calibrated strain from LIGO and Virgo. The monthly check covers the 2015 pair. The separate 2017 comparison uses three fixed recordings.",
-      "cadence": "Monthly",
-      "probes": [
-        {
-          "label": "Data retrieved",
-          "url": "https://coolcode.ca/chirproom/data/edition.json",
-          "path": [
-            "retrieved"
-          ],
-          "count_at": {
-            "path": [
-              "count"
-            ],
-            "unit": "detector records"
-          },
-          "value": "2026-12-08",
-          "count": 2
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Try the listening challenge at 2×. Compare A and B before choosing the clip with the merger. In the last pair, identify the measured signal among two chirps. Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
-    },
-    "task_label": "Gravitational Wave Signal Comparison"
   },
   {
     "id": "quakeecho",
@@ -9873,7 +9848,7 @@
   {
     "id": "donairafterdark",
     "title": "Donair After Dark",
-    "description": "Compare Halifax-area donair pickup prices, sizes, extra sauce and hours. Find what fits your budget in Halifax, Dartmouth, Bedford and Lower Sackville.",
+    "description": "Compare Halifax-area pickup prices, portions and hours for donairs or clam dishes. Estimate an order with optional tax and save it on your device.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -9885,7 +9860,13 @@
       "Dartmouth",
       "Bedford",
       "Lower Sackville",
-      "restaurant menus"
+      "restaurant menus",
+      "Clam Counter",
+      "clamcounter",
+      "clams",
+      "seafood",
+      "menus",
+      "food prices"
     ],
     "icon": "map-pin",
     "url": "/donairafterdark/",
@@ -9894,7 +9875,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Restaurant menus supply pickup prices and portions. Each branch shows its manual review date. A weekly check flags source changes.",
+      "detail": "Manually reviewed branch menus, prices and portions. Weekly checks flag changes for review. A successful source check does not verify a price.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -9911,18 +9892,38 @@
           },
           "value": "2026-11-19",
           "count": 11
+        },
+        {
+          "label": "Clam menu sources checked",
+          "url": "https://coolcode.ca/donairafterdark/clamcounter/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "source_count"
+            ],
+            "unit": "restaurants"
+          },
+          "value": "2026-12-22 18:18 UTC",
+          "precision": "minute",
+          "count": 9
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Share a link to the order or save your usual on this device."
+      "note": "Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Save your usual on this device. Switch to Clam Counter with the same pickup time to compare clams and chips. Two Tasty Pizza orders at the recorded price come to $34.09 with estimated tax. Check the portions, call for market prices and save your clam comparison separately."
     },
     "task_label": "Halifax Donair Prices and Pickup Hours",
     "use_cases": [
       {
         "path": "donairs-under-15/",
         "title": "Halifax-area donairs under $15 with tax"
+      },
+      {
+        "title": "Halifax Clam and Chips Price Comparison",
+        "path": "clamcounter/"
       }
     ]
   },
@@ -18559,53 +18560,6 @@
         "title": "Is a second grocery stop worth it?"
       }
     ]
-  },
-  {
-    "id": "clamcounter",
-    "title": "Clam Counter",
-    "description": "Compare Halifax-area clam dishes, published portions and estimated order totals.",
-    "category": "places",
-    "tags": [
-      "clams",
-      "seafood",
-      "Halifax",
-      "Dartmouth",
-      "menus",
-      "food prices"
-    ],
-    "icon": "shopping-basket",
-    "url": "/clamcounter/",
-    "source": "https://github.com/jsdyer/clamcounter",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Dated restaurant-menu observations with weekly source-change checks; personal quotes and saved comparisons stay in your browser.",
-      "cadence": "Weekly",
-      "probes": [
-        {
-          "label": "Menu sources checked",
-          "url": "https://coolcode.ca/clamcounter/data/status.json",
-          "path": [
-            "checked_at"
-          ],
-          "count_at": {
-            "path": [
-              "source_count"
-            ],
-            "unit": "restaurants"
-          },
-          "value": "2026-12-22 18:18 UTC",
-          "precision": "minute",
-          "count": 9
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare dated restaurant-menu observations by area, explicitly stated clam type, dish and listed price. Keep portion descriptions and included sides visible; an unweighed dish is never converted into a cost per gram. Market prices stay unknown. Enter the number of dishes, optionally estimate Nova Scotia HST, and compare up to eight alternatives, including a current phone or counter quote of your own. Favourites and deliberately saved comparisons stay on your device; JSON import/export preserves the prices and review dates originally saved. The weekly source-change watch checks pages, not current stock or prices. Open each restaurant source before travelling or ordering, especially when it is seasonal, old or flagged as changed."
-    },
-    "task_label": "Halifax Clam and Chips Price Comparison"
   },
   {
     "id": "manualshelf",
@@ -29444,53 +29398,6 @@
     ]
   },
   {
-    "id": "torontofireplates",
-    "title": "Toronto Fire Plates",
-    "description": "Slide between two Goad fire insurance atlases to see how Toronto streets, buildings and neighbourhoods changed from 1884 to 1890.",
-    "category": "places",
-    "tags": [
-      "Toronto",
-      "Ontario",
-      "fire insurance",
-      "historical maps",
-      "Goad atlas",
-      "Toronto Island",
-      "Davisville"
-    ],
-    "icon": "map",
-    "url": "/torontofireplates/",
-    "source": "https://github.com/jsdyer/torontofireplates",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Two public-domain Goad atlases from Library and Archives Canada supply matched Toronto map excerpts from 1884 and March 1890."
-    },
-    "readme": {
-      "note": "Start at the Front Street rail yards and slide between editions to follow the freight shed. Select a place, use the edition buttons or arrow keys to move the divider, then zoom both images together and select an area to inspect. Davisville includes a third, larger-scale 1890 plate and the City’s heritage report. The index links to an individual page for every comparison."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare historical Toronto fire insurance maps",
-    "result_directory": {
-      "path": "results/",
-      "title": "Matched fire insurance maps of Toronto, 1884 and 1890"
-    },
-    "use_cases": [
-      {
-        "path": "results/front-street-rail-yards/",
-        "title": "Front Street rail yards in 1884 and 1890 | Toronto Fire Plates"
-      },
-      {
-        "path": "results/davisville-and-deer-park/",
-        "title": "Davisville and Deer Park in 1884 and 1890 | Toronto Fire Plates"
-      },
-      {
-        "path": "results/toronto-island/",
-        "title": "Toronto Island and Block House Bay in 1884 and 1890 | Toronto Fire Plates"
-      }
-    ]
-  },
-  {
     "id": "prairiegrain",
     "title": "Prairie Grain",
     "description": "Compare annual grain deliveries at Canadian shipping points by crop, station and crop year.",
@@ -31995,7 +31902,16 @@
       "historical map overlays",
       "historic maps",
       "Toronto Harbour",
-      "old Ontario maps"
+      "old Ontario maps",
+      "Toronto Fire Plates",
+      "torontofireplates",
+      "fire insurance",
+      "Goad atlas",
+      "Toronto Island",
+      "Davisville",
+      "fire insurance maps",
+      "1884",
+      "1890"
     ],
     "icon": "map",
     "url": "/mapeditions/",
@@ -32031,7 +31947,29 @@
     "sync_manifest": true,
     "task_label": "Slide between historical Ontario maps",
     "readme": {
-      "note": "Drag the divider across Toronto Harbour to compare the islands and waterfront in 1909 and 1949. Try Niagara to trace the Welland Canal or Waterloo to follow the street grid. Search by map title or sheet number, choose two editions and move both maps together. A sheet number identifies a mapped area. Map dates are publication labels and can differ from the date of a survey."
+      "note": "Drag the divider across Toronto Harbour to compare the islands and waterfront in 1909 and 1949. Try Niagara to trace the Welland Canal or Waterloo to follow the street grid. Search by map title or sheet number, choose two editions and move both maps together. A sheet number identifies a mapped area. Map dates are publication labels and can differ from the date of a survey. For a closer look at individual buildings, open Toronto Fire Plates and compare the 1884 and 1890 street plans."
+    },
+    "use_cases": [
+      {
+        "title": "Toronto Fire Plates by place",
+        "path": "torontofireplates/results/"
+      },
+      {
+        "title": "Front Street rail yards in 1884 and 1890 | Toronto Fire Plates",
+        "path": "torontofireplates/results/front-street-rail-yards/"
+      },
+      {
+        "title": "Davisville and Deer Park in 1884 and 1890 | Toronto Fire Plates",
+        "path": "torontofireplates/results/davisville-and-deer-park/"
+      },
+      {
+        "title": "Toronto Island and Block House Bay in 1884 and 1890 | Toronto Fire Plates",
+        "path": "torontofireplates/results/toronto-island/"
+      }
+    ],
+    "result_directory": {
+      "path": "torontofireplates/",
+      "title": "Matched fire insurance maps of Toronto, 1884 and 1890"
     }
   },
   {
@@ -37908,38 +37846,6 @@
     "sync_manifest": true,
     "readme": {
       "note": "Leave Halifax and choose the right window. Select Georges Island to find out what lies beneath the hill. On the return trip, switch to the left window to see the same shore in reverse. Enter your full crossing video’s length to make subtitles, then adjust the cue times to match the footage."
-    }
-  },
-  {
-    "id": "printproof",
-    "title": "Print Proof",
-    "description": "Measure how much a photo lab trims from each edge. Print a test JPEG, preview the crop and save padded copies of your photos.",
-    "category": "field-kit",
-    "tags": [
-      "photography",
-      "printing",
-      "photo lab",
-      "borderless",
-      "crop",
-      "JPEG",
-      "calibration",
-      "4x6",
-      "padding",
-      "batch"
-    ],
-    "icon": "camera",
-    "url": "/printproof/",
-    "source": "https://github.com/jsdyer/printproof",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Your measurements and photos stay in the browser. Save a lab preset on this device if you choose."
-    },
-    "task_label": "Photo lab crop test and print padding",
-    "sync_manifest": true,
-    "readme": {
-      "note": "Order the test JPEG with your usual print settings. If the first whole bar at the top is 3, enter 3 mm there. Try the sample trim on a 4 × 6 print. Centred fill could lose 6.6% of the sample picture. Switch to Padded to preview the full frame with an extra millimetre of room on each side."
     }
   },
   {

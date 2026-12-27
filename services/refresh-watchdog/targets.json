@@ -1650,25 +1650,6 @@
       ]
     },
     {
-      "repo": "jsdyer/chirproom",
-      "branch": "main",
-      "workflow": "refresh.yml",
-      "crons": [
-        "31 8 8 * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/chirproom/data/edition.json",
-          "json_path": [
-            "retrieved"
-          ],
-          "label": "Data retrieved",
-          "precision": "date"
-        }
-      ]
-    },
-    {
       "repo": "jsdyer/cinematrail",
       "branch": "main",
       "workflow": "refresh-showtimes.yml",
@@ -1747,29 +1728,6 @@
       ],
       "collection_steps": [
         "Collect public source evidence"
-      ]
-    },
-    {
-      "repo": "jsdyer/clamcounter",
-      "branch": "main",
-      "workflow": "pages.yml",
-      "crons": [
-        "47 11 * * 2"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/clamcounter/data/status.json",
-          "json_path": [
-            "checked_at"
-          ],
-          "label": "All menu sources successfully checked",
-          "precision": "timestamp",
-          "max_age_seconds": 1296000
-        }
-      ],
-      "collection_steps": [
-        "Check published menu sources"
       ]
     },
     {
@@ -2410,7 +2368,21 @@
       "crons": [
         "37 15 * * 1"
       ],
-      "inputs": {}
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/donairafterdark/clamcounter/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "All menu sources successfully checked",
+          "precision": "timestamp",
+          "max_age_seconds": 1296000
+        }
+      ],
+      "collection_steps": [
+        "Check published menu sources"
+      ]
     },
     {
       "repo": "jsdyer/donationradar",
@@ -2854,6 +2826,28 @@
     {
       "repo": "jsdyer/ferrycountss",
       "branch": "main",
+      "workflow": "refresh-seabus-clock.yml",
+      "crons": [
+        "53 8 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/ferrycountss/seabusclock/data/status.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Timetable retrieved",
+          "precision": "date"
+        }
+      ],
+      "collection_steps": [
+        "Refresh SeaBus GTFS timetable"
+      ]
+    },
+    {
+      "repo": "jsdyer/ferrycountss",
+      "branch": "main",
       "workflow": "refresh-seabus.yml",
       "crons": [
         "53 10 3 * *"
@@ -2867,7 +2861,18 @@
           ],
           "label": "SeaBus retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Shared SeaBus profile retrieved",
+          "precision": "date"
         }
+      ],
+      "collection_steps": [
+        "Refresh shared SeaBus passenger volumes"
       ]
     },
     {
@@ -7923,6 +7928,28 @@
       ]
     },
     {
+      "repo": "jsdyer/sciencearcade",
+      "branch": "main",
+      "workflow": "refresh-chirproom.yml",
+      "crons": [
+        "31 8 8 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/sciencearcade/chirproom/data/edition.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Data retrieved",
+          "precision": "date"
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate GW150914 strain"
+      ]
+    },
+    {
       "repo": "jsdyer/scorecard",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -7964,44 +7991,6 @@
       ],
       "collection_steps": [
         "Refresh documented filming locations"
-      ]
-    },
-    {
-      "repo": "jsdyer/seabusclock",
-      "branch": "main",
-      "workflow": "refresh-profile.yml",
-      "crons": [
-        "37 10 3 * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/seabusclock/data/seabus-status.json",
-          "json_path": [
-            "retrieved"
-          ],
-          "label": "Data retrieved",
-          "precision": "date"
-        }
-      ]
-    },
-    {
-      "repo": "jsdyer/seabusclock",
-      "branch": "main",
-      "workflow": "refresh.yml",
-      "crons": [
-        "53 8 * * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/seabusclock/data/status.json",
-          "json_path": [
-            "retrieved"
-          ],
-          "label": "Timetable retrieved",
-          "precision": "date"
-        }
       ]
     },
     {

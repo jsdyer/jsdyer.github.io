@@ -20,6 +20,11 @@ const expected = {
   unreleased: 'screencredits',
   labnextdoor: 'sciencearcade',
   lastpayphone: 'telecompulse',
+  seabusclock: 'ferrycountss',
+  clamcounter: 'donairafterdark',
+  torontofireplates: 'mapeditions',
+  chirproom: 'sciencearcade',
+  printproof: 'photolab',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

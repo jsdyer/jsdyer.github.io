@@ -61,7 +61,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cinematrail | - | - | Filters an edited list of cinemas. Visitors open external screening calendars directly. |
 | circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
-| clamcounter | - | - | Dated menu records and personal quotes |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | commonslens | - | Wikimedia Commons | Media search |
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
@@ -72,6 +71,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | dincompare | - | Health Canada | Drug records |
 | distropilot | distropilot | - | Repology project lookup |
 | dnslens | - | Google, Cloudflare, RDAP | DNS and registration records |
+| donairafterdark | - | - | Dated donair and clam menu records. Personal quotes stay in the browser. |
 | dockdiary | - | CityBikes | Bike station status |
 | domain-biography | domain-biography | RDAP, crt.sh | Worker handles archive lookup |
 | drifttracks | - | - | Replays archived buoy positions on a local coastline map and computes distances in the browser. |
@@ -171,7 +171,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | scanreceipt | - | - | Published receipts and imported reports |
 | schoolorbus | - | HRCE, Environment and Climate Change Canada | HRCE notices and ECCC City Page Weather on request. A missing or undated announcement leaves the decision unverified. |
 | screencredits | - | - | Reviewed tax credit lists and local comparisons with a visitor-selected CMF export. Imported rows stay in the browser. |
-| sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. |
+| sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. Chirp Room plays saved detector data from GWOSC. |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
 | servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |

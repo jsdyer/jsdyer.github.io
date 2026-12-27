@@ -741,9 +741,10 @@
         "help": "Compare the same order across the dated branch menus. Check the portion size before comparing sauce prices."
       },
       {
-        "tool": "clamcounter",
+        "tool": "donairafterdark",
         "label": "What do Halifax-area menus charge for clams and chips?",
-        "help": "Read the portion description and the restaurant’s own menu alongside the listed price. Some restaurants quote market price."
+        "help": "Read the portion description and the restaurant’s own menu alongside the listed price. Some restaurants quote market price.",
+        "example": "clamcounter/"
       },
       {
         "tool": "clamground",
@@ -948,10 +949,11 @@
         "example": "days/peace-arch-2026-11-26/"
       },
       {
-        "tool": "seabusclock",
+        "tool": "ferrycountss",
         "label": "How long is the wait after a missed SeaBus?",
         "help": "Open a direction to see scheduled crossings and the next departure. The separate historical counts describe seasonal ridership.",
-        "preview": "seabusclock"
+        "preview": "seabusclock",
+        "example": "seabusclock/"
       },
       {
         "tool": "transferwindow",
@@ -3582,10 +3584,11 @@
         "preview": "forgottenplaces"
       },
       {
-        "tool": "torontofireplates",
+        "tool": "mapeditions",
         "label": "What changed at Toronto’s Front Street rail yards?",
         "help": "Find the freight shed on the 1884 insurance map. Slide the divider to the 1890 edition, then zoom both maps together to compare the building footprints and tracks.",
-        "preview": "torontofireplates"
+        "preview": "torontofireplates",
+        "example": "torontofireplates/results/front-street-rail-yards/"
       }
     ]
   },
@@ -5407,10 +5410,11 @@
         "preview": "prizepaths"
       },
       {
-        "tool": "chirproom",
+        "tool": "sciencearcade",
         "label": "Can you hear the pitch rise as two black holes merge?",
         "help": "Play the chirp and watch the bright curve on the frequency map. Listen to Hanford and Livingston separately, then try lining up their signals.",
-        "preview": "chirproom"
+        "preview": "chirproom",
+        "example": "chirproom/"
       },
       {
         "tool": "masspeaks",
@@ -7203,9 +7207,10 @@
         "help": "Start in Halifax and take the right window. Find the island, turn the boat around and look for it on the way back. Save a set of subtitles for a video of your crossing."
       },
       {
-        "tool": "printproof",
+        "tool": "photolab",
         "label": "Will the lab trim the top of your photo?",
-        "help": "Order a numbered test print. Enter the first whole bar on each edge to preview the crop. Switch to Padded and check whether your whole photo fits."
+        "help": "Order a numbered test print. Enter the first whole bar on each edge to preview the crop. Switch to Padded and check whether your whole photo fits.",
+        "example": "printproof/"
       },
       {
         "tool": "thatone",

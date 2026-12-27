@@ -41,7 +41,7 @@ def mine(checkout):
         rows.append(dict(id="toronto-" + slug, topic="Toronto fire maps", title=title, fact=fact,
             question=question, answer=answer, options=choices,
             method=f"Select {year} in the map comparison. {method} This describes the printing on the map.",
-            record=f"https://coolcode.ca/torontofireplates/results/{slug}/", source=source,
+            record=f"https://coolcode.ca/mapeditions/torontofireplates/results/{slug}/", source=source,
             publisher=f"Charles E. Goad · {year} atlas scan",
             evidence=[dict(label=label, value=value) for label, value in landmarks] + [
                 dict(label="Full atlas scan", value=f"Plate {plate}, PDF page {page}",

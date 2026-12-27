@@ -676,16 +676,19 @@
       }
     ]
   },
-  "jsdyer/chirproom/refresh.yml": {
+  "jsdyer/sciencearcade/refresh-chirproom.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/chirproom/data/edition.json",
+        "url": "https://coolcode.ca/sciencearcade/chirproom/data/edition.json",
         "json_path": [
           "retrieved"
         ],
         "label": "Data retrieved",
         "precision": "date"
       }
+    ],
+    "collection_steps": [
+      "Collect and validate GW150914 strain"
     ]
   },
   "jsdyer/civicrevision/pages.yml": {
@@ -704,10 +707,10 @@
       "Collect complete configured Wikipedia revision windows"
     ]
   },
-  "jsdyer/clamcounter/pages.yml": {
+  "jsdyer/donairafterdark/watch.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/clamcounter/data/status.json",
+        "url": "https://coolcode.ca/donairafterdark/clamcounter/data/status.json",
         "json_path": [
           "checked_at"
         ],
@@ -999,7 +1002,18 @@
         ],
         "label": "SeaBus retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/seabus-status.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Shared SeaBus profile retrieved",
+        "precision": "date"
       }
+    ],
+    "collection_steps": [
+      "Refresh shared SeaBus passenger volumes"
     ]
   },
   "jsdyer/ferrycountss/refresh.yml": {
@@ -3039,28 +3053,19 @@
       "Refresh documented filming locations"
     ]
   },
-  "jsdyer/seabusclock/refresh-profile.yml": {
+  "jsdyer/ferrycountss/refresh-seabus-clock.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/seabusclock/data/seabus-status.json",
-        "json_path": [
-          "retrieved"
-        ],
-        "label": "Data retrieved",
-        "precision": "date"
-      }
-    ]
-  },
-  "jsdyer/seabusclock/refresh.yml": {
-    "freshness": [
-      {
-        "url": "https://coolcode.ca/seabusclock/data/status.json",
+        "url": "https://coolcode.ca/ferrycountss/seabusclock/data/status.json",
         "json_path": [
           "retrieved"
         ],
         "label": "Timetable retrieved",
         "precision": "date"
       }
+    ],
+    "collection_steps": [
+      "Refresh SeaBus GTFS timetable"
     ]
   },
   "jsdyer/selfhostfinder/pages.yml": {

@@ -289,5 +289,5 @@ CHECKS = {
     'toxic-ground/data/status.json': ('regional inventory totals, mapped sites and fiscal years', sites),
     'warningreplay/data/uk-archive.json': ('UK warning issue IDs, annual files and classifications', warnings),
     'warningreplay/data/polar.json': ('BarentsWatch check times and reported polar low counts', polar_lows),
-    'chirproom/data/edition.json': ('detector files, sample timing and trace lengths', chirp),
+    'sciencearcade/chirproom/data/edition.json': ('detector files, sample timing and trace lengths', chirp),
 }

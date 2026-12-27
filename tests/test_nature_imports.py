@@ -148,6 +148,6 @@ class NatureImports(unittest.TestCase):
                         sha256=fingerprint * 64, trace=[0.5, -0.5] * 2048)
         h, l = detector('H1', 'a'), detector('L1', 'b')
         doc = dict(count=2, referenceGPS=reference, inputSeconds=32, rate=4096, traces=[h, l])
-        self.check('chirproom/data/edition.json', doc, dict(doc, traces=[h, dict(l, source=h['source'])]),
+        self.check('sciencearcade/chirproom/data/edition.json', doc, dict(doc, traces=[h, dict(l, source=h['source'])]),
                    dict(doc, traces=[h, dict(l, trace=l['trace'][1:])]),
                    dict(doc, traces=[h, dict(l, startOffset=h['startOffset'] + 1 / 4096)]))
