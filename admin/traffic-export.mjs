@@ -1,5 +1,6 @@
 // Build the file from the ranking's public labels and aggregate cells only.
 // Never serialize a complete report or row (these can contain minute maps).
+import {actionHeaders,actionValues} from "./action-reach.mjs";
 import {filterLabel,modeOf} from "./traffic-filter.mjs";
 function cell(value) {
   if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
@@ -21,6 +22,7 @@ export function rankingCsv(rows, report, metrics) {
   const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
   if (report.hasInputs) headers.push("First interactions (independent, filtered opens)","First interaction counting began UTC");
   if (report.recent) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
+  if (report.hasActions) headers.push(...actionHeaders);
   if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here","Estimated IPs also on other tools");
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
     ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
@@ -41,6 +43,7 @@ export function rankingCsv(rows, report, metrics) {
       values.push(...(report.available ? [row.measured,percent(row.measured,row.views),row.estimate,
         row.perIp === null ? null : Number(row.perIp.toFixed(6))] : [null,null,null,null]),status);
     }
+    if (report.hasActions) values.push(...actionValues(row,metrics.actionReachBegan));
     if (report.breadth) values.push(...(row.overlap ? [row.overlap.measured,row.overlap.only,row.overlap.other] : [null,null,null]));
     if (report.compare) values.push(row.earlier,row.later,row.delta);
     if (report.peak) values.push(row.peak);

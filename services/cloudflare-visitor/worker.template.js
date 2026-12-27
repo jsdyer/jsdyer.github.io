@@ -274,7 +274,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity') && day>=compactCounterDay){
+  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -1354,6 +1354,9 @@ async function stats(db,url,now,secret) {
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
       rolling?end:minute+1,minute,tools.results,secret,extra,mode,rolling?slotMinutes:0).catch(()=>null);
+    if(secret && mode!=='automation' && mode!=='reloads')
+      Object.assign(extra,await readActionReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
+        rolling?end:minute+1,minute).catch(()=>({actionReach:null,actionReachBegan:null})));
   }
   const totalViews=tools.results.reduce((n,row)=>n+row.views,0);
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries,totalViews)
@@ -1773,7 +1776,8 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
-  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date());
+  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
@@ -1805,6 +1809,10 @@ async function handle(request,env,ctx) {
     // secondary write must never trigger a second pageview or prevent counting.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
       work.push(saveActivity(db,now,row.tool,[['open','','']]));
+    // The six feature-aware clients already signal coverage via activity.
+    if(addr && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
+        (knownActivity(row.tool)?input.activity===true:input.actions===true))
+      work.push(saveActionReach(db,now,row.tool));
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
         recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));
@@ -1833,7 +1841,7 @@ export default {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
     if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
-      requestHistory(env.DB,minute)]);
+      requestHistory(env.DB,minute),env.DB.batch(actionMaintenance(env.DB,minute))]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

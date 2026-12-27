@@ -2,6 +2,7 @@
   "businessbench": {
     "title": "Business Bench",
     "features": {
+      "industry-search": {"label": "Industry search used"},
       "industry": {
         "label": "Industry sector chosen",
         "choices": {
@@ -52,6 +53,8 @@
   "importtrail": {
     "title": "Import Trail",
     "features": {
+      "catalog-search": {"label": "Catalogue search submitted"},
+      "catalog-example": {"label": "Catalogue example tried"},
       "sector": {
         "label": "Product category chosen",
         "choices": {
@@ -103,6 +106,7 @@
   "gamblingregulatorwatch": {
     "title": "Gambling Regulator Watch",
     "features": {
+      "directory": {"label": "Alberta site directory explored"},
       "operator": {"label": "Operator directory searched"},
       "quick": {"label": "Quick lookup submitted"},
       "preview": {"label": "Operator preview requested"},

@@ -48,7 +48,8 @@ def check_drawer(browser):
             elif request.header_value('Authorization') != 'Bearer ' + token:
                 route.fulfill(status=403, headers=headers, json={})
             elif url.path == '/admin/stats':
-                periods.append(parse_qs(url.query)['days'][0])
+                query = parse_qs(url.query)
+                periods.append(query['days'][0] if 'days' in query else query['hours'][0]+'h')
                 opens = parse_qs(url.query).get('traffic') == ['opens']
                 stats = metrics_fixture(request.url.replace('traffic=opens', 'traffic=clear') if opens else request.url)
                 if opens:
@@ -169,6 +170,23 @@ def check_drawer(browser):
         slider.press('End')
         expect(change).to_be_visible()
         expect(change).not_to_have_text(original)
+        page.click('#dd-recent-actions')
+        expect(page.locator('#dd-period')).to_have_value('48h')
+        expect(comparison.get_by_label('Rank tools by')).to_have_value('actionIps')
+        expect(comparison.locator('ol a').first).to_have_attribute('href', '/atip/')
+        expect(comparison.locator('ol > li').first).to_contain_text('≈1')
+        expect(comparison.locator('ol > li').last).to_contain_text('2 opens covered')
+        with page.expect_download() as saved:
+            comparison.get_by_text('Tool totals CSV', exact=True).click()
+        csv = saved.value.path().read_text()
+        assert 'Estimated unique IPs with a meaningful action' in csv and '"atip"' in csv.splitlines()[1]
+        assert 'Until UTC (exclusive)' in csv and token not in csv
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.select_option('#dd-period', '24h')
+        expect(comparison).to_contain_text('2026-11-18 13:15')
+        comparison.get_by_label('Rank tools by').select_option('opens')
+        expect(comparison.locator('ol a').first).to_have_attribute('href', '/nightfinder/')
+        assert periods[-2:] == ['48h', '24h']
         page.select_option('#dd-period', '30')
         expect(slider).to_have_attribute('max', '29')
         assert '30' in periods and not github

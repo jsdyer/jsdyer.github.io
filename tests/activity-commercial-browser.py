@@ -10,6 +10,7 @@ TOOLS = json.loads((ROOT/'assets/activity-commercial.json').read_text())
 BASE = 'https://coolcode.ca/'
 FIXTURES = {
     'businessbench': """
+        <input type="search" id="industry-find"><button id="industry-go">Search</button>
         <select id="region"><option value="00">Canada</option><option value="59">BC</option></select>
         <button data-region="12">Nova Scotia</button>
         <a href="./records/54192/?area=59" onclick="return false">Photography</a>
@@ -33,12 +34,13 @@ FIXTURES = {
         </script>
     """,
     'importtrail': """
-        <form id="catalog-filter">
+        <form id="catalog-filter" onsubmit="return false">
           <select name="year"><option>2024</option><option>2023</option><option>private-term</option></select>
           <select name="sector"><option>Electronics</option><option>Food and drink</option></select>
           <select name="origin"><option></option><option>Brazil</option><option>private-term</option></select>
-          <input name="q">
+          <input name="q"><button id="run-search">Search</button>
         </form>
+        <div id="suggestions"><button data-product="private-term">Example</button></div>
         <button data-aisle="apples">Apple</button>
         <form id="firms-filter"><input name="name"></form>
         <details id="edition-comparison"><summary>Compare</summary>
@@ -49,6 +51,7 @@ FIXTURES = {
         <button id="share-mode">Shares</button>
     """,
     'gamblingregulatorwatch': """
+        <select id="fold-day"><option>Earlier</option><option>Later</option></select>
         <input id="query"><button id="fold-groups">Group</button>
         <div id="chosen-filters"><button data-filter="actions">Actions</button></div>
         <button id="example-site">Example</button>
@@ -127,13 +130,21 @@ def exercise(browser, tool):
         page.fill('#history-rent','private-term')
         page.click('#books [data-example]')
         page.click('#guess button')
+        page.fill('#industry-find','private-term')
+        page.locator('#industry-find').blur()
+        assert ('industry-search',None) in marks()
+        page.click('#industry-go')
         assert set(marks()) >= {('region','bc'),('region','ns'),('industry','professional'),
                                 ('industry','hospitality'),('lease-start',None),('lease-done',None),
                                 ('puzzle-start',None),('puzzle-done',None)}
     elif tool == 'importtrail':
         page.fill('[name=q]','private-term')
         page.press('[name=year]','End')
+        page.evaluate("document.querySelector('#catalog-filter').requestSubmit()")
         assert not marks()
+        page.press('[name=q]','Enter')
+        page.click('#suggestions button')
+        assert set(marks()) == {('catalog-search',None),('catalog-example',None)}
         page.press('[name=year]','ArrowUp')
         page.press('[name=sector]','End')
         page.press('[name=origin]','ArrowDown')
@@ -156,6 +167,7 @@ def exercise(browser, tool):
         page.click('#example-site')
         assert marks() == [('example',None)]
         page.fill('#query','private-term')
+        page.press('#fold-day','End')
         page.click('#fold-groups')
         page.click('[data-filter]')
         page.fill('#site-input','private-term')
@@ -163,7 +175,7 @@ def exercise(browser, tool):
         page.click('a')
         page.click('summary span')
         page.fill('#units-aglc','private-term')
-        assert set(marks()) >= {('operator',None),('grouping','operator'),('records','actions'),
+        assert set(marks()) >= {('directory',None),('operator',None),('grouping','operator'),('records','actions'),
                                 ('website-start',None),('website-done',None),('fees',None),
                                 ('detail',None),('fee-start',None),('fee-done',None)}
     assert not errors,errors

@@ -1,5 +1,6 @@
 // Keep the guide beside the choices it explains, including before the first
 // filtered request finishes. No response data or session state in URLs.
+import {actionExplanation,actionScope,actionCoverage} from './action-reach.mjs';
 export const reports = new Map([
   ['statistics','Overview'], ['referrers','Referrers'], ['country-map','Country map'],
   ['networks','Networks (ASN)'], ['user-agents','User agents'],
@@ -86,6 +87,7 @@ export function reportGuide(section) {
   const entries=add(section,'dl');
   for (const [name,detail] of [
     ['First interaction','The first browser-trusted press on a visible tool page within 30 minutes of an eligible open. A swipe start, right-click or Tab key counts, even on blank space. Moving the pointer or scrolling with the wheel alone does not. Opens and presses are counted separately. Matching totals cannot tell us that every visitor interacted.'],
+    ['IPs with a meaningful action',actionExplanation+' '+actionScope+' '+actionCoverage+' Choose Today or an hourly period up to 48 hours. The same ranking is in Data Drawer under Website for 24 or 48 hours.'],
     ['Estimated IPs','An estimate of distinct network addresses. People on the same Wi-Fi can share one. One person can use several. We keep combined counters without saving exact addresses.'],
     ['Network (ASN)','An autonomous system number identifies a network, such as an internet provider or a hosting company. It can serve many customers.'],
     ['User agent','The software name a browser or program reports. We check the full text for signs of automation, keep a recognised product and major version such as Googlebot/2 when available and discard the text. These names can be imitated.'],

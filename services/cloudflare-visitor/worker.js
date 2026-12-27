@@ -3448,7 +3448,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity') && day>=compactCounterDay){
+  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -4895,7 +4895,7 @@ async function oldWebReport(db,url,now){
 }
 
 // Published definitions only. Keep the allowlist identical to the client.
-const activityTools = /** @type {Record<string,{title:string,features:Record<string,{label:string,choices?:Record<string,string>,finishes?:string}>}>} */ ({"businessbench":{"title":"Business Bench","features":{"industry":{"label":"Industry sector chosen","choices":{"agriculture":"Agriculture, forestry and fishing","mining":"Mining, oil and gas","utilities":"Utilities","construction":"Construction","manufacturing":"Manufacturing","wholesale":"Wholesale trade","retail":"Retail trade","transport":"Transportation and storage","information":"Information and cultural industries","finance":"Finance and insurance","property":"Real estate and leasing","professional":"Professional and technical services","management":"Management of companies","support":"Administrative and waste services","education":"Education","health":"Health and social assistance","arts":"Arts and recreation","hospitality":"Accommodation and food services","services":"Other services"}},"region":{"label":"Benchmark region chosen","choices":{"ca":"Canada","nl":"Newfoundland and Labrador","pe":"Prince Edward Island","ns":"Nova Scotia","nb":"New Brunswick","atlantic":"Atlantic Canada","qc":"Quebec","on":"Ontario","mb":"Manitoba","sk":"Saskatchewan","ab":"Alberta","prairies":"Prairies","bc":"British Columbia","yt":"Yukon","territories":"Territories combined"}},"compare":{"label":"Two-industry comparison adjusted"},"margin-demo":{"label":"Example margin calculation tried"},"margin-start":{"label":"Margin calculation started"},"margin-done":{"label":"Margin result displayed","finishes":"margin-start"},"scenario":{"label":"Sales or costs scenario adjusted"},"lease-start":{"label":"Lease test started"},"lease-done":{"label":"Lease estimate displayed","finishes":"lease-start"},"lease-unit":{"label":"Rent period chosen","choices":{"month":"Monthly","year":"Annual"}},"rent":{"label":"Rent increase scenario adjusted"},"puzzle-start":{"label":"Profit puzzle started"},"puzzle-done":{"label":"Profit puzzle solution revealed","finishes":"puzzle-start"},"print":{"label":"Print profile requested"}}},"importtrail":{"title":"Import Trail","features":{"sector":{"label":"Product category chosen","choices":{"animals":"Animals and seafood","chemicals":"Chemicals and personal care","clothing":"Clothing","electronics":"Electronics","food":"Food and drink","glass":"Glass, stone and jewellery","household":"Household","leather":"Leather and bags","machinery":"Machinery and computers","metals":"Metals and tools","minerals":"Minerals and fuels","optics":"Optics, instruments and clocks","other":"Other goods","plants":"Plants and crops","plastics":"Plastics and rubber","recreation":"Recreation","textiles":"Textiles","transport":"Transport","wood":"Wood, paper and print"}},"year":{"label":"Trade year chosen","choices":{"y2022":"2022","y2023":"2023","y2024":"2024","y2025":"2025"}},"origin":{"label":"Trade origin chosen","choices":{"us":"United States","cn":"China","mx":"Mexico","jp":"Japan","de":"Germany","gb":"United Kingdom","fr":"France","it":"Italy","br":"Brazil","in":"India","kr":"South Korea","vn":"Vietnam","tw":"Taiwan","nl":"Netherlands","es":"Spain","ch":"Switzerland","co":"Colombia","cl":"Chile","pe":"Peru","au":"Australia","th":"Thailand","id":"Indonesia","ph":"Philippines","cr":"Costa Rica","ke":"Kenya","et":"Ethiopia","other":"Other origins"}},"aisle":{"label":"Grocery comparison chosen","choices":{"apples":"Apples","strawberries":"Strawberries","tomatoes":"Tomatoes","pineapples":"Pineapples"}},"results":{"label":"Result type chosen","choices":{"lists":"Importer lists","values":"Values only","all":"All results"}},"preview":{"label":"Trade preview requested"},"firm-filter":{"label":"Importer list filtered"},"compare-start":{"label":"Importer comparison explored"},"compare-group":{"label":"Importer group selected","finishes":"compare-start","choices":{"both":"Both years","earlier":"Earlier year only","later":"Later year only"}},"shares":{"label":"Origin Shares settings changed"},"units":{"label":"Origin Shares measure chosen","choices":{"share":"Share of value","cad":"Canadian dollars"}},"export":{"label":"Export requested","choices":{"results":"Search results","comparison":"Year comparison","list":"Importer list","shares":"Origin Shares"}}}},"gamblingregulatorwatch":{"title":"Gambling Regulator Watch","features":{"operator":{"label":"Operator directory searched"},"quick":{"label":"Quick lookup submitted"},"preview":{"label":"Operator preview requested"},"records":{"label":"Operator record type chosen","choices":{"licences":"Register entries","actions":"Published actions","repeat":"Repeat cases","foreign":"Cross-border matches","all":"All records"}},"website-start":{"label":"Website check started"},"website-done":{"label":"Website check returned a report","finishes":"website-start"},"example":{"label":"Sample lookup tried"},"regulator":{"label":"Regulator chosen","choices":{"aglc":"Alberta","agco":"Ontario","tobique":"Tobique","kahnawake":"Kahnaw\u00e0:ke","mgcb":"Michigan","ngc":"Nevada","njccc":"New Jersey","ksa":"Netherlands","ukgc":"Great Britain","mga":"Malta","acma":"Australia","cga":"Cura\u00e7ao"}},"compare":{"label":"Regulator comparison adjusted"},"grouping":{"label":"Site grouping chosen","choices":{"operator":"Group by operator name","site":"Count sites"}},"actions":{"label":"Enforcement records filtered"},"detail":{"label":"Enforcement record expanded"},"fees":{"label":"Licence fees link followed"},"fee-start":{"label":"Fee calculation started"},"fee-done":{"label":"Fee estimate displayed","finishes":"fee-start"},"export":{"label":"CSV requested","choices":{"operators":"Operators","actions":"Published actions"}}}},"robotwatch":{"title":"Robot Watch","features":{"case":{"label":"Public case selected"},"replay":{"label":"Public replay started","choices":{"drawer-dec24":"Data Drawer \u00b7 Dec 24, 2026","planets-dec24":"Planet Papers \u00b7 Dec 24, 2026","cancon-dec22":"CanCon Atlas \u00b7 Dec 22, 2026","business-dec22":"Business Bench \u00b7 Dec 22, 2026","planets-dec22":"Planet Papers \u00b7 Dec 22, 2026","other":"Other published bursts"}},"replay-finished":{"label":"Full replay finished","finishes":"replay"},"compare":{"label":"Case comparison shown"},"quiz":{"label":"Bot quiz started"},"quiz-finished":{"label":"Last quiz question answered","finishes":"quiz"},"pattern":{"label":"Crawler pattern selected","choices":{"boundary":"Provincial border","sitemap":"Sitemap preference","rhythm":"Regular checks","split":"Different routes","continuous":"Nearly continuous","pauses":"Similar pauses","render":"Pages and files"}},"experiments":{"label":"Experiment filters changed"},"export":{"label":"CSV requested","choices":{"daily":"Daily totals","requests":"Requests by name"}}}},"domainalmanac":{"title":"Domain Market Almanac","features":{"comparison":{"label":"Extension comparison started"},"comparison-ready":{"label":"Valid comparison submitted","finishes":"comparison"},"extension":{"label":"New extensions in submitted results","choices":{"ca":".ca","com":".com","org":".org","net":".net","ai":".ai","io":".io","de":".de","co":".co","info":".info","co-uk":".co.uk","cc":".cc","top":".top","xyz":".xyz","us":".us","tv":".tv","me":".me","eu":".eu","com-au":".com.au","to":".to","es":".es","biz":".biz","fr":".fr","mobi":".mobi","nl":".nl","at":".at","cn":".cn","ch":".ch","it":".it","app":".app","club":".club","in":".in","ly":".ly","vip":".vip","dev":".dev","tech":".tech","games":".games","lol":".lol","other":"Other listed extensions"}},"period":{"label":"Sales period selected","choices":{"week":"Past week","month":"Past month","quarter":"Past 3 months","year":"Past year","two-years":"Past 2 years","three-years":"Past 3 years","five-years":"Past 5 years","all":"All recorded sales","retail":"All-time retail","wholesale":"All-time wholesale"}},"measure":{"label":"Sales measure selected","choices":{"sales":"Sales count","total":"Total USD","average":"Average USD","highest":"Highest USD"}},"example":{"label":"Preset comparison selected"},"keyword":{"label":"Retail keyword lookup submitted"},"outlier":{"label":"Highest-sale calculation expanded"},"export":{"label":"Sales CSV requested"}}},"sharewareshelf":{"title":"Shareware Shelf","features":{"modem":{"label":"Connection speed selected","choices":{"kb14":"14.4 kbps","kb28":"28.8 kbps","kb33":"33.6 kbps","kb53":"53.2 kbps","kb56":"56 kbps","kb128":"128 kbps","kb1500":"1,500 kbps"}},"queue-preset":{"label":"Queue preset loaded","choices":{"pc":"2000s PC setup","im":"Instant messaging"}},"queue-add":{"label":"File added manually to queue"},"budget":{"label":"Call time exercise started"},"budget-results":{"label":"Timed results opened","finishes":"budget","choices":{"fit":"Within limit","long":"Over limit"}},"floppy":{"label":"Floppy disk exercise used","choices":{"fits":"Fits on disk","over":"Oversized files","packages":"Compare packages","edge":"Near the disk limit"}},"marathon":{"label":"Whole shelf estimate explored"},"item":{"label":"Software item opened","choices":{"browse":"From results","random":"Surprise me"}},"export":{"label":"Timed results CSV requested"}}}});
+const activityTools = /** @type {Record<string,{title:string,features:Record<string,{label:string,choices?:Record<string,string>,finishes?:string}>}>} */ ({"businessbench":{"title":"Business Bench","features":{"industry-search":{"label":"Industry search used"},"industry":{"label":"Industry sector chosen","choices":{"agriculture":"Agriculture, forestry and fishing","mining":"Mining, oil and gas","utilities":"Utilities","construction":"Construction","manufacturing":"Manufacturing","wholesale":"Wholesale trade","retail":"Retail trade","transport":"Transportation and storage","information":"Information and cultural industries","finance":"Finance and insurance","property":"Real estate and leasing","professional":"Professional and technical services","management":"Management of companies","support":"Administrative and waste services","education":"Education","health":"Health and social assistance","arts":"Arts and recreation","hospitality":"Accommodation and food services","services":"Other services"}},"region":{"label":"Benchmark region chosen","choices":{"ca":"Canada","nl":"Newfoundland and Labrador","pe":"Prince Edward Island","ns":"Nova Scotia","nb":"New Brunswick","atlantic":"Atlantic Canada","qc":"Quebec","on":"Ontario","mb":"Manitoba","sk":"Saskatchewan","ab":"Alberta","prairies":"Prairies","bc":"British Columbia","yt":"Yukon","territories":"Territories combined"}},"compare":{"label":"Two-industry comparison adjusted"},"margin-demo":{"label":"Example margin calculation tried"},"margin-start":{"label":"Margin calculation started"},"margin-done":{"label":"Margin result displayed","finishes":"margin-start"},"scenario":{"label":"Sales or costs scenario adjusted"},"lease-start":{"label":"Lease test started"},"lease-done":{"label":"Lease estimate displayed","finishes":"lease-start"},"lease-unit":{"label":"Rent period chosen","choices":{"month":"Monthly","year":"Annual"}},"rent":{"label":"Rent increase scenario adjusted"},"puzzle-start":{"label":"Profit puzzle started"},"puzzle-done":{"label":"Profit puzzle solution revealed","finishes":"puzzle-start"},"print":{"label":"Print profile requested"}}},"importtrail":{"title":"Import Trail","features":{"catalog-search":{"label":"Catalogue search submitted"},"catalog-example":{"label":"Catalogue example tried"},"sector":{"label":"Product category chosen","choices":{"animals":"Animals and seafood","chemicals":"Chemicals and personal care","clothing":"Clothing","electronics":"Electronics","food":"Food and drink","glass":"Glass, stone and jewellery","household":"Household","leather":"Leather and bags","machinery":"Machinery and computers","metals":"Metals and tools","minerals":"Minerals and fuels","optics":"Optics, instruments and clocks","other":"Other goods","plants":"Plants and crops","plastics":"Plastics and rubber","recreation":"Recreation","textiles":"Textiles","transport":"Transport","wood":"Wood, paper and print"}},"year":{"label":"Trade year chosen","choices":{"y2022":"2022","y2023":"2023","y2024":"2024","y2025":"2025"}},"origin":{"label":"Trade origin chosen","choices":{"us":"United States","cn":"China","mx":"Mexico","jp":"Japan","de":"Germany","gb":"United Kingdom","fr":"France","it":"Italy","br":"Brazil","in":"India","kr":"South Korea","vn":"Vietnam","tw":"Taiwan","nl":"Netherlands","es":"Spain","ch":"Switzerland","co":"Colombia","cl":"Chile","pe":"Peru","au":"Australia","th":"Thailand","id":"Indonesia","ph":"Philippines","cr":"Costa Rica","ke":"Kenya","et":"Ethiopia","other":"Other origins"}},"aisle":{"label":"Grocery comparison chosen","choices":{"apples":"Apples","strawberries":"Strawberries","tomatoes":"Tomatoes","pineapples":"Pineapples"}},"results":{"label":"Result type chosen","choices":{"lists":"Importer lists","values":"Values only","all":"All results"}},"preview":{"label":"Trade preview requested"},"firm-filter":{"label":"Importer list filtered"},"compare-start":{"label":"Importer comparison explored"},"compare-group":{"label":"Importer group selected","finishes":"compare-start","choices":{"both":"Both years","earlier":"Earlier year only","later":"Later year only"}},"shares":{"label":"Origin Shares settings changed"},"units":{"label":"Origin Shares measure chosen","choices":{"share":"Share of value","cad":"Canadian dollars"}},"export":{"label":"Export requested","choices":{"results":"Search results","comparison":"Year comparison","list":"Importer list","shares":"Origin Shares"}}}},"gamblingregulatorwatch":{"title":"Gambling Regulator Watch","features":{"directory":{"label":"Alberta site directory explored"},"operator":{"label":"Operator directory searched"},"quick":{"label":"Quick lookup submitted"},"preview":{"label":"Operator preview requested"},"records":{"label":"Operator record type chosen","choices":{"licences":"Register entries","actions":"Published actions","repeat":"Repeat cases","foreign":"Cross-border matches","all":"All records"}},"website-start":{"label":"Website check started"},"website-done":{"label":"Website check returned a report","finishes":"website-start"},"example":{"label":"Sample lookup tried"},"regulator":{"label":"Regulator chosen","choices":{"aglc":"Alberta","agco":"Ontario","tobique":"Tobique","kahnawake":"Kahnaw\u00e0:ke","mgcb":"Michigan","ngc":"Nevada","njccc":"New Jersey","ksa":"Netherlands","ukgc":"Great Britain","mga":"Malta","acma":"Australia","cga":"Cura\u00e7ao"}},"compare":{"label":"Regulator comparison adjusted"},"grouping":{"label":"Site grouping chosen","choices":{"operator":"Group by operator name","site":"Count sites"}},"actions":{"label":"Enforcement records filtered"},"detail":{"label":"Enforcement record expanded"},"fees":{"label":"Licence fees link followed"},"fee-start":{"label":"Fee calculation started"},"fee-done":{"label":"Fee estimate displayed","finishes":"fee-start"},"export":{"label":"CSV requested","choices":{"operators":"Operators","actions":"Published actions"}}}},"robotwatch":{"title":"Robot Watch","features":{"filters":{"label":"Public case list filtered or sorted"},"crawler-filters":{"label":"Crawler directory or traffic filtered"},"case":{"label":"Public case selected"},"replay":{"label":"Public replay started","choices":{"drawer-dec24":"Data Drawer \u00b7 Dec 24, 2026","planets-dec24":"Planet Papers \u00b7 Dec 24, 2026","cancon-dec22":"CanCon Atlas \u00b7 Dec 22, 2026","business-dec22":"Business Bench \u00b7 Dec 22, 2026","planets-dec22":"Planet Papers \u00b7 Dec 22, 2026","other":"Other published bursts"}},"replay-finished":{"label":"Full replay finished","finishes":"replay"},"compare":{"label":"Case comparison shown"},"quiz":{"label":"Bot quiz started"},"quiz-finished":{"label":"Last quiz question answered","finishes":"quiz"},"pattern":{"label":"Crawler pattern selected","choices":{"boundary":"Provincial border","sitemap":"Sitemap preference","rhythm":"Regular checks","split":"Different routes","continuous":"Nearly continuous","pauses":"Similar pauses","render":"Pages and files"}},"experiments":{"label":"Experiment filters changed"},"export":{"label":"CSV requested","choices":{"daily":"Daily totals","requests":"Requests by name"}}}},"domainalmanac":{"title":"Domain Market Almanac","features":{"comparison":{"label":"Extension comparison started"},"comparison-ready":{"label":"Valid comparison submitted","finishes":"comparison"},"extension":{"label":"New extensions in submitted results","choices":{"ca":".ca","com":".com","org":".org","net":".net","ai":".ai","io":".io","de":".de","co":".co","info":".info","co-uk":".co.uk","cc":".cc","top":".top","xyz":".xyz","us":".us","tv":".tv","me":".me","eu":".eu","com-au":".com.au","to":".to","es":".es","biz":".biz","fr":".fr","mobi":".mobi","nl":".nl","at":".at","cn":".cn","ch":".ch","it":".it","app":".app","club":".club","in":".in","ly":".ly","vip":".vip","dev":".dev","tech":".tech","games":".games","lol":".lol","other":"Other listed extensions"}},"period":{"label":"Sales period selected","choices":{"week":"Past week","month":"Past month","quarter":"Past 3 months","year":"Past year","two-years":"Past 2 years","three-years":"Past 3 years","five-years":"Past 5 years","all":"All recorded sales","retail":"All-time retail","wholesale":"All-time wholesale"}},"measure":{"label":"Sales measure selected","choices":{"sales":"Sales count","total":"Total USD","average":"Average USD","highest":"Highest USD"}},"example":{"label":"Preset comparison selected"},"keyword":{"label":"Retail keyword lookup submitted"},"outlier":{"label":"Highest-sale calculation expanded"},"export":{"label":"Sales CSV requested"}}},"sharewareshelf":{"title":"Shareware Shelf","features":{"filters":{"label":"Shelf or archive folder filtered"},"estimate":{"label":"File transfer estimate adjusted"},"modem":{"label":"Connection speed selected","choices":{"kb14":"14.4 kbps","kb28":"28.8 kbps","kb33":"33.6 kbps","kb53":"53.2 kbps","kb56":"56 kbps","kb128":"128 kbps","kb1500":"1,500 kbps"}},"queue-preset":{"label":"Queue preset loaded","choices":{"pc":"2000s PC setup","im":"Instant messaging"}},"queue-add":{"label":"File added manually to queue"},"budget":{"label":"Call time exercise started"},"budget-results":{"label":"Timed results opened","finishes":"budget","choices":{"fit":"Within limit","long":"Over limit"}},"floppy":{"label":"Floppy disk exercise used","choices":{"fits":"Fits on disk","over":"Oversized files","packages":"Compare packages","edge":"Near the disk limit"}},"marathon":{"label":"Whole shelf estimate explored"},"item":{"label":"Software item opened","choices":{"browse":"From results","random":"Surprise me"}},"export":{"label":"Timed results CSV requested"}}}});
 const activityFields=new Set(['type','tool','nav','automated','used','marks']);
 const markFields=new Set(['id','first','choice']);
 const knownActivity=tool=>typeof tool==='string' && Object.hasOwn(activityTools,tool);
@@ -4907,7 +4907,7 @@ async function saveActivity(db,now,tool,rows){
     ' ON CONFLICT(day,tool,dimension,feature,value) DO UPDATE SET total=total+1')
     .bind(...rows.flatMap(row=>[dayOf(now),tool,...row])).run();
 }
-async function recordActivity(db,request,input,now){
+async function recordActivity(db,request,input,now,secret){
   const {tool,used,marks,nav}=input;
   const bad=()=>errorResponse(400,'Unknown tool activity.');
   if(!knownActivity(tool)||Object.keys(input).some(key=>!activityFields.has(key))||
@@ -4937,6 +4937,12 @@ async function recordActivity(db,request,input,now){
   }
   if(!await allowed(db,request,now,'tool-activity'))return errorResponse(429,'Please try again later.');
   await saveActivity(db,now,tool,rows);
+  // Reuse the document's first accepted feature batch, never each choice.
+  // An unavailable reach estimate must not break the daily feature totals.
+  if(used && secret && !reachExcluded.has(tool)){
+    const addr=request.headers.get('CF-Connecting-IP');
+    if(addr)await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+  }
   return {status:204};
 }
 
@@ -4971,6 +4977,77 @@ async function toolActivityReport(db,url,now){
     return {id,title:definition.title,opens,uses,features};
   });
   return {body:{days,from,through,availableFrom:coverage.results[0].began,tools}};
+}
+
+// The recent ranking uses a separate purpose and only tool-local marks.
+// Keep coverage in the same sparse minute row, independent of pageviews.
+// No cross-tool map or per-address rows are needed for this question.
+function actionMaintenance(db,minute) {
+  return [
+    db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
+    db.prepare(`CREATE TABLE IF NOT EXISTS action_reach_minutes(
+      minute INTEGER NOT NULL,tool TEXT NOT NULL,opens INTEGER NOT NULL DEFAULT 0,
+      measured INTEGER NOT NULL DEFAULT 0,a TEXT NOT NULL DEFAULT '{}',
+      b TEXT NOT NULL DEFAULT '{}',c TEXT NOT NULL DEFAULT '{}',
+      PRIMARY KEY(minute,tool)) WITHOUT ROWID`),
+    db.prepare('DELETE FROM action_reach_minutes WHERE minute<?').bind(minute-48*60)
+  ];
+}
+
+async function saveActionReach(db,now,tool,secret=null,addr=null){
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const batch=actionMaintenance(db,minute);
+  batch.push(db.prepare(`INSERT INTO action_reach_start(id,first_minute) VALUES(1,?)
+    ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute
+    WHERE excluded.first_minute<first_minute`).bind(minute));
+  if(!addr) {
+    batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,opens) VALUES(?,?,1)
+      ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+1`).bind(minute,tool));
+  } else {
+    const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
+    const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?)');
+    batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)
+      ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,${updates.join(',')}`)
+      .bind(minute,tool,...bits.map(([word,value])=>JSON.stringify({[word]:value})),
+        ...bits.flatMap(([word,value])=>['$.'+word,'$.'+word,value])));
+  }
+  await db.batch(batch);
+}
+
+async function recordToolAction(db,request,input,now,secret) {
+  const {tool,nav,automated}=input;
+  if(!onlyKeys(input,['type','tool','nav','automated']) || !known.has(tool) ||
+      knownActivity(tool) || reachExcluded.has(tool) || (automated!==undefined && typeof automated!=='boolean'))
+    return errorResponse(400,'Unknown tool action.');
+  const addr=request.headers.get('CF-Connecting-IP');
+  if(!addr || !secret || !isOpen(automationDetection(request,automated).family===null,navigationKind(nav)))
+    return {status:204};
+  if(!await allowed(db,request,now,'tool-action'))return errorResponse(429,'Please try again later.');
+  await saveActionReach(db,now,tool,secret,addr);
+  return {status:204};
+}
+
+async function readActionReach(db,start,end,minute) {
+  // Use one generation for the entire interval, even across two midnights.
+  const column=['a','b','c'][Math.floor(minute/minutesPerDay)%3];
+  const result=await db.batch([...actionMaintenance(db,minute),
+    db.prepare('SELECT first_minute FROM action_reach_start WHERE id=1'),
+    db.prepare(`SELECT tool,opens,measured,${column} AS bits FROM action_reach_minutes
+      WHERE minute>=? AND minute<? ORDER BY minute,tool`).bind(start,end)]);
+  const first=result.at(-2).results[0]?.first_minute;
+  const maps=new Map();
+  for(const {tool,opens,measured,bits} of result.at(-1).results) {
+    if(!maps.has(tool))maps.set(tool,{words:new Uint32Array(reachSize/32),opens:0,measured:0});
+    const row=maps.get(tool);
+    row.opens+=opens;
+    row.measured+=measured;
+    if(measured)for(const [word,mask] of Object.entries(JSON.parse(bits)))
+      row.words[Number(word.slice(1))]|=mask;
+  }
+  const actionReach=Array.from(maps,([tool,{opens,measured,words}])=>({
+    tool,opens,measured,estimate:measured?reachEstimate(words,measured):0
+  }));
+  return {actionReach,actionReachBegan:Number.isSafeInteger(first)?new Date(first*minuteMs).toISOString():null};
 }
 
 
@@ -5407,6 +5484,9 @@ async function stats(db,url,now,secret) {
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
       rolling?end:minute+1,minute,tools.results,secret,extra,mode,rolling?slotMinutes:0).catch(()=>null);
+    if(secret && mode!=='automation' && mode!=='reloads')
+      Object.assign(extra,await readActionReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
+        rolling?end:minute+1,minute).catch(()=>({actionReach:null,actionReachBegan:null})));
   }
   const totalViews=tools.results.reduce((n,row)=>n+row.views,0);
   Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries,totalViews)
@@ -5826,7 +5906,8 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
-  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date());
+  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
@@ -5858,6 +5939,10 @@ async function handle(request,env,ctx) {
     // secondary write must never trigger a second pageview or prevent counting.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
       work.push(saveActivity(db,now,row.tool,[['open','','']]));
+    // The six feature-aware clients already signal coverage via activity.
+    if(addr && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
+        (knownActivity(row.tool)?input.activity===true:input.actions===true))
+      work.push(saveActionReach(db,now,row.tool));
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
         recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));
@@ -5886,7 +5971,7 @@ export default {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
     if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
-      requestHistory(env.DB,minute)]);
+      requestHistory(env.DB,minute),env.DB.batch(actionMaintenance(env.DB,minute))]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

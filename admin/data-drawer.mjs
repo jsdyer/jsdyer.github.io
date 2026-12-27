@@ -2,6 +2,7 @@ import {browserCharts} from './field-model.mjs';
 import {readBrowser} from './browser-source.mjs';
 import {loadHttp} from './edge-requests.mjs';
 import {drawerHttp, recent} from './edge-model.mjs';
+import {isBreakdown} from './traffic-filter.mjs';
 import {getMetrics, privateRequest} from './stats.mjs';
 import {activityReport, renderActivity} from './drawer-tool-activity.mjs';
 import {oldWebReport, renderOldWeb} from './drawer-old-web.mjs';
@@ -168,10 +169,37 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity']]);
   const ranges=new Map([['website','Website'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
   const activitySelection={};
+  // Only Website can report rolling windows. The other two reports
+  // accept UTC day counts only, so keep their last valid choice.
+  const rolling=[24,48].map(hours=>new Option('Last '+hours+' hours · rankings',hours+'h'));
+  let lastDaily=period.value;
+  function websitePeriods(){
+    if(group==='website'){
+      for(const option of rolling)if(!option.parentNode)period.add(option);
+    } else {
+      if(period.value.endsWith('h'))period.value=lastDaily;
+      for(const option of rolling)option.remove();
+    }
+  }
+  function recentRanking(){
+    const jump=button('IPs with a meaningful action · 48h',()=>{
+      group='website';
+      websitePeriods();
+      period.value='48h';
+      period.focus();
+      load(true);
+    });
+    jump.id='dd-recent-actions';
+    return jump;
+  }
   let group=deepLinks.get(location.hash)||'website', selected, request=0, pending, opened=false, history;
   const saved=new Map();
   function websiteModel(report) {
     const evidence=trafficEvidence(report,catalog);
+    if(report.hours){
+      if(!evidence)throw Error('Recent tool rankings are unavailable. Refresh or try a daily period.');
+      return {evidence,mode:evidence.mode,hours:report.hours};
+    }
     // A quiet period for the selected filter can still have crawler activity.
     if (report.screening?.measured===0 && evidence?.rows.length) {
       return {evidence,notice:'No measured traffic for this filter. The tool comparison uses all recorded views.'};
@@ -213,11 +241,16 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     status.textContent=model.notice||'';
     $('evidence')?.remove();
     $('compare-tools')?.remove();
+    $('recent-actions')?.remove();
     $('old-web-report')?.remove();
     $('tool-activity-report')?.remove();
     const results=$('results');
     for (const child of results.children) child.hidden=!model.charts;
-    if (model.activity) results.append(renderActivity(model.activity,activitySelection));
+    if (model.activity) {
+      const panel=renderActivity(model.activity,activitySelection);
+      if(!isBreakdown(filter.value))panel.querySelector('h4').after(recentRanking());
+      results.append(panel);
+    }
     if (model.oldWeb) results.append(renderOldWeb(model.oldWeb));
     if (model.evidence) {
       const panel=renderEvidence(model.evidence,catalog);
@@ -230,6 +263,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
         jump.id='dd-compare-tools';
         jump.setAttribute('aria-controls',panel.id);
         $('shuffle').before(jump);
+        if(!isBreakdown(model.mode))$('shuffle').before(recentRanking());
       }
     }
     if (!model.charts) {
@@ -262,6 +296,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     pending=new AbortController();
     const signal=AbortSignal.any([session.signal,pending.signal]);
     for (const b of groups) b.setAttribute('aria-pressed',String(b.dataset.ddGroup===group));
+    websitePeriods();
     filter.hidden=group!=='website';
     period.hidden=!ranges.has(group);
     period.setAttribute('aria-label',(ranges.get(group)||'Website')+' date range');
@@ -271,7 +306,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     status.textContent='';
     refresh.disabled=false;
     const current=saved.get(group);
-    if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||(current.days===Number(period.value) && current.mode===filter.value)) &&
+    if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||((current.hours?current.hours+'h':String(current.days))===period.value && current.mode===filter.value)) &&
         (group!=='tool-activity'||current.activity.days===Number(period.value)) &&
         (group!=='old-web'||current.oldWeb.days===Number(period.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
@@ -280,7 +315,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     refresh.disabled=true;
     try {
       let model;
-      if (group==='website') model=websiteModel(await getMetrics(session,Number(period.value),filter.value));
+      if (group==='website') model=websiteModel(await getMetrics({...session,signal},period.value,filter.value));
       else if (group==='tool-activity') {
         const days=Number(period.value);
         const report=await privateRequest('/admin/tool-activity?days='+days,{...session,signal});
@@ -334,7 +369,11 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   bindTraffic(filter,session.signal,()=>{
     if (group==='website' && opened) load();
   });
-  period.onchange=httpPeriod.onchange=browserPeriod.onchange=()=>load();
+  period.onchange=()=>{
+    if(!period.value.endsWith('h'))lastDaily=period.value;
+    load();
+  };
+  httpPeriod.onchange=browserPeriod.onchange=()=>load();
   windowDays.onchange=()=>load();
   refresh.onclick=()=>load(true);
   function openDrawer() {

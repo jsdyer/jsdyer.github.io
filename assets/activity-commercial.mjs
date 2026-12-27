@@ -59,6 +59,7 @@ function after(doc, read) {
 function business(el, type, track) {
   const doc=el.ownerDocument
   if (type==='change') {
+    if (el.matches('#industry-find')) track('industry-search')
     if (el.matches('select#region, select#book-region, select#rent-area, select#both-region'))
       choice(track,'region',regions,el.value)
     if (el.matches('select#book-industry, select#rent-industry')) industry(track,el.value)
@@ -68,6 +69,7 @@ function business(el, type, track) {
     if (el.matches('#rent-rate')) track('rent')
   }
   if (type==='click') {
+    if (el.matches('#industry-go, #industry-matches button')) track('industry-search')
     if (el.matches('#try-example')) track('margin-demo')
     if (el.matches('#print-profile')) track('print')
     if (el.matches('#duo-swap, #left-matches button, #right-matches button')) track('compare')
@@ -106,7 +108,10 @@ function business(el, type, track) {
   }
 }
 
-function imports(el, type, track) {
+function imports(el, type, track, submitter) {
+  // A preset can run a search too. Count a deliberate submission separately.
+  if (type==='submit' && el.matches('form#catalog-filter') && submitter?.id==='run-search')
+    track('catalog-search')
   if (type==='change' && el.matches('select')) {
     if (el.matches('#catalog-filter [name=sector]')) choice(track,'sector',sectors,el.value)
     if (el.matches('#catalog-filter [name=year], #compare-from, #compare-to, #pickers #from, #pickers #to'))
@@ -118,6 +123,7 @@ function imports(el, type, track) {
   }
   if (type==='input' && el.matches('#firms-filter input[name=name], #entry-find, #comparison-find')) track('firm-filter')
   if (type!=='click') return
+  if (el.matches('#suggestions button[data-product]')) track('catalog-example')
   if (el.matches('button[data-aisle]'))
     fixed(track,'aisle',['apples','strawberries','tomatoes','pineapples'],el.dataset.aisle)
   if (el.matches('button[data-pick]')) choice(track,'year',years,el.dataset.pick)
@@ -155,6 +161,7 @@ function regulators(el, type, track, submitter) {
     })
   }
   if (type==='change' && el.matches('select')) {
+    if (el.matches('#fold-day, #fold-select')) track('directory')
     if (el.matches('#regulator-filter, #compare-a, #compare-b, #action-regulator'))
       fixed(track,'regulator',authorities,el.value)
     if (el.matches('#record-filter')) fixed(track,'records',recordTypes,el.value||'all')
@@ -162,6 +169,7 @@ function regulators(el, type, track, submitter) {
     if (el.matches('#action-regulator, #action-year')) track('actions')
   }
   if (type==='click') {
+    if (el.matches('#fold-next, #fold-grid button')) track('directory')
     if (el.matches('#operator-list button[data-operator]')) track('preview')
     if (el.matches('#chosen-filters button[data-filter]')) fixed(track,'records',recordTypes,el.dataset.filter||'all')
     if (el.matches('#example-site, #example-warning, #example-licence, #site-examples button')) track('example')
@@ -190,6 +198,6 @@ export function commercial(tool, event, track) {
   const el=type==='click'?target?.closest?.('button, summary, a[href]'):target
   if (!el?.matches || el.disabled) return
   if (tool==='businessbench') business(el,type,track)
-  if (tool==='importtrail') imports(el,type,track)
+  if (tool==='importtrail') imports(el,type,track,event.submitter)
   if (tool==='gamblingregulatorwatch') regulators(el,type,track,event.submitter)
 }

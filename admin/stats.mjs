@@ -1,3 +1,4 @@
+import {actionExplanation,actionScope,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {compareTraffic} from "./traffic-comparison.mjs";
 import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
@@ -324,7 +325,7 @@ async function renderSitePages(target, metrics, site, state) {
   draw();
 }
 
-function renderTraffic(target, metrics, tools, pageState, report) {
+function renderTraffic(target, metrics, tools, pageState, report, showRecentActions) {
   const site = metrics.tools.find(row => row.tool === "site")?.views || 0;
   const {rows:all,total}=report;
   const {columns,sorts}=trafficFields(report,metrics);
@@ -332,14 +333,23 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   const unit=({opens:"filtered opens",clear:"filtered pageviews",automation:"flagged pageviews",reloads:"unflagged refreshes"})[mode] || "recorded pageviews";
   target.append(el("p", `${number.format(total + site)} ${unit} in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
   renderSitePages(target, metrics, site, pageState);
-  if (report.hasInputs) {
+  if (isBreakdown(mode)) {
+    target.append(el("p","Choose Filtered opens to compare first interactions and meaningful actions.","traffic-key"));
+  } else {
     const info=el("div",undefined,"traffic-inputs");
-    info.append(el("strong","Which tools are people trying?"),
-      el("p","Choose Most first interactions to compare tools by the first mouse, touch or key press on a visible page. Starting a swipe or pressing Tab counts. Changing the view filter leaves this measure on filtered opens."),
-      el("small","Counting began "+utc(metrics.interactionsBegan)+" UTC. It covers the first 30 minutes after loading. Counts use the action time, which can fall in a different period from the open. Some people just read. Automated browsers can interact too."));
+    info.append(el("strong","Which tools are people trying?"));
+    if (report.hasInputs) info.append(el("p","First interactions count the first mouse, touch or key press on a visible page. Starting a swipe or pressing Tab counts."));
+    else if ("interactions" in metrics) info.append(el("p","First interaction counts are unavailable for this period."));
+    if (report.hasActions) {
+      info.append(el("p",actionExplanation),el("small",metrics.actionReachBegan?"Meaningful action counting began "+utc(metrics.actionReachBegan)+" UTC. "+actionCoverage:waitingForActions));
+    } else if (!report.recent) {
+      const recent=button("Rank by IPs with a meaningful action · 48h");
+      recent.onclick=showRecentActions;
+      info.append(recent);
+    } else info.append(el("p","IP estimates for meaningful actions are unavailable for this period."));
+    if (report.hasInputs) info.append(el("small","First interaction counting began "+utc(metrics.interactionsBegan)+" UTC. Both measures use filtered opens and count actions within 30 minutes, even if the page opened before this period. People can just read. Bots can interact too."));
     target.append(info);
-  } else if (isBreakdown(mode)) target.append(el("p","First interactions apply to filtered opens. Select Filtered opens to compare interactions by tool.","traffic-key"));
-  else if ("interactions" in metrics) target.append(el("p","First interaction counts are unavailable for this period."));
+  }
   const search = el("input");
   search.type = "search";
   const options=[["active", "Tools with activity"]];
@@ -369,6 +379,7 @@ function renderTraffic(target, metrics, tools, pageState, report) {
   key.append(el("summary","How to read this table"),note);
   if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
   key.append(el("p","Share always uses all tool views in this period. A zero means no matching pageview was counted for that tool. A dash means no usable measurement."));
+  if (report.hasActions) key.append(el("p",actionScope));
   if (report.recent) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
   if(report.hasPulse) {
     key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
@@ -398,7 +409,8 @@ function renderTraffic(target, metrics, tools, pageState, report) {
     const matches = all.filter(row => (!subject.value || row.subject === subject.value)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     const filtered=matches.filter(row=>display.value==="outsidePeak" ? row.outsidePeak>0 :
-      display.value==="all" || row.views || row.inputs);
+      display.value==="all" || row.views || row.inputs || row.actionSignals);
+    output.classList.toggle("rank-actions",sort.value==="actionIps");
     if(peakCount) {
       const measured=matches.filter(r=>r.outsidePeak!==null);
       const outside=measured.filter(r=>r.outsidePeak>0).length;
@@ -947,7 +959,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
             number.format(measured)+" of "+number.format(recorded)+" pageviews screened · "+
             number.format(measured-included)+(mode==="automation"?" unflagged":" excluded")+" · "+number.format(recorded-measured)+" unmeasured and left out."),
           el("p",(began?(navigation?"Navigation reporting":"Screening")+" began "+utc(began)+" UTC. ":"No coverage yet. ")+
-            "Page and tool totals, graphs, available IP estimates and the tool CSV use this filter. Choose All recorded views for daily bot names and audience groups."));
+            "Page and tool totals, graphs and view-based IP estimates use this filter. Interactions and meaningful actions always use filtered opens. Choose All recorded views for daily bot names and audience groups."));
         overview.append(box);
         if(!measured) overview.append(el("p",navigation?"No known navigation data for this period.":"No screened traffic available for this period. Earlier traffic cannot be classified retrospectively."));
       }
@@ -991,10 +1003,16 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         renderSignals(traffic, metrics);
       }
       const ranking=group("tool-rankings");
-      if(metrics.screening && !metrics.screening.measured && !report.interactionTotal) {
+      if(metrics.screening && !metrics.screening.measured && !report.interactionTotal && !report.hasActions) {
         ranking.append(el("p","No views were measured with this filter in this period."));
       } else {
-        renderTraffic(ranking, metrics, tools, pageState, report);
+        renderTraffic(ranking, metrics, tools, pageState, report, ()=>{
+          pageState.order="actionIps";
+          pageState.toolShow="active";
+          period.value="48h";
+          selectPeriod();
+          period.focus();
+        });
         renderTrafficLab(traffic, report, metrics);
       }
       countCheck(traffic, metrics);

@@ -47,6 +47,11 @@ function replay(doc, button, track) {
 
 function robot(doc, type, control, track, features) {
   const id = control.id;
+  if (type === 'change' && doc.getElementById('reset')?.hidden) {
+    if (['search','filter','sort'].includes(id)) track('filters');
+    if (['guide-query','guide-filter','crawl-search','bot-name','bot-day','request-name','request-day'].includes(id))
+      track('crawler-filters');
+  }
   if (id === 'scrub' || (type === 'click' &&
       (id === 'play' || id === 'peak' || control.matches('#plot button')))) {
     replays.get(doc)?.();
@@ -131,6 +136,8 @@ function shareware(doc, type, control, track) {
     if (rates.has(rate)) track('modem', rates.get(rate));
   }
   if (type === 'change') {
+    if (['q','inside','year','subject','sized','parent','edition'].includes(id)) track('filters');
+    if (['eff','variant','bytes'].includes(id)) track('estimate');
     if (['speed','batchSpeed','budgetSpeed','allSpeed'].includes(id)) modem(control.value);
     if (['minutes','budgetSpeed','budgetEff'].includes(id)) track('budget');
     if (['allSpeed','allEff'].includes(id)) track('marathon');

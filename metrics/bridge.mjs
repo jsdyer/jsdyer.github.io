@@ -39,9 +39,33 @@ function post(data) {
     credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(() => null);
 }
 
-// Count at most one sign of use on a tool. Never read the key, coordinates,
-// target or input. Neither client state nor the report carries a visit ID.
-function watchTool(parent,tool,nav,sent) {
+// Only committed control changes and specific task activations qualify.
+// Match markup locally. Never inspect field values, key names, files or URLs.
+// Custom result or map controls can opt in with data-coolcode-action.
+const taskButtons=[
+  'button[data-city]', 'button[data-example]', 'button[data-filter]', 'button[data-result]',
+  'button[aria-controls~="map"]', 'button[aria-controls~="results"]',
+  'button:is(#export,#csv,#download,#calculate,#compare,#apply,#run,#demo,#try-example)',
+  'button:is(#random,#random-name,#century-random,#fit-results,#swap-routes,#swap-days)',
+  '.leaflet-marker-icon[role=button]', '[data-coolcode-action]'
+].join(',');
+function toolAction(event) {
+  const el=event.target;
+  if(!el?.closest?.('main,[role=main]') || event.isComposing ||
+      el.closest('cc-finder,cc-notice,cc-discovery,cc-links,nav,footer,[role=navigation],[role=menu],'+
+        '[hidden],[inert],:disabled,[aria-disabled=true],[readonly]'))return false;
+  if(event.type==='change')return el.matches('select,textarea,input:not([type]),'+
+    'input:is([type=text],[type=search],[type=number],[type=range],[type=date],[type=month],'+
+    '[type=week],[type=time],[type=datetime-local],[type=file],[type=color])');
+  // requestSubmit() can generate a trusted submit without user activation.
+  if(event.type==='submit')return el.matches('form') && el.ownerDocument.defaultView.navigator.userActivation?.isActive;
+  // Ignore programmatic checkbox clicks: their change event can be trusted.
+  return Boolean(el.closest('a[download][href],input[type=checkbox],input[type=radio],'+taskButtons));
+}
+
+// Two independent one-shot observers. A first press can precede an action
+// or be the only interaction. Neither report carries a visit ID.
+function watchTool(parent,tool,nav,sent,type) {
   const controller=new AbortController();
   const options={capture:true,passive:true,signal:controller.signal};
   const lifetime=30*60*1000, expires=Date.now()+lifetime;
@@ -52,39 +76,43 @@ function watchTool(parent,tool,nav,sent) {
   }
   function eligible() {
     return Date.now()<expires && permitted(parent) && parent.navigator.webdriver!==true &&
-      parent.document.visibilityState==='visible';
+      parent.document.visibilityState==='visible' && !parent.document.prerendering;
   }
   function deliver(response) {
-    if(response?.ok && eligible())return post({type:'engaged',tool,nav});
+    if(response?.ok && eligible())return post({type,tool,nav});
   }
   function seen(e) {
     if(!e.isTrusted || parent.document.visibilityState!=='visible')return;
+    if(type==='tool-action' && !toolAction(e))return;
     stop();
     // An early press can precede the counter response on a slow connection.
     // Queue only this callback, never the event or any details of the press.
     if(eligible())sent.then(deliver).catch(()=>{});
   }
-  parent.addEventListener('pointerdown',seen,options);
-  parent.addEventListener('keydown',seen,options);
+  const events=type==='tool-action'?['change','submit','click']:['pointerdown','keydown'];
+  for(const name of events)parent.addEventListener(name,seen,options);
   window.addEventListener('pagehide',stop,options);
   sent.then(response=>{if(!response?.ok)stop();});
 }
 // Load the six tools' optional rules only within their own public routes.
 // The original accepted open is the sole pageview, even on a failed import.
+const excludedTools=new Set(['site','noticeguide','pwncheck-kanon']);
 const groups=new Map([
   ['businessbench','commercial'],['importtrail','commercial'],['gamblingregulatorwatch','commercial'],
   ['robotwatch','explorers'],['domainalmanac','explorers'],['sharewareshelf','explorers']
 ]);
 function watchActivity(parent,tool,nav,sent) {
   const group=groups.get(tool);
-  const eligible=()=>permitted(parent)&&parent.navigator.webdriver!==true;
+  const expires=Date.now()+30*60*1000;
+  const eligible=()=>Date.now()<expires&&permitted(parent)&&parent.navigator.webdriver!==true;
   const path='../assets/activity-'+group;
   Promise.all([import('../assets/activity-tracker.mjs'),import(path+'.mjs'),
     fetch(path+'.json',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).then(r=>r.ok?r.json():null)
   ]).then(([tracker,rules,registry])=>{
     if(!eligible()||!registry?.[tool]?.features)return;
     const send=payload=>sent.then(response=>{
-      if(response?.ok&&eligible())return post({type:'tool-activity',tool,nav,...payload});
+      if(response?.ok&&eligible()&&parent.document.visibilityState==='visible'&&!parent.document.prerendering)
+        return post({type:'tool-activity',tool,nav,...payload});
     }).catch(()=>{});
     const stop=tracker.observe(parent,tool,registry[tool].features,rules[group],send,eligible);
     sent.then(response=>{if(!response?.ok)stop();}).catch(stop);
@@ -129,18 +157,22 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       data.nav=navigation(parent);
       data.via=sourceOfPage(parent,data.nav);
       if(parent.navigator.webdriver===true)data.automated=true;
-      if(!data.automated&&groups.has(data.tool)&&(data.nav==='navigate'||data.nav==='history')&&
-          parent.location.pathname.startsWith('/'+data.tool+'/'))
-        data.activity=true;
+      if(!data.automated && !excludedTools.has(data.tool) &&
+          (data.nav==='navigate'||data.nav==='history')) {
+        if(groups.has(data.tool)){
+          if(parent.location.pathname.startsWith('/'+data.tool+'/'))data.activity=data.actions=true;
+        }else if(parent.document.querySelector('main,[role=main]'))data.actions=true;
+      }
     } else return;
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
         /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
     const sent=post(data);
     if(data.type==='pageview'&&data.page==='9be80506c7b5b08a'&&!data.automated)oldWebPage=sent;
-    if(data.type==='pageview' && data.tool!=='site' && !data.automated &&
+    if(data.type==='pageview' && !excludedTools.has(data.tool) && !data.automated &&
         (data.nav==='navigate'||data.nav==='history')) {
-      watchTool(parent,data.tool,data.nav,sent);
+      watchTool(parent,data.tool,data.nav,sent,'engaged');
       if(data.activity)watchActivity(parent,data.tool,data.nav,sent);
+      else if(data.actions)watchTool(parent,data.tool,data.nav,sent,'tool-action');
     }
     // Only the visitor who opened the experiment can see this local readout.
     if(data.type==='pageview' && data.tool==='site')try {

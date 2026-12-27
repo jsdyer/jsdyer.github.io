@@ -2,6 +2,8 @@
   "robotwatch": {
     "title": "Robot Watch",
     "features": {
+      "filters": {"label": "Public case list filtered or sorted"},
+      "crawler-filters": {"label": "Crawler directory or traffic filtered"},
       "case": {"label": "Public case selected"},
       "replay": {
         "label": "Public replay started",
@@ -74,6 +76,8 @@
   "sharewareshelf": {
     "title": "Shareware Shelf",
     "features": {
+      "filters": {"label": "Shelf or archive folder filtered"},
+      "estimate": {"label": "File transfer estimate adjusted"},
       "modem": {
         "label": "Connection speed selected",
         "choices": {

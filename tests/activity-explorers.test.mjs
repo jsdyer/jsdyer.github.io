@@ -62,19 +62,30 @@ test('only published controls count, never imported case data, a quiz choice or 
   send('change', 'compare');
   send('click', 'play');
   send('input', 'search');
+  send('change', 'search');
   send('change', 'load');
   send('click', '', 'unlisted', '.rp-rules button');
   send('click', '', 'sitemap', '.rp-rules button');
   nodes.reset.hidden = true;
+  send('change', 'search');
+  send('change', 'guide-query');
   send('click', '', undefined, '#cases button.case');
-  assert.deepEqual(marks, [['pattern','sitemap'], ['case']]);
+  assert.deepEqual(marks, [['pattern','sitemap'], ['filters'], ['crawler-filters'], ['case']]);
+});
+
+test('shelf filters and transfer estimates count committed changes without accessing values', () => {
+  const {marks, send} = fixture('sharewareshelf');
+  send('input', 'inside');
+  send('input', 'bytes');
+  assert.deepEqual(marks, []);
+  send('change', 'q');
+  send('change', 'inside');
+  send('change', 'bytes');
+  assert.deepEqual(marks, [['filters'], ['filters'], ['estimate']]);
 });
 
 test('modem choices are fixed and queue and budget completions need a real result', () => {
   const {nodes, marks, send, settle} = fixture('sharewareshelf');
-  send('change', 'q');
-  send('input', 'inside');
-  send('input', 'bytes');
   send('change', 'speed', 'unlisted');
   send('change', 'batchSpeed', '53.2');
   send('click', 'smallDisk');

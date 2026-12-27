@@ -20,6 +20,14 @@ def metrics_fixture(url):
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
     if "hours" in query:
         hours = int(query["hours"][0])
+        if hours in (24, 48):
+            payload.update(
+                actionReachBegan="2026-11-19T10:30:00.000Z",
+                actionReach=[dict(tool="nightfinder", opens=2, measured=0, estimate=0),
+                             dict(tool="atip", opens=1, measured=1, estimate=1)],
+                toolEvidence=[dict(tool=t["tool"], recorded=t["views"], screened=t["views"], flagged=0,
+                                   known=t["views"], opens=t["views"], reloads=0, interactions=1, activeDays=1)
+                              for t in payload["tools"] if t["tool"] != "site"])
         if hours == 1:
             payload["sitePages"] = []
             payload["comparison"] = {"from":"2026-11-19T12:16:00.000Z","through":"2026-11-19T13:06:00.000Z",
@@ -292,6 +300,16 @@ def check_periods(page):
     amount.fill("52")
     apply.click()
     expect(page.locator("#traffic-window")).to_contain_text("2026-09-29 through 2026-11-19")
+    page.get_by_role("button", name="Rank by IPs with a meaningful action · 48h").click()
+    ranking = page.locator(".traffic-ranking")
+    expect(page.get_by_label("Rank by")).to_have_value("actionIps")
+    expect(ranking.locator(".action-ips").first).to_contain_text("≈1")
+    expect(ranking.locator(".action-ips").last).to_contain_text("2 opens covered")
+    with page.expect_download() as saved:
+        ranking.get_by_role("button", name="Download filtered CSV").click()
+    csv = saved.value.path().read_text()
+    assert "Estimated unique IPs with a meaningful action" in csv and '"atip"' in csv.splitlines()[1]
+    page.get_by_label("Rank by").select_option("views")
     for hours in (24, 48):
         period.select_option(f"{hours}h")
         expect(page.locator("#traffic-window")).to_contain_text(f"full {hours}-hour window")

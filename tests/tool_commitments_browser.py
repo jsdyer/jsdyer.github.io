@@ -425,6 +425,78 @@ def check_page_views(browser, built):
             tool.keyboard.press("q")
             assert len(events) == (2 if status == 204 else 1)
         response_status = 204
+        # The shared page furniture and incidental input must never move a
+        # tool up the action ranking. Exercise the same counter as above.
+        actions = origin + "/namewaves/"
+        tool.route(actions, lambda r: r.fulfill(content_type="text/html", body="""
+            <script defer src="/assets/page-views.js"></script>
+            <main>
+              <cc-finder><input type="search" id="finder"></cc-finder>
+              <nav><button data-example>Navigation</button></nav>
+              <button id="dismiss">Close</button><a href="#more">More</a>
+              <form onsubmit="return false"><input type="search" id="name"><button>Submit</button></form>
+              <select id="area"><option>First</option><option>Second</option></select>
+              <input type="checkbox" id="pair">
+              <button id="random-name"><span>Random name</span></button>
+              <a id="csv" download="private.csv" href="#file" onclick="return false">Download</a>
+            </main>"""))
+        view = dict(initial, tool="namewaves", actions=True)
+        signal = dict(type="tool-action", tool="namewaves", nav="navigate")
+        is_action = lambda r: r.request.method == "POST" and r.request.post_data_json == signal
+        events.clear()
+        with tool.expect_response("**/event"):
+            tool.goto(actions)
+        assert events == [view]
+        with tool.expect_response("**/event"):
+            tool.keyboard.press("Tab")
+        tool.fill("#finder", "not-a-tool-search")
+        tool.click("nav button")
+        tool.click("#dismiss")
+        tool.click('main > a[href="#more"]')
+        tool.evaluate("""() => {
+          document.querySelector('#area').dispatchEvent(new Event('change', {bubbles:true}));
+          document.querySelector('#pair').click();
+          document.querySelector('#random-name').click();
+        }""")
+        tool.fill("#name", "private search")
+        assert events == [view, dict(signal, type="engaged")], events
+        with tool.expect_response(is_action):
+            tool.locator("#name").blur()
+        tool.click("#random-name")
+        tool.locator("#area").press("ArrowDown")
+        assert events == [view, dict(signal, type="engaged"), signal], events
+        for control in ("#area", "form button", "#random-name span", "#csv", "#pair"):
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(actions)
+            with tool.expect_response(is_action):
+                if control == "#area":
+                    tool.locator(control).press("ArrowDown")
+                else:
+                    tool.click(control)
+            assert [e for e in events if e["type"] != "engaged"] == [view, signal], events
+        # An early action waits for the open. Recheck visibility, privacy
+        # and the deadline when the server eventually responds.
+        for status, change in [(204, ""), (429, ""),
+                               (204, "Object.defineProperty(navigator,'doNotTrack',{value:'1'})"),
+                               (204, "Object.defineProperty(document,'visibilityState',{value:'hidden'})"),
+                               (204, "frames[0].Date.now = () => Date.now() + 1800001")]:
+            response_status = None
+            events.clear()
+            with tool.expect_request("**/event"):
+                tool.goto(actions)
+            tool.click("#random-name")
+            if change:
+                tool.evaluate(change)
+            assert events == [view] and len(waiting) == 1
+            response_status = 204
+            accepted = status == 204 and not change
+            with tool.expect_response(is_action if accepted else "**/event"):
+                waiting.pop().fulfill(status=status, headers={"Access-Control-Allow-Origin": origin})
+            if not accepted:
+                tool.wait_for_timeout(80)
+            assert [e for e in events if e["type"] != "engaged"] == (
+                [view, signal] if accepted else [view]), events
         # Without navigation timing even a load with no referrer stays unknown.
         tool.add_init_script("performance.getEntriesByType = () => []")
         events.clear()

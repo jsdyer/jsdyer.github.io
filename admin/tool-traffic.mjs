@@ -1,3 +1,4 @@
+import {actionEstimates,actionRank} from './action-reach.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
 import {isBreakdown,modeOf} from './traffic-filter.mjs';
 
@@ -29,6 +30,7 @@ export function toolTraffic(metrics, tools) {
   // Interactions belong to filtered opens. Including them in a narrow
   // ranking adds unrelated tools with no automation or refreshes at all.
   const interactions=isBreakdown(modeOf(metrics)) ? null : inputs(metrics);
+  const actions=actionEstimates(metrics);
   const views = byTool(metrics.tools);
   views.delete("site");
   const recent = Boolean(metrics.hours || metrics.days === 1);
@@ -40,7 +42,7 @@ export function toolTraffic(metrics, tools) {
   const daily = !metrics.hours && valid(metrics.days) && metrics.days>1 &&
     metrics.available_from!==null && (!metrics.available_from || metrics.available_from<metrics.through) &&
     (!metrics.screening?.began || metrics.screening.began.slice(0,10)<metrics.through);
-  const rows = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[])])].map(id => {
+  const rows = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[]), ...(actions?.keys()||[])])].map(id => {
     const count = views.get(id)?.views || 0;
     const row = breakdown.get(id), sample = reach.get(id);
     const measured = valid(sample?.measured) && sample.measured <= count ? sample.measured : 0;
@@ -51,7 +53,7 @@ export function toolTraffic(metrics, tools) {
     const outsidePeak = pulse?.covered>5 && pulse.five!==null ? count-pulse.five :
       daily && peak>0 && peak>=Math.ceil(count/metrics.days) ? count-peak : null;
     const inputCount=interactions && !omitted.has(id) ? interactions.get(id) || 0 : null;
-    return {inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
+    return {actionIps:null,...actions?.get(id),inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
       id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
       peak,outsidePeak,
@@ -62,7 +64,8 @@ export function toolTraffic(metrics, tools) {
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent, hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
+  return {rows, active, breadth, recent, hasActions:Boolean(actions),
+    hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
     outsideLabel:active.some(r=>r.outsidePeak!==null) ? (metrics.hours?"Outside busiest 5 min":"Outside busiest day") : null,
@@ -273,6 +276,10 @@ export function trafficFields(report,metrics) {
     columns.push("Est. unique IPs","Views / IP");
     sorts.push(["estimate","Most unique IPs"],["perIp","Most views per IP"]);
   }
+  if (report.hasActions) {
+    columns.push("IPs with a meaningful action");
+    sorts.push(["actionIps",actionRank]);
+  }
   if (report.compare) {
     columns.push("Change");
     sorts.push(["delta","Biggest gains"],["loss","Biggest drops"]);
@@ -305,6 +312,14 @@ export function trafficCells(r,link,report) {
       if(r.overlap.measured<r.views) unique.append(make("small","Split covers "+n(r.overlap.measured)+" views"));
     }
     cells.push(unique,r.perIp ? ratio(r.perIp) : "—");
+  }
+  if (report.hasActions) {
+    const action=make("span",r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0","ip-estimate action-ips");
+    if (r.actionOpens!==undefined) {
+      if(r.actionSignals && r.actionIps===null)action.append(make("small","Estimate unavailable"));
+      action.append(make("small",n(r.actionOpens)+(r.actionOpens===1?" open covered":" opens covered")));
+    }
+    cells.push(action);
   }
   if (report.compare) {
     const change=make("span",r.delta===null ? "—" : signed(r.delta),r.delta>0 ? "gain" : r.delta<0 ? "drop" : "");

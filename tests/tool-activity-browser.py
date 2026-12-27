@@ -99,7 +99,8 @@ def exercise(browser, tool, mode="normal"):
         else:
             assert len(views)==1 and views[0]["tool"]==tool,events
         if mode=="normal":
-            assert views[0]["activity"] is True
+            assert views[0]["activity"] is True and views[0]["actions"] is True
+            assert not any(e["type"] == "tool-action" for e in events)
             assert expected.issubset({m["id"] for m in marks() if m.get("first")}),marks()
             assert sum(1 for e in events if e.get("used"))==1
             assert len({m["id"] for m in marks() if m.get("first")})==sum(bool(m.get("first")) for m in marks())
