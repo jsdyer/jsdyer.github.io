@@ -5,6 +5,38 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect
 
 
+def check_experiences(page):
+    directory = page.locator('#directory')
+    search = directory.locator('#directory-query')
+    titles = directory.locator('.dir-card h3 a')
+    picks = directory.locator('.dir-picks')
+    old_web = "/topics/what-happened-to-old-websites/"
+    expect(picks.locator('a[href="/explore/"]')).to_be_visible()
+    expect(picks.locator(f'a[href="{old_web}"]')).to_have_text("Old Web Explorer")
+    directory.locator('[data-mode="experiences"]').click()
+    expect(picks).to_be_hidden()
+    expect(directory.locator('#directory-status')).to_contain_text("experiences")
+    expect(directory.locator('.dir-badge')).to_have_count(4)
+    page.select_option('#directory-topic', 'media')
+    search.fill("dial-up simulator")
+    expect(titles.first).to_have_attribute("href", old_web)
+    page.select_option('#directory-topic', 'places')
+    expect(directory.locator('#directory-empty')).to_be_visible()
+    search.fill("Trailglass")
+    expect(titles.first).to_have_attribute("href", "/trailglass/route-fold/")
+    expect(directory.locator('.dir-more a[href="/explore/#make"]')).to_be_visible()
+    directory.locator('[data-mode="install"]').click()
+    expect(directory.locator('.dir-badge')).to_have_count(0)
+    # A new global search resets both subject and mode, and opens the activity directly.
+    page.locator('#tool-search').fill("Receipt Time Machine")
+    page.locator('#home-search button').click()
+    expect(titles.first).to_have_attribute("href", "/priceatlas/receipt-time-machine/")
+    directory.locator('#directory-reset').click()
+    expect(search).to_be_focused()
+    expect(picks).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_home_search(browser):
     built = Path(__file__).resolve().parents[1] / "dist"
     page = browser.new_page(viewport={"width": 390, "height": 844})
@@ -55,6 +87,7 @@ def check_home_search(browser):
         expect(page.locator("#directory-query")).to_have_value("daycare")
         expect(page.locator(".dir-card h3 a").first).to_have_text("Care Compass")
         page.locator("#directory-reset").click()
+        check_experiences(page)
         page.select_option("#directory-size", "12")
         expect(page.locator(".dir-card")).to_have_count(12)
         page.locator("#directory-next").click()

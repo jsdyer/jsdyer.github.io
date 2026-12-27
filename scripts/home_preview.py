@@ -1,6 +1,7 @@
 """Build the interactive homepage and visual pages from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
+import experiences
 import interactive_canada
 import latest_preview
 import update_display
@@ -18,6 +19,7 @@ from import_preview_register_dates import tobique_year_split
 
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
+EXPERIENCE_PICKS = ("old-web-explorer", "route-fold", "receipt-time-machine")
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
@@ -183,6 +185,24 @@ def initial_card(item, topics):
 <p>{escape(item["intro"])}</p>{update_display.stamp_link(item["id"], item.get("updated", []))}{static_details(item)}</li>'''
 
 
+def experience_picks(activities):
+    """Offer a few direct starting points even without JavaScript."""
+    by_id = {row["id"]: row for row in activities}
+    links = []
+    for key in EXPERIENCE_PICKS:
+        row = by_id.get(key)
+        if not row:
+            continue
+        links.append(f'<a href="{escape(row["href"])}"><svg class="dir-mark dir-activity" '
+                     f'aria-hidden="true" viewBox="0 0 32 32" width="24" height="24">'
+                     f'<use href="/assets/experience-marks.svg#{escape(key)}"/></svg>{escape(row["name"])}</a>')
+    if not links:
+        return ""
+    return (f'<nav class="dir-picks" aria-label="Featured experiences" data-no-print>'
+            f'<strong>Try an experience</strong>{"".join(links)}'
+            f'<a href="/explore/">Browse all {len(activities)}<span class="dir-visually-hidden"> experiences</span> →</a></nav>')
+
+
 def write_home_preview(stage, root, categories, catalogue, *, features=None):
     slugs = [row[0] for row in EXHIBITS]
     if len(set(slugs)) != len(slugs):
@@ -198,7 +218,13 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     topics = {item["id"]: item["title"] for item in categories}
     ordered = sorted(tools, key=lambda t: (FIRST.index(t["id"]) if t["id"] in FIRST else len(FIRST),
                                            t["name"].casefold(), t["id"]))
-    data = json.dumps({"topics": topics, "tools": ordered}, ensure_ascii=False, separators=(",", ":"))
+    # Keep separate identities and counts. The browser can look up a parent's
+    # subject, name and source link without another copy on every visual page.
+    activities = [{key: row[key] for key in ("id", "name", "href", "kind", "intro", "aliases", "parent")}
+                  for row in experiences.read(root)]
+    data = json.dumps({"topics": topics, "tools": ordered,
+                       "experiences": activities, "kinds": experiences.KINDS},
+                      ensure_ascii=False, separators=(",", ":"))
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     options = "".join(f'<option value="{escape(k,quote=True)}">{escape(v)}</option>' for k,v in topics.items())
     page = (root / "templates/home-v2.html").read_text(encoding="utf-8")
@@ -219,6 +245,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         f'aria-hidden="true"></span>{escape(hints.get(tool["id"]) or tool["name"])}</a>'
         for tool in popular)
     tokens = {"READER_TOOLS": reader_tools, "LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
+              "RESULT_COUNT": str(len(ordered) + len(activities)),
+              "EXPERIENCE_PICKS": experience_picks(activities),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
               "EXHIBIT_KEYS": json.dumps([row[0] for row in EXHIBITS]),
               "EXHIBIT_COUNT": str(len(EXHIBITS)),

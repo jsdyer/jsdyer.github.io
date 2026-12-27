@@ -132,7 +132,7 @@ export async function openDashboard(session, initialMetrics) {
   initializePerformance(measured,session);
   initializeRadar(session);
   initializeActivity(session.signal);
-  const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
+  const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'),catalog);
   const errors=initializeErrors(session, measured, samples,overview.observe('worker'),refreshNames);
   const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
   const verification=initializeVerification(session,catalog,overview.observe('verification'));

@@ -2,6 +2,7 @@
 """Offline release checks for catalogue, repository audit, Worker, watchdog and sitemap."""
 import argparse
 import hashlib
+import experiences
 import json
 from pathlib import Path
 import re
@@ -27,6 +28,13 @@ def check_built(root, tools):
     required = {'https://coolcode.ca' + t['url'] for t in tools
                 if t['access'] == 'browser' and t['hosting'] in {'local', 'project'}}
     required.update('https://coolcode.ca' + t['url'] + case['path'] for t in tools for case in t.get('use_cases', []))
+    entries = experiences.read(root)
+    if entries:
+        required.add('https://coolcode.ca/explore/')
+        required.update('https://coolcode.ca' + e['href'] for e in entries)
+        manifest = json.loads((root/'dist/explore/index.json').read_text())
+        if manifest != experiences.public_catalogue(entries):
+            raise ValueError('Public Explore catalogue differs from source')
     definitions = list((root / 'connections').glob('*/info.json'))
     if definitions:
         for slug in ['', *(file.parent.name + '/' for file in definitions)]:

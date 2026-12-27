@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore CoolCode · CoolCode.ca</title>
+<meta name="description" content="Find a Canadian time machine, make a pocket trail guide, shop an 1892 stamp catalogue or catch a planetary transit. Each activity leads to two more.">
+<link rel="canonical" href="https://coolcode.ca/explore/">
+<link rel="icon" href="/assets/result-icons/interactive.svg">
+<meta property="og:title" content="Explore CoolCode"><meta property="og:type" content="website">
+<meta property="og:url" content="https://coolcode.ca/explore/">
+<meta property="og:image" content="https://coolcode.ca/assets/visual-data-tools/stampduel.webp">
+<script type="application/ld+json">{{SCHEMA}}</script>
+<link rel="stylesheet" href="/assets/explore.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script defer src="/assets/explore.js"></script>
+</head><body id="top">
+<a class="skip" href="#experience-list">Skip to activities</a>
+<header><div class="frame mast"><a class="brand" href="/">CoolCode.ca</a><nav aria-label="Explore more"><a href="/#directory">All tools</a><a href="/topics/">Topics</a><a href="/site-map/">Site map</a></nav></div></header>
+<main class="frame">
+<div class="intro"><h1>Explore CoolCode</h1>
+<p>{{COUNT}} things to try in your browser. Pick one, then follow the links to the next two.</p></div>
+<section aria-label="Ideas to try" class="featured">
+<div aria-live="polite" aria-atomic="true">{{PICKS}}</div>
+<button type="button" id="another" hidden>Next idea <span aria-hidden="true">→</span></button>
+</section>
+<section class="directory" aria-label="Activities">
+<div class="tools" hidden>
+<div class="search"><label for="filter">Find an activity</label>
+<input type="search" id="filter" autocomplete="off" placeholder="Try stamps, Halifax or space">
+<button type="button" id="surprise">Surprise me</button></div>
+<div class="filters" role="group" aria-label="Activity type"><button type="button" data-filter="all" aria-pressed="true">All <span>{{COUNT}}</span></button>{{FILTERS}}</div>
+<div class="result"><output id="found" aria-live="polite"></output><button type="button" id="reset" hidden>Clear filters</button></div>
+</div>
+<ul id="experience-list" tabindex="-1">{{CARDS}}</ul>
+</section>
+<p class="bottom"><a href="#top">Back to top ↑</a> · <a href="/#directory">Full directory</a> · <a href="/topics/visual-data-tools/">Visual gallery</a> · <a href="/explore/index.json">Explore as JSON</a></p>
+</main>
+<footer><div class="frame">By Jeffrey Dyer · <a href="/about/">About CoolCode</a> · <a href="/news/">What’s new</a></div></footer>
+</body></html>

@@ -26,3 +26,6 @@ main.wrap.topic-index{width:min(90%,72rem)}
 .topic-filter button:disabled {opacity:.65}
 .topic-filter output {display:block;min-height:1.5rem;color:var(--soft);font-size:.95rem;margin-top:.4rem}
 .topic-index [hidden] {display:none}
+.guide-activities{display:flex;align-items:center;gap:.35rem 1.15rem;flex-wrap:wrap;margin:1rem 0 1.5rem;padding:.72rem 1rem;border:1px solid var(--line);border-left:.28rem solid var(--link);font-size:.96rem}
+.guide-activities a{padding:.28rem 0}
+.guide-activities a:last-child{font-weight:650}

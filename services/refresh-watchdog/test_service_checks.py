@@ -96,6 +96,26 @@ class ServiceChecks(unittest.TestCase):
         self.assertEqual(report['watchdog_health'], 'healthy')
         self.assertEqual(http.writes, [])
 
+    def test_catalogue_and_directory_share_one_report_without_extra_dispatches(self):
+        catalogue = json.loads((Path(__file__).resolve().parents[2] / 'data/experiences.json').read_text())
+        failures = {'old-web-explorer', 'explore-index', 'one-more-minute'}
+        pages = [dict(id=entry['id'], tool=entry['parent']) for entry in catalogue]
+        pages.append(dict(id='explore-index', tool=None))
+        public = feed(ok=False)
+        public['checks'] = [dict(page, ok=page['id'] not in failures, status=200, consecutive=3,
+                                 detail='DO_NOT_COPY', url='DO_NOT_COPY') for page in pages]
+        http = Fake(runs=[completed(created=w.stamp(NOW))], public=public)
+        report = w.run(monitored(), {}, http, NOW, apply=True)
+        summary = report['service_checks']
+        self.assertEqual(summary['status'], 'failed')
+        self.assertEqual(summary['total'], len(catalogue)+1)
+        self.assertEqual({item['id'] for item in summary['failed']}, failures)
+        self.assertNotIn('DO_NOT_COPY', json.dumps(report))
+        self.assertEqual(len([r for r in http.calls if r[3]]), 1)
+        self.assertEqual(report['service_errors'], 1)
+        self.assertEqual(report['watchdog_health'], 'healthy')
+        self.assertFalse(http.writes)
+
     def test_freshness_boundary_and_recovery(self):
         state = {}
         for age, expected in ((7201, 'stale'), (7200, 'passed'), (-301, 'invalid'), (0, 'passed')):

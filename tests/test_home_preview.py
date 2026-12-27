@@ -110,6 +110,17 @@ class HomePreviewTests(unittest.TestCase):
                         self.assertEqual(contents, (ROOT / "v2/assets" / f"{slug}.{kind}").read_bytes())
             self.assertCountEqual([tool["id"] for tool in tools],
                                   [tool["id"] for tool in markup.index["tools"]])
+            activities = json.loads((ROOT / "data/experiences.json").read_text())
+            self.assertEqual([row["href"] for row in activities],
+                             [row["href"] for row in markup.index["experiences"]])
+            for row in markup.index["experiences"]:
+                self.assertIn(row["kind"], markup.index["kinds"])
+                self.assertNotIn("markers", row)
+                self.assertNotIn("related", row)
+            self.assertIn(f'Showing 1–4 of {len(tools) + len(activities)} results', landing)
+            self.assertIn(f'Tools <b>{len(tools)}</b>', landing)
+            self.assertIn('href="/explore/"', landing)
+            self.assertIn('href="/topics/what-happened-to-old-websites/"', landing)
             self.assertCountEqual([row[0] for row in EXHIBITS],
                                   [slug for members in PICKER_GROUPS.values() for slug in members])
             for view, *_ in EXHIBITS:

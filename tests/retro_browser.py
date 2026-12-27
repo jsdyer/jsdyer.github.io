@@ -84,10 +84,11 @@ def check_retro(browser, base):
         assert page.locator('#' + first.split('#')[1]).count() == 1
         page.goto(base + "/site-map/")
         page.locator("#map-query").fill("Planet Papers")
-        assert page.locator(".cc-map li:visible a").first.get_attribute("href").endswith("/planetpapers/")
+        assert page.locator('.cc-map li:visible a[href$="/planetpapers/"]').count() == 1
+        assert page.locator('.cc-map li:visible a[href="/planetpapers/find-transit/"]').count() == 1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         for term, group, path in [
-            ("Old Web Explorer", "guides", "/topics/what-happened-to-old-websites/"),
+            ("Old Web Explorer", "activities", "/topics/what-happened-to-old-websites/"),
             ("stamp tray", "activities", "/photolab/stamp-tray/"),
             ("One More Minute sign", "install", "https://github.com/jsdyer/halifaxnext/tree/main/sign"),
         ]:
@@ -96,6 +97,20 @@ def check_retro(browser, base):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#map-query").fill("")
         assert page.locator(".cc-map li:visible").count() > 350
+        page.goto(base + "/explore/")
+        expect(page.locator("#found")).to_contain_text("experiences")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#another").click()
+        expect(page.locator(".pick:visible .launch")).to_have_attribute("href", "/trailglass/route-fold/")
+        page.locator('[data-filter="play"]').click()
+        page.locator("#filter").fill("1892")
+        expect(page.locator('#experience-list > li:visible')).to_have_count(1)
+        page.locator("#surprise").click()
+        assert page.url.endswith("#stamp-shelf") and '1892' not in page.url
+        page.locator("#reset").click()
+        page.goto(base + "/explore/#make")
+        expect(page.locator('#route-fold')).to_be_visible()
+        expect(page.locator('#stamp-shelf')).to_be_hidden()
         page.goto(base + "/news/")
         assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://coolcode.ca/news/'
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

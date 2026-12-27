@@ -23,17 +23,29 @@ export function updateReport(previous, rows, checked_at, run_id) {
     events:[...changes, ...(previous?.events || [])].slice(0,100)});
 }
 
+// A first push triggers Pages and the monitor concurrently. Let the first
+// scheduled or manual sample establish the directory baseline. Once present,
+// a disappearing directory must fail the check on any kind of run.
+export function includeExplore(previous, event) {
+  return event !== 'push' || Boolean(previous?.checks?.some(row => row.id === 'explore-index'));
+}
+
 async function main(args) {
   if (args.length && (args.length !== 2 || args[0] !== '--report' || !args[1])) {
     throw Error('Usage: node scripts/check_services.mjs [--report PATH]');
   }
   const path = args[1];
   const previous = path && existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
-  const results = await runChecks(new AbortController().signal, fetch, {includeExternal:true, originSpacing:1200});
+  const experiences = JSON.parse(readFileSync(new URL('../data/experiences.json', import.meta.url), 'utf8'));
+  const explore = includeExplore(previous, process.env.GITHUB_EVENT_NAME);
+  const results = await runChecks(new AbortController().signal, fetch, {
+    includeExternal:true, originSpacing:1200, experiences, includeExplore:explore,
+  });
   const report = updateReport(previous, results, new Date().toISOString(), process.env.GITHUB_RUN_ID || '0');
   const summary = [
     '## CoolCode service checks', '',
     'Checked at ' + report.checked_at + '.', '',
+    ...(!explore ? ['Explore directory awaits its first scheduled or manual check after deployment.', ''] : []),
     '| Service | Result | HTTP | Elapsed |',
     '| --- | --- | --- | --- |',
     ...results.map(row => `| [${row.name}](${row.url}) | ${row.detail} | ${row.status ?? '—'} | ${row.ms} ms |`), '',

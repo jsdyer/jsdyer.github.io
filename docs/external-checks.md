@@ -4,17 +4,25 @@ Open [Admin → Service status](https://coolcode.ca/admin/#services) for the lat
 
 [CoolCode service checks](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml) requests one public example per check at minute 37 each hour, on relevant changes to main and on manual runs. GitHub can delay or skip a run. Loading Admin reads the saved report. Its separate browser check repeats only the four site checks, so opening the dashboard does not spend third-party lookup quotas.
 
-The monitor staggers scheduled tool requests to the same host by 1.2 seconds, except for the shared Worker. This spaces out the Halifax weather, climate and river requests to api.weather.gc.ca. Elapsed time excludes this initial delay. If two or more checks on a host get no HTTP response during the same run, the dashboard groups them and keeps each result visible. A shared host alone cannot locate the fault.
+The monitor spaces Explore HTML reads 350 milliseconds apart, spreading the current set over about 12 seconds. Requests to the same third-party host start 1.2 seconds apart. Shared Worker requests start immediately. This spaces out the Halifax weather, climate and river requests to api.weather.gc.ca. Elapsed time excludes this initial delay. If two or more checks on a host get no HTTP response during the same run, the dashboard groups them and keeps each result visible. A shared host alone cannot locate the fault.
 
 If a scheduled request fails before receiving an HTTP response, the runner waits two seconds and retries once. The result shows both attempts and uses the final outcome for the streak. HTTP failures, rate limits and invalid data are reported immediately. A connection failure is specific to the runner’s network until independently confirmed.
 
 ## What the runner tests
 
-The scheduled run includes 27 checks. The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1.
+The 53 scheduled checks cover four site services, 13 lookups, 35 activities and the Explore directory. The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1.
+
+### Explore activities and directory
+
+[Admin → Service status](https://coolcode.ca/admin/#services) lists all the [Explore activities](https://coolcode.ca/explore/) by kind. Open a group to follow a page link, check its parent tool and read its current streak. Failures open their groups automatically. A new or moved page shows as waiting until a matching ID, URL and parent arrive in the saved report. The dashboard reads [the public index](https://coolcode.ca/explore/index.json) once on first opening this panel. The overview reuses the saved report without checking individual pages again.
+
+The runner reads [the same catalogue](../data/experiences.json) from the repository. Each activity needs its own canonical URL, both reviewed page markers and closing document tags. A fallback or incomplete page can fail even with HTTP 200. A missing marker number identifies which entry to compare with the published HTML. The check ID tracks page health over time. Historical traffic stays under the existing counters. Old Web Explorer belongs to a topic guide and has no parent tool.
+
+The `explore-index` check requires the directory canonical URL, the `experience-list` element and a complete document. On initial rollout the Pages build and the monitor can start together. The push run checks all 35 live activities and defers just this new directory until the next hourly or manual run. Once its first sample appears, the directory is required on subsequent push runs too. For a manual baseline, wait for Pages to publish before running the service monitor.
 
 ### Ten project pages
 
-The runner requests each public page directly. Each page must return its own canonical URL, application module reference, four control or result IDs and closing document tags. This catches a missing project page even if the host serves a fallback with HTTP 200. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
+These ten activities additionally require the expected application module and four control or result IDs. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
 
 | Service check ID | Page | Parent tool ID | Required controls or results |
 | --- | --- | --- | --- |
@@ -29,7 +37,7 @@ The runner requests each public page directly. Each page must return its own can
 | `route-fold` | [Route Fold](https://coolcode.ca/trailglass/route-fold/) | `trailglass` | GPX, title, stops and PDF |
 | `pocket-freenet` | [Pocket FreeNet](https://coolcode.ca/slowweb/pocket-freenet/) | `slowweb` | City, chart selection, budget and preview |
 
-The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `projectChecks`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#ten-project-pages-in-the-hourly-report) reads the resulting sample report.
+The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `applications`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#explore-pages-in-the-hourly-report) reads the resulting sample report.
 
 The separate [browser tasks](data-integrity.md) exercise all ten examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. The second group prices a recurring load, moves a Halifax commute by one minute, compares two postmarks, trims a walk and sends a page size to a transfer simulation. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
 
@@ -60,7 +68,7 @@ These requests send the production origin and check whether the response permits
 | Research Ledger | Crossref must supply a work title and DOI. |
 | Wiki Trails | Wikipedia must return a titled article with coordinates near the public Halifax example. |
 
-The runner uses fixed GET requests without credentials. It rejects redirects and limits project pages and lookup bodies to 5 MB each. Site requests have 12 seconds, project pages and ordinary lookups 25 seconds, Halifax Next 35 seconds and Inspection Trail 40 seconds. The public report contains sample URLs, timing, status and fixed diagnostic messages. It contains no visitor data, returned records, response headers or exception text. A scheduled request to the Worker can itself contribute to Worker error counts.
+The runner uses fixed GET requests without credentials. It rejects redirects and limits project pages and lookup bodies to 5 MB each. Core site requests have 12 seconds, Explore pages and ordinary lookups 25 seconds, Halifax Next 35 seconds and Inspection Trail 40 seconds. The public report contains sample URLs, timing, status and fixed diagnostic messages. It contains no visitor data, returned records, response headers or exception text. A scheduled request to the Worker can itself contribute to Worker error counts.
 
 These are samples from one network. A provider can block a runner, change a sample record or serve cached data. A passing result cannot guarantee a browser's content policy, preflight, rendering, secondary provider, every query or every minute between checks. Historical examples check continued access to known data. The separate collector report tracks saved dataset refreshes.
 
@@ -77,6 +85,8 @@ If a check fails, try the same example in the deployed tool and compare the prov
 
 ## Add or change a sample
 
-Edit [the check definitions](../admin/service-checks.mjs). Choose a stable public input, a meaningful result condition and a fixed diagnostic. Keep the same ID for continuity or use a new ID for a different operation. Avoid private inputs, arbitrary destinations, expensive requests, writes and providers whose terms or quotas preclude hourly checks. Update this table and the routing inventory when the tool changes providers.
+For an Explore page, publish the destination first, verify its canonical URL and choose two stable pieces of page-specific HTML. Add the entry to [the activity catalogue](../data/experiences.json) with a unique ID and a relative CoolCode path. Keep the ID when renaming a page. The next scheduled or manual run picks up catalogue edits automatically. Layout changes to the ten projects above may also require updating the module or control IDs in the [check definitions](../admin/service-checks.mjs).
+
+For a lookup, edit [the check definitions](../admin/service-checks.mjs). Choose a stable public input, a meaningful result condition and a fixed diagnostic. Keep the same ID for continuity or use a new ID for a different operation. Avoid private inputs, arbitrary destinations, expensive requests, writes and providers whose terms or quotas preclude hourly checks. Update this table and the routing inventory when the tool changes providers.
 
 After building the site, run `node --test tests/service-checks.test.mjs` with offline fixtures. Include a valid response and a misleading success. Run `node scripts/check_services.mjs` for a live sample. Add `--report /tmp/coolcode-checks.json` to exercise history locally across runs. The command exits nonzero on any failed sample. Publishing the check definitions to main starts the workflow. Verify the Actions summary and the new report in Admin. No API key or browser telemetry is required.

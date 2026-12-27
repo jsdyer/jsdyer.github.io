@@ -1,0 +1,140 @@
+"""Curated public destinations hosted inside existing CoolCode projects and guides."""
+import json
+import re
+from collections import Counter
+from html import escape as e
+from xml.etree import ElementTree as ET
+
+KINDS = {
+    "make": "Make something",
+    "play": "Games and challenges",
+    "explore": "Interactive explorers",
+    "tools": "Practical tools",
+    "stories": "Stories and discoveries",
+    "maps": "Maps and places",
+}
+
+
+def read(root):
+    path = root / 'data/experiences.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+
+
+# Each feature uses an existing gallery image with its original source note.
+FEATURES = (
+    ("stamp-shelf", "stampduel", "What would you buy with a dollar in 1892?"),
+    ("route-fold", "routefold", "Can you fold a tree hunt into your pocket?"),
+    ("hum-hunt", "humhunt", "What makes that noise every 54 seconds?"),
+    ("pocket-freenet", "pocketfreenet", "How much of Halifax fits in 500 bytes?"),
+)
+
+
+def validate(entries, tools, topics):
+    """Only feature public, stable destinations. Never create a tool or a counter."""
+    parents = {t['id']: t for t in tools if t['access'] == 'browser'}
+    slugs, names, routes, inbound = set(), set(), set(), set()
+    fields = {'id', 'name', 'parent', 'href', 'kind', 'intro', 'markers', 'aliases', 'related'}
+    for item in entries:
+        if not isinstance(item, dict) or set(item) != fields:
+            raise ValueError('Expected a complete Explore entry')
+        key = item['id']
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key) or key in KINDS:
+            raise ValueError(f'Invalid activity ID {key}')
+        def strings(values):
+            return isinstance(values, list) and values and all(isinstance(v, str) and v.strip() for v in values)
+        if (not strings([item['name'], item['intro'], item['href']]) or item['kind'] not in KINDS
+                or not all(strings(item[f]) for f in ('markers', 'aliases', 'related'))
+                or len(item['markers']) != 2 or len(set(item['markers'])) != 2
+                or len(item['related']) != 2 or len(set(item['related'])) != 2 or key in item['related']):
+            raise ValueError(f'Check type, labels, markers and related activities for {key}')
+        name, url, owner = item['name'].casefold(), item['href'], item['parent']
+        if key in slugs or name in names or url in routes:
+            raise ValueError(f'Duplicate Explore identity at {key}')
+        if not re.fullmatch(r'/(?:[a-z0-9-]+/)+', url):
+            raise ValueError(f'Use a public folder URL for {key}')
+        if owner is None:
+            if url not in {f'/topics/{slug}/' for slug in topics}:
+                raise ValueError(f'Unknown guide for {key}')
+        else:
+            parent = parents.get(owner)
+            if not parent or url not in {parent['url'] + c['path'] for c in parent.get('use_cases', [])}:
+                raise ValueError(f'Register {key} as a public example of {owner} first')
+        slugs.add(key)
+        names.add(name)
+        routes.add(url)
+        inbound.update(item['related'])
+    if slugs != inbound:
+        raise ValueError(f'Unknown or unreachable activities: {sorted(slugs ^ inbound)}')
+
+
+def render_card(item, by_id, parents):
+    key, owner = item['id'], item['parent']
+    label = KINDS[item['kind']]
+    more = ''.join(f'<a href="{e(other["href"])}">{e(other["name"])}</a>'
+                   for other in (by_id[other_key] for other_key in item['related']))
+    parent = parents.get(owner)
+    via = (f'<a href="{e(parent["url"])}">{e(parent["title"])}</a>' if parent else
+           '<a href="/topics/">Topic guides</a>')
+    terms = e(' '.join(item['aliases']))
+    return f'''<li id="{key}" data-kind="{item['kind']}" data-terms="{terms}" tabindex="-1">
+<div class="identity"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><use href="/assets/experience-marks.svg#{key}"/></svg>
+<span>{e(label)}</span><a class="permalink" href="#{key}" aria-label="Link to the {e(item['name'])} card">#</a></div>
+<h2><a href="{e(item['href'])}">{e(item['name'])}<span aria-hidden="true"> →</span></a></h2>
+<p>{e(item['intro'])}</p>
+<div class="origin">In {via}</div><div class="more"><span>Try next</span>{more}</div></li>'''
+
+
+def build(stage, root, tools):
+    import visual_gallery
+    entries = read(root)
+    if not entries:
+        raise ValueError('Explore needs a reviewed collection')
+    topics = json.loads((root/'data/topics.json').read_text())
+    validate(entries, tools, topics)
+    by_id = {row['id']: row for row in entries}
+    parents = {t['id']: t for t in tools}
+    marks = ET.parse(stage / 'assets/experience-marks.svg')
+    if set(by_id) != {symbol.get('id') for symbol in marks.getroot()}:
+        raise ValueError('Each Explore activity needs a matching symbol')
+    gallery = {r['id']: r for r in json.loads((root/'data/visual-gallery.json').read_text())['cards']}
+    picks = []
+    for i, (key, preview, question) in enumerate(FEATURES):
+        row, image = by_id[key], gallery[preview]
+        if image['href'].split('#')[0].split('?')[0] != row['href']:
+            raise ValueError(f'Preview must illustrate {key}')
+        caption = visual_gallery.PREVIEW_CREDITS[preview]
+        picks.append(f'''<article class="pick"{' hidden' if i else ''}>
+<div><span class="eyebrow">Try this · {i+1} / {len(FEATURES)}</span>
+<h2>{e(question)}</h2><div class="buttons"><a class="launch" href="{e(row['href'])}">Open {e(row['name'])} →</a></div></div>
+<figure><img src="/assets/visual-data-tools/{e(image['image'])}" alt="{e(image['alt'])}" width="720" height="450"{' loading="lazy"' if i else ''}>
+<figcaption><details><summary>Image credits</summary>{caption}</details></figcaption></figure></article>''')
+    counts = Counter(x['kind'] for x in entries)
+    filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="false">{e(label)} <span>{counts[key]}</span></button>'
+                      for key, label in KINDS.items())
+    cards = '\n'.join(render_card(row, by_id, parents) for row in entries)
+    listing = {'@context':'https://schema.org', '@type':'ItemList', 'name':'Explore CoolCode',
+               'numberOfItems':len(entries), 'itemListElement':[
+                   dict({'@type':'ListItem'}, position=i, name=row['name'], url='https://coolcode.ca'+row['href'])
+                   for i,row in enumerate(entries, 1)]}
+    html = (root/'templates/explore.html').read_text()
+    for token, value in {'PICKS':'\n'.join(picks), 'COUNT':str(len(entries)), 'FILTERS':filters,
+                         'CARDS':cards, 'SCHEMA':json.dumps(listing, ensure_ascii=False).replace('<',r'\u003c')}.items():
+        html = html.replace('{{'+token+'}}', value)
+    folder = stage / 'explore'
+    folder.mkdir(exist_ok=True)
+    (folder/'index.html').write_text(html, encoding='utf-8')
+    (folder/'index.json').write_text(json.dumps(public_catalogue(entries), ensure_ascii=False,
+                                               separators=(',',':')), encoding='utf-8')
+
+
+def public_catalogue(entries):
+    """The directory and Admin share the same public labels and stable links."""
+    return dict(kinds=KINDS, experiences=[{k:v for k,v in row.items() if k != 'markers'} for row in entries])
+
+
+def guide_links(rows):
+    if not rows:
+        return ''
+    links = ''.join(f'<a href="{e(row["href"])}">{e(row["name"])}</a>' for row in rows)
+    return (f'<nav class="guide-activities" aria-label="Related experiences">'
+            f'<strong>Try it</strong>{links}<a href="/explore/">Explore all →</a></nav>')

@@ -4,10 +4,14 @@ import {readFileSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {updateReport} from '../scripts/check_services.mjs';
+import {includeExplore,updateReport} from '../scripts/check_services.mjs';
 import {SERVICE} from '../assets/service.mjs';
-import {runChecks} from '../admin/service-checks.mjs';
-import {sharedConnections} from '../admin/scheduled-checks.mjs';
+import {experienceChecks,runChecks} from '../admin/service-checks.mjs';
+import {sharedConnections, sampleRoute} from '../admin/scheduled-checks.mjs';
+import {pageCoverage} from '../admin/page-checks.mjs';
+
+const experiences = JSON.parse(readFileSync('data/experiences.json', 'utf8'));
+const totalChecks = 4 + 13 + experiences.length + 1;
 
 test('checks the built site and health payload without event writes or credentials', async () => {
   const paths = {'/':'index.html','/sitemap.xml':'sitemap.xml','/assets/tool-catalog.json':'assets/tool-catalog.json'};
@@ -41,7 +45,7 @@ test('scheduled checks exercise the broad provincial lookup and reject empty or 
     [200,{...data,total:0,establishments:[]},false],[200,{...data,total:239,truncated:true,establishments:Array(200).fill(row)},true]]) {
     const result = await runChecks(new AbortController().signal, async url =>
       url.endsWith('/api/inspectiontrail/search?q=food&mode=search') ?
-        Response.json({data:body},{status,headers:cors}) : new Response(''), {includeExternal:true});
+        Response.json({data:body},{status,headers:cors}) : new Response(''), {includeExternal:true,experiences});
     assert.equal(result.find(r => r.id === 'inspection').ok, expected);
   }
 });
@@ -87,7 +91,7 @@ async function sample(replies) {
     if (item instanceof Response) return item;
     if (item instanceof Uint8Array) return new Response(item,{headers:cors});
     return Response.json(item,{headers:{'Access-Control-Allow-Origin':'https://coolcode.ca'}});
-  }, {includeExternal:true});
+  }, {includeExternal:true,experiences});
   return rows.filter(r => r.tool && r.id !== 'inspection' && new URL(r.url).origin !== 'https://coolcode.ca');
 }
 
@@ -139,7 +143,8 @@ test('scheduled project pages require working markup on a direct same-origin GET
     const url = 'https://coolcode.ca/' + tool + '/' + path + '/';
     const body = '<html><head><link rel="canonical" href="' + url + '">' +
       '<script type="module" src="' + modulePath + '"></script></head><body>' +
-      controls.map(key => '<button id="' + key + '"></button>').join('') + '</body></html>';
+      controls.map(key => '<button id="' + key + '"></button>').join('') +
+      experiences.find(page=>page.id===id).markers.filter(marker=>!controls.some(key=>marker==='id="'+key+'"')).map(marker=>'<div '+marker+'></div>').join('') + '</body></html>';
     examples.set(url,{id,tool,body});
   }
   for (const [expected, change] of [
@@ -163,7 +168,7 @@ test('scheduled project pages require working markup on a direct same-origin GET
       assert.match(init.headers['User-Agent'], /CoolCode-ServiceChecks/);
       const body = change(examples.get(url).body);
       return body === null ? Response.redirect('https://example.com/') : new Response(body);
-    }, {includeExternal:true, retryDelay:0});
+    }, {includeExternal:true,experiences, retryDelay:0});
     for (const [url, {id,tool}] of examples) {
       const row = rows.find(r => r.id === id);
       assert.equal(row.url,url);
@@ -171,7 +176,7 @@ test('scheduled project pages require working markup on a direct same-origin GET
       assert.equal(row.ok,expected, id + ' ' + row.detail);
       assert.doesNotMatch(row.detail,/PRIVATE_BODY/);
     }
-    assert.equal(new Set(rows.map(r => r.id)).size,27);
+    assert.equal(new Set(rows.map(r => r.id)).size,totalChecks);
   }
 });
 
@@ -209,12 +214,12 @@ test('a failed runner still produces a publishable report without response bodie
   const mock = "globalThis.fetch=async url=>{if(url.endsWith('/health'))throw Error('PRIVATE_ERROR');return new Response('PRIVATE_BODY',{status:502})}";
   const result = spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(mock),
     'scripts/check_services.mjs','--report',path],{encoding:'utf8',env:{...process.env,
-      GITHUB_RUN_ID:'1234',GITHUB_OUTPUT:output,GITHUB_STEP_SUMMARY:''}});
+      GITHUB_EVENT_NAME:'schedule',GITHUB_RUN_ID:'1234',GITHUB_OUTPUT:output,GITHUB_STEP_SUMMARY:''}});
   assert.equal(result.status,1,result.stderr);
   assert.equal(readFileSync(output,'utf8'),'report=ready\n');
   const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
   assert.equal(report.ok,false);
-  assert.equal(report.events.length,27);
+  assert.equal(report.events.length,totalChecks);
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });
@@ -230,7 +235,7 @@ test('scheduled transport failures retry once with a safe reason, HTTP limits ne
     }
     if (url.includes('/works?')) throw new Error('PRIVATE',{cause:{code:'PRIVATE'}});
     return new Response('',{status:429});
-  }, {includeExternal:true,retryDelay:0});
+  }, {includeExternal:true,experiences,retryDelay:0});
   const clouds = rows.find(r => r.id === 'clouds');
   assert.equal(clouds.ok,true);
   assert.match(clouds.detail,/Connection timed out.*Retry.*Passed/);
@@ -243,11 +248,11 @@ test('scheduled samples space out reads of a shared host and preserve the result
   const pending = runChecks(new AbortController().signal, async url => {
     started.push(new URL(url).hostname);
     return new Response('',{status:429});
-  },{includeExternal:true,originSpacing:10});
+  },{includeExternal:true,experiences,originSpacing:10});
   assert.equal(started.filter(s=>s==='api.weather.gc.ca').length,1);
   assert.ok(started.includes('api.crossref.org'));
   const rows = await pending;
-  assert.equal(started.length,27);
+  assert.equal(started.length,totalChecks);
   assert.deepEqual(rows.filter(r=>new URL(r.url).host==='api.weather.gc.ca').map(r=>r.id),
     ['weather','climate','river']);
   assert.ok(rows.every(r=>r.status===429 && !r.ok));
@@ -260,4 +265,98 @@ test('only no-response checks for the same host share a connection note', () => 
   assert.equal(sharedConnections([row,...other]),'');
   assert.equal(sharedConnections([row,{...row,url:'https://api.weather.gc.ca/two'},...other]),
     '2 checks got no HTTP response from api.weather.gc.ca on the same run.');
+});
+
+test('every Explore activity has one bounded public check and preserves the parent ID', async () => {
+  const pages = experienceChecks(experiences);
+  assert.equal(pages.length,experiences.length);
+  assert.equal(new Set(pages.map(page=>page.url)).size,experiences.length);
+  const index=new Map(experiences.map(item=>['https://coolcode.ca'+item.href,item]));
+  const html=(url,markup)=>'<html><head><link\n rel="canonical"\n href="'+url+'"></head><body>'+markup+'</body></html>';
+  const seen = new Set();
+  const rows=await runChecks(new AbortController().signal,async (url, init)=>{
+    const activity=index.get(url);
+    if (!activity && url!=='https://coolcode.ca/explore/') return new Response('',{status:404});
+    assert.equal(init.credentials,'omit');
+    assert.equal(init.redirect,'error');
+    assert.equal(init.method,'GET');
+    assert.equal(init.headers.Origin,undefined);
+    assert.equal(init.headers['X-CoolCode-Sample'],undefined);
+    assert.match(init.headers['User-Agent'],/CoolCode-ServiceChecks/);
+    assert.ok(!seen.has(url));
+    seen.add(url);
+    if (!activity) return new Response(html(url,'<ul id="experience-list"></ul>'));
+    return new Response(html(url,activity.markers.map(m=>'<div '+m+'></div>').join('')));
+  }, {includeExternal:true,experiences,retryDelay:0});
+  assert.equal(seen.size,experiences.length+1);
+  assert.equal(rows.length,totalChecks);
+  assert.ok(rows.find(row=>row.id==='explore-index').ok);
+  assert.equal(rows.filter(row=>row.experience && row.ok).length,experiences.length-10);
+  for (const page of pages) {
+    const {id,parent,markers}=index.get(page.url);
+    const row=rows.find(r=>r.id===id);
+    assert.equal(row.url,page.url);
+    assert.equal(row.tool,parent);
+    assert.equal(sampleRoute(row),'CoolCode page');
+    for (const i of [0,1]) assert.match(page.problem(html(page.url, markers[1-i])),new RegExp('marker '+(i+1)));
+    assert.match(page.problem(html('https://coolcode.ca/', markers.join(' '))),/canonical/);
+    assert.match(page.problem(html(page.url, markers.join(' ')).slice(0,-10)),/Incomplete HTML/);
+  }
+});
+
+test('catalogue paths must be unique, public and confined to CoolCode', ()=>{
+  for (const change of [
+    {href:'//example.org/path/'},{href:'/path/../demo/'},{href:'/path/?search'},{href:'/path/#person'},
+    {href:'/explore/'},{href:experiences[1].href},{id:experiences[1].id},{id:'health'},{id:'explore-index'},
+    {markers:['']},{markers:['same','same']},{markers:[1,2]},
+  ]) assert.throws(()=>experienceChecks([{...experiences[0],...change},...experiences.slice(1)]),/Invalid or duplicate/);
+  assert.throws(()=>experienceChecks(experiences.filter(row=>row.id!=='one-more-minute')),/Missing a monitored/);
+});
+
+test('the directory baseline survives later pushes and separate page streaks survive the upgrade', async ()=>{
+  assert.equal(includeExplore(undefined,'push'),false);
+  assert.equal(includeExplore(undefined,'schedule'),true);
+  assert.equal(includeExplore(undefined,'workflow_dispatch'),true);
+  const at='2026-12-27T01:00:00Z';
+  const old={id:'hum-hunt',name:'Blink Log · Hum Hunt',ok:true,status:200,detail:'Passed',ms:1};
+  const prior=updateReport(undefined,[old],at,'11');
+  const get=async url=>new Response('<html><body>Missing directory</body></html>');
+  const first=await runChecks(new AbortController().signal,get,{
+    includeExternal:true,experiences,includeExplore:includeExplore(prior,'push')});
+  assert.equal(first.length,totalChecks-1);
+  assert.ok(!first.some(row=>row.id==='explore-index'));
+  const report=updateReport(prior,first.map(row=>row.id===old.id?{...old,name:'Hum Hunt'}:row),'2026-12-27T01:01:00Z','12');
+  assert.equal(report.checks.find(row=>row.id===old.id).consecutive,2);
+  const next=await runChecks(new AbortController().signal,get,{
+    includeExternal:true,experiences,includeExplore:includeExplore(report,'schedule')});
+  assert.equal(next.find(row=>row.id==='explore-index').ok,false);
+  assert.equal(includeExplore({checks:next},'push'),true);
+});
+
+test('Admin links all catalogue activities by kind and distinguishes changed pages and missing reports', ()=>{
+  const kinds=Object.fromEntries(experiences.map(({kind})=>[kind,kind]));
+  const index={kinds,experiences};
+  const checks=experiences.map(item=>({id:item.id,tool:item.parent,url:'https://coolcode.ca'+item.href,ok:true}));
+  assert.equal(pageCoverage(index,null).pending,experiences.length);
+  checks[0].ok=false;
+  checks[1].url+='old/';
+  checks[2].tool='previous';
+  const report=pageCoverage(index,{checks});
+  assert.equal(report.failed,1);
+  assert.equal(report.pending,2);
+  assert.equal(report.groups.length,Object.keys(kinds).length);
+  assert.equal(report.groups.flatMap(g=>g.items).length,experiences.length);
+  assert.throws(()=>pageCoverage({kinds, experiences:[{...experiences[0],href:'//bad.test/'}]}),/Invalid Explore/);
+});
+
+test('published Explore list agrees with the monitored routes and directory HTML', async () => {
+  const index = JSON.parse(readFileSync('dist/explore/index.json', 'utf8'));
+  assert.deepEqual(index.experiences,experiences.map(({markers,...item})=>item));
+  const checks = experienceChecks(experiences).map(({id,tool,url})=>({id,tool,url,ok:true}));
+  assert.equal(pageCoverage(index,{checks}).pending,0);
+  const responses = await runChecks(new AbortController().signal,async url=>
+    url==='https://coolcode.ca/explore/' ? new Response(readFileSync('dist/explore/index.html')) :
+      new Response('',{status:404}), {includeExternal:true,experiences});
+  const directory = responses.find(row=>row.id==='explore-index');
+  assert.equal(directory.ok,true,directory.detail);
 });

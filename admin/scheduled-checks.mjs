@@ -1,3 +1,4 @@
+import {initializePageChecks} from './page-checks.mjs';
 import {sampleDetail} from './report-time.mjs';
 import { SERVICE } from '../assets/service.mjs';
 
@@ -46,7 +47,7 @@ function source(row) {
 const detail = sampleDetail;
 
 export function sampleRoute(row) {
-  if (!row.tool) return 'Site check';
+  if (!row.tool && !row.experience) return 'Site check';
   try {
     const url = new URL(row.url);
     if (url.origin === 'https://coolcode.ca' && !url.username && !url.password) return 'CoolCode page';
@@ -125,7 +126,8 @@ function render(target, report, compact) {
 
 // Both panels show the same public observation. Share requests within this
 // sign-in, including overlapping opens, and let either refresh update both.
-export function initializeScheduledChecks(signal, full, compact, notify=()=>{}) {
+export function initializeScheduledChecks(signal, full, compact, notify=()=>{}, tools=[]) {
+  const updatePages = initializePageChecks(signal, tools);
   let pending, loaded = 0;
   async function fetchReport() {
     full.textContent = compact.textContent = 'Loading scheduled samples…';
@@ -139,10 +141,11 @@ export function initializeScheduledChecks(signal, full, compact, notify=()=>{}) 
       if (signal.aborted) return;
       render(full,report,false);
       render(compact,report,true);
+      updatePages(report);
       notify(report);
       loaded = Date.now();
     } catch {
-      if (!signal.aborted) notify(null);
+      if (!signal.aborted) {updatePages(null);notify(null);}
       loaded = 0;
       if (!signal.aborted) full.textContent = compact.textContent =
         'Scheduled sample results unavailable. See workflow history in Service status.';

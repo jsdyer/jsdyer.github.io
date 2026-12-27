@@ -57,48 +57,70 @@ function transitHeader(bytes) {
   return /^\d+\.\d+$/.test(version) && finite(timestamp) && Math.abs(Date.now() - timestamp * 1000) <= 30 * 60000;
 }
 
-// Check the actual project pages without loading scripts, counting a visit,
-// requesting an input file or executing an external lookup. A missing page
-// can return an HTTP 200 fallback with a perfectly valid CoolCode title.
-function projectPage(tool, slug, name, modulePath, controls, id = slug) {
-  const url = site + '/' + tool + '/' + slug + '/';
-  return {
-    id, tool, name, url, html:true,
-    expected:'Expected the canonical page, application controls and module for ' + name,
-    valid(body) {
-      // Halifax Next uses a 16-digit hexadecimal build version. Ignore only
-      // that suffix and keep matching the full, relative application path.
-      const scripts = body.matchAll(/<script\s+type="module"\s+src="([^"]+)"/g);
-      return body.includes('rel="canonical" href="' + url + '"') &&
-        [...scripts].some(([, src]) => src.replace(/\?v=[a-f0-9]{16}$/, '') === modulePath) &&
-        controls.every(key => body.includes('id="' + key + '"')) &&
-        body.includes('</body>') && body.includes('</html>');
-    },
-  };
+// The catalogue supplies identities, routes, names and the two public markers.
+// Keep the stronger application checks on the pages with browser replays.
+const applications = new Map([
+  ['away-watts', ['./away.mjs', 'bars', 'first', 'last', 'step']],
+  ['one-more-minute', ['./minute.mjs', 'minute', 'walk', 'arrival', 'display']],
+  ['stamp-tray', ['./tray.mjs', 'sheet', 'ruler', 'crop', 'bundle']],
+  ['route-fold', ['./app.mjs', 'gpx', 'title', 'stops', 'pdf']],
+  ['pocket-freenet', ['./app.mjs', 'city', 'track', 'budget', 'preview']],
+  ['hum-hunt', ['../hunt/hum.mjs', 'rise', 'band', 'bursts', 'levels']],
+  ['yarn-weather', ['./app.mjs', 'location', 'year', 'fitted', 'day']],
+  ['same-sky', ['./sky.mjs', 'object', 'instant', 'invite', 'calendar']],
+  ['date-the-tape', ['../studio/tape.mjs', 'clues', 'opponent', 'tolerance', 'matrix']],
+  ['dial-a-day', ['../studio/dial.mjs', 'digits', 'dial', 'call', 'memo']],
+]);
+
+function pageProblem(body, url) {
+  if (!body.includes('</body>') || !body.includes('</html>')) return 'Incomplete HTML. Check the published page.';
+  const links = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
+  if (links.length !== 1 || links[0][1] !== url) return 'Wrong or missing canonical URL. Check the route and fallback page.';
 }
 
-const projectChecks = [
-  projectPage('tariffbench', 'away-watts', 'Tariff Bench · Away Watts', './away.mjs',
-    ['bars', 'first', 'last', 'step']),
-  projectPage('halifaxnext', 'one-more-minute', 'Halifax Next · One More Minute', './minute.mjs',
-    ['minute', 'walk', 'arrival', 'display']),
-  projectPage('photolab', 'stamp-tray', 'Photo Lab · Stamp Tray', './tray.mjs',
-    ['sheet', 'ruler', 'crop', 'bundle']),
-  projectPage('trailglass', 'route-fold', 'Trailglass · Route Fold', './app.mjs',
-    ['gpx', 'title', 'stops', 'pdf']),
-  projectPage('slowweb', 'pocket-freenet', 'Slow Web · Pocket FreeNet', './app.mjs',
-    ['city', 'track', 'budget', 'preview']),
-  projectPage('blinklog', 'hum', 'Blink Log · Hum Hunt', '../hunt/hum.mjs',
-    ['rise', 'band', 'bursts', 'levels'], 'hum-hunt'),
-  projectPage('weatherarchive', 'yarn-weather', 'Weather Archive · Yarn Weather', './app.mjs',
-    ['location', 'year', 'fitted', 'day']),
-  projectPage('satpasses', 'same-sky', 'Satellite Pass · Same Sky', './sky.mjs',
-    ['object', 'instant', 'invite', 'calendar']),
-  projectPage('decadebox', 'date-the-tape', 'Decade Box · Date the Tape', '../studio/tape.mjs',
-    ['clues', 'opponent', 'tolerance', 'matrix']),
-  projectPage('decadebox', 'dial-a-day', 'Decade Box · Dial a Day', '../studio/dial.mjs',
-    ['digits', 'dial', 'call', 'memo']),
-];
+const explore = {
+  id:'explore-index', name:'Explore directory', url:site + '/explore/', html:true,
+  expected:'Expected the Explore canonical and activity list. Check the published directory build.',
+  problem:body => pageProblem(body, site + '/explore/') ||
+    (!body.includes('id="experience-list"') && 'Activity list missing. Check the Explore build.'),
+};
+
+export function experienceChecks(experiences) {
+  if (!Array.isArray(experiences)) throw Error('Missing activity catalogue');
+  const ids = new Set([...checks, ...lookupChecks, explore].map(item => item.id));
+  const paths = new Set(['/explore/']);
+  const pages = experiences.map(({id, name, parent, href, markers}) => {
+    // Also validate here because the hourly job reads main independently of Pages.
+    if (typeof id !== 'string' || !/^[a-z0-9_-]{1,80}$/.test(id) || ids.has(id) ||
+        !present(name) || /[\r\n|]/.test(name) || !(parent === null || present(parent)) ||
+        typeof href !== 'string' || !/^(?:\/[a-zA-Z0-9_-]+)+\/$/.test(href) || paths.has(href) ||
+        !Array.isArray(markers) || markers.length !== 2 || !markers.every(present) || markers[0] === markers[1])
+      throw Error('Invalid or duplicate activity check. Review data/experiences.json');
+    paths.add(href);
+    ids.add(id);
+    const url = site + href, application = applications.get(id);
+    return {
+      id, name, tool:parent, url, html:true, experience:true,
+      expected:'Could not verify the published page.',
+      problem(body) {
+        const issue = pageProblem(body, url);
+        if (issue) return issue;
+        const missing = markers.findIndex(marker => !body.includes(marker));
+        if (missing !== -1) return 'Missing page marker ' + (missing + 1) + '. Compare the HTML with data/experiences.json.';
+        if (!application) return;
+        const [modulePath, ...controls] = application;
+        // Allow the content version added by the Halifax Next build.
+        const scripts = body.matchAll(/<script\s+type="module"\s+src="([^"]+)"/g);
+        if (![...scripts].some(([,src]) => src.replace(/\?v=[a-f0-9]{16}$/, '') === modulePath))
+          return 'Missing or unexpected application module. Check ' + modulePath + '.';
+        const control = controls.find(key => !body.includes('id="' + key + '"'));
+        if (control) return 'Missing control or result #' + control + '. Check the application markup.';
+      },
+    };
+  });
+  if ([...applications.keys()].some(id => !ids.has(id))) throw Error('Missing a monitored application in data/experiences.json');
+  return pages;
+}
 
 const lookupChecks = [
   {
@@ -237,17 +259,18 @@ function networkReason(error) {
   return codes.map(code => reasons.get(code)).find(Boolean) || 'Request could not finish';
 }
 
-export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000, originSpacing = 0} = {}) {
-  const selected = includeExternal ? [...checks, ...lookupChecks, ...projectChecks] : checks;
-  async function attempt({id, tool = null, name, url, valid, expected, binary, html, seconds = 25}) {
+export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000, originSpacing = 0, experiences, includeExplore = true} = {}) {
+  const selected = includeExternal ? [...checks, ...lookupChecks, ...experienceChecks(experiences), ...(includeExplore ? [explore] : [])] : checks;
+  async function attempt({id, tool = null, name, url, valid, expected, problem, binary, html, experience, seconds = 25}) {
     const start = performance.now();
-    const timeout = AbortSignal.timeout((tool ? seconds : 12) * 1000);
+    const budget = tool || html ? seconds : 12;
+    const timeout = AbortSignal.timeout(budget * 1000);
     let status = null, detail;
     try {
       // Node's fetch has no browser CORS enforcement. Ask for the public site's
       // origin and check the returned permission explicitly on cross-origin reads.
       const crossOriginLookup = tool && new URL(url).origin !== site;
-      const headers = tool ? {'User-Agent':'CoolCode-ServiceChecks/1.0 (+https://coolcode.ca/about/)'} : {};
+      const headers = tool || html ? {'User-Agent':'CoolCode-ServiceChecks/1.0 (+https://coolcode.ca/about/)'} : {};
       if (crossOriginLookup) headers.Origin = site;
       if(includeExternal && url.startsWith(SERVICE+'/api/'))headers['X-CoolCode-Sample']='service-check';
       const response = await request(url, {signal: AbortSignal.any([timeout, signal]), method:'GET', headers,
@@ -258,7 +281,7 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
         detail = 'Browser access missing for coolcode.ca (CORS)';
       }
       if (detail) await response.body?.cancel();
-      else if (!tool) {
+      else if (!tool && !html) {
         const body = await response.text();
         try { if (!valid(body)) detail = 'Unexpected content'; }
         catch { detail = 'Unexpected content'; }
@@ -273,27 +296,30 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
             catch { detail = 'Expected JSON but could not read it'; }
           }
           if (!detail) {
-            try { if (!valid(payload)) detail = expected; }
+            try { detail = problem ? problem(payload) : valid(payload) ? undefined : expected; }
             catch { detail = expected; }
           }
         }
       }
     } catch (error) {
       if (signal.aborted) throw signal.reason;
-      detail = timeout.aborted ? 'Timed out after ' + (tool ? seconds : 12) + ' s' : networkReason(error);
+      detail = timeout.aborted ? 'Timed out after ' + budget + ' s' : networkReason(error);
     }
-    return {id, tool, name, url, ok:!detail, status, detail:detail || 'Passed', ms:Math.round(performance.now() - start)};
+    return {id, tool, name, url, ...(experience ? {experience:true} : {}), ok:!detail, status, detail:detail || 'Passed', ms:Math.round(performance.now() - start)};
   }
   // Spread the scheduled reads of a shared provider without serializing
   // unrelated hosts or charging the queue time to response latency.
   const slots = new Map();
   return Promise.all(selected.map(async check => {
-    if (includeExternal && check.tool && originSpacing > 0) {
+    if (includeExternal && (check.tool || check.html) && originSpacing > 0) {
       const origin = new URL(check.url).origin;
       if (origin !== new URL(SERVICE).origin) {
         const slot = slots.get(origin) || 0;
         slots.set(origin, slot + 1);
-        if (slot) await new Promise(resolve => setTimeout(resolve, slot * originSpacing));
+        // Spread 36 static HTML reads over about 12 seconds. Third-party
+        // providers retain their longer interval and independent queues.
+        const spacing = origin === site ? Math.min(350, originSpacing) : originSpacing;
+        if (slot) await new Promise(resolve => setTimeout(resolve, slot * spacing));
         signal.throwIfAborted();
       }
     }

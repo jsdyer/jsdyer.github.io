@@ -10,6 +10,7 @@ import connections
 import tool_paths
 import curiosity
 import directory_notes
+import experiences
 import interactive_canada
 import news_preview
 import public_questions
@@ -295,6 +296,18 @@ def write_index(stage, root, tools):
             "Search announcements, new tools and stories, or subscribe to RSS feeds.",
             aliases=["what’s new", "site news", "RSS feeds", "latest releases", "new tools"], kind="site")
 
+    # Keep the former example headings searchable. A featured activity has
+    # one canonical result even when it is also a gallery image and a task.
+    if (stage / "explore/index.html").is_file():
+        add("/explore/", "Explore CoolCode", "CoolCode", "Pick a hands-on activity",
+            aliases=["Experiences", "Activities inside tools", "Things to try"], kind="interactive")
+        for entry in experiences.read(root):
+            url, name, key = entry["href"], entry["name"], entry["parent"]
+            label = names.get(key, experiences.KINDS[entry["kind"]])
+            add(url, name, label, entry["intro"], aliases=entry["aliases"], kind="interactive", owner=key)
+            row = pages[url]
+            row[1:3] = [name, label]
+            row[6] = "interactive"
     for row in pages.values():
         href, title, group, aliases, tags, details = row[:6]
         row[3] = list(dict.fromkeys(x for x in aliases if x and x != title))

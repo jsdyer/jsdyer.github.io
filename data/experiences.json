@@ -1,0 +1,705 @@
+[
+  {
+    "id": "old-web-explorer",
+    "name": "Old Web Explorer",
+    "href": "/topics/what-happened-to-old-websites/",
+    "parent": null,
+    "kind": "explore",
+    "intro": "Dial into Halifax in 1999. Can you finish a download before someone needs the phone?",
+    "aliases": [
+      "an evening online",
+      "dial-up simulator",
+      "Canada by Year"
+    ],
+    "related": [
+      "pocket-freenet",
+      "unreleased-worlds"
+    ],
+    "markers": [
+      "id=\"evSetup\"",
+      "id=\"evEntry\""
+    ]
+  },
+  {
+    "id": "receipt-time-machine",
+    "name": "Receipt Time Machine",
+    "href": "/priceatlas/receipt-time-machine/",
+    "parent": "priceatlas",
+    "kind": "explore",
+    "intro": "Take the same basket to two parts of Canada. Change the month and find the item that explains the price gap.",
+    "aliases": [
+      "grocery time machine",
+      "compare grocery receipts"
+    ],
+    "related": [
+      "meal-receipt",
+      "same-plant"
+    ],
+    "markers": [
+      "id=\"rt-left\"",
+      "id=\"rt-catalogue\""
+    ]
+  },
+  {
+    "id": "stamp-shelf",
+    "name": "Stamp Shelf",
+    "href": "/collectorcatalogue/stampshelf/",
+    "parent": "collectorcatalogue",
+    "kind": "play",
+    "intro": "Spend exactly one dollar at a London, Ontario stamp shop using the dealer’s 1892 price list.",
+    "aliases": [
+      "1892 stamp shop",
+      "stamp dealer game"
+    ],
+    "related": [
+      "stamp-tray",
+      "old-news-oddities"
+    ],
+    "markers": [
+      "id=\"pick-low\"",
+      "id=\"pick-high\""
+    ]
+  },
+  {
+    "id": "life-in-minutes",
+    "name": "Life in Minutes",
+    "href": "/datadrawer/life-in-minutes/",
+    "parent": "datadrawer",
+    "kind": "play",
+    "intro": "Play a Canadian weekday and weekend side by side. Guess how many minutes people spend on the same activity.",
+    "aliases": [
+      "time use game",
+      "time alone"
+    ],
+    "related": [
+      "yearbook",
+      "one-more-minute"
+    ],
+    "markers": [
+      "id=\"dial0\"",
+      "id=\"game-panel\""
+    ]
+  },
+  {
+    "id": "toronto-fire-plates",
+    "name": "Toronto Fire Plates",
+    "href": "/mapeditions/torontofireplates/",
+    "parent": "mapeditions",
+    "kind": "maps",
+    "intro": "Slide between the 1884 and 1890 fire insurance maps. Follow one Toronto block as its buildings change.",
+    "aliases": [
+      "historic Toronto maps",
+      "Goad atlas"
+    ],
+    "related": [
+      "stereo-desk",
+      "old-news-oddities"
+    ],
+    "markers": [
+      "id=\"position\"",
+      "id=\"reveal\""
+    ]
+  },
+  {
+    "id": "chirp-room",
+    "name": "Chirp Room",
+    "href": "/sciencearcade/chirproom/",
+    "parent": "sciencearcade",
+    "kind": "play",
+    "intro": "Hear two black holes merge. Test your ear against detector noise and a simulated signal.",
+    "aliases": [
+      "hear gravitational waves",
+      "black hole sounds"
+    ],
+    "related": [
+      "hum-hunt",
+      "lab-next-door"
+    ],
+    "markers": [
+      "id=\"pair-body\"",
+      "id=\"pair-speed\""
+    ]
+  },
+  {
+    "id": "climate-twins",
+    "name": "Climate Twins",
+    "href": "/weatherarchive/climate/matches/",
+    "parent": "weatherarchive",
+    "kind": "maps",
+    "intro": "Find a distant Canadian town that shares your winter. Switch to summer and see if it still matches.",
+    "aliases": [
+      "weather twins",
+      "climate match",
+      "similar cities"
+    ],
+    "related": [
+      "weather-loom",
+      "yarn-weather"
+    ],
+    "markers": [
+      "id=\"km\"",
+      "id=\"metric\""
+    ]
+  },
+  {
+    "id": "stereo-desk",
+    "name": "Stereo Desk",
+    "href": "/ephemeraatlas/stereo-desk/",
+    "parent": "ephemeraatlas",
+    "kind": "explore",
+    "intro": "Line up two historic views of Niagara Falls by hand. Try the suspension bridge and then the rapids.",
+    "aliases": [
+      "stereograph viewer",
+      "Niagara in 3D"
+    ],
+    "related": [
+      "print-proof",
+      "toronto-fire-plates"
+    ],
+    "markers": [
+      "id=\"horizontal\"",
+      "id=\"vertical\""
+    ]
+  },
+  {
+    "id": "old-news-oddities",
+    "name": "Old News Oddities",
+    "href": "/headlinevault/oldnews-oddities/",
+    "parent": "headlinevault",
+    "kind": "stories",
+    "intro": "Follow reports of sea serpents and mystery airships back to the newspaper pages that printed them.",
+    "aliases": [
+      "newspaper oddities",
+      "sea serpents",
+      "historical headlines"
+    ],
+    "related": [
+      "stamp-shelf",
+      "toronto-fire-plates"
+    ],
+    "markers": [
+      "id=\"searchForm\"",
+      "id=\"loadShared\""
+    ]
+  },
+  {
+    "id": "channel-compass",
+    "name": "Channel Compass",
+    "href": "/spectrum-explorer/channel-compass/",
+    "parent": "spectrum-explorer",
+    "kind": "maps",
+    "intro": "Turn the antenna dial to a local broadcast tower. Compare its bearing and physical TV channel with the next tower.",
+    "aliases": [
+      "TV antenna direction",
+      "over the air television"
+    ],
+    "related": [
+      "old-web-explorer",
+      "same-sky"
+    ],
+    "markers": [
+      "id=\"ac-align\"",
+      "id=\"ac-station\""
+    ]
+  },
+  {
+    "id": "meal-receipt",
+    "name": "Meal Receipt",
+    "href": "/priceatlas/mealreceipt/",
+    "parent": "priceatlas",
+    "kind": "tools",
+    "intro": "Add another serving to dinner. See when one more bowl tips your shopping list into a second package.",
+    "aliases": [
+      "dinner cost",
+      "price per serving"
+    ],
+    "related": [
+      "receipt-time-machine",
+      "maple-label-quiz"
+    ],
+    "markers": [
+      "id=\"portions\"",
+      "id=\"lines\""
+    ]
+  },
+  {
+    "id": "find-transit",
+    "name": "Find This Planet",
+    "href": "/planetpapers/find-transit/",
+    "parent": "planetpapers",
+    "kind": "play",
+    "intro": "Mark a dip in actual Kepler observations, predict when the planet will cross again and check the next light curve.",
+    "aliases": [
+      "find a transit",
+      "spot an exoplanet"
+    ],
+    "related": [
+      "planet-years",
+      "same-sky"
+    ],
+    "markers": [
+      "id=\"first-step\"",
+      "id=\"second-step\""
+    ]
+  },
+  {
+    "id": "print-proof",
+    "name": "Print Proof",
+    "href": "/photolab/printproof/",
+    "parent": "photolab",
+    "kind": "make",
+    "intro": "Print a test image, measure the missing edges and add just enough padding to protect your next photo.",
+    "aliases": [
+      "photo crop test",
+      "print border calculator"
+    ],
+    "related": [
+      "stamp-tray",
+      "stereo-desk"
+    ],
+    "markers": [
+      "id=\"edges\"",
+      "id=\"pad\""
+    ]
+  },
+  {
+    "id": "maple-label-quiz",
+    "name": "Maple Label Quiz",
+    "href": "/maplelabel/records/label-quiz/",
+    "parent": "maplelabel",
+    "kind": "play",
+    "intro": "Pick two familiar products. Can you tell where the ingredients came from and where each one was made?",
+    "aliases": [
+      "Canadian label quiz",
+      "product origin game"
+    ],
+    "related": [
+      "same-plant",
+      "meal-receipt"
+    ],
+    "markers": [
+      "id=\"ketchup\"",
+      "id=\"drinks\""
+    ]
+  },
+  {
+    "id": "seabus-clock",
+    "name": "SeaBus Clock",
+    "href": "/ferrycountss/seabusclock/",
+    "parent": "ferrycountss",
+    "kind": "tools",
+    "intro": "Miss a sailing at Lonsdale Quay and check the wait for the next one. Compare the busiest hours in each direction.",
+    "aliases": [
+      "Vancouver ferry times",
+      "SeaBus schedule"
+    ],
+    "related": [
+      "one-more-minute",
+      "peak-atlas"
+    ],
+    "markers": [
+      "id=\"seabus-profile\"",
+      "id=\"splot\""
+    ]
+  },
+  {
+    "id": "deep-climate",
+    "name": "Deep Climate",
+    "href": "/datadrawer/deep-climate/",
+    "parent": "datadrawer",
+    "kind": "stories",
+    "intro": "Compare two moments in 800,000 years of Antarctic ice. Check temperature and carbon dioxide side by side.",
+    "aliases": [
+      "ice core time machine",
+      "Antarctic climate"
+    ],
+    "related": [
+      "weather-loom",
+      "yearbook"
+    ],
+    "markers": [
+      "id=\"modern-plot\"",
+      "id=\"readings\""
+    ]
+  },
+  {
+    "id": "crater-compare",
+    "name": "Crater Compare",
+    "href": "/cratershelf/compare/",
+    "parent": "cratershelf",
+    "kind": "explore",
+    "intro": "Put Sudbury and Manicouagan on the same scale. How much bigger is the circular area when the width doubles?",
+    "aliases": [
+      "craters to scale",
+      "impact crater sizes"
+    ],
+    "related": [
+      "planet-years",
+      "deep-climate"
+    ],
+    "markers": [
+      "id=\"familiar\"",
+      "id=\"ranking\""
+    ]
+  },
+  {
+    "id": "same-plant",
+    "name": "Same Plant?",
+    "href": "/maplelabel/same-plant/",
+    "parent": "maplelabel",
+    "kind": "tools",
+    "intro": "Compare inspection numbers on two Canadian meat packages to see which processing establishments they point to.",
+    "aliases": [
+      "meat inspection numbers",
+      "compare processing plants"
+    ],
+    "related": [
+      "maple-label-quiz",
+      "notice-garage"
+    ],
+    "markers": [
+      "id=\"compare-marks\"",
+      "id=\"mark-A\""
+    ]
+  },
+  {
+    "id": "weather-loom",
+    "name": "Weather Loom",
+    "href": "/weatherarchive/weather-loom/",
+    "parent": "weatherarchive",
+    "kind": "explore",
+    "intro": "Read 25 Halifax winters one row at a time. Switch from temperature to snow depth for the six weeks after Groundhog Day.",
+    "aliases": [
+      "Halifax snow quilt",
+      "Groundhog Day weather"
+    ],
+    "related": [
+      "yarn-weather",
+      "climate-twins"
+    ],
+    "markers": [
+      "id=\"wl-title\"",
+      "id=\"wl-load\""
+    ]
+  },
+  {
+    "id": "notice-garage",
+    "name": "Notice Garage",
+    "href": "/recallradar/noticegarage/",
+    "parent": "recallradar",
+    "kind": "tools",
+    "intro": "Park two model years of the same car side by side. See which Canadian recall notices they share.",
+    "aliases": [
+      "vehicle recall comparison",
+      "compare car model years"
+    ],
+    "related": [
+      "same-plant",
+      "yearbook"
+    ],
+    "markers": [
+      "id=\"notices\"",
+      "id=\"make\""
+    ]
+  },
+  {
+    "id": "planet-years",
+    "name": "Planet Years",
+    "href": "/sciencearcade/planet-years/",
+    "parent": "sciencearcade",
+    "kind": "explore",
+    "intro": "Enter an age in Earth years. Count how many birthdays you’d have celebrated on each of the eight planets.",
+    "aliases": [
+      "age on other planets",
+      "planet years"
+    ],
+    "related": [
+      "find-transit",
+      "crater-compare"
+    ],
+    "markers": [
+      "id=\"orbit\"",
+      "id=\"planets\""
+    ]
+  },
+  {
+    "id": "lab-next-door",
+    "name": "Lab Next Door",
+    "href": "/sciencearcade/labnextdoor/",
+    "parent": "sciencearcade",
+    "kind": "stories",
+    "intro": "Try a measurement with a Canadian research instrument. Follow it to the facility, a study or a visitor programme.",
+    "aliases": [
+      "Canadian experiments",
+      "visit a science lab"
+    ],
+    "related": [
+      "chirp-room",
+      "find-transit"
+    ],
+    "markers": [
+      "id=\"experiment\"",
+      "id=\"capture\""
+    ]
+  },
+  {
+    "id": "peak-atlas",
+    "name": "Bus Peak Atlas",
+    "href": "/routemirror/records/peak-atlas/",
+    "parent": "routemirror",
+    "kind": "maps",
+    "intro": "Pick a Metro Vancouver bus route and compare crowding in both directions during the morning and afternoon peaks.",
+    "aliases": [
+      "peak load atlas",
+      "Vancouver bus crowding"
+    ],
+    "related": [
+      "seabus-clock",
+      "one-more-minute"
+    ],
+    "markers": [
+      "id=\"atlas-year\"",
+      "id=\"map-dots\""
+    ]
+  },
+  {
+    "id": "unreleased-worlds",
+    "name": "Unreleased Worlds Index",
+    "href": "/screencredits/unreleased/",
+    "parent": "screencredits",
+    "kind": "stories",
+    "intro": "Trace a game through Canada Media Fund records. Start with the example and see why one title can appear in several years.",
+    "aliases": [
+      "funded games",
+      "CMF project search"
+    ],
+    "related": [
+      "old-web-explorer",
+      "yearbook"
+    ],
+    "markers": [
+      "id=\"header-row\"",
+      "id=\"mapping-fields\""
+    ]
+  },
+  {
+    "id": "yearbook",
+    "name": "Canadian Yearbook",
+    "href": "/datadrawer/yearbook/",
+    "parent": "datadrawer",
+    "kind": "play",
+    "intro": "Compare the year you were born with the year you first went online. Guess the end of a chart before revealing it.",
+    "aliases": [
+      "compare two years",
+      "guess the chart"
+    ],
+    "related": [
+      "life-in-minutes",
+      "date-the-tape"
+    ],
+    "markers": [
+      "id=\"morePairs\"",
+      "id=\"pairs\""
+    ]
+  },
+  {
+    "id": "route-fold",
+    "name": "Route Fold",
+    "href": "/trailglass/route-fold/",
+    "parent": "trailglass",
+    "kind": "make",
+    "intro": "Fold a walk into a six-stop pocket book. Start with a tree hunt in Fort Langley or open a GPX track.",
+    "aliases": [
+      "print a GPX walk",
+      "walking booklet"
+    ],
+    "related": [
+      "climate-twins",
+      "print-proof"
+    ],
+    "markers": [
+      "id=\"gpx\"",
+      "id=\"stops\""
+    ]
+  },
+  {
+    "id": "one-more-minute",
+    "name": "One More Minute",
+    "href": "/halifaxnext/one-more-minute/",
+    "parent": "halifaxnext",
+    "kind": "tools",
+    "intro": "Move your departure a minute at a time. Find the minute that costs you a Halifax ferry connection.",
+    "aliases": [
+      "bus to ferry",
+      "kitchen departure sign"
+    ],
+    "related": [
+      "seabus-clock",
+      "life-in-minutes"
+    ],
+    "markers": [
+      "id=\"walk\"",
+      "id=\"minute\""
+    ]
+  },
+  {
+    "id": "stamp-tray",
+    "name": "Stamp Tray",
+    "href": "/photolab/stamp-tray/",
+    "parent": "photolab",
+    "kind": "make",
+    "intro": "Separate six illustrated stamps, measure their perforations and trace two Langley Prairie postmarks to different offices.",
+    "aliases": [
+      "scan a stamp collection",
+      "perforation gauge"
+    ],
+    "related": [
+      "stamp-shelf",
+      "print-proof"
+    ],
+    "markers": [
+      "id=\"ruler\"",
+      "id=\"sheet\""
+    ]
+  },
+  {
+    "id": "date-the-tape",
+    "name": "Date the Tape",
+    "href": "/decadebox/date-the-tape/",
+    "parent": "decadebox",
+    "kind": "play",
+    "intro": "Use a baseball score, a radio hit and a weather report to date a mystery home movie from 1995.",
+    "aliases": [
+      "VHS mystery",
+      "find a home movie date"
+    ],
+    "related": [
+      "dial-a-day",
+      "yearbook"
+    ],
+    "markers": [
+      "id=\"clues\"",
+      "id=\"opponent\""
+    ]
+  },
+  {
+    "id": "pocket-freenet",
+    "name": "Pocket FreeNet",
+    "href": "/slowweb/pocket-freenet/",
+    "parent": "slowweb",
+    "kind": "make",
+    "intro": "Squeeze a weather report, four ferry departures and a 1995 song into a 500-byte homepage. Save it or try it at dial-up speed.",
+    "aliases": [
+      "tiny homepage",
+      "offline bulletin"
+    ],
+    "related": [
+      "old-web-explorer",
+      "one-more-minute"
+    ],
+    "markers": [
+      "id=\"city\"",
+      "id=\"budget\""
+    ]
+  },
+  {
+    "id": "same-sky",
+    "name": "Same Sky",
+    "href": "/satpasses/same-sky/",
+    "parent": "satpasses",
+    "kind": "maps",
+    "intro": "Pick two places and look for a satellite pass you can watch together. See where each person should look.",
+    "aliases": [
+      "joint satellite pass",
+      "watch the ISS together"
+    ],
+    "related": [
+      "channel-compass",
+      "find-transit"
+    ],
+    "markers": [
+      "id=\"overlap\"",
+      "id=\"object\""
+    ]
+  },
+  {
+    "id": "away-watts",
+    "name": "Away Watts",
+    "href": "/tariffbench/away-watts/",
+    "parent": "tariffbench",
+    "kind": "tools",
+    "intro": "Investigate a 2 a.m. jump in simulated electricity use. Compare nights with similar temperatures or open your own meter file.",
+    "aliases": [
+      "compare power usage",
+      "overnight electricity"
+    ],
+    "related": [
+      "hum-hunt",
+      "climate-twins"
+    ],
+    "markers": [
+      "id=\"step\"",
+      "id=\"bars\""
+    ]
+  },
+  {
+    "id": "yarn-weather",
+    "name": "Yarn Weather",
+    "href": "/weatherarchive/yarn-weather/",
+    "parent": "weatherarchive",
+    "kind": "make",
+    "intro": "Turn a year of temperatures into a blanket. Change the colour bands until the pattern fits your yarn supply.",
+    "aliases": [
+      "temperature blanket pattern",
+      "weather knitting"
+    ],
+    "related": [
+      "weather-loom",
+      "route-fold"
+    ],
+    "markers": [
+      "id=\"initial\"",
+      "id=\"fitted\""
+    ]
+  },
+  {
+    "id": "dial-a-day",
+    "name": "Dial a Day",
+    "href": "/decadebox/dial-a-day/",
+    "parent": "decadebox",
+    "kind": "stories",
+    "intro": "Dial a date in 1995 on a rotary phone. Hear the weather, the number one song and the ball scores.",
+    "aliases": [
+      "1995 telephone",
+      "rotary phone time machine"
+    ],
+    "related": [
+      "date-the-tape",
+      "pocket-freenet"
+    ],
+    "markers": [
+      "id=\"digits\"",
+      "id=\"dial\""
+    ]
+  },
+  {
+    "id": "hum-hunt",
+    "name": "Hum Hunt",
+    "href": "/blinklog/hum/",
+    "parent": "blinklog",
+    "kind": "tools",
+    "intro": "Hear five bursts of a repeating hum and predict the next one. Try a recording from your own room.",
+    "aliases": [
+      "identify a repeating noise",
+      "appliance cycle"
+    ],
+    "related": [
+      "away-watts",
+      "chirp-room"
+    ],
+    "markers": [
+      "id=\"rise\"",
+      "id=\"band\""
+    ]
+  }
+]

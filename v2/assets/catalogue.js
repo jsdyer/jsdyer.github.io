@@ -4,7 +4,7 @@
   const search = document.getElementById("tool-search");
   if (!dir || !search) return;
 
-  const { topics, tools } = JSON.parse(dir.querySelector("#directory-data").textContent);
+  const { topics, tools, experiences, kinds } = JSON.parse(dir.querySelector("#directory-data").textContent);
   const list = dir.querySelector("#directory-results");
   const status = dir.querySelector("#directory-status");
   const subject = dir.querySelector("#directory-topic");
@@ -15,6 +15,8 @@
   const reset = dir.querySelector("#directory-reset");
   const directorySearch = dir.querySelector("#directory-query");
   const modeButtons = [...dir.querySelectorAll("[data-mode]")];
+  const activityPicks = dir.querySelector(".dir-picks");
+  if (!experiences.length) dir.querySelector('[data-mode="experiences"]').hidden = true;
   // Keep the masthead usable from any part of this long page.
   const mast = search.closest(".mast");
   const hotkey = mast.querySelector("kbd");
@@ -50,13 +52,25 @@
   const size = dir.querySelector("#directory-size");
   const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLocaleLowerCase("en-CA")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
-  const entries = tools.map((tool, order) => {
+  const byId = new Map(tools.map(tool => [tool.id, tool]));
+  const activities = experiences.map(row => {
+    const parent = byId.get(row.parent);
+    return {...row, url: row.href, browser: true, topic: parent?.topic || "media",
+      task: row.intro, tags: ["experiences", kinds[row.kind], row.parent, parent?.name,
+        row.id.replaceAll("-", "")].join(" ")};
+  });
+  const entries = [...tools, ...activities].map((tool, order) => {
     const name = clean(tool.name);
     const task = clean(tool.task);
     const terms = clean([tool.id, ...(tool.aliases || []), tool.tags, topics[tool.topic], tool.description, tool.intro,
       tool.install_name || "", tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
     return {tool, order, name, task, aliases: (tool.aliases || []).map(clean), id: clean(tool.id), haystack: [name, task, terms].join(" ")};
   });
+  // Preserve the server's opening four. Interleave activities A–Z from there,
+  // keeping their editorial order when browsing just the Experiences filter.
+  const featured = list.childElementCount;
+  const mixed = entries.slice(0, featured).concat(entries.slice(featured)
+    .sort((a,b) => a.name.localeCompare(b.name, "en-CA")));
   let mode = "all", page = 1;
 
   function element(tag, text, className) {
@@ -112,21 +126,48 @@
     anchor.href = url;
     return anchor;
   }
-  function card({tool}, terms) {
+  function icon(tool, installView) {
+    if (tool.kind) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      const use = document.createElementNS(ns, "use");
+      svg.classList.add("dir-mark", "dir-activity");
+      svg.setAttribute("viewBox", "0 0 32 32");
+      use.setAttribute("href", "/assets/experience-marks.svg#" + tool.id);
+      svg.append(use);
+      return svg;
+    }
+    const mark = element("span", "", "dir-mark");
+    if (installView) mark.dataset.finderKind = "install";
+    else mark.dataset.toolId = tool.id;
+    return mark;
+  }
+  function card({tool}, terms, shown) {
     const installView = mode === "install" || !tool.browser;
     const item = element("li", "", "dir-card");
     const category = element("span", topics[tool.topic], "dir-topic");
     if (installView) category.append(document.createTextNode(" · Install yourself"));
+    if (tool.kind) category.prepend(element("span", "Experience", "dir-badge"), " ");
     const title = element("h3");
     const destination = link(installView && tool.install_name || tool.name, installView ? tool.install : tool.url);
-    const mark = element("span", "", "dir-mark");
+    const mark = icon(tool, installView);
     mark.setAttribute("aria-hidden", "true");
-    if (installView) mark.dataset.finderKind = "install";
-    else mark.dataset.toolId = tool.id;
     destination.prepend(mark);
     title.append(destination);
     const intro = installView && tool.install_name ? "Optional companion for " + tool.name + "." : tool.intro;
     item.append(category, title, element("p", intro));
+    if (tool.kind) {
+      const more = element("div", "", "dir-more");
+      const parent = byId.get(tool.parent);
+      if (parent) {
+        const source = element("span", "From ");
+        source.append(link(parent.name, parent.url));
+        more.append(source);
+      }
+      more.append(link(kinds[tool.kind] + " →", "/explore/#" + tool.kind));
+      item.append(more);
+      return item;
+    }
     const stamp = (installView ? tool.updated?.slice(0, 1) : tool.updated || [])?.filter(Boolean).join(" · ");
     if (stamp) {
       const line = element("small", "", "update-line");
@@ -138,7 +179,7 @@
       const example = tool.examples.map(([label, url]) => ({label, url,
         hits: terms.filter(term => clean(label).includes(term)).length
       })).sort((a,b) => b.hits - a.hits)[0];
-      if (example.hits) {
+      if (example.hits && !shown.has(example.url)) {
         const detail = element("div", "", "dir-example");
         detail.append(link(example.label, example.url));
         item.append(detail);
@@ -175,10 +216,12 @@
     const phrase = clean(search.value);
     const words = phrase ? phrase.split(" ") : [];
     const condensed = phrase.replaceAll(" ", "");
-    const matches = entries.filter(entry => {
+    const source = mode === "experiences" ? entries : mixed;
+    const matches = source.filter(entry => {
       const t = entry.tool;
       return (!subject.value || t.topic === subject.value)
         && (mode !== "install" || t.install) && (mode !== "browser" || t.browser)
+        && (mode !== "experiences" || t.kind)
         && words.every(w => entry.haystack.includes(w));
     });
     if (words.length) {
@@ -194,14 +237,17 @@
     const pages = Math.ceil(matches.length / pageSize);
     page = Math.min(Math.max(1, page), Math.max(1, pages));
     const start = (page-1) * pageSize;
-    list.replaceChildren(...matches.slice(start,start+pageSize).map(e => card(e, words)));
+    const slice = matches.slice(start,start+pageSize);
+    const shown = new Set(slice.filter(e => e.tool.kind).map(e => new URL(e.tool.url, "https://coolcode.ca").href));
+    list.replaceChildren(...slice.map(e => card(e, words, shown)));
     list.hidden = !matches.length;
     dir.querySelector("#directory-empty").hidden = Boolean(matches.length);
-    const count = matches.length.toLocaleString("en-CA");
-    status.textContent = matches.length
-      ? `Showing ${start+1}–${Math.min(start+pageSize,matches.length)} of ${count} ${matches.length===1?"tool":"tools"}`
-      : "0 tools";
+    const noun = mode === "experiences" ? "experience" : mode === "install" ? "installation" : "result";
+    const count = matches.length.toLocaleString("en-CA") + " " + noun + (matches.length === 1 ? "" : "s");
+    status.textContent = matches.length > 1
+      ? `Showing ${start+1}–${Math.min(start+pageSize,matches.length)} of ${count}` : count;
     reset.hidden = !(search.value || subject.value || mode !== "all");
+    if (activityPicks) activityPicks.hidden = !reset.hidden || page !== 1;
     for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     pager.hidden = pages < 2;
     previous.disabled = page === 1;
@@ -211,6 +257,7 @@
     }
     pageSelect.value = String(page);
     dir.querySelector("#directory-total-pages").textContent = "of " + pages;
+    dir.dispatchEvent(new Event("coolcode:directory-results"));
   }
 
   for (const field of [search, directorySearch]) {

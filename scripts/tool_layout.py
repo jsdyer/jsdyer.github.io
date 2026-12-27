@@ -275,8 +275,17 @@ def canadian_examples(path, names, rows):
     return json.dumps(examples, ensure_ascii=False, separators=(",", ":"))
 
 
+def experience_navigation(rows, labels):
+    """Keep just the public titles and paths, indexing the parent and related links."""
+    positions = {row["id"]: i for i, row in enumerate(rows)}
+    packed = [[row["href"], row["name"], labels.index(row["parent"]) if row["parent"] else None,
+               *(positions[key] for key in row["related"])] for row in rows]
+    return json.dumps(packed, ensure_ascii=False, separators=(",", ":"))
+
+
 def write_finder(stage, root, tools, home_sections):
     """Attach navigation independently of page counting and fact preferences."""
+    import experiences
     from tool_finder import write_index
 
     assets = stage / "assets"
@@ -308,7 +317,7 @@ def write_finder(stage, root, tools, home_sections):
     names.update({section: "Explore" for section in sorted(home_sections)})
     names.update({"feed": "The Feed", "places": "PlaceFile", "sources": "SourceWatch", "about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
-                  "ask": "Ask", "connections": "Connections", "updates": "Updates",
+                  "ask": "Ask", "connections": "Connections", "updates": "Updates", "explore": "Explore",
                   "v1": "Classic directory", "news": "Site News", "crawl-study": "Crawl study"})
     for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
         names.pop(key, None)
@@ -323,6 +332,8 @@ def write_finder(stage, root, tools, home_sections):
     index = (assets / "tool-finder.json").read_text()
     examples = canadian_examples(root / "data/finder-canada.json", labels, json.loads(index))
     navigation = navigation.replace("/*CANADA*/null", examples)
+    activities = experience_navigation(experiences.read(root), labels)
+    navigation = navigation.replace("/*EXPERIENCES*/[]", activities)
     # Resolve numeric offsets against the original browser catalogue order,
     # even when a tool opts out of showing navigation on its own pages.
     navigation = navigation.replace("/*PICKS*/null", json.dumps(picks, separators=(",", ":")))

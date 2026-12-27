@@ -7,6 +7,8 @@ each tool. See [our commitments](https://coolcode.ca/about/#our-commitments).
 
 [Catalogue API](https://coolcode.ca/api/) · [Try WebMCP](https://coolcode.ca/api/#webmcp) · [Download the public tool index](https://coolcode.ca/api/v1/tools.json) · [Use CoolCode in Claude Code](services/catalogue-mcp/README.md)
 
+[Explore CoolCode](https://coolcode.ca/explore/) brings together hands-on activities from the existing projects and topic guides. [How to add an experience](docs/explore.md) · [Public activity index](https://coolcode.ca/explore/index.json)
+
 [The Feed](https://coolcode.ca/feed/) mixes the catalogue, public Data Drawer charts, visual previews, experiments, credited NASA images, facts and dated updates. See [how the feed is built and extended](docs/site-feed.md).
 
 This repository contains the homepage, several browser tools, and the installable

@@ -108,7 +108,7 @@
           <kbd aria-hidden="true" hidden>Ctrl K</kbd>
           <button type="submit">Search</button>
         </div>
-        <p id="search-hint" class="dir-visually-hidden">Search tools, examples, visuals, facts, Field Notes and community listings. Use the arrow keys to choose a suggestion or press Search to filter the directory.</p>
+        <p id="search-hint" class="dir-visually-hidden">Search tools, experiences, examples, visuals, facts, Field Notes and community listings. Use the arrow keys to choose a suggestion or press Search to filter the directory.</p>
       </form>
       <a class="project-git" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool" aria-label="Browse CoolCode.ca source code on GitHub"><span aria-hidden="true">&lt;/&gt;</span><b>GitHub ↗</b></a>
       <nav aria-label="Main navigation">
@@ -120,6 +120,7 @@
           <summary>More</summary>
           <div class="nav-panel">
             <div><strong>Explore</strong>
+              <a href="/explore/">Browse experiences</a>
               <a href="#visual-tools" class="narrow-link">Visual tools</a>
               <a href="#latest">Latest in the data</a>
               <a href="/places/">Look up a place</a><a href="#data-drawer">Shuffle historical charts</a>
@@ -348,35 +349,37 @@
       {{CHRISTMAS_STRIP}}
       <div id="workbench"></div>
       <section id="directory" class="dir" aria-labelledby="directory-heading">
-  <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
-    <button type="button" data-print="directory">Print these tools</button>
-    <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
+  <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Explore CoolCode</h2>
+    <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{RESULT_COUNT}} results</p>
+    <button type="button" id="directory-reset" class="dir-reset" hidden>Clear filters</button>
+    <button type="button" data-print="directory">Print results</button>
   </div>
   <div class="dir-controls" id="directory-controls" hidden>
-    <label class="dir-query"><span class="dir-visually-hidden">Search the directory</span><input id="directory-query" type="search" placeholder="Search the directory" autocomplete="off"></label>
-    <div class="dir-mode" role="group" aria-label="How to use the tool">
-      <button type="button" data-mode="all" aria-pressed="true">All tools</button>
+    <label class="dir-query"><span class="dir-visually-hidden">Search tools and experiences</span><input id="directory-query" type="search" placeholder="Search tools &amp; experiences" autocomplete="off"></label>
+    <div class="dir-mode" role="group" aria-label="Filter results by how to use them">
+      <button type="button" data-mode="all" aria-pressed="true">All</button>
       <button type="button" data-mode="browser" aria-pressed="false">In browser</button>
+      <button type="button" data-mode="experiences" aria-pressed="false">Experiences</button>
       <button type="button" data-mode="install" aria-pressed="false">Install yourself</button>
     </div>
     <label class="dir-select"> <span class="dir-visually-hidden">Filter by subject</span>
       <select id="directory-topic"><option value="">All subjects</option>{{TOPICS}}</select>
     </label>
-    <label class="dir-select dir-size"><span class="dir-visually-hidden">Tools per page</span>
+    <label class="dir-select dir-size"><span class="dir-visually-hidden">Results per page</span>
       <select id="directory-size"><option value="4">4 per page</option><option value="12">12 per page</option><option value="24">24 per page</option><option value="48">48 per page</option></select>
     </label>
-    <button type="button" id="directory-reset" class="dir-reset" hidden>Clear filters</button>
   </div>
-  <ul id="directory-results" class="dir-results" tabindex="-1" aria-label="Tool results">{{INITIAL}}</ul>
-  <p id="directory-empty" class="dir-empty" hidden>No matching tools. Try a broader search or clear the filters.</p>
-  <nav class="dir-pager" id="directory-pager" aria-label="Tool directory pages" hidden>
+  {{EXPERIENCE_PICKS}}
+  <ul id="directory-results" class="dir-results" tabindex="-1" aria-label="Directory results">{{INITIAL}}</ul>
+  <p id="directory-empty" class="dir-empty" hidden>No matches. Try a broader search or clear the filters.</p>
+  <nav class="dir-pager" id="directory-pager" aria-label="Directory pages" hidden>
     <button type="button" id="directory-prev">Previous</button>
     <label>Page <select id="directory-page" aria-label="Go to results page"></select> <span id="directory-total-pages"></span></label>
     <button type="button" id="directory-next">Next</button>
   </nav>
   <section id="discovery" data-index="./assets/{{DISCOVERY_INDEX}}" aria-label="More matches across CoolCode" data-no-print hidden></section>
   <nav id="browser-tools" class="guide-links" aria-label="Ways to explore the catalogue">
-    <a href="/site-map/#map-activities">Activities inside tools</a> <a href="/site-map/#map-guides">Explorers and guides</a>
+    <a href="/explore/">Browse experiences</a> <a href="/site-map/#map-guides">Explorers and guides</a>
     <a href="/v1/#workbench">Full list in V1</a> <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
   </nav>
   <details class="topic-guides">

@@ -191,6 +191,15 @@ def check_admin_traffic(browser, url):
         page.get_by_text("No external checks recorded yet.").wait_for()
         assert "Passed" in page.locator("#service-results").inner_text()
         page.locator("#scheduled-checks").get_by_text("Failed sample", exact=True).wait_for()
+        # The older sample fixture predates Explore. Every page should still
+        # have a link, grouped by kind and waiting for its first current check.
+        import json
+        from pathlib import Path
+        activities = json.loads((Path(__file__).resolve().parents[1] / 'data/experiences.json').read_text())
+        pages = page.locator('#page-checks')
+        expect(pages.locator('li.pending')).to_have_count(len(activities))
+        expect(pages.locator('details')).to_have_count(len({a['kind'] for a in activities}))
+        assert sorted(pages.locator('li a').evaluate_all('links=>links.map(a=>a.getAttribute("href"))')) == sorted(a['href'] for a in activities)
         scheduled = page.locator("#scheduled-checks")
         assert "Overdue" in scheduled.inner_text() and "1 of 2 checks failed" in scheduled.inner_text()
         assert "HTTP 502" in scheduled.inner_text() and "Failed sample" in scheduled.inner_text()
@@ -406,7 +415,6 @@ def check_admin_traffic(browser, url):
         check_periods(page)
         # Publishing uses the same session. GitHub can decline writes for a read-only key.
         import base64
-        from pathlib import Path
         config = (Path(__file__).resolve().parents[1] / "data/featured.json").read_bytes()
         writes = []
 

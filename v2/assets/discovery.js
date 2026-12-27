@@ -48,8 +48,10 @@
     const words = phrase.split(" ");
     const grid = node("div");
     const counts = [];
+    const visible = new Set([...document.querySelectorAll("#directory-results h3 a")]
+      .map(link => link.getAttribute("href")));
     for (const [key, label] of Object.entries(groups)) {
-      const matches = index[key].filter(row => words.every(word => row.text.includes(word)))
+      const matches = index[key].filter(row => !visible.has(row.url) && words.every(word => row.text.includes(word)))
         .sort((a, b) => Number(b.name.includes(phrase)) - Number(a.name.includes(phrase)));
       if (!matches.length) continue;
       counts.push(label + " (" + matches.length + ")");
@@ -69,7 +71,7 @@
     const go = node("a", counts.join(" · "));
     go.href = "#discovery";
     jump.append("Also found in ", go);
-    const back = node("a", "Back to the tool search");
+    const back = node("a", "Back to search");
     back.href = "#directory-query";
     panel.tabIndex = -1;
     panel.append(node("h3", "Elsewhere on CoolCode"), grid, back);
@@ -97,10 +99,7 @@
     render();
   }
 
-  // catalogue.js synchronizes both fields and clears them before these listeners run.
-  for (const field of [search, document.querySelector("#directory-query")]) {
-    field.addEventListener("input", render);
-  }
-  document.querySelector("#directory-reset").addEventListener("click", render);
+  // A matching example can become a first-class result as filters or pages change.
+  document.querySelector("#directory").addEventListener("coolcode:directory-results", render);
   render();
 })();

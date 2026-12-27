@@ -28,6 +28,7 @@ import interactive_canada
 import visual_gallery
 import site_feed
 import update_display
+import experiences
 from measurement import record_owner, unlisted_tools, with_sections
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -592,6 +593,7 @@ def quiz_round(item, destination, number, key):
 def write_topics(stage, tools, root):
     tools = with_sections(tools)
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
+    activities = {e["id"]: e for e in experiences.read(root)}
     previews = {}
     if any("preview" in t for topic in topics.values() for t in topic["tasks"]):
         gallery = json.loads((root / "data/visual-gallery.json").read_text(encoding="utf-8"))
@@ -699,6 +701,10 @@ def write_topics(stage, tools, root):
             layout = layout.replace("{{GIFT_TAGS}}", tags)
         content = layout.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
         content = content.replace("{{ROUTE}}", route).replace("{{TASKS}}", "\n".join(entries))
+        selected = topic.get("experiences", [])
+        require(len(selected) == len(set(selected)) and set(selected) <= activities.keys(),
+                f"{slug}: use distinct, registered Explore activities")
+        content = content.replace("{{ACTIVITIES}}", experiences.guide_links([activities[k] for k in selected]))
         content = content.replace("{{TOPIC_SCHEMA}}", topic_schema(route, topic["title"], topic["intro"], links))
         directory = stage / route.strip("/")
         directory.mkdir(parents=True)
@@ -732,6 +738,7 @@ def write_topics(stage, tools, root):
     intro = "Pick a subject to start with a question, a worked example and links to the underlying public records."
     links = [(topic["title"], f"/topics/{slug}/") for slug, topic in guides]
     index = template.replace("{{TITLE}}", title).replace("{{ROUTE}}", "/topics/")
+    index = index.replace("{{ACTIVITIES}}", "")
     index = index.replace("{{INTRO}}", intro).replace("{{TOPIC_SCHEMA}}", topic_schema("/topics/", title, intro, links))
     index = index.replace("{{TASKS}}", "\n".join(entries)).replace('class="wrap"', 'class="wrap topic-index"')
     index = index.replace('</p></header>', '</p>' + search + '</header>')
@@ -769,7 +776,7 @@ def write_search_files(stage, tools, gallery=None):
         routes.add("/about/")
     if (stage / "crawl-study/index.html").is_file():
         routes.update(crawl_study.sitemap_routes())
-    for section in ("feed", "places", "sources", "api", "v1", "ask", "datasets", "directory", "results", "updates"):
+    for section in ("explore", "feed", "places", "sources", "api", "v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -932,6 +939,7 @@ def build(root=ROOT):
         home_sections = write_home_preview(stage, root, categories, tools)
         connections.write_connections(stage, root, tools)
         write_topics(stage, tools, root)
+        experiences.build(stage, root, tools)
         interactive_canada.build(stage, root, tools)
         update_display.write_updates(stage, root, tools)
         site_feed.write_feed(stage, root, tools, categories)

@@ -1368,6 +1368,10 @@
         "label": "Why are there two energy ratings for the Frigidaire FFHT1820V family?",
         "help": "Match the ice maker and certification ID to the right listing. Compare the cost of 368 and 452 kWh a year at your own electricity price."
       }
+    ],
+    "experiences": [
+      "receipt-time-machine",
+      "meal-receipt"
     ]
   },
   "canadian-business-research": {
@@ -2517,6 +2521,11 @@
         "label": "Has Beaver Lake been open for skating over the holidays?",
         "help": "Compare Christmas and New Year’s reports at Mount Royal’s refrigerated rink. A missing report stays separate from a closure."
       }
+    ],
+    "experiences": [
+      "climate-twins",
+      "weather-loom",
+      "deep-climate"
     ]
   },
   "impact-craters-and-asteroids": {
@@ -3248,6 +3257,10 @@
         "help": "Open the 1987 entry for .ca and compare it with .com. Check which event each source dates.",
         "selection": "#left=ca&right=com&year=1987&view=wave"
       }
+    ],
+    "experiences": [
+      "old-web-explorer",
+      "pocket-freenet"
     ]
   },
   "canadian-observatories-and-stars": {
@@ -3393,6 +3406,10 @@
         "label": "How much difference did the size of a page make?",
         "help": "Pick the Halifax postcard and a 14.4K modem. Time the transfer, then try Yellowknife at the same speed. These are simulated pages."
       }
+    ],
+    "experiences": [
+      "dial-a-day",
+      "date-the-tape"
     ]
   },
   "canadian-cinema-history": {
@@ -3450,6 +3467,10 @@
         "help": "In the 5 V indicator example, compare both current estimates for 330 Ω. Select 360 Ω and repeat. Check how the resistor tolerance and the LED voltage enter the calculation.",
         "preview": "circuitbench"
       }
+    ],
+    "experiences": [
+      "channel-compass",
+      "hum-hunt"
     ]
   },
   "canadian-sightings-and-stories": {
@@ -3522,6 +3543,11 @@
         "label": "What information travels with your picture?",
         "help": "Open a digital photo in the Privacy desk. Inspect its metadata, export a clean copy and open the copy again to check which fields remain."
       }
+    ],
+    "experiences": [
+      "print-proof",
+      "stereo-desk",
+      "stamp-tray"
     ]
   },
   "canadian-printable-activities": {
@@ -3557,6 +3583,11 @@
         "help": "Open issue 1997 on Classic. Select the first and last letters of a word in a straight line. Print the puzzle after finding a word, then print the key separately and compare the sheets.",
         "preview": "puzzlepress"
       }
+    ],
+    "experiences": [
+      "route-fold",
+      "yarn-weather",
+      "print-proof"
     ]
   },
   "canadian-street-history": {
@@ -3623,6 +3654,10 @@
         "preview": "torontofireplates",
         "example": "torontofireplates/results/front-street-rail-yards/"
       }
+    ],
+    "experiences": [
+      "toronto-fire-plates",
+      "stereo-desk"
     ]
   },
   "planning-a-neighbourhood-walk": {
@@ -4041,6 +4076,11 @@
         "selection": "#compare=j2007,j2039",
         "preview": "sparecycles"
       }
+    ],
+    "experiences": [
+      "planet-years",
+      "find-transit",
+      "same-sky"
     ]
   },
   "inside-space-images": {
@@ -4211,6 +4251,11 @@
         "selection": "?view=hours&place=coutts&ay=2019&by=2020&am=2&bm=2&aw=all&bw=all&hour=16",
         "preview": "coutts-february"
       }
+    ],
+    "experiences": [
+      "peak-atlas",
+      "seabus-clock",
+      "one-more-minute"
     ]
   },
   "car-costs-and-recalls": {
@@ -4279,6 +4324,9 @@
         "label": "Would every driver save under Alberta’s new insurance model?",
         "help": "Compare the two 20-year-old passenger profiles, then try the motorcycle examples. Keep the market average separate from an individual estimate."
       }
+    ],
+    "experiences": [
+      "notice-garage"
     ]
   },
   "rent-and-home-energy": {
@@ -4359,6 +4407,10 @@
         "label": "How long is the wait for a first tenancy hearing?",
         "help": "Compare L1 and L9 applications in the same quarter. Read the order counts separately because one dispute may produce several published records."
       }
+    ],
+    "experiences": [
+      "away-watts",
+      "hum-hunt"
     ]
   },
   "food-shopping-and-inspections": {
@@ -4418,6 +4470,10 @@
         "preview": "iqaluit-eggs",
         "fact": "basket-eggs"
       }
+    ],
+    "experiences": [
+      "same-plant",
+      "maple-label-quiz"
     ]
   },
   "health-and-workplace-records": {
@@ -4512,6 +4568,10 @@
         "label": "Did sawmills produce more than they shipped?",
         "help": "Choose British Columbia and compare September with the same month a year earlier. Stocks measure lumber on hand. Production and shipments measure flows during a month."
       }
+    ],
+    "experiences": [
+      "life-in-minutes",
+      "yearbook"
     ]
   },
   "corporate-ownership-and-disclosures": {
@@ -5451,6 +5511,10 @@
         "help": "Select the Sicilian Defense and count wins, draws and losses. Open one game to replay its moves. Use Habits to compare the same opening with White and Black.",
         "preview": "openingdiary"
       }
+    ],
+    "experiences": [
+      "stamp-shelf",
+      "stamp-tray"
     ]
   },
   "collections-and-cultural-history": {
@@ -5476,6 +5540,10 @@
         "preview": "unreleased",
         "example": "unreleased/"
       }
+    ],
+    "experiences": [
+      "old-news-oddities",
+      "unreleased-worlds"
     ]
   },
   "experiments-and-discovery": {
@@ -5526,6 +5594,11 @@
         "help": "Compare the bars on either side of 3.00 GeV/c² for muon pairs with opposite charges. Try the same two bars with matching charges. Does the spike survive?",
         "preview": "masspeaks"
       }
+    ],
+    "experiences": [
+      "lab-next-door",
+      "chirp-room",
+      "crater-compare"
     ]
   },
   "canadian-jobs-and-pay": {

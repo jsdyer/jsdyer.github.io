@@ -75,11 +75,11 @@ GitHub can keep a manual run queued for days with zero jobs, even after the same
 
 The report records those IDs in `superseded_empty_queue_ids` when evaluating recovery. No run is cancelled, deleted or counted as a success. Other active work still blocks dispatch. Normal cooldowns, dispatch limits and publication checks apply.
 
-## Ten project pages in the hourly report
+## Explore pages in the hourly report
 
-The same service monitor now also covers `away-watts`, `one-more-minute`, `stamp-tray`, `route-fold` and `pocket-freenet`. The [27 samples](../../docs/external-checks.md#ten-project-pages) include ten project pages with distinct histories under nine parent IDs. The observer replays a separate phone and desktop task for each parent. All checks use existing workflow permissions and targets. A failure on one page does not warrant a separate dispatch per page.
+At minute 37 each hour GitHub schedules `service-monitor.yml` under the existing `jsdyer/jsdyer.github.io` target. The [53 samples](../../docs/external-checks.md#explore-activities-and-directory) include all 35 activities in [the Explore catalogue](../../data/experiences.json) and the directory. The ten original project checks keep their IDs, module checks and controls. Each page has a separate streak, including pages that share a tool and Old Web Explorer, a topic guide. This adds no pageview IDs.
 
-The first December 26 update added five [page checks](../../docs/external-checks.md#ten-project-pages) under the existing `jsdyer/jsdyer.github.io` target for `service-monitor.yml`. At minute 37 of each hour GitHub schedules a check of the public HTML for `hum-hunt`, `yarn-weather`, `same-sky`, `date-the-tape` and `dial-a-day`. Changes to the check definitions on main and manual workflow runs also trigger it.
+A first push can run beside Pages publication. It checks the already published activities and leaves `explore-index` for the first hourly or manual sample. After that sample, relevant pushes check the directory too. Verify its ID and the activity IDs in the public report, since a successful workflow alone cannot confirm membership.
 
 On each pass that includes the monitor, the watchdog reads the [public report](https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json). Compare its `run_id` and `checked_at` with the private `service_checks` summary. A failed page appears by check ID even when its parent or another page in that project succeeds. A failed sample can coexist with a successful execution heartbeat. Use [Admin → Service status](https://coolcode.ca/admin/#services) for the page links and full history.
 
