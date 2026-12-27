@@ -80,6 +80,25 @@ class Connections(unittest.TestCase):
             for path in ('care-types/', 'inspections/ns-care-wllg/', 'communities/'):
                 self.assertEqual(health.count(f'href="/carehomeatlas/{path}"'), 1)
 
+    def test_topic_connections_are_crawlable_without_script(self):
+        tools = json.loads((ROOT / 'data/tools.json').read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            write_topics(stage, tools, ROOT)
+            topics = json.loads((ROOT / 'data/topics.json').read_text())
+            for slug, topic in topics.items():
+                page = (stage / 'topics' / slug / 'index.html').read_text()
+                self.assertEqual(page.count('class="guide-pair"'), int('handoff' in topic), slug)
+            for slug, source, target in [
+                    ('canadian-jobs-and-pay', '/paygrid/ec-06/', '/federalcompetitions/classifications/ec-06/'),
+                    ('canadian-money-calculators', '/wagewindow/#raise-form', '/paygrid/as-05/'),
+                    ('canadian-imports-and-exports', '/importtrail/records/hs-440131/', '/exportneighbours/markets/bc-hs440131/'),
+                    ('canadian-business-research', '/dutycheck/?code=03011900#lookup', '/importtrail/records/hs-030119/')]:
+                page = (stage / 'topics' / slug / 'index.html').read_text()
+                pair = page.split('class="guide-pair"')[1].split('</aside>')[0]
+                self.assertEqual(re.findall(r'<a href="([^"]+)"', pair), [source, target])
+                self.assertNotIn('nofollow', pair)
+
     def test_worth_it_guide_links_directly_to_worked_examples(self):
         tools = json.loads((ROOT / 'data/tools.json').read_text())
         with tempfile.TemporaryDirectory() as folder:

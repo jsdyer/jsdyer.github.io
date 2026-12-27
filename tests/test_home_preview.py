@@ -91,6 +91,16 @@ class HomePreviewTests(unittest.TestCase):
             write_home_preview(stage, ROOT, categories, tools, features={"forum": True, "webring": True})
             self.assertEqual(json.loads((stage / "visuals.json").read_text()),
                              [{"id": slug, "title": label} for slug, label, *_ in EXHIBITS])
+            site_map = PreviewMarkup()
+            map_html = (stage / "site-map/index.html").read_text()
+            site_map.feed(map_html)
+            self.assertIn("noindex", site_map.robots)
+            self.assertIn("follow", site_map.robots)
+            self.assertNotIn("nofollow", map_html.lower())
+            self.assertIn("https://coolcode.ca/connections/#together", site_map.hrefs)
+            for tool in tools:
+                if tool["access"] == "browser":
+                    self.assertIn(urljoin("https://coolcode.ca/", tool["url"]), site_map.hrefs)
             board = (stage / "community/index.html").read_text()
             self.assertIn('content="noindex,nofollow,noarchive"', board)
             self.assertIn("connect-src 'none'", board)

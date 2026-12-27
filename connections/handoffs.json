@@ -929,5 +929,45 @@
     "action": "Find 10 Glen Everest Rd in Building Report. Follow the address to Elevator Diary and check the postal code and installation number before comparing dates.",
     "example": "Check 10 Glen Everest Rd",
     "topics": "Toronto apartment inspections elevator outages RentSafeTO access"
+  },
+  {
+    "id": "ec-applications",
+    "label": "A federal salary level",
+    "question": "How many applications did EC-06 competitions attract?",
+    "from": "/paygrid/ec-06/",
+    "to": "/federalcompetitions/classifications/ec-06/",
+    "action": "Look up the EC-06 salary steps for the date you need. Then compare application counts across competitions for that level. One person can apply to several postings.",
+    "example": "Compare EC-06 competitions",
+    "topics": "EC-06 public service federal salaries applications jobs"
+  },
+  {
+    "id": "as-offer",
+    "label": "An annual offer",
+    "question": "How does an AS-05 salary compare with another offer?",
+    "from": "/wagewindow/#raise-form",
+    "to": "/paygrid/as-05/",
+    "action": "For an AS-05 offer, check the effective date and salary step. Use the annual amount in Wage Window and select the same pay period for both jobs.",
+    "example": "Find AS-05 salary steps",
+    "topics": "AS-05 annual pay federal salary levels"
+  },
+  {
+    "id": "pellet-markets",
+    "label": "Wood pellets",
+    "question": "Who imports wood pellets, and where does British Columbia export them?",
+    "from": "/importtrail/records/hs-440131/",
+    "to": "/exportneighbours/markets/bc-hs440131/",
+    "action": "Follow HS 440131 from the Canadian importer list to British Columbia’s export destinations. Check the year on each page. The provincial totals cannot identify which companies exported the pellets.",
+    "example": "See B.C. wood pellet markets",
+    "topics": "trade forestry energy wood pellets HS 440131"
+  },
+  {
+    "id": "fish-importers",
+    "label": "Live ornamental fish",
+    "question": "Which Canadian businesses imported ornamental fish other than freshwater fish?",
+    "from": "/dutycheck/?code=03011900#lookup",
+    "to": "/importtrail/records/hs-030119/",
+    "action": "Check tariff item 0301.19.00. Its first six digits identify the group in Import Trail. Select a year to see the published list of major importers.",
+    "example": "Find HS 030119 importers",
+    "topics": "fish imports aquarium trade tariffs HS 030119"
   }
 ]

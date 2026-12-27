@@ -195,7 +195,8 @@
       "parcel-bill",
       "grocery-minutes",
       "postal-orders"
-    ]
+    ],
+    "handoff": "as-offer"
   },
   "internet-and-isp": {
     "title": "Canadian internet and ISP checks",
@@ -349,7 +350,8 @@
     "experiences": [
       "plan-total",
       "cord-cut"
-    ]
+    ],
+    "handoff": "provider-pair"
   },
   "website-and-email": {
     "title": "Website history, domain and email checks",
@@ -1421,7 +1423,8 @@
       "parcel-size",
       "reward-cap",
       "pizza-sort"
-    ]
+    ],
+    "handoff": "package-size-change"
   },
   "canadian-business-research": {
     "title": "Canadian business and trade research",
@@ -1581,7 +1584,8 @@
         "label": "How did canola become the leading delivery at Regina East?",
         "help": "Compare the crop mix over 19 years. Check the tonnage alongside each share to see what changed at the shipping point."
       }
-    ]
+    ],
+    "handoff": "fish-importers"
   },
   "moving-and-settling-in-canada": {
     "title": "Planning a move to Canada or within Canada",
@@ -1895,7 +1899,8 @@
         "help": "Pick the February Monday on the holiday map. Find Louis Riel Day and Islander Day, then open your province’s calendar to check whether it lists a holiday that day.",
         "preview": "holidayclock"
       }
-    ]
+    ],
+    "handoff": "job-regions"
   },
   "provincial-park-trip-planning": {
     "title": "Planning a provincial park trip in BC or Nova Scotia",
@@ -2114,7 +2119,8 @@
         "label": "Why are there two September removal totals?",
         "help": "Choose September 2026. Compare the dated report to Parliament with the separate CBSA table. Keep monthly enforcement apart from the inventory of outstanding cases."
       }
-    ]
+    ],
+    "handoff": "grant-recipient"
   },
   "developer-and-homelab-tools": {
     "title": "Developer and homelab tools with worked examples",
@@ -2366,7 +2372,8 @@
     "experiences": [
       "light-shift",
       "ship-fees"
-    ]
+    ],
+    "handoff": "clock-gauge"
   },
   "public-land-and-cleanup": {
     "title": "Federal land, property sales and cleanup records",
@@ -2609,7 +2616,8 @@
       "weather-loom",
       "deep-climate",
       "snow-on-my-day"
-    ]
+    ],
+    "handoff": "airport-hour"
   },
   "impact-craters-and-asteroids": {
     "title": "Impact craters, fireballs and asteroid flybys",
@@ -3172,7 +3180,8 @@
         "label": "Read what MPs said in debate",
         "help": "Search the debates for a phrase such as housing. Match the speaker, date and subject to the vote you found. A speech can give context, but the roll call records how the member voted."
       }
-    ]
+    ],
+    "handoff": "house"
   },
   "canadian-imports-and-exports": {
     "title": "Canadian imports and exports by product and province",
@@ -3251,7 +3260,8 @@
     ],
     "experiences": [
       "parcel-bill"
-    ]
+    ],
+    "handoff": "pellet-markets"
   },
   "canadian-internet-history": {
     "title": "Canadian internet history, from dial-up to broadband",
@@ -3938,7 +3948,8 @@
       "tree-walk",
       "maple-weather",
       "longer-day"
-    ]
+    ],
+    "handoff": "birds"
   },
   "canadian-landscapes-from-space": {
     "title": "Reading landscapes from space",
@@ -4136,7 +4147,8 @@
       "seabus-clock",
       "signal-change",
       "beach-rain"
-    ]
+    ],
+    "handoff": "peggys-light"
   },
   "storm-and-outage-records": {
     "title": "Reconstruct a storm or power outage",
@@ -4264,7 +4276,8 @@
       "planet-years",
       "find-transit",
       "same-sky"
-    ]
+    ],
+    "handoff": "orbit"
   },
   "inside-space-images": {
     "title": "What can you learn from a space image?",
@@ -4453,7 +4466,8 @@
       "seabus-clock",
       "one-more-minute",
       "midnight-rides"
-    ]
+    ],
+    "handoff": "meeting"
   },
   "car-costs-and-recalls": {
     "title": "Before you buy a car",
@@ -4525,7 +4539,8 @@
     "experiences": [
       "notice-garage",
       "gas-detour"
-    ]
+    ],
+    "handoff": "vehicle-trip"
   },
   "rent-and-home-energy": {
     "title": "Renting and running a home",
@@ -4612,7 +4627,8 @@
       "fridge-duel",
       "five-peaks",
       "solar-roofs"
-    ]
+    ],
+    "handoff": "pump-rebates"
   },
   "food-shopping-and-inspections": {
     "title": "From the market to the kitchen",
@@ -4686,7 +4702,8 @@
       "grocery-minutes",
       "northern-basket",
       "pizza-sort"
-    ]
+    ],
+    "handoff": "recipe-packs"
   },
   "health-and-workplace-records": {
     "title": "Finding health and inspection records",
@@ -4784,7 +4801,8 @@
     "experiences": [
       "life-in-minutes",
       "yearbook"
-    ]
+    ],
+    "handoff": "inflation-edition"
   },
   "corporate-ownership-and-disclosures": {
     "title": "Follow a company through public records",
@@ -5561,7 +5579,8 @@
         "help": "Huey Lewis and the News, Jennifer Rush and Céline Dion all topped Canada’s RPM singles chart with that title. Follow their first 13 chart weeks and see which two sang the same song.",
         "preview": "three-titles"
       }
-    ]
+    ],
+    "handoff": "artist-albums"
   },
   "language-and-library-research": {
     "title": "Words, books and libraries",
@@ -5911,7 +5930,8 @@
     ],
     "experiences": [
       "grocery-minutes"
-    ]
+    ],
+    "handoff": "ec-applications"
   },
   "is-it-worth-it": {
     "title": "Is it worth it?",

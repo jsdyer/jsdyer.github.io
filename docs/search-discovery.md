@@ -168,3 +168,20 @@ If all records share one directory page and open as interactive selections, set 
 Other projects with `result_directory` keep their separate rules for named records and additional directories. Their audit samples the declared scopes. Both checks cover selected HTML pages and cannot establish search engine indexing. Run `python3 -m unittest discover -s tests -p 'test_project_sitemaps.py'` for offline fixtures.
 
 For a topic task that opens an interactive example, an optional `selection` appends the reviewed query or fragment to the tool or example URL. Verify the selected state in the browser. Keep the canonical page in the sitemap and leave the filter variants out.
+
+## Public directory and paired examples
+
+The HTML site map at /site-map/ keeps its own noindex setting and allows crawlers
+to follow the public catalogue links. Edit the public directory in
+templates/preview-map.html. The /v2/site-map/ bookmark forwards to it.
+Keep the separate community and preview restrictions intact.
+
+To add a worked pair to a standard topic, verify both public examples in a browser.
+Use their existing entry in connections/handoffs.json or add one there. Set the
+topic’s handoff in data/topics.json to that entry’s ID. Both tools must already
+appear in the guide. The build emits both links in HTML alongside the question.
+Use ordinary public paths and examples that work without personal data.
+
+Run the integration check, unit tests, build and built integration check described
+above. Publish on main through the catalogue Pages workflow. Verify the site map
+and each changed topic with scripting disabled as well as on a narrow screen.

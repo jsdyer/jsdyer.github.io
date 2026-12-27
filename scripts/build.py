@@ -603,6 +603,7 @@ def write_topics(stage, tools, root):
     by_id = {tool["id"]: tool for tool in tools}
     collections = read_collections(root) if any("fact" in task for topic in topics.values() for task in topic["tasks"]) else {}
     facts = {row["id"]: row for rows in collections.values() for row in rows}
+    pairs = {row["id"]: row for row in connections.handoffs(root, tools)}
     shared_guides = [(guide, {url.strip("/") for _, url in guide["tools"]})
                      for guide in connections.guides(root)]
     for slug, topic in topics.items():
@@ -704,7 +705,13 @@ def write_topics(stage, tools, root):
         selected = topic.get("experiences", [])
         require(len(selected) == len(set(selected)) and set(selected) <= activities.keys(),
                 f"{slug}: use distinct, registered Explore activities")
-        content = content.replace("{{ACTIVITIES}}", experiences.guide_links([activities[k] for k in selected]))
+        intro_links = experiences.guide_links([activities[k] for k in selected])
+        if "handoff" in topic:
+            pair = pairs.get(topic["handoff"])
+            require(pair and {pair["from_id"], pair["to_id"]} <= participants
+                    and layout == template, f"{slug}: select a connection between two tools in this guide")
+            intro_links += connections.guide_pair(pair)
+        content = content.replace("{{ACTIVITIES}}", intro_links)
         content = content.replace("{{TOPIC_SCHEMA}}", topic_schema(route, topic["title"], topic["intro"], links))
         directory = stage / route.strip("/")
         directory.mkdir(parents=True)

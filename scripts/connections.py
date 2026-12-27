@@ -81,6 +81,15 @@ def handoffs(root, tools):
     return rows
 
 
+def guide_pair(row):
+    """Use the same reviewed examples as /connections/ in a topic's static HTML."""
+    return ('<aside class="guide-pair" aria-label="Use two tools together">'
+            f'<strong>{e(row["question"])}</strong>'
+            f'<a href="{e(row["from"])}">Start in {e(row["from_title"])}</a>'
+            f'<a href="{e(row["to"])}">{e(row["example"])} in {e(row["to_title"])}</a>'
+            '</aside>')
+
+
 def handoff_section(rows):
     if not rows:
         return ''
