@@ -20,9 +20,9 @@ function fixture(tool) {
     if (value !== undefined) assert.ok(Object.hasOwn(features[id].choices, value));
     marks.push(mark);
   };
-  function send(type, id, value, selector) {
+  function send(type, id, value, selector, checked=false) {
     const target = {
-      ownerDocument:doc, id, get value() {
+      ownerDocument:doc, id, checked, get value() {
         if (value === undefined) throw Error('Unexpected read of private input');
         return value;
       },
@@ -101,4 +101,18 @@ test('modem choices are fixed and queue and budget completions need a real resul
   nodes.shelf.childElementCount = 2;
   settle();
   assert.deepEqual(marks.slice(3), [['budget'], ['queue-add'], ['budget-results','long']]);
+});
+
+test('word comparisons use existing retail activity labels without reading either word', () => {
+  const {marks, send} = fixture('domainalmanac');
+  send('input', 'one');
+  send('input', 'two');
+  send('click', 'other-words');
+  send('change', 'pair');
+  send('change', 'place');
+  send('change', 'trim', undefined, undefined, true);
+  send('change', 'trim');
+  send('click', 'reverse-position');
+  send('submit', 'word-form');
+  assert.deepEqual(marks, [['example'], ['keyword'], ['outlier'], ['keyword'], ['keyword']]);
 });

@@ -9,6 +9,9 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "highwayframe": "borderpulse",
+    "directorydays": "domainalmanac",
+    "measurebench": "torrentlens",
     "postmarkplaces": "collectorcatalogue",
     "domainalmanac": "directorydays",
     "businessbench": "businesssurvival",
@@ -34,6 +37,9 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "borderpulse": {"question": "Was a 10-minute detour to Peace Arch worth it?"},
+    "domainalmanac": {"question": "Do Toronto domains still beat Vancouver on price when the city comes last?"},
+    "torrentlens": {"question": "How big is the 1907 Eaton’s catalogue as page scans versus a PDF?"},
     "eclipseatlas": {"question": "Which Canadian city gets two total solar eclipses between 2027 and 2100?", "path": "#race=canada&view=play"},
     "collectorcatalogue": {"question": "Which envelope listed more stamp varieties in 1892, 97¢ or $1?", "path": "stampshelf/#post=100&view=play", "label": "Stamp Shelf"},
     "directorydays": {"question": "Did .ca or .com win in Brantford’s 2015 web directory?", "path": "#place=Ontario/Brantford"},
@@ -82,7 +88,7 @@
     "bookgraveyard": {"question": "Did the film boost library loans?", "path": "borrow-waves/"},
     "fireballledger": {"question": "How close did a fireball get to Victoria?", "path": "canadian-fireball-distances/"},
     "retrocomputerstore": {"question": "What would an old PC cost today?"},
-    "importtrail": {"question": "Who imported coffee from Brazil in 2023 and 2024?", "path": "records/hs-090111/?from=2023&to=2024&origin=Brazil#compare"},
+    "importtrail": {"question": "Which green coffee importers appear on both lists for Brazil?", "path": "records/hs-090111/?from=2023&to=2024&origin=Brazil#compare"},
     "firefootprints": {"question": "How close did wildfires get to Halifax?", "path": "compare/halifax-and-upper-tantallon/"},
     "recreationatlas": {"question": "Where can you swim in Toronto?", "path": "places/toronto-drop-in/"},
     "hiddenwater": {"question": "Where did Toronto’s rivers run in 1802?", "path": "toronto-waterfront/"},

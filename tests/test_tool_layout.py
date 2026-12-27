@@ -110,6 +110,11 @@ class SharedLayout(unittest.TestCase):
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
             destinations[key] = "/" + target + "/" + path
+        self.assertEqual(destinations["highwayframe"], "/borderpulse/")
+        self.assertEqual(destinations["directorydays"], "/domainalmanac/")
+        self.assertEqual(destinations["measurebench"], "/torrentlens/")
+        self.assertEqual(destinations["spectrum-explorer"], "/spectrumatlas/examples/langley/")
+        self.assertIn("/importtrail/records/hs-090111/?from=2023&to=2024&origin=Brazil#compare", destinations.values())
         self.assertEqual(destinations["postmarkplaces"], "/collectorcatalogue/stampshelf/#post=100&view=play")
         self.assertEqual(destinations["domainalmanac"], "/directorydays/#place=Ontario/Brantford")
         self.assertEqual(destinations["businessbench"], "/businesssurvival/starting-employees/")

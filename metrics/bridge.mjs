@@ -129,7 +129,7 @@ const featureControls=new Map([
   ['gamblingregulatorwatch','#quick-search input,#query,#site-input,#fold-day,#regulator-filter,#compare-a,'+
     '#action-query,#action-regulator,.fee-card input,#example-site,#fold-groups'],
   ['robotwatch','#play,#search,#filter,#compare-clue,#experiment-day,#crawl-search,#request-csv,#choices button'],
-  ['domainalmanac','#period,#tld,#also,#compare-input,#keyword-form input,#metrics button,#export'],
+  ['domainalmanac','#place,#pair,#trim,#reverse-position,#word-form input,#period,#tld,#also,#compare-input,#keyword-form input,#metrics button,#export'],
   ['sharewareshelf','#speed,#q,#minutes,#disks,#goBudget,#random,#shelf button[data-id]']
 ]);
 const requiredRegions=new Map([

@@ -93,17 +93,22 @@ const measures = new Map([
 function almanac(doc, type, control, track, features) {
   const id = control.id;
   if (type === 'change') {
+    // The word chart redraws on selection. Only the type of action is recorded.
+    if (id === 'pair') track('example');
+    if (id === 'place') track('keyword');
+    if (id === 'trim' && control.checked) track('outlier');
     if (id === 'period' && periods.has(control.value)) track('period', periods.get(control.value));
     if (['tld','compare-input','also'].includes(id)) track('comparison');
   }
   if (type === 'click') {
+    if (id === 'reverse-position') track('keyword');
     if (control.matches('#metrics button') && measures.has(control.value)) track('measure', measures.get(control.value));
     if (control.matches('#examples button')) track('example');
     if (control.matches('#impacts summary') && !control.parentElement.open) track('outlier');
     if (id === 'export') track('export');
   }
   if (type !== 'submit') return;
-  if (id === 'keyword-form') track('keyword');
+  if (id === 'keyword-form' || id === 'word-form') track('keyword');
   if (id !== 'controls') return;
   track('comparison');
   // Only public extension links in successfully rendered rows are eligible.
