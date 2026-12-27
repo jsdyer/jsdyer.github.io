@@ -90,6 +90,8 @@ def check_retro(browser, base):
         for term, group, path in [
             ("Old Web Explorer", "activities", "/topics/what-happened-to-old-websites/"),
             ("stamp tray", "activities", "/photolab/stamp-tray/"),
+            ("Modem Pool", "activities", "/slowweb/modem-pool/"),
+            ("Toronto through time", "trails", "/explore/#trail-toronto"),
             ("One More Minute sign", "install", "https://github.com/jsdyer/halifaxnext/tree/main/sign"),
         ]:
             page.locator("#map-query").fill(term)
@@ -111,6 +113,23 @@ def check_retro(browser, base):
         page.goto(base + "/explore/#make")
         expect(page.locator('#route-fold')).to_be_visible()
         expect(page.locator('#stamp-shelf')).to_be_hidden()
+        page.goto(base + "/explore/#from-weatherarchive")
+        visible = page.locator('#experience-list > li:visible')
+        expect(page.locator('#groundhog-scorecard')).to_be_visible()
+        assert all(owner == 'weatherarchive' for owner in visible.evaluate_all('els=>els.map(e=>e.dataset.owner)'))
+        page.select_option('#collection', 'trail-dial-up')
+        assert page.url.endswith('#trail-dial-up')
+        assert visible.evaluate_all('els => els.map(e=>e.id)') == [
+            'old-web-explorer', 'modem-pool', 'pocket-freenet', 'one-more-minute']
+        expect(visible.first.locator('.step')).to_have_text('Stop 1 of 4')
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator('#filter').fill('Chebucto')
+        expect(page.locator('#modem-pool')).to_be_visible()
+        assert 'Chebucto' not in page.url
+        page.locator('#reset').click()
+        expect(page.locator('#collection')).to_have_value('')
+        expect(page.locator('.step:visible')).to_have_count(0)
+        expect(page.locator('#fridge-duel')).to_be_visible()
         page.goto(base + "/news/")
         assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://coolcode.ca/news/'
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

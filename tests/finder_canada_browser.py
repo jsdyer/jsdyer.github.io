@@ -9,32 +9,56 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check_activities(page, seen):
+def check_activities(page, seen, built):
     rows = json.loads((ROOT / "data/experiences.json").read_text())
     by_id = {row["id"]: row for row in rows}
+    index = json.loads((built / "assets/tool-finder.json").read_text())
+    activities = {href: title for href, title, group, *_ in index if group.startswith("Experience · ")}
+    assert activities == {row["href"]: row["name"] for row in rows}
     origin = "https://coolcode.ca"
     group = page.locator("cc-finder .activities")
 
-    def verify(path, destinations):
+    def verify(path, destinations, parent=None):
         seen.clear()
         page.goto(origin + path)
         group.wait_for()
         actual = group.locator("a").evaluate_all(
             "links => links.map(a => [a.getAttribute('href'), a.textContent, a.referrerPolicy])")
-        expected = [[row["href"], row["name"], "no-referrer"] for row in destinations]
-        assert actual == expected + [["/explore/", "Explore all →", "no-referrer"]], path
+        expected = [[row["href"], row["name"], "no-referrer"] for row in destinations[:2]]
+        if parent and len(destinations) > 2:
+            expected.append(["/explore/#from-" + parent, f"All {len(destinations)} activities →", "no-referrer"])
+        else:
+            expected.append(["/explore/", "Explore all →", "no-referrer"])
+        assert actual == expected, path
         assert page.url == origin + path
         assert all(p in ("/assets/tool-finder.js", "/assets/tool-finder.css") or p.endswith((".svg", ".png", ".ico"))
                    for p in seen[1:]), seen
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
 
     page.set_viewport_size({"width": 320, "height": 760})
+    families = {}
     for row in rows:
         verify(row["href"] + "?saved=private#example", [by_id[k] for k in row["related"]])
-    parent = next(row["parent"] for row in rows if row["parent"])
+        if row["parent"]:
+            key = row["parent"]
+            families.setdefault(key, []).append(row)
+            # The breadcrumb is the one named link back to this tool.
+            back = page.locator(f'cc-finder a[href="/{key}/"]')
+            assert back.count() == 1 and back.inner_text().endswith("Home"), row["href"]
+    for key, entries in families.items():
+        verify("/" + key + "/", entries, key)
+    parent = max(families, key=lambda key: len(families[key]))
     home = "/" + parent + "/"
-    children = [row for row in rows if row["parent"] == parent]
-    verify(home, children[:2])
+    children = families[parent]
+    verify(home + "index.html", children, parent)
+    assert len(children) > 2
+    group.locator("a").last.press("Enter")
+    page.wait_for_url(origin + "/explore/#from-" + parent)
+    page.locator("#reset").wait_for()
+    cards = page.locator("#experience-list > li:visible")
+    assert cards.evaluate_all("items => items.map(item => item.id)") == [row["id"] for row in children]
+    page.goto(origin + home)
+    group.wait_for()
     page.evaluate("location.hash='personal'")
     group.wait_for(state="hidden")
     page.go_back()
@@ -57,12 +81,14 @@ def check(browser, built):
     def deliver(route):
         path = urlsplit(route.request.url).path
         seen.append(path)
+        if path == "/explore/":
+            return route.fulfill(path=built / "explore/index.html")
         if route.request.is_navigation_request():
             optout = "data-no-coolcode-discovery" if route.request.url.endswith("?optout") else ""
             return route.fulfill(content_type="text/html", body=(
                 '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<script defer src="/assets/tool-finder.js"></script><main {optout}>Example</main>'))
-        if path in ("/assets/tool-finder.js", "/assets/tool-finder.css"):
+        if path in ("/assets/tool-finder.js", "/assets/tool-finder.css", "/assets/explore.js", "/assets/explore.css"):
             return route.fulfill(path=built / path.lstrip("/"))
         route.abort()
 
@@ -104,7 +130,7 @@ def check(browser, built):
             return text.getClientRects().length === 1;
         }"""), width
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    check_activities(page, seen)
+    check_activities(page, seen, built)
     page.close()
 
 

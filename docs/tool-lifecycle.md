@@ -31,6 +31,10 @@ Use the [visitor task checklist](audits/visitor-paths-2026-12-17.md) to connect 
 
 For new or changed collectors, follow [Checking downloads and historical comparisons](data-integrity.md). Verify how records survive parsing, grouping and comparisons, and test incomplete and reordered downloads.
 
+## Independent experiences
+
+When a change adds a game, planner, interactive story or other activity that someone could share on its own, review it for [Explore CoolCode](explore.md) as part of the release. Use the existing public destination and preserve its measurement owner. Check that a first-time visitor can see what to try, get a result and follow the next link on a phone. Promote the activity through the shared experience catalogue, a related topic and two onward links. Keep ordinary filters and individual record examples in the existing tool search.
+
 ## Required procedure
 
 1. **Review the change.** Read the project's instructions and this document. Decide

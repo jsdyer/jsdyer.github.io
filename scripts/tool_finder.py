@@ -300,11 +300,14 @@ def write_index(stage, root, tools):
     # one canonical result even when it is also a gallery image and a task.
     if (stage / "explore/index.html").is_file():
         add("/explore/", "Explore CoolCode", "CoolCode", "Pick a hands-on activity",
-            aliases=["Experiences", "Activities inside tools", "Things to try"], kind="interactive")
+            aliases=["Experience", "Experiences", "Activities", "Activities inside tools", "Things to try"], kind="interactive")
         for entry in experiences.read(root):
             url, name, key = entry["href"], entry["name"], entry["parent"]
-            label = names.get(key, experiences.KINDS[entry["kind"]])
-            add(url, name, label, entry["intro"], aliases=entry["aliases"], kind="interactive", owner=key)
+            # Distinguish a playable or hands-on destination from the many
+            # ordinary records that share its parent's name in the finder.
+            kind = experiences.KINDS[entry["kind"]]
+            label = "Experience · " + names.get(key, kind)
+            add(url, name, label, entry["intro"], aliases=entry["aliases"], tags=[kind], kind="interactive", owner=key)
             row = pages[url]
             row[1:3] = [name, label]
             row[6] = "interactive"

@@ -190,6 +190,11 @@
         "help": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
         "selection": "#year=2025&mode=value"
       }
+    ],
+    "experiences": [
+      "parcel-bill",
+      "grocery-minutes",
+      "postal-orders"
     ]
   },
   "internet-and-isp": {
@@ -631,6 +636,11 @@
         "label": "What did a Canadian record sound like?",
         "help": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable."
       }
+    ],
+    "experiences": [
+      "postal-orders",
+      "old-news-oddities",
+      "hold-shelf"
     ]
   },
   "halifax-local-records": {
@@ -890,6 +900,11 @@
         "help": "Compare January to June in 2025 and 2026. Switch from percentages to counts and open the tickets row. How many of the 3,971 additional tickets came from the RCMP?",
         "preview": "dispatchledger"
       }
+    ],
+    "experiences": [
+      "modem-pool",
+      "groundhog-scorecard",
+      "long-weekends"
     ]
   },
   "metro-vancouver-local-records": {
@@ -1140,6 +1155,10 @@
         "help": "Three crossings share a road in Langley, B.C. Switch from trains to vehicles and see which one moves from last to first in Transport Canada’s 2023 estimates.",
         "preview": "langley-trains"
       }
+    ],
+    "experiences": [
+      "tree-walk",
+      "crater-light"
     ]
   },
   "federal-access-records": {
@@ -1899,6 +1918,11 @@
         "help": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
         "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours"
       }
+    ],
+    "experiences": [
+      "long-weekends",
+      "tree-walk",
+      "mountain-sun"
     ]
   },
   "canadian-public-disclosures": {
@@ -2540,7 +2564,8 @@
     "experiences": [
       "climate-twins",
       "weather-loom",
-      "deep-climate"
+      "deep-climate",
+      "snow-on-my-day"
     ]
   },
   "impact-craters-and-asteroids": {
@@ -2589,6 +2614,11 @@
         "help": "Pick a crater and an observing location. Look for times when sunlight reaches the surface at a low angle.",
         "example": "crater-light/"
       }
+    ],
+    "experiences": [
+      "crater-light",
+      "crater-compare",
+      "fossil-finder"
     ]
   },
   "canadian-health-records": {
@@ -2730,6 +2760,10 @@
         "help": "Pick a striped destination on the map. Check the regional warnings against your stops, then follow the official link for current advice before flying.",
         "preview": "tripbrief"
       }
+    ],
+    "experiences": [
+      "gate-math",
+      "runway-rule"
     ]
   },
   "canadian-environmental-records": {
@@ -3165,6 +3199,9 @@
         "label": "Can a steel quota read 100% and still have room?",
         "help": "Choose coated steel sheet for free-trade partners. Check the remaining kilograms alongside the rounded percentage and switch quarters to compare the same product."
       }
+    ],
+    "experiences": [
+      "parcel-bill"
     ]
   },
   "canadian-internet-history": {
@@ -3277,7 +3314,9 @@
     ],
     "experiences": [
       "old-web-explorer",
-      "pocket-freenet"
+      "pocket-freenet",
+      "modem-pool",
+      "last-payphone"
     ]
   },
   "canadian-observatories-and-stars": {
@@ -3329,6 +3368,11 @@
         "help": "Read the arrival times for the highlighted pair. Compare the shortest and longest gaps from the same source. The telescope can miss bursts while that part of the sky is out of view.",
         "preview": "burstboard"
       }
+    ],
+    "experiences": [
+      "crater-light",
+      "find-transit",
+      "starflight"
     ]
   },
   "vintage-arcade-and-console-guide": {
@@ -3382,6 +3426,11 @@
           "label": "One portable in Lewisporte, two in Gander and a dollar left"
         }
       }
+    ],
+    "experiences": [
+      "console-cables",
+      "unreleased-worlds",
+      "tapes-vs-games"
     ]
   },
   "canada-in-1995": {
@@ -3461,6 +3510,10 @@
         "label": "Which Canadian film would you put on a double bill?",
         "help": "Open the Canadian film shelf. Pick two titles and add them to the watchlist on your device."
       }
+    ],
+    "experiences": [
+      "tv-dial",
+      "tapes-vs-games"
     ]
   },
   "desktop-electronics-projects": {
@@ -3565,7 +3618,9 @@
     "experiences": [
       "print-proof",
       "stereo-desk",
-      "stamp-tray"
+      "stamp-tray",
+      "camera-window",
+      "mountain-sun"
     ]
   },
   "canadian-printable-activities": {
@@ -3744,6 +3799,11 @@
         "help": "Choose a public view in Halifax or Dartmouth. Trace its protected area across the shoreline and open the city’s planning record to find the viewpoint.",
         "preview": "sightlines"
       }
+    ],
+    "experiences": [
+      "tree-walk",
+      "fossil-finder",
+      "lost-rivers"
     ]
   },
   "birds-plants-and-seasons": {
@@ -3804,6 +3864,10 @@
         "help": "Pick a city and filter both periods to one taxon. Open a specimen card and follow the scientific name into the nature library. Each time period includes up to 300 records, so counts cannot establish population trends.",
         "preview": "museumdrawer"
       }
+    ],
+    "experiences": [
+      "groundhog-scorecard",
+      "tree-walk"
     ]
   },
   "canadian-landscapes-from-space": {
@@ -3891,6 +3955,9 @@
         "selection": "?view=ab&wells=40000,257312&metres=10",
         "preview": "welllayers"
       }
+    ],
+    "experiences": [
+      "lost-rivers"
     ]
   },
   "coastal-observations": {
@@ -3984,6 +4051,10 @@
         "selection": "#date=2027-05-07&port=BC",
         "preview": "shipcheck"
       }
+    ],
+    "experiences": [
+      "beacon-tap",
+      "seabus-clock"
     ]
   },
   "storm-and-outage-records": {
@@ -4027,6 +4098,10 @@
         "help": "Choose Ontario average demand and a receipt with matched points. Compare the hourly rows or download the CSV. A positive signed difference means the forecast was higher.",
         "preview": "gridreceipt"
       }
+    ],
+    "experiences": [
+      "quake-choir",
+      "groundhog-scorecard"
     ]
   },
   "skywatching-from-canada": {
@@ -4146,6 +4221,11 @@
         "preview": "play-imaging",
         "selection": "?method=imaging#play"
       }
+    ],
+    "experiences": [
+      "starflight",
+      "apollo-code",
+      "crater-light"
     ]
   },
   "taking-transit-and-getting-around": {
@@ -4282,7 +4362,8 @@
     "experiences": [
       "peak-atlas",
       "seabus-clock",
-      "one-more-minute"
+      "one-more-minute",
+      "midnight-rides"
     ]
   },
   "car-costs-and-recalls": {
@@ -4437,7 +4518,9 @@
     ],
     "experiences": [
       "away-watts",
-      "hum-hunt"
+      "hum-hunt",
+      "fridge-duel",
+      "five-peaks"
     ]
   },
   "food-shopping-and-inspections": {
@@ -4500,7 +4583,8 @@
     ],
     "experiences": [
       "same-plant",
-      "maple-label-quiz"
+      "maple-label-quiz",
+      "grocery-minutes"
     ]
   },
   "health-and-workplace-records": {
@@ -4874,6 +4958,10 @@
         "help": "Change a branch label and choose Render diagram. If a syntax error appears, the preview keeps the last successful version. Choose Save project to reopen the rendered source later.",
         "preview": "diagrambench"
       }
+    ],
+    "experiences": [
+      "five-charts",
+      "life-in-minutes"
     ]
   },
   "internet-coverage-and-speed": {
@@ -5163,6 +5251,10 @@
         "help": "Compare two Flashpoint editions. Of the records entering the 2007 Flash arcade count, 473 already had an ID but lacked a usable year. Track the other arrivals and departures.",
         "selection": "#a=Flash&b=HTML5&year=2007&library=arcade&inspect=changes"
       }
+    ],
+    "experiences": [
+      "network-lab",
+      "old-web-explorer"
     ]
   },
   "file-sharing-and-copyright": {
@@ -5252,6 +5344,11 @@
         "help": "Search for Nain, tune to a station and look up its next listed show in your time zone. Open the broadcaster’s player to see which programmes you can hear.",
         "preview": "play-radio"
       }
+    ],
+    "experiences": [
+      "hold-shelf",
+      "tv-dial",
+      "quake-choir"
     ]
   },
   "how-music-travels": {
@@ -5414,6 +5511,9 @@
         "help": "Set a Kanopy film to four tickets. Compare allowances, check the tickets left over and follow a library’s own link. Look for a warning where two pages give different limits.",
         "selection": "#service=kanopy"
       }
+    ],
+    "experiences": [
+      "hold-shelf"
     ]
   },
   "technology-and-invention-history": {
@@ -5475,6 +5575,11 @@
         "selection": "#year=2019&mode=count",
         "example": "lastpayphone/"
       }
+    ],
+    "experiences": [
+      "apollo-code",
+      "patent-stamp",
+      "last-payphone"
     ]
   },
   "keeping-a-hobby-log": {
@@ -5693,6 +5798,9 @@
         "help": "Build a 24-hour day. Compare paid and unpaid work for Canadians aged 35 to 44, then try 65 and up. The daily averages include weekends and people who spent no time on the activity.",
         "selection": "#age=5&activity=5"
       }
+    ],
+    "experiences": [
+      "grocery-minutes"
     ]
   },
   "is-it-worth-it": {

@@ -19,7 +19,7 @@ from import_preview_register_dates import tobique_year_split
 
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
-EXPERIENCE_PICKS = ("old-web-explorer", "route-fold", "receipt-time-machine")
+EXPERIENCE_PICKS = ("old-web-explorer", "fridge-duel", "quake-choir")
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),

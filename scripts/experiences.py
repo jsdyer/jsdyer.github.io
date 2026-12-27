@@ -22,11 +22,42 @@ def read(root):
 
 # Each feature uses an existing gallery image with its original source note.
 FEATURES = (
-    ("stamp-shelf", "stampduel", "What would you buy with a dollar in 1892?"),
+    ("modem-pool", "slowweb-pool", "Can you keep Halifax online with 72 phone lines?"),
     ("route-fold", "routefold", "Can you fold a tree hunt into your pocket?"),
+    ("midnight-rides", "toronto-midnight", "Game 7 or Nuit Blanche? Count the bikes at midnight."),
+    ("stamp-shelf", "stampduel", "What would you buy with a dollar in 1892?"),
+    ("tree-walk", "canopycensus", "Pine or spruce on the Fort to Fort Trail?"),
     ("hum-hunt", "humhunt", "What makes that noise every 54 seconds?"),
     ("pocket-freenet", "pocketfreenet", "How much of Halifax fits in 500 bytes?"),
 )
+
+
+# Every next stop is an actual link in the preceding activity. The sequence
+# works both as an ordered collection and when entered halfway through.
+TRAILS = {
+    'dial-up': ('Halifax on dial-up', ('old-web-explorer', 'modem-pool', 'pocket-freenet', 'one-more-minute')),
+    'post': ('A trip to the post office', ('postal-orders', 'stamp-shelf', 'stamp-tray', 'print-proof')),
+    'outside': ('From the trail to the night sky', ('tree-walk', 'route-fold', 'mountain-sun', 'camera-window')),
+    'signals': ('From earthquakes to starlight', ('quake-choir', 'chirp-room', 'lab-next-door', 'starflight')),
+    'groceries': ('The cost of a full fridge', ('fridge-duel', 'grocery-minutes', 'receipt-time-machine', 'meal-receipt', 'maple-label-quiz')),
+    'screen': ('What was on TV?', ('tv-dial', 'tapes-vs-games', 'console-cables', 'unreleased-worlds')),
+    'toronto': ('Toronto through time', ('midnight-rides', 'lost-rivers', 'toronto-fire-plates', 'stereo-desk')),
+}
+
+
+def collections(by_id, parents):
+    trails = []
+    for slug, (title, stops) in TRAILS.items():
+        if (not re.fullmatch('[a-z0-9-]+', slug) or not title or len(stops) < 2
+                or len(set(stops)) != len(stops) or not set(stops) <= by_id.keys()
+                or any(by_id[a]['related'][:1] != [b] for a, b in zip(stops, stops[1:]))):
+            raise ValueError(f'Check the trail and its onward links: {slug}')
+        trails.append(f'<option value="trail-{slug}" data-stops="{" ".join(stops)}">{e(title)}</option>')
+    counts = Counter(row['parent'] for row in by_id.values() if row['parent'])
+    projects = [f'<option value="from-{key}">{e(parents[key]["title"])} ({counts[key]})</option>'
+                for key in sorted(counts, key=lambda k: parents[k]['title'].casefold()) if counts[key] > 1]
+    return ('<optgroup label="Follow a trail">' + ''.join(trails) + '</optgroup>'
+            + ('<optgroup label="More from one tool">' + ''.join(projects) + '</optgroup>' if projects else ''))
 
 
 def validate(entries, tools, topics):
@@ -38,7 +69,7 @@ def validate(entries, tools, topics):
         if not isinstance(item, dict) or set(item) != fields:
             raise ValueError('Expected a complete Explore entry')
         key = item['id']
-        if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key) or key in KINDS:
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key) or key in KINDS or key.startswith(("trail-", "from-")):
             raise ValueError(f'Invalid activity ID {key}')
         def strings(values):
             return isinstance(values, list) and values and all(isinstance(v, str) and v.strip() for v in values)
@@ -63,6 +94,9 @@ def validate(entries, tools, topics):
         names.add(name)
         routes.add(url)
         inbound.update(item['related'])
+    guided = {k for topic in topics.values() for k in topic.get('experiences', [])}
+    if slugs - guided:
+        raise ValueError(f'Add the activities to a relevant topic guide: {sorted(slugs - guided)}')
     if slugs != inbound:
         raise ValueError(f'Unknown or unreachable activities: {sorted(slugs ^ inbound)}')
 
@@ -76,9 +110,9 @@ def render_card(item, by_id, parents):
     via = (f'<a href="{e(parent["url"])}">{e(parent["title"])}</a>' if parent else
            '<a href="/topics/">Topic guides</a>')
     terms = e(' '.join(item['aliases']))
-    return f'''<li id="{key}" data-kind="{item['kind']}" data-terms="{terms}" tabindex="-1">
+    return f'''<li id="{key}" data-kind="{item['kind']}" data-owner="{e(owner or '')}" data-terms="{terms}" tabindex="-1">
 <div class="identity"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><use href="/assets/experience-marks.svg#{key}"/></svg>
-<span>{e(label)}</span><a class="permalink" href="#{key}" aria-label="Link to the {e(item['name'])} card">#</a></div>
+<span><b class="step" hidden></b>{e(label)}</span><a class="permalink" href="#{key}" aria-label="Link to the {e(item['name'])} card">#</a></div>
 <h2><a href="{e(item['href'])}">{e(item['name'])}<span aria-hidden="true"> →</span></a></h2>
 <p>{e(item['intro'])}</p>
 <div class="origin">In {via}</div><div class="more"><span>Try next</span>{more}</div></li>'''
@@ -103,9 +137,11 @@ def build(stage, root, tools):
         if image['href'].split('#')[0].split('?')[0] != row['href']:
             raise ValueError(f'Preview must illustrate {key}')
         caption = visual_gallery.PREVIEW_CREDITS[preview]
+        trail = next((f'<a class="trail" href="#trail-{slug}">Follow a trail · {e(title)} →</a>'
+                      for slug, (title, stops) in TRAILS.items() if key in stops), '')
         picks.append(f'''<article class="pick"{' hidden' if i else ''}>
 <div><span class="eyebrow">Try this · {i+1} / {len(FEATURES)}</span>
-<h2>{e(question)}</h2><div class="buttons"><a class="launch" href="{e(row['href'])}">Open {e(row['name'])} →</a></div></div>
+<h2>{e(question)}</h2><div class="buttons"><a class="launch" href="{e(row['href'])}">Open {e(row['name'])} →</a></div>{trail}</div>
 <figure><img src="/assets/visual-data-tools/{e(image['image'])}" alt="{e(image['alt'])}" width="720" height="450"{' loading="lazy"' if i else ''}>
 <figcaption><details><summary>Image credits</summary>{caption}</details></figcaption></figure></article>''')
     counts = Counter(x['kind'] for x in entries)
@@ -117,7 +153,7 @@ def build(stage, root, tools):
                    dict({'@type':'ListItem'}, position=i, name=row['name'], url='https://coolcode.ca'+row['href'])
                    for i,row in enumerate(entries, 1)]}
     html = (root/'templates/explore.html').read_text()
-    for token, value in {'PICKS':'\n'.join(picks), 'COUNT':str(len(entries)), 'FILTERS':filters,
+    for token, value in {'COLLECTIONS':collections(by_id, parents), 'PICKS':'\n'.join(picks), 'COUNT':str(len(entries)), 'FILTERS':filters,
                          'CARDS':cards, 'SCHEMA':json.dumps(listing, ensure_ascii=False).replace('<',r'\u003c')}.items():
         html = html.replace('{{'+token+'}}', value)
     folder = stage / 'explore'

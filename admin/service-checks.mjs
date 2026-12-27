@@ -74,15 +74,58 @@ const applications = new Map([
 
 function pageProblem(body, url) {
   if (!body.includes('</body>') || !body.includes('</html>')) return 'Incomplete HTML. Check the published page.';
-  const links = [...body.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)];
-  if (links.length !== 1 || links[0][1] !== url) return 'Wrong or missing canonical URL. Check the route and fallback page.';
+  // Independent projects can serialize the same link in a different order.
+  const head = body.split(/<\/head\s*>/i,1)[0].replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
+  const links = [];
+  for (const [tag] of head.matchAll(/<link\s+(?:"[^"]*"|'[^']*'|[^"'<>])*>/gi)) {
+    const attributes = new Map();
+    for (const [,name,value] of tag.matchAll(/\s+([^\s"'=<>]+)\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>]+)/g))
+      attributes.set(name.toLowerCase(), value.replace(/^["']|["']$/g,''));
+    if (attributes.get('rel')?.toLowerCase().split(/\s+/).includes('canonical')) links.push(attributes.get('href'));
+  }
+  if (links.length !== 1 || links[0] !== url) return 'Wrong or missing canonical URL. Check the route and fallback page.';
+}
+
+// A push may finish this check before Pages switches to the new collection.
+// Compare the launch and discovery links with the ItemList in this response.
+function directoryProblem(body) {
+  const issue = pageProblem(body, site + '/explore/');
+  if (issue) return issue;
+  const list = body.match(/<ul id="experience-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+  if (!list) return 'Activity list missing. Check the Explore build.';
+  const data = JSON.parse(body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || 'null');
+  const cards = [...list.matchAll(/<li id="([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  if (data?.['@type'] !== 'ItemList' || !Array.isArray(data.itemListElement) || !cards.length ||
+      cards.length !== data.numberOfItems || cards.length !== data.itemListElement.length)
+    return 'Activity count does not match the published Explore list.';
+  const paths = new Set(), stops = new Map();
+  for (const [i,[,id,card]] of cards.entries()) {
+    const path = card.match(/<h2>\s*<a href="([^"]+)"/)?.[1];
+    if (!path || !/^(?:\/[a-z0-9-]+)+\/$/.test(path) || paths.has(path) ||
+        stops.has(id) || data.itemListElement[i]?.url !== site + path)
+      return 'Missing, repeated or mismatched activity link at position ' + (i + 1) + '.';
+    paths.add(path);
+    const more = card.match(/<div class="more">([\s\S]*?)<\/div>/)?.[1] || '';
+    const next = [...more.matchAll(/<a href="([^"]+)"/g)].map(match=>match[1]);
+    stops.set(id,{path,next});
+  }
+  for (const [i,{path,next}] of [...stops.values()].entries()) {
+    if (next.length !== 2 || next[0] === next[1] ||
+        next.some(other => !paths.has(other) || path === other))
+      return 'Check the two related activities at position ' + (i + 1) + '.';
+  }
+  for (const [tag] of body.matchAll(/<option value="trail-[^"]+"[^>]*>/g)) {
+    const ids = tag.match(/data-stops="([^"]+)"/)?.[1].split(/\s+/) || [];
+    if (ids.length < 2 || new Set(ids).size !== ids.length || ids.some((id,i)=>
+      !stops.has(id) || (i && !stops.get(ids[i-1]).next.includes(stops.get(id).path))))
+      return 'A trail has a missing, repeated or unlinked activity. Check its published stops.';
+  }
 }
 
 const explore = {
   id:'explore-index', name:'Explore directory', url:site + '/explore/', html:true,
   expected:'Expected the Explore canonical and activity list. Check the published directory build.',
-  problem:body => pageProblem(body, site + '/explore/') ||
-    (!body.includes('id="experience-list"') && 'Activity list missing. Check the Explore build.'),
+  problem:directoryProblem,
 };
 
 export function experienceChecks(experiences) {
@@ -316,8 +359,7 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
       if (origin !== new URL(SERVICE).origin) {
         const slot = slots.get(origin) || 0;
         slots.set(origin, slot + 1);
-        // Spread 36 static HTML reads over about 12 seconds. Third-party
-        // providers retain their longer interval and independent queues.
+        // Space the static HTML reads independently of slower third-party origins.
         const spacing = origin === site ? Math.min(350, originSpacing) : originSpacing;
         if (slot) await new Promise(resolve => setTimeout(resolve, slot * spacing));
         signal.throwIfAborted();

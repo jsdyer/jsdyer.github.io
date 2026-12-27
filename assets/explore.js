@@ -1,5 +1,5 @@
 // Filtering never sends search terms or appends them to a link. Only named
-// categories and stable cards can be bookmarked.
+// categories, trails, tools and stable cards can be bookmarked.
 (() => {
   const root = document.querySelector('.directory');
   const list = document.getElementById('experience-list');
@@ -7,6 +7,8 @@
   const reset = document.getElementById('reset');
   const result = document.getElementById('found');
   const surprise = document.getElementById('surprise');
+  const collection = document.getElementById('collection');
+  const groups = new Map([...collection.options].filter(o => o.value).map(o => [o.value, o]));
   const buttons = [...root.querySelectorAll('[data-filter]')];
   const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -29,16 +31,40 @@
     present((current+1) % picks.length);
     another.focus({preventScroll:true});
   });
+  // A trail follows the same links as the cards. Move the existing elements
+  // so keyboard, screen reader and visual order stay in sync.
+  let previousGroup = '';
   function update() {
+    const group = groups.get(selected);
+    const stops = group?.dataset.stops?.split(' ');
+    const parent = group && !stops ? selected.slice('from-'.length) : '';
+    const scope = group ? selected : '';
+    if (scope !== previousGroup || collection.value !== scope) {
+      collection.value = scope;
+      collection.classList.toggle('chosen', !!scope);
+      if (stops || previousGroup.startsWith('trail-')) {
+        const ordered = stops ? stops.map(id => document.getElementById(id)) : [];
+        list.replaceChildren(...ordered, ...entries.map(e => e.card).filter(c => !ordered.includes(c)));
+        for (const {card} of entries) {
+          const step = card.querySelector('.step');
+          const pos = ordered.indexOf(card);
+          step.hidden = pos < 0;
+          step.textContent = pos < 0 ? '' : 'Stop ' + (pos + 1) + ' of ' + ordered.length;
+        }
+      }
+      previousGroup = scope;
+    }
     const words = normalize(search.value).split(' ').filter(Boolean);
     let count = 0;
     for (const {card, text} of entries) {
-      card.hidden = (selected !== 'all' && card.dataset.kind !== selected) ||
+      card.hidden = (stops ? !stops.includes(card.id) : parent ? card.dataset.owner !== parent :
+        selected !== 'all' && card.dataset.kind !== selected) ||
         !words.every(word => text.includes(word));
       if (!card.hidden) count++;
     }
     result.textContent = count ? count + (count === 1 ? ' experience' : ' experiences') :
       'No matches. Try a broader search or clear the filters.';
+    if (group && count) result.textContent += ' · ' + group.textContent;
     reset.hidden = !search.value && selected === 'all';
     surprise.disabled = !count;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === selected));
@@ -49,7 +75,7 @@
   function openBookmark() {
     const key = location.hash.slice(1);
     const target = entries.find(({card}) => card.id === key);
-    selected = buttons.some(b => b.dataset.filter === key) ? key : 'all';
+    selected = groups.has(key) || buttons.some(b => b.dataset.filter === key) ? key : 'all';
     search.value = '';
     update();
     if (target) {
@@ -58,6 +84,12 @@
     } else if (selected !== 'all') root.scrollIntoView();
   }
   root.querySelector('.tools').hidden = false;
+  collection.addEventListener('change', () => {
+    selected = collection.value || 'all';
+    search.value = '';
+    setAnchor(selected);
+    update();
+  });
   for (const button of buttons) button.addEventListener('click', () => {
     selected = button.dataset.filter;
     setAnchor(selected);

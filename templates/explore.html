@@ -7,17 +7,17 @@
 <link rel="icon" href="/assets/result-icons/interactive.svg">
 <meta property="og:title" content="Explore CoolCode"><meta property="og:type" content="website">
 <meta property="og:url" content="https://coolcode.ca/explore/">
-<meta property="og:image" content="https://coolcode.ca/assets/visual-data-tools/stampduel.webp">
+<meta property="og:image" content="https://coolcode.ca/assets/visual-data-tools/slowweb-pool.webp">
 <script type="application/ld+json">{{SCHEMA}}</script>
-<link rel="stylesheet" href="/assets/explore.css">
+<link rel="stylesheet" href="/assets/explore.css?v=2">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
-<script defer src="/assets/explore.js"></script>
+<script defer src="/assets/explore.js?v=2"></script>
 </head><body id="top">
 <a class="skip" href="#experience-list">Skip to activities</a>
 <header><div class="frame mast"><a class="brand" href="/">CoolCode.ca</a><nav aria-label="Explore more"><a href="/#directory">All tools</a><a href="/topics/">Topics</a><a href="/site-map/">Site map</a></nav></div></header>
 <main class="frame">
 <div class="intro"><h1>Explore CoolCode</h1>
-<p>{{COUNT}} things to try in your browser. Pick one, then follow the links to the next two.</p></div>
+<p>{{COUNT}} things to try in your browser. Pick an activity or follow a trail across several tools.</p></div>
 <section aria-label="Ideas to try" class="featured">
 <div aria-live="polite" aria-atomic="true">{{PICKS}}</div>
 <button type="button" id="another" hidden>Next idea <span aria-hidden="true">→</span></button>
@@ -25,8 +25,9 @@
 <section class="directory" aria-label="Activities">
 <div class="tools" hidden>
 <div class="search"><label for="filter">Find an activity</label>
-<input type="search" id="filter" autocomplete="off" placeholder="Try stamps, Halifax or space">
-<button type="button" id="surprise">Surprise me</button></div>
+<input type="search" id="filter" autocomplete="off" placeholder="Stamps, Halifax…">
+<button type="button" id="surprise">Surprise me</button>
+<select id="collection" aria-label="Choose a trail or a tool"><option value="">Browse trails and tools</option>{{COLLECTIONS}}</select></div>
 <div class="filters" role="group" aria-label="Activity type"><button type="button" data-filter="all" aria-pressed="true">All <span>{{COUNT}}</span></button>{{FILTERS}}</div>
 <div class="result"><output id="found" aria-live="polite"></output><button type="button" id="reset" hidden>Clear filters</button></div>
 </div>

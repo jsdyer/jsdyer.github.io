@@ -300,6 +300,7 @@ PREVIEW_CREDITS = {
     'chequepiles': 'Receiver General for Canada, domestic paper cheques, July 2026. Contains information licensed under the Open Government Licence – Canada. Stack heights are illustrative.',
     'breadtill': 'Dominion Bureau of Statistics, Urban Retail Food Prices, 1914–59. Urban Canada series, scan page 52. Original illustration by CoolCode.',
     'chartcomeback': 'Library and Archives Canada, RPM, items 2376 and 768. Original record sleeves and calendar by CoolCode.',
+    'slowweb-pool': 'CoolCode simulation using <a href="https://www.chebucto.ns.ca/Chebucto/FundRaising/fr_modemphone.html">Chebucto Community Net’s historical modem and line sponsorship figures</a>.',
     'stampduel': 'Packet offers from L. M. Staebler, The Canadian Philatelist, January 1892, scan page 2. Royal Philatelic Society of Canada. Original illustrated envelopes by CoolCode.',
     'dianacodes': 'CRTC, Canadian Music Selections Database, October 22, 2026. Contains information licensed under the Open Government Licence – Canada.',
     'firstscreen': 'Public Service Commission of Canada, GC Jobs, 2026–27 partial file. Contains information licensed under the Open Government Licence – Canada.',

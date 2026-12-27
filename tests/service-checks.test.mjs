@@ -150,6 +150,10 @@ test('scheduled project pages require working markup on a direct same-origin GET
   for (const [expected, change] of [
     [true, body => body],
     [true, body => body.replace('.mjs"', '.mjs?v=7a1944c2812840cb"')],
+    [true, body => body.replace(/rel="canonical" href="([^"]+)"/, "href='$1' REL = 'canonical'")],
+    [false, body => body.replace('rel="canonical"', 'data-rel="canonical"')],
+    [false, body => body.replace(/<link[^>]*>/, '<!-- $& -->')],
+    [false, body => body.replace(/<link[^>]*>/, '$&$&')],
     [false, body => body.replace('.mjs"', '.mjs?v=missing"')],
     [false, body => body.replace('.mjs"', '.mjs.bak?v=7a1944c2812840cb"')],
     [false, body => body.replace('canonical','alternate')],
@@ -267,6 +271,18 @@ test('only no-response checks for the same host share a connection note', () => 
     '2 checks got no HTTP response from api.weather.gc.ca on the same run.');
 });
 
+// This can still be the previous edition while Pages publishes a larger one.
+function directory() {
+  const paths=['/a/', '/b/', '/c/'];
+  const items = {'@type':'ItemList', numberOfItems:paths.length,
+    itemListElement:paths.map(path=>({url:'https://coolcode.ca'+path}))};
+  const cards=paths.map((path,i)=>'<li id="card-'+i+'"><h2><a href="'+path+'">Try</a></h2><div class="more">'+
+    paths.filter(other=>other!==path).map(other=>'<a href="'+other+'">Next</a>').join('')+'</div></li>');
+  return '<script type="application/ld+json">'+JSON.stringify(items)+'</script>'+
+    '<select><option value="trail-old" data-stops="card-0 card-1">Trail</option></select>'+
+    '<ul id="experience-list">'+cards.join('')+'</ul>';
+}
+
 test('every Explore activity has one bounded public check and preserves the parent ID', async () => {
   const pages = experienceChecks(experiences);
   assert.equal(pages.length,experiences.length);
@@ -285,7 +301,7 @@ test('every Explore activity has one bounded public check and preserves the pare
     assert.match(init.headers['User-Agent'],/CoolCode-ServiceChecks/);
     assert.ok(!seen.has(url));
     seen.add(url);
-    if (!activity) return new Response(html(url,'<ul id="experience-list"></ul>'));
+    if (!activity) return new Response(html(url,directory()));
     return new Response(html(url,activity.markers.map(m=>'<div '+m+'></div>').join('')));
   }, {includeExternal:true,experiences,retryDelay:0});
   assert.equal(seen.size,experiences.length+1);
@@ -301,6 +317,28 @@ test('every Explore activity has one bounded public check and preserves the pare
     for (const i of [0,1]) assert.match(page.problem(html(page.url, markers[1-i])),new RegExp('marker '+(i+1)));
     assert.match(page.problem(html('https://coolcode.ca/', markers.join(' '))),/canonical/);
     assert.match(page.problem(html(page.url, markers.join(' ')).slice(0,-10)),/Incomplete HTML/);
+  }
+});
+
+test('the published directory must have a launch link and two different neighbours per card', async ()=>{
+  const url='https://coolcode.ca/explore/';
+  for (const [old,change,reason] of [
+    ['"numberOfItems":3','"numberOfItems":0',/count/],
+    ['<h2><a href="/a/"','<h2><a href="/b/"',/activity link/],
+    ['href="/b/"','href="/a/"',/related activities/],
+    ['href="/b/"','href="/c/"',/related activities/],
+    ['href="/b/"','href="//PRIVATE/"',/related activities/],
+    ['card-0 card-1','card-0 card-0',/trail/],
+    ['card-0 card-1','missing card-0',/trail/],
+  ]) {
+    const body='<html><head><link rel="canonical" href="'+url+'"></head><body>'+
+      directory().replace(old,change)+'</body></html>';
+    const rows=await runChecks(new AbortController().signal,async path=>path===url ?
+      new Response(body) : new Response('',{status:404}),{includeExternal:true,experiences});
+    const row=rows.find(item=>item.id==='explore-index');
+    assert.equal(row.ok,false);
+    assert.match(row.detail,reason);
+    assert.doesNotMatch(row.detail,/PRIVATE/);
   }
 });
 

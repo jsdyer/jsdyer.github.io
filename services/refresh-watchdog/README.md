@@ -77,7 +77,7 @@ The report records those IDs in `superseded_empty_queue_ids` when evaluating rec
 
 ## Explore pages in the hourly report
 
-At minute 37 each hour GitHub schedules `service-monitor.yml` under the existing `jsdyer/jsdyer.github.io` target. The [53 samples](../../docs/external-checks.md#explore-activities-and-directory) include all 35 activities in [the Explore catalogue](../../data/experiences.json) and the directory. The ten original project checks keep their IDs, module checks and controls. Each page has a separate streak, including pages that share a tool and Old Web Explorer, a topic guide. This adds no pageview IDs.
+At minute 37 each hour GitHub schedules `service-monitor.yml` under the existing `jsdyer/jsdyer.github.io` target. The [hourly samples](../../docs/external-checks.md#explore-activities-and-directory) cover every activity in [the Explore catalogue](../../data/experiences.json), the directory and 17 site and lookup checks. The directory check compares each launch link and both recommendations with destinations in the published HTML. The page count comes from the catalogue at run time. The ten original project checks keep their IDs, module checks and controls. Each page has a separate streak, including pages that share a tool and Old Web Explorer, a topic guide. This adds no pageview IDs.
 
 A first push can run beside Pages publication. It checks the already published activities and leaves `explore-index` for the first hourly or manual sample. After that sample, relevant pushes check the directory too. Verify its ID and the activity IDs in the public report, since a successful workflow alone cannot confirm membership.
 

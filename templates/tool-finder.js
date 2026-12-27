@@ -144,15 +144,22 @@
     const here = activities.find(([href]) => href === path);
     const owner = ids.indexOf(section);
     const nearby = here ? here.slice(3).map(i => activities[i])
-      : path === home ? activities.filter(row => row[2] === owner).slice(0,2) : [];
+      : path === home ? activities.filter(row => row[2] === owner) : [];
     if (nearby.length) {
       const group = node('div');
       group.className = 'activities';
       group.setAttribute('role','group');
       group.setAttribute('aria-label',here ? 'Related activities' : 'Activities in ' + name);
       group.append(node('strong',here ? 'Try next' : 'Try here'));
-      for (const [href,title] of nearby) group.append(link(title,href));
-      group.append(link('Explore all →','/explore/'));
+      // Keep the same footprint as a two-activity tool. Offer the complete
+      // collection using only the catalogue ID, without carrying over state.
+      for (const [href,title] of nearby.slice(0,2)) group.append(link(title,href));
+      if (!here && nearby.length > 2) {
+        const label = 'All ' + nearby.length + ' activities';
+        const more = link(label + ' →','/explore/#from-' + ids[owner]);
+        more.setAttribute('aria-label',label + ' in ' + name);
+        group.append(more);
+      } else group.append(link('Explore all →','/explore/'));
       bar.append(group);
       if (!here) homeOnly(group);
     }

@@ -34,4 +34,34 @@
   <g id="yarn-weather"><circle cx="14" cy="17" r="12"/><path d="M6 9q14 0 18 14M3 13q13 0 18 14M3 18q10 0 13 11M11 5q12 2 15 13m-6-11 6-5m-3 9 7-4"/></g>
   <g id="dial-a-day"><path d="M5 14q-4-1-2-6 13-8 26 0 2 5-2 6l-6-1-1-4h-8l-1 4Zm7 1L4 24v4h24v-4l-8-9"/><circle cx="16" cy="21" r="4"/></g>
   <g id="hum-hunt"><path d="M3 13h6l8-7v20l-8-7H3Zm18-1q4 4 0 8m4-12q8 8 0 16"/></g>
+  <g id="modem-pool"><rect x="2" y="16" width="28" height="11" rx="3"/><path d="M6 22h.2m4 0h.2m4 0h.2M21 22h5M4 12C0 5 9 4 16 4s16 1 12 8l-7-1V8H11v3Z"/></g>
+  <g id="beacon-tap"><path d="M4 29h24M9 29l3-15h8l3 15M9 14h14M11 14V8h10v6M9 8l7-6 7 6M11 20h10M3 7l4 2m-4 5 4-2M29 7l-4 2m4 5-4-2"/></g>
+  <g id="last-payphone"><rect x="5" y="2" width="22" height="28" rx="3"/><path d="M12 7H9q-3 9 0 18h3l2-5-3-1v-6l3-1ZM19 8h4m-5 6h.3m4 0h.3M18 18h.3m4 0h.3M18 22h.3m4 0h.3"/></g>
+  <g id="runway-rule"><path d="M3 5q9 0 12 7Q18 5 29 4q-7 4-9 9l-5 2-4-2Q9 8 3 5ZM3 29l8-10h10l8 10M16 22v1m0 4v2"/></g>
+  <g id="starflight"><path d="M11 13q7-10 18-10 0 11-10 18ZM11 13l-8 1 6-7 8-.5M19 21l-1 8 7-6 .5-8M12 21l-8 7m2-8-3 3m9 3-3 3"/><circle cx="21" cy="11" r="2.5"/></g>
+  <g id="groundhog-scorecard"><path d="M6 12C0 4 9 1 11 7q5-2 10 0c2-6 11-3 5 5 7 7 1 15-6 15M6 12c-7 7-1 15 6 15M10 14v1m12-1v1m-9 2h6l-3 3ZM9 21q4 4 7-1 3 5 7 1m-11 2v6h8v-6m-4 0v6"/></g>
+  <g id="snow-on-my-day"><rect x="3" y="6" width="26" height="23" rx="3"/><path d="M3 11h26M10 3v5m12-5v5M16 14v12m-5-9 10 6m-10 0 10-6"/></g>
+  <g id="fossil-finder"><path d="M11 29C-5 21 3 3 17 3c15 0 17 22 2 22-11 0-11-15-2-15 7 0 7 10 1 9-3 0-3-4-1-4M11 29l3-5M4 22l6-2M3 15l7 1M7 8l5 5m3-9 1 6m6-6-2 6m8 0-5 3m6 4-5-1"/></g>
+  <g id="five-charts"><path d="M3 4v24h26M7 21l4-6 5 4 4-5M19 8c0-7 10-7 10 0 0 4-5 4-5 8m0 5h.1"/></g>
+  <g id="crater-light"><path d="M23 5a13 13 0 1 0 4 18C13 26 9 11 23 5ZM25 9v8m-4-4h8"/><circle cx="9" cy="18" r="2.5"/><path d="M14 25h.2"/></g>
+  <g id="quake-choir"><path d="M2 17h3l2-5 3 11 3-17 3 11h5M21 17V6l8-3v20"/><ellipse cx="17" cy="25" rx="4" ry="3"/><path d="M21 25v-8"/><ellipse cx="25" cy="23" rx="4" ry="3"/></g>
+  <g id="tv-dial"><rect x="2" y="9" width="28" height="18" rx="3"/><rect x="6" y="13" width="13" height="10" rx="2"/><path d="m9 3 7 6 7-6M9 27l-2 2m16-2 2 2m-2-7h3"/><circle cx="24.5" cy="16" r="2"/></g>
+  <g id="apollo-code"><path d="M9 17V9l4-5h6l4 5v8ZM6 17h20M8 17l-4 9m20-9 4 9M2 26h5m18 0h5M13 10h6m-5 7-2 5h8l-2-5M16 26v4M10 29l2-3m10 3-2-3"/></g>
+  <g id="grocery-minutes"><path d="M2 13h17M4 13l3 13h8M7 13l6-9m6 0 5 7M10 17l1 5m4-5v4"/><circle cx="23" cy="22" r="7"/><path d="M23 18v4l3 1"/></g>
+  <g id="postal-orders"><rect x="2" y="7" width="28" height="18" rx="2"/><path d="M6 12h8m-8 4h5m-5 4h7m12-8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-4M22 10v2m0 8v2"/></g>
+  <g id="fridge-duel"><rect x="3" y="3" width="13" height="25" rx="2"/><rect x="20" y="13" width="9" height="15" rx="2"/><path d="M3 12h13M7 7v2m0 7v4m17-3v3M6 28v1m7-1v1m10-1v1m4-1v1"/></g>
+  <g id="tree-walk"><path d="M10 3 3 15h4L2 23h16l-5-8h4ZM10 23v6M21 21q-5-4 0-10c-1-6 8-6 7 0q5 10-4 10h-3M24 16v13M6 29h22"/></g>
+  <g id="five-peaks"><path d="M3 28h26M4 23v-6m6 6V12m6 11V4m6 19V10m6 13v-8M3 11l7-5m12-2 7 5"/></g>
+  <g id="network-lab"><rect x="10" y="3" width="12" height="8" rx="1"/><rect x="2" y="19" width="10" height="8" rx="1"/><rect x="20" y="19" width="10" height="8" rx="1"/><path d="M7 19v-4h18v4m-9-8v4M5 29h4m14 0h4"/></g>
+  <g id="patent-stamp"><path d="M12 16v-3C12 10 9 10 9 7c0-6 14-6 14 0 0 3-3 3-3 6v3ZM4 23v-3q0-4 4-4h16q4 0 4 4v3ZM7 28h18"/></g>
+  <g id="midnight-rides"><circle cx="8" cy="22" r="6"/><circle cx="24" cy="22" r="6"/><path d="M8 22l5-10h8l-5 10H8m8 0L11 8H8m16 14L19 6h5q4 0 2 4"/></g>
+  <g id="console-cables"><path d="M8 3v4m-3 0h6v9H5ZM5 12h6M8 16v6a8 8 0 0 0 16 0v-6M24 3v4m-3 0h6v9h-6Zm0 5h6"/></g>
+  <g id="gate-math"><path d="M14 11V6q2-7 4 0v5l12 7v3l-12-4-1 7 4 3v2l-5-1-5 1v-2l4-3-1-7-12 4v-3Z"/></g>
+  <g id="tapes-vs-games"><path d="M10 18H2V4h23v4M6 8h12M5 18l2-4h5M20 21v-4m-7 7h16v5H13Zm0 0 4-4h6l6 4m-5-6h2"/><circle cx="20" cy="14" r="3"/></g>
+  <g id="mountain-sun"><path d="M2 27l10-15 6 8 4-5 8 12ZM8 18l4 1 3-3M17 13a5 5 0 1 1 8-1M21 2v1m-9-1 2 2m14 1 2-2"/></g>
+  <g id="long-weekends"><path d="M3 27 16 6l13 21ZM14 3l2 3 2-3M10 27l6-12 6 12M16 15v12M2 27h28"/></g>
+  <g id="parcel-bill"><path d="M3 9 16 3l13 6-13 6ZM3 9v14l13 6 13-6V9M16 15v14M10 6l13 6v6m-16 1 5 2"/></g>
+  <g id="lost-rivers"><path d="M2 10h28M5 10v10c1-12 21-12 22 0V10M5 10V5h22v5M11 5v5m10-5v5M2 23q4-3 7 0t7 0 7 0 7 0M2 28q4-3 7 0t7 0 7 0 7 0"/></g>
+  <g id="hold-shelf"><path d="M3 4h6v22H3Zm6 3h6v19H9Zm8 0 6-2 6 19-6 2ZM3 10h6m0 10h6m6 1 6-2M2 29h28"/></g>
+  <g id="camera-window"><path d="M3 12h6l3-5h8l3 5h6v15H3ZM23 16h2M5 8h2"/><circle cx="16" cy="19" r="5"/></g>
 </svg>

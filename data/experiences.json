@@ -12,12 +12,54 @@
       "Canada by Year"
     ],
     "related": [
-      "pocket-freenet",
-      "unreleased-worlds"
+      "modem-pool",
+      "pocket-freenet"
     ],
     "markers": [
       "id=\"evSetup\"",
       "id=\"evEntry\""
+    ]
+  },
+  {
+    "id": "fridge-duel",
+    "name": "Fridge Duel",
+    "href": "/tariffbench/applianceplate/",
+    "parent": "tariffbench",
+    "kind": "play",
+    "intro": "Pick the fridge you think uses more electricity. Open both doors to reveal the energy labels and compare the yearly cost.",
+    "aliases": [
+      "refrigerator energy quiz",
+      "mini fridge",
+      "appliance plate"
+    ],
+    "related": [
+      "grocery-minutes",
+      "five-peaks"
+    ],
+    "markers": [
+      "id=\"pick-higher\"",
+      "id=\"payoff\""
+    ]
+  },
+  {
+    "id": "quake-choir",
+    "name": "Quake Choir",
+    "href": "/quakeecho/choir/",
+    "parent": "quakeecho",
+    "kind": "make",
+    "intro": "Load the same earthquake at five B.C. stations. Speed it up, put a station in each ear and hear which one shook first.",
+    "aliases": [
+      "earthquake sounds",
+      "seismogram audio",
+      "Sunshine Coast earthquake"
+    ],
+    "related": [
+      "chirp-room",
+      "beacon-tap"
+    ],
+    "markers": [
+      "id=\"fetch\"",
+      "id=\"left-ear\""
     ]
   },
   {
@@ -41,6 +83,48 @@
     ]
   },
   {
+    "id": "modem-pool",
+    "name": "Modem Pool",
+    "href": "/slowweb/modem-pool/",
+    "parent": "slowweb",
+    "kind": "play",
+    "intro": "Run a Halifax dial-up service with 72 modems. Take caller 73, hear the busy signal and see what one more line would cost.",
+    "aliases": [
+      "dial-up internet simulator",
+      "Chebucto Community Net",
+      "busy signal game"
+    ],
+    "related": [
+      "pocket-freenet",
+      "last-payphone"
+    ],
+    "markers": [
+      "id=\"dial\"",
+      "id=\"rush\""
+    ]
+  },
+  {
+    "id": "tree-walk",
+    "name": "Fort Langley Tree Hunt",
+    "href": "/canopycensus/langley/",
+    "parent": "canopycensus",
+    "kind": "maps",
+    "intro": "Print a 300-metre tree hunt for the Fort to Fort Trail. How many trees in the township inventory can you spot from the path?",
+    "aliases": [
+      "tree walk",
+      "Langley trail",
+      "tree checklist"
+    ],
+    "related": [
+      "route-fold",
+      "fossil-finder"
+    ],
+    "markers": [
+      "id=\"walk-print\"",
+      "id=\"walk-score\""
+    ]
+  },
+  {
     "id": "stamp-shelf",
     "name": "Stamp Shelf",
     "href": "/collectorcatalogue/stampshelf/",
@@ -53,11 +137,53 @@
     ],
     "related": [
       "stamp-tray",
-      "old-news-oddities"
+      "postal-orders"
     ],
     "markers": [
       "id=\"pick-low\"",
       "id=\"pick-high\""
+    ]
+  },
+  {
+    "id": "five-charts",
+    "name": "Five Charts a Day",
+    "href": "/datadrawer/play/",
+    "parent": "datadrawer",
+    "kind": "play",
+    "intro": "Name a mystery chart, sketch the missing ending and guess which peak came first. Reveal the data after each guess.",
+    "aliases": [
+      "daily chart quiz",
+      "draw the line",
+      "guess the graph"
+    ],
+    "related": [
+      "yearbook",
+      "last-payphone"
+    ],
+    "markers": [
+      "id=\"stage\"",
+      "id=\"advance\""
+    ]
+  },
+  {
+    "id": "last-payphone",
+    "name": "Last Payphone",
+    "href": "/telecompulse/lastpayphone/",
+    "parent": "telecompulse",
+    "kind": "play",
+    "intro": "Watch the payphones go dark in a town of 10,000 households. Can you guess the year from the lights left on?",
+    "aliases": [
+      "public phones",
+      "CRTC phone booths",
+      "payphone quiz"
+    ],
+    "related": [
+      "old-web-explorer",
+      "five-charts"
+    ],
+    "markers": [
+      "id=\"lamps\"",
+      "id=\"challenge\""
     ]
   },
   {
@@ -72,12 +198,33 @@
       "time alone"
     ],
     "related": [
-      "yearbook",
-      "one-more-minute"
+      "five-charts",
+      "grocery-minutes"
     ],
     "markers": [
       "id=\"dial0\"",
       "id=\"game-panel\""
+    ]
+  },
+  {
+    "id": "beacon-tap",
+    "name": "Tap a Lighthouse",
+    "href": "/lightkeeper/tap/",
+    "parent": "lightkeeper",
+    "kind": "make",
+    "intro": "Tap a flash pattern or enter seconds of light and darkness. See which Canadian lights share your rhythm.",
+    "aliases": [
+      "lighthouse signal matcher",
+      "Peggy’s Cove",
+      "flash intervals"
+    ],
+    "related": [
+      "channel-compass",
+      "quake-choir"
+    ],
+    "markers": [
+      "id=\"tap\"",
+      "id=\"input-strip\""
     ]
   },
   {
@@ -93,11 +240,32 @@
     ],
     "related": [
       "stereo-desk",
-      "old-news-oddities"
+      "lost-rivers"
     ],
     "markers": [
       "id=\"position\"",
       "id=\"reveal\""
+    ]
+  },
+  {
+    "id": "runway-rule",
+    "name": "The 200-Foot Rule",
+    "href": "/strangeskies/wildlife-strikes/",
+    "parent": "strangeskies",
+    "kind": "explore",
+    "intro": "Move a bird sighting beside a runway. Change the evidence and see when it counts in Canada’s airport strike records.",
+    "aliases": [
+      "airport wildlife strikes",
+      "bird strike reporting",
+      "airport runway experiment"
+    ],
+    "related": [
+      "gate-math",
+      "notice-garage"
+    ],
+    "markers": [
+      "id=\"feet\"",
+      "id=\"outcome\""
     ]
   },
   {
@@ -112,12 +280,33 @@
       "black hole sounds"
     ],
     "related": [
-      "hum-hunt",
-      "lab-next-door"
+      "lab-next-door",
+      "quake-choir"
     ],
     "markers": [
       "id=\"pair-body\"",
       "id=\"pair-speed\""
+    ]
+  },
+  {
+    "id": "starflight",
+    "name": "Starflight",
+    "href": "/sciencearcade/starflight/",
+    "parent": "sciencearcade",
+    "kind": "explore",
+    "intro": "Fly towards the speed of light. Follow a star that started beside you and see where it appears in the sky ahead.",
+    "aliases": [
+      "relativity experiment",
+      "aberration of light",
+      "near light speed"
+    ],
+    "related": [
+      "planet-years",
+      "apollo-code"
+    ],
+    "markers": [
+      "data-start=\"starflight\"",
+      "id=\"diagram\""
     ]
   },
   {
@@ -134,11 +323,32 @@
     ],
     "related": [
       "weather-loom",
-      "yarn-weather"
+      "groundhog-scorecard"
     ],
     "markers": [
       "id=\"km\"",
       "id=\"metric\""
+    ]
+  },
+  {
+    "id": "groundhog-scorecard",
+    "name": "Groundhog Scorecard",
+    "href": "/weatherarchive/groundhog/",
+    "parent": "weatherarchive",
+    "kind": "stories",
+    "intro": "Did spring follow Shubenacadie Sam’s prediction? Pick a year and compare the next 42 days of snow and temperatures near Halifax.",
+    "aliases": [
+      "Groundhog Day",
+      "Shubenacadie Sam",
+      "early spring"
+    ],
+    "related": [
+      "snow-on-my-day",
+      "weather-loom"
+    ],
+    "markers": [
+      "id=\"groundhog-measure\"",
+      "data-measure=\"3\""
     ]
   },
   {
@@ -162,6 +372,27 @@
     ]
   },
   {
+    "id": "snow-on-my-day",
+    "name": "Snow on My Day",
+    "href": "/weatherarchive/christmas/",
+    "parent": "weatherarchive",
+    "kind": "explore",
+    "intro": "Start on Christmas morning, then try your birthday. Each square shows the same date in another year at a Canadian weather station.",
+    "aliases": [
+      "white Christmas history",
+      "birthday weather",
+      "historical snowfall"
+    ],
+    "related": [
+      "climate-twins",
+      "yarn-weather"
+    ],
+    "markers": [
+      "id=\"presets\"",
+      "id=\"years\""
+    ]
+  },
+  {
     "id": "old-news-oddities",
     "name": "Old News Oddities",
     "href": "/headlinevault/oldnews-oddities/",
@@ -174,12 +405,33 @@
       "historical headlines"
     ],
     "related": [
-      "stamp-shelf",
-      "toronto-fire-plates"
+      "hold-shelf",
+      "stamp-shelf"
     ],
     "markers": [
       "id=\"searchForm\"",
       "id=\"loadShared\""
+    ]
+  },
+  {
+    "id": "fossil-finder",
+    "name": "Fossils Near Me",
+    "href": "/fossilneighbours/nearby/",
+    "parent": "fossilneighbours",
+    "kind": "maps",
+    "intro": "Choose a town and widen the search radius. Which fossils have been recorded nearby, and how old are they?",
+    "aliases": [
+      "fossil finder",
+      "palaeontology near me",
+      "dinosaur discoveries"
+    ],
+    "related": [
+      "deep-climate",
+      "tree-walk"
+    ],
+    "markers": [
+      "id=\"near-search\"",
+      "id=\"n-results\""
     ]
   },
   {
@@ -194,12 +446,33 @@
       "over the air television"
     ],
     "related": [
-      "old-web-explorer",
-      "same-sky"
+      "tv-dial",
+      "beacon-tap"
     ],
     "markers": [
       "id=\"ac-align\"",
       "id=\"ac-station\""
+    ]
+  },
+  {
+    "id": "crater-light",
+    "name": "Crater Light",
+    "href": "/otherworldnames/crater-light/",
+    "parent": "otherworldnames",
+    "kind": "tools",
+    "intro": "Pick a lunar crater and an evening in Langley or Halifax. Find the hours when shadows bring its rim into view.",
+    "aliases": [
+      "Moon shadow planner",
+      "lunar observing",
+      "Copernicus crater"
+    ],
+    "related": [
+      "crater-compare",
+      "camera-window"
+    ],
+    "markers": [
+      "id=\"feature\"",
+      "id=\"verdict\""
     ]
   },
   {
@@ -214,12 +487,33 @@
       "price per serving"
     ],
     "related": [
-      "receipt-time-machine",
-      "maple-label-quiz"
+      "maple-label-quiz",
+      "receipt-time-machine"
     ],
     "markers": [
       "id=\"portions\"",
       "id=\"lines\""
+    ]
+  },
+  {
+    "id": "tv-dial",
+    "name": "Across the TV Dial",
+    "href": "/aircheckdiary/across-the-dial/",
+    "parent": "aircheckdiary",
+    "kind": "explore",
+    "intro": "Try The Littlest Hobo or type a title. Follow its broadcasts through a month of Canadian TV logs.",
+    "aliases": [
+      "CRTC television logs",
+      "Across the Dial",
+      "Canadian TV schedules"
+    ],
+    "related": [
+      "tapes-vs-games",
+      "channel-compass"
+    ],
+    "markers": [
+      "id=\"query\"",
+      "id=\"graph\""
     ]
   },
   {
@@ -243,6 +537,27 @@
     ]
   },
   {
+    "id": "apollo-code",
+    "name": "Apollo 11 Code Room",
+    "href": "/lostcode/time-machine/apollo/",
+    "parent": "lostcode",
+    "kind": "stories",
+    "intro": "Compare the two computers that flew to the Moon. Open a file to see what the lunar lander did differently from the command module.",
+    "aliases": [
+      "Apollo guidance computer",
+      "moon landing software",
+      "NASA source code"
+    ],
+    "related": [
+      "starflight",
+      "crater-light"
+    ],
+    "markers": [
+      "id=\"files\"",
+      "id=\"share-filter\""
+    ]
+  },
+  {
     "id": "print-proof",
     "name": "Print Proof",
     "href": "/photolab/printproof/",
@@ -260,6 +575,27 @@
     "markers": [
       "id=\"edges\"",
       "id=\"pad\""
+    ]
+  },
+  {
+    "id": "grocery-minutes",
+    "name": "Grocery Minutes",
+    "href": "/priceatlas/work-time/",
+    "parent": "priceatlas",
+    "kind": "tools",
+    "intro": "Build a shopping list and choose two months. How many minutes of work paid for that basket at each month’s wage?",
+    "aliases": [
+      "food affordability",
+      "hours of work",
+      "grocery wages calculator"
+    ],
+    "related": [
+      "receipt-time-machine",
+      "life-in-minutes"
+    ],
+    "markers": [
+      "id=\"rate-a\"",
+      "id=\"bars\""
     ]
   },
   {
@@ -283,6 +619,27 @@
     ]
   },
   {
+    "id": "postal-orders",
+    "name": "The 1876 Post Office",
+    "href": "/postmarkplaces/postal-directory-1874/money-orders/",
+    "parent": "postmarkplaces",
+    "kind": "make",
+    "intro": "Write a Canadian money order at 1876 rates. Could sending two smaller payments save you a few cents?",
+    "aliases": [
+      "postal money order fees",
+      "Victorian receipt",
+      "split a payment"
+    ],
+    "related": [
+      "stamp-shelf",
+      "parcel-bill"
+    ],
+    "markers": [
+      "id=\"amount\"",
+      "id=\"receipt\""
+    ]
+  },
+  {
     "id": "seabus-clock",
     "name": "SeaBus Clock",
     "href": "/ferrycountss/seabusclock/",
@@ -295,11 +652,32 @@
     ],
     "related": [
       "one-more-minute",
-      "peak-atlas"
+      "gate-math"
     ],
     "markers": [
       "id=\"seabus-profile\"",
       "id=\"splot\""
+    ]
+  },
+  {
+    "id": "five-peaks",
+    "name": "Five Peaks",
+    "href": "/gridpulse/ontario-five-peaks/",
+    "parent": "gridpulse",
+    "kind": "explore",
+    "intro": "Move production out of five summer hours at an Ontario factory. Watch what happens to its share of the electricity bill.",
+    "aliases": [
+      "Ontario power demand",
+      "Global Adjustment",
+      "peak shaving"
+    ],
+    "related": [
+      "fridge-duel",
+      "away-watts"
+    ],
+    "markers": [
+      "id=\"shift\"",
+      "id=\"saving\""
     ]
   },
   {
@@ -323,6 +701,28 @@
     ]
   },
   {
+    "id": "network-lab",
+    "name": "What Happens on the Wire?",
+    "href": "/protocol-cabinet/experiments/",
+    "parent": "protocol-cabinet",
+    "kind": "explore",
+    "intro": "Move a website, then turn the clock forward. Watch two computers disagree about its address until a saved answer expires.",
+    "aliases": [
+      "DNS cache simulator",
+      "protocol experiments",
+      "email retries",
+      "network lab"
+    ],
+    "related": [
+      "modem-pool",
+      "old-web-explorer"
+    ],
+    "markers": [
+      "id=\"dns\"",
+      "id=\"smtp\""
+    ]
+  },
+  {
     "id": "crater-compare",
     "name": "Crater Compare",
     "href": "/cratershelf/compare/",
@@ -334,12 +734,33 @@
       "impact crater sizes"
     ],
     "related": [
-      "planet-years",
+      "crater-light",
       "deep-climate"
     ],
     "markers": [
       "id=\"familiar\"",
       "id=\"ranking\""
+    ]
+  },
+  {
+    "id": "patent-stamp",
+    "name": "Date My Find",
+    "href": "/patentattic/date-my-find/",
+    "parent": "patentattic",
+    "kind": "tools",
+    "intro": "Found a patent number on an old object? Choose a country, enter the number and compare the dates in the original patent record.",
+    "aliases": [
+      "patent stamp",
+      "antique patent lookup",
+      "date an invention"
+    ],
+    "related": [
+      "old-news-oddities",
+      "console-cables"
+    ],
+    "markers": [
+      "id=\"stamp\"",
+      "id=\"stamp-result\""
     ]
   },
   {
@@ -363,6 +784,27 @@
     ]
   },
   {
+    "id": "midnight-rides",
+    "name": "Midnight Rides",
+    "href": "/bikecounts/bike-share/",
+    "parent": "bikecounts",
+    "kind": "stories",
+    "intro": "Compare Toronto bike trips on the nights of Game 7 and Nuit Blanche. Move the clock to find when the rides surged.",
+    "aliases": [
+      "Toronto Bike Share",
+      "midnight bike rides",
+      "World Series"
+    ],
+    "related": [
+      "lost-rivers",
+      "peak-atlas"
+    ],
+    "markers": [
+      "id=\"night-time\"",
+      "id=\"night-bars\""
+    ]
+  },
+  {
     "id": "weather-loom",
     "name": "Weather Loom",
     "href": "/weatherarchive/weather-loom/",
@@ -380,6 +822,27 @@
     "markers": [
       "id=\"wl-title\"",
       "id=\"wl-load\""
+    ]
+  },
+  {
+    "id": "console-cables",
+    "name": "Console Cable Finder",
+    "href": "/analogbench/consolechronicle/",
+    "parent": "analogbench",
+    "kind": "make",
+    "intro": "Enter a vintage console model and choose a TV input. Compare two versions side by side, then print the setup that fits.",
+    "aliases": [
+      "retro gaming cables",
+      "GameCube model",
+      "Console Chronicle"
+    ],
+    "related": [
+      "unreleased-worlds",
+      "patent-stamp"
+    ],
+    "markers": [
+      "id=\"model\"",
+      "id=\"print-link\""
     ]
   },
   {
@@ -403,6 +866,27 @@
     ]
   },
   {
+    "id": "gate-math",
+    "name": "Time to the Gate",
+    "href": "/gateclock/canada/",
+    "parent": "gateclock",
+    "kind": "tools",
+    "intro": "Try a Canadian airport, enter a security wait range and add the walk to your gate. See how much time each step leaves.",
+    "aliases": [
+      "airport security wait",
+      "gate time calculator",
+      "CATSA queue"
+    ],
+    "related": [
+      "one-more-minute",
+      "runway-rule"
+    ],
+    "markers": [
+      "id=\"checkpoint\"",
+      "id=\"wait\""
+    ]
+  },
+  {
     "id": "planet-years",
     "name": "Planet Years",
     "href": "/sciencearcade/planet-years/",
@@ -423,6 +907,27 @@
     ]
   },
   {
+    "id": "tapes-vs-games",
+    "name": "Tapes vs. Games",
+    "href": "/householdrewind/tapes-vs-games/",
+    "parent": "householdrewind",
+    "kind": "play",
+    "intro": "Pick a year in the 1990s. Did more students report spending those hours watching VCR movies or playing computer games?",
+    "aliases": [
+      "teen screen time",
+      "VHS tapes",
+      "1990s games quiz"
+    ],
+    "related": [
+      "console-cables",
+      "date-the-tape"
+    ],
+    "markers": [
+      "id=\"vcr\"",
+      "id=\"games\""
+    ]
+  },
+  {
     "id": "lab-next-door",
     "name": "Lab Next Door",
     "href": "/sciencearcade/labnextdoor/",
@@ -434,12 +939,33 @@
       "visit a science lab"
     ],
     "related": [
-      "chirp-room",
+      "starflight",
       "find-transit"
     ],
     "markers": [
       "id=\"experiment\"",
       "id=\"capture\""
+    ]
+  },
+  {
+    "id": "mountain-sun",
+    "name": "Sunrise over the Ridge",
+    "href": "/sunledger/horizon/",
+    "parent": "sunledger",
+    "kind": "maps",
+    "intro": "Choose a place and a date. Compare sunrise on a flat horizon with the moment sunlight clears the mountains.",
+    "aliases": [
+      "terrain sunrise",
+      "mountain shadows",
+      "solar horizon"
+    ],
+    "related": [
+      "camera-window",
+      "long-weekends"
+    ],
+    "markers": [
+      "id=\"place\"",
+      "id=\"placeNote\""
     ]
   },
   {
@@ -463,6 +989,28 @@
     ]
   },
   {
+    "id": "long-weekends",
+    "name": "Long Weekend Campsites",
+    "href": "/campcalendar/weekends/",
+    "parent": "campcalendar",
+    "kind": "tools",
+    "intro": "Pick a Nova Scotia campground and a tent or RV. See how far ahead people booked a long weekend compared with the weekends around it.",
+    "aliases": [
+      "camping bookings",
+      "Labour Day",
+      "Natal Day",
+      "Nova Scotia parks"
+    ],
+    "related": [
+      "mountain-sun",
+      "snow-on-my-day"
+    ],
+    "markers": [
+      "id=\"equipment\"",
+      "id=\"plots\""
+    ]
+  },
+  {
     "id": "unreleased-worlds",
     "name": "Unreleased Worlds Index",
     "href": "/screencredits/unreleased/",
@@ -480,6 +1028,27 @@
     "markers": [
       "id=\"header-row\"",
       "id=\"mapping-fields\""
+    ]
+  },
+  {
+    "id": "parcel-bill",
+    "name": "Unpack My Parcel Bill",
+    "href": "/dutycheck/invoice/",
+    "parent": "dutycheck",
+    "kind": "tools",
+    "intro": "Try the sample courier invoice or enter your own charges. Separate duty and tax from brokerage and handling fees.",
+    "aliases": [
+      "customs invoice",
+      "Canadian duty calculator",
+      "courier fees"
+    ],
+    "related": [
+      "postal-orders",
+      "same-plant"
+    ],
+    "markers": [
+      "id=\"invoice-form\"",
+      "id=\"receipt\""
     ]
   },
   {
@@ -503,6 +1072,27 @@
     ]
   },
   {
+    "id": "lost-rivers",
+    "name": "Toronto’s Lost Rivers",
+    "href": "/hiddenwater/toronto-waterfront/",
+    "parent": "hiddenwater",
+    "kind": "maps",
+    "intro": "Switch between maps from 1802 and 1834. Trace a creek across today’s streets and see where the waterfront used to be.",
+    "aliases": [
+      "old Toronto shoreline",
+      "buried streams",
+      "historic rivers"
+    ],
+    "related": [
+      "toronto-fire-plates",
+      "midnight-rides"
+    ],
+    "markers": [
+      "id=\"year1802\"",
+      "id=\"historic-map\""
+    ]
+  },
+  {
     "id": "route-fold",
     "name": "Route Fold",
     "href": "/trailglass/route-fold/",
@@ -514,12 +1104,33 @@
       "walking booklet"
     ],
     "related": [
-      "climate-twins",
-      "print-proof"
+      "mountain-sun",
+      "tree-walk"
     ],
     "markers": [
       "id=\"gpx\"",
       "id=\"stops\""
+    ]
+  },
+  {
+    "id": "hold-shelf",
+    "name": "The Library Queue",
+    "href": "/libraryworkbench/edmonton-holds/",
+    "parent": "libraryworkbench",
+    "kind": "stories",
+    "intro": "Pick an Edmonton branch and replay its waiting lists from 2015 to 2021. Follow a favourite book and see what else was in demand.",
+    "aliases": [
+      "library holds",
+      "Edmonton Public Library",
+      "book waiting list"
+    ],
+    "related": [
+      "tv-dial",
+      "old-news-oddities"
+    ],
+    "markers": [
+      "id=\"branch\"",
+      "id=\"scrub\""
     ]
   },
   {
@@ -543,6 +1154,27 @@
     ]
   },
   {
+    "id": "camera-window",
+    "name": "Aurora Camera Window",
+    "href": "/auroratrace/camera/",
+    "parent": "auroratrace",
+    "kind": "tools",
+    "intro": "Try the December example. Compare cloud, darkness and moonlight at two viewpoints before checking the aurora forecast.",
+    "aliases": [
+      "northern lights photography",
+      "sky forecast",
+      "aurora viewing window"
+    ],
+    "related": [
+      "same-sky",
+      "crater-light"
+    ],
+    "markers": [
+      "id=\"demo\"",
+      "id=\"slots\""
+    ]
+  },
+  {
     "id": "stamp-tray",
     "name": "Stamp Tray",
     "href": "/photolab/stamp-tray/",
@@ -554,8 +1186,8 @@
       "perforation gauge"
     ],
     "related": [
-      "stamp-shelf",
-      "print-proof"
+      "print-proof",
+      "stamp-shelf"
     ],
     "markers": [
       "id=\"ruler\"",
@@ -594,8 +1226,8 @@
       "offline bulletin"
     ],
     "related": [
-      "old-web-explorer",
-      "one-more-minute"
+      "one-more-minute",
+      "network-lab"
     ],
     "markers": [
       "id=\"city\"",
@@ -635,7 +1267,7 @@
     ],
     "related": [
       "hum-hunt",
-      "climate-twins"
+      "fridge-duel"
     ],
     "markers": [
       "id=\"step\"",

@@ -20,7 +20,7 @@ export function pageCoverage(index, report) {
     const row = sample?.url === site + href && sample.tool === parent ? sample : undefined;
     if (!row) pending++;
     else if (!row.ok) failed++;
-    group.items.push({name,href,parent,row});
+    group.items.push({id,name,href,parent,row});
   }
   return {groups:[...groups.values()].filter(g=>g.items.length), total:ids.size, pending, failed};
 }
@@ -38,30 +38,49 @@ function pageLink(text,path) {
   return link;
 }
 
-function render(target, index, report, tools) {
+const searchText = value=>value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+
+function render(target, index, report, tools, filters) {
   const {groups,total,pending,failed}=pageCoverage(index,report);
   const header=node('h4','Explore activities');
   const counts=node('p',report ? total+' pages · '+(total-pending-failed)+' passed · '+failed+' failed · '+pending+' awaiting a sample' :
     total+' pages · No sample report available');
   counts.append(' · ',pageLink('Open Explore','/explore/'));
+  const toolbar=node('div'), search=node('input'), status=node('select'), reset=node('button','Clear filters');
+  toolbar.className='stats-toolbar';
+  search.type='search';
+  search.autocomplete='off';
+  search.placeholder='Name, ID, path or tool';
+  search.value=filters.query;
+  for (const [key,title] of [['','All results'],['failed','Failed'],['pending','Waiting'],['passed','Passed']]) {
+    const option=node('option',title);
+    option.value=key;
+    status.append(option);
+  }
+  status.value=filters.status;
+  reset.type='button';
+  for (const [text,input] of [['Find an activity',search],['Page status',status]]) {
+    const label=node('label',text);
+    label.append(input);
+    toolbar.append(label);
+  }
+  toolbar.append(reset);
+  const matches=node('output'), results=node('div');
+  const parents=new Map(tools.map(tool=>[tool.id,tool.title]));
   const panels=groups.map(({title,items})=>{
     const fold=node('details'), list=node('ul');
-    const failures=items.filter(item=>item.row && !item.row.ok).length;
-    const waiting=items.filter(item=>!item.row).length;
-    const summary=node('summary',title+' ('+items.length+')');
-    if (failures) summary.append(node('strong',' · '+failures+' failed'));
-    if (waiting) summary.append(' · '+waiting+' waiting');
-    fold.open=failures>0;
+    const summary=node('summary');
     const order = item=>!item.row ? 1 : item.row.ok ? 2 : 0;
     items.sort((a,b)=>order(a)-order(b) || a.name.localeCompare(b.name,'en-CA'));
-    for (const {name,href,parent,row} of items) {
+    const rows=items.map(({id,name,href,parent,row})=>{
       const item=node('li');
       item.className=!row?'pending':row.ok?'passed':'failed';
       const label=node('strong',!row?'Waiting':row.ok?'Passed':'Failed');
       const description=node('div');
       description.append(pageLink(name,href));
-      const tool=tools.find(tool=>tool.id===parent);
-      if (tool) description.append(' · '+tool.title);
+      const tool=parents.get(parent);
+      if (tool) description.append(' · '+tool);
+      description.append(' · ',node('code',id));
       if (row) {
         const count=row.consecutive+(row.consecutive===1?' check':' checks');
         const previous=row.ok ? row.last_failure : row.last_ok;
@@ -71,11 +90,40 @@ function render(target, index, report, tools) {
       } else description.append(node('small',report?'No matching page in the latest report.':'No current report available.'));
       item.append(label,description);
       list.append(item);
-    }
+      return {item, text:searchText([title,id,name,href,parent,tool].join(' '))};
+    });
     fold.append(summary,list);
-    return fold;
+    results.append(fold);
+    return {title,fold,summary,rows};
   });
-  target.replaceChildren(header,counts,...panels);
+  function update() {
+    filters.query=search.value;
+    filters.status=status.value;
+    const words=searchText(search.value).split(' ').filter(Boolean);
+    const active=words.length>0 || Boolean(status.value);
+    let count=0;
+    for (const {title,fold,summary,rows} of panels) {
+      const visible=rows.filter(({item,text})=>{
+        item.hidden=(status.value && item.className!==status.value) || !words.every(word=>text.includes(word));
+        return !item.hidden;
+      });
+      count+=visible.length;
+      fold.hidden=!visible.length;
+      const failures=visible.filter(({item})=>item.className==='failed').length;
+      const waiting=visible.filter(({item})=>item.className==='pending').length;
+      summary.textContent=title+' ('+visible.length+')';
+      if (failures) summary.append(node('strong',' · '+failures+' failed'));
+      if (waiting) summary.append(' · '+waiting+' waiting');
+      fold.open=visible.length>0 && (active || failures>0);
+    }
+    matches.textContent=!active ? '' : count ? count+' of '+total+' pages' : 'No pages match. Try clearing the filters.';
+    reset.disabled=!search.value && !status.value;
+  }
+  reset.addEventListener('click',()=>{ search.value=status.value=''; update(); search.focus(); });
+  search.addEventListener('input',update);
+  status.addEventListener('change',update);
+  update();
+  target.replaceChildren(header,counts,toolbar,matches,results);
 }
 
 // Opening Admin or Live errors must never fan out to the individual pages.
@@ -84,6 +132,7 @@ export function initializePageChecks(signal, tools) {
   const panel=document.getElementById('service-panel');
   const target=document.getElementById('page-checks');
   if (!panel || !target) return ()=>{};
+  const filters={query:'',status:''};
   let index, report, loading=false;
   async function show() {
     if (!panel.open || loading || signal.aborted) return;
@@ -98,7 +147,7 @@ export function initializePageChecks(signal, tools) {
         if (!response.ok) throw Error();
         index=await response.json();
       }
-      if (!signal.aborted) render(target,index,report,tools);
+      if (!signal.aborted) render(target,index,report,tools,filters);
     } catch {
       index=undefined;
       if (!signal.aborted) target.textContent='Explore list unavailable. Open the sample report above for individual page results.';

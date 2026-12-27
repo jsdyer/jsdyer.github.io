@@ -45,3 +45,28 @@ class Experiences(unittest.TestCase):
         self.assertNotIn('<image>', html)
         self.assertNotIn('" onclick="', html)
         self.assertEqual(html.count('class="more"'), 1)
+
+    def test_trails_follow_real_links_and_every_group_has_a_destination(self):
+        by_id = {r['id']:r for r in self.entries}
+        parents = {r['id']:r for r in self.tools}
+        markup = experiences.collections(by_id, parents)
+        for slug, (_, keys) in experiences.TRAILS.items():
+            self.assertIn(f'value="trail-{slug}"', markup)
+            for a, b in zip(keys, keys[1:]):
+                self.assertIn(b, by_id[a]['related'])
+        for owner in {r['parent'] for r in self.entries if r['parent']}:
+            self.assertEqual(f'value="from-{owner}"' in markup,
+                             sum(r['parent'] == owner for r in self.entries) > 1)
+        broken = deepcopy(by_id)
+        broken['old-web-explorer']['related'] = []
+        with self.assertRaisesRegex(ValueError, 'trail'):
+            experiences.collections(broken, parents)
+
+    def test_rejects_missing_guide_and_reserved_filters(self):
+        with self.assertRaisesRegex(ValueError, 'topic guide'):
+            experiences.validate(self.entries, self.tools, {k:{} for k in self.topics})
+        for key in ('from-weatherarchive', 'trail-dial-up'):
+            rows = deepcopy(self.entries)
+            rows[0]['id'] = key
+            with self.assertRaisesRegex(ValueError, 'Invalid activity ID'):
+                experiences.validate(rows, self.tools, self.topics)

@@ -28,7 +28,11 @@ def make_map(stage, root, categories, tools, collections):
     def by_name(links):
         return sorted(links, key=lambda row: row[1].casefold())
 
+    names = {item["id"]: item["name"] for item in selections}
+    trails = [("/explore/#trail-" + slug, label, " → ".join(names[k] for k in keys))
+              for slug, (label, keys) in experiences.TRAILS.items() if set(keys) <= names.keys()]
     groups = [("activities", "Explore CoolCode", by_name(activities)),
+              ("trails", "Follow a trail", trails),
               ("guides", "Explorers and guides", by_name(guides)),
               ("install", "Install yourself", by_name(installs))]
     for category in categories:

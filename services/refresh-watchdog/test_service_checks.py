@@ -98,8 +98,13 @@ class ServiceChecks(unittest.TestCase):
 
     def test_catalogue_and_directory_share_one_report_without_extra_dispatches(self):
         catalogue = json.loads((Path(__file__).resolve().parents[2] / 'data/experiences.json').read_text())
-        failures = {'old-web-explorer', 'explore-index', 'one-more-minute'}
-        pages = [dict(id=entry['id'], tool=entry['parent']) for entry in catalogue]
+        # Preserve an incident at the end of a growing list, even when the
+        # parent already has another entry and site checks share this feed.
+        failures = {'old-web-explorer', 'explore-index', 'one-more-minute', 'new-example'}
+        pages = [dict(id=f'site-{i}', tool=None) for i in range(4)]
+        pages.extend(dict(id=f'lookup-{i}', tool='example') for i in range(13))
+        pages.extend(dict(id=entry['id'], tool=entry['parent']) for entry in catalogue)
+        pages.append(dict(id='new-example', tool='halifaxnext'))
         pages.append(dict(id='explore-index', tool=None))
         public = feed(ok=False)
         public['checks'] = [dict(page, ok=page['id'] not in failures, status=200, consecutive=3,
@@ -108,7 +113,7 @@ class ServiceChecks(unittest.TestCase):
         report = w.run(monitored(), {}, http, NOW, apply=True)
         summary = report['service_checks']
         self.assertEqual(summary['status'], 'failed')
-        self.assertEqual(summary['total'], len(catalogue)+1)
+        self.assertEqual(summary['total'], len(pages))
         self.assertEqual({item['id'] for item in summary['failed']}, failures)
         self.assertNotIn('DO_NOT_COPY', json.dumps(report))
         self.assertEqual(len([r for r in http.calls if r[3]]), 1)

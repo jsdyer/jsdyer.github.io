@@ -16,3 +16,11 @@
 The homepage displays mixed results with separate tool and experience counts. The [public activity index](https://coolcode.ca/explore/index.json) supplies the same names, paths, kinds and related IDs to Admin. The main tools API, project membership, historic measurement aliases and installation counts stay independent. The Explore landing page uses the ordinary public page registry. Filtering, rotating featured ideas and selecting a random card never submit an event. The destination keeps its existing measurement owner.
 
 Use `/explore/#play` to start with a kind, or `/explore/#stamp-shelf` to highlight one card. Search terms stay local. The HTML site map, homepage and shared search link straight to the experience. The XML sitemap lists canonical pages without those fragments. To add a featured idea, use an existing gallery preview that matches the destination, including its credits.
+
+## Trails and projects
+
+A trail is a short sequence that works one stop at a time. For example, [Halifax on dial-up](https://coolcode.ca/explore/#trail-dial-up) starts at a home computer, moves to the modem pool and ends with a ferry connection. The first suggestion under each stop leads to the next stop. Register an ordered list of IDs in `TRAILS` in [experiences.py](../scripts/experiences.py). The build checks the links and generates the picker and [site map](https://coolcode.ca/site-map/#map-trails) from that list. Keep the trail slug stable when editing stops.
+
+Projects with several activities get a group such as [Weather Archive](https://coolcode.ca/explore/#from-weatherarchive). For three or more activities the shared toolbar shows two choices and a link to the complete group. The `from-` and `trail-` prefixes are reserved for these bookmarks. The XML sitemap uses only the underlying canonical pages.
+
+The existing hourly monitor loads the activity records directly. When changing the collection, check the live index against Admin’s dated samples after publication. A single service report covers the directory, every activity and external checks. No per-activity schedule or VPS installation is needed.
