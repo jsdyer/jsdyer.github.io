@@ -9,6 +9,9 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "radarscope": "observatory",
+    "snowcourses": "weatherarchive",
+    "tide-and-dark": "sunledger",
     "gateclock": "terminalpulse",
     "schoolcompass": "carecompass",
     "businesssurvival": "mainstreetcensus",
@@ -46,6 +49,8 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "observatory": {"question": "When was the UK closer to peak web traffic than Canada?"},
+    "sunledger": {"question": "Which gets more December sun, Langley or Halifax?"},
     "terminalpulse": {"question": "How did Pearson screen fewer passengers but more per day?"},
     "carecompass": {"question": "How many Ontario child care licences list both overnight and weekend care?"},
     "mainstreetcensus": {"question": "Which had more restaurants with 1–4 employees, Rimouski or Georgina?"},
@@ -69,7 +74,7 @@
     "pantryprices": {"question": "How long did bread stay at 6.7¢ a pound in Canada’s urban price table?", "path": "#till=bread&view=play"},
     "gateclock": {"question": "Can you reach your gate in time?", "path": "canada/"},
     "tariffbench": {"question": "What does a mini fridge cost per year?", "path": "applianceplate/compare/mini-fridge-4-4/"},
-    "spectrum-explorer": {"question": "Who paid what for 3500 MHz?", "path": "3500-mhz-auction/"},
+    "spectrum-explorer": {"question": "Who paid more for fewer 5G blocks, Bell or Vidéotron?", "path": "3500-mhz-auction/"},
     "crossingrecord": {"question": "Where were crashes on 200 Street?", "path": "roads/200-street/"},
     "airpair": {"question": "Which city has cleaner air?", "path": "#aqhi=CBUCG,CAPHL"},
     "schoolcompass": {"question": "Which school zones cover Surrey City Centre Library?", "path": "catchments/surrey-city-centre-library/"},
@@ -79,7 +84,7 @@
     "businessbench": {"question": "How does a rent hike affect profit?", "path": "rent-and-profit/"},
     "spectrumatlas": {"question": "How many Langley radio sites are towers?", "path": "examples/langley/"},
     "registrationcheck": {"question": "How do you check a registration?", "path": "guide/"},
-    "weatherarchive": {"question": "Which towns share your climate?", "path": "climate/matches/"},
+    "weatherarchive": {"question": "Whose winters match Halifax Stanfield’s?", "path": "climate/matches/"},
     "sciencearcade": {"question": "What do merging black holes sound like?", "path": "chirp/"},
     "wagewindow": {"question": "What does your job pay elsewhere?"},
     "recallradar": {"question": "Which Honda Civic recalls overlap?", "path": "noticegarage/#civics"},
@@ -118,7 +123,7 @@
     "forgottenplaces": {"question": "Can you name this historic site?"},
     "lightkeeper": {"question": "Who works in Canadian lighthouses?", "path": "keepers/"},
     "skyarchive": {"question": "How do Webb and Hubble see the same nebula?", "path": "pillars-of-creation/"},
-    "priceatlas": {"question": "Did the price rise or the pack shrink?", "path": "shrinkflation/"},
+    "priceatlas": {"question": "How can a bigger grocery bill take less time to earn?", "path": "work-time/"},
     "surplus-crown": {"question": "What land is listed at Shannon Park?", "path": "familiar/#shannon-park"},
     "flightweather": {"question": "How far could you see at your airport?"},
     "backbonecompare": {"question": "Where do Cogeco and Vidéotron meet?", "path": "records/videotron-vs-cogeco/"},

@@ -90,8 +90,7 @@ def related_questions(root, tools, ids, transfers, excluded):
 
     # Reuse the hand-reviewed paths from the finder. Prefer a direct handoff,
     # then a shared task. In a tie keep the order chosen by the path editor.
-    bank = {}
-    indices = []
+    targets = []
     for key in ids:
         target = cfg["featured"].get(key)
         if not target or target in excluded:
@@ -99,10 +98,14 @@ def related_questions(root, tools, ids, transfers, excluded):
             options = (k for k in edges if k in cards and k not in excluded)
             target = max(options, key=edges.get, default=None)
         if key in public and key not in excluded and target:
-            indices.append(bank.setdefault(target, len(bank)))
+            targets.append(target)
         else:
-            indices.append(None)
-    return indices, [cards[k] for k in bank]
+            targets.append(None)
+    # Keep repeated route prefixes together in the compressed toolbar.
+    # Stable ordering preserves ties without touching the chosen neighbour.
+    bank = sorted(dict.fromkeys(k for k in targets if k), key=lambda k: cards[k][1])
+    slots = {key: i for i, key in enumerate(bank)}
+    return [slots.get(k) for k in targets], [cards[k] for k in bank]
 
 
 def pack_prompts(ids, prompts):
