@@ -56,6 +56,69 @@ function surface(input, tool, watched, status) {
   return 'Other request';
 }
 
+// An edge category qualifies a request. The software family is still a
+// declaration; no client address, raw agent or raw path enters this breakdown.
+const searchSurfaces=new Map([
+  ['Home page','home'],['Tool front page','front'],['Other page','deep'],['Site map','maps'],
+  ['Crawler rules','robots'],['Data file','data'],['Page asset','assets']
+]);
+const namedSearch=new Set(['Bingbot','Applebot','DuckDuckGo']);
+function searchFamily(family,agent) {
+  if(namedSearch.has(family))return family;
+  if(family==='Googlebot') {
+    if(/\bGooglebot-(?:Image|Video|News)\b/i.test(agent))return 'Googlebot media';
+    if(/(?:^|[\s(;,+])Googlebot(?=$|[\s/;,)])/i.test(agent))return 'Googlebot';
+  }
+  return 'Other search';
+}
+function responseGroup(code) {
+  if(code===304)return 'unchanged';
+  if(code===404)return 'missing';
+  if(code===429)return 'rateLimited';
+  return ['otherStatus','otherStatus','ok','redirect','client','server'][Math.floor(code/100)]??'otherStatus';
+}
+
+function searchInterval(report,rows,from,end) {
+  if(!rows.length && !rows.verifiedGrouping)return null;
+  // Missing grouping fields leave the whole interval uncovered. An empty
+  // category string is a measured, unclassified request and can be skipped.
+  for(const {dimensions:d} of rows) {
+    if(typeof d?.verifiedBotCategory!=='string' || typeof d.datetimeMinute!=='string')return null;
+    const at=Date.parse(d.datetimeMinute);
+    if(!Number.isFinite(at)||at%60000 || at>=end || at+60000<=from)return null;
+  }
+  const stats=report.searchCrawl??={from:iso(from),until:iso(from),gapMs:0,sampled:false,agents:[]};
+  stats.gapMs+=from-Date.parse(stats.until);
+  stats.until=iso(end);
+  const agent=index(stats.agents,'family'), groups=new Map();
+  const hour=new Date(from).getUTCHours();
+  return (d,family,id,label,n,bytes,code,sample)=>{
+    stats.sampled ||= sample>1;
+    if(d.verifiedBotCategory!=='Search Engine Crawler' || !n)return;
+    const ua=d.userAgent.slice(0,1024).replace(/https?:\/\/[^\s;)]+/gi,'');
+    const name=searchFamily(family,ua);
+    const bot=agent(name);
+    if(!groups.has(bot))groups.set(bot,{
+      bucket:index(bot.hours??=[],'hour')(hour),
+      tool:index(bot.tools??=[],'tool')
+    });
+    const {bucket,tool}=groups.get(bot), t=tool(id||'site');
+    const at=iso(Date.parse(d.datetimeMinute));
+    const resource=searchSurfaces.get(label)??'other', response=responseGroup(code);
+    const fetched=d.clientRequestHTTPMethodName==='GET' && (response==='ok'||response==='unchanged');
+    const device=name!=='Googlebot'?null:/\b(?:Android|Mobile|iPhone)\b/i.test(ua)?'phone':
+      /\b(?:X11|Windows|Macintosh|Chrome\/|Desktop)\b/i.test(ua)?'desktop':null;
+    for(const target of [bot,bucket,t]) {
+      add(target,'requests',n);add(target,'bytes',bytes);
+      add(target,resource,n);add(target,response,n);
+      if(fetched && (resource==='front'||resource==='deep'))add(target,resource+'Ok',n);
+      if(device)add(target,device,n);
+    }
+    if(!t.last || at>t.last)t.last=at;
+    if(fetched && resource==='front' && (!t.lastFront || at>t.lastFront))t.lastFront=at;
+  };
+}
+
 // Advance one contiguous, half-open UTC interval. Only finite labels pass
 // through to storage. A report never contains client identifiers or samples.
 export function advance(previous, from, end, rows, limited=false, labels=null) {
@@ -76,6 +139,7 @@ export function advance(previous, from, end, rows, limited=false, labels=null) {
   const job=index(r.checks??=[],'job');
   r.discoveryFrom??=iso(from);
   const discovery=new Map((r.discovery??=[]).map(row=>[row.label+'|'+row.family,row]));
+  const search=limited?null:searchInterval(r,rows,from,end);
   const nested=new Map();
   for (const row of rows) {
     const d=limited?row:row.dimensions;
@@ -95,6 +159,7 @@ export function advance(previous, from, end, rows, limited=false, labels=null) {
       add(target,'crawlers',crawlers);add(target,'large',watched?n:0);
     }
     const label=surface(d.clientRequestPath,id,watched,code);
+    search?.(d,family,id,label,n,bytes,code,sample);
     const program=family || 'No recognised name';
     const key=label+'|'+program;
     let group=discovery.get(key);

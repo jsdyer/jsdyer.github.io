@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./agent-report.css"><link rel="stylesheet" href="./incident-archive.css">
 <link rel="stylesheet" href="./schedule-insights.css">
 <link rel="stylesheet" href="./data-drawer.css"><link rel="stylesheet" href="./traffic-history.css"><link rel="stylesheet" href="./edge-requests.css">
+<link rel="stylesheet" href="./search-crawl.css">
 <link rel="stylesheet" href="./crawler-behaviour.css">
 <link rel="stylesheet" href="./crawler-patterns.css">
 <link rel="stylesheet" href="./pattern-replay.css">
@@ -48,7 +49,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="#search-console">Search dashboard</a><a href="#url-inspection">URL inspection</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="#search-console">Search dashboard</a><a href="#url-inspection">URL inspection</a><a href="#search-crawl">Googlebot &amp; search crawlers</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -354,6 +355,42 @@
   <div id="radar-list"></div>
   <button type="button" id="radar-more" hidden>Show more entries</button>
   <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
+</details></section>
+<section id="search-crawl"><details id="gc-panel"><summary>Googlebot &amp; search crawlers <small>Page fetches, sitemaps, responses and return visits</small></summary>
+  <div class="gc-controls">
+    <label>Search crawler<select id="gc-family"><option>Googlebot</option><option>Googlebot media</option><option>Bingbot</option><option>Applebot</option><option>DuckDuckGo</option><option>Other search</option></select></label>
+    <label>UTC dates<select id="gc-period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></label>
+    <button id="gc-refresh" type="button">Refresh</button>
+  </div>
+  <p id="gc-status" role="status"></p>
+  <div id="gc-results" hidden>
+    <div class="gc-focus"><h3 id="gc-headline"></h3><p id="gc-reading"></p><div id="gc-metrics"></div></div>
+    <div id="gc-detail">
+      <div class="gc-grid"><div><h3>What it requested</h3><div id="gc-mix"></div></div>
+        <div><h3>How the site responded</h3><div id="gc-codes"></div></div></div>
+      <h3>Activity by hour <small>UTC · all selected dates</small></h3>
+      <div id="gc-hours" role="group" aria-label="Hourly requests, UTC"></div>
+      <p id="gc-hour" role="status"></p>
+      <details><summary>Daily requests and coverage</summary><div id="gc-days"></div></details>
+      <h3>Which tools did it reach?</h3>
+      <p>Front and deeper page counts include GET responses with a 2xx status or 304. A 304 reuses a cached copy. Days counts distinct UTC dates with a successful front page request.</p>
+      <div class="gc-controls">
+        <label>Filter crawl activity by tool<input id="gc-search" type="search" autocomplete="off" placeholder="Name or directory"></label>
+        <label>Show<select id="gc-filter"><option value="all">All activity</option><option value="front">Front pages fetched</option><option value="deep">Deeper pages fetched</option><option value="maps">Sitemaps requested</option><option value="errors">HTTP 4xx or 5xx</option><option value="unseen">No front fetch recorded</option><option value="after" disabled>Fetched since inspection</option><option value="pending" disabled>Front page awaiting indexing</option><option value="discovered" disabled>Most discovered pages awaiting crawl</option></select></label>
+        <button type="button" id="gc-compare">Compare with URL inspection</button>
+      </div>
+      <p id="gc-index-note" role="status">Compare Google’s last inspection of each homepage and indexing totals for each tool’s pages. This uses no Google inspection quota.</p>
+      <div class="gc-controls"><span id="gc-count" role="status"></span><button id="gc-prev" type="button">Previous</button><button id="gc-next" type="button">Next</button></div>
+      <div id="gc-tools"></div>
+    </div>
+    <div id="gc-legacy"></div>
+    <details class="gc-help"><summary>What counts as a crawler visit?</summary>
+      <p>Cloudflare must mark the request as a Search Engine Crawler, and we match the reported software name on the same record. This verifies the category. It does not independently prove ownership of a Google IP address. Googlebot media includes image, video and news variants.</p>
+      <p>Page types come from address patterns. Requests can repeat, and one visit can fetch many assets. These counts cannot establish how many unique URLs Google crawled or whether it indexed them. A missing sample is inconclusive.</p>
+      <p>The private collector keeps totals by UTC date, hour, known tool and response group. It also keeps the last observed minute per tool. No IPs, URL parameters or raw paths are saved in this report. Data typically trails live traffic by at least eight minutes.</p>
+    </details>
+  </div>
+  <p class="gc-links"><a href="#url-inspection">URL inspection</a> · <a href="#search-console">Search performance</a> · <a href="#crawler-behaviour">Crawler studies</a> · <a href="#edge-requests">HTTP requests</a></p>
 </details></section>
 <section id="crawler-behaviour"><details id="cb-panel"><summary>Crawler behaviour <small>Six private studies · includes today’s captures</small></summary>
 <p><a href="#crawler-patterns">See the 11 case replays and new pattern matches</a></p>

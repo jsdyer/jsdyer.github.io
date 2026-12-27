@@ -238,6 +238,19 @@ The private [inspection workflow](https://github.com/jsdyer/coolcode-admin/actio
 
 Keep all observations and private search data in the administration repository. The saved-session endpoint serves only the fixed compressed report for the verified owner. Test both access modes with `node --test tests/url-inspection.test.mjs tests/owner-session.test.mjs` and the built-site browser checks. Follow the [Worker deployment procedure](../services/cloudflare-visitor/README.md) for endpoint changes and publish the UI with the main Pages workflow.
 
+### Googlebot and search crawlers
+
+Open [Googlebot & search crawlers](https://coolcode.ca/admin/#search-crawl) after signing in. Choose a crawler and **Today**, **Last 7 days** or **Last 30 days**. The private Cloudflare collector runs automatically and typically trails live requests by at least eight minutes. **Refresh** rereads the archive. Check **Daily requests and coverage** before comparing dates. A partial or sampled day can miss visits.
+
+Cloudflare must classify a request as **Search Engine Crawler**. The reported software name identifies the family within that category. This does not independently verify a Google IP. **Googlebot** covers web requests. **Googlebot media** groups image, video and news variants. Older Googlebot name totals can include media and unverified traffic. Keep them separate from the new series.
+
+- Search for a tool by name or directory. Front and deeper page fetches count GETs returning 2xx or 304 on matching address patterns. A 304 lets the crawler reuse a cached copy. **Days** counts UTC dates with a successful front page fetch. Repeat requests can raise totals without reaching additional pages.
+- Use **HTTP 4xx or 5xx** to look for recurring failures. Check the response mix for rate limits and server errors. These totals cannot identify a specific failing URL or explain a ranking change.
+- Choose **Compare with URL inspection** to read the latest saved verdicts for tool homepages. This comparison and the crawler monitor use no Google inspection quota. **Fetched since inspection** can highlight a homepage worth checking again. A fetch does not confirm indexing. Use [URL inspection](#url-inspection) to check an individual deeper URL.
+- Choose **Most discovered pages awaiting crawl** to rank tools by how many inspected URLs Google has discovered and has yet to crawl. The checked and total counts give the size of the sample for each tool. The first inspections prioritize particular URLs, so avoid extrapolating those proportions to uninspected pages.
+
+For collector updates, follow the [edge deployment and coverage checks](../services/cloudflare-edge/README.md#search-crawler-activity) before publishing the Admin assets through the main Pages workflow.
+
 ### Manual search exports
 
 In **Google Search performance**, import Chart.csv from the Search Console performance export to compare two complete seven-day periods. The comparison recalculates CTR and weights average positions by impressions. Daily Search Console dates follow Pacific time. The site counter uses UTC. All CSV processing stays inside the browser.

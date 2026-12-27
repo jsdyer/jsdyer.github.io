@@ -85,6 +85,7 @@ Run these commands at the site root. Regenerate after changing the catalogue, mi
 python3 services/cloudflare-edge/generate_inventory.py
 python3 services/cloudflare-edge/generate_inventory.py --check
 node --test tests/cloudflare-edge.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
+node --test tests/cloudflare-search-crawl.test.mjs tests/search-crawl-model.test.mjs
 python3 scripts/check_integration.py
 python3 scripts/build.py
 python3 scripts/check_integration.py --built --deployment
@@ -94,6 +95,20 @@ python3 scripts/check_live_registry.py
 ### How crawlers discover content
 
 From the first interval recorded after installation, the private packed day carries a separate `discoveryFrom` and a list of `discovery` groups. Each request contributes once per interval to a fixed address shape and a reported program group. Compare site maps, crawler rules, tool front pages, deeper pages, assets, data files and the short addresses seen in Lake Profiles and Planet Papers 404s. Short address groups describe syntax only. They do not establish which link was followed, the order of requests or a crawler’s identity. Unknown traffic can include browsers and robots. The public projection excludes these groups. This uses the same analytics results and database update as the daily HTTP totals. The new fields add no requests or row writes per visit.
+
+### Search crawler activity
+
+The private [Googlebot & search crawlers panel](../../docs/site-administration.md#googlebot-and-search-crawlers) reads `searchCrawl` from `edge_days.packed` through the existing owner-only `GET /admin/edge`. The main HTTP query adds `verifiedBotCategory` alongside `datetimeMinute`. Only rows marked **Search Engine Crawler** qualify. Match the software name on that same row and keep Googlebot Image, Video and News separate from web Googlebot. The category cannot establish ownership of the source IP.
+
+Each UTC day keeps family totals with separate breakdowns by hour and approved tool ID. The `site` group covers requests outside recognised tools. Each request contributes to one address group and one response group. Per tool, `last` records the latest observed request minute and `lastFront` the latest successful front page GET minute. No raw paths, user agents or client addresses enter this breakdown. Keep it out of the public Robot Watch projection.
+
+Coverage starts at the first qualifying measurement. The elapsed time from `from` up to but excluding `until`, less `gapMs`, gives measured time. A successful grouped query with no matches records zero. Missing dimensions or a fallback to simpler GraphQL or SQL leave coverage unknown. Older totals cannot reconstruct which tool and response belonged to a verified search request. Treat sampled counts as estimates.
+
+For launch, a one-time read of Cloudflare’s grouped analytics supplied the earlier intervals from 2026-12-25 07:09:07 UTC up to 2026-12-27 19:04 UTC. It selected the search crawler category directly and applied the same family, tool and response classification. The scheduled collector starts at that boundary. Sampling and interval lengths can produce small differences from the independent verification report.
+
+If restoring an interval, use half-open UTC ranges and split queries before the provider's row limit. Check all three dimensions of the result by reconciling each family's totals with its hourly and tool rows. Only append missing coverage. Match the original packed value and cursor in the update, then verify that the previous counts, public report and summary are unchanged. Never add overlapping estimates together.
+
+Use the [content-only Worker update](#deployment-and-recovery) before publishing Admin through Pages. Keep the existing bindings, table and alarm. Verify that the next private day update advances `searchCrawl.until` and that request totals reconcile with both breakdowns. If the HTTP cursor advances alone, check access to both grouping fields even when the heartbeat reports `zone`. Keep the previous measurements and allow collection to resume. Run the collector and model tests above together when changing labels or fields.
 
 ### Can we see a crawler moving through a directory?
 

@@ -16,15 +16,29 @@ export const trafficQuery = `query Traffic($zone:String!, $start:Time!, $end:Tim
  count dimensions{datetimeMinute clientRequestPath userAgent edgeResponseStatus clientRequestHTTPMethodName cacheStatus clientCountryName}
  avg{sampleInterval} sum{edgeResponseBytes} } } } }`;
 
+// Only the private HTTP-day archive needs this cross-tab. Behaviour and
+// experiment feeds keep their existing query and independent coverage.
+const searchQuery=trafficQuery.replace('dimensions{datetimeMinute ','dimensions{verifiedBotCategory datetimeMinute ');
 export async function analytics(env,from,end,full) {
   const params={start:iso(from),end:iso(end)};
   if(!full) return (await env.ANALYTICS_SQL.query({query:sql,params})).data;
+  const read=query=>zoneRows(env,params,query,'httpRequestsAdaptiveGroups');
+  const basic=trafficQuery.replace('datetimeMinute ','');
   try {
-    return await zoneRows(env,params,trafficQuery,'httpRequestsAdaptiveGroups');
+    const rows=await read(searchQuery);
+    // An empty rich result is a real zero. An empty fallback is unavailable.
+    if(!rows.length)Object.defineProperty(rows,'verifiedGrouping',{value:true});
+    return rows;
+  } catch (error) {
+    if(!['fields','permission'].includes(error.message))throw error;
+    if(error.minuteUnavailable)return read(basic);
+  }
+  try {
+    return await read(trafficQuery);
   } catch (error) {
     // If the optional time grouping disappears, preserve the original totals.
     if(!['fields','permission'].includes(error.message))throw error;
-    return zoneRows(env,params,trafficQuery.replace('datetimeMinute ',''),'httpRequestsAdaptiveGroups');
+    return read(basic);
   }
 }
 export async function zoneRows(env,params,query,dataset) {
@@ -40,9 +54,11 @@ export async function zoneRows(env,params,query,dataset) {
   const rows=data?.data?.viewer?.zones?.[0]?.[dataset];
   if(data.errors?.length || !Array.isArray(rows)) {
     const reason=String(data.errors?.[0]?.message||'');
-    throw Error(/permission|access|auth|denied/i.test(reason)?'permission':
+    const error=Error(/permission|access|auth|denied/i.test(reason)?'permission':
       /time.*range|older than|duration/i.test(reason)?'range':
       /limit|quota/i.test(reason)?'quota':/unknown|invalid|argument|field/i.test(reason)?'fields':'provider');
+    if(/datetimeMinute/i.test(reason))error.minuteUnavailable=true;
+    throw error;
   }
   return rows;
 }

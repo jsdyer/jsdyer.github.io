@@ -72,6 +72,7 @@ from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
 from rack_recipes_browser import check_rack_recipes
 from admin_edge_browser import check_edge
+from search_crawl_browser import check_search_crawl
 from admin_behaviour_browser import check_behaviour
 from admin_patterns_browser import check_patterns
 from admin_outcomes_browser import check_outcomes
@@ -435,6 +436,7 @@ def main():
             check_api_keys(browser, url)
             check_inventory(browser, url)
             check_edge(browser)
+            check_search_crawl(browser)
             check_behaviour(browser)
             check_patterns(browser)
             check_records(browser, url)

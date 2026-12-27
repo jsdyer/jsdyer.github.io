@@ -8,6 +8,7 @@ import {initializeSearchConsole} from './search-console.mjs';
 import {initializePerformance,initializeRadar} from './tool-performance.mjs';
 import {initializePatterns} from './crawler-patterns.mjs';
 import {initializeBehaviour} from './crawler-behaviour.mjs';
+import {initializeSearchCrawl} from './search-crawl.mjs';
 import {initializeEdge} from './edge-requests.mjs';
 import {initializeDrawer} from './data-drawer.mjs';
 import {initializeScheduledChecks} from './scheduled-checks.mjs';
@@ -129,6 +130,7 @@ export async function openDashboard(session, initialMetrics) {
   initializeDrawer(measured, session, initialMetrics, bindTraffic);
   initializeSearchConsole(measured, session);
   initializeEdge(measured,session);
+  initializeSearchCrawl(catalog,session);
   initializeBehaviour(session);
   initializePatterns(session);
   initializePerformance(measured,session);
