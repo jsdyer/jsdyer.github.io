@@ -81,6 +81,21 @@ class ServiceChecks(unittest.TestCase):
         self.assertEqual(report['watchdog_health'], 'healthy')
         self.assertFalse(http.writes)
 
+    def test_nested_page_failures_share_the_monitor_and_leave_parent_jobs_alone(self):
+        checks = ('one-more-minute', 'away-watts', 'stamp-tray', 'route-fold', 'pocket-freenet')
+        public = feed(ok=False)
+        public['checks'] = [dict(id=key, ok=key != 'stamp-tray', status=200, consecutive=1)
+                            for key in checks]
+        # A broken control can return HTTP 200. The service report owns that
+        # incident, even with an on-time successful GitHub workflow.
+        http = Fake(runs=[completed(created=w.stamp(NOW))], public=public)
+        report = w.run(monitored(), {}, http, NOW, apply=True)
+        self.assertEqual(report['service_checks']['total'], len(checks))
+        self.assertEqual(report['service_checks']['failed'],
+                         [dict(id='stamp-tray', http_status=200, consecutive=1)])
+        self.assertEqual(report['watchdog_health'], 'healthy')
+        self.assertEqual(http.writes, [])
+
     def test_freshness_boundary_and_recovery(self):
         state = {}
         for age, expected in ((7201, 'stale'), (7200, 'passed'), (-301, 'invalid'), (0, 'passed')):

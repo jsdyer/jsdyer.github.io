@@ -3646,7 +3646,7 @@
   {
     "id": "trailglass",
     "title": "Trailglass",
-    "description": "Explore nine Canadian municipal trail and cycling maps. Search a map area, compare surfaces, download a segment or inspect a private GPX track.",
+    "description": "Explore nine Canadian municipal trail and cycling maps. Inspect a GPX locally or print a pocket booklet with six stops.",
     "category": "places",
     "tags": [
       "langley",
@@ -3669,7 +3669,14 @@
       "Hamilton",
       "Kitchener",
       "Waterloo",
-      "British Columbia"
+      "British Columbia",
+      "Route Fold",
+      "pocket booklet",
+      "tree hunt",
+      "GPX zine",
+      "walking map",
+      "foldable map",
+      "route to SVG"
     ],
     "icon": "bike",
     "url": "/trailglass/",
@@ -3701,7 +3708,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested. In Langley, open Fort to Fort Trail segment 362 and try the Canopy Census tree hunt. Look from the signed public trail and check current closures. The inventory does not grant access to adjacent land."
+      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested. Make a Route Fold pocket booklet for the 300 m Fort to Fort tree hunt in Langley. Trim 30 m from each end to move the third stop from 150 m to 120 m. Compare the six prompts with Canopy Census. Look from the signed public trail and check current closures. The inventory does not grant access to adjacent land."
     },
     "sync_manifest": true,
     "task_label": "Canadian Trail and Cycling Maps and GPX Route Viewer",
@@ -3710,6 +3717,10 @@
       "title": "Municipal trail and cycling maps"
     },
     "use_cases": [
+      {
+        "path": "route-fold/",
+        "title": "Route Fold · Make a pocket book from a walk"
+      },
       {
         "path": "areas/surrey/",
         "title": "Explore mapped paths in Surrey"
@@ -18381,7 +18392,7 @@
   {
     "id": "tariffbench",
     "title": "Tariff Bench",
-    "description": "Compare electricity plans and device costs, or see which fridge uses more power and add its rating to a household bill.",
+    "description": "Find power jumps while you were away, compare electricity plans or carry a fridge rating into a household bill.",
     "category": "money",
     "tags": [
       "electricity",
@@ -18409,7 +18420,12 @@
       "fridge game",
       "appliance comparison",
       "mini fridge",
-      "kWh"
+      "kWh",
+      "Away Watts",
+      "overnight load",
+      "Green Button usage",
+      "empty house",
+      "phantom power"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -18457,10 +18473,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
+      "note": "Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench. Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
+      {
+        "path": "away-watts/",
+        "title": "Away Watts · Check overnight electricity while you were away"
+      },
       {
         "path": "manitoba-hydro-electricity-cost/",
         "title": "Manitoba Hydro residential electricity bill example"
@@ -19223,14 +19243,18 @@
   {
     "id": "halifaxnext",
     "title": "Halifax Next",
-    "description": "Find your next Halifax bus or ferry, with live departure updates, service alerts and the last scheduled trip.",
+    "description": "Find the next Halifax bus or ferry, see live departures and alerts, or compare 31 bus-to-ferry leave times in One More Minute.",
     "category": "places",
     "tags": [
       "Halifax",
       "transit",
       "bus",
       "ferry",
-      "departures"
+      "departures",
+      "One More Minute",
+      "bus to ferry",
+      "kitchen display",
+      "e-paper"
     ],
     "icon": "map",
     "url": "/halifaxnext/",
@@ -19239,7 +19263,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Halifax Transit static GTFS schedules refresh daily; public vehicle, trip and alert feeds are checked while the page is open. Live and scheduled times are labelled separately.",
+      "detail": "Halifax Transit GTFS schedules refresh daily. One More Minute uses the timetable. Halifax Next checks live trip, vehicle and alert feeds while open.",
       "cadence": "Daily schedule; live feeds every minute",
       "probes": [
         {
@@ -19262,10 +19286,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search 8330 for Spring Garden Road before Dresden Row, or open a ferry-terminal shortcut. For today, enter seven minutes to see the first two departures after your walk and check for a last trip that leaves too soon. Live labels require a fresh source prediction; scheduled times are timetable entries, and a missing position does not mean a trip is cancelled. Last service uses the selected service date, including trips after midnight. Open Meet by Time under Last service to carry the public stop and service date into a two-person trip comparison. Searches, saved stops and coordinates stay behind. Try route 10A at stop 6107 on a weekday. Under Last service, a Transit Receipt link appears when both tools agree on the last scheduled pickup. Open its timetable and check the route’s historical performance where reported."
+      "note": "Search 8330 for Spring Garden Road before Dresden Row, or open a ferry-terminal shortcut. For today, enter seven minutes to see the first two departures after your walk and check for a last trip that leaves too soon. Live labels require a fresh source prediction; scheduled times are timetable entries, and a missing position does not mean a trip is cancelled. Last service uses the selected service date, including trips after midnight. Open Meet by Time under Last service to carry the public stop and service date into a two-person trip comparison. Searches, saved stops and coordinates stay behind. Try route 10A at stop 6107 on a weekday. Under Last service, a Transit Receipt link appears when both tools agree on the last scheduled pickup. Open its timetable and check the route’s historical performance where reported. Open One More Minute under Last service. Start with Bridge Terminal Bay 3, choose First change and step back one minute. Compare the Halifax landing with a two-minute longer walk. Use Meet at the landing to bring both travellers into Meet by Time."
     },
     "task_label": "Halifax Bus and Ferry Departures",
     "use_cases": [
+      {
+        "path": "one-more-minute/",
+        "title": "One More Minute · Catch the bus that meets the Halifax ferry"
+      },
       {
         "title": "Alderney Ferry Departures to Halifax",
         "path": "alderney-ferry.html"
@@ -19278,7 +19306,10 @@
         "title": "Woodside Ferry Departures to Halifax",
         "path": "woodside-ferry.html"
       }
-    ]
+    ],
+    "install_url": "https://github.com/jsdyer/halifaxnext/tree/main/sign",
+    "install_name": "One More Minute departure sign",
+    "requirements": "Node.js 22+ with no extra packages. Save a monochrome departure board or connect an e-paper display using its own driver."
   },
   {
     "id": "parcelbench",
@@ -22061,7 +22092,7 @@
   {
     "id": "slowweb",
     "title": "Slow Web",
-    "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Run a Halifax modem pool and see what dial-up lines cost.",
+    "description": "Build a tiny offline homepage, race a file over simulated dial-up or run a Halifax modem pool. Compare how websites work with JavaScript off.",
     "category": "explorers",
     "tags": [
       "low bandwidth",
@@ -22082,7 +22113,12 @@
       "modem pool",
       "measured speed",
       "download simulation",
-      "Last-Mile Percentile"
+      "Last-Mile Percentile",
+      "Pocket FreeNet",
+      "offline homepage",
+      "text only",
+      "line server",
+      "download budget"
     ],
     "icon": "activity",
     "url": "/slowweb/",
@@ -22122,14 +22158,21 @@
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Bring a rate from Last-Mile Percentile and replay a transfer against dial-up. At 100 Mbps, a 1 GB file takes 80 seconds. Try the same file on a 56K modem, or change its size and the time available. Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
+      "note": "Pocket FreeNet fits a Halifax weather report, four ferries, an RPM single and a fictional library swap in 500 bytes. Switch to HTML and see the cost of the links. Bring a rate from Last-Mile Percentile and replay a transfer against dial-up. At 100 Mbps, a 1 GB file takes 80 seconds. Try the same file on a 56K modem, or change its size and the time available. Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
     },
     "use_cases": [
+      {
+        "path": "pocket-freenet/",
+        "title": "Pocket FreeNet · Make a tiny offline homepage"
+      },
       {
         "path": "modem-pool/",
         "title": "Why did dial-up get busy signals and what did the lines cost?"
       }
-    ]
+    ],
+    "install_url": "https://github.com/jsdyer/slowweb/tree/main/line",
+    "install_name": "Pocket FreeNet line server",
+    "requirements": "Python 3.10+ with no extra packages. Serve one saved page on your computer or local network at a simulated line speed."
   },
   {
     "id": "disclosureatlas",
@@ -34082,7 +34125,8 @@
         "path": "dial-a-day/",
         "title": "Dial a Day · Call any date in 1995"
       }
-    ]
+    ],
+    "install_name": "Dial a Day offline telephone"
   },
   {
     "id": "hardwarebench",
@@ -37814,7 +37858,8 @@
         "path": "hum/",
         "title": "Hum Hunt · Time a repeating sound"
       }
-    ]
+    ],
+    "install_name": "Blink Log and Hum Hunt recorders"
   },
   {
     "id": "ferrywindow",

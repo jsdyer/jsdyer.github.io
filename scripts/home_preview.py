@@ -166,6 +166,8 @@ def extract(item, note=None):
     if item["access"] == "install" or item.get("install_url"):
         result["install"] = absolute(item.get("install_url") or item["url"])
         result["requires"] = item.get("requirements", "")
+        if item.get("install_name"):
+            result["install_name"] = item["install_name"]
     if item.get("use_cases"):
         result["examples"] = [[case["title"], absolute(case["path"], page)] for case in item["use_cases"]]
     if item["id"] in interactive_canada.PLAY_LABELS:

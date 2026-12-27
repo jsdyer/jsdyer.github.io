@@ -75,6 +75,16 @@ function projectPage(tool, slug, name, modulePath, controls, id = slug) {
 }
 
 const projectChecks = [
+  projectPage('tariffbench', 'away-watts', 'Tariff Bench · Away Watts', './away.mjs',
+    ['bars', 'first', 'last', 'step']),
+  projectPage('halifaxnext', 'one-more-minute', 'Halifax Next · One More Minute', './minute.mjs',
+    ['minute', 'walk', 'arrival', 'display']),
+  projectPage('photolab', 'stamp-tray', 'Photo Lab · Stamp Tray', './tray.mjs',
+    ['sheet', 'ruler', 'crop', 'bundle']),
+  projectPage('trailglass', 'route-fold', 'Trailglass · Route Fold', './app.mjs',
+    ['gpx', 'title', 'stops', 'pdf']),
+  projectPage('slowweb', 'pocket-freenet', 'Slow Web · Pocket FreeNet', './app.mjs',
+    ['city', 'track', 'budget', 'preview']),
   projectPage('blinklog', 'hum', 'Blink Log · Hum Hunt', '../hunt/hum.mjs',
     ['rise', 'band', 'bursts', 'levels'], 'hum-hunt'),
   projectPage('weatherarchive', 'yarn-weather', 'Weather Archive · Yarn Weather', './app.mjs',

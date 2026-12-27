@@ -10,15 +10,38 @@ from news_preview import write_news_preview
 
 
 def make_map(stage, root, categories, tools, collections):
-    groups = []
+    # Keep one catalogue identity per parent. A visitor can also start with
+    # a specific project inside it, a standalone guide or an installation.
+    topics = json.loads((root / "data/topics.json").read_text())
+    gallery = json.loads((root / "data/visual-gallery.json").read_text())
+    cards = {c["id"]: c for c in gallery["cards"]}
+    parents = {t["id"]: t["name"] for t in tools}
+    activities = []
+    for task in topics["make-and-test"]["tasks"]:
+        if task.get("preview") and task.get("example"):
+            card = cards[task["preview"]]
+            activities.append((card["href"], card["project"], parents[task["tool"]] + " · " + task["label"]))
+    guides = [(f"/topics/{slug}/", topic["title"], "") for slug, topic in topics.items()]
+    installs = [(t["install"], t.get("install_name", t["name"]), t["name"] if t.get("install_name") else "")
+                for t in tools if t.get("install")]
+
+    def by_name(links):
+        return sorted(links, key=lambda row: row[1].casefold())
+
+    groups = [("activities", "Activities inside tools", by_name(activities)),
+              ("guides", "Explorers and guides", by_name(guides)),
+              ("install", "Install yourself", by_name(installs))]
     for category in categories:
         rows = sorted((t for t in tools if t["topic"] == category["id"]), key=lambda t:t["name"].casefold())
-        groups.append((category["id"], category["title"], [(t["url"], t["name"] + ("" if t["browser"] else " (install)")) for t in rows]))
-    groups.append(("facts-library", "Facts by subject", [("/facts/" + slug + "/", rows[0]["topic"]) for slug, rows in collections.items()]))
+        groups.append((category["id"], category["title"], [(t["url"], t["name"] + ("" if t["browser"] else " (install)"), "") for t in rows]))
+    groups.append(("facts-library", "Facts by subject", [("/facts/" + slug + "/", rows[0]["topic"], "") for slug, rows in collections.items()]))
     jumps, sections = [], []
     for key, title, links in groups:
         jumps.append(f'<a href="#map-{key}">{escape(title)}</a>')
-        listing = ''.join(f'<li><a href="{escape(url)}">{escape(label)}</a></li>' for url,label in links)
+        listing = ""
+        for url, label, detail in links:
+            note = f'<small>{escape(detail)}</small>' if detail else ""
+            listing += f'<li><a href="{escape(url)}">{escape(label)}</a>{note}</li>'
         sections.append(f'<section id="map-{key}"><h2>{escape(title)}</h2><ul>{listing}</ul><a href="#top">Back to top ↑</a></section>')
     page = (root / "templates/preview-map.html").read_text().replace("{{JUMPS}}", " ".join(jumps)).replace("{{SECTIONS}}", "\n".join(sections))
     folder = stage / "v2/site-map"

@@ -26,6 +26,8 @@ def link(label, destination):
 
 def tool_link(tool, destination):
     label = tool.get("task_label", tool["title"])
+    if destination == tool.get("install_url") and tool.get("install_name"):
+        label = tool["install_name"]
     entry = link(label, destination)
     name = tool.get("brand_name", tool["title"])
     if label != name:

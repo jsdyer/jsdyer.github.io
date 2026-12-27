@@ -31,8 +31,11 @@
 .cc-map nav{margin:1rem 0}
 .cc-map input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:.6rem}
 .cc-map section{border-top:1px solid var(--rule);padding-bottom:1.3rem}
-.cc-map ul{columns:18rem;line-height:1.8;padding-left:1.35rem}
+.cc-map ul{columns:18rem;column-gap:2.5rem;line-height:1.8;padding-left:1.35rem}
 .cc-map li{break-inside:avoid}
+.cc-map li small{display:block;line-height:1.45;margin:0 0 .85rem}
+.cc-map input{box-sizing:border-box;max-width:100%}
+.cc-map section{scroll-margin-top:1rem}
 html[data-mode=classic] .retro-card,html[data-mode=classic] [data-print]{border:2px outset #ccc;border-radius:0}
 html[data-mode=classic] .retro-card h3{width:100%;background:#000080;color:white;padding:.2rem .45rem;font:bold 1rem Arial,sans-serif;letter-spacing:normal}
 html[data-mode=classic] .trial-strip{border:2px inset silver;padding:.35rem}

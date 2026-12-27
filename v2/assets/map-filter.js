@@ -16,7 +16,9 @@
       document.querySelector('.map-jumps a[href="#'+group.id+'"]').hidden = !visible;
       count += visible;
     }
-    document.getElementById('map-count').textContent = count+' matching '+(count===1?'link':'links');
+    document.getElementById('map-count').textContent = count
+      ? count+' matching '+(count===1?'link':'links')
+      : 'No matching links. Try fewer words or clear the filter.';
   }
   document.getElementById('map-label').hidden = false;
   input.addEventListener('input',update);

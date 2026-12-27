@@ -123,6 +123,11 @@ test('a 200 can still fail because of browser access, damaged data, or stale obs
 
 test('scheduled project pages require working markup on a direct same-origin GET without CORS', async () => {
   const pages = [
+    ['away-watts','tariffbench','away-watts','./away.mjs',['bars', 'first', 'last', 'step']],
+    ['one-more-minute','halifaxnext','one-more-minute','./minute.mjs',['minute', 'walk', 'arrival', 'display']],
+    ['stamp-tray','photolab','stamp-tray','./tray.mjs',['sheet', 'ruler', 'crop', 'bundle']],
+    ['route-fold','trailglass','route-fold','./app.mjs',['gpx', 'title', 'stops', 'pdf']],
+    ['pocket-freenet','slowweb','pocket-freenet','./app.mjs',['city', 'track', 'budget', 'preview']],
     ['hum-hunt','blinklog','hum','../hunt/hum.mjs',['rise','band','bursts','levels']],
     ['yarn-weather','weatherarchive','yarn-weather','./app.mjs',['location','year','fitted','day']],
     ['same-sky','satpasses','same-sky','./sky.mjs',['object','instant','invite','calendar']],
@@ -163,7 +168,7 @@ test('scheduled project pages require working markup on a direct same-origin GET
       assert.equal(row.ok,expected, id + ' ' + row.detail);
       assert.doesNotMatch(row.detail,/PRIVATE_BODY/);
     }
-    assert.equal(new Set(rows.map(r => r.id)).size,22);
+    assert.equal(new Set(rows.map(r => r.id)).size,27);
   }
 });
 
@@ -206,7 +211,7 @@ test('a failed runner still produces a publishable report without response bodie
   assert.equal(readFileSync(output,'utf8'),'report=ready\n');
   const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
   assert.equal(report.ok,false);
-  assert.equal(report.events.length,22);
+  assert.equal(report.events.length,27);
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });
@@ -239,7 +244,7 @@ test('scheduled samples space out reads of a shared host and preserve the result
   assert.equal(started.filter(s=>s==='api.weather.gc.ca').length,1);
   assert.ok(started.includes('api.crossref.org'));
   const rows = await pending;
-  assert.equal(started.length,22);
+  assert.equal(started.length,27);
   assert.deepEqual(rows.filter(r=>new URL(r.url).host==='api.weather.gc.ca').map(r=>r.id),
     ['weather','climate','river']);
   assert.ok(rows.every(r=>r.status===429 && !r.ok));

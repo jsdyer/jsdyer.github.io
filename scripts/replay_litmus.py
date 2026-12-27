@@ -2357,7 +2357,75 @@ def weatherarchive(page, expect):
     expect(page.locator("#explain")).to_contain_text("133 rows")
 
 
-CASES = {"blinklog": blinklog, "weatherarchive": weatherarchive,
+def tariffbench(page, expect):
+    """Compare the ten 02:00 jumps with matched mornings, then model the 300 W rise as a single-hour load."""
+    page.locator('a[href$="away-watts/"]').first.click()
+    expect(page.locator("#headline")).to_contain_text("300 W")
+    expect(page.locator("#energy")).to_have_text("9.57 kWh")
+    page.locator("#step").fill("350")
+    expect(page.locator("#headline")).to_contain_text("No jump")
+    page.click("#demo")
+    page.click("#carry")
+    expect(page.locator('#devices [data-key="watts"]')).to_have_value("300")
+    expect(page.locator('#devices [data-key="hours"]')).to_have_value("1")
+
+
+def slowweb(page, expect):
+    """Build the Halifax issue, switch from text to HTML and send the exact byte count to the transfer race."""
+    page.locator('a[href$="pocket-freenet/"]').first.click()
+    expect(page.locator("#bytes")).to_have_text("500 B")
+    expect(page.locator("#preview")).to_contain_text("07:30  07:45  08:00  08:15 AT")
+    page.select_option("#format", "html")
+    expect(page.locator("#balance")).to_contain_text("over")
+    size = re.sub(r"[^0-9]", "", page.locator("#bytes").inner_text())
+    page.click("#race")
+    expect(page.locator("#amount")).to_have_value(size)
+
+
+def trailglass(page, expect):
+    """Open the Fort to Fort booklet, trim 30 m from each end and check the third stop in the eight-panel print layout."""
+    page.locator('a[href$="route-fold/"]').first.click()
+    expect(page.locator("#distance")).to_have_text("300 m", timeout=30000)
+    expect(page.locator('#record a[href*="/canopycensus/langley/"]')).to_be_visible()
+    page.click("#stops button:nth-child(3)")
+    expect(page.locator("#location")).to_have_text("150 m")
+    page.fill("#front", "30")
+    page.fill("#back", "30")
+    expect(page.locator("#location")).to_have_text("120 m")
+    page.click("#flat")
+    expect(page.locator("#preview svg > g")).to_have_count(8)
+    expect(page.locator("#pdf")).to_be_enabled()
+
+
+def halifaxnext(page, expect):
+    """Open One More Minute from Halifax Next. Check 31 departure choices and move one minute later with a handoff to Meet by Time."""
+    page.locator('#minute-link').click()
+    expect(page.locator('#minute')).to_have_value('0')
+    expect(page.locator('#steps button')).to_have_count(31, timeout=30000)
+    page.click('#next')
+    expect(page.locator('#minute')).to_have_value('1')
+    expect(page.locator('#choices tr')).to_have_count(31)
+    expect(page.locator('#meet')).to_have_attribute('href', re.compile(r'^https://coolcode\.ca/meetbytime/#a='))
+    page.click('#previous')
+    expect(page.locator('#minute')).to_have_value('0')
+
+
+def photolab(page, expect):
+    """Separate a six-stamp sheet, compare Langley Prairie cancellations and remove the ruler to check gauge suppression."""
+    page.locator('a[href$="stamp-tray/"]').first.click()
+    expect(page.locator("#count")).to_have_text("6 crops", timeout=30000)
+    expect(page.locator("#top")).to_contain_text("10")
+    expect(page.locator("#lookup")).to_have_attribute("href", re.compile(r"Langley\+Prairie&date=1911-05-15#finder$"))
+    page.click("#next")
+    expect(page.locator("#date")).to_have_value("1911-05-17")
+    expect(page.locator("#top")).to_contain_text("12")
+    page.click("#clearScale")
+    expect(page.locator("#top")).to_have_text("—")
+
+
+CASES = {"tariffbench": tariffbench, "slowweb": slowweb, "halifaxnext": halifaxnext,
+         "photolab": photolab, "trailglass": trailglass,
+         "blinklog": blinklog, "weatherarchive": weatherarchive,
          "gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,
          "beachsheet": beachsheet,
          "warningreplay": warningreplay,

@@ -75,17 +75,19 @@ GitHub can keep a manual run queued for days with zero jobs, even after the same
 
 The report records those IDs in `superseded_empty_queue_ids` when evaluating recovery. No run is cancelled, deleted or counted as a success. Other active work still blocks dispatch. Normal cooldowns, dispatch limits and publication checks apply.
 
-## Five project pages in the hourly report
+## Ten project pages in the hourly report
 
-The December 26 update adds five [page checks](../../docs/external-checks.md#five-project-pages) under the existing `jsdyer/jsdyer.github.io` target for `service-monitor.yml`. At minute 37 of each hour GitHub schedules a check of the public HTML for `hum-hunt`, `yarn-weather`, `same-sky`, `date-the-tape` and `dial-a-day`. Changes to the check definitions on main and manual workflow runs also trigger it.
+The same service monitor now also covers `away-watts`, `one-more-minute`, `stamp-tray`, `route-fold` and `pocket-freenet`. The [27 samples](../../docs/external-checks.md#ten-project-pages) include ten project pages with distinct histories under nine parent IDs. The observer replays a separate phone and desktop task for each parent. All checks use existing workflow permissions and targets. A failure on one page does not warrant a separate dispatch per page.
 
-On each pass that includes the monitor, the watchdog reads the [public report](https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json). Compare its `run_id` and `checked_at` with the private `service_checks` summary. The release brings the total to 22 checks. A failed page appears by check ID even when its parent or another page in that project succeeds. A failed sample can coexist with a successful execution heartbeat. Use [Admin → Service status](https://coolcode.ca/admin/#services) for the page links and full history.
+The first December 26 update added five [page checks](../../docs/external-checks.md#ten-project-pages) under the existing `jsdyer/jsdyer.github.io` target for `service-monitor.yml`. At minute 37 of each hour GitHub schedules a check of the public HTML for `hum-hunt`, `yarn-weather`, `same-sky`, `date-the-tape` and `dial-a-day`. Changes to the check definitions on main and manual workflow runs also trigger it.
+
+On each pass that includes the monitor, the watchdog reads the [public report](https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json). Compare its `run_id` and `checked_at` with the private `service_checks` summary. A failed page appears by check ID even when its parent or another page in that project succeeds. A failed sample can coexist with a successful execution heartbeat. Use [Admin → Service status](https://coolcode.ca/admin/#services) for the page links and full history.
 
 ```bash
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -A 25 '"service_checks"'
 ```
 
-The VPS observes the report and handles missed runs through the existing workflow target and 60-minute recovery cooldown. The VPS does not repeat the five page requests. This change adds no per-page collector, GitHub App permission, runtime upgrade or timer change. Satellite Pass keeps its separate orbital data refresh. A passing HTML check alone cannot confirm current orbital elements or a successful weather lookup.
+The VPS observes the report and handles missed runs through the existing workflow target and 60-minute recovery cooldown. The VPS does not repeat the page requests. This change adds no per-page collector, GitHub App permission, runtime upgrade or timer change. Satellite Pass keeps its separate orbital data refresh. A passing HTML check alone cannot confirm current orbital elements or a successful weather lookup.
 
 ## December 7 update for hourly service checks
 

@@ -381,6 +381,12 @@
         "help": "Read the dated browser measurement to see which departure information was visible and how much data the page transferred."
       },
       {
+        "tool": "slowweb",
+        "example": "pocket-freenet/",
+        "label": "Could you fit the ferry board in a tiny homepage?",
+        "help": "Open the Halifax edition of Pocket FreeNet. Keep the ferry board, swap in your own note and compare the file sizes of plain text and HTML."
+      },
+      {
         "tool": "gamblingregulatorwatch",
         "selection": "?sites=2026-12-25&count=names#site-names",
         "label": "How many operator names are listed for 53 Alberta gambling sites?",
@@ -481,6 +487,12 @@
           "slug": "langley-prairie-postmark-1911",
           "label": "Which post office used the Langley Prairie postmark in 1911?"
         }
+      },
+      {
+        "tool": "photolab",
+        "example": "stamp-tray/",
+        "label": "What changed between May 15 and May 17, 1911?",
+        "help": "Choose the first two illustrated stamps in Stamp Tray. Follow each date to Postmark Places to see how the Langley Prairie name passed between offices."
       },
       {
         "tool": "postmarkplaces",
@@ -3611,8 +3623,14 @@
       {
         "tool": "trailglass",
         "label": "What trees might you spot on the Fort to Fort Trail?",
-        "help": "Open segment 362 and follow Tree hunt in Canopy Census. Try the pine and spruce clues from the signed public trail. Check closures and respect private land even where a tree appears in the inventory.",
+        "help": "Open the Fort to Fort Trail map and follow Tree hunt in Canopy Census. Try the pine and spruce clues from the signed public trail. Check closures and respect private land even where a tree appears in the inventory.",
         "preview": "trailglass"
+      },
+      {
+        "tool": "trailglass",
+        "example": "route-fold/",
+        "label": "Can you make a walk fit in your pocket?",
+        "help": "Open the same 300 metres in Route Fold. Edit the six clues and print one sheet for the walk. The first clue asks you to look for pine needles in pairs."
       },
       {
         "tool": "recreationatlas",
@@ -4072,6 +4090,12 @@
         "preview": "halifaxnext"
       },
       {
+        "tool": "halifaxnext",
+        "example": "one-more-minute/",
+        "label": "Which minute makes you miss the ferry?",
+        "help": "Use One More Minute to compare 31 departures from home. Start at Bridge Terminal Bay 3, find the first later ferry and allow two extra minutes for the walk."
+      },
+      {
         "tool": "ferryrecord",
         "label": "Which Cape Breton ferry carried more vehicles?",
         "help": "Compare Little Narrows and Englishtown in 2019–20. Their passenger counts were almost identical. Switch the measure to vehicles and see which crossing led by more than 25,000.",
@@ -4239,6 +4263,12 @@
         "example": "ontario/",
         "selection": "#overnight",
         "preview": "ontario-hydro"
+      },
+      {
+        "tool": "tariffbench",
+        "example": "away-watts/",
+        "label": "What kept running in an empty home?",
+        "help": "Try Away Watts with the November example. Compare the 2 a.m. increase with nights of similar temperature. The meter shows a pattern but cannot identify the appliance."
       },
       {
         "tool": "buildingreport",
@@ -5341,6 +5371,12 @@
           "label": "What happened to Packet No. 2 in London, Ontario?"
         },
         "example": "stampshelf/"
+      },
+      {
+        "tool": "photolab",
+        "example": "stamp-tray/",
+        "label": "How do six stamps become six catalogue entries?",
+        "help": "Try the illustrated sheet in Stamp Tray. Download the ZIP, then import it in Collector Catalogue to keep each picture with its label."
       },
       {
         "tool": "collectorcatalogue",
@@ -7159,8 +7195,43 @@
   },
   "make-and-test": {
     "title": "Make & Test",
-    "intro": "Try a mystery, a telephone from 1995 or a project with a friend. Start with a working example, then use your own dates, places, recordings or supplies.",
+    "intro": "Fold a walk into a pocket guide, make a tiny homepage or see what switched on while you were away. Try a working example before bringing your own files.",
     "tasks": [
+      {
+        "tool": "halifaxnext",
+        "example": "one-more-minute/",
+        "preview": "onemoreminute",
+        "label": "Can one more minute at home cost you fifteen?",
+        "help": "Move the departure from 7:35 to 7:36. See which ferry slips away, then slow down the walk to the stop. Put the last comfortable departure on a kitchen screen."
+      },
+      {
+        "tool": "trailglass",
+        "example": "route-fold/",
+        "preview": "routefold",
+        "label": "How many trees fit in a sheet of paper?",
+        "help": "Walk a short stretch of the Fort to Fort Trail in Langley. Turn 47 nearby tree records into six stops on a folded booklet, or open your own GPX track and trim both ends."
+      },
+      {
+        "tool": "photolab",
+        "example": "stamp-tray/",
+        "preview": "stamptray",
+        "label": "Can the same postmark mean two different offices?",
+        "help": "Separate six illustrated stamps, straighten a crop and compare two Langley Prairie postmarks from May 1911. Bring the pictures and labels into Collector Catalogue together."
+      },
+      {
+        "tool": "tariffbench",
+        "example": "away-watts/",
+        "preview": "awaywatts",
+        "label": "What switched on at two in the morning?",
+        "help": "Compare ten simulated nights with mornings of similar temperature at Toronto Pearson. Price the extra 300 watts, then try your own Green Button file on your device."
+      },
+      {
+        "tool": "slowweb",
+        "example": "pocket-freenet/",
+        "preview": "pocketfreenet",
+        "label": "Can a ferry timetable and a weather report fit in 500 bytes?",
+        "help": "Edit a Halifax bulletin with four ferry departures and a song from 1995. Save it as text or HTML, race it down a simulated phone line or serve it on a computer at home."
+      },
       {
         "tool": "decadebox",
         "example": "date-the-tape/",

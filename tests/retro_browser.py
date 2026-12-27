@@ -86,6 +86,14 @@ def check_retro(browser, base):
         page.locator("#map-query").fill("Planet Papers")
         assert page.locator(".cc-map li:visible a").first.get_attribute("href").endswith("/planetpapers/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for term, group, path in [
+            ("Old Web Explorer", "guides", "/topics/what-happened-to-old-websites/"),
+            ("stamp tray", "activities", "/photolab/stamp-tray/"),
+            ("One More Minute sign", "install", "https://github.com/jsdyer/halifaxnext/tree/main/sign"),
+        ]:
+            page.locator("#map-query").fill(term)
+            assert page.locator(f'#map-{group} li:visible a[href="{path}"]').count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#map-query").fill("")
         assert page.locator(".cc-map li:visible").count() > 350
         page.goto(base + "/news/")

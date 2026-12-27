@@ -39,6 +39,8 @@ class ReadmeTests(unittest.TestCase):
                 self.assertIn(f"](<{tool['source']}>)", section)
                 if "install_url" in tool:
                     self.assertIn(f"](<{tool['install_url']}>)", install)
+                if "install_name" in tool:
+                    self.assertIn(f"[{tool['install_name']}](<{tool['install_url']}>)", install)
                 if tool["access"] == "install" or "install_url" in tool:
                     self.assertIn(tool["requirements"], install)
         headings = [unescape(browser).index("#### " + category["title"]) for category in self.categories

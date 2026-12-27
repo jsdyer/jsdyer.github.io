@@ -646,7 +646,7 @@ Use the linked example at 1040 CSS pixels wide unless otherwise noted. Keep any 
 - `torrentlens` at 1040 px, try the local example, y=419.
 - `townheritage` at 1040 px, open World Heritage with the 1978 defaults, y=333.
 - `trackerxray` at 1040 px, choose Inspect this page’s load, y=861.
-- `trailglass` at 1040 px, open Langley segment 362 and switch off the street background, y=522.
+- `trailglass` at 1040 px, open the Fort to Fort tree walk (December 22 segment 305, formerly 362) and switch off the street background, y=522.
 - `translationdesk` at 1040 px, load An everyday question with the LibreTranslate option selected and no server connected, y=790.
 - `translink` at 1040 px, show the route 99 capture summary, y=271.
 - `unreleased` at 1040 px, choose Try a fictional project list, y=1008.
@@ -739,3 +739,9 @@ For Set 11, check Montréal entry 2138 in the history column, the Sun 660 dial a
 To add a set, append a short name to `sets` in the quiz topic and append four questions to `tasks`. The build generates the selectors. The order determines the shareable number so keep earlier sets in place.
 
 Update the task, selection, explanation, zero-based answer, source rows and download together. Add the matching illustration to [the template](../templates/quiz-night.html) and update the [browser test](../tests/sampler_browser.py). Run the catalogue checks and build in AGENTS.md, then run `python3 tests/browser_smoke.py`. Open /topics/canadian-data-quiz/ at phone and desktop widths, verify the replay and shared link and follow each answer into the relevant tool. Without JavaScript, each question and its answer remain available. Publish through the normal main branch Pages workflow and check the same selections on the public site.
+
+### Projects inside browser tools
+
+Capture the dated, public samples at 720 × 450 for the gallery. Never use a visitor's file. For One More Minute select Bridge Terminal Bay 3 on December 28, 2026 at 07:30 with a five-minute walk and six-minute transfer. Keep the archived schedule with the screenshot. Show Route Fold's Fort to Fort cover and first stop, Stamp Tray's illustrated sheet with the first crop, Away Watts' ten simulated November mornings and Pocket FreeNet's saved Halifax edition in text mode. Check the credits in `scripts/visual_gallery.py` when refreshing a sample.
+
+The site map's activities come from the Make and Test tasks with both an example path and a reviewed gallery preview. Keep the parent in the catalogue and link to the activity itself. Topic guides are listed from the topic index. Set `install_name` with an optional `install_url` to label a separate companion in the directory and site map. These extra links do not change tool counts or register new repositories.

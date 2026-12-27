@@ -54,7 +54,7 @@
     const name = clean(tool.name);
     const task = clean(tool.task);
     const terms = clean([tool.id, ...(tool.aliases || []), tool.tags, topics[tool.topic], tool.description, tool.intro,
-      tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
+      tool.install_name || "", tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
     return {tool, order, name, task, aliases: (tool.aliases || []).map(clean), id: clean(tool.id), haystack: [name, task, terms].join(" ")};
   });
   let mode = "all", page = 1;
@@ -118,14 +118,15 @@
     const category = element("span", topics[tool.topic], "dir-topic");
     if (installView) category.append(document.createTextNode(" · Install yourself"));
     const title = element("h3");
-    const destination = link(tool.name, installView ? tool.install : tool.url);
+    const destination = link(installView && tool.install_name || tool.name, installView ? tool.install : tool.url);
     const mark = element("span", "", "dir-mark");
     mark.setAttribute("aria-hidden", "true");
     if (installView) mark.dataset.finderKind = "install";
     else mark.dataset.toolId = tool.id;
     destination.prepend(mark);
     title.append(destination);
-    item.append(category, title, element("p", tool.intro));
+    const intro = installView && tool.install_name ? "Optional companion for " + tool.name + "." : tool.intro;
+    item.append(category, title, element("p", intro));
     const stamp = (installView ? tool.updated?.slice(0, 1) : tool.updated || [])?.filter(Boolean).join(" · ");
     if (stamp) {
       const line = element("small", "", "update-line");
@@ -145,7 +146,7 @@
     }
     if (!installView && tool.install) {
       const install = element("div", "", "dir-example");
-      install.append(link("Installation guide", tool.install));
+      install.append(link(tool.install_name ? "Install " + tool.install_name : "Installation guide", tool.install));
       item.append(install);
     }
     const code = link(" Source code", tool.code);

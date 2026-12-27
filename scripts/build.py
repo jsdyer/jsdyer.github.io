@@ -90,7 +90,7 @@ def validate(categories, tools, root=ROOT):
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "readme"}
     for tool in tools:
         require(isinstance(tool, dict), "Each tool must be an object")
-        require(required <= set(tool) <= required | {"requirements", "install_url", "data_date_badge", "data_info", "sync_manifest", "dataset", "task_label", "brand_name", "use_cases", "result_directory", "project_sitemap"}, f"Missing or unknown tool fields: {tool.get('id', '?')}")
+        require(required <= set(tool) <= required | {"requirements", "install_url", "install_name", "data_date_badge", "data_info", "sync_manifest", "dataset", "task_label", "brand_name", "use_cases", "result_directory", "project_sitemap"}, f"Missing or unknown tool fields: {tool.get('id', '?')}")
         tid = tool["id"]
         require(isinstance(tid, str) and SLUG.fullmatch(tid), f"Invalid tool ID: {tid!r}")
         require(tid not in ids, f"Duplicate tool ID: {tid}")
@@ -184,6 +184,9 @@ def validate(categories, tools, root=ROOT):
             require(nonempty(tool.get("requirements")), f"{tid}: installation requirements must be stated")
         else:
             require("requirements" not in tool, f"{tid}: requirements need an installable version")
+        if "install_name" in tool:
+            require("install_url" in tool and nonempty(tool["install_name"]),
+                    f"{tid}: name the optional install and provide its guide")
         if "install_url" in tool:
             require(tool["access"] == "browser" and https_url(tool["install_url"]), f"{tid}: install_url is an HTTPS guide for a browser tool's optional installable version")
             require(tool["install_url"] != tool["url"], f"{tid}: browser and installation destinations must differ")
@@ -404,6 +407,8 @@ def render_entry(tool, access, changes=None, related=()):
     destination = tool.get("install_url", tool["url"]) if access == "install" else tool["url"]
     url = escape(destination, quote=True)
     label = escape(tool.get("task_label", tool["title"]))
+    if access == "install" and tool.get("install_name"):
+        label = escape(tool["install_name"])
     brand_name = escape(tool.get("brand_name", tool["title"]))
     brand = f'<small class="tool-brand">{brand_name}</small>' if label != brand_name else ""
     cases = use_case_links(tool) if access == "browser" else ""

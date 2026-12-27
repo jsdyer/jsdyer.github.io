@@ -256,7 +256,23 @@ DECADE_NOTICE = (
     '<a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">Wikipedia contributors</a>, '
     '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
     'Environment and Climate Change Canada daily highs. ' + OGL_CANADA)
+HALIFAX_TIMES = (
+    'Halifax Transit, November 2026 schedule under the '
+    '<a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>.')
 FULL_NOTICES.update({
+    'onemoreminute': HALIFAX_TIMES,
+    'pocketfreenet': (HALIFAX_TIMES + ' Environment and Climate Change Canada, Halifax Stanfield 8202251. '
+                      + OGL_CANADA + ' RPM chart adapted from '
+                      '<a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">Wikipedia contributors</a>, '
+                      '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.'),
+    'awaywatts': ('Simulated meter readings. Environment and Climate Change Canada, Toronto Pearson 6158731, '
+                  '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily lows</a> for November 2026. ' + OGL_CANADA),
+    'stamptray': ('Six original illustrations with fictional postmarks. Compare the '
+                  '<a href="/postmarkplaces/records/names/langley-prairie/">Langley Prairie records</a> for May 1911.'),
+    'routefold': ('<a href="https://data-tol.opendata.arcgis.com/datasets/db1c6b25041447f19b0bc7a0fa4e4f82_0">Township of Langley Trails</a>, '
+                  'record 305, December 22, 2026, and <a href="/canopycensus/langley/">Canopy Census</a>, December 18, 2026. '
+                  'Contains information licensed under the '
+                  '<a href="https://www.tol.ca/connect/freedom-of-information-and-data-use/open-data-licence">Open Government License – Township of Langley</a>.'),
     'datethetape': DECADE_NOTICE,
     'dialaday': DECADE_NOTICE,
     'samesky': (FULL_NOTICES['satpasses'] + ' City coordinates adapted from '

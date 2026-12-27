@@ -10,9 +10,9 @@ If a scheduled request fails before receiving an HTTP response, the runner waits
 
 ## What the runner tests
 
-The scheduled run includes 22 checks. The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1.
+The scheduled run includes 27 checks. The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1.
 
-### Five project pages
+### Ten project pages
 
 The runner requests each public page directly. Each page must return its own canonical URL, application module reference, four control or result IDs and closing document tags. This catches a missing project page even if the host serves a fallback with HTTP 200. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
 
@@ -23,16 +23,22 @@ The runner requests each public page directly. Each page must return its own can
 | `same-sky` | [Same Sky](https://coolcode.ca/satpasses/same-sky/) | `satpasses` | Satellite, instant, invitation and calendar |
 | `date-the-tape` | [Date the Tape](https://coolcode.ca/decadebox/date-the-tape/) | `decadebox` | Clues, opponent, temperature tolerance and date matrix |
 | `dial-a-day` | [Dial a Day](https://coolcode.ca/decadebox/dial-a-day/) | `decadebox` | Digits, dial, call and voice memo |
+| `away-watts` | [Away Watts](https://coolcode.ca/tariffbench/away-watts/) | `tariffbench` | Chart, date range and rise threshold |
+| `one-more-minute` | [One More Minute](https://coolcode.ca/halifaxnext/one-more-minute/) | `halifaxnext` | Departure, walk, arrival and display |
+| `stamp-tray` | [Stamp Tray](https://coolcode.ca/photolab/stamp-tray/) | `photolab` | Sheet, ruler, crop and export |
+| `route-fold` | [Route Fold](https://coolcode.ca/trailglass/route-fold/) | `trailglass` | GPX, title, stops and PDF |
+| `pocket-freenet` | [Pocket FreeNet](https://coolcode.ca/slowweb/pocket-freenet/) | `slowweb` | City, chart selection, budget and preview |
 
-The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `projectChecks`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#five-project-pages-in-the-hourly-report) reads the resulting sample report.
+The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `projectChecks`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#ten-project-pages-in-the-hourly-report) reads the resulting sample report.
 
-The separate [browser tasks](data-integrity.md) exercise all five examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
+The separate [browser tasks](data-integrity.md) exercise all ten examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. The second group prices a recurring load, moves a Halifax commute by one minute, compares two postmarks, trims a walk and sends a page size to a transfer simulation. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
 
 ```sh
 python3 scripts/replay_litmus.py --tool blinklog --tool weatherarchive --tool satpasses --tool decadebox
+python3 scripts/replay_litmus.py --tool tariffbench --tool halifaxnext --tool photolab --tool trailglass --tool slowweb
 ```
 
-The browser report and traffic totals use the four parent IDs. The hourly checks above keep separate histories for all five pages.
+The browser report and traffic totals use the nine parent IDs. The hourly checks above keep separate histories for all ten pages.
 
 ### Thirteen public lookups
 
