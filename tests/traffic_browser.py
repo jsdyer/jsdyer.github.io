@@ -456,6 +456,12 @@ def check_periods(page):
     order = page.get_by_label("Rank by")
     order.select_option("actionIps")
     expect(ranking.locator("tbody tr").first.locator('a[href="/atip/"]')).to_be_visible()
+    # One link to the product, then the original count and zero-traffic sections.
+    detail = ranking.locator("tbody tr").first.locator("details.tool-sections")
+    detail.locator("summary").click()
+    expect(detail.locator("li strong")).to_have_text(["4", "0"])
+    expect(detail.locator("a")).to_have_attribute("href", "/atip/atippopularity/")
+    detail.locator("summary").click()
     expect(ranking.locator(".action-ips").first).to_contain_text("≈2")
     expect(ranking.locator(".action-ips").last).to_contain_text("2 with IP coverage")
     with page.expect_download() as saved:

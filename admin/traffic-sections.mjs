@@ -114,7 +114,8 @@ export function breakdown(row,tools,key,unit) {
   for(const s of row.sections){
     const li=document.createElement('li'),meta=tools.get(s.id);
     const value=s.row ? s.row[key] : 0;
-    const label=catalogueLink({...meta,title:s.name},s.name);
+    // The product name immediately above already links to its main page.
+    const label=s.id===(row.id||row.tool)?s.name:catalogueLink({...meta,title:s.name},s.name);
     const count=document.createElement('strong');
     count.textContent=value==null?'—':value.toLocaleString('en-CA');
     count.title=unit;
