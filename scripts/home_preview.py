@@ -19,7 +19,7 @@ from import_preview_register_dates import tobique_year_split
 
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
-EXPERIENCE_PICKS = ("old-web-explorer", "fridge-duel", "quake-choir")
+EXPERIENCE_PICKS = ("old-web-explorer", "birthday-radio", "light-shift")
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
@@ -268,7 +268,12 @@ def browser_tool_index(catalogue, topics, activities):
             picks.append(browse_group(f"example-group-{i}", name, links))
             count += len(links)
     cases = browse_section("example-index", "Selected examples", count, "".join(picks)) if count else ""
-    return tools + activities_html + cases
+    ids = {r["id"] for r in activities}
+    trails = [f'<a href="/explore/#trail-{slug}">{escape(title)} <span>{len(keys)} stops</span></a>'
+              for slug, (title, keys) in experiences.TRAILS.items() if set(keys) <= ids]
+    trail_links = browse_section("trail-index", "Follow a trail", len(trails),
+                                 '<nav aria-label="Trails">' + ''.join(trails) + '</nav>') if trails else ""
+    return tools + activities_html + trail_links + cases
 
 
 def experience_picks(activities):
@@ -309,7 +314,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     activities = [{key: row[key] for key in ("id", "name", "href", "kind", "intro", "aliases", "parent")}
                   for row in experiences.read(root)]
     data = json.dumps({"topics": topics, "tools": ordered,
-                       "experiences": activities, "kinds": experiences.KINDS},
+                       "experiences": activities, "kinds": experiences.KINDS,
+                       "trails": experiences.public_catalogue(activities)["trails"]},
                       ensure_ascii=False, separators=(",", ":"))
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     options = "".join(f'<option value="{escape(k,quote=True)}">{escape(v)}</option>' for k,v in topics.items())

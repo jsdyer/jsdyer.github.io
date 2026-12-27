@@ -121,6 +121,20 @@ class ServiceChecks(unittest.TestCase):
         self.assertEqual(report['watchdog_health'], 'healthy')
         self.assertFalse(http.writes)
 
+    def test_a_failure_beyond_the_history_limit_reaches_the_watchdog(self):
+        public = feed(ok=False)
+        public['events'] = [{'name': 'DO_NOT_COPY'}] * 100
+        public['checks'] = [dict(id=f'page-{i}', ok=True, status=200, consecutive=3)
+                            for i in range(125)]
+        # Even a malformed trail can return HTTP 200. Never truncate the
+        # current check list to the size of the separate incident history.
+        public['checks'].append(dict(id='explore-index', ok=False, status=200, consecutive=4))
+        sample = w.observe_services(Fake(public=public), NOW)
+        self.assertEqual(sample['status'], 'failed')
+        self.assertEqual(sample['total'], len(public['checks']))
+        self.assertEqual(sample['failed'], [dict(id='explore-index', http_status=200, consecutive=4)])
+        self.assertNotIn('DO_NOT_COPY', json.dumps(sample))
+
     def test_freshness_boundary_and_recovery(self):
         state = {}
         for age, expected in ((7201, 'stale'), (7200, 'passed'), (-301, 'invalid'), (0, 'passed')):

@@ -13,11 +13,32 @@
     ],
     "related": [
       "modem-pool",
-      "pocket-freenet"
+      "guestbook-game"
     ],
     "markers": [
       "id=\"evSetup\"",
       "id=\"evEntry\""
+    ]
+  },
+  {
+    "id": "birthday-radio",
+    "name": "Birthday Radio",
+    "href": "/skygeometry/starlisten/",
+    "parent": "skygeometry",
+    "kind": "play",
+    "intro": "Imagine sending a signal to Vega on the day you were born. Pick a birthday and guess whether a reply could reach you by then.",
+    "aliases": [
+      "Star Listen",
+      "interstellar radio",
+      "light years"
+    ],
+    "related": [
+      "burst-spectra",
+      "same-sky"
+    ],
+    "markers": [
+      "id=\"radioBoard\"",
+      "id=\"replyTime\""
     ]
   },
   {
@@ -34,7 +55,7 @@
     ],
     "related": [
       "grocery-minutes",
-      "five-peaks"
+      "solar-roofs"
     ],
     "markers": [
       "id=\"pick-higher\"",
@@ -55,11 +76,32 @@
     ],
     "related": [
       "chirp-room",
-      "beacon-tap"
+      "burst-spectra"
     ],
     "markers": [
       "id=\"fetch\"",
       "id=\"left-ear\""
+    ]
+  },
+  {
+    "id": "light-shift",
+    "name": "The Lighthouse Shift",
+    "href": "/lightkeeper/keepers/",
+    "parent": "lightkeeper",
+    "kind": "play",
+    "intro": "Who times the next flash at a staffed lightstation? Match the jobs to the people and equipment that keep a Canadian light running.",
+    "aliases": [
+      "lighthouse keepers",
+      "lightstation duties",
+      "coastal jobs"
+    ],
+    "related": [
+      "beacon-tap",
+      "ship-fees"
+    ],
+    "markers": [
+      "id=\"work\"",
+      "id=\"reading\""
     ]
   },
   {
@@ -104,6 +146,27 @@
     ]
   },
   {
+    "id": "ticket-pair",
+    "name": "Two Tickets, Please",
+    "href": "/cinematrail/box-office/",
+    "parent": "cinematrail",
+    "kind": "play",
+    "intro": "Take $15 to a Canadian cinema in the 1990s. Tear off two tickets, then see whether the same cash stretched further at a drive-in.",
+    "aliases": [
+      "cinema ticket game",
+      "movie ticket prices",
+      "drive-in theatre"
+    ],
+    "related": [
+      "cord-cut",
+      "showtime-archive"
+    ],
+    "markers": [
+      "id=\"tear\"",
+      "id=\"verdict\""
+    ]
+  },
+  {
     "id": "tree-walk",
     "name": "Fort Langley Tree Hunt",
     "href": "/canopycensus/langley/",
@@ -145,6 +208,27 @@
     ]
   },
   {
+    "id": "gas-detour",
+    "name": "The Cheaper Pump",
+    "href": "/fuelwindow/gas-detour/",
+    "parent": "fuelwindow",
+    "kind": "tools",
+    "intro": "How far would you drive to save a few cents a litre? Enter two prices, then count the fuel and time the detour takes.",
+    "aliases": [
+      "gas detour",
+      "fuel break even",
+      "gas price calculator"
+    ],
+    "related": [
+      "reward-cap",
+      "gate-math"
+    ],
+    "markers": [
+      "id=\"pumps\"",
+      "id=\"distance-limit\""
+    ]
+  },
+  {
     "id": "five-charts",
     "name": "Five Charts a Day",
     "href": "/datadrawer/play/",
@@ -158,7 +242,7 @@
     ],
     "related": [
       "yearbook",
-      "last-payphone"
+      "data-quiz"
     ],
     "markers": [
       "id=\"stage\"",
@@ -179,11 +263,32 @@
     ],
     "related": [
       "old-web-explorer",
-      "five-charts"
+      "first-online"
     ],
     "markers": [
       "id=\"lamps\"",
       "id=\"challenge\""
+    ]
+  },
+  {
+    "id": "poetry-pair",
+    "name": "Two Poems, Line by Line",
+    "href": "/bookgraveyard/poetry/",
+    "parent": "bookgraveyard",
+    "kind": "explore",
+    "intro": "Slide through Ozymandias beside another poem. Compare line lengths, then find a poem from a few words you remember.",
+    "aliases": [
+      "poetry comparison",
+      "poem finder",
+      "Shelley"
+    ],
+    "related": [
+      "hold-shelf",
+      "bc-newspapers"
+    ],
+    "markers": [
+      "id=\"pair\"",
+      "id=\"comparison-note\""
     ]
   },
   {
@@ -199,7 +304,7 @@
     ],
     "related": [
       "five-charts",
-      "grocery-minutes"
+      "reward-cap"
     ],
     "markers": [
       "id=\"dial0\"",
@@ -219,12 +324,33 @@
       "flash intervals"
     ],
     "related": [
-      "channel-compass",
-      "quake-choir"
+      "signal-change",
+      "channel-compass"
     ],
     "markers": [
       "id=\"tap\"",
       "id=\"input-strip\""
+    ]
+  },
+  {
+    "id": "dos-drawer",
+    "name": "Inside an MS-DOS Disk",
+    "href": "/lostcode/time-machine/dos/",
+    "parent": "lostcode",
+    "kind": "explore",
+    "intro": "Find the donkey game in the DOS 1.25 files. Compare the contents with DOS 2.0 and see which programs grew, vanished or appeared.",
+    "aliases": [
+      "DONKEY.BAS",
+      "old DOS files",
+      "software time machine"
+    ],
+    "related": [
+      "first-online",
+      "apollo-code"
+    ],
+    "markers": [
+      "id=\"explorer\"",
+      "id=\"share-filter\""
     ]
   },
   {
@@ -269,6 +395,27 @@
     ]
   },
   {
+    "id": "maple-weather",
+    "name": "Maple Weather",
+    "href": "/weatherarchive/climate/sap/",
+    "parent": "weatherarchive",
+    "kind": "explore",
+    "intro": "Compare Sherbrooke and Fort Langley. Count spring days when temperatures crossed freezing, a clue to when sap might run.",
+    "aliases": [
+      "maple syrup season",
+      "spring thaw",
+      "sap weather"
+    ],
+    "related": [
+      "longer-day",
+      "groundhog-scorecard"
+    ],
+    "markers": [
+      "id=\"pairs\"",
+      "id=\"calendar\""
+    ]
+  },
+  {
     "id": "chirp-room",
     "name": "Chirp Room",
     "href": "/sciencearcade/chirproom/",
@@ -310,6 +457,27 @@
     ]
   },
   {
+    "id": "data-quiz",
+    "name": "Canadian Data Quiz Night",
+    "href": "/topics/canadian-data-quiz/",
+    "parent": null,
+    "kind": "play",
+    "intro": "Which auction cost more per canoe? Make four guesses, see the records behind each answer and pick a fresh set for another round.",
+    "aliases": [
+      "Canadian trivia",
+      "four questions",
+      "public records quiz"
+    ],
+    "related": [
+      "five-charts",
+      "old-news-oddities"
+    ],
+    "markers": [
+      "id=\"game\"",
+      "id=\"share-quiz\""
+    ]
+  },
+  {
     "id": "climate-twins",
     "name": "Climate Twins",
     "href": "/weatherarchive/climate/matches/",
@@ -323,7 +491,7 @@
     ],
     "related": [
       "weather-loom",
-      "groundhog-scorecard"
+      "maple-weather"
     ],
     "markers": [
       "id=\"km\"",
@@ -349,6 +517,27 @@
     "markers": [
       "id=\"groundhog-measure\"",
       "data-measure=\"3\""
+    ]
+  },
+  {
+    "id": "shared-names",
+    "name": "Which Springfield?",
+    "href": "/postmarkplaces/postal-directory-1874/shared-names/",
+    "parent": "postmarkplaces",
+    "kind": "stories",
+    "intro": "Look up a name that several post offices shared in 1874. Use the province and postmaster to work out where a letter belonged.",
+    "aliases": [
+      "1874 postal directory",
+      "duplicate town names",
+      "Canadian postmasters"
+    ],
+    "related": [
+      "bc-newspapers",
+      "postal-orders"
+    ],
+    "markers": [
+      "id=\"case-picker\"",
+      "id=\"province-clue\""
     ]
   },
   {
@@ -385,11 +574,32 @@
     ],
     "related": [
       "climate-twins",
-      "yarn-weather"
+      "maple-weather"
     ],
     "markers": [
       "id=\"presets\"",
       "id=\"years\""
+    ]
+  },
+  {
+    "id": "northern-basket",
+    "name": "A Week of Groceries Up North",
+    "href": "/priceatlas/northern-food-basket/",
+    "parent": "priceatlas",
+    "kind": "explore",
+    "intro": "Choose two northern communities and compare the estimated weekly cost of the same grocery basket for a family of four.",
+    "aliases": [
+      "Nutrition North",
+      "Northern Food Basket",
+      "northern grocery costs"
+    ],
+    "related": [
+      "same-plant",
+      "grocery-minutes"
+    ],
+    "markers": [
+      "id=\"basket-app\"",
+      "id=\"gap\""
     ]
   },
   {
@@ -405,8 +615,8 @@
       "historical headlines"
     ],
     "related": [
-      "hold-shelf",
-      "stamp-shelf"
+      "shared-names",
+      "hold-shelf"
     ],
     "markers": [
       "id=\"searchForm\"",
@@ -432,6 +642,27 @@
     "markers": [
       "id=\"near-search\"",
       "id=\"n-results\""
+    ]
+  },
+  {
+    "id": "solar-roofs",
+    "name": "Tilt the Solar Panels",
+    "href": "/sunledger/rooftop/",
+    "parent": "sunledger",
+    "kind": "tools",
+    "intro": "Try a shallow roof beside a steep one in the same city. See which produces more modelled electricity in winter and in summer.",
+    "aliases": [
+      "rooftop solar",
+      "solar panel angle",
+      "electricity production"
+    ],
+    "related": [
+      "away-watts",
+      "longer-day"
+    ],
+    "markers": [
+      "id=\"roofs\"",
+      "id=\"power\""
     ]
   },
   {
@@ -468,11 +699,32 @@
     ],
     "related": [
       "crater-compare",
-      "camera-window"
+      "birthday-radio"
     ],
     "markers": [
       "id=\"feature\"",
       "id=\"verdict\""
+    ]
+  },
+  {
+    "id": "guestbook-game",
+    "name": "Sign My Guestbook",
+    "href": "/webhistory/browserwars/",
+    "parent": "webhistory",
+    "kind": "make",
+    "intro": "Give an old guestbook button rounded corners or a shadow. Guess which versions of Firefox and Internet Explorer could draw it.",
+    "aliases": [
+      "Browser Wars",
+      "CSS button game",
+      "web browser history"
+    ],
+    "related": [
+      "youtube-detour",
+      "dos-drawer"
+    ],
+    "markers": [
+      "id=\"button-game\"",
+      "id=\"guess-both\""
     ]
   },
   {
@@ -488,7 +740,7 @@
     ],
     "related": [
       "maple-label-quiz",
-      "receipt-time-machine"
+      "northern-basket"
     ],
     "markers": [
       "id=\"portions\"",
@@ -514,6 +766,27 @@
     "markers": [
       "id=\"query\"",
       "id=\"graph\""
+    ]
+  },
+  {
+    "id": "longer-day",
+    "name": "Who Gets the Longer Day?",
+    "href": "/sunledger/daylight/",
+    "parent": "sunledger",
+    "kind": "explore",
+    "intro": "Put Halifax beside Sydney, Australia. Slide through the year and watch the daylight advantage cross the equator.",
+    "aliases": [
+      "daylight comparison",
+      "summer solstice",
+      "sunrise and sunset"
+    ],
+    "related": [
+      "beach-rain",
+      "solar-roofs"
+    ],
+    "markers": [
+      "id=\"year\"",
+      "id=\"slider\""
     ]
   },
   {
@@ -550,11 +823,32 @@
     ],
     "related": [
       "starflight",
-      "crater-light"
+      "dos-drawer"
     ],
     "markers": [
       "id=\"files\"",
       "id=\"share-filter\""
+    ]
+  },
+  {
+    "id": "burst-spectra",
+    "name": "Tune a Radio Burst",
+    "href": "/burstboard/spectra/",
+    "parent": "burstboard",
+    "kind": "explore",
+    "intro": "Try 600 MHz. Find fast radio bursts that span your frequency and see where each signal peaked in the Canadian telescope catalogue.",
+    "aliases": [
+      "CHIME radio bursts",
+      "radio astronomy",
+      "FRB spectra"
+    ],
+    "related": [
+      "gravity-clocks",
+      "quake-choir"
+    ],
+    "markers": [
+      "id=\"band-freq\"",
+      "id=\"band-matches\""
     ]
   },
   {
@@ -599,6 +893,27 @@
     ]
   },
   {
+    "id": "bc-newspapers",
+    "name": "A Birthday in the Papers",
+    "href": "/headlinevault/bc-newspapers/",
+    "parent": "headlinevault",
+    "kind": "stories",
+    "intro": "Enter a month and day to find B.C. papers published on that date. Choose an issue from Abbotsford, Bella Coola or New Westminster.",
+    "aliases": [
+      "historical newspapers",
+      "on this date",
+      "BC newspaper archive"
+    ],
+    "related": [
+      "old-news-oddities",
+      "shared-names"
+    ],
+    "markers": [
+      "id=\"anniversary\"",
+      "id=\"rows\""
+    ]
+  },
+  {
     "id": "maple-label-quiz",
     "name": "Maple Label Quiz",
     "href": "/maplelabel/records/label-quiz/",
@@ -611,7 +926,7 @@
     ],
     "related": [
       "same-plant",
-      "meal-receipt"
+      "pizza-sort"
     ],
     "markers": [
       "id=\"ketchup\"",
@@ -632,11 +947,32 @@
     ],
     "related": [
       "stamp-shelf",
-      "parcel-bill"
+      "shared-names"
     ],
     "markers": [
       "id=\"amount\"",
       "id=\"receipt\""
+    ]
+  },
+  {
+    "id": "cord-cut",
+    "name": "Cable or Streaming?",
+    "href": "/subscriptionaudit/cordcutbench/",
+    "parent": "subscriptionaudit",
+    "kind": "tools",
+    "intro": "Choose the months you would actually watch each streaming service. Compare the full bill with your cable and internet bundle.",
+    "aliases": [
+      "Cord Cut Bench",
+      "cancel cable",
+      "streaming costs"
+    ],
+    "related": [
+      "plan-total",
+      "tv-dial"
+    ],
+    "markers": [
+      "id=\"stream-total\"",
+      "id=\"verdict\""
     ]
   },
   {
@@ -652,7 +988,7 @@
     ],
     "related": [
       "one-more-minute",
-      "gate-math"
+      "ship-fees"
     ],
     "markers": [
       "id=\"seabus-profile\"",
@@ -678,6 +1014,27 @@
     "markers": [
       "id=\"shift\"",
       "id=\"saving\""
+    ]
+  },
+  {
+    "id": "signal-change",
+    "name": "When the Light Changed",
+    "href": "/lightkeeper/history/",
+    "parent": "lightkeeper",
+    "kind": "stories",
+    "intro": "Peggy’s Cove Wharf once showed steady green. Compare the 2009 and 2023 lists to see how the signal changed, then try Sambro.",
+    "aliases": [
+      "Atlantic lighthouse history",
+      "Peggy’s Cove",
+      "historic light lists"
+    ],
+    "related": [
+      "ship-fees",
+      "light-shift"
+    ],
+    "markers": [
+      "id=\"lights\"",
+      "id=\"differences\""
     ]
   },
   {
@@ -714,12 +1071,33 @@
       "network lab"
     ],
     "related": [
-      "modem-pool",
-      "old-web-explorer"
+      "youtube-detour",
+      "first-online"
     ],
     "markers": [
       "id=\"dns\"",
       "id=\"smtp\""
+    ]
+  },
+  {
+    "id": "beach-pair",
+    "name": "Two Beaches, Same Day",
+    "href": "/beachsheet/results/compare-beaches/",
+    "parent": "beachsheet",
+    "kind": "explore",
+    "intro": "Compare two beaches in Ottawa or Metro Vancouver. Find the day their historical E. coli readings differed most.",
+    "aliases": [
+      "water quality comparison",
+      "Petrie Island",
+      "White Rock beaches"
+    ],
+    "related": [
+      "beach-rain",
+      "long-weekends"
+    ],
+    "markers": [
+      "id=\"gap\"",
+      "id=\"difference\""
     ]
   },
   {
@@ -756,11 +1134,32 @@
     ],
     "related": [
       "old-news-oddities",
-      "console-cables"
+      "dos-drawer"
     ],
     "markers": [
       "id=\"stamp\"",
       "id=\"stamp-result\""
+    ]
+  },
+  {
+    "id": "gravity-clocks",
+    "name": "Black Hole Clocks",
+    "href": "/sciencearcade/gravity-clock/",
+    "parent": "sciencearcade",
+    "kind": "explore",
+    "intro": "Move one clock closer to a black hole. How many minutes tick by there while a distant clock counts a full hour?",
+    "aliases": [
+      "time dilation",
+      "gravity clocks",
+      "relativity"
+    ],
+    "related": [
+      "planet-years",
+      "starflight"
+    ],
+    "markers": [
+      "data-start=\"gravity-clock\"",
+      "id=\"diagram\""
     ]
   },
   {
@@ -775,7 +1174,7 @@
       "compare processing plants"
     ],
     "related": [
-      "maple-label-quiz",
+      "pizza-sort",
       "notice-garage"
     ],
     "markers": [
@@ -802,6 +1201,27 @@
     "markers": [
       "id=\"night-time\"",
       "id=\"night-bars\""
+    ]
+  },
+  {
+    "id": "first-online",
+    "name": "Fax or Cellphone?",
+    "href": "/householdrewind/firstonline/",
+    "parent": "householdrewind",
+    "kind": "play",
+    "intro": "Which did more people in Nunavut use in 2003? Pick a device, colour the map with your guesses and reveal the survey results.",
+    "aliases": [
+      "First Online",
+      "Canada internet use in 2003",
+      "fax machine quiz"
+    ],
+    "related": [
+      "guestbook-game",
+      "last-payphone"
+    ],
+    "markers": [
+      "id=\"device-prompt\"",
+      "id=\"reveal-map\""
     ]
   },
   {
@@ -846,6 +1266,27 @@
     ]
   },
   {
+    "id": "borrow-waves",
+    "name": "Borrow Waves",
+    "href": "/bookgraveyard/borrow-waves/",
+    "parent": "bookgraveyard",
+    "kind": "explore",
+    "intro": "Did more people borrow Life of Pi after the film opened? Compare Seattle library checkouts before and after adaptations of Canadian books.",
+    "aliases": [
+      "books into movies",
+      "library loans",
+      "Yann Martel"
+    ],
+    "related": [
+      "showtime-archive",
+      "hold-shelf"
+    ],
+    "markers": [
+      "id=\"marker\"",
+      "id=\"scrub\""
+    ]
+  },
+  {
     "id": "notice-garage",
     "name": "Notice Garage",
     "href": "/recallradar/noticegarage/",
@@ -887,6 +1328,27 @@
     ]
   },
   {
+    "id": "pizza-sort",
+    "name": "Where Does the Pizza Box Go?",
+    "href": "/whichbin/pizza-box/",
+    "parent": "whichbin",
+    "kind": "play",
+    "intro": "Split a Toronto pizza order into its clean lid, greasy base and leftovers. See how many bins you need to clear the table.",
+    "aliases": [
+      "Which Bin",
+      "pizza box recycling",
+      "Toronto green bin"
+    ],
+    "related": [
+      "northern-basket",
+      "maple-label-quiz"
+    ],
+    "markers": [
+      "id=\"station\"",
+      "id=\"ticket\""
+    ]
+  },
+  {
     "id": "planet-years",
     "name": "Planet Years",
     "href": "/sciencearcade/planet-years/",
@@ -899,7 +1361,7 @@
     ],
     "related": [
       "find-transit",
-      "crater-compare"
+      "birthday-radio"
     ],
     "markers": [
       "id=\"orbit\"",
@@ -925,6 +1387,27 @@
     "markers": [
       "id=\"vcr\"",
       "id=\"games\""
+    ]
+  },
+  {
+    "id": "parcel-size",
+    "name": "One Extra Centimetre",
+    "href": "/parcelbench/volumetric-weight/",
+    "parent": "parcelbench",
+    "kind": "tools",
+    "intro": "Stretch a parcel from 100 to 101 cm. Watch the bill for 100 boxes change, then try the measurements of your own package.",
+    "aliases": [
+      "Canada Post oversize",
+      "volumetric weight",
+      "shipping calculator"
+    ],
+    "related": [
+      "parcel-bill",
+      "postal-orders"
+    ],
+    "markers": [
+      "id=\"slide\"",
+      "id=\"drawing\""
     ]
   },
   {
@@ -969,6 +1452,27 @@
     ]
   },
   {
+    "id": "beach-rain",
+    "name": "After the Rain",
+    "href": "/beachsheet/rain/",
+    "parent": "beachsheet",
+    "kind": "explore",
+    "intro": "Pick a Halifax or Toronto beach. Compare historical bacteria counts after wet and dry spells, then change how far back to count the rain.",
+    "aliases": [
+      "rainfall and bacteria",
+      "beach samples",
+      "Toronto swimming history"
+    ],
+    "related": [
+      "beach-pair",
+      "maple-weather"
+    ],
+    "markers": [
+      "id=\"lag\"",
+      "id=\"rain-status\""
+    ]
+  },
+  {
     "id": "peak-atlas",
     "name": "Bus Peak Atlas",
     "href": "/routemirror/records/peak-atlas/",
@@ -1003,11 +1507,32 @@
     ],
     "related": [
       "mountain-sun",
-      "snow-on-my-day"
+      "beach-rain"
     ],
     "markers": [
       "id=\"equipment\"",
       "id=\"plots\""
+    ]
+  },
+  {
+    "id": "showtime-archive",
+    "name": "What Was Playing?",
+    "href": "/cinematrail/showtimes/",
+    "parent": "cinematrail",
+    "kind": "explore",
+    "intro": "Pick a date in the Canadian screening archive. Look up a movie or theatre and see how showtimes changed through the day.",
+    "aliases": [
+      "cinema showtimes",
+      "film listings",
+      "Ottawa movies"
+    ],
+    "related": [
+      "ticket-pair",
+      "tv-dial"
+    ],
+    "markers": [
+      "id=\"archive-day\"",
+      "id=\"daily-chart\""
     ]
   },
   {
@@ -1022,7 +1547,7 @@
       "CMF project search"
     ],
     "related": [
-      "old-web-explorer",
+      "pinball-years",
       "yearbook"
     ],
     "markers": [
@@ -1044,11 +1569,32 @@
     ],
     "related": [
       "postal-orders",
-      "same-plant"
+      "gas-detour"
     ],
     "markers": [
       "id=\"invoice-form\"",
       "id=\"receipt\""
+    ]
+  },
+  {
+    "id": "reward-cap",
+    "name": "The Missing 8,000 Points",
+    "href": "/cardreceipt/monthly-cap/",
+    "parent": "cardreceipt",
+    "kind": "tools",
+    "intro": "Spend the same $12,000 over four months and over twelve. See where a monthly rewards cap changes what the card earns.",
+    "aliases": [
+      "credit card rewards",
+      "monthly points limit",
+      "cash back calculator"
+    ],
+    "related": [
+      "parcel-size",
+      "plan-total"
+    ],
+    "markers": [
+      "id=\"cap-picks\"",
+      "id=\"cap-result\""
     ]
   },
   {
@@ -1093,6 +1639,27 @@
     ]
   },
   {
+    "id": "youtube-detour",
+    "name": "YouTube’s Two-Hour Detour",
+    "href": "/routearchaeologist/youtube-2008/",
+    "parent": "routearchaeologist",
+    "kind": "stories",
+    "intro": "Step through 24 February 2008. Follow one YouTube address to see why some traffic went to Pakistan and when it came back.",
+    "aliases": [
+      "YouTube outage",
+      "internet routing history",
+      "2008 Pakistan"
+    ],
+    "related": [
+      "network-lab",
+      "old-web-explorer"
+    ],
+    "markers": [
+      "id=\"stages\"",
+      "id=\"decision\""
+    ]
+  },
+  {
     "id": "route-fold",
     "name": "Route Fold",
     "href": "/trailglass/route-fold/",
@@ -1125,12 +1692,33 @@
       "book waiting list"
     ],
     "related": [
-      "tv-dial",
-      "old-news-oddities"
+      "borrow-waves",
+      "poetry-pair"
     ],
     "markers": [
       "id=\"branch\"",
       "id=\"scrub\""
+    ]
+  },
+  {
+    "id": "pinball-years",
+    "name": "Pinball Years",
+    "href": "/arcadechronicle/pinballyears/",
+    "parent": "arcadechronicle",
+    "kind": "play",
+    "intro": "Look at two pinball machines and guess which came first. Then browse the collection by decade or manufacturer.",
+    "aliases": [
+      "pinball machines",
+      "arcade history",
+      "which came first"
+    ],
+    "related": [
+      "ticket-pair",
+      "unreleased-worlds"
+    ],
+    "markers": [
+      "id=\"flipper\"",
+      "id=\"choices\""
     ]
   },
   {
@@ -1175,6 +1763,27 @@
     ]
   },
   {
+    "id": "plan-total",
+    "name": "The Price After the Promo",
+    "href": "/internetbills/plancost/",
+    "parent": "internetbills",
+    "kind": "tools",
+    "intro": "Compare two internet or phone offers over 12 to 48 months. See when a promotion ends or what it costs to keep the phone.",
+    "aliases": [
+      "internet plan cost",
+      "mobile phone financing",
+      "phone plan comparison"
+    ],
+    "related": [
+      "reward-cap",
+      "cord-cut"
+    ],
+    "markers": [
+      "id=\"months\"",
+      "id=\"difference\""
+    ]
+  },
+  {
     "id": "stamp-tray",
     "name": "Stamp Tray",
     "href": "/photolab/stamp-tray/",
@@ -1207,11 +1816,32 @@
     ],
     "related": [
       "dial-a-day",
-      "yearbook"
+      "showtime-archive"
     ],
     "markers": [
       "id=\"clues\"",
       "id=\"opponent\""
+    ]
+  },
+  {
+    "id": "ship-fees",
+    "name": "The Fourth Port Call",
+    "href": "/lightkeeper/navigation-fees/",
+    "parent": "lightkeeper",
+    "kind": "tools",
+    "intro": "Send the same cruise ship to both Canadian coasts. Add a fourth port visit in 30 days and compare the navigation fees.",
+    "aliases": [
+      "Coast Guard fees",
+      "marine navigation",
+      "cruise ship costs"
+    ],
+    "related": [
+      "light-shift",
+      "seabus-clock"
+    ],
+    "markers": [
+      "id=\"visits\"",
+      "id=\"answer\""
     ]
   },
   {
@@ -1246,7 +1876,7 @@
       "watch the ISS together"
     ],
     "related": [
-      "channel-compass",
+      "birthday-radio",
       "find-transit"
     ],
     "markers": [
@@ -1267,7 +1897,7 @@
     ],
     "related": [
       "hum-hunt",
-      "fridge-duel"
+      "five-peaks"
     ],
     "markers": [
       "id=\"step\"",
@@ -1327,7 +1957,7 @@
     ],
     "related": [
       "away-watts",
-      "chirp-room"
+      "solar-roofs"
     ],
     "markers": [
       "id=\"rise\"",

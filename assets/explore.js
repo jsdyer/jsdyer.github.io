@@ -9,6 +9,11 @@
   const surprise = document.getElementById('surprise');
   const collection = document.getElementById('collection');
   const groups = new Map([...collection.options].filter(o => o.value).map(o => [o.value, o]));
+  const trails = document.getElementById('trails');
+  const allTrails = document.getElementById('all-trails');
+  // Without JS the fragments point to static itineraries. With JS they open
+  // the corresponding ordered set of cards below the filters.
+  for (const stop of trails.querySelectorAll('article')) stop.removeAttribute('id');
   const buttons = [...root.querySelectorAll('[data-filter]')];
   const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -37,6 +42,8 @@
   function update() {
     const group = groups.get(selected);
     const stops = group?.dataset.stops?.split(' ');
+    allTrails.hidden = !stops;
+    if (stops) trails.open = false;
     const parent = group && !stops ? selected.slice('from-'.length) : '';
     const scope = group ? selected : '';
     if (scope !== previousGroup || collection.value !== scope) {
@@ -78,10 +85,17 @@
     selected = groups.has(key) || buttons.some(b => b.dataset.filter === key) ? key : 'all';
     search.value = '';
     update();
-    if (target) {
+    if (key === 'trails') {
+      trails.open = true;
+      trails.querySelector('summary').focus({preventScroll:true});
+      trails.scrollIntoView();
+    } else if (target) {
       target.card.focus({preventScroll:true});
       target.card.scrollIntoView({block:'center'});
-    } else if (selected !== 'all') root.scrollIntoView();
+    } else if (selected !== 'all') {
+      result.focus({preventScroll:true});
+      root.scrollIntoView();
+    }
   }
   root.querySelector('.tools').hidden = false;
   collection.addEventListener('change', () => {
@@ -110,6 +124,9 @@
     setAnchor(card.id);
     card.focus({preventScroll:true});
     card.scrollIntoView({block:'center'});
+  });
+  trails.addEventListener('toggle', () => {
+    if (!trails.open && location.hash === '#trails') setAnchor(selected);
   });
   window.addEventListener('hashchange', openBookmark);
   window.addEventListener('pageshow', event => { if (event.persisted) update(); });

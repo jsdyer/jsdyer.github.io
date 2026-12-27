@@ -7,7 +7,13 @@
   }
   const names = /*NAMES*/null;
   const picks = /*PICKS*/null;
-  const ids = /*IDS*/null;
+  // Preserve catalogue offsets even when a tool opts out of the header.
+  const ids = [];
+  for (const [id,title,neighbours] of /*TOOLS*/[]) {
+    ids.push(id);
+    if (title) names[id] = title;
+    picks[id] = neighbours;
+  }
   const hints = /*HINTS*/null;
   const reviewed = /*RELATED*/null;
   const section = location.pathname.split('/')[1];
@@ -140,8 +146,9 @@
   }
   if (!document.querySelector('[data-no-coolcode-discovery]')) {
     // An activity owns exactly one public path. All its modes share the same links.
-    const activities = /*EXPERIENCES*/[];
-    const here = activities.find(([href]) => href === path);
+    const [activities,trails] = /*EXPERIENCES*/[[],[]];
+    const index = activities.findIndex(([href]) => href === path);
+    const here = activities[index];
     const owner = ids.indexOf(section);
     const nearby = here ? here.slice(3).map(i => activities[i])
       : path === home ? activities.filter(row => row[2] === owner) : [];
@@ -150,10 +157,25 @@
       group.className = 'activities';
       group.setAttribute('role','group');
       group.setAttribute('aria-label',here ? 'Related activities' : 'Activities in ' + name);
-      group.append(node('strong',here ? 'Try next' : 'Try here'));
+      // Position describes the current page, independent of visit history.
+      const route = here && trails.find(([, ,stops]) => stops.includes(index));
+      let onward = false;
+      if (route) {
+        const [slug,title,stops] = route;
+        const step = stops.indexOf(index) + 1;
+        onward = step < stops.length;
+        const label = (onward ? 'Trail ' : 'Trail end · ') + step + '/' + stops.length;
+        const guide = link(label,'/explore/#trail-' + slug);
+        guide.className = 'trail';
+        guide.title = title + ' · Stop ' + step + ' of ' + stops.length;
+        guide.setAttribute('aria-label',label + ' · ' + title);
+        group.append(guide);
+      } else group.append(node('strong',here ? 'Try next' : 'Try here'));
       // Keep the same footprint as a two-activity tool. Offer the complete
       // collection using only the catalogue ID, without carrying over state.
-      for (const [href,title] of nearby.slice(0,2)) group.append(link(title,href));
+      for (const [i,[href,title]] of nearby.slice(0,2).entries()) {
+        group.append(link(onward && i === 0 ? 'Next → ' + title : title,href));
+      }
       if (!here && nearby.length > 2) {
         const label = 'All ' + nearby.length + ' activities';
         const more = link(label + ' →','/explore/#from-' + ids[owner]);

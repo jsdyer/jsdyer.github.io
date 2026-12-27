@@ -17,6 +17,16 @@ def check_activities(page, seen, built):
     assert activities == {row["href"]: row["name"] for row in rows}
     origin = "https://coolcode.ca"
     group = page.locator("cc-finder .activities")
+    page.goto(origin + "/explore/")
+    trails = page.locator("option[data-stops]").evaluate_all(
+        "items => items.map(o => [o.value, o.textContent, o.dataset.stops.split(' ')])")
+    assert trails
+    stops = {}
+    for slug, title, keys in trails:
+        for position, key in enumerate(keys, 1):
+            href = by_id[key]["href"]
+            assert href not in stops
+            stops[href] = (slug, title, position, keys)
 
     def verify(path, destinations, parent=None):
         seen.clear()
@@ -25,6 +35,19 @@ def check_activities(page, seen, built):
         actual = group.locator("a").evaluate_all(
             "links => links.map(a => [a.getAttribute('href'), a.textContent, a.referrerPolicy])")
         expected = [[row["href"], row["name"], "no-referrer"] for row in destinations[:2]]
+        document = urlsplit(path).path
+        stop = stops.get(document.removesuffix("index.html"))
+        if stop:
+            slug, title, position, keys = stop
+            end = position == len(keys)
+            label = ("Trail end · " if end else "Trail ") + f"{position}/{len(keys)}"
+            if not end:
+                assert expected[0][0] == by_id[keys[position]]["href"]
+                expected[0][1] = "Next → " + expected[0][1]
+            expected.insert(0, ["/explore/#" + slug, label, "no-referrer"])
+            guide = group.locator("a.trail")
+            assert guide.get_attribute("aria-label") == label + " · " + title
+            assert guide.get_attribute("title") == f"{title} · Stop {position} of {len(keys)}"
         if parent and len(destinations) > 2:
             expected.append(["/explore/#from-" + parent, f"All {len(destinations)} activities →", "no-referrer"])
         else:
@@ -33,7 +56,6 @@ def check_activities(page, seen, built):
         assert page.url == origin + path
         # The preceding page's deferred stylesheet can arrive before navigation.
         # Require exactly one document and check every other request.
-        document = urlsplit(path).path
         assert seen.count(document) == 1, seen
         assert all(p in (document, "/assets/tool-finder.js", "/assets/tool-finder.css")
                    or p.endswith((".svg", ".png", ".ico")) for p in seen), seen
@@ -49,6 +71,17 @@ def check_activities(page, seen, built):
             # The breadcrumb is the one named link back to this tool.
             back = page.locator(f'cc-finder a[href="/{key}/"]')
             assert back.count() == 1 and back.inner_text().endswith("Home"), row["href"]
+    # Open a stop directly, continue by keyboard and return to the correct
+    # ordered collection. No query or fragment is copied from the entry page.
+    slug, _, keys = trails[0]
+    page.goto(origin + by_id[keys[0]]["href"] + "?private#saved")
+    group.locator("a").nth(1).press("Enter")
+    page.wait_for_url(origin + by_id[keys[1]]["href"])
+    group.locator("a.trail").press("Enter")
+    page.wait_for_url(origin + "/explore/#" + slug)
+    page.locator("#reset").wait_for()
+    cards = page.locator("#experience-list > li:visible")
+    assert cards.evaluate_all("items => items.map(item => item.id)") == keys
     for key, entries in families.items():
         verify("/" + key + "/", entries, key)
     parent = max(families, key=lambda key: len(families[key]))
@@ -59,7 +92,6 @@ def check_activities(page, seen, built):
     group.locator("a").last.press("Enter")
     page.wait_for_url(origin + "/explore/#from-" + parent)
     page.locator("#reset").wait_for()
-    cards = page.locator("#experience-list > li:visible")
     assert cards.evaluate_all("items => items.map(item => item.id)") == [row["id"] for row in children]
     page.goto(origin + home)
     group.wait_for()

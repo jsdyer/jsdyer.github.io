@@ -163,6 +163,8 @@ class HomePreviewTests(unittest.TestCase):
             self.assertIn(f'Showing 1–4 of {len(tools) + len(activities)} results', landing)
             self.assertIn(f'Tools <b>{len(tools)}</b>', landing)
             self.assertIn('href="/explore/"', landing)
+            for trail in markup.index["trails"]:
+                self.assertIn(f'href="/explore/#trail-{trail["id"]}"', landing)
             self.assertIn('href="/topics/what-happened-to-old-websites/"', landing)
             self.assertCountEqual([row[0] for row in EXHIBITS],
                                   [slug for members in PICKER_GROUPS.values() for slug in members])

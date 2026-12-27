@@ -4,7 +4,7 @@
   const search = document.getElementById("tool-search");
   if (!dir || !search) return;
 
-  const { topics, tools, experiences, kinds } = JSON.parse(dir.querySelector("#directory-data").textContent);
+  const { topics, tools, experiences, kinds, trails = [] } = JSON.parse(dir.querySelector("#directory-data").textContent);
   const list = dir.querySelector("#directory-results");
   const status = dir.querySelector("#directory-status");
   const subject = dir.querySelector("#directory-topic");
@@ -53,10 +53,12 @@
   const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLocaleLowerCase("en-CA")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const byId = new Map(tools.map(tool => [tool.id, tool]));
+  const routeFor = new Map(trails.flatMap(t => t.stops.map(id => [id, t])));
   const activities = experiences.map(row => {
     const parent = byId.get(row.parent);
-    return {...row, url: row.href, browser: true, topic: parent?.topic || "media",
-      task: row.intro, tags: ["experiences", kinds[row.kind], row.parent, parent?.name,
+    const trail = routeFor.get(row.id);
+    return {...row, trail, url: row.href, browser: true, topic: parent?.topic || "media",
+      task: row.intro, tags: ["experiences", kinds[row.kind], row.parent, parent?.name, trail?.name,
         row.id.replaceAll("-", "")].join(" ")};
   });
   const entries = [...tools, ...activities].map((tool, order) => {
@@ -167,6 +169,7 @@
         source.append(link(parent.name, parent.url));
         more.append(source);
       }
+      if (tool.trail) more.append(link(tool.trail.name, "/explore/#trail-" + tool.trail.id));
       more.append(link(kinds[tool.kind] + " →", "/explore/#" + tool.kind));
       item.append(more);
       return item;

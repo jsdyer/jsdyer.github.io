@@ -57,6 +57,20 @@ class Experiences(unittest.TestCase):
         for owner in {r['parent'] for r in self.entries if r['parent']}:
             self.assertEqual(f'value="from-{owner}"' in markup,
                              sum(r['parent'] == owner for r in self.entries) > 1)
+        directory = experiences.trail_index(by_id)
+        trails = experiences.public_catalogue(self.entries)['trails']
+        self.assertEqual([row['id'] for row in trails], list(experiences.TRAILS))
+        for trail in trails:
+            title, stops = experiences.TRAILS[trail['id']]
+            self.assertEqual((trail['name'], trail['stops']), (title, list(stops)))
+            markup = directory.split(f'<article id="trail-{trail["id"]}"')[1].split('</article>')[0]
+            offsets = [markup.index(f'href="{by_id[k]["href"]}"') for k in stops]
+            self.assertEqual(offsets, sorted(offsets))
+            self.assertEqual(len(stops), markup.count('<li>'))
+        from unittest.mock import patch
+        with patch.dict(experiences.TRAILS, {'second-copy': experiences.TRAILS['radio']}):
+            with self.assertRaisesRegex(ValueError, 'trail'):
+                experiences.collections(by_id, parents)
         broken = deepcopy(by_id)
         broken['old-web-explorer']['related'] = []
         with self.assertRaisesRegex(ValueError, 'trail'):
@@ -65,7 +79,7 @@ class Experiences(unittest.TestCase):
     def test_rejects_missing_guide_and_reserved_filters(self):
         with self.assertRaisesRegex(ValueError, 'topic guide'):
             experiences.validate(self.entries, self.tools, {k:{} for k in self.topics})
-        for key in ('from-weatherarchive', 'trail-dial-up'):
+        for key in ('from-weatherarchive', 'trail-dial-up', 'trails', 'all-trails', 'found'):
             rows = deepcopy(self.entries)
             rows[0]['id'] = key
             with self.assertRaisesRegex(ValueError, 'Invalid activity ID'):

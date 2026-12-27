@@ -345,6 +345,10 @@
         "label": "How does my internet bill compare?",
         "help": "Pick a speed or mobile data allowance. Compare study areas, follow prices over time and enter your own monthly charge privately."
       }
+    ],
+    "experiences": [
+      "plan-total",
+      "cord-cut"
     ]
   },
   "website-and-email": {
@@ -1172,7 +1176,8 @@
     ],
     "experiences": [
       "tree-walk",
-      "crater-light"
+      "crater-light",
+      "beach-pair"
     ]
   },
   "federal-access-records": {
@@ -1412,7 +1417,10 @@
     ],
     "experiences": [
       "receipt-time-machine",
-      "meal-receipt"
+      "meal-receipt",
+      "parcel-size",
+      "reward-cap",
+      "pizza-sort"
     ]
   },
   "canadian-business-research": {
@@ -2226,6 +2234,9 @@
         "label": "Does the final Y on a Toshiba 16 TB model number matter?",
         "help": "Compare MG08ACA16TEY with MG08ACA16TE in the same Backblaze quarters. Check how a single quarter affects each pooled rate and why a fleet rate cannot predict your drive’s lifespan."
       }
+    ],
+    "experiences": [
+      "dos-drawer"
     ]
   },
   "canadian-coasts-and-water": {
@@ -2351,6 +2362,10 @@
         "label": "Can a fishing closure and reopening happen at the same time?",
         "help": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions."
       }
+    ],
+    "experiences": [
+      "light-shift",
+      "ship-fees"
     ]
   },
   "public-land-and-cleanup": {
@@ -2882,6 +2897,9 @@
         "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
         "selection": "#device=phones&action=kept&year=2023&place=1"
       }
+    ],
+    "experiences": [
+      "beach-pair"
     ]
   },
   "canadian-internet-routes": {
@@ -2935,6 +2953,9 @@
         "help": "Compare Toronto to Vancouver with the return trip on December 2, 2026. Open a trace to find the New York exchange match. The physical route remains uncertain.",
         "preview": "boomerang-meter"
       }
+    ],
+    "experiences": [
+      "youtube-detour"
     ]
   },
   "linux-installers": {
@@ -3344,7 +3365,9 @@
       "old-web-explorer",
       "pocket-freenet",
       "modem-pool",
-      "last-payphone"
+      "last-payphone",
+      "first-online",
+      "youtube-detour"
     ]
   },
   "canadian-observatories-and-stars": {
@@ -3400,7 +3423,9 @@
     "experiences": [
       "crater-light",
       "find-transit",
-      "starflight"
+      "starflight",
+      "birthday-radio",
+      "burst-spectra"
     ]
   },
   "vintage-arcade-and-console-guide": {
@@ -3458,7 +3483,8 @@
     "experiences": [
       "console-cables",
       "unreleased-worlds",
-      "tapes-vs-games"
+      "tapes-vs-games",
+      "pinball-years"
     ]
   },
   "canada-in-1995": {
@@ -3504,7 +3530,9 @@
     ],
     "experiences": [
       "dial-a-day",
-      "date-the-tape"
+      "date-the-tape",
+      "pinball-years",
+      "dos-drawer"
     ]
   },
   "canadian-cinema-history": {
@@ -3541,7 +3569,9 @@
     ],
     "experiences": [
       "tv-dial",
-      "tapes-vs-games"
+      "tapes-vs-games",
+      "ticket-pair",
+      "showtime-archive"
     ]
   },
   "desktop-electronics-projects": {
@@ -3758,7 +3788,9 @@
     ],
     "experiences": [
       "toronto-fire-plates",
-      "stereo-desk"
+      "stereo-desk",
+      "shared-names",
+      "bc-newspapers"
     ]
   },
   "planning-a-neighbourhood-walk": {
@@ -3895,7 +3927,9 @@
     ],
     "experiences": [
       "groundhog-scorecard",
-      "tree-walk"
+      "tree-walk",
+      "maple-weather",
+      "longer-day"
     ]
   },
   "canadian-landscapes-from-space": {
@@ -3985,7 +4019,8 @@
       }
     ],
     "experiences": [
-      "lost-rivers"
+      "lost-rivers",
+      "beach-rain"
     ]
   },
   "coastal-observations": {
@@ -4082,7 +4117,9 @@
     ],
     "experiences": [
       "beacon-tap",
-      "seabus-clock"
+      "seabus-clock",
+      "signal-change",
+      "beach-rain"
     ]
   },
   "storm-and-outage-records": {
@@ -4253,7 +4290,8 @@
     "experiences": [
       "starflight",
       "apollo-code",
-      "crater-light"
+      "crater-light",
+      "gravity-clocks"
     ]
   },
   "taking-transit-and-getting-around": {
@@ -4469,7 +4507,8 @@
       }
     ],
     "experiences": [
-      "notice-garage"
+      "notice-garage",
+      "gas-detour"
     ]
   },
   "rent-and-home-energy": {
@@ -4555,7 +4594,8 @@
       "away-watts",
       "hum-hunt",
       "fridge-duel",
-      "five-peaks"
+      "five-peaks",
+      "solar-roofs"
     ]
   },
   "food-shopping-and-inspections": {
@@ -4619,7 +4659,9 @@
     "experiences": [
       "same-plant",
       "maple-label-quiz",
-      "grocery-minutes"
+      "grocery-minutes",
+      "northern-basket",
+      "pizza-sort"
     ]
   },
   "health-and-workplace-records": {
@@ -4996,7 +5038,8 @@
     ],
     "experiences": [
       "five-charts",
-      "life-in-minutes"
+      "life-in-minutes",
+      "data-quiz"
     ]
   },
   "internet-coverage-and-speed": {
@@ -5289,7 +5332,8 @@
     ],
     "experiences": [
       "network-lab",
-      "old-web-explorer"
+      "old-web-explorer",
+      "guestbook-game"
     ]
   },
   "file-sharing-and-copyright": {
@@ -5383,7 +5427,8 @@
     "experiences": [
       "hold-shelf",
       "tv-dial",
-      "quake-choir"
+      "quake-choir",
+      "cord-cut"
     ]
   },
   "how-music-travels": {
@@ -5548,7 +5593,9 @@
       }
     ],
     "experiences": [
-      "hold-shelf"
+      "hold-shelf",
+      "poetry-pair",
+      "borrow-waves"
     ]
   },
   "technology-and-invention-history": {
@@ -5614,7 +5661,8 @@
     "experiences": [
       "apollo-code",
       "patent-stamp",
-      "last-payphone"
+      "last-payphone",
+      "guestbook-game"
     ]
   },
   "keeping-a-hobby-log": {
@@ -6665,6 +6713,9 @@
         "help": "Compare passenger vehicle exports for January through October 2026 with the same months of 2025. Look at the dollar change by destination before attributing it to tariffs.",
         "selection": "?province=ON&product=hs8703&mode=ytd&month=202610&baseline=2025#shift"
       }
+    ],
+    "experiences": [
+      "data-quiz"
     ]
   },
   "canadian-data-quiz": {

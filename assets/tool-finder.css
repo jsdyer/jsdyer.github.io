@@ -38,7 +38,14 @@ nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margi
 .canada{flex:1 1 100%;font-size:14px;color:#244943;line-height:1.55;padding:3px 0}
 .activities{display:flex;align-items:baseline;flex-wrap:wrap;flex:1 1 100%;min-width:0;column-gap:16px;font-size:14px;color:#244943}
 .canada a,.activities a{color:#075a50;text-underline-offset:3px;padding-block:4px}
+.activities:has(.trail){column-gap:12px}
+.activities a.trail{background:#dff1e8;border-radius:5px;padding:4px 7px;font-size:13px;font-weight:700}
+.activities a.trail:hover{background:#cce7dc}
 .activities a:last-child{font-weight:650}
+@media(max-width:360px){
+  .activities:has(.trail){column-gap:8px;font-size:13px;letter-spacing:-.015em}
+  .activities a.trail{padding-inline:4px}
+}
 nav .related{font-size:.9em;font-weight:650;padding:8px 0;color:#146458;text-underline-offset:3px}
 @media(max-width:720px){
   nav:has(.related){column-gap:9px;row-gap:2px}

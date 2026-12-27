@@ -107,19 +107,45 @@ function directoryProblem(body) {
     paths.add(path);
     const more = card.match(/<div class="more">([\s\S]*?)<\/div>/)?.[1] || '';
     const next = [...more.matchAll(/<a href="([^"]+)"/g)].map(match=>match[1]);
-    stops.set(id,{path,next});
+    const trail = card.match(/<a class="on-trail" href="#trail-([^"]+)"/)?.[1];
+    stops.set(id,{path,next,trail});
   }
   for (const [i,{path,next}] of [...stops.values()].entries()) {
     if (next.length !== 2 || next[0] === next[1] ||
         next.some(other => !paths.has(other) || path === other))
       return 'Check the two related activities at position ' + (i + 1) + '.';
   }
-  for (const [tag] of body.matchAll(/<option value="trail-[^"]+"[^>]*>/g)) {
-    const ids = tag.match(/data-stops="([^"]+)"/)?.[1].split(/\s+/) || [];
-    if (ids.length < 2 || new Set(ids).size !== ids.length || ids.some((id,i)=>
-      !stops.has(id) || (i && !stops.get(ids[i-1]).next.includes(stops.get(id).path))))
-      return 'A trail has a missing, repeated or unlinked activity. Check its published stops.';
+  const trails = new Map(), assigned = new Map();
+  for (const [tag,slug] of body.matchAll(/<option value="trail-([^"]*)"[^>]*>/g)) {
+    if (!/^[a-z0-9-]+$/.test(slug) || trails.has(slug))
+      return 'Check for a missing or repeated trail ID.';
+    const ids = tag.match(/data-stops="([^"]+)"/)?.[1].trim().split(/\s+/) || [];
+    for (const [i,id] of ids.entries()) {
+      if (!stops.has(id) || assigned.has(id))
+        return 'Check trail ' + (trails.size+1) + ' for a missing or repeated stop.';
+      if (i && stops.get(ids[i-1]).next[0] !== stops.get(id).path)
+        return 'Check trail ' + (trails.size+1) + '. Each stop must lead to the next through its first recommendation.';
+      assigned.set(id,slug);
+    }
+    if (ids.length < 2) return 'Expected at least two stops in each trail.';
+    trails.set(slug,ids);
   }
+  if (!trails.size) return 'No published trail choices found. Check the Explore build.';
+  // The previous release only has a selector. Once the trail browser is
+  // published, its direct links and the return links must agree with it.
+  if (!body.includes('id="trails"') && !body.includes('<article id="trail-') && !list.includes('class="on-trail"')) return;
+  for (const [id,stop] of stops)
+    if (stop.trail !== assigned.get(id)) return 'Check the activity links back to their published trails.';
+  for (const [,slug,article] of body.matchAll(/<article id="trail-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const ids = trails.get(slug);
+    const ordered = article.match(/<ol>([\s\S]*?)<\/ol>/)?.[1] || '';
+    const links = [...ordered.matchAll(/<a href="([^"]+)"/g)].map(match=>match[1]);
+    if (!ids || !article.includes('<a href="#trail-'+slug+'"') || links.length !== ids.length ||
+        ids.some((id,i)=>links[i] !== stops.get(id).path))
+      return 'Check the title and ordered links in the trail browser.';
+    trails.delete(slug);
+  }
+  if (trails.size) return 'A published trail is missing from the trail browser.';
 }
 
 const explore = {

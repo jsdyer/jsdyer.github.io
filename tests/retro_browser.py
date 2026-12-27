@@ -91,6 +91,8 @@ def check_retro(browser, base):
             ("Old Web Explorer", "activities", "/topics/what-happened-to-old-websites/"),
             ("stamp tray", "activities", "/photolab/stamp-tray/"),
             ("Modem Pool", "activities", "/slowweb/modem-pool/"),
+            ("Birthday Radio", "activities", "/skygeometry/starlisten/"),
+            ("A shift at the lighthouse", "trails", "/explore/#trail-lights"),
             ("Toronto through time", "trails", "/explore/#trail-toronto"),
             ("One More Minute sign", "install", "https://github.com/jsdyer/halifaxnext/tree/main/sign"),
         ]:
@@ -102,6 +104,17 @@ def check_retro(browser, base):
         page.goto(base + "/explore/")
         expect(page.locator("#found")).to_contain_text("experiences")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#trails summary").press("Enter")
+        route = page.locator('.itineraries h2 a[href="#trail-lights"]')
+        route.press("Enter")
+        visible = page.locator('#experience-list > li:visible')
+        expect(visible).to_have_count(4)
+        expect(visible.first).to_have_id('light-shift')
+        expect(visible.last).to_have_id('ship-fees')
+        page.locator("#all-trails").click()
+        expect(route).to_be_visible()
+        expect(page.locator("#trails summary")).to_be_focused()
+        page.locator("#trails summary").press("Enter")
         page.locator("#another").click()
         expect(page.locator(".pick:visible .launch")).to_have_attribute("href", "/trailglass/route-fold/")
         page.locator('[data-filter="play"]').click()

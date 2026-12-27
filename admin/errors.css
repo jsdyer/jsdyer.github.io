@@ -44,7 +44,15 @@
 #page-checks .stats-toolbar { margin:.8rem 0; gap:.7rem }
 #page-checks label { margin:0; min-width:0 }
 #page-checks label:first-child { flex:1 1 15rem }
+#page-checks .trail-filter { flex:1 1 17rem }
 #page-checks :is(input,select) { display:block; width:100%; margin-top:.25rem }
+#page-checks .trail-status { border-left:.23rem solid #387867; padding:.45rem .75rem; background:#edf5ef }
+#page-checks .trail-stops { margin:.7rem 0 }
+#page-checks .trail-stops [role=list] { display:grid; gap:.45rem; margin-top:.4rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)) }
+#page-checks .trail-stops [role=listitem] { padding:.45rem .6rem; border-radius:.3rem; background:#edf5ef }
+#page-checks .trail-stops .pending { background:#fbf4da }
+#page-checks .trail-stops .failed { background:#fff0e9 }
+#page-checks .trail-stops strong { display:block; font-size:.88rem }
 #page-checks output:not(:empty) { display:block; margin-bottom:.6rem; font-weight:650 }
 #page-checks details { margin:0; padding:.25rem 0; border:0; border-top:1px solid #c3d4cb }
 #page-checks summary { font-size:1rem; cursor:pointer; padding:.5rem 0 }
@@ -57,6 +65,8 @@
 #page-checks .pending strong { color:#66551a }
 @media (max-width:28rem) {
   #page-checks li { grid-template-columns:minmax(0,1fr); gap:0 }
-  #page-checks label:first-child { flex-basis:100% }
-  #page-checks label:nth-child(2), #page-checks button { flex:auto }
+  #page-checks .stats-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto }
+  #page-checks label:first-child, #page-checks .trail-filter { grid-column:1/-1 }
+  #page-checks .trail-stops [role=listitem] { display:flex; align-items:baseline; gap:.65rem }
+  #page-checks .trail-stops strong { white-space:nowrap }
 }

@@ -223,7 +223,8 @@ test('a failed runner still produces a publishable report without response bodie
   assert.equal(readFileSync(output,'utf8'),'report=ready\n');
   const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
   assert.equal(report.ok,false);
-  assert.equal(report.events.length,totalChecks);
+  assert.equal(report.checks.length,totalChecks);
+  assert.equal(report.events.length,Math.min(100,totalChecks));
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });
@@ -272,14 +273,17 @@ test('only no-response checks for the same host share a connection note', () => 
 });
 
 // This can still be the previous edition while Pages publishes a larger one.
-function directory() {
+function directory(withTrails=false) {
   const paths=['/a/', '/b/', '/c/'];
   const items = {'@type':'ItemList', numberOfItems:paths.length,
     itemListElement:paths.map(path=>({url:'https://coolcode.ca'+path}))};
-  const cards=paths.map((path,i)=>'<li id="card-'+i+'"><h2><a href="'+path+'">Try</a></h2><div class="more">'+
+  const cards=paths.map((path,i)=>'<li id="card-'+i+'"><h2><a href="'+path+'">Try</a></h2>'+
+    (withTrails && i<2 ? '<a class="on-trail" href="#trail-old">Trail</a>' : '')+'<div class="more">'+
     paths.filter(other=>other!==path).map(other=>'<a href="'+other+'">Next</a>').join('')+'</div></li>');
   return '<script type="application/ld+json">'+JSON.stringify(items)+'</script>'+
     '<select><option value="trail-old" data-stops="card-0 card-1">Trail</option></select>'+
+    (withTrails ? '<details id="trails"><article id="trail-old"><h2><a href="#trail-old">Trail</a></h2>'+
+      '<ol><li><a href="/a/">First</a></li><li><a href="/b/">Second</a></li></ol></article></details>' : '')+
     '<ul id="experience-list">'+cards.join('')+'</ul>';
 }
 
@@ -330,6 +334,10 @@ test('the published directory must have a launch link and two different neighbou
     ['href="/b/"','href="//PRIVATE/"',/related activities/],
     ['card-0 card-1','card-0 card-0',/trail/],
     ['card-0 card-1','missing card-0',/trail/],
+    ['card-0 card-1','card-0 card-2',/trail/], // valid destinations, wrong first recommendation
+    ['value="trail-old"','value="from-old"',/trail/],
+    ['</select>','<option value="trail-old" data-stops="card-0 card-1">Again</option></select>',/trail/],
+    ['</select>','<option value="trail-more" data-stops="card-2 card-0">Overlap</option></select>',/trail/],
   ]) {
     const body='<html><head><link rel="canonical" href="'+url+'"></head><body>'+
       directory().replace(old,change)+'</body></html>';
@@ -339,6 +347,25 @@ test('the published directory must have a launch link and two different neighbou
     assert.equal(row.ok,false);
     assert.match(row.detail,reason);
     assert.doesNotMatch(row.detail,/PRIVATE/);
+  }
+});
+
+test('trail browser links agree with the selector, and each stop points back to its own trail', async ()=>{
+  const url='https://coolcode.ca/explore/';
+  const html='<html><head><link rel="canonical" href="'+url+'"></head><body>'+directory(true)+'</body></html>';
+  for (const body of [
+    html,
+    html.replace('<article id="trail-old"','<article id="trail-missing"'),
+    html.replace('href="/b/">Second','href="/c/">Second'),
+    html.replace('href="#trail-old"','href="#trail-missing"'),
+    html.replace('class="on-trail" href="#trail-old"','class="on-trail" href="#trail-missing"'),
+    html.replace(/<article.*?<\/article>/,''),
+  ]) {
+    const rows=await runChecks(new AbortController().signal,async path=>path===url ?
+      new Response(body) : new Response('',{status:404}),{includeExternal:true,experiences});
+    const row=rows.find(item=>item.id==='explore-index');
+    assert.equal(row.ok,body===html,row.detail);
+    if (body!==html) assert.match(row.detail,/trail/);
   }
 });
 
@@ -383,17 +410,63 @@ test('Admin links all catalogue activities by kind and distinguishes changed pag
   assert.equal(report.failed,1);
   assert.equal(report.pending,2);
   assert.equal(report.groups.length,Object.keys(kinds).length);
+  assert.deepEqual(report.trails,[]); // A previously cached page-only index.
   assert.equal(report.groups.flatMap(g=>g.items).length,experiences.length);
   assert.throws(()=>pageCoverage({kinds, experiences:[{...experiences[0],href:'//bad.test/'}]}),/Invalid Explore/);
+});
+
+test('trail summaries preserve stop order, membership and missing evidence', ()=>{
+  const entries=experiences.slice(0,8);
+  const kinds=Object.fromEntries(entries.map(({kind})=>[kind,kind]));
+  const [a,b,c,d,e,f,g]=entries.map(t=>t.id);
+  const trails=[
+    {id:'passed',name:'Passed',stops:[a,c]},
+    {id:'waiting',name:'Waiting',stops:[e,b]},
+    {id:'failed',name:'Failed',stops:[d,g,f]},
+  ];
+  const index={kinds,experiences:entries,trails};
+  const checks=entries.map(({id,href,parent})=>({id,tool:parent,url:'https://coolcode.ca'+href,ok:id!==d}));
+  checks[1].url+='old/';
+  checks[6].tool='old';
+  checks.push({id:'explore-index',url:'https://coolcode.ca/explore/',ok:false});
+  const summary=pageCoverage(index,{checks});
+  assert.equal(summary.total,8);
+  assert.equal(summary.members,7);
+  assert.equal(summary.pending,2);
+  assert.equal(summary.failed,1);
+  assert.equal(summary.directory.ok,false);
+  assert.deepEqual(summary.trails.map(t=>[t.id,t.failed,t.waiting,t.items.map(p=>p.id)]),
+    [['failed',1,1,[d,g,f]],['waiting',0,1,[e,b]],['passed',0,0,[a,c]]]);
+  assert.deepEqual(summary.trails[0].items[2].stop,{id:'failed',name:'Failed',step:3,total:3});
+  assert.ok(pageCoverage(index,null).trails.every(t=>t.waiting===t.items.length));
+  for (const bad of [{id:'//other'}, {id:'waiting'}, {name:''}, {stops:[a]}, {stops:[a,a]}, {stops:[a,b]}, {stops:[a,'unknown']}])
+    assert.throws(()=>pageCoverage({...index,trails:[{...trails[0],...bad},trails[1]]},{checks}),/Invalid Explore trail/);
+});
+
+test('current checks remain complete when the change log reaches 100 events', ()=>{
+  const failures=Array.from({length:125},(_,n)=>({
+    id:'example-'+n,name:'Page '+n,status:503,detail:'HTTP 503',ok:false,ms:10,
+  }));
+  const report=updateReport(undefined,failures,'2026-12-27T01:00:00Z','1');
+  assert.equal(report.checks.length,failures.length);
+  assert.equal(report.events.length,100);
+  const next=updateReport(report,failures,'2026-12-27T02:00:00Z','2');
+  assert.equal(next.checks.at(-1).consecutive,2);
+  assert.equal(next.checks.at(-1).id,failures.at(-1).id);
 });
 
 test('published Explore list agrees with the monitored routes and directory HTML', async () => {
   const index = JSON.parse(readFileSync('dist/explore/index.json', 'utf8'));
   assert.deepEqual(index.experiences,experiences.map(({markers,...item})=>item));
   const checks = experienceChecks(experiences).map(({id,tool,url})=>({id,tool,url,ok:true}));
-  assert.equal(pageCoverage(index,{checks}).pending,0);
+  const summary=pageCoverage(index,{checks});
+  assert.equal(summary.pending,0);
+  assert.ok(summary.trails.length>0 && summary.trails.every(t=>!t.waiting && !t.failed));
+  const html=readFileSync('dist/explore/index.html','utf8');
+  assert.deepEqual(index.trails.map(({id,stops})=>[id,stops]),
+    [...html.matchAll(/<option value="trail-([^"]+)" data-stops="([^"]+)"/g)].map(([,id,ids])=>[id,ids.split(' ')]));
   const responses = await runChecks(new AbortController().signal,async url=>
-    url==='https://coolcode.ca/explore/' ? new Response(readFileSync('dist/explore/index.html')) :
+    url==='https://coolcode.ca/explore/' ? new Response(html) :
       new Response('',{status:404}), {includeExternal:true,experiences});
   const directory = responses.find(row=>row.id==='explore-index');
   assert.equal(directory.ok,true,directory.detail);

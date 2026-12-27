@@ -22,6 +22,7 @@ on:
       - 'admin/service-checks.mjs'
       - 'admin/scheduled-checks.mjs'
       - 'assets/service.mjs'
+      - 'data/experiences.json'
       - 'scripts/check_services.mjs'
       - 'services/refresh-watchdog/report_outcomes.py'
       - 'services/refresh-watchdog/targets.json'

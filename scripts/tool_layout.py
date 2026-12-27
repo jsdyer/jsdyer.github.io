@@ -334,12 +334,14 @@ def canadian_examples(path, names, rows):
     return json.dumps(examples, ensure_ascii=False, separators=(",", ":"))
 
 
-def experience_navigation(rows, labels):
-    """Keep just the public titles and paths, indexing the parent and related links."""
+def experience_navigation(rows, labels, trails):
+    """Pack public paths once. Each trail reuses those indexes for all its stops."""
     positions = {row["id"]: i for i, row in enumerate(rows)}
     packed = [[row["href"], row["name"], labels.index(row["parent"]) if row["parent"] else None,
                *(positions[key] for key in row["related"])] for row in rows]
-    return json.dumps(packed, ensure_ascii=False, separators=(",", ":"))
+    routes = [[slug, title, [positions[key] for key in stops]]
+              for slug, (title, stops) in trails.items()] if rows else []
+    return json.dumps([packed, routes], ensure_ascii=False, separators=(",", ":"))
 
 
 def write_finder(stage, root, tools, home_sections):
@@ -380,25 +382,29 @@ def write_finder(stage, root, tools, home_sections):
                   "v1": "Classic directory", "news": "Site News", "crawl-study": "Crawl study"})
     for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
         names.pop(key, None)
+    # Share each browser ID across its name and recommendations. This saves
+    # space for trails without adding a fetch or changing numeric offsets.
+    # Keep names intact for the HTML pass, including nested local pages.
+    browser_ids = set(labels)
+    directory_rows = [[key, names.get(key), picks[key]] for key in labels]
+    sections = {key: title for key, title in names.items() if key not in browser_ids}
+    page_picks = {key: rows for key, rows in picks.items() if key not in browser_ids}
     source = (root / "templates/tool-finder.js").read_text()
-    navigation = source.replace("/*NAMES*/null", json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    navigation = source.replace("/*NAMES*/null", json.dumps(sections, ensure_ascii=False, separators=(",", ":")))
+    navigation = navigation.replace("/*TOOLS*/[]", json.dumps(directory_rows, ensure_ascii=False, separators=(",", ":")))
     # Suggestions after the reviewed prefix can be fuzzy matches. Keep those
     # in search only. Titles, hints and destinations already ship in the finder.
     reviewed = tool_paths.links(root, tools, connections.handoffs(root, tools))
-    browser_ids = set(labels)
     lengths = ''.join(str(min(3, len(reviewed.get(key, {}).keys() & browser_ids))) for key in labels)
     navigation = navigation.replace("/*RELATED*/null", json.dumps(lengths))
     index = (assets / "tool-finder.json").read_text()
     examples = canadian_examples(root / "data/finder-canada.json", labels, json.loads(index))
     navigation = navigation.replace("/*CANADA*/null", examples)
-    activities = experience_navigation(experiences.read(root), labels)
-    navigation = navigation.replace("/*EXPERIENCES*/[]", activities)
-    # Resolve numeric offsets against the original browser catalogue order,
-    # even when a tool opts out of showing navigation on its own pages.
-    navigation = navigation.replace("/*PICKS*/null", json.dumps(picks, separators=(",", ":")))
+    activities = experience_navigation(experiences.read(root), labels, experiences.TRAILS)
+    navigation = navigation.replace("/*EXPERIENCES*/[[],[]]", activities)
+    navigation = navigation.replace("/*PICKS*/null", json.dumps(page_picks, separators=(",", ":")))
     navigation = navigation.replace("/*HINTS*/null", json.dumps([hints[k] for k in labels], ensure_ascii=False, separators=(",", ":")))
     navigation = navigation.replace("/*MARKS*/null", json.dumps(paths, separators=(",", ":")))
-    navigation = navigation.replace("/*IDS*/null", json.dumps(labels, separators=(",", ":")))
     # Standalone Pages projects already include one of these stable URLs.
     for filename in ("tool-layout.js", "tool-metrics.js"):
         path = assets / filename

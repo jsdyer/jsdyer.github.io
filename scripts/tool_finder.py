@@ -301,7 +301,15 @@ def write_index(stage, root, tools):
     if (stage / "explore/index.html").is_file():
         add("/explore/", "Explore CoolCode", "CoolCode", "Pick a hands-on activity",
             aliases=["Experience", "Experiences", "Activities", "Activities inside tools", "Things to try"], kind="interactive")
-        for entry in experiences.read(root):
+        entries = experiences.read(root)
+        trails = experiences.public_catalogue(entries)["trails"]
+        if trails:
+            add("/explore/#trails", "Browse CoolCode trails", "Explore CoolCode",
+                "Choose a starting point or go straight to a stop.", aliases=["All trails"], kind="interactive")
+        for trail in trails:
+            add("/explore/#trail-" + trail["id"], trail["name"], "Trail · Explore CoolCode",
+                str(len(trail["stops"])) + " stops", kind="interactive")
+        for entry in entries:
             url, name, key = entry["href"], entry["name"], entry["parent"]
             # Distinguish a playable or hands-on destination from the many
             # ordinary records that share its parent's name in the finder.
