@@ -1,7 +1,7 @@
 import {breakdown,families,matchesName,sectionNote} from './traffic-sections.mjs';
 import {rankingHistory} from './traffic-history.mjs';
 import {actionExplanation,signalScope,weekNote,actionCoverage,waitingForActions} from './action-reach.mjs';
-import {rankingHelp,wrappingChoice,fieldGlossary,columnHints} from './ranking-help.mjs';
+import {rankingHelp,wrappingChoice,fieldGlossary,columnHints,hintPrompt,burstComparison} from './ranking-help.mjs';
 import {compareTraffic} from "./traffic-comparison.mjs";
 import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
@@ -452,7 +452,9 @@ export function renderTraffic(target, metrics, tools, pageState, report, showRec
     peakNote.append(text,rank);
     target.append(peakNote);
   }
-  target.append(bar,hint,key,output);
+  const prompt=el("p",hintPrompt,"rank-prompt");
+  if(report.hasReview)prompt.prepend(el("strong",burstComparison+" "));
+  target.append(bar,hint,key,prompt,output);
   function show() {
     for(const choice of picked)choice.update();
     if(hint.textContent!==help.sorts[sort.value])hint.textContent=help.sorts[sort.value];
@@ -477,7 +479,6 @@ export function renderTraffic(target, metrics, tools, pageState, report, showRec
         orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id,r.title),report,sort.value)));
       columnHints(wrap,help.fields);
       for(const row of wrap.querySelectorAll("tbody tr")) {
-        for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
         const item=filtered[row.sectionRowIndex];
         if(item.sections)row.cells[0].append(breakdown(item,tools,"views",unit));
         addBusyHour(row,item,metrics);

@@ -35,3 +35,27 @@ test("each offered column and sort has a definition for the active traffic filte
     }
   }
 });
+
+test("a total IP sort compares like units outside bursts in both reports",()=>{
+  const example={kept:3,keptIps:2,keptActionIps:2};
+  assert.deepEqual(burstLabels(example,"actionIps"),["≈2 action IPs","3 opens","≈2 IPs"]);
+  for(const key of ["estimate","viewIps"])
+    assert.deepEqual(burstLabels(example,key),["≈2 IPs","3 opens","≈2 action IPs"]);
+  assert.equal(burstLabels({...example,keptActionIps:null},"actionIps")[0],"— action IPs");
+  const hints=rankingHelp({hours:8,screening:{mode:"opens"}},{});
+  assert.match(hints.fields["IPs with a meaningful action"],/including suspicious minutes/);
+  assert.match(hints.fields["Outside suspicious bursts"],/time of the action/);
+  assert.match(hints.fields["IPs with a meaningful action"],/filter.*search.*download.*Tab alone.*time of the action/);
+});
+
+test("Data Drawer defines every rank, including independent traffic filters and network checks",async()=>{
+  const {evidenceHelp}=await import("../admin/drawer-traffic.mjs");
+  for(const mode of filters.keys()){
+    const hints=evidenceHelp({mode,hours:48});
+    for(const name of ["opens","actionIps","actionSignals","viewIps","kept","keptIps","keptActionIps",
+      "activeDays","outsidePeak","interactions","recorded","clear","flagged","reloads",
+      "activeMinutes","minutePeak","fiveViews","outsideFive","claims","match"])assert.ok(hints[name],name);
+    assert.equal(hints.opens,filterHelp.get("opens"));
+    assert.equal(hints.recorded,filterHelp.get("all"));
+  }
+});

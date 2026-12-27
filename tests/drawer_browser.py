@@ -155,6 +155,15 @@ def check_drawer(browser):
                     evidence.get_by_label('Rank tools by').select_option(rank)
                     expected = '/atip/' if rank == 'keptIps' else '/nightfinder/'
                     expect(evidence.locator('ol a').first).to_have_attribute('href', expected)
+                expect(evidence.locator('.dd-rank-hint')).to_contain_text('suspicious minutes')
+                tip = evidence.get_by_role('tooltip')
+                evidence.locator('.dd-burst-counts button').first.click()
+                expect(tip).to_contain_text('Action IPs use the time of the action')
+                page.keyboard.press('Escape')
+                expect(tip).not_to_be_visible()
+                evidence.locator('dt button').first.press('Enter')
+                expect(tip).to_contain_text('Excludes detected automation')
+                page.keyboard.press('Escape')
                 picker = evidence.locator('.rank-choice').first
                 expect(picker.locator('span')).to_have_text('Unique IPs outside suspicious bursts')
                 expect(evidence.locator('.dd-burst-counts strong').first).to_have_text('≈2 IPs')

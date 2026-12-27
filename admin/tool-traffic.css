@@ -46,16 +46,17 @@
   #traffic:has(#statistics-panel[open]) { margin-inline:max(-9rem,calc(34rem - 50vw)) }
 }
 .traffic-ranking { container:rankings / inline-size }
-.traffic-ranking .outside-peak small { overflow-wrap:normal }
-#statistics .traffic-ranking table { display:table; font-size:.94rem; overflow:visible }
+/* Let long labels wrap by word. The fixed table never lets a wide result
+   borrow the space earmarked for the tool or the final share column. */
+.traffic-ranking :is(.minute-pulse,.minute-summary,.ip-estimate,.pulse-strip) { max-width:100%; white-space:normal }
+.traffic-ranking :is(.outside-peak small,.minute-summary,.ip-estimate) { overflow-wrap:break-word }
+.traffic-ranking .stats-table-wrap { max-width:100% }
+#statistics .traffic-ranking table { display:table; table-layout:fixed; width:100%; font-size:.94rem; overflow:visible }
 .traffic-ranking caption { font-size:1.05rem; padding:.6rem 0 }
-.traffic-ranking thead th { background:#e2ede7; font-size:.83rem; vertical-align:middle; line-height:1.3; overflow-wrap:normal; cursor:help }
+.traffic-ranking thead th { background:#e2ede7; font-size:.81rem; vertical-align:middle; line-height:1.3; overflow-wrap:break-word }
 .traffic-ranking :is(th,td) { padding:.7rem .33rem }
-.traffic-ranking thead th:first-child { width:28% }
-.traffic-ranking:has(.outside-peak) thead th:first-child { width:19% }
-.traffic-ranking:has(th:nth-child(11)) thead th:first-child { width:14% }
 .traffic-ranking th:first-child { min-width:8rem; overflow-wrap:break-word }
-.traffic-ranking .ip-estimate { display:inline-block; overflow-wrap:normal }
+.traffic-ranking .ip-estimate { display:inline-block }
 .traffic-ranking th:not(:first-child),.traffic-ranking td { text-align:right }
 .traffic-ranking tbody tr:nth-child(even) { background:#f6f8f5 }
 .traffic-ranking tbody tr:is(:hover,:focus-within) { background:#e9f3eb }
@@ -77,12 +78,14 @@
    significantly narrower than the viewport, especially in nested panels. */
 @container rankings (max-width:66rem) {
   #statistics .traffic-ranking table { display:block }
-  .traffic-ranking thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .traffic-ranking thead { display:none }
   .traffic-ranking :is(caption,tbody) { display:block }
   .traffic-ranking tbody tr { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.55rem .7rem; border-top:1px solid #c0d1c6; padding:.8rem .45rem }
   .traffic-ranking tbody th { grid-column:1/-1; font-size:1rem }
   .traffic-ranking tbody :is(th,td) { display:block; text-align:left; padding:0; border:none }
-  .traffic-ranking tbody td:before { content:attr(data-label); font-size:.78rem; font-weight:600; color:#4d675a; display:block }
+  .traffic-ranking tbody .rank-field.rank-compact { display:block; font-size:.8rem; font-weight:600; color:#375849; text-align:left }
+  .traffic-ranking tbody th .rank-field.rank-compact { display:inline-block; margin-right:.55rem }
+  .traffic-ranking tbody th:first-child { min-width:0 }
   .traffic-ranking :is(td,.tool-share) { width:100% }
   .traffic-ranking .tool-share { max-width:8rem }
   .traffic-ranking .pulse-strip { margin-left:0 }
@@ -102,14 +105,13 @@
 }
 .traffic-ranking .hour-button {
   display:block; color:#215b51; background:transparent; border:1px solid #9abeb0;
-  margin-top:.35rem; font-size:.8rem; padding:.15rem .5rem; line-height:1.45; font-weight:600; white-space:nowrap
+  margin-top:.35rem; font-size:.8rem; padding:.15rem .5rem; line-height:1.45; font-weight:600; white-space:nowrap; overflow-wrap:normal; width:max-content
 }
 .traffic-ranking .hour-button::before { content:"+ "; font-weight:750 }
 .traffic-ranking .hour-button[aria-expanded=true]::before { content:"− " }
 .traffic-ranking .hour-button:is(:hover,[aria-expanded=true]) { background:#245c4e; color:white }
 .traffic-ranking tbody .hour-row td { text-align:left; padding:1rem; background:#e9f3eb }
 .traffic-ranking .hour-row :is(p,figure) { margin:.35rem 0 }
-.traffic-ranking tbody .hour-row td::before { display:none }
 @container rankings (max-width:66rem) {
   .traffic-ranking tbody .hour-row td { padding:.45rem }
 }
@@ -202,3 +204,26 @@
 .tool-sections ul { padding:0; margin:.25rem 0; list-style:none }
 .tool-sections li { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; flex-wrap:wrap; border-top:1px solid #c4d5cd; padding:.38rem 0; overflow-wrap:anywhere }
 .tool-sections li strong { font-variant-numeric:tabular-nums; margin-left:auto }
+
+/* Display the field itself as a help control. Dotted underlines work with
+   long labels, and the popover stays within the viewport at either edge. */
+.rank-prompt { margin:.8rem 0 0; color:#314c40; font-size:.9rem; max-width:95ch }
+.traffic-ranking .rank-field,#dd-preview .dd-evidence button.rank-field {
+  display:inline-block; background:transparent; border:0; color:inherit; padding:.2rem 0;
+  margin:0; font:inherit; text-align:inherit; min-height:1.8rem; cursor:help; white-space:normal;
+  text-decoration:underline dotted; text-decoration-thickness:1px; text-underline-offset:.22em;
+  overflow-wrap:break-word; line-height:1.35
+}
+.traffic-ranking .rank-field.rank-compact { display:none }
+.traffic-ranking .rank-field:is(:hover,[aria-expanded=true],:focus-visible),
+#dd-preview .dd-evidence button.rank-field:is(:hover,[aria-expanded=true],:focus-visible) {
+  background:#cbe6da; color:#093b33; text-decoration-style:solid
+}
+.traffic-ranking .rank-field:focus-visible { outline-offset:1px }
+.rank-tip {
+  position:fixed; inset:auto; margin:0; border:0; padding:.85rem 1rem; z-index:5;
+  width:min(23rem,100vw - 2rem); max-height:calc(100dvh - 1.5rem); overflow:auto;
+  border-radius:.5rem; background:#153d34; color:white; text-align:left;
+  box-shadow:0 .35rem 1.2rem #122b2633; font:400 .94rem/1.45 system-ui,sans-serif
+}
+.rank-tip strong { display:block; color:#beefd8; margin-bottom:.25rem }

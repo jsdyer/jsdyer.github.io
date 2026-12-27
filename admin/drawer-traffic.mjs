@@ -4,11 +4,11 @@ import {productRows,combineEvidence,matchesName,breakdown,sectionNote,families} 
 import {actionEstimates,weeklyAvailable,actionRank,signalScope,signalRank,weekNote,weekHeaders,burstScope,burstSorts,burstRows,burstHeaders,burstValues,actionHeaders,actionValues,actionExplanation,actionScope,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {isAutomationFamily} from './audience.mjs';
 import {catalogueLink} from './tool-link.mjs';
-import {wrappingChoice,burstLabels} from './ranking-help.mjs';
+import {wrappingChoice,burstLabels,rankingHelp,fieldButton,fieldHints,hintPrompt,burstComparison} from './ranking-help.mjs';
 import {dailyMinutes,minuteSorts,minuteHeaders,minuteValues,minuteLabels,minuteNote} from './minute-rankings.mjs';
 import {minutePulse} from './tool-traffic.mjs';
 import {number} from './drawer-model.mjs';
-import {modeOf,isBreakdown} from './traffic-filter.mjs';
+import {modeOf,isBreakdown,filterHelp} from './traffic-filter.mjs';
 
 // These tools keep headline counts but skip diagnostic and interaction reports.
 const privateTools=new Set(['noticeguide','pwncheck-kanon']);
@@ -200,23 +200,53 @@ function button(text,action) {
   node.onclick=action;
   return node;
 }
-function evidenceCard(t,model,catalog,sort) {
+// Unlike the main report, the drawer shows several traffic filters side by
+// side. Define each one independently of the initially selected ranking.
+export function evidenceHelp(model) {
+  const {fields,sorts:common}=rankingHelp({hours:model.hours,screening:{mode:model.mode}},model);
+  return {
+    ...common, opens:filterHelp.get('opens'), clear:filterHelp.get('clear'),
+    flagged:filterHelp.get('automation'), recorded:filterHelp.get('all'), reloads:filterHelp.get('reloads'),
+    interactions:fields["First interactions"],viewIps:common.estimate,
+    activeDays:"Number of separate UTC dates with at least one filtered open.",
+    outsidePeak:"Filtered opens left after dropping one busiest UTC date, even when several dates tie.",
+    activeMinutes:"Minutes with at least one filtered open. Each minute counts once.",
+    fiveViews:"Most filtered opens in any five consecutive minutes.",
+    minutePeak:"Highest number of filtered opens in one UTC minute.",
+    outsideFive:"Filtered opens left after removing the busiest five consecutive minutes.",
+    claims:"Flagged loads reporting a crawler name. The software supplies the name and can imitate another crawler.",
+    match:"Crawler claims from an address on the named crawler’s published network list. A match supports the claim without proving its purpose.",
+    bursts:fields["Outside suspicious bursts"],minutes:minuteNote,
+    coverage:"Covered opens had an action counter. "+fields["First meaningful actions"]
+  };
+}
+
+function evidenceCard(t,model,catalog,sort,hints) {
   const row=el('li'), heading=el('div',undefined,'dd-evidence-name');
   heading.append(catalogueLink({...catalog.get(t.tool), title:t.title},t.title));
   const stats=el('dl');
-  const second=sort==='reloads'?['Refreshes',t.known?t.reloads:null]:
-    sort==='clear'?['Unflagged views',t.clear]:
-    model.hasActions && (sort==='actionSignals'||!model.hasActionIps)?['First meaningful actions',t.actionSignals??null]:
-    model.hasActionIps && sort!=='activeDays'?['IPs with a meaningful action',t.actionIps??null]:
-    ['Days with opens',t.known?t.activeDays:null];
-  for(const [label,value] of [
-    ['Filtered opens',t.known?t.opens:null],second,
-    ['First interactions',model.began&&t.detail?t.interactions:null],['Recorded views',t.recorded],
-    ['Flagged',t.screened?t.flagged:null],['Crawler claims',model.measured&&t.detail?t.claims:null]
+  const help=(title,key)=>fieldButton(title,hints[key]);
+  function line(title,key,text,cls='') {
+    const p=el('p',undefined,'dd-coverage '+cls);
+    p.append(help(title,key),' · ',text);
+    row.append(p);
+    return p;
+  }
+  const second=sort==='reloads'?['Refreshes',t.known?t.reloads:null,'reloads']:
+    sort==='clear'?['Unflagged views',t.clear,'clear']:
+    model.hasActions && (sort==='actionSignals'||!model.hasActionIps)?['First meaningful actions',t.actionSignals??null,'actionSignals']:
+    model.hasActionIps && sort!=='activeDays'?['IPs with a meaningful action',t.actionIps??null,'actionIps']:
+    ['Days with opens',t.known?t.activeDays:null,'activeDays'];
+  for(const [label,value,key] of [
+    ['Filtered opens',t.known?t.opens:null,'opens'],second,
+    ['First interactions',model.began&&t.detail?t.interactions:null,'interactions'],['Recorded views',t.recorded,'recorded'],
+    ['Flagged',t.screened?t.flagged:null,'flagged'],['Crawler claims',model.measured&&t.detail?t.claims:null,'claims']
   ]) {
     const pair=el('div');
     const estimate=label==='IPs with a meaningful action';
-    pair.append(el('dt',label),el('dd',value===null?'—':(estimate&&value?'≈':'')+number(value)));
+    const title=el('dt');
+    title.append(help(label,key));
+    pair.append(title,el('dd',value===null?'—':(estimate&&value?'≈':'')+number(value)));
     stats.append(pair);
   }
   row.append(heading,stats);
@@ -224,30 +254,31 @@ function evidenceCard(t,model,catalog,sort) {
     const field=initialRank.get(model.mode)??'recorded';
     row.append(breakdown(t,catalog,field,sorts.get(field)));
   }
-  if(model.hasActions)row.append(el('p',t.actionOpens===undefined?'No meaningful action coverage.':
-    (!model.hasActionIps||second[0]==='IPs with a meaningful action'?'':'IPs with a meaningful action · '+(t.actionIps===null?'—':t.actionIps?'≈'+number(t.actionIps):'0')+' · ')+
-    quantity(t.actionOpens,'open')+' covered · '+quantity(t.actionSignals,'first meaningful action'),'dd-coverage'));
-  if(model.hasViewIps)row.append(el('p','Estimated IPs for selected views · '+(t.viewIps?'≈'+number(t.viewIps):'—')+
-    (t.viewCovered?' · '+quantity(t.viewCovered,'view')+' covered':''),'dd-coverage'));
-  if(t.weekCovered!==undefined&&t.weekCovered<t.actionSignals)row.append(el('p',number(t.weekCovered)+' actions with IP coverage','dd-coverage'));
+  if(model.hasActions) {
+    if(model.hasActionIps&&second[2]!=='actionIps')
+      line('IPs with a meaningful action','actionIps',t.actionIps==null?'—':t.actionIps?'≈'+number(t.actionIps):'0');
+    line('Action coverage','coverage',t.actionOpens===undefined?'No meaningful action coverage.':
+      quantity(t.actionOpens,'open')+' covered · '+quantity(t.actionSignals,'first meaningful action')+
+      (t.weekCovered!==undefined&&t.weekCovered<t.actionSignals?' · '+number(t.weekCovered)+' actions with IP coverage':''));
+  }
+  if(model.hasViewIps)line('Estimated IPs for selected views','viewIps',(t.viewIps?'≈'+number(t.viewIps):'—')+
+    (t.viewCovered?' · '+quantity(t.viewCovered,'view')+' covered':''));
   if(model.hasReview){
-    const comparison=el('p',t.kept===undefined?'Burst comparison unavailable.':'Outside bursts · ','dd-coverage dd-burst-counts');
+    const comparison=line('Outside suspicious bursts','bursts',t.kept===undefined?'Burst comparison unavailable.':'','dd-burst-counts');
     if(t.kept!==undefined){
       const [primary,...secondary]=burstLabels(t,sort);
-      comparison.append(el('strong',primary),' · '+secondary.join(' · ')+' · '+number(t.held)+' set aside');
+      comparison.append(el('strong',primary),' · '+secondary.join(' · ')+' · '+quantity(t.held,'open')+' set aside');
     }
-    row.append(comparison);
   }
-  if(model.hasPeak)row.append(el('p',sorts.get('outsidePeak')+' · '+
-    (t.outsidePeak===null?'—':number(t.outsidePeak)),'dd-coverage'));
+  if(model.hasPeak)line(sorts.get('outsidePeak'),'outsidePeak',t.outsidePeak==null?'—':number(t.outsidePeak));
   if(model.minuteKeys.length) {
-    const line=el('p',t.activeMinutes==null?'Minute counts unavailable.':'','dd-coverage dd-minute-counts');
+    const minutes=line('Minute counts','minutes',t.activeMinutes==null?'Minute counts unavailable.':'','dd-minute-counts');
     if(t.activeMinutes!=null) {
       const [primary,...secondary]=minuteLabels(t,sort);
-      line.append(el('strong',primary),' · '+secondary.join(' · '));
+      minutes.append(el('strong',primary),' · '+secondary.join(' · '));
     }
-    row.append(line);
   }
+  if(model.measured&&t.detail)line('Network matches','match',ratio(t));
   const more=el('details');
   const names=[...new Set(t.signals.map(s=>s.family))];
   more.append(el('summary',names.length ? names[0]+(names.length>1?' + '+number(names.length-1)+' more':'')+
@@ -313,6 +344,11 @@ export function renderEvidence(model,catalog) {
   query.type='search';
   query.autocomplete='off';
   label.append(query);selectors.append(label);
+  const hints=evidenceHelp(model);
+  const hint=el('p',undefined,'dd-rank-hint');
+  hint.id='dd-rank-hint';
+  hint.setAttribute('aria-live','polite');
+  sort.setAttribute('aria-describedby',hint.id);
   const status=el('p',undefined,'dd-evidence-summary');
   status.setAttribute('role','status');
   const listings=new Map(catalog.map(t=>[t.id,t]));
@@ -331,6 +367,7 @@ export function renderEvidence(model,catalog) {
   actions.append(prev,next,summary,details);
   function draw(index=0) {
     for(const choice of picked)choice.update();
+    if(hint.textContent!==hints[sort.value])hint.textContent=hints[sort.value];
     page=index;
     const bySection=view?.value==='sections';
     const scope=bySection?{...model,rows:model.sectionRows}:model;
@@ -343,7 +380,7 @@ export function renderEvidence(model,catalog) {
       ' · Ranked by '+sorts.get(sort.value).toLowerCase()+
       (model.measured?' · '+quantity(totals.claims,'crawler claim')+' · '+ratio(totals):''):'No tools match this selection.';
     list.start=range+1;
-    list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings,sort.value)));
+    list.replaceChildren(...batch.map(t=>evidenceCard(t,model,listings,sort.value,hints)));
     prev.hidden=next.hidden=rows.length<=size;
     prev.disabled=!page;
     next.disabled=range+size>=rows.length;
@@ -366,7 +403,8 @@ export function renderEvidence(model,catalog) {
     model.measured?'Crawler names by tool began '+model.declared+' UTC.':'Crawler breakdown unavailable for this period.',
     model.checked?'Network checks began '+model.checked+' UTC.':''
   ].filter(Boolean).join(' '),'dd-coverage');
-  panel.append(coverage,selectors,status,list,actions,help);
+  panel.append(coverage,selectors,hint,status,el('p',(model.hasReview?burstComparison+' ':'')+hintPrompt,'dd-coverage'),list,actions,help);
   draw();
+  fieldHints(panel);
   return panel;
 }

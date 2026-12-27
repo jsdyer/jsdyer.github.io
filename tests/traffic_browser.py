@@ -182,13 +182,37 @@ def check_ranking_display(page, rolling):
     guide.click()
     expect(page.locator(".rank-glossary")).not_to_be_visible()
     original = page.viewport_size
-    for width in (1440, 1280, 1130, 1010, 390, 320):
+    for width in (1440, 1280, 1230, 1130, 1010, 390, 320):
         page.set_viewport_size({"width": width, "height": 820})
         assert page.locator(".traffic-filters .rank-choice").evaluate_all(
             "boxes=>boxes.every(b=>b.scrollWidth<=b.clientWidth && b.scrollHeight<=b.clientHeight)")
         content, available = ranking.locator(".stats-table-wrap").evaluate(
             "wrap=>[wrap.scrollWidth,wrap.clientWidth]")
         assert content <= available, (width, content, available, rolling)
+        if width in (1440, 320):
+            labels = ranking.locator(".rank-field:visible")
+            assert labels.count() >= ranking.locator("thead th").count()
+            assert labels.evaluate_all("buttons=>buttons.every(b=>b.getAttribute('aria-description') && b.scrollWidth <= b.clientWidth + 1)")
+            tip = ranking.get_by_role("tooltip")
+            last = labels.last
+            last.hover()
+            expect(tip).to_contain_text("divided by all tool views")
+            assert tip.evaluate("t=>t.getBoundingClientRect().left>=0 && t.getBoundingClientRect().right<=innerWidth")
+            page.keyboard.press("Escape")
+            expect(tip).not_to_be_visible()
+            first = labels.first
+            first.focus()
+            # Compact cards put the tool link and section list before the first number.
+            if width==1440:
+                page.keyboard.press("Tab")
+            else:
+                labels.nth(1).press("Enter")
+            expect(tip).to_contain_text("One count per page load")
+            page.keyboard.press("Escape")
+            expect(tip).not_to_be_visible()
+            first.click()
+            expect(tip).to_contain_text("catalogue")
+            page.keyboard.press("Escape")
         if width in (1440, 1130):
             layout = ranking.locator("table").evaluate("t=>getComputedStyle(t).display")
             assert layout == ("table" if width == 1440 else "block"), (width, layout)
@@ -334,7 +358,7 @@ def check_periods(page):
             ranking = page.locator(".traffic-ranking")
             expect(page.locator(".reach-scope")).to_contain_text("3 of 4")
             expect(ranking.locator("tbody tr").first).to_contain_text("2 views covered")
-            expect(ranking.locator("tbody tr").first.locator("td").nth(2)).to_have_text("2.0")
+            assert ranking.locator("tbody tr").first.locator("td").nth(2).evaluate("td=>td.lastChild.textContent") == "2.0"
             expect(page.locator(".mix-legend strong")).to_have_text(["≈1","≈1","≈2"])
             expect(page.locator(".view-mix")).to_contain_text("2.0 distinct tools per estimated IP")
             expect(ranking.locator(".minute-pulse")).to_contain_text("2 / 60")

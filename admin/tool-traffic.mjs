@@ -348,10 +348,12 @@ export function trafficCells(r,link,report,order) {
     const ips=r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0";
     const total=r.actionSignals===null?"—":n(r.actionSignals);
     const first=total+(r.actionSignals===1?" first action":" first actions");
-    const action=make("span",!report.hasActionIps?total:byCount&&r.actionSignals!==null?first:ips,"ip-estimate action-ips");
+    const addresses=ips+(r.actionIps===1?" action IP":" action IPs");
+    const action=make("span",!report.hasActionIps?total:byCount&&r.actionSignals!==null?first:
+      r.actionIps===null?"—":addresses,"ip-estimate action-ips");
     if (r.actionOpens!==undefined) {
       if(report.hasActionIps){
-        action.append(make("small",byCount?ips+(r.actionIps===1?" IP":" IPs"):first));
+        action.append(make("small",byCount?addresses:first));
         if(r.weekCovered!==undefined&&r.weekCovered<r.actionSignals)action.append(make("small",n(r.weekCovered)+" with IP coverage"));
         else if(r.actionSignals && r.actionIps===null)action.append(make("small","Estimate unavailable"));
       }

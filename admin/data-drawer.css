@@ -214,3 +214,18 @@
   #dd-tool-activity-report dt { font-size:.78rem }
   #dd-tool-activity-report .ta-summary div { padding-inline:.32rem }
 }
+
+#dd-preview .dd-evidence .rank-tip { background:#1c2d65 }
+#dd-preview .dd-evidence .rank-tip strong { color:#b0f8d9 }
+#dd-preview .dd-evidence .dd-rank-hint { margin:.4rem 0 .75rem; font-size:.92rem; color:#34466e }
+#dd-preview .dd-evidence .dd-burst-counts { padding:.3rem .6rem; border-left:3px solid #267d74; background:#edf7f4; color:#164d48 }
+#dd-preview .dd-evidence .dd-coverage .rank-field { font-weight:650 }
+#dd-preview .dd-evidence :is(dt,.dd-coverage,.rank-choice,.dd-evidence-name) { overflow-wrap:break-word }
+#dd-preview .dd-evidence .dd-evidence-controls { grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)) }
+@container (max-width:27rem) {
+  #dd-preview .dd-evidence .dd-evidence-controls { grid-template-columns:1fr }
+  #dd-preview .dd-evidence .dd-evidence-controls label:last-child { grid-column:auto }
+}
+@container (max-width:19rem) {
+  #dd-preview .dd-evidence dl { grid-template-columns:1fr }
+}
