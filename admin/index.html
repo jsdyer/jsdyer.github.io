@@ -48,7 +48,7 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="#search-console">Search dashboard</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="#search-console">Search dashboard</a><a href="#url-inspection">URL inspection</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -250,7 +250,38 @@
 </details></section>
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
-<section id="search-console"><details id="sc-panel"><summary>Google Search Console <small>Daily search trends, tools, search terms and the V2+ launch</small></summary>
+<section id="search-console"><details id="sc-panel"><summary>Google Search Console <small>Daily search trends, URL inspection, tools, search terms and the V2+ launch</small></summary>
+  <details id="url-inspection"><summary>URL inspection <small>Find a page, check its index status and see what changed</small></summary>
+    <div class="ui-head">
+      <p class="sc-help" id="ui-status" role="status">Open to read the private inspection archive.</p>
+      <button type="button" id="ui-refresh">Refresh archive</button>
+    </div>
+    <div id="ui-body" hidden>
+      <div id="ui-counts" role="group" aria-label="Filter active pages by last known status"></div>
+      <p id="ui-progress" class="sc-help"></p>
+      <div id="ui-events"></div>
+      <details id="ui-trend"><summary>Daily checks and coverage</summary>
+        <p class="sc-help">Each day shows the pages checked that day and the latest known totals for active pages. A first check establishes a baseline. Errors leave earlier results in place. Dates use Pacific time.</p>
+        <div id="ui-history" tabindex="0" role="region" aria-label="Daily inspection history"></div>
+      </details>
+      <div class="ui-filters">
+        <label>Find a page or coverage reason<input id="ui-find" type="search" placeholder="Path, URL or reason" maxlength="2048" autocomplete="off" spellcheck="false"></label>
+        <label>Show<select id="ui-filter">
+          <option value="all">Active pages</option><option value="indexed">Indexed</option>
+          <option value="excluded">Not indexed</option><option value="pending">Awaiting a verdict</option>
+          <option value="error">Latest check failed</option><option value="retired">Outside current inventory</option>
+          <option value="changes">All changes</option><option value="gained">Became indexed</option><option value="dropped">Dropped out</option>
+        </select></label>
+      </div>
+      <p class="sc-help" id="ui-hint"></p>
+      <div class="ui-head">
+        <p id="ui-matches" role="status"></p>
+        <div><button type="button" id="ui-prev">Previous</button> <button type="button" id="ui-next">Next</button></div>
+      </div>
+      <div id="ui-rows"></div>
+    </div>
+    <div class="sc-foot"><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/inspect-search.yml">Run a manual inspection</a> · <a href="https://github.com/jsdyer/coolcode-admin/tree/main/inspection-store">Private inspection archive</a></div>
+  </details>
   <div id="sc-head">
     <div><h3>Google web search</h3><p role="status" id="sc-status">Open to read the private archive.</p></div>
     <button type="button" id="sc-refresh">Refresh report</button>

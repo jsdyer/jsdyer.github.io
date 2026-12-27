@@ -3083,6 +3083,9 @@ async function ownerService(request, path, auth, metrics) {
   } else if (request.method === 'GET' && path === '/admin/saved/search-console') {
     target = github + 'coolcode-admin/contents/reports/search-console.json?ref=main';
     headers.Accept = 'application/vnd.github.raw+json';
+  } else if (request.method === 'GET' && path === '/admin/saved/url-inspection') {
+    target = github + 'coolcode-admin/contents/reports/url-inspection.json.gz?ref=main';
+    headers.Accept = 'application/vnd.github.raw+json';
   } else if (request.method === 'GET' && path === '/admin/saved/metrics') {
     target =
       'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
@@ -3155,6 +3158,12 @@ async function ownerService(request, path, auth, metrics) {
     );
   if (response.status === 204) return { status: 204 };
   if (method === 'PUT') return { body: { saved: true } };
+  if (path === '/admin/saved/url-inspection') {
+    // Relay only the report bytes. No upstream headers, cookies or redirects.
+    return {
+      rawResponse: new Response(response.body, { headers: { 'Content-Type': 'application/gzip' } }),
+    };
+  }
   const data = await response.json();
   const result = traffic?.[2] === 'referrers' ? repoReferrers(data) : data;
   if (traffic && result === null) return errorResponse(502, 'Dashboard source unavailable.');

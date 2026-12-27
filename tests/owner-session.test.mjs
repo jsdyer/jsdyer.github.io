@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFile } from 'node:fs/promises';
@@ -44,6 +45,8 @@ function setup(t) {
         { id: state.id },
         { status: init.headers.Authorization === auth ? state.status : 401 },
       );
+    if (url.includes('/reports/url-inspection.json.gz'))
+      return new Response(gzipSync('{"schema":1}'), {headers:{'Set-Cookie':'never-pass=true'}});
     if (url.includes('/reports/inventory.json') && state.refusal)
       return new Response('private-reason',{status:403,headers:state.refusal});
     if (url.endsWith('/traffic/popular/referrers')) return Response.json([
@@ -239,7 +242,7 @@ test('credential inventory reads one private summary with a validated owner sess
   assert.equal(calls.filter(c => c.url.includes('coolcode-admin/contents/')).length, 1);
 });
 
-for (const report of ['drawer-history', 'search-console']) {
+for (const report of ['drawer-history', 'search-console', 'url-inspection']) {
   test(report + ' reads one fixed private report only for the verified owner', async (t) => {
     const { request, login, calls, state } = setup(t);
     const path = 'saved/' + report;
@@ -252,7 +255,13 @@ for (const report of ['drawer-history', 'search-console']) {
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('Cache-Control'), 'no-store');
     const { url, init } = calls.at(-1);
-    assert.equal(url, github + 'repos/jsdyer/coolcode-admin/contents/reports/' + report + '.json?ref=main');
+    const extension = report === 'url-inspection' ? '.json.gz' : '.json';
+    assert.equal(url, github + 'repos/jsdyer/coolcode-admin/contents/reports/' + report + extension + '?ref=main');
+    if (report === 'url-inspection') {
+      assert.equal(res.headers.get('Content-Type'), 'application/gzip');
+      assert.equal(res.headers.has('Set-Cookie'), false);
+      assert.deepEqual(JSON.parse(gunzipSync(await res.arrayBuffer())), {schema:1});
+    }
     assert.equal(init.method, 'GET');
     assert.equal(init.cache, 'no-store');
     assert.equal(init.redirect, 'manual');

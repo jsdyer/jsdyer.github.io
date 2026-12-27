@@ -230,6 +230,14 @@ The [private daily collection](https://github.com/jsdyer/coolcode-admin/actions/
 
 Test with `node --test tests/search-history.test.mjs tests/owner-session.test.mjs` and the built-site browser smoke suite. Publish the Admin assets through the main Pages workflow. If changing the remembered route, use the [visitor deployment procedure](../services/cloudflare-visitor/README.md#remembered-owner-access) and verify the signed-out rejection before checking both owner modes. No VPS job is required.
 
+### URL inspection
+
+Open [URL inspection](https://coolcode.ca/admin/#url-inspection) with the same private Search Console access. The dashboard downloads the compressed report only when opened. Paste a CoolCode URL or search by tool path to see the last confirmed verdict, crawl time, coverage and canonical match. Use the change filters to compare successive inspections. Only previously confirmed pages can register a gain or loss. A missed inspection preserves the last known verdict. A page leaving the inventory keeps its history.
+
+The private [inspection workflow](https://github.com/jsdyer/coolcode-admin/actions/workflows/inspect-search.yml) runs daily at 13:37 UTC. It refreshes the sitemap inventory and supplementary HTML directories, checks a short watch list, then rotates through remaining pages. Use **Run workflow** with specific public paths to refresh selected pages within the day's remaining allowance. Reported changes are bounded by two checks. The last crawl is a separate timestamp. An indexed page can still receive few impressions.
+
+Keep all observations and private search data in the administration repository. The saved-session endpoint serves only the fixed compressed report for the verified owner. Test both access modes with `node --test tests/url-inspection.test.mjs tests/owner-session.test.mjs` and the built-site browser checks. Follow the [Worker deployment procedure](../services/cloudflare-visitor/README.md) for endpoint changes and publish the UI with the main Pages workflow.
+
 ### Manual search exports
 
 In **Google Search performance**, import Chart.csv from the Search Console performance export to compare two complete seven-day periods. The comparison recalculates CTR and weights average positions by impressions. Daily Search Console dates follow Pacific time. The site counter uses UTC. All CSV processing stays inside the browser.

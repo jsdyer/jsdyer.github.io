@@ -82,3 +82,48 @@
   .sc-grids>div { padding:.6rem }
   #sc-metrics button { font-size:.86rem }
 }
+
+/* URL inspection shares the Search Console panel but loads independently. */
+#url-inspection { border:1px solid var(--sc-line); border-radius:.45rem; margin:.1rem 0 1rem; padding:0 .9rem; background:#f6f9f6; overflow-wrap:anywhere }
+#url-inspection > summary { padding:.7rem 0; color:var(--sc-ink) }
+#url-inspection[open] { padding-bottom:.8rem }
+#url-inspection p { max-width:none }
+.ui-head,#ui-events { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem .9rem; justify-content:space-between }
+#ui-counts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin:.7rem 0 }
+#ui-counts button { background:white; color:var(--sc-ink); border:1px solid #aebfb5; line-height:1.3; text-align:left; display:flex; flex-direction:column; justify-content:space-between; padding:.6rem .75rem }
+#ui-counts button[aria-pressed=true] { border-color:#176052; box-shadow:inset 0 0 0 1px #176052; background:#e6f2ec }
+#ui-counts b { display:block; font-size:1.5rem }
+#ui-events { justify-content:flex-start; margin-top:.65rem; border-block:1px solid var(--sc-line); font-size:.93rem }
+#ui-events .sc-link { margin-left:auto }
+#ui-trend p { margin:.5rem 0 }
+#ui-history { max-height:17rem; overflow:auto }
+#ui-history table { display:table; margin:0; white-space:nowrap; font-size:.88rem }
+#ui-history :is(td,th) { text-align:right }
+#ui-history th:first-child { text-align:left }
+#ui-history thead th { position:sticky; top:0; background:#e6f2ec }
+.ui-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,16rem); gap:.6rem; font-size:.88rem }
+.ui-filters :is(input,select) { display:block; width:100%; margin-top:.15rem }
+#url-inspection #ui-hint { margin:.45rem 0 }
+#ui-matches { font-size:.92rem; font-weight:600 }
+#ui-rows { margin-top:.45rem; background:white; border-radius:.35rem; font-size:.92rem }
+#ui-rows details,.ui-event { margin:0; padding:.55rem .7rem; border-bottom:1px solid var(--sc-line) }
+#ui-rows summary strong { margin-left:.65rem; font-size:.86rem }
+#ui-rows summary span:last-child { display:block; margin-left:1rem; font-weight:400 }
+#ui-rows dl { display:grid; grid-template-columns:minmax(0,10rem) minmax(0,1fr); margin:.6rem 1rem; gap:.1rem .8rem; font-size:.88rem }
+#ui-rows dt { font-weight:650 }
+#ui-rows dd { margin:0 }
+.ui-event { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.1rem .75rem }
+.ui-event span { grid-column:2 }
+@media(max-width:42rem) {
+  #url-inspection { padding-inline:.6rem }
+  #ui-counts { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #ui-counts button { padding:.45rem; font-size:.85rem }
+  #ui-counts b { font-size:1.25rem }
+  .ui-filters,.ui-event,#ui-rows dl { grid-template-columns:minmax(0,1fr) }
+  #ui-events { padding:.4rem 0; gap:.2rem .65rem }
+  #ui-events b { width:100% }
+  #ui-events .sc-link { margin:0; min-height:2rem }
+  #ui-rows summary strong { display:block; margin-left:1rem }
+  #ui-rows dd { margin-bottom:.35rem }
+  .ui-event span { grid-column:1 }
+}

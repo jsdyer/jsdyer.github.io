@@ -1,5 +1,7 @@
 """Exercise both owner sign-in paths entirely against built files and synthetic data."""
 from datetime import date, timedelta
+import gzip
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -10,6 +12,8 @@ ORIGIN = 'https://coolcode.ca'
 SERVICE = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
 DIRECT = 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/search-console.json?ref=main'
 SAVED = SERVICE + '/admin/saved/search-console'
+INSPECTION = DIRECT.replace('search-console.json','url-inspection.json.gz')
+SAVED_INSPECTION = SERVICE + '/admin/saved/url-inspection'
 TERM = '<b data-sc-test>scfixture-' + 'longword' * 10 + '</b>'
 
 
@@ -33,12 +37,24 @@ def fixture():
     return dict(version=1, generated='2027-01-05T15:17:00Z', days=days)
 
 
+def inspections():
+    first, now = '2027-01-02T10:00:00Z', '2027-01-07T11:00:00Z'
+    path = '/scfixture-' + 'deep-' * 25 + '/'
+    return dict(schema=1, property='sc-domain:coolcode.ca', generated_at=now, inventory_at=now,
+                quota=dict(date='2027-01-07', limit=2000, reserve=100, used=14),
+                pages=[[path, True, now, 'NEUTRAL', TERM, first, 'SUCCESSFUL', 'ALLOWED',
+                        'INDEXING_ALLOWED', 'other', now, None],
+                       *[[f'/new/{index}/', True, *[None] * 10] for index in range(14)]],
+                changes=[[path, first, now, 'PASS', 'NEUTRAL', TERM]],
+                days=[['2027-01-07', 1, 0, 1, 15, 0, 1, 0]])
+
+
 def check_search_console(browser):
     dist = Path(__file__).resolve().parents[1] / 'dist'
     for saved in (False, True):
         context = browser.new_context(viewport={'width': 1280 if saved else 320, 'height': 860},
                                       service_workers='block')
-        reads, leaks, errors = [], [], []
+        reads, leaks, errors, lookups = [], [], [], []
 
         def serve(route):
             req = route.request
@@ -57,6 +73,15 @@ def check_search_console(browser):
                        'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS'}
             if req.method == 'OPTIONS':
                 route.fulfill(status=204, headers=headers)
+            elif req.url in (INSPECTION, SAVED_INSPECTION):
+                assert req.method == 'GET' and not req.header_value('Referer')
+                assert req.header_value('Authorization') == (None if saved else 'Bearer fixture-token')
+                assert req.header_value('X-CoolCode-Session') == ('1' if saved else None)
+                lookups.append(req.url)
+                if len(lookups) == 1:
+                    route.fulfill(body=gzip.compress(json.dumps(inspections()).encode()), headers=headers)
+                else:
+                    route.fulfill(status=503, headers=headers)
             elif req.url in (DIRECT, SAVED):
                 assert req.method == 'GET' and not req.header_value('Referer')
                 assert req.header_value('Authorization') == (None if saved else 'Bearer fixture-token')
@@ -136,6 +161,32 @@ def check_search_console(browser):
             page.click('#sc-refresh')
             expect(page.locator('#sc-status')).to_contain_text('last loaded report')
             expect(impressions).to_contain_text('1,400')
+            assert not lookups
+            page.click('nav[aria-label="Admin navigation"] a[href="#url-inspection"]')
+            expect(page.locator('#ui-body')).to_be_visible()
+            assert lookups == [SAVED_INSPECTION if saved else INSPECTION]
+            expect(page.locator('#ui-matches')).to_contain_text('1–12 of 15')
+            page.click('#ui-next')
+            expect(page.locator('#ui-matches')).to_contain_text('13–15 of 15')
+            page.click('#ui-prev')
+            page.click('#ui-trend summary')
+            page.fill('#ui-find', 'scfixture-')
+            expect(page.locator('#ui-hint')).to_contain_text('Matching pages')
+            page.click('#ui-counts [data-mode=excluded]')
+            page.fill('#ui-find', 'scfixture-')
+            page.click('#ui-rows summary')
+            expect(page.locator('#ui-rows')).to_contain_text('Another URL')
+            expect(page.locator('#ui-rows')).to_contain_text(TERM)
+            expect(page.locator('#ui-rows [data-sc-test]')).to_have_count(0)
+            assert page.locator('#search-console').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+            page.select_option('#ui-filter', 'dropped')
+            expect(page.locator('#ui-rows')).to_contain_text('Dropped out')
+            expect(page.locator('#ui-rows')).to_contain_text('2027-01-02 10:00 UTC')
+            assert not leaks and len(lookups) == 1
+            assert 'scfixture-' not in page.evaluate('JSON.stringify([localStorage,sessionStorage,location.href])')
+            page.click('#ui-refresh')
+            expect(page.locator('#ui-status')).to_contain_text('last loaded results')
+            expect(page.locator('#ui-rows')).to_contain_text('Dropped out')
             page.click('#sign-out')
             expect(page.locator('#dashboard')).to_be_empty()
             assert not errors, errors

@@ -1,6 +1,7 @@
 // Fetch only when an owner opens the report. The response and filter state
 // live in this signed-in view and never enter the public catalogue or URL.
 import {ownerFetch} from './session.mjs';
+import {initializeInspection} from './url-inspection.mjs';
 import {readHistory, compareHistory, trendHistory} from './search-history.mjs';
 
 const source = 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/search-console.json?ref=main';
@@ -371,7 +372,9 @@ export function initializeSearchConsole(catalog,session) {
   }
   refresh.onclick=load;
   // Pick up daily collections in long-lived tabs. Closed panels stay idle.
+  const refreshInspection=initializeInspection(session);
   function refreshWhenVisible(){
+    refreshInspection();
     if(panel.open && !document.hidden && (!report || Date.now()-checked>=6*3600000))load();
   }
   panel.addEventListener('toggle',refreshWhenVisible,{signal:session.signal});
