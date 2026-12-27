@@ -31,8 +31,12 @@ def check_activities(page, seen, built):
             expected.append(["/explore/", "Explore all →", "no-referrer"])
         assert actual == expected, path
         assert page.url == origin + path
-        assert all(p in ("/assets/tool-finder.js", "/assets/tool-finder.css") or p.endswith((".svg", ".png", ".ico"))
-                   for p in seen[1:]), seen
+        # The preceding page's deferred stylesheet can arrive before navigation.
+        # Require exactly one document and check every other request.
+        document = urlsplit(path).path
+        assert seen.count(document) == 1, seen
+        assert all(p in (document, "/assets/tool-finder.js", "/assets/tool-finder.css")
+                   or p.endswith((".svg", ".png", ".ico")) for p in seen), seen
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
 
     page.set_viewport_size({"width": 320, "height": 760})
