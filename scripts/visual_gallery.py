@@ -311,6 +311,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'parkfinish': 'Parks Canada, attendance at national historic sites. Contains information licensed under the Open Government Licence – Canada.',
+    'jaysseries': 'The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".',
+    'glowrace': 'World Bank Space2Stats, annual NASA Black Marble radiance by reporting area (CC BY 4.0). Maps adapted from Joshua Stevens, NASA Earth Observatory, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC, via NASA GIBS.',
+    'oilshelf': 'Canadian Food Inspection Agency, Food fraud report 2024–25. Targeted sampling. Original bottle illustration by CoolCode.',
     'eclipserace': 'Eclipse Predictions by Fred Espenak, NASA GSFC. Place points adapted from GeoNames cities500 (CC BY 4.0). Discs show local eclipse geometry.',
     'chequepiles': 'Receiver General for Canada, domestic paper cheques, July 2026. Contains information licensed under the Open Government Licence – Canada. Stack heights are illustrative.',
     'breadtill': 'Dominion Bureau of Statistics, Urban Retail Food Prices, 1914–59. Urban Canada series, scan page 52. Original illustration by CoolCode.',

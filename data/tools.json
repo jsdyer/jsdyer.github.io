@@ -8035,7 +8035,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Find nearby Canadian parks, compare visits with US national parks and explore facilities, filming fees and revenue.",
+    "description": "Guess the year two Canadian sites were one visit apart. Replay the counts, find nearby parks and compare visits with US parks.",
     "category": "explorers",
     "tags": [
       "places",
@@ -8057,7 +8057,8 @@
       "camping",
       "visitor facilities",
       "Banff",
-      "Yellowstone"
+      "Yellowstone",
+      "quiz"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -8122,9 +8123,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Grand-Pré and L’Anse aux Meadows reported 24,249 and 24,248 visits in 2012–13. Try the years on either side, then choose Two ships to compare HMCS Haida and S.S. Klondike. See all years opens the full records."
+      "note": "Grand-Pré and L’Anse aux Meadows were one visit apart. Pick the fiscal year, then replay the three years to see the gap change from 3,389 visits to one to 3,041. Try the two ships next or open All years to chart both sites."
     },
-    "task_label": "Parks Canada Visitor Statistics",
+    "task_label": "Which year did two historic sites finish one visit apart?",
     "result_directory": {
       "path": "places/",
       "title": "Parks Canada attendance by park and historic site",
@@ -31637,7 +31638,10 @@
       "Halifax",
       "urban growth",
       "satellite",
-      "radiance"
+      "radiance",
+      "Toronto",
+      "Montréal",
+      "night lights quiz"
     ],
     "icon": "satellite",
     "url": "/cityglow/",
@@ -31649,9 +31653,9 @@
       "detail": "NASA night maps show two composite years. Brightness can change with lighting, weather and processing."
     },
     "readme": {
-      "note": "Slide across Langley to follow the Fraser, then switch to Halifax and blink between the two maps. For Canadian areas, open the matching mean series in Data Drawer through your selected year. Search two reporting areas below the map and move the year slider. Try comparing the mean with the median to see how strongly a few bright places influence the regional average. The annual chart covers the named administrative area, which can be much larger than the picture."
+      "note": "Pick the year Toronto first outshone Montréal in the satellite record. Slide through the annual readings to see which region led, then try another pair. Compare regions opens the same year in the full chart. Below the game, slide across Langley to follow the Fraser or search two reporting areas worldwide. For Canadian areas, open the matching mean series in Data Drawer. Reporting areas can be much larger than the pictures."
     },
-    "task_label": "Compare night maps and satellite light readings",
+    "task_label": "When did Toronto first outshine Montréal?",
     "sync_manifest": true,
     "dataset": {
       "title": "World Bank Black Marble reporting areas and annual field index",
@@ -32660,7 +32664,7 @@
   {
     "id": "foodlabledger",
     "title": "Food Lab Ledger",
-    "description": "Explore Canadian food lab results by product, test and origin. Check fish labels and see what inspectors found in six foods.",
+    "description": "Guess how many olive oil samples missed the mark. Explore six Canadian food authenticity tests and search lab results by food, test and origin.",
     "category": "disclosures",
     "tags": [
       "food",
@@ -32674,7 +32678,10 @@
       "food authenticity",
       "species substitution",
       "fish",
-      "food fraud"
+      "food fraud",
+      "olive oil",
+      "honey",
+      "quiz"
     ],
     "icon": "scan-search",
     "url": "/foodlabledger/",
@@ -32703,7 +32710,7 @@
       ]
     },
     "sync_manifest": true,
-    "task_label": "Canadian food lab results by food and test",
+    "task_label": "How many of 85 targeted olive oil samples fell short?",
     "dataset": {
       "title": "CFIA food and environmental laboratory results for 2024–25",
       "file": "ledger.json",
@@ -32711,7 +32718,7 @@
       "section": "files"
     },
     "readme": {
-      "note": "Choose pasteurized milk cheese and select E. coli count. The file contains 538 results for that test, including 15 marked unsatisfactory. A sample can produce several results, so those figures cannot establish how often shoppers encounter a problem. In Food authenticity, select Unsatisfactory to see seven of 70 targeted fish samples. Search a declared name or species and narrow by sampling province. CFIA’s targeted results cannot estimate a national substitution rate."
+      "note": "Guess how many of 85 targeted olive oil samples CFIA rated unsatisfactory. Each bottle represents one sample. Choose an assessment to inspect matching rows or switch to fish, honey, meat, juice or grated hard cheese. Choose pasteurized milk cheese and select E. coli count. The file contains 538 results for that test, including 15 marked unsatisfactory. A sample can produce several results, so those figures cannot establish how often shoppers encounter a problem. In Food authenticity, select Unsatisfactory to see seven of 70 targeted fish samples. Search a declared name or species and narrow by sampling province. CFIA’s targeted results cannot estimate a national substitution rate."
     },
     "use_cases": [
       {
@@ -33351,7 +33358,7 @@
   {
     "id": "ballparkdiary",
     "title": "Ballpark Diary",
-    "description": "Find a Blue Jays or Expos game by score, date or player. Replay a playoff series, check the division standings that day or print a souvenir.",
+    "description": "Guess which World Series the Blue Jays won. Find Jays or Expos games by score, date or player and print a souvenir scorecard.",
     "category": "media",
     "tags": [
       "baseball",
@@ -33372,7 +33379,8 @@
       "division standings",
       "Canada",
       "Rogers Centre",
-      "Jarry Park"
+      "Jarry Park",
+      "quiz"
     ],
     "icon": "calendar-days",
     "url": "/ballparkdiary/",
@@ -33384,9 +33392,9 @@
       "detail": "Retrosheet game logs and ballpark records cover Montréal in 1969–2004 and Toronto in 1977–2026. Regular-season results supply the East division standings."
     },
     "sync_manifest": true,
-    "task_label": "Find Blue Jays and Expos Games and Standings",
+    "task_label": "Did the Jays win the World Series with 17 runs or 34?",
     "readme": {
-      "note": "Two Dodgers visits to Montréal ended 1–0. Stop at the ninth inning, then drag the slider to the final out and compare the hit totals. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard. In the 1992 season review, compare Toronto’s four one-run World Series wins with Atlanta’s five-run win in Game 5. Open any score for the inning totals."
+      "note": "Guess whether 17 or 34 Toronto runs won a World Series. Switch between wins and runs after Game 5, when the Jays led both series 3–2, then open a score for its innings. Two Dodgers visits to Montréal ended 1–0. Stop at the ninth inning, then drag the slider to the final out and compare the hit totals. In Standings, try Montréal on August 11, 1994 to see its 74–40 record, then pick a recent result to open the scorecard. In the 1992 season review, compare Toronto’s four one-run World Series wins with Atlanta’s five-run win in Game 5. Open any score for the inning totals."
     },
     "use_cases": [
       {

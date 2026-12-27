@@ -1,4 +1,6 @@
 """Test a visitor task in each new homepage panel, using the real picker."""
+from urllib.parse import urlsplit
+
 from playwright.sync_api import expect
 
 
@@ -58,6 +60,8 @@ def check_sampler(browser, base):
                   ('federalcompetitions', 0, '21,730'), ('planetpapers', 1, '56%')]),
             (13, [('eclipseatlas', 2, '2044 and 2099'), ('paperchequetrail', 0, '$89.4 million'),
                   ('pantryprices', 2, '81 months'), ('charttimemachine', 1, '17 years')]),
+            (14, [('parkvisits', 1, '24,249'), ('ballparkdiary', 0, '4–2 in 1992'),
+                  ('cityglow', 1, '46.46'), ('foodlabledger', 2, '28 of 85')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -262,6 +266,25 @@ def check_sampler(browser, base):
         for slug in ('buoytrail','lastinning','instantfilm','tapedeck','starlines','icebalance',
                      'chargecurve','sortlunch','fastclock','wordgrid'):
             show(slug)
+        # A cold top-bar visit should show the choices before any rotating fact.
+        page.set_viewport_size({"width": 320, "height": 568})
+        # The shared finder runs only at the production origin. Fulfil its
+        # requests from the test server so this check stays offline.
+        def local_quiz(route):
+            path = urlsplit(route.request.url).path
+            if path == "/topics/canadian-data-quiz/" or path.startswith(("/assets/", "/field-notes/")):
+                return route.fulfill(response=route.fetch(url=base + path))
+            route.abort()
+
+        page.route("**/*", local_quiz)
+        page.goto("https://coolcode.ca/topics/canadian-data-quiz/#set=14")
+        expect(page.locator('#game .round:visible')).to_have_attribute('data-tool', 'parkvisits')
+        expect(page.locator('cc-finder')).to_be_visible()
+        choices = page.locator('#game .round:visible .choices')
+        expect(choices.locator('button')).to_have_count(3)
+        assert choices.evaluate("e => e.getBoundingClientRect().bottom <= innerHeight")
+        assert page.evaluate("document.querySelector('cc-finder').getBoundingClientRect().top >= 0")
+        assert page.evaluate("document.querySelector('#quiz-facts').getBoundingClientRect().top >= document.querySelector('#game').getBoundingClientRect().bottom")
         assert not errors, errors
     finally:
         page.close()

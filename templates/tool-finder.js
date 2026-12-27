@@ -193,8 +193,10 @@
   const main = document.querySelector('main');
   // These open with a working example and put the fact slot below it.
   // Keep the search bar at the top, including on a shared answer.
-  const exampleFirst = slot && ['eclipseatlas','paperchequetrail','pantryprices','charttimemachine'].includes(section);
-  if (exampleFirst) body.prepend(host);
+  const exampleFirst = slot && ['eclipseatlas','paperchequetrail','pantryprices','charttimemachine',
+    'parkvisits','ballparkdiary','cityglow','foodlabledger'].includes(section);
+  if (slot?.id === 'quiz-facts' && main) main.before(host);
+  else if (exampleFirst) body.prepend(host);
   else if (strip) strip.before(host);
   else if (slot) slot.prepend(host);
   else if (main && getComputedStyle(body).display.includes('grid')) main.prepend(host);

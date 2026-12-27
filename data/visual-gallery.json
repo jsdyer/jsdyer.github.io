@@ -3802,7 +3802,7 @@
       "id": "cityglow",
       "group": "sky",
       "kind": "map",
-      "href": "/cityglow/",
+      "href": "/cityglow/#city=langley&split=50&a=CAN002014&b=CAN007008&m=0&year=2024",
       "image": "cityglow.webp",
       "project": "City Glow",
       "title": "How did Langley look from space after dark?",
@@ -4294,7 +4294,7 @@
       "id": "foodlabledger",
       "group": "health",
       "kind": "compare",
-      "href": "/foodlabledger/",
+      "href": "/foodlabledger/#food=Pasteurized+Milk+Cheese",
       "image": "foodlabledger.webp",
       "project": "Food Lab Ledger",
       "title": "What did Canadian labs test for in pasteurized milk cheese?",
@@ -6953,6 +6953,54 @@
       "action": "Turn the calendar",
       "alt": "Two records on January 16 in 1971 and 1988. A bar chart compares George Harrison’s 6,209-day gap with Cher and Eric Clapton.",
       "title": "How long between George Harrison’s Canadian No. 1 hits?"
+    },
+    {
+      "id": "parkfinish",
+      "group": "travel",
+      "kind": "compare",
+      "image": "parkfinish.webp",
+      "project": "Park Visits",
+      "href": "/parkvisits/#photo=atlantic&view=answer",
+      "description": "Watch the counters for Grand-Pré and L’Anse aux Meadows over three years. Replay the finish or pick another of 323 close pairs.",
+      "action": "Replay the finish",
+      "alt": "Grand-Pré records 24,249 visits in 2012–13 and L’Anse aux Meadows records 24,248. A three-year timeline shows the gaps on either side.",
+      "title": "Which year did two historic sites finish one visit apart?"
+    },
+    {
+      "id": "jaysseries",
+      "group": "play",
+      "kind": "compare",
+      "image": "jaysseries.webp",
+      "project": "Ballpark Diary",
+      "href": "/ballparkdiary/#seriesgame=jays&view=answer",
+      "description": "Switch from runs to wins in 1992 and 2025. Stop at Game 5, then open any game to see the innings and make a souvenir.",
+      "action": "Play both series",
+      "alt": "Scoreboards show the Toronto Blue Jays winning four games to two in 1992 and losing three games to four in 2025. Thirteen score buttons open the games.",
+      "title": "Did the Jays win the World Series with 17 runs or 34?"
+    },
+    {
+      "id": "glowrace",
+      "group": "sky",
+      "kind": "time",
+      "image": "glowrace.webp",
+      "project": "City Glow",
+      "href": "/cityglow/#lights=toronto&view=answer",
+      "description": "Scrub through 2012–24 and watch the two lines cross. Compare annual light readings for the reporting areas alongside NASA night maps.",
+      "action": "Compare night lights",
+      "alt": "In 2016 Toronto’s mean radiance is 46.46 and Montréal’s is 44.54. A two-line chart shows when the lead changed beside NASA night maps.",
+      "title": "When did Toronto first outshine Montréal?"
+    },
+    {
+      "id": "oilshelf",
+      "group": "health",
+      "kind": "compare",
+      "image": "oilshelf.webp",
+      "project": "Food Lab Ledger",
+      "href": "/foodlabledger/#shelf=olive&view=answer",
+      "description": "Count the bottles by inspection result, open the original sample rows and try five other foods. The targeted tests cannot measure how common an issue is in stores.",
+      "action": "Check the samples",
+      "alt": "A shelf of 85 illustrated bottles marks 28 unsatisfactory and 57 satisfactory assessments from targeted CFIA sampling in 2024–25.",
+      "title": "How many of 85 targeted olive oil samples fell short?"
     }
   ]
 }

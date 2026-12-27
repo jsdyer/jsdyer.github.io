@@ -3687,6 +3687,13 @@
     "tasks": [
       {
         "tool": "ballparkdiary",
+        "preview": "jaysseries",
+        "label": "Did the Jays win the World Series with 17 runs or 34?",
+        "help": "Switch from runs to wins in 1992 and 2025. Stop at Game 5, then open any game to see the innings and make a souvenir.",
+        "selection": "#seriesgame=jays&view=answer"
+      },
+      {
+        "tool": "ballparkdiary",
         "selection": "#rematch=MON198006150.MON198908230&inning=9",
         "label": "Two 1–0 games in Montréal. Which lasted over six hours?",
         "help": "In both games the Dodgers beat the Expos by a single run at Olympic Stadium. Stop at the ninth inning, then jump to the final out. Open either scorecard to print it.",
@@ -3700,7 +3707,8 @@
         "field_note": {
           "slug": "toronto-bike-share-world-series-game-7",
           "label": "Can you spot the last out of Game 7 in Toronto’s bike trips?"
-        }
+        },
+        "selection": "#game=TOR199707020"
       },
       {
         "tool": "midwayatlas",
@@ -3938,9 +3946,17 @@
     "tasks": [
       {
         "tool": "cityglow",
+        "preview": "glowrace",
+        "label": "When did Toronto first outshine Montréal?",
+        "help": "Scrub through 2012–24 and watch the two lines cross. Compare annual light readings for the reporting areas alongside NASA night maps.",
+        "selection": "#lights=toronto&view=answer"
+      },
+      {
+        "tool": "cityglow",
         "label": "How did Langley look from space after dark?",
         "help": "Drag the divider across the Fraser River and compare the two images. In the regional chart, switch between mean and median radiance. The chart covers a larger area and image processing differs between the two maps.",
-        "preview": "cityglow"
+        "preview": "cityglow",
+        "selection": "#city=langley&split=50&a=CAN002014&b=CAN007008&m=0&year=2024"
       },
       {
         "tool": "radarscenes",
@@ -4630,9 +4646,17 @@
       },
       {
         "tool": "foodlabledger",
+        "preview": "oilshelf",
+        "label": "How many of 85 targeted olive oil samples fell short?",
+        "help": "Count the bottles by inspection result, open the original sample rows and try five other foods. The targeted tests cannot measure how common an issue is in stores.",
+        "selection": "#shelf=olive&view=answer"
+      },
+      {
+        "tool": "foodlabledger",
         "label": "What did Canadian labs test for in pasteurized milk cheese?",
         "help": "Choose Cheese and select E. coli count to see the results from April 2024 through March 2025. Select an assessment to inspect its rows. One sample can yield several results, so these counts cannot estimate a shopper’s risk.",
-        "preview": "foodlabledger"
+        "preview": "foodlabledger",
+        "selection": "#food=Pasteurized+Milk+Cheese"
       },
       {
         "tool": "recipemath",
@@ -6712,6 +6736,13 @@
         "label": "Did other markets make up for lower Ontario car exports to the U.S.?",
         "help": "Compare passenger vehicle exports for January through October 2026 with the same months of 2025. Look at the dollar change by destination before attributing it to tariffs.",
         "selection": "?province=ON&product=hs8703&mode=ytd&month=202610&baseline=2025#shift"
+      },
+      {
+        "tool": "parkvisits",
+        "preview": "parkfinish",
+        "label": "Which year did two historic sites finish one visit apart?",
+        "help": "Watch the counters for Grand-Pré and L’Anse aux Meadows over three years. Replay the finish or pick another of 323 close pairs.",
+        "selection": "#photo=atlantic&view=answer"
       }
     ],
     "experiences": [
@@ -7709,6 +7740,81 @@
           "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=768&app=rpm",
           "link": "Compare both dates in Chart Time Machine"
         }
+      },
+      {
+        "tool": "parkvisits",
+        "label": "When did Grand-Pré and L’Anse aux Meadows finish just one visit apart?",
+        "selection": "#photo=atlantic&view=answer",
+        "help": "Parks Canada counted 24,249 visits at Grand-Pré and 24,248 at L’Anse aux Meadows. In the fiscal years on either side, the gaps were over 3,000 visits.",
+        "round": {
+          "category": "Photo finish",
+          "choices": [
+            "2011–12",
+            "2012–13",
+            "2013–14"
+          ],
+          "answer": 1,
+          "source": "Parks Canada · National historic sites · Recorded visits by fiscal year",
+          "download": "Attendance CSV",
+          "url": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv",
+          "link": "Replay the finish in Park Visits"
+        }
+      },
+      {
+        "tool": "ballparkdiary",
+        "label": "The Blue Jays scored 17 runs in one World Series and 34 in another. Which did they win?",
+        "selection": "#seriesgame=jays&view=answer",
+        "help": "Toronto won 4–2 in 1992 despite being outscored 20–17. In 2025 the Jays outscored Los Angeles 34–26 and lost 3–4. Stop at Game 5 and Toronto leads both series 3–2.",
+        "round": {
+          "category": "World Series",
+          "choices": [
+            "17 runs",
+            "34 runs"
+          ],
+          "answer": 0,
+          "source": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+          "download": "Retrosheet game logs",
+          "url": "https://www.retrosheet.org/gamelogs/index.html",
+          "link": "Step through both World Series"
+        }
+      },
+      {
+        "tool": "cityglow",
+        "label": "In the 2012–24 satellite record, when did Toronto first outshine Montréal?",
+        "selection": "#lights=toronto&view=answer",
+        "help": "Montréal led through 2015. In 2016 Toronto’s average radiance reached 46.46 on the Black Marble scale, ahead of Montréal’s 44.54. Toronto led for the rest of this series.",
+        "round": {
+          "category": "Night lights",
+          "choices": [
+            "2015",
+            "2016",
+            "2017"
+          ],
+          "answer": 1,
+          "source": "World Bank Space2Stats · NASA Black Marble annual mean radiance by reporting area · CC BY 4.0",
+          "download": "Annual light data",
+          "url": "https://datacatalog.worldbank.org/search/dataset/0066940/space2stats-monthly-annual-black-marble-nighttime-lights",
+          "link": "Slide through the years in City Glow"
+        }
+      },
+      {
+        "tool": "foodlabledger",
+        "label": "Of 85 olive oil samples targeted by Canadian inspectors in 2024–25, how many were rated unsatisfactory?",
+        "selection": "#shelf=olive&view=answer",
+        "help": "Inspectors rated 28 of 85 samples unsatisfactory for grade or composition. They selected products for testing, so this fraction cannot tell us how common the issue is across all olive oil sold in Canada.",
+        "round": {
+          "category": "Olive oil",
+          "choices": [
+            "4",
+            "12",
+            "28"
+          ],
+          "answer": 2,
+          "source": "Canadian Food Inspection Agency · Food fraud report, 2024–25 · Targeted olive oil testing",
+          "download": "CFIA results",
+          "url": "https://inspection.canada.ca/en/about-cfia/science-and-research-cfia/our-research-and-publications/food-fraud-report-2025#a6",
+          "link": "See the 85 samples in Food Lab Ledger"
+        }
       }
     ],
     "sets": [
@@ -7724,7 +7830,8 @@
       "Pets & print",
       "Small clues",
       "Big numbers",
-      "Double takes"
+      "Double takes",
+      "Close calls"
     ]
   },
   "make-and-test": {
