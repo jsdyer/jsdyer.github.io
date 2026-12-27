@@ -3693,7 +3693,7 @@
             "oldest_retrieval"
           ],
           "label": "Oldest source retrieved",
-          "value": "2026-12-22",
+          "value": "2026-12-27",
           "count_at": {
             "path": [
               "regions"
@@ -3702,7 +3702,7 @@
             "measure": "sum",
             "field": "segments"
           },
-          "count": 24743
+          "count": 24748
         }
       ],
       "cadence": "Weekly"
@@ -4102,7 +4102,7 @@
             "measure": "sum",
             "field": "count"
           },
-          "value": "2026-12-25",
+          "value": "2026-12-27",
           "count": 2844371
         }
       ],
@@ -4552,7 +4552,7 @@
             "unit": "planning records",
             "measure": "length"
           },
-          "value": "2026-12-25",
+          "value": "2026-12-26",
           "count": 654
         },
         {
@@ -4567,7 +4567,7 @@
             ],
             "unit": "listed permit folders"
           },
-          "value": "2026-12-25",
+          "value": "2026-12-26",
           "count": 2004
         },
         {
@@ -5151,7 +5151,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-26 21:26 UTC",
+          "value": "2026-12-27 02:25 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -5659,7 +5659,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-26",
+          "value": "2026-12-27",
           "count_at": {
             "path": [
               "products"
@@ -5703,7 +5703,7 @@
             "text": "Source refresh failed. The tool kept a dated copy.",
             "review": true
           },
-          "value": "2026-12-26",
+          "value": "2026-12-27",
           "count": 11
         },
         {
@@ -6185,7 +6185,7 @@
             "measure": "length",
             "unit": "episodes"
           },
-          "value": "2026-12-26",
+          "value": "2026-12-27",
           "count": 45
         },
         {
@@ -8577,8 +8577,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-26 20:21 UTC",
-          "count": 2821
+          "value": "2026-12-27 02:24 UTC",
+          "count": 2860
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -8593,7 +8593,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 87880
+          "count": 89024
         }
       ]
     },
@@ -9176,7 +9176,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-27 00:20 UTC"
+          "value": "2026-12-27 00:29 UTC"
         },
         {
           "label": "Data retrieved",
@@ -10170,7 +10170,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-26 22:52 UTC"
+          "value": "2026-12-27 02:51 UTC"
         },
         {
           "label": "Major settlement coverage through",
@@ -13173,8 +13173,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-26 22:01 UTC",
-          "count": 58349
+          "value": "2026-12-27 03:02 UTC",
+          "count": 58703
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -13183,7 +13183,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-26 21:51 UTC"
+          "value": "2026-12-27 02:52 UTC"
         },
         {
           "label": "Edmonton and Winnipeg bus performance checked",
@@ -13209,7 +13209,7 @@
             "checked"
           ],
           "precision": "minute",
-          "value": "2026-12-26 21:51 UTC"
+          "value": "2026-12-27 02:52 UTC"
         },
         {
           "label": "Halifax bus network forecasts and positions checked",
@@ -13218,7 +13218,7 @@
             "snapshot"
           ],
           "precision": "minute",
-          "value": "2026-12-26 22:01 UTC"
+          "value": "2026-12-27 03:02 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
@@ -13253,8 +13253,8 @@
             ],
             "unit": "matched trips"
           },
-          "value": "2026-12-26 21:51 UTC",
-          "count": 44
+          "value": "2026-12-27 02:52 UTC",
+          "count": 39
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
@@ -13271,8 +13271,8 @@
             ],
             "unit": "matched trips"
           },
-          "value": "2026-12-26 21:51 UTC",
-          "count": 3
+          "value": "2026-12-27 02:52 UTC",
+          "count": 1
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/stockholm.json",
@@ -13299,7 +13299,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-26 21:51 UTC"
+          "value": "2026-12-27 02:52 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13309,7 +13309,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-26 21:51 UTC"
+          "value": "2026-12-27 02:52 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13319,7 +13319,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-26 21:51 UTC"
+          "value": "2026-12-27 02:52 UTC"
         },
         {
           "label": "VIA Rail reports checked",
@@ -13464,8 +13464,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-26 22:10 UTC",
-          "count": 1862
+          "value": "2026-12-27 02:36 UTC",
+          "count": 1875
         }
       ]
     },
@@ -13525,8 +13525,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-26 22:21 UTC",
-          "count": 1089
+          "value": "2026-12-27 02:13 UTC",
+          "count": 1092
         }
       ]
     },
@@ -14115,8 +14115,8 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-26 22:27 UTC",
-          "count": 30
+          "value": "2026-12-27 03:29 UTC",
+          "count": 29
         },
         {
           "label": "Return trips checked",
@@ -14349,7 +14349,7 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-26 22:06 UTC",
+          "value": "2026-12-27 02:31 UTC",
           "count": 615
         }
       ]
@@ -14927,7 +14927,7 @@
             "unit": "cases"
           },
           "precision": "minute",
-          "value": "2026-12-26 21:50 UTC",
+          "value": "2026-12-26 23:40 UTC",
           "count": 5
         }
       ]
@@ -14994,7 +14994,7 @@
             "checked"
           ],
           "precision": "minute",
-          "value": "2026-12-26 11:41 UTC"
+          "value": "2026-12-27 03:09 UTC"
         }
       ]
     },
@@ -16573,8 +16573,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-26 21:58 UTC",
-          "count": 354
+          "value": "2026-12-27 02:25 UTC",
+          "count": 355
         },
         {
           "label": "Manitoba capture",
@@ -16593,7 +16593,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-26 21:58 UTC",
+          "value": "2026-12-27 02:25 UTC",
           "count": 73
         },
         {
@@ -16613,8 +16613,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-26 21:58 UTC",
-          "count": 82
+          "value": "2026-12-27 02:25 UTC",
+          "count": 81
         },
         {
           "label": "Alberta capture",
@@ -16633,7 +16633,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-26 21:58 UTC",
+          "value": "2026-12-27 02:25 UTC",
           "count": 75
         },
         {
@@ -16653,7 +16653,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-26 21:58 UTC",
+          "value": "2026-12-27 02:25 UTC",
           "count": 90
         },
         {
@@ -16663,7 +16663,7 @@
           ],
           "label": "Washington border and route readings checked",
           "precision": "minute",
-          "value": "2026-12-26 21:58 UTC"
+          "value": "2026-12-27 02:25 UTC"
         }
       ]
     },
@@ -16890,7 +16890,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-26 22:49 UTC",
+          "value": "2026-12-27 02:49 UTC",
           "count": 1816
         }
       ]
@@ -16966,8 +16966,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-26 21:51 UTC",
-          "count": 3341
+          "value": "2026-12-27 02:22 UTC",
+          "count": 3361
         }
       ]
     },
@@ -17051,8 +17051,8 @@
             "unit": "grouped objects"
           },
           "precision": "minute",
-          "value": "2026-12-26 22:40 UTC",
-          "count": 32846
+          "value": "2026-12-26 23:58 UTC",
+          "count": 32843
         }
       ]
     },
@@ -17119,8 +17119,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-26 22:49 UTC",
-          "count": 26072
+          "value": "2026-12-27 02:49 UTC",
+          "count": 26229
         }
       ]
     },
@@ -17986,8 +17986,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-26 22:49 UTC",
-          "count": 869
+          "value": "2026-12-27 02:38 UTC",
+          "count": 686
         },
         {
           "label": "Network",
@@ -17995,7 +17995,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-26"
+          "value": "2026-12-27"
         }
       ]
     },
@@ -18104,7 +18104,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-26 22:06 UTC",
+          "value": "2026-12-27 02:31 UTC",
           "count": 8
         }
       ]
@@ -18372,7 +18372,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-26 22:51 UTC",
+          "value": "2026-12-27 02:50 UTC",
           "count": 1037
         },
         {
@@ -19224,7 +19224,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-26 22:06 UTC",
+          "value": "2026-12-27 03:07 UTC",
           "count": 230
         },
         {
@@ -20488,7 +20488,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-25 01:41 UTC"
+          "value": "2026-12-26 23:39 UTC"
         },
         {
           "label": "Canadian Wikipedia chart",
@@ -20676,7 +20676,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-26 22:20 UTC",
+          "value": "2026-12-27 02:43 UTC",
           "count": 158
         }
       ]
@@ -22360,7 +22360,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
+      "note": "Compare retail sales of names starting with Toronto and Vancouver. In the December 6, 2026 NameBio capture, the counts are nearly tied at 23 and 22. Remove the highest sale in each row to see what one US$140,000 sale does to the Toronto average. These words describe the names, not the buyers’ locations. Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
     },
     "use_cases": [
       {
@@ -22593,7 +22593,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Find similar places to compare either place with its three closest matches by employer locations or July population. Select a peer to compare the two directly. Per-resident rates require a matching population year and boundary. Locations without employees appear separately for whole provinces and territories. Pick a June or December edition back to June 2020. The coverage table links each original publication. One statistical establishment can span several locations. Keep custom establishment counts separate from these location totals. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Choose Share ratio (first ÷ second) to find industries that stand out in the first place. Swap places to reverse the comparison. Change the minimum size in the rankings to include smaller communities."
+      "note": "Rimouski and Georgina each had 77 restaurant and takeout locations with employees in June 2026. How many had just one to four employees? Select a row to see all eight size ranges. Try Another tie to find a new pair with the same location count. Enter your own communities and industry to compare the local shares. Similar places finds peers by employer locations or July population. Per-resident rates require a matching year and boundary. Locations without employees appear separately at provincial and territorial level. Choose a June or December edition back to June 2020. Compare places within one edition because boundaries and industry definitions change."
     },
     "use_cases": [
       {
@@ -23768,8 +23768,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-26 21:53 UTC",
-          "count": 487
+          "value": "2026-12-27 02:54 UTC",
+          "count": 492
         },
         {
           "label": "PEI gauge archive",
@@ -23880,8 +23880,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-26 21:53 UTC",
-          "count": 380
+          "value": "2026-12-27 02:54 UTC",
+          "count": 384
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -30576,7 +30576,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-26 22:34 UTC",
+          "value": "2026-12-27 03:04 UTC",
           "count": 327
         },
         {
@@ -30592,7 +30592,7 @@
             "unit": "periods with multiple editions"
           },
           "precision": "minute",
-          "value": "2026-12-26 22:34 UTC",
+          "value": "2026-12-27 03:04 UTC",
           "count": 4266
         },
         {
@@ -30624,7 +30624,7 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-26 22:34 UTC",
+          "value": "2026-12-27 03:04 UTC",
           "count": 1211
         }
       ]
@@ -30778,7 +30778,7 @@
             "unit": "publication changes"
           },
           "precision": "minute",
-          "value": "2026-12-26 21:58 UTC",
+          "value": "2026-12-27 03:02 UTC",
           "count": 6
         },
         {
@@ -30805,7 +30805,7 @@
           ],
           "precision": "minute",
           "allow_unknown": true,
-          "value": "2026-12-26 21:58 UTC"
+          "value": "2026-12-27 03:02 UTC"
         }
       ]
     },
@@ -31518,8 +31518,8 @@
             ],
             "unit": "matched outages in the latest sample"
           },
-          "value": "2026-12-26 22:20 UTC",
-          "count": 36
+          "value": "2026-12-27 03:21 UTC",
+          "count": 10
         }
       ]
     },
@@ -36530,7 +36530,7 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-26"
+          "value": "2026-12-27"
         }
       ]
     },
