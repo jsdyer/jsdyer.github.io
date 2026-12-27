@@ -19,6 +19,30 @@
   },
   "cards": [
     {
+      "id": "second-beach",
+      "group": "travel",
+      "kind": "time",
+      "href": "/dockdiary/?day=second-beach&from=10&to=15&show=bikes#replay",
+      "image": "second-beach.webp",
+      "project": "Dock Diary · Stanley Park",
+      "title": "Which end of Second Beach had more bikes on Christmas Day?",
+      "description": "The south station had four times as many bikes as the north at the morning check. By mid-afternoon the north had six times as many. Change the times or look at return spaces.",
+      "action": "Replay Christmas Day",
+      "alt": "Second Beach in Vancouver, December 25, 2026. The north station went from 3 to 18 available bikes and the south from 12 to 3 between the 10:52 and 15:49 checks."
+    },
+    {
+      "id": "blaine-switch",
+      "group": "travel",
+      "kind": "time",
+      "href": "/borderpulse/?replay=blaine&at=2000#replay",
+      "image": "blaine-switch.webp",
+      "project": "Border Pulse · Blaine",
+      "title": "Which line was shorter on the way into Canada?",
+      "description": "At 7:40 p.m. on December 18, Peace Arch had a 40-minute longer wait. Twenty minutes later, it was 45 minutes shorter. Pick a time to compare the reported waits near Blaine.",
+      "action": "Replay the hour",
+      "alt": "Three pairs of Canada-bound wait times on December 18, 2026. At 20:00 Peace Arch shows 15 minutes and Pacific Highway 60."
+    },
+    {
       "id": "onemoreminute",
       "group": "travel",
       "kind": "time",
@@ -77,6 +101,18 @@
       "description": "Compare simulated meter readings with other nights matched by Toronto Pearson lows. Spot a 300-watt jump and send it to the appliance calculator.",
       "action": "Check the overnight draw",
       "alt": "Paired bars show the rise at 2 a.m. for mornings at home and away. The example uses 9.57 kWh while away."
+    },
+    {
+      "id": "city-domains",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/domainalmanac/?first=Toronto&second=Vancouver&place=start#word-prices",
+      "image": "city-domains.webp",
+      "project": "Domain Market Almanac · Canadian names",
+      "title": "How much did one sale change the average for Toronto domains?",
+      "description": "Names starting with Toronto and Vancouver had almost the same number of retail sales in this sample. Remove the top sale for each word, then try hockey and maple.",
+      "action": "Take out the top sales",
+      "alt": "NameBio retail sample saved December 6, 2026. Names starting with Toronto averaged US$8,551.39 across 23 sales. Vancouver averaged US$1,855.91 across 22."
     },
     {
       "id": "same-dial",
@@ -427,6 +463,18 @@
       "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
     },
     {
+      "id": "restaurant-tie",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/mainstreetcensus/?edition=33101176&industry=7225&a=2410043&b=3519070#teams",
+      "image": "restaurant-tie.webp",
+      "project": "Main Street Census · Restaurants",
+      "title": "Both places had 77 restaurant locations. What did the tie hide?",
+      "description": "Count locations with just one to four employees in Rimouski, Québec and Georgina, Ontario. Each window represents a restaurant or takeout location with employees. Try another tie.",
+      "action": "Count the windows",
+      "alt": "In June 2026, 6 of 77 locations in Rimouski and 30 of 77 in Georgina had one to four employees."
+    },
+    {
       "id": "mounties",
       "group": "public-records",
       "kind": "compare",
@@ -773,6 +821,18 @@
       "description": "Try the tree clues on a 300 m stretch in Fort Langley. Narrow the search from 30 to 10 metres to see which tree records remain near the trail.",
       "action": "Open the trail card",
       "alt": "A field checklist gives clues for pine, spruce, western redcedar and katsura beside a count of 47 nearby tree records."
+    },
+    {
+      "id": "overnight-care",
+      "group": "health",
+      "kind": "compare",
+      "href": "/carecompass/?shift=overnight",
+      "image": "overnight-care.webp",
+      "project": "Care Compass · Ontario",
+      "title": "How many licences list overnight child care?",
+      "description": "Switch between overnight and weekend care. Open the Ontario licence records behind either bar. Home child care agencies list their offices. Call to check the care location and openings.",
+      "action": "See the licences",
+      "alt": "Ontario, October 31, 2026. Of 107 active licences listing overnight care, 89 belong to home child care agencies and 18 to centres."
     },
     {
       "id": "carecompass-overlap",

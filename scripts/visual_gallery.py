@@ -20,6 +20,21 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'blaine-switch': ('Canada Border Services Agency, <a href="https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv">border wait times</a>, '
+                      'Canada-bound travellers at Peace Arch and Pacific Highway, December 18, 2026. '
+                      '<a href="/borderpulse/data/observations.json">Saved reports</a>. ' + OGL_CANADA),
+    'city-domains': ('Sales statistics courtesy of <a href="https://namebio.com/">NameBio</a>. Reported retail sales of US$100 or more '
+                     'in the <a href="/domainalmanac/domainsales/">December 6, 2026 edition</a>. Keywords at the start of a name across extensions.'),
+    'overnight-care': ('Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. '
+                       'Government of Ontario, <a href="https://data.ontario.ca/dataset/licensed-child-care-facilities-in-ontario">Licensed Child Care Facilities in Ontario</a>, '
+                       'October 31, 2026. Active licences listing overnight care by provider type.'),
+    'second-beach': ('Vancouver Mobi via <a href="https://citybik.es/">CityBikes</a>, '
+                     '<a href="/dockdiary/days/second-beach.json">saved station readings</a> at Second Beach North and South, December 25, 2026. '
+                     'Availability at two checks, in local time.'),
+    'restaurant-tie': ('Adapted from Statistics Canada, Canadian Business Counts, with employees, '
+                       '<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601">Table 33-10-1176-01</a>, June 2026. '
+                       'NAICS 7225, subdivisions 2410043 and 3519070, one to four employees and total with employees. '
+                       '<a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.'),
     'eatons-parcel': ('Declared lengths from Internet Archive torrent metadata for the <a href="https://archive.org/details/eatons190700eatouoft">1907 Eaton’s catalogue</a> '
                       '(Toronto Public Library, Toronto Reference Library) and <a href="https://archive.org/details/anneofgreengable00mont_11">Anne of Green Gables</a> '
                       '(Fisher, University of Toronto). The percentages describe the packing list.'),

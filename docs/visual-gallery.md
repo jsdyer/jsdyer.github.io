@@ -4,6 +4,18 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## First comparisons on the tool pages
+
+Use the gallery links and reduced motion. Wait for both the data and the local fonts. Capture the entire component, including the controls. Check the edition and refresh credits when updating an image.
+
+| Card | Viewport width | Component | Check before saving |
+| --- | ---: | --- | --- |
+| blaine-switch | 1300 | `#replay` | December 18, 2026. Select 20:00, with 15 and 60 minutes. |
+| city-domains | 850 | `#word-prices` | Names starting with Toronto and Vancouver. Include all 23 and 22 sales. |
+| overnight-care | 1360 | `#shift-card` | October 31, 2026. Select Overnight and verify 89 agencies and 18 centres. |
+| second-beach | 1200 | `#replay` | December 25, 2026. Check the 10:52 and 15:49 columns, with bikes selected. |
+| restaurant-tie | 1280 | `#teams` | June 2026. Wait for Another tie and the completed rows of 77 windows. |
+
 ## Five ways into the records
 
 Use the exact selections in the gallery data, reduced motion and the full populated controls. Check the source credits when recapturing these panels.

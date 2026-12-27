@@ -383,6 +383,13 @@
       },
       {
         "tool": "domainalmanac",
+        "selection": "?first=Toronto&second=Vancouver&place=start#word-prices",
+        "label": "How much did one sale change the average for Toronto domains?",
+        "help": "Names starting with Toronto and Vancouver had almost the same number of retail sales in this sample. Remove the top sale for each word, then try hockey and maple.",
+        "preview": "city-domains"
+      },
+      {
+        "tool": "domainalmanac",
         "record": "tld-ca",
         "label": "How many .ca domain sales were reported?",
         "help": "See NameBio’s reported sale count and dollar volume for the past year, then compare another extension in the same time window."
@@ -1083,6 +1090,13 @@
       },
       {
         "tool": "dockdiary",
+        "selection": "?day=second-beach&from=10&to=15&show=bikes#replay",
+        "label": "Which end of Second Beach had more bikes on Christmas Day?",
+        "help": "The south station had four times as many bikes as the north at the morning check. By mid-afternoon the north had six times as many. Change the times or look at return spaces.",
+        "preview": "second-beach"
+      },
+      {
+        "tool": "dockdiary",
         "record": "vancouver",
         "label": "When did my Vancouver bike-share station have a bike or a space to return one?",
         "help": "Open a station to see the times it was observed. A saved count can help you compare patterns before checking the operator for current availability."
@@ -1413,6 +1427,13 @@
       },
       {
         "tool": "mainstreetcensus",
+        "selection": "?edition=33101176&industry=7225&a=2410043&b=3519070#teams",
+        "label": "Both places had 77 restaurant locations. What did the tie hide?",
+        "help": "Count locations with just one to four employees in Rimouski, Québec and Georgina, Ontario. Each window represents a restaurant or takeout location with employees. Try another tie.",
+        "preview": "restaurant-tie"
+      },
+      {
+        "tool": "mainstreetcensus",
         "record": "langley-restaurant-locations",
         "label": "How many restaurant locations are in each Langley?",
         "help": "Compare employer locations in Langley City and the Township of Langley for the same industry and edition. The municipal boundaries identify different places."
@@ -1585,6 +1606,13 @@
         "label": "Which skills could you take to another job?",
         "help": "Compare web development and network administration. Move the cutoff to see which skills matter most in both. O*NET ratings describe US occupations. Canadian hiring requirements can differ.",
         "preview": "skilloverlap"
+      },
+      {
+        "tool": "carecompass",
+        "selection": "?shift=overnight",
+        "label": "How many licences list overnight child care?",
+        "help": "Switch between overnight and weekend care. Open the Ontario licence records behind either bar. Home child care agencies list their offices. Call to check the care location and openings.",
+        "preview": "overnight-care"
       },
       {
         "tool": "carecompass",
@@ -4350,6 +4378,13 @@
           "slug": "aklavik-ice-road-daylight",
           "label": "Two 140-day winters on the Aklavik ice road, 286 hours of daylight apart"
         }
+      },
+      {
+        "tool": "borderpulse",
+        "selection": "?replay=blaine&at=2000#replay",
+        "label": "Which line was shorter on the way into Canada?",
+        "help": "At 7:40 p.m. on December 18, Peace Arch had a 40-minute longer wait. Twenty minutes later, it was 45 minutes shorter. Pick a time to compare the reported waits near Blaine.",
+        "preview": "blaine-switch"
       },
       {
         "tool": "borderpulse",
