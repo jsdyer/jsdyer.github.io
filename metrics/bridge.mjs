@@ -57,6 +57,12 @@ const taskButtons=[
 ].join(',');
 // These IDs have a specific meaning on their own tool only.
 const localButtons=new Map([
+  // Match the state before the tool handles a press. The active tab is a no-op.
+  ['terminalpulse','#pace button:is(#pace-total,#pace-daily)[aria-pressed=false]'],
+  ['carecompass','button[data-shift][aria-controls=shift-bars][aria-pressed=false]'],
+  ['mainstreetcensus','button#try-band'],
+  ['respiratoryseasons','#peak-calendar button:is([data-season-choice],[data-peak])[aria-pressed=false]'],
+  ['postmarkplaces','.counter button[data-step],.counter button[data-send][aria-pressed=false]'],
   ['namewaves','button:is(#widest,#nearest,#to-peak)'],
   ['statusledger','button:is(#export-csv,#export-json)'],
   ['datadrawer','button:is(#remix,#shuffle,#restartStream)']

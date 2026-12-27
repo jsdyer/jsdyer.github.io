@@ -562,6 +562,37 @@ def check_page_views(browser, built):
                 else:
                     tool.click(control)
             assert [e for e in events if e["type"] != "engaged"] == [view, signal], events
+        # Compare only within the relevant tool. Reselecting a tab and
+        # interacting with a toolbar lookalike should never credit an action.
+        for key, group, attrs in [
+            ("terminalpulse", 'id="pace"', 'id="pace-total"'),
+            ("carecompass", '', 'data-shift="overnight" aria-controls="shift-bars"'),
+            ("respiratoryseasons", 'id="peak-calendar"', 'data-season-choice="2024-25"'),
+            ("postmarkplaces", 'class="counter"', 'data-send="20.01"'),
+            ("postmarkplaces", 'class="counter"', 'data-step="1"'),
+            ("mainstreetcensus", '', 'id="try-band"'),
+        ]:
+            landing = origin + "/" + key + "/"
+            fixture = f"""<script defer src="/assets/page-views.js"></script>
+                <main {group}><cc-discovery><button {attrs} aria-pressed="false">Suggestion</button></cc-discovery>
+                <button class="selected" {attrs} aria-pressed="true">Current</button>
+                <button class="compare" {attrs} aria-pressed="false">Change</button></main>"""
+            tool.route(landing, lambda route: route.fulfill(content_type="text/html", body=fixture))
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(landing)
+            assert events == [dict(view, tool=key)], events
+            with tool.expect_response("**/event"):
+                tool.click("cc-discovery button")
+            if "step" not in attrs and key != "mainstreetcensus":
+                tool.click(".selected")
+            assert not any(e["type"] == "tool-action" for e in events)
+            expected = dict(signal, tool=key)
+            with tool.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json == expected):
+                tool.click(".compare")
+            tool.click(".compare")
+            assert [e for e in events if e["type"] != "engaged"] == [dict(view, tool=key), expected], events
+            tool.unroute(landing)
         # An early action waits for the open. Recheck visibility, privacy
         # and the deadline when the server eventually responds.
         for status, change in [(204, ""), (429, ""),
