@@ -77,7 +77,7 @@ def main():
 
     atlas = build(read)
     write("coverage", atlas)
-    local = places(read("localities", "directorydays/data/localities"))
+    local = places(read("localities", "webhistory/directorydays/data/localities"))
     write("folders", local)
     print(len(local["rows"]), "directory labels,", len(atlas["regions"]), "subareas and",
           len(atlas["quotes"]), "price groups")

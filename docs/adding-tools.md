@@ -312,6 +312,12 @@ section IDs when editing, especially the commitments, counting and diagnostics
 links used across tools. FunApps links are ordinary outbound links. Keep game
 assets and scripts on the destination site and verify any new game link there.
 
+When moving a listed tool with a dataset, retain its dataset object and source
+detail under its section ID in `data/merged-datasets.json`. Paths stay relative
+to the moved page. The dataset directory uses the parent from the measurement
+registry. A featured toolbar question may also target the section ID. Supply
+the section label and keep its selection relative to the section.
+
 ### Product totals and optional traffic sections
 
 The listed tool owns the total. Its existing counter covers the main section,

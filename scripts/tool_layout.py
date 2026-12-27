@@ -68,24 +68,28 @@ def related_questions(root, tools, ids, transfers, excluded):
     links = tool_paths.links(root, tools, transfers)
     highlights = root / "data/finder-highlights.json"
     deep_links = {item["href"] for item in json.loads(highlights.read_text())} if highlights.is_file() else set()
+    owners = {t["id"]: t["parent"] for t in unlisted_tools(root, tools) if t.get("parent")}
     cards = {}
     for key, item in cfg["questions"].items():
-        if key not in public:
+        owner = owners.get(key, key)
+        if owner not in public:
             raise ValueError("Unknown or private question target " + key)
-        tool = public[key]
+        tool = public[owner]
         question = item["question"]
         name = item.get("label") or tool.get("brand_name") or tool["title"]
         path = item.get("path", "")
         if not question.endswith("?") or len(question) > 90 or not name.strip():
             raise ValueError("Review discovery wording for " + key)
+        if key in owners:
+            path = key + "/" + path
         # A deep link needs an existing finder highlight or a published catalogue example.
         if path and (path.startswith("/") or ".." in path or "\\" in path or
-                     ("/" + key + "/" + path not in deep_links and
+                     ("/" + owner + "/" + path not in deep_links and
                       path not in {case["path"] for case in tool.get("use_cases", [])})):
             raise ValueError("Unreviewed discovery path for " + key)
-        cards[key] = [ids.index(key), path, name, question]
+        cards[key] = [ids.index(owner), path, name, question]
     for key, target in cfg["featured"].items():
-        if key not in public or target not in cards or key == target:
+        if key not in public or target not in cards or key == owners.get(target, target):
             raise ValueError("Invalid featured tool pairing for " + key)
 
     # Reuse the hand-reviewed paths from the finder. Prefer a direct handoff,
@@ -93,7 +97,7 @@ def related_questions(root, tools, ids, transfers, excluded):
     targets = []
     for key in ids:
         target = cfg["featured"].get(key)
-        if not target or target in excluded:
+        if not target or owners.get(target, target) in excluded:
             edges = links.get(key, {})
             options = (k for k in edges if k in cards and k not in excluded)
             target = max(options, key=edges.get, default=None)

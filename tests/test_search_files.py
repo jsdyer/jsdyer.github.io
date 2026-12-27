@@ -6,7 +6,7 @@ import unittest
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build import render_datasets, source_check_time, write_search_files, write_topics
+from build import section_datasets, render_datasets, source_check_time, write_search_files, write_topics
 from render_guide_previews import card_for, with_card
 
 
@@ -122,6 +122,24 @@ class SearchFilesTests(unittest.TestCase):
         self.assertEqual(source_check_time("29 */6 * * *"), "Daily at 00:29, 06:29, 12:29, 18:29 UTC")
         for unsupported in ("0 36 * * *", "9 8 5 * 3", "0 */0 * * *", "60 * * * *", "31 9 5,32 * *"):
             self.assertIsNone(source_check_time(unsupported))
+
+    def test_retained_dataset_uses_section_directory_and_only_public_aliases(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            source = root / "data/merged-datasets.json"
+            records = [{"id": "old", "parent": "new", "title": "Old · New"}]
+            entry = {"detail": "One edition.", "dataset": {"title": "Edition", "file": "data/all.json", "format": "JSON"}}
+            source.write_text(json.dumps({"old": entry}))
+            page = render_datasets("{{DATASET_ENTRIES}}", section_datasets(root, records))
+            self.assertIn('href="/new/old/data/all.json"', page)
+            self.assertIn('href="/new/old/"', page)
+            with self.assertRaises(ValueError):
+                section_datasets(root, [{"id": "old", "title": "Private"}])
+            entry["dataset"]["file"] = "../private.json"
+            source.write_text(json.dumps({"old": entry}))
+            with self.assertRaises(ValueError):
+                section_datasets(root, records)
 
     def test_multi_file_dataset_links_to_explanatory_download_section(self):
         tools = [{"id": "example", "url": "/example/", "title": "Example",

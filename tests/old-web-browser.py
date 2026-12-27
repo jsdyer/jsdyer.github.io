@@ -27,7 +27,7 @@ def local(route):
     if target.hostname == 'coolcode.ca' and ROOT in path.resolve().parents and path.is_file():
         return route.fulfill(path=path)
     if (target.hostname == 'coolcode.ca' and target.path.endswith('.json')
-            and target.path.count('/') in (2, 3) and not target.query
+            and target.path.count('/') in (2, 3, 4) and not target.query
             and not target.path.startswith(('/api/', '/assets/'))):
         if '..' in Path(relative).parts:
             return route.abort()
@@ -52,6 +52,14 @@ def verify(browser, width):
         page.goto(URL+'#'+fragment)
         expect(page.locator('#hits')).to_contain_text(expected, timeout=12000)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for key, term, parent in [
+        ('mailhistory', 'Gmail', 'webhistory'),
+        ('directorydays', 'Brantford', 'webhistory'),
+        ('tldtimeline', 'shaw', 'domainalmanac'),
+        ('stillplayable', 'Halo', 'internetgraveyard'),
+    ]:
+        page.goto(URL + f'#c={key}&q={term}')
+        expect(page.locator(f'#hits a[href^="/{parent}/{key}/#"]').first).to_be_visible(timeout=12000)
     page.click('#reset')
     page.select_option('#caStart', '2002')
     page.click('#caOpen button')

@@ -81,6 +81,7 @@ def check_sampler(browser, base):
                          'firstonline': '/householdrewind/firstonline/',
                          'cordcutbench': '/subscriptionaudit/cordcutbench/',
                          'browserwars': '/webhistory/browserwars/',
+                         'libraryperks': '/libraryworkbench/libraryperks/',
                          'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool

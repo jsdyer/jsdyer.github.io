@@ -29,7 +29,7 @@ The checked-in files live in [assets/old-web/data](../assets/old-web/data/). A l
 
 ### 2015 locality folders
 
-The [DMOZ contributors’ 2015 RDF edition](https://archive.org/details/dmoz-rdf-20150327) is marked [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). DMOZ contributors created the directory. [Directory Days](https://coolcode.ca/directorydays/) grouped categories, removed page addresses and descriptions, normalized hostnames and counted placements and distinct hosts. The March 22 content dump was archived March 27. This extract retains locality labels, folder paths and the two totals. Several placements can point to one host. A folder records where editors filed a link. The server, publisher or visitor could be elsewhere.
+The [DMOZ contributors’ 2015 RDF edition](https://archive.org/details/dmoz-rdf-20150327) is marked [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). DMOZ contributors created the directory. [Directory Days](https://coolcode.ca/webhistory/directorydays/) grouped categories, removed page addresses and descriptions, normalized hostnames and counted placements and distinct hosts. The March 22 content dump was archived March 27. This extract retains locality labels, folder paths and the two totals. Several placements can point to one host. A folder records where editors filed a link. The server, publisher or visitor could be elsewhere.
 
 ### 2016–2025 coverage and prices
 

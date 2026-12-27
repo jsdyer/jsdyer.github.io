@@ -1312,18 +1312,16 @@
   ],
   "Revisit the services of the early web": [
     "internetgraveyard",
-    "mailhistory",
     "webhistory",
     "freenet-echo"
   ],
   "Follow a service after a shutdown": [
     "internetgraveyard",
-    "stillplayable",
     "streaminghistory",
     "brandtrail"
   ],
   "Check what survives on an older console": [
-    "stillplayable",
+    "internetgraveyard",
     "analogbench",
     "achievementatlas"
   ],
@@ -1334,7 +1332,6 @@
     "planetpapers"
   ],
   "Explore a library’s digital collection": [
-    "libraryperks",
     "libraryworkbench",
     "bookgraveyard"
   ],
@@ -1362,7 +1359,7 @@
   ],
   "Revisit a dial-up connection": [
     "sharewareshelf",
-    "mailhistory",
+    "webhistory",
     "householdrewind",
     "freenet-echo"
   ],
@@ -1371,7 +1368,7 @@
     "internetgraveyard",
     "householdrewind",
     "bbsatlas",
-    "directorydays"
+    "webhistory"
   ],
   "Explore the desktop web": [
     "webhistory",
@@ -1466,9 +1463,8 @@
     "paperchequetrail"
   ],
   "Browse the web before search took over": [
-    "directorydays",
-    "tldtimeline",
     "webhistory",
+    "domainalmanac",
     "internetgraveyard"
   ],
   "Remember the software on a dial-up PC": [
@@ -1481,9 +1477,8 @@
     "slowweb"
   ],
   "Follow a domain from the root to the directory": [
-    "tldtimeline",
-    "directorydays",
     "domainalmanac",
+    "webhistory",
     "domain-biography"
   ],
   "Follow the path from a log to an export market": [

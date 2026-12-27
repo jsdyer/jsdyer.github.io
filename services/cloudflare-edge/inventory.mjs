@@ -544,6 +544,7 @@ export const mergedRoots=new Set([
   "/datasetexplorer/opendatagraveyard",
   "/directory/doctorcompass",
   "/domainalmanac/domainsales",
+  "/domainalmanac/tldtimeline",
   "/donairafterdark/clamcounter",
   "/edge-map/colocheck",
   "/ferrycountss/ferrywindow",
@@ -552,6 +553,8 @@ export const mergedRoots=new Set([
   "/headlinevault/oldnews-oddities",
   "/householdrewind/firstonline",
   "/internetbills/plancost",
+  "/internetgraveyard/stillplayable",
+  "/libraryworkbench/libraryperks",
   "/mapeditions/torontofireplates",
   "/photolab/printproof",
   "/priceatlas/mealreceipt",
@@ -564,6 +567,8 @@ export const mergedRoots=new Set([
   "/tariffbench/applianceplate",
   "/telecompulse/lastpayphone",
   "/webhistory/browserwars",
+  "/webhistory/directorydays",
+  "/webhistory/mailhistory",
   "/webhistory/pluginera"
 ]);
 

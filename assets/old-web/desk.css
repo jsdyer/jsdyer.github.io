@@ -151,8 +151,10 @@ footer{padding:26px 0 60px;border-top:var(--line);margin-top:36px}
 }
 @media(max-width:420px){.ribbon>span{display:none}.ribbon nav{width:100%;justify-content:space-between}}
 @media(max-width:381px){
- #search{grid-template-columns:1fr}
- #search label:nth-child(2){order:0}
+ #search{grid-template-columns:minmax(0,1fr) 84px}
+ #search :is(input,select){min-width:0;padding-inline:6px}
+ .intro{padding-block:12px}
+ .ribbon{padding-block:6px}
 
  nav{gap:10px}
 }

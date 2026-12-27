@@ -166,5 +166,35 @@
     "title": "Ferry Window · Ferry Counts",
     "parent": "ferrycountss",
     "source": "https://github.com/jsdyer/ferrywindow"
+  },
+  {
+    "id": "mailhistory",
+    "title": "Mail History · Web History",
+    "parent": "webhistory",
+    "source": "https://github.com/jsdyer/mailhistory"
+  },
+  {
+    "id": "directorydays",
+    "title": "Directory Days · Web History",
+    "parent": "webhistory",
+    "source": "https://github.com/jsdyer/directorydays"
+  },
+  {
+    "id": "tldtimeline",
+    "title": "TLD Timeline · Domain Market Almanac",
+    "parent": "domainalmanac",
+    "source": "https://github.com/jsdyer/tldtimeline"
+  },
+  {
+    "id": "libraryperks",
+    "title": "Library Perks · Library Workbench",
+    "parent": "libraryworkbench",
+    "source": "https://github.com/jsdyer/libraryperks"
+  },
+  {
+    "id": "stillplayable",
+    "title": "Still Playable? · Internet Graveyard",
+    "parent": "internetgraveyard",
+    "source": "https://github.com/jsdyer/stillplayable"
   }
 ]

@@ -7633,7 +7633,7 @@
   {
     "id": "libraryworkbench",
     "title": "Library Workbench",
-    "description": "Replay Edmonton book holds, explore Toronto branch visits and borrowing, compare 3D printing costs or plan a Vancouver tape transfer.",
+    "description": "Find library card perks, estimate 3D printing costs, plan a tape transfer or explore Toronto branch visits and Edmonton book holds.",
     "category": "places",
     "tags": [
       "libraries",
@@ -7653,7 +7653,22 @@
       "Edmonton Public Library",
       "book holds",
       "reading lists",
-      "library queues"
+      "library queues",
+      "Library Perks",
+      "library cards",
+      "digital resources",
+      "Kanopy",
+      "genealogy",
+      "streaming",
+      "libraryperks",
+      "Canada",
+      "PressReader",
+      "Libby",
+      "courses",
+      "auto repair",
+      "library quiz",
+      "recipes",
+      "jazz"
     ],
     "icon": "library-big",
     "url": "/libraryworkbench/",
@@ -7662,7 +7677,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Library guides, provincial surveys and Toronto branch data support comparisons. Edmonton’s 2015–2021 lists show popular books by holds.",
+      "detail": "Canadian library guides cover card perks and equipment. Surveys, Toronto branch counts and Edmonton’s 2015–2021 holds show library use.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7699,7 +7714,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population. In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system. At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates."
+      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population. In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system. At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates. Try a four-ticket film in Library Perks. The December 2026 guides give Toronto four whole films and Vancouver two from a full monthly Kanopy allowance."
     },
     "task_label": "Library 3D Printing and Tape Transfer Planner",
     "use_cases": [
@@ -7718,6 +7733,10 @@
       {
         "path": "edmonton-holds/",
         "title": "What were Edmonton library users waiting to read?"
+      },
+      {
+        "title": "Who can read old B.C. newspapers online?",
+        "path": "libraryperks/"
       }
     ],
     "result_directory": {
@@ -22344,7 +22363,7 @@
   {
     "id": "domainalmanac",
     "title": "Domain Market Almanac",
-    "description": "Compare reported domain sales by extension or keyword. Check retail prices, earlier figures and the impact of one high sale.",
+    "description": "Compare reported domain sales by extension or keyword. Check the effect of one big sale and trace when domain endings appeared or retired.",
     "category": "money",
     "tags": [
       "domain names",
@@ -22366,7 +22385,19 @@
       "retail sales",
       "Toronto vs Vancouver",
       "domain keywords",
-      "hockey"
+      "hockey",
+      "TLD Timeline",
+      "IANA",
+      "domain history",
+      "retired extensions",
+      "tldtimeline",
+      "Domain history",
+      "DNS",
+      "domain extensions",
+      "ccTLD",
+      "new gTLD",
+      ".ca",
+      "early Internet"
     ],
     "icon": "chart-candlestick",
     "url": "/domainalmanac/",
@@ -22375,8 +22406,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures.",
-      "cadence": "Daily extension totals, separately reviewed keywords and fees",
+      "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures. TLD Timeline uses dated IANA and ICANN records.",
+      "cadence": "Daily extension totals, separately reviewed keywords, fees and registry history",
       "probes": [
         {
           "label": "NameBio totals checked",
@@ -22419,7 +22450,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Which city name averaged more in domain sales? Toronto led at the start of a name in the December 6, 2026 NameBio sample. Choose **Show endings** to see Vancouver take the lead on just four sales. Remove each word’s top sale or try two words of your own. The city names describe the domains. Buyers could live anywhere. Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
+      "note": "Which city name averaged more in domain sales? Toronto led at the start of a name in the December 6, 2026 NameBio sample. Choose **Show endings** to see Vancouver take the lead on just four sales. Remove each word’s top sale or try two words of your own. The city names describe the domains. Buyers could live anywhere. Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average. Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably. Choose **TLD Timeline** to compare the registry dates of .ca and .com, then follow the sales link to compare their all-time reported sales totals. Open **Retired endings** to see the 3,031 days between delegation of .shaw and IANA’s revocation report."
     },
     "use_cases": [
       {
@@ -22445,6 +22476,10 @@
       {
         "title": "Domain sales containing Canada",
         "path": "domainsales/records/canada/"
+      },
+      {
+        "title": "Compare Top-Level Domain Dates and Explore the Expansion of DNS",
+        "path": "tldtimeline/"
       }
     ]
   },
@@ -32135,7 +32170,7 @@
   {
     "id": "webhistory",
     "title": "Web History",
-    "description": "Compare page sizes and browser support over time. Try dial-up speeds, play Browser Wars or find when HTML5 overtook Flash in an archive of games.",
+    "description": "Compare web page sizes over time. Test a dial-up connection, try an old inbox or search the 2015 web directory.",
     "category": "explorers",
     "tags": [
       "web history",
@@ -32192,7 +32227,27 @@
       "Newgrounds",
       "Kongregate",
       "Internet history",
-      "browser plug-ins"
+      "browser plug-ins",
+      "Mail History",
+      "webmail",
+      "Hotmail",
+      "Gmail",
+      "email storage",
+      "Directory Days",
+      "DMOZ",
+      "Open Directory Project",
+      "Tranco",
+      "website directories",
+      "Canadian places",
+      "mailhistory",
+      "email",
+      "storage",
+      "attachments",
+      "internet history",
+      "directorydays",
+      "historical domains",
+      "Angelfire",
+      ".ca"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/webhistory/",
@@ -32201,7 +32256,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026.",
+      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026. Mail History uses dated provider announcements. Directory Days compares the March 2015 DMOZ directory with the December 2026 Tranco top million.",
       "cadence": "Historical edition",
       "probes": [
         {
@@ -32229,7 +32284,7 @@
     "sync_manifest": true,
     "task_label": "Explore how the web grew at different connection speeds",
     "readme": {
-      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. The sample of sites changes over time."
+      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time."
     },
     "use_cases": [
       {
@@ -32239,6 +32294,14 @@
       {
         "title": "Compare Flash, Java and HTML5 Titles in the Flashpoint Archive",
         "path": "pluginera/"
+      },
+      {
+        "title": "Compare Historic Webmail Storage and Attachment Limits",
+        "path": "mailhistory/"
+      },
+      {
+        "title": "Find a Website in the 2015 DMOZ Directory and Compare Categories",
+        "path": "directorydays/"
       }
     ]
   },
@@ -35596,11 +35659,22 @@
     }
   },
   {
-    "id": "stillplayable",
-    "title": "Still Playable?",
-    "description": "Check one game or a whole list. Compare editions, retired online features and offline options after a shutdown or delisting.",
+    "id": "internetgraveyard",
+    "title": "Internet Graveyard",
+    "description": "Find out what happened to a website, app or game. Check which features survived a shutdown and compare game editions.",
     "category": "media",
     "tags": [
+      "internet history",
+      "websites",
+      "shutdowns",
+      "redirects",
+      "social media",
+      "software",
+      "archives",
+      "Skype",
+      "Google Reader",
+      "Still Playable?",
+      "stillplayable",
       "game servers",
       "offline games",
       "console",
@@ -35612,42 +35686,6 @@
       "shutdown",
       "Unreal Tournament"
     ],
-    "icon": "gamepad-2",
-    "url": "/stillplayable/",
-    "source": "https://github.com/jsdyer/stillplayable",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected service changes by platform, feature and date from official game publisher notices."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare Forza Horizon 4 and Anthem. The former’s delisting notice preserved play for owners. The latter required an online connection even for solo sessions. Search LAN for legacy local multiplayer examples. Try UT 2004 vs Alpha to see why an edition matters. Epic allowed offline play for one edition and retired the other entirely. Copy the comparison link to reopen both records."
-    },
-    "task_label": "Check What Still Works After Game Servers Close",
-    "dataset": {
-      "title": "Video game service changes and documented play options by edition and platform",
-      "file": "data/games.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "internetgraveyard",
-    "title": "Internet Graveyard",
-    "description": "Find out what happened to an old website or app. Trace shutdowns, redirects and surviving features back to the original notices.",
-    "category": "media",
-    "tags": [
-      "internet history",
-      "websites",
-      "shutdowns",
-      "redirects",
-      "social media",
-      "software",
-      "archives",
-      "Skype",
-      "Google Reader"
-    ],
     "icon": "scan-search",
     "url": "/internetgraveyard/",
     "source": "https://github.com/jsdyer/internetgraveyard",
@@ -35655,18 +35693,24 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Selected service changes from dated first-party notices and public archives. Each record identifies the affected feature, scope and date precision."
+      "detail": "Dated service notices, public archives and game publisher records document closures, migrations and remaining play options by edition."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Mixer to see why a redirect to Facebook Gaming did not automatically move creator accounts. Compare it with Skype, which offered a move to Teams, or Typekit, which became Adobe Fonts. Select a year to inspect matching records and open the original notices."
+      "note": "Open Mixer to see why a redirect to Facebook Gaming did not automatically move creator accounts. Compare it with Skype, which offered a move to Teams, or Typekit, which became Adobe Fonts. Select a year to inspect matching records and open the original notices. Check **Xbox 360 Store**, then open **Halo Wars** in Still Playable? to see why the store closure and a change to multiplayer had different dates. Compare game editions or paste a list of titles to check together."
     },
     "task_label": "Find Out What Happened to an Old Website or App",
     "dataset": {
       "title": "Website and app closures, redirects, renames and migration options",
       "file": "data/services.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Check What Still Works After Game Servers Close",
+        "path": "stillplayable/"
+      }
+    ]
   },
   {
     "id": "streaminghistory",
@@ -35734,81 +35778,6 @@
     "dataset": {
       "title": "Volunteer computing research projects, results and pulsar rotation rates",
       "file": "results.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "libraryperks",
-    "title": "Library Perks",
-    "description": "Find repair diagrams, music, family records and films with a Canadian library card. Play five rounds, check access rules or compare film tickets.",
-    "category": "places",
-    "tags": [
-      "libraries",
-      "library cards",
-      "Canada",
-      "digital resources",
-      "Kanopy",
-      "PressReader",
-      "Libby",
-      "courses",
-      "genealogy",
-      "streaming",
-      "auto repair",
-      "library quiz",
-      "recipes",
-      "jazz"
-    ],
-    "icon": "library-big",
-    "url": "/libraryperks/",
-    "source": "https://github.com/jsdyer/libraryperks",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected digital services and access conditions from Canadian public library websites. Checked December 23–24, 2026. Availability can change."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Pick a library and an activity or press Surprise me. Try Fix a car for repair diagrams or Read the news for old B.C. photos and ads. The five-round quiz asks which perks you can use from home. Save favourites and open See saved to export the list. Try Kanopy and change the ticket cost to four. A 16-ticket allowance covers four titles at that price, while a 10-ticket allowance covers two with two tickets left. The calculator leaves conflicting and missing limits out of the arithmetic. Check the actual cost on each title. In Directory, search Langley to find Fraser Valley, then look for Auto Repair Source or BC Historical Newspapers. Compare Ancestry to see which libraries require a visit. Use the official source beside each listing to check current access."
-    },
-    "task_label": "Who can read old B.C. newspapers online?",
-    "dataset": {
-      "title": "Digital resources and access conditions at selected Canadian public libraries",
-      "file": "data/resources.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "mailhistory",
-    "title": "Mail History",
-    "description": "Compare historic webmail quotas, estimate how many messages would fit and check the attachment limits providers announced.",
-    "category": "media",
-    "tags": [
-      "webmail",
-      "Gmail",
-      "Hotmail",
-      "email",
-      "storage",
-      "attachments",
-      "internet history"
-    ],
-    "icon": "mail",
-    "url": "/mailhistory/",
-    "source": "https://github.com/jsdyer/mailhistory",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected historical limits from dated webmail provider announcements. Storage estimates use decimal units, with separate labels for paid and shared space."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare the 2 MB implied by Microsoft's free Hotmail upgrade announcement with Gmail's 1,000 MB preview in 2004. Change the assumed size of a message to see how many whole messages each empty inbox could hold. The shared Gmail pool also lets you reserve space for files and photos. Use the attachment checker separately. A mailbox quota describes stored mail, while a provider can set different limits for sending an attachment or receiving an entire message. Each dated entry links to the provider's original announcement."
-    },
-    "task_label": "Compare Historic Webmail Storage and Attachment Limits",
-    "dataset": {
-      "title": "Historical mailbox quotas, shared storage and attachment limits from provider notices",
-      "file": "quotas.json",
       "format": "JSON"
     }
   },
@@ -37179,42 +37148,6 @@
     }
   },
   {
-    "id": "directorydays",
-    "title": "Directory Days",
-    "description": "Find a site in the 2015 web directory, compare branches with a later domain ranking or see where .ca beat .com in Canada.",
-    "category": "media",
-    "tags": [
-      "DMOZ",
-      "Open Directory Project",
-      "website directories",
-      "historical domains",
-      "Tranco",
-      "Internet history",
-      "Angelfire",
-      "Canadian places",
-      ".ca"
-    ],
-    "icon": "folder-search",
-    "url": "/directorydays/",
-    "source": "https://github.com/jsdyer/directorydays",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "March 2015 DMOZ listings and Canadian place counts with exact hostname matches in Tranco’s December 23, 2026 top million."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "In Canadian places, open Brantford. Its 2015 folder had 129 .ca listings and 128 .com listings. Switch to distinct hostnames and .com wins 125 to 99. Turn on the filter for places where the lead changes to find two more examples with at least 100 listings."
-    },
-    "task_label": "Find a Website in the 2015 DMOZ Directory and Compare Categories",
-    "dataset": {
-      "title": "DMOZ branch counts and matching hostnames in Tranco N4ZGW",
-      "file": "data/directory.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "skinparade",
     "title": "Skin Parade",
     "description": "Explore Winamp skins by archive date, compare two title searches and save a playlist of designs to revisit.",
@@ -37245,43 +37178,6 @@
     "dataset": {
       "title": "Winamp skin titles, archive dates and selected colour counts",
       "file": "data/skins.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "tldtimeline",
-    "title": "TLD Timeline",
-    "description": "Compare .ca and .com, replay the rollout of new domain endings and see which ones retired, from .shaw to .intel.",
-    "category": "media",
-    "tags": [
-      "Domain history",
-      "TLDs",
-      "DNS",
-      "ICANN",
-      "IANA",
-      "domain extensions",
-      "ccTLD",
-      "new gTLD",
-      ".ca",
-      "early Internet"
-    ],
-    "icon": "network",
-    "url": "/tldtimeline/",
-    "source": "https://github.com/jsdyer/tldtimeline",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "IANA root records, selected WHOIS creation dates and change reports alongside ICANN delegation dates for the 2012 expansion round."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare .quebec and .xyz, delegated 56 days apart. Then open Retired endings and pick .shaw. Of the 340 endings delegated in 2016, 77 had retired by December 24, 2026. Try .rogers or .fido to see two that stayed active."
-    },
-    "task_label": "Compare Top-Level Domain Dates and Explore the Expansion of DNS",
-    "dataset": {
-      "title": "IANA domain endings and change reports with ICANN delegation dates",
-      "file": "data/2026-12-24.json",
       "format": "JSON"
     }
   },

@@ -91,7 +91,9 @@ class SharedLayout(unittest.TestCase):
     def test_public_questions_are_reviewed_and_private_catalogue_tools_are_excluded(self):
         tools = json.loads((ROOT / "data/tools.json").read_text())
         ids = sorted(t["id"] for t in tools if t["access"] == "browser")
-        featured = json.loads((ROOT / "data/tool-questions.json").read_text())["featured"]
+        cfg = json.loads((ROOT / "data/tool-questions.json").read_text())
+        featured = cfg["featured"]
+        owners = {r["id"]: r["parent"] for r in json.loads((ROOT / "data/unlisted-tools.json").read_text()) if r.get("parent")}
         transfers = connections.handoffs(ROOT, tools)
         links = tool_paths.links(ROOT, tools, transfers)
         indices, cards = related_questions(ROOT, tools, ids, transfers, [])
@@ -110,7 +112,7 @@ class SharedLayout(unittest.TestCase):
             target = ids[index]
             self.assertNotIn(target, NO_COUNTER | {key})
             if key in featured:
-                self.assertEqual(target, featured[key])
+                self.assertEqual(target, owners.get(featured[key], featured[key]))
             else:
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
@@ -126,12 +128,12 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["snowcourses"], "/weatherarchive/climate/matches/")
         self.assertEqual(destinations["tide-and-dark"], "/sunledger/")
         self.assertEqual(destinations["highwayframe"], "/borderpulse/")
-        self.assertEqual(destinations["directorydays"], "/domainalmanac/")
+        self.assertEqual(cfg["features"]["directorydays"], "domainalmanac")
         self.assertEqual(destinations["measurebench"], "/torrentlens/")
         self.assertEqual(destinations["spectrum-explorer"], "/spectrumatlas/examples/langley/")
         self.assertIn("/importtrail/records/hs-090111/?from=2023&to=2024&origin=Brazil#compare", destinations.values())
         self.assertEqual(destinations["postmarkplaces"], "/collectorcatalogue/stampshelf/#post=100&view=play")
-        self.assertEqual(destinations["domainalmanac"], "/directorydays/#place=Ontario/Brantford")
+        self.assertEqual(destinations["domainalmanac"], "/webhistory/directorydays/#place=Ontario/Brantford")
         self.assertEqual(destinations["businessbench"], "/businesssurvival/starting-employees/")
         self.assertEqual(destinations["robotwatch"], "/radarscope/")
         self.assertEqual(destinations["planetpapers"], "/eclipseatlas/#race=canada&view=play")

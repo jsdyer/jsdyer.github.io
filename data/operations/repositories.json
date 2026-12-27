@@ -1682,12 +1682,6 @@
     ]
   },
   {
-    "repo": "jsdyer/directorydays",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/disasterdiary",
     "branch": "main",
     "workflows": [],
@@ -3462,12 +3456,6 @@
     ]
   },
   {
-    "repo": "jsdyer/libraryperks",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/libraryworkbench",
     "branch": "main",
     "workflows": [
@@ -3638,12 +3626,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/mailhistory",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/mailpath",
@@ -6222,12 +6204,6 @@
     ]
   },
   {
-    "repo": "jsdyer/stillplayable",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/stormtracks",
     "branch": "main",
     "workflows": [
@@ -6549,12 +6525,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/tldtimeline",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/torrentlens",

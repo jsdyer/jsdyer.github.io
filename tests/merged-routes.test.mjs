@@ -33,6 +33,11 @@ const expected = {
   pluginera: 'webhistory',
   tapechange: 'formatshift',
   ferrywindow: 'ferrycountss',
+  mailhistory: 'webhistory',
+  directorydays: 'webhistory',
+  tldtimeline: 'domainalmanac',
+  libraryperks: 'libraryworkbench',
+  stillplayable: 'internetgraveyard',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-27T05:21:33+00:00",
+  "checked_at": "2026-12-27T19:19:22+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 516,
+  "catalogue_tools": 511,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 507,
+  "listed_source_repositories": 502,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -635,6 +635,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "directorydays",
+      "status": "merged",
+      "reason": "Published by webhistory under /webhistory/directorydays/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
       "repo": "doctorcompass",
       "status": "merged",
       "reason": "Published by jsdyer.github.io under /directory/doctorcompass/. Retain the original repository and measurement history.",
@@ -717,6 +723,18 @@
       "status": "merged",
       "reason": "Published by telecompulse under /telecompulse/lastpayphone/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "libraryperks",
+      "status": "merged",
+      "reason": "Published by libraryworkbench under /libraryworkbench/libraryperks/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
+      "repo": "mailhistory",
+      "status": "merged",
+      "reason": "Published by webhistory under /webhistory/mailhistory/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
     },
     {
       "repo": "mealreceipt",
@@ -803,6 +821,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "stillplayable",
+      "status": "merged",
+      "reason": "Published by internetgraveyard under /internetgraveyard/stillplayable/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
       "repo": "superapp-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -812,6 +836,12 @@
       "repo": "tapechange",
       "status": "merged",
       "reason": "Published by formatshift under /formatshift/tapechange/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-27"
+    },
+    {
+      "repo": "tldtimeline",
+      "status": "merged",
+      "reason": "Published by domainalmanac under /domainalmanac/tldtimeline/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-27"
     },
     {

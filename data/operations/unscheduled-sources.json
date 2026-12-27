@@ -135,10 +135,6 @@
     "status": "edition",
     "reason": "Two archived Statistics Canada tables end in 2007. Review geographic and audience coverage and format labels before adding other series."
   },
-  "directorydays": {
-    "status": "edition",
-    "reason": "Fixed March 2015 DMOZ edition compared with a named December 2026 Tranco list. The comparison must use the same hostname rules."
-  },
   "disasterdiary": {
     "status": "edition",
     "reason": "The 2022 Canadian Disaster Database workbook has a merged event and a reversed date. Review row identity, coverage and dates before replacing this historical edition."
@@ -222,14 +218,6 @@
   "labelcompare": {
     "status": "live",
     "reason": "Open Food Facts lookups and optional NutriGraphAPI checks run on demand. Starter labels are dated examples. Receipt history stays local."
-  },
-  "libraryperks": {
-    "status": "curated",
-    "reason": "Eligibility and limits are selected from local library pages. Conflicting terms require a manual check before comparison."
-  },
-  "mailhistory": {
-    "status": "curated",
-    "reason": "Each historical plan needs a dated source and an interpretation of the storage units, sharing rules and attachment limits."
   },
   "mapeditions": {
     "status": "edition",
@@ -403,10 +391,6 @@
     "status": "live",
     "reason": "The station directory is a reviewed Environment and Climate Change Canada reference. Current observations are requested on demand. The offline example has no scheduled refresh."
   },
-  "stillplayable": {
-    "status": "curated",
-    "reason": "Publisher notices need separate checks for the edition, platform, retained features and effective date."
-  },
   "streamatlas": {
     "status": "live",
     "reason": "The Radio Browser directory is searched live. A dated collection supplies starting stations."
@@ -430,10 +414,6 @@
   "tidedial": {
     "status": "live",
     "reason": "The dial requests Canadian Hydrographic Service predictions on demand. Saved plans cover fixed demonstration windows and stop at their final turn."
-  },
-  "tldtimeline": {
-    "status": "edition",
-    "reason": "Fixed IANA and ICANN comparison. Delegations, WHOIS records and retirements use separate date definitions and require review."
   },
   "townheritage": {
     "status": "curated",

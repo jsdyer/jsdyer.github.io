@@ -1,5 +1,6 @@
 {
   "features": {
+    "directorydays": "domainalmanac",
     "doctorcompass": "waitatlas",
     "noticegarage": "carbench",
     "applianceplate": "carbench",
@@ -18,7 +19,6 @@
     "collectorcatalogue": "postmarkplaces",
     "waitatlas": "respiratoryseasons",
     "highwayframe": "borderpulse",
-    "directorydays": "domainalmanac",
     "measurebench": "torrentlens",
     "recallradar": "foodlabledger",
     "eclipseatlas": "cityglow",
@@ -64,7 +64,7 @@
     "parkvisits": {"question": "Which year were Grand-Pré and L’Anse aux Meadows one visit apart?", "path": "#photo=atlantic&view=play"},
     "eclipseatlas": {"question": "Which Canadian city gets two total solar eclipses between 2027 and 2100?", "path": "#race=canada&view=play"},
     "collectorcatalogue": {"question": "Which envelope listed more stamp varieties in 1892, 97¢ or $1?", "path": "stampshelf/#post=100&view=play", "label": "Stamp Shelf"},
-    "directorydays": {"question": "Did .ca or .com win in Brantford’s 2015 web directory?", "path": "#place=Ontario/Brantford"},
+    "directorydays": {"label": "Directory Days", "question": "Did .ca or .com win in Brantford’s 2015 web directory?", "path": "#place=Ontario/Brantford"},
     "businesssurvival": {"question": "How many firms that started with 1–4 employees lasted five years?", "path": "starting-employees/"},
     "robotwatch": {"question": "Why flag 442 views in eight minutes?", "path": "cases/2026-12-24-planetpapers-1/"},
     "radarscope": {"question": "Do Canada, the US and the UK see peak web traffic at the same hour?"},

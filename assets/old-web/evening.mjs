@@ -156,7 +156,7 @@ function trace(){
     const [path,links,hosts]=t.folder
     cards.push(box(strong('Directory Days · '+data.extra.date),
       p('DMOZ filed '+count(links)+' links on '+count(hosts)+' distinct hostnames in this locality folder. A website could be hosted elsewhere.'),
-      a('/directorydays/#place='+encodeURIComponent(path),'Open the directory →')))
+      a('/webhistory/directorydays/#place='+encodeURIComponent(path),'Open the directory →')))
   }
   if(t.coverage.length){
     const areaName={large:'Large urban centre',medium:'Medium centre',small:'Small centre',rural:'Rural'}

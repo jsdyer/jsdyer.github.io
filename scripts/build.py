@@ -73,6 +73,31 @@ def manifest_slug(tool):
     return slug
 
 
+def validate_dataset(tid, dataset):
+    require(isinstance(dataset, dict) and {"title"} <= set(dataset) <= {"title", "file", "format", "section"}
+            and all(nonempty(value) for value in dataset.values()), f"{tid}: invalid dataset entry")
+    require(("file" in dataset) == ("format" in dataset), f"{tid}: dataset file and format must be supplied together")
+    require("section" not in dataset or SLUG.fullmatch(dataset["section"]), f"{tid}: invalid dataset section")
+    require("file" not in dataset or re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+", dataset["file"]),
+            f"{tid}: dataset file must be a relative download inside the project")
+
+
+def section_datasets(root, unlisted):
+    """Keep a public download discoverable when its tool becomes a section."""
+    path = root / "data/merged-datasets.json"
+    if not path.is_file():
+        return []
+    sections = {item["id"]: item for item in unlisted if item.get("parent")}
+    rows = []
+    for key, entry in json.loads(path.read_text()).items():
+        require(key in sections and nonempty(entry.get("detail")), f"Unknown or incomplete dataset section {key}")
+        validate_dataset(key, entry.get("dataset"))
+        row = sections[key]
+        rows.append(dict(title=row["title"], url=f'/{row["parent"]}/{key}/',
+                         data_info={"detail": entry["detail"]}, dataset=entry["dataset"]))
+    return rows
+
+
 def validate(categories, tools, root=ROOT):
     require(isinstance(categories, list) and categories, "categories.json must contain a nonempty array")
     require(isinstance(tools, list) and tools, "tools.json must contain a nonempty array")
@@ -144,13 +169,9 @@ def validate(categories, tools, root=ROOT):
                         f"{tid}: invalid additional result paths")
         if "dataset" in tool:
             dataset = tool["dataset"]
-            require(tool["access"] == "browser" and tool["hosting"] in {"local", "project"}
-                    and isinstance(dataset, dict) and {"title"} <= set(dataset) <= {"title", "file", "format", "section"}
-                    and all(nonempty(value) for value in dataset.values()), f"{tid}: invalid dataset entry")
-            require(("file" in dataset) == ("format" in dataset), f"{tid}: dataset file and format must be supplied together")
-            require("section" not in dataset or SLUG.fullmatch(dataset["section"]), f"{tid}: invalid dataset section")
-            require("file" not in dataset or re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+", dataset["file"]),
-                    f"{tid}: dataset file must be a relative download inside the project")
+            require(tool["access"] == "browser" and tool["hosting"] in {"local", "project"},
+                    f"{tid}: invalid dataset entry")
+            validate_dataset(tid, dataset)
         guide = tool["readme"]
         require(isinstance(guide, dict) and set(guide) <= {"note", "lead"} and nonempty(guide.get("note"))
                 and ("lead" not in guide or nonempty(guide["lead"])), f"{tid}: import a practical note from the tool README")
@@ -684,6 +705,13 @@ def write_topics(stage, tools, root):
         if slug == "what-happened-to-old-websites":
             layout = (root / "templates/old-web.html").read_text(encoding="utf-8")
             names = {key: by_id[key]["title"] for key in sorted(participants)}
+            # Keep the original labels in search results, filters and saved clippings.
+            for entry in unlisted_tools(root, tools):
+                parent = entry.get("parent")
+                if parent in participants and any(
+                        item["tool"] == parent and item.get("example") == entry["id"] + "/"
+                        for item in topic["tasks"]):
+                    names[entry["id"]] = entry["title"].removesuffix(" · " + names[parent])
             safe_names = json.dumps(names, ensure_ascii=False).replace("<", "\\u003c")
             layout = layout.replace("{{TOOL_NAMES}}", safe_names).replace("{{QUESTION_COUNT}}", str(len(entries)))
         if slug == "canadian-data-quiz":
@@ -922,7 +950,7 @@ def build(root=ROOT):
             (stage / "sources/registry.json").write_text(json.dumps(source_registry(tools), ensure_ascii=False), encoding="utf-8")
         (stage / "datasets").mkdir()
         dataset_template = (root / "templates/datasets.html").read_text(encoding="utf-8")
-        (stage / "datasets/index.html").write_text(render_datasets(dataset_template, tools), encoding="utf-8")
+        (stage / "datasets/index.html").write_text(render_datasets(dataset_template, tools + section_datasets(root, unlisted)), encoding="utf-8")
         result_sections = []
         for category in categories:
             groups = []

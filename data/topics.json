@@ -3335,16 +3335,18 @@
         "selection": "#board=1997&code=613"
       },
       {
-        "tool": "directorydays",
+        "tool": "webhistory",
         "label": "Did .ca or .com win in Brantford?",
         "help": "In March 2015, .ca led by one directory listing. Count distinct hostnames instead and .com wins by 26. Look for repeated hosts, then try Langley or Halifax.",
-        "selection": "#places"
+        "selection": "#places",
+        "example": "directorydays/"
       },
       {
-        "tool": "tldtimeline",
+        "tool": "domainalmanac",
         "label": "What happened to .shaw?",
         "help": "Follow .shaw from its 2016 delegation to the 2024 revocation report. Of 340 endings delegated in 2016, 77 were retired by the end of this snapshot. Compare .rogers and .fido.",
-        "selection": "#view=retired&ending=shaw&edition=2026-12-24"
+        "selection": "#view=retired&ending=shaw&edition=2026-12-24",
+        "example": "tldtimeline/"
       },
       {
         "tool": "sharewareshelf",
@@ -3359,16 +3361,18 @@
         "selection": "#a=area604&b=area902&from=1995&to=1999"
       },
       {
-        "tool": "directorydays",
+        "tool": "webhistory",
         "label": "What did the web directory list under Vancouver and Halifax?",
         "help": "Compare two city folders from March 2015. Explore a topic or look up a hostname to see where else editors filed it.",
-        "selection": "#branch=6418&compare=6984"
+        "selection": "#branch=6418&compare=6984",
+        "example": "directorydays/"
       },
       {
-        "tool": "tldtimeline",
+        "tool": "domainalmanac",
         "label": "When did .ca appear in the domain records?",
         "help": "Open the 1987 entry for .ca and compare it with .com. Check which event each source dates.",
-        "selection": "#left=ca&right=com&year=1987&view=wave"
+        "selection": "#left=ca&right=com&year=1987&view=wave",
+        "example": "tldtimeline/"
       }
     ],
     "experiences": [
@@ -5625,17 +5629,19 @@
         "preview": "libraryworkbench"
       },
       {
-        "tool": "libraryperks",
+        "tool": "libraryworkbench",
         "label": "Who can read old B.C. newspapers online?",
         "help": "Start with ads and photos from the archives. Try repair diagrams, jazz or family history, save your favourites and guess which perks need a branch visit.",
         "selection": "#perk=fraser-valley--bchistory",
-        "preview": "libraryperks"
+        "preview": "libraryperks",
+        "example": "libraryperks/"
       },
       {
-        "tool": "libraryperks",
+        "tool": "libraryworkbench",
         "label": "How many movies can you watch with your library card?",
         "help": "Set a Kanopy film to four tickets. Compare allowances, check the tickets left over and follow a library’s own link. Look for a warning where two pages give different limits.",
-        "selection": "#service=kanopy"
+        "selection": "#service=kanopy",
+        "example": "libraryperks/"
       }
     ],
     "experiences": [
@@ -6284,10 +6290,11 @@
         "preview": "last-floppy"
       },
       {
-        "tool": "directorydays",
+        "tool": "webhistory",
         "label": "Did .ca or .com win in Brantford?",
         "help": "In March 2015, .ca led by one directory listing. Count distinct hostnames instead and .com wins by 26. Look for repeated hosts, then try Langley or Halifax.",
-        "selection": "#places"
+        "selection": "#places",
+        "example": "directorydays/"
       },
       {
         "tool": "webhistory",
@@ -6304,10 +6311,11 @@
         "preview": "winamp-day"
       },
       {
-        "tool": "tldtimeline",
+        "tool": "domainalmanac",
         "label": "What happened to .shaw?",
         "help": "Follow .shaw from its 2016 delegation to the 2024 revocation report. Of 340 endings delegated in 2016, 77 were retired by the end of this snapshot. Compare .rogers and .fido.",
-        "selection": "#view=retired&ending=shaw&edition=2026-12-24"
+        "selection": "#view=retired&ending=shaw&edition=2026-12-24",
+        "example": "tldtimeline/"
       },
       {
         "tool": "sharewareshelf",
@@ -6323,11 +6331,12 @@
         "preview": "bbsatlas"
       },
       {
-        "tool": "directorydays",
+        "tool": "webhistory",
         "label": "Where did editors file the web’s video game sites?",
         "help": "Explore 22,595 video game listings. Compare their hosts with Computers, then look up angelfire.com to see how many categories shared one hostname.",
         "selection": "#branch=2988&compare=1356",
-        "preview": "directorydays"
+        "preview": "directorydays",
+        "example": "directorydays/"
       },
       {
         "tool": "skinparade",
@@ -6345,11 +6354,12 @@
         "example": "pluginera/"
       },
       {
-        "tool": "tldtimeline",
+        "tool": "domainalmanac",
         "label": "Which arrived first, .quebec or .xyz?",
         "help": "ICANN lists the two delegations 56 days apart. Explore the other endings from April 2014, then try .ca and .com to compare older records.",
         "selection": "#left=quebec&right=xyz&month=2014-04",
-        "preview": "tldtimeline"
+        "preview": "tldtimeline",
+        "example": "tldtimeline/"
       },
       {
         "tool": "sharewareshelf",
@@ -6416,18 +6426,20 @@
         "preview": "internetgraveyard"
       },
       {
-        "tool": "mailhistory",
+        "tool": "webhistory",
         "label": "How much more mail could Gmail hold than Hotmail in 2004?",
         "help": "Compare the 2 MB Hotmail allowance inferred from its upgrade with Gmail’s 1,000 MB preview. Change the message size to estimate how many messages would fit. Check the attachment limit separately.",
         "selection": "#compare=hot-before,gmail-launch",
-        "preview": "mailhistory"
+        "preview": "mailhistory",
+        "example": "mailhistory/"
       },
       {
-        "tool": "stillplayable",
+        "tool": "internetgraveyard",
         "label": "Can you still play Unreal Tournament offline?",
         "help": "Compare the 2004 edition with the alpha. Check which version kept offline play and which one shut down completely. Then try another title to separate a missing store listing from a lost game mode.",
         "selection": "#record=unreal-tournament-2004&vs=unreal-tournament-alpha",
-        "preview": "stillplayable"
+        "preview": "stillplayable",
+        "example": "stillplayable/"
       },
       {
         "tool": "streaminghistory",
@@ -6456,10 +6468,11 @@
         "selection": "#record=geocities&vs=netscape"
       },
       {
-        "tool": "mailhistory",
+        "tool": "webhistory",
         "label": "How many scanned photos could you keep in a free inbox?",
         "help": "Try one scan per email in a 1997 Yahoo mailbox and in Hotmail before its 2004 upgrade. Change the file size and see how much space the email encoding takes.",
-        "selection": "#compare=yahoo-launch,hot-before&scene=roll"
+        "selection": "#compare=yahoo-launch,hot-before&scene=roll",
+        "example": "mailhistory/"
       },
       {
         "tool": "streaminghistory",
@@ -6468,10 +6481,11 @@
         "selection": "#launch-gaps"
       },
       {
-        "tool": "stillplayable",
+        "tool": "internetgraveyard",
         "label": "Could you play MAG offline after its servers closed?",
         "help": "See which games Sony specifically lists as having no offline mode. Check several games at once to compare your own shelf. The names you enter stay in your browser.",
-        "selection": "#record=sony-ps3-mag"
+        "selection": "#record=sony-ps3-mag",
+        "example": "stillplayable/"
       },
       {
         "tool": "usenetatlas",
@@ -7063,7 +7077,7 @@
         }
       },
       {
-        "tool": "libraryperks",
+        "tool": "libraryworkbench",
         "label": "Outside B.C., where can you still open BC Historical Newspapers through Fraser Valley’s library guide?",
         "selection": "#perk=fraser-valley--bchistory",
         "help": "Anyone in British Columbia or Yukon can log in through the guide on a computer or mobile device. You can search old ads, news stories and pictures across more than 125 years.",
@@ -7079,7 +7093,8 @@
           "download": "Access instructions",
           "url": "https://www.fvrl.bc.ca/bc-historical-newspapers",
           "link": "Browse unexpected benefits in Library Perks"
-        }
+        },
+        "example": "libraryperks/"
       },
       {
         "tool": "sameflight",

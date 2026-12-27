@@ -1,0 +1,42 @@
+{
+  "mailhistory": {
+    "dataset": {
+      "title": "Historical mailbox quotas, shared storage and attachment limits from provider notices",
+      "file": "quotas.json",
+      "format": "JSON"
+    },
+    "detail": "Selected historical limits from dated webmail provider announcements. Storage estimates use decimal units, with separate labels for paid and shared space."
+  },
+  "directorydays": {
+    "dataset": {
+      "title": "DMOZ branch counts and matching hostnames in Tranco N4ZGW",
+      "file": "data/directory.json",
+      "format": "JSON"
+    },
+    "detail": "March 2015 DMOZ listings and Canadian place counts with exact hostname matches in Tranco’s December 23, 2026 top million."
+  },
+  "tldtimeline": {
+    "dataset": {
+      "title": "IANA domain endings and change reports with ICANN delegation dates",
+      "file": "data/2026-12-24.json",
+      "format": "JSON"
+    },
+    "detail": "IANA root records, selected WHOIS creation dates and change reports alongside ICANN delegation dates for the 2012 expansion round."
+  },
+  "libraryperks": {
+    "dataset": {
+      "title": "Digital resources and access conditions at selected Canadian public libraries",
+      "file": "data/resources.json",
+      "format": "JSON"
+    },
+    "detail": "Selected digital services and access conditions from Canadian public library websites. Checked December 23–24, 2026. Availability can change."
+  },
+  "stillplayable": {
+    "dataset": {
+      "title": "Video game service changes and documented play options by edition and platform",
+      "file": "data/games.json",
+      "format": "JSON"
+    },
+    "detail": "Selected service changes by platform, feature and date from official game publisher notices."
+  }
+}
