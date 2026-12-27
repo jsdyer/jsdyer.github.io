@@ -1,0 +1,84 @@
+/* The search report uses the signed-in desk's paper and ink colours. */
+#search-console { --sc-line:#cedbd4; --sc-muted:#456256; --sc-ink:#164d40; --sc-loss:#993c20; font-variant-numeric:tabular-nums }
+#search-console :is(h3,h4,p,label,ol) { margin:0 }
+#search-console h3 { letter-spacing:-.02em; font-size:1.2rem }
+#search-console h4 { font-size:1rem }
+#search-console :is(button,select,input) { font-size:.94rem; min-height:2.6rem }
+#search-console button:hover:not(:disabled) { text-decoration:underline; text-underline-offset:.16em }
+#sc-head,.sc-plot-head,.sc-rank-head,#sc-release,.sc-legend,.sc-axis { display:flex; gap:.4rem .9rem; align-items:center; flex-wrap:wrap; justify-content:space-between }
+#sc-head { border-top:1px solid var(--sc-line); padding-top:1rem }
+#search-console .sc-help,#sc-status,.sc-info,.sc-foot,#sc-period small,.sc-legend,.sc-axis { color:var(--sc-muted); font-size:.87rem }
+#sc-status { padding-top:.25rem }
+.sc-form { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.67fr) minmax(0,1fr) minmax(0,1.5fr); margin:1rem 0; gap:.6rem }
+.sc-form:has([hidden]) { grid-template-columns:minmax(0,1.2fr) minmax(0,.67fr) minmax(0,2.5fr) }
+.sc-form label,.sc-rank-head label { font-size:.87rem }
+.sc-form select { display:block; width:100%; margin-top:.16rem }
+#sc-release { background:#f8f1df; border-left:.25rem solid #ba7827; border-radius:.28rem; padding:.2rem .8rem; font-size:.89rem; gap:.2rem .75rem }
+#sc-release span { flex:1 1 15rem }
+#search-console .sc-link { padding:.25rem 0; border:0; background:none; font-weight:650; color:var(--sc-ink); text-decoration:underline; text-underline-offset:.24em }
+#search-console #sc-period { padding:1rem 0 .65rem; font-size:.96rem; max-width:none }
+#sc-period small { display:block }
+#sc-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem }
+#sc-metrics button { display:flex; flex-direction:column; align-items:start; text-align:left; background:white; border:1px solid #aebfb5; color:#1a3930; padding:.75rem .85rem; line-height:1.3 }
+#sc-metrics button[aria-pressed=true] { border-color:#176052; box-shadow:inset 0 0 0 1px #176052; background:#edf7f2 }
+#sc-metrics button>span:first-child { font-weight:600 }
+#sc-metrics b { display:block; font-size:clamp(1.35rem,3.3vw,1.85rem); margin:.2rem 0; letter-spacing:-.035em }
+.sc-was { display:block; margin-top:auto; font-size:.86rem; color:var(--sc-muted) }
+#search-console :is(.sc-negative,.sc-warning) { color:var(--sc-loss) }
+#search-console .sc-positive { color:#006752 }
+#sc-plot { background:#f6f9f6; border:1px solid var(--sc-line); border-radius:.45rem; padding:.85rem 1rem; margin:.75rem 0 .95rem }
+.sc-plot-head { margin-bottom:.75rem }
+.sc-plot-head output { font-size:.94rem; font-weight:650; margin-left:auto; color:var(--sc-ink) }
+.sc-chart { position:relative; padding-left:3.8rem }
+.sc-chart svg { display:block; width:100%; height:9.5rem; cursor:crosshair; overflow:visible }
+.sc-chart small { position:absolute; left:0; color:var(--sc-muted); font-size:.8rem; max-width:3.6rem }
+.sc-scale-top { top:0 }
+.sc-scale-bottom { bottom:0 }
+#sc-plot input[type=range] { padding:0; margin:.15rem 0 0 3.8rem; width:calc(100% - 3.8rem); display:block; accent-color:#125c4d; min-height:1.5rem; border:0; background:none; cursor:pointer }
+.sc-axis { margin-left:3.8rem }
+.sc-legend { justify-content:center; margin-top:.2rem }
+.sc-legend span::before { content:""; display:inline-block; width:.72rem; height:.72rem; border-radius:2px; margin-right:.35rem }
+.sc-earlier::before { background:#c3d0bc }
+.sc-later::before { background:#6ac6b8 }
+.sc-launch::before { border-left:2px dashed #a24d1d }
+.sc-rank-head label { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem }
+#search-console #sc-detail { margin:.35rem 0 .9rem; max-width:none }
+.sc-grids { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem }
+.sc-grids>div { border:1px solid var(--sc-line); padding:.8rem; border-radius:.45rem; background:white; scroll-margin:1rem }
+.sc-grids input { width:100%; margin:.5rem 0 .35rem }
+#search-console .sc-grids ol { list-style:none; margin-top:.5rem; padding:0 }
+.sc-grids li { border-top:1px solid var(--sc-line) }
+.sc-grids li button { position:relative; display:grid; gap:.05rem .55rem; align-items:center; grid-template-columns:minmax(0,1fr) auto; text-align:left; width:100%; padding:.55rem .3rem .68rem; background:transparent; color:var(--sc-ink); border:0; border-radius:0; line-height:1.4; overflow-wrap:anywhere }
+.sc-grids li button:is(:hover,[aria-pressed=true]) { background:#edf7f2 }
+.sc-grids li button strong { grid-area:1/2/3/3; text-align:right }
+.sc-item { font-weight:650 }
+.sc-pair { grid-column:1; font-size:.87rem; color:var(--sc-muted) }
+.sc-bar { position:absolute; height:3px; bottom:0; left:0; border-radius:4px }
+.sc-loss { background:#d38870 }
+.sc-gain { background:#48a288 }
+#sc-detail .sc-link { min-height:1.6rem; font-size:inherit; padding:0 }
+#search-console .sc-info { margin:.9rem 0 0; border-top:1px solid var(--sc-line); padding-top:.8rem }
+#search-console .sc-info p { margin-top:.6rem; max-width:none }
+.sc-foot { margin-top:.7rem }
+@media(max-width:53rem) {
+  #search-console .sc-form,#sc-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .sc-form:has([hidden]) label:last-child { grid-column:1/-1 }
+}
+@media(max-width:42rem) {
+  .sc-grids { grid-template-columns:minmax(0,1fr) }
+  .sc-axis { margin:0; font-size:.77rem; gap:.25rem }
+  .sc-legend { font-size:.8rem }
+  .sc-plot-head output { margin-left:0 }
+  #sc-plot { padding:.75rem }
+  #sc-metrics { gap:.4rem }
+  #sc-metrics button { padding:.6rem }
+  .sc-plot-head h4 { width:100% }
+  #sc-release { padding:.55rem .7rem .15rem }
+}
+@media(max-width:31rem) {
+  #search-console .sc-form { grid-template-columns:minmax(0,1fr); gap:.45rem }
+  .sc-form label { display:grid; grid-template-columns:5.2rem minmax(0,1fr); align-items:center; gap:.15rem }
+  .sc-form select { margin-top:0; padding:.45rem .3rem }
+  .sc-grids>div { padding:.6rem }
+  #sc-metrics button { font-size:.86rem }
+}

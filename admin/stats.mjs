@@ -95,7 +95,10 @@ function toolLink(tools, id) {
 
 function searchConsole(parent, catalog, tools) {
   const group = section(parent, "Google Search performance");
-  const job=el("a","Open the private Google report");
+  const dashboard = el("a", "See daily Google results, declining tools and search terms");
+  dashboard.href = "#search-console";
+  group.append(dashboard);
+  const job=el("a","Open the private hourly check");
   job.href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml";
   const api=el("p");
   api.append(job," and choose Run workflow. Use Test Search Console access to check the reader, or Check tool clicks by hour with a tool ID and UTC date. Restricted access is sufficient. CSV imports below are optional.");

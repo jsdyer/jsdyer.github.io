@@ -4,6 +4,7 @@ import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
 import {trafficSelection} from './traffic-filter.mjs';
 import {initializeStats} from './stats.mjs';
+import {initializeSearchConsole} from './search-console.mjs';
 import {initializePerformance,initializeRadar} from './tool-performance.mjs';
 import {initializePatterns} from './crawler-patterns.mjs';
 import {initializeBehaviour} from './crawler-behaviour.mjs';
@@ -126,6 +127,7 @@ export async function openDashboard(session, initialMetrics) {
   const bindTraffic=trafficSelection(initialMetrics);
   const reports=initializeStats(measured, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames,bindTraffic);
   initializeDrawer(measured, session, initialMetrics, bindTraffic);
+  initializeSearchConsole(measured, session);
   initializeEdge(measured,session);
   initializeBehaviour(session);
   initializePatterns(session);

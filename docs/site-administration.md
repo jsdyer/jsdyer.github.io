@@ -217,6 +217,21 @@ The daily chart covers tool pageviews only. A crawler that skips the page script
 
 **Countries and networks across all pages** appears on Today and longer daily reports. Each independent breakdown covers site and tool pageviews. Select a UTC day to compare the mix. A country needs at least five views on the same day to appear by name. A VPN may change the country of the connection. Selected autonomous system numbers (ASNs) identify broadband or mobile providers and cloud or hosting networks. Other networks remain unclassified. These groups cannot establish household use or identify a bot. The legacy daily breakdowns do not match them to referrers, tools or each other. [Measurement and retention details](../services/cloudflare-visitor/README.md#private-traffic-signals).
 
+### Google Search Console dashboard
+
+[Search dashboard](https://coolcode.ca/admin/#search-console) loads when you open it after signing in. The owner credential needs Contents read access to the private `jsdyer/coolcode-admin` repository. Both sign-in methods read only the generated `reports/search-console.json` for this report. A remembered sign-in uses the visitor Worker's fixed `GET /admin/saved/search-console` route. The public site contains only the display code. Keep the report, archive and Google credentials in the private repository or its job. Never paste private terms into public tests or logs.
+
+The [private daily collection](https://github.com/jsdyer/coolcode-admin/actions/workflows/search-history.yml) is scheduled for 15:17 UTC. It uses the existing read-only Search Console identity. Each run checks 100 Pacific dates for missing or revised property totals, refreshes the latest three finalized dates and saves compressed daily records under `search-store/`. Use **Run workflow** on main to recover after a failure or request more history. **Refresh report** rereads the last successful snapshot. A visible, open panel also checks for updates every six hours.
+
+- Compare the latest 7, 14 or 28 complete days with the preceding period. Choose **Through** to review a past window. Missing dates prevent comparisons across a gap.
+- Choose **Before and after V2+** to compare equal windows around December 26, 2026, leaving out the mixed launch day. The first full day after launch is December 27. As Google finalizes those days, the comparison expands to the chosen length. The report cannot isolate the effect of the homepage from other changes.
+- Select a metric to update both rankings and the chart. Select a tool to narrow the search terms, then a term to plot its daily history. Moving the date slider reads individual days. A rise in average position number indicates a fall in rank. CTR differences use percentage points.
+- **Biggest drops** and **Biggest gains** compare rows Google supplied in both periods. **No longer reported** and **Newly reported** keep one-sided rows separate. Privacy filtering and row limits can hide phrases. Tool totals group pages and can exceed property totals.
+
+Test with `node --test tests/search-history.test.mjs tests/owner-session.test.mjs` and the built-site browser smoke suite. Publish the Admin assets through the main Pages workflow. If changing the remembered route, use the [visitor deployment procedure](../services/cloudflare-visitor/README.md#remembered-owner-access) and verify the signed-out rejection before checking both owner modes. No VPS job is required.
+
+### Manual search exports
+
 In **Google Search performance**, import Chart.csv from the Search Console performance export to compare two complete seven-day periods. The comparison recalculates CTR and weights average positions by impressions. Daily Search Console dates follow Pacific time. The site counter uses UTC. All CSV processing stays inside the browser.
 
 Turn on **Update pageviews every minute** to refresh the pageview section after a completed minute. The tab pauses while hidden or while you inspect a detail. The issue inbox and provider monitors have their own refresh controls. The homepage displays one counter, **Filtered opens**. It reads the shared totals in one anonymous request, cached for up to a minute and refreshed every minute while visible.
