@@ -664,3 +664,36 @@ Apply [old-web.sql](old-web.sql) once on the existing reports D1 binding before 
 The existing metrics bridge waits for the guide’s pageview to succeed. It sends a separate `old-web` event to `POST /event` containing just the experience and new choices. The handler in [old-web.js](old-web.js) validates fixed experience codes, year bounds and public city IDs. It screens automation and uses the existing origin and privacy checks. A separate rate bucket keeps choices from consuming the pageview allowance. The writer returns before the standard count, reach, audience, referral and pageview processing. Each request increments one to three independent totals in a single statement. The daily table contains no visitor identifier, full URL, local search text, event log or combined year and city rows.
 
 Only the owner can read `GET /admin/old-web?days=7` with the normal dashboard credentials. An unauthenticated GET should return 401. A new deployment can be verified by reading the table and running the intercepted browser tests. Keep synthetic choices out of the live counter. For an empty interval expect a zero for each experience and empty year and city lists.
+
+## Tool Activity
+
+[Data Drawer → Tool Activity](https://coolcode.ca/admin/#dd-tool-activity) reads owner-only daily aggregates for Business Bench, Import Trail, Gambling Regulator Watch, Robot Watch, Domain Market Almanac and Shareware Shelf. The shared same-origin metrics bridge enables this on the six tool routes, including eligible subpages. These tools already use the shared counter. No separate schedule, public listing, project release or VPS change is needed.
+
+### Reading the reports
+
+* **Most used features** ranks deliberate actions. Each feature contributes at most one use on a page load.
+* **Tool breakdown** compares active loads (at least one supported action) with filtered opens using this edition of the bridge. A page used for three tasks contributes one active load, three feature counts and one ordinary pageview.
+* **Completion rates** compares finish counts with start counts. A finish requires a start on the same document. Daily totals can cross a date boundary, so the ratios are estimates. The report suppresses undefined and impossible rates.
+* **Popular selections** counts each permitted choice once per control and document. Switching from BC to Ontario and back adds one to each province. The chosen sector and region are independent totals.
+* **Hidden gems** requires five or more eligible opens, fewer opens than the median of qualifying tools, and at least 50% active loads. Small samples, reading without interaction and undetected automation can all affect the rankings.
+
+The reporting windows cover 7, 30, 90 or 365 UTC dates including the partial current day. Coverage starts with the first recorded aggregate. Earlier activity cannot be reconstructed. The original Website report still counts raw pageviews, screened views, filtered opens and first interactions independently.
+
+### Collection and deployment
+
+1. Apply [tool-activity.sql](tool-activity.sql) to the existing reports D1 database before updating the Worker. The additive migration is idempotent. Run the catalogue's normal operations sync and content-only Worker release. Check the deployed module digest and update the deployment receipt before publishing the site.
+2. Maintain the fixed menus in [activity-commercial.json](../../assets/activity-commercial.json) and [activity-explorers.json](../../assets/activity-explorers.json). Use their companion modules to translate trusted control changes into those IDs. Keep the six opt-in routes in [the bridge](../../metrics/bridge.mjs) aligned. Never accept free-form values, full URLs, amounts, website names, file names or raw form data. Keep choice IDs stable for historical reports.
+3. The existing pageview carries a coverage flag. After normal counting, an independent aggregate records eligible opens. An accepted view enables a document-local recorder for up to 30 minutes. The recorder requires a visible page, trusted events, a known open navigation and no privacy opt-out or detected automation. Concurrent marks travel together. The separate tool-activity handler on POST /event validates every mark, uses its own rate bucket and exits before pageview or first-interaction counting. The activity table contains only a UTC date, tool, dimension, fixed feature and choice IDs and a total. Identifiers for sessions and people are unnecessary.
+4. Rebuild the catalogue, run the tests below and publish the reviewed source and receipt on main. Verify anonymous GET /admin/tool-activity?days=7 returns 401 with no-store. Check the signed-in panel using the intercepted browser fixtures. Never submit synthetic events to the live service.
+
+Run from the catalogue root. The optional last two commands require a local directory containing snapshots of the published tool paths with their scripts and public data. Every browser request in these tests is intercepted.
+
+```sh
+python3 scripts/sync_operations.py
+python3 scripts/build.py
+node --test tests/tool-activity.test.mjs tests/activity-explorers.test.mjs tests/drawer-tool-activity.test.mjs
+python3 tests/activity-commercial-browser.py
+python3 tests/drawer-tool-activity-browser.py
+ACTIVITY_MIRROR=/path/to/snapshots python3 tests/activity-explorers-browser.py
+TOOL_ACTIVITY_SAMPLES=/path/to/snapshots python3 tests/tool-activity-browser.py
+```

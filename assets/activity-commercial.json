@@ -1,0 +1,134 @@
+{
+  "businessbench": {
+    "title": "Business Bench",
+    "features": {
+      "industry": {
+        "label": "Industry sector chosen",
+        "choices": {
+          "agriculture": "Agriculture, forestry and fishing",
+          "mining": "Mining, oil and gas",
+          "utilities": "Utilities",
+          "construction": "Construction",
+          "manufacturing": "Manufacturing",
+          "wholesale": "Wholesale trade",
+          "retail": "Retail trade",
+          "transport": "Transportation and storage",
+          "information": "Information and cultural industries",
+          "finance": "Finance and insurance",
+          "property": "Real estate and leasing",
+          "professional": "Professional and technical services",
+          "management": "Management of companies",
+          "support": "Administrative and waste services",
+          "education": "Education",
+          "health": "Health and social assistance",
+          "arts": "Arts and recreation",
+          "hospitality": "Accommodation and food services",
+          "services": "Other services"
+        }
+      },
+      "region": {
+        "label": "Benchmark region chosen",
+        "choices": {
+          "ca": "Canada", "nl": "Newfoundland and Labrador", "pe": "Prince Edward Island",
+          "ns": "Nova Scotia", "nb": "New Brunswick", "atlantic": "Atlantic Canada",
+          "qc": "Quebec", "on": "Ontario", "mb": "Manitoba", "sk": "Saskatchewan", "ab": "Alberta",
+          "prairies": "Prairies", "bc": "British Columbia", "yt": "Yukon", "territories": "Territories combined"
+        }
+      },
+      "compare": {"label": "Two-industry comparison adjusted"},
+      "margin-demo": {"label": "Example margin calculation tried"},
+      "margin-start": {"label": "Margin calculation started"},
+      "margin-done": {"label": "Margin result displayed", "finishes": "margin-start"},
+      "scenario": {"label": "Sales or costs scenario adjusted"},
+      "lease-start": {"label": "Lease test started"},
+      "lease-done": {"label": "Lease estimate displayed", "finishes": "lease-start"},
+      "lease-unit": {"label": "Rent period chosen", "choices": {"month": "Monthly", "year": "Annual"}},
+      "rent": {"label": "Rent increase scenario adjusted"},
+      "puzzle-start": {"label": "Profit puzzle started"},
+      "puzzle-done": {"label": "Profit puzzle solution revealed", "finishes": "puzzle-start"},
+      "print": {"label": "Print profile requested"}
+    }
+  },
+  "importtrail": {
+    "title": "Import Trail",
+    "features": {
+      "sector": {
+        "label": "Product category chosen",
+        "choices": {
+          "animals": "Animals and seafood", "chemicals": "Chemicals and personal care",
+          "clothing": "Clothing", "electronics": "Electronics", "food": "Food and drink",
+          "glass": "Glass, stone and jewellery", "household": "Household", "leather": "Leather and bags",
+          "machinery": "Machinery and computers", "metals": "Metals and tools",
+          "minerals": "Minerals and fuels", "optics": "Optics, instruments and clocks", "other": "Other goods",
+          "plants": "Plants and crops", "plastics": "Plastics and rubber", "recreation": "Recreation",
+          "textiles": "Textiles", "transport": "Transport", "wood": "Wood, paper and print"
+        }
+      },
+      "year": {
+        "label": "Trade year chosen",
+        "choices": {"y2022": "2022", "y2023": "2023", "y2024": "2024", "y2025": "2025"}
+      },
+      "origin": {
+        "label": "Trade origin chosen",
+        "choices": {
+          "us": "United States", "cn": "China", "mx": "Mexico", "jp": "Japan", "de": "Germany",
+          "gb": "United Kingdom", "fr": "France", "it": "Italy", "br": "Brazil", "in": "India",
+          "kr": "South Korea", "vn": "Vietnam", "tw": "Taiwan", "nl": "Netherlands",
+          "es": "Spain", "ch": "Switzerland", "co": "Colombia", "cl": "Chile", "pe": "Peru",
+          "au": "Australia", "th": "Thailand", "id": "Indonesia", "ph": "Philippines",
+          "cr": "Costa Rica", "ke": "Kenya", "et": "Ethiopia", "other": "Other origins"
+        }
+      },
+      "aisle": {
+        "label": "Grocery comparison chosen",
+        "choices": {"apples": "Apples", "strawberries": "Strawberries", "tomatoes": "Tomatoes", "pineapples": "Pineapples"}
+      },
+      "results": {"label": "Result type chosen", "choices": {"lists": "Importer lists", "values": "Values only", "all": "All results"}},
+      "preview": {"label": "Trade preview requested"},
+      "firm-filter": {"label": "Importer list filtered"},
+      "compare-start": {"label": "Importer comparison explored"},
+      "compare-group": {
+        "label": "Importer group selected",
+        "finishes": "compare-start",
+        "choices": {"both": "Both years", "earlier": "Earlier year only", "later": "Later year only"}
+      },
+      "shares": {"label": "Origin Shares settings changed"},
+      "units": {"label": "Origin Shares measure chosen", "choices": {"share": "Share of value", "cad": "Canadian dollars"}},
+      "export": {
+        "label": "Export requested",
+        "choices": {"results": "Search results", "comparison": "Year comparison", "list": "Importer list", "shares": "Origin Shares"}
+      }
+    }
+  },
+  "gamblingregulatorwatch": {
+    "title": "Gambling Regulator Watch",
+    "features": {
+      "operator": {"label": "Operator directory searched"},
+      "quick": {"label": "Quick lookup submitted"},
+      "preview": {"label": "Operator preview requested"},
+      "records": {
+        "label": "Operator record type chosen",
+        "choices": {"licences": "Register entries", "actions": "Published actions", "repeat": "Repeat cases", "foreign": "Cross-border matches", "all": "All records"}
+      },
+      "website-start": {"label": "Website check started"},
+      "website-done": {"label": "Website check returned a report", "finishes": "website-start"},
+      "example": {"label": "Sample lookup tried"},
+      "regulator": {
+        "label": "Regulator chosen",
+        "choices": {
+          "aglc": "Alberta", "agco": "Ontario", "tobique": "Tobique", "kahnawake": "Kahnawà:ke",
+          "mgcb": "Michigan", "ngc": "Nevada", "njccc": "New Jersey", "ksa": "Netherlands",
+          "ukgc": "Great Britain", "mga": "Malta", "acma": "Australia", "cga": "Curaçao"
+        }
+      },
+      "compare": {"label": "Regulator comparison adjusted"},
+      "grouping": {"label": "Site grouping chosen", "choices": {"operator": "Group by operator name", "site": "Count sites"}},
+      "actions": {"label": "Enforcement records filtered"},
+      "detail": {"label": "Enforcement record expanded"},
+      "fees": {"label": "Licence fees link followed"},
+      "fee-start": {"label": "Fee calculation started"},
+      "fee-done": {"label": "Fee estimate displayed", "finishes": "fee-start"},
+      "export": {"label": "CSV requested", "choices": {"operators": "Operators", "actions": "Published actions"}}
+    }
+  }
+}

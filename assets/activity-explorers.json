@@ -1,0 +1,97 @@
+{
+  "robotwatch": {
+    "title": "Robot Watch",
+    "features": {
+      "case": {"label": "Public case selected"},
+      "replay": {
+        "label": "Public replay started",
+        "choices": {
+          "drawer-dec24": "Data Drawer · Dec 24, 2026",
+          "planets-dec24": "Planet Papers · Dec 24, 2026",
+          "cancon-dec22": "CanCon Atlas · Dec 22, 2026",
+          "business-dec22": "Business Bench · Dec 22, 2026",
+          "planets-dec22": "Planet Papers · Dec 22, 2026",
+          "other": "Other published bursts"
+        }
+      },
+      "replay-finished": {"label": "Full replay finished", "finishes": "replay"},
+      "compare": {"label": "Case comparison shown"},
+      "quiz": {"label": "Bot quiz started"},
+      "quiz-finished": {"label": "Last quiz question answered", "finishes": "quiz"},
+      "pattern": {
+        "label": "Crawler pattern selected",
+        "choices": {
+          "boundary": "Provincial border",
+          "sitemap": "Sitemap preference",
+          "rhythm": "Regular checks",
+          "split": "Different routes",
+          "continuous": "Nearly continuous",
+          "pauses": "Similar pauses",
+          "render": "Pages and files"
+        }
+      },
+      "experiments": {"label": "Experiment filters changed"},
+      "export": {"label": "CSV requested", "choices": {"daily": "Daily totals", "requests": "Requests by name"}}
+    }
+  },
+  "domainalmanac": {
+    "title": "Domain Market Almanac",
+    "features": {
+      "comparison": {"label": "Extension comparison started"},
+      "comparison-ready": {"label": "Valid comparison submitted", "finishes": "comparison"},
+      "extension": {
+        "label": "New extensions in submitted results",
+        "choices": {
+          "ca": ".ca", "com": ".com", "org": ".org", "net": ".net", "ai": ".ai",
+          "io": ".io", "de": ".de", "co": ".co", "info": ".info", "co-uk": ".co.uk",
+          "cc": ".cc", "top": ".top", "xyz": ".xyz", "us": ".us", "tv": ".tv",
+          "me": ".me", "eu": ".eu", "com-au": ".com.au", "to": ".to", "es": ".es",
+          "biz": ".biz", "fr": ".fr", "mobi": ".mobi", "nl": ".nl", "at": ".at",
+          "cn": ".cn", "ch": ".ch", "it": ".it", "app": ".app", "club": ".club",
+          "in": ".in", "ly": ".ly", "vip": ".vip", "dev": ".dev", "tech": ".tech",
+          "games": ".games", "lol": ".lol", "other": "Other listed extensions"
+        }
+      },
+      "period": {
+        "label": "Sales period selected",
+        "choices": {
+          "week": "Past week", "month": "Past month", "quarter": "Past 3 months",
+          "year": "Past year", "two-years": "Past 2 years", "three-years": "Past 3 years",
+          "five-years": "Past 5 years", "all": "All recorded sales",
+          "retail": "All-time retail", "wholesale": "All-time wholesale"
+        }
+      },
+      "measure": {
+        "label": "Sales measure selected",
+        "choices": {"sales": "Sales count", "total": "Total USD", "average": "Average USD", "highest": "Highest USD"}
+      },
+      "example": {"label": "Preset comparison selected"},
+      "keyword": {"label": "Retail keyword lookup submitted"},
+      "outlier": {"label": "Highest-sale calculation expanded"},
+      "export": {"label": "Sales CSV requested"}
+    }
+  },
+  "sharewareshelf": {
+    "title": "Shareware Shelf",
+    "features": {
+      "modem": {
+        "label": "Connection speed selected",
+        "choices": {
+          "kb14": "14.4 kbps", "kb28": "28.8 kbps", "kb33": "33.6 kbps", "kb53": "53.2 kbps",
+          "kb56": "56 kbps", "kb128": "128 kbps", "kb1500": "1,500 kbps"
+        }
+      },
+      "queue-preset": {"label": "Queue preset loaded", "choices": {"pc": "2000s PC setup", "im": "Instant messaging"}},
+      "queue-add": {"label": "File added manually to queue"},
+      "budget": {"label": "Call time exercise started"},
+      "budget-results": {"label": "Timed results opened", "finishes": "budget", "choices": {"fit": "Within limit", "long": "Over limit"}},
+      "floppy": {
+        "label": "Floppy disk exercise used",
+        "choices": {"fits": "Fits on disk", "over": "Oversized files", "packages": "Compare packages", "edge": "Near the disk limit"}
+      },
+      "marathon": {"label": "Whole shelf estimate explored"},
+      "item": {"label": "Software item opened", "choices": {"browse": "From results", "random": "Surprise me"}},
+      "export": {"label": "Timed results CSV requested"}
+    }
+  }
+}

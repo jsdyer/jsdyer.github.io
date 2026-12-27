@@ -196,6 +196,36 @@ def refresh_registry(tools, previous, fetch=read_api, root=ROOT):
         return list(pool.map(inspect, wanted))
 
 
+def activity_source(root, tool_ids):
+    """Validate the public menus before embedding their fixed IDs in the Worker."""
+    tools = {}
+    def valid(key):
+        return isinstance(key, str) and len(key) <= 48 and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key)
+    def label(value):
+        return isinstance(value, str) and value.strip() and len(value) <= 150
+    for group in ('commercial', 'explorers'):
+        registry = json.loads((root / f'assets/activity-{group}.json').read_text())
+        for tool, spec in registry.items():
+            if tool in tools or tool not in tool_ids or not valid(tool) or not label(spec.get('title')):
+                raise ValueError(f'Unknown or repeated Tool Activity ID {tool}')
+            features = spec['features']
+            if not features or len(features) > 100:
+                raise ValueError(f'Check Tool Activity features for {tool}')
+            for key, item in features.items():
+                choices = item.get('choices', {})
+                start = item.get('finishes')
+                if (not valid(key) or not label(item.get('label')) or
+                        set(item) - {'label', 'choices', 'finishes'} or
+                        len(choices) > 250 or any(not valid(k) or not label(v) for k, v in choices.items()) or
+                        (start is not None and (start not in features or 'finishes' in features[start]))):
+                    raise ValueError(f'Invalid Tool Activity definition {tool}/{key}')
+            tools[tool] = spec
+    source = (root / 'services/cloudflare-visitor/tool-activity.js').read_text()
+    if source.count('/* ACTIVITY_DEFINITIONS */') != 1:
+        raise ValueError('Expected one Tool Activity allowlist marker')
+    return source.replace('/* ACTIVITY_DEFINITIONS */', json.dumps(tools, separators=(',', ':')))
+
+
 def old_web_source(root):
     """Build the deployed city allowlist from Canada by Year and Evening Online."""
     data = root / 'assets/old-web/data'
@@ -282,7 +312,7 @@ def outputs(root, tools, registry, overrides):
     private_reports = ('request-history.js', 'agent-label.js', 'crawler-networks.js', 'tool-evidence.js', 'edge-period.js', 'traffic-comparison.js', 'incident-archive.js')
     template = template.replace('/* PRIVATE_TRAFFIC_ARCHIVE */', kinds + '\n' +
         '\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in private_reports) +
-        '\n' + old_web_source(root))
+        '\n' + old_web_source(root) + '\n' + activity_source(root, ids))
     suffixes = (root / 'metrics/referral-suffixes.mjs').read_text().replace('export const ', 'const ')
     domains = (root / 'metrics/referral-site.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
     if template.count('/* REFERRAL_RULES */') != 1:

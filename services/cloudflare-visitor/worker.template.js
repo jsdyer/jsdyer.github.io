@@ -274,7 +274,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web') && day>=compactCounterDay){
+  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -1703,7 +1703,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1746,6 +1746,7 @@ async function handle(request,env,ctx) {
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/tool-activity'&&request.method==='GET') return toolActivityReport(db,url,new Date());
     if (path==='/admin/old-web'&&request.method==='GET') return oldWebReport(db,url,new Date());
     if (path==='/admin/edge'&&request.method==='GET') return edgeHistory(db,url);
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
@@ -1772,6 +1773,7 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
+  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date());
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
@@ -1799,6 +1801,10 @@ async function handle(request,env,ctx) {
     await countEvent(db,row,now,batch,{clear,nav});
     const work=[recordOrigins(db,dayOf(now),request.cf?.country,network,secret),
       recordReach(db,row,now,addr,secret,clear,nav)];
+    // Only the normal accepted view can contribute an eligible open. A failed
+    // secondary write must never trigger a second pageview or prevent counting.
+    if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
+      work.push(saveActivity(db,now,row.tool,[['open','','']]));
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
         recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));

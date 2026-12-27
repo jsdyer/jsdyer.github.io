@@ -69,6 +69,27 @@ function watchTool(parent,tool,nav,sent) {
   window.addEventListener('pagehide',stop,options);
   sent.then(response=>{if(!response?.ok)stop();});
 }
+// Load the six tools' optional rules only within their own public routes.
+// The original accepted open is the sole pageview, even on a failed import.
+const groups=new Map([
+  ['businessbench','commercial'],['importtrail','commercial'],['gamblingregulatorwatch','commercial'],
+  ['robotwatch','explorers'],['domainalmanac','explorers'],['sharewareshelf','explorers']
+]);
+function watchActivity(parent,tool,nav,sent) {
+  const group=groups.get(tool);
+  const eligible=()=>permitted(parent)&&parent.navigator.webdriver!==true;
+  const path='../assets/activity-'+group;
+  Promise.all([import('../assets/activity-tracker.mjs'),import(path+'.mjs'),
+    fetch(path+'.json',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).then(r=>r.ok?r.json():null)
+  ]).then(([tracker,rules,registry])=>{
+    if(!eligible()||!registry?.[tool]?.features)return;
+    const send=payload=>sent.then(response=>{
+      if(response?.ok&&eligible())return post({type:'tool-activity',tool,nav,...payload});
+    }).catch(()=>{});
+    const stop=tracker.observe(parent,tool,registry[tool].features,rules[group],send,eligible);
+    sent.then(response=>{if(!response?.ok)stop();}).catch(stop);
+  }).catch(()=>{ /* Metrics must never block a tool. */ });
+}
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
   let counted=false;
@@ -108,6 +129,9 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       data.nav=navigation(parent);
       data.via=sourceOfPage(parent,data.nav);
       if(parent.navigator.webdriver===true)data.automated=true;
+      if(!data.automated&&groups.has(data.tool)&&(data.nav==='navigate'||data.nav==='history')&&
+          parent.location.pathname.startsWith('/'+data.tool+'/'))
+        data.activity=true;
     } else return;
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
         /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
@@ -116,6 +140,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     if(data.type==='pageview' && data.tool!=='site' && !data.automated &&
         (data.nav==='navigate'||data.nav==='history')) {
       watchTool(parent,data.tool,data.nav,sent);
+      if(data.activity)watchActivity(parent,data.tool,data.nav,sent);
     }
     // Only the visitor who opened the experiment can see this local readout.
     if(data.type==='pageview' && data.tool==='site')try {
