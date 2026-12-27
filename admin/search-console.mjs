@@ -204,7 +204,7 @@ export function initializeSearchConsole(catalog,session) {
     return titles.get(key)||'/'+key+'/';
   }
   let report, metric='impressions', term='', comparison, calendar;
-  const drawTools=rankings($('tools'),'Tools and sections','Find a tool or section',key=>{
+  const drawTools=rankings($('tools'),'Tools and sections','Filter tools and sections',key=>{
     tool.value=tool.value===key?'':key;
     $('queries').querySelector('input').value='';
     update();
