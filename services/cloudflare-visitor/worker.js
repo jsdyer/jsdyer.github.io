@@ -4850,7 +4850,11 @@ async function weeklyReview(db,first,end,tools,extra){
     live=Math.max(live,dateMinute(day)+minutesPerDay);
   }
   add(await reduceReview(db,live,end,Math.max(start,live-4),end));
-  const daily=toolMap(extra.dailyActions),actions=toolMap(extra.weeklyActionReach),views=toolMap(extra.weekViews);
+  // Today uses the minute counter for both its signal count and IP estimate.
+  // Adapt it locally so the same completeness checks apply to burst marks.
+  const daily=toolMap(extra.dailyActions??extra.actionReach),views=toolMap(extra.weekViews);
+  const actions=toolMap(extra.weeklyActionReach??extra.actionReach?.map(({tool,measured,estimate})=>
+    ({tool,covered:measured,estimate})));
   // A tool may have all its traffic within the surviving minute counters
   // even in a longer report. Use a single complete estimate in that case.
   // Never combine different generations, or add daily unique estimates.
@@ -5524,8 +5528,10 @@ async function readActionReach(db,start,end,minute,review=new Map()) {
       if(kept)compare.actions.words[index]|=mask;
     }
   }
-  for(const r of review.values()){
-    if(r.actions)r.actionEstimate=r.actions.measured?reachEstimate(r.actions.words,r.actions.measured):0;
+  for(const [tool,r] of review){
+    // All covered rows can fall inside the burst. Only a tool with no
+    // action-counter rows at all lacks coverage for this window.
+    if(maps.has(tool))r.actionEstimate=r.actions?.measured?reachEstimate(r.actions.words,r.actions.measured):0;
   }
   const actionReach=Array.from(maps,([tool,{opens,measured,words}])=>({
     tool,opens,measured,estimate:measured?reachEstimate(words,measured):0

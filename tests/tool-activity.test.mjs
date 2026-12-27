@@ -312,6 +312,46 @@ test('burst comparison withstands rotating IPs and recomputes reach for returnin
   assert.ok(Date.now()>first);
 });
 
+test('Today uses covered action IPs and keeps later actions outside a burst',async t=>{
+  const {send,stats}=setup(t),tool='namewaves',nav='navigate';
+  const open={type:'pageview',tool,nav,actions:true},action={type:'tool-action',tool,nav};
+  await send(open);await send(action);
+  const single=await stats('days=1&traffic=opens');
+  assert.equal(single.actionReach[0].estimate,1);
+  assert.equal(single.burstReview[0].actionEstimate,1);
+  assert.equal(single.weeklyActionReach,undefined);
+  assert.equal(single.dailyActions,undefined);
+  for(let i=1;i<8;i++){
+    const ip={'CF-Connecting-IP':'192.0.2.'+i};
+    await send(open,ip);
+    if(i<7)await send(action,ip);
+  }
+  t.mock.timers.tick(4*60000);
+  await send(action,{'CF-Connecting-IP':'192.0.2.7'});
+  const today=await stats('days=1&traffic=opens');
+  assert.equal(today.actionReach[0].measured,8);
+  assert.deepEqual(today.burstReview,[{tool,held:8,kept:0,estimate:0,actionEstimate:1}]);
+  t.mock.timers.tick(60000);
+  assert.deepEqual((await stats()).burstReview,today.burstReview);
+});
+
+test('all actions held means zero outside the burst, missing action coverage stays unknown',async t=>{
+  const {send,stats}=setup(t),nav='navigate';
+  for(let i=0;i<8;i++){
+    await send({type:'pageview',tool:'namewaves',nav,actions:true});
+    await send({type:'tool-action',tool:'namewaves',nav});
+    await send({type:'pageview',tool:'importtrail',nav});
+  }
+  t.mock.timers.tick(60000);
+  for(const period of ['hours=8','days=1','days=7']){
+    const report=await stats(period+'&traffic=opens');
+    const find=tool=>report.burstReview.find(r=>r.tool===tool);
+    assert.equal(find('namewaves').held,8);
+    assert.equal(find('namewaves').actionEstimate,0,period);
+    assert.equal(find('importtrail').actionEstimate,null,period);
+  }
+});
+
 test('toolbar questions are gated, independent from counts, and exposed only to the owner',async t=>{
   const {send,stats,read,sql}=setup(t);
   const event={type:'suggestion',tool:'robotwatch',target:'radarscope',nav:'navigate',kind:'show'};

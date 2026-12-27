@@ -249,8 +249,10 @@ async function readActionReach(db,start,end,minute,review=new Map()) {
       if(kept)compare.actions.words[index]|=mask;
     }
   }
-  for(const r of review.values()){
-    if(r.actions)r.actionEstimate=r.actions.measured?reachEstimate(r.actions.words,r.actions.measured):0;
+  for(const [tool,r] of review){
+    // All covered rows can fall inside the burst. Only a tool with no
+    // action-counter rows at all lacks coverage for this window.
+    if(maps.has(tool))r.actionEstimate=r.actions?.measured?reachEstimate(r.actions.words,r.actions.measured):0;
   }
   const actionReach=Array.from(maps,([tool,{opens,measured,words}])=>({
     tool,opens,measured,estimate:measured?reachEstimate(words,measured):0
