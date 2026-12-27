@@ -225,6 +225,7 @@ def check_sampler(browser, base):
         expect(page.locator('#cv-live')).to_have_text('0.00 V')
         page.emulate_media(reduced_motion='no-preference')
         show('sortlunch')
+        expect(page.locator('#sb-count')).to_have_text('1 of 6 · 0 right')
         for colour in ('blue','green','grey','blue','green','grey'):
             page.tap(f'#sb-bins button[value="{colour}"]')
             expect(page.locator('#sb-msg')).to_contain_text('Correct')
