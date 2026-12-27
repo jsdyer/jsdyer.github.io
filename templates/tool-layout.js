@@ -194,6 +194,8 @@
   const question = settings.showFacts && (isTool || source !== tool) &&
     !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
     settings.prompts[cardIndex];
+  // The builder only omits the index on an exact ASCII label match.
+  const target = question && (tools[question[3]] || question[0].toLowerCase().replaceAll(' ', ''));
   const strip = discovery || question;
   if (!strip && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
@@ -253,7 +255,7 @@
         fact.checkVisibility?.({visibilityProperty:true, opacityProperty:true}) !== false;
     }
     function record(kind) {
-      window.coolcodeSuggestionEvent?.({type:'suggestion', tool:source, kind, target:tools[question[0]]});
+      window.coolcodeSuggestionEvent?.({type:'suggestion', tool:source, kind, target});
     }
     function show() {
       if (shown || !visible()) return;
@@ -291,9 +293,9 @@
       close.title = suggest ? 'Dismiss question' : 'Hide this fact';
       close.setAttribute('aria-label', close.title);
       if (suggest) {
-        const [index, path, name, text] = question;
+        const [name, text, path = ''] = question;
         brand.replaceWith(prompt);
-        fact.href = location.origin + '/' + tools[index] + '/' + path;
+        fact.href = location.origin + '/' + target + '/' + path;
         fact.referrerPolicy = 'no-referrer';
         fact.replaceChildren(text + ' ', element('span', name + ' →'));
         watch();

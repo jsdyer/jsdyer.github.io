@@ -105,6 +105,17 @@ def related_questions(root, tools, ids, transfers, excluded):
     return indices, [cards[k] for k in bank]
 
 
+def pack_prompts(ids, prompts):
+    """Keep an explicit destination whenever the printed name cannot reproduce its slug."""
+    packed = []
+    for index, path, name, question in prompts:
+        if name.isascii() and name.lower().replace(" ", "") == ids[index]:
+            packed.append([name, question, path] if path else [name, question])
+        else:
+            packed.append([name, question, path, index])
+    return packed
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -200,6 +211,7 @@ def write_layout(stage, root, tools):
         root, tools, ids, transfers, settings["excludeTools"])
     # A merged tool can have a more relevant neighbour than its parent.
     cards = {ids[row[0]]: i for i, row in enumerate(settings["prompts"])}
+    settings["prompts"] = pack_prompts(ids, settings["prompts"])
     settings["featureCards"] = {}
     src = root / "data/tool-questions.json"
     for feature, target in (json.loads(src.read_text()).get("features", {}) if src.exists() else {}).items():
@@ -250,6 +262,9 @@ def write_layout(stage, root, tools):
     settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     # Place the large facts block first so repeated tool IDs and paths in the
     # scripts remain close enough to the catalogue for gzip to reuse them.
+    # Keep prompt names, paths and merged slugs next to the tool ID list.
+    first = ("prompts", "connections", "merged", "handoffs", "featureCards")
+    settings = {key: settings[key] for key in first} | settings
     payload = json.dumps(dict(groups=groups, tools=ids, stories=stories, settings=settings), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:

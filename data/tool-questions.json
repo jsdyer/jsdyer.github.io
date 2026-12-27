@@ -9,6 +9,11 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "gateclock": "terminalpulse",
+    "schoolcompass": "carecompass",
+    "businesssurvival": "mainstreetcensus",
+    "collectorcatalogue": "postmarkplaces",
+    "waitatlas": "respiratoryseasons",
     "highwayframe": "borderpulse",
     "directorydays": "domainalmanac",
     "measurebench": "torrentlens",
@@ -41,6 +46,10 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "terminalpulse": {"question": "How did Pearson screen fewer passengers but more per day?"},
+    "carecompass": {"question": "How many Ontario child care licences list both overnight and weekend care?"},
+    "mainstreetcensus": {"question": "Which had more restaurants with 1–4 employees, Rimouski or Georgina?"},
+    "postmarkplaces": {"question": "Could one extra cent double a money order fee in 1876?", "path": "postal-directory-1874/money-orders/"},
     "borderpulse": {"question": "Was a 10-minute detour to Peace Arch worth it?"},
     "domainalmanac": {"question": "Do Toronto domains still beat Vancouver on price when the city comes last?"},
     "torrentlens": {"question": "How big is the 1907 Eaton’s catalogue as page scans versus a PDF?"},
@@ -143,7 +152,7 @@
     "inspectiontrail": {"question": "Can a restaurant pass with issues?", "path": "#questions"},
     "granttrail": {"question": "Who got federal grants near you?"},
     "tradelicence": {"question": "What work does a Québec licence cover?"},
-    "respiratoryseasons": {"question": "Did flu and RSV peak in the same week?", "path": "results/peak-calendar/"},
+    "respiratoryseasons": {"question": "Which peaked first in Canadian lab tests, flu or RSV?", "path": "results/peak-calendar/"},
     "servicepromise": {"question": "Were critical IT issues fixed in four hours?", "path": "incidents/"},
     "brandtrail": {"question": "Who bought Freedom Mobile?", "path": "#answer=telecom"},
     "domain-biography": {"question": "What did this site look like in the past?"},

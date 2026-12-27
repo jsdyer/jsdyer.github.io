@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from tool_layout import NO_COUNTER, related_questions, write_layout
+from tool_layout import NO_COUNTER, pack_prompts, related_questions, write_layout
 import connections
 import tool_paths
 
@@ -95,6 +95,11 @@ class SharedLayout(unittest.TestCase):
         transfers = connections.handoffs(ROOT, tools)
         links = tool_paths.links(ROOT, tools, transfers)
         indices, cards = related_questions(ROOT, tools, ids, transfers, [])
+        for original, packed in zip(cards, pack_prompts(ids, cards), strict=True):
+            name, text, *extra = packed
+            path = extra[0] if extra else ""
+            target = ids[extra[1]] if len(extra) == 2 else name.lower().replace(" ", "")
+            self.assertEqual([ids.index(target), path, name, text], original)
         destinations = {}
         for key, slot in zip(ids, indices, strict=True):
             if key in NO_COUNTER:
@@ -110,6 +115,11 @@ class SharedLayout(unittest.TestCase):
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
             destinations[key] = "/" + target + "/" + path
+        self.assertEqual(destinations["gateclock"], "/terminalpulse/")
+        self.assertEqual(destinations["schoolcompass"], "/carecompass/")
+        self.assertEqual(destinations["businesssurvival"], "/mainstreetcensus/")
+        self.assertEqual(destinations["collectorcatalogue"], "/postmarkplaces/postal-directory-1874/money-orders/")
+        self.assertEqual(destinations["waitatlas"], "/respiratoryseasons/results/peak-calendar/")
         self.assertEqual(destinations["highwayframe"], "/borderpulse/")
         self.assertEqual(destinations["directorydays"], "/domainalmanac/")
         self.assertEqual(destinations["measurebench"], "/torrentlens/")
