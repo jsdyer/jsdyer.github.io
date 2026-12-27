@@ -68,7 +68,7 @@ export function reportGuide(section) {
   add(daily,'h4','Saved by day');
   add(daily,'p','Page and tool views, filtered opens, reloads, first interactions, first meaningful actions, related question displays and clicks, and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks. Overview keeps visitor API errors and historical browser 404 reports by category.');
   add(daily,'p','Pick a period of up to 365 days. Each measure starts on its own launch date. A day starts at midnight UTC.');
-  add(daily,'p','For up to 7 UTC dates we estimate unique IPs per tool for views and for meaningful actions. We combine temporary counters across the dates. After that, use daily totals for actions and views.');
+  add(daily,'p','For up to 7 UTC dates we estimate unique IPs per tool for views and for meaningful actions. We combine temporary counters across the dates. Compare saved tool counts keeps a daily snapshot of 48-hour and seven-date filtered rankings, including estimates where available. The temporary counters expire. Daily action and view totals remain available.');
   const recent=add(grid,'div');
   add(recent,'h4','48-hour buffer');
   add(recent,'p','Minute charts, estimated network addresses, visitor API errors by minute, and the breakdown of a spike by tool, network, browser and type of visit.');

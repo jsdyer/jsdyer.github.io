@@ -78,15 +78,22 @@ Verify the answer at phone width and follow the evidence back to the original.
 
 ## Suggest a related tool
 
-The first card on a public tool home asks a question about one other tool.
+The first card on a public tool page asks a question about one other tool.
 **Shuffle** shows three facts in succession before returning to the question.
 Dismissal lasts for this page only. There is no timer or separate banner.
 When the question appears, existing story and comparison links move to the
-footer. Saved searches, fragments, record pages and isolated tools keep
-their own context.
+footer. A saved search, hash or public record keeps the same toolbar and
+the original address. Only the extra examples depend on a plain landing.
+Redirects, isolated tools and pages excluded from indexing keep their own
+context. Notice Guide and PwnCheck have a script-free equivalent.
 
 Edit [the questions](../data/tool-questions.json) by destination ID. Write one
-short question that the destination can answer. A path needs a reviewed
+short question that the destination answers on the first screen. Prefer
+a populated chart, result or editable example. Otherwise name the obvious
+first input and make the result clear. Check the opened page at phone width
+with no prior state. Confirm that the preset survives startup and the units
+and period are visible by the answer. Use `features` for a merged route
+that needs its own destination. A path needs a reviewed
 finder highlight or a matching catalogue use case, including any fragment.
 Use a short label only for a named activity such as Stamp Shelf. Put a
 specific source and destination in `featured` when the link needs an editorial
@@ -247,6 +254,6 @@ needed. Check both shared includes with the browser tests.
 
 ### Delivery and counting
 
-The related question replaces one slot in the fact strip on public tool homepages. The question, target and fallback facts ship in one shared include. A separate request for copy is unnecessary. The core layout, question deck and counter have a 32 KiB gzip budget. The final file including the search interface has a 72 KiB gzip budget. Run the fact-page tests and the post-build discovery delivery test after editing the deck.
+The related question replaces one slot in the fact strip on public tool pages. The question, target and fallback facts ship in one shared include. A separate request for copy is unnecessary. The core layout, question deck and counter have a 32 KiB gzip budget. The final file including the search interface has a 72 KiB gzip budget. Run the fact-page tests and the post-build discovery delivery test after editing the deck.
 
 The optional counter reports a display at half visibility or on deliberate activation. It can report one click on that same question. These are separate from first tool actions and pageviews. See Data Drawer → Tool Activity → Related questions for the private daily results. The two script-free privacy tools use their own local HTML and contribute no question events.

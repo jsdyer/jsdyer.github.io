@@ -145,7 +145,7 @@ function actionHistory(db,minute){
 
 // Separate independent, tool-local maps for seven possible report end
 // dates. One sparse row per tool/day with activity. No IP or event log.
-async function weekUpdate(db,now,tool,secret,addr){
+async function weekUpdate(db,now,tool,secret,addr,batch){
   const day=Math.floor(now.getTime()/dayMs),key=await cohortKey('action-week-v1|'+secret);
   const bins=await Promise.all(Array.from({length:7},(_,i)=>cohortBin(key,(day+i)+'|'+tool+'|'+addr)));
   const initial={},args=[];
@@ -155,6 +155,7 @@ async function weekUpdate(db,now,tool,secret,addr){
     args.push('$.'+word,'$.'+word,mask);
     return '?,coalesce(json_extract(bits,?),0) | ?';
   });
+  batch.push(db.prepare(reviewMarkSchema),reviewMark(db,Math.floor(now.getTime()/minuteMs),tool,'a',initial));
   return db.prepare(`INSERT INTO action_week_marks(day,tool,measured,bits) VALUES(?,?,1,?)
     ON CONFLICT(day,tool) DO UPDATE SET measured=measured+1,bits=json_set(bits,${changes.join(',')})`)
     .bind(dayOf(now),tool,JSON.stringify(initial),...args);
@@ -198,7 +199,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,opens) VALUES(?,?,1)
       ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+1`).bind(minute,tool));
   } else {
-    batch.push(await weekUpdate(db,now,tool,secret,addr));
+    batch.push(await weekUpdate(db,now,tool,secret,addr,batch));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
     const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?)');
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)

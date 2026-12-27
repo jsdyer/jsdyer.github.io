@@ -485,7 +485,8 @@ async function addWeekViews(db,now,tool,secret,addr,modes){
   await db.batch([...weekViewsMaintenance(db,minute),
     db.prepare(`INSERT INTO view_week_days VALUES(?,?,?,?) ON CONFLICT(day,tool) DO UPDATE
       SET bits=json_set(bits,${changes.join(',')})`)
-      .bind(dayOf(now),tool,minute,JSON.stringify(initial),...args)]);
+      .bind(dayOf(now),tool,minute,JSON.stringify(initial),...args),
+    ...(initial.opens?[db.prepare(reviewMarkSchema),reviewMark(db,minute,tool,'v',initial.opens)]:[])]);
 }
 async function readWeekViews(db,start,end,minute,mode){
   const result=await db.batch([...weekViewsMaintenance(db,minute),
@@ -1470,11 +1471,9 @@ async function stats(db,url,now,secret) {
   }
   if(secret&&!rolling&&range.days>1&&range.days<=7)
     Object.assign(extra,await readWeekViews(db,start,end,minute,mode).catch(()=>({weekViews:null})));
-  if(review.size)extra.burstReview=Array.from(review,([tool,r])=>({
-    tool,held:r.held,kept:r.kept,
-    estimate:r.kept===0?0:extra.reach&&r.covered===r.kept?reachEstimate(r.words,r.covered):null,
-    actionEstimate:r.actionEstimate??null
-  }));
+  if(review.size)extra.burstReview=reviewResults(review,extra.reach);
+  if(secret && !rolling && mode==='opens' && range.days<=7)
+    extra.burstReview=await weeklyReview(db,start,minute+1,tools.results,extra).catch(()=>null);
   Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
   if(!rolling)Object.assign(extra,await requestHistory(db,minute,start,end).catch(()=>({requestDays:null})));
   extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
@@ -1820,7 +1819,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1869,6 +1868,7 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
+    if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
@@ -1954,6 +1954,10 @@ async function handle(request,env,ctx) {
 export default {
   async scheduled(event,env) {
     const minute=Math.floor(Date.now()/minuteMs);
+    if(event?.cron && env.TOOL_REACH_KEY) {
+      // Capture the closing dates before normal housekeeping clears old marks.
+      await saveRankings(env.DB,minute).catch(()=>console.error('Could not save tool rankings'));
+    }
     await archiveTraffic(env.DB,minute);
     if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
       requestHistory(env.DB,minute),env.DB.batch([...actionMaintenance(env.DB,minute),...actionHistory(env.DB,minute),...weekViewsMaintenance(env.DB,minute)])]);

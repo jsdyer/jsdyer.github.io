@@ -2,6 +2,7 @@
 // Never serialize a complete report or row (these can contain minute maps).
 import {actionHeaders,actionValues,weekHeaders,burstHeaders,burstValues} from "./action-reach.mjs";
 import {filterLabel,modeOf} from "./traffic-filter.mjs";
+import {minuteHeaders,minuteValues} from "./minute-rankings.mjs";
 function cell(value) {
   if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
   let text = String(value ?? "").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ");
@@ -29,6 +30,7 @@ export function rankingCsv(rows, report, metrics) {
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
     ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
   if (report.peak) headers.push(hours ? "Peak minute views" : "Peak day views");
+  if (report.hasMinuteSummary) headers.push(...minuteHeaders);
   if (report.hasPulse) headers.push("Active minutes","Covered minutes","Busiest five minutes (views)","Five-minute share (%)","Busiest five minutes start UTC");
   headers.push("From UTC",hours ? "Until UTC (exclusive)" : "Through date UTC (inclusive)",
     "Pageview coverage","Recorded from UTC","Report requested UTC");
@@ -51,6 +53,7 @@ export function rankingCsv(rows, report, metrics) {
     if (report.breadth) values.push(...(row.overlap ? [row.overlap.measured,row.overlap.only,row.overlap.other] : [null,null,null]));
     if (report.compare) values.push(row.earlier,row.later,row.delta);
     if (report.peak) values.push(row.peak);
+    if (report.hasMinuteSummary) values.push(...minuteValues(row));
     if (report.hasPulse) values.push(row.activeMinutes,row.pulse?.covered,row.fiveViews,
       row.fiveViews==null ? null : percent(row.fiveViews,row.views),
       row.pulse?.at==null ? null : new Date(row.pulse.at*60000).toISOString());

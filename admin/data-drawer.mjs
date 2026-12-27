@@ -1,3 +1,4 @@
+import {rankingHistory} from './traffic-history.mjs';
 import {browserCharts} from './field-model.mjs';
 import {readBrowser} from './browser-source.mjs';
 import {loadHttp} from './edge-requests.mjs';
@@ -194,6 +195,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   }
   let group=deepLinks.get(location.hash)||'website', selected, request=0, pending, opened=false, history;
   const saved=new Map();
+  const savedRankings=rankingHistory(catalog,session,privateRequest);
   function websiteModel(report) {
     const evidence=trafficEvidence(report,catalog);
     if(report.hours){
@@ -254,6 +256,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     if (model.oldWeb) results.append(renderOldWeb(model.oldWeb));
     if (model.evidence) {
       const panel=renderEvidence(model.evidence,catalog);
+      panel.append(savedRankings);
       results.append(panel);
       if (model.charts) {
         const jump=button('Compare tools and crawlers ↓',()=>{

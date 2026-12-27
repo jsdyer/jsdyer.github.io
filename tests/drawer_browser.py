@@ -151,9 +151,16 @@ def check_drawer(browser):
                 with page.expect_download() as saved:
                     evidence.get_by_text('Tool totals CSV', exact=True).click()
                 check_weekly_export(saved.value)
-                for rank in ('actionSignals', 'viewIps'):
+                for rank in ('actionSignals', 'viewIps', 'keptIps'):
                     evidence.get_by_label('Rank tools by').select_option(rank)
-                    expect(evidence.locator('ol a').first).to_have_attribute('href', '/nightfinder/')
+                    expected = '/atip/' if rank == 'keptIps' else '/nightfinder/'
+                    expect(evidence.locator('ol a').first).to_have_attribute('href', expected)
+                picker = evidence.locator('.rank-choice').first
+                expect(picker.locator('span')).to_have_text('Unique IPs outside suspicious bursts')
+                expect(evidence.locator('.dd-burst-counts strong').first).to_have_text('≈2 IPs')
+                assert picker.evaluate('box=>box.scrollWidth<=box.clientWidth && box.scrollHeight<=box.clientHeight')
+                evidence.get_by_label('Rank tools by').select_option('activeMinutes')
+                expect(evidence.locator('.dd-minute-counts strong').first).to_have_text('4 active min')
             if key == 'clear':
                 expect(evidence.locator('ol > li').first.locator('dt').nth(1)).to_have_text('Unflagged views')
                 expect(evidence.locator('ol > li').first.locator('dd').nth(1)).to_have_text('1')

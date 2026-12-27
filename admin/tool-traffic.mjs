@@ -1,5 +1,7 @@
 import {actionEstimates,weeklyAvailable,actionRank,signalRank,burstRows,burstSorts} from './action-reach.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
+import {burstLabels} from './ranking-help.mjs';
+import {dailyMinutes,minuteLabels,minuteSorts} from './minute-rankings.mjs';
 import {isBreakdown,modeOf} from './traffic-filter.mjs';
 
 // Derived from the owner's counts. Use the aggregate overlap report, never sum per-tool reach.
@@ -37,6 +39,7 @@ export function toolTraffic(metrics, tools) {
   const weekly=!recent && metrics.days>1&&metrics.days<=7&&Array.isArray(metrics.weekViews);
   const reach = byTool(recent ? metrics.reach : weekly?metrics.weekViews:[]);
   const breakdown = byTool(metrics.breakdown);
+  const minuteSummary=dailyMinutes(metrics);
   const compare = metrics.compare === true;
   // Use each tool's own busiest interval in the selected series. One UTC
   // day, or a buffer with only five minutes, has nothing to compare with.
@@ -57,6 +60,7 @@ export function toolTraffic(metrics, tools) {
     const burst=review?.get(id);
     return {actionIps:null,actionSignals:null,...actions?.get(id),kept:null,keptIps:null,keptActionIps:null,
       ...(burst&&burst.held+burst.kept===count?burst:{}),inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
+      minutePeak:null,outsideFive:null,...minuteSummary.get(id),
       id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
       peak,outsidePeak,
@@ -67,8 +71,9 @@ export function toolTraffic(metrics, tools) {
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent,weekly,hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics))),
-    hasReview:active.some(r=>r.kept!==null),
+  return {rows, active, breadth, recent,weekly,hasMinuteSummary:minuteSummary.size>0,
+    hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics))),
+    hasReview:active.some(r=>r.kept!==null)||Boolean(weekly&&modeOf(metrics)==='opens'&&Array.isArray(metrics.burstReview)),
     hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
@@ -298,7 +303,10 @@ export function trafficFields(report,metrics) {
     columns.push(metrics.hours ? "Peak minute" : "Peak day");
     sorts.push(["peak",metrics.hours ? "Busiest minute" : "Busiest day"]);
   }
-  if(report.hasPulse) {
+  if(report.hasMinuteSummary) {
+    columns.push("Active minutes");
+    sorts.push(...minuteSorts);
+  } else if(report.hasPulse) {
     columns.push("Active minutes");
     sorts.push(["activeMinutes","Most active minutes"]);
     if(report.active.some(r=>r.fiveViews!==null))sorts.push(["fiveViews","Busiest five minutes"]);
@@ -309,7 +317,7 @@ export function trafficFields(report,metrics) {
   return {columns,sorts};
 }
 
-export function trafficCells(r,link,report) {
+export function trafficCells(r,link,report,order) {
   const cells=[link,n(r.views)];
   if (report.hasInputs) cells.push(r.inputs===null ? "—" : n(r.inputs));
   if (report.recent||report.weekly) {
@@ -324,17 +332,22 @@ export function trafficCells(r,link,report) {
     cells.push(unique,r.perIp ? ratio(r.perIp) : "—");
   }
   if(report.hasReview){
-    const fmt=n0=>n0===null?"—":n0?"≈"+n(n0):"0";
-    const kept=make("span",r.kept===null?"—":n(r.kept)+" opens","ip-estimate burst-check");
-    if(r.kept!==null)kept.append(make("small",fmt(r.keptIps)+" IPs · "+fmt(r.keptActionIps)+" action IPs"),
-      make("small",n(r.held)+" set aside"));
+    const kept=make("span",r.kept===null?"—":"","ip-estimate burst-check");
+    if(r.kept!==null) {
+      const [primary,...secondary]=burstLabels(r,order);
+      kept.append(make("strong",primary),make("small",secondary.join(" · ")),make("small",n(r.held)+" set aside"));
+    }
     cells.push(kept);
   }
   if (report.hasActions) {
-    const action=make("span",!report.hasActionIps?(r.actionSignals===null?"—":n(r.actionSignals)):r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0","ip-estimate action-ips");
+    const byCount=order==="actionSignals"&&report.hasActionIps;
+    const ips=r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0";
+    const total=r.actionSignals===null?"—":n(r.actionSignals);
+    const first=total+(r.actionSignals===1?" first action":" first actions");
+    const action=make("span",!report.hasActionIps?total:byCount&&r.actionSignals!==null?first:ips,"ip-estimate action-ips");
     if (r.actionOpens!==undefined) {
       if(report.hasActionIps){
-        action.append(make("small",n(r.actionSignals)+(r.actionSignals===1?" first action":" first actions")));
+        action.append(make("small",byCount?ips+(r.actionIps===1?" IP":" IPs"):first));
         if(r.weekCovered!==undefined&&r.weekCovered<r.actionSignals)action.append(make("small",n(r.weekCovered)+" with IP coverage"));
         else if(r.actionSignals && r.actionIps===null)action.append(make("small","Estimate unavailable"));
       }
@@ -348,7 +361,16 @@ export function trafficCells(r,link,report) {
     cells.push(change);
   }
   if (report.peak) cells.push(r.peak===null ? "—" : n(r.peak));
-  if(report.hasPulse) cells.push(r.pulse ? pulseCell(r) : "—");
+  if(report.hasMinuteSummary) {
+    const selected=minuteSorts.some(([key])=>key===order);
+    const cell=make("span","—",selected?"minute-summary selected":"minute-summary");
+    if(r.activeMinutes!==null) {
+      const [first,...rest]=minuteLabels(r,order);
+      cell.textContent=first;
+      for(const label of rest)cell.append(make("small",label));
+    }
+    cells.push(cell);
+  } else if(report.hasPulse) cells.push(r.pulse ? pulseCell(r) : "—");
   if(report.outsideLabel) {
     const cell=make("span",r.outsidePeak===null ? "—" : n(r.outsidePeak)+" ","outside-peak");
     if(r.outsidePeak!==null)cell.append(make("small",pct(r.outsidePeak/r.views)+" of "+n(r.views)));

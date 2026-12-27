@@ -194,9 +194,18 @@ def write_layout(stage, root, tools):
     # A single link per participating tool. All examples live on the connections page.
     handoffs = {}
     feature_parents = {t['id']: t['parent'] for t in unlisted_tools(root, tools) if t.get('parent')}
+    settings["merged"] = feature_parents
     transfers = connections.handoffs(root, tools)
     settings["suggestions"], settings["prompts"] = related_questions(
         root, tools, ids, transfers, settings["excludeTools"])
+    # A merged tool can have a more relevant neighbour than its parent.
+    cards = {ids[row[0]]: i for i, row in enumerate(settings["prompts"])}
+    settings["featureCards"] = {}
+    src = root / "data/tool-questions.json"
+    for feature, target in (json.loads(src.read_text()).get("features", {}) if src.exists() else {}).items():
+        if feature not in feature_parents or target not in cards or target == feature_parents[feature]:
+            raise ValueError("Review the merged tool question for " + feature)
+        settings["featureCards"][feature] = cards[target]
     for row in transfers:
         for side in ('from_id', 'to_id'):
             if row[side] not in EDITORIAL:
@@ -278,7 +287,7 @@ def write_layout(stage, root, tools):
         raise ValueError("Missing shared layout declaration")
     sections = json.dumps(COUNT_SECTIONS, separators=(",", ":"))
     excluded = json.dumps(sorted(NO_COUNTER), separators=(",", ":"))
-    shared = f"{{sections:{sections},merged:{json.dumps(merged, separators=(',',':'))},tools:tools.filter(id=>!{excluded}.includes(id))}}"
+    shared = f"{{sections:{sections},merged:settings.merged,tools:tools.filter(id=>!{excluded}.includes(id))}}"
     legacy.write_text("\n".join((
         "(() => {",
         declaration.replace("/*LAYOUT*/null", payload),

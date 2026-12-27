@@ -13,18 +13,23 @@ def weekly_opens_fixture():
     return {
         "from": "2026-11-13", "through": "2026-11-19", "days": 7, "available_from": "2026-11-13",
         "totalViews": 10, "tools": [dict(tool="nightfinder", views=6), dict(tool="atip", views=4)],
-        "daily": [dict(day="2026-11-14", views=3), dict(day="2026-11-18", views=3), dict(day="2026-11-19", views=4)],
+        "daily": [dict(day="2026-11-14", views=3), dict(day="2026-11-18", views=5), dict(day="2026-11-19", views=2)],
         "openReports": 0, "experiments": [], "cards": [], "sitePages": [],
         "screening": dict(mode="opens", recorded=12, measured=12, flagged=1, reloads=1, included=10, began=began),
         "interactionsBegan": began, "interactions": [dict(tool="nightfinder", views=5), dict(tool="atip", views=3)],
         "toolEvidence": [dict(tool="nightfinder", recorded=8, screened=8, flagged=1, known=7, opens=6,
-                              reloads=1, interactions=5, activeDays=3, busiestDay=3),
+                              reloads=1, interactions=5, activeDays=2, busiestDay=3),
                          dict(tool="atip", recorded=4, screened=4, flagged=0, known=4, opens=4,
                               reloads=0, interactions=3, activeDays=2, busiestDay=2)],
         "actionReachBegan": "2026-11-14T00:00:00Z", "weeklyBegan": "2026-11-17T12:00:00Z",
         "dailyActions": [dict(tool="nightfinder", opens=6, measured=4), dict(tool="atip", opens=4, measured=3)],
         "weeklyActionReach": [dict(tool="nightfinder", covered=2, estimate=1), dict(tool="atip", covered=3, estimate=2)],
         "weekViews": [dict(tool="nightfinder", measured=3, estimate=3), dict(tool="atip", measured=4, estimate=2)],
+        "compare": True,
+        "breakdown": [dict(tool="nightfinder", earlier=0, later=3, peak=3), dict(tool="atip", earlier=0, later=2, peak=2)],
+        "burstReview": [dict(tool="nightfinder", held=0, kept=6, estimate=None, actionEstimate=None),
+                        dict(tool="atip", held=0, kept=4, estimate=2, actionEstimate=2)],
+        "minuteSummary": [dict(tool="nightfinder", active=2, peak=3, five=3), dict(tool="atip", active=4, peak=1, five=1)],
     }
 
 
@@ -36,6 +41,10 @@ def check_weekly_export(download):
     assert rows[1]["Actions covered by weekly IP estimate"] == "2"
     assert rows[1]["Estimated unique IPs with a meaningful action (filtered opens)"] == "1"
     assert rows[1]["Estimated unique IPs"] == "3"
+    assert rows[0]["Active minutes"] == "4"
+    assert rows[1]["Peak minute views"] == "3"
+    assert rows[0]["Busiest five minutes (views)"] == "1"
+    assert rows[1]["Outside busiest 5 min (views)"] == "3"
 
 
 def metrics_fixture(url):
@@ -83,6 +92,21 @@ def metrics_fixture(url):
         if hours == 2:
             payload["sitePages"].append({"id":"ffffffffffffffff","views":1})
         start = datetime(2026, 11, 19, 13, 15) - timedelta(hours=hours)
+        if hours == 48 and query.get("traffic") == ["opens"]:
+            # Include the full set of optional columns from the layout regression.
+            began = start.isoformat()+".000Z"
+            minute = (start-datetime(1970, 1, 1))//timedelta(minutes=1)
+            payload.update(
+                tools=[dict(tool="robotwatch", views=10)], sitePages=[],
+                screening=dict(mode="opens", recorded=12, measured=12, flagged=1, reloads=1, included=10, began=began),
+                interactionsBegan=began, interactions=[dict(tool="robotwatch", views=6)],
+                reach=[dict(tool="robotwatch", measured=10, estimate=1)],
+                actionReach=[dict(tool="robotwatch", opens=2, measured=1, estimate=1)],
+                burstReview=[dict(tool="robotwatch", held=0, kept=10, estimate=1, actionEstimate=1)],
+                compare=True, breakdown=[dict(tool="robotwatch", earlier=7, later=3, peak=1,
+                                              minutes={str(minute + i): 1 for i in (1,4,7,10,50,100,700,1500,2750,2800)})])
+            return {**payload, "hours": hours, "from": began, "through": "2026-11-19T13:15:00.000Z",
+                    "available_from": began, "hourly": [dict(slot=i, views=n) for i,n in [(0,5),(1,1),(11,1),(25,1),(45,1),(46,1)]]}
         if hours == 4:
             end = int((datetime(2026, 11, 19, 13, 15)-datetime(1970, 1, 1)).total_seconds()//60)
             payload["breakdown"] = [{"tool":t["tool"], "peak":t["views"], "minutes":{str(end-1):t["views"]}}
@@ -127,6 +151,46 @@ def metrics_fixture(url):
             "sources": [{"day":through.isoformat(),"kind":kind,"domain":domain,"views":n}
                         for kind,domain,n in [('external','github.com',3),('other','',2),('unknown','',1),('internal','',2),('reload','',1)]],
             "available_from": "2026-10-01", "daily": [{"day": through.isoformat(), "views": 10}]}
+
+
+def check_ranking_display(page, rolling):
+    ranking = page.locator(".traffic-ranking")
+    order = page.get_by_role("combobox", name="Rank by", exact=True)
+    choices = order.locator("option").evaluate_all("items=>items.map(o=>o.value)")
+    assert {"kept", "keptIps", "keptActionIps", "actionIps", "actionSignals"}.issubset(choices)
+    assert {"activeMinutes", "fiveViews", "peak", "outsidePeak"}.issubset(choices)
+    if not rolling:
+        assert {"minutePeak", "outsideFive"}.issubset(choices)
+        order.select_option("activeMinutes")
+        expect(ranking.locator(".minute-summary").first).to_contain_text("4 active min")
+        expect(ranking.locator(".pulse-strip")).to_have_count(0)
+        order.select_option("minutePeak")
+        expect(ranking.locator("tbody tr").first).to_contain_text("Nightfinder")
+    order.select_option("actionSignals")
+    assert "first action" in ranking.locator(".action-ips").first.evaluate("cell=>cell.firstChild.textContent")
+    for key, unit in (("keptActionIps", "action IP"), ("kept", "open"), ("keptIps", "IP")):
+        order.select_option(key)
+        expect(page.locator(".rank-hint")).to_contain_text("suspicious minutes")
+        expect(ranking.locator(".burst-check strong").first).to_contain_text(unit)
+    expect(page.locator(".traffic-filters .rank-choice").last.locator("span")).to_have_text("Unique IPs outside suspicious bursts")
+    assert ranking.locator("thead th").evaluate_all("cells=>cells.every(h=>h.title && h.title===h.getAttribute('aria-description'))")
+    assert ("second half" if rolling else "Yesterday") in ranking.locator("thead th",has_text="Change").get_attribute("title")
+    guide = page.get_by_text("How to read this table", exact=True)
+    guide.press("Enter")
+    expect(page.locator(".rank-glossary dt")).to_have_text(ranking.locator("thead th").all_text_contents())
+    expect(page.locator(".rank-glossary")).to_contain_text("five consecutive minutes" if rolling else "busiest UTC day")
+    guide.click()
+    expect(page.locator(".rank-glossary")).not_to_be_visible()
+    original = page.viewport_size
+    for width in (1280, 1010, 390, 320):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.locator(".traffic-filters .rank-choice").evaluate_all(
+            "boxes=>boxes.every(b=>b.scrollWidth<=b.clientWidth && b.scrollHeight<=b.clientHeight)")
+        assert ranking.locator(".stats-table-wrap").evaluate("wrap=>wrap.scrollWidth<=wrap.clientWidth")
+        assert ranking.locator("tbody th").first.evaluate("th=>th.clientWidth>=120")
+        if rolling:
+            assert ranking.locator(".hour-button").evaluate("button=>button.clientHeight<=45 && button.clientWidth>=90")
+    page.set_viewport_size(original)
 
 
 def check_periods(page):
@@ -395,6 +459,16 @@ def check_periods(page):
     for key in ("actionSignals", "estimate"):
         order.select_option(key)
         expect(ranking.locator("tbody tr").first).to_contain_text("Nightfinder")
+    check_ranking_display(page, rolling=False)
+    order.select_option("outsideFive")
+    period.select_option("48h")
+    expect(ranking.locator(".hour-button")).to_have_count(1)
+    expect(order).to_have_value("outsidePeak")
+    check_ranking_display(page, rolling=True)
+    order.select_option("peak")
+    period.select_option("7")
+    expect(page.locator(".traffic-inputs")).to_contain_text("Weekly IP estimates began")
+    expect(order).to_have_value("minutePeak")
     order.select_option("views")
     mode.select_option("all")
     expect(ranking.locator(".action-ips")).to_have_count(0)

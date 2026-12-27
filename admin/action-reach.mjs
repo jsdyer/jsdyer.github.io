@@ -9,7 +9,7 @@ export const waitingForActions='Waiting for the first covered open. Earlier traf
 export const actionRank='Most IPs with a meaningful action';
 export const actionExplanation='A meaningful action uses a tool, for example by changing a filter, submitting a search or choosing a download. A tap on blank space, a swipe or pressing Tab alone won’t count.';
 export const actionScope='Each tool estimates distinct IPs on filtered opens only. The first qualifying action per page counts when it happens, within 30 minutes of opening. A page can open before this window. Shared networks and automation can affect estimates.';
-export const actionCoverage='Covered opens used the new counter. Zero means no action was reported on measured traffic. A dash means no usable estimate. Earlier opens cannot be recovered.';
+export const actionCoverage='Covered opens had a supported control or feature counter when checked. A read-only answer can be useful without an action. Zero means no action was reported on measured traffic. A dash means no usable estimate. Earlier opens cannot be recovered.';
 export const actionHeaders=['Estimated unique IPs with a meaningful action (filtered opens)','First meaningful actions by action time',
   'Filtered opens covered by action counting','Meaningful action counting began UTC'];
 export const actionValues=(row,began)=>[row.actionIps,row.actionSignals,row.actionOpens,began];
@@ -33,12 +33,12 @@ export function actionEstimates(report) {
 
 export const signalRank='Most first meaningful actions';
 export const signalScope='One supported action per filtered page load, counted when it happens. Repeat visits can count again. Use up to seven UTC days for distinct action IPs.';
-export const burstScope='The comparison sets aside minutes with 8 or more filtered opens on one tool from the same browser family in up to 3 minutes, where first presses total zero or exactly match opens. IPs are estimated again outside those minutes. Later actions can still count. Shared links can look similar. Original totals stay intact.';
+export const burstScope='The comparison sets aside minutes with 8 or more filtered opens on one tool from the same browser family in up to 3 minutes, where first presses total zero or exactly match opens. IPs are estimated again outside those minutes. Later actions can still count. Shared links can look similar. A dash means the necessary counts are missing. Original totals stay intact.';
 export const burstSorts=[['kept','Opens outside suspicious bursts'],['keptIps','Unique IPs outside suspicious bursts'],['keptActionIps','Action IPs outside suspicious bursts']];
 export const burstHeaders=['Filtered opens set aside','Filtered opens outside suspicious bursts','Estimated IPs outside suspicious bursts','Estimated action IPs outside suspicious bursts'];
 export const burstValues=r=>[r.held,r.kept,r.keptIps,r.keptActionIps];
 export function burstRows(report){
-  if(!report.hours || modeOf(report)!=='opens'||!Array.isArray(report.burstReview))return null;
+  if(!(report.hours || (count(report.days)&&report.days>=1&&report.days<=7)) || modeOf(report)!=='opens'||!Array.isArray(report.burstReview))return null;
   const rows=new Map();
   for(const {tool,held,kept,estimate,actionEstimate} of report.burstReview){
     if(typeof tool!=='string'||excluded.has(tool)||rows.has(tool)||!count(held)||!count(kept)||
@@ -76,5 +76,5 @@ export function dailyEstimates(report){
   }
   return rows;
 }
-export const weekNote=began=>'Weekly IP estimates began '+began+' UTC. Earlier actions appear only in the action total. Repeat addresses count once per tool across the selected dates.';
+export const weekNote=began=>'Weekly IP estimates began '+began+' UTC. Earlier actions can still have estimates when their full window fits the remaining 48-hour counters. Repeat addresses count once per tool across the selected dates.';
 export const weekHeaders=['Actions covered by weekly IP estimate','Weekly IP counting began UTC'];

@@ -1,4 +1,6 @@
-import {actionExplanation,actionScope,signalScope,weekNote,burstScope,actionCoverage,waitingForActions} from './action-reach.mjs';
+import {rankingHistory} from './traffic-history.mjs';
+import {actionExplanation,signalScope,weekNote,actionCoverage,waitingForActions} from './action-reach.mjs';
+import {rankingHelp,wrappingChoice,fieldGlossary,columnHints} from './ranking-help.mjs';
 import {compareTraffic} from "./traffic-comparison.mjs";
 import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
@@ -93,6 +95,11 @@ function toolLink(tools, id) {
 
 function searchConsole(parent, catalog, tools) {
   const group = section(parent, "Google Search performance");
+  const job=el("a","Open the private Google report");
+  job.href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml";
+  const api=el("p");
+  api.append(job," and choose Run workflow. Use Test Search Console access to check the reader, or Check tool clicks by hour with a tool ID and UTC date. Restricted access is sufficient. CSV imports below are optional.");
+  group.append(api);
   group.append(el("p", "Under Performance → Search results, export CSV and unzip the download. Open Pages.csv to group results by tool. Both imports stay in this tab."));
   const file = el("input");
   file.type = "file";
@@ -345,7 +352,7 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
       if(report.hasActionIps&&!report.recent)info.append(el("small",weekNote(utc(metrics.weeklyBegan))));
       if(!report.hasActionIps)info.append(el("p",signalScope));
     }
-    if (!report.recent) {
+    if (!report.recent&&!report.hasActionIps) {
       const recent=button("Rank by IPs with a meaningful action · 48h");
       recent.onclick=showRecentActions;
       info.append(recent);
@@ -370,34 +377,41 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
   subject.value = subjects.has(pageState.subject) ? pageState.subject : "";
   subject.addEventListener("change", () => { pageState.subject = subject.value; show(); });
   const sort=choice(sorts);
-  if (sorts.some(([id])=>id===pageState.order)) sort.value=pageState.order;
-  sort.addEventListener("change",()=>{pageState.order=sort.value;show();});
+  // Hourly reports use the legacy peak keys. Carry a minute selection into
+  // daily reports without silently turning it into the busiest-day ranking.
+  const requested=metrics.hours?({minutePeak:"peak",outsideFive:"outsidePeak"}[pageState.order]??pageState.order):pageState.order;
+  if (sorts.some(([id])=>id===requested)) sort.value=requested;
+  function changeOrder() {
+    pageState.order=metrics.hours?({peak:"minutePeak",outsidePeak:"outsideFive"}[sort.value]??sort.value):sort.value;
+    show();
+  }
+  sort.addEventListener("change",changeOrder);
+  const help=rankingHelp(metrics,report);
+  const picked=[subject,display,sort].map(wrappingChoice);
+  const hint=el("p",undefined,"rank-hint");
+  hint.id="rank-hint";
+  hint.setAttribute("aria-live","polite");
+  sort.setAttribute("aria-describedby",hint.id);
   bar.classList.add("traffic-filters");
-  bar.append(field("Tool subject", subject), field("Find a tool", search), field("Show", display), field("Rank by",sort));
-  const note = el("p", "Each page load that passes the selected filter counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
+  bar.append(field("Tool subject",picked[0].box),field("Find a tool",search),field("Show",picked[1].box),field("Rank by",picked[2].box));
+  const note=el("p","Hourly reports end at the last complete minute. Daily reports include today since midnight UTC. A zero means none counted on measured traffic. A dash means no usable measurement. The ≈ symbol marks an estimate. ");
   const explanation = el("a", "How counting works");
   explanation.href = "/about/#counting";
   note.append(explanation);
   const key=el("details");
-  key.append(el("summary","How to read this table"),note);
-  if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
-  key.append(el("p","Share always uses all tool views in this period. A zero means no matching pageview was counted for that tool. A dash means no usable measurement."));
-  if (report.hasActionIps) key.append(el("p",actionScope));
+  key.append(el("summary","How to read this table"),note,fieldGlossary(columns,help.fields));
   if (report.hasReview){
     const held=all.reduce((n,r)=>n+(r.held||0),0);
-    key.append(el("p",burstScope));
     const review=el("p",number.format(held)+" opens in possible automation bursts. Shared links can look similar. ","traffic-key");
+    const missing=all.reduce((n,r)=>n+(r.kept===null?r.views:0),0);
+    if(missing)review.append(number.format(missing)+" opens are on tools without complete burst coverage. Those tools show a dash. ");
     const exclude=button("Compare IPs outside bursts");
     exclude.onclick=()=>{sort.value="keptIps";pageState.order=sort.value;show();};
     review.append(exclude);
     target.append(review);
   }
   if (report.recent||report.weekly) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
-  if(report.hasPulse) {
-    key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
-  }
   output.className="traffic-ranking";
-  target.append(key);
   let peakCount,rank;
   if(report.outsideLabel) {
     const peakNote=el("div",undefined,"peak-note");
@@ -406,8 +420,7 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     rank=button("Rank outside peak");
     rank.addEventListener("click",()=>{
       sort.value=sort.value==="outsidePeak"?"views":"outsidePeak";
-      pageState.order=sort.value;
-      show();
+      changeOrder();
     });
     const text=el("div");
     text.append(peakCount,el("span","Set aside each tool’s busiest "+(metrics.hours?"five consecutive minutes":"UTC day")+
@@ -415,8 +428,10 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     peakNote.append(text,rank);
     target.append(peakNote);
   }
-  target.append(bar,output);
+  target.append(bar,hint,key,output);
   function show() {
+    for(const choice of picked)choice.update();
+    if(hint.textContent!==help.sorts[sort.value])hint.textContent=help.sorts[sort.value];
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const matches = all.filter(row => (!subject.value || row.subject === subject.value)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
@@ -435,7 +450,8 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     }
     if (filtered.length) {
       const wrap=table((mode==="opens" || isBreakdown(mode) ? "Tool ranking · " : "Recorded tool pageviews · ") + labelPeriod(metrics),columns,
-        orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report)));
+        orderTraffic(filtered,sort.value).map(r=>trafficCells(r,toolLink(tools,r.id),report,sort.value)));
+      columnHints(wrap,help.fields);
       for(const row of wrap.querySelectorAll("tbody tr")) {
         for(const td of row.querySelectorAll("td")) td.dataset.label=columns[td.cellIndex];
         addBusyHour(row,filtered[row.sectionRowIndex],metrics);
@@ -787,6 +803,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const referrals=referralPanel(root,session,initialMetrics);
   const archive=section(root,"Incident archive");
   const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
+  const savedRankings=rankingHistory(catalog,session,privateRequest);
   const guide=section(root,"What happens after 48 hours?");
   guide.classList.add("report-guide");
   reportGuide(guide);
@@ -1028,6 +1045,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
         });
         renderTrafficLab(traffic, report, metrics);
       }
+      ranking.append(savedRankings);
       countCheck(traffic, metrics);
   }
   async function refresh(savedMetrics) {

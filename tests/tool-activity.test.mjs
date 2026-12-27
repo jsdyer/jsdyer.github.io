@@ -52,7 +52,9 @@ function setup(t) {
     assert.equal(response.headers.get('cache-control'),'no-store');
     return response.json();
   };
-  return {send,read,sql,stats};
+  const history=(query,headers=owner)=>worker.fetch(new Request(host+'/admin/ranking-history?'+query,{headers}),env);
+  const tick=()=>worker.scheduled({cron:'*/15 * * * *'},env);
+  return {send,read,sql,stats,history,tick};
 }
 
 test('one accepted open per tool across all six panels, zero additional pageviews or engagement events',async t=>{
@@ -302,7 +304,10 @@ test('burst comparison withstands rotating IPs and recomputes reach for returnin
   assert.equal(special.inputTimelines,undefined);
   assert.doesNotMatch(JSON.stringify(special.burstReview),/bits|skip|timeline|192\.0\./);
   assert.equal((await stats('hours=48')).burstReview,undefined);
-  assert.equal((await stats('days=7&traffic=opens')).burstReview,undefined);
+  const week=await stats('days=7&traffic=opens');
+  assert.deepEqual(week.burstReview,special.burstReview);
+  assert.deepEqual(week.minuteSummary,[{tool,active:3,peak:5,five:9}]);
+  assert.equal((await stats('days=30&traffic=opens')).burstReview,undefined);
   assert.equal((await stats('hours=48&traffic=reloads')).burstReview,undefined);
   assert.ok(Date.now()>first);
 });
@@ -323,4 +328,88 @@ test('toolbar questions are gated, independent from counts, and exposed only to 
   assert.deepEqual(model.questions,[{tool:'robotwatch',target:'radarscope',shown:1,followed:1}]);
   assert.equal(sql.prepare('SELECT COUNT(*) n FROM counts').get().n,0);
   assert.deepEqual((await stats()).actionReach,[]);
+});
+
+test('scheduled count-only history is private, distinguishes quiet dates and survives mark expiry', async t=>{
+  const {send,sql,tick,history,stats}=setup(t);
+  const tool='namewaves',nav='navigate',open={type:'pageview',tool,nav,actions:true};
+  const q='tool='+tool+'&days=30&window=';
+  assert.equal((await history(q+'48h',{})).status,401);
+  for(const invalid of [q+'1d',q+'7d&tool=sky',q+'7d&days=90','tool=site&days=90&window=48h',
+      'tool=pwncheck-kanon&days=90&window=48h','tool=namewaves&days=400&window=48h'])
+    assert.equal((await history(invalid)).status,400);
+  assert.deepEqual((await (await history(q+'48h')).json()).rows,[]);
+  for(let i=0;i<9;i++)await send(open,{'CF-Connecting-IP':'192.0.2.'+(i+1)});
+  t.mock.timers.tick(6*60000);
+  await send(open);
+  await send({type:'engaged',tool,nav});
+  await send({type:'tool-action',tool,nav});
+  t.mock.timers.tick(60000);
+  await tick();await tick();
+  const snap=async window=>{
+    const res=await history(q+window);
+    assert.equal(res.status,200);
+    assert.equal(res.headers.get('cache-control'),'no-store');
+    return (await res.json()).rows;
+  };
+  assert.equal((await snap('48h')).length,1);
+  assert.equal((await snap('48h'))[0].partial,true);
+  t.mock.timers.tick(Date.parse('2026-12-28T00:00:00Z')-Date.now());
+  await tick();
+  for(const window of ['48h','7d']){
+    const rows=await snap(window);
+    assert.equal(rows.length,1);
+    assert.deepEqual(rows[0],{day:'2026-12-27',end:'2026-12-28T00:00:00.000Z',partial:true,
+      toolViews:10,opens:10,inputs:1,measured:10,estimate:10,actionSignals:1,actionIps:1,actionOpens:10,
+      actionCovered:1,held:9,kept:1,keptIps:1,keptActionIps:1,activeMinutes:2,...(window==='7d'?{minutePeak:9,fiveViews:9}:{}),
+      outsidePeak:window==='48h'?1:0,peak:window==='48h'?9:10});
+  }
+  const quiet=await (await history('tool=importtrail&days=90&window=7d')).json();
+  assert.equal(quiet.rows[0].opens,0);
+  assert.equal(quiet.rows[0].actionIps,undefined);
+  t.mock.timers.tick(15*60000);
+  await tick();
+  t.mock.timers.tick(3*86400000);
+  await send(open);await send({type:'tool-action',tool,nav});
+  const week=await stats('days=7&traffic=opens');
+  assert.deepEqual(week.burstReview,[{tool,held:9,kept:2,estimate:1,actionEstimate:1}]);
+  assert.deepEqual(week.minuteSummary,[{tool,active:3,peak:9,five:9}]);
+  assert.equal(sql.prepare('select count(*) n from review_marks').get().n,1);
+  t.mock.timers.tick(8*86400000);
+  await tick();
+  assert.equal(sql.prepare('select count(*) n from review_marks').get().n,0);
+  assert.equal(sql.prepare("select count(*) n from review_days where day='2026-12-27'").get().n,0);
+  const stored=sql.prepare('select summary from ranking_history').all();
+  const fields=stored.flatMap(({summary})=>Object.values(JSON.parse(summary).tools));
+  assert.doesNotMatch(JSON.stringify(fields),/192\.0\.2\.|d\dw\d|test-only|browser|asn|timeline|bits|secret/);
+  assert.equal((await history(q+'48h&through=2026-02-31')).status,400);
+  assert.equal((await history(q+'48h&through=2026-12-27&through=2026-12-27')).status,400);
+  assert.equal((await (await history(q+'48h&through=2026-12-27')).json()).rows[0].keptIps,1);
+  assert.equal((await snap('48h')).at(-1).keptIps,1);
+  assert.equal((await snap('7d')).at(-1).actionIps,1);
+});
+
+test('weekly summary crosses midnight, excludes opens before the window and never clears missing evidence',async t=>{
+  const {send,stats,sql,tick}=setup(t),tool='namewaves';
+  const open={type:'pageview',tool,nav:'navigate',actions:true};
+  t.mock.timers.tick(Date.parse('2026-12-27T23:59:00Z')-Date.now());
+  for(let i=0;i<4;i++)await send(open);
+  t.mock.timers.tick(60000);
+  for(let i=0;i<4;i++)await send(open);
+  t.mock.timers.tick(15*60000);
+  await tick();
+  const a=await stats('days=7&traffic=opens');
+  assert.deepEqual(a.minuteSummary,[{tool,active:2,peak:4,five:8}]);
+  assert.equal(a.burstReview[0].held,8);
+  await tick();
+  t.mock.timers.tick(86400000);
+  await tick();
+  const b=await stats('days=2&traffic=opens');
+  assert.deepEqual(b.minuteSummary,[{tool,active:1,peak:4,five:4}]);
+  assert.equal(b.burstReview[0].held,0);
+  sql.exec("DELETE FROM review_days WHERE day='2026-12-27'");
+  t.mock.timers.tick(2*86400000);
+  const missing=await stats('days=7&traffic=opens');
+  assert.deepEqual(missing.burstReview,[]);
+  assert.deepEqual(missing.minuteSummary,[]);
 });

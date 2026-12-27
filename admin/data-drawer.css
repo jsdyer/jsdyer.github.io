@@ -106,11 +106,12 @@
   display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; margin:1rem 0 .8rem
 }
 #dd-preview .dd-evidence-controls label {
-  display:grid; gap:.32rem; color:#273a5f; font-size:.87rem; font-weight:650; margin:0
+  display:flex; flex-direction:column; gap:.32rem; min-width:0; color:#273a5f; font-size:.87rem; font-weight:650; margin:0
 }
+#dd-preview .dd-evidence-controls .rank-choice { margin:0; border-color:#b3c1dc; border-radius:.55rem; min-height:2.65rem; color:var(--dd-ink) }
 #dd-preview .dd-evidence-controls :is(select,input) { width:100%; margin:0 }
 #dd-preview .dd-evidence-controls input {
-  padding:.45rem .6rem; border:1px solid #b3c1dc; border-radius:.55rem; background:white; min-height:2.65rem;
+  flex:1; padding:.45rem .6rem; border:1px solid #b3c1dc; border-radius:.55rem; background:white; min-height:2.65rem;
 }
 #dd-preview .dd-evidence-summary { color:#293b81; font-weight:650; padding:.55rem .75rem; background:#edf1ff; border-radius:.5rem }
 #dd-preview .dd-evidence ol { padding:0 0 0 1.8rem; margin:.25rem 0 .9rem }

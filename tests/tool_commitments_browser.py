@@ -125,7 +125,7 @@ def check_tool_commitments(browser, built):
     page.goto("https://coolcode.ca/bankrates/?saved=1")
     assert page.locator('cc-notice').is_visible()
     assert "/assets/examples/bankrates.json" not in requests
-    assert "/facts/" in page.locator("cc-discovery .fact").get_attribute("href")
+    assert page.locator("cc-discovery strong.brand").inner_text() == "Try this"
     page.goto("https://coolcode.ca/surplus-crown/")
     assert page.locator('cc-links a[href="/federal-property-atlas/compare/"]').is_visible()
     questions = page.locator("cc-notice .question")
@@ -252,10 +252,14 @@ def check_related_question(context, deliver):
         content_type="text/html"))
     page.add_init_script("""window.events = [];
         window.coolcodeSuggestionEvent = event => events.push(event);""")
-    for suffix in ("#replay", "?case=saved", "libraries/"):
-        page.goto("https://coolcode.ca/robotwatch/" + suffix)
+    for suffix in ("#requests", "?case=saved", "?case=saved#replay", "libraries/"):
+        url = "https://coolcode.ca/robotwatch/" + suffix
+        page.goto(url)
         page.locator("cc-finder").wait_for()
-        assert not page.locator("cc-discovery").count()
+        assert page.url == url
+        assert page.locator("cc-discovery").count() == 1
+        assert page.locator("cc-discovery .fact").get_attribute("href") == "https://coolcode.ca/radarscope/"
+        assert not page.locator("cc-notice .examples").count()
         assert page.evaluate("events") == []
 
     page.goto("https://coolcode.ca/robotwatch/")
@@ -421,7 +425,8 @@ def check_page_views(browser, built):
         assert [event for event in events if event["type"] == "suggestion"] == [
             dict(type="suggestion", tool="postmarkplaces", target="collectorcatalogue", nav="navigate", kind=kind)
             for kind in ("show", "follow")]
-        assert sum(event["type"] == "pageview" for event in events) == 1
+        assert [event for event in events if event["type"] == "pageview"] == [
+            dict(type="pageview", tool="postmarkplaces", nav="navigate", via="unknown")]
         assert not any(event["type"] in ("tool-action", "tool-activity") for event in events)
         prompt.close()
         # Town Heritage is now a public project and keeps its existing measurement ID.
@@ -579,6 +584,74 @@ def check_page_views(browser, built):
                 tool.wait_for_timeout(80)
             assert [e for e in events if e["type"] != "engaged"] == (
                 [view, signal] if accepted else [view]), events
+        # A static article, toolbar, or close-only dialog has no eligible task.
+        # A matching tool name alone is insufficient for the six custom pages too.
+        for slug in ("namewaves", "robotwatch"):
+            article = origin + "/" + slug + "/article/"
+            tool.route(article, lambda r: r.fulfill(content_type="text/html", body="""
+                <script defer src="/assets/page-views.js"></script>
+                <main><h1>Record</h1><button>Dismiss</button>
+                  <nav><input type="search"></nav><cc-finder><button data-example>Example</button></cc-finder>
+                  <input readonly><input type="hidden"><button id="shuffle">Unrelated shuffle</button>
+                  <form method="dialog"><button>Close</button></form>
+                </main>"""))
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(article)
+            assert events == [dict(initial, tool=slug)], events
+        # Starting up with a disabled field is common. Count only its later,
+        # trusted use. A dialog submit or toolbar click still cannot count.
+        for slug, button in [("datadrawer", "remix"), ("namewaves", "to-peak"), ("statusledger", "export-csv")]:
+            sample = origin + "/" + slug + "/activity/"
+            tool.route(sample, lambda r: r.fulfill(content_type="text/html", body=f"""
+                <script defer src="/assets/page-views.js"></script>
+                <main><dialog open><form method="dialog"><button>Close</button></form></dialog>
+                  <button id="{button}" disabled hidden><span>Task</span></button>
+                </main>"""))
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(sample)
+            expected_view = dict(view, tool=slug)
+            assert events == [expected_view], events
+            with tool.expect_response("**/event"):
+                tool.click("dialog button")
+            task = tool.locator("#" + button)
+            task.evaluate("b => { b.disabled=false; b.hidden=false }")
+            expected_signal = dict(signal, tool=slug)
+            with tool.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json == expected_signal):
+                task.click()
+            assert events == [expected_view, dict(expected_signal, type="engaged"), expected_signal], events
+        # Verify all six feature adapters through the real bridge and registry.
+        # An accepted feature marks a page once, with no second generic action.
+        tool.add_init_script("""
+            const register = document.addEventListener;
+            document.addEventListener = function(type, fn, options) {
+                if (type === 'input' && options?.signal) window.activityReady = true;
+                return register.call(this, type, fn, options);
+            };
+        """)
+        for slug, markup, feature in [
+            ("businessbench", '<button id="try-example">Example</button>', "margin-demo"),
+            ("importtrail", '<button data-aisle="apples">Apples</button>', "aisle"),
+            ("gamblingregulatorwatch", '<button id="fold-groups">Group sites</button>', "grouping"),
+            ("robotwatch", '<div id="archive-ready"><button id="request-csv">CSV</button></div>', "export"),
+            ("domainalmanac", '<div id="controls"><button id="export">CSV</button></div>', "export"),
+            ("sharewareshelf", '<div id="shelf"></div><button id="random">Random item</button>', "item")
+        ]:
+            sample = origin + "/" + slug + "/"
+            tool.route(sample, lambda r: r.fulfill(content_type="text/html", body=
+                       '<script defer src="/assets/page-views.js"></script><main>' + markup + '</main>'))
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(sample)
+            assert events == [dict(view, tool=slug, activity=True)], events
+            tool.wait_for_function("window.activityReady")
+            with tool.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json.get("used")):
+                tool.click("main button")
+            tool.click("main button")
+            marks = [e for e in events if e["type"] == "tool-activity"]
+            assert len(marks) == 1 and marks[0]["marks"][0]["id"] == feature, events
+            assert not any(e["type"] == "tool-action" for e in events), events
         # Without navigation timing even a load with no referrer stays unknown.
         tool.add_init_script("performance.getEntriesByType = () => []")
         events.clear()

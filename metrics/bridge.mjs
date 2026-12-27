@@ -42,25 +42,41 @@ function post(data) {
 // Only committed control changes and specific task activations qualify.
 // Match markup locally. Never inspect field values, key names, files or URLs.
 // Custom result or map controls can opt in with data-coolcode-action.
+const outsideTask='cc-finder,cc-notice,cc-discovery,cc-links,nav,footer,[role=navigation],[role=menu],'+
+  'form[method=dialog],[formmethod=dialog],[inert],[readonly]';
+const taskFields='select,textarea,input:not([type]),'+
+  'input:is([type=text],[type=search],[type=number],[type=range],[type=date],[type=month],'+
+  '[type=week],[type=time],[type=datetime-local],[type=file],[type=color])';
 const taskButtons=[
+  'a[download][href]', 'input[type=checkbox]', 'input[type=radio]',
   'button[data-city]', 'button[data-example]', 'button[data-filter]', 'button[data-result]',
   'button[aria-controls~="map"]', 'button[aria-controls~="results"]',
   'button:is(#export,#csv,#download,#calculate,#compare,#apply,#run,#demo,#try-example)',
   'button:is(#random,#random-name,#century-random,#fit-results,#swap-routes,#swap-days)',
   '.leaflet-marker-icon[role=button]', '[data-coolcode-action]'
 ].join(',');
-function toolAction(event) {
+// These IDs have a specific meaning on their own tool only.
+const localButtons=new Map([
+  ['namewaves','button:is(#widest,#nearest,#to-peak)'],
+  ['statusledger','button:is(#export-csv,#export-json)'],
+  ['datadrawer','button:is(#remix,#shuffle,#restartStream)']
+]);
+function activations(tool) {
+  const extra=localButtons.get(tool);
+  return extra?taskButtons+','+extra:taskButtons;
+}
+function toolAction(event,tool) {
   const el=event.target;
   if(!el?.closest?.('main,[role=main]') || event.isComposing ||
-      el.closest('cc-finder,cc-notice,cc-discovery,cc-links,nav,footer,[role=navigation],[role=menu],'+
-        '[hidden],[inert],:disabled,[aria-disabled=true],[readonly]'))return false;
-  if(event.type==='change')return el.matches('select,textarea,input:not([type]),'+
-    'input:is([type=text],[type=search],[type=number],[type=range],[type=date],[type=month],'+
-    '[type=week],[type=time],[type=datetime-local],[type=file],[type=color])');
-  // requestSubmit() can generate a trusted submit without user activation.
-  if(event.type==='submit')return el.matches('form') && el.ownerDocument.defaultView.navigator.userActivation?.isActive;
+      el.closest(outsideTask+',[hidden],:disabled,[aria-disabled=true]'))return false;
+  if(event.type==='change')return el.matches(taskFields);
+  // A dialog's close button can submit a form. An empty form or
+  // requestSubmit() without activation does not establish a task either.
+  if(event.type==='submit')return el.matches('form') &&
+    !event.submitter?.closest(outsideTask) && el.ownerDocument.defaultView.navigator.userActivation?.isActive &&
+    Boolean(el.querySelector(taskFields+',input[type=checkbox],input[type=radio]'));
   // Ignore programmatic checkbox clicks: their change event can be trusted.
-  return Boolean(el.closest('a[download][href],input[type=checkbox],input[type=radio],'+taskButtons));
+  return Boolean(el.closest(activations(tool)));
 }
 
 // Two independent one-shot observers. A first press can precede an action
@@ -83,7 +99,7 @@ function watchTool(parent,tool,nav,sent,type) {
   }
   function seen(e) {
     if(!e.isTrusted || parent.document.visibilityState!=='visible')return;
-    if(type==='tool-action' && !toolAction(e))return;
+    if(type==='tool-action' && !toolAction(e,tool))return;
     stop();
     // An early press can precede the counter response on a slow connection.
     // Queue only this callback, never the event or any details of the press.
@@ -101,6 +117,35 @@ const groups=new Map([
   ['businessbench','commercial'],['importtrail','commercial'],['gamblingregulatorwatch','commercial'],
   ['robotwatch','explorers'],['domainalmanac','explorers'],['sharewareshelf','explorers']
 ]);
+// Only mark pages with a recognised control as instrumented. In particular,
+// a tool's static article or result page can have a main region but no task.
+// Some tools enable or reveal their controls after their data arrives.
+// The event check above still requires a usable control at action time.
+const featureControls=new Map([
+  ['businessbench','#industry-find,#industry-go,select#region,#compare input,#scenario input,button[data-example],'+
+    '#history-slider,#book-random,#rent-rate,#duo-swap,select#both-region,select#rent-area,select#rent-industry,#try-example'],
+  ['importtrail','#catalog-filter #run-search,button[data-aisle],#firms-filter input[name=name],'+
+    '#entry-find,#comparison-find,#pickers select,#compare-from,#list-download,#share-mode,details.origin > summary'],
+  ['gamblingregulatorwatch','#quick-search input,#query,#site-input,#fold-day,#regulator-filter,#compare-a,'+
+    '#action-query,#action-regulator,.fee-card input,#example-site,#fold-groups'],
+  ['robotwatch','#play,#search,#filter,#compare-clue,#experiment-day,#crawl-search,#request-csv,#choices button'],
+  ['domainalmanac','#period,#tld,#also,#compare-input,#keyword-form input,#metrics button,#export'],
+  ['sharewareshelf','#speed,#q,#minutes,#disks,#goBudget,#random,#shelf button[data-id]']
+]);
+const requiredRegions=new Map([
+  ['robotwatch','#archive-ready'],['domainalmanac','#controls'],['sharewareshelf','#shelf']
+]);
+export function hasActionControl(doc,tool) {
+  if(excludedTools.has(tool))return false;
+  const region=requiredRegions.get(tool);
+  if(region&&!doc.querySelector(region))return false;
+  const selector=groups.has(tool)?featureControls.get(tool):taskFields+','+activations(tool);
+  if(!selector)return false;
+  for(const el of doc.querySelectorAll(':is(main,[role=main]) :is('+selector+')')){
+    if(!el.closest(outsideTask))return true;
+  }
+  return false;
+}
 function watchActivity(parent,tool,nav,sent) {
   const group=groups.get(tool);
   const expires=Date.now()+30*60*1000;
@@ -175,8 +220,9 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       if(!data.automated && !excludedTools.has(data.tool) &&
           (data.nav==='navigate'||data.nav==='history')) {
         if(groups.has(data.tool)){
-          if(parent.location.pathname.startsWith('/'+data.tool+'/'))data.activity=data.actions=true;
-        }else if(parent.document.querySelector('main,[role=main]'))data.actions=true;
+          if(parent.location.pathname.startsWith('/'+data.tool+'/') && hasActionControl(parent.document,data.tool))
+            data.activity=data.actions=true;
+        }else if(hasActionControl(parent.document,data.tool))data.actions=true;
       }
     } else return;
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&

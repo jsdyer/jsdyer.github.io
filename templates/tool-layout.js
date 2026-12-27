@@ -186,11 +186,14 @@
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }
-  // Focused collections keep their own examples and related links. On a
-  // plain public tool home, let the existing fact row carry one invitation.
-  const question = landing && settings.showFacts && isTool &&
+  // Saved filters and fragment links keep the same toolbar. Only the
+  // extra examples above depend on arriving without a saved selection.
+  const child = path.split('/')[2];
+  const source = settings.merged[child] === tool ? child : tool;
+  const slot = settings.featureCards[source] ?? settings.suggestions[tools.indexOf(tool)];
+  const question = settings.showFacts && (isTool || source !== tool) &&
     !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
-    settings.prompts[settings.suggestions[tools.indexOf(tool)]];
+    settings.prompts[slot];
   const strip = discovery || question;
   if (!strip && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
@@ -250,7 +253,7 @@
         fact.checkVisibility?.({visibilityProperty:true, opacityProperty:true}) !== false;
     }
     function record(kind) {
-      window.coolcodeSuggestionEvent?.({type:'suggestion', tool, kind, target:tools[question[0]]});
+      window.coolcodeSuggestionEvent?.({type:'suggestion', tool:source, kind, target:tools[question[0]]});
     }
     function show() {
       if (shown || !visible()) return;
