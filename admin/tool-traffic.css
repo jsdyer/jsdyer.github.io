@@ -40,6 +40,11 @@
 .peak-note button { margin:0 }
 .rank-bursts .burst-check,.rank-actions .action-ips,.rank-outside .outside-peak,.minute-summary.selected { display:block; padding:.25rem .4rem; color:#113f32; background:#d6eee0; border-radius:.25rem; font-weight:700 }
 .minute-summary { display:inline-block; overflow-wrap:normal }
+/* The desktop desk is 65rem wide. Let this report use the surrounding
+   space for its twelve columns, keeping all other panels in place. */
+@media (min-width:68rem) {
+  #traffic:has(#statistics-panel[open]) { margin-inline:max(-9rem,calc(34rem - 50vw)) }
+}
 .traffic-ranking { container:rankings / inline-size }
 .traffic-ranking .outside-peak small { overflow-wrap:normal }
 #statistics .traffic-ranking table { display:table; font-size:.94rem; overflow:visible }
@@ -70,7 +75,7 @@
 }
 /* Use the space inside the report. At high zoom the dashboard can be
    significantly narrower than the viewport, especially in nested panels. */
-@container rankings (max-width:56rem) {
+@container rankings (max-width:66rem) {
   #statistics .traffic-ranking table { display:block }
   .traffic-ranking thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .traffic-ranking :is(caption,tbody) { display:block }
@@ -105,7 +110,7 @@
 .traffic-ranking tbody .hour-row td { text-align:left; padding:1rem; background:#e9f3eb }
 .traffic-ranking .hour-row :is(p,figure) { margin:.35rem 0 }
 .traffic-ranking tbody .hour-row td::before { display:none }
-@container rankings (max-width:56rem) {
+@container rankings (max-width:66rem) {
   .traffic-ranking tbody .hour-row td { padding:.45rem }
 }
 

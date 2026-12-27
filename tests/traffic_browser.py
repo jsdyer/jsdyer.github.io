@@ -182,11 +182,16 @@ def check_ranking_display(page, rolling):
     guide.click()
     expect(page.locator(".rank-glossary")).not_to_be_visible()
     original = page.viewport_size
-    for width in (1280, 1010, 390, 320):
+    for width in (1440, 1280, 1130, 1010, 390, 320):
         page.set_viewport_size({"width": width, "height": 820})
         assert page.locator(".traffic-filters .rank-choice").evaluate_all(
             "boxes=>boxes.every(b=>b.scrollWidth<=b.clientWidth && b.scrollHeight<=b.clientHeight)")
-        assert ranking.locator(".stats-table-wrap").evaluate("wrap=>wrap.scrollWidth<=wrap.clientWidth")
+        content, available = ranking.locator(".stats-table-wrap").evaluate(
+            "wrap=>[wrap.scrollWidth,wrap.clientWidth]")
+        assert content <= available, (width, content, available, rolling)
+        if width in (1440, 1130):
+            layout = ranking.locator("table").evaluate("t=>getComputedStyle(t).display")
+            assert layout == ("table" if width == 1440 else "block"), (width, layout)
         assert ranking.locator("tbody th").first.evaluate("th=>th.clientWidth>=120")
         if rolling:
             assert ranking.locator(".hour-button").evaluate("button=>button.clientHeight<=45 && button.clientWidth>=90")
