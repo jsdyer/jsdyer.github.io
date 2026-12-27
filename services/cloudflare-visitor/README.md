@@ -46,9 +46,11 @@ The authenticated `GET /admin/saved/credential-inventory` route reads only the g
 
 For [Data Drawer → History](../../docs/site-administration.md#data-drawer-owner-preview), `GET /admin/saved/drawer-history` reads only `reports/drawer-history.json` on `main` in the private `jsdyer/coolcode-admin` repository. The Worker requires the `https://coolcode.ca` origin, `X-CoolCode-Session: 1`, a valid remembered session and a fresh owner check. The token needs Contents read access to that repository. Tab-only sign-ins read the same file directly through GitHub.
 
-The route ignores client-supplied destinations and branches, refuses redirects and returns `Cache-Control: no-store`. Keep the response out of logs, fixtures and public assets. Refreshing History rereads the saved report. The private GitHub Actions workflow collects the measurements independently. No new Worker binding or scheduled trigger is needed here.
+The [Google Search Console dashboard](https://coolcode.ca/admin/#search-console) uses the same owner checks for `GET /admin/saved/search-console`. It reads only `reports/search-console.json` on `main` in the private `jsdyer/coolcode-admin` repository. The daily archive and Google authentication stay in that repository. The Worker needs no Google credentials.
 
-After regenerating the Worker, run `node --test tests/owner-session.test.mjs` from the site repository root. Use the content-only deployment and registry checks above. Verify that a signed-out request cannot read the report and that a remembered owner can refresh History.
+Both routes ignore client-supplied destinations and branches, refuse redirects and return `Cache-Control: no-store`. Keep private reports and search terms out of logs, fixtures and public assets. Refreshing either dashboard rereads its saved report. Private GitHub Actions workflows collect the measurements independently. No new Worker binding or scheduled trigger is needed here.
+
+After regenerating the Worker, run `node --test tests/owner-session.test.mjs` from the site repository root. Use the content-only deployment and registry checks above. Verify that a signed-out request cannot read the report and that a remembered owner can refresh History and Search Console.
 
 ## Site page counts
 
