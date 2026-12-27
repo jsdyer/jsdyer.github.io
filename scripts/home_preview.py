@@ -185,6 +185,26 @@ def initial_card(item, topics):
 <p>{escape(item["intro"])}</p>{update_display.stamp_link(item["id"], item.get("updated", []))}{static_details(item)}</li>'''
 
 
+def browser_tool_index(catalogue, topics):
+    """Make the catalogue usable without paging, searching or running JavaScript."""
+    groups = {key: [] for key in topics}
+    for item in catalogue:
+        if item["access"] == "browser":
+            groups[item["category"]].append((item.get("task_label") or item["title"], item["url"]))
+    total = sum(map(len, groups.values()))
+    sections = []
+    for key, entries in groups.items():
+        if not entries:
+            continue
+        links = "".join(f'<a href="{escape(url)}">{escape(label)}</a>'
+                        for label, url in sorted(entries, key=lambda pair: pair[0].casefold()))
+        heading = "subject-" + escape(key)
+        sections.append(f'<details><summary id="{heading}">{escape(topics[key])} ({len(entries)})</summary>'
+                        f'<nav aria-labelledby="{heading}">{links}</nav></details>')
+    return (f'<details id="tool-subjects" class="tool-subjects" data-no-print>'
+            f'<summary>Browse all {total} browser tools by subject</summary>{"".join(sections)}</details>')
+
+
 def experience_picks(activities):
     """Offer a few direct starting points even without JavaScript."""
     by_id = {row["id"]: row for row in activities}
@@ -340,6 +360,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     page = page.replace("{{VISUAL_ASSETS}}", json.dumps(visuals, separators=(",", ":")))
     home_title = "CoolCode.ca · Canadian public data tools and calculators"
     metadata = (root / "templates/home-metadata.html").read_text().rstrip()
+    tool_index = browser_tool_index(catalogue, topics)
     for route in (None, *EXHIBITS):
         selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
         prefix = "../" if route else "/"
@@ -358,6 +379,9 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                           for group, members in PICKER_GROUPS.items())
         view_tokens = {
             "METADATA": '  <meta name="robots" content="noindex,follow">' if route else metadata,
+            # Keep a stable homepage heading as the featured question changes.
+            "BRAND_TAG": "span" if route else "h1", "QUESTION_TAG": "h1" if route else "h2",
+            "TOOL_INDEX": '<a href="/#tool-subjects">Browse tools by subject</a>' if route else tool_index,
             "HOME_TITLE": home_title, "POSITION": f"{EXHIBITS.index(route or EXHIBITS[0]) + 1:02}",
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else

@@ -98,7 +98,7 @@
     <header class="mast" data-project-header>
       <a class="brand" href="/" aria-label="CoolCode.ca homepage">
         <span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span>
-        <span>CoolCode<span class="domain">.ca</span><small>Free Canadian data tools</small></span>
+        <{{BRAND_TAG}}>CoolCode<span class="domain">.ca</span> <small>Free Canadian data tools</small></{{BRAND_TAG}}>
       </a>
       <form class="finder" id="home-search" role="search" aria-label="Search CoolCode" action="#directory" data-site-finder>
         <label class="dir-visually-hidden" for="tool-search">Search CoolCode</label>
@@ -164,7 +164,7 @@
               Shuffle
             </button>
           </div>
-          <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
+          <{{QUESTION_TAG}} id="hero-title" class="visual-question"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></{{QUESTION_TAG}}>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
           <div class="credits"><a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}</div>
         </div>
@@ -382,9 +382,10 @@
     <a href="/explore/">Browse experiences</a> <a href="/site-map/#map-guides">Explorers and guides</a>
     <a href="/v1/#workbench">Full list in V1</a> <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
   </nav>
+  {{TOOL_INDEX}}
   <details class="topic-guides">
-    <summary>Browse by topic</summary>
-    <nav aria-label="Topic guides">{{GUIDES}}</nav>
+    <summary>Browse topic guides</summary>
+    <nav aria-label="Topic guides"><a href="/topics/">All topic guides</a>{{GUIDES}}</nav>
   </details>
   <noscript><p><a href="/v1/#workbench">Browse the complete public tool catalogue</a></p></noscript>
   <script type="application/json" id="directory-data">{{DATA}}</script>
@@ -567,9 +568,9 @@
       </section>
       <section id="visual-tools" class="shelf" aria-labelledby="shelf-title">
         <div class="shelf-heading"><h2 id="shelf-title">A closer look</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
-        <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/mapeditions/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
-<a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
-<a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
+        <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/mapeditions/torontofireplates/results/front-street-rail-yards/"><img loading="lazy" decoding="async" src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img loading="lazy" decoding="async" src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img loading="lazy" decoding="async" src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
       </section>
       <section class="home-shelf" id="field-notes" aria-labelledby="latest-title" data-no-print>
         <header><h2 id="latest-title"><a href="/field-notes/">Latest Field Notes</a></h2><a href="/field-notes/feed.xml">Field Notes RSS</a></header>
@@ -577,7 +578,7 @@
       </section>
       {{LATEST}}
       {{BENCH}}
-      <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+      <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img loading="lazy" decoding="async" width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
         <a href="#site-stats">Site stats</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/news/">Site news</a><a href="/news/feed.xml" class="rss-chip">RSS</a><a href="/beacons/">Make a lighthouse</a><a href="/indie/">The Picture Club</a><!-- optional:webring --><a href="/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/site-map/">Site map</a></nav></div>
       <section class="retro-desk" id="around" aria-labelledby="around-title">
         <h2 id="around-title">Around CoolCode</h2>
@@ -605,7 +606,7 @@
             <div class="link-actions" hidden>
               <button type="button" data-copy="url">Copy site link</button>
               <button type="button" data-native hidden>Share…</button>
-              <button type="button" data-copy="badge"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/link/buttons/aurora.gif"><img width="88" height="31" src="/link/buttons/aurora.png" srcset="/link/buttons/aurora@2x.png 2x" alt=""></picture> Copy Northern Lights button HTML</button>
+              <button type="button" data-copy="badge"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/link/buttons/aurora.gif"><img loading="lazy" decoding="async" width="88" height="31" src="/link/buttons/aurora.png" srcset="/link/buttons/aurora@2x.png 2x" alt=""></picture> Copy Northern Lights button HTML</button>
               <small role="status"></small>
               <textarea readonly hidden aria-label="Link to copy"></textarea>
             </div>

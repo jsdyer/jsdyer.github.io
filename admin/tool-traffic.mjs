@@ -1,4 +1,4 @@
-import {actionEstimates,actionRank} from './action-reach.mjs';
+import {actionEstimates,weeklyAvailable,actionRank,signalRank,burstRows,burstSorts} from './action-reach.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
 import {isBreakdown,modeOf} from './traffic-filter.mjs';
 
@@ -30,11 +30,12 @@ export function toolTraffic(metrics, tools) {
   // Interactions belong to filtered opens. Including them in a narrow
   // ranking adds unrelated tools with no automation or refreshes at all.
   const interactions=isBreakdown(modeOf(metrics)) ? null : inputs(metrics);
-  const actions=actionEstimates(metrics);
+  const actions=actionEstimates(metrics), review=burstRows(metrics);
   const views = byTool(metrics.tools);
   views.delete("site");
   const recent = Boolean(metrics.hours || metrics.days === 1);
-  const reach = byTool(recent ? metrics.reach : []);
+  const weekly=!recent && metrics.days>1&&metrics.days<=7&&Array.isArray(metrics.weekViews);
+  const reach = byTool(recent ? metrics.reach : weekly?metrics.weekViews:[]);
   const breakdown = byTool(metrics.breakdown);
   const compare = metrics.compare === true;
   // Use each tool's own busiest interval in the selected series. One UTC
@@ -53,7 +54,9 @@ export function toolTraffic(metrics, tools) {
     const outsidePeak = pulse?.covered>5 && pulse.five!==null ? count-pulse.five :
       daily && peak>0 && peak>=Math.ceil(count/metrics.days) ? count-peak : null;
     const inputCount=interactions && !omitted.has(id) ? interactions.get(id) || 0 : null;
-    return {actionIps:null,...actions?.get(id),inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
+    const burst=review?.get(id);
+    return {actionIps:null,actionSignals:null,...actions?.get(id),kept:null,keptIps:null,keptActionIps:null,
+      ...(burst&&burst.held+burst.kept===count?burst:{}),inputs:inputCount,pulse,activeMinutes:pulse?.active??null,fiveViews:pulse?.five??null,
       id, title:tools.get(id)?.title || id, subject:tools.get(id)?.genre || "Other or unlisted",
       views:count, measured, estimate, minutes:row?.minutes, perIp:estimate ? measured/estimate : null,
       peak,outsidePeak,
@@ -64,12 +67,13 @@ export function toolTraffic(metrics, tools) {
   const active = rows.filter(r=>r.views);
   const breadth=recent ? audience(metrics.breadth,active) : null;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent, hasActions:Boolean(actions),
+  return {rows, active, breadth, recent,weekly,hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics))),
+    hasReview:active.some(r=>r.kept!==null),
     hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),
     leaders:active.slice(0,5).reduce((sum,r)=>sum+r.views,0),
     outsideLabel:active.some(r=>r.outsidePeak!==null) ? (metrics.hours?"Outside busiest 5 min":"Outside busiest day") : null,
-    peak:breakdown.size>0 && metrics.days!==1, available:Array.isArray(metrics.reach)};
+    peak:breakdown.size>0 && metrics.days!==1, available:weekly||Array.isArray(metrics.reach)};
 }
 
 // Counts only. Decline incomplete or contradictory summaries.
@@ -243,20 +247,20 @@ export function trafficSummary(target, report, metrics, jump) {
   box.append(cards);
   if (compare) box.append(make("small",half(metrics.hours)+". Change is measured in pageviews."));
   const scope=make("div",undefined,"reach-scope");
-  if (recent) {
+  if (recent||report.weekly) {
     let label="No tool views recorded.";
     if (total) label=report.available ? "IP estimates cover "+n(report.measured)+" of "+n(total)+" tool views." :
       "IP estimates are unavailable. Pageviews are still shown.";
     scope.append(make("strong",label));
     if (total && report.available && report.measured<total) {
       scope.classList.add("partial");
-      scope.append(make("span",(metrics.screening ? "" : "Counting began Dec 23, 2026 at 06:55 UTC. ")+"Only covered views contribute to IP counts and averages. Some views lack a signal."));
+      scope.append(make("span",(metrics.screening||report.weekly ? "" : "Counting began Dec 23, 2026 at 06:55 UTC. ")+"Only covered views contribute to IP counts and averages. Some views lack a signal."));
     }
   } else {
     const button=make("button","Show 48-hour IP estimates");
     button.type="button";
     button.addEventListener("click",jump);
-    scope.append(button,make("span","Choose Today or 1–48 hours to estimate how many network addresses opened tools. Daily totals stay available after 48 hours."));
+    scope.append(button,make("span","Choose up to 7 UTC days for approximate addresses per tool. Daily counts continue after the temporary marks expire."));
   }
   box.append(scope);
   if(recent && total)box.append(audienceView(report,metrics));
@@ -272,11 +276,17 @@ export function trafficFields(report,metrics) {
     columns.push("First interactions");
     sorts.push(["inputs","Most first interactions"]);
   }
-  if (report.recent) {
+  if (report.recent||report.weekly) {
     columns.push("Est. unique IPs","Views / IP");
     sorts.push(["estimate","Most unique IPs"],["perIp","Most views per IP"]);
   }
-  if (report.hasActions) {
+  if(report.hasReview){
+    columns.push("Outside suspicious bursts");
+    sorts.push(...burstSorts);
+  }
+  if(report.hasActions)sorts.push(["actionSignals",signalRank]);
+  if(report.hasActions&&!report.hasActionIps)columns.push("First meaningful actions");
+  if (report.hasActionIps) {
     columns.push("IPs with a meaningful action");
     sorts.push(["actionIps",actionRank]);
   }
@@ -302,7 +312,7 @@ export function trafficFields(report,metrics) {
 export function trafficCells(r,link,report) {
   const cells=[link,n(r.views)];
   if (report.hasInputs) cells.push(r.inputs===null ? "—" : n(r.inputs));
-  if (report.recent) {
+  if (report.recent||report.weekly) {
     const unique=make("span",r.estimate ? "≈"+n(r.estimate) : "—","ip-estimate");
     if (r.measured && !r.estimate) unique.append(make("small","Limit reached"));
     else if (r.measured && r.measured<r.views) unique.append(make("small",n(r.measured)+(r.measured===1?" view covered":" views covered")));
@@ -313,10 +323,21 @@ export function trafficCells(r,link,report) {
     }
     cells.push(unique,r.perIp ? ratio(r.perIp) : "—");
   }
+  if(report.hasReview){
+    const fmt=n0=>n0===null?"—":n0?"≈"+n(n0):"0";
+    const kept=make("span",r.kept===null?"—":n(r.kept)+" opens","ip-estimate burst-check");
+    if(r.kept!==null)kept.append(make("small",fmt(r.keptIps)+" IPs · "+fmt(r.keptActionIps)+" action IPs"),
+      make("small",n(r.held)+" set aside"));
+    cells.push(kept);
+  }
   if (report.hasActions) {
-    const action=make("span",r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0","ip-estimate action-ips");
+    const action=make("span",!report.hasActionIps?(r.actionSignals===null?"—":n(r.actionSignals)):r.actionIps===null?"—":r.actionIps?"≈"+n(r.actionIps):"0","ip-estimate action-ips");
     if (r.actionOpens!==undefined) {
-      if(r.actionSignals && r.actionIps===null)action.append(make("small","Estimate unavailable"));
+      if(report.hasActionIps){
+        action.append(make("small",n(r.actionSignals)+(r.actionSignals===1?" first action":" first actions")));
+        if(r.weekCovered!==undefined&&r.weekCovered<r.actionSignals)action.append(make("small",n(r.weekCovered)+" with IP coverage"));
+        else if(r.actionSignals && r.actionIps===null)action.append(make("small","Estimate unavailable"));
+      }
       action.append(make("small",n(r.actionOpens)+(r.actionOpens===1?" open covered":" opens covered")));
     }
     cells.push(action);

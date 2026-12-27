@@ -162,15 +162,16 @@ class FactPagesTest(unittest.TestCase):
         payload = (stage / "facts/discovery.json").read_bytes()
         self.assertLess(len(payload), 56 * 1024)
         self.assertLess(len(gzip.compress(payload)), 16 * 1024)
-        # Bound the actual script downloaded on tool visits, including the
-        # counter, navigation and packed facts. Verify every link survives.
+        # This stage now includes the reviewed question deck and its controls.
+        # The published file, with the finder appended, has a separate budget
+        # in tests/discovery-delivery.test.mjs. Verify every link survives.
         assets = stage / "assets"
         assets.mkdir(exist_ok=True)
         script = assets / "tool-metrics.js"
         script.write_bytes((root / "assets/tool-metrics.js").read_bytes())
         catalogue = json.loads((root / "data/tools.json").read_text())
         write_layout(stage, root, catalogue)
-        self.assertLess(len(gzip.compress(script.read_bytes())), 26 * 1024)
+        self.assertLess(len(gzip.compress(script.read_bytes())), 32 * 1024)
         embedded = script.read_text().split("const {settings, groups, tools, stories} = ", 1)[1]
         layout = json.JSONDecoder().raw_decode(embedded)[0]
         groups, ids, settings = layout["groups"], layout["tools"], layout["settings"]

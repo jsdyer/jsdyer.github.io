@@ -1,6 +1,6 @@
 // Build the file from the ranking's public labels and aggregate cells only.
 // Never serialize a complete report or row (these can contain minute maps).
-import {actionHeaders,actionValues} from "./action-reach.mjs";
+import {actionHeaders,actionValues,weekHeaders,burstHeaders,burstValues} from "./action-reach.mjs";
 import {filterLabel,modeOf} from "./traffic-filter.mjs";
 function cell(value) {
   if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
@@ -21,8 +21,10 @@ export function rankingCsv(rows, report, metrics) {
   const recorded = first && from ? (first > from ? first : from) : null;
   const headers = ["Rank","Tool","Tool ID","Subject","Pageviews","Share of all tool views (%)","All tool views"];
   if (report.hasInputs) headers.push("First interactions (independent, filtered opens)","First interaction counting began UTC");
-  if (report.recent) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
-  if (report.hasActions) headers.push(...actionHeaders);
+  if (report.recent||report.weekly) headers.push("Views covered by IP counting","IP coverage (%)","Estimated unique IPs","Covered views per IP","Estimate status");
+  if (report.hasActions) headers.push(...actionHeaders.slice(report.hasActionIps?0:1));
+  if (report.hasActionIps&&!report.recent)headers.push(...weekHeaders);
+  if (report.hasReview)headers.push(...burstHeaders);
   if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here","Estimated IPs also on other tools");
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
     ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
@@ -37,13 +39,15 @@ export function rankingCsv(rows, report, metrics) {
   rows.forEach((row,i) => {
     const values = [i+1,row.title,row.id,row.subject,row.views,percent(row.views,report.total),report.total];
     if (report.hasInputs) values.push(row.inputs,metrics.interactionsBegan);
-    if (report.recent) {
+    if (report.recent||report.weekly) {
       const status = !report.available ? "Unavailable" : !row.views ? "No views" : !row.measured ? "No coverage" :
         !row.estimate ? "Limit reached" : row.measured < row.views ? "Partial" : "Full";
       values.push(...(report.available ? [row.measured,percent(row.measured,row.views),row.estimate,
         row.perIp === null ? null : Number(row.perIp.toFixed(6))] : [null,null,null,null]),status);
     }
-    if (report.hasActions) values.push(...actionValues(row,metrics.actionReachBegan));
+    if (report.hasActions) values.push(...actionValues(row,metrics.actionReachBegan).slice(report.hasActionIps?0:1));
+    if (report.hasActionIps&&!report.recent)values.push(row.weekCovered,metrics.weeklyBegan);
+    if (report.hasReview)values.push(...burstValues(row));
     if (report.breadth) values.push(...(row.overlap ? [row.overlap.measured,row.overlap.only,row.overlap.other] : [null,null,null]));
     if (report.compare) values.push(row.earlier,row.later,row.delta);
     if (report.peak) values.push(row.peak);

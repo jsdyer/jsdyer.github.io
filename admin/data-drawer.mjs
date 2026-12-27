@@ -247,7 +247,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     const results=$('results');
     for (const child of results.children) child.hidden=!model.charts;
     if (model.activity) {
-      const panel=renderActivity(model.activity,activitySelection);
+      const panel=renderActivity(model.activity,activitySelection,catalog);
       if(!isBreakdown(filter.value))panel.querySelector('h4').after(recentRanking());
       results.append(panel);
     }

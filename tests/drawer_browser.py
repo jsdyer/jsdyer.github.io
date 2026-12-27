@@ -1,10 +1,11 @@
 """Exercise the private Data Drawer with the owner fixture and no external requests."""
+from datetime import date, timedelta
 from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect
-from traffic_browser import metrics_fixture
+from traffic_browser import check_weekly_export, metrics_fixture
 
 
 def history_fixture():
@@ -50,11 +51,11 @@ def check_drawer(browser):
             elif url.path == '/admin/stats':
                 query = parse_qs(url.query)
                 periods.append(query['days'][0] if 'days' in query else query['hours'][0]+'h')
-                opens = parse_qs(url.query).get('traffic') == ['opens']
+                opens = query.get('traffic') == ['opens'] and query.get('days') != ['7']
                 stats = metrics_fixture(request.url.replace('traffic=opens', 'traffic=clear') if opens else request.url)
                 if opens:
                     stats['screening'].update(mode='opens', measured=3, flagged=2, reloads=0)
-                if stats.get('days') == 7:
+                if stats.get('days') == 7 and 'weeklyActionReach' not in stats:
                     breakdown = stats.get('screening',{}).get('mode') in ['automation','reloads']
                     stats.update(crawlerChecksBegan='2026-11-19T00:00:00Z',
                                  crawlerToolsBegan='2026-11-18T00:00:00Z',
@@ -74,6 +75,15 @@ def check_drawer(browser):
                                  opens=0, reloads=1, interactions=0, activeDays=0, busiestDay=0)]
                         stats['crawlerTools'] = stats['crawlerTools'][:2]
                 route.fulfill(json=stats, headers=headers)
+            elif url.path == '/admin/tool-activity':
+                days = int(parse_qs(url.query)['days'][0])
+                end = date(2026, 11, 19)
+                route.fulfill(headers=headers, json={
+                    'from': (end - timedelta(days=days-1)).isoformat(), 'through': end.isoformat(),
+                    'days': days, 'availableFrom': end.isoformat(), 'tools': [],
+                    'questions': dict(began=end.isoformat(), rows=[
+                        dict(tool='businessbench', target='businesssurvival', shown=8, followed=2)])
+                })
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
@@ -126,13 +136,24 @@ def check_drawer(browser):
         expect(page.locator('#dd-period')).to_have_value('7')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
-        for key, order, total in [('opens', 'opens', 1), ('clear', 'clear', 1),
+        for key, order, total in [('opens', 'actionIps', 10), ('clear', 'clear', 1),
                                   ('automation', 'flagged', 8), ('reloads', 'reloads', 1)]:
             page.select_option('#dd-filter', key)
             expect(page.locator('[aria-label="Traffic filter"]')).to_have_value(key)
             expect(first).to_contain_text(str(total))
             evidence = page.locator('#dd-evidence')
             expect(evidence.get_by_label('Rank tools by')).to_have_value(order)
+            if key == 'opens':
+                expect(evidence).to_contain_text('Weekly IP estimates began')
+                expect(evidence.locator('ol a').first).to_have_attribute('href', '/atip/')
+                expect(evidence.locator('ol > li').first).to_contain_text('≈2')
+                expect(evidence.locator('ol > li').last).to_contain_text('2 actions with IP coverage')
+                with page.expect_download() as saved:
+                    evidence.get_by_text('Tool totals CSV', exact=True).click()
+                check_weekly_export(saved.value)
+                for rank in ('actionSignals', 'viewIps'):
+                    evidence.get_by_label('Rank tools by').select_option(rank)
+                    expect(evidence.locator('ol a').first).to_have_attribute('href', '/nightfinder/')
             if key == 'clear':
                 expect(evidence.locator('ol > li').first.locator('dt').nth(1)).to_have_text('Unflagged views')
                 expect(evidence.locator('ol > li').first.locator('dd').nth(1)).to_have_text('1')
@@ -225,6 +246,13 @@ def check_drawer(browser):
         assert len(history) == 1
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert '54321' not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
+        page.click('#dd-tool-activity')
+        activity = page.locator('#dd-tool-activity-report')
+        activity.get_by_role('button', name='Related questions').click()
+        expect(activity.locator('.ta-summary dd')).to_have_text(['8', '2', '25%'])
+        expect(activity.locator('ol li')).to_contain_text('Business Bench → Business Survival')
+        expect(activity.locator('ol li')).to_contain_text('8 shown')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.click('#sign-out')
         expect(page.locator('#gate')).to_be_visible()
         expect(page.locator('#dashboard')).to_be_empty()

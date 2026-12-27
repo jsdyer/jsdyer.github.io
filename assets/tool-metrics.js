@@ -55,6 +55,12 @@
   frame.src = '/metrics/bridge.html';
   document.body.appendChild(frame);
   send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
+  if (tool !== 'site') window.coolcodeSuggestionEvent = event => {
+    if (event?.type === 'suggestion' && event.tool === tool && event.target !== tool &&
+        (routes.tools.includes(event.target) || Object.hasOwn(routes.merged || {}, event.target)) &&
+        ['show','follow'].includes(event.kind))
+      send({type:'suggestion', tool, target:event.target, kind:event.kind});
+  };
   // This surface shares one page ID across all three activities.
   if (page === '9be80506c7b5b08a') {
     window.coolcodeOldWebChoice = choice => send({

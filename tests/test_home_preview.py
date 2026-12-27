@@ -25,9 +25,21 @@ class PreviewMarkup(HTMLParser):
         self.visible_panels = []
         self.selected_tabs = []
         self.assets = []
+        self.subject = None
+        self.subject_links = []
+        self.question_tag = None
+        self.heading_count = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "h1":
+            self.heading_count += 1
+        if attrs.get("id") == "hero-title":
+            self.question_tag = tag
+        if tag == "nav" and attrs.get("aria-labelledby", "").startswith("subject-"):
+            self.subject = attrs["aria-labelledby"][len("subject-"):]
+        if self.subject and tag == "a":
+            self.subject_links.append((self.subject, attrs["href"]))
         if tag == "meta" and attrs.get("name") == "robots":
             self.robots = set(attrs["content"].split(","))
         if tag == "script":
@@ -43,6 +55,8 @@ class PreviewMarkup(HTMLParser):
             self.assets.append(attrs["href"])
 
     def handle_endtag(self, tag):
+        if tag == "nav":
+            self.subject = None
         if tag == "script":
             self.in_directory = False
             self.in_manifest = False
@@ -80,6 +94,10 @@ class HomePreviewTests(unittest.TestCase):
             landing = (stage / "index.html").read_text()
             markup.feed(landing)
             self.assertNotIn("noindex", markup.robots)
+            self.assertEqual((markup.heading_count, markup.question_tag), (1, "h2"))
+            self.assertCountEqual(markup.subject_links, [
+                (item["category"], item["url"]) for item in tools if item["access"] == "browser"])
+            self.assertIn('href="/topics/"', landing)
             self.assertIn('rel="canonical" href="https://coolcode.ca/"', landing)
             self.assertIn('href="/v1/"', landing)
             self.assertIn("location.search + location.hash", (stage / "v2/index.html").read_text())
@@ -129,6 +147,8 @@ class HomePreviewTests(unittest.TestCase):
                     exhibit = PreviewMarkup()
                     exhibit.feed((folder / "index.html").read_text())
                     self.assertIn("noindex", exhibit.robots)
+                    self.assertEqual((exhibit.heading_count, exhibit.question_tag), (1, "h1"))
+                    self.assertFalse(exhibit.subject_links)
                     self.assertEqual(exhibit.visible_panels, ["dd-" + view])
                     [(panel, href)] = exhibit.selected_tabs
                     self.assertEqual(panel, "dd-" + view)

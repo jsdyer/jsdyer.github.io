@@ -1,5 +1,6 @@
 // Built both on its own and into the existing shared script for older tools.
-// No storage, measurement, timers, third-party requests or HTML from records.
+// No storage, timers, third-party requests or HTML from records.
+// Only the counter include supplies an optional aggregate suggestion hook.
 (function layout() {
   if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
   if (document.readyState === 'loading') {
@@ -112,8 +113,9 @@
   // Some tools write their default filters into the address before this runs.
   // Use the incoming navigation to distinguish a saved query from those defaults.
   const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
-  if (discovery && heading && settings.examples[tools.indexOf(tool)] === '1' &&
-      atRoot && !new URL(arrival).search && !location.hash) {
+  const incoming = new URL(arrival);
+  const landing = atRoot && !incoming.search && !incoming.hash && !location.hash;
+  if (discovery && heading && settings.examples[tools.indexOf(tool)] === '1' && landing) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
@@ -166,9 +168,10 @@
         else holder.shadowRoot.prepend(box);
       }).catch(() => {});
   }
+  let nav;
   if (isTool && settings.footer.length) {
     const bottom = panel('cc-links');
-    const nav = element('nav');
+    nav = element('nav');
     nav.setAttribute('aria-label', 'Around CoolCode');
     const example = settings.handoffs?.[tools.indexOf(tool)];
     if (example) nav.append(link({label:'Try two tools together →', href:'/connections/#pass-' + example}));
@@ -183,7 +186,13 @@
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }
-  if (!discovery && !settings.announcement) return;
+  // Focused collections keep their own examples and related links. On a
+  // plain public tool home, let the existing fact row carry one invitation.
+  const question = landing && settings.showFacts && isTool &&
+    !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
+    settings.prompts[settings.suggestions[tools.indexOf(tool)]];
+  const strip = discovery || question;
+  if (!strip && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
     cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
   const guides = discovery && isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
@@ -192,23 +201,27 @@
   const bar = element('aside');
   bar.setAttribute('aria-label', 'Discover CoolCode');
   top.shadowRoot.append(bar);
+  // Keep just one invitation above the work. Older guides and stories
+  // remain reachable alongside the other tool links on these pages.
+  function recommend(item) {
+    if (question && nav) nav.append(item);
+    else {
+      item.className = 'announcement';
+      bar.append(item);
+    }
+  }
   if (discovery && stories[tool] && atRoot) {
     const story = link(stories[tool]);
-    story.className = 'announcement';
     story.textContent = 'Try it · ' + story.textContent + ' →';
-    bar.append(story);
+    recommend(story);
   }
-  for (const [href, label] of guides) {
-    const guide = link({label:label + ' →', href});
-    guide.className = 'announcement';
-    bar.append(guide);
-  }
+  for (const [href, label] of guides) recommend(link({label:label + ' →', href}));
   if (settings.announcement) {
     const note = link(settings.announcement);
     note.className = 'announcement';
     bar.append(note);
   }
-  if (discovery && settings.showFacts && facts.length) {
+  if (strip && settings.showFacts && facts.length) {
     const row = element('div');
     row.className = 'row';
     const brand = link(settings.header);
@@ -217,18 +230,83 @@
     fact.className = 'fact';
     fact.setAttribute('aria-live','polite');
     fact.setAttribute('aria-atomic','true');
-    const next = element('button', '↻ ' + settings.shuffleLabel);
+    const prompt = element('strong', 'Try this');
+    prompt.className = 'brand';
+    const next = element('button', '↻ ' + (question ? 'Shuffle' : settings.shuffleLabel));
     next.type = 'button';
-    next.title = 'Show another fact';
-    next.setAttribute('aria-label', settings.shuffleLabel + ' fact');
+    next.title = question ? 'Shuffle question and facts' : 'Show another fact';
+    next.setAttribute('aria-label', question ? next.title : settings.shuffleLabel + ' fact');
+    const close = element('button', '×');
+    close.type = 'button';
+    close.className = 'close';
     const deck = /*FACT_DECK*/null;
     const another = deck(facts);
+    let position = 0;
+    let observer;
+    let shown = false;
+    function visible() {
+      return prompt.isConnected && !top.hidden && !document.prerendering &&
+        document.visibilityState === 'visible' && fact.getClientRects().length &&
+        fact.checkVisibility?.({visibilityProperty:true, opacityProperty:true}) !== false;
+    }
+    function record(kind) {
+      window.coolcodeSuggestionEvent?.({type:'suggestion', tool, kind, target:tools[question[0]]});
+    }
+    function show() {
+      if (shown || !visible()) return;
+      shown = true;
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', watch);
+      record('show');
+    }
+    function watch() {
+      if (shown || !observer) return;
+      observer.disconnect();
+      if (prompt.parentNode && document.visibilityState === 'visible') observer.observe(fact);
+    }
+    if (question) {
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(entries => {
+          if (entries.at(-1).intersectionRatio >= 0.5) show();
+        }, {threshold:0.5});
+        document.addEventListener('visibilitychange', watch);
+        if (document.prerendering) document.addEventListener('prerenderingchange', watch, {once:true});
+      }
+      let followed = false;
+      function follow(event) {
+        if (followed || !event.isTrusted || event.defaultPrevented ||
+            event.button !== (event.type === 'click' ? 0 : 1) || !visible()) return;
+        followed = true;
+        show();
+        record('follow');
+      }
+      fact.addEventListener('click', follow);
+      fact.addEventListener('auxclick', follow);
+    }
     function draw() {
+      const suggest = question && position++ % 4 === 0;
+      close.title = suggest ? 'Dismiss question' : 'Hide this fact';
+      close.setAttribute('aria-label', close.title);
+      if (suggest) {
+        const [index, path, name, text] = question;
+        brand.replaceWith(prompt);
+        fact.href = location.origin + '/' + tools[index] + '/' + path;
+        fact.referrerPolicy = 'no-referrer';
+        fact.replaceChildren(text + ' ', element('span', name + ' →'));
+        watch();
+        return;
+      }
+      prompt.replaceWith(brand);
+      observer?.disconnect();
       const item = another();
       fact.href = location.origin + item.href;
       fact.replaceChildren(element('strong', item.topic + ' · '), item.fact + ' ',
         element('span', settings.evidenceLabel + ' →'));
     }
+    row.append(brand, fact);
+    if (question || facts.length > 1) row.append(next);
+    row.append(close);
+    bar.append(row);
     draw();
     next.addEventListener('click', draw);
     // A blocked request leaves the local deck fully usable.
@@ -245,12 +323,9 @@
           }
         }).catch(() => {});
     }, {once:true});
-    const close = element('button', '×');
-    close.type = 'button';
-    close.className = 'close';
-    close.title = 'Hide this fact';
-    close.setAttribute('aria-label', close.title);
     close.addEventListener('click', () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', watch);
       const target = document.querySelector('main') || heading;
       if (target) {
         if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
@@ -259,10 +334,6 @@
       row.remove();
       if (!bar.children.length) top.remove();
     });
-    row.append(brand, fact);
-    if (facts.length > 1) row.append(next);
-    row.append(close);
-    bar.append(row);
   }
   const slot = document.querySelector('[data-coolcode-header]');
   const mast = !isTool && body.querySelector(':scope > header');

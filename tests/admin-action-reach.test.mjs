@@ -76,3 +76,33 @@ test('unavailable, inconsistent and narrow breakdowns never masquerade as measur
   assert.equal(trafficEvidence({...report,through:'2026-12-28T18:06:00Z'},catalog),null);
   assert.equal(trafficEvidence({...report,from:'2026-12-26T00:00:00Z',through:'2026-12-28T00:00:00Z'},catalog),null);
 });
+
+test('weekly partial IP estimates and longer action totals are distinct in both rankings and CSVs',()=>{
+  const data={...report,hours:undefined,days:7,from:'2026-12-22',through:'2026-12-28',
+    weeklyBegan:'2026-12-27T15:00:00.000Z',
+    dailyActions:[{tool:'sky',opens:4,measured:3},{tool:'sea',opens:2,measured:0},{tool:'ice',opens:1,measured:1}],
+    weeklyActionReach:[{tool:'sky',covered:2,estimate:1},{tool:'sea',covered:0,estimate:0},{tool:'ice',covered:0,estimate:null}],
+    weekViews:[{tool:'sky',estimate:3,measured:4}]};
+  const main=toolTraffic(data,listings),drawer=trafficEvidence(data,catalog);
+  assert.equal(main.hasActionIps,true);assert.equal(drawer.hasActionIps,true);
+  assert.equal(main.rows.find(r=>r.id==='sky').perIp,4/3);
+  assert.equal(drawer.rows.find(r=>r.tool==='sky').viewIps,3);
+  assert.equal(drawer.rows.find(r=>r.tool==='ice').actionIps,null);
+  assert.equal(main.rows.find(r=>r.id==='sea').actionIps,0);
+  assert.ok(trafficFields(main,data).sorts.some(([k])=>k==='actionIps'));
+  for(const csv of [rankingCsv(main.rows,main,data),evidenceCsv(drawer,drawer.rows)]){
+    assert.match(csv,/Actions covered by weekly IP estimate/);
+    assert.match(csv,/Weekly IP counting began UTC/);
+  }
+  const long={...data,days:30,from:'2026-11-29',weeklyActionReach:undefined,weeklyBegan:undefined,weekViews:undefined};
+  const model=toolTraffic(long,listings),cards=trafficEvidence(long,catalog);
+  assert.equal(model.hasActionIps,false);assert.equal(cards.hasActionIps,false);
+  assert.equal(popularityRows(cards,'actionSignals')[0].actionSignals,3);
+  assert.ok(trafficFields(model,long).sorts.some(([k])=>k==='actionSignals'));
+  for(const csv of [rankingCsv(model.rows,model,long),evidenceCsv(cards,cards.rows)]){
+    assert.match(csv,/First meaningful actions by action time/);
+    assert.doesNotMatch(csv,/Estimated unique IPs with a meaningful action/);
+  }
+  assert.equal(toolTraffic({...data,weeklyBegan:'invalid'},listings).hasActionIps,false);
+  assert.equal(trafficEvidence({...data,screening:{mode:'reloads'}},catalog).hasActions,false);
+});

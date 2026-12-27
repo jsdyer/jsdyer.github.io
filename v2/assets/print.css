@@ -52,13 +52,13 @@
   .paper-stamp { font-size: 9pt; color: #405448; margin-bottom: .9rem; }
   .paper-choice { margin: .2rem 0; font-weight: bold; overflow-wrap: anywhere; }
   h1, h2, h3, summary { break-after: avoid; }
-  .hero h1, main h1, .dir-heading h2 {
+  .hero-copy :is(h1,h2), main h1, .dir-heading h2 {
     font: bold 22pt/1.12 Arial, sans-serif !important;
     letter-spacing: -.035em !important;
     margin: .5rem 0 .8rem !important;
     color: #172921 !important;
   }
-  main h1 em { font: inherit !important; color: inherit !important; }
+  .visual-question em, main h1 em { font: inherit !important; color: inherit !important; }
   .hero-copy .intro { display: none; }
   .data-desk {
     isolation: auto;

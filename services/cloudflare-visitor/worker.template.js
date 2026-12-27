@@ -274,7 +274,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action') && day>=compactCounterDay){
+  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action'||kind==='suggestion') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -454,6 +454,58 @@ function reachUpsert(db,table,minute,tool,groups) {
     .bind(minute,tool,...initial,...args);
 }
 
+// Same seven UTC end dates as the action report, independent tool and
+// purpose. A single write covers all applicable pageview populations.
+// No overlap or cross-tool positions go into the weekly report.
+function weekViewsMaintenance(db,minute){
+  return [
+    db.prepare(`CREATE TABLE IF NOT EXISTS view_week_days(day TEXT NOT NULL,tool TEXT NOT NULL,
+      started INTEGER NOT NULL,bits TEXT NOT NULL,PRIMARY KEY(day,tool)) WITHOUT ROWID`),
+    db.prepare("DELETE FROM view_week_days WHERE day<date(?*60,'unixepoch','-6 days')").bind(minute)
+  ];
+}
+async function addWeekViews(db,now,tool,secret,addr,modes){
+  const day=Math.floor(now.getTime()/dayMs),key=await cohortKey('view-week-v1|'+secret);
+  const values=await Promise.all(Array.from({length:7},async(_,i)=>new DataView(
+    await crypto.subtle.sign('HMAC',key,encoder.encode((day+i)+'|'+tool+'|'+addr)))));
+  const initial={},args=[],changes=[];
+  for(const mode of modes){
+    const offset=2*['all','clear','opens','automation','reloads'].indexOf(mode);
+    initial[mode]={n:1};
+    const path='$.'+mode+'.';
+    changes.push(`'${path}n',coalesce(json_extract(bits,'${path}n'),0)+1`);
+    values.forEach((v,i)=>{
+      const bit=v.getUint16(offset)%reachSize,word='d'+((day+i)%7)+'w'+(bit>>>5),mask=2**(bit%32);
+      initial[mode][word]=mask;
+      args.push(path+word,path+word,mask);
+      changes.push('?,coalesce(json_extract(bits,?),0) | ?');
+    });
+  }
+  const minute=Math.floor(now.getTime()/minuteMs);
+  await db.batch([...weekViewsMaintenance(db,minute),
+    db.prepare(`INSERT INTO view_week_days VALUES(?,?,?,?) ON CONFLICT(day,tool) DO UPDATE
+      SET bits=json_set(bits,${changes.join(',')})`)
+      .bind(dayOf(now),tool,minute,JSON.stringify(initial),...args)]);
+}
+async function readWeekViews(db,start,end,minute,mode){
+  const result=await db.batch([...weekViewsMaintenance(db,minute),
+    db.prepare(`SELECT tool,started,json_extract(bits,?) bits FROM view_week_days
+      WHERE day BETWEEN ? AND ?`).bind('$.'+mode,start,end)]);
+  const prefix='d'+(Math.floor(minute/minutesPerDay)%7)+'w',maps=new Map();
+  let first;
+  for(const {tool,started,bits} of result.at(-1).results){
+    if(!bits)continue;
+    first=Math.min(first??started,started);
+    if(!maps.has(tool))maps.set(tool,{words:new Uint32Array(reachSize/32),measured:0});
+    const m=maps.get(tool),saved=JSON.parse(bits);
+    m.measured+=saved.n;
+    for(const [word,mask] of Object.entries(saved))
+      if(word.startsWith(prefix))m.words[Number(word.slice(3))]|=mask;
+  }
+  return {weekViewsFrom:first===undefined?null:new Date(first*minuteMs).toISOString(),
+    weekViews:Array.from(maps,([tool,m])=>({tool,measured:m.measured,estimate:reachEstimate(m.words,m.measured)}))};
+}
+
 async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown') {
   const minute=Math.floor(now.getTime()/minuteMs);
   const batch=reachMaintenance(db,minute);
@@ -472,6 +524,11 @@ async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown')
     }));
     if(compact)batch.push(reachUpsert(db,reachTables.all,minute,row.tool,groups));
     else for(const group of groups)batch.push(reachUpsert(db,reachTables[group.mode],minute,row.tool,[group]));
+    if(dayOf(now)>='2026-12-27'){
+      await db.batch(batch);
+      await addWeekViews(db,now,row.tool,secret,addr,modes).catch(()=>{});
+      return;
+    }
   }
   await db.batch(batch);
 }
@@ -519,7 +576,44 @@ async function breadthSummary(maps,tools,day,secret) {
   return {measured,total,bands,singleTools,singleAudience:singles.size,rows};
 }
 
-async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=/** @type {boolean|string} */(false),slotMinutes=0) {
+// Compare aggregate behaviour, never people. Arrival bursts need both
+// a concentrated browser family and a uniform first-input count. An
+// ordinary shared link can qualify. Leave every original total intact.
+function reviewWindows(detail,inputs,tools){
+  const found=new Map();
+  if(!detail||detail.truncated||!detail.began)return found;
+  const byTool=new Map(),presses=new Map(inputs.map(r=>[r.tool,JSON.parse(r.timeline)]));
+  for(const {tool,minute,views,browser,nav,reason} of detail.rows){
+    if(reason!=='clear'||!['navigate','history'].includes(nav)||reachExcluded.has(tool))continue;
+    if(!byTool.has(tool))byTool.set(tool,new Map());
+    const times=byTool.get(tool);
+    if(!times.has(minute))times.set(minute,{n:0,browser});
+    const row=times.get(minute);
+    row.n+=views;
+    if(row.browser!==browser)row.browser=null;
+  }
+  for(const {tool,views} of tools){
+    const times=byTool.get(tool);
+    if(!times||Array.from(times.values()).reduce((n,r)=>n+r.n,0)!==views)continue;
+    const skip=new Set();
+    for(const [minute,row] of times){
+      if(!row.browser)continue;
+      let n=0,p=0;
+      for(let m=minute;m<minute+3;m++){
+        const r=times.get(m);
+        if(r&&r.browser!==row.browser)break;
+        n+=r?.n??0;
+        p+=presses.get(tool)?.[m]??0;
+        if(r&&n>=8&&(p===0||p===n))for(let k=minute;k<=m;k++)skip.add(k);
+      }
+    }
+    const held=Array.from(skip).reduce((n,m)=>n+(times.get(m)?.n??0),0);
+    found.set(tool,{skip,held,kept:views-held,words:new Uint32Array(reachSize/32),covered:0});
+  }
+  return found;
+}
+
+async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=/** @type {boolean|string} */(false),slotMinutes=0,review=new Map()) {
   const mode=filtered===true?'clear':filtered||'all';
   if(!Object.hasOwn(reachPurposes,mode))throw Error('Unknown reach filter');
   secret=reachSecret(secret,mode);
@@ -548,6 +642,9 @@ async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=/** 
     state.measured+=row.measured;
     for (const map of JSON.parse(row.maps)) {
       state.covered+=map.n||0;
+      const compare=review.get(row.tool);
+      const kept=compare && map.n && !compare.skip.has(map.minute);
+      if(kept)compare.covered+=map.n;
       // Merge counters for the same minute before estimating reach. Never
       // expose positions, addresses or cross-minute identifiers.
       let burst,interval;
@@ -564,7 +661,10 @@ async function readReach(db,start,end,dayMinute,tools,secret,extra,filtered=/** 
       }
       for(const word in map) {
         const index=Number(word.slice(1));
-        if(word[0]==='w') state.words[index]|=map[word];
+        if(word[0]==='w') {
+          state.words[index]|=map[word];
+          if(kept)compare.words[index]|=map[word];
+        }
         if(word[0]==='b') {
           for(let bits=map[word]>>>0;bits;bits&=bits-1){
             const spot=32*index+31-Math.clz32(bits&-bits);
@@ -1065,7 +1165,7 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries,selected
       (SELECT MIN(first_minute) FROM agent_start) AS agents,
       (SELECT MIN(first_minute) FROM crawler_start) AS checks,
       (SELECT MIN(first_minute) FROM open_start) AS opens`),
-    db.prepare(`SELECT tool,sum(views) AS views FROM ${rolling?'use_minutes WHERE minute>=? AND minute<?':
+    db.prepare(`SELECT tool,sum(views) AS views${rolling&&mode==='opens'?',json_group_object(minute,views) AS timeline':''} FROM ${rolling?'use_minutes WHERE minute>=? AND minute<?':
       'use_days WHERE day BETWEEN ? AND ?'} GROUP BY tool ORDER BY views DESC,tool`).bind(start,end),
     asnQuery(db,rolling,field,start,end),
     countryQuery(db,rolling,field,start,end),
@@ -1088,7 +1188,7 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries,selected
   const extra={
     crawlerChecksBegan:iso(info.checks),crawlerChecks:checks.results,
     agentsBegan:iso(info.agents),agents:agents.results.map(({product,views})=>({label:product,views})),
-    interactionsBegan,interactions:interactionsBegan?use.results:null,
+    interactionsBegan,interactions:interactionsBegan?use.results.map(({tool,views})=>({tool,views})):null,
     asnsBegan:since,asns:since?networks.results.map(({id,views})=>({
       asn:id,network:id===-1?'remaining':networkGroup(id),views})):null,
     mapBegan:since,mapCountries:since?regions.results:null
@@ -1110,6 +1210,7 @@ async function trafficDetail(db,start,end,minute,rolling,mode,countries,selected
   if(rolling)extra.diagnostics={began,truncated:details.results.length>10000,
     rows:details.results.slice(0,10000).map(row=>({...row,network:networkGroup(row.asn)})),
     anomalies:anomalies.results};
+  if(rolling&&mode==='opens')extra.inputTimelines=use.results;
   return extra;
 }
 
@@ -1348,19 +1449,32 @@ async function stats(db,url,now,secret) {
     Object.assign(extra,await readOrigins(db,start,end).catch(()=>({countries:null,networks:null})));
     extra.automationDays=await readAutomationDays(db,start,end).catch(()=>null);
   }
+  const totalViews=tools.results.reduce((n,row)=>n+row.views,0);
+  Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries,totalViews)
+    .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
+  const review=extra.inputTimelines&&extra.interactionsBegan?
+    reviewWindows(extra.diagnostics,extra.inputTimelines,tools.results):new Map();
+  delete extra.inputTimelines;
   if (rolling || range.days===1) {
     if(!filtered)extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
       rolling?end:minute+1,minute).catch(()=>null);
     // An unavailable estimate must never take the pageview report down.
     extra.reach=await readReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
-      rolling?end:minute+1,minute,tools.results,secret,extra,mode,rolling?slotMinutes:0).catch(()=>null);
+      rolling?end:minute+1,minute,tools.results,secret,extra,mode,rolling?slotMinutes:0,review).catch(()=>null);
     if(secret && mode!=='automation' && mode!=='reloads')
       Object.assign(extra,await readActionReach(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
-        rolling?end:minute+1,minute).catch(()=>({actionReach:null,actionReachBegan:null})));
+        rolling?end:minute+1,minute,review).catch(()=>({actionReach:null,actionReachBegan:null})));
+  } else if(secret && mode!=='automation' && mode!=='reloads'){
+    Object.assign(extra,await actionHistoryReport(db,start,end,minute,range.days<=7)
+      .catch(()=>({dailyActions:null,actionReachBegan:null})));
   }
-  const totalViews=tools.results.reduce((n,row)=>n+row.views,0);
-  Object.assign(extra,await trafficDetail(db,start,end,minute,rolling,mode,extra.countries,totalViews)
-    .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
+  if(secret&&!rolling&&range.days>1&&range.days<=7)
+    Object.assign(extra,await readWeekViews(db,start,end,minute,mode).catch(()=>({weekViews:null})));
+  if(review.size)extra.burstReview=Array.from(review,([tool,r])=>({
+    tool,held:r.held,kept:r.kept,
+    estimate:r.kept===0?0:extra.reach&&r.covered===r.kept?reachEstimate(r.words,r.covered):null,
+    actionEstimate:r.actionEstimate??null
+  }));
   Object.assign(extra,await toolEvidence(db,start,end,rolling).catch(()=>({toolEvidence:null,crawlerTools:null})));
   if(!rolling)Object.assign(extra,await requestHistory(db,minute,start,end).catch(()=>({requestDays:null})));
   extra.crawlerSources=await sourceHealth(db,minute).catch(()=>null);
@@ -1777,6 +1891,7 @@ async function handle(request,env,ctx) {
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
   if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
@@ -1841,7 +1956,7 @@ export default {
     const minute=Math.floor(Date.now()/minuteMs);
     await archiveTraffic(env.DB,minute);
     if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
-      requestHistory(env.DB,minute),env.DB.batch(actionMaintenance(env.DB,minute))]);
+      requestHistory(env.DB,minute),env.DB.batch([...actionMaintenance(env.DB,minute),...actionHistory(env.DB,minute),...weekViewsMaintenance(env.DB,minute)])]);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();

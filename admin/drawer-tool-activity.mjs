@@ -43,6 +43,16 @@ export function activityReport(data,days) {
     }
     return {id:t.id,title:t.title,opens:t.opens,uses:t.uses,features};
   }).sort((a,b)=>alpha(a.title,b.title));
+  const series=data.questions,questions=[];
+  if(series&&Array.isArray(series.rows)){
+    check(series.began===null||validDate(series.began)&&series.began<=through);
+    const valid=id=>typeof id==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
+    for(const {tool,target,shown,followed} of series.rows){
+      check(valid(tool)&&valid(target)&&tool!==target&&count(shown)&&count(followed));
+      questions.push({tool,target,shown,followed});
+    }
+    return {from,through,availableFrom,days,tools,questions,questionsBegan:series.began};
+  }
   return {from,through,availableFrom,days,tools};
 }
 
@@ -165,7 +175,8 @@ function choices(container,features,state) {
   show();
 }
 
-export function renderActivity(model,state={}) {
+export function renderActivity(model,state={},catalog=[]) {
+  const available=model.questions?[...reports,'Related questions']:reports;
   const {tools,from,through,availableFrom}=model;
   const panel=el('div',undefined,'dd-paper');
   panel.id='dd-tool-activity-report';
@@ -188,7 +199,7 @@ export function renderActivity(model,state={}) {
     el('p','Each action counts at most once on a page load. One load can include several different actions. Only predefined choices are ranked. No typed searches, financial amounts or personal activity histories appear here.'),
     el('p','The report compares daily totals, without matching people or sessions. An action may arrive after its open or start falls outside the selected dates. Missing counts and small samples can distort rates. Rates above 100% or with no denominator are withheld.'));
   panel.append(nav,label,summary,heading,content,notes);
-  for (const title of reports) {
+  for (const title of available) {
     const b=el('button',title);
     b.type='button';
     b.setAttribute('aria-controls',content.id);
@@ -199,7 +210,27 @@ export function renderActivity(model,state={}) {
     state.report=title;
     state.tool=select.value;
     for (const b of nav.children) b.setAttribute('aria-pressed',String(b.textContent===title));
-    label.hidden=title==='Hidden gems';
+    label.hidden=title==='Hidden gems'||title==='Related questions';
+    if(title==='Related questions'){
+      const titles=new Map(catalog.map(t=>[t.id,t.title]));
+      const shown=model.questions.reduce((s,r)=>s+r.shown,0);
+      const clicks=model.questions.reduce((s,r)=>s+r.followed,0);
+      heading.textContent='Related questions · All tools';
+      summary.replaceChildren();
+      const rate=share(clicks,shown);
+      for(const [term,value] of [['Shown',number(shown)],['Link clicks',number(clicks)],['Click rate',rate===null?'—':percent(rate)]]){
+        const box=el('div');
+        box.append(el('dt',term),el('dd',value));
+        summary.append(box);
+      }
+      const items=model.questions.map(r=>({
+        title:(titles.get(r.tool)||r.tool)+' → '+(titles.get(r.target)||r.target),
+        label:number(r.shown)+' shown'+(share(r.followed,r.shown)===null?'':' · '+percent(r.followed/r.shown)+' clicked'),count:r.followed}));
+      content.replaceChildren(note((model.questionsBegan?'First report on '+model.questionsBegan+' UTC. ':'')+
+        'A question counts once when at least half is visible or its link is activated. Clicks add no pageviews or meaningful actions. The destination counts its own open. These totals cannot tell us what the same person did next.'),
+        ranking(title,items,'No questions recorded for these dates.'));
+      return;
+    }
     const shown=tools.filter(t=>label.hidden || !state.tool || t.id===state.tool);
     const features=shown.flatMap(t=>t.features.map(f=>({...f,title:t.title,key:t.id+'/'+f.id})));
     const used=features.filter(f=>f.count>0).sort(ranked);
@@ -242,6 +273,6 @@ export function renderActivity(model,state={}) {
     }
   }
   select.onchange=()=>show(state.report);
-  show(reports.includes(state.report)?state.report:reports[0]);
+  show(available.includes(state.report)?state.report:reports[0]);
   return panel;
 }

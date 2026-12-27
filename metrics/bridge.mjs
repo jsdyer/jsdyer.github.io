@@ -121,6 +121,20 @@ function watchActivity(parent,tool,nav,sent) {
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
   let counted=false;
+  let questionPage;
+  function question({tool,target,kind}) {
+    const page=questionPage;
+    if(!page||page.tool!==tool||tool===target||typeof target!=='string'||target.length>64||!slug.test(target)||
+       excludedTools.has(target)||parent.document.visibilityState!=='visible'||parent.document.prerendering||
+       parent.navigator.webdriver===true)return;
+    if(kind==='show'&&!page.target)page.target=target;
+    else if(kind==='follow'&&target===page.target&&!page.followed)page.followed=true;
+    else return;
+    page.sent.then(response=>{
+      if(response?.ok&&permitted(parent)&&parent.navigator.webdriver!==true)
+        return post({type:'suggestion',tool,target,kind,nav:page.nav});
+    }).catch(()=>{});
+  }
   let oldWebPage;
   const choices=new Set();
   function oldWeb(event) {
@@ -146,6 +160,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
   window.countToolEvent = event => {
     if(!permitted(parent))return;
     if (!event || typeof event.tool !== 'string' || event.tool.length > 64 || !slug.test(event.tool)) return;
+    if(event.type==='suggestion')return question(event);
     if(event.type==='old-web')return oldWeb(event);
     const data = {type:event.type, tool:event.tool};
     if (event.type === 'impression' || event.type === 'click') {
@@ -170,6 +185,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     if(data.type==='pageview'&&data.page==='9be80506c7b5b08a'&&!data.automated)oldWebPage=sent;
     if(data.type==='pageview' && !excludedTools.has(data.tool) && !data.automated &&
         (data.nav==='navigate'||data.nav==='history')) {
+      questionPage={sent,tool:data.tool,nav:data.nav};
       watchTool(parent,data.tool,data.nav,sent,'engaged');
       if(data.activity)watchActivity(parent,data.tool,data.nav,sent);
       else if(data.actions)watchTool(parent,data.tool,data.nav,sent,'tool-action');

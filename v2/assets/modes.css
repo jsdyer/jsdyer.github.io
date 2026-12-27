@@ -51,14 +51,14 @@
     .mast .shell-mark { width:1.65rem; height:1.6rem; font-size:.85rem }
     .mast .mode-picker button { padding-inline:.2rem }
   }
-  .hero-copy h1 { letter-spacing:-.04em; word-spacing:.055em }
+  .hero-copy :is(h1,h2) { letter-spacing:-.04em; word-spacing:.055em }
 
   :root[data-mode=dark] {
     color-scheme:dark; --paper:#101d20; --ink:#edf5ee; --muted:#b8cec7;
     --rule:#47605d; --card:#1a2c2c; --accent:#bcf3b6; --raised:#25403a;
   }
   [data-mode=dark] :is(.domain,.visibility,.full-index,.dir-reset,.dir-requires,.dir-example) { color:var(--muted) }
-  [data-mode=dark] :is(.hero-copy,.welcome) h1 em { color:var(--accent) }
+  [data-mode=dark] :is(.hero-copy,.welcome) :is(h1,h2:where(.visual-question)) em { color:var(--accent) }
   [data-mode=dark] .skip { color:var(--paper) }
   [data-mode=dark] .shell-mark { background:#245745 }
   [data-mode=dark] .find-row { background:var(--card); color:var(--ink) }
@@ -130,10 +130,10 @@
     background:#fff6be; color:#000063; box-shadow:var(--inset); border-color:#393a49 #fff #fff #393a49;
   }
   [data-mode=classic] .mast .mode-picker button:focus-visible { outline-color:#000078; outline-offset:-5px }
-  [data-mode=classic] :is(.hero-copy,.welcome,.ring-intro,.news-lead) h1, [data-mode=classic] main > h1 {
+  [data-mode=classic] :is(.hero-copy,.welcome,.ring-intro,.news-lead) :is(h1,h2:where(.visual-question)), [data-mode=classic] main > h1 {
     font:bold clamp(2.5rem,5vw,4.9rem)/1.01 var(--display); letter-spacing:-.04em; color:#000063;
   }
-  [data-mode=classic] :is(.hero-copy,.welcome,.ring-intro,.news-lead) h1 em, [data-mode=classic] main > h1 em { color:#86253a; font-family:var(--display); letter-spacing:-.025em }
+  [data-mode=classic] :is(.hero-copy,.welcome,.ring-intro,.news-lead) :is(h1,h2:where(.visual-question)) em, [data-mode=classic] main > h1 em { color:#86253a; font-family:var(--display); letter-spacing:-.025em }
   [data-mode=classic] .intro { font-family:var(--display); font-size:1.14rem }
   [data-mode=classic] :is(.finder,.conversation,.shelf,#directory,.retro-desk,.cc-map,#board,footer) a:not(.digits,.rss-chip) {
     color:var(--accent); text-decoration:underline; text-underline-offset:2px;
@@ -188,7 +188,7 @@
     [data-mode=classic] .mast:has(.mode-picker) { padding:.45rem }
     [data-mode=classic] .mast .brand { font-size:1.13rem; gap:.2rem }
     [data-mode=classic] .shell-mark { width:1.65rem; height:1.55rem; font-size:.8rem }
-    [data-mode=classic] .hero h1 { font-size:clamp(2.05rem,7.3vw,3.1rem) }
+    [data-mode=classic] .hero-copy :is(h1,h2) { font-size:clamp(2.05rem,7.3vw,3.1rem) }
   }
   @media(forced-colors:active) {
     .mast .mode-picker button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px }

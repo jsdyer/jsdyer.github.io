@@ -175,7 +175,14 @@ def check_home_preview(browser, base):
     page.close()
     offline_controls = browser.new_context(java_script_enabled=False)
     static = offline_controls.new_page()
+    static.set_viewport_size({"width": 320, "height": 780})
     static.goto(base + "/")
+    assert static.locator("h1").text_content().strip() == "CoolCode.ca Free Canadian data tools"
+    static.locator("#tool-subjects > summary").press("Enter")
+    static.locator("#tool-subjects details summary").first.press("Enter")
+    assert static.locator("#tool-subjects details[open] a").first.is_visible()
+    assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    static.set_viewport_size({"width": 1280, "height": 720})
     assert static.locator("#dd-shopfronts").is_visible()
     initial_marks = static.locator("#directory-results h3 a .dir-mark[data-tool-id]")
     positions = initial_marks.evaluate_all("els => els.map(el => getComputedStyle(el).backgroundPosition)")
@@ -305,6 +312,7 @@ def check_tide_link(browser, base):
     try:
         page.goto(base + "/")
         page.select_option("#visual-choice", "tides")
+        assert page.locator("h1").text_content().strip() == "CoolCode.ca Free Canadian data tools"
         # The optional guide can collapse. The CHS licence notice must remain readable.
         guide = page.locator("#dd-tides .tc-guide")
         notice = page.locator("#dd-tides .chs-notice")

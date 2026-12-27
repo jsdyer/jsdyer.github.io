@@ -58,6 +58,53 @@ def compact_script(source):
     return re.sub(r"(?m)^(if|for|while) \(", r"\1(", source)
 
 
+def related_questions(root, tools, ids, transfers, excluded):
+    """Pack one reviewed neighbour per tool. No visit history or live search."""
+    src = root / "data/tool-questions.json"
+    if not src.is_file():
+        return [], []
+    cfg = json.loads(src.read_text())
+    public = {t["id"]: t for t in tools if t["id"] in ids and t["id"] not in NO_COUNTER}
+    links = tool_paths.links(root, tools, transfers)
+    highlights = root / "data/finder-highlights.json"
+    deep_links = {item["href"] for item in json.loads(highlights.read_text())} if highlights.is_file() else set()
+    cards = {}
+    for key, item in cfg["questions"].items():
+        if key not in public:
+            raise ValueError("Unknown or private question target " + key)
+        tool = public[key]
+        question = item["question"]
+        name = item.get("label") or tool.get("brand_name") or tool["title"]
+        path = item.get("path", "")
+        if not question.endswith("?") or len(question) > 90 or not name.strip():
+            raise ValueError("Review discovery wording for " + key)
+        # A deep link needs an existing finder highlight or a published catalogue example.
+        if path and (path.startswith("/") or ".." in path or "\\" in path or
+                     ("/" + key + "/" + path not in deep_links and
+                      path not in {case["path"] for case in tool.get("use_cases", [])})):
+            raise ValueError("Unreviewed discovery path for " + key)
+        cards[key] = [ids.index(key), path, name, question]
+    for key, target in cfg["featured"].items():
+        if key not in public or target not in cards or key == target:
+            raise ValueError("Invalid featured tool pairing for " + key)
+
+    # Reuse the hand-reviewed paths from the finder. Prefer a direct handoff,
+    # then a shared task. In a tie keep the order chosen by the path editor.
+    bank = {}
+    indices = []
+    for key in ids:
+        target = cfg["featured"].get(key)
+        if not target or target in excluded:
+            edges = links.get(key, {})
+            options = (k for k in edges if k in cards and k not in excluded)
+            target = max(options, key=edges.get, default=None)
+        if key in public and key not in excluded and target:
+            indices.append(bank.setdefault(target, len(bank)))
+        else:
+            indices.append(None)
+    return indices, [cards[k] for k in bank]
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -147,7 +194,10 @@ def write_layout(stage, root, tools):
     # A single link per participating tool. All examples live on the connections page.
     handoffs = {}
     feature_parents = {t['id']: t['parent'] for t in unlisted_tools(root, tools) if t.get('parent')}
-    for row in connections.handoffs(root, tools):
+    transfers = connections.handoffs(root, tools)
+    settings["suggestions"], settings["prompts"] = related_questions(
+        root, tools, ids, transfers, settings["excludeTools"])
+    for row in transfers:
         for side in ('from_id', 'to_id'):
             if row[side] not in EDITORIAL:
                 handoffs.setdefault(ids.index(row[side]), row['id'])

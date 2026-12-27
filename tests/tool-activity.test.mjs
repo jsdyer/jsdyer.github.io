@@ -229,3 +229,98 @@ test('meaningful actions are strictly gated, count by action time and stay separ
   assert.equal(partial.totalViews,1);
   assert.equal(partial.reach[0].estimate,1);
 });
+
+test('weekly IP estimates span seven dates per filter, expire independently and preserve daily actions',async t=>{
+  const {send,stats,sql}=setup(t),tool='namewaves',day=86400000;
+  const open={type:'pageview',tool,nav:'navigate',actions:true}, action={type:'tool-action',tool,nav:'navigate'};
+  for(let i=0;i<7;i++){
+    if(i)t.mock.timers.tick(day);
+    await send(open);await send(action);
+  }
+  const other={'CF-Connecting-IP':'192.0.2.123'};
+  await send(open,other);await send(action,other);
+  await send({...open,nav:'reload'});
+  await send({...open,automated:true});
+  const daily=await stats('days=7&traffic=opens');
+  assert.deepEqual(daily.dailyActions,[{tool,opens:8,measured:8}]);
+  assert.deepEqual(daily.weeklyActionReach,[{tool,covered:8,estimate:2}]);
+  assert.deepEqual(daily.weekViews,[{tool,measured:8,estimate:2}]);
+  for(const [filter,n,unique] of [['',10,2],['&traffic=clear',9,2],['&traffic=reloads',1,1],['&traffic=automation',1,1]]){
+    const report=await stats('days=7'+filter);
+    assert.deepEqual(report.weekViews,[{tool,measured:n,estimate:unique}]);
+    if(unique===1)assert.equal(report.dailyActions,undefined);
+  }
+  assert.doesNotMatch(JSON.stringify(daily),/d\dw\d|192\.0\.2|test-only/);
+  t.mock.timers.tick(day);
+  const next=await stats('days=7&traffic=opens');
+  assert.deepEqual(next.weeklyActionReach,[{tool,covered:7,estimate:2}]);
+  assert.deepEqual(next.weekViews,[{tool,measured:7,estimate:2}]);
+  t.mock.timers.tick(7*day);
+  assert.deepEqual((await stats('days=7')).weeklyActionReach,[]);
+  for(const table of ['action_week_marks','view_week_days','action_reach_minutes'])
+    assert.equal(sql.prepare('select count(*) n from '+table).get().n,0);
+  for(const window of ['days=30','months=3','days=365']){
+    const long=await stats(window);
+    assert.deepEqual(long.dailyActions,daily.dailyActions);
+    assert.equal(long.weeklyActionReach,undefined);
+    assert.equal(long.weekViews,undefined);
+  }
+});
+
+test('migrate surviving minute counts once, never infer missing weekly marks',async t=>{
+  const {send,stats,sql}=setup(t),tool='namewaves',nav='navigate';
+  await send({type:'pageview',tool,nav,actions:true});
+  await send({type:'tool-action',tool,nav});
+  sql.exec('DROP TABLE action_days; DROP TABLE action_week_marks; DROP TABLE action_upgrade');
+  t.mock.timers.tick(60000);
+  const before=await stats('days=7');
+  assert.deepEqual(before.dailyActions,[{tool,opens:1,measured:1}]);
+  assert.deepEqual(before.weeklyActionReach,[{tool,covered:0,estimate:null}]);
+  await send({type:'tool-action',tool,nav});
+  for(let i=0;i<2;i++){
+    const after=await stats('days=7');
+    assert.deepEqual(after.dailyActions,[{tool,opens:1,measured:2}]);
+    assert.deepEqual(after.weeklyActionReach,[{tool,covered:1,estimate:1}]);
+    assert.ok(after.weeklyBegan>after.actionReachBegan);
+  }
+});
+
+test('burst comparison withstands rotating IPs and recomputes reach for returning IPs',async t=>{
+  const {send,stats}=setup(t),tool='namewaves',nav='navigate',first=Date.now();
+  const open={type:'pageview',tool,nav,actions:true},action={type:'tool-action',tool,nav};
+  const ip=i=>({'CF-Connecting-IP':'192.0.2.'+i});
+  for(let i=1;i<=9;i++){
+    if(i===5)t.mock.timers.tick(60000);
+    await send(open,ip(i));await send(action,ip(i));
+  }
+  t.mock.timers.tick(5*60000);
+  await send(open,ip(1));await send(action,ip(1));
+  t.mock.timers.tick(60000);
+  const special=await stats();
+  assert.equal(special.totalViews,10);
+  assert.deepEqual(special.burstReview,[{tool,held:9,kept:1,estimate:1,actionEstimate:1}]);
+  assert.equal(special.inputTimelines,undefined);
+  assert.doesNotMatch(JSON.stringify(special.burstReview),/bits|skip|timeline|192\.0\./);
+  assert.equal((await stats('hours=48')).burstReview,undefined);
+  assert.equal((await stats('days=7&traffic=opens')).burstReview,undefined);
+  assert.equal((await stats('hours=48&traffic=reloads')).burstReview,undefined);
+  assert.ok(Date.now()>first);
+});
+
+test('toolbar questions are gated, independent from counts, and exposed only to the owner',async t=>{
+  const {send,stats,read,sql}=setup(t);
+  const event={type:'suggestion',tool:'robotwatch',target:'radarscope',nav:'navigate',kind:'show'};
+  for(const invalid of [{tool:'site'},{tool:'noticeguide'},{target:'robotwatch'},{target:'foo://test'},
+    {target:'missing-tool-id'},{kind:'open'},{url:'not allowed'},{automated:1}]){
+    assert.equal(await send({...event,...invalid}),400);
+  }
+  for(const headers of [{DNT:'1'},{'Sec-GPC':'1'},{'User-Agent':'Googlebot/2.1'}])assert.equal(await send(event,headers),204);
+  for(const blocked of [{automated:true},{nav:'unknown'},{nav:'reload'}])assert.equal(await send({...event,...blocked}),204);
+  assert.equal(await send(event),204);
+  assert.equal(await send({...event,kind:'follow'}),204);
+  assert.equal((await read('?days=7',{})).status,401);
+  const model=activityReport(await (await read()).json(),7);
+  assert.deepEqual(model.questions,[{tool:'robotwatch',target:'radarscope',shown:1,followed:1}]);
+  assert.equal(sql.prepare('SELECT COUNT(*) n FROM counts').get().n,0);
+  assert.deepEqual((await stats()).actionReach,[]);
+});

@@ -63,10 +63,13 @@
 
 .finder-note { margin:.7rem 0 0; font-size:.85rem; line-height:1.5 }
 .guide-links { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:.85rem 0 }
-.topic-guides { margin-bottom:1.2rem }
-.topic-guides summary { width:fit-content; cursor:pointer; font-weight:650; padding:.3rem 0 }
-.topic-guides nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem 1.4rem; padding:.8rem 0; line-height:1.4 }
-.guide-links a,.topic-guides a { text-decoration:underline; text-underline-offset:.18em }
+:is(.topic-guides,.tool-subjects) { margin-bottom:1.2rem }
+:is(.topic-guides,.tool-subjects) summary { width:fit-content; cursor:pointer; font-weight:650; padding:.3rem 0 }
+:is(.topic-guides,.tool-subjects) nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem 1.4rem; padding:.8rem 0; line-height:1.4 }
+#tool-subjects details { margin-inline-start:1rem; border-top:1px solid var(--dir-line) }
+#tool-subjects summary { padding-block:.6rem }
+#tool-subjects a { padding-block:.25rem; overflow-wrap:anywhere }
+.guide-links a,:is(.topic-guides,.tool-subjects) a { text-decoration:underline; text-underline-offset:.18em }
 .hero-copy .last-update { display: inline-block; margin: 0 0 .65rem .45rem; color: inherit; font: .83rem/1.4 ui-monospace, monospace; text-underline-offset: 3px; }
 .dir-card .update-line { display: block; font: .8rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 .dir-card .update-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -110,7 +113,7 @@
   .dir-pager button { background:var(--card); min-height:2.75rem; padding-inline:1rem }
   .dir-pager button:disabled { cursor:default }
   .guide-links { border-top:1px solid var(--dir-line); padding-top:1rem; font-size:.92rem; color:var(--dir-muted) }
-  .topic-guides { margin:0 }
+  :is(.topic-guides,.tool-subjects) { margin:0 }
   [data-mode=classic] .dir-card { border-radius:0; box-shadow:var(--inset) }
   [data-mode=classic] .dir-badge { border-radius:0 }
   [data-mode=classic] .dir-heading .dir-reset { color:var(--ink) }

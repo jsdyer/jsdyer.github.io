@@ -56,6 +56,18 @@ Maintain the public question guide in `ask/index.html`. Give each question a sta
 
 ## Common tasks and configured examples
 
+The homepage lists all browser tools directly under **Browse all browser tools
+by subject**. Edit the existing records in `data/tools.json` and subject names
+in `data/categories.json`. `scripts/home_preview.py` uses each task label or
+tool name as the link text. The links work without JavaScript or a trip to V1.
+The homepage wordmark remains the page heading when the featured question
+changes. A bookmarked visual keeps its own heading and stays out of the sitemap.
+
+After editing, run `python3 -m unittest discover -s tests -p test_home_preview.py`
+and `python3 scripts/build.py`. Preview `dist/` at phone width with JavaScript
+disabled, then check the subject links at `https://coolcode.ca/#tool-subjects`
+after the normal Pages deployment. No separate data refresh is needed.
+
 Use the hub's optional `task_label` to give a card a descriptive link while keeping its app name searchable. Add a `use_cases` array to a public browser tool's hub record after checking the deployed pages. Each item has a human-readable `title` and a relative `path` ending in a slash or `.html`. For example, a path of `usd-to-cad/` on FX Receipt points to `/fxreceipt/usd-to-cad/`. Use an ordinary HTML page with a self-referencing canonical, an example/result in the initial HTML and the calculator or lookup already configured. Keep personal searches and saved reports out of the list.
 
 The builder adds those URLs to the tool's catalogue card, its applicable topic guides and the public sitemap. The link audit checks them alongside tool roots. Edit `data/topics.json` for the curated task guides. Independent app repos own the working examples and their metadata. Test the generated links and the deployed page before adding a preset.

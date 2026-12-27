@@ -21,8 +21,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .visibility{border-left:1px solid var(--rule);padding-left:1.4rem;color:#546860;font-size:.81rem}
 .hero{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"copy instrument" "finder instrument";column-gap:clamp(1.7rem,4vw,4.4rem);row-gap:1.25rem;padding:clamp(1.75rem,3.5vw,3.3rem) 0;align-content:center}
 .hero-copy{grid-area:copy;align-self:end;min-width:0}
-.hero h1{font:620 clamp(4.1rem,6.4vw,6.55rem)/.91 var(--body);letter-spacing:-.081em;margin:0}
-.hero h1 em{display:inline-block;color:#356047;font:italic 400 1.15em/.94 var(--display);letter-spacing:-.037em}
+.hero-copy :is(h1,h2){font:620 clamp(4.1rem,6.4vw,6.55rem)/.91 var(--body);letter-spacing:-.081em;margin:0}
+.hero-copy :is(h1,h2) em{display:inline-block;color:#356047;font:italic 400 1.15em/.94 var(--display);letter-spacing:-.037em}
 .intro{max-width:32ch;margin:.95rem 0 0;color:var(--muted);font-size:clamp(1rem,1.18vw,1.14rem);line-height:1.48}
 .instrument-slot{grid-area:instrument;min-width:0;align-self:center}
 .finder{grid-area:finder;min-width:0;align-self:start;max-width:27rem;width:100%}
@@ -56,12 +56,12 @@ footer p{margin:0}
 footer nav{display:flex;gap:1rem;flex-wrap:wrap}
 footer a{white-space:nowrap}
 @media(min-width:1500px){.frame{max-width:1360px}}
-@media(max-width:930px){.frame{padding-inline:clamp(1rem,3vw,1.8rem)}.hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1rem 1.4rem}.hero h1{font-size:clamp(3.2rem,6.7vw,4.8rem)}.visual-card{grid-template-columns:4.5rem 1fr}.visual-card img{min-height:4.65rem}}
+@media(max-width:930px){.frame{padding-inline:clamp(1rem,3vw,1.8rem)}.hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1rem 1.4rem}.hero-copy :is(h1,h2){font-size:clamp(3.2rem,6.7vw,4.8rem)}.visual-card{grid-template-columns:4.5rem 1fr}.visual-card img{min-height:4.65rem}}
 @media(max-width:720px){
  .mast{min-height:3.8rem;gap:.65rem}.brand{font-size:1.27rem;gap:.4rem}.shell-mark{width:1.9rem;height:1.85rem;font-size:.92rem}
  .mast nav{gap:.85rem}.mast nav a{font-size:.84rem}.mast .nav-notes,.visibility{display:none}
  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "instrument" "finder";padding:1.1rem 0 1.25rem;gap:.95rem}
- .hero h1{font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.02;letter-spacing:-.066em}.hero h1 br{display:none}.hero h1 em{margin-left:.11em;font-size:1.14em}
+ .hero-copy :is(h1,h2){font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.02;letter-spacing:-.066em}.hero-copy :is(h1,h2) br{display:none}.hero-copy :is(h1,h2) em{margin-left:.11em;font-size:1.14em}
  .intro{margin:.35rem 0 0;max-width:45ch;font-size:.96rem;line-height:1.4}.finder{max-width:none}.finder label{margin-bottom:.3rem}
  .shelf{padding:1.05rem 0 1.25rem}.shelf-heading{margin-bottom:.65rem}.visual-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
  .visual-card{display:block}.visual-card img{height:auto;min-height:0;aspect-ratio:1.86}.visual-text{display:block;padding:.45rem .45rem .6rem}.visual-card small{font-size:.69rem}.visual-card h3{font-size:.87rem;line-height:1.2}
@@ -70,17 +70,17 @@ footer a{white-space:nowrap}
 @media(max-width:380px){.mast nav{gap:.6rem}.mast nav a{font-size:.8rem}.visual-card h3{font-size:.83rem}.visual-text{padding:.4rem}.visual-card small{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-.hero h1 { font-size:clamp(3.4rem,5.65vw,5.5rem); letter-spacing:-.054em; word-spacing:.025em; line-height:.98; }
-.hero h1 em { display:block; font-size:1.04em; line-height:1.02; }
+.hero-copy :is(h1,h2) { font-size:clamp(3.4rem,5.65vw,5.5rem); letter-spacing:-.054em; word-spacing:.025em; line-height:.98; }
+.hero-copy :is(h1,h2) em { display:block; font-size:1.04em; line-height:1.02; }
 .intro { max-width:36ch; }
 .hero-copy { padding-block-start:.4rem; }
 @media (max-width:930px) and (min-width:721px) {
-  .hero h1 { font-size:clamp(2.8rem,5.4vw,3.45rem); }
+  .hero-copy :is(h1,h2) { font-size:clamp(2.8rem,5.4vw,3.45rem); }
 }
 @media (max-width:720px) {
   .hero-copy { padding:0; }
-  .hero h1 { font-size:clamp(2.25rem,7.8vw,3.15rem); }
-  .hero h1 em { display:block; margin-left:0; }
+  .hero-copy :is(h1,h2) { font-size:clamp(2.25rem,7.8vw,3.15rem); }
+  .hero-copy :is(h1,h2) em { display:block; margin-left:0; }
   .intro { max-width:52ch; }
 }
 
@@ -138,6 +138,7 @@ footer a{white-space:nowrap}
   grid-template-areas:"brand finder modes git" "nav nav intro intro";
   gap:.85rem clamp(1rem,2vw,2rem); padding:1.4rem 0 .55rem;
 }
+.brand h1 { margin:0; font:inherit }
 .mast[data-project-header] .brand { grid-area:brand; font-size:clamp(1.8rem,2.55vw,2.25rem); gap:.65rem }
 .mast[data-project-header] .brand small {
   display:block; color:var(--muted); margin-top:.24rem; font:570 .8rem/1.15 var(--body); letter-spacing:.005em;
@@ -216,8 +217,8 @@ footer a{white-space:nowrap}
 .visual-label button { order:1; border:0; padding:.45rem 0 .45rem .2rem; background:transparent; color:inherit; cursor:pointer; font:680 .89rem/1.2 var(--body) }
 .visual-label button svg { vertical-align:-.22rem; margin-right:.18rem }
 .visual-label button:hover { text-decoration:underline; text-underline-offset:.2em }
-.hero .hero-copy h1 { font:630 clamp(2.25rem,12.05cqi,3.95rem)/1.05 var(--body); word-spacing:.015em; letter-spacing:-.051em; text-wrap:balance; overflow-wrap:anywhere }
-.hero .hero-copy h1 em { font-size:1.13em; line-height:1.04; letter-spacing:-.029em; color:#397050 }
+.hero .hero-copy :is(h1,h2) { font:630 clamp(2.25rem,12.05cqi,3.95rem)/1.05 var(--body); word-spacing:.015em; letter-spacing:-.051em; text-wrap:balance; overflow-wrap:anywhere }
+.hero .hero-copy :is(h1,h2) em { font-size:1.13em; line-height:1.04; letter-spacing:-.029em; color:#397050 }
 .hero .intro { margin-top:1rem; font-size:clamp(1rem,1.24vw,1.14rem); max-width:43ch; line-height:1.53; text-wrap:pretty }
 .hero .credits { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .85rem; margin-top:1rem }
 .hero .credits a { margin:0; font:500 .83rem/1.4 var(--body); color:var(--muted); text-decoration:none }
@@ -285,7 +286,7 @@ footer a{white-space:nowrap}
   .frame .hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy" "instrument" "links" "tools"; grid-template-rows:auto; padding:1rem 0 1.45rem; gap:1rem }
   .hero .hero-copy { padding:0 }
   .visual-label { margin-bottom:.4rem }
-  .hero .hero-copy h1 { font-size:clamp(2.18rem,8.9vw,3.1rem) }
+  .hero .hero-copy :is(h1,h2) { font-size:clamp(2.18rem,8.9vw,3.1rem) }
   .hero .intro { font-size:1rem; margin-top:.72rem; line-height:1.43; max-width:55ch }
   .hero .credits { margin-top:.72rem }
   .visual-links { margin-top:.35rem }
@@ -322,14 +323,14 @@ footer a{white-space:nowrap}
   .mast nav>a>span::first-letter { text-transform:uppercase }
   [data-mode=classic] .frame .mast[data-project-header] .brand { font-size:1.02rem }
   [data-mode=classic] .mast[data-project-header] .brand small { font-size:.57rem }
-  .hero .hero-copy h1 { font-size:clamp(1.85rem,9.1vw,2.18rem) }
+  .hero .hero-copy :is(h1,h2) { font-size:clamp(1.85rem,9.1vw,2.18rem) }
 }
 [data-mode=classic] .mast[data-project-header] :is(.brand small,.assurance,.domain,.project-git,summary) { color:white }
 [data-mode=classic] .mast[data-project-header] .nav-panel a { color:var(--accent) }
 [data-mode=classic] .mast[data-project-header] .search-icon { border-color:#333 }
 [data-mode=classic] .frame :is(.factbar,.find-row,.find-row button,.nav-panel,.fresh-visuals a::before) { border-radius:0 }
-[data-mode=classic] .hero .hero-copy h1 em { color:#86253a }
-[data-mode=dark] .hero .hero-copy h1 em { color:var(--accent) }
+[data-mode=classic] .hero .hero-copy :is(h1,h2) em { color:#86253a }
+[data-mode=dark] .hero .hero-copy :is(h1,h2) em { color:var(--accent) }
 @media(max-width:420px) {
   [data-mode=classic] .directory-link b,
   [data-mode=classic] .mast .quick-prefix { display:none }

@@ -1,4 +1,4 @@
-import {actionExplanation,actionScope,actionCoverage,waitingForActions} from './action-reach.mjs';
+import {actionExplanation,actionScope,signalScope,weekNote,burstScope,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {compareTraffic} from "./traffic-comparison.mjs";
 import {initializeIncidents} from './incident-archive.mjs';
 import {renderAgents} from './agent-report.mjs';
@@ -342,11 +342,14 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
     else if ("interactions" in metrics) info.append(el("p","First interaction counts are unavailable for this period."));
     if (report.hasActions) {
       info.append(el("p",actionExplanation),el("small",metrics.actionReachBegan?"Meaningful action counting began "+utc(metrics.actionReachBegan)+" UTC. "+actionCoverage:waitingForActions));
-    } else if (!report.recent) {
+      if(report.hasActionIps&&!report.recent)info.append(el("small",weekNote(utc(metrics.weeklyBegan))));
+      if(!report.hasActionIps)info.append(el("p",signalScope));
+    }
+    if (!report.recent) {
       const recent=button("Rank by IPs with a meaningful action · 48h");
       recent.onclick=showRecentActions;
       info.append(recent);
-    } else info.append(el("p","IP estimates for meaningful actions are unavailable for this period."));
+    } else if(!report.hasActions)info.append(el("p","IP estimates for meaningful actions are unavailable for this period."));
     if (report.hasInputs) info.append(el("small","First interaction counting began "+utc(metrics.interactionsBegan)+" UTC. Both measures use filtered opens and count actions within 30 minutes, even if the page opened before this period. People can just read. Bots can interact too."));
     target.append(info);
   }
@@ -379,8 +382,17 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
   key.append(el("summary","How to read this table"),note);
   if (report.peak) key.append(el("p",metrics.hours ? "Peak minute is the largest number of pageviews in any one UTC minute for that tool. A large spike can indicate automation or a link being shared." : "Peak day is the highest daily count for the tool in this period. Today is still in progress."));
   key.append(el("p","Share always uses all tool views in this period. A zero means no matching pageview was counted for that tool. A dash means no usable measurement."));
-  if (report.hasActions) key.append(el("p",actionScope));
-  if (report.recent) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
+  if (report.hasActionIps) key.append(el("p",actionScope));
+  if (report.hasReview){
+    const held=all.reduce((n,r)=>n+(r.held||0),0);
+    key.append(el("p",burstScope));
+    const review=el("p",number.format(held)+" opens in possible automation bursts. Shared links can look similar. ","traffic-key");
+    const exclude=button("Compare IPs outside bursts");
+    exclude.onclick=()=>{sort.value="keptIps";pageState.order=sort.value;show();};
+    review.append(exclude);
+    target.append(review);
+  }
+  if (report.recent||report.weekly) target.append(el("p","Each tool counts a network address once per window, approximately. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
   if(report.hasPulse) {
     key.append(el("p","Active minutes counts minutes with at least one tool view out of the minutes covered. Each strip shows 12 intervals of "+metrics.hours*5+" minutes from left to right. Heights use that tool’s own peak. Stripes indicate missing history. The five-minute high can cross interval boundaries. Open Busiest hour for the exact time and share."));
   }
@@ -410,7 +422,8 @@ function renderTraffic(target, metrics, tools, pageState, report, showRecentActi
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     const filtered=matches.filter(row=>display.value==="outsidePeak" ? row.outsidePeak>0 :
       display.value==="all" || row.views || row.inputs || row.actionSignals);
-    output.classList.toggle("rank-actions",sort.value==="actionIps");
+    output.classList.toggle("rank-actions",sort.value==="actionIps"||sort.value==="actionSignals");
+    output.classList.toggle("rank-bursts",sort.value.startsWith("kept"));
     if(peakCount) {
       const measured=matches.filter(r=>r.outsidePeak!==null);
       const outside=measured.filter(r=>r.outsidePeak>0).length;

@@ -7,7 +7,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from tool_layout import write_layout
+from tool_layout import NO_COUNTER, related_questions, write_layout
+import connections
+import tool_paths
 
 
 class SharedLayout(unittest.TestCase):
@@ -85,3 +87,47 @@ class SharedLayout(unittest.TestCase):
         self.settings["announcement"] = {"label": "Example", "href": "//example.com"}
         with self.assertRaisesRegex(ValueError, "CoolCode path"):
             self.build()
+
+    def test_public_questions_are_reviewed_and_private_catalogue_tools_are_excluded(self):
+        tools = json.loads((ROOT / "data/tools.json").read_text())
+        ids = sorted(t["id"] for t in tools if t["access"] == "browser")
+        featured = json.loads((ROOT / "data/tool-questions.json").read_text())["featured"]
+        transfers = connections.handoffs(ROOT, tools)
+        links = tool_paths.links(ROOT, tools, transfers)
+        indices, cards = related_questions(ROOT, tools, ids, transfers, [])
+        destinations = {}
+        for key, slot in zip(ids, indices, strict=True):
+            if key in NO_COUNTER:
+                self.assertIsNone(slot)
+                continue
+            self.assertIsNotNone(slot, key)
+            index, path, label, text = cards[slot]
+            target = ids[index]
+            self.assertNotIn(target, NO_COUNTER | {key})
+            if key in featured:
+                self.assertEqual(target, featured[key])
+            else:
+                self.assertIn(target, links[key])
+            self.assertTrue(label.strip() and text.endswith("?"))
+            destinations[key] = "/" + target + "/" + path
+        self.assertEqual(destinations["postmarkplaces"], "/collectorcatalogue/stampshelf/#post=100&view=play")
+        self.assertEqual(destinations["domainalmanac"], "/directorydays/#place=Ontario/Brantford")
+        self.assertEqual(destinations["businessbench"], "/businesssurvival/starting-employees/")
+        self.assertEqual(destinations["robotwatch"], "/radarscope/")
+
+    def test_unreviewed_questions_cannot_send_visitors_to_new_paths(self):
+        tools = [dict(id=key, title=key, access="browser") for key in ("source", "target")]
+        card = dict(question="How much?", path="other/")
+        cfg = dict(featured={"source": "target"}, questions={"target": card})
+        src = self.root / "data/tool-questions.json"
+        src.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError, "Unreviewed discovery path"):
+            related_questions(self.root, tools, ["source", "target"], [], [])
+        card.pop("path")
+        src.write_text(json.dumps(cfg))
+        self.assertEqual(related_questions(self.root, tools, ["source", "target"], [], ["target"]),
+                         ([None, None], []))
+        cfg["featured"] = {"target": "target"}
+        src.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError, "Invalid featured tool"):
+            related_questions(self.root, tools, ["source", "target"], [], [])

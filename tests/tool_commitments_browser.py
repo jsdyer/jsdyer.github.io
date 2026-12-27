@@ -96,10 +96,11 @@ def check_tool_commitments(browser, built):
         assert page.locator('cc-links a[href="/directory/"]').is_visible()
         card = strip.locator(".fact")
         before = card.get_attribute("href")
-        topic = card.locator("strong").inner_text()
+        topic = card.locator("strong").inner_text() if "/facts/" in before else "Try this"
+        button = "Another fact" if "/facts/" in before else "Shuffle question and facts"
         assert "/facts/discovery.json" not in requests
         with page.expect_response("https://coolcode.ca/facts/discovery.json"):
-            strip.get_by_role("button", name="Another fact").press("Enter")
+            strip.get_by_role("button", name=button).press("Enter")
         assert card.get_attribute("href") != before
         assert card.locator("strong").inner_text() != topic
         feed = json.loads((built / "facts/discovery.json").read_text())
@@ -109,23 +110,24 @@ def check_tool_commitments(browser, built):
         strip.get_by_role("button", name="Hide this fact").click()
         assert not card.count() and notice.is_visible()
         if path == "/archive-shelf/":
-            assert strip.locator('a[href="/facts/try/broadband/"]').is_visible()
+            assert page.locator('cc-links a[href="/facts/try/broadband/"]').is_visible()
             assert page.locator('cc-links a[href="/facts/broadband/"]').is_visible()
-        else:
-            assert not strip.count()
+        assert not strip.count()
     requests.clear()
     page.goto("https://coolcode.ca/datadrawer/")
     page.locator("cc-finder").wait_for()
     assert page.locator("cc-links").is_visible()
     assert page.locator("cc-notice").is_visible()
-    assert not page.locator("cc-discovery .fact").count()
+    assert page.locator("cc-discovery .fact").is_visible()
     assert "/assets/examples/datadrawer.json" not in requests
+    assert page.evaluate("typeof window.coolcodeSuggestionEvent === 'undefined'")
     requests.clear()
     page.goto("https://coolcode.ca/bankrates/?saved=1")
     assert page.locator('cc-notice').is_visible()
     assert "/assets/examples/bankrates.json" not in requests
+    assert "/facts/" in page.locator("cc-discovery .fact").get_attribute("href")
     page.goto("https://coolcode.ca/surplus-crown/")
-    assert page.locator('cc-discovery a[href="/federal-property-atlas/compare/"]').is_visible()
+    assert page.locator('cc-links a[href="/federal-property-atlas/compare/"]').is_visible()
     questions = page.locator("cc-notice .question")
     answer = questions.filter(has_text="Does a federal property listing")
     answer.locator("summary").press("Enter")
@@ -202,12 +204,12 @@ def check_tool_commitments(browser, built):
     page.goto("https://coolcode.ca/surplus-crown/custom/")
     assert page.locator('link[rel=icon]').get_attribute("href") == "own.svg"
     page.goto("https://coolcode.ca/granttrail/")
-    guide = page.locator('cc-discovery a[href="/connections/charity-funding/"]')
+    guide = page.locator('cc-links a[href="/connections/charity-funding/"]')
     assert guide.is_visible()
-    page.get_by_role("button", name="Hide this fact").click()
+    page.get_by_role("button", name="Dismiss question").click()
     assert guide.is_visible()
     page.goto("https://coolcode.ca/sunledger/")
-    expect_story = 'cc-discovery a[href="/facts/try/sunlight/"]'
+    expect_story = 'cc-links a[href="/facts/try/sunlight/"]'
     assert page.locator(expect_story).is_visible()
     page.goto("https://coolcode.ca/sunledger/cities/")
     assert not page.locator(expect_story).count()
@@ -219,6 +221,7 @@ def check_tool_commitments(browser, built):
         assert "/metrics/bridge.html" not in requests
         if path == "/directory/":
             assert "/assets/tool-metrics.js" not in requests
+    check_related_question(context, deliver)
     context.close()
 
     # Install-only search results need a real, unique destination even when
@@ -235,6 +238,59 @@ def check_tool_commitments(browser, built):
                 assert classic.locator(href.removeprefix("/v1/")).count() == 1, href
     finally:
         classic.close()
+
+
+def check_related_question(context, deliver):
+    """Exercise the optional hook without enabling a real counter or making live requests."""
+    page = context.new_page()
+    page.set_viewport_size({"width": 320, "height": 720})
+    page.route("**/*", deliver)
+    page.route("https://coolcode.ca/robotwatch/**", lambda route: route.fulfill(
+        body='<!doctype html><script defer src="/assets/tool-layout.js"></script>'
+             '<main data-no-coolcode-discovery><h1>Robot Watch</h1></main>'
+             '<div style="margin-top:1200px" data-coolcode-header></div>',
+        content_type="text/html"))
+    page.add_init_script("""window.events = [];
+        window.coolcodeSuggestionEvent = event => events.push(event);""")
+    for suffix in ("#replay", "?case=saved", "libraries/"):
+        page.goto("https://coolcode.ca/robotwatch/" + suffix)
+        page.locator("cc-finder").wait_for()
+        assert not page.locator("cc-discovery").count()
+        assert page.evaluate("events") == []
+
+    page.goto("https://coolcode.ca/robotwatch/")
+    strip = page.locator("cc-discovery")
+    link = strip.locator(".fact")
+    link.wait_for()
+    assert link.get_attribute("href") == "https://coolcode.ca/radarscope/"
+    assert link.get_attribute("referrerpolicy") == "no-referrer"
+    assert page.evaluate("events") == []
+    link.scroll_into_view_if_needed()
+    page.wait_for_function("events.length === 1")
+    shown = dict(type="suggestion", tool="robotwatch", kind="show", target="radarscope")
+    assert page.evaluate("events") == [shown]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    link.evaluate("""a => {
+        a.addEventListener('click', event => event.preventDefault());
+        a.click();
+    }""")
+    assert page.evaluate("events") == [shown]
+    shuffle = strip.get_by_role("button", name="Shuffle question and facts")
+    for _ in range(3):
+        shuffle.press("Enter")
+        assert "/facts/" in link.get_attribute("href")
+        link.press("Enter")
+    shuffle.press("Enter")
+    assert link.get_attribute("href") == "https://coolcode.ca/radarscope/"
+    assert page.evaluate("events") == [shown]
+    link.press("Enter")
+    link.click()
+    assert page.evaluate("events") == [shown, dict(shown, kind="follow")]
+    strip.get_by_role("button", name="Dismiss question").press("Enter")
+    assert not strip.count()
+    assert page.evaluate("document.activeElement === document.querySelector('main')")
+    assert page.locator("cc-finder").is_visible()
+    page.close()
 
 
 def check_page_views(browser, built):
@@ -342,6 +398,32 @@ def check_page_views(browser, built):
         with page.expect_response("**/event"):
             page.reload()
         assert events == [automated_view("ix-ledger"), automated_view("ix-ledger", "reload")]
+        # Test the real combined loader and its counter frame against the
+        # intercepted endpoint. A question click must never count as a tool action.
+        landing = origin + "/postmarkplaces/"
+        prompt = context.new_page()
+        prompt.add_init_script("Object.defineProperty(navigator, 'webdriver', {value:false})")
+        prompt.route(landing, lambda route: route.fulfill(content_type="text/html",
+                     body='<script defer src="/assets/tool-metrics.js"></script><main><h1>Post offices</h1></main>'))
+        events.clear()
+        def question_event(kind):
+            return lambda r: r.request.method == "POST" and r.request.post_data_json.get("kind") == kind
+
+        with prompt.expect_response(question_event("show")):
+            prompt.goto(landing)
+        question = prompt.locator("cc-discovery .fact")
+        assert question.get_attribute("href") == origin + "/collectorcatalogue/stampshelf/#post=100&view=play"
+        assert not prompt.locator("cc-discovery .announcement").count()
+        question.evaluate("a => a.addEventListener('click', e => e.preventDefault())")
+        with prompt.expect_response(question_event("follow")):
+            question.press("Enter")
+        question.click()
+        assert [event for event in events if event["type"] == "suggestion"] == [
+            dict(type="suggestion", tool="postmarkplaces", target="collectorcatalogue", nav="navigate", kind=kind)
+            for kind in ("show", "follow")]
+        assert sum(event["type"] == "pageview" for event in events) == 1
+        assert not any(event["type"] in ("tool-action", "tool-activity") for event in events)
+        prompt.close()
         # Town Heritage is now a public project and keeps its existing measurement ID.
         events.clear()
         url = origin + "/townheritage/"

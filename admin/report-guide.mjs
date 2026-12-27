@@ -66,8 +66,9 @@ export function reportGuide(section) {
   grid.className='report-history';
   const daily=add(grid,'div');
   add(daily,'h4','Saved by day');
-  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks. Overview keeps visitor API errors and historical browser 404 reports by category.');
+  add(daily,'p','Page and tool views, filtered opens, reloads, first interactions, first meaningful actions, related question displays and clicks, and signs of automation. We also keep separate totals for software names and major versions, crawler network checks, referrers, countries and networks. Overview keeps visitor API errors and historical browser 404 reports by category.');
   add(daily,'p','Pick a period of up to 365 days. Each measure starts on its own launch date. A day starts at midnight UTC.');
+  add(daily,'p','For up to 7 UTC dates we estimate unique IPs per tool for views and for meaningful actions. We combine temporary counters across the dates. After that, use daily totals for actions and views.');
   const recent=add(grid,'div');
   add(recent,'h4','48-hour buffer');
   add(recent,'p','Minute charts, estimated network addresses, visitor API errors by minute, and the breakdown of a spike by tool, network, browser and type of visit.');
@@ -87,7 +88,7 @@ export function reportGuide(section) {
   const entries=add(section,'dl');
   for (const [name,detail] of [
     ['First interaction','The first browser-trusted press on a visible tool page within 30 minutes of an eligible open. A swipe start, right-click or Tab key counts, even on blank space. Moving the pointer or scrolling with the wheel alone does not. Opens and presses are counted separately. Matching totals cannot tell us that every visitor interacted.'],
-    ['IPs with a meaningful action',actionExplanation+' '+actionScope+' '+actionCoverage+' Choose Today or an hourly period up to 48 hours. The same ranking is in Data Drawer under Website for 24 or 48 hours.'],
+    ['IPs with a meaningful action',actionExplanation+' '+actionScope+' '+actionCoverage+' Choose up to seven UTC days or an hourly period up to 48 hours. Data Drawer has the same ranking under Website. Choose Most first meaningful actions for longer periods.'],
     ['Estimated IPs','An estimate of distinct network addresses. People on the same Wi-Fi can share one. One person can use several. We keep combined counters without saving exact addresses.'],
     ['Network (ASN)','An autonomous system number identifies a network, such as an internet provider or a hosting company. It can serve many customers.'],
     ['User agent','The software name a browser or program reports. We check the full text for signs of automation, keep a recognised product and major version such as Googlebot/2 when available and discard the text. These names can be imitated.'],

@@ -50,6 +50,33 @@ async function recordActivity(db,request,input,now,secret){
   return {status:204};
 }
 
+// Fixed public catalogue keys only. The two counts are independent of
+// pageviews, tool controls, address marks and navigation histories.
+const suggestionSchema=`CREATE TABLE IF NOT EXISTS question_days(
+  day TEXT NOT NULL,tool TEXT NOT NULL,target TEXT NOT NULL,
+  shown INTEGER NOT NULL,followed INTEGER NOT NULL,PRIMARY KEY(day,tool,target)) WITHOUT ROWID`;
+async function recordQuestion(db,request,input,now){
+  const {tool,target,nav,kind,automated}=input;
+  if(!onlyKeys(input,['type','tool','target','kind','nav','automated'])||
+    ![tool,target].every(id=>typeof id==='string'&&known.has(id)&&!reachExcluded.has(id))||
+    tool===target||!['show','follow'].includes(kind)||(automated!==undefined&&typeof automated!=='boolean'))
+    return errorResponse(400,'Unknown related question.');
+  if(!isOpen(automationDetection(request,automated).family===null,navigationKind(nav)))return {status:204};
+  if(!await allowed(db,request,now,'suggestion'))return errorResponse(429,'Please try again later.');
+  await db.batch([db.prepare(suggestionSchema),
+    db.prepare(`INSERT INTO question_days VALUES(?,?,?,?,?) ON CONFLICT(day,tool,target)
+      DO UPDATE SET shown=shown+excluded.shown,followed=followed+excluded.followed`)
+      .bind(dayOf(now),tool,target,Number(kind==='show'),Number(kind==='follow'))]);
+  return {status:204};
+}
+async function questionReport(db,from,through){
+  const [,first,rows]=await db.batch([db.prepare(suggestionSchema),
+    db.prepare('SELECT min(day) began FROM question_days'),
+    db.prepare(`SELECT tool,target,sum(shown) shown,sum(followed) followed FROM question_days
+      WHERE day BETWEEN ? AND ? GROUP BY tool,target ORDER BY followed DESC,shown DESC,tool,target`).bind(from,through)]);
+  return {began:first.results[0].began,rows:rows.results};
+}
+
 async function toolActivityReport(db,url,now){
   const options=url.searchParams.getAll('days');
   if(options.length>1||(options.length&&!['7','30','90','365'].includes(options[0])))
@@ -80,7 +107,7 @@ async function toolActivityReport(db,url,now){
     }
     return {id,title:definition.title,opens,uses,features};
   });
-  return {body:{days,from,through,availableFrom:coverage.results[0].began,tools}};
+  return {body:{days,from,through,availableFrom:coverage.results[0].began,tools,questions:await questionReport(db,from,through).catch(()=>null)}};
 }
 
 // The recent ranking uses a separate purpose and only tool-local marks.
@@ -98,9 +125,72 @@ function actionMaintenance(db,minute) {
   ];
 }
 
+// Keep count-only history even after all matching data has expired. Copy
+// the pre-upgrade minute totals once in the same transaction as the first
+// write or read. A prior press alone cannot be converted to a tool action.
+function actionHistory(db,minute){
+  return [
+    db.prepare('CREATE TABLE IF NOT EXISTS action_upgrade(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
+    db.prepare(`CREATE TABLE IF NOT EXISTS action_days(day TEXT NOT NULL,tool TEXT NOT NULL,
+      opens INTEGER NOT NULL,measured INTEGER NOT NULL,PRIMARY KEY(day,tool)) WITHOUT ROWID`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS action_week_marks(day TEXT NOT NULL,tool TEXT NOT NULL,
+      measured INTEGER NOT NULL,bits TEXT NOT NULL,PRIMARY KEY(day,tool)) WITHOUT ROWID`),
+    db.prepare(`INSERT OR IGNORE INTO action_days
+      SELECT date(minute*60,'unixepoch'),tool,sum(opens),sum(measured) FROM action_reach_minutes
+      WHERE minute>=coalesce((SELECT 9007199254740991 FROM action_upgrade WHERE id=1),0) GROUP BY 1,tool`),
+    db.prepare('INSERT OR IGNORE INTO action_upgrade VALUES(1,?)').bind(minute),
+    db.prepare("DELETE FROM action_week_marks WHERE day<date(?*60,'unixepoch','-6 days')").bind(minute)
+  ];
+}
+
+// Separate independent, tool-local maps for seven possible report end
+// dates. One sparse row per tool/day with activity. No IP or event log.
+async function weekUpdate(db,now,tool,secret,addr){
+  const day=Math.floor(now.getTime()/dayMs),key=await cohortKey('action-week-v1|'+secret);
+  const bins=await Promise.all(Array.from({length:7},(_,i)=>cohortBin(key,(day+i)+'|'+tool+'|'+addr)));
+  const initial={},args=[];
+  const changes=bins.map((bin,i)=>{
+    const bit=bin%reachSize,word='d'+((day+i)%7)+'w'+(bit>>>5),mask=2**(bit%32);
+    initial[word]=mask;
+    args.push('$.'+word,'$.'+word,mask);
+    return '?,coalesce(json_extract(bits,?),0) | ?';
+  });
+  return db.prepare(`INSERT INTO action_week_marks(day,tool,measured,bits) VALUES(?,?,1,?)
+    ON CONFLICT(day,tool) DO UPDATE SET measured=measured+1,bits=json_set(bits,${changes.join(',')})`)
+    .bind(dayOf(now),tool,JSON.stringify(initial),...args);
+}
+
+async function actionHistoryReport(db,start,end,minute,weekly){
+  const data=await db.batch([...actionMaintenance(db,minute),...actionHistory(db,minute),
+    db.prepare('SELECT first_minute FROM action_reach_start WHERE id=1'),
+    db.prepare('SELECT first_minute FROM action_upgrade WHERE id=1'),
+    db.prepare(`SELECT tool,sum(opens) opens,sum(measured) measured FROM action_days
+      WHERE day BETWEEN ? AND ? GROUP BY tool`).bind(start,end),
+    db.prepare(weekly?'SELECT tool,measured,bits FROM action_week_marks WHERE day BETWEEN ? AND ?':
+      'SELECT 1 WHERE ? IS NULL AND ? IS NULL').bind(start,end)]);
+  const stamp=r=>r.results[0]?new Date(r.results[0].first_minute*minuteMs).toISOString():null;
+  const totals=data.at(-2).results,common={actionReachBegan:stamp(data.at(-4)),dailyActions:totals};
+  if(!weekly)return common;
+  const prefix='d'+(Math.floor(minute/minutesPerDay)%7)+'w',maps=new Map();
+  for(const {tool,measured,bits} of data.at(-1).results){
+    if(!maps.has(tool))maps.set(tool,{words:new Uint32Array(reachSize/32),measured:0});
+    const m=maps.get(tool);
+    m.measured+=measured;
+    for(const [word,mask] of Object.entries(JSON.parse(bits)))
+      if(word.startsWith(prefix))m.words[Number(word.slice(3))]|=mask;
+  }
+  return {...common,weeklyBegan:stamp(data.at(-3)),weeklyActionReach:totals.map(({tool,measured})=>{
+    const m=maps.get(tool);
+    return {tool,covered:m?.measured??0,estimate:m?reachEstimate(m.words,m.measured):measured?null:0};
+  })};
+}
+
 async function saveActionReach(db,now,tool,secret=null,addr=null){
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=actionMaintenance(db,minute);
+  const batch=[...actionMaintenance(db,minute),...actionHistory(db,minute)];
+  batch.push(db.prepare(`INSERT INTO action_days VALUES(?,?,?,?)
+    ON CONFLICT(day,tool) DO UPDATE SET opens=opens+excluded.opens,measured=measured+excluded.measured`)
+    .bind(dayOf(now),tool,Number(!addr),Number(Boolean(addr))));
   batch.push(db.prepare(`INSERT INTO action_reach_start(id,first_minute) VALUES(1,?)
     ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute
     WHERE excluded.first_minute<first_minute`).bind(minute));
@@ -108,6 +198,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,opens) VALUES(?,?,1)
       ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+1`).bind(minute,tool));
   } else {
+    batch.push(await weekUpdate(db,now,tool,secret,addr));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
     const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?)');
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)
@@ -131,22 +222,34 @@ async function recordToolAction(db,request,input,now,secret) {
   return {status:204};
 }
 
-async function readActionReach(db,start,end,minute) {
+async function readActionReach(db,start,end,minute,review=new Map()) {
   // Use one generation for the entire interval, even across two midnights.
   const column=['a','b','c'][Math.floor(minute/minutesPerDay)%3];
-  const result=await db.batch([...actionMaintenance(db,minute),
+  const result=await db.batch([...actionMaintenance(db,minute),...actionHistory(db,minute),
     db.prepare('SELECT first_minute FROM action_reach_start WHERE id=1'),
-    db.prepare(`SELECT tool,opens,measured,${column} AS bits FROM action_reach_minutes
+    db.prepare(`SELECT minute,tool,opens,measured,${column} AS bits FROM action_reach_minutes
       WHERE minute>=? AND minute<? ORDER BY minute,tool`).bind(start,end)]);
   const first=result.at(-2).results[0]?.first_minute;
   const maps=new Map();
-  for(const {tool,opens,measured,bits} of result.at(-1).results) {
+  for(const {minute:at,tool,opens,measured,bits} of result.at(-1).results) {
     if(!maps.has(tool))maps.set(tool,{words:new Uint32Array(reachSize/32),opens:0,measured:0});
     const row=maps.get(tool);
     row.opens+=opens;
     row.measured+=measured;
-    if(measured)for(const [word,mask] of Object.entries(JSON.parse(bits)))
-      row.words[Number(word.slice(1))]|=mask;
+    const compare=review.get(tool);
+    const kept=compare && !compare.skip.has(at);
+    if(kept){
+      if(!compare.actions)compare.actions={words:new Uint32Array(reachSize/32),measured:0};
+      compare.actions.measured+=measured;
+    }
+    if(measured)for(const [word,mask] of Object.entries(JSON.parse(bits))) {
+      const index=Number(word.slice(1));
+      row.words[index]|=mask;
+      if(kept)compare.actions.words[index]|=mask;
+    }
+  }
+  for(const r of review.values()){
+    if(r.actions)r.actionEstimate=r.actions.measured?reachEstimate(r.actions.words,r.actions.measured):0;
   }
   const actionReach=Array.from(maps,([tool,{opens,measured,words}])=>({
     tool,opens,measured,estimate:measured?reachEstimate(words,measured):0

@@ -15,6 +15,7 @@ export const actionHeaders=['Estimated unique IPs with a meaningful action (filt
 export const actionValues=(row,began)=>[row.actionIps,row.actionSignals,row.actionOpens,began];
 export function actionEstimates(report) {
   const {hours,days,actionReach,actionReachBegan}=report;
+  if(days>1)return dailyEstimates(report);
   if(isBreakdown(modeOf(report)) || !(hours===undefined?days===1:count(hours)&&hours>=1&&hours<=48) ||
       !Array.isArray(actionReach))return null;
   if(actionReachBegan===null&&!actionReach.length)return new Map();
@@ -29,3 +30,51 @@ export function actionEstimates(report) {
   }
   return rows;
 }
+
+export const signalRank='Most first meaningful actions';
+export const signalScope='One supported action per filtered page load, counted when it happens. Repeat visits can count again. Use up to seven UTC days for distinct action IPs.';
+export const burstScope='The comparison sets aside minutes with 8 or more filtered opens on one tool from the same browser family in up to 3 minutes, where first presses total zero or exactly match opens. IPs are estimated again outside those minutes. Later actions can still count. Shared links can look similar. Original totals stay intact.';
+export const burstSorts=[['kept','Opens outside suspicious bursts'],['keptIps','Unique IPs outside suspicious bursts'],['keptActionIps','Action IPs outside suspicious bursts']];
+export const burstHeaders=['Filtered opens set aside','Filtered opens outside suspicious bursts','Estimated IPs outside suspicious bursts','Estimated action IPs outside suspicious bursts'];
+export const burstValues=r=>[r.held,r.kept,r.keptIps,r.keptActionIps];
+export function burstRows(report){
+  if(!report.hours || modeOf(report)!=='opens'||!Array.isArray(report.burstReview))return null;
+  const rows=new Map();
+  for(const {tool,held,kept,estimate,actionEstimate} of report.burstReview){
+    if(typeof tool!=='string'||excluded.has(tool)||rows.has(tool)||!count(held)||!count(kept)||
+       (estimate!==null&&(!count(estimate)||estimate>kept||Boolean(estimate)!==Boolean(kept)))||
+       (actionEstimate!==null&&!count(actionEstimate)))return null;
+    rows.set(tool,{held,kept,keptIps:estimate,keptActionIps:actionEstimate});
+  }
+  return rows.size?rows:null;
+}
+export const weeklyAvailable=report=>report.days>=2&&report.days<=7&&Array.isArray(report.weeklyActionReach)&&
+  typeof report.weeklyBegan==='string'&&Number.isFinite(Date.parse(report.weeklyBegan));
+export function dailyEstimates(report){
+  if(report.hours!==undefined||!count(report.days)||report.days<=1||report.days>365||
+     isBreakdown(modeOf(report))||!Array.isArray(report.dailyActions))return null;
+  const rows=new Map();
+  if(report.dailyActions.length&&!Number.isFinite(Date.parse(report.actionReachBegan)))return null;
+  for(const item of report.dailyActions){
+    const {tool,opens,measured}=item||{};
+    if(typeof tool!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool)||excluded.has(tool)||
+       rows.has(tool)||!count(opens)||!count(measured)||(!opens&&!measured))return null;
+    rows.set(tool,{actionSignals:measured,actionOpens:opens,actionIps:null});
+  }
+  if(weeklyAvailable(report)){
+    const seen=new Set();
+    for(const item of report.weeklyActionReach){
+      const {tool,covered,estimate}=item||{},row=rows.get(tool);
+      if(!row||seen.has(tool)||!count(covered)||covered>row.actionSignals||
+        (estimate!==null&&(!count(estimate)||estimate>covered||Boolean(estimate)!==Boolean(covered)||
+        (row.actionSignals>0&&!covered))))return null;
+      seen.add(tool);
+      row.actionIps=estimate;
+      row.weekCovered=covered;
+    }
+    if(seen.size!==rows.size)return null;
+  }
+  return rows;
+}
+export const weekNote=began=>'Weekly IP estimates began '+began+' UTC. Earlier actions appear only in the action total. Repeat addresses count once per tool across the selected dates.';
+export const weekHeaders=['Actions covered by weekly IP estimate','Weekly IP counting began UTC'];

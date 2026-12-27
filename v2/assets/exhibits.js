@@ -169,7 +169,7 @@
     for (const {dataset} of tabs) {
       const sample = copy.cloneNode(true);
       for (const node of sample.querySelectorAll('[id]')) node.removeAttribute('id');
-      sample.querySelector('h1 span').textContent = dataset.lead;
+      sample.querySelector('.visual-question span').textContent = dataset.lead;
       sample.querySelector('em').textContent = dataset.accent;
       sample.querySelector('.intro').textContent = dataset.intro;
       samples.append(sample);

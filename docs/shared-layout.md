@@ -29,9 +29,10 @@ and typed results. A content security policy can block an otherwise correct incl
 ## Shared header and footer settings
 
 For a page with its own focused collection, put `data-no-coolcode-discovery`
-on its main element. Data Drawer uses this on the chart wall. It skips the
-random fact, suggestions and example request while retaining search, notices,
-dates, announcements and footer navigation. Other pages keep their usual layout.
+on its main element. Data Drawer uses this on the chart wall. It keeps search,
+notices, dates, announcements and footer navigation. On the plain public tool home
+the shared strip still appears. This marker skips the extra example request,
+guide links and footer cards, and keeps the strip off saved views and subpages.
 
 Edit [data/tool-layout.json](../data/tool-layout.json) and publish the catalogue on
 main. The Pages build updates every participating tool on its next uncached load.
@@ -75,14 +76,42 @@ on plain entry. Saved queries, anchors and record pages keep their context.
 Search indexes the question and the quiz keeps its own wording and choices.
 Verify the answer at phone width and follow the evidence back to the original.
 
+## Suggest a related tool
+
+The first card on a public tool home asks a question about one other tool.
+**Shuffle** shows three facts in succession before returning to the question.
+Dismissal lasts for this page only. There is no timer or separate banner.
+When the question appears, existing story and comparison links move to the
+footer. Saved searches, fragments, record pages and isolated tools keep
+their own context.
+
+Edit [the questions](../data/tool-questions.json) by destination ID. Write one
+short question that the destination can answer. A path needs a reviewed
+finder highlight or a matching catalogue use case, including any fragment.
+Use a short label only for a named activity such as Stamp Shelf. Put a
+specific source and destination in `featured` when the link needs an editorial
+choice. Otherwise the build chooses a neighbour with a question from the
+same reviewed handoffs and paths used by Related tools. A tool without a
+match keeps its facts. Check coverage with
+`python3 -m unittest discover -s tests -p test_tool_layout.py`.
+
+The interface embeds the pairings without reading visitor history. The link
+sends no referrer. When the existing counter permits reporting, the strip
+reports a display once half the question is in view in a visible tab, or on
+activation if it happened sooner. A trusted link activation counts once per
+page. Shuffling and dismissing do not count as follows. Only the two
+catalogue IDs and event kind go to the optional counter hook. Neither event
+adds a pageview or a meaningful tool action. A destination page records its
+own activity independently.
+
 ## Choose discoveries
 
 Edit [the reviewed IDs](../facts/discovery-ids.json) to add or retire a card.
 Use the exact ID from a [fact record](../facts/README.md). Choose statements that
 make sense on their own, including units and dates where relevant. Each build
 copies the original wording and evidence permalink. Missing, duplicated or
-overlong entries fail the build. Each visit starts at random. Another visits each available subject before
-returning to one, and shows every available fact before repeating a card. Dismissal lasts for this page only.
+overlong entries fail the build. The fact deck starts at random, visits each available
+subject before returning to one, and shows every available fact before repeating a card.
 
 ## Connect a page once
 
@@ -96,7 +125,7 @@ only the interface, use
 
 Both versions run on top-level coolcode.ca pages. The interface loads a
 same-origin stylesheet and starts with up to two facts per subject in the script.
-The first press of Another also requests the complete reviewed deck from
+The first press of Another or Shuffle requests the complete reviewed deck from
 `/facts/discovery.json` without credentials or a referrer. The shuffle continues
 locally if that request is blocked. The footer links each participating tool
 to its fact subjects and quizzes. The interface uses no storage or measurement of its own. Keep isolated pages such as Notice Guide and the password
@@ -215,3 +244,9 @@ Only reviewed neighbours are eligible. The footer opens each tool at its
 home page. Tools with `data-no-coolcode-discovery` retain the navigation
 link and skip the recommendation cards. No additional lookup or storage is
 needed. Check both shared includes with the browser tests.
+
+### Delivery and counting
+
+The related question replaces one slot in the fact strip on public tool homepages. The question, target and fallback facts ship in one shared include. A separate request for copy is unnecessary. The core layout, question deck and counter have a 32 KiB gzip budget. The final file including the search interface has a 72 KiB gzip budget. Run the fact-page tests and the post-build discovery delivery test after editing the deck.
+
+The optional counter reports a display at half visibility or on deliberate activation. It can report one click on that same question. These are separate from first tool actions and pageviews. See Data Drawer → Tool Activity → Related questions for the private daily results. The two script-free privacy tools use their own local HTML and contribute no question events.

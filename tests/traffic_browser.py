@@ -1,13 +1,48 @@
 """Traffic fixtures keep rolling minutes separate from earlier daily totals."""
+from csv import DictReader
 from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect
 
 
+def weekly_opens_fixture():
+    # Nightfinder leads by opens and actions. ATIP leads by distinct action
+    # addresses because only two of Nightfinder’s four actions had coverage.
+    began = "2026-11-13T00:00:00Z"
+    return {
+        "from": "2026-11-13", "through": "2026-11-19", "days": 7, "available_from": "2026-11-13",
+        "totalViews": 10, "tools": [dict(tool="nightfinder", views=6), dict(tool="atip", views=4)],
+        "daily": [dict(day="2026-11-14", views=3), dict(day="2026-11-18", views=3), dict(day="2026-11-19", views=4)],
+        "openReports": 0, "experiments": [], "cards": [], "sitePages": [],
+        "screening": dict(mode="opens", recorded=12, measured=12, flagged=1, reloads=1, included=10, began=began),
+        "interactionsBegan": began, "interactions": [dict(tool="nightfinder", views=5), dict(tool="atip", views=3)],
+        "toolEvidence": [dict(tool="nightfinder", recorded=8, screened=8, flagged=1, known=7, opens=6,
+                              reloads=1, interactions=5, activeDays=3, busiestDay=3),
+                         dict(tool="atip", recorded=4, screened=4, flagged=0, known=4, opens=4,
+                              reloads=0, interactions=3, activeDays=2, busiestDay=2)],
+        "actionReachBegan": "2026-11-14T00:00:00Z", "weeklyBegan": "2026-11-17T12:00:00Z",
+        "dailyActions": [dict(tool="nightfinder", opens=6, measured=4), dict(tool="atip", opens=4, measured=3)],
+        "weeklyActionReach": [dict(tool="nightfinder", covered=2, estimate=1), dict(tool="atip", covered=3, estimate=2)],
+        "weekViews": [dict(tool="nightfinder", measured=3, estimate=3), dict(tool="atip", measured=4, estimate=2)],
+    }
+
+
+def check_weekly_export(download):
+    with download.path().open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(DictReader(stream))
+    assert [row["Tool ID"] for row in rows] == ["atip", "nightfinder"]
+    assert rows[1]["First meaningful actions by action time"] == "4"
+    assert rows[1]["Actions covered by weekly IP estimate"] == "2"
+    assert rows[1]["Estimated unique IPs with a meaningful action (filtered opens)"] == "1"
+    assert rows[1]["Estimated unique IPs"] == "3"
+
+
 def metrics_fixture(url):
     from hashlib import sha256
     query = parse_qs(urlsplit(url).query)
+    if query.get("days") == ["7"] and query.get("traffic") == ["opens"]:
+        return weekly_opens_fixture()
     lineup = {"experiment": "test", "variant": "a", "impressions": 4, "clicks": 1}
     payload = {"tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1},
                          {"tool": "site", "views": 6}], "openReports": 0,
@@ -346,3 +381,20 @@ def check_periods(page):
     assert chart.locator("meter").count() == 50
     period.select_option("7")
     expect(page.locator("#traffic-window")).to_contain_text("2026-11-13 through 2026-11-19")
+
+    mode.select_option("opens")
+    expect(page.locator(".traffic-inputs")).to_contain_text("Weekly IP estimates began")
+    order = page.get_by_label("Rank by")
+    order.select_option("actionIps")
+    expect(ranking.locator("tbody tr").first.locator('a[href="/atip/"]')).to_be_visible()
+    expect(ranking.locator(".action-ips").first).to_contain_text("≈2")
+    expect(ranking.locator(".action-ips").last).to_contain_text("2 with IP coverage")
+    with page.expect_download() as saved:
+        ranking.get_by_role("button", name="Download filtered CSV").click()
+    check_weekly_export(saved.value)
+    for key in ("actionSignals", "estimate"):
+        order.select_option(key)
+        expect(ranking.locator("tbody tr").first).to_contain_text("Nightfinder")
+    order.select_option("views")
+    mode.select_option("all")
+    expect(ranking.locator(".action-ips")).to_have_count(0)

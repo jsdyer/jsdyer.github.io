@@ -15,7 +15,7 @@ export const filterHelp = new Map([
   ['clear','Excludes detected automation. Includes refreshes and loads with no known navigation type. Some bots may get through.'],
   ['all','Includes refreshes, detected bots and older loads from before screening began.'],
   ['automation','Only browser reports flagged as automated, including flagged refreshes and reports with unknown navigation. Use HTTP requests for crawlers that never run JavaScript.'],
-  ['reloads','Only browser reports marked as reloads that passed automation screening. Reopening a tool from a link or using Back does not count as a refresh.']
+  ['reloads','Only browser reports marked as reloads that passed automation screening. Compare reloads with new opens to spot repeated checks, retry loops and auto-refreshing tabs. Returning by link or Back is a separate navigation.']
 ]);
 
 export function trafficSelection(initial) {
