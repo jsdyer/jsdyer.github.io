@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-28T15:28:37Z",
+  "checked": "2026-12-28T21:28:22Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-28T15:28:37Z",
+      "ok": "2026-12-28T21:28:22Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-65db39f4aa4e8125c9",
+      "tool": "dockdiary",
+      "when": "2026-12-28T15:31:53Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Duluth / St-Denis went from 0 to 11 available bikes",
+      "detail": "Dec 28 at 09:41 EST · 0 bikes, 15 return spaces. Dec 28 at 10:31 EST · 11 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=052eb3e7422cdd1cdc5d555cf8d05c98#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-28T21:28:22Z"
+    },
     {
       "id": "item-21e47ec26c1be6dfc2",
       "tool": "dockdiary",
@@ -129,12 +142,25 @@
       "when": "2026-12-28T00:04:00Z",
       "kind": "Border wait reported",
       "title": "Hemmingford reported a 105-minute traveller wait",
-      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 162 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 255 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=hemmingford&day=2026-12-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-61f61f3e1927a14d44",
+      "tool": "bidwindow",
+      "when": "2026-12-28",
+      "kind": "Tender published",
+      "title": "Powered Rope Ascender System for Emergency Response Team Operations",
+      "detail": "Royal Canadian Mounted Police (RCMP) listed this opportunity. The file gives a closing time of 2027-01-15 16:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-667-85724154#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=202704568%2FA",
+      "publisher": "CanadaBuys",
+      "weight": 2,
+      "first": "2026-12-28T21:28:22Z"
     },
     {
       "id": "item-f1418664f26501919f",
@@ -826,6 +852,19 @@
       "first": "2026-12-23T03:29:20Z"
     },
     {
+      "id": "item-0ad92b83dc588711b0",
+      "tool": "dockdiary",
+      "when": "2026-12-22T21:48:11Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Sherbourne St / Wellesley St E went from 0 to 19 available bikes",
+      "detail": "Dec 22 at 15:48 EST · 0 bikes, 31 return spaces. Dec 22 at 16:48 EST · 19 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=2904c293698dc248004b5f43e1a28f80#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-22T06:04:29Z"
+    },
+    {
       "id": "item-1504acf732b7960fb4",
       "tool": "dockdiary",
       "when": "2026-12-22T21:23:54Z",
@@ -902,19 +941,6 @@
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 4,
       "first": "2026-12-22T19:58:37Z"
-    },
-    {
-      "id": "item-0ad92b83dc588711b0",
-      "tool": "dockdiary",
-      "when": "2026-12-22T05:47:57Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Bay St / Albert St went from 43 to 0 available bikes",
-      "detail": "Dec 21 at 23:48 EST · 43 bikes, 20 return spaces. Dec 22 at 00:47 EST · 0 bikes, 63 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=0f4f8c9f5e6417a981fe793e43984158#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-22T06:04:29Z"
     },
     {
       "id": "item-de53dda53607085826",
