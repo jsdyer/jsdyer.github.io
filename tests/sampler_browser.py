@@ -62,6 +62,8 @@ def check_sampler(browser, base):
                   ('pantryprices', 2, '81 months'), ('charttimemachine', 1, '17 years')]),
             (14, [('parkvisits', 1, '24,249'), ('ballparkdiary', 0, '4–2 in 1992'),
                   ('cityglow', 1, '46.46'), ('foodlabledger', 2, '28 of 85')]),
+            (15, [('ferrycountss', 0, '61 to Halifax'), ('fraudpulse', 1, '12,848'),
+                  ('publicartatlas', 0, '2 map pins'), ('sparecycles', 2, '10.19 turns')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -83,6 +85,7 @@ def check_sampler(browser, base):
                          'browserwars': '/webhistory/browserwars/',
                          'libraryperks': '/libraryworkbench/libraryperks/',
                          'yesterdaysgroceries': '/priceatlas/yesterdaysgroceries/',
+                         'sparecycles': '/sciencearcade/sparecycles/',
                          'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool

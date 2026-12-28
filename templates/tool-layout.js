@@ -204,7 +204,10 @@
   const strip = discovery || question;
   if (!strip && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
-    cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
+    cards.map(([anchor, fact]) => {
+      const id = anchor[0] === '!' ? anchor.slice(1) : slug + '-' + anchor;
+      return {topic, fact, href: '/facts/' + slug + '/#' + id};
+    }));
   const guides = discovery && isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
   if (!guides.length && !settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');

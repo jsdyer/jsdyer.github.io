@@ -1582,7 +1582,9 @@
       "police",
       "open data",
       "counterfeit banknotes",
-      "Bank of Canada"
+      "Bank of Canada",
+      "bill race",
+      "counterfeit quiz"
     ],
     "icon": "shield-alert",
     "url": "/fraudpulse/",
@@ -1680,9 +1682,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Canadian Anti-Fraud Centre reports and filter by receipt date, province, category or contact method; compare reporting frequency with reported dollar losses. Newer national CAFC summaries have a separate view: for example, open the 2026 half-year investment loss and follow its topic link to older detailed Investment records, without splicing the figures into one time series. Police incidents, business survey estimates and global exploited vulnerabilities have separate views and denominators. Source-check dates mean that publication was checked, not that new incidents were published; the Sources view records coverage, limitations and snapshot changes. Explore counterfeit bills. Select a bill to see the designs, then choose a year in the chart. Police seizures before circulation appear separately from detections in circulation."
+      "note": "Pick a bill to see which counterfeit detections grew fastest. Switch years to compare counts or choose Growth to see how much each count changed relative to its starting point. Open a bill for counts by design. Police seizures before circulation appear separately. Choose Fraud reports to filter by date, province, category or contact method and compare reports with losses. Follow a recent national summary to older records on the same topic. Police incidents, business surveys and global exploited vulnerabilities each have their own view. Sources explains coverage, limits and changes."
     },
-    "task_label": "Canadian Fraud and Cybercrime Statistics"
+    "task_label": "Which bill saw counterfeit detections more than quadruple in 2025?"
   },
   {
     "id": "registrarwatch",
@@ -6592,7 +6594,7 @@
   {
     "id": "ferrycountss",
     "title": "Ferry Counts",
-    "description": "Compare Halifax and Vancouver ferry crowds by hour. Pick an Alderney ferry window for the sights or check SeaBus sailing times.",
+    "description": "Guess which way the ferry crowd went, compare hourly boardings in Halifax and Vancouver, pick a window or check SeaBus times.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -6621,7 +6623,9 @@
       "video subtitles",
       "harbour",
       "GPS",
-      "SRT"
+      "SRT",
+      "ferry game",
+      "commuter quiz"
     ],
     "icon": "route",
     "url": "/ferrycountss/",
@@ -6705,9 +6709,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On December 3, 2025, the Woodside ferry recorded 390 boardings in both the 7 a.m. and 4 p.m. hours. Choose **By direction** to see the share heading to Halifax fall from 83.6% to 15.6%. Try **A day in reverse** and check the four counts against Halifax Transit. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates. Choose Alderney and try **From Halifax** or **From Dartmouth** to see the harbour through a ferry window. Switch sides to spot Georges Island and compare the morning and afternoon boardings for that direction."
+      "note": "Split the afternoon crowd between two ferries. Tap a guess or use the slider, then switch hours to see which way people travelled. Try another day, or open the four Halifax Transit counts behind the answer. The game includes 505 weekday comparisons across Woodside and Alderney. The hourly explorer below compares directions by day and month. Expand the figures for sample sizes or download a CSV. Switch to Vancouver Harbour and pick an hour to see both scheduled crossings. Choose a date and open SeaBus Clock to check the gap after a missed sailing. Historical volumes and the timetable have separate dates. Choose Alderney and try **From Halifax** or **From Dartmouth** to see the harbour through a ferry window. Switch sides to spot Georges Island and compare the morning and afternoon boardings for that direction."
     },
-    "task_label": "Halifax and Vancouver Ferry Passenger Counts",
+    "task_label": "Which way did 390 Woodside ferry riders go at 4 p.m.?",
     "use_cases": [
       {
         "path": "hours/alderney-weekdays/",
@@ -9282,7 +9286,8 @@
       "SETI",
       "Einstein@Home",
       "pulsars",
-      "volunteer computing"
+      "volunteer computing",
+      "pulsar race"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -9434,7 +9439,7 @@
       }
     ],
     "readme": {
-      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical. Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge. Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion."
+      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical. Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge. Try the pulsar race in Spare Cycles. Guess how many times one neutron star spins before the other completes one turn. Drag the clock to see both turn counts change. Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion."
     }
   },
   {
@@ -25588,7 +25593,10 @@
       "Surrey",
       "Victoria",
       "British Columbia",
-      "murals"
+      "murals",
+      "Bank Street",
+      "bicycle racks",
+      "map pin quiz"
     ],
     "icon": "map",
     "url": "/publicartatlas/",
@@ -25666,8 +25674,9 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a city to see its collection size, retrieval date and a suggested search. Try Hands of Time in Victoria, Bank Street bicycle racks in Ottawa’s historical inventory or City Hall in Edmonton. Filters follow the source and may group works by site, art type, ward or neighbourhood. Choose Load street map to see every match with coordinates. Select a numbered pin to explore nearby works. Use Fit results to return to the full set and Link to this search to share the filters. Check the municipal source for current access."
-    }
+      "note": "Guess how many map pins Ottawa’s Bank Street bicycle rack records share. Tap a rack to see its title, inventory ID and coordinates. Each distinct pair of catalogue coordinates counts once. The actual works may be farther apart. Choose Search art to browse ten cities by artist, street or title. Try Hands of Time in Victoria or City Hall in Edmonton. Load street map groups nearby points at the current zoom. Check the municipal source for current access."
+    },
+    "task_label": "How many map pins do Ottawa’s 30 Bank Street bike rack records share?"
   },
   {
     "id": "townheritage",

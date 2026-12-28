@@ -189,6 +189,13 @@
         "label": "How often do Canadians pay with cash?",
         "help": "Compare 100 checkouts with $100 spent. Cash accounted for 17.9% of purchases in 2025. Did it cover the same share of dollars?",
         "selection": "#year=2025&mode=value"
+      },
+      {
+        "tool": "fraudpulse",
+        "label": "Which bill saw counterfeit detections more than quadruple in 2025?",
+        "help": "Race five denominations by growth or by total detections. Change the year to see when the leaders trade places.",
+        "selection": "#notes=race&view=answer",
+        "preview": "noterace"
       }
     ],
     "experiences": [
@@ -3838,7 +3845,8 @@
         "tool": "publicartatlas",
         "label": "Where can you find public art on a city walk?",
         "help": "Choose Victoria and search Hands of Time. Open a result for the site details, then load the street map for nearby works with coordinates.",
-        "preview": "publicartatlas"
+        "preview": "publicartatlas",
+        "selection": "?area=Victoria&q=Hands+of+Time"
       },
       {
         "tool": "wikitrails",
@@ -3895,6 +3903,13 @@
         "label": "Which harbour views does the city protect?",
         "help": "Choose a public view in Halifax or Dartmouth. Trace its protected area across the shoreline and open the city’s planning record to find the viewpoint.",
         "preview": "sightlines"
+      },
+      {
+        "tool": "publicartatlas",
+        "label": "How many map pins do Ottawa’s 30 Bank Street bike rack records share?",
+        "help": "Separate the records hiding at each point. Pick a rack to see its inventory entry, then look for other clusters in Ottawa.",
+        "selection": "#pins=ottawa&view=answer",
+        "preview": "rackpins"
       }
     ],
     "experiences": [
@@ -4290,12 +4305,21 @@
         "selection": "#compare=j2007,j2039",
         "preview": "sparecycles",
         "example": "sparecycles/"
+      },
+      {
+        "tool": "sciencearcade",
+        "label": "How many turns can one pulsar make while another spins once?",
+        "help": "Slow a fraction of a second down to six seconds. Drag through one turn, swap in a new pair and open the original pulsar discoveries.",
+        "selection": "#spin=j1913,j2039&view=answer",
+        "preview": "pulsarrace",
+        "example": "sparecycles/"
       }
     ],
     "experiences": [
       "planet-years",
       "find-transit",
-      "same-sky"
+      "same-sky",
+      "pulsar-race"
     ],
     "handoff": "orbit"
   },
@@ -4479,6 +4503,13 @@
         "help": "Compare the 4 p.m. local reports for February 2019 and 2020. Check the 90th percentile beside the median and count how many hours had usable reports each year.",
         "selection": "?view=hours&place=coutts&ay=2019&by=2020&am=2&bm=2&aw=all&bw=all&hour=16",
         "preview": "coutts-february"
+      },
+      {
+        "tool": "ferrycountss",
+        "label": "Which way did 390 Woodside ferry riders go at 4 p.m.?",
+        "help": "Compare two hours with exactly 390 boardings. Watch the rush change direction, then pick another hour on the harbour.",
+        "selection": "#boats=woodside&view=answer",
+        "preview": "boatsplit"
       }
     ],
     "experiences": [
@@ -5262,7 +5293,8 @@
         "tool": "fraudpulse",
         "label": "Did the most reported scams cost people the most money?",
         "help": "Choose a province in the 2024 calendar. Compare the number of reports with the losses people reported for two fraud types. The calendar shows when reports arrived.",
-        "preview": "fraudpulse"
+        "preview": "fraudpulse",
+        "selection": "?start=2024-01-01&end=2024-12-31"
       }
     ]
   },
@@ -7885,6 +7917,83 @@
           "url": "https://inspection.canada.ca/en/about-cfia/science-and-research-cfia/our-research-and-publications/food-fraud-report-2025#a6",
           "link": "See the 85 samples in Food Lab Ledger"
         }
+      },
+      {
+        "tool": "ferrycountss",
+        "label": "Woodside ferries recorded 390 boardings in the 4 p.m. hour on Dec 3, 2025. How many headed to Halifax?",
+        "selection": "#boats=woodside&view=answer",
+        "help": "61 to Halifax and 329 to Woodside. In the 7 a.m. hour it was almost the reverse, with 326 to Halifax and 64 to Woodside. Each hour combines several sailings.",
+        "round": {
+          "category": "Ferry rush",
+          "choices": [
+            "61",
+            "195",
+            "326"
+          ],
+          "answer": 0,
+          "source": "Halifax Transit · Transit Ferry Passenger Counts · Halifax Regional Municipality, HRM Open Data Licence",
+          "download": "Ferry data",
+          "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Transit_Ferry_Passenger_Counts/FeatureServer/0",
+          "link": "Watch the commute in Ferry Counts"
+        }
+      },
+      {
+        "tool": "fraudpulse",
+        "label": "Which Canadian bill saw counterfeit detections in circulation more than quadruple from 2024 to 2025?",
+        "selection": "#notes=race&view=answer",
+        "help": "The $20 jumped from 2,807 detections to 12,848, about 4.58 times as many. The $100 still had the highest count at 18,933. These are notes detected in circulation, so they tell us little about the odds for any bill in your wallet.",
+        "round": {
+          "category": "Fake bills",
+          "choices": [
+            "$5",
+            "$20",
+            "$100"
+          ],
+          "answer": 1,
+          "source": "Bank of Canada · Table B4 · Counterfeits passed into circulation, annual series",
+          "download": "Bank data",
+          "url": "https://www.bankofcanada.ca/valet/observations/group/b4_annual/json?start_date=1988-01-01",
+          "link": "Race the bills in FraudPulse"
+        }
+      },
+      {
+        "tool": "publicartatlas",
+        "label": "Ottawa lists 30 public art bicycle racks on Bank Street. How many distinct map pins do those records share?",
+        "selection": "#pins=ottawa&view=answer",
+        "help": "Just 2 map pins. One coordinate pair holds 21 records and the other holds 9. Each has its own inventory number. The saved coordinates don’t say exactly where each rack stands.",
+        "round": {
+          "category": "Hidden art",
+          "choices": [
+            "2",
+            "15",
+            "30"
+          ],
+          "answer": 0,
+          "source": "City of Ottawa · Historical Cultural Spaces Inventory · Public Art · City of Ottawa Open Data Licence 2.0",
+          "download": "Ottawa inventory",
+          "url": "https://www.arcgis.com/home/item.html?id=aa10265146544486afff07961ee95356",
+          "link": "Unpack both pins in Public Art Atlas"
+        }
+      },
+      {
+        "tool": "sciencearcade",
+        "label": "Star A spins 37 times a second and star B spins 377. About how many turns does B make while A turns once?",
+        "selection": "#spin=j1913,j2039&view=answer",
+        "help": "About 10.19 turns in just 27 milliseconds. Divide 377 by 37 using the rounded rates for pulsars J2039 and J1913. Slow the race down to six seconds and stop it at half a turn to check the pace.",
+        "round": {
+          "category": "Pulsar race",
+          "choices": [
+            "2",
+            "5",
+            "10"
+          ],
+          "answer": 2,
+          "source": "Max Planck Institute for Gravitational Physics · Einstein@Home discoveries J1913+1102 and J2039−5617 · Rounded spin rates",
+          "download": "J2039 discovery",
+          "url": "https://www.aei.mpg.de/283541/einstein-home-reveals-true-identity-of-mysterious-gamma-ray-source",
+          "link": "Replay both stars in Spare Cycles"
+        },
+        "example": "sparecycles/"
       }
     ],
     "sets": [
@@ -7901,7 +8010,8 @@
       "Small clues",
       "Big numbers",
       "Double takes",
-      "Close calls"
+      "Close calls",
+      "Quick spins"
     ]
   },
   "make-and-test": {

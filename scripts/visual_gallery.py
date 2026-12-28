@@ -311,6 +311,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'boatsplit': 'Halifax Transit · Transit Ferry Passenger Counts · Halifax Regional Municipality, <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
+    'noterace': 'Bank of Canada · Table B4 · Counterfeits passed into circulation, annual series.',
+    'rackpins': 'City of Ottawa · Historical Cultural Spaces Inventory · Public Art · <a href="https://ottawa.ca/en/city-hall/get-know-your-city/open-data#open-data-licence-version-2-0">City of Ottawa Open Data Licence 2.0</a>.',
+    'pulsarrace': 'Max Planck Institute for Gravitational Physics · Einstein@Home discoveries J1913+1102 and J2039−5617 · Rounded spin rates.',
     'parkfinish': 'Parks Canada, attendance at national historic sites. Contains information licensed under the Open Government Licence – Canada.',
     'jaysseries': 'The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".',
     'glowrace': 'World Bank Space2Stats, annual NASA Black Marble radiance by reporting area (CC BY 4.0). Maps adapted from Joshua Stevens, NASA Earth Observatory, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC, via NASA GIBS.',

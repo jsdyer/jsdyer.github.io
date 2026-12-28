@@ -212,8 +212,11 @@ class FactPagesTest(unittest.TestCase):
         slugs = list(groups)
         for key, positions in zip(ids, settings["subjects"]):
             self.assertEqual({slugs[i] for i in positions or []}, subjects.get(key, set()), key)
-        rebuilt = [dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}")
-                   for slug, (topic, cards) in groups.items() for key, fact in cards]
+        rebuilt = []
+        for slug, (topic, cards) in groups.items():
+            for anchor, fact in cards:
+                key = anchor[1:] if anchor.startswith("!") else f"{slug}-{anchor}"
+                rebuilt.append(dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}"))
         feed = json.loads(payload)
         self.assertEqual({r["topic"] for r in rebuilt}, {r["topic"] for r in feed})
         for topic in {r["topic"] for r in feed}:

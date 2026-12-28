@@ -144,6 +144,10 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["decadebox"], "/ballparkdiary/#seriesgame=jays&view=play")
         self.assertEqual(destinations["eclipseatlas"], "/cityglow/#lights=toronto&view=play")
         self.assertEqual(destinations["recallradar"], "/foodlabledger/#shelf=olive&view=play")
+        self.assertEqual(destinations["transitreceipt"], "/ferrycountss/#boats=woodside&view=play")
+        self.assertEqual(destinations["mintmarks"], "/fraudpulse/#notes=race&view=play")
+        self.assertEqual(destinations["streetnamesakes"], "/publicartatlas/#pins=ottawa&view=play")
+        self.assertEqual(destinations["skygeometry"], "/sciencearcade/sparecycles/#spin=j1913,j2039&view=play")
 
     def test_unreviewed_questions_cannot_send_visitors_to_new_paths(self):
         tools = [dict(id=key, title=key, access="browser") for key in ("source", "target")]

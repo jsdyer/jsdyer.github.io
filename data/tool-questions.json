@@ -11,6 +11,10 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "transitreceipt": "ferrycountss",
+    "mintmarks": "fraudpulse",
+    "streetnamesakes": "publicartatlas",
+    "skygeometry": "sparecycles",
     "radarscope": "observatory",
     "snowcourses": "weatherarchive",
     "tide-and-dark": "sunledger",
@@ -50,6 +54,10 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "ferrycountss": {"question": "How many of 390 ferry riders headed to Halifax?", "path": "#boats=woodside&view=play", "label": "Ferry Counts"},
+    "fraudpulse": {"question": "Which bill saw over 4× as many fakes in 2025?", "path": "#notes=race&view=play", "label": "FraudPulse"},
+    "publicartatlas": {"question": "30 Ottawa bike rack records. How many map pins?", "path": "#pins=ottawa&view=play", "label": "Public Art Atlas"},
+    "sparecycles": {"question": "How many spins can one star fit into another’s turn?", "path": "#spin=j1913,j2039&view=play", "label": "Pulsar Race"},
     "observatory": {"question": "When was the UK closer to peak web traffic than Canada?"},
     "sunledger": {"question": "Which gets more December sun, Langley or Halifax?"},
     "terminalpulse": {"question": "How did Pearson screen fewer passengers but more per day?"},

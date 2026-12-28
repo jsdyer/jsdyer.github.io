@@ -34,7 +34,7 @@
     ],
     "related": [
       "burst-spectra",
-      "same-sky"
+      "pulsar-race"
     ],
     "markers": [
       "id=\"radioBoard\"",
@@ -2006,6 +2006,28 @@
     "markers": [
       "id=\"fee-type\"",
       "id=\"fee-results\""
+    ]
+  },
+  {
+    "id": "pulsar-race",
+    "name": "Pulsar Race",
+    "href": "/sciencearcade/sparecycles/",
+    "parent": "sciencearcade",
+    "kind": "play",
+    "intro": "Guess how many spins a fast pulsar can squeeze into one turn of its rival. Slow down the race and replay ten pairs of stars.",
+    "aliases": [
+      "Spare Cycles",
+      "neutron stars",
+      "Einstein@Home",
+      "pulsar clock"
+    ],
+    "related": [
+      "birthday-radio",
+      "chirp-room"
+    ],
+    "markers": [
+      "id=\"spin-picks\"",
+      "id=\"spin-result\""
     ]
   }
 ]

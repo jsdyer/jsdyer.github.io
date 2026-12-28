@@ -156,7 +156,11 @@ def write_layout(stage, root, tools):
             raise ValueError("Inconsistent discovery topic")
         # Every subject works offline. Load the remaining cards only on request.
         if len(cards) < 2:
-            cards.append([key, item["fact"]])
+            # Most anchors repeat the topic slug. An explicit ! marks a
+            # literal ID (outside the validated alphabet of a fact anchor).
+            prefix = slug + "-"
+            anchor = key[len(prefix):] if key.startswith(prefix) else "!" + key
+            cards.append([anchor, item["fact"]])
     # Pack related slugs together for gzip. Keep the original card order within each topic.
     groups = dict(sorted(groups.items(), reverse=True))
     # Link sources back to their own findings. Pack indices into the existing ordered lists.

@@ -7001,6 +7001,54 @@
       "action": "Check the samples",
       "alt": "A shelf of 85 illustrated bottles marks 28 unsatisfactory and 57 satisfactory assessments from targeted CFIA sampling in 2024–25.",
       "title": "How many of 85 targeted olive oil samples fell short?"
+    },
+    {
+      "id": "boatsplit",
+      "group": "travel",
+      "kind": "compare",
+      "image": "boatsplit.webp",
+      "project": "Ferry Counts",
+      "href": "/ferrycountss/#boats=woodside&view=answer",
+      "description": "Compare two hours with exactly 390 boardings. Watch the rush change direction, then pick another hour on the harbour.",
+      "action": "Split the crowd",
+      "alt": "Woodside route on December 3, 2025. Of 390 boardings in each hour, 326 went to Halifax at 7 a.m. and 61 at 4 p.m.",
+      "title": "Which way did 390 Woodside ferry riders go at 4 p.m.?"
+    },
+    {
+      "id": "noterace",
+      "group": "money",
+      "kind": "compare",
+      "image": "noterace.webp",
+      "project": "FraudPulse Canada",
+      "href": "/fraudpulse/#notes=race&view=answer",
+      "description": "Race five denominations by growth or by total detections. Change the year to see when the leaders trade places.",
+      "action": "Compare the bills",
+      "alt": "Counterfeit $20 bills detected in circulation rose from 2,807 in 2024 to 12,848 in 2025. The $100 had the most detections.",
+      "title": "Which bill saw counterfeit detections more than quadruple in 2025?"
+    },
+    {
+      "id": "rackpins",
+      "group": "maps",
+      "kind": "compare",
+      "image": "rackpins.webp",
+      "project": "Public Art Atlas",
+      "href": "/publicartatlas/#pins=ottawa&view=answer",
+      "description": "Separate the records hiding at each point. Pick a rack to see its inventory entry, then look for other clusters in Ottawa.",
+      "action": "Unpack the pins",
+      "alt": "Thirty Bank Street bicycle rack inventory records split between two saved map points, with 21 at one and nine at the other.",
+      "title": "How many map pins do Ottawa’s 30 Bank Street bike rack records share?"
+    },
+    {
+      "id": "pulsarrace",
+      "group": "sky",
+      "kind": "compare",
+      "image": "pulsarrace.webp",
+      "project": "Spare Cycles",
+      "href": "/sciencearcade/sparecycles/#spin=j1913,j2039&view=answer",
+      "description": "Slow a fraction of a second down to six seconds. Drag through one turn, swap in a new pair and open the original pulsar discoveries.",
+      "action": "Race two stars",
+      "alt": "In the time pulsar J1913 turns once, pulsar J2039 turns about 10.19 times at their rounded published speeds.",
+      "title": "How many turns can one pulsar make while another spins once?"
     }
   ]
 }
