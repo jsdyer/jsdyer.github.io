@@ -65,5 +65,7 @@ nav>button[aria-expanded=true]::after{width:14px;transform:rotate(45deg)}
   nav{gap:0 8px;font-size:14px}
   nav>div:first-child{gap:5px}
   nav>div:first-child img{width:19px;height:19px;margin-right:4px}
-  small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* Keep the hidden Home label inside its link even when a long title is truncated. */
+  nav>div:first-child a:last-child{position:relative}
+  small{position:absolute;left:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

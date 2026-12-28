@@ -137,8 +137,10 @@ def check(browser, built):
         if route.request.is_navigation_request():
             optout = "data-no-coolcode-discovery" if route.request.url.endswith("?optout") else ""
             return route.fulfill(content_type="text/html", body=(
-                '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<script defer src="/assets/tool-finder.js"></script><main {optout}>Example</main>'))
+        if path == "/assets/browser-icons/datasetexplorer.svg":
+            return route.fulfill(path=built / path.lstrip("/"))
         if path in ("/assets/tool-finder.js", "/assets/tool-finder.css", "/assets/explore.js", "/assets/explore.css"):
             return route.fulfill(path=built / path.lstrip("/"))
         route.abort()
@@ -170,6 +172,15 @@ def check(browser, built):
         open_catalogue(page)
         page.locator("cc-finder").wait_for()
         assert not link.is_visible() and page.url == origin + path
+    # The icon and the full title used to place the visually hidden Home
+    # label beyond the screen on the Singapore dataset search.
+    page.goto(origin + "datasetexplorer/singapore/")
+    back = page.locator('cc-finder a[href="/datasetexplorer/"]')
+    back.locator("img").wait_for()
+    assert back.inner_text().endswith("Home")
+    for width in (320, 360, 390, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     # Even long tool titles keep the breadcrumb and directory button in one row.
     page.goto(origin + "processinghistory/#permit-volume")
     brand = page.locator('cc-finder nav a[href="/"]')
