@@ -27,7 +27,7 @@ function add(row,field,value) { row[field]=(row[field]??0)+value; }
 function byRequests(a,b) { return b.requests-a.requests; }
 
 // Only after the existing declaration classifier has identified our job family.
-function jobName(ua) {
+export function jobName(ua) {
   if(/^CoolCodeCheck\/\d[^\r\n]{0,96}\(task\)/i.test(ua))return 'Browser tasks';
   if(/^CoolCodeCheck\/\d[^\r\n]{0,96}\(render\)/i.test(ua))return 'Render checks';
   if(/^CoolCode catalogue dates/i.test(ua))return 'Catalogue dates';

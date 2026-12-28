@@ -1172,8 +1172,11 @@ def main():
             editions = independent.submit(verification.compare_editions, prior, started_at, repeat)
             credentials = independent.submit(provider_health.observe, prior.get('credentials'))
             renders = independent.submit(render_checks.observe, tools, prior.get('renders'), started_at)
+            # An unrelated monitoring push should not replay every public page.
+            # The browser suite validates its code and target routes separately.
+            # Explicit operator dispatch still forces fresh evidence.
             browser = independent.submit(visitor_checks.observe, (previous or {}).get('visitor_checks'),
-                                         dt.datetime.now(wd.UTC), repeat)
+                                         dt.datetime.now(wd.UTC), fresh)
         with ThreadPoolExecutor(max_workers=4) as pool:
             rows = list(pool.map(check, config['targets']))
         if stopped.is_set():

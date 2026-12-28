@@ -1,9 +1,10 @@
 // Same classified observations as the six daily behaviour studies. No new
 // analytics requests, page events, client identifiers or arbitrary URLs.
-import {automatic,DAY,dayOf,FIRST} from './history.mjs';
+import {automatic,DAY,dayOf,FIRST,omit} from './history.mjs';
 import {unpack} from './collector.mjs';
 import {sequences} from './sequences.mjs';
 import {directories} from './directory-reference.mjs';
+import {browserTools} from './inventory.mjs';
 
 export const studyFamilies=new Set([...automatic,'KeenableBot','SemrushBot']);
 // DuckAssistBot stays in the existing DuckDuckGo family for continuity.
@@ -27,7 +28,11 @@ const reviewed=new Map(Object.entries({
   "2026-12-26-seranking-errors": "9f84961c08d94d582ddb8110ca57af1108f9f61b6b74cb15a54ecbf9435f4ea4",
   "2026-12-26-mj12bot": "4eb7c2983294c5d98042a83d29d1a5fe4902eeae44fb0b9201ad96ed76dd585a",
   "2026-12-26-ahrefsbot": "07d1de0e25b9128e04289562d0664f1b150907bc193b0bf7707cda8e22a94007",
-  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf"
+  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf",
+  "2026-12-28-airport-gap": "0cc8a613aa7cc299f02eea2b584195f0d04cf9b768d7b591426f0c6b3547afcc",
+  "2026-12-27-ix-ledger": "061631071a6a4652351450c1a412fce9e2ce93afb68f5b3a29b0d79df4f567b9",
+  "2026-12-28-sitemap-clock": "5ec9a9a9a240abc3c04802dd32680c3924bf0f14d5477cf5bd3469eec6ad7d66",
+  "2026-12-27-browser-tasks": "0f64979ac326c4f3203ff32f29c69ee4376d6ed39591c0e5578cba4daad849a1"
 }));
 
 // Stop accumulating as soon as ten different records are established. Collisions
@@ -61,7 +66,7 @@ function entry(kind,family,tool,volume,metric,other=null) {
   return {kind,family,other,tool,volume,metric};
 }
 
-function coverage(signals,family,tool,rows) {
+function coverage(signals,family,tool,rows,checkOutside=false,original=true) {
   const ref=directories().get(tool);
   if(!ref)return;
   const n=Object.keys(rows).length;
@@ -71,6 +76,9 @@ function coverage(signals,family,tool,rows) {
     if(ref.listed.has(Number(id)))listed++;
     if(Number(id)<594)mb++;
   }
+  if(checkOutside&&n>=100&&listed===0&&n<=ref.paths.size-ref.listed.size)
+    signals.push(entry('outside',family,tool,n,Math.floor(n*10/(ref.paths.size-ref.listed.size))*10));
+  if(!original)return;
   // Use integer arithmetic for thresholds and 10 percentage point bands.
   function check(kind,a,total,min) {
     const other=ref.paths.size-total,b=n-a;
@@ -183,6 +191,52 @@ function rhythms(signals,known,record,through,prior) {
   return !!(tail && prior.sampled);
 }
 
+const publicWatches=new Set([...publicSequences,'SeltzSitemapFetcher']);
+const watchStart='2026-12-28';
+
+// Find the longest consecutive series within a single UTC day. At most
+// three whole-minute cadences can fit a gap. Keep all candidates to avoid
+// accumulating drift or discarding a valid cadence at a rounding tie.
+function clockSeries(passes) {
+  let active=new Map(),best=null;
+  for(let i=1;i<passes.length;i++) {
+    const gap=passes[i][0]-passes[i-1][0],next=new Map();
+    for(let min=Math.max(5,Math.ceil((gap-60)/60));min<=Math.min(720,Math.floor((gap+60)/60));min++){
+      const last=active.get(min);
+      const run={min,n:(last?.n??1)+1,error:(last?.error??0)+Math.abs(gap-min*60)};
+      next.set(min,run);
+      if(run.n>=3&&(!best||run.n>best.n||run.n===best.n&&run.error<best.error))best=run;
+    }
+    active=next;
+  }
+  return best;
+}
+
+function watchSignals(signals,record,known,through) {
+  const watch=record.watch,seq=record.sequence;
+  if(seq?.through===through) {
+    const allowed=known===studyFamilies?publicWatches:known;
+    for(const [family,state] of Object.entries(seq.names)) {
+      if(!allowed.has(family))continue;
+      const run=clockSeries(state.passes??[]);
+      if(run)signals.push(entry('clock',family,null,run.n,run.min));
+    }
+  }
+  if(!watch)return;
+  const {checks,tasks}=watch;
+  if(tasks>=10000&&tasks<=checks&&tasks*5>=2*checks)
+    signals.push(entry('self','CoolCode checks',null,tasks,Math.floor(tasks*10/checks)*10));
+  for(const [family,data] of Object.entries(watch.names)) {
+    if(!known.has(family))continue;
+    for(const [tool,n] of Object.entries(data.tools)) {
+      if(n<1000||n*5<4*data.requests||n>data.requests||!browserTools.has(tool)||omit.has(tool))continue;
+      // Apply the same small-complement safeguard as the public HTTP table.
+      if(known===studyFamilies && data.requests>n && data.requests-n<10)continue;
+      signals.push(entry('focus',family,tool,n,Math.floor(n*10/data.requests)*10));
+    }
+  }
+}
+
 export function detect(record,supplement=null,prior=null) {
   return detectFor(studyFamilies,record,supplement,prior);
 }
@@ -201,18 +255,21 @@ function detectFor(known,record,supplement,prior=null) {
     contrasts(best,data.blocks,known);
   }
   for(const [family,bot] of Object.entries(bots)) {
-    if(!known.has(family))continue;
-    for(const [tool,rows] of Object.entries(bot.directories))coverage(signals,family,tool,rows);
+    const original=known.has(family);
+    const outside=day>=watchStart&&(known===studyFamilies?publicWatches:known).has(family);
+    if(!original&&!outside)continue;
+    for(const [tool,rows] of Object.entries(bot.directories))coverage(signals,family,tool,rows,outside,original);
   }
   for(const [family,minutes] of Object.entries(rules))cadence(signals,family,minutes);
   const through=record.pending?.[0]?.[0]??record.through??Date.parse(day)+DAY;
   const sampledBefore=rhythms(signals,known===studyFamilies?publicRhythms:known,record,through,prior);
   const extraChecks=sequences(record,prior,known===studyFamilies?publicSequences:known,through);
+  if(day>=watchStart)watchSignals(signals,record,known,through);
   signals.push(...best.values(),...extraChecks);
   signals.sort((a,b)=>a.kind.localeCompare(b.kind)||a.family.localeCompare(b.family)||
     (a.tool??'').localeCompare(b.tool??'')||(a.other??'').localeCompare(b.other??''));
   return {day,sampled:!!record.sampled||sampledBefore||!!(extraChecks.length&&prior?.sampled),
-    partial:!!record.partial||patterns?.since!==Date.parse(day)||record.pulse?.since!==Date.parse(day)||
+    partial:!!record.partial||!!(record.watch&&record.watch.since!==Date.parse(day))||patterns?.since!==Date.parse(day)||record.pulse?.since!==Date.parse(day)||
       !!(record.sequence&&record.sequence.since!==Date.parse(day)),signals};
 }
 

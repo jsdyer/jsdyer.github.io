@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="./pattern-replay.css">
 <link rel="stylesheet" href="./rhythm-charts.css">
 <link rel="stylesheet" href="./study-charts.css">
+<link rel="stylesheet" href="./watch-charts.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <link rel="stylesheet" href="./search-console.css">
 <meta name="admin-build" content="local">
@@ -476,7 +477,7 @@
   <p class="gc-links"><a href="#url-inspection">URL inspection</a> · <a href="#search-console">Search performance</a> · <a href="#crawler-behaviour">Crawler studies</a> · <a href="#edge-requests">HTTP requests</a></p>
 </details></section>
 <section id="crawler-behaviour"><details id="cb-panel"><summary>Crawler behaviour <small>Six private studies · includes today’s captures</small></summary>
-<p><a href="#crawler-patterns">See the 11 case replays and new pattern matches</a></p>
+<p><a href="#crawler-patterns">See case replays and new pattern matches</a></p>
 <p>Explore requests by the name in the user agent. A name can be copied or shared across machines. Check <a href="#edge-requests">HTTP requests</a> for verified categories and <a href="#crawler-directory">Crawler directory</a> for operators.</p>
 <form id="cb-range" class="cb-controls">
   <label>Study date (UTC) <input id="cb-date" type="date" required></label>
@@ -495,7 +496,7 @@
 <section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s captures</small></summary>
 <div class="cp-head">
   <h3>What matched?</h3>
-  <a href="#cp-replays">Jump to the 11 replays ↓</a>
+  <a href="#cp-replays">Jump to case replays ↓</a>
 </div>
 <p class="cp-copy">The collector checks traffic every four minutes, allowing eight minutes for reporting. A match describes a pattern under a reported name. Several machines can share a name, and anyone can copy it.</p>
 <form id="cp-range">
@@ -515,14 +516,15 @@
     <p>Near-continuous activity and paired pauses look back up to 24 hours. A pause after an error can cross midnight and counts on the date requests resume. A provisional match can drop out. Admin keeps those earlier matches. Public charts use the check at day’s end and hide small groups.</p>
     <p>First and last checks refer to the end of the capture window. For older dates the first available check may be the end of the day. A brief match between checks can be missed. Sampling can also miss records or change estimates.</p>
     <div id="cp-rules"></div>
-    <p>Directory checks use the December 25 snapshot. Additional names entered the private monitor partway through December 26. Checks for pauses after errors, similar bursts, repeated stopping points and redirect pairs began during December 27 UTC. Their case replays cover earlier observations. <a href="#crawler-behaviour">Inspect the six underlying studies</a></p>
+    <p>Directory checks use the December 25 snapshot. Additional names entered the private monitor partway through December 26. Checks for pauses after errors, similar bursts, repeated stopping points and redirect pairs began during December 27 UTC. Four additional checks follow records outside the sitemap, one-tool concentration, the sitemap clock and browser task traffic from December 28 UTC. Some replays cover earlier dates. <a href="#crawler-behaviour">Inspect the six underlying studies</a></p>
   </details>
 </div>
 <div id="cp-replays" tabindex="-1">
   <h3>Replay the original cases</h3>
-  <p class="cp-copy">These 11 reviewed windows stay fixed when you change the dates above. Compare each with new matches to see what repeated. Replays use grouped observations and can cover a different interval from a daily check.</p>
+  <p class="cp-copy">Choose a case to explore its original observations. Compare with recent matches to see when the same rule triggered for any name. Replays stay fixed when you change dates above and can cover a different interval from a daily check.</p>
   <div id="cp-choices" role="group" aria-label="Choose a case replay"></div>
   <p id="cp-caption"></p>
+  <button type="button" id="cp-compare" hidden>Compare with recent matches ↑</button>
   <div id="cp-chart"></div>
 </div>
 <p class="cp-copy">Only signed-in owners see these captures here. <a href="/robotwatch/#patterns">Robot Watch</a> and <a href="/observatory/#patterns">Observatory</a> wait at least 24 hours after each UTC day closes. Publishing a new case also requires review.</p>

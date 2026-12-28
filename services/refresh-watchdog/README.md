@@ -778,3 +778,9 @@ sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -E -C 12
 ## School directory checks
 
 The status report identifies the original capture and attempted check separately for each retained directory. Alberta can retain its workbook after HTTP 503. NLSchools can retain the English-language directory after a timeout. A successful publication still flags each affected source under Tool updates. The oldest retrieval date continues to govern freshness. A change of source, missing records or an unrecognised failure requires review. After an update, check `/schoolcompass/data/status.json` and the next service monitor result. Both notices clear when those directories are successfully checked again.
+
+### Reusing browser task results
+
+GitHub Actions runs the visitor checks at both phone and desktop widths. An unrelated push to the monitoring workflow can reuse an unchanged set of checks. The report retains its real check time and a fingerprint of the browser tests, runner, dependencies and effective tool routes. A missing or changed fingerprint requires a new run. Successful results last at most 24 hours and incomplete or failed results at most four hours. A manual fresh run still bypasses reuse. The VPS dispatch uses the normal schedule. No VPS component runs these browser tasks or needs an upgrade for this change.
+
+Run `python3 -m unittest discover -s tests -p test_visitor_checks.py` at the site root. Verify `visitor_checks.checked_at` and `visitor_checks.suite_version` in the collector report before interpreting a reused result.

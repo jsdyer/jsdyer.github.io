@@ -155,6 +155,21 @@ class VisitorChecks(unittest.TestCase):
             self.assertTrue(fn.__doc__ and len(fn.__doc__) <= 300)
 
     @patch.object(monitor, 'browser_results')
+    def test_suite_reuses_original_timestamp_only_while_code_and_routes_match(self, launch):
+        launch.side_effect = screens
+        report = monitor.observe(None, NOW)
+        later = NOW + timedelta(minutes=20)
+        self.assertIs(monitor.observe(report, later), report)
+        self.assertEqual(launch.call_count, 1)
+        self.assertFalse(monitor.reusable(dict(report, suite_version='old'), later))
+        routes = replay.case_routes(monitor.ROOT)
+        routes[next(iter(CASES))] = '/new-host/record/'
+        with patch.object(monitor, 'case_routes', return_value=routes):
+            self.assertFalse(monitor.reusable(report, later))
+            self.assertNotEqual(monitor.observe(report, later)['suite_version'], report['suite_version'])
+        self.assertEqual(launch.call_count, 2)
+
+    @patch.object(monitor, 'browser_results')
     def test_hourly_run_cannot_pass_off_an_older_browser_check_as_new(self, launch):
         launch.side_effect = screens
         report = monitor.observe(None, NOW)

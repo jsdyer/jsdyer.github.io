@@ -15,7 +15,23 @@ def examples():
         return dict(family=name, counts=[2*n for n in active], active=active, peak=2, peakAt=0,
                     gaps=[[60,45],[165,45]] if pauses else [])
     study = dict(day=second, **{'from':second+'T02:00:00Z','until':second+'T05:00:00Z'})
+    third, fourth = '2026-12-27', '2026-12-28'
     return [
+        dict(id=fourth+'-airport-gap',day=fourth,until=fourth+'T06:00:00Z',
+             rows=[dict(day=d,family=name,tool=tool,listed=0,unlisted=120+i) for i,(d,name) in
+                   enumerate([(first,'MirendilBot'),(third,'SERankingBacklinksBot'),(fourth,'SERankingBacklinksBot')])
+                   for tool in ['flightweather','gamblingregulatorwatch','lakeprofiles']]),
+        dict(id=third+'-ix-ledger',day=third,tool='ix-ledger',family='GPTBot',
+             days=[dict(day=second,site=6000,toolTotal=140,familyTotal=500,paired=0,opens=None),
+                   dict(day=third,site=5000,toolTotal=1900,familyTotal=2000,paired=1800,opens=0)]),
+        dict(id=fourth+'-sitemap-clock',day=fourth,until=fourth+'T06:00:00Z',passes=[
+            dict(family=name,day=d,start=600+3600*i,duration=19,seen=82,finish=finish,tied=i==1)
+            for name,d,finish in [('SeltzSitemapFetcher',third,'importtrail'),('AhrefsBot',fourth,'openseed')]
+            for i in range(3)]),
+        dict(id=third+'-browser-tasks',day=third,days=[
+            dict(day=d,site=50000,jobs=[dict(job=job,bytes=100000000,requests=15000 if not i else 1500)
+                 for i,job in enumerate(['Browser tasks','Link audit','Catalogue dates','Render checks','Delivery checks','Other checks'])])
+            for d in [second,third]], windows=[dict(start=60,end=90,requests=500),dict(start=600,end=606,requests=120)]),
         dict(id=second+'-seranking-errors', **study, bins=[10]*3+[0]*8+[45]*7+[0]*7+[26]*11,
              gaps=[dict(tool='telecompulse',at=15,quiet=40,status=429,adjacent=True,jump=-60),
                    dict(tool='carecompass',at=90,quiet=35,status=404,adjacent=None,jump=None)]),
@@ -54,16 +70,20 @@ def check_patterns(browser, width=360, dist=None):
     requests, errors = [], []
     status = 200
     token = 'fictional-owner'
-    through = int(datetime(2026, 12, 27, 6, tzinfo=timezone.utc).timestamp()*1000)
+    through = int(datetime(2026, 12, 28, 6, tzinfo=timezone.utc).timestamp()*1000)
     signal = dict(kind='rhythm', family='Example', other=None, tool=None, volume=12,
                   metric=30, firstSeen=through-240000, lastSeen=through, active=True)
-    row = dict(day='2026-12-27', through=through, captured=through+480000,
+    row = dict(day='2026-12-28', through=through, captured=through+480000,
                sampled=True, closed=False, partial=True, signals=[
                    signal, dict(signal, kind='continuous',family='Swift',volume=998,metric=1000),
                    dict(signal,kind='render',family='Finch',other='Finch-render',volume=160,metric=70),
                    dict(signal,kind='batches',family='Skylark',volume=153,metric=3),
                    dict(signal,kind='cutoff',family='Heron',volume=44,metric=2),
-                   dict(signal,kind='redirect',family='Owl',volume=60,metric=80)])
+                   dict(signal,kind='redirect',family='Owl',volume=60,metric=80),
+                   dict(signal,kind='outside',family='Osprey',tool='flightweather',volume=1440,metric=50),
+                   dict(signal,kind='focus',family='Merlin',tool='ix-ledger',volume=1800,metric=90),
+                   dict(signal,kind='clock',family='Kestrel',volume=4,metric=180),
+                   dict(signal,kind='self',family='CoolCode checks',volume=15000,metric=50)])
     def serve(route):
         req = route.request
         u = urlsplit(req.url)
@@ -98,19 +118,21 @@ def check_patterns(browser, width=360, dist=None):
         ctx.route('**/*',serve)
         p = ctx.new_page()
         p.on('pageerror',lambda err: errors.append(str(err)))
-        p.clock.install(time=datetime(2026,12,27,6,11,tzinfo=timezone.utc))
+        p.clock.install(time=datetime(2026,12,28,6,11,tzinfo=timezone.utc))
         p.goto(site+'/admin/#crawler-patterns')
         p.fill('#owner-token', token)
         assert not requests
         p.click('#unlock')
         block = p.locator('#cp-panel')
         expect(block).to_contain_text('12 distinct minutes')
-        expect(p.locator('#cp-choices button')).to_have_count(11)
-        expect(p.locator('#cp-kind option')).to_have_count(12)
+        expect(p.locator('#cp-choices button')).to_have_count(15)
+        expect(p.locator('#cp-kind option')).to_have_count(16)
         expect(p.locator('#cp-matches')).to_contain_text('998 of 1,000 minutes')
         chart = p.locator('#cp-chart')
-        for index, label in enumerate(('New in each group','Long route','Per minute','Cumulative')):
-            choice = p.locator('#cp-choices button').nth(index)
+        expect(chart.locator('figure.watch-chart[data-watch="outside"]')).to_be_visible()
+        for mode,label in [('sitemap','New in each group'),('boundary','Long route'),
+                           ('rhythm','Per minute'),('split','Cumulative')]:
+            choice = p.locator(f'#cp-choices button[value="{mode}"]')
             choice.press('Enter')
             chart.get_by_role('button', name=label, exact=True).click()
             expect(choice).to_have_attribute('aria-pressed','true')
@@ -183,6 +205,38 @@ def check_patterns(browser, width=360, dist=None):
         p.locator('#cp-rule button').click()
         expect(chart.locator('figure.study-chart[data-study="redirect"]')).to_be_visible()
         p.locator('#cp-days button').last.click()
+        for kind,scope,evidence,toggle in [
+                ('outside','Flight Weather','1,440 of 2,880','Lake Profiles'),
+                ('focus','IX Ledger','1,800 HTTP requests','All site requests'),
+                ('clock','Sitewide','about 180 minutes apart','AhrefsBot'),
+                ('self','Sitewide','15,000 browser task requests','Data transfer')]:
+            p.select_option('#cp-kind',kind)
+            expect(p.locator('#cp-rule')).to_contain_text('2026-12-28')
+            expect(p.locator('#cp-overview')).to_contain_text('1 of 1')
+            card=p.locator('.cp-hit')
+            expect(card).to_contain_text(scope)
+            expect(card).to_contain_text(evidence)
+            card.locator('button').press('Enter')
+            figure=chart.locator(f'figure.watch-chart[data-watch="{kind}"]')
+            expect(figure).to_be_visible()
+            control=figure.get_by_role('button',name=toggle,exact=True)
+            control.press('Enter')
+            expect(control).to_have_attribute('aria-pressed','true')
+            if kind=='clock':
+                scale=figure.get_by_role('slider',name='Sitemap pass')
+                scale.press('End')
+                expect(scale).to_have_value('3')
+            if kind=='self':
+                figure.get_by_role('button',name='Time of day').press('Enter')
+                scale=figure.get_by_role('slider',name='Browser task window')
+                expect(scale).to_have_value('1')
+                scale.press('ArrowRight')
+                expect(scale).to_have_attribute('aria-valuetext','Window 2 of 2 · 10:00 to 10:06 UTC')
+            assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+            p.locator('#cp-compare').click()
+            expect(p.locator('#cp-kind')).to_have_value(kind)
+            expect(p.locator('#cp-kind')).to_be_focused()
+            expect(p.locator('#cp-matches')).to_contain_text(evidence)
         p.select_option('#cp-kind','')
         p.select_option('#cp-name','Example')
         expect(p.locator('.cp-hit')).to_have_count(1)

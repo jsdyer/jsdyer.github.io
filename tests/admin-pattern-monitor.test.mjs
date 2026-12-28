@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {captures,describe,filtered,fortnight,identity,patterns} from '../admin/pattern-monitor.mjs';
+import {captures,describe,filtered,fortnight,identity,patterns,toolLabel} from '../admin/pattern-monitor.mjs';
 
 const day='2026-12-26', range=fortnight(day), through=Date.parse(day)+4*60_000;
 const hit={kind:'continuous',family:'Swift',other:null,tool:null,volume:999,metric:1000,
@@ -10,9 +10,9 @@ const pair={...hit,kind:'render',family:'Finch',other:'Finch-render',volume:180,
 const earlier={...hit,active:false,firstSeen:through-60_000,lastSeen:through-60_000};
 const packet=signals=>({version:1,...range,cases:[],days:[{day,through,closed:false,signals}]});
 
-test('all 11 checks have distinct reviewed replays',()=>{
-  assert.equal(Object.keys(patterns).length,11);
-  assert.equal(new Set(Object.values(patterns).map(p=>p.caseId)).size,11);
+test('all 15 checks have distinct reviewed replays',()=>{
+  assert.equal(Object.keys(patterns).length,15);
+  assert.equal(new Set(Object.values(patterns).map(p=>p.caseId)).size,15);
   for(const s of [hit,pause,pair])assert.equal(patterns[s.kind].chart,'rhythm');
 });
 test('owner views retain both provisional and expired matches without waiting for release',()=>{
@@ -55,4 +55,36 @@ test('later rules exclude pre-launch dates and keep sitewide evidence in the rig
   assert.match(describe(sample('redirect',60,100)),/^100% of 60/)
   assert.throws(()=>captures(report([sample('redirect',60,99)]),range))
   assert.throws(()=>captures(report([sample('backoff',20,21601)]),range))
+})
+
+
+test('directory, concentration, timing and browser checks start after older captures and keep their units',()=>{
+  const start='2026-12-28', range=fortnight(start), through=Date.parse(start)+3600000
+  const sample=(kind,volume,metric,tool=null,family='Example')=>({...hit,kind,volume,metric,tool,family,firstSeen:through,lastSeen:through})
+  const check=(signals,day=start)=>captures({version:1,...range,cases:[],days:[{day,through:Date.parse(day)+3600000,signals}]},range)
+  const outside=sample('outside',1440,50,'flightweather')
+  const focus=sample('focus',1000,80,'ix-ledger')
+  const clock=sample('clock',3,5)
+  const self=sample('self',10000,40,null,'CoolCode checks')
+  const valid=[outside,focus,clock,self]
+  const rows=check(valid)
+  const messages=[/1,440 of 2,880 unlisted/,/1,000 HTTP requests.*80% to under 90%/,/3 sitemap passes.*5 minutes apart/,/10,000 browser task requests.*40% to under 50%/]
+  valid.forEach((s,i)=>{
+    assert.equal(patterns[s.kind].chart,'watch')
+    assert.match(describe(s),messages[i])
+    const shown=filtered(rows,s.kind,s.family)
+    assert.equal(shown.filter(d=>d.beforeStart).length,3)
+    assert.deepEqual(shown.at(-1).signals,[s])
+    assert.throws(()=>check([{...s,firstSeen:through-86400000,lastSeen:through-86400000}],'2026-12-27'))
+    for(const patch of [{volume:s.volume-1},{other:'Swift'},{metric:s.metric-1},{metric:s.metric+.5}])
+      assert.throws(()=>check([{...s,...patch}]))
+  })
+  assert.equal(toolLabel(focus),'IX Ledger')
+  assert.equal(toolLabel({...focus,tool:'new-slug'}),'new-slug')
+  assert.equal(toolLabel({...focus,tool:'constructor'}),'constructor')
+  check([{...outside,volume:100,metric:0},{...focus,tool:'future-tool',metric:100},{...self,metric:100},{...clock,metric:720}])
+  for(const invalid of [{...outside,tool:'importtrail'},{...outside,volume:2881,metric:100},{...focus,tool:'../bad'},
+    {...focus,tool:'Upper'},{...focus,tool:'a'.repeat(81)},{...focus,metric:99},{...clock,tool:'flightweather'},
+    {...clock,metric:721},{...self,family:'Swift'},{...self,tool:'flightweather'},{...self,metric:111}])
+    assert.throws(()=>check([invalid]))
 })

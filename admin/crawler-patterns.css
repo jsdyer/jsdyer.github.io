@@ -35,3 +35,6 @@
 @container (min-width:50rem){#cp-days{grid-template-columns:repeat(auto-fit,minmax(3rem,1fr))}}
 @container (max-width:42rem){#cp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}#cp-range label{flex:1 1 100%}#cp-days{grid-template-columns:repeat(auto-fit,minmax(4.25rem,1fr))}}
 @container (max-width:22rem){#cp-days{grid-template-columns:repeat(auto-fit,minmax(3.25rem,1fr))}#cp-panel #cp-choices button{font-size:.86rem}#cp-choices{gap:.3rem}}
+#cp-compare{margin:0 0 .75rem;white-space:normal;text-align:left}
+#cp-range{scroll-margin:1rem}
+#cp-choices b{overflow-wrap:anywhere;max-width:100%}

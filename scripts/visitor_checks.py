@@ -1,6 +1,7 @@
 """Run public, read-only browser cases independently of the hourly data checks."""
 from datetime import datetime, timedelta
 from pathlib import Path
+import hashlib
 import json
 import os
 import shutil
@@ -9,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from replay_litmus import CASES, PASSED, RESULTS, WIDTHS
+from replay_litmus import CASES, PASSED, RESULTS, WIDTHS, case_routes
 
 ROOT = Path(__file__).resolve().parents[1]
 # The hosted job allows 15 minutes, including dependency setup and report upload.
@@ -23,10 +24,22 @@ def complete(screens):
             and all(isinstance(value, str) and value in RESULTS for value in screens.values()))
 
 
+def suite_version():
+    """Refresh both screens if a check, its inputs, or a target route changes."""
+    routes = case_routes(ROOT)
+    inputs = {slug: routes.get(slug) for slug in CASES}
+    version = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode())
+    for path in ('scripts/replay_litmus.py', 'scripts/visitor_checks.py',
+                 'scripts/measurement.py', 'tests/browser-requirements.txt'):
+        version.update(b'\0' + (ROOT / path).read_bytes())
+    return version.hexdigest()
+
+
 def reusable(previous, now):
     """Keep the original check time between runs. A changed case list is due now."""
     try:
-        if previous['version'] != 1 or previous['expected'] != len(CASES):
+        if (previous['version'] != 1 or previous['expected'] != len(CASES)
+                or previous.get('suite_version') != suite_version()):
             return False
         rows = previous['cases']
         if set(rows) != set(CASES):
@@ -124,7 +137,8 @@ def observe(previous, now, fresh=False):
         print('::warning::Visitor checks unavailable (' + type(exc).__name__ + ')')
         screens = {k: {str(w): 'unavailable' for w in WIDTHS} for k in CASES}
     cases = {slug: {'task': test.__doc__, 'screens': screens[slug]} for slug, test in CASES.items()}
-    return {'version': 1, 'checked_at': now.isoformat(), 'expected': len(cases), 'cases': cases}
+    return {'version': 1, 'checked_at': now.isoformat(), 'expected': len(cases), 'cases': cases,
+            'suite_version': suite_version()}
 
 
 def summary(report):

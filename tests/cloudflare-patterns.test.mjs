@@ -57,11 +57,12 @@ test('root and detail split requires the same quarter, distinct pages, successfu
     item(bot,21,'/planetpapers/',150),...rows(other,21),
     item('Googlebot/1.0 with-private-text',22,'/unknown/path',1)]);
   const r=detect(rec);
-  assert.deepEqual(r.signals,[{kind:'split',family:bot,other,tool:'planetpapers',volume:220,metric:100}]);
+  assert.deepEqual(r.signals,[{kind:'focus',family:other,other:null,tool:'planetpapers',volume:1040,metric:100},
+    {kind:'split',family:bot,other,tool:'planetpapers',volume:220,metric:100}]);
   assert.doesNotMatch(JSON.stringify(rec),/private-route|with-private-text|unknown\/path/);
   assert.doesNotMatch(JSON.stringify([project(rec),ownerSummary(rec,null,start+DAY,start+DAY)]),/slots|blocks|patterns|rules/);
   for(const sample of [rows(other,15),rows(bot,14),rows(other,14,9),rows(other,14).map(x=>({...x,dimensions:{...x.dimensions,edgeResponseStatus:301}})),[item(other,14,'/planetpapers/records/single/',1000)]])
-    assert.equal(detect(run([root,...sample])).signals.length,0);
+    assert.deepEqual(detect(run([root,...sample])).signals.map(s=>s.kind),sample.length===1?["focus"]:[]);
 });
 
 function setup(t) {
@@ -376,4 +377,69 @@ test('private sequence names remain private and both archives recover from the s
   const visible=await publicPatterns(db,start+2*DAY);
   assert.deepEqual(visible.days[0].signals.map(s=>s.family),['SERankingBacklinksBot']);
   assert.doesNotMatch(JSON.stringify([visible,owner(day),project(record)]),/sequence|firstHits|sensitive|\.xml/);
+});
+
+test('directory gaps need unique successful pages, and a listed visit ends the match',()=>{
+  const d=directories().get('flightweather');
+  const ua='SERankingBacklinksBot/1.0';
+  const outside=[...d.paths].filter(([,i])=>!d.listed.has(i)).slice(0,100);
+  const listed=[...d.paths].find(([,i])=>d.listed.has(i))[0];
+  const records=outside.map(([path])=>item(ua,4,path,8));
+  const hits=rows=>detect(run(rows)).signals.filter(s=>s.kind==='outside');
+  assert.deepEqual(hits([...records,item(ua,5,listed,1,'GET',404)]),
+    [{kind:'outside',family:'SERankingBacklinksBot',other:null,tool:'flightweather',volume:100,metric:0}]);
+  assert.deepEqual(hits(records.slice(1)),[]);
+  assert.deepEqual(hits([...records,item(ua,5,listed)]),[]);
+  assert.deepEqual(hits([...records,...records]),hits(records));
+});
+
+test('count requests to a single registered tool and browser tasks with separate denominators',()=>{
+  const task='CoolCodeCheck/1.0 HeadlessChrome/160 (task)';
+  const rows=[item('GPTBot',4,'/ix-ledger/?secret=private',1000),item('GPTBot',5,'/other-secret',250),
+    item(task,5,'/ix-ledger/',10000),item('CoolCodeCheck/1.0 (render)',6,'/other',15000)];
+  const rec=run(rows);
+  assert.doesNotMatch(JSON.stringify(rec.watch),/secret|Headless|private/);
+  assert.deepEqual(detect(rec).signals,[
+    {kind:'focus',family:'GPTBot',tool:'ix-ledger',other:null,volume:1000,metric:80},
+    {kind:'self',family:'CoolCode checks',tool:null,other:null,volume:10000,metric:40}]);
+  assert.deepEqual(detect(run([...rows,item('GPTBot',5,'/somewhere/'),item('CoolCodeCheck/1.0 (render)',6,'/')])).signals,[]);
+  assert.deepEqual(detect(run([rows[0],item('GPTBot',5,'/',3)])).signals,[]);
+  assert.deepEqual(detect(run([item('GPTBot',4,'/unknown-slug/',9000),item(task,5,'/',9999)])).signals,[]);
+  const partial=fixture();
+  ingest(partial,[item(task,12,'/',10001)],start+11*60000,start+16*60000);
+  assert.equal(detect(partial).partial,true);
+  assert.equal(partial.watch.since,start+11*60000);
+});
+
+test('clock needs repeated completed sitemap passes, respects jitter and forgets broken runs',()=>{
+  const paths=[...browserTools].slice(0,20).map(tool=>'/'+tool+'/sitemap.xml');
+  const get=(times,count=20)=>{
+    const r=fixture();
+    const events=times.flatMap(t=>['/sitemap.xml',...paths.slice(0,count)].map((path,i)=>{
+      const row=item('SeltzSitemapFetcher/1.0',Math.floor(t/60),path);
+      row.dimensions.datetime=iso(start+(t+i)*1000);
+      return row;
+    }));
+    ingest(r,events,start,start+DAY);
+    return detect(r).signals.filter(s=>s.kind==='clock');
+  };
+  assert.deepEqual(get([120,10928,21719,32518]),[
+    {kind:'clock',family:'SeltzSitemapFetcher',other:null,tool:null,volume:4,metric:180}]);
+  assert.deepEqual(get([120,10928,21719],19),[]);
+  assert.deepEqual(get([120,10928,21500,32300]),[]);
+  assert.deepEqual(get([120,10928,21500,32300,43100]).map(x=>x.volume),[3]);
+});
+
+test('the four watch checks respect the release date and immutable daily archive',async t=>{
+  const {sql,db,storage,owner}=setup(t);
+  const record=run([item('GPTBot',10,'/ix-ledger/',1100),item('CoolCodeCheck/1.0 (task)',1,'/',12000)]);
+  assert.equal(detect({...record,day:'2026-12-27'}).signals.length,0);
+  sql.prepare('INSERT INTO edge_behaviour_days VALUES(?,?,?,?)').run(day,start+DAY,await pack(record),'{}');
+  await archiveOwnerPatterns(db,start+DAY);
+  assert.deepEqual(owner(day).signals.map(s=>s.kind),['focus','self']);
+  await archivePatterns(db,storage,start+DAY);
+  assert.deepEqual((await publicPatterns(db,start+2*DAY-1)).days,[]);
+  const released=(await publicPatterns(db,start+2*DAY)).days;
+  assert.deepEqual(released[0].signals.map(s=>s.kind),['focus','self']);
+  assert.doesNotMatch(JSON.stringify(released),/watch|names|checksFrom|userAgent|task\)/);
 });

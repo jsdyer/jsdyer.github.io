@@ -186,3 +186,22 @@ test('validate pause, batch, sitemap and redirect metrics on every private refre
     assert.equal((await read()).status,503);
   }
 });
+
+test('accept only valid new watch matches on or after collection began',async t=>{
+  const {read,save}=setup(t);
+  const day='2026-12-28',through=Date.parse(day)+3600000,captured=through+480000;
+  const make=(kind,family,tool,volume,metric)=>({kind,family,tool,other:null,volume,metric,active:true,
+    firstSeen:through,lastSeen:through});
+  const signals=[make('outside','SERankingBacklinksBot','flightweather',1440,50),
+    make('focus','GPTBot','ix-ledger',1234,90),make('clock','SeltzSitemapFetcher',null,5,120),
+    make('self','CoolCode checks',null,11450,50)];
+  const query='?start='+day+'&end='+day+'&cases=0';
+  save({...today,day,through,captured,signals});
+  assert.deepEqual((await (await read(query)).json()).days[0].signals,signals);
+  for(const [i,patch] of [[0,{volume:99}],[0,{volume:2881}],[0,{metric:60}],[0,{tool:'unknown'}],
+    [1,{volume:999}],[1,{tool:'unsafe/path'}],[1,{metric:82}],[2,{volume:2}],[2,{metric:721}],
+    [3,{volume:9999}],[3,{metric:30}],[3,{family:'Googlebot'}],[2,{family:'CoolCode checks'}]]) {
+    save({...today,day,through,captured,signals:[{...signals[i],...patch}]});
+    assert.equal((await read(query)).status,503);
+  }
+});

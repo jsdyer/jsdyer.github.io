@@ -1,6 +1,6 @@
 // Independent of the page counter. Only classified counters and public record
 // ordinals survive a query. Unrecognised request strings never leave memory.
-import {DAY,dayOf,iso,FIRST,omit} from './history.mjs';
+import {DAY,dayOf,iso,FIRST,omit,jobName} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
 import {accumulate} from './sequences.mjs';
 import {watchMinute,watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
@@ -50,12 +50,23 @@ export function ingest(record,rows,from,end) {
   const precise=rows.every(r=>r.dimensions.datetime!==undefined);
   const patterns=record.patterns??={since:from,rules:{},blocks:{}};
   const pulse=record.pulse??={since:from,minutes:{},files:{}};
+  // Keep daily totals in this same checkpoint. An in-progress day at
+  // rollout may start later than the directory and sitemap observations.
+  const watch=record.day>='2026-12-28'?(record.watch??={since:from,checks:0,tasks:0,names:{}}):null;
   for(const {count:n,dimensions:d,avg,sum} of rows) {
     if(!(avg?.sampleInterval>=1))throw Error('Missing sample interval');
     if(avg.sampleInterval>1)record.sampled=true;
     if(!names.has(d.userAgent))names.set(d.userAgent,identifyOwner(d.userAgent));
     const family=names.get(d.userAgent);
-    if(!family)continue;
+    if(!family) {
+      if(watch && typeof d.userAgent==='string' && /^CoolCode/i.test(d.userAgent) &&
+          classify('/',d.userAgent,200).family==='CoolCode checks') {
+        if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid check count');
+        add(watch,'checks',n);
+        if(jobName(d.userAgent)==='Browser tasks')add(watch,'tasks',n);
+      }
+      continue;
+    }
     const p=d.clientRequestPath, code=d.edgeResponseStatus;
     const second=Date.parse(d.datetime);
     const stamp=precise?Math.floor(second/minute)*minute:Date.parse(d.datetimeMinute);
@@ -64,6 +75,13 @@ export function ingest(record,rows,from,end) {
         !Number.isFinite(stamp)||stamp%minute||stamp<zero||stamp>=zero+DAY||
         stamp+minute<=from||stamp>=end||typeof p!=='string'||typeof method!=='string'||
         !Number.isInteger(code)||code<0||code>599)throw Error('Invalid behaviour sample');
+    if(watch) {
+      const account=watch.names[family]??={requests:0,tools:{}};
+      add(account,'requests',n);
+      // All statuses and methods. Only inventory keys survive classification.
+      const {tool}=classify(p,'',code);
+      if(tool&&!omit.has(tool))add(account.tools,tool,n);
+    }
     const at=(stamp-zero)/minute;
     if(precise)events.push({family,t:(second-zero)/1000,n,p:p.split(/[?#]/,1)[0],code,method});
     watchMinute(pulse,family,at,p,n);

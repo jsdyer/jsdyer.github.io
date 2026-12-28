@@ -1718,7 +1718,11 @@ const patternCases=new Map(Object.entries({
   "2026-12-26-seranking-errors": "9f84961c08d94d582ddb8110ca57af1108f9f61b6b74cb15a54ecbf9435f4ea4",
   "2026-12-26-mj12bot": "4eb7c2983294c5d98042a83d29d1a5fe4902eeae44fb0b9201ad96ed76dd585a",
   "2026-12-26-ahrefsbot": "07d1de0e25b9128e04289562d0664f1b150907bc193b0bf7707cda8e22a94007",
-  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf"
+  "2026-12-26-keenable-redirects": "11ed66391e32c028c99e04917768a972e22118baeab321aff0b8ebfaac208faf",
+  "2026-12-28-airport-gap": "0cc8a613aa7cc299f02eea2b584195f0d04cf9b768d7b591426f0c6b3547afcc",
+  "2026-12-27-ix-ledger": "061631071a6a4652351450c1a412fce9e2ce93afb68f5b3a29b0d79df4f567b9",
+  "2026-12-28-sitemap-clock": "5ec9a9a9a240abc3c04802dd32680c3924bf0f14d5477cf5bd3469eec6ad7d66",
+  "2026-12-27-browser-tasks": "0f64979ac326c4f3203ff32f29c69ee4376d6ed39591c0e5578cba4daad849a1"
 }));
 const patternFamilies=new Set(['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot',
   'PerplexityBot','Amazonbot','Amzn-SearchBot','Applebot','Bytespider','Common Crawl','Internet Archive',
@@ -1757,7 +1761,7 @@ function validPatternSummary(row,day,captured) {
   const seen=new Set();
   return row.signals.every(s=>{
     if(!fields(s,['kind','family','other','tool','volume','metric','firstSeen','lastSeen','active']) ||
-       !patternFamilies.has(s.family) || typeof s.kind!=='string' ||
+       !(s.kind==='self'?s.family==='CoolCode checks':patternFamilies.has(s.family)) || typeof s.kind!=='string' ||
        !(s.tool===null || typeof s.tool==='string') ||
        !(s.other===null || patternFamilies.has(s.other)) ||
        ![s.volume,s.metric,s.firstSeen,s.lastSeen].every(Number.isSafeInteger) ||
@@ -1767,6 +1771,17 @@ function validPatternSummary(row,day,captured) {
     const key=[kind,family,other,tool].join('|');
     if(seen.has(key))return false;
     seen.add(key);
+    if(['outside','focus','clock','self'].includes(kind)){
+      if(day<'2026-12-28'||other!==null)return false;
+      if(kind==='clock')return tool===null&&volume>=3&&metric>=5&&metric<=720;
+      if(metric%10!==0||metric>100||metric<0)return false;
+      if(kind==='self')return tool===null&&volume>=10000&&metric>=40;
+      if(kind==='focus')return typeof tool==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(tool)&&
+        volume>=1000&&metric>=80;
+      if(!tool||!Object.hasOwn(directories,tool))return false;
+      const outside=directories[tool][1];
+      return volume>=100&&volume<=outside&&metric===Math.floor(volume*10/outside)*10;
+    }
     if(kind==='rhythm')return tool===null && other===null && volume>=10 && volume<=1440 && metric>=5 && metric<1440;
     if(kind==='continuous')return tool===null && other===null && volume>=720 && volume<=metric &&
       metric<=1440 && volume*100>=99*metric;
