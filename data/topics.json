@@ -1077,6 +1077,13 @@
       },
       {
         "tool": "routemirror",
+        "selection": "?view=days&route=7&year=2025&season=Fall&day=Sat#days",
+        "label": "Which way is Route 7 fuller on Saturdays?",
+        "help": "On fall 2025 weekdays the eastbound bus was fuller in the morning and the westbound bus in the afternoon. Both flipped on Saturdays. Try your own route.",
+        "preview": "saturday-flip"
+      },
+      {
+        "tool": "routemirror",
         "record": "routes/555",
         "label": "Which direction had the higher peak load on route 555?",
         "help": "Compare westbound and eastbound trips for the same season and day type. TransLink reports the average load at the busiest point as a percentage of vehicle capacity.",
@@ -1440,6 +1447,13 @@
     "title": "Canadian business and trade research",
     "intro": "Choose an industry, a place, a product or a trademark. Each example shows what the source counted and when.",
     "tasks": [
+      {
+        "tool": "lmiatrail",
+        "selection": "#pair=sea&when=2026Q2",
+        "label": "How can 25 approvals cover 36 jobs or 471?",
+        "help": "In spring 2026, deck officers and seafood plant workers each had 25 positive labour market assessments. One assessment can cover many positions. Hires are unknown.",
+        "preview": "same-decisions"
+      },
       {
         "tool": "lmiatrail",
         "label": "When did employers receive the most position approvals?",
@@ -3317,6 +3331,13 @@
         "selection": "?pair=debian&speed=0.056",
         "label": "Try a modern download on a 56k modem",
         "help": "Start with the same Debian installer at 0.056 Mbps, then change the speed to 1,000 Mbps. These ideal transfer times leave out line noise, disconnects and the overhead of moving the file."
+      },
+      {
+        "tool": "ix-ledger",
+        "selection": "?line=24-35998#port-story",
+        "label": "When did a school board list a 40 Gbps connection?",
+        "help": "The Peel District School Board’s listed port speed at Toronto’s internet exchange went from 10 to 20 to 40 Gbps in these snapshots. Classroom speeds and actual traffic are unknown.",
+        "preview": "peel-ports"
       },
       {
         "tool": "ix-ledger",
@@ -5715,6 +5736,13 @@
       },
       {
         "tool": "gearautopsy",
+        "selection": "?first=NOIKBN613&second=NOIKBN367#photo-dates",
+        "label": "When could you see inside a Kobo?",
+        "help": "In US filings, the Glo’s internal photos appeared 47 days after its test report. The Clara Colour’s took 180 days. Open the dated exhibits or compare two other devices.",
+        "preview": "kobo-photos"
+      },
+      {
+        "tool": "gearautopsy",
         "label": "What was inside the BlackBerry Passport?",
         "help": "Choose the BlackBerry Passport card. Check the FCC ID on the label before opening Internal photos. Models sold under one name can have different hardware.",
         "preview": "gearautopsy"
@@ -6783,6 +6811,13 @@
         "label": "Are more mortgages falling behind on payments?",
         "help": "Compare Toronto in the second quarters of 2019 and 2026. Switch areas and compare arrears per 10,000 mortgages.",
         "example": "arrears.html"
+      },
+      {
+        "tool": "violationsheet",
+        "selection": "?compare=AB.64.2000.2025#counts",
+        "label": "How can incidents rise while the crime rate falls?",
+        "help": "From 2000 to 2025, Alberta police reported 26.4% more property crime incidents. Per 100,000 residents, the rate fell 24.5%. Change either year or choose another province.",
+        "preview": "alberta-rate"
       },
       {
         "tool": "violationsheet",

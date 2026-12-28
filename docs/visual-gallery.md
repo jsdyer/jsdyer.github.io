@@ -10,6 +10,11 @@ Use the gallery links and reduced motion. Wait for both the data and the local f
 
 | Card | Viewport width | Component | Check before saving |
 | --- | ---: | --- | --- |
+| saturday-flip | 900 | `#days` | Route 7, fall 2025. Compare weekdays with Saturdays. |
+| same-decisions | 1220 | `#contrast` | April–June 2026. Show 36 and 471 positions under 25 positive assessments each. |
+| kobo-photos | 1280 | `#photo-dates` | Glo and Clara Colour. Include the four dates and both device names. |
+| alberta-rate | 890 | `#counts` | Alberta property crime. Compare 2000 and 2025, with both rate and count. |
+| peel-ports | 1280 | `#port-story` | Peel District School Board at TorIX. Include all four snapshots and the unit. |
 | blaine-switch | 1300 | `#replay` | December 18, 2026. Select 20:00, with 15 and 60 minutes. |
 | city-domains | 850 | `#word-prices` | Names starting with Toronto and Vancouver. Include all 23 and 22 sales. |
 | overnight-care | 1360 | `#shift-card` | October 31, 2026. Select Overnight and verify 89 agencies and 18 centres. |

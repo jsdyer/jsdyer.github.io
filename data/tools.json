@@ -3336,7 +3336,11 @@
       "HVIN",
       "REL CSV",
       "wireless",
-      "certification"
+      "certification",
+      "Kobo",
+      "Switch 2",
+      "internal photos",
+      "BlackBerry Passport"
     ],
     "icon": "cpu",
     "url": "/gearautopsy/",
@@ -3366,7 +3370,7 @@
       ]
     },
     "readme": {
-      "note": "Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup. Open the Raspberry Pi 5 under FCC ID 2ABCB-RPI5, then choose IC 20953-RPI5 to see the Canadian certificate and frequency ranges. Match the hardware version on the device before comparing the records."
+      "note": "The Kobo Glo’s internal photos were listed 47 days after its test report. For the Clara Colour the gap was 180 days. Choose a date to see the document number and both exhibit links. Try Switch 2 to find a controller and console whose internal photos share an availability date. Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup. Open the Raspberry Pi 5 under FCC ID 2ABCB-RPI5, then choose IC 20953-RPI5 to see the Canadian certificate and frequency ranges. Match the hardware version on the device before comparing the records."
     },
     "sync_manifest": true,
     "task_label": "FCC ID and Device Filing Lookup",
@@ -4740,7 +4744,10 @@
       "shoplifting",
       "extortion",
       "metro crime",
-      "auto theft"
+      "auto theft",
+      "Alberta property crime",
+      "police-reported incidents",
+      "rates per 100,000"
     ],
     "icon": "gavel",
     "url": "/violationsheet/",
@@ -4787,7 +4794,7 @@
       ]
     },
     "readme": {
-      "note": "Try Halifax property crime or Toronto vehicle theft. The solid line follows your selection and the dashed line shows its province or territory. Open the annual table for exact counts. Compare all 13 regions for any year further down. Open Metro crime trends to compare vehicle theft, shoplifting and extortion across police-defined metropolitan areas. Gaps mean a rate was unavailable."
+      "note": "Start with Alberta. From 2000 to 2025 police reported more property crime incidents, yet the rate per 100,000 fell. Change the region, offence or years and select a bar to see its annual series. Try Halifax or Toronto below. The solid line follows your selection and the dashed line shows its province or territory. Open the annual table for exact counts. Compare all 13 regions for any year further down. Open Metro crime trends to compare vehicle theft, shoplifting and extortion across police-defined metropolitan areas. Gaps mean a rate was unavailable."
     },
     "task_label": "Canadian Police-Reported Crime Trends",
     "result_directory": {
@@ -8361,14 +8368,18 @@
   {
     "id": "routemirror",
     "title": "Route Mirror",
-    "description": "See which Metro Vancouver bus routes switch their busier direction between peaks and which repeat the pattern every year.",
+    "description": "Which way is the bus fuller? Compare weekday and weekend bus loads in Metro Vancouver, then see which routes switch direction between peaks.",
     "category": "places",
     "tags": [
       "TransLink",
       "Langley",
       "crowding",
       "ridership",
-      "buses"
+      "buses",
+      "Route 7",
+      "Route 99",
+      "weekend buses",
+      "bus capacity"
     ],
     "icon": "route",
     "url": "/routemirror/",
@@ -8410,7 +8421,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Route 555 on fall weekdays or browse the published route records. Each profile compares the same peaks across years, links to exact interactive selections and shows annual boardings from TransLink’s companion table. The three-route tour moves from directional comparisons to a combined route whose annual series is available even though its peak directions are missing. A separate transit route compass compares the alignment of Toronto subway lines or a GTFS feed opened locally. The published schedule shapes are weighted by length. In the network peak-load atlas, select Route 555 to see the difference between its two directions at each peak and compare its position with other routes on the same axis."
+      "note": "Try Route 7 in fall 2025. On weekdays the bus was fuller eastbound in the morning and westbound in the afternoon. Both directions switched on Saturdays. Compare another route, change the season, or choose Another flip. Each percentage opens that day’s history. The figures show average use of bus capacity at the busiest point of trips. The network atlas compares routes, and each route record links to TransLink’s data. The separate compass measures how subway lines or your own GTFS shapes run across a city."
     },
     "task_label": "Metro Vancouver Peak Bus Passenger Patterns",
     "result_directory": {
@@ -12437,7 +12448,13 @@
       "non-profit records",
       "CIRA financial statements",
       "VANIX bylaws",
-      "Fury"
+      "Fury",
+      "Peel District School Board",
+      "CBC/Radio-Canada",
+      "City of Calgary",
+      "Mi'kmaw Kina'matnewey",
+      "City of Saskatoon",
+      "exchange port speeds"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -12499,7 +12516,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try New Glasgow and Microsoft on December 21, 2026. They share one exchange listing in Toronto. Switch Microsoft to Eastlink and Halifax also appears. A listing cannot show which route a message took. Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or compare TorIX traffic milestones with listed speeds. Look up 1,344 Gbps to see how the public date label maps to March 31, 2021. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list. Choose VANIX or TorIX and open the non-profit record below the exchange name. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus."
+      "note": "How does a school board turn up at an internet exchange? Peel District School Board’s Toronto listing goes from 10 to 20 to 40 Gbps across three dates. Select any bar to see the entry or choose Next to try CBC/Radio-Canada in Montréal. The directory records listed speeds and cannot measure classroom Wi-Fi or actual traffic. Try New Glasgow and Microsoft on December 21, 2026. They share one exchange listing in Toronto. Switch Microsoft to Eastlink and Halifax also appears. A listing cannot show which route a message took. Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or compare TorIX traffic milestones with listed speeds. Look up 1,344 Gbps to see how the public date label maps to March 31, 2021. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list. Choose VANIX or TorIX and open the non-profit record below the exchange name. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -23128,7 +23145,10 @@
       "International Mobility Program",
       "IRCC",
       "quarterly charts",
-      "approved positions"
+      "approved positions",
+      "deck officers",
+      "fish and seafood plant workers",
+      "NOC codes"
     ],
     "icon": "file-check-2",
     "url": "/lmiatrail/",
@@ -23182,7 +23202,7 @@
     "task_label": "Chart Canadian LMIA Approvals, Search Employers and Check Compliance Decisions",
     "sync_manifest": true,
     "readme": {
-      "note": "A Labour Market Impact Assessment (LMIA) considers how hiring a foreign worker could affect jobs in Canada. Open the quarterly chart to see how one positive assessment can cover several positions. Try Halifax cooks, BC carpenters or Langley. Choose a quarter, then rank matching positions by occupation, employer name, business location or program stream. Select any bar to see the underlying records. The address may be a head office. Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
+      "note": "A Labour Market Impact Assessment (LMIA) considers how hiring a foreign worker could affect jobs in Canada. In April–June 2026, deck officers and fish and seafood plant workers each had 25 positive LMIAs in the Canadian employer lists. Those approvals covered 36 and 471 positions respectively. Switch the chart between approvals and positions. Choose two occupations or change the quarter, then open a bar to see the employer rows. Try Halifax cooks, BC carpenters or Langley. Choose a quarter, then rank matching positions by occupation, employer name, business location or program stream. Select any bar to see the underlying records. The address may be a head office. Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
     },
     "use_cases": [
       {

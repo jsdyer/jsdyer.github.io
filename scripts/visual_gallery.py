@@ -20,6 +20,19 @@ OGL_BC = ('Contains information licensed under the '
 OGL_ALBERTA = ('Contains information licensed under the '
                '<a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.')
 FULL_NOTICES = {
+    'saturday-flip': ('TransLink, <a href="https://www.translink.ca/plans-and-projects/strategies-plans-and-guidelines/managing-the-transit-network">2025 Transit Service Performance Review and CSV licence</a>. '
+                      '<a href="https://www.translink.ca/-/media/translink/documents/plans-and-projects/managing-the-transit-network/tspr/csv-data/2025/tspr2025_bus_peakload_yearlinedaytypeseasontimerangedirection.csv">Average peak load factors</a>, '
+                      'Route 7, fall 2025 weekdays and Saturdays, time bands 06 and 15.'),
+    'same-decisions': ('Employment and Social Development Canada, <a href="https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx">positive LMIA employer list</a>, '
+                       'April–June 2026, Canada. Positive assessments and approved positions for occupations 72602 and 94142. ' + OGL_CANADA),
+    'kobo-photos': ('US Federal Communications Commission equipment authorization exhibit dates, indexed by '
+                    '<a href="https://fccid.io/NOIKBN613">FCC ID · NOIKBN613</a> and <a href="https://fccid.io/NOIKBN367">FCC ID · NOIKBN367</a>, '
+                    'reviewed December 4, 2026. Test reports 1792299 and 7136144, internal photos 1792295 and 7136146.'),
+    'alberta-rate': ('Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510018301">Table 35-10-0183-01</a>, July 22, 2026. '
+                     'Alberta property crime, actual incidents and rates per 100,000 in 2000 and 2025, vectors v71825520 and v71825521. '
+                     '<a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>.'),
+    'peel-ports': ('The CAIDA UCSD <a href="https://www.caida.org/catalog/datasets/peeringdb/">PeeringDB Dataset</a>, TorIX (exchange 24), AS35998. '
+                   'Listed interface speed on November 1, 2018, November 1, 2020, May 1, 2023 and December 21, 2026.'),
     'blaine-switch': ('Canada Border Services Agency, <a href="https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv">border wait times</a>, '
                       'Canada-bound travellers at Peace Arch and Pacific Highway, December 18, 2026. '
                       '<a href="/borderpulse/data/observations.json">Saved reports</a>. ' + OGL_CANADA),
