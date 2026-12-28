@@ -7,6 +7,8 @@ removal or update complete until its affected registrations, documentation,
 generated files and deployed services agree.** Record any actual blocker precisely.
 This applies to installable tools as well as browser tools.
 
+Check the [first screen on tools and records](shared-layout.md#first-screen-on-tools-and-records) before publishing.
+
 ## Sources of truth
 
 | Concern | Maintained source | Derived output or verification |

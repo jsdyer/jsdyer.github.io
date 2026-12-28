@@ -9,6 +9,16 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def open_catalogue(page):
+    toggle = page.locator('cc-finder button[aria-controls="catalogue"]')
+    toggle.wait_for()
+    assert toggle.get_attribute("aria-expanded") == "false"
+    assert not page.locator('cc-finder input').is_visible()
+    assert page.locator("cc-finder").bounding_box()["height"] <= 45
+    toggle.click()
+    assert page.locator('cc-finder input').is_visible()
+
+
 def check_activities(page, seen, built):
     rows = json.loads((ROOT / "data/experiences.json").read_text())
     by_id = {row["id"]: row for row in rows}
@@ -31,6 +41,7 @@ def check_activities(page, seen, built):
     def verify(path, destinations, parent=None):
         seen.clear()
         page.goto(origin + path)
+        open_catalogue(page)
         group.wait_for()
         actual = group.locator("a").evaluate_all(
             "links => links.map(a => [a.getAttribute('href'), a.textContent, a.referrerPolicy])")
@@ -57,7 +68,7 @@ def check_activities(page, seen, built):
         # The preceding page's deferred stylesheet can arrive before navigation.
         # Require exactly one document and check every other request.
         assert seen.count(document) == 1, seen
-        assert all(p in (document, "/assets/tool-finder.js", "/assets/tool-finder.css")
+        assert all(p in (document, "/assets/tool-finder.js", "/assets/tool-finder.css", "/assets/tool-finder-index.js", "/assets/catalogue-marks.css")
                    or p.endswith((".svg", ".png", ".ico")) for p in seen), seen
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
 
@@ -75,8 +86,10 @@ def check_activities(page, seen, built):
     # ordered collection. No query or fragment is copied from the entry page.
     slug, _, keys = trails[0]
     page.goto(origin + by_id[keys[0]]["href"] + "?private#saved")
+    open_catalogue(page)
     group.locator("a").nth(1).press("Enter")
     page.wait_for_url(origin + by_id[keys[1]]["href"])
+    open_catalogue(page)
     group.locator("a.trail").press("Enter")
     page.wait_for_url(origin + "/explore/#" + slug)
     page.locator("#reset").wait_for()
@@ -94,6 +107,7 @@ def check_activities(page, seen, built):
     page.locator("#reset").wait_for()
     assert cards.evaluate_all("items => items.map(item => item.id)") == [row["id"] for row in children]
     page.goto(origin + home)
+    open_catalogue(page)
     group.wait_for()
     page.evaluate("location.hash='personal'")
     group.wait_for(state="hidden")
@@ -105,6 +119,7 @@ def check_activities(page, seen, built):
     verify(children[0]["href"] + "index.html", [by_id[k] for k in children[0]["related"]])
     for path in (home + "?saved=private", children[0]["href"] + "details/", children[0]["href"] + "?optout"):
         page.goto(origin + path)
+        open_catalogue(page)
         page.locator("cc-finder").wait_for()
         assert not group.is_visible()
 
@@ -136,6 +151,7 @@ def check(browser, built):
         for key, (label, href) in examples.items():
             seen.clear()
             page.goto(origin + key + "/")
+            open_catalogue(page)
             link.wait_for()
             assert link.inner_text() == label
             assert link.get_attribute("href") == href
@@ -151,10 +167,10 @@ def check(browser, built):
             assert link.count() == 0
     for path in ("missionmedia/?q=mars", "missionmedia/#saved", "bankrates/"):
         page.goto(origin + path)
+        open_catalogue(page)
         page.locator("cc-finder").wait_for()
         assert not link.is_visible() and page.url == origin + path
-    # Long tool titles can wrap, but leave the site name intact on both sides
-    # of the breakpoint where the search box moves beside the breadcrumb.
+    # Even long tool titles keep the breadcrumb and directory button in one row.
     page.goto(origin + "processinghistory/#permit-volume")
     brand = page.locator('cc-finder nav a[href="/"]')
     brand.wait_for()

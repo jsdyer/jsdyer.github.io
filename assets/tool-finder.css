@@ -5,8 +5,8 @@
 }
 :host([hidden]),[hidden]{display:none!important}
 *{box-sizing:border-box}
-nav{max-width:1200px;margin:auto;padding:7px clamp(12px,3vw,32px);display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
-nav>div:first-child{display:flex;align-items:baseline;gap:10px;flex:1 1 15rem;min-width:0}
+nav{max-width:1200px;margin:auto;padding:0 clamp(10px,3vw,32px);display:flex;align-items:center;gap:0 12px;flex-wrap:wrap}
+nav>div:first-child{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0}
 nav>div:first-child a{padding:6px 0;font-weight:750;text-underline-offset:3px}
 nav>div:first-child a:first-child{flex-shrink:0;text-decoration:none;color:#146458}
 nav>div:first-child span{color:#748885}
@@ -29,7 +29,7 @@ li+li{border-top:1px solid #e3ebe9}
 #matches span{display:block;font-size:13px;font-weight:450;color:#45605b}
 #matches>a{color:#116557;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 #matches a:hover,#matches a:focus{background:#e4f4ec}
-@media(max-width:620px){nav{gap:2px;padding-block:4px 8px}nav>div:first-child,[role=search]{flex-basis:100%;max-width:none}}
+
 @media print{:host{display:none!important}}
 nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margin-right:.38rem}
 .finder-preview{position:absolute;left:9px;top:9px;width:24px;height:24px;pointer-events:none}
@@ -47,9 +47,23 @@ nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margi
   .activities a.trail{padding-inline:4px}
 }
 nav .related{font-size:.9em;font-weight:650;padding:8px 0;color:#146458;text-underline-offset:3px}
-@media(max-width:720px){
-  nav:has(.related){column-gap:9px;row-gap:2px}
-  nav:has(.related)>div:first-child{flex-basis:100%}
-  nav:has(.related) [role=search]{flex:1 1 9.5rem;min-width:0;max-width:none}
-  nav:has(.related) #matches{left:0;right:auto;width:min(94vw - 10px,100% + 112px)}
+
+/* Only the breadcrumb and one directory button occupy the first row. */
+nav>div:first-child a:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav>button{display:flex;align-items:center;gap:8px;border:0;background:transparent;cursor:pointer;
+  color:#07594f;font:700 14px/1.25 system-ui,sans-serif;min-height:43px;padding:5px 3px}
+nav>button::before{content:'';width:10px;height:10px;border:2px solid currentColor;border-radius:50%}
+nav>button::after{content:'';width:6px;height:2px;position:absolute;transform:translate(11px,6px) rotate(45deg);background:currentColor}
+nav>button:hover,nav>button[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
+nav>button[aria-expanded=true]::before{border:0;width:14px;height:2px;background:currentColor;transform:rotate(-45deg)}
+nav>button[aria-expanded=true]::after{width:14px;transform:rotate(45deg)}
+#catalogue{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  min-width:0;gap:5px 20px;padding:7px 0 12px;border-top:1px solid #d6e2df}
+#catalogue [role=search]{min-width:0;flex:1 1 100%;max-width:none}
+#catalogue .activities{order:0}
+@media(max-width:540px){
+  nav{gap:0 8px;font-size:14px}
+  nav>div:first-child{gap:5px}
+  nav>div:first-child img{width:19px;height:19px;margin-right:4px}
+  small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

@@ -102,13 +102,22 @@
   input.spellcheck = false;
   input.enterKeyHint = 'go';
   search.append(input);
-  bar.append(trail,search);
+  // The tool's own search should be the first visible input. Only expand
+  // the site search when someone asks to leave this tool.
+  const toggle = node('button','All tools');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls','catalogue');
+  toggle.setAttribute('aria-expanded','false');
+  const drawer = node('div');
+  drawer.id = 'catalogue';
+  drawer.hidden = true;
+  bar.append(trail,toggle,drawer);
   // Only a catalogue identifier leaves the page, even on a personal result.
   if (count && Object.hasOwn(picks, section)) {
     const directory = '/connections/#tool=' + section;
     const more = link('Related tools →', directory);
     more.className = 'related';
-    bar.append(more);
+    drawer.append(more);
     const footer = document.querySelector('cc-links')?.shadowRoot?.querySelector('nav');
     if (footer && !document.querySelector('[data-no-coolcode-discovery]')) {
       const next = node('section');
@@ -141,7 +150,7 @@
     const example = node('div');
     example.className = 'canada';
     example.append(node('strong','Explore Canada'), ' · ', link(label,href));
-    bar.append(example);
+    drawer.append(example);
     homeOnly(example);
   }
   if (!document.querySelector('[data-no-coolcode-discovery]')) {
@@ -182,23 +191,36 @@
         more.setAttribute('aria-label',label + ' in ' + name);
         group.append(more);
       } else group.append(link('Explore all →','/explore/'));
-      bar.append(group);
+      drawer.append(group);
       if (!here) homeOnly(group);
     }
   }
+  // Keep cross-links above the suggestion popup so all can be reached.
+  drawer.append(search);
+  function expand(show) {
+    drawer.hidden = !show;
+    toggle.setAttribute('aria-expanded', String(show));
+    if (show) input.focus({preventScroll:true});
+    else toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener('click', () => expand(drawer.hidden));
+  bar.addEventListener('keydown', event => {
+    // The searchbox gets the first Escape to dismiss the suggestions.
+    if (event.key === 'Escape' && !event.defaultPrevented && !drawer.hidden) {
+      event.preventDefault();
+      expand(false);
+    }
+  });
   root.append(css,bar);
   const strip = document.querySelector('cc-discovery');
   const slot = document.querySelector('[data-coolcode-header]');
   const body = document.body;
   const main = document.querySelector('main');
-  // These open with a working example and put the fact slot below it.
-  // Keep the search bar at the top, including on a shared answer.
-  const exampleFirst = slot && ['eclipseatlas','paperchequetrail','pantryprices','charttimemachine',
-    'parkvisits','ballparkdiary','cityglow','foodlabledger'].includes(section);
+  // A discovery slot can be much further down the document. Keep the
+  // breadcrumb and directory control at the entry point on tool pages.
   if (slot?.id === 'quiz-facts' && main) main.before(host);
-  else if (exampleFirst) body.prepend(host);
-  else if (strip) strip.before(host);
-  else if (slot) slot.prepend(host);
+  else if (strip && !ids.includes(section)) strip.before(host);
+  else if (slot && !ids.includes(section)) slot.prepend(host);
   else if (main && getComputedStyle(body).display.includes('grid')) main.prepend(host);
   else {
     const first = [...body.children].find(el => !el.matches('script,style,link,noscript,template,[hidden],a[href^="#"],.skip,.skip-link'));

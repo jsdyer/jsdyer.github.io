@@ -57,6 +57,15 @@
     root.append(css);
     return host;
   }
+  // Keep the working surface first, including when landing directly on a record.
+  // A page can opt into an earlier position immediately after its primary result.
+  function afterResult(panel) {
+    const slot = document.querySelector('[data-coolcode-after-result]');
+    if (slot) { slot.append(panel); return; }
+    const before = body.querySelector(':scope > cc-links');
+    if (before) before.before(panel);
+    else body.append(panel);
+  }
   const heading = document.querySelector('h1');
   if (branded && heading && atRoot
       && !heading.querySelector('img,svg,[aria-hidden=true]')) {
@@ -73,13 +82,12 @@
     heading.prepend(mark);
   }
   if (isTool && heading && settings.notice && !document.querySelector('[data-coolcode-commitments]')) {
-    const intro = heading.nextElementSibling;
     const holder = panel('cc-notice');
     const notice = element('small');
     notice.setAttribute('data-coolcode-commitments', '');
     notice.append(settings.notice.text + ' · ', link(settings.notice));
     holder.shadowRoot.append(notice);
-    (intro?.tagName === 'P' ? intro : heading).after(holder);
+    afterResult(holder);
   }
   // Only the landing page represents the whole tool. A record can have its own dates.
   const dated = settings.dates[tools.indexOf(tool)];
@@ -102,10 +110,7 @@
       stamp.className = 'updated';
       stamp.title = 'Recorded in the CoolCode catalogue. See code changes and all source dates.';
       holder.shadowRoot.append(stamp);
-      if (!holder.isConnected) {
-        const intro = heading.nextElementSibling;
-        (document.querySelector('[data-coolcode-commitments]') || (intro?.tagName === 'P' ? intro : heading)).after(holder);
-      }
+      if (!holder.isConnected) afterResult(holder);
     }
   }
   // Offer a concrete starting point on an unconfigured tool. A restrictive
@@ -143,7 +148,7 @@
           box.append(link({href:'/facts/questions/',label:'Browse all questions →'}));
           holder.shadowRoot.prepend(box);
         }
-        if (!holder.isConnected && (choices.length || holder.shadowRoot.querySelector('details'))) heading.after(holder);
+        if (!holder.isConnected && (choices.length || holder.shadowRoot.querySelector('details'))) afterResult(holder);
         if (!choices.length) return;
         const box = element('div');
         box.className = 'examples';
@@ -343,7 +348,8 @@
   const slot = document.querySelector('[data-coolcode-header]');
   const mast = !isTool && body.querySelector(':scope > header');
   const main = document.querySelector('main');
-  if (slot) slot.append(top);
+  if (isTool && !slot) afterResult(top);
+  else if (slot) slot.append(top);
   else if (mast) mast.after(top);
   else if (getComputedStyle(body).display.includes('grid') && main) main.prepend(top);
   else {

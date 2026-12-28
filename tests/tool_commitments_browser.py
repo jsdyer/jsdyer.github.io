@@ -69,6 +69,11 @@ def check_tool_commitments(browser, built):
         assert "/metrics/bridge.html" not in requests
         assert not any("sentry.io" in request for request in requests)
         if path.startswith("/bankrates/"):
+            assert page.evaluate("""() => {
+                const y = selector => document.querySelector(selector).getBoundingClientRect().top;
+                return y('cc-finder') < y('button') && y('button') < y('cc-notice')
+                    && y('button') < y('cc-discovery');
+            }""")
             date_link = page.locator('cc-notice a[href="/updates/#bankrates"]')
             if path == "/bankrates/":
                 assert date_link.is_visible()
@@ -149,6 +154,11 @@ def check_tool_commitments(browser, built):
     assert not page.locator("h1 img").count()
     finder = page.locator("cc-finder")
     assert finder.locator('a[href="/surplus-crown/"]').is_visible()
+    toggle = finder.locator('button[aria-controls="catalogue"]')
+    assert not finder.locator("input").is_visible()
+    assert finder.bounding_box()["height"] <= 45
+    toggle.press("Enter")
+    assert finder.locator("input").evaluate("el => el.matches(':focus')")
     assert finder.locator('a[href="/connections/#tool=surplus-crown"]').is_visible()
     cards = page.locator('cc-links .next-tools div + div a')
     assert 1 <= cards.count() <= 3
@@ -201,6 +211,10 @@ def check_tool_commitments(browser, built):
     assert hit.get_attribute("href").endswith("/anycastcompass/")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert requests.count("/assets/tool-finder-index.js") == 1
+    query.press("Escape")
+    query.press("Escape")
+    assert toggle.get_attribute("aria-expanded") == "false"
+    assert toggle.evaluate("b => b.matches(':focus')")
     page.goto("https://coolcode.ca/surplus-crown/custom/")
     assert page.locator('link[rel=icon]').get_attribute("href") == "own.svg"
     page.goto("https://coolcode.ca/granttrail/")

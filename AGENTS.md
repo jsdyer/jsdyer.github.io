@@ -25,6 +25,11 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   command. Check the installed version before recommending a reinstall when
   possible. Registry updates arrive automatically. Never assume that a published
   runtime change has already been installed on the VPS.
+- On both tool homes and individual records, show the primary action or answer
+  on the first phone screen. Keep the field, button and result together. Move
+  optional settings, guides and recommendations below them. Preserve working
+  links and expose selected filters. Keep dates, safety and privacy limits by
+  the relevant result. Check 320 px, 390 × 844 and desktop with the toolbar.
 - Keep individual tools visually distinct. Review neighbouring tools before choosing a
   palette and layout. The cream and green starter, plain white panels and light grey
   dashboards are already common. Where appropriate use richer daytime colours,

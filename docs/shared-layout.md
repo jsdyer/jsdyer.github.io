@@ -1,13 +1,44 @@
 # Change the shared CoolCode header and footer
 
+## First screen on tools and records
+
+Design for a visitor arriving directly from a search result, a saved link or the
+toolbar. Lead with one short question and a useful answer or a clearly labelled
+control. Keep the input, action and first result together. Preserve each tool's
+visual identity.
+
+- A lookup starts with one field. Offer an example as a shortcut. Show a useful
+  empty state with the relevant coverage limits and a way to clear the filters.
+- A calculator asks for the minimum inputs required for an honest result. Start
+  with labelled editable values when useful. Reuse the entered values if the
+  visitor opens detailed options.
+- A record shows the selected item, geography, date and answer before editorial
+  material. Offer a local filter or a short route to another record. Keep links
+  to evidence, the full tool, downloads and comparisons.
+- Keep source dates, safety limits and input sharing warnings with the relevant
+  action or answer. Use disclosures for secondary settings. Reveal active ones
+  on a shared URL. Preserve query strings, hashes, keyboard navigation, retained
+  data and analytics identities. An edit or filter change is not a pageview.
+- Check a fresh visit at 320 and 390 pixels wide and on desktop with the shared
+  toolbar loaded. Try a real query or edit, then a record URL, a saved selection
+  and a keyboard-only return. At 390 × 844 the primary action or answer should
+  fit without scrolling. Verify that a result is understandable without reading
+  the guide. Never prefill personal data or presume a safety outcome.
+
 ## Search on public pages
 
-Give every public HTML page that someone can open directly one shared search bar.
-This includes directories, individual records, source notes, guides, maps and quizzes.
-On tool subpages the tool name links home. Focusing search offers suggestions.
-Keep ordinary navigation links usable without JavaScript.
+Keep one shared directory control on every public page someone can open directly.
+The compact toolbar links to CoolCode and the tool home. **All tools** expands
+catalogue search, related tools and any activity or trail links. Focus moves to
+the search field. Escape dismisses suggestions, then closes the panel and returns
+to the button. The main catalogue keeps its own search field.
 
-Eclipse Atlas, Pantry Prices, Paper Cheque Trail, Chart Time Machine, Park Visits, Ballpark Diary, City Glow and Food Lab Ledger place their first activity above the optional facts. The shared finder stays at the top. Quiz Night also puts facts below the game. Its search bar stays immediately above the quiz. To review a similar change, place the header slot below the activity, check its ID in templates/tool-finder.js and test at 320 pixels with tool-metrics.js loaded and measurement opted out. Check both the plain address and the related question link.
+The default tool layout places shared examples, catalogue update notes and
+discovery after the tool content. An optional empty element with
+`data-coolcode-after-result` can receive these panels immediately after the
+primary result. Existing `data-coolcode-header` slots still place the discovery
+strip where the tool intended. Neither slot moves the directory control.
+Keep ordinary navigation links usable without JavaScript.
 
 The shared tool-metrics.js and tool-layout.js loaders already supply search.
 A page counter alone does not. For a standalone template that needs only navigation,
@@ -80,7 +111,7 @@ Verify the answer at phone width and follow the evidence back to the original.
 
 ## Suggest a related tool
 
-The first card on a public tool page asks a question about one other tool.
+The discovery card after the tool asks a question about one other tool.
 **Shuffle** shows three facts in succession before returning to the question.
 Dismissal lasts for this page only. There is no timer or separate banner.
 When the question appears, existing story and comparison links move to the
@@ -157,7 +188,7 @@ under the production origin offline. The normal local preview omits the strip.
 ## Find a tool or return to its homepage
 
 The top bar links to the current section or tool, even on a saved query or
-nested record. Focusing an empty box shows five suggestions immediately. Tool pages use subject groups, shared topics, category and words from catalogue listings. Smaller collections and uncommon words carry more weight. Update RELATED and the readership picks in scripts/tool_finder.py when reviewing suggestions. No live traffic counts or personal history enter the ranking. Typing searches the public catalogue, examples,
+nested record. Opening All tools with an empty box shows five suggestions immediately. Tool pages use subject groups, shared topics, category and words from catalogue listings. Smaller collections and uncommon words carry more weight. Update RELATED and the readership picks in scripts/tool_finder.py when reviewing suggestions. No live traffic counts or personal history enter the ranking. Typing searches the public catalogue, examples,
 topics, facts and selected articles locally. Enter opens the first match.
 Arrow keys move among links and Escape closes the results. The browser loads
 one shared index on focus and sends no search text. Installable tools link

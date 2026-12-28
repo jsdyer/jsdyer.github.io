@@ -11,6 +11,8 @@ The [original homepage](original-homepage.md) uses `data/featured.json` for its 
 Use four distinct browser tool IDs in each lineup. Fixed mode displays `a`. In `ab` mode each browser tab receives
 one of the two lineups for its session. Set a fresh experiment ID when changing the lineups to keep results interpretable.
 
+Check the [first screen on tools and records](shared-layout.md#first-screen-on-tools-and-records) before publishing.
+
 ## Design for a return visit
 
 Choose a question someone can explore years from now. Lead with the comparison,
