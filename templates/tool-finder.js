@@ -107,10 +107,13 @@
   const toggle = node('button','All tools');
   toggle.type = 'button';
   toggle.setAttribute('aria-controls','catalogue');
-  toggle.setAttribute('aria-expanded','false');
+  // On a missing page the directory itself is the primary task. Keep
+  // it visible without stealing keyboard focus or opening the keyboard.
+  const missing = document.body.hasAttribute('data-coolcode-missing');
+  toggle.setAttribute('aria-expanded', String(missing));
   const drawer = node('div');
   drawer.id = 'catalogue';
-  drawer.hidden = true;
+  drawer.hidden = !missing;
   bar.append(trail,toggle,drawer);
   // Only a catalogue identifier leaves the page, even on a personal result.
   if (count && Object.hasOwn(picks, section)) {

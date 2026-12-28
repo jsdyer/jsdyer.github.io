@@ -32,6 +32,8 @@ The compact toolbar links to CoolCode and the tool home. **All tools** expands
 catalogue search, related tools and any activity or trail links. Focus moves to
 the search field. Escape dismisses suggestions, then closes the panel and returns
 to the button. The main catalogue keeps its own search field.
+On the 404 page, keep the finder open where available so visitors can recover
+from an outdated link. Do not autofocus it on arrival.
 
 The default tool layout places shared examples, catalogue update notes and
 discovery after the tool content. An optional empty element with

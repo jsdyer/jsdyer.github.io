@@ -769,6 +769,13 @@ def check_missing_pages(browser, built):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if path == "/facts/missing":
                 assert page.locator("cc-finder input").is_visible()
+                toggle = page.locator('cc-finder button[aria-controls="catalogue"]')
+                assert toggle.get_attribute("aria-expanded") == "true"
+                assert not page.locator("cc-finder input").evaluate("e => e.matches(':focus')")
+                toggle.click()
+                assert not page.locator("cc-finder input").is_visible()
+                toggle.click()
+                assert page.locator("cc-finder input").is_visible()
             assert not unexpected, unexpected
     finally:
         context.close()
