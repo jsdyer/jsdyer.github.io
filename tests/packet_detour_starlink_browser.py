@@ -7,6 +7,9 @@ def check_starlink(browser, base):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base + '/packet-detour/')
+    assert page.locator('#terminal-text').bounding_box()['y'] < 340
+    assert page.locator('#terminal-form button[type=submit]').bounding_box()['y'] < 520
+    assert not page.locator('.command').first.is_visible()
     assert 'K-root answered at hop 13' in page.inner_text('#reading')
     assert page.inner_text('#silent') == '4'
     assert page.locator('#hop-table thead th:visible').count() == 3
@@ -14,7 +17,7 @@ def check_starlink(browser, base):
     assert page.locator('.command code').all_inner_texts() == [
         'tracert -d 193.0.14.129', 'traceroute -n 193.0.14.129']
     page.fill('#terminal-text', 'tracert -d 193.0.14.129')
-    page.locator('#terminal-form button').click()
+    page.locator('#terminal-form button[type=submit]').click()
     assert 'numbered lines' in page.inner_text('#terminal-error')
     page.locator('.worked summary').click()
     page.locator('#try-trace').click()
@@ -22,16 +25,22 @@ def check_starlink(browser, base):
     assert page.input_value('#terminal-text').startswith('tracert')
     assert page.locator('#personal-comparison').is_hidden()
     page.fill('#terminal-text', '1 * * *\n2 193.0.14.129 14 ms 11 ms 12 ms')
-    page.locator('#terminal-form button').click()
+    page.locator('#terminal-form button[type=submit]').click()
     assert page.locator('#comparison-times li').count() == 6
     assert '12 ms' in page.inner_text('.own-time')
     assert '193.0.14.129' not in page.url
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.fill('#terminal-text', '1 192.0.2.1 4 ms\n2 * * *')
-    page.locator('#terminal-form button').click()
+    page.locator('#terminal-form button[type=submit]').click()
     assert page.locator('#personal-comparison').is_hidden()
     assert page.inner_text('#final-rtt') == 'Unknown'
     assert 'cannot confirm' in page.inner_text('#reading')
+    page.locator('#terminal-text').evaluate('''el => {
+        el.value = '1 192.0.2.1 4 ms'
+        el.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}))
+    }''')
+    assert page.inner_text('#final-rtt') == '4 ms'
+    assert '192.0.2.1' not in page.url
     page.get_by_role('link', name='Compare Canadian Starlink routes to K-root').click()
     download = page.get_by_role('link', name='Download the aggregate observations (JSON)')
     window_data = page.request.get(download.evaluate('(a) => a.href')).json()['windows']
@@ -55,6 +64,8 @@ def check_starlink(browser, base):
     assert visible.get_attribute('data-evidence') == group['evidence']
     page.get_by_role('button', name='Clear filters').click()
     assert visible.count() == total_groups and '?' not in page.url
+    assert page.locator('.windows a').count() == len(window_data)
+    page.locator('summary', has_text='Probe counts and network breakdown').click()
     page.get_by_role('link', name=f'Inspect the {day["day"]} groups').click()
     assert page.get_by_label('Date (UTC)', exact=True).input_value() == day['day']
     assert page.get_by_label('Outside network', exact=True).input_value()

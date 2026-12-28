@@ -10,22 +10,18 @@
   <meta property="og:description" content="Read the original traceroutes from Vancouver, Saskatoon, Winnipeg, Toronto and Montréal and compare their destination timings.">
   <meta property="og:url" content="https://coolcode.ca/packet-detour/canadian-k-root-routes/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../packet.css?v=20261202">
+  <link rel="stylesheet" href="../packet.css?v=20261228">
 </head>
 <body>
   <a class="skip" href="#results">Skip to measurements</a>
   <header>
     <nav class="wrap" aria-label="Project links"><a class="brand" href="/">CoolCode.ca</a><a href="../">Packet Detour</a></nav>
     <div class="wrap hero"><h1>Five Canadian routes to K-root</h1>
-      <p>On October 1, 2025, five RIPE Atlas probes traced a route to the same IPv4 address, 193.0.14.129. The Saskatoon probe received a reply in under a millisecond. The Vancouver probe recorded a median round trip of 71.298 ms.</p>
+      <p>One address, five round trips. Saskatoon took 0.571 ms and Vancouver took 71.298 ms.</p>
     </div>
   </header>
-  <main id="results" class="wrap route-study">
-    <h2>Why did the same address answer so much faster in Saskatoon?</h2>
-    <p>K-root is a DNS service with servers in many places sharing one address. Compare <a href="../?probe=7128">Saskatoon’s five hops</a> with <a href="../?probe=6493">Vancouver’s thirteen</a>. The timings show how quickly each device got a reply. They cannot identify the exact server or explain the whole delay.</p>
-    <p><a href="../#terminal">Run the same destination from your computer</a>. Paste the output to put your time beside these five recordings.</p>
-    <h2>What each probe measured</h2>
-    <p>Open a city to inspect its hops, or open the original result to see the responses RIPE Atlas recorded. All five traces began within the same half hour.</p>
+  <main id="results" class="wrap route-study five-cities">
+    <h2>Open a city to see its hops</h2>
     <div class="table-scroll" role="region" aria-label="Canadian route comparison" tabindex="0">
       <table>
         <caption>K-root IPv4 traceroutes on October 1, 2025, UTC</caption>
@@ -41,6 +37,10 @@
         </tbody>
       </table>
     </div>
+    <p>The probe links open the original RIPE Atlas replies. All five traces started within half an hour.</p>
+    <h2>Why did the same address answer so much faster in Saskatoon?</h2>
+    <p>K-root is a DNS service with servers in many places sharing one address. Compare <a href="../?probe=7128">Saskatoon’s five hops</a> with <a href="../?probe=6493">Vancouver’s thirteen</a>. The timings show how quickly each device got a reply. They cannot identify the exact server or explain the whole delay.</p>
+    <p><a href="../#terminal">Run the same destination from your computer</a>. Paste the output to put your time beside these five recordings.</p>
     <h2>How the same address can have different timings</h2>
     <p>K-root uses anycast. Multiple sites announce the same address, and the network’s routing decisions determine where traffic goes. The destination address alone cannot tell us which physical instance answered. These five observations describe the particular probes and their networks during this half hour.</p>
     <p>Each Vancouver destination reply took about 71 ms. The three Toronto replies were more spread out, from 53.403 to 88.164 ms. Their middle value, 63.138 ms, is the number in the table. A traceroute reply measures network round-trip time. A DNS lookup also includes the time spent answering the query.</p>

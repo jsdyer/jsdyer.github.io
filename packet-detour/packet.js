@@ -215,6 +215,12 @@ function render(title, source, hops, destination = false, annotated = false) {
   byId("hops").replaceChildren(rows);
 }
 
+function focusReading() {
+  const title = byId("route-title");
+  title.focus({preventScroll:true});
+  title.closest(".summary-card").scrollIntoView({block:"nearest"});
+}
+
 function selectMeasurement(index) {
   const measurement=measuredRoutes[index];
   const hops=atlasHops(measurement);
@@ -249,7 +255,7 @@ for (const [i,measurement] of measuredRoutes.entries()) {
     url.searchParams.set("probe", String(measurement.probe));
     url.hash = "";
     history.replaceState(null, "", url);
-    if (matchMedia("(max-width:720px)").matches) byId("route-title").focus();
+    if (matchMedia("(max-width:720px)").matches) focusReading();
   });
   byId('samples').append(button);measuredButtons.push(button);
 }
@@ -270,7 +276,7 @@ byId("note-form").addEventListener("submit", event => {
   clearRecordedSelection();
   render("Your annotated route", "Local notes", hops, false, true);
   byId("notice").textContent = "Analyzed " + hops.length + (hops.length === 1 ? " hop." : " hops.");
-  byId("route-title").focus();
+  focusReading();
 });
 
 function clearRecordedSelection() {
@@ -282,6 +288,18 @@ function clearRecordedSelection() {
     history.replaceState(null, "", url);
   }
 }
+
+const terminal = byId("terminal-text");
+terminal.addEventListener("input", event => {
+  terminal.removeAttribute("aria-invalid");
+  byId("terminal-error").textContent = "";
+  // Only an explicit paste of a complete, readable trace can skip submit.
+  if (event.inputType !== "insertFromPaste" || !terminal.value.trim()) return;
+  let hops;
+  try { hops = parseTerminalTrace(terminal.value); }
+  catch { return; } // Keep partial text editable.
+  showTrace(hops, false);
+});
 
 byId("terminal-form").addEventListener("submit", event => {
   event.preventDefault();
@@ -344,7 +362,7 @@ function showTrace(hops, example) {
   error.textContent = "";
   notes.removeAttribute("aria-invalid");
   byId("notice").textContent = example ? "Showing illustrative timings." : "Read " + hops.length + " hops from the pasted trace.";
-  byId("route-title").focus();
+  focusReading();
 }
 
 byId("try-trace").onclick = () => showTrace(parseTerminalTrace(byId("example-trace").textContent), true);
@@ -372,6 +390,18 @@ for (const command of document.querySelectorAll(".command")) {
   command.append(button);
 }
 
+// Old command links also work when opened directly or selected again.
+function revealCommand() {
+  byId("commands").open = true;
+}
+if (location.hash === "#terminal") revealCommand();
+for (const link of document.querySelectorAll('a[href="#terminal"]')) {
+  link.addEventListener("click", revealCommand);
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#terminal") revealCommand();
+});
 const requestedProbe = new URLSearchParams(window.location.search).get("probe");
 const initialRoute = measuredRoutes.findIndex(route => String(route.probe) === requestedProbe);
+if (initialRoute >= 0) byId("notebook").classList.add("record-first");
 selectMeasurement(initialRoute < 0 ? 0 : initialRoute);

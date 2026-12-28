@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://coolcode.ca/packet-detour/canadian-starlink-routes/">
   <meta property="og:description" content="See which networks replied after Starlink in archived RIPE Atlas traces and how often K-root returned a timed reply.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../packet.css?v=starlink1">
+  <link rel="stylesheet" href="../packet.css?v=20261228">
   <script src="filter.js" defer></script>
 </head>
 <body>
@@ -18,16 +18,18 @@
   <header>
     <nav class="wrap" aria-label="Project links"><a class="brand" href="/">CoolCode.ca</a><a href="../">Packet Detour</a></nav>
     <div class="wrap hero"><h1>Canadian Starlink routes to K-root</h1>
-      <p>Which network first replied outside Starlink, and did K-root answer? Compare four-hour windows from public RIPE Atlas probes listed in Canada on Starlink’s network, AS14593.</p>
+      <p>Archived tests from Canadian Starlink probes · <a href="#outside">Filter by date or network ↓</a></p>
     </div>
   </header>
   <main id="comparison" class="wrap route-study starlink-study">
-    <h2>Where did the traffic go after Starlink?</h2>
-    <p>A traceroute asks routers along a path to reply. Here every test headed toward K-root, a DNS service. The first table shows how often the destination answered and how long replies took in milliseconds. Smaller times mean faster replies.</p>
-    <p>Next, look for the first reply we could associate with another network. Each network has a number, called an ASN. Starlink is AS14593. If intermediate routers stayed silent, the first network we can identify may be several hops beyond the handoff.</p>
-    <h2>Compare the same four hours</h2>
-    <p>Each window covers 08:00 to 12:00 UTC. All traces used IPv4 and the same K-root destination, <code>193.0.14.129</code>. A probe can contribute several traces.</p>
+    <h2>How quickly did K-root reply?</h2>
+    <p>RIPE Atlas · 08:00–12:00 UTC · Median round trip</p>
 <!-- summary results -->
+<div class="windows">
+<a href="?day=2026-11-23#outside"><time datetime="2026-11-23">2026-11-23</time><strong>25.662 ms</strong>96 of 96 traces timed</a>
+<a href="?day=2026-11-30#outside"><time datetime="2026-11-30">2026-11-30</time><strong>25.539 ms</strong>95 of 96 traces timed</a>
+</div>
+<details><summary>Probe counts and network breakdown</summary>
 <div class="table-scroll" role="region" aria-label="Daily comparison" tabindex="0"><table>
 <caption>Probe participation and K-root round-trip time by date</caption>
 <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Eligible probes</th><th scope="col">Probes with traces</th><th scope="col">Traces</th><th scope="col">Traces with timed destination replies</th><th scope="col">Median destination RTT (ms)</th></tr></thead>
@@ -42,9 +44,9 @@
 <li>On 2026-11-23, 296 listed hops mapped to one ASN, 70 had no ordinary reply address and 348 had replies without one identifiable origin.</li>
 <li>On 2026-11-30, 286 listed hops mapped to one ASN, 40 had no ordinary reply address and 336 had replies without one identifiable origin.</li>
 </ul></details>
+</details>
 <!-- /summary results -->
-    <h2 id="outside">First identifiable outside network</h2>
-    <p>Read down each traceroute until a hop’s responding addresses can all be assigned to one network other than AS14593. The evidence column describes what appeared before that hop.</p>
+    <h2 id="outside">Filter the recorded routes</h2>
     <form id="route-filters" hidden aria-label="Filter archived traceroutes">
       <label><span id="day-label">Date (UTC)</span><select aria-labelledby="day-label" name="day"><option value="">All windows</option></select></label>
       <label><span id="network-label">Outside network</span><select aria-labelledby="network-label" name="network"><option value="">All networks</option></select></label>
@@ -69,6 +71,12 @@
         </tbody>
       </table>
     </div>
+    <h2>Where did the traffic go after Starlink?</h2>
+    <p>A traceroute asks routers along a path to reply. Here every test headed toward K-root, a DNS service. The first table shows how often the destination answered and how long replies took in milliseconds. Smaller times mean faster replies.</p>
+    <p>Next, look for the first reply we could associate with another network. Each network has a number, called an ASN. Starlink is AS14593. If intermediate routers stayed silent, the first network we can identify may be several hops beyond the handoff.</p>
+    <p>All traces used IPv4 and the same K-root destination, <code>193.0.14.129</code>. A probe can contribute several traces.</p>
+    <p>Read down each traceroute until a hop’s responding addresses can all be assigned to one network other than AS14593. The evidence column describes what appeared before that hop.</p>
+
     <p class="legend">¹ Number of traces with at least one timed reply from the K-root address. ² Within each such trace, take the median of its destination reply times. The table shows the median of those per-trace values. A dash means no destination timing. A probe may appear in several groups.</p>
     <h2>What counts as evidence?</h2>
     <dl class="evidence-key">

@@ -2,6 +2,8 @@
 
 [Open the route notebook](https://coolcode.ca/packet-detour/) to compare five Canadian city anchors, explore archived Canadian Starlink routes, paste Linux/macOS traceroute or Windows tracert output, or enter your own annotated hops. The five-city measurements target K-root on October 1, 2025 UTC. The Starlink page compares two four-hour windows in November 2026.
 
+Paste a trace to see the hop count, missing replies and final timing. Pasting a readable result opens the summary automatically. If you type or edit, choose **Read traceroute**. **Try example** leaves the text box alone. **Run my own trace** opens the original instructions. A shared probe opens its own result first on a phone. The two route studies put city timings and dated results first, with the full comparisons and their source links available below.
+
 <!-- coolcode:guide -->
 Keep the Vancouver reading and choose Saskatoon to compare two traces. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Try the distance check to see whether a Japan label fits a real Canadian reply time. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied.
 <!-- /coolcode:guide -->

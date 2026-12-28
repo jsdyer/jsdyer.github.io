@@ -105,7 +105,7 @@ def check_protocols(browser, url):
         assert page.locator('#final-rtt').inner_text() == '0.571 ms'
         assert 'probe=7128' in page.url
         page.locator('#terminal-text').fill(' 1   <1 ms   <1 ms   <1 ms   router [192.0.2.1]\n 2   *   *   *   Request timed out.\n 3   9 ms   8 ms   13 ms   192.0.2.9')
-        page.locator('#terminal-form button').click()
+        page.locator('#terminal-form button[type=submit]').click()
         assert page.locator('#route-title').inner_text() == 'Your terminal traceroute'
         assert page.locator('#hops tr').first.locator('td').last.inner_text() == '≤1'
         assert page.locator('#final-rtt').inner_text() == '9 ms'
@@ -114,7 +114,7 @@ def check_protocols(browser, url):
         page.locator('#note-form button').click()
         assert page.locator('#hops tr').first.locator('td').last.inner_text() == '≤1'
         page.locator('#terminal-text').fill('invalid')
-        page.locator('#terminal-form button').click()
+        page.locator('#terminal-form button[type=submit]').click()
         assert page.locator('#terminal-error').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     finally:

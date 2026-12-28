@@ -16,10 +16,13 @@ def time_cell(window):
 
 
 def render(snapshot, page):
-    summary_rows, group_rows, coverage = [], [], []
+    summary_rows, group_rows, coverage, highlights = [], [], [], []
     counts = Counter()
     for window in snapshot['windows']:
         day = date.fromisoformat(window['day']).isoformat()
+        timing = time_cell(window) + ' ms' if window['median_rtt_ms'] is not None else 'No timed replies'
+        highlights.append(f'<a href="?day={day}#outside"><time datetime="{day}">{day}</time>'
+                          f'<strong>{timing}</strong>{window["timed_destinations"]} of {window["traces"]} traces timed</a>')
         summary_rows.append(f'<tr><th scope="row">{day}</th><td>{window["eligible_probes"]}</td><td>{window["probes"]}</td>'
                             f'<td>{window["traces"]}</td><td>{window["timed_destinations"]}</td><td>{time_cell(window)}</td></tr>')
         hops = window['hops']
@@ -33,7 +36,9 @@ def render(snapshot, page):
             group_rows.append(f'<tr data-day="{day}" data-network="{asn or "unknown"}" data-evidence="{code}" data-traces="{row["traces"]}">'
                               f'<th scope="row">{day}</th><td>{name}</td><td>{CATEGORIES[code]}</td><td>{row["traces"]}</td>'
                               f'<td>{row["probes"]}</td><td>{row["timed_destinations"]}</td><td>{time_cell(row)}</td></tr>')
-    summary = ['<div class="table-scroll" role="region" aria-label="Daily comparison" tabindex="0"><table>',
+    summary = ['<div class="windows">', *highlights, '</div>',
+               '<details><summary>Probe counts and network breakdown</summary>',
+               '<div class="table-scroll" role="region" aria-label="Daily comparison" tabindex="0"><table>',
                '<caption>Probe participation and K-root round-trip time by date</caption>',
                '<thead><tr><th scope="col">Date (UTC)</th><th scope="col">Eligible probes</th><th scope="col">Probes with traces</th><th scope="col">Traces</th><th scope="col">Traces with timed destination replies</th><th scope="col">Median destination RTT (ms)</th></tr></thead>',
                '<tbody>', *summary_rows, '</tbody></table></div>']
@@ -49,6 +54,7 @@ def render(snapshot, page):
                            f'An AS14593 reply appeared at the preceding hop in {adjacent} of those traces. '
                            f'<a href="?day={day}&amp;network={asn}#outside">Inspect the {day} groups</a>.</p>')
     summary.extend(['<details><summary>How many hops could be identified?</summary><ul>', *coverage, '</ul></details>'])
+    summary.append('</details>')
     for label, rows in [('summary', summary), ('group', group_rows)]:
         opening, closing = f'<!-- {label} results -->', f'<!-- /{label} results -->'
         if page.count(opening) != 1 or page.count(closing) != 1:
