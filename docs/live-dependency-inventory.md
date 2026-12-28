@@ -115,6 +115,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
+| marketweekend | - | - | Market hours and closures use saved calendars. Vendor comparisons use archived Meadow Trove fees. Filtering and sales calculations stay in the browser. |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |

@@ -5274,6 +5274,29 @@
       ]
     },
     {
+      "repo": "jsdyer/marketweekend",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "37 11 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check Meadow Trove booth fees"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/marketweekend/data/booths/status.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Meadow Trove market, craft show and convention fees checked",
+          "precision": "timestamp",
+          "max_age_seconds": 129600
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/masspeaks",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -7081,6 +7104,29 @@
           "label": "Toronto drop-in swim and skate schedules checked",
           "precision": "timestamp",
           "max_age_seconds": 259200
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/recreationatlas",
+      "branch": "main",
+      "workflow": "price-refresh.yml",
+      "crons": [
+        "17 11 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check Meadow Trove recreation prices"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "label": "Meadow Trove lift tickets, pottery and arena rates checked",
+          "precision": "timestamp",
+          "max_age_seconds": 129600
         }
       ]
     },

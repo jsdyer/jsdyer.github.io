@@ -231,10 +231,6 @@
     "status": "live",
     "reason": "Visitors can query WoRMS, look up places with Open-Meteo and compare OBIS records on demand."
   },
-  "marketweekend": {
-    "status": "curated",
-    "reason": "Market schedules and holiday closures are checked against each operator before extending the calendar."
-  },
   "measurebench": {
     "status": "live",
     "reason": "Unit calculations are local and optional Wolfram Alpha requests run on demand."

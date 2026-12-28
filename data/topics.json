@@ -194,7 +194,9 @@
     "experiences": [
       "parcel-bill",
       "grocery-minutes",
-      "postal-orders"
+      "postal-orders",
+      "recreation-prices",
+      "vendor-fees"
     ],
     "handoff": "as-offer"
   },
@@ -1467,6 +1469,12 @@
         "record": "54192",
         "label": "What do Canadian photography businesses spend?",
         "help": "Read the income and expense figures for the published revenue band, then enter your own figures privately to compare."
+      },
+      {
+        "tool": "marketweekend",
+        "example": "vendor-fees/",
+        "label": "How many sales would cover a booth at a craft show?",
+        "help": "Choose an event and check how many days the fee covers. Enter the amount left from each sale after costs. Compare the sales needed for a full show and a day at a farmers’ market."
       },
       {
         "tool": "importtrail",
@@ -4705,7 +4713,8 @@
       "maple-label-quiz",
       "grocery-minutes",
       "northern-basket",
-      "pizza-sort"
+      "pizza-sort",
+      "vendor-fees"
     ],
     "handoff": "recipe-packs"
   },

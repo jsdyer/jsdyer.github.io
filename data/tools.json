@@ -25303,7 +25303,7 @@
   {
     "id": "recreationatlas",
     "title": "Recreation Atlas",
-    "description": "Map recreation facilities across Canada, check Toronto drop-in times or find US campgrounds and parks on Recreation.gov.",
+    "description": "Map Canadian facilities, compare ice, ski and pottery prices, check Toronto drop-in times or explore US campgrounds.",
     "category": "places",
     "tags": [
       "sports",
@@ -25314,7 +25314,11 @@
       "Toronto",
       "drop-in swim",
       "skating",
-      "map"
+      "map",
+      "ice rentals",
+      "ski lift tickets",
+      "pottery studios",
+      "Meadow Trove"
     ],
     "icon": "map",
     "url": "/recreationatlas/",
@@ -25323,7 +25327,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian facilities come from Statistics Canada, Toronto swim and skate schedules from the city, and US listings from Recreation.gov’s weekly directory snapshot.",
+      "detail": "Statistics Canada facilities, Toronto swim and skate times, Recreation.gov listings and Meadow Trove prices from Canadian operators.",
       "probes": [
         {
           "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
@@ -25354,6 +25358,93 @@
           },
           "value": "2026-12-20",
           "count": 15916
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Meadow Trove recreation prices checked",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "rink, ski and pottery listings"
+          },
+          "value": "2026-12-28",
+          "count": 266
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "ice",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "ice",
+            "latest"
+          ],
+          "label": "Ice rental check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "ice",
+              "rows"
+            ],
+            "unit": "arena rates"
+          },
+          "value": "2026-12-22–2026-12-25",
+          "count": 106
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "ski",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "ski",
+            "latest"
+          ],
+          "label": "Lift ticket check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "ski",
+              "rows"
+            ],
+            "unit": "ski hills"
+          },
+          "value": "2026-12-25–2026-12-27",
+          "count": 78
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "clay",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "clay",
+            "latest"
+          ],
+          "label": "Pottery check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "clay",
+              "rows"
+            ],
+            "unit": "studio memberships"
+          },
+          "value": "2026-12-22–2026-12-26",
+          "count": 82
         }
       ]
     },
@@ -25373,11 +25464,15 @@
       {
         "title": "Toronto drop-in swim and skate schedules by date and facility",
         "path": "places/toronto-drop-in/"
+      },
+      {
+        "title": "Compare ice rentals, lift tickets and pottery memberships",
+        "path": "prices/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions. Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions. Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov. Open Recreation prices to compare an hour of ice, an adult ski day or a pottery membership. Select a province and a rate, split ice time across players and check earlier captures for changes. Prices and eligibility come from selected operators via Meadow Trove."
     },
     "task_label": "Canadian recreation map and Toronto drop-in schedules"
   },
@@ -31393,7 +31488,7 @@
   {
     "id": "marketweekend",
     "title": "Market Weekend",
-    "description": "Pick a date to see published farmers’ market hours in Vancouver, Ottawa and Halifax. Check closures and save a visit to your calendar.",
+    "description": "Check farmers’ market hours and closures in Vancouver, Ottawa and Halifax, or compare vendor booth fees across Canada.",
     "category": "places",
     "tags": [
       "farmers",
@@ -31405,7 +31500,11 @@
       "holidays",
       "Vancouver",
       "Halifax",
-      "Ottawa"
+      "Ottawa",
+      "vendor fees",
+      "craft shows",
+      "booth costs",
+      "Meadow Trove"
     ],
     "icon": "shopping-basket",
     "url": "/marketweekend/",
@@ -31413,8 +31512,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Market operators publish seasonal dates, regular hours and holiday closures.",
+      "mode": "mixed",
+      "detail": "Market operators publish schedules. Market Stall Real Prices lists Canadian vendor fees and organizer links.",
       "probes": [
         {
           "url": "https://coolcode.ca/marketweekend/config.json",
@@ -31431,14 +31530,53 @@
           },
           "value": "2026-12-08",
           "count": 5
+        },
+        {
+          "url": "https://coolcode.ca/marketweekend/data/booths/status.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Meadow Trove booth fees checked",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "vendor fee listings"
+          },
+          "value": "2026-12-28",
+          "count": 171
+        },
+        {
+          "url": "https://coolcode.ca/marketweekend/data/booths/status.json",
+          "path": [
+            "earliest"
+          ],
+          "end_path": [
+            "latest"
+          ],
+          "label": "Organizer check dates",
+          "count_at": {
+            "path": [
+              "history"
+            ],
+            "unit": "saved fee editions"
+          },
+          "value": "2026-12-22–2026-12-27",
+          "count": 1
         }
       ]
     },
     "readme": {
-      "note": "Try December 26, 2026. Riley Park lists a holiday closure. Select the next published date or save a planned visit with the operator link."
+      "note": "Riley Park has a holiday closure on December 26, 2026. Try the next published date or compare the cost of selling at a market for a day with a whole craft show."
     },
     "task_label": "Find farmers’ market dates and holiday closures",
-    "sync_manifest": true
+    "sync_manifest": true,
+    "use_cases": [
+      {
+        "title": "Compare Canadian vendor booth fees",
+        "path": "vendor-fees/"
+      }
+    ]
   },
   {
     "id": "licencestreets",

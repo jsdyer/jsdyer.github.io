@@ -1,6 +1,7 @@
 """Exercise published status checks and secondary files without network access."""
 from pathlib import Path
 import hashlib
+import json
 import sys
 import unittest
 
@@ -225,6 +226,39 @@ class CommunityImports(unittest.TestCase):
         d = dict(facilities=5, areas=3, withAgency=8, withMap=6, withState=6, withActivity=4,
                  exportDate='2026-12-01', checked=NOW)
         self.check('recreationatlas/us-data/status.json', d, dict(d, withMap=9), dict(d, areas=2))
+
+    def test_recreation_prices_validate_each_source_and_allow_unchanged_editions(self):
+        tables = {}
+        for key, prefix in [('ice', 'youth-ice-rates'), ('ski', 'canada-lift-ticket-prices'),
+                            ('clay', 'canada-pottery-memberships')]:
+            stem = f'{key}/2026-12-14-{SHA[:12]}'
+            item = dict(date='2026-12-14', capturedAt=PREV, file=stem+'.json', csv=stem+'.csv',
+                        first='2026-12-12', latest='2026-12-13', season='2026', rows=2, digest=SHA,
+                        sha256='a'*64, source=f'https://{key}.meadowtrove.com/data/{prefix}-2026.csv')
+            tables[key] = dict(item, history=[item], checkedAt=NOW)
+        d = dict(tables=tables, checkedAt=NOW, history=['2026-12-14'], rows=6, latest='2026-12-13')
+        old = tables['ski']['history'][0]
+        self.check('recreationatlas/data/prices/status.json', d, dict(d, rows=8), dict(d, history=[]),
+                   dict(d, tables=dict(tables, ice=tables['ski'])),
+                   dict(d, tables=dict(tables, ski=dict(tables['ski'], checkedAt=PREV))),
+                   dict(d, tables=dict(tables, ski=dict(tables['ski'], history=[dict(old, rows=1)]))),
+                   dict(d, tables=dict(tables, ski=dict(tables['ski'], history=[old, old]))))
+
+    def test_vendor_fees_match_the_public_rows_and_edition(self):
+        path = 'marketweekend/data/booths/status.json'
+        kinds = ['farmers market, one day', 'craft show, whole show', 'convention artist table, whole show']
+        rows = [dict(type=kind, province='NS', key=str(i), checked='2026-12-14', fee_compared_cad=10)
+                for i, kind in enumerate(kinds)]
+        payload = json.dumps(rows, sort_keys=True, separators=(',', ':')) + '\n'
+        d = dict(checkedAt=NOW, capturedAt=PREV, id=SHA, counts=dict.fromkeys(kinds, 1), provinces=1,
+                 source='https://markets.meadowtrove.com/data/canada-booth-fees-2026-27.csv',
+                 earliest='2026-12-14', latest='2026-12-14', history=1, rows=3,
+                 fingerprint=hashlib.sha256(payload.encode()).hexdigest())
+        self.check(path, d, dict(d, rows=2), dict(d, history=0), dict(d, latest='2026-12-20'),
+                   dict(d, counts={kinds[0]: 1, kinds[1]: 2}), dict(d, source=d['source']+'.html'))
+        current = dict(id=SHA, rows=rows)
+        self.check(path, current, dict(current, id='a'*64), dict(current, rows=rows[:-1]),
+                   dict(current, rows=[dict(rows[0], fee_compared_cad=90), *rows[1:]]), status=d)
 
     def test_grouped_totals_and_swapped_shards(self):
         for tool in ['consultationwatch', 'terminalpulse', 'pollutantledger']:

@@ -2,6 +2,7 @@
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 import hashlib
+import json
 import math
 import re
 from urllib.parse import urlsplit
@@ -342,6 +343,68 @@ def recreation(d):
             and all(0 < count(d[key]) <= total for key in ('withMap', 'withState', 'withActivity', 'withAgency')))
 
 
+def recreation_prices(d):
+    """Match each table to its own latest saved edition, even if row counts coincide."""
+    from import_checks import count, digest, instant, unique
+    prefixes = {'ice': 'youth-ice-rates', 'ski': 'canada-lift-ticket-prices', 'clay': 'canada-pottery-memberships'}
+    tables, checked, days = d['tables'], instant(d['checkedAt']), set()
+    if tables.keys() != prefixes.keys():
+        return False
+    for key, table in tables.items():
+        history = table['history']
+        if (not history or instant(table['checkedAt']) != checked
+                or any(table[k] != history[-1][k] for k in
+                       ('rows', 'file', 'csv', 'source', 'season', 'date', 'first', 'latest', 'capturedAt', 'sha256', 'digest'))):
+            return False
+        unique(row['file'] for row in history)
+        previous = None
+        for row in history:
+            captured = instant(row['capturedAt'])
+            day = date.fromisoformat(row['date'])
+            # Multiple different editions may be captured on the same local day.
+            stem = f"{key}/{day.isoformat()}-{row['digest'][:12]}"
+            if (not count(row['rows']) or not digest(row['digest']) or not digest(row['sha256'])
+                    or captured > checked or (previous and previous > captured)
+                    or not captured.date() - timedelta(days=1) <= day <= captured.date()
+                    or not date.fromisoformat(row['first']) <= date.fromisoformat(row['latest']) <= captured.date()
+                    or not re.fullmatch(r'20\d\d(?:-\d\d)?', row['season'])
+                    or row['source'] != f"https://{key}.meadowtrove.com/data/{prefixes[key]}-{row['season']}.csv"
+                    or not re.fullmatch(re.escape(stem) + r'(?:-\d{6})?\.json', row['file'])
+                    or row['csv'] != row['file'][:-5] + '.csv'):
+                return False
+            days.add(row['date'])
+            previous = captured
+    return (sorted(days) == d['history'] and d['latest'] == max(t['latest'] for t in tables.values())
+            and count(d['rows']) == sum(count(t['rows']) for t in tables.values()))
+
+
+def vendor_fees(d):
+    from import_checks import REGIONS, count, digest, instant
+    captured = instant(d['capturedAt'])
+    kinds = {'farmers market, one day', 'craft show, whole show', 'convention artist table, whole show'}
+    return (d['counts'].keys() == kinds and all(count(n) for n in d['counts'].values())
+            and 0 < count(d['provinces']) <= min(len(REGIONS), count(d['rows']))
+            and sum(d['counts'].values()) == d['rows'] and count(d['history']) > 0
+            and date.fromisoformat(d['earliest']) <= date.fromisoformat(d['latest']) <= captured.date()
+            and captured <= instant(d['checkedAt']) and digest(d['id']) and digest(d['fingerprint'])
+            and bool(re.fullmatch(r'https://markets\.meadowtrove\.com/data/canada-booth-fees-20\d\d(?:-(?:20)?\d\d)?\.csv',
+                                  d['source'])))
+
+
+def vendor_rows(status, current):
+    from import_checks import REGIONS, unique
+    rows = current['rows']
+    dates = [r['checked'] for r in rows]
+    regions = {r['province'] for r in rows}
+    # Reproduce the collector's normalized row digest. Raw CSV bytes have a separate ID.
+    payload = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n'
+    return (status['id'] == current['id'] and len(unique(r['key'] for r in rows)) == status['rows']
+            and regions <= REGIONS and len(regions) == status['provinces']
+            and Counter(r['type'] for r in rows) == status['counts']
+            and (min(dates), max(dates)) == (status['earliest'], status['latest'])
+            and hashlib.sha256(payload.encode()).hexdigest() == status['fingerprint'])
+
+
 def grouped(d, *, regional=False):
     from import_checks import REGIONS, count, unique
     groups = d['groups']
@@ -378,6 +441,8 @@ CHECKS = {
     'municipalballot/data/status.json': ('national candidacies, combined races and election years', ballots),
     'recreationatlas/places/toronto-drop-in/status.json': ('drop-in dates, locations and sessions', drop_in),
     'recreationatlas/us-data/status.json': ('US facilities and areas with map or activity data', recreation),
+    'recreationatlas/data/prices/status.json': ('recreation price tables, source dates and saved editions', recreation_prices),
+    'marketweekend/data/booths/status.json': ('vendor fee categories, dates and coverage', vendor_fees),
     'consultationwatch/data/index.json': ('consultation status files and registration counts', grouped),
     'terminalpulse/data/index.json': ('passenger movement files and airport totals', grouped),
     'pollutantledger/data/index.json': ('province and territory release files and totals', lambda d: grouped(d, regional=True)),
@@ -471,6 +536,7 @@ def movements(status, series):
 
 
 COMPANIONS = {
+    'marketweekend/data/booths/status.json': ('marketweekend/data/booths/current.json', 'vendor booth identities, fee fingerprint and regional totals', vendor_rows),
     'municipalballot/data/status.json': ('municipalballot/data/index.json', 'municipality filenames and race totals', municipalities),
     'collisionledger/data/edition.json': ('collisionledger/data/years.json', 'jurisdiction rate tables and casualty totals', annual_rates),
     'drawledger/data/edition.json': ('drawledger/data/rounds.json', 'immigration round numbers and instruction links', draws),

@@ -27,6 +27,42 @@ class HTTP:
 
 class OutcomeTests(unittest.TestCase):
 
+    def test_meadow_trove_checks_measure_retrieval_even_when_prices_do_not_change(self):
+        class Reader(HTTP):
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    doc = {'checkedAt': self.stamp, 'latest': '2026-10-31', 'rows': 9}
+                    if '/booths/' in path:
+                        return dict(doc, capturedAt='2026-11-01T12:00:00Z', history=1)
+                    return dict(doc, tables={k: {'rows': i} for k, i in (('ski', 4), ('clay', 3), ('ice', 2))})
+                if '/jobs?' in path:
+                    return {'jobs': [{'steps': [{'name': self.step, 'conclusion': 'success'}]}]}
+                return result
+
+        folder = Path(__file__).resolve().parent
+        targets = json.loads((folder / 'targets.json').read_text())['targets']
+        tools = json.loads((folder.parents[1] / 'data/tools.json').read_text())
+        for slug, workflow, area, step in (
+            ('recreationatlas', 'price-refresh.yml', 'prices', 'Check Meadow Trove recreation prices'),
+            ('marketweekend', 'pages.yml', 'booths', 'Check Meadow Trove booth fees'),
+        ):
+            with self.subTest(tool=slug):
+                target = next(t for t in targets if t['repo'] == 'jsdyer/' + slug and t['workflow'] == workflow)
+                tool = next(t for t in tools if t['id'] == slug)
+                reader = Reader()
+                reader.step = step
+                self.assertEqual(wd.cadence_minutes(target, NOW), 1440)
+                row = observe(target, [tool], NOW, reader)
+                self.assertEqual(row['execution']['collection_result'], 'success')
+                self.assertEqual(row['status'], 'checked')
+                self.assertEqual(row['output']['checks'][0]['url'], f'https://coolcode.ca/{slug}/data/{area}/status.json')
+                self.assertCountEqual([c['value'] for c in row['counts']], [9, 1] if area == 'booths' else [9, 4, 3, 2])
+                reader.stamp = wd.stamp(NOW - dt.timedelta(hours=37))
+                old = observe(target, [tool], NOW, reader)
+                self.assertEqual(old['output']['status'], 'stale')
+                self.assertEqual(old['status'], 'attention')
+
     def test_green_publication_does_not_hide_earlier_city_or_school_sources(self):
         class Reader(HTTP):
             def request(self, method, path, **kwargs):

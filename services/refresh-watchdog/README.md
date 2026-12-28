@@ -51,6 +51,21 @@ A newly added repository must also be accessible to the existing GitHub App inst
 
 The GitHub observer also runs a [daily sample of public visitor tasks](../../docs/data-integrity.md#checking-the-answer-a-visitor-sees). It installs the pinned browser client in a temporary directory and uses the hosted runner's Chrome. A missing browser or interrupted test gets its own warning. Look in **Admin → Data integrity → Visitor checks** for the timestamp and the two screen results. The local watchdog does not launch a browser or require a new installation. Check the VPS heartbeat separately.
 
+## Meadow Trove price archives · December 27
+
+| Daily check (UTC) | Collector | Published check |
+| --- | --- | --- |
+| 11:17 | [Recreation Atlas](https://github.com/jsdyer/recreationatlas/actions/workflows/price-refresh.yml) checks ski tickets, pottery memberships and ice rentals. | [Price status](https://coolcode.ca/recreationatlas/data/prices/status.json) |
+| 11:37 | [Market Weekend](https://github.com/jsdyer/marketweekend/actions/workflows/pages.yml) checks market, craft show and convention booth fees. | [Fee status](https://coolcode.ca/marketweekend/data/booths/status.json) |
+
+In [Admin → Tool outcomes](https://coolcode.ca/admin/#outcomes), compare the collection step with the published `checkedAt` timestamp. Both probes flag checks older than 36 hours. An unchanged file can pass a new check while keeping its previous capture date. Meadow Trove's dates describe when the publisher checked individual prices. Market opening hours and holiday closures still require separate editorial review.
+
+The existing timer downloads these targets automatically. If the GitHub App uses selected repositories, add `marketweekend` and confirm `recreationatlas` is still included. No runtime upgrade is required. After the next pass, check both entries for access errors.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -E -C 12 'marketweekend|recreationatlas'
+```
+
 ## Robot Watch archive · December 24
 
 The registry checks `jsdyer/robotwatch/pages.yml` every six hours. The workflow reads delayed summaries and publishes the validated archive. A separate Cloudflare Worker detects bursts while minute totals are available. The watchdog can request another publication. It cannot recreate expired source counts.
@@ -116,7 +131,7 @@ A sample finding contributes one error to overall report health. Reading the sum
 
 ## December 8 petition, street, merger and outage histories
 
-The registry checks Power Return hourly, Petition Pulse daily, and Licence Streets and Merger Diary weekly. The timer picks up the published registry automatically. If the GitHub App has selected access, include `powerreturn`, `petitionpulse`, `licencestreets` and `mergerdiary`. Check the next server report for access failures. No runtime upgrade is needed. Radar Scenes, Doctor Compass and Market Weekend use reviewed editions.
+The registry checks Power Return hourly, Petition Pulse daily, and Licence Streets and Merger Diary weekly. The timer picks up the published registry automatically. If the GitHub App has selected access, include `powerreturn`, `petitionpulse`, `licencestreets` and `mergerdiary`. Check the next server report for access failures. No runtime upgrade is needed. Radar Scenes, Doctor Compass and the Market Weekend calendar use reviewed editions.
 
 ## December 8 licence, bank and vehicle lookups
 

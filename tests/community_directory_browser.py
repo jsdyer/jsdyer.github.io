@@ -46,6 +46,8 @@ def check_community_directory(browser, url):
             assert not field.input_value()
             for term, anchor, dest in (
                 ('Lumo', 'lumo-meals', '/priceatlas/mealreceipt/'),
+                ('Meadow Trove', 'meadow-trove', '/recreationatlas/prices/'),
+                ('booth fees', 'meadow-trove', '/marketweekend/vendor-fees/'),
                 ('Toronto racks', 'toronto-asset-ids', '/datasetdiff/?example=bike-racks'),
                 ('W3C', 'accessible-tables', '/accessreceipt/'),
                 ('MTGJSON', 'mtgjson-set-list', '/cardchronicle/'),

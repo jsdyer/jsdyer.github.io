@@ -2815,6 +2815,23 @@
       ]
     },
     {
+      "id": "meadow-trove",
+      "category": "industry",
+      "name": "Meadow Trove — Canadian price tables",
+      "url": "https://meadowtrove.com/open-data",
+      "description": "Download CSV files for ice rentals, ski lift tickets, pottery studio memberships and vendor booth fees. Check each operator’s rates and the date Meadow Trove reviewed them. Coverage varies by region.",
+      "related": [
+        {
+          "label": "Recreation Atlas · Compare rink, ski and studio prices",
+          "url": "/recreationatlas/prices/"
+        },
+        {
+          "label": "Market Weekend · Compare vendor booth fees",
+          "url": "/marketweekend/vendor-fees/"
+        }
+      ]
+    },
+    {
       "id": "statcan-grocery-prices",
       "category": "industry",
       "name": "Statistics Canada — Monthly average retail prices",

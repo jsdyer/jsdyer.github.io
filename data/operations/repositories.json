@@ -3754,8 +3754,19 @@
   {
     "repo": "jsdyer/marketweekend",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 11 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/masspeaks",
@@ -5178,6 +5189,13 @@
         "inputs": {}
       },
       {
+        "workflow": "price-refresh.yml",
+        "crons": [
+          "17 11 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "ridb-refresh.yml",
         "crons": [
           "19 9 * * 2"
@@ -5187,6 +5205,7 @@
     ],
     "guarded_paths": [
       ".github/workflows/dropin-refresh.yml",
+      ".github/workflows/price-refresh.yml",
       ".github/workflows/ridb-refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
