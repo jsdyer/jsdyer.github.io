@@ -101,6 +101,25 @@ class VisitorChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_register_disclosure(receipt, '2026-12-18', '2026-12-16', True, True)
 
+    def test_independent_verification_after_failed_register_import_still_needs_warnings(self):
+        at = '2025-12-19T01:00:00Z'
+        review = {'kind': 'direct', 'checked_at': at}
+        receipt = {'source_checks': {'cga': at}, 'last_attempt': '2025-12-18T23:00:00Z',
+                   'failed_sources': ['cga'], 'independent_checks': {'cga': review}}
+        check_register_disclosure(receipt, '2025-12-19', '2025-12-16', True, True)
+        for picker, profile in [(False, True), (True, False), (False, False)]:
+            with self.subTest(picker=picker, profile=profile), self.assertRaises(ValueError):
+                check_register_disclosure(receipt, '2025-12-19', '2025-12-16', picker, profile)
+        for evidence in [{}, dict(review, kind='partial'), dict(review, checked_at=receipt['last_attempt'])]:
+            receipt['independent_checks']['cga'] = evidence
+            with self.subTest(evidence=evidence), self.assertRaises(ValueError):
+                check_register_disclosure(receipt, '2025-12-19', '2025-12-16', True, True)
+        future = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+        receipt['independent_checks']['cga'] = dict(review, checked_at=future)
+        receipt['source_checks']['cga'] = future
+        with self.assertRaises(ValueError):
+            check_register_disclosure(receipt, future[:10], '2025-12-16', True, True)
+
     def test_verified_direct_capture_can_postdate_a_full_attempt(self):
         at = '2025-12-19T01:00:00Z'
         review = {'kind':'direct','checked_at':at}

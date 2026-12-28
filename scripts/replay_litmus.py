@@ -1752,10 +1752,12 @@ def check_register_disclosure(receipt, checked, edition, picker_warning, profile
     retained = "cga" in failed
     review = receipt.get('independent_checks', {}).get('cga', {})
     direct = (review.get('kind') == 'direct' and datetime.fromisoformat(review['checked_at']) == observed)
+    # An independent register check can verify the retained rows without
+    # clearing the last automated failure or either disclosure.
     if not (observed.tzinfo and attempted.tzinfo and date.fromisoformat(edition)
             <= date.fromisoformat(checked) == observed.date()
-            and (observed <= attempted if retained else (observed == attempted or
-                 (direct and attempted < observed <= datetime.now(timezone.utc) + timedelta(minutes=5))))
+            and ((observed <= attempted if retained else observed == attempted) or
+                 (direct and attempted < observed <= datetime.now(timezone.utc) + timedelta(minutes=5)))
             and retained == picker_warning == profile_warning):
         raise ValueError("Curaçao register dates or refresh warnings disagree")
 
