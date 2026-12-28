@@ -38,6 +38,11 @@ const expected = {
   tldtimeline: 'domainalmanac',
   libraryperks: 'libraryworkbench',
   stillplayable: 'internetgraveyard',
+  plaskettplates: 'sciencearcade',
+  sparecycles: 'sciencearcade',
+  streaminghistory: 'formatshift',
+  usenetatlas: 'bbsatlas',
+  skinparade: 'sharewareshelf',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

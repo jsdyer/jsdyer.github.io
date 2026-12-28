@@ -4663,12 +4663,6 @@
     ]
   },
   {
-    "repo": "jsdyer/plaskettplates",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/plateflip",
     "branch": "main",
     "workflows": [],
@@ -6012,12 +6006,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/skinparade",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/skyarchive",
     "branch": "main",
     "workflows": [
@@ -6082,12 +6070,6 @@
   },
   {
     "repo": "jsdyer/soldfor",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/sparecycles",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6258,12 +6240,6 @@
   },
   {
     "repo": "jsdyer/streamatlas",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/streaminghistory",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6796,12 +6772,6 @@
       ".github/workflows/api-refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/usenetatlas",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/vacancywindow",

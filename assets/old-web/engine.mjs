@@ -46,7 +46,8 @@ export function arrange(batches,order){
   return rows.sort((a,b)=>(order==='best'?a.slot-b.slot:0)||orderBy(a,b))
 }
 const moved = {firstonline:'/householdrewind/firstonline/', browserwars:'/webhistory/browserwars/', pluginera:'/webhistory/pluginera/',
-  mailhistory:'/webhistory/mailhistory/', directorydays:'/webhistory/directorydays/', tldtimeline:'/domainalmanac/tldtimeline/', stillplayable:'/internetgraveyard/stillplayable/'}
+  mailhistory:'/webhistory/mailhistory/', directorydays:'/webhistory/directorydays/', tldtimeline:'/domainalmanac/tldtimeline/', stillplayable:'/internetgraveyard/stillplayable/',
+  streaminghistory:'/formatshift/streaminghistory/', usenetatlas:'/bbsatlas/usenetatlas/', skinparade:'/sharewareshelf/skinparade/'}
 const toolRoot = key => moved[key] || '/'+key+'/'
 
 export function filePath(key,file){

@@ -33,7 +33,7 @@
   },
   "bbsatlas": {
     "status": "edition",
-    "reason": "Annual selections from 1986 to 2026. Each edition needs checks for format, missing prefixes and changes to the numbering plan."
+    "reason": "Annual selections from 1986 to 2026. Each edition needs checks for format, missing prefixes and changes to the numbering plan. Usenet Atlas draws on historical Big Eight lists and selected ISC result notices. Directory gaps and conflicting vote totals require review."
   },
   "benchmarkwalk": {
     "status": "edition",
@@ -177,7 +177,7 @@
   },
   "formatshift": {
     "status": "live",
-    "reason": "On-demand MusicBrainz searches complement the retained introductory comparison."
+    "reason": "On-demand MusicBrainz searches complement the retained introductory comparison. Streaming History uses separate primary sources for launches, catalogue moves and decisions. The market and event type need manual checks."
   },
   "gateclock": {
     "status": "live",
@@ -291,10 +291,6 @@
     "status": "curated",
     "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
   },
-  "plaskettplates": {
-    "status": "edition",
-    "reason": "A fixed transcription of plates in Tables 1 and A2 of the 2025 study. Verify line identifications and phases against the paper on revision."
-  },
   "plateflip": {
     "status": "edition",
     "reason": "Fixed 1960–2025 Statistics Canada supply comparison. Recheck revisions, paired series and final lead years when reviewing a new edition."
@@ -353,7 +349,7 @@
   },
   "sharewareshelf": {
     "status": "edition",
-    "reason": "Historical Internet Archive catalogue and original package metadata. New batches are checked for changed file sizes before publication. Individual visitors can look up other items on demand."
+    "reason": "Historical Internet Archive catalogue and original package metadata. New batches are checked for changed file sizes before publication. Individual visitors can look up other items on demand. Skin Parade uses the 24 December 2026 capture of the Internet Archive Winamp skin collection. Repeats, packs and sample palettes require edition review."
   },
   "shipcheck": {
     "status": "edition",
@@ -363,10 +359,6 @@
     "status": "live",
     "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
   },
-  "skinparade": {
-    "status": "edition",
-    "reason": "Fixed 24 December 2026 capture of the Internet Archive Winamp skin collection. Repeats, packs and sample palettes require edition review."
-  },
   "sliptoline": {
     "status": "edition",
     "reason": "The 2025 federal return and slip directions form a single reference edition. New tax years need separate checks against CRA instructions."
@@ -374,10 +366,6 @@
   "soldfor": {
     "status": "edition",
     "reason": "The archive includes overlapping ZIPs, missing periods and conflicting contract IDs. Review and reconcile the published editions before adding new lots."
-  },
-  "sparecycles": {
-    "status": "curated",
-    "reason": "Project results, follow-up observations and published rotation rates are individually matched to the scientific record."
   },
   "springclock": {
     "status": "edition",
@@ -390,10 +378,6 @@
   "streamatlas": {
     "status": "live",
     "reason": "The Radio Browser directory is searched live. A dated collection supplies starting stations."
-  },
-  "streaminghistory": {
-    "status": "curated",
-    "reason": "Launches, catalogue moves and decisions come from separate primary sources. The market and event type need manual checks."
   },
   "tariffxray": {
     "status": "curated",
@@ -418,10 +402,6 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
-  },
-  "usenetatlas": {
-    "status": "edition",
-    "reason": "Historical Big Eight lists and selected ISC result notices. Directory gaps and conflicting vote totals require review."
   },
   "watershedjourney": {
     "status": "edition",

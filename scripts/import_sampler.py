@@ -41,7 +41,7 @@ def examples(source):
                                for y, r in site['records'].items() if 1990 <= int(y) <= 2025}
     if set(ice) != {'57', '41'}:
         raise ValueError('Check WGMS sites')
-    with (source/'plaskettplates/plates.csv').open() as table:
+    with (source/'sciencearcade/plaskettplates/plates.csv').open() as table:
         plates = [[p['plate'], p['date'], float(p['hjd_minus_2400000']), float(p['published_phase']),
                    float(p['helium_kms']), float(p['hydrogen_kms'])] for p in csv.DictReader(table)]
     if len(plates) != 19 or plates[0][0] != '6953':

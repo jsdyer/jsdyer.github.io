@@ -38,5 +38,46 @@
       "format": "JSON"
     },
     "detail": "Selected service changes by platform, feature and date from official game publisher notices."
+  },
+  "plaskettplates": {
+    "dataset": {
+      "title": "Hydrogen and helium velocities from Victoria photographic plates, 1921–39",
+      "section": "sources",
+      "file": "plates.csv",
+      "format": "CSV"
+    },
+    "detail": "T. J. Davidge’s 2025 study of Plaskett’s Star supplies plate dates and line velocities from 1921 to 1939."
+  },
+  "sparecycles": {
+    "dataset": {
+      "title": "Volunteer computing research projects, results and pulsar rotation rates",
+      "file": "results.json",
+      "format": "JSON"
+    },
+    "detail": "Selected research results from universities, researchers and observatories. The pulse comparison uses published rotation rates with a labelled time scale."
+  },
+  "streaminghistory": {
+    "dataset": {
+      "title": "Selected music streaming milestones, Canadian launches and service transitions",
+      "file": "data/events.json",
+      "format": "JSON"
+    },
+    "detail": "Selected music service launches, acquisitions and transitions from dated company releases and public records. Each milestone identifies the market or deal it covers."
+  },
+  "usenetatlas": {
+    "dataset": {
+      "title": "Dated Big Eight newsgroup directories from the ISC archive",
+      "file": "data/groups.json",
+      "format": "JSON"
+    },
+    "detail": "ISC archives of selected 1991–2004 proposal results and 2002–2026 Big Eight directories. Listings give no activity counts."
+  },
+  "skinparade": {
+    "dataset": {
+      "title": "Winamp skin titles, archive dates and selected colour counts",
+      "file": "data/skins.json",
+      "format": "JSON"
+    },
+    "detail": "Internet Archive Winamp Skins collection. UTC dates show when records went public and may be years later than the artwork."
   }
 }

@@ -3397,21 +3397,23 @@
     "intro": "Start with two photographs taken eight days apart in Victoria. Compare the velocities measured on them, find the telescope site and plan your own night of observing.",
     "tasks": [
       {
-        "tool": "plaskettplates",
+        "tool": "sciencearcade",
         "label": "What changed in eight days in March 1922?",
         "help": "Read the helium velocity on plate 7282. Choose 7301 and check the sign. Follow the two observations around the published orbit, then try changing the period.",
         "selection": "?view=published&plate=7282&line=he&period=14.40000",
-        "fact": "compare-plates"
+        "fact": "compare-plates",
+        "example": "plaskettplates/"
       },
       {
-        "tool": "plaskettplates",
+        "tool": "sciencearcade",
         "label": "Do two lines on the same plate agree?",
         "help": "On plate 7213, switch between hydrogen and helium. The two velocities differ by more than 100 km/s. Read the notes on how the lines were measured before interpreting the difference.",
         "selection": "?view=time&plate=7213&line=h&period=14.40000",
         "field_note": {
           "slug": "plaskett-plate-dates",
           "label": "When did a day begin for Plaskett’s Star?"
-        }
+        },
+        "example": "plaskettplates/"
       },
       {
         "tool": "observatoryatlas",
@@ -4277,11 +4279,12 @@
         "example": "starlisten/"
       },
       {
-        "tool": "sparecycles",
+        "tool": "sciencearcade",
         "label": "How far can two pulsars turn in a tenth of a second?",
         "help": "Move the clock to 0.1 seconds. One neutron star has turned about four times while the other has turned almost 38 times. Follow the research links to see how volunteer computers helped identify them.",
         "selection": "#compare=j2007,j2039",
-        "preview": "sparecycles"
+        "preview": "sparecycles",
+        "example": "sparecycles/"
       }
     ],
     "experiences": [
@@ -5542,10 +5545,11 @@
         "selection": "#playing-time"
       },
       {
-        "tool": "streaminghistory",
+        "tool": "formatshift",
         "label": "When did Spotify reach Canada?",
         "help": "Open the Canadian announcement and compare it with an earlier milestone for the same service. Then follow the move from Google Play Music to YouTube Music to see what listeners could take with them.",
-        "selection": "#event=spotify-canada"
+        "selection": "#event=spotify-canada",
+        "example": "streaminghistory/"
       },
       {
         "tool": "sharewareshelf",
@@ -5567,16 +5571,18 @@
         "example": "tapechange/"
       },
       {
-        "tool": "skinparade",
+        "tool": "sharewareshelf",
         "label": "Which Winamp skins mentioned your favourite bands?",
         "help": "Search 106,369 records for Metallica and Linkin Park. Pick an archive year or open the original design records.",
-        "selection": "#a=Metallica&b=Linkin+Park"
+        "selection": "#a=Metallica&b=Linkin+Park",
+        "example": "skinparade/"
       },
       {
-        "tool": "skinparade",
+        "tool": "sharewareshelf",
         "label": "Which day brought 14,317 Winamp skins into the archive?",
         "help": "Five days ending on February 28, 2019 account for 40.7% of all records. Look for Team Fortress Classic in the mix. These are archive publication dates. The artwork can be much older.",
-        "selection": "#day=2019-02-28"
+        "selection": "#day=2019-02-28",
+        "example": "skinparade/"
       },
       {
         "tool": "charttimemachine",
@@ -6313,11 +6319,12 @@
         "example": "pluginera/"
       },
       {
-        "tool": "skinparade",
+        "tool": "sharewareshelf",
         "label": "Which day brought 14,317 Winamp skins into the archive?",
         "help": "Five days ending on February 28, 2019 account for 40.7% of all records. Look for Team Fortress Classic in the mix. These are archive publication dates. The artwork can be much older.",
         "selection": "#day=2019-02-28",
-        "preview": "winamp-day"
+        "preview": "winamp-day",
+        "example": "skinparade/"
       },
       {
         "tool": "domainalmanac",
@@ -6348,11 +6355,12 @@
         "example": "directorydays/"
       },
       {
-        "tool": "skinparade",
+        "tool": "sharewareshelf",
         "label": "Did more Winamp titles mention Netscape or Linux?",
         "help": "Find 23 Netscape and 15 Linux matches. Choose 2019 to see Linux edge ahead for that archive year, then build a playlist of designs.",
         "selection": "#a=Netscape&b=Linux",
-        "preview": "skinparade"
+        "preview": "skinparade",
+        "example": "skinparade/"
       },
       {
         "tool": "webhistory",
@@ -6384,11 +6392,12 @@
         "selection": "#folders=tucows_10852_Lotto3a&inside=Pong&edition=2026-12-24"
       },
       {
-        "tool": "usenetatlas",
+        "tool": "bbsatlas",
         "label": "Which Quake newsgroups were still listed in 2026?",
         "help": "Compare five names in December 2004 with two in December 2026. Choose Both dates to find the survivors, or inspect April and May 2011 to see three disappear.",
         "selection": "#group=rec.games.computer.quake.&from=20041215&to=20261215",
-        "preview": "usenetatlas"
+        "preview": "usenetatlas",
+        "example": "usenetatlas/"
       },
       {
         "tool": "sharewareshelf",
@@ -6451,11 +6460,12 @@
         "example": "stillplayable/"
       },
       {
-        "tool": "streaminghistory",
+        "tool": "formatshift",
         "label": "When did Spotify reach Canada?",
         "help": "Open the Canadian announcement and compare it with an earlier milestone for the same service. Then follow the move from Google Play Music to YouTube Music to see what listeners could take with them.",
         "selection": "#event=spotify-canada",
-        "preview": "streaminghistory"
+        "preview": "streaminghistory",
+        "example": "streaminghistory/"
       },
       {
         "tool": "brandtrail",
@@ -6484,10 +6494,11 @@
         "example": "mailhistory/"
       },
       {
-        "tool": "streaminghistory",
+        "tool": "formatshift",
         "label": "How long did Canada wait for US music services?",
         "help": "Compare six pairs of US and Canadian launch dates. Open a launch to see what listeners could use at the time.",
-        "selection": "#launch-gaps"
+        "selection": "#launch-gaps",
+        "example": "streaminghistory/"
       },
       {
         "tool": "internetgraveyard",
@@ -6497,10 +6508,11 @@
         "example": "stillplayable/"
       },
       {
-        "tool": "usenetatlas",
+        "tool": "bbsatlas",
         "label": "How did EverQuest lose a vote 63 to 16?",
         "help": "Find the minimum yes count that would have passed. Then try the December vote and trace the same name in the directories.",
-        "selection": "#vote=1999-04-08~rec.games.computer.everquest"
+        "selection": "#vote=1999-04-08~rec.games.computer.everquest",
+        "example": "usenetatlas/"
       },
       {
         "tool": "sharewareshelf",

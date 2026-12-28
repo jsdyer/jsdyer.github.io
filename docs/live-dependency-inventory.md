@@ -40,6 +40,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | ballparkdiary | - | - | Game searches and scorecards use saved Retrosheet logs and ballpark records. Division standings use a second static file of regular-season results. Eligible game dates link to Chart Time Machine. |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bankrates | - | - | Published Bank of Canada series and three Bank of Thailand checks covering policy, loans and deposits. |
+| bbsatlas | - | - | FidoNet and Usenet comparisons use saved directories and proposal results. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
@@ -82,7 +83,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Optional sailing lookup, including the four directions between Metro Vancouver and Nanaimo. Planning uses example or entered times until a visitor selects a departure. |
 | foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
-| formatshift | - | MusicBrainz | Release search. Tape Change uses a local Statistics Canada series. |
+| formatshift | - | MusicBrainz | Release search. Tape Change uses a local Statistics Canada series. Streaming History uses a saved timeline of service launches and transfers. |
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fuelwindow | - | - | The Canadian price series and NSW FuelCheck station prices use saved files. Australian station searches and fill estimates run locally. |
 | fxreceipt | - | Bank of Canada, Frankfurter | The separate baht calculator reads a dated Bank of Thailand summary. All round trips run locally. |
@@ -141,7 +142,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
-| plaskettplates | - | - | Compares the published plate table with a trial orbital period in the browser. |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
 | powerreturn | - | - | Saved Hydro-Québec observations and nearby labels. Entered restoration times stay in the tab. |
@@ -170,11 +170,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | scanreceipt | - | - | Published receipts and imported reports |
 | schoolorbus | - | HRCE, Environment and Climate Change Canada | HRCE notices and ECCC City Page Weather on request. A missing or undated announcement leaves the decision unverified. |
 | screencredits | - | - | Reviewed tax credit lists and local comparisons with a visitor-selected CMF export. Imported rows stay in the browser. |
-| sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. Chirp Room plays saved detector data from GWOSC. |
+| sciencearcade | - | - | Planet Years uses saved NASA/JPL periods. A weekly Solar System OpenData comparison publishes agreement flags. Chirp Room plays saved detector data from GWOSC. Plaskett Plates compares saved plate measurements with a trial orbit. Spare Cycles uses published pulsar rates stored locally. |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
 | servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
+| sharewareshelf | - | Internet Archive | The shelf and Winamp skins use saved indexes. Visitors can request file metadata from the Internet Archive. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | signalrelics | signalrelics | - | The optional Canadian collection search uses the shared Worker for Ingenium metadata and checks full object-record links. Historical equipment selections use saved records; original collection pages open by choice. |
 | skilloverlap | - | - | Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |

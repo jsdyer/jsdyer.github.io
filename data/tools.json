@@ -9065,7 +9065,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear black hole mergers in real LIGO and Virgo recordings.",
+    "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear a black hole merger, trace a binary orbit or race two pulsars.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -9190,7 +9190,29 @@
       "University of Toronto",
       "numerical relativity",
       "listening challenge",
-      "chirp quiz"
+      "chirp quiz",
+      "Plaskett Plates",
+      "plaskettplates",
+      "astronomy",
+      "Canadian observatories",
+      "Victoria",
+      "Dominion Astrophysical Observatory",
+      "HD 47129",
+      "V640 Monocerotis",
+      "spectroscopic binary",
+      "radial velocity",
+      "orbital phase",
+      "photographic plates",
+      "Doppler shift",
+      "helium",
+      "hydrogen",
+      "Spare Cycles",
+      "sparecycles",
+      "BOINC",
+      "SETI",
+      "Einstein@Home",
+      "pulsars",
+      "volunteer computing"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -9199,7 +9221,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Simulations, Canadian labs, GWOSC detector strain and reference data from NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Solar System OpenData checks planet years.",
+      "detail": "Simulations and Canadian labs use GWOSC strain, Davidge’s stellar velocities, Einstein@Home pulsar rates, NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service data. Solar System OpenData checks planet years.",
       "cadence": "Weekly planetary period comparison. Monthly check of the 2015 GWOSC pair. The 2017 recordings and discovery figure are fixed.",
       "probes": [
         {
@@ -9331,10 +9353,18 @@
       {
         "title": "Gravitational Wave Signal Comparison",
         "path": "chirproom/"
+      },
+      {
+        "title": "Explore the Orbit of Plaskett’s Star on Historic Victoria Plates",
+        "path": "plaskettplates/"
+      },
+      {
+        "title": "Explore Volunteer Computing Discoveries and Compare Pulsars",
+        "path": "sparecycles/"
       }
     ],
     "readme": {
-      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical. Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge."
+      "note": "Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers. Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings. In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave. Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes. Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical. Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge. Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion."
     }
   },
   {
@@ -16330,7 +16360,7 @@
   {
     "id": "formatshift",
     "title": "Format Shift",
-    "description": "Compare vinyl, tape, CD and digital editions of an album. See how many cassettes and 8-tracks Canadian factories made in its release month.",
+    "description": "Compare album editions from vinyl to digital. See Canadian tape production by month and what happened in music streaming the year an edition came out.",
     "category": "media",
     "tags": [
       "music",
@@ -16353,7 +16383,17 @@
       "net shipments",
       "8-track",
       "Canadian manufacturing",
-      "tape deck"
+      "tape deck",
+      "Streaming History",
+      "streaminghistory",
+      "streaming",
+      "history",
+      "Canada",
+      "Spotify",
+      "Apple Music",
+      "YouTube Music",
+      "playlists",
+      "subscriptions"
     ],
     "icon": "film",
     "url": "/formatshift/",
@@ -16362,7 +16402,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "MusicBrainz editions and on-demand searches, plus Statistics Canada’s monthly tape production and net shipments for 1978–1988.",
+      "detail": "MusicBrainz editions and searches, Statistics Canada tape production and net shipments for 1978–1988, and selected music service milestones from company releases and public records.",
       "probes": [
         {
           "label": "Opening album comparison captured",
@@ -16393,13 +16433,17 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an edition month to see how many cassettes and 8-tracks Canadian factories made that month. Open Tape Change to compare net shipments, play the tape deck or find the months when the two measures had different leaders. The counts cover all recorded music tapes made in Canada. They tell you nothing about how many copies of a particular album sold. Search any artist name, choose the matching MusicBrainz artist, and load additional pages as needed. You can also paste a **release** or **release-group** UUID or MusicBrainz link. A release is one edition; a release group joins editions of the same album. Format filters, date filters, a decade chart and two-edition comparison work on the records loaded into the page. Counts describe recorded editions, not sales, popularity, availability or the entire music industry. The opening view contains eight real selected Rush *Moving Pictures* editions, with capture time and source links. They are selected records rather than a complete discography. Fetch all album editions or search another artist to expand. **Save receipt** exports the current collection; **Import receipt** opens that JSON locally; **Export visible CSV** exports the filtered view. Imported files never leave the browser. Source failures preserve the current collection. The owner can also run the **Music metadata · Collect a receipt** workflow for any artist, release group or release UUID, then import its downloadable JSON. **Expand or customize:** edit `web/config.json`: `presets` changes example artists, `opening.releaseIds` changes retained editions, `opening.title` and `opening.releaseGroupId` describe that selection, and `pageSize` / `maxLoadedReleases` control browsing. Commit an edit to `web/config.json` on `main` and the Pages workflow automatically fetches the configured opening editions, records a successful API receipt in `web/data/opening.json`, and publishes it. A source failure keeps the last good receipt. You can also run `python3 scripts/collect.py` locally, review the JSON and commit it. New entries require no UI source changes. `apiBase` can point to the optional identified server adapter documented below. No MusicBrainz account or API key is needed for public reads; the hosted API's free use is for noncommercial applications."
+      "note": "Pair a release year with a milestone in Streaming History. Try Rush and Spotify in 2011, then compare US and Canadian launches. A shared year gives historical context. It does not tell you which albums a service offered. Choose an edition month to see how many cassettes and 8-tracks Canadian factories made that month. Open Tape Change to compare net shipments, play the tape deck or find the months when the two measures had different leaders. The counts cover all recorded music tapes made in Canada. They tell you nothing about how many copies of a particular album sold. Search any artist name, choose the matching MusicBrainz artist, and load additional pages as needed. You can also paste a **release** or **release-group** UUID or MusicBrainz link. A release is one edition; a release group joins editions of the same album. Format filters, date filters, a decade chart and two-edition comparison work on the records loaded into the page. Counts describe recorded editions, not sales, popularity, availability or the entire music industry. The opening view contains eight real selected Rush *Moving Pictures* editions, with capture time and source links. They are selected records rather than a complete discography. Fetch all album editions or search another artist to expand. **Save receipt** exports the current collection; **Import receipt** opens that JSON locally; **Export visible CSV** exports the filtered view. Imported files never leave the browser. Source failures preserve the current collection. The owner can also run the **Music metadata · Collect a receipt** workflow for any artist, release group or release UUID, then import its downloadable JSON. **Expand or customize:** edit `web/config.json`: `presets` changes example artists, `opening.releaseIds` changes retained editions, `opening.title` and `opening.releaseGroupId` describe that selection, and `pageSize` / `maxLoadedReleases` control browsing. Commit an edit to `web/config.json` on `main` and the Pages workflow automatically fetches the configured opening editions, records a successful API receipt in `web/data/opening.json`, and publishes it. A source failure keeps the last good receipt. You can also run `python3 scripts/collect.py` locally, review the JSON and commit it. New entries require no UI source changes. `apiBase` can point to the optional identified server adapter documented below. No MusicBrainz account or API key is needed for public reads; the hosted API's free use is for noncommercial applications."
     },
     "task_label": "Music Album Formats and Edition History",
     "use_cases": [
       {
         "title": "How often did cassettes and eight-tracks split the lead?",
         "path": "tapechange/"
+      },
+      {
+        "title": "Trace Music Streaming Launches and Library Transfers",
+        "path": "streaminghistory/"
       }
     ]
   },
@@ -34238,47 +34282,6 @@
     ]
   },
   {
-    "id": "plaskettplates",
-    "title": "Plaskett Plates",
-    "description": "Find the rhythm of Plaskett’s Star with photographic plates from Victoria, BC. Change the orbital period and compare hydrogen and helium velocities.",
-    "category": "field-kit",
-    "tags": [
-      "astronomy",
-      "Canadian observatories",
-      "Victoria",
-      "Dominion Astrophysical Observatory",
-      "HD 47129",
-      "V640 Monocerotis",
-      "spectroscopic binary",
-      "radial velocity",
-      "orbital phase",
-      "photographic plates",
-      "Doppler shift",
-      "helium",
-      "hydrogen"
-    ],
-    "icon": "telescope",
-    "url": "/plaskettplates/",
-    "source": "https://github.com/jsdyer/plaskettplates",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "T. J. Davidge’s 2025 study of Plaskett’s Star supplies plate dates and line velocities from 1921 to 1939."
-    },
-    "sync_manifest": true,
-    "task_label": "Explore the Orbit of Plaskett’s Star on Historic Victoria Plates",
-    "dataset": {
-      "title": "Hydrogen and helium velocities from Victoria photographic plates, 1921–39",
-      "section": "sources",
-      "file": "plates.csv",
-      "format": "CSV"
-    },
-    "readme": {
-      "note": "Select Published phases and inspect plate 7282. Eight calendar days later, plate 7301 shows a change from +200.8 to −182.6 km/s in the helium line. Try 14.4 days on the last plate, then 14.39625 days. A small difference in period shifts that observation noticeably after more than 400 cycles."
-    }
-  },
-  {
     "id": "drifttracks",
     "title": "Drift Tracks",
     "description": "Draw where an Atlantic buoy might drift in a day. Replay its 1990 track and see how close you came.",
@@ -35851,75 +35854,6 @@
     ]
   },
   {
-    "id": "streaminghistory",
-    "title": "Streaming History",
-    "description": "Rewind music streaming history. Compare services, see when they reached Canada and follow what happened to listeners’ libraries.",
-    "category": "media",
-    "tags": [
-      "music",
-      "streaming",
-      "history",
-      "Canada",
-      "Spotify",
-      "Apple Music",
-      "YouTube Music",
-      "playlists",
-      "subscriptions"
-    ],
-    "icon": "library-big",
-    "url": "/streaminghistory/",
-    "source": "https://github.com/jsdyer/streaminghistory",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected music service launches, acquisitions and transitions from dated company releases and public records. Each milestone identifies the market or deal it covers."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Start with Spotify’s Canadian launch. Follow other milestones for the same service, then compare its dates with a second service. Look for moves across platforms, including the route from Google Play Music to YouTube Music. Each record links to its evidence."
-    },
-    "task_label": "Trace Music Streaming Launches and Library Transfers",
-    "dataset": {
-      "title": "Selected music streaming milestones, Canadian launches and service transitions",
-      "file": "data/events.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "sparecycles",
-    "title": "Spare Cycles",
-    "description": "Trace the astronomy discoveries made with volunteer computers and compare real pulsars on a slowed-down clock.",
-    "category": "field-kit",
-    "tags": [
-      "astronomy",
-      "BOINC",
-      "SETI",
-      "Einstein@Home",
-      "pulsars",
-      "volunteer computing"
-    ],
-    "icon": "cpu",
-    "url": "/sparecycles/",
-    "source": "https://github.com/jsdyer/sparecycles",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected research results from universities, researchers and observatories. The pulse comparison uses published rotation rates with a labelled time scale."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Compare two neutron stars found with volunteer computing. PSR J2007+2722 spins about 41 times a second and PSR J2039−5617 about 377 times. Scrub through a tenth of a second to see how quickly their rotation counts diverge. Explore the dated project results and open the research behind each one. An event selected for follow-up, a model and a confirmed discovery have different meanings. The records describe whole research projects. They cannot attribute a discovery to any particular computer."
-    },
-    "task_label": "Explore Volunteer Computing Discoveries and Compare Pulsars",
-    "dataset": {
-      "title": "Volunteer computing research projects, results and pulsar rotation rates",
-      "file": "results.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "plateflip",
     "title": "Plate Flip",
     "description": "When did avocados overtake grapefruit in Canada? Play two food quizzes, compare supply per person in any two years from 1960 to 2025 and save the figures.",
@@ -36235,43 +36169,9 @@
     }
   },
   {
-    "id": "usenetatlas",
-    "title": "Usenet Atlas",
-    "description": "Compare dated Usenet directories and explore the votes behind proposed newsgroups. Try changing the tally and trace a name through the Big Eight lists.",
-    "category": "media",
-    "tags": [
-      "Usenet",
-      "Big Eight",
-      "newsgroups",
-      "computer history",
-      "forums",
-      "Quake",
-      "checkgroups"
-    ],
-    "icon": "messages-square",
-    "url": "/usenetatlas/",
-    "source": "https://github.com/jsdyer/usenetatlas",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "ISC archives of selected 1991–2004 proposal results and 2002–2026 Big Eight directories. Listings give no activity counts."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Try the two EverQuest votes in 1999. In April, 63 yes votes beat 16 no votes but fell short of the required lead of 100. Compare the December result, then trace that name in the later lists. Missing months split the timeline into separate runs."
-    },
-    "task_label": "Search Usenet Directories and Revisit Historic Newsgroup Votes",
-    "dataset": {
-      "title": "Dated Big Eight newsgroup directories from the ISC archive",
-      "file": "data/groups.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "sharewareshelf",
     "title": "Shareware Shelf",
-    "description": "Search Tucows downloads, see what fits on a floppy and time your software queue on a dial-up modem.",
+    "description": "Time a dial-up download, see what fits on a floppy and compare Winamp skins by title or archive date.",
     "category": "media",
     "tags": [
       "Tucows",
@@ -36288,7 +36188,15 @@
       "transfer time",
       "file sizes",
       "floppy disk",
-      "FAT12"
+      "FAT12",
+      "Skin Parade",
+      "skinparade",
+      "skins",
+      "digital music",
+      "MP3",
+      "desktop themes",
+      "Internet Archive",
+      "Team Fortress"
     ],
     "icon": "package-open",
     "url": "/sharewareshelf/",
@@ -36297,18 +36205,24 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Original filenames and byte counts from Internet Archive metadata. Image sizes stay separate. Optional checks send only the selected archive ID to archive.org."
+      "detail": "Internet Archive records for Tucows packages and Winamp skins. Skin dates refer to archive publication. Optional file checks send only the chosen item ID to archive.org."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Would your download fit on one floppy? Magic Mail Maker squeezes in with just 14 bytes left. Mobile Communications Director misses by 95 bytes. Open both, add them to the queue and see how long you would have tied up the phone line."
+      "note": "Time the Winamp download at 56 kbps. Pick ICQ from the shelf, then compare ICQ and Messenger in Skin Parade. A skin’s date tells you when the archive made it public, which can be years after its design."
     },
     "task_label": "Search the Tucows Software Archive and Time a Dial-Up Download Queue",
     "dataset": {
       "title": "Tucows package sizes, image-only records and unmatched titles by archive ID",
       "file": "data/files-2026-12-24.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Search Winamp Skins and Compare Titles by Archive Year",
+        "path": "skinparade/"
+      }
+    ]
   },
   {
     "id": "dotcomledger",
@@ -37253,7 +37167,7 @@
   {
     "id": "bbsatlas",
     "title": "BBS Atlas",
-    "description": "Rank dial-up area codes in historical FidoNet directories, compare cities and trace the shift from phone numbers to Internet mail exchange.",
+    "description": "Compare FidoNet bulletin boards by city and area code. Search Usenet newsgroups and replay the votes that decided which groups to create.",
     "category": "media",
     "tags": [
       "BBS",
@@ -37263,7 +37177,17 @@
       "area codes",
       "computer history",
       "bulletin boards",
-      "BinkP"
+      "BinkP",
+      "Usenet Atlas",
+      "usenetatlas",
+      "Usenet",
+      "Big Eight",
+      "newsgroups",
+      "forums",
+      "Quake",
+      "checkgroups",
+      "newsgroup votes",
+      "EverQuest"
     ],
     "icon": "radio-tower",
     "url": "/bbsatlas/",
@@ -37272,52 +37196,24 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Annual FidoNet directories archived by NodelistDB. Prefix rankings count ordinary listings with matching +1 phone fields. Canadian codes follow the Canadian Numbering Administrator’s history."
+      "detail": "NodelistDB’s annual FidoNet directories and ISC’s Usenet lists and vote results. Directory entries show listings, not message volume."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Area code rankings and pick 1997. Canadian prefixes held all six top spots in the Boxing Day directory. Follow 613 back one year to see how it took first place even as its listing count fell from 222 to 141."
+      "note": "Compare 604 with 902 in 1995, then open Usenet Atlas to see what happened to the group about FidoNet. The September 2006 list includes it. The October list leaves it out. The FidoNet directory still counted 5,489 ordinary listings that December."
     },
     "task_label": "Compare FidoNet Listings by Area Code and Year",
     "dataset": {
       "title": "Annual FidoNet directory summaries by region, prefix and connection type",
       "file": "data/nodes.json",
       "format": "JSON"
-    }
-  },
-  {
-    "id": "skinparade",
-    "title": "Skin Parade",
-    "description": "Explore Winamp skins by archive date, compare two title searches and save a playlist of designs to revisit.",
-    "category": "media",
-    "tags": [
-      "Winamp",
-      "skins",
-      "digital music",
-      "MP3",
-      "desktop themes",
-      "Internet Archive",
-      "Team Fortress"
-    ],
-    "icon": "disc-3",
-    "url": "/skinparade/",
-    "source": "https://github.com/jsdyer/skinparade",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Internet Archive Winamp Skins collection. UTC dates show when records went public and may be years later than the artwork."
     },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Open the archive calendar at February 28, 2019. That day alone accounts for 14,317 Winamp records. Choose Mix matches to see the two Team Fortress and six Half Life titles among them. Add Team Fortress Classic to your playlist, then save the CSV to keep its archive link."
-    },
-    "task_label": "Search Winamp Skins and Compare Titles by Archive Year",
-    "dataset": {
-      "title": "Winamp skin titles, archive dates and selected colour counts",
-      "file": "data/skins.json",
-      "format": "JSON"
-    }
+    "use_cases": [
+      {
+        "title": "Search Usenet Directories and Revisit Historic Newsgroup Votes",
+        "path": "usenetatlas/"
+      }
+    ]
   },
   {
     "id": "steelquota",

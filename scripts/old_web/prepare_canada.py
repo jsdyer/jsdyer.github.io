@@ -75,7 +75,7 @@ def build(read, wdi):
         if e["id"] in MUSIC and e["market"] == "Canada":
             music.append(dict(year=int(e["date"][:4]), kind="culture", title=e["title"], body=e["detail"],
                               source=MUSIC[e["id"]] + " · " + e["date"], url=e["sources"][0],
-                              more="/streaminghistory/#event=" + e["id"], action="Open Streaming History"))
+                              more="/formatshift/streaminghistory/#event=" + e["id"], action="Open Streaming History"))
     assert len(music) == len(MUSIC)
     sales = read("firstonline", "data/connections.json")["series"]["buy"]
     browsers = {}

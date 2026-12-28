@@ -487,7 +487,7 @@ keeping each path relative to https://coolcode.ca/ intact.
 - `drifttracks/data/status.json` and each adjacent file in its `files` list
 - `ballparkdiary/games.json`
 - `glacierledger/editions/2026-02-10.json`
-- `plaskettplates/plates.csv`
+- `sciencearcade/plaskettplates/plates.csv`
 
 Run `python3 scripts/import_sampler.py /path/to/saved` and review the four
 `data/v2-*.json` diffs. To change examples, edit the selected IDs or edition

@@ -57,6 +57,9 @@ def verify(browser, width):
         ('directorydays', 'Brantford', 'webhistory'),
         ('tldtimeline', 'shaw', 'domainalmanac'),
         ('stillplayable', 'Halo', 'internetgraveyard'),
+        ('streaminghistory', 'Spotify', 'formatshift'),
+        ('usenetatlas', 'comp.org.fidonet', 'bbsatlas'),
+        ('skinparade', 'Netscape', 'sharewareshelf'),
     ]:
         page.goto(URL + f'#c={key}&q={term}')
         expect(page.locator(f'#hits a[href^="/{parent}/{key}/#"]').first).to_be_visible(timeout=12000)

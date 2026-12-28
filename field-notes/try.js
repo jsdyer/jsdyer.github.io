@@ -56,7 +56,7 @@
         tile.toggleAttribute('data-match',flag==='match');dates.append(tile);
       }
       link.hidden=row.in_plaskett_plates!=='yes';
-      link.href='/plaskettplates/?view=published&plate='+row.plate+'&line=he&period=14.40000';
+      link.href='/sciencearcade/plaskettplates/?view=published&plate='+row.plate+'&line=he&period=14.40000';
     }
     el('p','The date range allows 15 minutes either side of the time proxy. A boundary result means the date could change inside that interval.');
     pick.value=String(list.findIndex(row=>row.plate==='6953'));pick.onchange=draw;draw();

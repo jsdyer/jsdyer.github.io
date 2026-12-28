@@ -15,7 +15,7 @@
     }).join('');
     $('#sl-days').textContent=days.toFixed(5)+' days';
     $('#sl-error').textContent='Average gap from published phases · '+(100*total/data.length).toFixed(2)+'% of a cycle.';
-    $('#sl-link').href='https://coolcode.ca/plaskettplates/?view=trial&plate=7282&line='+(idx===4?'he':'h')+'&period='+days.toFixed(5);
+    $('#sl-link').href='https://coolcode.ca/sciencearcade/plaskettplates/?view=trial&plate=7282&line='+(idx===4?'he':'h')+'&period='+days.toFixed(5);
   }
   $('#sl-fit').onclick=()=>{period.value=14.39625;draw();};
   $('#sl-rough').onclick=()=>{period.value=14.4;draw();};
