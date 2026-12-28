@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-28T03:28:07Z",
+  "checked": "2026-12-28T08:23:22Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-28T03:28:07Z",
+      "ok": "2026-12-28T08:23:22Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-21e47ec26c1be6dfc2",
+      "tool": "dockdiary",
+      "when": "2026-12-28T05:52:34Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · 285 Victoria St went from 23 to 0 available bikes",
+      "detail": "Dec 27 at 23:48 EST · 23 bikes, 16 return spaces. Dec 28 at 00:52 EST · 0 bikes, 39 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=48f8a355073b35f8720761c96f77d86b#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-28T08:23:22Z"
+    },
     {
       "id": "item-270b8c624e97f82cba",
       "tool": "roadpulse",
@@ -103,7 +116,7 @@
       "when": "2026-12-28T00:04:00Z",
       "kind": "Border wait reported",
       "title": "Hemmingford reported a 105-minute traveller wait",
-      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 52 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 95 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=hemmingford&day=2026-12-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -982,6 +995,19 @@
       "first": "2026-12-22T15:31:52Z"
     },
     {
+      "id": "item-6069ff143173d79461",
+      "tool": "dockdiary",
+      "when": "2026-12-21T19:13:47Z",
+      "kind": "Bike-share availability",
+      "title": "Hamilton, ON · Forsyth at Sterling went from 0 to 10 available bikes",
+      "detail": "Dec 21 at 13:35 EST · 0 bikes, 31 return spaces. Dec 21 at 14:13 EST · 10 bikes, 21 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=sobi-hamilton&station=2a91db522d9c3f209772a8f35b8ee4e1#station-name",
+      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-21T21:32:35Z"
+    },
+    {
       "id": "item-07b7648eb1fd070fee",
       "tool": "bidwindow",
       "when": "2026-12-21T17:26:23Z",
@@ -995,30 +1021,17 @@
       "first": "2026-12-21T21:32:35Z"
     },
     {
-      "id": "item-6066748098888ac716",
+      "id": "item-2836b6f43962241180",
       "tool": "dockdiary",
-      "when": "2026-12-21T17:25:22Z",
+      "when": "2026-12-21T15:51:33Z",
       "kind": "Bike-share availability",
-      "title": "Montréal, QC · HEC (Decelles / Jean-Brillant) went from 0 to 16 available bikes",
-      "detail": "Dec 21 at 11:24 EST · 0 bikes, 21 return spaces. Dec 21 at 12:25 EST · 16 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=d91563f1329dacd26318b07d7242afdf#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "title": "Vancouver · Union & Dunlevy went from 0 to 11 available return spaces",
+      "detail": "Dec 21 at 07:53 MST · 16 bikes, 0 return spaces. Dec 21 at 08:51 MST · 5 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=fe0c57d04d6e682d284d501446095fc9#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
-      "first": "2026-12-28T03:28:07Z"
-    },
-    {
-      "id": "item-6069ff143173d79461",
-      "tool": "dockdiary",
-      "when": "2026-12-21T16:15:22Z",
-      "kind": "Bike-share availability",
-      "title": "Hamilton, ON · McMaster Arthur Bourns went from 11 to 0 available return spaces",
-      "detail": "Dec 21 at 10:16 EST · 0 bikes, 11 return spaces. Dec 21 at 11:15 EST · 10 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=d933c4e54010753b1c85727ba6e203a2#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-21T21:32:35Z"
+      "first": "2026-12-28T08:23:22Z"
     },
     {
       "id": "item-541701840dee6bb2a8",
@@ -5014,6 +5027,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-28",
+      "title": "Moon Corona, Halo, and Arcs over Manitoba",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+      "credit": "Brent Mckean",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MoonHalo_Mckean_5612.jpg"
+    },
+    {
       "date": "2026-12-27",
       "title": "Geminid Meteors over the Mangyu Waterfall",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
@@ -5116,14 +5137,6 @@
       "credit": "Alessandro Ravagnin (Unione Astrofili Italiani)",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "Wings of the Seagull Nebula",
-      "page": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
-      "credit": "Yaguang Wan",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg"
     }
   ]
 }
