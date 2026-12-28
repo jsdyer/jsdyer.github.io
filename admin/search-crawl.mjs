@@ -1,8 +1,9 @@
 // Private, read-only. The selected period is fetched once for all families.
-// Only a deliberate comparison reads the existing Google inspection snapshot.
+// Indexing progress and the optional tool comparison share one saved snapshot.
 import {loadHttp} from './edge-requests.mjs';
 import {number,bytes,recent} from './edge-model.mjs';
 import {catalogueLink} from './tool-link.mjs';
+import {initializeProgress} from './index-progress.mjs';
 import {loadInspections} from './url-inspection.mjs';
 import {summarizeCrawls,legacyGoogle,inspectionGroups} from './search-crawl-model.mjs';
 
@@ -218,10 +219,13 @@ export function initializeSearchCrawl(catalog,session) {
       if(!signal.aborted&&seq===request){busy=false;byId('refresh').disabled=false}
     }
   }
-  byId('compare').onclick=async()=>{
+  const progress=initializeProgress(catalog,signal,readComparison);
+  const progressStatus=document.getElementById('ip-status'),progressRefresh=document.getElementById('ip-refresh');
+  async function readComparison(){
     const button=byId('compare'),note=byId('index-note');
-    button.disabled=true;
-    note.textContent='Reading the saved Google report…';
+    if(button.disabled)return;
+    progressRefresh.disabled=button.disabled=true;
+    progressStatus.textContent=note.textContent='Reading the saved Google report…';
     try{
       const snapshot=await loadInspections(session);
       if(signal.aborted)return;
@@ -231,17 +235,23 @@ export function initializeSearchCrawl(catalog,session) {
         'A later fetch does not confirm indexing. Use “Most discovered pages awaiting crawl” to rank tools by checked URLs Google found and has yet to crawl. Unchecked URLs stay separate.';
       button.textContent='Refresh inspection comparison';
       drawTools();
+      try{
+        progress.read(snapshot);
+      }catch{
+        progressStatus.textContent='Could not read indexing history. The tool comparison is still available.';
+      }
     }catch(error){
       if(signal.aborted)return;
       if(error.status===401)return session.lock();
-      note.textContent='Google inspection archive unavailable. '+(inspections?'Showing the previous comparison.':'Crawler activity is still available.');
-    }finally{if(!signal.aborted)button.disabled=false}
-  };
+      progressStatus.textContent=note.textContent='Google inspection archive unavailable. '+(inspections?'Showing the previous comparison.':'Crawler activity is still available.');
+    }finally{if(!signal.aborted)progressRefresh.disabled=button.disabled=false}
+  }
+  byId('compare').onclick=readComparison;
   byId('refresh').onclick=()=>refresh();
   byId('search').oninput=filter.onchange=()=>{page=0;drawTools()};
   byId('prev').onclick=()=>{page--;drawTools()};
   byId('next').onclick=()=>{page++;drawTools()};
-  family.onchange=()=>{page=0;filter.value='all';byId('search').value='';render()};
+  family.onchange=()=>{progress.visible(family.value==='Googlebot');page=0;filter.value='all';byId('search').value='';render()};
   period.onchange=()=>refresh(true);
   const onView=()=>{
     if(panel.open&&!document.hidden&&!busy&&(!archive||Date.now()-loaded>=600000))refresh();

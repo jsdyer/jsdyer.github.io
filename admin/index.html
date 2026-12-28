@@ -356,7 +356,49 @@
   <button type="button" id="radar-more" hidden>Show more entries</button>
   <p>Source · <a href="https://radar.cloudflare.com/bots/directory" rel="noreferrer">Cloudflare Radar</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noreferrer">CC BY-NC 4.0</a>. Dates track directory entries in our archive. See <a href="/robotwatch/">Robot Watch</a> for observed traffic, <a href="#edge-requests">HTTP requests</a> for verified categories or <a href="#user-agents">User agents</a> for network checks.</p>
 </details></section>
-<section id="search-crawl"><details id="gc-panel"><summary>Googlebot &amp; search crawlers <small>Page fetches, sitemaps, responses and return visits</small></summary>
+<section id="search-crawl"><details id="gc-panel"><summary>Googlebot &amp; search crawlers <small>Indexing progress, page fetches, sitemaps and return visits</small></summary>
+  <details id="ip-panel">
+    <summary>Indexing progress <small id="ip-hint">Discovered → Crawled → Indexed · Daily counts and wait times by tool</small></summary>
+    <div class="gc-controls"><p id="ip-status" role="status">Open to read saved Search Console inspections. This uses no inspection quota.</p>
+      <button id="ip-refresh" type="button">Refresh progress</button></div>
+    <div id="ip-content" hidden>
+      <div class="gc-controls">
+        <label>Tool<select id="ip-tool"><option value="">All tools</option></select></label>
+        <label>Inspection dates in UTC<select id="ip-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="all">All history</option><option value="custom">Choose dates</option></select></label>
+        <label hidden>From<input id="ip-start" type="date"></label><label hidden>Through<input id="ip-end" type="date"></label>
+      </div>
+      <p id="ip-range" role="status"></p>
+      <div id="ip-report">
+        <div id="ip-cards"></div>
+        <p id="ip-result"></p>
+        <div id="ip-wait"></div>
+        <h3>Daily progress</h3>
+        <p>Each step counts a page once per UTC day. “All 3 stages” counts pages reaching indexed with both earlier stages recorded. Times below counts are medians. A dash means there is no measurement.</p>
+        <div id="ip-days"></div>
+        <h3>Compare tools</h3>
+        <p>Select a tool to filter daily progress and page history. Waiting counts reflect the latest active inventory.</p>
+        <div class="gc-controls">
+          <label>Find a tool<input id="ip-search" type="search" placeholder="Name or directory" autocomplete="off"></label>
+          <label>Sort tools by<select id="ip-sort"><option value="full">Full sequences</option><option value="waitingD">Waiting for crawl</option><option value="waitingC">Waiting for indexing</option><option value="diMs">Longest median to index</option><option value="checked">Checks</option><option value="name">Name</option></select></label>
+        </div>
+        <div id="ip-tools"></div>
+        <h3 id="ip-page-heading">Page history</h3>
+        <div class="gc-controls">
+          <label>Show pages<select id="ip-step"><option value="all">All tracked sequences</option><option value="full">Full sequence</option><option value="dc">Discovered to crawled</option><option value="ci">Crawled to indexed</option><option value="di">Discovered to indexed</option><option value="direct">Indexed with no crawl time</option><option value="waitingD">Waiting for crawl now</option><option value="waitingC">Waiting for indexing now</option><option value="ended">Other status changes</option></select></label>
+          <label>Find a path<input id="ip-find" type="search" placeholder="/tool/page/" autocomplete="off"></label>
+        </div>
+        <p id="ip-pages-note"></p>
+        <div id="ip-paths"></div>
+        <details><summary>How the timing works</summary>
+          <p>Discovery starts when an inspection first says “Discovered – currently not indexed”. After that, a newer Google last crawl time can confirm a crawl, even when the next check already says indexed. Google’s time may describe a repeat crawl. Without a usable timestamp we use the first “Crawled – currently not indexed” check. A later check can fill in an earlier crawl date.</p>
+          <p>Indexing ends the wait at the first observed indexed result. The actual change can happen between inspections. If we never see a crawl, only the end-to-end time counts. Pages already indexed at their first check do not count as gains. A page first seen crawled can contribute a crawl-to-index time.</p>
+          <p>Period totals sum daily counts. Medians use the individual measured intervals, including waits that began before the selected period. Rechecks count pages previously inspected on an earlier UTC day. Dates without a check can still have a Google crawl timestamp. An unrelated exclusion ends the sequence. Failed checks preserve the previous result.</p>
+          <p>These are observed changes in a rotating sample of inspected URLs. The daily check includes the watch list and up to 100 waiting pages within the existing budget. Cloudflare visits and HTTP 304 responses alone cannot establish a change in Google’s index.</p>
+        </details>
+      </div>
+    </div>
+  </details>
+  <h3>HTTP activity</h3>
   <div class="gc-controls">
     <label>Search crawler<select id="gc-family"><option>Googlebot</option><option>Googlebot media</option><option>Bingbot</option><option>Applebot</option><option>DuckDuckGo</option><option>Other search</option></select></label>
     <label>UTC dates<select id="gc-period"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></label>

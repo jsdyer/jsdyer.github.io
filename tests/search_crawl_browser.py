@@ -34,15 +34,30 @@ def archive_day(day):
     return base64.b64encode(gzip.compress(json.dumps(record).encode())).decode()
 
 
+TRACKED_PATH = '/paygrid/crawl-private-fixture/'
+
+
 def inspections():
+    discovered = '2027-01-02T09:00:00Z'
+    crawled = '2027-01-04T09:00:00Z'
     stamp = '2027-01-06T09:00:00Z'
     reason = 'Discovered - currently not indexed'
+    waiting = ['/atip/', '/paygrid/']
+    progress = dict(schema=1, checks=[
+        ['2027-01-02', '/paygrid/', 1, 0], ['2027-01-04', '/paygrid/', 1, 1],
+        ['2027-01-06', '/atip/', 1, 0], ['2027-01-06', '/paygrid/', 2, 1]],
+        journeys=[[TRACKED_PATH, discovered, crawled, stamp, 'google', stamp]] +
+                 [[path, stamp, None, None, None, None] for path in waiting])
     return dict(schema=1, property='sc-domain:coolcode.ca', generated_at=stamp, inventory_at=stamp,
-                quota=dict(date='2027-01-06', limit=2000, reserve=100, used=2),
+                quota=dict(date='2027-01-06', limit=2000, reserve=100, used=3),
                 pages=[[path, True, stamp, 'NEUTRAL', reason, *[None] * 5, stamp, None]
-                       for path in ['/atip/', '/paygrid/']] +
-                      [['/nightfinder/crawl-private-fixture/', True, *[None] * 10]],
-                changes=[], days=[['2027-01-06', 2, 0, 2, 3, 0, 0, 0]])
+                       for path in waiting] +
+                      [['/nightfinder/crawl-private-fixture/', True, *[None] * 10],
+                       [TRACKED_PATH, True, stamp, 'PASS', 'Submitted and indexed', crawled,
+                        'SUCCESSFUL', 'ALLOWED', 'INDEXING_ALLOWED', 'self', stamp, None]],
+                changes=[[TRACKED_PATH, crawled, stamp, 'NEUTRAL', 'PASS', 'Submitted and indexed']],
+                days=[['2027-01-02', 1, 0, 1, 4, 0, 0, 0], ['2027-01-04', 1, 0, 1, 4, 0, 0, 0],
+                      ['2027-01-06', 3, 1, 3, 4, 1, 0, 0]], progress=progress)
 
 
 def check_search_crawl(browser):
@@ -129,6 +144,7 @@ def check_search_crawl(browser):
             page.select_option('#gc-filter', 'all')
             page.select_option('#gc-family', 'Bingbot')
             expect(page.locator('#gc-metrics')).to_contain_text('37')
+            expect(page.locator('#ip-panel')).to_be_hidden()
             expect(tools).to_contain_text('Planet Papers')
             expect(tools).not_to_contain_text('Nightfinder')
             page.select_option('#gc-family', 'Googlebot')
@@ -156,6 +172,30 @@ def check_search_crawl(browser):
             page.fill('#gc-search', 'paygrid')
             expect(tools).to_contain_text('Pay Grid')
             assert lookups == [SAVED_INSPECTION if saved else INSPECTION]
+
+            # The comparison has already loaded the private inspection report.
+            # Switching tool and stage must not send URLs to a second endpoint.
+            page.locator('#ip-panel > summary').click()
+            cards = page.locator('#ip-cards')
+            expect(cards).to_be_visible()
+            first_step = cards.locator('button').filter(has_text='Discovered to crawled')
+            expect(first_step.locator('b')).to_have_text('1')
+            expect(first_step).to_contain_text('2d')
+            expect(cards).to_contain_text('4d')
+            for date in ('2027-01-04', '2027-01-06'):
+                expect(page.locator('#ip-days')).to_contain_text(date)
+            expect(page.locator('#ip-tools')).to_contain_text('Pay Grid')
+            paths = page.locator('#ip-paths')
+            expect(paths).to_contain_text('/atip/')
+            page.select_option('#ip-tool', 'paygrid')
+            expect(paths).not_to_contain_text('/atip/')
+            expect(paths.locator('tbody tr')).to_have_count(2)
+            page.select_option('#ip-step', 'full')
+            expect(paths).to_contain_text(TRACKED_PATH)
+            expect(paths.locator('tbody tr')).to_have_count(1)
+            page.fill('#ip-find', 'crawl-private-fixture')
+            expect(paths).to_contain_text(TRACKED_PATH)
+            assert lookups == [SAVED_INSPECTION if saved else INSPECTION]
             assert page.locator('#search-crawl').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
             state = page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])')
             assert 'crawl-private-fixture' not in state and 'fixture-token' not in state
@@ -173,6 +213,7 @@ def check_search_crawl(browser):
             assert reads[-1] == reads[-2]
             page.click('#sign-out')
             expect(page.locator('#dashboard')).to_be_empty()
+            expect(page.locator('#ip-paths')).to_have_count(0)
             assert not errors, errors
         finally:
             context.close()
