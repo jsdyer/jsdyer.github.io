@@ -3,7 +3,7 @@
   background:#f3f8fa; color:#153e4e; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; container-type:inline-size
 }
 #statistics .traffic-inputs { background:#f6f8ee; border-color:#c6ccad; color:#2c4923 }
-#statistics .traffic-detail summary { font-size:1rem; font-weight:700 }
+#statistics :is(.traffic-detail,.traffic-inputs) summary { font-size:1rem; font-weight:700 }
 #statistics :is(.traffic-detail,.traffic-inputs) p { margin:.6rem 0; max-width:84ch }
 #statistics :is(.traffic-detail,.traffic-inputs) small { display:block; font-size:.86rem; color:#3d5661; line-height:1.45; margin:.3rem 0 0 }
 #statistics .traffic-detail h4 { font-size:1rem; margin:1rem 0 .5rem }

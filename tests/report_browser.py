@@ -67,6 +67,8 @@ def check_admin_traffic(browser, url):
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
 
         new_tool = False
+        inbox_down = False
+        traffic_state = "ok"
         requests = []
 
         def collector(route):
@@ -78,9 +80,17 @@ def check_admin_traffic(browser, url):
             if route.request.headers.get("authorization") != "Bearer test-credential":
                 route.fulfill(status=401, headers=headers, json={"error": "Access denied"})
                 return
+            if inbox_down and route.request.url.endswith("/admin/reports"):
+                route.fulfill(status=503, headers=headers)
+                return
             if "/admin/stats?" in route.request.url:
                 from traffic_browser import metrics_fixture
+                if traffic_state == "down":
+                    route.fulfill(status=503, headers=headers)
+                    return
                 payload = metrics_fixture(route.request.url)
+                if traffic_state == "unmeasured":
+                    payload.update(tools=[], sitePages=[], daily=[], totalViews=0, available_from=None)
                 if new_tool:
                     payload["tools"].append({"tool":"fresh-tool","views":2})
             else:
@@ -113,6 +123,10 @@ def check_admin_traffic(browser, url):
         key.fill("test-credential")
         unlock.click()
         page.get_by_text("Private reports loaded.").wait_for(state="attached")
+        summary_counts = page.locator("#quick-counts dd")
+        summary_period = page.locator("#quick-period")
+        expect(summary_period).to_contain_text("All recorded views · 7 days")
+        expect(summary_counts).to_have_text(["10", "4", "6"])
         exercise_errors(page, calls, sample_requests)
         # Monitor requests are public. Only the normal owner routes receive a key.
         def public_probe(route):
@@ -436,10 +450,28 @@ def check_admin_traffic(browser, url):
         assert cards.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
         page.get_by_label("Reporting period").select_option("28")
         page.wait_for_function("document.querySelectorAll('#statistics meter').length === 28")
+        expect(summary_period).to_contain_text("All recorded views · 28 days")
         assert page.get_by_label("Find a tool").input_value() == "nightfinder"
         page.get_by_label("Find a tool").fill("")
         from traffic_browser import check_periods
         check_periods(page)
+        # The overview follows the applied filter, including partial coverage.
+        traffic_filter = page.get_by_role("combobox", name="Traffic filter", exact=True)
+        traffic_filter.select_option("clear")
+        expect(summary_period).to_contain_text("Detected automation excluded · 7 days · partial")
+        expect(summary_counts).to_have_text(["1", "1", "0"])
+        traffic_state = "unmeasured"
+        traffic_filter.select_option("all")
+        expect(summary_period).to_contain_text("No measurements")
+        expect(summary_counts).to_have_count(0)
+        refresh = page.get_by_role("button", name="Refresh reports", exact=True)
+        traffic_state = "down"
+        refresh.click()
+        expect(summary_period).to_contain_text("Traffic unavailable")
+        expect(summary_counts).to_have_count(0)
+        traffic_state = "ok"
+        refresh.click()
+        expect(summary_counts).to_have_text(["10", "4", "6"])
         # Publishing uses the same session. GitHub can decline writes for a read-only key.
         import base64
         config = (Path(__file__).resolve().parents[1] / "data/featured.json").read_bytes()
@@ -476,8 +508,14 @@ def check_admin_traffic(browser, url):
         new_tool = True
         page.route("**/assets/tool-catalog.json",latest)
         for attempt in range(2):
+            inbox_down = attempt == 0
             page.get_by_role("button", name="Refresh reports", exact=True).click()
+            expect(page.locator("#feedback")).to_contain_text(
+                "Visitor reports are unavailable" if inbox_down else "No issue reports returned.")
             expect(page.locator('#statistics a[href="/fresh-tool/"]').first).to_have_text("Fresh Tool")
+            # This fixture adds a tool without changing the report's total.
+            expect(summary_period).to_contain_text("Totals disagree")
+            expect(summary_counts).to_have_count(0)
             page.route("**/assets/tool-catalog.json",lambda route:route.fulfill(status=503))
         new_tool = False
         page.unroute("**/assets/tool-catalog.json")

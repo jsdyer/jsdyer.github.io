@@ -73,9 +73,15 @@ export function toolTraffic(metrics, tools, sections=false) {
     productRows(individual,tools,'id',parts=>combineTraffic(parts,metrics,minutePulse)).sort(orderViews);
   const total = key => rows.reduce((sum,r)=>sum+(r[key]||0),0);
   const active = rows.filter(r=>r.views);
-  const breadth=recent ? audience(metrics.breadth,active) : null;
+  // The Worker measures overlap by counter ID, before products are grouped.
+  // Several active sections may share addresses. Keep that measurement at
+  // the original level without attaching section estimates to product rows.
+  const overlap=recent ? audience(metrics.breadth,individual.filter(r=>r.views)) : null;
+  const separate=overlap && [...parents.values()].some(ids=>ids.slice(1).some(id=>views.get(id)?.views));
+  const breadth=separate && !sections ? null : overlap;
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
-  return {rows, active, breadth, recent,weekly,hasMinuteSummary:minuteSummary.size>0,
+  return {rows, active, breadth,sectionBreadth:separate?overlap:null,bySection:sections,
+    recent,weekly,hasMinuteSummary:minuteSummary.size>0,
     hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics))),
     hasReview:active.some(r=>r.kept!==null)||Boolean(weekly&&modeOf(metrics)==='opens'&&Array.isArray(metrics.burstReview)),
     hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
@@ -173,7 +179,7 @@ function half(hours) {
   return "Last " + length + " vs. previous " + length;
 }
 
-function renderViewMix(block,b) {
+function renderViewMix(block,b,unit) {
   const mix=viewMix(b);
   if(!mix)return;
   const box=make("div",undefined,"view-mix");
@@ -181,7 +187,7 @@ function renderViewMix(block,b) {
   const stack=make("div",undefined,"mix-stack");
   stack.setAttribute("aria-hidden","true");
   const legend=make("div",undefined,"mix-legend");
-  for(const [name,key] of [["First tool per IP","first"],["Additional tools","additional"],["Same-tool repeats","repeats"]]) {
+  for(const [name,key] of [["First "+unit+" per IP","first"],["Additional "+unit+"s","additional"],["Same-"+unit+" repeats","repeats"]]) {
     const value=mix[key];
     const part=make("i",undefined,"mix-"+key);
     part.style.flexGrow=String(value);
@@ -191,15 +197,17 @@ function renderViewMix(block,b) {
     legend.append(entry);
   }
   box.append(title,stack,legend,
-    make("p",ratio(mix.toolsPerIp)+" distinct tools per estimated IP · "+ratio(mix.viewsPerToolIp)+" views per tool opened by an IP"),
-    make("small","Each estimated IP contributes one first view in this window. A different tool adds one more. A repeat means another counted view of that tool from the same estimated IP. It could come from a return visit or someone else on shared Wi-Fi. This estimate cannot identify reloads."));
+    make("p",ratio(mix.toolsPerIp)+" distinct "+unit+"s per estimated IP · "+ratio(mix.viewsPerToolIp)+" views per "+unit+" opened by an IP"),
+    make("small","Each estimated IP contributes one first view in this window. A different "+unit+" adds one more. A repeat means another counted view of that "+unit+" from the same estimated IP. It could come from a return visit or someone else on shared Wi-Fi. This estimate cannot identify reloads."));
   block.append(box);
 }
 
 function audienceView(report,metrics) {
-  const b=report.breadth;
+  const b=report.sectionBreadth??report.breadth;
+  const unit=report.sectionBreadth?"section":"tool";
   const block=make("section",undefined,"audience-split");
-  block.append(make("h4","How many IPs opened more than one tool?"));
+  block.append(make("h4","How many IPs opened more than one "+unit+"?"));
+  if(report.sectionBreadth)block.append(make("p","This counts standalone tools and sections separately. An IP that opens two sections of the same tool appears in the two-section group."));
   if(!b) {
     block.append(make("p",metrics.breadth?.crowded ? "Too many addresses for a reliable overlap estimate." :
       "No overlap measurements yet for this period. Earlier per-tool totals cannot be combined."));
@@ -207,8 +215,8 @@ function audienceView(report,metrics) {
   }
   const shared=b.total-b.bands[0];
   const head=make("div",undefined,"audience-head");
-  head.append(make("strong","≈"+n(b.total)+" distinct IPs across "+n(b.rows.length)+(b.rows.length===1?" tool":" tools")),
-    make("span",n(shared)+" opened multiple tools · "+pct(shared/b.total)));
+  head.append(make("strong","≈"+n(b.total)+" distinct IPs across "+n(b.rows.length)+" "+unit+(b.rows.length===1?"":"s")),
+    make("span",n(shared)+" opened multiple "+unit+"s · "+pct(shared/b.total)));
   block.append(head);
   const chart=make("div",undefined,"audience-bars");
   b.bands.forEach((count,i)=>{
@@ -216,7 +224,7 @@ function audienceView(report,metrics) {
     const track=make("div",undefined,"audience-track"),fill=make("i");
     fill.style.width=(100*count/b.total)+"%";
     track.append(fill);
-    row.append(make("span",["1 tool only","2 tools","3–5 tools","6–10 tools","11+ tools"][i]),track,make("b",n(count)));
+    row.append(make("span",["1 "+unit+" only","2 "+unit+"s","3–5 "+unit+"s","6–10 "+unit+"s","11+ "+unit+"s"][i]),track,make("b",n(count)));
     chart.append(row);
   });
   block.append(chart);
@@ -224,13 +232,13 @@ function audienceView(report,metrics) {
     const same=b.singleAudience===1 ? "One estimated IP accounts for all of them." :
       b.singleTools===b.singleAudience ? "Each appears to have a different IP." :
       "Some IPs appear on several of those rows.";
-    block.append(make("p","Of the "+n(b.singleTools)+" fully covered tools with one estimated IP each, we counted about "+
+    block.append(make("p","Of the "+n(b.singleTools)+" fully covered "+unit+"s with one estimated IP each, we counted about "+
       n(b.singleAudience)+" distinct "+(b.singleAudience===1?"IP":"IPs")+" in total. "+same,"audience-example"));
   }
-  renderViewMix(block,b);
+  renderViewMix(block,b,unit);
   const note=make("small","Overlap covers "+n(b.measured)+" of "+n(report.total)+" tool views. "+
     (b.measured<report.total ? "Partial period. Missing views could change the split. " : "")+
-    "“Only here” and “also elsewhere” refer to the measured tools in this window. Several people may share Wi-Fi. A network change can count twice. Bots and counter collisions can affect the estimates.");
+    "“Only here” and “also elsewhere” refer to the measured "+unit+"s in this window. Several people may share Wi-Fi. A network change can count twice. Bots and counter collisions can affect the estimates.");
   block.append(note);
   return block;
 }

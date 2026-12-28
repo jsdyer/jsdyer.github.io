@@ -274,7 +274,7 @@ def check_inventory(browser, base):
                 return
             calls.append(req)
             route.fulfill(json={'message':'hidden detail'} if unavailable else snapshot,
-                          status=404 if unavailable else 200,headers=headers)
+                          status=(403 if width==360 else 404) if unavailable else 200,headers=headers)
         page.route(re.compile(r'^https://(api\.github\.com|coolcode-visitor-api\.[^/]+)/'),intercept)
         page.goto(base+'/admin/#api-keys')
         assert not calls
@@ -291,7 +291,7 @@ def check_inventory(browser, base):
             const session={saved,signal:control.signal,token:saved?'':'fixture'};
             const provider=initializeProviders(session,[],()=>{});
             window.overviewRefresh=provider.refreshInventory;
-            await provider.update(report);
+            await Promise.all([provider.update(report),window.overviewRefresh(),window.overviewRefresh()]);
         }""",[width==360,report])
         expect(page.locator('#inventory-status')).to_contain_text('6 confirmed locations')
         assert len(calls)==1 and calls[0].method=='GET'
@@ -321,7 +321,13 @@ def check_inventory(browser, base):
         assert page.url.endswith('#api-keys') and not page.evaluate('JSON.stringify(localStorage).includes("PRIVATE_VPS_EXAMPLE")')
         unavailable=True
         page.click('#inventory-refresh')
-        expect(page.locator('#inventory-status')).to_contain_text('unavailable. HTTP 404')
+        refusal='403' if width==360 else '404'
+        expect(page.locator('#inventory-status')).to_contain_text('unavailable. HTTP '+refusal)
+        page.evaluate('() => window.overviewRefresh()')
+        assert len(calls)==2
+        page.click('#inventory-refresh')
+        expect(page.locator('#inventory-status')).to_contain_text('unavailable. HTTP '+refusal)
+        assert len(calls)==3
         expect(page.locator('#inventory-status')).to_contain_text('Contents read access')
         expect(cards).to_have_count(0)
         assert 'hidden detail' not in page.locator('#inventory').inner_text()
@@ -329,7 +335,7 @@ def check_inventory(browser, base):
         page.locator('#inventory-file').set_input_files(dict(name='inventory.json',mimeType='application/json',buffer=json.dumps(snapshot).encode()))
         expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
         page.evaluate('() => window.overviewRefresh()')
-        assert len(calls)==2
+        assert len(calls)==3
         expect(page.locator('#inventory-status')).to_contain_text('Local snapshot')
         expect(cards).to_have_count(1)
         # Same key name at three locations, only the production binding was checked.
@@ -358,7 +364,7 @@ def check_inventory(browser, base):
         expect(cards).to_contain_text('Passed at last check')
         expect(cards).to_have_attribute('data-level','quiet')
         expect(page.locator('#api-alert')).to_be_empty()
-        assert len(calls)==2
+        assert len(calls)==3
         page.evaluate('endInventory()')
         expect(page.locator('#inventory')).to_be_empty()
         assert not errors,errors

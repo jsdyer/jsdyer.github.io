@@ -1,3 +1,4 @@
+import {inspectionHints} from './inspection-hints.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import {collect,observe,publicHistory,analytics} from './collector.mjs';
 import {publicTrails} from './trails.mjs';
@@ -86,6 +87,7 @@ let checked=0;
 export default {
   async fetch(request,env,ctx) {
     const u=new URL(request.url);
+    if(u.pathname==='/private/inspection-hints')return inspectionHints(request,env);
     if(request.method!=='GET'||!['/public/crawlers','/public/trails','/public/studies','/public/behaviour','/public/patterns'].includes(u.pathname)||u.search)
       return new Response('Not found',{status:404});
     // Recheck on the scheduled public import if an alarm was ever lost.

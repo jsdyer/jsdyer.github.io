@@ -13,6 +13,15 @@ export function families(tools) {
   return map;
 }
 
+// The repository comparison uses the same parent as the product ranking.
+// Selecting a section explicitly still shows that section's own traffic.
+export function comparisonViews(id, catalog, rows) {
+  const tools=new Map(catalog.map(tool=>[tool.id,tool]));
+  const ids=families(tools).get(id) ?? [id];
+  const views=new Map(rows.map(r=>[r.tool,r.views]));
+  return {total:ids.reduce((n,key)=>n+(views.get(key)||0),0),main:views.get(id)||0,count:ids.length};
+}
+
 export function sectionTitle(tool, tools) {
   const owner=tools.get(tool.parent);
   if (!owner) return tool.title;

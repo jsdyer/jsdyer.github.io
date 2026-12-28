@@ -128,3 +128,45 @@ test('Doctor Compass keeps a guide reading without a second directory listing',(
   row.id='unrelated';
   assert.equal(integrityData(input,catalog),null);
 });
+
+test('visitor tasks retained after a merger keep distinct results under their registered host',()=>{
+  const input=visitorSample();
+  const tools=catalog.map(t=>({...t,access:'browser'}));
+  const section={id:'coaches',parent:'bus',title:'Coaches',url:'/bus/coaches/'};
+  const second={id:'tram',parent:'bus',title:'Tram',url:'/bus/tram/'};
+  input.visitor_checks.expected=3;
+  input.visitor_checks.cases.coaches={task:'Check the fare',screens:{360:'task',1280:'pass'}};
+  input.visitor_checks.cases.tram={task:'Check the departure',screens:{360:'pass',1280:'pass'}};
+  const view=integrityData(input,tools,[...tools,section,second]);
+  assert.equal(view.visitors.checks.size,3);
+  assert.deepEqual(view.warnings,[]);
+  assert.equal(view.rows.length,2);
+  assert.equal(view.flagged.length,1);
+  assert.equal(view.flagged[0].id,'bus');
+  assert.equal(view.flagged[0].visitor.id,'coaches');
+  assert.equal(view.flagged[0].tasks.length,3);
+  assert.match(integritySummary(view,now).text,/Check the fare/);
+  for(const broken of [[],[section,second,section],[{...section,url:'/different/'},second],
+    [{...section,parent:'unknown',url:'/unknown/coaches/'},second]]){
+    assert.match(integrityData(input,tools,broken).warnings.join(),/incomplete/);
+  }
+});
+
+test('pre-merger integrity checks remain distinct until the next report',()=>{
+  const input=visitorSample();
+  const tools=catalog.map(t=>({...t,access:'browser'}));
+  const section={id:'coaches',parent:'bus',title:'Coaches',url:'/bus/coaches/'};
+  input.integrity.tools.push({id:'coaches',mode:'snapshot',checks:[{...check,key:'fare',
+    issues:['Price change'],since:at,runs:1}]});
+  input.integrity.expected_checks++;
+  const view=integrityData(input,tools,[section]);
+  assert.deepEqual(view.warnings,[]);
+  assert.equal(view.rows.length,3);
+  assert.equal(view.flagged[0].tool.url,'/bus/coaches/');
+  assert.equal(view.flagged[0].verificationTool,tools.find(t=>t.id==='bus'));
+  assert.equal(view.flagged[0].visitor,undefined);
+  assert.match(integrityData(input,tools,[]).warnings.join(),/different tools/);
+  input.integrity.tools.shift();
+  input.integrity.expected_checks--;
+  assert.match(integrityData(input,tools,[section]).warnings.join(),/different tools/);
+});

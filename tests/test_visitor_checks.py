@@ -20,6 +20,15 @@ def screens(previous=None):
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_halifax_eclipse_uses_corrected_obscuration_and_retains_the_place_check(self):
+        page, expect = Mock(), Mock()
+        CASES['eclipseatlas'](page, expect)
+        page.fill.assert_called_once_with("#find", "Halifax NS")
+        page.get_by_role.assert_called_once_with("button", name="Halifax, NS, CA", exact=True)
+        expect.return_value.to_have_text.assert_has_calls([
+            call("2024-04-08 · Partial here"), call("94.2% of the Sun covered")])
+        self.assertIn("id=6324729&date=2024-04-08&", expect.return_value.to_have_attribute.call_args.args[1].pattern)
+
     def test_same_flight_opens_search_and_still_checks_all_three_spellings(self):
         page, expect = Mock(), Mock()
         options = page.locator.return_value.all_text_contents

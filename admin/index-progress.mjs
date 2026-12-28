@@ -119,6 +119,50 @@ function pageCells(row,lastCheck){
     detail(stamp(last),i?'Indexed':closed?'Sequence ended':'Last checked')];
 }
 
+// The last automatic plan covers the whole site, independent of report filters.
+function showSelection(rotation,checked,generated){
+  const note=by('queue-status'),list=by('priority');
+  if(!note||!list)return;
+  list.replaceChildren();
+  list.hidden=true;
+  note.textContent='No recheck selection is saved in this snapshot.';
+  if(rotation==null)return;
+  note.textContent='The saved recheck selection is incomplete. Inspection history is still available.';
+  const {status,planned_at:planned,until,sampled,eligible,priority,confirmed,sample,oldest,watched,watched_visits:hits}=rotation;
+  const utc=t=>typeof t==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(t)&&
+    Number.isFinite(Date.parse(t))&&new Date(t).toISOString().slice(0,19)===t.slice(0,19);
+  if(!utc(planned)||Date.parse(planned)>Date.parse(generated)||!Array.isArray(priority)||
+    ![eligible,confirmed,sample,oldest,watched,hits].every(n=>Number.isSafeInteger(n)&&n>=0)||
+    hits>watched||watched>100||priority.length>80||priority.length+sample+oldest>100||
+    confirmed>priority.length||priority.length>eligible||eligible>checked.size)return;
+  const prefix='All tools · '+stamp(planned)+' UTC · '+number(watched)+' on the watch list, '+
+    number(sample)+' in the regular sample and '+number(oldest)+' oldest waiting.';
+  if(status==='unavailable'&&!eligible&&!hits){
+    note.textContent=prefix+' Googlebot visits were unavailable, so this run used the regular rotation.';
+    return;
+  }
+  if(status!=='ready'||typeof sampled!=='boolean'||!utc(until)||Date.parse(until)>Date.parse(planned))return;
+  const seen=new Set(),rows=[];
+  for(const row of priority){
+    if(!Array.isArray(row)||row.length!==3)return;
+    const [path,at,code]=row;
+    if(!checked.has(path)||seen.has(path)||!utc(at)||Date.parse(at)>=Date.parse(until)||
+      !Number.isInteger(code)||!(code>=200&&code<300||code===304))return;
+    seen.add(path);
+    rows.push(el('li',el('code',path),el('small',' · '+stamp(at)+' UTC · HTTP '+code)));
+  }
+  note.textContent=prefix+' Googlebot visits through '+stamp(until)+' UTC'+(sampled?' (sampled)':'')+
+    ' matched '+number(hits)+' watched and '+number(eligible)+' other eligible pages. '+
+    number(rows.length)+' prioritized after visits, '+number(confirmed)+' with a Search Console verdict.';
+  if(rows.length){
+    list.className='gc-scroll';
+    list.tabIndex=0;
+    list.setAttribute('aria-label','Priority pages and their latest Googlebot visits');
+    list.replaceChildren(...rows);
+    list.hidden=false;
+  }
+}
+
 export function initializeProgress(catalog,signal,request){
   const panel=by('panel'),filter=by('tool'),step=by('step'),period=by('period');
   const title=new Map(catalog.map(t=>[t.id,t.title]));
@@ -233,6 +277,7 @@ export function initializeProgress(catalog,signal,request){
     }
     snapshot=data;
     checked=new Map(data.pages.map(r=>[r[0],r[2]]));
+    showSelection(data.rotation,checked,data.generated_at);
     by('status').textContent='Saved inspections through '+stamp(data.generated_at)+' UTC. Daily updates use Search Console.';
     const selected=filter.value;
     const roots=new Set(history.checks.map(row=>row[1]));

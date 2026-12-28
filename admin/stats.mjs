@@ -1,4 +1,4 @@
-import {breakdown,families,matchesName,sectionNote} from './traffic-sections.mjs';
+import {breakdown,comparisonViews,families,matchesName,sectionNote} from './traffic-sections.mjs';
 import {rankingHistory} from './traffic-history.mjs';
 import {actionExplanation,signalScope,weekNote,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {rankingHelp,wrappingChoice,fieldGlossary,columnHints,hintPrompt,burstComparison} from './ranking-help.mjs';
@@ -18,7 +18,7 @@ import {renderTrafficLab} from './traffic-lab.mjs';
 import {renderTrafficTrend} from './traffic-trend.mjs';
 import {toolTraffic, orderTraffic, trafficSummary, trafficFields, trafficCells, addBusyHour} from './tool-traffic.mjs';
 import {catalogueLink} from './tool-link.mjs';
-import {countCheck} from './count-check.mjs';
+import {balances,countCheck} from './count-check.mjs';
 import {ownerFetch} from './session.mjs';
 import { dailyTraffic, genreUsage, repoFromSource, gitTraffic, repositoryTrend } from "./interest.mjs";
 import {renderSeries} from "./infrastructure.mjs";
@@ -367,8 +367,8 @@ export function renderTraffic(target, metrics, tools, pageState, report, showRec
   if (isBreakdown(mode)) {
     target.append(el("p","Choose Filtered opens to compare first interactions and meaningful actions.","traffic-key"));
   } else {
-    const info=el("div",undefined,"traffic-inputs");
-    info.append(el("strong","Which tools are people trying?"));
+    const info=el("details",undefined,"traffic-inputs");
+    info.append(el("summary","How interactions and meaningful actions count"));
     if (report.hasInputs) info.append(el("p","First interactions count the first mouse, touch or key press on a visible page. Starting a swipe or pressing Tab counts."));
     else if ("interactions" in metrics) info.append(el("p","First interaction counts are unavailable for this period."));
     if (report.hasActions) {
@@ -376,13 +376,13 @@ export function renderTraffic(target, metrics, tools, pageState, report, showRec
       if(report.hasActionIps&&!report.recent)info.append(el("small",weekNote(utc(metrics.weeklyBegan))));
       if(!report.hasActionIps)info.append(el("p",signalScope));
     }
+    target.append(info);
     if (!report.recent&&!report.hasActionIps) {
       const recent=button("Rank by IPs with a meaningful action · 48h");
       recent.onclick=showRecentActions;
-      info.append(recent);
+      target.append(recent);
     } else if(!report.hasActions)info.append(el("p","IP estimates for meaningful actions are unavailable for this period."));
     if (report.hasInputs) info.append(el("small","First interaction counting began "+utc(metrics.interactionsBegan)+" UTC. Both measures use filtered opens and count actions within 30 minutes, even if the page opened before this period. People can just read. Bots can interact too."));
-    target.append(info);
   }
   const search = el("input");
   search.type = "search";
@@ -434,7 +434,7 @@ export function renderTraffic(target, metrics, tools, pageState, report, showRec
     review.append(exclude);
     target.append(review);
   }
-  if (report.recent||report.weekly) target.append(el("p","Each measured section estimates distinct network addresses for the selected window. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
+  if (report.recent||report.weekly) key.append(el("p","Each measured section estimates distinct network addresses for the selected window. Shared Wi-Fi can combine visitors. Changing networks can count someone twice. Bots can count too. Views / IP uses only covered pageviews.","traffic-key"));
   output.className="traffic-ranking";
   let peakCount,rank;
   if(report.outsideLabel) {
@@ -522,6 +522,43 @@ function periodName(m) {
   const label = m.months ? m.months + " months" : m.days === 1 ? "today (UTC)" : m.days + " days";
   return m.available_from > m.from ? label + " · partial" : label;
 }
+// Reuse the same report and grouped ranking as the detailed view. Never
+// mix a previous period's counts with a new filter or an unavailable read.
+function quickTraffic(message, metrics, report) {
+  const box=document.getElementById("quick-traffic");
+  if (!box) return;
+  const period=box.querySelector("#quick-period"), counts=box.querySelector("#quick-counts");
+  counts.replaceChildren();
+  box.hidden=!message && !metrics;
+  period.textContent=message;
+  if (!metrics) return;
+  const {totalViews,screening,available_from,through}=metrics;
+  const site=metrics.tools.find(row=>row.tool==="site")?.views ?? 0;
+  const requested=screening?.requestedAt ?? metrics.lifetime?.requestedAt;
+  const asOf=metrics.hours ? through : requested ?? through;
+  const partial=screening && (screening.measured<screening.recorded ||
+    Date.parse(screening.began)>Date.parse(metrics.from));
+  const label=periodName(metrics);
+  const context=[filterLabel(modeOf(metrics)),label];
+  if (partial && !/partial/i.test(label)) context.push("Partial coverage");
+  if (typeof asOf==="string") context.push(utc(asOf)+" UTC");
+  period.textContent=context.join(" · ");
+  if (available_from===null || (screening && !screening.measured)) {
+    period.append(" · No measurements");
+    return;
+  }
+  if (![totalViews,report.total,site].every(n=>Number.isSafeInteger(n) && n>=0) ||
+      totalViews!==report.total+site || (metrics.lifetime && !screening && !balances(metrics))) {
+    period.append(" · Totals disagree. Refresh reports.");
+    return;
+  }
+  for (const [label,value] of [["Total",totalViews],["Tools incl. sections",report.total],["Site pages",site]]) {
+    const item=el("div");
+    item.append(el("dt",label),el("dd",number.format(value)));
+    counts.append(item);
+  }
+}
+
 function showWindow(target, m, today) {
   const coverage = el("div");
   coverage.id = "traffic-window";
@@ -670,8 +707,10 @@ function githubPanel(target, catalog, metrics, session) {
     } else if (tool.value === hub) {
       if (Number.isSafeInteger(metrics?.totalViews)) local = number.format(metrics.totalViews) + " CoolCode site and tool views · " + labelPeriod(metrics) + ". ";
     } else if (project?.access === "browser" && metrics) {
-      const opens = metrics.tools.find(row => row.tool === project.id)?.views || 0;
-      local = number.format(opens) + " CoolCode views · " + labelPeriod(metrics) + ". ";
+      const {total,main,count} = comparisonViews(project.id,catalog,metrics.tools);
+      local = number.format(total) + " CoolCode views · " + labelPeriod(metrics) + ". ";
+      if(count>1) local += number.format(main) + " in the main section and " + number.format(total-main) + " in other sections. ";
+      else if(project.parent) local += "Selected section only. ";
     } else if (project?.access === "install") local = "Install-only project. ";
     const shared = repo === hub ? " Counts cover the entire shared site repository." : "";
     siteCount.textContent = local + (repo ? "GitHub · jsdyer/" + repo + "." + shared : "No supported GitHub repository is listed.");
@@ -848,12 +887,12 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   filter.setAttribute("aria-label","Traffic filter");
   const trafficFilter = field("Traffic filter",filter);
   const filterHelp=el("p",undefined,"traffic-key");
-  const retention=el("p",undefined,"report-tip");
+  const retention=el("details",undefined,"report-tip");
   const explain=el("a","What we keep");
   explain.href="#counting";
   const cases=el("a","Incident archive");
   cases.href="#incidents";
-  retention.append(el("strong","Daily totals stay available. "),"The ",cases," saves unusual bursts automatically before routine minute detail expires after 48 hours. ",explain);
+  retention.append(el("summary","How long are reports kept?"),"Daily totals stay available. The ",cases," saves unusual bursts automatically before routine minute detail expires after 48 hours. ",explain);
   const amount = el("input");
   Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
   const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
@@ -982,12 +1021,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       if(ticket===serial&&!session.signal.aborted){
         if(error.status===401||error.status===403)return session.lock();
         lastTick.textContent="Live update missed. Showing the last reading.";
+        quickTraffic("Traffic update missed. Refresh reports.");
       }
     }finally{updating=false;schedule();}
   }
   live.onchange=()=>{lastTick.textContent=live.checked?"Updates after each completed minute.":"";schedule();};
   document.addEventListener("visibilitychange",schedule,{signal:session.signal});
-  session.signal.addEventListener("abort",()=>clearTimeout(timer),{once:true});
+  session.signal.addEventListener("abort",()=>{clearTimeout(timer);quickTraffic("");},{once:true});
   refresh(modeOf(initialMetrics)===filter.value ? initialMetrics : null);
   return () => refresh();
 
@@ -1074,6 +1114,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       }
       ranking.append(savedRankings);
       countCheck(traffic, metrics);
+      quickTraffic("",metrics,report);
   }
   async function refresh(savedMetrics) {
     const request = ++serial;
@@ -1082,10 +1123,16 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     lastTick.textContent="";
     notice.classList.remove("report-ready");
     notice.textContent = "Loading private reports…";
+    quickTraffic("Loading traffic…");
     results.replaceChildren();
     updateGitHub(null);
     try {
-      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied, filter.value), getReports(session), savedMetrics ? null : refreshNames()]);
+      // An inbox outage should leave the independent traffic report usable.
+      const issues = getReports(session).catch(error => {
+        if (error.status === 401 || error.status === 403 || session.signal.aborted) throw error;
+        return null;
+      });
+      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied, filter.value), issues, savedMetrics ? null : refreshNames()]);
       if (serial !== request || session.signal.aborted) return;
       tools.clear();
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
@@ -1102,7 +1149,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       }
       const inbox = section(results, "Site issue inbox");
       inbox.id = "feedback";
-      renderInbox(inbox, reports, tools, async (action, id, newStatus) => {
+      if (reports === null) inbox.append(el("p","Visitor reports are unavailable. Refresh reports to try again."));
+      else renderInbox(inbox, reports, tools, async (action, id, newStatus) => {
         action.disabled = true;
         try {
           await setReportStatus(session, id, newStatus);
@@ -1114,11 +1162,12 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       });
       selectView();
       notify(reports);
-      notice.textContent = "Private reports loaded.";
-      notice.classList.add("report-ready");
+      notice.textContent = reports === null ? "Traffic loaded. Visitor reports are unavailable." : "Private reports loaded.";
+      notice.classList.toggle("report-ready",reports !== null);
     } catch (error) {
       if (serial !== request || session.signal.aborted) return;
       notify(null);
+      quickTraffic("Traffic unavailable. Refresh reports.");
       if (error.status === 401 || error.status === 403) return session.lock();
       notice.textContent = error.message;
     } finally {

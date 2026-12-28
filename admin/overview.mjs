@@ -83,9 +83,57 @@ export function describe(key,data,now=Date.now()) {
     count(data.length,'recent report')+' loaded');
 }
 
+// Keep existing deep links and keyboard access even in the compact strip.
+function reportFinder(signal) {
+  const nav=document.getElementById('admin-links'),field=document.getElementById('find-report');
+  const toggle=document.getElementById('toggle-reports'),empty=document.getElementById('find-empty');
+  const synonyms={
+    '#statistics':'traffic visitors views opens activity ips stats feedback inbox spikes',
+    '#errors':'hourly worker requests failures log',
+    '#integrity':'data visitor checks tests issues',
+    '#outcomes':'tool checks updates workflows failures',
+    '#api-keys':'credentials tokens inventory access',
+    '#search-console':'google gsc rankings queries clicks',
+    '#url-inspection':'google gsc indexed indexing',
+    '#search-crawl':'indexing progress queue inspections rechecks crawl googlebot',
+    '#verification':'sources evidence data checks',
+    '#homepage':'settings polls'
+  };
+  const links=[...nav.querySelectorAll('a')].map(link=>[link,
+    (link.textContent+' '+(synonyms[link.hash]||'')).toLowerCase()]);
+  function set(expand) {
+    const terms=field.value.toLowerCase().trim().split(/\s+/);
+    const searching=Boolean(terms[0]);
+    for(const [link,text] of links) link.hidden=searching && !terms.every(term=>text.includes(term));
+    nav.dataset.expanded=String(expand);
+    toggle.setAttribute('aria-expanded',String(expand));
+    toggle.textContent=searching?'Clear':expand?'Collapse':'All reports';
+    empty.hidden=links.some(([link])=>!link.hidden);
+    nav.scrollLeft=0;
+  }
+  function clear() {field.value='';set(false);}
+  field.addEventListener('input',()=>set(Boolean(field.value.trim())),{signal});
+  field.addEventListener('keydown',event=>{
+    if(event.key==='Escape')clear();
+    if(event.key==='Enter' && !event.isComposing && field.value.trim()){
+      event.preventDefault();
+      nav.querySelector('a:not([hidden])')?.click();
+    }
+  },{signal});
+  toggle.addEventListener('click',()=>{
+    if(field.value.trim()){clear();field.focus();}
+    else set(nav.dataset.expanded!=='true');
+  },{signal});
+  nav.addEventListener('click',event=>{
+    if(event.target.closest('a[href^="#"]') && !event.ctrlKey && !event.metaKey)clear();
+  },{signal});
+  clear();
+}
+
 export function initializeOverview(session) {
   const list=document.getElementById('attention-list'), status=document.getElementById('attention-status');
   const refresh=document.getElementById('refresh-overview');
+  reportFinder(session.signal);
   const evidence={}, rows={};
   function node(tag,text) {
     const n=document.createElement(tag);
@@ -93,12 +141,14 @@ export function initializeOverview(session) {
     return n;
   }
   for (const [key,[name,anchor,action]] of Object.entries(names)) {
-    const li=node('li'), body=node('div'), link=node('a',action);
+    const li=node('li'), body=node('details'), link=node('a',action);
     link.href='#'+anchor;
     link.dataset.source=key;
     const alert=node('div');
     alert.className='report-warning';
-    body.append(node('b',name),alert,node('span'),node('small'));
+    const summary=node('summary');
+    summary.append(node('b',name),node('em'));
+    body.append(summary,alert,node('span'),node('small'));
     li.append(node('strong'),body,link);
     list.append(li);
     rows[key]=li;
@@ -115,6 +165,7 @@ export function initializeOverview(session) {
       if(row.dataset.level===level && alert.textContent===warning && row.querySelector('span').textContent===text && row.querySelector('small').textContent===note && row.querySelector('strong').textContent===label)continue;
       row.dataset.level=level;
       alert.textContent=warning;
+      row.querySelector('em').textContent=warning?(warning.startsWith('Overdue')?'Overdue':'Check report'):'';
       row.querySelector('strong').textContent=label;
       row.querySelector('span').textContent=text;
       row.querySelector('small').textContent=note;

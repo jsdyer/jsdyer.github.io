@@ -22,7 +22,19 @@ function checkOK(c) {
 const stages={pass:'Passed',retry:'Passed on retry',load:'Page did not load',task:'Unexpected result',
   timeout:'Timed out',layout:'Content wider than screen',unavailable:'Browser unavailable'};
 
-function visitorChecks(report,ids,warnings) {
+// A merger can land between the daily visitor run and the hourly integrity run.
+// Only the site's registered, unambiguous sections may bridge those snapshots.
+function registeredSections(catalog,measured) {
+  const sections=new Map(),hosts=new Set(catalog.filter(t=>t.access==='browser').map(t=>t.id));
+  const ids=new Set(catalog.map(t=>t.id));
+  for(const t of measured) {
+    if(!hosts.has(t.parent)||ids.has(t.id)||t.path||t.url!=='/'+t.parent+'/'+t.id+'/')continue;
+    sections.set(t.id,sections.has(t.id)?null:t);
+  }
+  return sections;
+}
+
+function visitorChecks(report,ids,warnings,sections) {
   const saved=report.visitor_checks;
   if(saved===undefined)return null; // Older reports contain only the data checks.
   const invalid=()=>{
@@ -31,27 +43,32 @@ function visitorChecks(report,ids,warnings) {
   };
   if(saved?.version!==1||!dateOK(saved.checked_at)||!saved.cases||typeof saved.cases!=='object'||
     Array.isArray(saved.cases)||!Number.isSafeInteger(saved.expected)||saved.expected<1||
-    saved.expected!==Object.keys(saved.cases).length||saved.expected>ids.size)return invalid();
-  const checks=new Map();
+    saved.expected!==Object.keys(saved.cases).length||saved.expected>ids.size+sections.size)return invalid();
+  const checks=new Map(),byOwner=new Map();
   const age=Date.parse(report.checked_at)-Date.parse(saved.checked_at);
   const stale=age>30*3600000||age< -300000;
   let unavailable=0;
   for(const [id,row] of Object.entries(saved.cases)){
     const pair=row?.screens;
-    if(!ids.has(id)||!text(row?.task)||row.task.length>300||!pair||Object.keys(pair).length!==2||
+    const section=sections.get(id);
+    const owner=ids.has(id)?id:section?.parent;
+    if(!ids.has(owner)||!text(row?.task)||row.task.length>300||!pair||Object.keys(pair).length!==2||
       ![360,1280].every(w=>text(pair[w])&&Object.hasOwn(stages,pair[w])))return invalid();
     const missing=Object.values(pair).includes('unavailable');
     if(missing)unavailable++;
     const failed=Object.values(pair).some(v=>!['pass','retry','unavailable'].includes(v));
-    checks.set(id,{...row,failed,missing,at:saved.checked_at,stale});
+    const result={task:row.task,screens:pair,id,section,failed,missing,at:saved.checked_at,stale};
+    checks.set(id,result);
+    if(!byOwner.has(owner))byOwner.set(owner,[]);
+    byOwner.get(owner).push(result);
   }
   // A runner outage is a single monitoring problem, not dozens of broken tools.
   if(unavailable)warnings.push('Browser unavailable for '+unavailable+' visitor checks. Review the service run.');
   if(stale)warnings.push('The saved visitor checks are overdue or have an invalid clock. Check the next service run.');
-  return {checks,at:saved.checked_at,stale,unavailable};
+  return {checks,byOwner,at:saved.checked_at,stale,unavailable};
 }
 
-export function integrityData(report, catalog) {
+export function integrityData(report, catalog, measured=[]) {
   const data=report?.integrity;
   if(data?.version!==1 || !dateOK(data.checked_at) || data.checked_at!==report.checked_at ||
     !Array.isArray(data.tools) || !data.tools.length || data.tools.length>2000 ||
@@ -65,7 +82,8 @@ export function integrityData(report, catalog) {
       report.rows.every(r=>Array.isArray(r?.tool_ids) && r.tool_ids.every(text))
     ? new Set(report.rows.flatMap(r=>r.tool_ids)) : null;
   const rows=[], warnings=[], active=[];
-  const visitors=visitorChecks(report,new Set(data.tools.map(row=>row?.id)),warnings);
+  const sections=registeredSections(catalog,measured);
+  const visitors=visitorChecks(report,new Set(data.tools.map(row=>row?.id)),warnings,sections);
   for(const row of data.tools) {
     if(!text(row?.id)||seen.has(row.id)||!Array.isArray(row.checks)||!row.checks.every(checkOK)||
       row.directory!==undefined&&!text(row.directory))return null;
@@ -78,6 +96,10 @@ export function integrityData(report, catalog) {
       const [guide]=measuredFeatures(catalog,[{id:'doctorcompass',parent:'directory',title:'Doctor Compass · Community Directory'}]);
       if(guide)names.set(guide.id,guide);
     }
+    // Keep distinct historical readings visible under the original section ID.
+    // A missing host or unrelated ID must still trigger a scope warning.
+    const section=sections.get(row.id);
+    if(section)names.set(row.id,section);
     const tool=names.get(row.id), title=tool?.title||row.id;
     for(const check of row.checks) {
       if(keys.has(check.key))return null;
@@ -85,13 +107,15 @@ export function integrityData(report, catalog) {
       if(check.issues)active.push(check.key+' '+check.issues.join(' '));
     }
     if(row.directory)active.push(row.id+' '+row.directory);
-    const visitor=visitors?.checks.get(row.id);
-    if(visitor?.failed)active.push('visitor '+row.id+' '+visitor.screens[360]+' '+visitor.screens[1280]);
+    const tasks=visitors?.byOwner.get(row.id)||[];
+    const visitor=tasks.find(v=>v.failed)||tasks[0];
+    for(const task of tasks)if(task.failed)active.push('visitor '+task.id+' '+task.screens[360]+' '+task.screens[1280]);
     const issues=row.checks.filter(c=>c.issues);
     const pending=!!row.checks.length&&!row.reconciled;
     const files=new Set(row.checks.map(c=>c.url));
     const covered=new Set(row.checks.filter(c=>c.scope).map(c=>c.url));
-    rows.push({...row,tool,title,issues,visitor,flagged:!!row.directory||!!issues.length||!!visitor?.failed,counts:row.checks.some(c=>c.unit),
+    const verificationTool=section?names.get(section.parent):tool;
+    rows.push({...row,tool,title,verificationTool,issues,visitor,tasks,flagged:!!row.directory||!!issues.length||!!visitor?.failed,counts:row.checks.some(c=>c.unit),
       pending,scheduled:scheduled?.has(row.id),files:files.size,covered:covered.size,
       partial:!!covered.size&&row.checks.some(c=>!c.scope)});
   }
@@ -100,7 +124,7 @@ export function integrityData(report, catalog) {
   if(data.changed_definitions.length)warnings.push('Removed or redefined checks · '+data.changed_definitions.map(r=>r.id+' / '+r.label).join(', '));
   if(rows.length!==names.size||rows.some(r=>!r.tool))warnings.push('The directory and the saved report cover different tools. Check the latest deployment.');
   rows.sort((a,b)=>Number(b.flagged)-Number(a.flagged)||a.title.localeCompare(b.title,'en-CA'));
-  return {checked_at:data.checked_at,rows,subjects:rows.some(r=>r.section)?'tools and guides':'tools',flagged:rows.filter(r=>r.flagged),active:[...active,...warnings],
+  return {checked_at:data.checked_at,rows,subjects:rows.some(r=>r.tool?.parent&&r.tool.parent!=='directory')?'tools, guides and sections':rows.some(r=>r.section)?'tools and guides':'tools',flagged:rows.filter(r=>r.flagged),active:[...active,...warnings],
     visitors,warnings,recovered:data.recovered,measured:rows.filter(r=>r.checks.length).length,
     counted:rows.filter(r=>r.counts).length,deep:rows.filter(r=>r.reconciled).length,
     pending:rows.filter(r=>r.pending).length,partial:rows.filter(r=>r.partial).length,
@@ -168,13 +192,13 @@ function toolCard(row) {
     row.checks.some(c=>!c.undated)?'Dates':'',!row.checks.length?'Directory entry only':''].filter(Boolean);
   box.append(title,node('small',what.join(' · ')));
   if(!row.section) {
-    const map=node('div');map.append(verificationLink(row.tool));box.append(map);
+    const map=node('div');map.append(verificationLink(row.verificationTool));box.append(map);
   }
   if(row.directory)box.append(node('strong',row.directory),node('p','Compare the published directory with the latest Pages deployment.'));
-  if(row.visitor) {
-    const {task,screens,at,stale,failed}=row.visitor;
+  for(const {task,screens,at,stale,failed,missing,section,id} of row.tasks) {
     const item=node('li'), list=node('ul');
-    if(failed||row.visitor.missing||stale)item.dataset.flag='true';
+    if(failed||missing||stale)item.dataset.flag='true';
+    if(section&&id!==row.id)item.append(catalogueLink(section,id),' · ');
     item.append(node('b','Visitor check · '+when(at)),node('p',task),
       node('span','Phone (360 px) · '+stages[screens[360]]+' / Desktop (1280 px) · '+stages[screens[1280]]));
     if(stale)item.append(node('p','Last observation only. A new check is overdue.'));
@@ -227,14 +251,14 @@ function toolCard(row) {
   return box;
 }
 
-export function initializeIntegrity(session,catalog,notify) {
+export function initializeIntegrity(session,catalog,notify,measured=[]) {
   const $=id=>document.getElementById(id);
   const panel=$('integrity-panel'), filter=$('integrity-filter'), search=$('integrity-find');
   const results=$('integrity-results'), status=$('integrity-status'), alert=$('integrity-alert');
   const reload=$('integrity-load'), listen=$('integrity-listen'), hint=$('integrity-hint');
   let data, last, listening=false, notice, loading, lastRead=0, limit=20;
   const filters={
-    review:['Needs review',r=>r.flagged],visitors:['Visitor checks',r=>!!r.visitor],deep:['Import checks',r=>r.reconciled],
+    review:['Needs review',r=>r.flagged],visitors:['Tools with visitor checks',r=>!!r.visitor],deep:['Import checks',r=>r.reconciled],
     pending:['No import check',r=>r.pending], priority:['Scheduled without import checks',r=>r.pending&&r.scheduled],
     partial:['Partial import checks',r=>r.partial],
     totals:['Record counts',r=>r.counts],dates:['Dates only',r=>!r.counts&&!r.reconciled&&r.checks.length],
@@ -266,7 +290,7 @@ export function initializeIntegrity(session,catalog,notify) {
     results.replaceChildren();
     if(!data)return;
     const query=search.value.trim().toLowerCase();
-    const found=data.rows.filter(r=>filters[filter.value][1](r)&&[r.title,r.id,r.directory,r.visitor?.task,...r.checks.flatMap(c=>[c.label,c.unit,c.notice,c.scope,c.issues])].join(' ').toLowerCase().includes(query));
+    const found=data.rows.filter(r=>filters[filter.value][1](r)&&[r.title,r.id,r.directory,...r.tasks.flatMap(t=>[t.id,t.section?.title,t.task]),...r.checks.flatMap(c=>[c.label,c.unit,c.notice,c.scope,c.issues])].join(' ').toLowerCase().includes(query));
     if(!found.length) {
       results.append(node('p',query||filter.value!=='review'?'No tools match this filter.':'No individual tools flagged in this report. Choose All tools to inspect coverage.'));
       return;
@@ -282,7 +306,7 @@ export function initializeIntegrity(session,catalog,notify) {
   function update(report) {
     lastRead=Date.now();
     let next=null;
-    try {next=integrityData(report,catalog);} catch { /* Malformed data stays unknown. */ }
+    try {next=integrityData(report,catalog,measured);} catch { /* Malformed data stays unknown. */ }
     if(next && data && next.checked_at===data.checked_at && next.warnings.join()===data.warnings.join()){summary();return;}
     data=next;notify(data);
     const recovery=$('integrity-recovered');

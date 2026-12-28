@@ -2280,13 +2280,15 @@ def broadbandatlas(page, expect):
 
 
 def eclipseatlas(page, expect):
-    """Find Halifax NS by province abbreviation and verify local coverage at the April 2024 eclipse peak."""
+    """Find Halifax NS by province abbreviation and verify the Sun’s covered area at the April 2024 eclipse peak."""
     expect(page.locator("#examples button").first).to_be_visible()
     page.fill("#find", "Halifax NS")
     page.get_by_role("button", name="Halifax, NS, CA", exact=True).first.click()
     expect(page.locator("#place")).to_contain_text("Halifax, NS, CA")
     expect(page.locator("#type")).to_have_text("2024-04-08 · Partial here")
-    expect(page.locator("#amount")).to_contain_text("98.3%")
+    # Eclipse Atlas 7fd3006 corrected partial coverage by area. Its model test
+    # gives 0.942495 for Halifax, displayed to one decimal percent.
+    expect(page.locator("#amount")).to_have_text("94.2% of the Sun covered")
     expect(page.locator("#share")).to_have_attribute("href", re.compile(r"id=6324729&date=2024-04-08&"))
 
 

@@ -66,6 +66,12 @@ def check_search_crawl(browser):
         context = browser.new_context(viewport={'width': 1280 if saved else 320, 'height': 860},
                                       service_workers='block')
         reads, lookups, errors = [], [], []
+        snapshot = inspections()
+        rotation = dict(status='ready', planned_at='2027-01-06T08:50:00.000Z',
+                        until='2027-01-06T08:42:00Z', sampled=True, watched=1, watched_visits=0,
+                        eligible=2, priority=[[TRACKED_PATH, '2027-01-06T08:15:00Z', 304]],
+                        confirmed=1, sample=0, oldest=1)
+        snapshot['rotation'] = rotation
 
         def serve(route):
             req = route.request
@@ -100,7 +106,7 @@ def check_search_crawl(browser):
                     return route.fulfill(json=dict(start=start, end=end, first='2026-12-25', packed=packed),
                                          headers=headers)
                 lookups.append(req.url)
-                return route.fulfill(body=gzip.compress(json.dumps(inspections()).encode()), headers=headers)
+                return route.fulfill(body=gzip.compress(json.dumps(snapshot).encode()), headers=headers)
             return route.fulfill(status=503, headers=headers)
 
         try:
@@ -178,6 +184,15 @@ def check_search_crawl(browser):
             page.locator('#ip-panel > summary').click()
             cards = page.locator('#ip-cards')
             expect(cards).to_be_visible()
+            page.locator('#ip-queue > summary').click()
+            status = page.locator('#ip-queue-status')
+            priority = page.locator('#ip-priority')
+            expect(status).to_contain_text('2027-01-06 08:50 UTC')
+            expect(status).to_contain_text('2027-01-06 08:42 UTC (sampled)')
+            expect(status).to_contain_text('1 prioritized after visits, 1 with a Search Console verdict')
+            expect(priority.locator('li code')).to_have_text(TRACKED_PATH)
+            expect(priority).to_contain_text('2027-01-06 08:15 UTC · HTTP 304')
+            expect(priority.locator('a')).to_have_count(0)
             first_step = cards.locator('button').filter(has_text='Discovered to crawled')
             expect(first_step.locator('b')).to_have_text('1')
             expect(first_step).to_contain_text('2d')
@@ -199,6 +214,18 @@ def check_search_crawl(browser):
             assert page.locator('#search-crawl').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
             state = page.evaluate('JSON.stringify([localStorage, sessionStorage, location.href])')
             assert 'crawl-private-fixture' not in state and 'fixture-token' not in state
+            # A missing or damaged optional plan must never hide history or keep stale paths.
+            for selection, message in [
+                ({**rotation, 'priority': [['/<img>/', '2027-01-06T08:15:00Z', 200]]}, 'incomplete'),
+                ({**rotation, 'status': 'unavailable', 'priority': [], 'eligible': 0,
+                  'confirmed': 0, 'sample': 1}, 'Googlebot visits were unavailable'),
+                (None, 'No recheck selection')]:
+                snapshot['rotation'] = selection
+                page.click('#ip-refresh')
+                expect(status).to_contain_text(message)
+                expect(priority).to_be_empty()
+                expect(cards).to_be_visible()
+                expect(paths).to_contain_text(TRACKED_PATH)
             page.fill('#gc-search', '')
             page.select_option('#gc-filter', 'all')
             page.select_option('#gc-period', '1')

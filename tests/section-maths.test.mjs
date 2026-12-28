@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {trafficEvidence} from '../admin/drawer-traffic.mjs';
 import {minutePulse, toolTraffic} from '../admin/tool-traffic.mjs';
-import {addActions, combineEvidence, combineTraffic, families, matchesName, productRows} from '../admin/traffic-sections.mjs';
+import {addActions, combineEvidence, combineTraffic, comparisonViews, families, matchesName, productRows} from '../admin/traffic-sections.mjs';
 
 const records = [
   {id:'webhistory', title:'Web History'},
@@ -134,4 +134,32 @@ test('switching product and section views preserves all five traffic filters and
     const row=drawer.rows.find(r=>r.tool==='webhistory');
     assert.deepEqual([row.opens,row.reloads,row.clear,row.flagged,row.recorded],[14,4,18,6,26]);
   }
+});
+
+
+test('GitHub comparison includes all sections for a product and only its own views for a section',()=>{
+  const rows=[{tool:'webhistory',views:3},{tool:'browserwars',views:2},{tool:'pluginera',views:1},
+    {tool:'harbour',views:5},{tool:'site',views:100}];
+  assert.deepEqual(comparisonViews('webhistory',records,rows),{main:3,total:6,count:3});
+  assert.deepEqual(comparisonViews('browserwars',records,rows),{main:2,total:2,count:1});
+  assert.deepEqual(comparisonViews('ferrycountss',records,rows),{main:0,total:5,count:2});
+  assert.deepEqual(comparisonViews('solo',records,rows),{main:0,total:0,count:1});
+});
+
+test('overlap across sections remains available without counting a shared IP twice for the product',()=>{
+  const ids=['webhistory','browserwars'];
+  const breadth={total:1,measured:2,bands:[0,1,0,0,0],singleTools:2,singleAudience:1,
+    rows:ids.map(tool=>({tool,measured:1,only:0,other:1}))};
+  const metrics={...window,tools:ids.map(tool=>({tool,views:1})),breadth};
+  const grouped=toolTraffic(metrics,tools);
+  assert.equal(grouped.sectionBreadth.total,1);
+  assert.equal(grouped.breadth,null);
+  assert.ok(grouped.active[0].overlap==null);
+  assert.equal(grouped.active[0].views,2);
+  const separate=toolTraffic(metrics,tools,true);
+  assert.equal(separate.breadth.total,1);
+  assert.equal(separate.active[0].overlap.other,1);
+  const invalid=toolTraffic({...metrics,breadth:{...breadth,measured:3}},tools);
+  assert.equal(invalid.sectionBreadth,null);
+  assert.equal(invalid.breadth,null);
 });

@@ -26,7 +26,7 @@ export function rankingCsv(rows, report, metrics) {
   if (report.hasActions) headers.push(...actionHeaders.slice(report.hasActionIps?0:1));
   if (report.hasActionIps&&!report.recent)headers.push(...weekHeaders);
   if (report.hasReview)headers.push(...burstHeaders);
-  if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here","Estimated IPs also on other tools");
+  if (report.breadth) headers.push("Views covered by overlap","Estimated IPs only here",report.sectionBreadth?"Estimated IPs also on other sections":"Estimated IPs also on other tools");
   if (report.compare) headers.push(...(hours ? ["First half views","Second half views"] :
     ["Day before yesterday views (UTC)","Yesterday views (UTC)"]), "Change in views");
   if (report.peak) headers.push(hours ? "Peak minute views" : "Peak day views");
@@ -87,7 +87,7 @@ export function rankingExport(rows, report, metrics) {
     finally { setTimeout(()=>URL.revokeObjectURL(link.href),1000); }
   });
   const note = document.createElement("small");
-  note.textContent = rows.length.toLocaleString("en-CA") + (rows.length===1 ? " matching tool" : " matching tools") +
+  note.textContent = rows.length.toLocaleString("en-CA") + " matching " + (report.bySection?"section":"tool") + (rows.length===1?"":"s") +
     " · Current order · Aggregates only · Created on this device";
   bar.append(download,note);
   return bar;

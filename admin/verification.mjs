@@ -40,37 +40,56 @@ export function verificationData(report,catalog) {
     !Number.isFinite(Date.parse(data.checked_at)) || !data.tools || !data.samples || !data.editions || !data.delivery ||
     !Array.isArray(data.open) || !Array.isArray(data.recovered) || !Array.isArray(report.integrity?.tools) ||
     !Array.isArray(report.rows)) return null;
+  // A catalogue change and a scheduled observation can publish independently.
+  // Validate every saved row before projecting it onto exact current IDs.
+  const index=new Map(catalog.map(t=>[t.id,t]));
+  const saved=Object.keys(data.tools);
+  if(!index.size || index.size!==catalog.length || Array.isArray(data.tools) ||
+    !catalog.every(t=>typeof t.id==='string' && t.id && typeof t.title==='string' && t.title) ||
+    !saved.some(id=>index.has(id)))return null;
   // The first reports predate the render rotation. Do not infer a pass.
   if(!Object.hasOwn(data,'renders')){
     const tools={...data.tools};
-    for(const t of catalog)if(tools[t.id] && !Object.hasOwn(tools[t.id],'render'))
-      tools[t.id]={...tools[t.id],render:t.access==='install'?'na':'unknown'};
+    for(const id of saved)if(tools[id] && !Object.hasOwn(tools[id],'render'))
+      tools[id]={...tools[id],render:index.get(id)?.access==='install'?'na':'unknown'};
     data={...data,tools,renders:{}};
   }
   if(!data.renders || typeof data.renders!=='object' || Array.isArray(data.renders) ||
     !Object.values(data.renders).every(item=>item && Number.isFinite(Date.parse(item.checked_at)) &&
       typeof item.detail==='string' && ['360','1280'].every(w=>
       ['load','task','layout','timeout','unavailable','retry','pass'].includes(item.screens?.[w]))))return null;
-  const index=new Map(catalog.map(t=>[t.id,t]));
-  if(!index.size || Object.keys(data.tools).length!==index.size || !catalog.every(t=>
-    keys.every(k=>Object.hasOwn(states,data.tools[t.id]?.[k])) &&
-    [data.editions[t.id]??[],data.samples[t.id]??[]].every(rows=>Array.isArray(rows)&&rows.every(r=>r && typeof r==='object'))))return null;
+  if(!saved.every(id=>keys.every(k=>Object.hasOwn(states,data.tools[id]?.[k])) &&
+    [data.editions[id]??[],data.samples[id]??[]].every(rows=>Array.isArray(rows)&&rows.every(r=>r && typeof r==='object'))))return null;
   if (![...data.open,...data.recovered].every(i=>i&&Object.hasOwn(stages,i.stage)&&
     typeof i.tool==='string'&&typeof i.detail==='string'&&[0,1,2,3].includes(i.tier)&&
     Number.isInteger(i.observations)&&i.observations>0&&Number.isFinite(Date.parse(i.since))&&
     Number.isFinite(Date.parse(i.last))&&Date.parse(i.last)>=Date.parse(i.since))) return null;
-  if(data.open.some(i=>!index.has(i.tool)||!['failed','review'].includes(data.tools[i.tool][i.stage])))return null;
-  return {...data,index};
+  if(data.open.some(i=>!Object.hasOwn(data.tools,i.tool)||!['failed','review'].includes(data.tools[i.tool][i.stage])))return null;
+  const missing=new Set(catalog.filter(t=>!Object.hasOwn(data.tools,t.id)).map(t=>t.id));
+  const retired=saved.filter(id=>!index.has(id)).length;
+  const tools=Object.fromEntries(catalog.map(({id})=>[id,missing.has(id)?
+    Object.fromEntries(keys.map(k=>[k,'unknown'])):data.tools[id]]));
+  const open=data.open.filter(i=>index.has(i.tool));
+  const excluded=data.open.length-open.length;
+  const alignment=retired||missing.size?
+    (index.size-missing.size)+' of '+index.size+' current tools matched. '+
+    [missing.size && missing.size+' awaiting a report',retired && retired+' former '+(retired===1?'ID':'IDs')+' excluded',
+      excluded && excluded+(excluded===1?' finding':' findings')+' on former IDs'].filter(Boolean).join(' · ')+'.':'';
+  return {...data,index,tools,open,missing,alignment,
+    recovered:data.recovered.filter(i=>index.has(i.tool)&&!missing.has(i.tool))};
 }
 
 export function verificationSummary(data,now=Date.now()) {
   const age=now-Date.parse(data.checked_at);
-  const warning=age>7200000||age< -300000?'Saved checks are overdue or ahead of this clock. Current results are unknown.':'';
+  const stale=age>7200000||age< -300000;
+  const warning=[stale && 'Saved checks are overdue or ahead of this clock. Current results are unknown.',
+    data.alignment].filter(Boolean).join(' ');
   const count=new Set(data.open.map(i=>i.tool)).size;
   const week=new Set(data.open.filter(i=>i.tier===3).map(i=>i.tool)).size;
   const examples=[...new Set(data.open.map(i=>data.index.get(i.tool).title))].slice(0,3);
   const noTask=Object.values(data.tools).filter(r=>r.visitor==='unknown').length;
-  return {level:warning?'review':week?'urgent':count?'review':'quiet',label:warning?'Unknown':count+' to review',
+  return {level:stale?'review':week?'urgent':count||warning?'review':'quiet',
+    label:stale?'Unknown':!count&&warning?'Partial':count+' to review',
     text:(week?week+' tools with findings open at least a week. ':'')+(examples.join(' · ')||'No open findings in the checks that ran.'),
     note:data.index.size+' tools · '+noTask+' without current visitor evidence · '+when(data.checked_at),warning};
 }
@@ -96,6 +115,10 @@ function evidence(container, stage, entry, data, report, guide) {
   heading.append(node('h4',stages[stage][0]),node('span',resultLabel(stage,status)));
   container.dataset.state=status;
   container.replaceChildren(heading);
+  if(data.missing.has(id)){
+    container.append(node('p','This tool has no matching entry in the saved report. Check again after the next monitor run.'));
+    return;
+  }
   if(stage==='source'){
     if(guide?.detail)container.append(node('p',guide.detail));
     const providers=(Array.isArray(data.credentials)?data.credentials:[]).filter(k=>k.tool===id);
@@ -195,6 +218,7 @@ function makeEntries(data, report, catalog) {
   const readings=new Map(report.integrity.tools.map(t=>[t.id,t]));
   return catalog.map(tool=>{
     const steps=data.tools[tool.id], findings=data.open.filter(i=>i.tool===tool.id);
+    if(data.missing.has(tool.id))return {tool,steps,findings,workflows:[],query:plain([tool.title,tool.id,tool.genre].join(' '))};
     const workflows=report.rows.filter(r=>r.tool_ids?.includes(tool.id));
     const query=plain([tool.title,tool.id,tool.genre,...findings.map(i=>i.detail),
       ...(Array.isArray(data.credentials)?data.credentials:[]).filter(i=>i.tool===tool.id).map(i=>i.key+' '+i.label),
@@ -261,7 +285,8 @@ export function initializeVerification(session,catalog,notify) {
       const list=node('ul');
       for(const finding of findings)incident(list,finding);
       pane.append(node('h4','Open findings · '+findings.length),list);
-    }else pane.append(node('p','No open findings in the checks that ran. Select any stage to inspect coverage.'));
+    }else pane.append(node('p',data.missing.has(tool.id)?'Awaiting the first matching report.':
+      'No open findings in the checks that ran. Select any stage to inspect coverage.'));
     showDetails(entry,previousId===current&&stage?stage:findings[0]?.stage||
       (filter.value==='cleared'&&data.recovered.find(i=>i.tool===current)?.stage)||keys.find(k=>steps[k]==='unknown')||'source');
     previousId=current;
@@ -290,7 +315,7 @@ export function initializeVerification(session,catalog,notify) {
   function clock(){
     if(!data||session.signal.aborted)return;
     const status=verificationSummary(data);
-    el('health').textContent=(status.warning||status.label)+' · '+status.note;
+    el('health').textContent=[status.label,status.warning,status.note].filter(Boolean).join(' · ');
     el('health').dataset.warning=String(!!status.warning);
   }
   const ticker=setInterval(clock,60000);

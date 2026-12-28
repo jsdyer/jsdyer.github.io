@@ -63,7 +63,7 @@ const searchSurfaces=new Map([
   ['Crawler rules','robots'],['Data file','data'],['Page asset','assets']
 ]);
 const namedSearch=new Set(['Bingbot','Applebot','DuckDuckGo']);
-function searchFamily(family,agent) {
+export function searchFamily(family,agent) {
   if(namedSearch.has(family))return family;
   if(family==='Googlebot') {
     if(/\bGooglebot-(?:Image|Video|News)\b/i.test(agent))return 'Googlebot media';

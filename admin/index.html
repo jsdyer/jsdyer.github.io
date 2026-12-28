@@ -49,7 +49,41 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="#search-console">Search dashboard</a><a href="#url-inspection">URL inspection</a><a href="#search-crawl">Googlebot &amp; search crawlers</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#api-keys">API keys</a><a href="#verification">Verification map</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#referrers">Referrers</a><a href="#tool-performance">Tool performance</a><a href="#country-map">Country map</a><a href="#incidents">Incident archive</a><a href="#edge-requests">HTTP requests</a><a href="#crawler-behaviour">Crawler behaviour</a><a href="#crawler-patterns">Crawler matches &amp; replays</a><a href="#crawler-directory">Crawler directory</a><a href="#github-traffic">GitHub traffic</a><a href="#data-drawer">Data Drawer</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<div class="report-finder">
+<input id="find-report" type="search" aria-label="Find an admin report" placeholder="Find a report…" autocomplete="off" aria-controls="admin-links">
+<button type="button" id="toggle-reports" aria-controls="admin-links" aria-expanded="false">All reports</button>
+</div>
+<nav id="admin-links" aria-label="Admin navigation">
+<a href="#statistics">Stats &amp; reports</a>
+<a href="#search-crawl">Googlebot &amp; search crawlers</a>
+<a href="#url-inspection">URL inspection</a>
+<a href="#search-console">Search dashboard</a>
+<a href="#integrity">Data integrity</a>
+<a href="#outcomes">Tool outcomes</a>
+<a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a>
+<a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a>
+<a href="#api-keys">API keys</a>
+<a href="#verification">Verification map</a>
+<a href="#errors">Live errors</a>
+<a href="#referrers">Referrers</a>
+<a href="#tool-performance">Tool performance</a>
+<a href="#country-map">Country map</a>
+<a href="#incidents">Incident archive</a>
+<a href="#edge-requests">HTTP requests</a>
+<a href="#crawler-behaviour">Crawler behaviour</a>
+<a href="#crawler-patterns">Crawler matches &amp; replays</a>
+<a href="#crawler-directory">Crawler directory</a>
+<a href="#github-traffic">GitHub traffic</a>
+<a href="#data-drawer">Data Drawer</a>
+<a href="#services">Service status</a>
+<a href="#cloudflare">Cloudflare usage</a>
+<a href="#activity">Update log</a>
+<a href="#homepage">Homepage &amp; polls</a>
+<a href="#main-home">Main homepage</a>
+<a href="#featured">V1 featured tools</a>
+</nav>
+<p id="find-empty" role="status" hidden>No matching report. Try “traffic”, “Google” or “errors”.</p>
+<div id="quick-traffic" hidden><p id="quick-period"></p><dl id="quick-counts"></dl><a href="#statistics">View breakdown</a></div>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
@@ -372,6 +406,13 @@
         <div id="ip-cards"></div>
         <p id="ip-result"></p>
         <div id="ip-wait"></div>
+        <details id="ip-queue">
+          <summary>How daily rechecks are chosen</summary>
+          <p id="ip-queue-status"></p>
+          <p>After the watch list, up to 100 checks revisit pages waiting for a crawl or indexing. Up to 80 go to the newest Googlebot visits in the last 72 hours. The visit must match the exact path, start in a later minute than the last inspection and return 2xx or 304. Cloudflare can miss visits. Only Search Console confirms indexing.</p>
+          <p>Remaining checks cover a mix of tools and the longest waits. With no matches, up to 60 come from the tool sample and 40 from the oldest checks. The rest of the daily rotation continues through the site.</p>
+          <ul id="ip-priority"></ul>
+        </details>
         <h3>Daily progress</h3>
         <p>Each step counts a page once per UTC day. “All 3 stages” counts pages reaching indexed with both earlier stages recorded. Times below counts are medians. A dash means there is no measurement.</p>
         <div id="ip-days"></div>
