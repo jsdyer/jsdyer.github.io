@@ -43,6 +43,11 @@ const expected = {
   streaminghistory: 'formatshift',
   usenetatlas: 'bbsatlas',
   skinparade: 'sharewareshelf',
+  businesssurvival: 'businessbench',
+  heatbench: 'tariffbench',
+  radioid: 'gearautopsy',
+  illusionlab: 'photolab',
+  yesterdaysgroceries: 'priceatlas',
 };
 const tools = JSON.parse(read('data/tools.json')).filter(t => t.access === 'browser').map(t => t.id);
 const merged = Object.fromEntries(JSON.parse(read('data/unlisted-tools.json'))

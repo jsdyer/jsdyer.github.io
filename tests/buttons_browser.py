@@ -117,9 +117,13 @@ def check_buttons(browser, base):
         assert 'buttons/aurora.png' in code and 'buttons/aurora@2x.png 2x' in code
         assert '<picture><source media="(prefers-reduced-motion: no-preference)"' in code
         assert 'buttons/aurora.gif' in code and ' · Northern lights' in code
-        page.select_option('#link-target','/businesssurvival/')
+        page.select_option('#link-target','/businessbench/')
         page.locator('[data-copy="url"]').click()
-        assert page.evaluate('window.copied')=='https://coolcode.ca/businesssurvival/'
+        assert page.evaluate('window.copied')=='https://coolcode.ca/businessbench/'
+        page.goto(base + "/link/#tool=businesssurvival")
+        page.wait_for_function("document.querySelector('#link-target').value==='/businessbench/businesssurvival/'")
+        page.locator('[data-copy="url"]').click()
+        assert page.evaluate('window.copied')=='https://coolcode.ca/businessbench/businesssurvival/'
         page.goto(base + "/link/#tool=unknown%3Fprivate")
         page.wait_for_function("document.querySelector('#link-target').value==='/'")
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")

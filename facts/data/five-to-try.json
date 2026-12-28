@@ -15,14 +15,14 @@
     "method": "The hand is one hundredth the tower’s height, so use one hundredth its distance. In Illusion Lab, double the tower distance from 75 to 150 m, then choose Move prop and Side view.",
     "publisher": "CoolCode · Illusion Lab method",
     "source": "https://github.com/jsdyer/illusionlab/blob/5ab71ddc8ecad2775b0e78deb3e9a061c6829d3d/README.md",
-    "record": "https://coolcode.ca/illusionlab/",
+    "record": "https://coolcode.ca/photolab/illusionlab/",
     "input": "https://github.com/jsdyer/illusionlab/blob/5ab71ddc8ecad2775b0e78deb3e9a061c6829d3d/web/model.mjs#L42-L74",
     "snapshot": "Illusion Lab lighthouse setup, December 18, 2026. Pinhole projection with both spans parallel to the image plane.",
     "evidence": [
       {
         "label": "Tower distance",
         "value": "75 m → 150 m",
-        "url": "https://coolcode.ca/illusionlab/"
+        "url": "https://coolcode.ca/photolab/illusionlab/"
       },
       {
         "label": "Hand distance",

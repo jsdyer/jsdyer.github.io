@@ -1388,13 +1388,14 @@
         "help": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals."
       },
       {
-        "tool": "yesterdaysgroceries",
+        "tool": "priceatlas",
         "label": "Can you date a Canadian grocery receipt?",
-        "help": "Shop at published historical prices, change quantities or play a round with the year hidden. Each revealed item links to the source."
+        "help": "Shop at published historical prices, change quantities or play a round with the year hidden. Each revealed item links to the source.",
+        "example": "yesterdaysgroceries/"
       },
       {
-        "tool": "yesterdaysgroceries",
-        "example": "receipts/1935-vs-2008/",
+        "tool": "priceatlas",
+        "example": "yesterdaysgroceries/receipts/1935-vs-2008/",
         "label": "What did $3.15 buy at a Canadian grocer in 1935?",
         "help": "Compare the same ten packages in 2008. Check why a grocery bill can differ from the cost of keeping up with inflation."
       },
@@ -1539,13 +1540,14 @@
         "help": "Start with footwear code 6401.10.11.00, inspect the parent and read the separate tariff treatments."
       },
       {
-        "tool": "businesssurvival",
+        "tool": "businessbench",
         "label": "How many of 100 new businesses last ten years?",
-        "help": "Move through the years, compare Canadian sectors and starting sizes, or explore industries in a separate study of 2002 entrants."
+        "help": "Move through the years, compare Canadian sectors and starting sizes, or explore industries in a separate study of 2002 entrants.",
+        "example": "businesssurvival/"
       },
       {
-        "tool": "businesssurvival",
-        "example": "starting-employees/",
+        "tool": "businessbench",
+        "example": "businesssurvival/starting-employees/",
         "label": "How often do small employers make it to five years?",
         "help": "Compare firms that started with 1–4, 5–19 or 20–99 employees. Find out why the starting head count matters when reading the table."
       },
@@ -2225,9 +2227,10 @@
         "help": "Look up a family label and compare its daily observations with the number of distinct file fingerprints. Follow the provider attribution and the dates in the saved sample."
       },
       {
-        "tool": "radioid",
+        "tool": "gearautopsy",
         "label": "What does the IC number on my device mean?",
-        "help": "Split a Canadian label into company and product numbers, match a model and follow the evidence back to a certificate or manufacturer table."
+        "help": "Split a Canadian label into company and product numbers, match a model and follow the evidence back to a certificate or manufacturer table.",
+        "example": "radioid/"
       },
       {
         "tool": "drivecohort",
@@ -3541,10 +3544,11 @@
         "selection": "#date=1995-07-01"
       },
       {
-        "tool": "yesterdaysgroceries",
+        "tool": "priceatlas",
         "label": "Would $5.50 have covered the four groceries?",
         "help": "Try a litre of milk, a loaf of bread, a dozen eggs and a kilogram of bananas. Check the total at July and December national average prices.",
-        "selection": "#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1"
+        "selection": "#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1",
+        "example": "yesterdaysgroceries/"
       },
       {
         "tool": "slowweb",
@@ -3671,11 +3675,12 @@
     "intro": "Make a lighthouse appear to rest on a palm. Plan the distances, check the film your camera takes and see how one missed exposure changes the price of a photograph.",
     "tasks": [
       {
-        "tool": "illusionlab",
+        "tool": "photolab",
         "label": "Can an 18 cm hand match an 18 m lighthouse?",
         "help": "Start with the lighthouse 75 m from the camera and the palm 75 cm away. Double the distance to the lighthouse. Use Move prop to find a hand position that restores the illusion.",
         "preview": "illusionlab",
-        "fact": "try-lighthouse"
+        "fact": "try-lighthouse",
+        "example": "illusionlab/"
       },
       {
         "tool": "cameracabinet",
@@ -4608,10 +4613,11 @@
         "preview": "tariffbench"
       },
       {
-        "tool": "heatbench",
+        "tool": "tariffbench",
         "label": "What could a heat pump cost to run for a year?",
         "help": "Enter a full year of use and the share for space heating. Adjust fuel and electricity prices, then test a range of seasonal performance values. Keep installation costs separate.",
-        "preview": "heatbench"
+        "preview": "heatbench",
+        "example": "heatbench/"
       },
       {
         "tool": "sunledger",
@@ -6115,10 +6121,11 @@
         "selection": "?a=iqaluit&b=old-crow&month=2026-03"
       },
       {
-        "tool": "yesterdaysgroceries",
+        "tool": "priceatlas",
         "label": "Could you stretch $22 through a week in 1927?",
         "help": "Start with a published family budget. Pick two extras from the shelf and see how close you can get to the game’s cash limit.",
-        "selection": "#budget=1927"
+        "selection": "#budget=1927",
+        "example": "yesterdaysgroceries/"
       },
       {
         "tool": "charityflows",

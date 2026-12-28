@@ -43,10 +43,6 @@
     "status": "curated",
     "reason": "Company announcements and filings require review to separate renames, changes of control and completed deals."
   },
-  "businesssurvival": {
-    "status": "curated",
-    "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
-  },
   "cameracabinet": {
     "status": "curated",
     "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
@@ -185,7 +181,7 @@
   },
   "gearautopsy": {
     "status": "curated",
-    "reason": "FCC equipment IDs and related exhibits are selected and independently reviewed."
+    "reason": "FCC equipment IDs and related exhibits are selected and independently reviewed. Review certificate numbers, hardware versions, frequency rows and dated ISED equipment extracts. Visitor REL files are processed locally."
   },
   "ghostlinks": {
     "status": "curated",
@@ -307,10 +303,6 @@
     "status": "live",
     "reason": "Place and date searches request Sentinel-1 scenes, NASA imagery and Digital Earth Africa water observations on demand. The Red River sequence, two terrain studies and five waterbody examples are dated snapshots. The scheduled Earthdata expiry check only reviews the credential window. Terrain updates remain manual."
   },
-  "radioid": {
-    "status": "curated",
-    "reason": "Review certificate numbers, hardware versions, frequency rows and dated ISED equipment extracts. Visitor REL files are processed locally."
-  },
   "radonregions": {
     "status": "edition",
     "reason": "The explorer represents Health Canada’s 2009–2011 survey and the corresponding 2012 final report."
@@ -426,9 +418,5 @@
   "workplacesafety": {
     "status": "edition",
     "reason": "The tool compares archived Ontario visits and orders. British Columbia penalties have their own separate historical view and link to the official search."
-  },
-  "yesterdaysgroceries": {
-    "status": "edition",
-    "reason": "Historical receipts and the 1927 household budget game use fixed surveys, Canada Year Book tables and a discontinued monthly series."
   }
 }

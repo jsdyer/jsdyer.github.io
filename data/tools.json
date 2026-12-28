@@ -3311,7 +3311,7 @@
   {
     "id": "gearautopsy",
     "title": "Gear Autopsy",
-    "description": "Look inside phones, consoles, routers and e-readers through public FCC filings. Find internal photos, ID labels, manuals and test reports by model or FCC ID.",
+    "description": "Find board photos, labels and manuals by FCC ID. Check Canadian IC numbers and compare radio frequencies for the same model.",
     "category": "disclosures",
     "tags": [
       "fcc",
@@ -3319,7 +3319,22 @@
       "teardown",
       "router",
       "electronics",
-      "manual"
+      "manual",
+      "Radio ID",
+      "radioid",
+      "Canada",
+      "ISED",
+      "IC number",
+      "Radio Equipment List",
+      "Raspberry Pi",
+      "ESP32",
+      "Ubiquiti",
+      "Wi-Fi",
+      "6 GHz",
+      "HVIN",
+      "REL CSV",
+      "wireless",
+      "certification"
     ],
     "icon": "cpu",
     "url": "/gearautopsy/",
@@ -3328,7 +3343,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Curated FCC equipment filings with independent exhibit references. Coverage varies by model. Dates show when the index was reviewed.",
+      "detail": "Curated FCC equipment filings with independent exhibit references. Coverage varies by model. Dates show when the index was reviewed. Radio ID includes selected manufacturer labels, certificates and dated Canadian equipment records. Check current status with ISED.",
       "probes": [
         {
           "url": "https://coolcode.ca/gearautopsy/catalogue.json",
@@ -3349,7 +3364,7 @@
       ]
     },
     "readme": {
-      "note": "Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup."
+      "note": "Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup. Open the Raspberry Pi 5 under FCC ID 2ABCB-RPI5, then choose IC 20953-RPI5 to see the Canadian certificate and frequency ranges. Match the hardware version on the device before comparing the records."
     },
     "sync_manifest": true,
     "task_label": "FCC ID and Device Filing Lookup",
@@ -3381,6 +3396,10 @@
       {
         "title": "UniFi Dream Machine photos and FCC filing",
         "path": "fcc-swx-udm.html"
+      },
+      {
+        "title": "Read a Canadian IC number",
+        "path": "radioid/"
       }
     ],
     "project_sitemap": true
@@ -5306,7 +5325,7 @@
   {
     "id": "photolab",
     "title": "Photo Lab",
-    "description": "Edit photos locally, check metadata, match colours with Art Timeline, test print borders or measure stamps from a scan.",
+    "description": "Plan a forced perspective shot, edit photos locally, check metadata, sample colours, measure stamps or preview print borders.",
     "category": "field-kit",
     "tags": [
       "exif",
@@ -5343,7 +5362,21 @@
       "Postmark Places",
       "trim",
       "test prints",
-      "borders"
+      "borders",
+      "Illusion Lab",
+      "illusionlab",
+      "forced perspective",
+      "optical illusion",
+      "camera",
+      "field of view",
+      "focal length",
+      "composition",
+      "photo trick",
+      "distance calculator",
+      "scale",
+      "shot planner",
+      "optical illusions",
+      "camera distance"
     ],
     "icon": "camera",
     "url": "/photolab/",
@@ -5352,10 +5385,10 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA."
+      "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA. Illusion Lab uses a geometric model and editable scene dimensions."
     },
     "readme": {
-      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset."
+      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset. Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor."
     },
     "sync_manifest": true,
     "task_label": "Photo Metadata Viewer and Remover",
@@ -5367,6 +5400,10 @@
       {
         "path": "stamp-tray/",
         "title": "Stamp Tray · Separate a stamp scan and measure perforations"
+      },
+      {
+        "title": "Plan a Forced Perspective Photo",
+        "path": "illusionlab/"
       }
     ]
   },
@@ -5587,7 +5624,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare grocery prices, flyer deals and package sizes across Canada. Price a meal with pantry supplies and see what you’ll pay for whole packs.",
+    "description": "Compare grocery prices and flyer deals across Canada, price a meal or build a historical grocery receipt. Try stretching $22 through a week in 1927.",
     "category": "money",
     "tags": [
       "statcan",
@@ -5642,7 +5679,20 @@
       "pantry",
       "leftovers",
       "food prices",
-      "pack sizes"
+      "pack sizes",
+      "Yesterday’s Groceries",
+      "yesterdaysgroceries",
+      "groceries",
+      "Canada",
+      "history",
+      "receipts",
+      "quiz",
+      "household budget",
+      "1927",
+      "game",
+      "historical prices",
+      "1927 household budget",
+      "guess the year"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5651,7 +5701,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Nutrition North weekly basket estimates cover March 2025 to March 2026 with a March 2011 reference. Shipment subsidies are separate. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index. Meal Receipt uses the same monthly prices with a dated backup. Pantry amounts and price overrides stay in your tab.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. The Nunavut archive covers ten communities in March 2013 and 25 each March from 2014 to 2018. March 2025 starts a new baseline. Nutrition North weekly basket estimates cover March 2025 to March 2026 with a March 2011 reference. Shipment subsidies are separate. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index. Meal Receipt uses the same monthly prices with a dated backup. Pantry amounts and price overrides stay in your tab. Yesterday’s Groceries uses historical urban prices, Canada Year Book tables, a discontinued retail survey and annual all-items CPI.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -5814,7 +5864,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try Minutes of work. Milk, eggs, butter and white bread cost $1.25 more in Canada in October 2026 than in October 2022, yet took 3.2 fewer minutes to earn at the median hourly wage before taxes. Switch between Grocery bill and Minutes of work, then try your province or change the shopping list. Choose a grocery price and open Price a meal. Enter how much you need per portion, what you have on hand and any local price. Compare the value of the ingredients used with the full packs you need to buy. Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Choose eggs and open Eggs in 1914. One dozen averaged 35.7¢ in the urban price table that year. Move the shopping date, add a pound of butter or return to the modern chart for eggs. The two series have different coverage. In the 1927 game, can you afford two extras after the weekly bills? Try Minutes of work. Milk, eggs, butter and white bread cost $1.25 more in Canada in October 2026 than in October 2022, yet took 3.2 fewer minutes to earn at the median hourly wage before taxes. Switch between Grocery bill and Minutes of work, then try your province or change the shopping list. Choose a grocery price and open Price a meal. Enter how much you need per portion, what you have on hand and any local price. Compare the value of the ingredients used with the full packs you need to buy. Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5890,6 +5940,26 @@
       {
         "title": "Calculate Meal Costs and Grocery Checkout Totals",
         "path": "mealreceipt/"
+      },
+      {
+        "title": "Historical grocery receipts and a year guessing game",
+        "path": "yesterdaysgroceries/"
+      },
+      {
+        "path": "yesterdaysgroceries/receipts/1935-vs-2008/",
+        "title": "What $3.15 bought in Canada in 1935 and the same groceries in 2008"
+      },
+      {
+        "path": "yesterdaysgroceries/receipts/1960s/",
+        "title": "Canadian grocery prices in the 1960s, from bread to butter"
+      },
+      {
+        "path": "yesterdaysgroceries/receipts/december-roast/",
+        "title": "A December roast dinner in Canada, 1995 versus 2017"
+      },
+      {
+        "path": "yesterdaysgroceries/receipts/first-world-war/",
+        "title": "Canadian grocery prices during the First World War"
       }
     ]
   },
@@ -18536,7 +18606,7 @@
   {
     "id": "tariffbench",
     "title": "Tariff Bench",
-    "description": "Find power jumps while you were away, compare electricity plans or carry a fridge rating into a household bill.",
+    "description": "See what devices and heat pumps add to your power bill. Compare electricity plans, check fridge ratings or find power jumps while you were away.",
     "category": "money",
     "tags": [
       "electricity",
@@ -18569,7 +18639,14 @@
       "overnight load",
       "Green Button usage",
       "empty house",
-      "phantom power"
+      "phantom power",
+      "Heat Bench",
+      "heatbench",
+      "heating",
+      "heat pumps",
+      "costs",
+      "heating costs",
+      "electric baseboards"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -18578,7 +18655,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016.",
+      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors.",
       "cadence": "Monthly appliance checks; tariffs reviewed manually",
       "probes": [
         {
@@ -18617,7 +18694,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench. Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks."
+      "note": "Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench. Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks. Choose Manitoba and open Heating costs. Compare a full year of fuel use or try the electric baseboard example. Select the bill comparison to see how the heat pump’s electricity use affects your household bill. The spread over the year is even, so a winter bill can be higher."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
@@ -18660,6 +18737,14 @@
       {
         "title": "2016 Canadian appliance energy rating ranges and annual cost",
         "path": "applianceplate/benchmarks/"
+      },
+      {
+        "title": "Home Heating Cost Calculator",
+        "path": "heatbench/"
+      },
+      {
+        "title": "Electric Baseboard vs Heat Pump Cost Calculator",
+        "path": "heatbench/electric-baseboard-heat-pump.html"
       }
     ]
   },
@@ -21097,39 +21182,6 @@
     ]
   },
   {
-    "id": "heatbench",
-    "title": "Heat Bench",
-    "description": "Compare home heating costs from your annual energy use, fuel prices and heat-pump performance assumptions.",
-    "category": "money",
-    "tags": [
-      "heating",
-      "heat pumps",
-      "energy",
-      "costs",
-      "Canada"
-    ],
-    "icon": "lightbulb",
-    "url": "/heatbench/",
-    "source": "https://github.com/jsdyer/heatbench",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Local calculations from visitor-entered energy use and prices, with NRCan fuel conversion factors."
-    },
-    "readme": {
-      "note": "Start with a complete year of bills and separate space heating from hot water, cooking and other electricity use. Enter your own marginal prices, equipment efficiency, seasonal COP range and backup share. Results show delivered heat, annual costs, savings ranges and simple payback. Initial values are clearly labelled examples, not current utility tariffs. Choose a province or territory to look up heat-pump programs. In BC, Manitoba, Saskatchewan or Nova Scotia, send estimated electricity use to Tariff Bench to see how the power bill might change. This tool does not size heating equipment or establish rebate eligibility."
-    },
-    "sync_manifest": true,
-    "task_label": "Home Heating Cost Calculator",
-    "use_cases": [
-      {
-        "title": "Electric Baseboard vs Heat Pump Cost Calculator",
-        "path": "electric-baseboard-heat-pump.html"
-      }
-    ]
-  },
-  {
     "id": "dincompare",
     "title": "DIN Compare",
     "description": "Look up a Canadian medicine by name or Drug Identification Number (DIN). Compare Health Canada records and public drug plan listings in BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia.",
@@ -22107,46 +22159,6 @@
     "task_label": "Explore Fediverse Servers and Active Accounts"
   },
   {
-    "id": "radioid",
-    "title": "Radio ID",
-    "description": "Read a Canadian IC certification number and explore published equipment records, hardware names and frequency ranges.",
-    "category": "liminal-tools",
-    "tags": [
-      "Canada",
-      "ISED",
-      "IC number",
-      "Radio Equipment List",
-      "Raspberry Pi",
-      "ESP32",
-      "Ubiquiti",
-      "Wi-Fi",
-      "electronics",
-      "6 GHz",
-      "HVIN",
-      "REL CSV"
-    ],
-    "icon": "radio-tower",
-    "url": "/radioid/",
-    "source": "https://github.com/jsdyer/radioid",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Search selected certificates, manufacturer labels and dated ISED equipment records, or open REL export files locally. Check the official Radio Equipment List for current status."
-    },
-    "sync_manifest": true,
-    "task_label": "Read a Canadian IC number",
-    "readme": {
-      "note": "Try 6545A-E7 to explore a 6 GHz access point and follow a frequency to Spectrum Explorer. Compare NX-5700K across the February 2023 model index and December 2026 terrestrial submissions. You can also open ISED Radio Equipment List CSV exports in your tab and filter by company or approval year. Check current status in the official list."
-    },
-    "dataset": {
-      "title": "Selected Canadian radio certificates",
-      "file": "certificates.json",
-      "format": "JSON",
-      "section": "sources"
-    }
-  },
-  {
     "id": "maplelabel",
     "title": "Maple Label",
     "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Type or photograph two meat inspection numbers to see which establishment each identifies.",
@@ -22530,7 +22542,7 @@
   {
     "id": "businessbench",
     "title": "Business Bench",
-    "description": "Compare your margin with Canadian small businesses by industry and region. Test monthly rent against historical costs and an annual profit goal.",
+    "description": "Compare small-business profits and rent across Canada. See how many firms stay open after five or ten years by sector or starting size.",
     "category": "money",
     "tags": [
       "small business",
@@ -22550,7 +22562,17 @@
       "profit goal",
       "music publishers",
       "business profits",
-      "net losses"
+      "net losses",
+      "Business Survival",
+      "businesssurvival",
+      "business",
+      "survival",
+      "entrepreneurs",
+      "startups",
+      "employment",
+      "statistics",
+      "business survival rates",
+      "starting workforce"
     ],
     "icon": "chart-candlestick",
     "url": "/businessbench/",
@@ -22559,7 +22581,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED annual financial performance data for incorporated and unincorporated businesses with $30,000 to $5 million in revenue. The source is checked monthly.",
+      "detail": "ISED annual financial performance data for incorporated and unincorporated businesses with $30,000 to $5 million in revenue. Financial data is checked monthly. Survival rates use separate ISED reports and a Statistics Canada study of firms that started in 2002.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -22594,7 +22616,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the music publisher puzzle. If 80.2% of the businesses were profitable in 2024, did the group average a profit or a loss? Reveal the group averages, switch to photography or paper mills, then choose another industry and region. Open the industry figures to check the source and grades. Choose full-service restaurants and British Columbia. Try $120,000 in sales and $84,000 in expenses to see a 30% margin and compare the annual dollar difference with the published revenue group. Follow Local business counts to compare employer locations in Surrey and Vancouver. That wider industry includes limited-service restaurants. Your figures stay in this tab. Choose Test a lease by year. Enter monthly rent and an annual profit goal. See how many matched years meet your goal and which year sets the lowest rent limit. Choose a year to check the revenue range and source. Try its suggested rent to check all matched years. Look for the Canada notice if there is no benchmark for your region."
+      "note": "Try the music publisher puzzle. If 80.2% of the businesses were profitable in 2024, did the group average a profit or a loss? Reveal the group averages, switch to photography or paper mills, then choose another industry and region. Open the industry figures to check the source and grades. Choose full-service restaurants and British Columbia. Try $120,000 in sales and $84,000 in expenses to see a 30% margin and compare the annual dollar difference with the published revenue group. Follow Local business counts to compare employer locations in Surrey and Vancouver. That wider industry includes limited-service restaurants. Your figures stay in this tab. Choose Test a lease by year. Enter monthly rent and an annual profit goal. See how many matched years meet your goal and which year sets the lowest rent limit. Choose a year to check the revenue range and source. Try its suggested rent to check all matched years. Look for the Canada notice if there is no benchmark for your region. Open the full-service restaurant profile and follow its survival link. In the broader accommodation and food services sector, 36% of Canadian firms that started in 2002 were still operating after five years. Compare that with 42% for the business sector. The financial profiles cover a different group and year."
     },
     "use_cases": [
       {
@@ -22648,6 +22670,26 @@
       {
         "title": "Motorcycle, boat and other motor vehicle dealers (NAICS 44122)",
         "path": "records/44122/"
+      },
+      {
+        "title": "Canadian business survival by industry and age",
+        "path": "businesssurvival/"
+      },
+      {
+        "path": "businesssurvival/business-ownership/",
+        "title": "Survival rates of women-owned businesses in Canada"
+      },
+      {
+        "path": "businesssurvival/business-survival-rates-canada/",
+        "title": "Canadian business survival rates after 1, 5, 10 and 20 years"
+      },
+      {
+        "path": "businesssurvival/industry-2002/",
+        "title": "Seven-year survival by industry for Canadian firms started in 2002"
+      },
+      {
+        "path": "businesssurvival/starting-employees/",
+        "title": "Canadian business survival by number of employees at launch"
       }
     ]
   },
@@ -29119,63 +29161,6 @@
     }
   },
   {
-    "id": "yesterdaysgroceries",
-    "title": "Yesterday’s Groceries",
-    "description": "Shop at historical Canadian prices. Print a receipt, guess the year or see how far $22 goes in the 1927 household budget game.",
-    "category": "money",
-    "tags": [
-      "groceries",
-      "Canada",
-      "inflation",
-      "food",
-      "history",
-      "receipts",
-      "quiz",
-      "prices",
-      "household budget",
-      "1927",
-      "game"
-    ],
-    "icon": "wallet",
-    "url": "/yesterdaysgroceries/",
-    "source": "https://github.com/jsdyer/yesterdaysgroceries",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Canada Year Book family budgets, Statistics Canada grocery prices and annual all-items CPI."
-    },
-    "sync_manifest": true,
-    "task_label": "Historical grocery receipts and a year guessing game",
-    "dataset": {
-      "title": "Historical Canadian urban grocery prices, 1914–1970",
-      "file": "data/urban.json",
-      "format": "JSON",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022. Open a compatible receipt in Pantry Prices to check each item’s change. For the 1935 Year Book basket, compare the $55.04 grocery bill in 2008 with $49.57 of equivalent buying power in Inflation Basket. Open a reconstructed receipt to compare exact units, follow a price into the source table or change the basket. The annual CPI and monthly-average estimates use different precision. Try the 1927 household budget game. After $21.201 for food, rent, fuel and lighting, which two extras use the last 79.9¢ of your $22? Replay all nine years or send your picks to the receipt builder."
-    },
-    "use_cases": [
-      {
-        "path": "receipts/1935-vs-2008/",
-        "title": "What $3.15 bought in Canada in 1935 and the same groceries in 2008"
-      },
-      {
-        "path": "receipts/1960s/",
-        "title": "Canadian grocery prices in the 1960s, from bread to butter"
-      },
-      {
-        "path": "receipts/december-roast/",
-        "title": "A December roast dinner in Canada, 1995 versus 2017"
-      },
-      {
-        "path": "receipts/first-world-war/",
-        "title": "Canadian grocery prices during the First World War"
-      }
-    ]
-  },
-  {
     "id": "internetbills",
     "title": "Internet Bills",
     "description": "Compare Canadian internet and mobile prices, check when a promotion stops saving money or weigh a phone buyout against keeping your plan.",
@@ -29957,60 +29942,6 @@
       {
         "path": "lists/toronto-dog-names-2025/",
         "title": "Toronto’s top 25 dog names in 2025"
-      }
-    ]
-  },
-  {
-    "id": "businesssurvival",
-    "title": "Business Survival",
-    "description": "How many of 100 new Canadian businesses are still operating ten years later? Compare sectors, starting sizes and report editions.",
-    "category": "explorers",
-    "tags": [
-      "business",
-      "survival",
-      "Canada",
-      "entrepreneurs",
-      "startups",
-      "employment",
-      "ISED",
-      "statistics"
-    ],
-    "icon": "chart-no-axes-combined",
-    "url": "/businesssurvival/",
-    "source": "https://github.com/jsdyer/businesssurvival",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Innovation, Science and Economic Development Canada, Key Small Business Statistics, historical editions."
-    },
-    "sync_manifest": true,
-    "task_label": "Canadian business survival by industry and age",
-    "dataset": {
-      "title": "Canadian business survival by duration, group and report edition",
-      "file": "data/survival.json",
-      "format": "JSON",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "Move the year slider to see how many of 100 Canadian businesses remain active. Compare starting workforce sizes or switch to the separate 2002 study for seven years of industry estimates. The edition year identifies the publication. The reference tables open the comparison at the exact duration and groups shown. Check the ownership figure’s narrower coverage before comparing it with the national rate."
-    },
-    "use_cases": [
-      {
-        "path": "business-ownership/",
-        "title": "Survival rates of women-owned businesses in Canada"
-      },
-      {
-        "path": "business-survival-rates-canada/",
-        "title": "Canadian business survival rates after 1, 5, 10 and 20 years"
-      },
-      {
-        "path": "industry-2002/",
-        "title": "Seven-year survival by industry for Canadian firms started in 2002"
-      },
-      {
-        "path": "starting-employees/",
-        "title": "Canadian business survival by number of employees at launch"
       }
     ]
   },
@@ -34103,39 +34034,6 @@
     "task_label": "Compare Appliance Repair and Replacement Costs",
     "readme": {
       "note": "Try the refrigerator example. A $240 repair adds four years. A $1,200 replacement lasts ten years and saves $30 in electricity each year. That puts the break-even repair quote at $360. Change the quote to $400, then try five extra years. The cheaper option changes. Use the guide finder to look up a model and symptom on iFixit without sending your quote."
-    }
-  },
-  {
-    "id": "illusionlab",
-    "title": "Illusion Lab",
-    "description": "Plan a forced perspective photo. Balance a lighthouse on your palm or fit a hiker in a mug. Adjust distances, check the angles and print a shot card.",
-    "category": "field-kit",
-    "tags": [
-      "forced perspective",
-      "photography",
-      "optical illusion",
-      "camera",
-      "field of view",
-      "focal length",
-      "composition",
-      "photo trick",
-      "distance calculator",
-      "scale",
-      "shot planner"
-    ],
-    "icon": "camera",
-    "url": "/illusionlab/",
-    "source": "https://github.com/jsdyer/illusionlab",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "A level camera model uses your subject sizes, distances and focal length. The sample scenes are illustrative."
-    },
-    "sync_manifest": true,
-    "task_label": "Plan a Forced Perspective Photo",
-    "readme": {
-      "note": "Try the lighthouse at 75 m with an 18 cm hand 0.75 m from the lens. The tower appears as tall as the hand is long. Change the far distance to 150 m and the ratio falls to 0.5×. Select Move prop to get the original effect at 1.5 m. Switch to Side view to see where the two edges line up and save a PNG for the shoot."
     }
   },
   {

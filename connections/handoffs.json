@@ -253,7 +253,7 @@
     "label": "A grocery basket",
     "question": "What would the same grocery basket cost in 1935 and 2008?",
     "from": "/pantryprices/#receipt=1&s=yearbook&p=1935&c=2008&q=bacon.2%2Csteak.1%2Cflour.1%2Csugar.1%2Ccoffee.1%2Conions.1%2Cpotatoes.1%2Cmilk.1%2Ceggs.1%2Cbutter.1",
-    "to": "/yesterdaysgroceries/#via=pantryprices&s=yearbook&p=1935&c=2008&q=bacon.2%2Csteak.1%2Cflour.1%2Csugar.1%2Ccoffee.1%2Conions.1%2Cpotatoes.1%2Cmilk.1%2Ceggs.1%2Cbutter.1",
+    "to": "/priceatlas/yesterdaysgroceries/#via=pantryprices&s=yearbook&p=1935&c=2008&q=bacon.2%2Csteak.1%2Cflour.1%2Csugar.1%2Ccoffee.1%2Conions.1%2Cpotatoes.1%2Cmilk.1%2Ceggs.1%2Cbutter.1",
     "action": "Change a quantity and open the receipt. Both tools use the same historical package sizes and years. Send the basket back to adjust it again.",
     "example": "See a basket with double bacon",
     "topics": "groceries grocery food basket prices"
@@ -262,7 +262,7 @@
     "id": "receipt-inflation",
     "label": "A receipt total",
     "question": "Did the cost of groceries rise faster than prices overall?",
-    "from": "/yesterdaysgroceries/#s=yearbook&p=1935&c=2008",
+    "from": "/priceatlas/yesterdaysgroceries/#s=yearbook&p=1935&c=2008",
     "to": "/inflation-basket/#receipt=3150&from=1935&to=2008",
     "action": "Compare the Year Book receipt for 1935 with the 2008 cost of the same items. Follow its total to see what general inflation alone would predict.",
     "example": "Adjust $3.15 from 1935 to 2008",
@@ -517,7 +517,7 @@
     "id": "pump-rebates",
     "label": "A heat-pump project",
     "question": "Which heat-pump programs could help with installation costs?",
-    "from": "/heatbench/#next-steps",
+    "from": "/tariffbench/heatbench/#next-steps",
     "to": "/rebateroutes/?province=ON&project=heat-pump&tenure=",
     "action": "Select a province or territory in Heat Bench. Rebate Routes opens heat-pump programs for that area. Check intake and eligibility with the provider. Bills and quotes stay in Heat Bench.",
     "example": "Check Ontario heat-pump programs"
@@ -815,7 +815,7 @@
     "label": "A 1995 shopping list",
     "question": "Did the same four groceries cost less by December?",
     "from": "/decadebox/#date=1995-07-01&station=8202250",
-    "to": "/yesterdaysgroceries/#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1",
+    "to": "/priceatlas/yesterdaysgroceries/#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1",
     "action": "Take milk, bread, eggs and bananas to the grocery counter. The July basket cost $5.59 at national average prices. Compare it with December. Only the product codes, quantities and dates travel.",
     "example": "Compare receipts",
     "topics": "Canada historical price milk groceries food shopping basket inflation 1995"

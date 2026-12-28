@@ -119,7 +119,7 @@ class SharedLayout(unittest.TestCase):
             destinations[key] = "/" + target + "/" + path
         self.assertEqual(destinations["gateclock"], "/terminalpulse/")
         self.assertEqual(destinations["schoolcompass"], "/carecompass/")
-        self.assertEqual(destinations["businesssurvival"], "/mainstreetcensus/")
+        self.assertEqual(destinations["businessbench"], "/mainstreetcensus/")
         self.assertEqual(destinations["collectorcatalogue"], "/postmarkplaces/postal-directory-1874/money-orders/")
         self.assertEqual(destinations["waitatlas"], "/respiratoryseasons/results/peak-calendar/")
         self.assertEqual(destinations["radarscope"], "/observatory/")
@@ -134,7 +134,7 @@ class SharedLayout(unittest.TestCase):
         self.assertIn("/importtrail/records/hs-090111/?from=2023&to=2024&origin=Brazil#compare", destinations.values())
         self.assertEqual(destinations["postmarkplaces"], "/collectorcatalogue/stampshelf/#post=100&view=play")
         self.assertEqual(destinations["domainalmanac"], "/webhistory/directorydays/#place=Ontario/Brantford")
-        self.assertEqual(destinations["businessbench"], "/businesssurvival/starting-employees/")
+        self.assertEqual(destinations["licencestreets"], "/businessbench/businesssurvival/starting-employees/")
         self.assertEqual(destinations["robotwatch"], "/radarscope/")
         self.assertEqual(destinations["planetpapers"], "/eclipseatlas/#race=canada&view=play")
         self.assertEqual(destinations["priceatlas"], "/pantryprices/#till=bread&view=play")

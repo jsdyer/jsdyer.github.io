@@ -37,7 +37,8 @@ class MergedAPI(unittest.TestCase):
                                   "mailhistory", "directorydays", "tldtimeline",
                                   "libraryperks", "stillplayable",
                                   "plaskettplates", "sparecycles", "streaminghistory",
-                                  "usenetatlas", "skinparade"}, set(moved))
+                                  "usenetatlas", "skinparade", "businesssurvival",
+                                  "heatbench", "radioid", "illusionlab", "yesterdaysgroceries"}, set(moved))
             for key, host in moved.items():
                 row = json.loads((folder / "tools" / (key + ".json")).read_text())
                 self.assertNotIn(key, public)

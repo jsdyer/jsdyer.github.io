@@ -102,7 +102,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
-| illusionlab | - | - | Subject heights, distances and camera geometry are calculated in the browser. |
 | inflation-basket | - | - | Saved Statistics Canada and INEGI monthly indexes. Spending inputs and comparisons stay in the browser. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
@@ -140,6 +139,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | parkingtimeline | - | - | Saved sign and street files with local schedule and image processing. |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
+| photolab | - | - | Photo editing, print layouts and Illusion Lab camera geometry stay in the browser. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
@@ -185,7 +185,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | subscriptionaudit | - | - | Subscription lists and TV bundle previews stay in the browser, including switching costs. |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
-| tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs and EV schedules stay in the browser. |
+| tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs, Heat Bench fuel comparisons and EV schedules stay in the browser. |
 | tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
 | tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |

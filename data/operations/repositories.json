@@ -825,12 +825,6 @@
     ]
   },
   {
-    "repo": "jsdyer/businesssurvival",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/calendarrepair",
     "branch": "main",
     "workflows": [],
@@ -2955,12 +2949,6 @@
     ]
   },
   {
-    "repo": "jsdyer/heatbench",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/herringshore",
     "branch": "main",
     "workflows": [
@@ -3107,12 +3095,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/illusionlab",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/importtrail",
@@ -5059,12 +5041,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/radioid",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/radonregions",
@@ -7066,11 +7042,5 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/yesterdaysgroceries",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   }
 ]

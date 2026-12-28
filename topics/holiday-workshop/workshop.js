@@ -14,7 +14,7 @@
     wildlife:['Follow a salmon run on the Sackville River','/field-notes/sackville-river-salmon-counts/'],
     clover:['Look for a hidden pattern in the stars','/starlines/'],
     easter:['Make a word hunt in Puzzle Press','/puzzlepress/'],
-    fools:['Plan a forced perspective illusion','/illusionlab/'],
+    fools:['Plan a forced perspective illusion','/photolab/illusionlab/'],
     earth:['Sort a Toronto lunch into three bins','/sortlunch/'],
     'mothers-day':['Edit a family photo in Photo Lab','/photolab/'],
     'fathers-day':['Find a player for an old home movie','/tapedeck/'],

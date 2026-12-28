@@ -82,6 +82,7 @@ def check_sampler(browser, base):
                          'cordcutbench': '/subscriptionaudit/cordcutbench/',
                          'browserwars': '/webhistory/browserwars/',
                          'libraryperks': '/libraryworkbench/libraryperks/',
+                         'yesterdaysgroceries': '/priceatlas/yesterdaysgroceries/',
                          'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
@@ -155,7 +156,7 @@ def check_sampler(browser, base):
             ('fraudpulse/?view=counterfeit', '8,494'),
             ('foodlabledger/authenticity/?food=olive-oil', '28'),
             ('priceatlas/northern-food-basket/?a=iqaluit', '$741'),
-            ('yesterdaysgroceries/#budget=1913', '$14.024'),
+            ('priceatlas/yesterdaysgroceries/#budget=1913', '$14.024'),
             ('charityflows/nonprofits/?corp=3574946', '$44,556,600'),
             ('obsiledger/?view=internal&bank=td&year=2024', '1,009'),
             ('junkdrawer/#device=phones&action=depot', '64%'),

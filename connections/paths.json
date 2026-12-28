@@ -373,11 +373,9 @@
   "Trace a product from idea to registration": [
     "patentattic",
     "trademarktrail",
-    "gearautopsy",
-    "radioid"
+    "gearautopsy"
   ],
   "Check a radio product and its frequency": [
-    "radioid",
     "gearautopsy",
     "spectrumatlas",
     "spectrum-explorer"
@@ -811,7 +809,6 @@
     "photolab"
   ],
   "Explore household energy use": [
-    "heatbench",
     "tariffbench",
     "rebateroutes",
     "sunledger"
@@ -854,7 +851,6 @@
   ],
   "Compare grocery prices over time": [
     "priceatlas",
-    "yesterdaysgroceries",
     "inflation-basket",
     "pantryprices"
   ],
@@ -959,7 +955,6 @@
   "Research a business location": [
     "mainstreetcensus",
     "businessbench",
-    "businesssurvival",
     "licencestreets"
   ],
   "Look into business support": [
@@ -1105,7 +1100,7 @@
   "Revisit a ballgame and its soundtrack": [
     "ballparkdiary",
     "charttimemachine",
-    "yesterdaysgroceries",
+    "priceatlas",
     "retrocomputerstore"
   ],
   "Compare the costs of everyday banking": [
@@ -1169,9 +1164,8 @@
     "retrocomputerstore"
   ],
   "Plan a trick photograph": [
-    "illusionlab",
-    "cameracabinet",
     "photolab",
+    "cameracabinet",
     "tide-and-dark"
   ],
   "Investigate a Canadian ghost story": [
@@ -1203,7 +1197,7 @@
   "Revisit Canada Day in 1995": [
     "decadebox",
     "charttimemachine",
-    "yesterdaysgroceries",
+    "priceatlas",
     "weatherarchive",
     "slowweb"
   ],
@@ -1335,9 +1329,8 @@
   ],
   "Compare the food supply with grocery prices": [
     "plateflip",
-    "yesterdaysgroceries",
-    "pantryprices",
-    "priceatlas"
+    "priceatlas",
+    "pantryprices"
   ],
   "Explore living room technology over time": [
     "householdrewind",
@@ -1522,8 +1515,7 @@
   ],
   "Make a paper keepsake": [
     "sunletter",
-    "photolab",
-    "illusionlab"
+    "photolab"
   ],
   "Shop for someone else": [
     "thatone",

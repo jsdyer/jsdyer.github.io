@@ -79,5 +79,32 @@
       "format": "JSON"
     },
     "detail": "Internet Archive Winamp Skins collection. UTC dates show when records went public and may be years later than the artwork."
+  },
+  "businesssurvival": {
+    "dataset": {
+      "title": "Canadian business survival by duration, group and report edition",
+      "file": "data/survival.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "detail": "Innovation, Science and Economic Development Canada, Key Small Business Statistics, historical editions."
+  },
+  "radioid": {
+    "dataset": {
+      "title": "Selected Canadian radio certificates",
+      "file": "certificates.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "detail": "Search selected certificates, manufacturer labels and dated ISED equipment records, or open REL export files locally. Check the official Radio Equipment List for current status."
+  },
+  "yesterdaysgroceries": {
+    "dataset": {
+      "title": "Historical Canadian urban grocery prices, 1914–1970",
+      "file": "data/urban.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "detail": "Canada Year Book family budgets, Statistics Canada grocery prices and annual all-items CPI."
   }
 }

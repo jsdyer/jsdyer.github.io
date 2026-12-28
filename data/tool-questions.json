@@ -1,5 +1,6 @@
 {
   "features": {
+    "businesssurvival": "mainstreetcensus",
     "directorydays": "domainalmanac",
     "doctorcompass": "waitatlas",
     "noticegarage": "carbench",
@@ -15,7 +16,6 @@
     "tide-and-dark": "sunledger",
     "gateclock": "terminalpulse",
     "schoolcompass": "carecompass",
-    "businesssurvival": "mainstreetcensus",
     "collectorcatalogue": "postmarkplaces",
     "waitatlas": "respiratoryseasons",
     "highwayframe": "borderpulse",
@@ -26,7 +26,8 @@
     "campcalendar": "parkvisits",
     "postmarkplaces": "collectorcatalogue",
     "domainalmanac": "directorydays",
-    "businessbench": "businesssurvival",
+    "businessbench": "mainstreetcensus",
+    "licencestreets": "businesssurvival",
     "robotwatch": "radarscope",
     "statusledger": "robotwatch",
     "datadrawer": "robotwatch",
