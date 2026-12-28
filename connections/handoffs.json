@@ -969,5 +969,55 @@
     "action": "Check tariff item 0301.19.00. Its first six digits identify the group in Import Trail. Select a year to see the published list of major importers.",
     "example": "Find HS 030119 importers",
     "topics": "fish imports aquarium trade tariffs HS 030119"
+  },
+  {
+    "id": "park-bookings",
+    "label": "A national park",
+    "question": "When can I book a stay at the park I’m looking at?",
+    "from": "/parkvisits/places/banff-national-park/",
+    "to": "/campcalendar/booking-dates/#park=Banff+National+Park",
+    "action": "Open a park’s attendance history and choose Check reservation dates. Compare Banff’s opening dates by activity, then use Annual visits to return to the same park. Check availability with Parks Canada.",
+    "example": "See Banff’s booking dates",
+    "topics": "parks camping national parks reservations attendance Banff"
+  },
+  {
+    "id": "observatory-night",
+    "label": "An observatory",
+    "question": "Will the Moon be up when I visit the observatory?",
+    "from": "/observatoryatlas/#site-burke-gaffney",
+    "to": "/nightfinder/?observatory=burke-gaffney#sky-summary",
+    "action": "Pick a public observing site, check dark hours and moonlight for your date, then return to the same observatory to check its public programme. The sky calculation uses the observatory’s location.",
+    "example": "Plan a night at Burke-Gaffney",
+    "topics": "astronomy Halifax telescope stargazing moon"
+  },
+  {
+    "id": "provider-offers",
+    "label": "An internet provider",
+    "question": "What do the plans cost for the provider in this complaint report?",
+    "from": "/ccts-ledger/?iy=2025&ip=EBOX&place=Quebec&line=Internet#issues",
+    "to": "/internetbills/offers/#A=ebox-150&B=ebox-500&iy=2025&ip=EBOX&place=Quebec&line=Internet&scope=In-mandate",
+    "action": "Compare two EBOX offers in Québec over two years. Return to the CCTS report to read earlier internet complaints. The report covers a different period and gives no odds of a problem with either plan.",
+    "example": "Compare EBOX offers",
+    "topics": "telecom CCTS internet prices Quebec Québec EBOX complaints"
+  },
+  {
+    "id": "split-receipt",
+    "label": "An after-tax total",
+    "question": "How do three friends split a $100 purchase after BC tax?",
+    "from": "/salestax/bc-gst-pst/",
+    "to": "/splittab/#bc-example",
+    "action": "Choose Split $112.00 with friends, then add three names. The preview assigns $37.34, $37.33 and $37.33. The total stays in this tab and you decide whether to record the expense.",
+    "example": "Split the $112 example",
+    "topics": "money bill receipt sales tax GST PST share friends"
+  },
+  {
+    "id": "file-type",
+    "label": "A file format",
+    "question": "What does a JSON file look like in an HTTP response?",
+    "from": "/mimecabinet/json-content-type/",
+    "to": "/headerautopsy/#format=json",
+    "action": "Look up a format and open a sample response. Follow the Content-Type back to its file extensions. Only the preset format travels. Files, names and pasted headers stay in their original tab.",
+    "example": "See a sample JSON response",
+    "topics": "MIME file extension Content-Type web development HTTP JSON"
   }
 ]

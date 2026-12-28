@@ -1113,7 +1113,7 @@
       "detail": "Inspect pasted headers, a local HAR or a dated HTTP redirect and its final response."
     },
     "readme": {
-      "note": "Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence."
+      "note": "Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence. Follow a recognized Content-Type to MIME Cabinet for file extensions. Only a preset format ID travels, never the capture or parameters."
     },
     "sync_manifest": true,
     "task_label": "HTTP Header Analyzer",
@@ -5122,7 +5122,7 @@
       "detail": "Local calculations use Astronomy Engine and optional Satellite Pass orbit snapshots. Cloud requests send coordinates to Open-Meteo only when requested."
     },
     "readme": {
-      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon."
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon. Search for Trottier to see the sky at the Burnaby observatory. Open its Observatory Atlas card to check the program and access before visiting."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -6919,7 +6919,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Race two RVs back from arrival. For August stays starting on a Friday or Saturday, the 2024 medians were 120 days ahead at Caribou Munroes and 45 days at Rissers Beach. Choose 2023 to see the lead reverse. Change the parks, year, month or days of arrival. The numbers describe booking history and cannot predict availability. Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined. The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning."
+      "note": "Race two RVs back from arrival. For August stays starting on a Friday or Saturday, the 2024 medians were 120 days ahead at Caribou Munroes and 45 days at Rissers Beach. Choose 2023 to see the lead reverse. Change the parks, year, month or days of arrival. The numbers describe booking history and cannot predict availability. Choose the July RV example to compare Rissers Beach and Graves Island. For Friday or Saturday arrivals in 2011–2024, the median booking leads were 97 and 53 days. Choose Compare years to see how much that changed. In 2024 alone the two medians were 93 and 92 days. Save a chart, copy the link or print the comparison. Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. Choose Annual visits on a matched listing to see that place’s attendance history in Park Visits. The separate historical booking comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The range between the two quartiles covers the middle half of recorded bookings. The return link preserves the comparison park and your selections. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined. The four trip comparisons put parks side by side. For example, at Porters Lake in August 2024, RV stays starting on Fridays and Saturdays had a median booking lead of 104 days. For Sunday through Thursday starts it was five days. Select either figure to check other years before planning."
     },
     "task_label": "Where did RV campers book further ahead?",
     "result_directory": {
@@ -8236,7 +8236,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Grand-Pré and L’Anse aux Meadows were one visit apart. Pick the fiscal year, then replay the three years to see the gap change from 3,389 visits to one to 3,041. Try the two ships next or open All years to chart both sites."
+      "note": "Grand-Pré and L’Anse aux Meadows were one visit apart. Pick the fiscal year, then replay the three years to see the gap change from 3,389 visits to one to 3,041. Try the two ships next or open All years to chart both sites. Planning a trip? Choose Banff National Park and follow Reservation dates to see when bookings open in Camp Calendar."
     },
     "task_label": "Which year did two historic sites finish one visit apart?",
     "result_directory": {
@@ -12182,7 +12182,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In 2024–25 CCTS recorded 1,179 wireless issues about monthly price increases and 574 for TV. Switch to Share of issues to see why TV comes out ahead. About 9 in 100 TV issues concerned a price increase, compared with 5 in 100 wireless issues. Choose a service to see the corresponding workbook category, or try a missing refund in your province. One complaint can raise several issues. For a closer look, compare TELUS and Rogers/Shaw internet termination fees in British Columbia or open the Public Mobile report to see how CCTS could conclude more complaints than it accepted that year. International compares national trends with Australia and the US."
+      "note": "In 2024–25 CCTS recorded 1,179 wireless issues about monthly price increases and 574 for TV. Switch to Share of issues to see why TV comes out ahead. About 9 in 100 TV issues concerned a price increase, compared with 5 in 100 wireless issues. Choose a service to see the corresponding workbook category, or try a missing refund in your province. One complaint can raise several issues. For a closer look, compare TELUS and Rogers/Shaw internet termination fees in British Columbia or open the Public Mobile report to see how CCTS could conclude more complaints than it accepted that year. Choose EBOX internet in Quebec to compare two advertised speeds in Internet Bills, then return to the same CCTS filters. International compares national trends with Australia and the US."
     },
     "task_label": "Canadian Telecom Complaint Statistics by Provider",
     "use_cases": [
@@ -18144,7 +18144,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The example filename report.docx opens with its reference result. Worked pages explain DOCX media types and a JSON Content-Type declaration; replace either input to inspect your own value. Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing."
+      "note": "The example filename report.docx opens with its reference result. Worked pages explain DOCX media types and a JSON Content-Type declaration; replace either input to inspect your own value. Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For common formats, open a sample response in Header Autopsy. Only a preset format ID travels, never your filename, file or parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing."
     },
     "task_label": "MIME Type and File Signature Lookup",
     "use_cases": [
@@ -21787,7 +21787,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a receipt total to remove the included tax, or enter a pre-tax price to calculate the checkout total. Choose the transaction date and province or territory to see each tax component in Canadian dollars. Compare the same sticker price or tax-included budget across Canada. Select a row to see the local breakdown, or replay a past rate change with your amount."
+      "note": "Enter a receipt total to remove the included tax, or enter a pre-tax price to calculate the checkout total. Choose the transaction date and province or territory to see each tax component in Canadian dollars. Compare the same sticker price or tax-included budget across Canada. Select a row to see the local breakdown, or replay a past rate change with your amount. Choose **Split with friends** to carry just the after-tax total to a new expense in Split Tab. The amount stays out of the URL."
     },
     "use_cases": [
       {
@@ -23742,7 +23742,7 @@
     "task_label": "Split Shared Bills and Trip Expenses",
     "sync_manifest": true,
     "readme": {
-      "note": "Add the people sharing costs, then record each expense, its payer and the people sharing it. Shares use whole cents. Leftover cents go to participants in group order. The settlement combines balances across all expenses."
+      "note": "Add the people sharing costs, then record each expense, its payer and the people sharing it. Shares use whole cents. Leftover cents go to participants in group order. The settlement combines balances across all expenses. Need tax first? Open the Canadian Sales Tax Calculator beside your tab and copy the total into **Total paid**. You can also start in the calculator and bring over just the after-tax amount."
     }
   },
   {
@@ -29260,7 +29260,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008."
+      "note": "Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008. Follow a recent study or offer to CCTS Ledger to check what people reported about the service. Complaint counts cannot tell you the risk per subscriber."
     },
     "use_cases": [
       {
@@ -33756,7 +33756,7 @@
     "sync_manifest": true,
     "task_label": "Find Public Telescope Nights Across Canada",
     "readme": {
-      "note": "Search for Burnaby and choose Online viewing. SFU’s Trottier Observatory holds its last Friday session online only. For Halifax, Burke-Gaffney’s free weekend open houses require an online reservation and the selected night depends on the weather."
+      "note": "Search for Burnaby and choose Online viewing. SFU’s Trottier Observatory holds its last Friday session online only. For Halifax, Burke-Gaffney’s free weekend open houses require an online reservation and the selected night depends on the weather. Open Tonight’s sky in Nightfinder on a public card to compare the Moon and darkness at that site. Return to the card to check the operator’s schedule."
     }
   },
   {

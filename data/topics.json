@@ -68,6 +68,12 @@
         "preview": "salestax"
       },
       {
+        "tool": "splittab",
+        "label": "Who covers the extra cent on a $112 bill?",
+        "help": "Try the $100 BC purchase with tax already added. Enter three names to preview each share. For another price, use the tax calculator’s split button.",
+        "selection": "#bc-example"
+      },
+      {
         "tool": "internetbills",
         "label": "Compare two internet or mobile offers",
         "help": "Enter the promotional months, regular price, credits and fees to compare full-term costs and the first month a switch pays off.",
@@ -300,6 +306,12 @@
       },
       {
         "tool": "ccts-ledger",
+        "label": "Which issues did EBOX customers in Québec raise?",
+        "help": "Open internet complaints for the year ending July 2025, then compare the cost of two EBOX offers. Complaint counts depend on the size of the customer base.",
+        "selection": "?iy=2025&ip=EBOX&place=Quebec&line=Internet#issues"
+      },
+      {
+        "tool": "ccts-ledger",
         "label": "Which complaint issues come up most often?",
         "help": "Choose a reporting period and compare complaint categories. Larger providers can have more complaints simply because they serve more customers."
       },
@@ -464,7 +476,8 @@
         "help": "Compare the saved DNS answers from December 4, 2026. Follow one shared address to find other sites. Sharing an address does not establish who owns the sites or where they store data.",
         "preview": "maplehosting"
       }
-    ]
+    ],
+    "handoff": "file-type"
   },
   "newspapers-and-local-history": {
     "title": "Historical newspapers, maps and city directories",
@@ -1957,6 +1970,12 @@
         "selection": "?race=answer&year=2024&park=Caribou+Munroes&compare=Rissers+Beach&month=8&type=RV&day=weekend"
       },
       {
+        "tool": "parkvisits",
+        "label": "Considering a national park in Nova Scotia instead?",
+        "help": "Check the attendance history at Kejimkujik, then open its Parks Canada reservation dates in Camp Calendar. Annual visits cannot tell you which weekends still have space.",
+        "record": "kejimkujik-national-park-and-historic-site"
+      },
+      {
         "tool": "campcalendar",
         "label": "How far ahead did people book Rissers Beach in July?",
         "help": "Compare Friday and Saturday arrivals with the rest of the week, then check the official reservation service for this season.",
@@ -2275,7 +2294,8 @@
     ],
     "experiences": [
       "dos-drawer"
-    ]
+    ],
+    "handoff": "file-type"
   },
   "canadian-coasts-and-water": {
     "title": "Canadian lighthouses, tides, ice and beach records",
@@ -3454,6 +3474,12 @@
         "preview": "observatoryatlas"
       },
       {
+        "tool": "nightfinder",
+        "label": "When will it be dark at Burke-Gaffney in Halifax?",
+        "help": "Choose a date for the observatory. Check the Moon and dark hours, then return to the programme listing to confirm whether you can attend.",
+        "selection": "?observatory=burke-gaffney#sky-summary"
+      },
+      {
         "tool": "skygeometry",
         "label": "Where would you look tonight?",
         "help": "Set an observing place and time, then move the star wheel. See how the altitude and compass bearing of a target change during the night.",
@@ -3481,7 +3507,8 @@
       "starflight",
       "birthday-radio",
       "burst-spectra"
-    ]
+    ],
+    "handoff": "observatory-night"
   },
   "vintage-arcade-and-console-guide": {
     "title": "Identify vintage arcade machines and home consoles",
