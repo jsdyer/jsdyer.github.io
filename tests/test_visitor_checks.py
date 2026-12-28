@@ -181,6 +181,11 @@ class VisitorChecks(unittest.TestCase):
         self.assertIs(monitor.observe(report, later), report)
         self.assertEqual(launch.call_count, 1)
         self.assertFalse(monitor.reusable(dict(report, suite_version='old'), later))
+        read = Path.read_bytes
+        for filename in ('tool-layout.css', 'tool-finder.css'):
+            with self.subTest(filename=filename), patch.object(Path, 'read_bytes',
+                    lambda path: b'changed' if path.name == filename else read(path)):
+                self.assertFalse(monitor.reusable(report, later))
         routes = replay.case_routes(monitor.ROOT)
         routes[next(iter(CASES))] = '/new-host/record/'
         with patch.object(monitor, 'case_routes', return_value=routes):

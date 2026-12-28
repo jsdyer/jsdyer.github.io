@@ -678,7 +678,10 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             for index, source_run in enumerate(runs):
                 candidate = run_record(source_run, repo)
                 save_step = daily and daily[1]
-                evidence = None if fresh or index else previous_steps(previous, candidate, names, save_step)
+                # A manual refresh still rereads the run list and public files.
+                # The jobs for a completed attempt are immutable. Rechecking
+                # them all can exhaust the repository budget before publication.
+                evidence = None if index else previous_steps(previous, candidate, names, save_step)
                 if evidence is None:
                     evidence = collection_check(http, repo, candidate, names, save_step)
                 if index == 0:

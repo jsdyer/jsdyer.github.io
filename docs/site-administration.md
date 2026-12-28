@@ -341,7 +341,11 @@ for slower sources), with a fresh read after a changed run or due occurrence.
 Cached evidence and record counts retain their actual read time in the report.
 Unresolved failures or limited evidence are re-read on each observation, so an
 independent publication cannot stay hidden behind the metadata cache.
-An explicit **Check GitHub now** run reads all metadata afresh.
+**Check GitHub now** rereads the workflows, run lists and published files and repeats the browser tasks.
+For an identical completed attempt, Admin can reuse its recorded step results if the reviewed
+steps and save step still match. A rerun, new attempt or incomplete evidence triggers a new job
+lookup. This saves GitHub reads while keeping published data checks current. Changes to the
+shared toolbar or layout stylesheets invalidate the visitor results on the next observation.
 
 The report uses the same generated watchdog registry, reviewed timestamps and age limits
 as the independent watchdog. It also reads record counts where the catalogue has

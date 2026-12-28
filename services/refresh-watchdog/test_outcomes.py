@@ -778,6 +778,28 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertIsNone(previous_steps(row, latest, names + ['Another source'], None))
         self.assertIsNone(previous_steps(row, latest, names, 'Save verified capture'))
 
+    def test_manual_refresh_rechecks_live_output_and_runs_but_reuses_identical_attempt(self):
+        target = self.target()
+        first = observe(target, TOOLS, NOW, StepEvidence(latest_step='success', count=3))
+        http = StepEvidence(latest_step='success', count=9)
+        result = observe(target, TOOLS, NOW, http, first, fresh=True)
+        self.assertEqual(result['counts'][0]['value'], 9)
+        self.assertFalse(result['output']['checks'][0]['cached'])
+        self.assertTrue(any('/runs?' in path for _,path,_ in http.calls))
+        self.assertFalse(any('/jobs?' in path for _,path,_ in http.calls))
+
+        class Rerun(StepEvidence):
+            def request(self, method, path, **kwargs):
+                payload = super().request(method, path, **kwargs)
+                if '/runs?' in path:
+                    payload['workflow_runs'][0]['run_attempt'] = 2
+                return payload
+        repeated = Rerun(latest_step='failure', latest_result='failure')
+        failed = observe(target, TOOLS, NOW, repeated, first, fresh=True)
+        self.assertTrue(any('/43/jobs?' in path for _,path,_ in repeated.calls))
+        self.assertEqual(failed['execution']['collection_result'], 'failure')
+        self.assertEqual(failed['status'], 'attention')
+
     def test_daily_edition_requires_matching_status_and_successful_save(self):
         target = self.target()
         target.update(repo='jsdyer/researchgrants', workflow='pages.yml')

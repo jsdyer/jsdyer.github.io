@@ -30,7 +30,8 @@ def suite_version():
     inputs = {slug: routes.get(slug) for slug in CASES}
     version = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode())
     for path in ('scripts/replay_litmus.py', 'scripts/visitor_checks.py',
-                 'scripts/measurement.py', 'tests/browser-requirements.txt'):
+                 'scripts/measurement.py', 'tests/browser-requirements.txt',
+                 'assets/tool-layout.css', 'assets/tool-finder.css'):
         version.update(b'\0' + (ROOT / path).read_bytes())
     return version.hexdigest()
 
