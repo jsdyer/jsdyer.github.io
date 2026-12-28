@@ -105,7 +105,8 @@ class IntegrityTests(unittest.TestCase):
     def test_hourly_forecast_volume_is_activity_but_missing_data_still_matters(self):
         def flag(label, new, **fields):
             return review_reason(dict(tool="transitreceipt", label=label, fields=dict(count=[41, new], **fields)))
-        for label in ("Portland arrival forecasts sampled", "Helsinki departure forecasts sampled"):
+        for label in ("Portland arrival forecasts sampled", "Helsinki departure forecasts sampled",
+                      "Stockholm departure forecasts sampled", "Uppsala departure forecasts sampled"):
             self.assertIsNone(flag(label, 5))
             self.assertIn("zero", flag(label, 0))
             self.assertIn("disappeared", flag(label, None))

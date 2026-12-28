@@ -72,6 +72,39 @@ def hourly_forecasts(d, city):
                for row in rows)
 
 
+def swedish_forecasts(d, city):
+    """Daily capture of a single hour. Verify both feeds and each displayed trip."""
+    from import_checks import count, instant
+    sample, sources = d['sample'], d['sources']
+    if d['issue'] is not None or set(sources) != {'static', 'realtime'}:
+        return False
+    captured = instant(sample['checkedAt'])
+    issued = instant(sample['issuedAt']).timestamp()
+    if (captured != instant(d['checkedAt']) or not -120 <= captured.timestamp() - issued <= 300
+            or any(s['status'] != 'ok' or instant(s['checkedAt']) != captured
+                   or instant(s['lastSuccessAt']) != captured for s in sources.values())):
+        return False
+    rows = sample['rows']
+    if not isinstance(rows, list) or not rows:
+        return False
+    if city == 'stockholm':
+        # Stockholm publishes the first 100 matches. Its reported total covers all matches.
+        total = count(sample['total'])
+        if d['city'] != city or total > 1_000_000 or len(rows) != min(total, 100):
+            return False
+    else:
+        # Regional UL publishes all matches with signed deviations in seconds.
+        if (sample['operator'] != 'ul' or len(rows) != count(sample['matched'])
+                or len(rows) + count(sample['cancelled']) > count(sample['updates'])):
+            return False
+    return all(issued <= count(row['forecast']) <= issued + 3600
+               and abs(count(row['scheduled']) - issued) <= 7200
+               and all(isinstance(row[k], str) and row[k].strip() for k in ('route', 'stop', 'towards'))
+               and (city == 'stockholm' or (type(row['delay']) is int
+                    and row['forecast'] - row['scheduled'] == row['delay']))
+               for row in rows)
+
+
 def transit_feed(d):
     from import_checks import count, digest, instant
     a,b = date.fromisoformat(d['start']),date.fromisoformat(d['through'])
@@ -333,6 +366,10 @@ def budgets(d):
 
 
 CHECKS = {
+    'transitreceipt/data/world/sweden.json': ('Uppsala source times, matches, cancellations and forecast deviations',
+                                             lambda d: swedish_forecasts(d, 'uppsala')),
+    'transitreceipt/data/world/stockholm.json': ('Stockholm source times, matched total and forecast sample',
+                                                lambda d: swedish_forecasts(d, 'stockholm')),
     'transitreceipt/data/world/portland.json': ('Portland arrival counts, source time and forecast hour',
                                                lambda d: hourly_forecasts(d, 'portland')),
     'transitreceipt/data/world/helsinki.json': ('Helsinki departure counts, source time and forecast hour',

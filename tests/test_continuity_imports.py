@@ -37,6 +37,31 @@ class Records(unittest.TestCase):
                 self.check(path, doc, sample=dict(sample, **change))
             self.check(path, dict(doc, sample=dict(sample, rows=[trip]*100, total=101)), city='wrong')
 
+    def test_swedish_daily_forecast_samples_reconcile_both_feeds(self):
+        from import_checks import instant
+        start = int(instant(T).timestamp())
+        trip = dict(route='40', stop='Central', towards='East', forecast=start, scheduled=start+10)
+        ok = dict(status='ok', checkedAt=T, lastSuccessAt=T)
+        doc = dict(checkedAt=T, sources=dict(static=ok, realtime=ok), issue=None)
+        ul = dict(operator='ul', matched=1, updates=2, cancelled=1, checkedAt=T, issuedAt=T,
+                  rows=[dict(trip, delay=-10)])
+        sl = dict(total=691, rows=[trip]*100, issuedAt=T, checkedAt=T)
+        for city, sample in [('sweden', ul), ('stockholm', sl)]:
+            path = 'transitreceipt/data/world/'+city+'.json'
+            valid = dict(doc, sample=sample)
+            if city == 'stockholm':
+                valid['city'] = city
+            self.check(path, valid, sources={'static': ok})
+            self.check(path, valid, sources=dict(static=ok, realtime=dict(ok, lastSuccessAt=OLD)))
+            self.check(path, valid, issue='unmatched')
+            for change in (dict(rows=sample['rows'][:-1]), dict(issuedAt=OLD),
+                           dict(rows=[dict(trip, forecast=start+3601, delay=3591)] * len(sample['rows']))):
+                self.check(path, valid, sample=dict(sample, **change))
+        for change in (dict(matched=True), dict(cancelled=2), dict(operator='sl'), dict(rows=[dict(trip, delay=10)])):
+            self.check('transitreceipt/data/world/sweden.json', dict(doc, sample=ul), sample=dict(ul, **change))
+        self.check('transitreceipt/data/world/stockholm.json', dict(doc, city='stockholm', sample=sl),
+                   sample=dict(sl, total=99))
+
     def test_quiet_and_failed_checks_may_only_retain_older_forecasts(self):
         from import_checks import instant
         start = int(instant(OLD).timestamp())

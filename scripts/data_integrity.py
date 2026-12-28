@@ -18,6 +18,10 @@ ACTIVITY = {
     # and forecast window in continuity_imports instead of comparing volumes.
     ("transitreceipt", "Portland arrival forecasts sampled"),
     ("transitreceipt", "Helsinki departure forecasts sampled"),
+    # Daily Swedish captures also cover just the next 60 minutes. A Sunday
+    # and a weekday can have different timetables even with perfect feeds.
+    ("transitreceipt", "Uppsala departure forecasts sampled"),
+    ("transitreceipt", "Stockholm departure forecasts sampled"),
 }
 
 
