@@ -1,83 +1,148 @@
 {
-  "checked": "2026-12-27T23:00:37Z",
+  "checked": "2026-12-28T03:28:07Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-27T23:00:37Z",
+      "ok": "2026-12-28T03:28:07Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-270b8c624e97f82cba",
+      "tool": "roadpulse",
+      "when": "2026-12-28T02:24:37Z",
+      "kind": "Road reports compared",
+      "title": "British Columbia road listings fell from 342 to 305",
+      "detail": "Compare the 27 Dec 22:25 and 28 Dec 02:24 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/#explorer",
+      "source": "https://www.drivebc.ca/",
+      "publisher": "DriveBC",
+      "weight": 3,
+      "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-cb1f31f76fa71d1457",
+      "tool": "buoybench",
+      "when": "2026-12-28T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.1 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261228/WXO-DD/observations/swob-ml/marine/moored-buoys/20261228/4600131/2026-12-28-0105-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-c499364582912dab27",
+      "tool": "borderpulse",
+      "when": "2026-12-28T00:04:00Z",
+      "kind": "Border wait reported",
+      "title": "Hemmingford reported a 105-minute traveller wait",
+      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 52 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=hemmingford&day=2026-12-27#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 4,
+      "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-f1418664f26501919f",
+      "tool": "nasa",
+      "when": "2026-12-27T23:36:00Z",
+      "kind": "Calculated close approach",
+      "title": "2020 AF2 · 17,224,365 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 44.79 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-27 snapshot.",
+      "url": "/nasa/?capture=2026-12-27#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3976579",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-29c4e186c5936ddecd",
+      "tool": "buoybench",
+      "when": "2026-12-27T23:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.1 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261227/WXO-DD/observations/swob-ml/marine/moored-buoys/20261227/4600131/2026-12-27-2305-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-28T03:28:07Z"
+    },
     {
       "id": "item-0dbfb2e6c3c2a2579d",
       "tool": "borderpulse",
       "when": "2026-12-27T20:15:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 90-minute traveller wait",
-      "detail": "At 2026-12-27 15:15 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 309 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-27 15:15 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 324 saved numeric reports for 2026-12-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -930,6 +995,19 @@
       "first": "2026-12-21T21:32:35Z"
     },
     {
+      "id": "item-6066748098888ac716",
+      "tool": "dockdiary",
+      "when": "2026-12-21T17:25:22Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · HEC (Decelles / Jean-Brillant) went from 0 to 16 available bikes",
+      "detail": "Dec 21 at 11:24 EST · 0 bikes, 21 return spaces. Dec 21 at 12:25 EST · 16 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=d91563f1329dacd26318b07d7242afdf#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-28T03:28:07Z"
+    },
+    {
       "id": "item-6069ff143173d79461",
       "tool": "dockdiary",
       "when": "2026-12-21T16:15:22Z",
@@ -941,19 +1019,6 @@
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-21T21:32:35Z"
-    },
-    {
-      "id": "item-2836b6f43962241180",
-      "tool": "dockdiary",
-      "when": "2026-12-21T15:51:33Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Union & Dunlevy went from 0 to 11 available return spaces",
-      "detail": "Dec 21 at 07:53 MST · 16 bikes, 0 return spaces. Dec 21 at 08:51 MST · 5 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=fe0c57d04d6e682d284d501446095fc9#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-22T03:36:09Z"
     },
     {
       "id": "item-541701840dee6bb2a8",
@@ -4945,84 +5010,6 @@
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-07T09:59:24Z"
-    },
-    {
-      "id": "item-191ab391687d82b61f",
-      "tool": "borderpulse",
-      "when": "2026-11-28T19:40:00Z",
-      "kind": "Border wait reported",
-      "title": "Peace Arch (Douglas) reported a 40-minute traveller wait",
-      "detail": "At 2026-11-28 12:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 272 saved numeric reports for 2026-11-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-28#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-0d2321fe72e62f45b3",
-      "tool": "hotspotledger",
-      "when": "2026-11-28T16:30:00Z",
-      "kind": "Bird checklist",
-      "title": "Iqaluit town · Iceland Gull count of 145",
-      "detail": "An eBird checklist in Iqaluit reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=nu&b=west",
-      "source": "https://ebird.org/checklist/S413756601",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-48724e64ce57f419bd",
-      "tool": "buoybench",
-      "when": "2026-11-28T16:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.3 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.65 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261128/WXO-DD/observations/swob-ml/marine/moored-buoys/20261128/4400150/2026-11-28-1605-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-73e1429d52440accb8",
-      "tool": "roadpulse",
-      "when": "2026-11-28T14:28:55Z",
-      "kind": "Road reports compared",
-      "title": "British Columbia road listings rose from 287 to 346",
-      "detail": "Compare the 28 Nov 07:58 and 28 Nov 14:28 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
-      "url": "/roadpulse/#explorer",
-      "source": "https://www.drivebc.ca/",
-      "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b5d11958e7849c472e",
-      "tool": "dockdiary",
-      "when": "2026-11-28T01:47:32Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Heather & 10th went from 0 to 10 available bikes",
-      "detail": "Nov 27 at 17:48 MST · 0 bikes, 21 return spaces. Nov 27 at 18:47 MST · 10 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=70eee50fb2c062302a95a8b457419d63#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-6cedf097279c3ab4a6",
-      "tool": "buoybench",
-      "when": "2026-11-28T01:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 3 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.75 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261128/WXO-DD/observations/swob-ml/marine/moored-buoys/20261128/4400258/2026-11-28-0105-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-04T21:33:23Z"
     }
   ],
   "apod": [
