@@ -670,6 +670,13 @@
         "tool": "canadian78s",
         "label": "What did a Canadian record sound like?",
         "help": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable."
+      },
+      {
+        "tool": "namewaves",
+        "label": "Which boys’ name ranked ninth in both Canada and Iceland?",
+        "help": "Trace three names between the two countries, reveal the birth counts behind each rank and look up your own name.",
+        "selection": "#race=iceland&view=answer",
+        "preview": "namerace"
       }
     ],
     "experiences": [
@@ -1445,6 +1452,14 @@
         "example": "applianceplate/compare/frigidaire-ffht1820v/",
         "label": "Why are there two energy ratings for the Frigidaire FFHT1820V family?",
         "help": "Match the ice maker and certification ID to the right listing. Compare the cost of 368 and 452 kWh a year at your own electricity price."
+      },
+      {
+        "tool": "priceatlas",
+        "label": "Can one grocery change which province costs less?",
+        "help": "Pull a grocery from both baskets, check the receipt, then choose another province. Only one item changes which basket costs less.",
+        "selection": "#basket=BC-NS-2026-10&view=answer",
+        "preview": "cartflip",
+        "example": "cart-flip/"
       }
     ],
     "experiences": [
@@ -1452,7 +1467,8 @@
       "meal-receipt",
       "parcel-size",
       "reward-cap",
-      "pizza-sort"
+      "pizza-sort",
+      "cart-flip"
     ],
     "handoff": "package-size-change"
   },
@@ -2716,6 +2732,13 @@
         "label": "When will shadows bring out the rim of a lunar crater?",
         "help": "Pick a crater and an observing location. Look for times when sunlight reaches the surface at a low angle.",
         "example": "crater-light/"
+      },
+      {
+        "tool": "otherworldnames",
+        "label": "Which is wider on Mars, Banff, Gander or Yellowknife?",
+        "help": "See all three at the same scale. Magnify Yellowknife 200 times and find each crater in the planetary gazetteer.",
+        "selection": "#rings=canada&view=answer",
+        "preview": "marsrings"
       }
     ],
     "experiences": [
@@ -4214,7 +4237,8 @@
         "field_note": {
           "slug": "uda-r-corkum-1927-august-gale",
           "label": "Where did the search for the Uda R. Corkum lead?"
-        }
+        },
+        "selection": "#map-heading"
       },
       {
         "tool": "shipcheck",
@@ -4222,6 +4246,13 @@
         "help": "Start with seven scheduled calls. Six ship names match the U.S. report. Check the unmatched name and compare inspection dates with the visit date before reading the scores.",
         "selection": "#date=2027-05-07&port=BC",
         "preview": "shipcheck"
+      },
+      {
+        "tool": "shipwrecks",
+        "label": "Could one day match a whole year of Nova Scotia shipwreck records?",
+        "help": "Count one dot per report. Compare the entries with map positions, switch to strandings and open the original archive records.",
+        "selection": "#calendar=1873&view=answer",
+        "preview": "wreckcalendar"
       }
     ],
     "experiences": [
@@ -8056,6 +8087,83 @@
           "link": "Replay both stars in Spare Cycles"
         },
         "example": "sparecycles/"
+      },
+      {
+        "tool": "shipwrecks",
+        "label": "Which has more Nova Scotia shipwreck records, August 24, 1873 or all of 1891?",
+        "selection": "#calendar=1873&view=answer",
+        "help": "54 records each. Both groups even have 47 entries with map coordinates. Switch to strandings and the tie breaks, with 40 on that day and 22 in the year. These are dated reports. Some dates are approximate and vessels could be recovered.",
+        "round": {
+          "category": "Shipwrecks",
+          "choices": [
+            "Aug 24, 1873",
+            "All of 1891",
+            "A tie"
+          ],
+          "answer": 2,
+          "source": "Maritime Museum of the Atlantic · Marine Heritage Shipwrecks Database · Open Government Licence – Nova Scotia",
+          "download": "Nova Scotia records",
+          "url": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+          "link": "Compare the two dates in Shipwreck Explorer"
+        }
+      },
+      {
+        "tool": "priceatlas",
+        "label": "Six groceries cost 93¢ more in Nova Scotia than in B.C. in October 2026. Which item can you remove from both carts to make Nova Scotia cheaper?",
+        "selection": "#basket=BC-NS-2026-10&view=answer",
+        "help": "A kilogram of apples cost $5.40 in Nova Scotia and $4.42 in B.C. That 98¢ gap beats the original 93¢ difference. Removing the apples puts Nova Scotia 5¢ ahead at $20.54 against $20.59. These are monthly provincial averages.",
+        "round": {
+          "category": "Cart Flip",
+          "choices": [
+            "Eggs",
+            "Apples",
+            "Butter"
+          ],
+          "answer": 1,
+          "source": "Adapted from Statistics Canada · Table 18-10-0245-01 · Monthly average retail prices for selected products",
+          "download": "Monthly prices",
+          "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+          "link": "Try the other items in Cart Flip"
+        },
+        "example": "cart-flip/"
+      },
+      {
+        "tool": "otherworldnames",
+        "label": "Three craters on Mars share names with Canadian towns and cities. Which of these craters is widest?",
+        "selection": "#rings=canada&view=answer",
+        "help": "Gander spans 36.08 km. Banff is about 5 km across and Yellowknife is just 120 metres wide. That makes Gander about 301 times as wide as Yellowknife. Magnify the tiny dot to see it up close.",
+        "round": {
+          "category": "Mars craters",
+          "choices": [
+            "Banff",
+            "Gander",
+            "Yellowknife"
+          ],
+          "answer": 1,
+          "source": "IAU · USGS Gazetteer of Planetary Nomenclature · Mars, crater diameters",
+          "download": "Gander record",
+          "url": "https://planetarynames.wr.usgs.gov/Feature/2089",
+          "link": "Zoom in on the craters in Otherworld Names"
+        }
+      },
+      {
+        "tool": "namewaves",
+        "label": "In 2021, which boys’ name ranked ninth in both Canada and Iceland?",
+        "selection": "#race=iceland&view=answer",
+        "help": "Oliver in Canada and Óliver in Iceland both ranked ninth. That took 1,326 registrations in Canada and 25 births in Iceland. The comparison matches the spellings without accents and preserves the original names in the results.",
+        "round": {
+          "category": "Baby names",
+          "choices": [
+            "Aron",
+            "Oliver",
+            "Alexander"
+          ],
+          "answer": 1,
+          "source": "Statistics Canada · Table 17-10-0147-01 and Statistics Iceland · MAN11103 (CC BY 4.0) · Boys born in 2021",
+          "download": "Icelandic rankings",
+          "url": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__Nofn__x_nofneldra/MAN11103.px/",
+          "link": "Trace both rankings in Name Waves"
+        }
       }
     ],
     "sets": [
@@ -8073,7 +8181,8 @@
       "Big numbers",
       "Double takes",
       "Close calls",
-      "Quick spins"
+      "Quick spins",
+      "Twists & turns"
     ]
   },
   "make-and-test": {

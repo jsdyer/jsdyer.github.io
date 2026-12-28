@@ -117,7 +117,7 @@
     ],
     "related": [
       "meal-receipt",
-      "same-plant"
+      "cart-flip"
     ],
     "markers": [
       "id=\"rt-left\"",
@@ -2028,6 +2028,28 @@
     "markers": [
       "id=\"spin-picks\"",
       "id=\"spin-result\""
+    ]
+  },
+  {
+    "id": "cart-flip",
+    "name": "Cart Flip",
+    "href": "/priceatlas/cart-flip/",
+    "parent": "priceatlas",
+    "kind": "play",
+    "intro": "Take one grocery out of two shopping carts. Can you make the more expensive province come out cheaper?",
+    "aliases": [
+      "Grocery price game",
+      "Remove one grocery",
+      "Basket switch",
+      "Shopping cart game"
+    ],
+    "related": [
+      "receipt-time-machine",
+      "grocery-minutes"
+    ],
+    "markers": [
+      "id=\"cart-picks\"",
+      "id=\"cart-result\""
     ]
   }
 ]

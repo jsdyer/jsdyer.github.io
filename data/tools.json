@@ -4157,7 +4157,7 @@
   {
     "id": "shipwrecks",
     "title": "Shipwreck Explorer",
-    "description": "Explore Canadian shipwreck records by vessel, place and year, with maps for Nova Scotia, Tobermory and Vancouver Island.",
+    "description": "Compare one day of Nova Scotia shipwreck reports with an entire year. Search Canadian marine records and map the wrecks.",
     "category": "places",
     "tags": [
       "halifax",
@@ -4170,7 +4170,10 @@
       "Quebec",
       "New Brunswick",
       "Prince Edward Island",
-      "Nunavut"
+      "Nunavut",
+      "Nova Scotia",
+      "maritime history",
+      "shipwreck quiz"
     ],
     "icon": "anchor",
     "url": "/shipwrecks/",
@@ -4211,10 +4214,10 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "How could one Halifax tug sink three times? Follow Sambro through the Halifax Explosion, its return as Erg and two sinkings 49 days apart in 1943. Switch to Parisian to see two different vessels with the same name. Open a report for the original data, or pick a numbered map marker to explore nearby records."
+      "note": "Did one day in 1873 match an entire year of Nova Scotia shipwreck reports? Pick a period or a tie, then switch between all records, those with map positions and those marked Stranded. Open either period to see individual reports. Follow a vessel through multiple events or search another coast."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Shipwreck Map and Historical Records",
+    "task_label": "Could one day match a whole year of Nova Scotia shipwreck records?",
     "result_directory": {
       "path": "regions/",
       "title": "Canadian shipwreck stories by province and territory",
@@ -5419,7 +5422,7 @@
   {
     "id": "otherworldnames",
     "title": "Otherworld Names",
-    "description": "Compare shared Moon and Mars names, explore their origins, and find low-angle sunlight at lunar craters from Langley or Halifax.",
+    "description": "Compare Mars craters named after Canadian towns, explore Moon and Mars name origins, and plan lunar observations from Langley or Halifax.",
     "category": "field-kit",
     "tags": [
       "Moon",
@@ -5432,7 +5435,11 @@
       "name origins",
       "JPL Horizons",
       "lunar observing",
-      "science"
+      "science",
+      "crater quiz",
+      "Canadian towns",
+      "Gander",
+      "Yellowknife"
     ],
     "icon": "moon-star",
     "url": "/otherworldnames/",
@@ -5479,9 +5486,9 @@
     "sync_manifest": true,
     "data_date_badge": true,
     "readme": {
-      "note": "Open One name, two worlds and compare Balboa. The lunar crater honours Vasco Nuñez de Balboa, while its Martian namesake takes its name from a town in Panama. Try Copernicus or Adams, then locate either feature in the atlas. The November edition has 134 shared spellings after excluding lettered satellite features."
+      "note": "Guess which Mars crater is widest, then zoom in on Yellowknife. Pick any crater name under the circles to locate it on Mars and read its record. In the atlas, open One name, two worlds and compare Balboa on Mars and the Moon."
     },
-    "task_label": "Moon and Mars Place Names",
+    "task_label": "Which is wider on Mars, Banff, Gander or Yellowknife?",
     "use_cases": [
       {
         "path": "crater-light/",
@@ -5701,7 +5708,9 @@
       "game",
       "historical prices",
       "1927 household budget",
-      "guess the year"
+      "guess the year",
+      "Cart Flip",
+      "grocery price game"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5873,7 +5882,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose eggs and open Eggs in 1914. One dozen averaged 35.7¢ in the urban price table that year. Move the shopping date, add a pound of butter or return to the modern chart for eggs. The two series have different coverage. In the 1927 game, can you afford two extras after the weekly bills? Try Minutes of work. Milk, eggs, butter and white bread cost $1.25 more in Canada in October 2026 than in October 2022, yet took 3.2 fewer minutes to earn at the median hourly wage before taxes. Switch between Grocery bill and Minutes of work, then try your province or change the shopping list. Choose a grocery price and open Price a meal. Enter how much you need per portion, what you have on hand and any local price. Compare the value of the ingredients used with the full packs you need to buy. Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Play Cart Flip. Take one item out of both shopping carts to switch which province costs less. Check the six prices, pick a province or open the same basket on the monthly chart. Choose eggs and open Eggs in 1914. One dozen averaged 35.7¢ in the urban price table that year. Move the shopping date, add a pound of butter or return to the modern chart for eggs. The two series have different coverage. In the 1927 game, can you afford two extras after the weekly bills? Try Minutes of work. Milk, eggs, butter and white bread cost $1.25 more in Canada in October 2026 than in October 2022, yet took 3.2 fewer minutes to earn at the median hourly wage before taxes. Switch between Grocery bill and Minutes of work, then try your province or change the shopping list. Choose a grocery price and open Price a meal. Enter how much you need per portion, what you have on hand and any local price. Compare the value of the ingredients used with the full packs you need to buy. Open Compare two flyer deals. Read two cropped specials or type their terms. For 450 g of cheese, one 500 g pack at $5.49 beats two 400 g packs for $8 by $2.51 at checkout. Change the target to 550 g to see the winner flip. Check how each deal compares with 12 months of local averages. Try Which item flipped the total? for BC and Nova Scotia. White bread had the biggest price gap in June 2026, then apples took the lead in July. The six-item basket cost $25.01 in BC and $25.94 in Nova Scotia in October. Leave out a kilogram of apples and BC costs five cents more. Choose any month to check the line prices or open a shorter receipt. Try 12 eggs and white bread. Add two cartons and one loaf, then compare Ontario and BC. Follow your basket through Receipt time machine and Minutes of work. Use Canadian Price Atlas at the top to return with your shopping list. A one-month basket download lists each package once per area. Type 1L milk, milk 1 liter or 1000 mL milk to narrow the chart to a published package size. Try the product name alone to compare available sizes. Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare weekly food costs for four. In March 2026, Iqaluit’s estimate was $591 and Old Crow’s was $778. Retailers supplied 87% and 52% of item prices respectively on average in 2025–26. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. In the Nunavut archive, compare a dozen eggs in Iqaluit and the territory each March from 2013 to 2018. Choose a price for its source cell. Separately, compare March 2018 and March 2025 shelf prices for 24 packages across 25 communities, three regions and the territory. The bureau treats 2025 as a new baseline. The gap shows two observations and cannot measure annual inflation. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5969,6 +5978,10 @@
       {
         "path": "yesterdaysgroceries/receipts/first-world-war/",
         "title": "Canadian grocery prices during the First World War"
+      },
+      {
+        "path": "cart-flip/",
+        "title": "Cart Flip · Can removing one grocery change which province is cheaper?"
       }
     ]
   },
@@ -27091,7 +27104,7 @@
   {
     "id": "namewaves",
     "title": "Name Waves",
-    "description": "Look up a first name in Canada and seven provinces. Compare peak years, browse historical rankings or find out which names Canada and Iceland shared in 2021.",
+    "description": "Guess which baby name ranked ninth in Canada and Iceland in 2021. Try your name, compare two first names or explore rankings in Canada and seven provinces.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -27111,7 +27124,10 @@
       "2021",
       "Rosie",
       "Ontario birth registrations",
-      "100 years apart"
+      "100 years apart",
+      "baby name quiz",
+      "name race",
+      "rank comparison"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/namewaves/",
@@ -27164,7 +27180,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose 100 years apart. Ontario’s female series lists 46 registrations for Rosie in 1924 and 46 in 2024. Tap Earlier to see another match, then go forward to 1925 and 2025. Try a different spelling or choose Surprise me. A missing count leaves the comparison blank. Look up Jeffrey in Nova Scotia’s male series or enter another first name. Move the year slider or tap the chart to read a year and jump to its table row. Count bars scale to the highest published count. In a ranking archive the bar shows the best position for that spelling, with first place tallest. Grey marks preserve years without a plotted value. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero. Choose Canada & Iceland to compare babies born in 2021. Oliver in Canada and Óliver in Iceland both ranked ninth in the male lists. Search either spelling, pick a shared name at random or browse each country’s list. Move the slider to follow the Canadian name through other years. The Icelandic comparison stays in 2021. Canadian records omit accents. Icelandic ties and spelling groups stay together. Try Luna in the Canadian female series and select 2020. The link to Pet Name Waves opens the matching Toronto licence rankings. When the selected year has no pet listing, the link shows the latest listed year instead."
+      "note": "Pick one of three baby names to reveal the 2021 rankings for Canada and Iceland. Follow the line between spellings or tap another name to compare its counts. Play eight puzzles, share the current round or type your own name to compare both lists. Choose 100 years apart. Ontario’s female series lists 46 registrations for Rosie in 1924 and 46 in 2024. Tap Earlier to see another match, then go forward to 1925 and 2025. Try a different spelling or choose Surprise me. A missing count leaves the comparison blank. Look up Jeffrey in Nova Scotia’s male series or enter another first name. Move the year slider or tap the chart to read a year and jump to its table row. Count bars scale to the highest published count. In a ranking archive the bar shows the best position for that spelling, with first place tallest. Grey marks preserve years without a plotted value. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero. Choose Canada & Iceland to compare babies born in 2021. Oliver in Canada and Óliver in Iceland both ranked ninth in the male lists. Search either spelling, pick a shared name at random or browse each country’s list. Move the slider to follow the Canadian name through other years. The Icelandic comparison stays in 2021. Canadian records omit accents. Icelandic ties and spelling groups stay together. Try Luna in the Canadian female series and select 2020. The link to Pet Name Waves opens the matching Toronto licence rankings. When the selected year has no pet listing, the link shows the latest listed year instead."
     },
     "use_cases": [
       {
@@ -27204,7 +27220,7 @@
       "title": "Canadian and provincial first-name counts and rankings",
       "section": "sources"
     },
-    "task_label": "Canadian baby name popularity by province and year"
+    "task_label": "Which boys’ name ranked ninth in both Canada and Iceland?"
   },
   {
     "id": "streetnamesakes",

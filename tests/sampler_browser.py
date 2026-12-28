@@ -64,6 +64,8 @@ def check_sampler(browser, base):
                   ('cityglow', 1, '46.46'), ('foodlabledger', 2, '28 of 85')]),
             (15, [('ferrycountss', 0, '61 to Halifax'), ('fraudpulse', 1, '12,848'),
                   ('publicartatlas', 0, '2 map pins'), ('sparecycles', 2, '10.19 turns')]),
+            (16, [('shipwrecks', 2, '54 records each'), ('priceatlas', 1, '5¢ ahead'),
+                  ('otherworldnames', 1, '301 times'), ('namewaves', 1, '1,326 registrations')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
@@ -85,6 +87,7 @@ def check_sampler(browser, base):
                          'browserwars': '/webhistory/browserwars/',
                          'libraryperks': '/libraryworkbench/libraryperks/',
                          'yesterdaysgroceries': '/priceatlas/yesterdaysgroceries/',
+                         'priceatlas': '/priceatlas/cart-flip/',
                          'sparecycles': '/sciencearcade/sparecycles/',
                          'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
                 assert active.locator('.explore').get_attribute('href').startswith(route + marker)

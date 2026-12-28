@@ -71,6 +71,14 @@ def related_questions(root, tools, ids, transfers, excluded):
     owners = {t["id"]: t["parent"] for t in unlisted_tools(root, tools) if t.get("parent")}
     cards = {}
     for key, item in cfg["questions"].items():
+        # A source can feature a specific registered activity while other
+        # sources continue to point to the parent’s original question.
+        if "/" in key:
+            parent, _, activity = key.partition("/")
+            paths = {case["path"] for case in public.get(parent, {}).get("use_cases", [])}
+            if not activity or "/" in activity or activity + "/" not in paths:
+                raise ValueError("Unreviewed discovery activity for " + key)
+            owners[key] = parent
         owner = owners.get(key, key)
         if owner not in public:
             raise ValueError("Unknown or private question target " + key)
@@ -81,7 +89,7 @@ def related_questions(root, tools, ids, transfers, excluded):
         if not question.endswith("?") or len(question) > 90 or not name.strip():
             raise ValueError("Review discovery wording for " + key)
         if key in owners:
-            path = key + "/" + path
+            path = key.split("/")[-1] + "/" + path
         # A deep link needs an existing finder highlight or a published catalogue example.
         if path and (path.startswith("/") or ".." in path or "\\" in path or
                      ("/" + owner + "/" + path not in deep_links and
@@ -303,11 +311,11 @@ def write_layout(stage, root, tools):
     standalone = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
     (stage / "assets/page-views.js").write_text(standalone)
 
-    # Both homepages use page-views.js. Keep featured-card handlers there
-    # without sending the homepage-only code to every independent tool.
-    start, end = "/*HOME_START*/", "/*HOME_END*/"
+    # The Old Web topic and both homepages load page-views.js. Only that
+    # include needs their handlers. Tools still share the suggestion hook.
+    start, end = "/*SITE_ONLY_START*/", "/*SITE_ONLY_END*/"
     if counter.count(start) != 1 or counter.count(end) != 1 or counter.index(start) >= counter.index(end):
-        raise ValueError("Check the homepage block in tool-metrics.js")
+        raise ValueError("Check the site-only block in tool-metrics.js")
     counter = counter.split(start)[0] + counter.split(end)[1]
 
     # The combined include already has the entire catalogue. Share it inside

@@ -7109,6 +7109,54 @@
       "action": "Race two stars",
       "alt": "In the time pulsar J1913 turns once, pulsar J2039 turns about 10.19 times at their rounded published speeds.",
       "title": "How many turns can one pulsar make while another spins once?"
+    },
+    {
+      "id": "wreckcalendar",
+      "group": "coasts",
+      "kind": "compare",
+      "image": "wreckcalendar.webp",
+      "project": "Shipwreck Explorer",
+      "href": "/shipwrecks/#calendar=1873&view=answer",
+      "description": "Count one dot per report. Compare the entries with map positions, switch to strandings and open the original archive records.",
+      "action": "Compare dates",
+      "alt": "A schooner passes a lighthouse above two matching groups of 54 shipwreck reports, one for August 24, 1873 and one for all of 1891.",
+      "title": "Could one day match a whole year of Nova Scotia shipwreck records?"
+    },
+    {
+      "id": "cartflip",
+      "group": "money",
+      "kind": "compare",
+      "image": "cartflip.webp",
+      "project": "Price Atlas",
+      "href": "/priceatlas/cart-flip/#basket=BC-NS-2026-10&view=answer",
+      "description": "Pull a grocery from both baskets, check the receipt, then choose another province. Only one item changes which basket costs less.",
+      "action": "Flip the carts",
+      "alt": "Removing 1 kg of apples leaves a British Columbia cart at $20.59 and a Nova Scotia cart at $20.54. Nova Scotia moves from 93¢ more to 5¢ less.",
+      "title": "Can one grocery change which province costs less?"
+    },
+    {
+      "id": "marsrings",
+      "group": "sky",
+      "kind": "compare",
+      "image": "marsrings.webp",
+      "project": "Otherworld Names",
+      "href": "/otherworldnames/#rings=canada&view=answer",
+      "description": "See all three at the same scale. Magnify Yellowknife 200 times and find each crater in the planetary gazetteer.",
+      "action": "Compare craters",
+      "alt": "Scale diagram of Banff, Gander and Yellowknife on Mars. Gander spans 36.08 kilometres. Yellowknife is a tiny point at this scale.",
+      "title": "Which is wider on Mars, Banff, Gander or Yellowknife?"
+    },
+    {
+      "id": "namerace",
+      "group": "play",
+      "kind": "compare",
+      "image": "namerace.webp",
+      "project": "Name Waves",
+      "href": "/namewaves/#race=iceland&view=answer",
+      "description": "Trace three names between the two countries, reveal the birth counts behind each rank and look up your own name.",
+      "action": "Race the names",
+      "alt": "Ranked paths connect Aron, Oliver and Alexander between Canada and Iceland. Oliver and Óliver are ninth in both 2021 lists.",
+      "title": "Which boys’ name ranked ninth in both Canada and Iceland?"
     }
   ]
 }

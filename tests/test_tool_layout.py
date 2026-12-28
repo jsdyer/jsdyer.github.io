@@ -50,6 +50,8 @@ class SharedLayout(unittest.TestCase):
         self.assertIn("countToolEvent", combined)
         self.assertIn("measureFeatured", counter)
         self.assertNotIn("measureFeatured", combined)
+        self.assertIn("coolcodeOldWebChoice", counter)
+        self.assertNotIn("coolcodeOldWebChoice", combined)
         self.assertIn("monitorPublicErrors", combined)
         self.assertNotIn("countToolEvent", ui)
         for folder in ("directory", "facts"):
@@ -112,7 +114,7 @@ class SharedLayout(unittest.TestCase):
             target = ids[index]
             self.assertNotIn(target, NO_COUNTER | {key})
             if key in featured:
-                self.assertEqual(target, owners.get(featured[key], featured[key]))
+                self.assertEqual(target, owners.get(featured[key], featured[key].split("/")[0]))
             else:
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
@@ -144,10 +146,22 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["decadebox"], "/ballparkdiary/#seriesgame=jays&view=play")
         self.assertEqual(destinations["eclipseatlas"], "/cityglow/#lights=toronto&view=play")
         self.assertEqual(destinations["recallradar"], "/foodlabledger/#shelf=olive&view=play")
+        self.assertEqual(destinations["ferrycountss"], "/shipwrecks/#calendar=1873&view=play")
+        self.assertEqual(destinations["basketmath"], "/priceatlas/cart-flip/#basket=BC-NS-2026-10&view=play")
+        self.assertEqual(destinations["cratershelf"], "/otherworldnames/#rings=canada&view=play")
+        self.assertEqual(destinations["petnamewaves"], "/namewaves/#race=iceland&view=play")
         self.assertEqual(destinations["transitreceipt"], "/ferrycountss/#boats=woodside&view=play")
         self.assertEqual(destinations["mintmarks"], "/fraudpulse/#notes=race&view=play")
         self.assertEqual(destinations["streetnamesakes"], "/publicartatlas/#pins=ottawa&view=play")
         self.assertEqual(destinations["skygeometry"], "/sciencearcade/sparecycles/#spin=j1913,j2039&view=play")
+
+    def test_featured_activity_requires_a_registered_parent_path(self):
+        tools = [dict(id=key, title=key, access="browser") for key in ("source", "target")]
+        question = {"question":"How much?"}
+        cfg = dict(featured={"source":"target/unlisted"}, questions={"target/unlisted":question})
+        (self.root / "data/tool-questions.json").write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(ValueError, "Unreviewed discovery activity"):
+            related_questions(self.root, tools, ["source", "target"], [], [])
 
     def test_unreviewed_questions_cannot_send_visitors_to_new_paths(self):
         tools = [dict(id=key, title=key, access="browser") for key in ("source", "target")]

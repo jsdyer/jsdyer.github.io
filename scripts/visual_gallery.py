@@ -324,6 +324,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'wreckcalendar': 'Maritime Museum of the Atlantic · Marine Heritage Shipwrecks Database · Open Government Licence – Nova Scotia.',
+    'cartflip': 'Adapted from Statistics Canada · Table 18-10-0245-01 · Monthly average retail prices for selected products.',
+    'marsrings': 'IAU · USGS Gazetteer of Planetary Nomenclature · Mars, crater diameters.',
+    'namerace': 'Statistics Canada · Table 17-10-0147-01 and Statistics Iceland · MAN11103 (CC BY 4.0) · Boys born in 2021.',
     'boatsplit': 'Halifax Transit · Transit Ferry Passenger Counts · Halifax Regional Municipality, <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>.',
     'noterace': 'Bank of Canada · Table B4 · Counterfeits passed into circulation, annual series.',
     'rackpins': 'City of Ottawa · Historical Cultural Spaces Inventory · Public Art · <a href="https://ottawa.ca/en/city-hall/get-know-your-city/open-data#open-data-licence-version-2-0">City of Ottawa Open Data Licence 2.0</a>.',

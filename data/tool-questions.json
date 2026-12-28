@@ -11,6 +11,9 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "ferrycountss": "shipwrecks",
+    "basketmath": "priceatlas/cart-flip",
+    "cratershelf": "otherworldnames",
     "transitreceipt": "ferrycountss",
     "mintmarks": "fraudpulse",
     "streetnamesakes": "publicartatlas",
@@ -54,6 +57,10 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "shipwrecks": {"question": "One day or a year? Which has more wreck records?", "path": "#calendar=1873&view=play", "label": "Shipwreck Explorer"},
+    "priceatlas/cart-flip": {"question": "Can one item change which cart costs less?", "path": "#basket=BC-NS-2026-10&view=play", "label": "Cart Flip"},
+    "otherworldnames": {"question": "Which Mars crater is widest?", "path": "#rings=canada&view=play", "label": "Otherworld Names"},
+    "namewaves": {"question": "Which name ranked ninth in Canada and Iceland?", "path": "#race=iceland&view=play", "label": "Name Waves"},
     "ferrycountss": {"question": "How many of 390 ferry riders headed to Halifax?", "path": "#boats=woodside&view=play", "label": "Ferry Counts"},
     "fraudpulse": {"question": "Which bill saw over 4× as many fakes in 2025?", "path": "#notes=race&view=play", "label": "FraudPulse"},
     "publicartatlas": {"question": "30 Ottawa bike rack records. How many map pins?", "path": "#pins=ottawa&view=play", "label": "Public Art Atlas"},
@@ -78,7 +85,6 @@
     "robotwatch": {"question": "Why flag 442 views in eight minutes?", "path": "cases/2026-12-24-planetpapers-1/"},
     "radarscope": {"question": "Do Canada, the US and the UK see peak web traffic at the same hour?"},
     "petnamewaves": {"question": "When did Luna pass Charlie among Toronto pets?", "path": "lists/luna-vs-charlie/"},
-    "namewaves": {"question": "When did Olivia peak in Canada?", "path": "results/olivia-in-canada/"},
     "dutycheck": {"question": "Where did the customs fees go?", "path": "invoice/"},
     "pantryprices": {"question": "How long did bread stay at 6.7¢ a pound in Canada’s urban price table?", "path": "#till=bread&view=play"},
     "gateclock": {"question": "Can you reach your gate in time?", "path": "canada/"},

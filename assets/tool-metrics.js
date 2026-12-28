@@ -68,6 +68,7 @@
         ['show','follow'].includes(event.kind))
       send({type:'suggestion', tool, target:event.target, kind:event.kind});
   };
+  /*SITE_ONLY_START*/
   // This surface shares one page ID across all three activities.
   if (page === '9be80506c7b5b08a') {
     window.coolcodeOldWebChoice = choice => send({
@@ -75,7 +76,6 @@
       open:choice.open, year:choice.year, city:choice.city
     });
   }
-  /*HOME_START*/
   if (!home) return;
 
   function measureFeatured(grid) {
@@ -112,7 +112,7 @@
   if (grid.dataset.featuredReady === 'true') measureFeatured(grid);
   else grid.addEventListener('coolcode:featured-ready', () => measureFeatured(grid), {once:true});
 
-  /*HOME_END*/
+  /*SITE_ONLY_END*/
 
   // Only these public data tools participate in error reporting. Map locations back to
   // published source files; never forward exception messages, arbitrary paths or stacks.
