@@ -1136,6 +1136,42 @@ def force_fresh(requested, env):
     return requested and not recovery
 
 
+def check_read_budget(client, count):
+    """Wait at most once, before starting any site checks or observation clocks."""
+    # Metadata + history for every target. Allow additional step, retry and
+    # failure-detail reads, without requiring a worst-case cold-cache budget.
+    minimum = 2 * count + (count + 3) // 4
+    for attempt in range(2):
+        try:
+            response = client.request('GET', '/rate_limit')
+        except wd.SafeError as error:
+            if error.kind == 'rate_limited' and error.retry_at:
+                reset = int(error.retry_at.timestamp())
+            elif error.kind in ('network_error', 'http_error', 'invalid_json'):
+                # An unavailable advisory endpoint cannot invalidate live reads.
+                print('::warning::Read budget unavailable. Live API limits still apply.', flush=True)
+                return
+            else:
+                raise
+        else:
+            resources = response.get('resources') if isinstance(response, dict) else None
+            core = resources.get('core') if isinstance(resources, dict) else None
+            if not isinstance(core, dict) or any(type(core.get(k)) is not int or core[k] < 0
+                                                 for k in ('remaining', 'reset')):
+                print('::warning::Unrecognized read budget. Live API limits still apply.', flush=True)
+                return
+            remaining, reset = core['remaining'], core['reset']
+            print(f'Workflow read budget {remaining} remaining. Estimated requirement {minimum}.', flush=True)
+            if remaining >= minimum:
+                return
+        wait = max(1, reset - int(client.now().timestamp()) + 5)
+        if attempt or wait > 15 * 60:
+            raise RuntimeError('Insufficient GitHub read budget. Previous report retained. '
+                               'Retry after the next available quota window.')
+        print(f'::warning::Low GitHub read budget. Waiting {wait}s for reset before checking tools.', flush=True)
+        client.sleep(wait)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -1150,6 +1186,10 @@ def main():
     tools = json.loads((ROOT / 'data/tools.json').read_text())
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else None
     old = {(r['repo'], r['workflow']): r for r in (previous or {}).get('rows', [])}
+    actions = (os.getenv('GITHUB_ACTIONS') == 'true'
+               and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io')
+    if actions:
+        check_read_budget(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), len(config['targets']))
     started = monotonic()
     stopped = Event()
     public_reads = {}
@@ -1165,7 +1205,7 @@ def main():
     # Never launch from a local watchdog install or during an offline replay.
     browser = None
     with ThreadPoolExecutor(max_workers=5) as independent:
-        if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io':
+        if actions:
             prior = (previous or {}).get('verification') or {}
             started_at = dt.datetime.now(wd.UTC)
             # Push triggers are restricted to monitoring changes. Confirm the new

@@ -76,7 +76,8 @@ jobs:
     needs: probe
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Up to 15 minutes for a read-budget reset, plus the existing observation window.
+    timeout-minutes: 31
     permissions:
       contents: write
       actions: read

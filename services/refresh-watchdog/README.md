@@ -4,6 +4,20 @@ This service is maintained in `jsdyer/jsdyer.github.io/services/refresh-watchdog
 
 See [optional VPS source checks](../source-recovery/README.md) for direct collection when a scheduled run starts but cannot retrieve selected public sources.
 
+## Back-to-back service reports
+
+The GitHub outcomes job checks the current REST read budget before it launches
+browser checks or timestamps a new observation. It estimates two requests per
+workflow plus one per four targets for additional evidence. When the remaining
+budget is low and the reset is close, it waits once for up to 15 minutes and
+checks again. A longer delay or a second low reading fails the job and preserves
+the last complete report. A missing estimate leaves normal request limits in
+force. The live API can still stop the observation if other jobs use the balance.
+
+Read the budget and wait in the outcomes step log. The lookup samples publish
+separately before this check. Verify the next saved report by matching its
+run URL to the successful workflow. No VPS install or credential change is needed.
+
 ## Check a missed refresh
 
 The CoolCode VPS runs an independent timer. GitHub still runs the collectors and publishes their results. Start with the specific project and due time, in UTC.
