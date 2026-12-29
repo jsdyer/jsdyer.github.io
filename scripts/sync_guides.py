@@ -2,20 +2,72 @@
 """Import the README-only catalogue note from each tool's published guide."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
+from functools import partial
 from http.client import HTTPException
 import json
 from pathlib import Path
 import re
 import sys
 from tempfile import TemporaryDirectory
+from threading import Lock
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from build import ROOT
-from sync_manifests import import_manifests
+from sync_manifests import import_manifests, manifest_source
 
 BEGIN = "<!-- coolcode:guide -->"
 END = "<!-- /coolcode:guide -->"
+
+
+class GitHubReads:
+    """Share a 30-second pause budget across the guide and manifest pools."""
+    def __init__(self):
+        self.lock = Lock()
+        self.resume = 0
+        self.remaining = 30
+        self.retries = 0
+
+    def read(self, fetch, *args):
+        for attempt in range(2):
+            while True:
+                with self.lock:
+                    if self.resume is None:
+                        raise OSError("Deferred after repeated GitHub errors or a long Retry-After")
+                    wait = self.resume - time.monotonic()
+                    if wait <= 0:
+                        self.retries += attempt
+                        break
+                time.sleep(wait)
+            try:
+                return fetch(*args)
+            except HTTPError as exc:
+                exc.close()
+                if exc.code not in (502, 503, 504):
+                    raise
+                after = (exc.headers or {}).get("Retry-After", "0").strip()
+                try:
+                    delay = min(31, int(after)) if after.isdecimal() else parsedate_to_datetime(after).timestamp() - time.time()
+                except (ValueError, TypeError, OverflowError):
+                    delay = float("inf")
+                with self.lock:
+                    if self.resume is None:
+                        raise
+                    now = time.monotonic()
+                    # Concurrent errors extend the same pause instead of adding
+                    # a separate sleep for each of hundreds of pending files.
+                    target = now + max(5, delay)
+                    extra = max(0, target - max(self.resume, now))
+                    if extra > self.remaining:
+                        self.resume = None
+                        raise
+                    self.remaining -= extra
+                    self.resume = max(self.resume, target)
+                if attempt:
+                    raise
 
 
 def plain_sentences(source):
@@ -54,7 +106,7 @@ def read_note(source, lead=None):
     return matches[0]
 
 
-def guide_source(tool, root=ROOT):
+def guide_source(tool, root=ROOT, *, github=None):
     url = urlsplit(tool["source"])
     parts = url.path.strip("/").split("/")
     if (url.scheme != "https" or url.netloc != "github.com" or url.query or url.fragment
@@ -70,14 +122,20 @@ def guide_source(tool, root=ROOT):
         return (root.joinpath(*folder) / "README.md").read_text(encoding="utf-8")
     target = "/".join([owner, repo, ref, *folder, "README.md"])
     req = Request("https://raw.githubusercontent.com/" + target, headers={"User-Agent": "CoolCode tool guides"})
-    with urlopen(req, timeout=20) as response:
-        payload = response.read(1_000_001)
+    def download():
+        with urlopen(req, timeout=20) as response:
+            return response.read(1_000_001)
+
+    payload = (github or GitHubReads()).read(download)
     if len(payload) > 1_000_000:
         raise ValueError("Guide exceeds 1 MB")
     return payload.decode("utf-8")
 
 
-def import_notes(tools, read=guide_source):
+def import_notes(tools, read=None, *, github=None):
+    if read is None:
+        read = partial(guide_source, github=github or GitHubReads())
+
     def import_one(tool):
         try:
             guide = tool.get("readme", {})
@@ -111,9 +169,12 @@ def main():
         parser.error("Unknown tool ID")
     selected = [tool for tool in tools if (not wanted or tool["id"] in wanted) and
                 (not args.local or tool["source"].startswith("https://github.com/jsdyer/jsdyer.github.io/tree/main/"))]
-    errors = import_notes(selected)
+    github = GitHubReads()
+    errors = import_notes(selected, github=github)
     if args.with_manifests:
-        errors.extend(import_manifests(selected))
+        errors.extend(import_manifests(selected, partial(github.read, manifest_source)))
+    if github.retries:
+        print(f"Retried {github.retries} GitHub reads after temporary gateway errors.")
     revised = (json.dumps(tools, ensure_ascii=False, indent=2) + "\n").encode()
     if revised != original:
         if args.check:

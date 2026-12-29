@@ -186,6 +186,12 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
+Guide and manifest downloads share a 30-second pause budget. A GitHub HTTP
+502, 503 or 504 triggers one retry after at least five seconds. If GitHub
+requests a longer wait than remains, the importer defers further downloads.
+It keeps the saved copy for each failed or deferred item and reports the
+affected IDs. The next scheduled refresh checks them again.
+
 Open `http://localhost:8000/`, search for the tool and check its category. External
 project routes are deployed independently and will return 404 on this local server;
 check those at `https://coolcode.ca/<repo>/`. The homepage contains the complete
