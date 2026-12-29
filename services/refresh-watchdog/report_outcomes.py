@@ -1136,31 +1136,62 @@ def force_fresh(requested, env):
     return requested and not recovery
 
 
-def check_read_budget(client, count):
+class WorkflowHeaders:
+    """Collect only quota fields from the same requests the other repositories see."""
+    def __init__(self, opener):
+        self.opener = opener
+        self.readings = []
+
+    def open(self, *args, **kwargs):
+        response = self.opener.open(*args, **kwargs)
+        left = response.headers.get('X-RateLimit-Remaining', '')
+        reset = response.headers.get('X-RateLimit-Reset', '')
+        if re.fullmatch('[0-9]{1,12}', left) and re.fullmatch('[0-9]{1,12}', reset):
+            self.readings.append((int(left), int(reset)))
+        return response
+
+
+def workflow_budget(client, target):
+    # /rate_limit can describe a different allowance from cross-repository
+    # reads. Probe the actual workflow metadata and run history with the
+    # existing no-redirect client, before any concurrent use of that client.
+    prefix = '/repos/' + target['repo'] + '/actions/workflows/' + quote(target['workflow'], safe='')
+    query = urlencode({'branch': target['branch'], 'per_page': 20})
+    headers = WorkflowHeaders(client.opener)
+    client.opener = headers
+    try:
+        client.request('GET', prefix)
+        client.request('GET', prefix + '/runs?' + query)
+    finally:
+        client.opener = headers.opener
+    return min(headers.readings, default=None)
+
+
+def check_read_budget(client, targets):
     """Wait at most once, before starting any site checks or observation clocks."""
+    target = next((t for t in targets if t['repo'] != 'jsdyer/jsdyer.github.io'), None)
+    if not target:
+        return
     # Metadata + history for every target. Allow additional step, retry and
     # failure-detail reads, without requiring a worst-case cold-cache budget.
-    minimum = 2 * count + (count + 3) // 4
+    minimum = 2 * len(targets) + (len(targets) + 3) // 4
     for attempt in range(2):
         try:
-            response = client.request('GET', '/rate_limit')
+            reading = workflow_budget(client, target)
         except wd.SafeError as error:
             if error.kind == 'rate_limited' and error.retry_at:
                 reset = int(error.retry_at.timestamp())
-            elif error.kind in ('network_error', 'http_error', 'invalid_json'):
-                # An unavailable advisory endpoint cannot invalidate live reads.
+            elif error.kind in ('network_error', 'http_error', 'invalid_json', 'permission_denied'):
+                # A single missing or inaccessible workflow is assessed in the normal pass.
                 print('::warning::Read budget unavailable. Live API limits still apply.', flush=True)
                 return
             else:
                 raise
         else:
-            resources = response.get('resources') if isinstance(response, dict) else None
-            core = resources.get('core') if isinstance(resources, dict) else None
-            if not isinstance(core, dict) or any(type(core.get(k)) is not int or core[k] < 0
-                                                 for k in ('remaining', 'reset')):
+            if not reading:
                 print('::warning::Unrecognized read budget. Live API limits still apply.', flush=True)
                 return
-            remaining, reset = core['remaining'], core['reset']
+            remaining, reset = reading
             print(f'Workflow read budget {remaining} remaining. Estimated requirement {minimum}.', flush=True)
             if remaining >= minimum:
                 return
@@ -1189,7 +1220,7 @@ def main():
     actions = (os.getenv('GITHUB_ACTIONS') == 'true'
                and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io')
     if actions:
-        check_read_budget(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), len(config['targets']))
+        check_read_budget(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), config['targets'])
     started = monotonic()
     stopped = Event()
     public_reads = {}

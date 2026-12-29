@@ -6,8 +6,10 @@ See [optional VPS source checks](../source-recovery/README.md) for direct collec
 
 ## Back-to-back service reports
 
-The GitHub outcomes job checks the current REST read budget before it launches
-browser checks or timestamps a new observation. It estimates two requests per
+The GitHub outcomes job checks the read budget before starting browser checks
+or timestamping a new observation. It uses the response headers from a monitored
+project's workflow and run history because the general quota can differ from
+the allowance for reads across repositories. It estimates two requests per
 workflow plus one per four targets for additional evidence. When the remaining
 budget is low and the reset is close, it waits once for up to 15 minutes and
 checks again. A longer delay or a second low reading fails the job and preserves
