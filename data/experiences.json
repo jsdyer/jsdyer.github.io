@@ -2051,5 +2051,71 @@
       "id=\"cart-picks\"",
       "id=\"cart-result\""
     ]
+  },
+  {
+    "id": "long-distance",
+    "name": "Long Distance",
+    "href": "/telecompulse/long-distance/",
+    "parent": "telecompulse",
+    "kind": "explore",
+    "intro": "Would you wait until dark to call California? Pick a US route and dial back through AT&T’s 1950–1994 rates.",
+    "aliases": [
+      "Phone call cost",
+      "Long distance telephone rates",
+      "AT&T calling prices",
+      "FCC Table 7.1"
+    ],
+    "related": [
+      "bc-hydro-history",
+      "robintrack-replay"
+    ],
+    "markers": [
+      "id=\"call-receipt\"",
+      "id=\"rate-history\""
+    ]
+  },
+  {
+    "id": "bc-hydro-history",
+    "name": "BC Hydro Bill History",
+    "href": "/tariffbench/bc-hydro-history/",
+    "parent": "tariffbench",
+    "kind": "explore",
+    "intro": "Find the ten years when a 1,000 kWh bill stood still. Try the 1958 rates to see why the 296th kWh cost less than the 70th.",
+    "aliases": [
+      "BC Hydro history",
+      "Electricity rate freeze",
+      "British Columbia power bills",
+      "Residential electricity tariffs"
+    ],
+    "related": [
+      "robintrack-replay",
+      "long-distance"
+    ],
+    "markers": [
+      "id=\"hydro-history\"",
+      "id=\"hydro-rates\""
+    ]
+  },
+  {
+    "id": "robintrack-replay",
+    "name": "Robintrack Replay",
+    "href": "/marketshadows/robintrack/",
+    "parent": "marketshadows",
+    "kind": "explore",
+    "intro": "When did three cruise lines pass Amazon in Robinhood holder counts? Replay March 2020 or compare up to six historical tickers.",
+    "aliases": [
+      "Robinhood popularity",
+      "Cruise line stocks",
+      "Historical stock charts",
+      "Robintrack data"
+    ],
+    "related": [
+      "long-distance",
+      "bc-hydro-history"
+    ],
+    "markers": [
+      "id=\"robintrack-race\"",
+      "id=\"robintrack-tickers\""
+    ]
   }
 ]

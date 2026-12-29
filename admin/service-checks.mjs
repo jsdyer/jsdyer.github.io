@@ -60,6 +60,9 @@ function transitHeader(bytes) {
 // The catalogue supplies identities, routes, names and the two public markers.
 // Keep the stronger application checks on the pages with browser replays.
 const applications = new Map([
+  ['long-distance', ['./calls.mjs', 'route', 'year', 'minutes', 'price']],
+  ['bc-hydro-history', ['./history.mjs', 'from', 'to', 'chart', 'unit-price']],
+  ['robintrack-replay', ['./replay.mjs', 'symbols', 'scrub', 'bars', 'plot']],
   ['away-watts', ['./away.mjs', 'bars', 'first', 'last', 'step']],
   ['one-more-minute', ['./minute.mjs', 'minute', 'walk', 'arrival', 'display']],
   ['stamp-tray', ['./tray.mjs', 'sheet', 'ruler', 'crop', 'bundle']],

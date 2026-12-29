@@ -219,6 +219,10 @@
     "status": "live",
     "reason": "Visitors can query WoRMS, look up places with Open-Meteo and compare OBIS records on demand."
   },
+  "marketshadows": {
+    "status": "edition",
+    "reason": "Robintrack covers observations from May 2018 to August 2020. The archive is fixed. CIRO uploads and pasted tables stay in the browser."
+  },
   "measurebench": {
     "status": "live",
     "reason": "Unit calculations are local and optional Wolfram Alpha requests run on demand."

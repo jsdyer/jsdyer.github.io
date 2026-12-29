@@ -39,6 +39,7 @@ FEATURES = (
 # Every next stop is an actual link in the preceding activity. The sequence
 # works both as an ordered collection and when entered halfway through.
 TRAILS = {
+    'archive': ('From the archives', ('long-distance', 'bc-hydro-history', 'robintrack-replay')),
     'radio': ('A birthday among the stars', ('birthday-radio', 'burst-spectra', 'gravity-clocks', 'planet-years')),
     'lights': ('A shift at the lighthouse', ('light-shift', 'beacon-tap', 'signal-change', 'ship-fees')),
     'arcade': ('From the arcade to the couch', ('pinball-years', 'ticket-pair', 'cord-cut', 'plan-total')),

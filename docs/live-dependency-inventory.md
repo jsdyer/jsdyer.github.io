@@ -115,6 +115,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
+| marketshadows | - | - | The fixed Robintrack replay loads daily counts from this site. Visitor-supplied CIRO reports stay in the browser. |
 | marketweekend | - | - | Market hours and closures use saved calendars. Vendor comparisons use archived Meadow Trove fees. Filtering and sales calculations stay in the browser. |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
@@ -185,7 +186,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | subscriptionaudit | - | - | Subscription lists and TV bundle previews stay in the browser, including switching costs. |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
-| tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs, Heat Bench fuel comparisons and EV schedules stay in the browser. |
+| tariffbench | - | - | Utility rates, archived BC Hydro bills and rate blocks, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs, Heat Bench fuel comparisons and EV schedules stay in the browser. |
 | tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada, CHS water levels | Optional weather. Tide Dial includes two local plans. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |

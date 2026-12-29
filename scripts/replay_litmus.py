@@ -2361,8 +2361,32 @@ def weatherarchive(page, expect):
     expect(page.locator("#explain")).to_contain_text("133 rows")
 
 
+def telecompulse(page, expect):
+    """Price the same ten-minute call by night in 1950 and by day on a residential line in 1994."""
+    page.locator('a[href$="long-distance/"]').first.click()
+    expect(page.locator("#price")).to_have_text("$6.70")
+    page.click('[data-period="night"]')
+    expect(page.locator("#price")).to_have_text("$5.50")
+    page.select_option("#year", "1994")
+    page.click('[data-period="day"]')
+    expect(page.locator("#line")).to_have_value("res")
+    expect(page.locator("#price")).to_have_text("$2.80")
+
+
+def marketshadows(page, expect):
+    """Find Carnival passing Amazon on March 20, then load the full Tesla and Ford series outside the opening sample."""
+    page.locator('a[href$="robintrack/"]').first.click()
+    expect(page.locator("#bars")).to_contain_text("153,397")
+    page.locator("#milestones button").first.click()
+    expect(page.locator("#day")).to_have_text("Mar 20, 2020")
+    expect(page.locator("#moment")).to_contain_text("1,994")
+    page.locator("#presets button").filter(has_text="Tesla vs. Ford").click()
+    expect(page.locator("#bars")).to_contain_text("911,470")
+    expect(page.locator("#day")).to_have_text("Aug 13, 2020")
+
+
 def tariffbench(page, expect):
-    """Compare the ten 02:00 jumps with matched mornings, then model the 300 W rise as a single-hour load."""
+    """Model a 300 W rise as a single-hour load, then check the ten-year BC Hydro rate freeze and the 1958 third block."""
     page.locator('a[href$="away-watts/"]').first.click()
     expect(page.locator("#headline")).to_contain_text("300 W")
     expect(page.locator("#energy")).to_have_text("9.57 kWh")
@@ -2372,6 +2396,15 @@ def tariffbench(page, expect):
     page.click("#carry")
     expect(page.locator('#devices [data-key="watts"]')).to_have_value("300")
     expect(page.locator('#devices [data-key="hours"]')).to_have_value("1")
+    page.locator('a[href$="bc-hydro-history/"]').first.click()
+    expect(page.locator("#from option")).to_have_count(52)
+    page.click('[data-years="1994,2003"]')
+    expect(page.locator("#first")).to_have_text("$61.16")
+    expect(page.locator("#second")).to_have_text("$61.16")
+    page.click('[data-rate="2008-10-01-final"]')
+    expect(page.locator("#unit-price")).to_contain_text("7.21¢")
+    page.click('[data-rate="1958-07-24"]')
+    expect(page.locator("#unit-price")).to_contain_text("0.9¢")
 
 
 def slowweb(page, expect):
@@ -2427,7 +2460,8 @@ def photolab(page, expect):
     expect(page.locator("#top")).to_have_text("—")
 
 
-CASES = {"tariffbench": tariffbench, "slowweb": slowweb, "halifaxnext": halifaxnext,
+CASES = {"telecompulse": telecompulse, "marketshadows": marketshadows,
+         "tariffbench": tariffbench, "slowweb": slowweb, "halifaxnext": halifaxnext,
          "photolab": photolab, "trailglass": trailglass,
          "blinklog": blinklog, "weatherarchive": weatherarchive,
          "gamblingregulatorwatch": gamblingregulatorwatch, "ferryrecord": ferryrecord,

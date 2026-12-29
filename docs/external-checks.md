@@ -24,12 +24,15 @@ The `explore-index` check compares the directory cards with the structured list 
 
 A monitor run can start before Pages publishes an expansion. The previous directory can pass while new destinations are already receiving their first checks. After publication, verify that the public index matches the edited catalogue. On the first deployment of Explore itself, the push run defers the directory check until an hourly or manual run establishes its baseline. Once that sample appears, relevant pushes check the directory too.
 
-### Ten project pages
+### Project pages with application checks
 
-These ten activities additionally require the expected application module and four control or result IDs. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
+These activities additionally require the expected application module and four control or result IDs. Same-origin responses need no cross-origin permission header. These requests only read HTML. They do not execute JavaScript, open visitor files, play audio or send pageview events. The browser tests in each project exercise the actual controls.
 
 | Service check ID | Page | Parent tool ID | Required controls or results |
 | --- | --- | --- | --- |
+| `long-distance` | [Long Distance](https://coolcode.ca/telecompulse/long-distance/) | `telecompulse` | Route, year, minutes and price |
+| `bc-hydro-history` | [BC Hydro Bill History](https://coolcode.ca/tariffbench/bc-hydro-history/) | `tariffbench` | From year, to year, chart and unit price |
+| `robintrack-replay` | [Robintrack Replay](https://coolcode.ca/marketshadows/robintrack/) | `marketshadows` | Symbols, scrubber, holder bars and plot |
 | `hum-hunt` | [Hum Hunt](https://coolcode.ca/blinklog/hum/) | `blinklog` | Rise, band, bursts and level export |
 | `yarn-weather` | [Yarn Weather](https://coolcode.ca/weatherarchive/yarn-weather/) | `weatherarchive` | Location, year, fitted pattern and day |
 | `same-sky` | [Same Sky](https://coolcode.ca/satpasses/same-sky/) | `satpasses` | Satellite, instant, invitation and calendar |
@@ -43,14 +46,15 @@ These ten activities additionally require the expected application module and fo
 
 The two Decade Box pages share a parent tool while retaining separate service histories. After a markup change, check the module path and control IDs in `applications`. Publish the project page first. The [VPS watchdog](../services/refresh-watchdog/README.md#explore-pages-in-the-hourly-report) reads the resulting sample report.
 
-The separate [browser tasks](data-integrity.md) exercise all ten examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. The second group prices a recurring load, moves a Halifax commute by one minute, compares two postmarks, trims a walk and sends a page size to a transfer simulation. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
+The separate [browser tasks](data-integrity.md) exercise these examples at 360 and 1280 pixels. They compare two audio rhythms, change a blanket pattern from Toronto to Halifax, test shared viewing or a real gap and follow Tape A’s solution to a playable bulletin. The second group prices a recurring load, moves a Halifax commute by one minute, compares two postmarks, trims a walk and sends a page size to a transfer simulation. Repeat them with Playwright Chromium installed from the catalogue browser requirements.
 
 ```sh
+python3 scripts/replay_litmus.py --tool telecompulse --tool tariffbench --tool marketshadows
 python3 scripts/replay_litmus.py --tool blinklog --tool weatherarchive --tool satpasses --tool decadebox
 python3 scripts/replay_litmus.py --tool tariffbench --tool halifaxnext --tool photolab --tool trailglass --tool slowweb
 ```
 
-The browser report and traffic totals use the nine parent IDs. The hourly checks above keep separate histories for all ten pages.
+The [archive trail](https://coolcode.ca/explore/#trail-archive) also checks the cost of a ten-minute call, two identical BC Hydro bills and the day Carnival passed Amazon. The Tesla and Ford preset requires data outside the opening six symbols. The browser report and traffic totals retain the parent IDs. The hourly checks keep separate histories for each page.
 
 ### Thirteen public lookups
 

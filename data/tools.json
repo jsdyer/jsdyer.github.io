@@ -741,7 +741,12 @@
       "households",
       "payphone density",
       "quiz",
-      "phone booth"
+      "phone booth",
+      "Long Distance",
+      "AT&T",
+      "FCC",
+      "historical call prices",
+      "US telephone rates"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/telecompulse/",
@@ -750,7 +755,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC local coverage and regional plan prices. World Bank and ITU annual figures via Data Drawer. Last Payphone is a separate historical edition of CRTC wireline tables LLD6 and LLD7 for large incumbent providers, 2013–2025.",
+      "detail": "CRTC local coverage and regional plan prices. World Bank and ITU annual figures via Data Drawer. Last Payphone is a separate historical edition of CRTC wireline tables LLD6 and LLD7 for large incumbent providers, 2013–2025. Long Distance is a fixed 1994 FCC edition with year-end AT&T rates from 1950 to 1994.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -803,6 +808,10 @@
       {
         "title": "How many payphones were there per 10,000 households?",
         "path": "lastpayphone/"
+      },
+      {
+        "path": "long-distance/",
+        "title": "Long Distance · Price a US call of five or ten minutes from 1950 to 1994"
       }
     ]
   },
@@ -6068,7 +6077,7 @@
   {
     "id": "marketshadows",
     "title": "Market Shadows",
-    "description": "Read CIRO short-sale summaries, signed trading corrections and short positions in your browser.",
+    "description": "Read CIRO short-sale data in your browser or replay historical Robinhood holder counts with Robintrack.",
     "category": "money",
     "tags": [
       "ciro",
@@ -6076,7 +6085,11 @@
       "short",
       "selling",
       "stocks",
-      "volume"
+      "volume",
+      "robintrack",
+      "robinhood",
+      "cruise lines",
+      "historical stock popularity"
     ],
     "icon": "chart-candlestick",
     "url": "/marketshadows/",
@@ -6084,14 +6097,20 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Open CIRO summary, trading corrections and position files or paste original report rows."
+      "mode": "mixed",
+      "detail": "Open CIRO reports locally or compare daily holder counts from a fixed Robintrack archive."
     },
     "readme": {
       "note": "Open a CIRO corrections CSV to see the signed change in shares for the original trade period. In Robintrack Replay, watch Norwegian Cruise Line climb from 1,004 to 119,633 holders in 35 days. These are historical user counts."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Short Sales and Short Positions"
+    "task_label": "Canadian Short Sales and Short Positions",
+    "use_cases": [
+      {
+        "path": "robintrack/",
+        "title": "Robintrack Replay · When did cruise lines overtake Amazon in holder counts?"
+      }
+    ]
   },
   {
     "id": "eventradar",
@@ -18786,7 +18805,11 @@
       "heat pumps",
       "costs",
       "heating costs",
-      "electric baseboards"
+      "electric baseboards",
+      "BC Hydro",
+      "historic electricity rates",
+      "Rate Zone 1",
+      "electricity rate freeze"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -18795,7 +18818,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors.",
+      "detail": "Reviewed electricity tariffs in five provinces. Ontario compares hourly consumption locally. ENERGY STAR appliance ratings for Canada are checked monthly. Appliance Plate includes a dated sample and 137 Canadian rating ranges from 2016. Heat Bench uses your inputs and NRCan fuel conversion factors. BC Hydro’s historical examples cover 1962–2013, with Zone 1 tariffs back to 1958.",
       "cadence": "Monthly appliance checks; tariffs reviewed manually",
       "probes": [
         {
@@ -18834,7 +18857,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench. Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks. Choose Manitoba and open Heating costs. Compare a full year of fuel use or try the electric baseboard example. Select the bill comparison to see how the heat pump’s electricity use affects your household bill. The spread over the year is even, so a winter bill can be higher."
+      "note": "Open BC Hydro history and try the rate freeze. The same 1,000 kWh cost $61.16 a month before tax for ten years, from 1994 through 2003. Switch to the 1958 tariff to see why the 296th kWh cost less than the 70th. Open Away Watts. The simulated meter steps up 300 W at 02:00 on all ten away mornings. Try a 350 W threshold, then model the original jump as a one-hour device in Tariff Bench. Choose a provider and open Which fridge costs more? Guess from two labels, then add the more efficient fridge to the bill calculator. Change the price per kWh to compare operating costs, or use the 2016 rating ranges to check an older appliance. In Ontario, move the November sample car from 5 pm to midnight. Both schedules use 917.56 kWh, but the lowest energy cost changes from Tiered at $102.77 to ultra-low overnight at $98.36. Compare your own complete months with a local Green Button XML or CSV. For BC, Manitoba, Saskatchewan and Nova Scotia, start with household kWh and add measured watts, an ENERGY STAR model or a heating estimate from Heat Bench. Basic charges apply once. Rate reviews are separate from monthly appliance checks. Choose Manitoba and open Heating costs. Compare a full year of fuel use or try the electric baseboard example. Select the bill comparison to see how the heat pump’s electricity use affects your household bill. The spread over the year is even, so a winter bill can be higher."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
@@ -18885,6 +18908,10 @@
       {
         "title": "Electric Baseboard vs Heat Pump Cost Calculator",
         "path": "heatbench/electric-baseboard-heat-pump.html"
+      },
+      {
+        "path": "bc-hydro-history/",
+        "title": "BC Hydro Bill History · Compare monthly electricity bills and explore BC Hydro rates back to 1958"
       }
     ]
   },

@@ -127,6 +127,9 @@ test('a 200 can still fail because of browser access, damaged data, or stale obs
 
 test('scheduled project pages require working markup on a direct same-origin GET without CORS', async () => {
   const pages = [
+    ['long-distance','telecompulse','long-distance','./calls.mjs',['route','year','minutes','price']],
+    ['bc-hydro-history','tariffbench','bc-hydro-history','./history.mjs',['from','to','chart','unit-price']],
+    ['robintrack-replay','marketshadows','robintrack','./replay.mjs',['symbols','scrub','bars','plot']],
     ['away-watts','tariffbench','away-watts','./away.mjs',['bars', 'first', 'last', 'step']],
     ['one-more-minute','halifaxnext','one-more-minute','./minute.mjs',['minute', 'walk', 'arrival', 'display']],
     ['stamp-tray','photolab','stamp-tray','./tray.mjs',['sheet', 'ruler', 'crop', 'bundle']],
@@ -311,7 +314,7 @@ test('every Explore activity has one bounded public check and preserves the pare
   assert.equal(seen.size,experiences.length+1);
   assert.equal(rows.length,totalChecks);
   assert.ok(rows.find(row=>row.id==='explore-index').ok);
-  assert.equal(rows.filter(row=>row.experience && row.ok).length,experiences.length-10);
+  assert.equal(rows.filter(row=>row.experience && row.ok).length,experiences.length-13);
   for (const page of pages) {
     const {id,parent,markers}=index.get(page.url);
     const row=rows.find(r=>r.id===id);
