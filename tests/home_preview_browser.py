@@ -117,7 +117,9 @@ def check_home_preview(browser, base):
     page.wait_for_function("document.getElementById('dd-map-record').href.includes('king-and-church')")
     page.get_by_role("tab", name="Gambling licences").click()
     page.get_by_label("Gambling regulator", exact=True).select_option("cga")
-    assert "403 of 669" in page.locator("#rg-coverage").inner_text()
+    snapshot = json.loads(page.locator("#v2-register-dates").text_content())["cga"]
+    coverage = f'{sum(snapshot["years"].values())} of {snapshot["total"]}'
+    assert coverage in page.locator("#rg-coverage").inner_text()
     assert page.get_by_role("group", name="Curaçao · Published licence expiry dates by year").is_visible()
     assert page.get_by_role("link", name="Curaçao gambling register").is_visible()
     page.locator('#rg-bars [data-year="2025"]').click()
@@ -198,12 +200,14 @@ def check_home_preview(browser, base):
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()
     static.goto(base + "/licences/")
-    record = json.loads(static.locator("#v2-register-dates").text_content())["tobique"]
+    registers = json.loads(static.locator("#v2-register-dates").text_content())
+    assert "tobique" not in registers
+    record = registers["cga"]
     assert static.locator("#rg-static").is_visible()
     assert static.locator("#rg-static li").count() == len(record["years"])
     assert static.locator("#rg-static meter").evaluate_all(
         "(bars) => bars.map(bar => bar.value)") == list(record["years"].values())
-    assert static.get_by_role("link", name="Tobique expiry calendar").get_attribute("href").endswith("#calendar-title")
+    assert static.get_by_role("link", name="Curaçao licence entries").get_attribute("href").endswith("/regulators/cga/")
     static.goto(base + "/orbit/")
     assert static.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
     assert static.locator("#dd-sky").is_visible()

@@ -1,70 +1,42 @@
 {
-  "tobique": {
-    "name": "Tobique",
-    "field": "licence expiry",
-    "total": 220,
-    "years": {
-      "2026": 21,
-      "2027": 199
-    },
-    "observed": "2026-11-30",
-    "source": "https://thetgc.ca/license-holders/",
-    "original": "https://thetgc.ca/license-holders/",
-    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/tobique.json",
-    "months": {
-      "2026-11": 3,
-      "2026-12": 18,
-      "2027-01": 13,
-      "2027-02": 10,
-      "2027-03": 17,
-      "2027-04": 16,
-      "2027-05": 18,
-      "2027-06": 13,
-      "2027-07": 21,
-      "2027-08": 17,
-      "2027-09": 20,
-      "2027-10": 23,
-      "2027-11": 24,
-      "2027-12": 7
-    }
-  },
   "cga": {
     "name": "Curaçao",
     "field": "licence expiry",
-    "total": 669,
+    "total": 671,
     "years": {
-      "2025": 52,
-      "2026": 310,
-      "2027": 41
+      "2025": 51,
+      "2026": 302,
+      "2027": 45
     },
-    "observed": "2026-11-30",
+    "observed": "2026-12-29",
     "source": "https://www.cga.cw/en/133i348441001",
-    "original": "https://gamingcontrol.spin-cdn.com/media/license_registry/20261120_20261120_ogl_registry.pdf",
-    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/cga.json",
-    "edition": "2026-11-20"
+    "original": "https://gamingcontrol.spin-cdn.com/media/license_registry/20261228_20261228_ogl_registry.pdf",
+    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/f4ae4923652b78c792da704c60c009d38d2723fd/sources/cga.json",
+    "edition": "2026-12-28"
   },
   "ksa": {
     "name": "Netherlands",
     "field": "permission term end",
-    "total": 526,
+    "total": 519,
     "years": {
-      "2026": 9,
+      "2026": 2,
       "2027": 52,
       "2028": 37,
       "2029": 31,
       "2030": 35,
-      "2031": 181,
+      "2031": 180,
       "2032": 31,
       "2033": 45,
       "2034": 36,
       "2035": 33,
-      "2036": 33,
+      "2036": 34,
       "2037": 2,
       "2038": 1
     },
-    "observed": "2026-11-30",
+    "observed": "2026-12-29",
     "source": "https://kansspelautoriteit.nl/kansspelwijzer",
     "original": "https://kansspelautoriteit.nl/api/gambling-providers",
+    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/417b29f73284cc3d628029731db74d5f8323bbb1/sources/ksa.json",
     "lastExample": {
       "entity": "Game Activities V.O.F.",
       "licence_id": "12810",
@@ -72,7 +44,6 @@
       "end_date": "2038-10-30",
       "scope": "Speelautomaat of speelcasino; Exploitatie speelautomaat",
       "url": "https://kansspelautoriteit.nl/kansspelwijzer/game-activities-v-o-f"
-    },
-    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/ksa.json"
+    }
   }
 }

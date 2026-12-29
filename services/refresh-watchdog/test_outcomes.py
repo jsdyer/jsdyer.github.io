@@ -274,6 +274,35 @@ class OutcomeTests(unittest.TestCase):
         http.retained=None
         self.assertEqual(observe(target,[],NOW,http)['status'],'attention')
 
+    def test_regulator_pause_is_separate_from_late_or_failed_checks(self):
+        class Registers(HTTP):
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    result.update(self.doc)
+                return result
+        target = dict(TARGET, repo='jsdyer/gamblingregulatorwatch')
+        http = Registers()
+        receipt = dict(since='2026-11-23', register_checked_at='2026-11-23T11:00:00Z',
+                       warnings_checked_at='2026-11-22')
+        http.doc = dict(source_checks={'mga':http.stamp}, failed_sources=[],
+                        failed_notice_indexes=[], failed_warning_lists=[],
+                        paused_sources=dict(tobique=dict(receipt, note='private diagnostic')))
+        row = observe(target, [], NOW, http)
+        self.assertEqual(row['status'], 'checked')
+        self.assertEqual(row['output']['paused_sources'], [dict(receipt, name='Tobique')])
+        self.assertNotIn('private diagnostic', str(row))
+        self.assertFalse(row['output']['retained_checks'])
+        original = http.doc
+        for conflict in [dict(source_checks={'tobique':http.stamp}),
+                         dict(failed_warning_lists=['tobique']),
+                         dict(independent_checks={'tobique':{}}), dict(paused_sources=None),
+                         dict(paused_sources={'other':receipt}),
+                         dict(paused_sources={'tobique':dict(receipt, since='2026-11-25')}),
+                         dict(paused_sources={'tobique':dict(receipt, warnings_checked_at='2026-11-24')})]:
+            http.doc = {**original, **conflict}
+            self.assertTrue(observe(target, [], NOW, http)['output']['source_status_error'])
+
     def test_regulator_partial_refresh_names_earlier_registers_and_detects_recovery(self):
         class Registers(HTTP):
             failed = ['mgcb', 'acma']

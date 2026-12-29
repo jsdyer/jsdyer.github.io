@@ -802,3 +802,14 @@ The status report identifies the original capture and attempted check separately
 GitHub Actions runs the visitor checks at both phone and desktop widths. An unrelated push to the monitoring workflow can reuse an unchanged set of checks. The report retains its real check time and a fingerprint of the browser tests, runner, dependencies and effective tool routes. A missing or changed fingerprint requires a new run. Successful results last at most 24 hours and incomplete or failed results at most four hours. A manual fresh run still bypasses reuse. The VPS dispatch uses the normal schedule. No VPS component runs these browser tasks or needs an upgrade for this change.
 
 Run `python3 -m unittest discover -s tests -p test_visitor_checks.py` at the site root. Verify `visitor_checks.checked_at` and `visitor_checks.suite_version` in the collector report before interpreting a reused result.
+
+### Paused gambling registers
+
+The weekly job still runs for active registers. Since 29 December 2026 the
+tool excludes Tobique from the licence and warning checks. Its status file
+keeps the last dates under `paused_sources`. The outcome report and Admin
+show these dates separately from retained or failed checks. A pause that
+overlaps an active check or failure is a reporting error. Only active
+sources contribute to the all-success date. Leave historical data in place.
+To resume, review permission first, then follow the tool's restoration steps
+and update the freshness label in the hub before rebuilding the registry.

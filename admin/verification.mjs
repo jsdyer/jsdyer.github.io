@@ -154,6 +154,10 @@ function evidence(container, stage, entry, data, report, guide) {
         if(ex.latest_collection && ex.latest_collection.id!==last?.id)row.append(link('Collection ↗',base+ex.latest_collection.id));
         if(last)for(const job of ex.failed_jobs||[])row.append(link('Failed job ↗',base+last.id+'/job/'+job.id));
         for(const reason of r.reasons)container.append(node('p',reason));
+        for(const p of out.paused_sources||[]){
+          line(container,p.name,'Checks paused since '+p.since+' · Last register check '+when(p.register_checked_at)+
+            ' · Last warning list check '+p.warnings_checked_at+' · Historical copies preserved');
+        }
         for(const check of out.retained_checks||[]){
           const direct=check.independent_checked_at;
           line(container,check.area,(direct===check.checked_at&&direct?'Independent full check ':'Last full check ')+when(check.checked_at)+

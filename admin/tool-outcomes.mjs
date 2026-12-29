@@ -121,6 +121,7 @@ export function matchingOutcomes(rows, filter, query) {
   return rows.filter(row => (!filter || (filter.startsWith('reason-') ? diagnosis(row).kind===filter.slice(7) : filter==='failed' ? failedRun(row) : filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
     (!q || [row.repo,row.workflow,...row.titles,...row.reasons,...(row.execution.failed_steps||[]),
       ...Object.values(diagnosis(row)),...row.output.checks.map(x=>x.label),
+      ...(row.output.paused_sources||[]).map(p=>p.name+' checks paused'),
       ...(row.output.blocked_retries||[]).map(x=>x.name),...(row.output.older_checks||[])].join(' ').toLocaleLowerCase('en-CA').includes(q)))
     .sort((a,b) => a.repo.localeCompare(b.repo) || a.workflow.localeCompare(b.workflow));
 }
@@ -318,6 +319,10 @@ export function renderOutcome(row, catalog=[]) {
     result.append(node('p',retry.name+' · Retry blocked · Last successful reading '+time(retry.checked)+'.'));
   for(const check of row.output.port_coverage?.targeted || []) {
     result.append(node('p',check.area+' · Schedule verified separately '+time(check.checked_at)+'. The latest collection kept that copy.'));
+  }
+  for(const p of row.output.paused_sources || []) {
+    result.append(node('p',p.name+' · Checks paused since '+p.since+'. Last register check '+time(p.register_checked_at)+
+      '. Last warning list check '+p.warnings_checked_at+'. Historical copies preserved.'));
   }
   if(row.output.retained_areas?.length || row.output.retained_checks?.length) {
     result.append(node('p','The latest check could not replace these records. The last verified copy stayed online. Other sources can still update.'));

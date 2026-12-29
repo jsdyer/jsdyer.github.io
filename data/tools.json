@@ -22071,7 +22071,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Weekly register checks cover Canadian operators and selected international directories. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
+      "detail": "Weekly register checks cover Canadian operators and selected international directories. Tobique licence and warning checks are paused. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
       "probes": [
         {
           "label": "Latest source snapshot",
@@ -22086,12 +22086,12 @@
             "unit": "named entities"
           },
           "value": "2026-12-29",
-          "count": 4401
+          "count": 4175
         }
       ]
     },
     "readme": {
-      "note": "Group Alberta’s site listings by the operator name printed on each card. Select a square to see which other sites name that operator. Switch to the December 25 example to follow six listings back to one name, then open the linked evidence. Paste a website into the opening search to check exact hosts in the Alberta and Nevada register fields and in Malta and Tobique warning lists. Try an unlisted example and read **Where did we look?** to see how many rows were searched and when the records were saved. Open the list of registers to check separately for direct links, including iGaming Ontario’s site directory and Great Britain’s domain search. Compare the other examples to see how a listing differs from a warning. For a brand or company name, narrow matches by the jurisdiction counts and check the source date. Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites. Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Alberta, Ontario, Kahnawà:ke, Michigan, Nevada, New Jersey, Curaçao, Malta and Great Britain. Change the number of years to see when Nevada charges again and how New Jersey credits the deposit. Other examples vary site counts, permits or gaming revenue. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
+      "note": "Group Alberta’s site listings by the operator name printed on each card. Select a square to see which other sites name that operator. Switch to the December 25 example to follow six listings back to one name, then open the linked evidence. Paste a website into the opening search to check exact hosts in the Alberta and Nevada register fields and in Malta’s warning list. Try an unlisted example and read **Where did we look?** to see how many rows were searched and when the records were saved. Open the list of registers to check separately for direct links, including iGaming Ontario’s site directory and Great Britain’s domain search. Compare the other examples to see how a listing differs from a warning. For a brand or company name, narrow matches by the jurisdiction counts and check the source date. Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites. Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Tobique licence and warning checks are paused. For current information, visit the Tobique Gaming Commission homepage linked in the tool. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Alberta, Ontario, Kahnawà:ke, Michigan, Nevada, New Jersey, Curaçao, Malta and Great Britain. Change the number of years to see when Nevada charges again and how New Jersey credits the deposit. Other examples vary site counts, permits or gaming revenue. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
     },
     "use_cases": [
       {
@@ -22123,8 +22123,8 @@
         "title": "Compare online gambling licence costs and annual fees"
       },
       {
-        "path": "regulators/tobique/",
-        "title": "Look up Tobique gaming licence holders by expiry month"
+        "path": "regulators/cga/",
+        "title": "Explore Curaçao licence entries by expiry year"
       },
       {
         "path": "records/carrer-n-v-ef16f8d7ed/",

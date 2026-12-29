@@ -21,23 +21,9 @@
       ? count + (count === 1 ? ' Dutch permission has' : ' Dutch permissions have') + ' a listed end date in ' + year + '. A provider can hold several permissions.'
       : count + (count === 1 ? ' licence entry lists' : ' licence entries list') + ' an expiry in ' + year + '. Select a bar to read another year.';
     ref('records').hidden = !count;
-    const isTobique = field.value === 'tobique';
     const profile = 'https://coolcode.ca/gamblingregulatorwatch/regulators/' + field.value + '/';
-    ref('records').textContent = isTobique ? 'Tobique expiry calendar' : 'See entries for ' + year;
-    ref('records').href = profile + (isTobique ? '#calendar-title' : '#register-year-' + year);
-    ref('months').hidden = !isTobique || !count;
-    if (isTobique) {
-      ref('month-label').textContent = 'Trace the ' + year + ' total by month';
-      const links = Object.entries(record.months).filter(([month]) => month.slice(0,4) === year)
-        .map(([month,total]) => {
-          const link = document.createElement('a');
-          link.href = profile + '#expiry-' + month;
-          const name = new Date(month + '-01T12:00:00Z').toLocaleString('en-CA',{month:'short',timeZone:'UTC'});
-          link.textContent = name + ' · ' + total;
-          return link;
-        });
-      ref('month-links').replaceChildren(...links);
-    }
+    ref('records').textContent = 'See entries for ' + year;
+    ref('records').href = profile + '#register-year-' + year;
   }
 
   function showRegister() {
@@ -65,7 +51,6 @@
     ref('source').href = record.source;
     ref('source').textContent = record.name + ' gambling register';
     const methods = {
-      tobique:'Each bar counts licence entries by the year in Tobique’s “License Expiration Date” column. A holder with two licence classes can contribute two rows.',
       cga:'Each bar counts numbered licence entries by the year in the register’s “Expires” column. Entries without a published expiry stay out of the bars.',
       ksa:'Each bar counts permission rows by the year in the register’s license_end_date field. A provider can appear in several rows.'
     };

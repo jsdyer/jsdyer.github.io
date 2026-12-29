@@ -446,7 +446,26 @@ def regulator_coverage(doc, now):
             day = dt.date.fromisoformat(check['attempted'])
             issues.append(dict(name='Curaçao certificate ' + permit, status='failed',
                                detail=f"Separate check {check['state']} on {day}. See the dated roster."))
-    return dict(retained_areas=kept, retained_checks=dates, sources=issues)
+    result = dict(retained_areas=kept, retained_checks=dates, sources=issues)
+    # A policy pause has its own history. It cannot suppress a real failure or
+    # share a current receipt with a register that is still being fetched.
+    paused = doc.get('paused_sources', {})
+    if not isinstance(paused, dict):
+        raise ValueError('Invalid regulator pause list')
+    for key, pause in sorted(paused.items()):
+        if (key not in names or not isinstance(pause, dict) or key in doc['source_checks']
+                or key in doc.get('independent_checks', {}) or any(key in doc[k] for k in fields)):
+            raise ValueError('Invalid or conflicting regulator pause')
+        since = dt.date.fromisoformat(pause['since'])
+        register = wd.timestamp(pause['register_checked_at'])
+        warnings = dt.date.fromisoformat(pause['warnings_checked_at'])
+        if (since > now.date() or register.date() > since or warnings > since
+                or register > now + dt.timedelta(minutes=5)):
+            raise ValueError('Invalid regulator pause dates')
+        result.setdefault('paused_sources', []).append(dict(
+            name=names[key], since=since.isoformat(), register_checked_at=wd.stamp(register),
+            warnings_checked_at=warnings.isoformat()))
+    return result
 
 
 def retained_checks(document, areas, now):
@@ -1109,6 +1128,7 @@ def observation_signature(row):
             **({'port_coverage':row['output']['port_coverage']} if row['output'].get('port_coverage') else {}),
             **({'retained_areas':row['output']['retained_areas']} if row['output'].get('retained_areas') else {}),
             **({'retained_checks':row['output']['retained_checks']} if row['output'].get('retained_checks') else {}),
+            **({'paused_sources':row['output']['paused_sources']} if row['output'].get('paused_sources') else {}),
             **({'blocked_retries':row['output']['blocked_retries']} if row['output'].get('blocked_retries') else {}),
             'source_status_error': row['output'].get('source_status_error'),
             'federal_export_receipt': row['output'].get('federal_export_receipt'),

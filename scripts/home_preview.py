@@ -15,7 +15,7 @@ from html import escape
 from urllib.parse import urljoin, urlsplit
 from retro_preview import extras, add_preview_controls
 from community_preview import write_community
-from import_preview_register_dates import tobique_year_split
+from import_preview_register_dates import licence_year_split
 
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
@@ -208,7 +208,7 @@ STARTING_POINTS = {
     ),
     "Behind the numbers": (
         ("importtrail", "records/hs-900580/"), ("foodlabledger", "authenticity/"),
-        ("gamblingregulatorwatch", "regulators/tobique/"), ("cancon-atlas", "mixed-decisions/"),
+        ("gamblingregulatorwatch", "regulators/aglc/"), ("cancon-atlas", "mixed-decisions/"),
         ("charityflows", "nonprofits/"), ("spectrum-explorer", "amateur-call-signs/"),
         ("ballparkdiary", "seasons/montreal-expos-1981/"), ("gridpulse", "flows/"),
     ),
@@ -353,7 +353,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
     import apod_panel
     tokens["APOD"] = apod_panel.render(json.loads((root / "data/latest.json").read_text()).get("apod", []))
-    tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
+    tokens["LICENCE_YEAR_SPLIT"] = licence_year_split(json.loads(tokens["REGISTER_DATA"])["cga"])
     tokens.update(preview_shelves.shelves(root, catalogue, tools))
     # Keep the public promises identical on the landing page and About.
     about = (root / "about/index.html").read_text(encoding="utf-8")

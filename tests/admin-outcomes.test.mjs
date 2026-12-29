@@ -129,3 +129,9 @@ test('reject malformed job evidence and surface named failed sources',()=>{
   entry.execution.failed_jobs[0].http_codes=['private text'];
   assert.throws(()=>validateReport(data),/job evidence/);
 });
+
+test('paused regulators can be found without counting a healthy collection as a failure',()=>{
+  const entry={...row,status:'checked',execution:{},output:{...row.output,paused_sources:[{name:'Tobique'}]}};
+  for(const q of ['Tobique','checks paused'])assert.deepEqual(matchingOutcomes([entry],'checked',q),[entry]);
+  assert.deepEqual(matchingOutcomes([entry],'issues','Tobique'),[]);
+});

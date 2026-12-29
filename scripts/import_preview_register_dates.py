@@ -9,7 +9,6 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
-    "tobique": ("Tobique", "licence expiry", "expiry_date"),
     "cga": ("Curaçao", "licence expiry", "expiry_date"),
     "ksa": ("Netherlands", "permission term end", "end_date"),
 }
@@ -53,14 +52,12 @@ def export(sources):
             row = next(r for r in source["licences"] if r.get(field) == last)
             data["lastExample"] = {key: row.get(key) for key in
                                    ("entity", "licence_id", "start_date", "end_date", "scope", "url")}
-        if slug == "tobique":
-            data["months"] = dict(sorted(Counter(d.isoformat()[:7] for d in dates).items()))
         if version.get("as_of"):
             result[slug]["edition"] = version["as_of"]
     return result
 
 
-def tobique_year_split(record):
+def licence_year_split(record):
     """Render the saved expiry counts for readers before the register picker starts."""
     years = sorted((int(year), int(count)) for year, count in record["years"].items())
     with_dates = sum(count for _, count in years)
