@@ -184,6 +184,10 @@ class FactPagesTest(unittest.TestCase):
         def expand(day):
             return settings["datePrefix"] + day if len(day) == 2 else day
 
+        # Mirror the toolbar unpacking, including empty first and last slots.
+        settings["dates"] = settings["dates"].split(",")
+        settings["handoffs"] = [s or None for s in settings["handoffs"].split(",")]
+        settings["subjects"] = [[int(i) for i in s.split(".")] if s else [] for s in settings["subjects"].split(",")]
         self.assertEqual(len(ids), len(settings["dates"]))
         for key, entry in zip(ids, settings["dates"]):
             day, _, probe = entry.partition("+")

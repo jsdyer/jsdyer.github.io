@@ -14,6 +14,11 @@ Use the gallery links and reduced motion. Wait for both the data and the local f
 | shuttertrip | 884 | `#shutter` | 1/60 s, January 30, 2026. Capture 808 × 505 from (38, 46). |
 | bookrace | 790 | `#race` | 250 words per minute. Capture 776 × 485 from (7, 48). |
 | postalpair | 920 | `#postgame` | Halifax, 1954. Capture 880 × 550 from (20, 49). |
+| quebec-ring | 1120 | `#scene-form` | Manicouagan, January 20 and August 16, 2022. Show both dates in true colour at the midpoint. |
+| warmer-below | 905 | `#layers` | Off Nova Scotia, 2015–2022. March and August at 100 m, 4.5°C warmer and 9.1°C cooler. |
+| mint-metals | 960 | `#compare` | Winnipeg Mint, 2024 and 2025. Check 20 and 7 kg, then 5 and 15 kg, and the 26-year strip. |
+| falling-tide | 982 | `#falls` | December 28, 2026. Saint John and Halifax, 7.329 m and 1.675 m. Include the navigation warning. |
+| same-wait | 1280 | `#between` | Philippines super visa, September 9 to December 2, 2026. Show 64, 109 and 64 days. |
 | saturday-flip | 900 | `#days` | Route 7, fall 2025. Compare weekdays with Saturdays. |
 | same-decisions | 1220 | `#contrast` | April–June 2026. Show 36 and 471 positions under 25 positive assessments each. |
 | kobo-photos | 1280 | `#photo-dates` | Glo and Clara Colour. Include the four dates and both device names. |

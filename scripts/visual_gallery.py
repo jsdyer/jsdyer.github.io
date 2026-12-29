@@ -302,6 +302,24 @@ HALIFAX_TIMES = (
     'Halifax Transit, November 2026 schedule under the '
     '<a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>.')
 FULL_NOTICES.update({
+    'quebec-ring': ('Terra MODIS true colour, January 20 and August 16, 2022. '
+                    '<a href="https://science.nasa.gov/earth/earth-observatory/a-modern-lake-in-an-ancient-crater-149414/">NASA Earth Observatory on Manicouagan</a>. '
+                    'We acknowledge the use of imagery provided by services from '
+                    '<a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA’s Global Imagery Browse Services (GIBS)</a>, '
+                    'part of NASA’s Earth Science Data and Information System (ESDIS).'),
+    'warmer-below': ('NOAA National Centers for Environmental Information, '
+                     '<a href="https://www.ncei.noaa.gov/products/world-ocean-atlas">World Ocean Atlas 2023</a>. '
+                     'March and August 2015–2022 mean temperatures for the 1° cell centred at 42.5°N, 63.5°W.'),
+    'mint-metals': ('Environment and Climate Change Canada, '
+                    '<a href="https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb">National Pollutant Release Inventory</a>, '
+                    'facility 4820, 2000–2025, checked December 8, 2026. Copper and its compounds and nickel and its compounds, '
+                    'releases to air converted from tonnes to kilograms. ' + OGL_CANADA),
+    'falling-tide': ('<a href="https://github.com/jsdyer/tide-and-dark/blob/094a48eea0539cff58db610d512bdc63845d0ed5/web/daylight.json">December 28, 2026 predictions</a>. '
+                     + FULL_NOTICES['tidedial']),
+    'same-wait': ('Immigration, Refugees and Citizenship Canada, '
+                  '<a href="https://www.canada.ca/content/dam/ircc/documents/json/data-ptime-en.json">processing time estimates</a>. '
+                  '<a href="/processinghistory/series/supervisa/PH.csv">Philippines super visa series and capture dates</a>, '
+                  'September 9, November 4 and December 2, 2026.'),
     'onemoreminute': HALIFAX_TIMES,
     'pocketfreenet': (HALIFAX_TIMES + ' Environment and Climate Change Canada, Halifax Stanfield 8202251. '
                       + OGL_CANADA + ' RPM chart adapted from '

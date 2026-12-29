@@ -211,6 +211,18 @@
       "alt": "The Tape A calendar shows two possible days after the Toronto score and the number one single are selected."
     },
     {
+      "id": "quebec-ring",
+      "group": "sky",
+      "kind": "compare",
+      "href": "/nasa/?region=eye&first=2022-01-20&second=2022-08-16#canada",
+      "image": "quebec-ring.webp",
+      "project": "NASA Overhead · Québec",
+      "title": "Why is there a ring in Québec?",
+      "description": "An asteroid left a crater. A dam joined two lakes inside it. Slide between January and August to see the same ring around René-Levasseur Island.",
+      "action": "Slide between seasons",
+      "alt": "Split satellite image of Manicouagan Reservoir in 2022. The ring looks white in January and dark against the forest in August."
+    },
+    {
       "id": "samesky",
       "group": "sky",
       "kind": "compare",
@@ -499,6 +511,30 @@
       "alt": "The example switches from blue to green at month 24 when changing lenders saves $1,045.12."
     },
     {
+      "id": "mint-metals",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/pollutantledger/?pair=mint&from=2024&to=2025#compare",
+      "image": "mint-metals.webp",
+      "project": "Pollutant Ledger · Winnipeg",
+      "title": "Which metal did the Winnipeg Mint release more of?",
+      "description": "Compare reported releases to air, including compounds. Nickel topped copper in just three of the 26 years with both figures. Pick a year to see the amounts.",
+      "action": "Compare the metals",
+      "alt": "The Mint reported copper and its compounds falling from 20 to 5 kg and nickel and its compounds rising from 7 to 15 kg between 2024 and 2025."
+    },
+    {
+      "id": "same-wait",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/processinghistory/?program=supervisa&country=PH&start=2026-09-09&end=2026-12-02#between",
+      "image": "same-wait.webp",
+      "project": "IRCC Processing Time History · Philippines",
+      "title": "How did a 64-day estimate get back to 64 days?",
+      "description": "IRCC showed 64 days for a super visa from the Philippines in September and December 2026. In November it showed 109. Tap a date to check the saved estimate.",
+      "action": "See the dates in between",
+      "alt": "Three IRCC estimates for a super visa from the Philippines in 2026. September 9 and December 2 show 64 days. November 4 shows 109 days."
+    },
+    {
       "id": "alberta-rate",
       "group": "public-records",
       "kind": "compare",
@@ -713,6 +749,30 @@
       "description": "Look for the one March survey in six when a dozen large eggs cost less in Iqaluit than the Nunavut figure. Then try another food.",
       "action": "Compare grocery prices",
       "alt": "Paired bars show $4.12 in Iqaluit and $4.20 for Nunavut in March 2017. The Iqaluit bar is longer in the other five surveys."
+    },
+    {
+      "id": "warmer-below",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/oceanobservatory/?layers=scotia&below=100&months=3-8&period=B5C2#layers",
+      "image": "warmer-below.webp",
+      "project": "Ocean Observatory · Nova Scotia",
+      "title": "Is it warmer 100 metres down?",
+      "description": "Off Nova Scotia it was 4.5°C warmer down there in March and 9.1°C cooler in August. Compare NOAA’s 2015–2022 monthly averages, then try the Arctic.",
+      "action": "Change the depth",
+      "alt": "March and August averages for one ocean cell off Nova Scotia. Water at 100 m is warmer than the surface in March and cooler in August."
+    },
+    {
+      "id": "falling-tide",
+      "group": "coasts",
+      "kind": "compare",
+      "href": "/tide-and-dark/?falls=saint-john,halifax&high=2026-12-28#falls",
+      "image": "falling-tide.webp",
+      "project": "Tide & Dark · Atlantic Canada",
+      "title": "How much farther does the tide fall in Saint John?",
+      "description": "On December 28, 2026, the biggest predicted drop from high tide to the next low was 7.329 m in Saint John and 1.675 m in Halifax. Try two West Coast stations.",
+      "action": "Compare the tide marks",
+      "alt": "Two tide gauges on the same scale. The predicted fall in Saint John exceeds Halifax’s by 5.654 m on December 28, 2026."
     },
     {
       "id": "squid-lobster",

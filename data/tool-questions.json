@@ -11,6 +11,11 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "drawledger": "processinghistory",
+    "lightkeeper": "tide-and-dark",
+    "airpair": "pollutantledger",
+    "buoybench": "oceanobservatory",
+    "otherworldnames": "nasa",
     "campusshift": "tuitiontrail",
     "contractpatterns": "bidwindow",
     "inflation-basket": "pantryprices/history",
@@ -65,6 +70,8 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "oceanobservatory": {"question": "Is it warmer 100 metres down?", "path": "?layers=scotia&below=100&months=3-8&period=B5C2#layers"},
+    "nasa": {"question": "Why is there a ring in Québec?", "path": "?region=eye&first=2022-01-20&second=2022-08-16#canada"},
     "bidwindow": {"question": "How long do bidders get?", "path": "long-deadlines/"},
     "pantryprices/history": {"question": "Eggs or butter, which cost more in 1950?"},
     "tuitiontrail": {"question": "Which has lower tuition, BC or New Brunswick?"},
@@ -127,7 +134,7 @@
     "internetbills": {"question": "Is that $5 phone a good deal?", "path": "plancost/phone-deal/"},
     "webhistory": {"question": "How slow is the web on dial-up?"},
     "halifaxtimelens": {"question": "What came before Cogswell Interchange?", "path": "cogswell.html"},
-    "tide-and-dark": {"question": "When is low tide near sunset?"},
+    "tide-and-dark": {"question": "How far does the tide fall in Saint John?", "path": "?falls=saint-john,halifax&high=2026-12-28#falls"},
     "fxreceipt": {"question": "What is US$100 in Canadian dollars?", "path": "usd-to-cad/"},
     "datasetdiff": {"question": "Which bike rack changed status?", "path": "?example=bike-racks"},
     "transitreceipt": {"question": "Was VIA Rail on time?", "path": "via/"},
@@ -135,7 +142,7 @@
     "packet-detour": {"question": "Could that reply be from Japan?", "path": "#distance"},
     "patchsignal": {"question": "Which Canadian notices cite your CVE?"},
     "riverpulse": {"question": "How fast can a river rise?"},
-    "processinghistory": {"question": "How did visa waits from India change?", "path": "visitor-visa-india/"},
+    "processinghistory": {"question": "What happened between two 64-day visa estimates?", "path": "?program=supervisa&country=PH&start=2026-09-09&end=2026-12-02#between"},
     "headerautopsy": {"question": "What do these HTTP headers mean?"},
     "housing-pulse": {"question": "How do rents compare by city?"},
     "importtrail": {"question": "Which green coffee importers appear on both lists for Brazil?", "path": "records/hs-090111/?from=2023&to=2024&origin=Brazil#compare"},
@@ -207,7 +214,7 @@
     "movebench": {"question": "What salary covers a move?"},
     "rentaldesk": {"question": "How do deposits vary by province?"},
     "plantatlas": {"question": "Will your seeds mature before frost?", "path": "#seed"},
-    "pollutantledger": {"question": "What did sites near you release?"},
+    "pollutantledger": {"question": "Did the Mint release more copper or nickel to air?", "path": "?pair=mint&from=2024&to=2025#compare"},
     "expensereceipt": {"question": "What’s the federal hotel rate here?", "path": "#hotels"},
     "depotfinder": {"question": "Where can you recycle a PC?"},
     "streaminghistory": {"question": "When did Canada get Spotify?", "path": "#event=spotify-canada"}

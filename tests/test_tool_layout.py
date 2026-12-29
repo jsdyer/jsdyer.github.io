@@ -119,6 +119,11 @@ class SharedLayout(unittest.TestCase):
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
             destinations[key] = "/" + target + "/" + path
+        self.assertEqual(destinations["otherworldnames"], "/nasa/?region=eye&first=2022-01-20&second=2022-08-16#canada")
+        self.assertEqual(destinations["buoybench"], "/oceanobservatory/?layers=scotia&below=100&months=3-8&period=B5C2#layers")
+        self.assertEqual(destinations["airpair"], "/pollutantledger/?pair=mint&from=2024&to=2025#compare")
+        self.assertEqual(destinations["lightkeeper"], "/tide-and-dark/?falls=saint-john,halifax&high=2026-12-28#falls")
+        self.assertEqual(destinations["drawledger"], "/processinghistory/?program=supervisa&country=PH&start=2026-09-09&end=2026-12-02#between")
         self.assertEqual(destinations["mainstreetcensus"], "/businessbench/rent-and-profit/")
         self.assertEqual(destinations["contractpatterns"], "/bidwindow/long-deadlines/")
         self.assertEqual(destinations["inflation-basket"], "/pantryprices/history/")

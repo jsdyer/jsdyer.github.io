@@ -93,7 +93,7 @@
     afterResult(holder);
   }
   // Only the landing page represents the whole tool. A record can have its own dates.
-  const dated = settings.dates[toolIndex];
+  const dated = settings.dates.split(',')[toolIndex];
   if (isTool && heading && dated && atRoot) {
     const [day, source] = dated.split('+');
     const pretty = value => {
@@ -181,9 +181,9 @@
     const bottom = panel('cc-links');
     nav = element('nav');
     nav.setAttribute('aria-label', 'Around CoolCode');
-    const example = settings.handoffs?.[toolIndex];
+    const example = settings.handoffs.split(',')[toolIndex];
     if (example) nav.append(link({label:'Try two tools together →', href:'/connections/#pass-' + example}));
-    for (const index of settings.subjects[toolIndex] || []) {
+    for (const index of settings.subjects.split(',')[toolIndex]?.split('.').filter(Boolean) || []) {
       const slug = Object.keys(groups)[index];
       nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));
     }

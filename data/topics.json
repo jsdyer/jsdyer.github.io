@@ -1746,6 +1746,13 @@
       },
       {
         "tool": "processinghistory",
+        "selection": "?program=supervisa&country=PH&start=2026-09-09&end=2026-12-02#between",
+        "label": "How did a 64-day estimate get back to 64 days?",
+        "help": "IRCC showed 64 days for a super visa from the Philippines in September and December 2026. In November it showed 109. Tap a date to check the saved estimate.",
+        "preview": "same-wait"
+      },
+      {
+        "tool": "processinghistory",
         "field_note": {
           "slug": "ircc-processing-times-by-country",
           "label": "Compare four estimates for any of 212 application locations"
@@ -2444,6 +2451,13 @@
       },
       {
         "tool": "oceanobservatory",
+        "selection": "?layers=scotia&below=100&months=3-8&period=B5C2#layers",
+        "label": "Is it warmer 100 metres down?",
+        "help": "Off Nova Scotia it was 4.5°C warmer down there in March and 9.1°C cooler in August. Compare NOAA’s 2015–2022 monthly averages, then try the Arctic.",
+        "preview": "warmer-below"
+      },
+      {
+        "tool": "oceanobservatory",
         "label": "When did oxygen peak at Endeavour South?",
         "help": "Compare the highest and lowest readings on May 1, 2026. Switch to dots alone to see the spacing between the 36 observations.",
         "preview": "oceanobservatory"
@@ -2741,6 +2755,13 @@
       },
       {
         "tool": "nasa",
+        "selection": "?region=eye&first=2022-01-20&second=2022-08-16#canada",
+        "label": "Why is there a ring in Québec?",
+        "help": "An asteroid left a crater. A dam joined two lakes inside it. Slide between January and August to see the same ring around René-Levasseur Island.",
+        "preview": "quebec-ring"
+      },
+      {
+        "tool": "nasa",
         "label": "How close are this week’s asteroid flybys?",
         "help": "Use the Moon as a ruler. One lunar distance is roughly 384,400 km. Open an earlier capture to see another week."
       },
@@ -2925,6 +2946,13 @@
         "label": "How does air quality vary across Metro Vancouver?",
         "help": "Check AQHI for northwest and southeast Metro Vancouver. Look at when each place reported and compare the hourly forecasts separately from the observations.",
         "selection": "#aqhi=JBRIK,JAZBU"
+      },
+      {
+        "tool": "pollutantledger",
+        "selection": "?pair=mint&from=2024&to=2025#compare",
+        "label": "Which metal did the Winnipeg Mint release more of?",
+        "help": "Compare reported releases to air, including compounds. Nickel topped copper in just three of the 26 years with both figures. Pick a year to see the amounts.",
+        "preview": "mint-metals"
       },
       {
         "tool": "pollutantledger",
@@ -4184,6 +4212,13 @@
     "title": "A day on the coast",
     "intro": "Choose a coastal location and compare light, tide, buoy reports, ships and marine life. Check the observation times before comparing two views.",
     "tasks": [
+      {
+        "tool": "tide-and-dark",
+        "selection": "?falls=saint-john,halifax&high=2026-12-28#falls",
+        "label": "How much farther does the tide fall in Saint John?",
+        "help": "On December 28, 2026, the biggest predicted drop from high tide to the next low was 7.329 m in Saint John and 1.675 m in Halifax. Try two West Coast stations.",
+        "preview": "falling-tide"
+      },
       {
         "tool": "tide-and-dark",
         "label": "When does low tide overlap with daylight?",

@@ -185,11 +185,10 @@ def write_layout(stage, root, tools):
                 questions.setdefault(tool, []).append([row["permalink"], row["prompt"], row["fact"]])
             if tool in ids and row["topicSlug"] in groups:
                 subjects.setdefault(ids.index(tool), set()).add(list(groups).index(row["topicSlug"]))
-    # Use the same sorted browser IDs for every lookup. Empty slots compress
-    # better than repeating numeric keys as the catalogue grows.
-    # Give every tool a list, including those with no matching topics.
-    # Repeated [] entries keep the offline discovery bundle smaller than nulls.
-    settings["subjects"] = [sorted(subjects.get(i, ())) for i in range(len(ids))]
+    # One comma-delimited slot per browser ID, including empty ones.
+    # Topic indices are integers, dates use digits and -/+, and handoffs
+    # are validated slugs. Never put display text in these fields.
+    settings["subjects"] = ",".join(".".join(map(str, sorted(subjects.get(i, ())))) for i in range(len(ids)))
     stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
                for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
     changes = update_display.load_changes(root)
@@ -241,8 +240,10 @@ def write_layout(stage, root, tools):
         for side in ('from_id', 'to_id'):
             if row[side] not in EDITORIAL:
                 handoffs.setdefault(ids.index(row[side]), row['id'])
-    settings["handoffs"] = [handoffs.get(i) for i in range(len(ids))]
-    settings["dates"] = [packed_date(by_id[key]) for key in ids]
+    if any("," in value for value in handoffs.values()):
+        raise ValueError("Invalid handoff slug")
+    settings["handoffs"] = ",".join(handoffs.get(i, "") for i in range(len(ids)))
+    settings["dates"] = ",".join(packed_date(by_id[key]) for key in ids)
     # Send only the current tool's examples. Never include visitor input in the URL.
     examples = stage / "assets/examples"
     examples.mkdir(exist_ok=True)
