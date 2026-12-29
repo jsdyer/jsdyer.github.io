@@ -161,6 +161,8 @@ the picker, including static links for visitors without JavaScript.
 
 The weekly catalogue link audit runs `python3 scripts/audit_links.py` independently of the offline build. Its `link-audit.json` report includes a result for each registered child sitemap. Open a failed map’s samples to identify redirects, missing pages or mismatched canonical links.
 
+GitHub source links share a limit of four request starts per second. A 429 pauses those checks until the requested retry time, with a one-minute default. The audit retries each link at most once and allows two minutes of shared pauses. A longer wait leaves affected links visibly deferred in the report. Public tool and canonical checks run independently of this limit.
+
 For a project with `project_sitemap: true`, publish a standard XML URL set at the project’s `sitemap.xml`. Include its home, each registered example and any other public pages within that project. Use distinct absolute CoolCode URLs with directory paths or HTML filenames. The audit rejects redirected maps, files over 50 MiB and sets over 50,000 entries. It checks the home and the first and last child in URL order against their HTML canonical links. The catalogue also checks every registered example and reuses those results.
 
 If all records share one directory page and open as interactive selections, set `single_page: true` inside `result_directory`. The audit requires the project home, that directory and any registered examples. It checks every canonical and flags unexpected pages. Remove the flag when separate record pages become available. For multiple collections such as Law Delta, register additional top-level directories in `additional_paths`.

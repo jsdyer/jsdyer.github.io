@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Report catalogue destination/source availability separately from publication."""
 from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from http.client import HTTPException
 import json
 from pathlib import Path
 import sys
 import time
+from threading import Lock
+from urllib.parse import urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -28,8 +31,53 @@ class PageHead(HTMLParser):
             self.canonicals.append(attributes.get("href"))
 
 
+class SourcePace:
+    """Pace public GitHub page checks across the four audit threads."""
+    def __init__(self):
+        self.lock = Lock()
+        self.next_start = 0
+        self.remaining = 120
+
+    def ready(self):
+        while True:
+            with self.lock:
+                if self.next_start is None:
+                    return False
+                now = time.monotonic()
+                delay = self.next_start - now
+                if delay <= 0:
+                    self.next_start = now + 0.25
+                    return True
+            time.sleep(delay)
+
+    def limited(self, headers):
+        after = (headers or {}).get("Retry-After", "60").strip()
+        try:
+            seconds = int(after) if after.isdecimal() else parsedate_to_datetime(after).timestamp() - time.time()
+        except (TypeError, ValueError, OverflowError):
+            seconds = 60
+        with self.lock:
+            if self.next_start is None:
+                return
+            now = time.monotonic()
+            until = now + min(max(5, seconds), 121)
+            extra = max(0, until - max(now, self.next_start))
+            if extra > self.remaining:
+                # Retain a failure for every deferred link in the report.
+                self.next_start = None
+                return
+            self.remaining -= extra
+            self.next_start = max(self.next_start, until)
+
+
+sources = SourcePace()
+
+
 def check(url, check_canonical=False):
+    github = urlsplit(url).hostname == 'github.com'
     for attempt in range(2):
+        if github and not sources.ready():
+            return {"url": url, "ok": False, "error": "GitHub HTTP 429, further checks deferred"}
         try:
             request = Request(url, headers={"User-Agent": "CoolCode catalogue link audit/1.0",
                                             "Accept-Encoding": "gzip"})
@@ -48,6 +96,11 @@ def check(url, check_canonical=False):
             return {"url": url, "ok": False, "error": str(exc)}
         except (HTTPError, HTTPException, URLError, TimeoutError, OSError) as exc:
             error = str(exc)
+            if isinstance(exc, HTTPError):
+                exc.close()
+                if github and exc.code == 429:
+                    sources.limited(exc.headers)
+                    continue
             if attempt == 0:
                 time.sleep(1)
     return {"url": url, "ok": False, "error": error}
