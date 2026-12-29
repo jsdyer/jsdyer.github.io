@@ -63,19 +63,19 @@ class GitHubReadsTests(unittest.TestCase):
         self.assertEqual(self.tool['readme']['note'], 'Updated.')
 
     def test_failure_stays_visible_and_the_next_pool_observes_the_pause(self):
-        with patch('sync_guides.urlopen', side_effect=[self.error(502), self.error(504)]) as fetch:
+        with patch('sync_guides.urlopen', side_effect=[self.error(502), self.error(503), self.error(504)]) as fetch:
             self.assertIn('504', import_notes([self.tool], github=self.github)[0])
-        self.assertEqual((fetch.call_count, self.clock), (2, 105))
+        self.assertEqual((fetch.call_count, self.clock), (3, 125))
         self.assertEqual(self.tool['readme']['note'], 'Old.')
-        self.assertEqual(self.github.read(lambda _: self.clock, self.tool), 110)
+        self.assertEqual(self.github.read(lambda _: self.clock, self.tool), 145)
 
     def test_unavailable_host_stops_within_one_budget_but_local_guides_still_load(self):
         fetch = Mock()
-        with patch('sync_guides.urlopen', side_effect=[self.error(503) for _ in range(7)]) as remote:
+        with patch('sync_guides.urlopen', side_effect=[self.error(503) for _ in range(9)]) as remote:
             for _ in range(4):
                 self.assertTrue(import_notes([self.tool], github=self.github))
-            self.assertEqual(remote.call_count, 7)
-        self.assertEqual(self.clock, 130)
+            self.assertEqual(remote.call_count, 9)
+        self.assertEqual(self.clock, 215)
         with self.assertRaises(OSError):
             self.github.read(fetch)
         fetch.assert_not_called()
@@ -87,9 +87,16 @@ class GitHubReadsTests(unittest.TestCase):
 
     def test_no_retry_of_permanent_errors_invalid_guide_or_long_retry_after(self):
         for failure in (self.error(403), self.error(404), self.error(429),
-                        BytesIO(b'invalid'), self.error(503, 'Thu, 01 Jan 1970 00:01:00 GMT')):
+                        BytesIO(b'invalid'), self.error(503, 'Thu, 01 Jan 1970 00:03:00 GMT')):
             with patch('sync_guides.urlopen', side_effect=[failure]) as remote:
                 self.assertTrue(import_notes([self.tool], github=self.github))
                 self.assertEqual(remote.call_count, 1)
                 self.assertEqual(self.tool['readme']['note'], 'Old.')
-        self.assertEqual((self.clock, self.github.retries), (100, 0))
+        self.assertEqual((self.clock, self.github.retries), (100.5, 0))
+
+
+    def test_two_transient_failures_and_a_successful_manifest_share_the_budget(self):
+        fetch = Mock(side_effect=[self.error(503), self.error(503), 'guide', 'manifest'])
+        self.assertEqual(self.github.read(fetch), 'guide')
+        self.assertEqual(self.github.read(fetch), 'manifest')
+        self.assertEqual((self.clock, self.github.retries), (125.125, 2))

@@ -24,22 +24,26 @@ END = "<!-- /coolcode:guide -->"
 
 
 class GitHubReads:
-    """Share a 30-second pause budget across the guide and manifest pools."""
+    """Share a two-minute pause budget across the guide and manifest pools."""
     def __init__(self):
         self.lock = Lock()
         self.resume = 0
-        self.remaining = 30
+        self.remaining = 120
+        self.next_start = 0
         self.retries = 0
 
     def read(self, fetch, *args):
-        for attempt in range(2):
+        for attempt in range(3):
             while True:
                 with self.lock:
                     if self.resume is None:
                         raise OSError("Deferred after repeated GitHub errors or a long Retry-After")
-                    wait = self.resume - time.monotonic()
+                    now = time.monotonic()
+                    wait = max(self.resume, self.next_start) - now
                     if wait <= 0:
-                        self.retries += attempt
+                        # Space starts even when a shared pause releases the pool.
+                        self.next_start = now + 0.125
+                        self.retries += int(attempt > 0)
                         break
                 time.sleep(wait)
             try:
@@ -50,7 +54,7 @@ class GitHubReads:
                     raise
                 after = (exc.headers or {}).get("Retry-After", "0").strip()
                 try:
-                    delay = min(31, int(after)) if after.isdecimal() else parsedate_to_datetime(after).timestamp() - time.time()
+                    delay = min(121, int(after)) if after.isdecimal() else parsedate_to_datetime(after).timestamp() - time.time()
                 except (ValueError, TypeError, OverflowError):
                     delay = float("inf")
                 with self.lock:
@@ -59,14 +63,14 @@ class GitHubReads:
                     now = time.monotonic()
                     # Concurrent errors extend the same pause instead of adding
                     # a separate sleep for each of hundreds of pending files.
-                    target = now + max(5, delay)
+                    target = now + max(20 if attempt else 5, delay)
                     extra = max(0, target - max(self.resume, now))
                     if extra > self.remaining:
                         self.resume = None
                         raise
                     self.remaining -= extra
                     self.resume = max(self.resume, target)
-                if attempt:
+                if attempt == 2:
                     raise
 
 
