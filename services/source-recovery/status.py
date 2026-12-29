@@ -13,7 +13,7 @@ from adapter import REASONS
 ROOT = Path('/var/lib')
 UTC = dt.timezone.utc
 NAMES = ('bikecounts', 'langleychanges', 'recallradar', 'carecompass', 'schoolcompass',
-         'gamblingregulatorwatch', 'abusepulse')
+         'gamblingregulatorwatch', 'abusepulse', 'beachsheet', 'bidwindow', 'documenttrail', 'waitatlas')
 GATES = ('attempted', 'not_selected', 'cooldown')
 RESULTS = ('collected', 'unavailable_or_changed', 'incomplete')
 STATES = ('requested', 'busy', 'disabled', 'pending_or_unknown', 'rate_limited', 'authentication_failed',
@@ -66,6 +66,7 @@ def show(unit):
 
 
 def report(root, now, inspect=show):
+    print("Collector ·", len(NAMES), "projects · public summary v1")
     trouble = False
     for name in ('coolcode-watchdog', 'coolcode-source-checks', 'coolcode-source-send'):
         if name != 'coolcode-source-send':
@@ -99,6 +100,11 @@ def report(root, now, inspect=show):
     if now - finished > dt.timedelta(hours=14):
         trouble = True
         print('Last pass is over 14 hours old. Inspect the source-checks journal.')
+    summary = read(root/'coolcode-source-send'/'last-summary.json')
+    if instant(summary.get('finished')) == finished and summary.get('status') in ('requested', 'pending_or_unknown'):
+        print('Public summary ·', summary['status'])
+    else:
+        print('No public summary recorded yet for this pass.')
     sent = read(root/'coolcode-source-send'/'dispatches.json')
     for name in NAMES:
         row = rows.get(name)

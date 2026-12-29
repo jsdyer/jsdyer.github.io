@@ -1,19 +1,37 @@
 {
   "abusepulse": {
     "files": {
-      "scripts/check_source.py": "0fb3779706c53931f88e23cc331b8dcb3b2141c345f7d40886e6d9c0b05e2407",
+      "scripts/check_source.py": "b66c62e578e4f84805918dd6aec4a215b1b50be5cb1ba27cff632b0090976625",
       "scripts/vps_recovery.py": "08ec6c369301e4140f1a0d2d58548600320da90ad4b825cc7f34cb762e4ddc79"
     },
-    "revision": "c291919b52de4cc88f07888106cbd2653af02c73"
+    "revision": "70046ac4420c4dd9834ba953b8898026165f905a"
+  },
+  "beachsheet": {
+    "files": {
+      "metro-sites.json": "13183afef748e43abaaed3d8612fd3f49a34cd504072678eadc71ccac45e0fc8",
+      "scripts/acquire.py": "a471fefb119947309acc750ea34120ebb0496b5329c6ef5ad1835cd94d9670d6",
+      "scripts/metro.py": "0bb2fce9405b6420c072d69b9c1eaa20db8445900b27347270016a4de053baa3",
+      "scripts/refresh.py": "db00aed30310ae39b7a7511408fb0681c7533f1d8ceae3e2add91da7fc6dc72a",
+      "scripts/sources.py": "6a3dd21aebe4daa445e2cbf99230fcb1b329f8589d1658e02de89f54dbf54602",
+      "scripts/vps_recovery.py": "383ef71880ca7010c657e58564830e6323fce1f73aecacb858b0c2721b0c293e"
+    },
+    "revision": "151a5e3dc24caa0238a69ace30a3e0122f1eb2d8"
+  },
+  "bidwindow": {
+    "files": {
+      "scripts/challenges.py": "aecbece46caad0890ae5776f8306b3d981ca07e08f8c84ad52ff0382109ea94a",
+      "scripts/vps_recovery.py": "a8341bee081ab69ef9935284dd1be4621ebe4bbdf7a14509f6b3711ddd114e72"
+    },
+    "revision": "a5a7942b29aa78c30cc049454e28a6784da88689"
   },
   "bikecounts": {
     "files": {
-      "scripts/bridge_weather.py": "7ff0a6f4ea557f76c2cf0b181f2a95ceb34d8811d859851c54d1ccbe868dda0a",
-      "scripts/network.py": "0d0d4895fb9e730a84e5c160c543334146ea14f80e3fa07de365948c8016a09d",
-      "scripts/refresh.py": "2f8c7670238b61e035f0e525174625443c3456ed8e74dd846bf9f103c2d88aaf",
-      "scripts/vps_recovery.py": "4f87e26d53e28e563a724675ade3d870edcd4187c7f690887e5b956b29a4d0ee"
+      "scripts/bridge_weather.py": "f0b14f2c0159e6b1d5568f2fb50887e999f353e80e9d333cb25f53f930ca1bf3",
+      "scripts/network.py": "180233d54e95dcf07a82328e54de2bb960d938a8df9164c1135b6926897bae0c",
+      "scripts/refresh.py": "ae2b494f2ebc874a490812070b5d04f361e62b03053277610dacc318cd9a0acc",
+      "scripts/vps_recovery.py": "5e095224dd32bd37e52779e470c0205596408528c72d2fc99b8ba27d17bfa949"
     },
-    "revision": "5bcdad2e90eda7ed6bbce5cb97e5e9b8fd1cc504"
+    "revision": "e1bea5245f5ea12dcd3ec98e4049b7131314f1e6"
   },
   "carecompass": {
     "files": {
@@ -31,13 +49,22 @@
     },
     "revision": "cc9b9aafcc5ffeef4bb1fc569f0cd0b5735b458c"
   },
+  "documenttrail": {
+    "files": {
+      "scripts/vps_recovery.py": "7432760cec2784d3d73cd1563c92c278339fbaceadaf355082cb80807bd7590e"
+    },
+    "revision": "4f949760acf2d4e9f30ff3fc50e57a3a1f126083"
+  },
   "gamblingregulatorwatch": {
     "files": {
       "collectors/acma.py": "410e19b89bc777c0f1c05e3db67aff38e27276a6912630242eac86a86cbc4cd4",
       "collectors/cga.py": "8f77808d452b55233b113aa2825e780e3c09ba9810608b8074751f39931b65e1",
-      "scripts/vps_recovery.py": "45e2f4fa5edb965f3a7e07353e5cb90582f93fac02af332b5e0efabcaec31790"
+      "collectors/ksa-reviewed.json": "82309fdd9ee110c80ea26463cb5ec1bb72fcd991f0f15981d1a44890a1fceef1",
+      "collectors/ksa.py": "41adf07f7e387e346cfb3b17dce2ae018ff4428a39331ce62574489534704546",
+      "collectors/public_register_io.py": "3b9b401a1f33784a59c384562f48fa04456bb3d85575fb474b5a912ef72fce8a",
+      "scripts/vps_recovery.py": "7ea44191ee359bf0f6608a8bd20ad64e89b71db5622a3581d6a1f34ba66add99"
     },
-    "revision": "abe1757e0355944aa06476723fff4146f6b21790"
+    "revision": "417b29f73284cc3d628029731db74d5f8323bbb1"
   },
   "langleychanges": {
     "files": {
@@ -58,5 +85,12 @@
       "scripts/vps_recovery.py": "0c6eac65f46eae0c7a0089a03b26bf2aa5a32054e8727a3642e38330e2389aff"
     },
     "revision": "7e0bef0c3e629398ed5a4f92df842b936882be76"
+  },
+  "waitatlas": {
+    "files": {
+      "scripts/provinces.py": "224355199e6319dd5e113a5372c567a77d4b48d66dc821bc77bd516cc7aaf4df",
+      "scripts/vps_recovery.py": "778a68548452a1f06d7fbccbac41720635439e0a1296cc248ecadf935921f898"
+    },
+    "revision": "eb55355f781094476120ec543b9054a5d36f0b29"
   }
 }

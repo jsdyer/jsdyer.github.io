@@ -1,0 +1,32 @@
+name: Public source check results
+run-name: Source pass v1 ${{ inputs.results }}
+on:
+  workflow_dispatch:
+    inputs:
+      results:
+        description: Eleven public status codes in the reviewed v1 project order
+        required: true
+        type: string
+permissions: {}
+jobs:
+  record:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'jsdyer-coolcode-watchdog[bot]' &&
+      github.triggering_actor == 'jsdyer-coolcode-watchdog[bot]' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validate the public status codes
+        env:
+          RESULTS: ${{ inputs.results }}
+        run: |
+          python3 - <<'PY'
+          import os
+          allowed = set("skip wait sent busy disabled unsent denied limited timeout review unavailable unknown".split())
+          fields = os.environ['RESULTS'].split(' ')
+          if len(fields) != 11 or set(fields) - allowed:
+              raise SystemExit("Invalid source summary")
+          print("Received eleven public source results.")
+          PY

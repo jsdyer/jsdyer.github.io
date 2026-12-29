@@ -21,8 +21,8 @@ trap 'if [[ "$(readlink /opt/coolcode-source-checks || true)" != "$dest" ]]; the
 install -m 0644 recovery.py status.py adapter.py probe.sh manifest.json ../refresh-watchdog/watchdog.py "$dest/"
 "$python" -I -B stage.py "$dest/tools"
 "$python" -m venv "$dest/venv"
-"$dest/venv/bin/python" -I -m pip install --disable-pip-version-check --only-binary=:all: -r ../refresh-watchdog/requirements.txt openpyxl==3.1.5 defusedxml==0.7.1
-"$dest/venv/bin/python" -I -B -c 'import croniter,jwt,openpyxl'
+"$dest/venv/bin/python" -I -m pip install --disable-pip-version-check --only-binary=:all: -r ../refresh-watchdog/requirements.txt openpyxl==3.1.5 defusedxml==0.7.1 lxml==6.1.1
+"$dest/venv/bin/python" -I -B -c 'import croniter,jwt,openpyxl,defusedxml,lxml.etree'
 if [[ ${1:-} == --check-only ]]; then
   shift
   bash "$dest/probe.sh" "$@"

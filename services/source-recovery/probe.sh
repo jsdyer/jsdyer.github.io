@@ -9,5 +9,5 @@ exec systemd-run --wait --pipe --collect \
   -p ProtectSystem=strict -p ProtectHome=yes -p ProtectKernelTunables=yes \
   -p ProtectKernelModules=yes -p ProtectControlGroups=yes -p RestrictSUIDSGID=yes \
   -p LockPersonality=yes -p 'RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6' \
-  -p MemoryMax=768M -p TasksMax=16 -p UMask=0077 -p RuntimeMaxSec=31min \
+  -p MemoryMax=768M -p TasksMax=16 -p UMask=0077 -p RuntimeMaxSec=45min \
   "$root/venv/bin/python" -I -B "$root/recovery.py" probe "$@"

@@ -49,7 +49,7 @@ test('bounded unauthenticated requests distinguish unavailable receivers from a 
   assert.equal(peak,3);
   assert.deepEqual(rows.map(r=>r.repo),receivers);
   assert.equal(rows.filter(r=>r.state==='unavailable').length,3);
-  assert.equal(rows.filter(r=>r.state==='quiet').length,3);
+  assert.equal(rows.filter(r=>r.state==='quiet').length,receivers.length-4);
   assert.equal(rows.find(r=>r.repo===repo).state,'passed');
   assert.equal(calls.length,receivers.length);
   for (const {u,options} of calls) {
@@ -72,4 +72,36 @@ test('locking or changing history stops the remaining requests',async()=>{
     return Response.json(empty);
   }),{name:'AbortError'});
   assert.equal(requests,1);
+});
+
+import {verifyPass, sourcePasses, passOrder} from '../admin/source-history.mjs';
+const pass={...run,run_attempt:1,repository:{full_name:'jsdyer/jsdyer.github.io'},
+  path:'.github/workflows/source-pass.yml',
+  display_title:'Source pass v1 denied wait skip timeout sent review unavailable skip busy disabled limited'};
+
+test('a source report is distinct from its receiver workflow',async()=>{
+  assert.deepEqual(passOrder,receivers);
+  const result=verifyPass(pass);
+  assert.equal(result.states.abusepulse,'Source denied access');
+  assert.equal(result.states.carecompass,'Submitted to GitHub');
+  assert.equal(result.states.waitatlas,'Source rate limit');
+  assert.equal(result.sent,1);
+  assert.equal(result.selected,9);
+  assert.equal(result.waiting,1);
+  for(const changes of [{actor:{}},{repository:{}},{path:run.path},{run_attempt:2},{status:'running'},
+      {head_branch:'other'},{conclusion:'failure'},{display_title:pass.display_title+' skip'},
+      {display_title:pass.display_title.replace('wait','constructor')}]){
+    assert.throws(()=>verifyPass({...pass,...changes}));
+  }
+  const signal=new AbortController().signal;
+  const rows=await sourcePasses(signal,async(url,opts)=>{
+    assert.equal(opts.credentials,'omit');
+    assert.equal(opts.headers,undefined);
+    assert.equal(opts.redirect,'error');
+    assert.match(url,/source-pass\.yml/);
+    return Response.json({total_count:1,workflow_runs:[pass]});
+  });
+  assert.deepEqual(rows,[result]);
+  assert.deepEqual(await sourcePasses(signal,async()=>Response.json(empty)),[]);
+  assert.equal(await sourcePasses(signal,async()=>new Response(null,{status:429})),null);
 });

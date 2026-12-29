@@ -17,6 +17,10 @@ AT = recovery.wd.timestamp(STAMP)
 class SourcePolicyTests(unittest.TestCase):
     def test_each_backup_has_a_matching_target_and_specific_trigger(self):
         triggers = {
+            'beachsheet': {'retained_areas': ['Metro Vancouver']},
+            'bidwindow': {'checks': [{'label': 'Procurement tribunal publications checked', 'status': 'stale'}]},
+            'documenttrail': {'crtc_blocked': ['wireless-code']},
+            'waitatlas': {'retained_areas': ['Québec']},
             'bikecounts': {'retained_areas': ['Vancouver']},
             'carecompass': {'retained_areas': ['Yukon']},
             'schoolcompass': {'retained_areas': ['Alberta schools']},
@@ -50,3 +54,23 @@ class SourcePolicyTests(unittest.TestCase):
                     recovery.allowed(report, AT + timedelta(hours=6, seconds=1))
                 latest['status'] = 'queued'
                 self.assertEqual(recovery.allowed(report, AT), [])
+
+    def test_crtc_failure_after_previous_confirmation(self):
+        execution = dict(state='active', latest=dict(at=STAMP, conclusion='failure', status='completed'),
+                         failed_steps=['Check the official CRTC report'])
+        check = dict(label='Official CRTC report checked', status='fresh', timestamp=STAMP)
+        row = dict(repo='jsdyer/abusepulse', workflow='refresh.yml', execution=execution, output=dict(checks=[check]))
+        report = dict(checked_at=STAMP, rows=[row])
+        self.assertEqual(recovery.allowed(report, AT), [])
+        check['timestamp'] = recovery.wd.stamp(AT - timedelta(days=1))
+        self.assertEqual(recovery.allowed(report, AT), ['abusepulse'])
+        execution['failed_steps'] = ['Invalid checkout']
+        self.assertEqual(recovery.allowed(report, AT), [])
+
+    def test_only_targeted_retained_sources(self):
+        def allowed(name, out):
+            row = dict(repo='jsdyer/'+name,workflow=recovery.POLICY[name][0],execution={'state':'active'},output=out)
+            return recovery.allowed(dict(checked_at=STAMP,rows=[row]), AT)
+        self.assertEqual(allowed('gamblingregulatorwatch',dict(retained_areas=['Netherlands'])),['gamblingregulatorwatch'])
+        self.assertEqual(allowed('documenttrail',dict(crtc_blocked=['other'])),[])
+        self.assertEqual(allowed('waitatlas',dict(retained_areas=['New Brunswick'])),[])

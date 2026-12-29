@@ -46,6 +46,23 @@ def row(name, areas=(), stale=False):
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_installer_retries_only_transient_download_failures(self):
+        url='https://example.invalid/source'
+        def error(code, headers=None):
+            return HTTPError(url,code,'error',headers or {},None)
+        with patch.object(stage,'build_opener') as factory, patch.object(stage.time,'sleep') as sleep:
+            fetch=factory.return_value.open
+            fetch.side_effect=[error(503),URLError(TimeoutError()),error(502)]
+            with self.assertRaises(HTTPError):
+                stage.fetch(url)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list],[2,4])
+            for failure in (error(403),error(429),error(503,{'Retry-After':'60'}),URLError(ssl.SSLError())):
+                fetch.reset_mock()
+                fetch.side_effect=failure
+                with self.assertRaises(URLError):
+                    stage.fetch(url)
+                self.assertEqual(fetch.call_count,1)
+
     def test_gate(self):
         report = dict(checked_at=STAMP,rows=[row('carecompass',['Manitoba']),row('bikecounts',['Vancouver']),
                      row('schoolcompass',['Alberta schools']),row('langleychanges',stale=True),row(TOOL,stale=True)])
@@ -83,6 +100,36 @@ class RecoveryTests(unittest.TestCase):
                 r.send(root,root)
             self.assertEqual(len(client.posts),1)
             self.assertNotIn('receipt',(root/'dispatches.json').read_text())
+
+    def test_pass_without_receipts_only_reports_codes_once(self):
+        self.assertEqual(r.PASS_ORDER,tuple(sorted(r.POLICY)))
+        rows={key:dict(gate='not_selected') for key in r.PASS_ORDER}
+        rows['abusepulse']=dict(gate='attempted',reason='http_403')
+        rows['bidwindow']=dict(gate='cooldown')
+        rows['waitatlas']=dict(gate='attempted',reason='private detail')
+        snapshot=dict(rows=rows,finished=STAMP)
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            (root/'queue').write_text('{}')
+            (root/'pass').write_text(json.dumps(snapshot))
+            client=Client()
+            with patch.object(r.wd,'installation_token',return_value='test'), patch.object(r.wd,'HTTP',return_value=client), patch.object(r.wd,'secure_read',return_value='{"method":"app","app_id":1,"installation_id":1}'), patch.object(r,'now',return_value=AT):
+                r.send(root,root)
+                r.send(root,root)
+                (root/'pass').write_text(json.dumps(dict(snapshot,finished=r.wd.stamp(AT-timedelta(hours=1)))))
+                with self.assertRaises(ValueError):
+                    r.send(root,root)
+            codes='denied skip wait skip skip skip skip skip skip skip unavailable'
+            self.assertEqual(client.posts,[(r.PASS_ROUTE,dict(ref='main',inputs=dict(results=codes)))])
+            self.assertNotIn('private',(root/'last-summary.json').read_text())
+
+    def test_pass_never_reuses_an_old_submission(self):
+        row=dict(gate='attempted',attempted=STAMP,result='collected')
+        for value,code in [('requested','sent'),('busy','busy'),('disabled','disabled'),('unknown','unsent')]:
+            self.assertEqual(r.outcome_code(row,dict(checked_at=STAMP,status=value)),code)
+        self.assertEqual(r.outcome_code(row,dict(checked_at='earlier',status='requested')),'unsent')
+        with self.assertRaises(ValueError):
+            r.pass_summary(dict(rows={TOOL:row}),{})
 
     def test_unavailable_sources_are_isolated(self):
         with tempfile.TemporaryDirectory() as name:

@@ -809,6 +809,15 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     if repo == 'jsdyer/documenttrail' and checks:
         try:
             status_doc = documents.documents[probes[0]['url']]
+            # Keep only reviewed IDs. Never copy provider responses to the report.
+            blocked = []
+            for key in ('crtc-intervene', 'crtc-unlocking', 'wireless-code', 'internet-code'):
+                error = (status_doc['documents'].get(key) or {}).get('error')
+                if (isinstance(error, str) and re.fullmatch(r'HTTP Error 403(?:: .*)?', error)
+                        and key + ' · ' + error in status_doc['errors']):
+                    blocked.append(key)
+            if blocked:
+                row['output']['crtc_blocked'] = blocked
             if status_doc['errors'] != [] or not status_doc['documents']:
                 raise ValueError('Incomplete document check')
             reused = []

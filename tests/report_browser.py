@@ -320,9 +320,20 @@ def check_admin_traffic(browser, url):
             sources.append(route.request.url)
             route.fulfill(headers=public_headers, json={"total_count":0,"workflow_runs":[]})
         page.route("**/actions/workflows/vps-recovery.yml/runs?**",receiver)
+        def pass_history(route):
+            assert "authorization" not in route.request.headers
+            route.fulfill(headers=public_headers, json={"total_count":1,"workflow_runs":[{
+                "actor":{"login":"jsdyer-coolcode-watchdog[bot]"},"repository":{"full_name":"jsdyer/jsdyer.github.io"},
+                "path":".github/workflows/source-pass.yml","id":321,"run_attempt":1,"head_branch":"main",
+                "created_at":"2026-12-24T14:29:00Z","event":"workflow_dispatch","status":"completed",
+                "conclusion":"success","display_title":"Source pass v1 denied skip skip wait sent skip skip skip skip skip timeout"}]})
+        page.route("**/actions/workflows/source-pass.yml/runs?**",pass_history)
         page.get_by_label("History",exact=True).select_option("sources")
-        expect(page.locator("#activity-body")).to_contain_text("7 without runs · 0 unavailable")
-        assert len(set(sources)) == 7
+        expect(page.locator("#activity-body")).to_contain_text("11 without runs · 0 unavailable")
+        assert len(set(sources)) == 11
+        expect(page.locator("#activity-body")).to_contain_text("4 selected · 1 in cooldown · 1 submitted")
+        expect(page.locator("#activity-body")).to_contain_text("Source denied access")
+        expect(page.locator("#activity-body")).to_contain_text("Source timed out")
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"

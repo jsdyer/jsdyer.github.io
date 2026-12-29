@@ -1,4 +1,4 @@
-import {sourceHistory, showSources, watchdogActor} from './source-history.mjs';
+import {sourceHistory, showSources, sourcePasses, showPasses, watchdogActor} from './source-history.mjs';
 import {loadRefreshes, matchingRefreshes, refreshFilters, refreshWorkflow, renderJournalGraph, renderRefresh} from './refresh-journal.mjs';
 
 const hub = 'jsdyer.github.io';
@@ -159,16 +159,18 @@ export function initializeActivity(sessionSignal) {
       source.replaceChildren();
       previous.disabled = next.disabled = true;
       if (sources) {
-        const detail = node('p', 'Only source checks sent to GitHub by the watchdog App appear here. No runs can be normal if nothing was due or a source returned no usable evidence. Check the VPS journal for timer health and Tool outcomes for published dates.');
+        const detail = node('p', 'The VPS result describes the latest collection pass. The receiver shows the last GitHub submission, which can be older. Check Tool outcomes for published dates.');
         detail.className = 'desk-note';
         chart.append(detail);
         source.append(link('Installation and VPS journal commands', 'https://github.com/jsdyer/jsdyer.github.io/tree/main/services/source-recovery'));
         status.textContent = 'Checking GitHub for VPS source runs…';
         try {
-          const snapshot = sourceCache || {rows:await sourceHistory(signal), read:new Date().toISOString()};
+          const snapshot = sourceCache || await Promise.all([sourceHistory(signal),sourcePasses(signal)])
+            .then(([rows,passes])=>({rows,passes,read:new Date().toISOString()}));
           if (signal.aborted) return;
           sourceCache = snapshot;
-          showSources(snapshot.rows, status, results, link);
+          showPasses(snapshot.passes, chart, link);
+          showSources(snapshot.rows, status, results, link, snapshot.passes);
           status.append(' · Read '+snapshot.read.slice(0,16).replace('T',' ')+' UTC');
         } catch {
           if (!signal.aborted) status.textContent = 'Source history unavailable. Refresh history to retry.';

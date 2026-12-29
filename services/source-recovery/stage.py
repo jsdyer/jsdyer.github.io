@@ -2,6 +2,8 @@
 import hashlib
 import json
 import re
+import time
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, build_opener, Request
 
@@ -29,8 +31,21 @@ def stage(root, destination, read):
 
 
 def fetch(url):
-    with build_opener(RejectRedirect()).open(Request(url, headers={'User-Agent': 'CoolCode source adapter installer'}), timeout=45) as response:
-        return response.read(2_000_001)
+    opener = build_opener(RejectRedirect())
+    for attempt in range(3):
+        try:
+            request = Request(url, headers={'User-Agent': 'CoolCode source adapter installer'})
+            with opener.open(request, timeout=45) as response:
+                return response.read(2_000_001)
+        except HTTPError as error:
+            error.close()
+            if (attempt == 2 or error.code not in (500, 502, 503, 504)
+                    or (error.headers and error.headers.get('Retry-After'))):
+                raise
+        except (TimeoutError, URLError) as error:
+            if attempt == 2 or not isinstance(getattr(error, 'reason', error), TimeoutError):
+                raise
+        time.sleep(2 ** (attempt + 1))
 
 
 if __name__ == '__main__':

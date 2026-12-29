@@ -27,11 +27,31 @@ POLICY = {
     'schoolcompass': ('pages.yml', 22),
     'gamblingregulatorwatch': ('pages.yml', 48),
     'abusepulse': ('refresh.yml', 144),
+    'beachsheet': ('refresh.yml', 72),
+    'bidwindow': ('pages.yml', 72),
+    'documenttrail': ('pages.yml', 22),
+    'waitatlas': ('refresh.yml', 72),
 }
 
 
 def now():
     return dt.datetime.now(wd.UTC).replace(microsecond=0)
+
+
+def denied_crtc_index(run, out, at):
+    # A genuine independent confirmation today supersedes a failed GitHub
+    # connection for selection, without erasing the failed run in Admin.
+    latest = run.get('latest') or {}
+    if latest.get('conclusion') != 'failure' or 'Check the official CRTC report' not in run.get('failed_steps', []):
+        return False
+    for check in out.get('checks', []):
+        if check.get('label') == 'Official CRTC report checked':
+            try:
+                return wd.timestamp(check['timestamp']).date() < at.date() and (
+                    wd.timestamp(check['timestamp']).date() <= wd.timestamp(latest['at']).date())
+            except (KeyError, ValueError, TypeError):
+                return False
+    return False
 
 
 def allowed(report, at):
@@ -56,9 +76,14 @@ def allowed(report, at):
             'recallradar': bool(stale),
             'carecompass': bool(areas.intersection({'Yukon', 'Nunavut'})),
             'schoolcompass': 'Alberta schools' in areas,
-            'gamblingregulatorwatch': bool(areas.intersection({'Australia', 'Michigan'})) or
+            'gamblingregulatorwatch': bool(areas.intersection({'Australia', 'Michigan', 'Netherlands'})) or
                 any('Curaçao certificate' in item['name'] for item in out.get('sources', [])),
-            'abusepulse': bool(stale),
+            'abusepulse': bool(stale) or denied_crtc_index(run, out, at),
+            'beachsheet': 'Metro Vancouver' in areas,
+            'bidwindow': 'Procurement tribunal publications checked' in stale,
+            'documenttrail': any(key in ('crtc-intervene', 'crtc-unlocking', 'wireless-code', 'internet-code')
+                                 for key in out.get('crtc_blocked', [])),
+            'waitatlas': 'Québec' in areas,
         }[name]
         if needed:
             result.append(name)
@@ -200,11 +225,55 @@ def dispatch(name, item, http, at):
     return 'requested'
 
 
+# Versioned order is part of the GitHub history format. Never publish arbitrary
+# strings, source contents, timings, local filenames, or receipt fields here.
+PASS_ORDER = ('abusepulse', 'beachsheet', 'bidwindow', 'bikecounts', 'carecompass',
+              'documenttrail', 'gamblingregulatorwatch', 'langleychanges',
+              'recallradar', 'schoolcompass', 'waitatlas')
+PASS_ROUTE = '/repos/jsdyer/jsdyer.github.io/actions/workflows/source-pass.yml/dispatches'
+
+
+def outcome_code(row, dispatch):
+    gate = row.get('gate')
+    if gate == 'not_selected':
+        return 'skip'
+    if gate == 'cooldown':
+        return 'wait'
+    if gate != 'attempted':
+        return 'unknown'
+    if row.get('result') == 'collected':
+        if not row.get('attempted') or dispatch.get('checked_at') != row['attempted']:
+            return 'unsent'
+        return {'requested':'sent', 'busy':'busy', 'disabled':'disabled'}.get(dispatch.get('status'), 'unsent')
+    cause = row.get('reason')
+    if cause in ('http_401', 'http_403', 'http_451'):
+        return 'denied'
+    if cause == 'http_429':
+        return 'limited'
+    if cause in ('source_timeout', 'adapter_timeout', 'http_408', 'http_504', 'http_522'):
+        return 'timeout'
+    if cause in ('validation_failed', 'response_incomplete', 'receipt_too_large'):
+        return 'review'
+    return 'unavailable'
+
+
+def pass_summary(snapshot, state):
+    rows = snapshot.get('rows')
+    if not isinstance(rows, dict) or set(rows) != set(PASS_ORDER):
+        raise ValueError('Incomplete source pass')
+    return ' '.join(outcome_code(rows[name], state.get(name, {})) for name in PASS_ORDER)
+
+
 def send(creds, state_dir):
     queue = json.loads((creds/'queue').read_text())
+    # The sender receives a read-only copy of the previous service's result.
+    # Older installations and diagnostic tests may only supply a queue.
+    report_file = creds/'pass'
+    snapshot = json.loads(report_file.read_text()) if report_file.is_file() else None
     if not queue:
         wd.log_progress('no_receipts')
-        return
+        if not snapshot:
+            return
     auth = json.loads(wd.secure_read(creds/'auth.json'))
     if auth['method'] != 'app':
         raise ValueError('Requires the existing GitHub App')
@@ -231,6 +300,19 @@ def send(creds, state_dir):
         wd.log_progress('source_dispatch', repo=name, status=status)
         if status in ('rate_limited', 'authentication_failed', 'pass_time_budget'):
             raise RuntimeError('Dispatch unavailable')
+    if snapshot:
+        finished = wd.timestamp(snapshot['finished'])
+        if not dt.timedelta(0) <= now() - finished <= dt.timedelta(minutes=55):
+            raise ValueError('Old pass summary')
+        marker = state_dir/'last-summary.json'
+        if marker.exists() and wd.timestamp(json.loads(marker.read_text())['finished']) >= finished:
+            return
+        codes = pass_summary(snapshot, state)
+        # Never retry an ambiguous POST or repeat evidence just to log a pass.
+        wd.atomic_json(marker, {'finished':wd.stamp(finished), 'status':'pending_or_unknown'})
+        http.request('POST', PASS_ROUTE, {'ref':'main', 'inputs':{'results':codes}})
+        wd.atomic_json(marker, {'finished':wd.stamp(finished), 'status':'requested'})
+        wd.log_progress('source_summary', status='requested')
 
 
 if __name__ == '__main__':

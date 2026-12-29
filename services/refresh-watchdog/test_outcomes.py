@@ -235,6 +235,23 @@ class OutcomeTests(unittest.TestCase):
         http.errors=['failed']
         self.assertEqual(observe(target,[],NOW,http,row)['status'],'attention')
 
+    def test_only_verified_crtc_denials_can_select_document_recovery(self):
+        class Documents(HTTP):
+            def request(self,method,path,**kwargs):
+                value=super().request(method,path,**kwargs)
+                if kwargs.get('public'):
+                    denied='HTTP Error 403: Forbidden'
+                    gone='HTTP Error 404: Not Found'
+                    value.update(documents={key:dict(name='Restricted',checked=self.stamp,error=code)
+                        for key,code in [('wireless-code',denied),('internet-code',gone),
+                                         ('crtc-intervene',denied),('unrelated',denied)]},
+                        errors=['wireless-code · '+denied,'internet-code · '+gone,'unrelated · '+denied])
+                return value
+        row=observe(dict(TARGET,repo='jsdyer/documenttrail'),[],NOW,Documents())
+        self.assertEqual(row['status'],'attention')
+        self.assertTrue(row['output']['source_status_error'])
+        self.assertEqual(row['output']['crtc_blocked'],['wireless-code'])
+
     def test_highwayframe_fresh_overall_date_cannot_clear_a_retained_list(self):
         class Cameras(HTTP):
             retained=True

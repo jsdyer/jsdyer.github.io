@@ -9,6 +9,7 @@ DynamicUser=yes
 StateDirectory=coolcode-source-send
 StateDirectoryMode=0700
 LoadCredential=queue:/var/lib/coolcode-source-checks/queue.json
+LoadCredential=pass:/var/lib/coolcode-source-checks/pass.json
 LoadCredential=github-credential:/etc/coolcode-watchdog/credential
 LoadCredential=auth.json:/etc/coolcode-watchdog/auth.json
 ExecStart=/opt/coolcode-source-checks/venv/bin/python -I -B /opt/coolcode-source-checks/recovery.py send
