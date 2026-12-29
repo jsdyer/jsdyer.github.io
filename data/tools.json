@@ -3715,6 +3715,7 @@
       "scotia",
       "bike",
       "cycling",
+      "Can-BICS",
       "hikes",
       "gpx",
       "rainfall",
@@ -3744,7 +3745,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Municipal maps for nine areas in BC, Ontario and Nova Scotia. BC riding conditions and optional terrain estimates load on request. GPX files stay in the browser.",
+      "detail": "Nine municipal maps refresh weekly. Can-BICS compares mapped cycling comfort in 2022 and 2024. BC riding conditions and terrain load on request. GPX files stay in the browser.",
       "probes": [
         {
           "url": "https://coolcode.ca/trailglass/data/status.json",
@@ -3767,7 +3768,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested. Make a Route Fold pocket booklet for the 300 m Fort to Fort tree hunt in Langley. Trim 30 m from each end to move the third stop from 150 m to 120 m. Compare the six prompts with Canopy Census. Look from the signed public trail and check current closures. The inventory does not grant access to adjacent land."
+      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Compare mapped cycling comfort in the nine area guides. Halifax went from 429.4 to 415.2 weighted km in the Can-BICS study. Mapping and classification can change the figure even when a route stays in place. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested. Make a Route Fold pocket booklet for the 300 m Fort to Fort tree hunt in Langley. Trim 30 m from each end to move the third stop from 150 m to 120 m. Compare the six prompts with Canopy Census. Look from the signed public trail and check current closures. The inventory does not grant access to adjacent land."
     },
     "sync_manifest": true,
     "task_label": "Canadian Trail and Cycling Maps and GPX Route Viewer",
