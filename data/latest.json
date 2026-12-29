@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-28T23:27:08Z",
+  "checked": "2026-12-29T00:54:18Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-28T23:27:08Z",
+      "ok": "2026-12-29T00:54:18Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ef9ac828fac4c83e8e",
+      "tool": "borderpulse",
+      "when": "2026-12-29T00:00:00Z",
+      "kind": "Border wait reported",
+      "title": "Peace Bridge reported a 39-minute traveller wait",
+      "detail": "At 2026-12-28 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 7 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=peace-bridge&day=2026-12-28#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-29T00:54:18Z"
+    },
     {
       "id": "item-697f744038ec930a80",
       "tool": "buoybench",
@@ -155,7 +168,7 @@
       "when": "2026-12-28T00:04:00Z",
       "kind": "Border wait reported",
       "title": "Hemmingford reported a 105-minute traveller wait",
-      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 278 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-27 19:04 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 281 saved numeric reports for 2026-12-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=hemmingford&day=2026-12-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -5036,97 +5049,6 @@
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f9fd93961b77da40db",
-      "tool": "hotspotledger",
-      "when": "2026-11-29T23:59:00Z",
-      "kind": "Bird checklist",
-      "title": "Iona Beach · Ring-billed Gull count of 250",
-      "detail": "An eBird checklist in Richmond reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=west&b=east",
-      "source": "https://ebird.org/checklist/S414123688",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f441ef6ea8ffa20296",
-      "tool": "dockdiary",
-      "when": "2026-11-29T23:49:26Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · 14th & Ontario went from 0 to 10 available bikes",
-      "detail": "Nov 29 at 15:51 MST · 0 bikes, 16 return spaces. Nov 29 at 16:49 MST · 10 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=521c2122c791ed038168c3b8ff24061b#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-07T03:31:57Z"
-    },
-    {
-      "id": "item-3de43f206394595ee8",
-      "tool": "borderpulse",
-      "when": "2026-11-29T20:40:00Z",
-      "kind": "Border wait reported",
-      "title": "Lacolle: Route 221 reported a 75-minute traveller wait",
-      "detail": "At 2026-11-29 15:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 286 saved numeric reports for 2026-11-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-11-29#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d76a58ce645818c83f",
-      "tool": "roadpulse",
-      "when": "2026-11-29T14:30:16Z",
-      "kind": "Road reports compared",
-      "title": "British Columbia road listings rose from 290 to 333",
-      "detail": "Compare the 29 Nov 07:38 and 29 Nov 14:30 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
-      "url": "/roadpulse/#explorer",
-      "source": "https://www.drivebc.ca/",
-      "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3cc4e1c59a24167b0c",
-      "tool": "hotspotledger",
-      "when": "2026-11-29T13:17:00Z",
-      "kind": "Bird checklist",
-      "title": "Victoria Park · Canada Goose count of 200",
-      "detail": "An eBird checklist in Charlottetown reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=pe&b=west",
-      "source": "https://ebird.org/checklist/S413975062",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e7e986383619416997",
-      "tool": "statusledger",
-      "when": "2026-11-29T03:48:17Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Actions",
-      "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 26 min apart.",
-      "url": "/statusledger/?capture=2026-12-28T23%3A24%3A33Z&report=github%3Aincident%3A0fj57jwq889s#detail",
-      "source": "https://www.githubstatus.com/incidents/0fj57jwq889s",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e1dbaf83da5918ebd5",
-      "tool": "dockdiary",
-      "when": "2026-11-29T01:24:03Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · 1st & Manitoba went from 0 to 10 available return spaces",
-      "detail": "Nov 28 at 17:50 MST · 25 bikes, 0 return spaces. Nov 28 at 18:24 MST · 15 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=175a074bf65455d1633639511dc129c8#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-07T09:59:24Z"
     }
   ],
   "apod": [
