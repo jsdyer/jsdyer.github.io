@@ -16,7 +16,7 @@ OUTPUT = ROOT / "assets/how-canada-works/previews"
 CARDS = [
     ("labnextdoor", "sciencearcade/labnextdoor", "#diagram", ".frame"),
     ("measuredhere", "measuredhere", "#diagram", ".frame"),
-    ("canadian78s", "canadian78s", ".deck svg", ".frame"),
+    ("canadian78s", "charttimemachine/canadian78s", ".deck svg", ".frame"),
     ("wheel", "maplegarage", ".wheels", "#wheel .band"),
     ("rinkweather", "rinkweather", "#cards article", "#cards article"),
 ]

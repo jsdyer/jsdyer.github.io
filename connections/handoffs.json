@@ -984,7 +984,7 @@
     "id": "observatory-night",
     "label": "An observatory",
     "question": "Will the Moon be up when I visit the observatory?",
-    "from": "/observatoryatlas/#site-burke-gaffney",
+    "from": "/nightfinder/observatoryatlas/#site-burke-gaffney",
     "to": "/nightfinder/?observatory=burke-gaffney#sky-summary",
     "action": "Pick a public observing site, check dark hours and moonlight for your date, then return to the same observatory to check its public programme. The sky calculation uses the observatory’s location.",
     "example": "Plan a night at Burke-Gaffney",

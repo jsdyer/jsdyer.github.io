@@ -25,7 +25,7 @@
     const comparison=pct===0?'Same area.':Math.abs(pct)+'% '+(pct>0?'more':'less')+' area than '+(active?'A':'B')+'.';
     const fits=x<=99&&x+width>=359&&y<=49&&y+height>=185;
     $('#if-result').textContent=(active?'B':'A')+' · '+name+' · '+w+' × '+h+' mm. '+comparison+(fits?' Both fit!':'');
-    $('#if-link').href='https://coolcode.ca/cameracabinet/#'+pair.map(f=>f[3]).join('/');
+    $('#if-link').href='https://coolcode.ca/photolab/cameracabinet/#'+pair.map(f=>f[3]).join('/');
     $('#if-source').href=source;$('#if-source').textContent=name+' specifications';
   }
   $('#if-toggle').onclick=()=>{active=1-active;draw();};pos.oninput=draw;draw();

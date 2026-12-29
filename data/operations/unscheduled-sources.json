@@ -39,14 +39,6 @@
     "status": "edition",
     "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
   },
-  "cameracabinet": {
-    "status": "curated",
-    "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
-  },
-  "canadian78s": {
-    "status": "curated",
-    "reason": "Check each selected recording, catalogue entry, format and archive player before adding it to the cabinet."
-  },
   "cardchronicle": {
     "status": "edition",
     "reason": "This fixed MTGJSON SetList edition separates preview dates from the release calendar. Review types, flags and incomplete sizes before switching editions."
@@ -69,7 +61,7 @@
   },
   "charttimemachine": {
     "status": "edition",
-    "reason": "Closed historical RPM chart series. Changes to annual indexes and archive date matches require review."
+    "reason": "Closed historical RPM chart series. Changes to annual indexes and archive date matches require review. Check each selected recording, catalogue entry, format and archive player before adding it to the cabinet."
   },
   "chordsteps": {
     "status": "edition",
@@ -93,7 +85,7 @@
   },
   "collectorcatalogue": {
     "status": "live",
-    "reason": "Temporary Numista matches and optional details share the Mint Marks allowance. Only the chosen reference enters a local inventory. No catalogue import runs. Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived."
+    "reason": "Temporary Numista matches and optional details share the Mint Marks allowance. Only the chosen reference enters a local inventory. No catalogue import runs. Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived. Brick Timeline uses a selection of sets and optional visitor CSV files processed locally."
   },
   "committeereceipt": {
     "status": "curated",
@@ -169,7 +161,7 @@
   },
   "gearautopsy": {
     "status": "curated",
-    "reason": "FCC equipment IDs and related exhibits are selected and independently reviewed. Review certificate numbers, hardware versions, frequency rows and dated ISED equipment extracts. Visitor REL files are processed locally."
+    "reason": "FCC equipment IDs and related exhibits are selected and independently reviewed. Review certificate numbers, hardware versions, frequency rows and dated ISED equipment extracts. Visitor REL files are processed locally. Manual Shelf checks Internet Archive on request. Review the curated manual pages and links by hand."
   },
   "ghostlinks": {
     "status": "curated",
@@ -237,15 +229,11 @@
   },
   "nightfinder": {
     "status": "live",
-    "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts."
+    "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts. A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions."
   },
   "observatory": {
     "status": "live",
     "reason": "Reads daily public measurements from Radar Scope on demand. Its collection and the Observatory archive timestamp are monitored under radarscope/pages.yml. A dated local example is available during outages."
-  },
-  "observatoryatlas": {
-    "status": "curated",
-    "reason": "A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions."
   },
   "obsiledger": {
     "status": "curated",
@@ -266,6 +254,10 @@
   "phishintel": {
     "status": "curated",
     "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
+  },
+  "photolab": {
+    "status": "curated",
+    "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
   },
   "plateflip": {
     "status": "edition",

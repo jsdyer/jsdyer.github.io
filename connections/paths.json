@@ -394,14 +394,12 @@
   "Explore popular music across decades": [
     "chartwatch",
     "charttimemachine",
-    "cancon-atlas",
-    "canadian78s"
+    "cancon-atlas"
   ],
   "Trace a recording and its releases": [
-    "canadian78s",
+    "charttimemachine",
     "formatshift",
-    "cancon-atlas",
-    "charttimemachine"
+    "cancon-atlas"
   ],
   "Follow a set list back to the music": [
     "setlistatlas",
@@ -453,7 +451,7 @@
     "libraryworkbench",
     "mediaechoes",
     "mimecabinet",
-    "manualshelf"
+    "gearautopsy"
   ],
   "Recover an old computer’s story": [
     "decadebox",
@@ -1084,13 +1082,13 @@
   ],
   "Play and preserve old home movies": [
     "analogbench",
-    "manualshelf",
+    "gearautopsy",
     "libraryworkbench",
     "collectorcatalogue"
   ],
   "Check an instant camera before buying film": [
-    "cameracabinet",
-    "manualshelf",
+    "photolab",
+    "gearautopsy",
     "collectorcatalogue",
     "analogbench"
   ],
@@ -1111,7 +1109,6 @@
     "renewalbench"
   ],
   "Plan a public observing night": [
-    "observatoryatlas",
     "nightfinder",
     "explainthelight",
     "satpasses"
@@ -1157,12 +1154,11 @@
   ],
   "Connect a vintage console to a TV": [
     "analogbench",
-    "manualshelf",
+    "gearautopsy",
     "decadebox"
   ],
   "Plan a trick photograph": [
     "photolab",
-    "cameracabinet",
     "tide-and-dark"
   ],
   "Investigate a Canadian ghost story": [
@@ -1178,7 +1174,7 @@
   ],
   "Trace the orbit of a star from Victoria": [
     "sciencearcade",
-    "observatoryatlas",
+    "nightfinder",
     "skygeometry"
   ],
   "Follow a drifting instrument across the Atlantic": [
@@ -1215,9 +1211,8 @@
     "inflation-basket"
   ],
   "Explore the history of a collection": [
-    "bricktimeline",
-    "cardchronicle",
-    "collectorcatalogue"
+    "collectorcatalogue",
+    "cardchronicle"
   ],
   "Follow a federal job from advertisement to pay": [
     "federalcompetitions",

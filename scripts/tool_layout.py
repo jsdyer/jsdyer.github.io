@@ -286,10 +286,11 @@ def write_layout(stage, root, tools):
         str((key in marks) + 2 * (key in examples_by_id) + 4 * (key in owners)) for key in ids)
     # Place the large facts block first so repeated tool IDs and paths in the
     # scripts remain close enough to the catalogue for gzip to reuse them.
-    # Keep prompt names, paths and merged slugs next to the tool ID list.
+    # Group prompts, paths and merged slugs in the same compression window
+    # as the facts and tool IDs. The order of the arrays is unchanged.
     first = ("prompts", "connections", "merged", "handoffs", "featureCards")
     settings = {key: settings[key] for key in first} | settings
-    payload = json.dumps(dict(groups=groups, tools=ids, stories=stories, settings=settings), ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(dict(groups=groups, settings=settings, tools=ids, stories=stories), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:
         raise ValueError("Missing shared layout placeholder")

@@ -3322,7 +3322,7 @@
   {
     "id": "gearautopsy",
     "title": "Gear Autopsy",
-    "description": "Find board photos, labels and manuals by FCC ID. Check Canadian IC numbers and compare radio frequencies for the same model.",
+    "description": "Find board photos by FCC ID, check Canadian IC numbers and radio frequencies or look up a device manual by model.",
     "category": "disclosures",
     "tags": [
       "fcc",
@@ -3349,7 +3349,28 @@
       "Kobo",
       "Switch 2",
       "internal photos",
-      "BlackBerry Passport"
+      "BlackBerry Passport",
+      "manuals",
+      "equipment",
+      "repair",
+      "Internet Archive",
+      "cameras",
+      "computers",
+      "BlackBerry",
+      "Nortel",
+      "Matrox",
+      "Paradigm",
+      "vintage electronics",
+      "dial-up",
+      "Hayes",
+      "Nokia",
+      "Polaroid",
+      "VHS",
+      "Sony Mavica",
+      "ATI",
+      "PalmPilot",
+      "Sportster",
+      "Manual Shelf"
     ],
     "icon": "cpu",
     "url": "/gearautopsy/",
@@ -3358,7 +3379,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Curated FCC equipment filings with independent exhibit references. Coverage varies by model. Dates show when the index was reviewed. Radio ID includes selected manufacturer labels, certificates and dated Canadian equipment records. Check current status with ISED.",
+      "detail": "Selected FCC filings, exhibit links and Canadian radio records. Coverage varies by model. Check current certification with ISED. Manual Shelf searches Internet Archive on demand.",
       "probes": [
         {
           "url": "https://coolcode.ca/gearautopsy/catalogue.json",
@@ -3379,7 +3400,7 @@
       ]
     },
     "readme": {
-      "note": "The Kobo Glo’s internal photos were listed 47 days after its test report. For the Clara Colour the gap was 180 days. Choose a date to see the document number and both exhibit links. Try Switch 2 to find a controller and console whose internal photos share an availability date. Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup. Open the Raspberry Pi 5 under FCC ID 2ABCB-RPI5, then choose IC 20953-RPI5 to see the Canadian certificate and frequency ranges. Match the hardware version on the device before comparing the records."
+      "note": "The Kobo Glo’s internal photos were listed 47 days after its test report. For the Clara Colour the gap was 180 days. Choose a date to see the document number and both exhibit links. Try Switch 2 to find a controller and console whose internal photos share an availability date. Pick a Raspberry Pi, BlackBerry, Kobo or game console, or choose Surprise me. Open Internal photos to see the hardware, then compare the enclosure and label. Check the exact FCC ID because a controller, charging case or regional model can have its own filing. Search the curated directory by product, applicant, FCC ID or exhibit title and number. Narrow by category or document type and export the matching links. If an FCC original is unavailable, try the independent FCC ID page beside it. For an unlisted model, use the FCC lookup. Open the Raspberry Pi 5 under FCC ID 2ABCB-RPI5, then choose IC 20953-RPI5 to see the Canadian certificate and frequency ranges. Match the hardware version on the device before comparing the records. Open Manual Shelf from a filing to edit the model before searching Internet Archive. Compare editions or keep a private cabinet in this browser. Check the exact model and region before using a guide."
     },
     "sync_manifest": true,
     "task_label": "FCC ID and Device Filing Lookup",
@@ -3415,6 +3436,10 @@
       {
         "title": "Read a Canadian IC number",
         "path": "radioid/"
+      },
+      {
+        "title": "Look inside a vintage electronics manual or search for yours",
+        "path": "manualshelf/"
       }
     ],
     "project_sitemap": true
@@ -5098,7 +5123,7 @@
   {
     "id": "nightfinder",
     "title": "Nightfinder",
-    "description": "Follow a target through the night, compare Moon-down darkness and frame a satellite pass with your camera and local horizon.",
+    "description": "Find a public telescope night, track a target, compare Moon-down darkness or frame a satellite pass above your horizon.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -5122,7 +5147,20 @@
       "azimuth",
       "ISS",
       "satellite trails",
-      "photography"
+      "photography",
+      "Observatory Atlas",
+      "observatories",
+      "telescopes",
+      "telescope nights",
+      "stargazing",
+      "public tours",
+      "visitor programs",
+      "observing",
+      "Minor Planet Center",
+      "MPC",
+      "online viewing",
+      "planetarium",
+      "radio astronomy"
     ],
     "icon": "telescope",
     "url": "/nightfinder/",
@@ -5131,10 +5169,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Local calculations use Astronomy Engine and optional Satellite Pass orbit snapshots. Cloud requests send coordinates to Open-Meteo only when requested."
+      "detail": "Local calculations use Astronomy Engine and optional Satellite Pass orbit snapshots. Cloud requests send coordinates to Open-Meteo only when requested. Observatory Atlas uses operator listings and Minor Planet Center station codes."
     },
     "readme": {
-      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon. Search for Trottier to see the sky at the Burnaby observatory. Open its Observatory Atlas card to check the program and access before visiting."
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon. Search for Trottier in Burnaby. Open the Observatory Atlas card to check dates, reservations and access. Choose Tonight’s sky on the card to see the Moon and darkness for that site."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -5146,6 +5184,10 @@
       {
         "path": "explain-the-light/",
         "title": "Reconstruct the 2022 Ontario fireball from London"
+      },
+      {
+        "path": "observatoryatlas/",
+        "title": "Find a public observatory or telescope night"
       }
     ],
     "project_sitemap": true
@@ -5354,7 +5396,7 @@
   {
     "id": "photolab",
     "title": "Photo Lab",
-    "description": "Plan a forced perspective shot, edit photos locally, check metadata, sample colours, measure stamps or preview print borders.",
+    "description": "Plan a shot, find instant film, edit photos locally, inspect metadata, sample colours, measure stamps or preview prints.",
     "category": "field-kit",
     "tags": [
       "exif",
@@ -5405,7 +5447,29 @@
       "scale",
       "shot planner",
       "optical illusions",
-      "camera distance"
+      "camera distance",
+      "Camera Cabinet",
+      "instant camera",
+      "Polaroid",
+      "instax",
+      "Fujifilm",
+      "film",
+      "battery",
+      "batteries",
+      "vintage",
+      "SX-70",
+      "600",
+      "cost per photo",
+      "used cameras",
+      "instant film",
+      "i-Type",
+      "SQUARE",
+      "WIDE",
+      "mini",
+      "counter game",
+      "Sun 660",
+      "photo road trip",
+      "film counter"
     ],
     "icon": "camera",
     "url": "/photolab/",
@@ -5413,11 +5477,11 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Files stay in your browser. Photo Lab checks exported metadata. Content Credentials detection does not verify signatures. Print Proof uses measured trim and saves presets on request. Earthrise is from NASA. Illusion Lab uses a geometric model and editable scene dimensions."
+      "mode": "mixed",
+      "detail": "Photos stay local. Checks cover exported metadata. Signatures stay unverified. Print Proof saves measured trim on request. Earthrise is from NASA. Illusion Lab models perspective. Camera Cabinet uses manufacturer guides and your film prices."
     },
     "readme": {
-      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset. Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor."
+      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset. Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor. In Camera Cabinet, try the Polaroid Sun 660 shutter. See why the film counter can show two when the pack is empty. Look up your camera to check the film, battery and cost per print."
     },
     "sync_manifest": true,
     "task_label": "Photo Metadata Viewer and Remover",
@@ -5433,6 +5497,10 @@
       {
         "title": "Plan a Forced Perspective Photo",
         "path": "illusionlab/"
+      },
+      {
+        "path": "cameracabinet/",
+        "title": "Try a Polaroid Sun 660 film counter"
       }
     ]
   },
@@ -18991,50 +19059,6 @@
     ]
   },
   {
-    "id": "manualshelf",
-    "title": "Manual Shelf",
-    "description": "Revisit dial-up modems, floppy disk cameras and Canadian technology through original manual pages. Search other models, compare editions and save a private cabinet.",
-    "category": "projects",
-    "tags": [
-      "manuals",
-      "equipment",
-      "repair",
-      "Internet Archive",
-      "cameras",
-      "computers",
-      "Canada",
-      "BlackBerry",
-      "Kobo",
-      "Nortel",
-      "Matrox",
-      "Paradigm",
-      "vintage electronics",
-      "dial-up",
-      "Hayes",
-      "Nokia",
-      "Polaroid",
-      "VHS",
-      "Sony Mavica",
-      "ATI",
-      "PalmPilot",
-      "Sportster"
-    ],
-    "icon": "library-big",
-    "url": "/manualshelf/",
-    "source": "https://github.com/jsdyer/manualshelf",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "live",
-      "detail": "Searches Internet Archive public metadata on demand. Deliberately saved equipment labels, notes and cabinet exports stay on your device."
-    },
-    "readme": {
-      "note": "Try a random manual or open the page that explains a dialling pause, how many photos fit on a floppy, or how to compose a Nokia ringtone. Share any featured device by its own link. Inspect the exact archive record to save it. If the archive is unavailable, retry with your search intact. A zero count requires a successful archive response. Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls. Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local."
-    },
-    "sync_manifest": true,
-    "task_label": "Equipment Manual and PDF Page Search"
-  },
-  {
     "id": "podcastroute",
     "title": "Podcast Route",
     "description": "Find podcasts and episodes that fit your interests and listening time, then build a private queue.",
@@ -21623,7 +21647,7 @@
   {
     "id": "charttimemachine",
     "title": "Chart Time Machine",
-    "description": "Guess how long it took to top Canada’s RPM chart again or find your birthday song.",
+    "description": "Find your birthday song on Canada’s RPM charts, guess a comeback or listen to earlier Canadian 78s.",
     "category": "projects",
     "tags": [
       "music",
@@ -21637,7 +21661,21 @@
       "radio",
       "Last.fm",
       "quiz",
-      "comebacks"
+      "comebacks",
+      "archives",
+      "discs",
+      "gramophone",
+      "recordings",
+      "Quebec",
+      "chansons",
+      "78rpm",
+      "phonograph",
+      "labels",
+      "composers",
+      "O Canada",
+      "Calixa Lavallée",
+      "J. B. Labelle",
+      "Canadian 78s"
     ],
     "icon": "library-big",
     "url": "/charttimemachine/",
@@ -21646,7 +21684,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes."
+      "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes. Canadian 78s uses selected gramophone records from Library and Archives Canada."
     },
     "sync_manifest": true,
     "task_label": "How long between George Harrison’s Canadian No. 1 hits?",
@@ -21657,7 +21695,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Guess how many years separate George Harrison’s two January 16 chart dates. Compare his wait with Cher’s, open both RPM records or try another artist. Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists. Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas. Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over."
+      "note": "Guess how many years separate George Harrison’s two January 16 chart dates. Compare his wait with Cher’s, open both RPM records or try another artist. Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists. Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm. On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas. Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over. Go back before the charts in Canadian 78s. Compare two O Canada labels from 1916 and 1919, check the composers and listen at Library and Archives Canada."
     },
     "use_cases": [
       {
@@ -21675,6 +21713,10 @@
       {
         "path": "rpm/returns-to-number-one/",
         "title": "Songs that returned to number one in Canada"
+      },
+      {
+        "title": "Listen to early Canadian records and compare six O Canada labels",
+        "path": "canadian78s/"
       }
     ]
   },
@@ -21752,48 +21794,6 @@
       }
     ],
     "project_sitemap": true
-  },
-  {
-    "id": "canadian78s",
-    "title": "Canadian 78s",
-    "description": "Browse early Canadian recordings by release year, performer, composer or label. Pick a record and listen at Library and Archives Canada.",
-    "category": "media",
-    "tags": [
-      "music",
-      "archives",
-      "discs",
-      "gramophone",
-      "recordings",
-      "Quebec",
-      "chansons",
-      "78rpm",
-      "phonograph",
-      "labels",
-      "composers",
-      "O Canada",
-      "Calixa Lavallée",
-      "J. B. Labelle"
-    ],
-    "icon": "chart-no-axes-combined",
-    "url": "/canadian78s/",
-    "source": "https://github.com/jsdyer/canadian78s",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected catalogue metadata from the Library and Archives Canada gramophone and phonograph collection. Audio and scans stay with the archive."
-    },
-    "sync_manifest": true,
-    "task_label": "Find early Canadian recordings",
-    "dataset": {
-      "title": "Selected historical recording metadata and archive links",
-      "file": "data/records.json",
-      "format": "JSON",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "Pick the O Canada that credits the anthem composer. Turn over each pair of labels, then inspect a release for the full wording and links to the archive. Find the museum disc that lists both songs. Search by title, performer, composer, label or release year. Surprise me chooses another matching record. Listen in the Library and Archives Canada viewer or try changing the speed of an illustrated disc."
-    }
   },
   {
     "id": "benefitcalendar",
@@ -32047,7 +32047,7 @@
   {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Catalogue collectibles, look up Canadian coin mintages, flip a tray of pocket change or try an 1892 stamp challenge.",
+    "description": "Catalogue collectibles, compare LEGO set sizes, check Canadian coin mintages or try the 1892 stamp challenge.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -32074,7 +32074,16 @@
       "coin tray",
       "face value",
       "toonie",
-      "quarter"
+      "quarter",
+      "Brick Timeline",
+      "LEGO",
+      "Rebrickable",
+      "building sets",
+      "pieces",
+      "themes",
+      "history",
+      "CSV",
+      "toy catalogue"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -32083,10 +32092,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Your inventory stays in your browser. Mint Marks uses selected Royal Canadian Mint circulation counts from 1908 to 2024. Optional lookups contact Numista through CoolCode. Stamp Shelf uses two 1892 issues of The Canadian Philatelist."
+      "detail": "Inventory and files stay local. Sources include LEGO instructions or your Rebrickable files, selected Royal Canadian Mint counts from 1908 to 2024 and two 1892 issues of The Canadian Philatelist. Optional coin searches contact Numista via CoolCode."
     },
     "readme": {
-      "note": "In Mint Marks, guess how much of the face value of the 1997 coin tray came from toonies. Flip the tray to compare their share by count and by value. For a coin you own, try comparing 1991 and 1992 quarters under Find a coin on Numista. Both comparisons use saved Mint figures and keep your entries private. Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
+      "note": "In Mint Marks, guess how much of the face value of the 1997 coin tray came from toonies. Flip the tray to compare their share by count and by value. For a coin you own, try comparing 1991 and 1992 quarters under Find a coin on Numista. Both comparisons use saved Mint figures and keep your entries private. Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local. Compare Café Corner with Assembly Square in Brick Timeline. See the difference in piece counts, then choose Record a set to start an entry for a set you own. Only the item type is filled in."
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true,
@@ -32098,6 +32107,10 @@
       {
         "title": "How many coins did Canada mint the year you were born?",
         "path": "mintmarks/"
+      },
+      {
+        "path": "bricktimeline/",
+        "title": "Compare LEGO sets by year and theme"
       }
     ]
   },
@@ -33749,87 +33762,6 @@
     ]
   },
   {
-    "id": "cameracabinet",
-    "title": "Camera Cabinet",
-    "description": "Try a vintage shutter, find Polaroid or instax film and batteries, or price your prints.",
-    "category": "field-kit",
-    "tags": [
-      "photography",
-      "instant camera",
-      "Polaroid",
-      "instax",
-      "Fujifilm",
-      "film",
-      "battery",
-      "batteries",
-      "vintage",
-      "SX-70",
-      "600",
-      "cost per photo",
-      "used cameras",
-      "instant film",
-      "i-Type",
-      "SQUARE",
-      "WIDE",
-      "mini",
-      "counter game",
-      "Sun 660",
-      "photo road trip",
-      "film counter"
-    ],
-    "icon": "camera",
-    "url": "/cameracabinet/",
-    "source": "https://github.com/jsdyer/cameracabinet",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Manufacturer guides and manuals identify film and power requirements. Prices and missed shots come from you."
-    },
-    "sync_manifest": true,
-    "task_label": "Can you trust this Polaroid counter?",
-    "readme": {
-      "note": "Take eight virtual photos with a Polaroid Sun 660 and guess how many shots remain. Choose the cartridge that powers the camera. Drop one print from a $24 pack to see the cost rise from $3 to $3.43 per keeper."
-    }
-  },
-  {
-    "id": "observatoryatlas",
-    "title": "Observatory Atlas",
-    "description": "Find Canadian observatories with public telescope nights, tours or online viewing. Check admission and booking before you go.",
-    "category": "field-kit",
-    "tags": [
-      "Canada",
-      "observatories",
-      "astronomy",
-      "telescopes",
-      "telescope nights",
-      "stargazing",
-      "public tours",
-      "visitor programs",
-      "observing",
-      "Minor Planet Center",
-      "MPC",
-      "online viewing",
-      "night sky",
-      "planetarium",
-      "radio astronomy"
-    ],
-    "icon": "telescope",
-    "url": "/observatoryatlas/",
-    "source": "https://github.com/jsdyer/observatoryatlas",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Visitor details come from observatory operators. Station codes come from the Minor Planet Center."
-    },
-    "sync_manifest": true,
-    "task_label": "Find Public Telescope Nights Across Canada",
-    "readme": {
-      "note": "Search for Burnaby and choose Online viewing. SFU’s Trottier Observatory holds its last Friday session online only. For Halifax, Burke-Gaffney’s free weekend open houses require an online reservation and the selected night depends on the weather. Open Tonight’s sky in Nightfinder on a public card to compare the Moon and darkness at that site. Return to the card to check the operator’s schedule."
-    }
-  },
-  {
     "id": "unexplainedfiles",
     "title": "Unexplained Files",
     "description": "Explore Canadian UFO reports. Compare what people saw with the investigation records, follow each timeline and open the original sources.",
@@ -34671,37 +34603,6 @@
     "task_label": "Try a First Paycheque and Find the First Short Month",
     "readme": {
       "note": "Start with the bike repair. The year ends with $160 but May comes up $120 short. Lower subscriptions from $100 to $76 a month and check May again. Then try depositing the $24 difference each month and compare the result with its purchasing power."
-    }
-  },
-  {
-    "id": "bricktimeline",
-    "title": "Brick Timeline",
-    "description": "Compare LEGO set sizes by year and theme. Explore selected builds or open your own Rebrickable CSV files in this tab.",
-    "category": "media",
-    "tags": [
-      "LEGO",
-      "Rebrickable",
-      "building sets",
-      "collections",
-      "pieces",
-      "themes",
-      "history",
-      "CSV",
-      "toy catalogue"
-    ],
-    "icon": "brick-wall",
-    "url": "/bricktimeline/",
-    "source": "https://github.com/jsdyer/bricktimeline",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Explore a small example or load your own sets and optional themes files locally."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare LEGO Set Sizes by Year and Theme",
-    "readme": {
-      "note": "Compare Café Corner in 2007 with Assembly Square in 2017. The second build has 1,944 more pieces. Choose another year, compare themes or open your own Rebrickable sets and themes files locally."
     }
   },
   {

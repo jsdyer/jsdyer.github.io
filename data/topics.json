@@ -667,9 +667,10 @@
         "help": "Pick a decade or assembly town. Compare museum cars with factory milestones and follow the evidence for each Canadian example."
       },
       {
-        "tool": "canadian78s",
+        "tool": "charttimemachine",
         "label": "What did a Canadian record sound like?",
-        "help": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable."
+        "help": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable.",
+        "example": "canadian78s/"
       },
       {
         "tool": "namewaves",
@@ -3545,11 +3546,12 @@
         "example": "plaskettplates/"
       },
       {
-        "tool": "observatoryatlas",
+        "tool": "nightfinder",
         "label": "Where were the plates exposed?",
         "help": "Find the Dominion Astrophysical Observatory near Victoria. Look up the current public programme and follow the site link to check dates and booking.",
         "selection": "#site-dominion",
-        "preview": "observatoryatlas"
+        "preview": "observatoryatlas",
+        "example": "observatoryatlas/"
       },
       {
         "tool": "nightfinder",
@@ -3817,18 +3819,20 @@
         "example": "illusionlab/"
       },
       {
-        "tool": "cameracabinet",
+        "tool": "photolab",
         "preview": "eightprints",
         "label": "Can you trust this Polaroid counter?",
         "help": "Take eight instant photos across Canada and check the dial. Tap the prints you’d keep to see what each one would cost.",
-        "selection": "#counter=answer"
+        "selection": "#counter=answer",
+        "example": "cameracabinet/"
       },
       {
-        "tool": "cameracabinet",
+        "tool": "photolab",
         "label": "What does a photograph you keep actually cost?",
         "help": "Check where a Sun 660 gets its power. Compare it with an instax mini 12. At $24 for eight exposures, mark one missed shot and check the cost of the seven you keep.",
         "preview": "cameracabinet",
-        "selection": "#sun-660"
+        "selection": "#sun-660",
+        "example": "cameracabinet/"
       },
       {
         "tool": "photolab",
@@ -5686,11 +5690,12 @@
         "preview": "formatshift"
       },
       {
-        "tool": "canadian78s",
+        "tool": "charttimemachine",
         "selection": "#duet=1007622412",
         "label": "Which “O Canada” has the anthem music?",
         "help": "Choose between a military band in 1916 and Joseph Saucier in 1919. Reveal the credits, try two more pairs and find the museum disc that lists both songs.",
-        "preview": "anthem-labels"
+        "preview": "anthem-labels",
+        "example": "canadian78s/"
       },
       {
         "tool": "chartwatch",
@@ -5883,10 +5888,11 @@
         "preview": "gearautopsy"
       },
       {
-        "tool": "manualshelf",
+        "tool": "gearautopsy",
         "label": "Can you find the right manual for an old camera?",
         "help": "Use the Nikon D70 shortcut and inspect the model and edition on each record. Open the original to verify the title page. Archive metadata can be incomplete.",
-        "preview": "manualshelf"
+        "preview": "manualshelf",
+        "example": "manualshelf/"
       },
       {
         "tool": "signalrelics",
@@ -5939,10 +5945,11 @@
     "intro": "Compare LEGO sets, trading cards, coins and stamps, keep an inventory or see how your chess openings changed over time.",
     "tasks": [
       {
-        "tool": "bricktimeline",
+        "tool": "collectorcatalogue",
         "label": "Does Assembly Square have twice as many pieces as Café Corner?",
         "help": "Compare the piece counts for Café Corner in 2007 and Assembly Square in 2017. Inspect both years. These examples cover selected LEGO sets, and you can load a larger Rebrickable file.",
-        "preview": "bricktimeline"
+        "preview": "bricktimeline",
+        "example": "bricktimeline/"
       },
       {
         "tool": "cardchronicle",
@@ -7820,7 +7827,7 @@
         }
       },
       {
-        "tool": "cameracabinet",
+        "tool": "photolab",
         "label": "A vintage Polaroid counter started at 10. After eight prints with modern 600 film, the dial reads 2. How many shots are left?",
         "selection": "#counter=answer",
         "help": "The pack is empty. Today’s thicker film fits eight sheets in a pack. The Sun 660 still counts down from ten, so those last two shots exist only on the dial.",
@@ -7836,7 +7843,8 @@
           "download": "Film packs",
           "url": "https://support.polaroid.com/hc/en-us/articles/115012554988-Why-are-there-only-8-photos-in-a-Polaroid-film-pack",
           "link": "Take eight pictures in Camera Cabinet"
-        }
+        },
+        "example": "cameracabinet/"
       },
       {
         "tool": "elevatordiary",

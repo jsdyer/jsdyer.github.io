@@ -1,5 +1,10 @@
 {
   "features": {
+    "bricktimeline": "cardchronicle",
+    "canadian78s": "cancon-atlas",
+    "manualshelf": "mediaechoes",
+    "observatoryatlas": "satpasses",
+    "cameracabinet": "fireballledger",
     "brandtrail": "corporateghosts",
     "dotcomledger": "brandtrail",
     "wordtimeline": "bookgraveyard",
@@ -26,7 +31,6 @@
     "inflation-basket": "pantryprices/history",
     "parcelbench": "postmarkplaces",
     "libraryworkbench": "bookgraveyard",
-    "cameracabinet": "fireballledger",
     "hardwarebench": "retrocomputerstore",
     "lostcode": "retrocomputerstore",
     "householdrewind": "retrocomputerstore",
@@ -75,6 +79,7 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "cardchronicle": {"question": "How big were Magic sets the year you started playing?"},
     "oceanobservatory": {"question": "Is it warmer 100 metres down?", "path": "?layers=scotia&below=100&months=3-8&period=B5C2#layers"},
     "nasa": {"question": "Why is there a ring in Québec?", "path": "?region=eye&first=2022-01-20&second=2022-08-16#canada"},
     "bidwindow": {"question": "How long do bidders get?", "path": "long-deadlines/"},

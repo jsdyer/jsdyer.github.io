@@ -3,10 +3,10 @@
   "checked_at": "2026-12-28T11:15:41+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 491,
+  "catalogue_tools": 486,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 482,
+  "listed_source_repositories": 477,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -593,6 +593,12 @@
       "reviewed_at": "2026-12-29"
     },
     {
+      "repo": "bricktimeline",
+      "status": "merged",
+      "reason": "Published by collectorcatalogue under /collectorcatalogue/bricktimeline/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
+    },
+    {
       "repo": "browserwars",
       "status": "merged",
       "reason": "Published by webhistory under /webhistory/browserwars/. Retain the original repository and measurement history.",
@@ -603,6 +609,18 @@
       "status": "merged",
       "reason": "Published by businessbench under /businessbench/businesssurvival/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-28"
+    },
+    {
+      "repo": "cameracabinet",
+      "status": "merged",
+      "reason": "Published by photolab under /photolab/cameracabinet/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
+    },
+    {
+      "repo": "canadian78s",
+      "status": "merged",
+      "reason": "Published by charttimemachine under /charttimemachine/canadian78s/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
     },
     {
       "repo": "chirproom",
@@ -779,6 +797,12 @@
       "reviewed_at": "2026-12-27"
     },
     {
+      "repo": "manualshelf",
+      "status": "merged",
+      "reason": "Published by gearautopsy under /gearautopsy/manualshelf/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
+    },
+    {
       "repo": "mealreceipt",
       "status": "merged",
       "reason": "Published by priceatlas under /priceatlas/mealreceipt/. Retain the original repository and measurement history.",
@@ -801,6 +825,12 @@
       "status": "merged",
       "reason": "Published by recallradar under /recallradar/noticegarage/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "observatoryatlas",
+      "status": "merged",
+      "reason": "Published by nightfinder under /nightfinder/observatoryatlas/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
     },
     {
       "repo": "oldnews-oddities",

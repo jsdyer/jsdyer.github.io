@@ -133,6 +133,11 @@ class SharedLayout(unittest.TestCase):
         for child, route in (
                 ("dotcomledger", "/mergerdiary/brandtrail/#answer=telecom"),
                 ("brandtrail", "/corporateghosts/provinces.html"),
+                ("bricktimeline", "/cardchronicle/"),
+                ("canadian78s", "/cancon-atlas/mixed-decisions/"),
+                ("manualshelf", "/mediaechoes/"),
+                ("observatoryatlas", "/satpasses/same-sky/"),
+                ("cameracabinet", "/fireballledger/#shutter=2026-01-30&view=play"),
                 ("wordtimeline", "/bookgraveyard/#race=anne&view=play"),
                 ("consolechronicle", "/decadebox/retrocomputerstore/#dilemma=1983&view=play"),
                 ("retrocomputerstore", "/sharewareshelf/skinparade/"),
@@ -168,7 +173,6 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["recallradar"], "/foodlabledger/#shelf=olive&view=play")
         for source in ("hardwarebench", "lostcode", "householdrewind"):
             self.assertEqual(destinations[source], "/decadebox/retrocomputerstore/#dilemma=1983&view=play")
-        self.assertEqual(destinations["cameracabinet"], "/fireballledger/#shutter=2026-01-30&view=play")
         self.assertEqual(destinations["libraryworkbench"], "/bookgraveyard/#race=anne&view=play")
         self.assertEqual(destinations["parcelbench"], "/postmarkplaces/#stamp=halifax&view=play")
         self.assertEqual(destinations["ferrycountss"], "/shipwrecks/#calendar=1873&view=play")

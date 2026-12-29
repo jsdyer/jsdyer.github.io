@@ -166,5 +166,14 @@
       "format": "JSON"
     },
     "detail": "Annual results for 1999–2003 from 18 companies’ US Securities and Exchange Commission filings, including Google’s IPO prospectus."
+  },
+  "canadian78s": {
+    "dataset": {
+      "title": "Selected historical recording metadata and archive links",
+      "file": "data/records.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "detail": "Selected catalogue metadata from the Library and Archives Canada gramophone and phonograph collection. Audio and scans stay with the archive."
   }
 }

@@ -45,10 +45,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
 | breachledger | - | - | Searches the saved Canadian notice index locally. Official notices and school directories open by choice. |
-| bricktimeline | - | - | Charts a selection of LEGO sets and processes optional local CSV or gzip files in this tab. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
-| cameracabinet | - | - | Film and power lookups use a saved model list. Prices and rejected exposures stay local. |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
 | cardchronicle | - | - | Compares a saved set list on the device. Links to MTGJSON open on request. |
 | cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons, including the monthly spending calendar. |
@@ -62,7 +60,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cinematrail | - | - | Filters an edited list of cinemas. Visitors open external screening calendars directly. |
 | circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
-| collectorcatalogue | mintmarks | - | Collector Catalogue and Mint Marks share optional Numista searches, temporary detail previews and the existing Mint Marks quota. Only a chosen reference link enters the local inventory. |
+| collectorcatalogue | mintmarks | - | Collector Catalogue and Mint Marks share optional Numista searches, temporary detail previews and the existing Mint Marks quota. Only a chosen reference link enters the local inventory. Brick Timeline compares selected LEGO sets and reads optional CSV or gzip files locally. |
 | commonslens | - | Wikimedia Commons | Media search |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
@@ -88,6 +86,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | fuelwindow | - | - | The Canadian price series and NSW FuelCheck station prices use saved files. Australian station searches and fill estimates run locally. |
 | fxreceipt | - | Bank of Canada, Frankfurter | The separate baht calculator reads a dated Bank of Thailand summary. All round trips run locally. |
 | gateclock | - | Swedavia and Schiphol Public Flight API via the mobility Worker | Boarding estimates run locally. Canadian checkpoints link to CATSA for travellers to enter their own wait ranges. Check departures and queues at Stockholm Arlanda or look up one Amsterdam Schiphol flight on request. Schiphol results clear after five minutes. |
+| gearautopsy | - | Internet Archive | Manual Shelf searches the archive only when requested. The device index and selected manual pages are saved locally. |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
@@ -109,7 +108,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
-| manualshelf | - | Internet Archive | Manual search |
 | mapeditions | - | OCUL Scholars Portal | Browse the saved index and local comparisons. Additional Ontario topographic scans and original sheets come from the collection. |
 | maplegarage | - | NHTSA vPIC | Compare US model years by make ID alongside the Canadian assembly collection. |
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
@@ -127,9 +125,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | movebench | - | - | Published spending tables |
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
-| nightfinder | - | Open-Meteo | Optional forecast |
+| nightfinder | - | Open-Meteo | Optional forecast. Observatory Atlas uses reviewed programs and station codes. Check current viewing conditions and booking with the operator. |
 | observatory | - | - | Reads Radar Scope’s published daily archive on CoolCode. A bundled dated copy covers outages. The simulations run in the browser. |
-| observatoryatlas | - | - | Public programs and station codes use a reviewed directory. Operators provide current viewing conditions and booking. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
 | openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
 | outagescope | - | Georgia Tech IODA | Outage observations |
@@ -139,7 +136,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | parkingtimeline | - | - | Saved sign and street files with local schedule and image processing. |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
-| photolab | - | - | Photo editing, print layouts and Illusion Lab camera geometry stay in the browser. |
+| photolab | - | - | Photo editing, print layouts and Illusion Lab camera geometry stay in the browser. Camera Cabinet uses a saved film and battery list. Prices and rejected exposures stay local. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |

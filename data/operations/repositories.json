@@ -669,12 +669,6 @@
     ]
   },
   {
-    "repo": "jsdyer/bricktimeline",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/bridgeledger",
     "branch": "main",
     "workflows": [
@@ -825,12 +819,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/cameracabinet",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/campcalendar",
     "branch": "main",
     "workflows": [
@@ -914,12 +902,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/canadian78s",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/cancon-atlas",
@@ -3629,12 +3611,6 @@
     ]
   },
   {
-    "repo": "jsdyer/manualshelf",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/mapeditions",
     "branch": "main",
     "workflows": [],
@@ -4073,12 +4049,6 @@
   },
   {
     "repo": "jsdyer/observatory",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/observatoryatlas",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
