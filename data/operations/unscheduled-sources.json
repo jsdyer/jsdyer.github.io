@@ -127,10 +127,6 @@
     "status": "live",
     "reason": "The tool compares supplied manifests and queries the OSV API on demand."
   },
-  "dialback": {
-    "status": "edition",
-    "reason": "Two archived Statistics Canada tables end in 2007. Review geographic and audience coverage and format labels before adding other series."
-  },
   "disasterdiary": {
     "status": "edition",
     "reason": "The 2022 Canadian Disaster Database workbook has a merged event and a reversed date. Review row identity, coverage and dates before replacing this historical edition."
@@ -197,7 +193,7 @@
   },
   "householdrewind": {
     "status": "edition",
-    "reason": "The two Statistics Canada household survey editions use different definitions and coverage. Review new editions and their notes separately."
+    "reason": "Review the two Statistics Canada household survey editions separately because definitions and coverage differ. For Junk Drawer’s 2011–2023 electronics edition, check device groups, disposal methods, geography and suppressed estimates before adding a cycle."
   },
   "internetgraveyard": {
     "status": "curated",
@@ -206,10 +202,6 @@
   "jobadcompare": {
     "status": "edition",
     "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together."
-  },
-  "junkdrawer": {
-    "status": "edition",
-    "reason": "Fixed 2011–2023 household survey edition. Review the device groups, disposal methods, geography and suppressed estimates before adding a new cycle."
   },
   "labelcompare": {
     "status": "live",
@@ -270,10 +262,6 @@
   "oceanobservatory": {
     "status": "live",
     "reason": "The world view requests monthly Copernicus Marine maps and point readings on demand. Canadian sensor records use fixed deployment dates. The optional offline archive is a manual snapshot."
-  },
-  "parkencounters": {
-    "status": "edition",
-    "reason": "Review both yearly Parks Canada releases for matching species labels, missing cells and hours."
   },
   "parkingledger": {
     "status": "edition",
@@ -382,10 +370,6 @@
   "tickercheck": {
     "status": "live",
     "reason": "Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices."
-  },
-  "tidedial": {
-    "status": "live",
-    "reason": "The dial requests Canadian Hydrographic Service predictions on demand. Saved plans cover fixed demonstration windows and stop at their final turn."
   },
   "townheritage": {
     "status": "curated",

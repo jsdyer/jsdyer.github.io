@@ -21,6 +21,13 @@ CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
 
 # Editorial sections have public source files but no standalone catalogue listing.
 CARE_GUIDE = 'https://coolcode.ca/directory/doctorcompass/config.json'
+RELOCATED_PROBES = {
+    ('doctorcompass', CARE_GUIDE): ('doctorcompass', 'https://coolcode.ca/doctorcompass/config.json'),
+    ('parkvisits', 'https://coolcode.ca/parkvisits/parkencounters/series.json'):
+        ('parkencounters', 'https://coolcode.ca/parkencounters/series.json'),
+    ('atlanticdial', 'https://coolcode.ca/atlanticdial/dialback/radio.json'):
+        ('dialback', 'https://coolcode.ca/dialback/radio.json'),
+}
 SECTION_PROBES = (
     dict(id='doctorcompass', section='directory', data_info=dict(mode='reference', probes=[
         dict(url=CARE_GUIDE, path=['reviewed'], label='Guide reviewed', value='2026-12-08',
@@ -50,10 +57,11 @@ def identity(tool_id, probe):
     # A new file, coverage definition, counter, unit or explicit scope revision
     # starts its own series. Labels and the position in an array are cosmetic.
     spec = {k: probe[k] for k in ('url', 'path', 'precision', 'end_path', 'count_at', 'integrity_revision') if k in probe}
-    # This relocation kept the same guide, selectors and coverage. Compare
-    # against its previous accepted reading while fetching only the new URL.
-    if tool_id == 'doctorcompass' and spec['url'] == CARE_GUIDE:
-        spec['url'] = 'https://coolcode.ca/doctorcompass/config.json'
+    # Continue the original baseline for reviewed relocations only. The fetch
+    # and dashboard use the new URL. Scope and selector changes still reset it.
+    previous = RELOCATED_PROBES.get((tool_id, spec['url']))
+    if previous:
+        tool_id, spec['url'] = previous
     return sha256(json.dumps([tool_id, spec], sort_keys=True).encode()).hexdigest()[:24]
 
 

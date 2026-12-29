@@ -1653,12 +1653,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/dialback",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/dincompare",
     "branch": "main",
     "workflows": [
@@ -3285,12 +3279,6 @@
     ]
   },
   {
-    "repo": "jsdyer/junkdrawer",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/labelcompare",
     "branch": "main",
     "workflows": [],
@@ -4342,12 +4330,6 @@
   },
   {
     "repo": "jsdyer/parcelbench",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/parkencounters",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6295,12 +6277,6 @@
     ]
   },
   {
-    "repo": "jsdyer/sunletter",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/sunshineledger",
     "branch": "main",
     "workflows": [
@@ -6473,12 +6449,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/tidedial",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tidereceipt",

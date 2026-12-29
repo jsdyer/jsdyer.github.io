@@ -6208,7 +6208,7 @@
   {
     "id": "atlanticdial",
     "title": "Atlantic Dial",
-    "description": "Turn a vintage radio dial through Atlantic Canada, open station players, find shows on your clock and explore local recordings.",
+    "description": "Tune in to Atlantic Canadian radio, find shows on your clock and compare what audiences across Canada listened to from 1999 to 2007.",
     "category": "media",
     "tags": [
       "radio",
@@ -6236,7 +6236,19 @@
       "folk songs",
       "oral history",
       "Interactive Canada",
-      "Atlantic radio"
+      "Atlantic radio",
+      "Dial Back",
+      "dialback",
+      "Statistics Canada",
+      "broadcasting",
+      "Canadian history",
+      "quiz",
+      "CBC",
+      "listening time",
+      "radio quiz",
+      "radio formats",
+      "country music",
+      "compare provinces"
     ],
     "icon": "radio-tower",
     "url": "/atlanticdial/",
@@ -6245,7 +6257,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Stations publish the broadcast times and episode feeds. Choose your time zone or search recent recordings by title.",
+      "detail": "Stations publish schedules and episode feeds. Historical audience shares come from Statistics Canada.",
       "cadence": "Daily episode imports and weekly schedule checks",
       "probes": [
         {
@@ -6295,14 +6307,28 @@
           },
           "value": "2026-11-19",
           "count": 117
+        },
+        {
+          "label": "Dial Back source checked",
+          "url": "https://coolcode.ca/atlanticdial/dialback/radio.json",
+          "path": [
+            "captured"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
     "readme": {
-      "note": "Turn the knob to browse Atlantic station presets and open the broadcaster’s player. Search Nain for Labrador broadcasts, or open Field recordings and search William Riley to hear him sing in Cherry Brook. Each recording opens at its original tape cue. On demand includes two programmes about Halifax donairs. Only currently verified station listings produce upcoming airings; unconfirmed listings are retained separately for review."
+      "note": "Turn the knob to browse Atlantic station presets and open the broadcaster’s player. Search Nain for Labrador broadcasts, or open Field recordings and search William Riley to hear him sing in Cherry Brook. Each recording opens at its original tape cue. On demand includes two programmes about Halifax donairs. Only currently verified station listings produce upcoming airings; unconfirmed listings are retained separately for review. Tune to a station, then open **Country radio in 2007** to compare its province’s share of listening time with Canada’s. Dial Back covers radio formats from 1999 to 2007. Switch years or try another genre."
     },
     "sync_manifest": true,
-    "task_label": "Atlantic Canadian Radio Schedule and Recordings"
+    "task_label": "Atlantic Canadian Radio Schedule and Recordings",
+    "use_cases": [
+      {
+        "title": "Compare Canadian radio tastes from 1999 to 2007",
+        "path": "dialback/"
+      }
+    ]
   },
   {
     "id": "screenradar",
@@ -8161,7 +8187,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Guess the year two Canadian sites were one visit apart. Replay the counts, find nearby parks and compare visits with US parks.",
+    "description": "Compare park attendance in Canada and the US, find nearby sites or play a quiz about wildlife reports across Parks Canada.",
     "category": "explorers",
     "tags": [
       "places",
@@ -8184,7 +8210,19 @@
       "visitor facilities",
       "Banff",
       "Yellowstone",
-      "quiz"
+      "quiz",
+      "Park Encounters",
+      "parkencounters",
+      "wildlife",
+      "bears",
+      "elk",
+      "animals",
+      "conflict",
+      "staff time",
+      "wildlife quiz",
+      "beaver",
+      "wolf",
+      "wildlife reports"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -8193,7 +8231,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Parks Canada fiscal years align with monthly US recreation counts. Preliminary US years, directory dates, agency finances and permit schedules are labelled separately.",
+      "detail": "Attendance uses fiscal years. Wildlife reports and staff hours are national totals by calendar year, with no breakdown by park.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8244,12 +8282,20 @@
             "exported"
           ],
           "value": "2026-12-11"
+        },
+        {
+          "label": "Park Encounters source checked",
+          "url": "https://coolcode.ca/parkvisits/parkencounters/series.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-24"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Grand-Pré and L’Anse aux Meadows were one visit apart. Pick the fiscal year, then replay the three years to see the gap change from 3,389 visits to one to 3,041. Try the two ships next or open All years to chart both sites. Planning a trip? Choose Banff National Park and follow Reservation dates to see when bookings open in Camp Calendar."
+      "note": "Grand-Pré and L’Anse aux Meadows were one visit apart. Pick the fiscal year, then replay the three years to see the gap change from 3,389 visits to one to 3,041. Try the two ships next or open All years to chart both sites. Planning a trip? Choose Banff National Park and follow Reservation dates to see when bookings open in Camp Calendar. Beavers or wolves? Try the Park Encounters quiz and compare reports with staff hours. These wildlife records cover Parks Canada nationally and cannot tell you which animals you might see at a particular park."
     },
     "task_label": "Which year did two historic sites finish one visit apart?",
     "result_directory": {
@@ -8287,6 +8333,10 @@
       {
         "title": "Prince Edward Island National Park visitor statistics",
         "path": "places/prince-edward-island-national-park/"
+      },
+      {
+        "title": "Which animals took the most staff time?",
+        "path": "parkencounters/"
       }
     ]
   },
@@ -8929,7 +8979,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare Canadian solar energy, worldwide daylight and rooftop electricity. Find when the Sun clears the local terrain.",
+    "description": "Compare solar energy and rooftop output, find when the Sun clears a hill or print a card that reveals a word in sunlight.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -8965,7 +9015,15 @@
       "horizonclock",
       "terrain sunrise",
       "annual shade",
-      "ridge shadow"
+      "ridge shadow",
+      "Sun Letter",
+      "sunletter",
+      "sundial",
+      "sun position",
+      "shadow art",
+      "printable template",
+      "transparency",
+      "optical illusion"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -8974,7 +9032,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "NASA POWER monthly energy, SunriseSunset.io daylight, PVGIS rooftop and horizon profiles, and optional Mapzen terrain tiles.",
+      "detail": "NASA POWER, SunriseSunset.io, PVGIS and optional terrain tiles inform the comparisons. Sun Letter calculates the shadow on your device.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9007,7 +9065,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Halifax received about 68% more solar energy than Langley in December. Choose **Try July** and Langley leads by 14%. The bars show how much energy reached a square metre of level ground each day on average from 2001 to 2020, including the effects of clouds. Change the cities or choose a single year to find other reversals. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. If the full year is unavailable, check the selected date and use Compare to retry the chart. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone. Choose **Try Orion over Banff in Sky Geometry** to follow the nebula over the same ridge. **Save skyline JSON** exports the full circle of terrain heights for another target or a custom site."
+      "note": "Halifax received about 68% more solar energy than Langley in December. Choose **Try July** and Langley leads by 14%. The bars show how much energy reached a square metre of level ground each day on average from 2001 to 2020, including the effects of clouds. Change the cities or choose a single year to find other reversals. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. If the full year is unavailable, check the selected date and use Compare to retry the chart. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone. Choose **Try Orion over Banff in Sky Geometry** to follow the nebula over the same ridge. **Save skyline JSON** exports the full circle of terrain heights for another target or a custom site. Choose **Make a sun card** to print a hidden message in Sun Letter. Try NOVA in Halifax at 1:15 pm on Canada Day 2027, then move the preview ten minutes forward to see the shadows shift."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -9026,6 +9084,10 @@
       {
         "path": "rooftop/",
         "title": "Compare rooftop solar output by city and roof direction"
+      },
+      {
+        "title": "Make a paper message that sunlight reveals",
+        "path": "sunletter/"
       }
     ]
   },
@@ -12710,7 +12772,7 @@
   },
   {
     "title": "Tide & Dark",
-    "description": "Plan coastal light around official tides, save photography locations, and connect Peggy’s Cove and Stanley Park to sky and cloud windows.",
+    "description": "Compare tide drops at seven Canadian stations, plan coastal photography around low tide or build a printable tide clock.",
     "category": "field-kit",
     "icon": "moon-star",
     "tags": [
@@ -12719,7 +12781,26 @@
       "weather",
       "Halifax",
       "Vancouver",
-      "photography"
+      "photography",
+      "Tide Dial",
+      "tidedial",
+      "tides",
+      "tide clock",
+      "CHS",
+      "IWLS",
+      "high tide",
+      "low tide",
+      "Canadian Hydrographic Service",
+      "build HAT",
+      "Raspberry Pi",
+      "LEGO",
+      "SPIKE",
+      "Python",
+      "paper clock",
+      "maker",
+      "Saint John",
+      "Bay of Fundy",
+      "tide heights"
     ],
     "id": "tide-and-dark",
     "url": "/tide-and-dark/",
@@ -12728,7 +12809,7 @@
     "source": "https://github.com/jsdyer/tide-and-dark",
     "data_info": {
       "mode": "mixed",
-      "detail": "CHS official tide predictions refresh daily for seven coastal stations. SunCalc provides daylight; optional ECCC weather is retrieved on request. The independent TICON-3 dark-sky tide model remains available.",
+      "detail": "Canadian Hydrographic Service predictions, SunCalc, optional ECCC weather and an independent TICON-3 model. Tide Dial is for non-commercial learning only. Never use it for navigation.",
       "cadence": "Daily official tide predictions; monthly independent model",
       "probes": [
         {
@@ -12788,9 +12869,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a coastal station and date in daylight mode to compare official tide predictions with sunrise and sunset. Current weather is fetched only when requested and is labelled separately from the selected tide date. Switch to dark-sky photography for the independent long-range tide model and Moon filters; the two modes use different height datums. Peggy’s Cove and Stanley Park photography presets link to golden/blue-hour, Moon and cloud-aware sessions in Nightfinder. Named coastal selections can be saved locally. The tide reference is labelled separately from the photography coordinates."
+      "note": "How far can the tide fall? The largest predicted drop starting December 28, 2026 was 7.329 m at Saint John and 1.675 m at Halifax. Try another pair or check each high and the low that followed. Choose a coastal station and date in daylight mode to compare official tide predictions with sunrise and sunset. Current weather is fetched only when requested and is labelled separately from the selected tide date. Switch to dark-sky photography for the independent long-range tide model and Moon filters; the two modes use different height datums. Peggy’s Cove and Stanley Park photography presets link to golden/blue-hour, Moon and cloud-aware sessions in Nightfinder. Named coastal selections can be saved locally. The tide reference is labelled separately from the photography coordinates. Choose Halifax or Vancouver to replay the tide clock on December 18, 2026. The dial uses a separate saved forecast. Other stations open the date picker with the CHS station number filled in. Choose **Load predictions** to request those dates directly from CHS."
     },
-    "task_label": "Coastal Tide and Photography Planner"
+    "task_label": "Coastal Tide and Photography Planner",
+    "use_cases": [
+      {
+        "title": "Make a tide clock for Halifax or Vancouver",
+        "path": "tidedial/"
+      }
+    ]
   },
   {
     "id": "releasereceipt",
@@ -33448,44 +33535,6 @@
     }
   },
   {
-    "id": "tidedial",
-    "title": "Tide Dial",
-    "description": "Preview a Halifax or Vancouver tide clock, print the face and drive a pointer with a Raspberry Pi.",
-    "category": "projects",
-    "tags": [
-      "tides",
-      "tide clock",
-      "Halifax",
-      "Vancouver",
-      "CHS",
-      "IWLS",
-      "high tide",
-      "low tide",
-      "Canadian Hydrographic Service",
-      "build HAT",
-      "Raspberry Pi",
-      "LEGO",
-      "SPIKE",
-      "Python",
-      "paper clock",
-      "maker"
-    ],
-    "icon": "cpu",
-    "url": "/tidedial/",
-    "source": "https://github.com/jsdyer/tidedial",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Use a saved clock plan or request Canadian Hydrographic Service high and low predictions for another date or station. For non-commercial learning only. Never use for navigation."
-    },
-    "sync_manifest": true,
-    "task_label": "Build a Halifax or Vancouver Tide Clock",
-    "readme": {
-      "note": "At Vancouver on December 18, 2026, the predicted fall took 4 h 33 min and the next rise took 6 h 46 min. Open the Vancouver example, advance one half-turn and watch the clock change speed. Download the paper face or use the Raspberry Pi program to move a hand."
-    }
-  },
-  {
     "id": "explainthelight",
     "title": "Explain the Light",
     "description": "Check a light in the sky against fireball records, magnetic activity and dated satellite passes for your place and time.",
@@ -35859,7 +35908,7 @@
   {
     "id": "householdrewind",
     "title": "Household Rewind",
-    "description": "Guess when most Canadian households went online. Light up ten provinces, explore a retro living room or play the 2003 fax and cellphone game.",
+    "description": "Explore a retro living room, guess when most households went online and see what Canadians did with their old electronics.",
     "category": "explorers",
     "tags": [
       "Statistics Canada",
@@ -35893,7 +35942,22 @@
       "fax",
       "cellphones",
       "device game",
-      "2003"
+      "2003",
+      "Junk Drawer",
+      "junkdrawer",
+      "households",
+      "environment",
+      "e-waste",
+      "recycling",
+      "disposal",
+      "reuse",
+      "donation",
+      "computers",
+      "electronics",
+      "game",
+      "drop-off",
+      "televisions",
+      "household survey"
     ],
     "icon": "cassette-tape",
     "url": "/householdrewind/",
@@ -35902,7 +35966,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s household surveys span 1997–2009 and 2010–2023. First Online compares personal access and Internet habits in 2000–2003. The student survey covers 1990, 1994 and 1998.",
+      "detail": "Statistics Canada household surveys cover devices and Internet access. First Online compares individual habits. Junk Drawer covers unwanted electronics from 2011 to 2023.",
       "probes": [
         {
           "label": "Source checked",
@@ -35923,7 +35987,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see its history. First Online compares people with access and households using the Internet at home. Try fax versus cellphone in the 2003 device game."
+      "note": "Guess when most Canadian households used the internet at home. In 2002 just three provinces were above 50%, yet the national estimate reached 54.5%. Select a house to see its history. First Online compares people with access and households using the Internet at home. Try fax versus cellphone in the 2003 device game. Pick a province and follow **TVs vs computers** into Junk Drawer. The 2023 drop-off rates use households with unwanted equipment of that type. Choose **Unwanted gadgets** to play the guessing game."
     },
     "task_label": "When did most Canadian households go online?",
     "dataset": {
@@ -35940,6 +36004,10 @@
       {
         "title": "Where did fax machines beat cellphones in 2003?",
         "path": "firstonline/"
+      },
+      {
+        "title": "What happened to unwanted TVs and cellphones?",
+        "path": "junkdrawer/"
       }
     ]
   },
@@ -36209,50 +36277,6 @@
     }
   },
   {
-    "id": "junkdrawer",
-    "title": "Junk Drawer",
-    "description": "TVs or cellphones? Guess which had the higher drop-off rate, then compare how Canadians handled unwanted electronics by item, year and place.",
-    "category": "explorers",
-    "tags": [
-      "Canada",
-      "households",
-      "environment",
-      "e-waste",
-      "recycling",
-      "disposal",
-      "reuse",
-      "donation",
-      "cellphones",
-      "computers",
-      "electronics",
-      "Statistics Canada",
-      "game",
-      "drop-off",
-      "televisions",
-      "household survey"
-    ],
-    "icon": "package-search",
-    "url": "/junkdrawer/",
-    "source": "https://github.com/jsdyer/junkdrawer",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Which had the higher drop-off rate in Canada in 2023? Pick TVs or cellphones to reveal 67% versus 33%, a gap of 34 percentage points. Each share uses households with that type to dispose of. Tap a result to see its survey record or compare both items over time."
-    },
-    "task_label": "Were TVs or phones more likely to go to a drop-off centre?",
-    "dataset": {
-      "title": "Household disposal of unwanted electronics, 2011–2023",
-      "section": "about",
-      "file": "data/households.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "daybudget",
     "title": "Day Budget",
     "description": "Move time between activities on a 24-hour clock. Compare your day with Canada’s 2022 Time Use Survey.",
@@ -36299,56 +36323,6 @@
       "title": "Time use by age group, region and gender, 2022",
       "section": "method",
       "file": "data/2022.json",
-      "format": "JSON"
-    }
-  },
-  {
-    "id": "dialback",
-    "title": "Dial Back",
-    "description": "Tune through Canadian radio history from 1999 to 2007. Compare two audiences or play a quiz.",
-    "category": "explorers",
-    "tags": [
-      "Statistics Canada",
-      "radio",
-      "music",
-      "broadcasting",
-      "Canadian history",
-      "quiz",
-      "CBC",
-      "listening time",
-      "radio quiz",
-      "radio formats",
-      "country music",
-      "compare provinces"
-    ],
-    "icon": "radio-tower",
-    "url": "/dialback/",
-    "source": "https://github.com/jsdyer/dialback",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Statistics Canada tables 22-10-0099-01 and 22-10-0100-01 report radio listening time by format for people aged 12 and up. Age breakdowns cover Canada only.",
-      "probes": [
-        {
-          "label": "Source checked",
-          "url": "https://coolcode.ca/dialback/radio.json",
-          "path": [
-            "captured"
-          ],
-          "value": "2026-12-24"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Turn the year dial or use the arrow keys to explore Canadian radio from 1999 to 2007. Choose Compare to put two provinces or two national audiences side by side. Pick a format, then jump to the closest or widest gap. Try Quiz for five rounds, or use Copy quiz link to challenge a friend to one question. The charts show each format’s share of radio listening time. A dash marks a missing entry. CSV downloads all years in the selected table."
-    },
-    "task_label": "Where did country radio get a bigger share of listening time?",
-    "dataset": {
-      "title": "Radio listening time by format, province and audience, 1999–2007",
-      "section": "method",
-      "file": "radio.json",
       "format": "JSON"
     }
   },
@@ -36958,56 +36932,6 @@
       "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution."
     },
     "task_label": "Adult Criminal Case Duration by Jurisdiction and Offence"
-  },
-  {
-    "id": "parkencounters",
-    "title": "Park Encounters",
-    "description": "Which animals took more staff time? Compare Parks Canada reports, spot a reversal or play a wildlife quiz.",
-    "category": "places",
-    "tags": [
-      "Parks Canada",
-      "wildlife",
-      "bears",
-      "elk",
-      "animals",
-      "conflict",
-      "national parks",
-      "staff time",
-      "wildlife quiz",
-      "beaver",
-      "wolf",
-      "wildlife reports"
-    ],
-    "icon": "signpost-big",
-    "url": "/parkencounters/",
-    "source": "https://github.com/jsdyer/parkencounters",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "snapshot",
-      "detail": "Parks Canada lists potential wildlife conflicts assigned to staff and hours by species from 2010 to 2024.",
-      "probes": [
-        {
-          "label": "Source checked",
-          "url": "https://coolcode.ca/parkencounters/series.json",
-          "path": [
-            "checked"
-          ],
-          "value": "2026-12-24"
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Which took more staff time, beavers or wolves? In 2024 Parks Canada recorded 36 beaver reports and 98 wolf reports. Beavers took 386 staff hours and wolves took 208. Choose Find a reversal for another pair, then select a starred year to inspect the original records."
-    },
-    "task_label": "Did beavers or wolves take more staff time?",
-    "dataset": {
-      "title": "Potential wildlife conflicts and staff hours by species, 2010–24",
-      "section": "sources",
-      "file": "series.csv",
-      "format": "CSV"
-    }
   },
   {
     "id": "adreceipt",
@@ -37732,35 +37656,6 @@
     "requirements": "Static web server for local use. Live sessions also require a Cloudflare Worker and a Durable Object.",
     "readme": {
       "note": "Tap First pick and choose a jar on the practice shelf. Set the quantity, select a backup and try Sold out. Save the marked picture or open a photo and invite someone to pick with you."
-    }
-  },
-  {
-    "id": "sunletter",
-    "title": "Sun Letter",
-    "description": "Turn a short word into a paper card that sunlight reveals at a time and place you choose.",
-    "category": "field-kit",
-    "tags": [
-      "sundial",
-      "sun position",
-      "shadow art",
-      "Halifax",
-      "printable template",
-      "transparency",
-      "optical illusion"
-    ],
-    "icon": "lightbulb",
-    "url": "/sunletter/",
-    "source": "https://github.com/jsdyer/sunletter",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Your word, coordinates and local time drive a solar position calculation in the browser."
-    },
-    "task_label": "Print a hidden message revealed by sunlight",
-    "sync_manifest": true,
-    "readme": {
-      "note": "Try NOVA in Halifax at 13:15 local time on July 1, 2027. Its 101.2 mm walls put the shadow 40 mm from the film pattern. Move the preview ten minutes later to see about 4.37 mm of drift. Before folding anything, lay the film ink-side down and centre the crosses inside the rings to check that the two patterns reveal the word."
     }
   }
 ]

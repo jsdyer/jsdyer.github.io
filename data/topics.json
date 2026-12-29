@@ -2020,10 +2020,11 @@
         "help": "Search named recreation sites by district and check the official site record for directions, fees and closures."
       },
       {
-        "tool": "parkencounters",
+        "tool": "parkvisits",
         "label": "Which animals keep Parks Canada staff busiest?",
         "help": "Choose elk and grizzlies. In 2024 staff logged more potential conflicts with elk. Which animal took more hours?",
-        "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours"
+        "selection": "#year=2024&a=Elk&b=Grizzly+Bear&mode=hours",
+        "example": "parkencounters/"
       }
     ],
     "experiences": [
@@ -2366,10 +2367,12 @@
         "help": "Compare Ottawa sites on a sampling day or follow two Metro Vancouver monitoring areas over time. Check the current local notice before swimming."
       },
       {
-        "tool": "tidedial",
+        "tool": "tide-and-dark",
         "label": "Why does a tide clock change speed?",
         "help": "At Vancouver on December 18, 2026, compare the predicted fall and rise. Advance the clock by one half-turn. The hand tracks time between predicted extremes. It cannot tell you the water depth.",
-        "preview": "tidedial"
+        "preview": "tidedial",
+        "example": "tidedial/",
+        "selection": "?station=07735&at=2026-12-18T10:00Z&edition=2026-12-14"
       },
       {
         "tool": "tidereceipt",
@@ -2975,10 +2978,11 @@
         }
       },
       {
-        "tool": "junkdrawer",
+        "tool": "householdrewind",
         "label": "Which did households hang on to, old phones or computers?",
         "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
-        "selection": "#device=phones&action=kept&year=2023&place=1"
+        "selection": "#device=phones&action=kept&year=2023&place=1",
+        "example": "junkdrawer/"
       }
     ],
     "experiences": [
@@ -5675,10 +5679,11 @@
         "selection": "#item=tucows_193563_Winamp&speed=56&eff=100&edition=2026-12-24"
       },
       {
-        "tool": "dialback",
+        "tool": "atlanticdial",
         "label": "How big was country radio in Saskatchewan?",
         "help": "Turn the dial from 1999 to 2007. Country music took more than a third of Saskatchewan’s radio listening time in both years. Try guessing which format led in another province.",
-        "selection": "#place=sk&year=2007&format=country"
+        "selection": "#place=sk&year=2007&format=country",
+        "example": "dialback/"
       },
       {
         "tool": "formatshift",
@@ -6259,11 +6264,12 @@
         "selection": "?view=internal&bank=td&year=2025"
       },
       {
-        "tool": "junkdrawer",
+        "tool": "householdrewind",
         "label": "Were TVs or phones more likely to go to a drop-off centre?",
         "help": "Compare cellphones with TVs, switch to a different pair or play five rounds. Pick a bar to check the survey year, household group and source row.",
         "preview": "junkdrawer",
-        "selection": "#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare"
+        "selection": "#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare",
+        "example": "junkdrawer/"
       },
       {
         "tool": "daybudget",
@@ -6273,11 +6279,12 @@
         "selection": "#age=5&activity=5"
       },
       {
-        "tool": "dialback",
+        "tool": "atlanticdial",
         "label": "Where did country radio get a bigger share of listening time?",
         "help": "In 2007 less than a percentage point separated Alberta and Nova Scotia. Turn the dial to find the closest year, then try a different format or compare age groups.",
         "preview": "dialback",
-        "selection": "#place=ab&year=2007&format=country&vs=ns"
+        "selection": "#place=ab&year=2007&format=country&vs=ns",
+        "example": "dialback/"
       },
       {
         "tool": "telecompulse",
@@ -6288,11 +6295,12 @@
         "example": "lastpayphone/"
       },
       {
-        "tool": "parkencounters",
+        "tool": "parkvisits",
         "label": "Did beavers or wolves take more staff time?",
         "help": "Compare the number of reports with the hours Parks Canada staff logged. Look for stars where the two measures tell different stories, then try a new pair.",
         "selection": "#a=Beaver&b=Wolf&year=2024&mode=hours",
-        "preview": "parkencounters"
+        "preview": "parkencounters",
+        "example": "parkencounters/"
       },
       {
         "tool": "adreceipt",
@@ -7022,7 +7030,7 @@
         }
       },
       {
-        "tool": "junkdrawer",
+        "tool": "householdrewind",
         "label": "In 2023, which item did a larger share of Canadian households take to a drop-off centre?",
         "selection": "#device=phones&action=depot&year=2023&place=1&vs=tv&view=compare",
         "help": "For households with a TV to get rid of, 67% used a depot or drop-off centre. For those with unwanted cellphones, it was 33%. Each percentage uses the households with that item to dispose of.",
@@ -7037,10 +7045,11 @@
           "download": "Table ZIP",
           "url": "https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip",
           "link": "Compare electronics in Junk Drawer"
-        }
+        },
+        "example": "junkdrawer/"
       },
       {
-        "tool": "dialback",
+        "tool": "atlanticdial",
         "label": "Where did country stations get a bigger share of radio listening time in 2007?",
         "selection": "#place=ab&year=2007&format=country&vs=ns",
         "help": "Nova Scotia edged out Alberta, 24.0% to 23.1% of radio listening time among people aged 12 and up. In 2003 the gap was just 0.2 percentage points.",
@@ -7055,10 +7064,11 @@
           "download": "Table ZIP",
           "url": "https://www150.statcan.gc.ca/n1/tbl/csv/22100099-eng.zip",
           "link": "Turn back the years in Dial Back"
-        }
+        },
+        "example": "dialback/"
       },
       {
-        "tool": "parkencounters",
+        "tool": "parkvisits",
         "label": "Which animal took more Parks Canada staff time in 2024?",
         "selection": "#a=Beaver&b=Wolf&year=2024&mode=hours",
         "help": "Beavers took 386 staff hours and wolves took 208. The order flips for potential conflict reports, with 36 for beavers and 98 for wolves. These totals describe staff work and reports. They can’t tell you the risk of an encounter.",
@@ -7073,7 +7083,8 @@
           "download": "Staff hours CSV",
           "url": "https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/ad0d911c-7831-4c9b-b862-93236e88ce37/download/pca-hours-of-staff-time-by-species-2010-2024.csv",
           "link": "Find other reversals in Park Encounters"
-        }
+        },
+        "example": "parkencounters/"
       },
       {
         "tool": "cashortap",
@@ -8282,9 +8293,10 @@
         "help": "Choose two jars of cherry jam and a backup. Press Sold out to see which one to bring home. Save the marked picture, or share a private invitation with one person."
       },
       {
-        "tool": "sunletter",
+        "tool": "sunledger",
         "label": "Can sunlight reveal a secret word?",
-        "help": "Try NOVA in Halifax on Canada Day 2027. Move the clock ten minutes past 1:15 p.m. to see the shadow shift, then print your own design or try the indoor alignment test."
+        "help": "Try NOVA in Halifax on Canada Day 2027. Move the clock ten minutes past 1:15 p.m. to see the shadow shift, then print your own design or try the indoor alignment test.",
+        "example": "sunletter/"
       }
     ]
   }

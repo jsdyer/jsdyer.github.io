@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import re
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 
 def riverpulse(page, expect):
@@ -1515,7 +1515,7 @@ def benchmarkwalk(page, expect):
 
 def tidedial(page, expect):
     """Check consecutive Vancouver half-turns, the dial angle and the matching station in Tide Receipt."""
-    page.goto("https://coolcode.ca/tidedial/?station=07735&at=2026-12-18T10:00Z", wait_until="domcontentloaded")
+    page.goto(urljoin(page.url, "?station=07735&at=2026-12-18T10:00Z"), wait_until="domcontentloaded")
     expect(page.locator("#duration")).to_have_text("4 h 33 min")
     expect(page.locator("#following")).to_have_text("6 h 46 min")
     expect(page.locator("#angle")).to_contain_text("57.4°")

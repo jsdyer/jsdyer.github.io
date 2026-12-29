@@ -29,6 +29,15 @@ class VisitorChecks(unittest.TestCase):
             call("2024-04-08 · Partial here"), call("94.2% of the Sun covered")])
         self.assertIn("id=6324729&date=2024-04-08&", expect.return_value.to_have_attribute.call_args.args[1].pattern)
 
+    def test_tide_dial_demo_keeps_the_resolved_section_path(self):
+        page = Mock(url="https://coolcode.ca/tide-and-dark/tidedial/?station=old#details")
+        page.goto.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            CASES['tidedial'](page, Mock())
+        page.goto.assert_called_once_with(
+            'https://coolcode.ca/tide-and-dark/tidedial/?station=07735&at=2026-12-18T10:00Z',
+            wait_until='domcontentloaded')
+
     def test_same_flight_opens_search_and_still_checks_all_three_spellings(self):
         page, expect = Mock(), Mock()
         options = page.locator.return_value.all_text_contents

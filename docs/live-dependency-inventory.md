@@ -187,8 +187,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Utility rates, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs, Heat Bench fuel comparisons and EV schedules stay in the browser. |
 | tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
-| tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
-| tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
+| tide-and-dark | - | Environment and Climate Change Canada, CHS water levels | Optional weather. Tide Dial includes two local plans. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |

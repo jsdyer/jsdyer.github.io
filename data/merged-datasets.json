@@ -106,5 +106,32 @@
       "section": "sources"
     },
     "detail": "Canada Year Book family budgets, Statistics Canada grocery prices and annual all-items CPI."
+  },
+  "parkencounters": {
+    "dataset": {
+      "title": "Potential wildlife conflicts and staff hours by species, 2010–24",
+      "section": "sources",
+      "file": "series.csv",
+      "format": "CSV"
+    },
+    "detail": "Parks Canada lists potential wildlife conflicts assigned to staff and hours by species from 2010 to 2024."
+  },
+  "dialback": {
+    "dataset": {
+      "title": "Radio listening time by format, province and audience, 1999–2007",
+      "section": "method",
+      "file": "radio.json",
+      "format": "JSON"
+    },
+    "detail": "Statistics Canada tables 22-10-0099-01 and 22-10-0100-01 report radio listening time by format for people aged 12 and up. Age breakdowns cover Canada only."
+  },
+  "junkdrawer": {
+    "dataset": {
+      "title": "Household disposal of unwanted electronics, 2011–2023",
+      "section": "about",
+      "file": "data/households.json",
+      "format": "JSON"
+    },
+    "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
   }
 }

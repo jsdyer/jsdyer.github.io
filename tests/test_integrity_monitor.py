@@ -159,6 +159,27 @@ class Hourly(unittest.TestCase):
         self.assertFalse(warning)
         self.assertTrue(check_catalogue([a], [a,b])[1])
 
+    def test_relocated_files_keep_previous_readings_and_check_the_new_url(self):
+        for host, section, name, field in (
+                ('parkvisits', 'parkencounters', 'series.json', 'checked'),
+                ('atlanticdial', 'dialback', 'radio.json', 'captured')):
+            with self.subTest(section=section):
+                previous = f'https://coolcode.ca/{section}/{name}'
+                current = f'https://coolcode.ca/{host}/{section}/{name}'
+                probe = dict(url=previous, label='Source checked', value='2026-12-15', path=[field])
+                old = dict(sample(), id=section, url=f'/{section}/', data_info=dict(mode='snapshot', probes=[probe]))
+                before = run([old], AT, fetch={CATALOGUE_URL: [old], previous: {field: '2026-12-15'}}.__getitem__)
+                moved = dict(probe, url=current, value='2026-12-12', label='Archive check')
+                new = dict(sample(), id=host, url=f'/{host}/', data_info=dict(mode='mixed', probes=[moved]))
+                after = run([new], LATER, before, fetch={CATALOGUE_URL: [new], current: {field: '2026-12-12'}}.__getitem__)
+                check, = after['tools'][0]['checks']
+                self.assertEqual(check['url'], current)
+                self.assertEqual(check['baseline'], ['2026-12-15', None])
+                self.assertIn('reported date moved backwards', check['issues'])
+                self.assertFalse(after['changed_definitions'])
+                self.assertNotEqual(check['key'], identity(host, dict(moved, integrity_revision=2)))
+                self.assertNotEqual(check['key'], identity(host, dict(moved, path=['revised'])))
+
     def test_directory_guide_remains_monitored_without_a_catalogue_listing(self):
         root = Path(__file__).resolve().parents[1]
         doc = json.loads((root / 'merged/doctorcompass/web/config.json').read_text())

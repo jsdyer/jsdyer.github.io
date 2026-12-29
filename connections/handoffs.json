@@ -714,7 +714,7 @@
     "id": "clock-gauge",
     "label": "A tide clock and its gauge",
     "question": "Why does a Vancouver tide clock change speed?",
-    "from": "/tidedial/?station=07735&at=2026-12-18T10:00Z",
+    "from": "/tide-and-dark/tidedial/?station=07735&at=2026-12-18T10:00Z",
     "to": "/tidereceipt/?station=07735",
     "action": "Compare the two half-turns at Vancouver station 07735 on December 18, 2026. Each spans 180 degrees but the time between turns changes. Check the same station in Tide Receipt for measured and predicted water levels on its available dates. Only the station carries over.",
     "example": "Check Vancouver in Tide Receipt",
