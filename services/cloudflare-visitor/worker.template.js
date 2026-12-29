@@ -507,6 +507,31 @@ async function readWeekViews(db,start,end,minute,mode){
     weekViews:Array.from(maps,([tool,m])=>({tool,measured:m.measured,estimate:reachEstimate(m.words,m.measured)}))};
 }
 
+// Count failed operations separately from visits, lookup outcomes and drills.
+// This allowlist is deliberately independent of any request or exception text.
+const recordingStages=new Set(['Network and country','Tool reach','Weekly reach','Tool activity',
+  'Action coverage','Automation','Audience','Referrers','Lookup logging','Unusual requests',
+  'Event storage','Ranking archive','Traffic archive','Crawler lists','Tool claims',
+  'Request history','Activity maintenance','Archive heartbeat']);
+const recordingSchema=`CREATE TABLE IF NOT EXISTS recording_health(
+  day TEXT NOT NULL,stage TEXT NOT NULL,failures INTEGER NOT NULL,last_at TEXT NOT NULL,
+  PRIMARY KEY(day,stage)) WITHOUT ROWID`;
+async function recordHealth(db,stage,now) {
+  if(!recordingStages.has(stage))throw Error('Unknown statistics stage');
+  const stamp=now.toISOString().slice(0,16)+':00.000Z';
+  await db.batch([db.prepare(recordingSchema),db.prepare(`INSERT INTO recording_health VALUES(?,?,?,?)
+    ON CONFLICT(day,stage) DO UPDATE SET failures=recording_health.failures+excluded.failures,
+    last_at=MAX(recording_health.last_at,excluded.last_at)`)
+    .bind(dayOf(now),stage,stage==='Archive heartbeat'?0:1,stamp)]);
+}
+async function recordingFailure(db,stage,now) {
+  try {await recordHealth(db,stage,now);}
+  catch {console.warn(stage==='Lookup logging'?'CoolCode API outcome storage unavailable':'CoolCode statistics storage unavailable');}
+}
+function trackWrite(db,stage,now,task) {
+  return task.catch(()=>recordingFailure(db,stage,now));
+}
+
 async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown') {
   const minute=Math.floor(now.getTime()/minuteMs);
   const batch=reachMaintenance(db,minute);
@@ -527,7 +552,7 @@ async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown')
     else for(const group of groups)batch.push(reachUpsert(db,reachTables[group.mode],minute,row.tool,[group]));
     if(dayOf(now)>='2026-12-27'){
       await db.batch(batch);
-      await addWeekViews(db,now,row.tool,secret,addr,modes).catch(()=>{});
+      await trackWrite(db,'Weekly reach',now,addWeekViews(db,now,row.tool,secret,addr,modes));
       return;
     }
   }
@@ -1620,12 +1645,16 @@ async function outcomeReport(db,url,now) {
   const totals=db.prepare(`SELECT day,route,sample,status,code,hits,elapsed_ms,first_at
     FROM api_lookup_daily WHERE day BETWEEN ? AND ? ORDER BY day,route,sample,status,code LIMIT 6001`)
     .bind(outcomeStart(now,days),dayOf(now));
-  const result=await db.batch([...outcomeMaintenance(db,now),db.prepare(testSchema),query,
+  const result=await db.batch([...outcomeMaintenance(db,now),db.prepare(testSchema),db.prepare(recordingSchema),
+    db.prepare(`SELECT day,stage,failures,last_at FROM recording_health
+      WHERE day BETWEEN ? AND ? AND failures>0 ORDER BY last_at DESC,stage`).bind(outcomeStart(now,days),dayOf(now)),
+    db.prepare("SELECT MAX(last_at) last_at FROM recording_health WHERE stage='Archive heartbeat' AND day>=?")
+      .bind(outcomeStart(now,30)),query,
     db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC'),totals]);
-  const [failures,tests,daily]=result.slice(-3).map(x=>x.results);
+  const [recording,heartbeat,failures,tests,daily]=result.slice(-5).map(x=>x.results);
   const partial=daily.length>6000;
   return {body:{generated_at:now.toISOString(),days,tests,rows:failures.slice(0,250),truncated:failures.length>250,
-    daily:partial?[]:daily,daily_truncated:partial}};
+    recording,archive_at:heartbeat[0].last_at,daily:partial?[]:daily,daily_truncated:partial}};
 }
 
 const edgeLaunchDay='2026-12-25';
@@ -1933,33 +1962,31 @@ async function handle(request,env,ctx) {
     if(row.tool==='site'||!reachExcluded.has(row.tool))
       batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection));
     await countEvent(db,row,now,batch,{clear,nav});
-    const work=[recordOrigins(db,dayOf(now),request.cf?.country,network,secret),
-      recordReach(db,row,now,addr,secret,clear,nav)];
-    // Only the normal accepted view can contribute an eligible open. A failed
-    // secondary write must never trigger a second pageview or prevent counting.
+    const track=(stage,task)=>trackWrite(db,stage,now,task);
+    const work=[track('Network and country',recordOrigins(db,dayOf(now),request.cf?.country,network,secret)),
+      track('Tool reach',recordReach(db,row,now,addr,secret,clear,nav))];
+    // Do not replay a counted pageview when an independent estimate fails.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
-      work.push(saveActivity(db,now,row.tool,[['open','','']]));
-    // The six feature-aware clients already signal coverage via activity.
+      work.push(track('Tool activity',saveActivity(db,now,row.tool,[['open','','']])));
     if(addr && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
         (knownActivity(row.tool)?input.activity===true:input.actions===true))
-      work.push(saveActionReach(db,now,row.tool));
+      work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
     if(addr && !reachExcluded.has(row.tool)) {
-      work.push(recordAutomation(db,now,addr,secret,detection.signal,detection),
-        recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access'));
+      work.push(track('Automation',recordAutomation(db,now,addr,secret,detection.signal,detection)),
+        track('Audience',recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access')));
     }
-    // Independent estimates never change whether a load is counted.
-    if(ctx?.waitUntil) ctx.waitUntil(Promise.allSettled(work));
-    else await Promise.allSettled(work);
+    if(ctx?.waitUntil) ctx.waitUntil(Promise.all(work));
+    else await Promise.all(work);
   } else await countEvent(db,row,now);
   if(row.type==='pageview' && typeof input.via==='string'){
-    const tally=recordSource(db,input.via,now,env.TOOL_REACH_KEY).catch(()=>{});
+    const tally=trackWrite(db,'Referrers',now,recordSource(db,input.via,now,env.TOOL_REACH_KEY));
     if(ctx?.waitUntil) ctx.waitUntil(tally);
     else await tally;
   }
   // Keep the existing transaction and response independent of the estimate.
   if (env.TOOL_REACH_KEY && row.type!=='pageview') {
-    const work=recordReach(db,row,now,request.headers.get('CF-Connecting-IP'),env.TOOL_REACH_KEY)
-      .catch(()=>{ /* The owner sees how many views were covered. */ });
+    const work=trackWrite(db,'Tool reach',now,
+      recordReach(db,row,now,request.headers.get('CF-Connecting-IP'),env.TOOL_REACH_KEY));
     if (ctx?.waitUntil) ctx.waitUntil(work);
     else await work;
   }
@@ -1968,14 +1995,27 @@ async function handle(request,env,ctx) {
 
 export default {
   async scheduled(event,env) {
-    const minute=Math.floor(Date.now()/minuteMs);
-    if(event?.cron && env.TOOL_REACH_KEY) {
-      // Capture the closing dates before normal housekeeping clears old marks.
-      await saveRankings(env.DB,minute).catch(()=>console.error('Could not save tool rankings'));
-    }
-    await archiveTraffic(env.DB,minute);
-    if(event?.cron)await Promise.all([refreshCrawlerLists(env.DB,minute),preserveToolClaims(env.DB,minute),
-      requestHistory(env.DB,minute),env.DB.batch([...actionMaintenance(env.DB,minute),...actionHistory(env.DB,minute),...weekViewsMaintenance(env.DB,minute)])]);
+    const db=env.DB,now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+    if(!event?.cron)return archiveTraffic(db,minute);
+    // Try every independent job. Save rankings before expiring their inputs.
+    const run=async(stage,task)=>{
+      try {await task();return true;}
+      catch {await recordingFailure(db,stage,now);return false;}
+    };
+    const ranked=await run('Ranking archive',async()=>{
+      if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
+      await saveRankings(db,minute);
+    });
+    const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
+    const jobs=await Promise.all([
+      run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
+      run('Tool claims',()=>preserveToolClaims(db,minute)),
+      run('Request history',()=>requestHistory(db,minute)),
+      ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
+        ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
+    ]);
+    if(!archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
     const started=Date.now();
@@ -1986,7 +2026,8 @@ export default {
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
       if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)
-        ctx.waitUntil(recordOutcome(env.DB,lookupPath,response.status,response.status===429?'quota_wait':undefined,new Date(),null,sample,Date.now()-started).catch(()=>{}));
+        ctx.waitUntil(recordOutcome(env.DB,lookupPath,response.status,response.status===429?'quota_wait':undefined,new Date(),null,sample,Date.now()-started)
+          .catch(()=>recordingFailure(env.DB,'Lookup logging',new Date())));
       return response;
     }
     if(request.method==='POST' && env.LOC_DIAGNOSTIC_CONFIG){
@@ -2017,18 +2058,20 @@ export default {
     // request, response or free-form error text to the database writer.
     const route=new URL(request.url).pathname;
     const code=result.rawResponse?.status ?? result.status ?? 200;
+    if(ctx?.waitUntil && route==='/event' && code>=500 && request.method==='POST' &&
+        request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1')
+      ctx.waitUntil(recordingFailure(env.DB,'Event storage',new Date()));
     if(ctx?.waitUntil && env.TOOL_REACH_KEY && code>=400 && request.method!=='OPTIONS' &&
        request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1' &&
        !route.startsWith('/admin') && !monitoredRoutes.has(route)) {
       const kind=unusualRequest(route,code);
-      if(kind)ctx.waitUntil(recordUnusual(env.DB,new Date(),kind).catch(()=>{}));
+      if(kind)ctx.waitUntil(trackWrite(env.DB,'Unusual requests',new Date(),recordUnusual(env.DB,new Date(),kind)));
     }
     if (ctx?.waitUntil && request.method!=='OPTIONS' && monitoredRoutes.has(route)) {
       const status=result.rawResponse?.status ?? result.status ?? 200;
       const reason=result.body?.error?.code;
-      ctx.waitUntil(recordOutcome(env.DB,route,status,reason,new Date(),null,sample,Date.now()-started).catch(()=>{
-        console.warn('CoolCode API outcome storage unavailable');
-      }));
+      ctx.waitUntil(recordOutcome(env.DB,route,status,reason,new Date(),null,sample,Date.now()-started)
+        .catch(()=>recordingFailure(env.DB,'Lookup logging',new Date())));
     }
     if (result.rawResponse) {
       const raw=result.rawResponse;

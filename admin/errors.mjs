@@ -29,7 +29,39 @@ export function validateErrors(data, days) {
       !row || !['worker','local'].includes(row.origin) || row.route !== '/api/inspectiontrail/search' ||
       row.status !== 502 || row.code !== 'inspection_source_changed' || !validTime(row.tested_at) ||
       (row.recovered_at !== null && !validTime(row.recovered_at))))) throw Error('Invalid test history');
+  if (data.recording!==undefined && (!Array.isArray(data.recording) ||
+      !(data.archive_at===null || validTime(data.archive_at)) ||
+      data.recording.some(r=>!r || !/^[A-Za-z ]{1,32}$/.test(r.stage) || !validTime(r.last_at) ||
+        r.day!==r.last_at.slice(0,10) || !Number.isSafeInteger(r.failures) || r.failures<1)))
+    throw Error('Invalid statistics recording history');
   return data;
+}
+
+export function recordingStatus(data) {
+  if(!data.recording)return null; // Older Workers do not report this check.
+  const missed=data.recording.reduce((n,r)=>n+r.failures,0);
+  const age=Date.parse(data.generated_at)-Date.parse(data.archive_at);
+  const overdue=!data.archive_at || age>45*60000 || age< -300000;
+  const summary=data.archive_at?'Last completed archive run · '+time(data.archive_at):'No completed archive run recorded yet.';
+  return {missed,overdue,summary};
+}
+
+function recordingHistory(box,data) {
+  const state=recordingStatus(data);
+  if(!state)return;
+  const {missed,overdue,summary}=state;
+  const details=node('details');
+  details.open=Boolean(overdue || missed);
+  const label=overdue?'Check the archive schedule':summary;
+  details.append(node('summary',label+(missed?' · '+number(missed)+' failed statistics operations':'')));
+  if(overdue)details.append(node('p',summary+' Check the 15-minute Visitor API schedule in Cloudflare.'));
+  details.append(node('p','Counts below cover failed statistics operations recorded separately from failed searches. One visit can affect several operations. A later archive run cannot recreate lost visitor data.','muted'));
+  if(missed){
+    const list=node('ul');
+    for(const row of data.recording)list.append(node('li',row.stage+' × '+number(row.failures)+' · Last failure '+time(row.last_at)));
+    details.append(list);
+  }else details.append(node('p','No recorded statistics failures in the selected period.'));
+  box.append(details);
 }
 
 function routeCard(group,entry,title,catalog,records,visible) {
@@ -116,7 +148,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
       result.textContent='Could not confirm the test. Refresh the history before trying again.';
     } finally { run.disabled=false; }
   });
-  const traffic=el('errors-traffic');
+  const traffic=el('errors-traffic'),recording=el('errors-recording');
   let rows = [], daily=[], started = false;
   function render() {
     const query = find.value.trim().toLowerCase();
@@ -156,7 +188,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
     started = true;
     button.disabled = days.disabled = true;
     status.textContent = 'Loading the private error log…';
-    rows = [];daily=[];traffic.replaceChildren();
+    rows = [];daily=[];traffic.replaceChildren();recording.replaceChildren();
     filters.hidden = true;totals.replaceChildren();
     count.textContent = '';
     list.replaceChildren();
@@ -165,6 +197,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
       const data = validateErrors(payload, Number(days.value));
       if (session.signal.aborted) return;
       rows = data.rows;daily=validTotals(data.daily)&&!data.daily_truncated?data.daily:[];
+      recordingHistory(recording,data);
       renderTraffic(traffic,data,title);
       testHistory(data.tests || []);
       notify(data);

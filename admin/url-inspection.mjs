@@ -12,6 +12,7 @@ const path=s=>typeof s==='string' && /^\/(?!\/)/.test(s) && !/[\\?#\s]/.test(s);
 const states={all:'Active pages',indexed:'Indexed',excluded:'Not indexed',pending:'Awaiting a verdict'};
 const eventModes=['changes','gained','dropped'];
 const batchSize=12;
+const newer=(current,at)=>at&&(!current||Date.parse(at)>Date.parse(current))?at:current;
 
 function check(ok){
   if(!ok)throw Error('Invalid inspection archive.');
@@ -27,6 +28,7 @@ export function readInspections(data){
   check(day(quota?.date) && [quota.limit,quota.reserve,quota.used].every(quantity) &&
     quota.limit>quota.reserve && [pages,changes,days].every(Array.isArray));
   const counts={all:0,indexed:0,excluded:0,pending:0};
+  let latestVerdict=null,latestAttempt=null;
   const seen=new Set();
   for(const row of pages){
     check(Array.isArray(row) && row.length===12 && path(row[0]) && !seen.has(row[0]) && typeof row[1]==='boolean');
@@ -34,6 +36,10 @@ export function readInspections(data){
     check(row.slice(2).every(v=>v===null || typeof v==='string') &&
       (row[2]===null ? row[3]===null : stamp(row[2]) && verdict(row[3])) &&
       (row[10]===null || stamp(row[10])));
+    // Inventory-only runs rewrite the archive. A failed retry advances
+    // the attempt time but leaves the last conclusive verdict unchanged.
+    latestVerdict=newer(latestVerdict,row[2]);
+    latestAttempt=newer(latestAttempt,row[10]);
     if(row[1]){
       counts.all++;
       counts[state(row)]++;
@@ -52,7 +58,25 @@ export function readInspections(data){
   }
   // Put recent results first. The queue may contain many more URLs than have been inspected.
   pages.sort((a,b)=>(b[10]||'').localeCompare(a[10]||'') || (a[0]<b[0]?-1:a[0]===b[0]?0:1));
-  return {...data,counts};
+  return {...data,counts,latestVerdict,latestAttempt};
+}
+
+export function inspectionFreshness(report,now=Date.now()){
+  const {latestVerdict,latestAttempt,inventory_at}=report;
+  const stale=at=>!at||now-Date.parse(at)>48*3600000;
+  const labels=[latestVerdict?'Latest verdict '+time(latestVerdict):'No saved inspection verdict yet'];
+  if(latestAttempt&&(!latestVerdict||Date.parse(latestAttempt)>Date.parse(latestVerdict)))
+    labels.push('Last attempt '+time(latestAttempt));
+  const warnings=[];
+  if(latestVerdict&&stale(latestVerdict))warnings.push('No new verdict in over 48 hours. Check the inspection run.');
+  if(stale(inventory_at))warnings.push('Check the inventory refresh.');
+  return {text:labels.join(' · '),warnings};
+}
+
+export function showInspectionFreshness(target,report,details=false){
+  const {text,warnings}=inspectionFreshness(report);
+  target.textContent=text+(details?' · Inventory '+time(report.inventory_at)+' · Archive updated '+time(report.generated_at):'')+'.';
+  for(const warning of warnings)target.append(el('strong',' '+warning,'sc-warning'));
 }
 
 export async function loadInspections(session,fetcher=fetch){
@@ -190,7 +214,7 @@ export function initializeInspection(session){
   prev.onclick=()=>{offset-=batchSize;render();};
   next.onclick=()=>{offset+=batchSize;render();};
   function show(){
-    const {counts,quota,days,generated_at,inventory_at}=report;
+    const {counts,quota,days}=report;
     const daily=quota.limit-quota.reserve,cycle=Math.ceil(counts.all/daily);
     $('counts').replaceChildren(...Object.entries(states).map(([key,title])=>{
       const b=action(null,()=>select(key));
@@ -198,8 +222,7 @@ export function initializeInspection(session){
       b.append(el('span',title),el('b',number(counts[key])));
       return b;
     }));
-    status.textContent='Archive updated '+time(generated_at)+' · Inventory '+time(inventory_at);
-    if(!inventory_at || Date.now()-Date.parse(inventory_at)>2*86400000)status.append(el('strong',' Check the inventory refresh.','sc-warning'));
+    showInspectionFreshness(status,report,true);
     $('progress').textContent=quota.date+' PT · '+number(quota.used)+' of '+number(quota.limit)+' requests allocated. Up to '+
       number(daily)+' automatic checks per day, '+number(quota.reserve)+' reserved. '+(cycle?'One rotation takes about '+number(cycle)+(cycle===1?' day.':' days.'):'');
     const latest=days.at(-1);

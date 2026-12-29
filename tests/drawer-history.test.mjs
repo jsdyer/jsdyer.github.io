@@ -81,3 +81,13 @@ test('Direct access is pinned, uncached, revocable and does not retain a private
       status===401 ? e.status===401 : status===503 ? /refreshing/.test(e.message) : !e.status && /Contents read/.test(e.message));
   }
 });
+
+test('missing and retained counter readings are distinguishable from current evidence',()=>{
+  const x=sample();
+  x.siteCounters={missing:['feed','pageviews'],observed:{pageviews:day+'T02:00:00Z'}};
+  const {notice}=historyModel(x,7,Date.parse(x.observed));
+  assert.match(notice,/Feed cards unavailable/);
+  assert.match(notice,/Lifetime views last read at 02:00 UTC/);
+  x.siteCounters.observed.pageviews='2026-05-03T02:00:00Z';
+  assert.throws(()=>historyModel(x));
+});

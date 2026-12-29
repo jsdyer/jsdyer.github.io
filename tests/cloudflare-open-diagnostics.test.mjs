@@ -551,3 +551,32 @@ test('five-way comparison counts one common window across days and remains stabl
   assert.equal(unavailable.comparison.requests,null);
   assert.equal(unavailable.comparison.recorded,6);
 });
+
+test('failed network writes leave exactly one view and an anonymous daily failure count',async t=>{
+  const {sql,send}=setup(t);
+  assert.equal(await send(),204);
+  sql.exec("CREATE TRIGGER block_origin BEFORE INSERT ON network_days BEGIN SELECT RAISE(ABORT,'private diagnostic'); END");
+  assert.equal(await send(),204);
+  assert.equal(await send(),204);
+  const saved=sql.prepare('SELECT * FROM recording_health').all().map(r=>({...r}));
+  assert.deepEqual(saved,[{day:'2026-12-24',stage:'Network and country',failures:2,last_at:'2026-12-24T07:00:00.000Z'}]);
+  assert.equal(sql.prepare("SELECT sum(total) n FROM counts WHERE type='pageview'").get().n,3);
+  assert.equal(sql.prepare('SELECT sum(views) n FROM network_days').get().n,1);
+});
+
+test('ranking failures surface in the schedule, other jobs keep working and successful runs resume',async t=>{
+  const {sql,send,env}=setup(t);
+  const tick=()=>worker.scheduled({cron:'*/15 * * * *'},env);
+  t.mock.method(globalThis,'fetch',async()=>Response.json({prefixes:[{ipv4Prefix:'192.0.2.0/24'}]}));
+  await send();
+  sql.exec('CREATE TABLE ranking_history(invalid INT)');
+  await assert.rejects(tick(),/Statistics maintenance incomplete/);
+  assert.equal(sql.prepare('SELECT count(*) n FROM traffic_archive_state').get().n,1);
+  assert.deepEqual(sql.prepare('SELECT stage,failures FROM recording_health').all().map(r=>({...r})),
+    [{stage:'Ranking archive',failures:1}]);
+  sql.exec('DROP TABLE ranking_history');
+  t.mock.timers.tick(15*60000);
+  await tick();
+  assert.equal(sql.prepare("SELECT last_at FROM recording_health WHERE stage='Archive heartbeat'").get().last_at,'2026-12-24T07:15:00.000Z');
+  assert.equal(sql.prepare("SELECT sum(failures) n FROM recording_health").get().n,1);
+});

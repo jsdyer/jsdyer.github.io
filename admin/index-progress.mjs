@@ -1,6 +1,7 @@
 // Private inspection history. All filtering stays in the owner session.
 import {progressModel} from './index-progress-model.mjs';
 import {number} from './edge-model.mjs';
+import {showInspectionFreshness} from './url-inspection.mjs';
 
 const by=id=>document.getElementById('ip-'+id);
 const day=at=>at?.slice(0,10);
@@ -265,12 +266,13 @@ export function initializeProgress(catalog,signal,request){
     const history=data.progress;
     by('content').hidden=true;
     snapshot=model=checked=null;
+    showInspectionFreshness(by('status'),data);
     if(!history?.checks?.length){
-      by('status').textContent='There is no saved indexing history in this snapshot yet.';
+      by('status').append(' There is no saved indexing history in this snapshot yet.');
       return;
     }
     first=history.checks[0][0];
-    last=day(data.generated_at);
+    last=day(data.latestVerdict)??history.checks.at(-1)[0];
     for(const key of ['start','end']){
       by(key).min=first;
       by(key).max=last;
@@ -278,7 +280,6 @@ export function initializeProgress(catalog,signal,request){
     snapshot=data;
     checked=new Map(data.pages.map(r=>[r[0],r[2]]));
     showSelection(data.rotation,checked,data.generated_at);
-    by('status').textContent='Saved inspections through '+stamp(data.generated_at)+' UTC. Daily updates use Search Console.';
     const selected=filter.value;
     const roots=new Set(history.checks.map(row=>row[1]));
     const ids=catalog.filter(t=>t.access==='browser'&&roots.has(t.url??'/'+t.id+'/')).map(t=>t.id);

@@ -60,3 +60,11 @@ test('count only measured outcomes and label older failures without assigning tr
   assert.deepEqual(sumLookups(rows),{hits:4,ok:3,failed:1,samples:1,elapsed:1600,first:now});
   assert.match(trafficNote(rows,error),/1 without a breakdown/);
 });
+
+test('statistics history validates daily totals without accepting free text or malformed dates',()=>{
+  const item={stage:'Tool reach',day:now.slice(0,10),last_at:now,failures:1};
+  const next={...report,archive_at:now,recording:[item]};
+  assert.equal(validateErrors(next,7),next);
+  for(const bad of [{failures:-1},{stage:'URL?private=1'},{day:'2000-01-01'},{last_at:'broken'}])
+    assert.throws(()=>validateErrors({...next,recording:[{...item,...bad}]},7));
+});

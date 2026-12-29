@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {gzipSync} from 'node:zlib';
-import {loadInspections,readInspections,matches} from '../admin/url-inspection.mjs';
+import {loadInspections,readInspections,matches,inspectionFreshness} from '../admin/url-inspection.mjs';
 
 const first='2027-01-03T10:00:00Z',now='2027-01-09T11:00:00Z';
 const report=()=>({
@@ -50,6 +50,32 @@ test('malformed archives and false transitions fail closed',()=>{
     corrupt(data);
     assert.throws(()=>readInspections(data),/Invalid inspection archive/);
   }
+});
+test('inventory updates and unsuccessful retries cannot advance the last confirmed verdict',()=>{
+  const data=report();
+  data.generated_at=data.inventory_at='2027-01-12T23:29:00Z';
+  data.pages[3][10]='2027-01-12T18:10:00Z';
+  data.pages.reverse();
+  const archive=readInspections(data);
+  assert.equal(archive.latestVerdict,now);
+  assert.equal(archive.latestAttempt,'2027-01-12T18:10:00Z');
+  const status=inspectionFreshness(archive,Date.parse(data.generated_at));
+  assert.equal(status.text,'Latest verdict 2027-01-09 11:00 UTC · Last attempt 2027-01-12 18:10 UTC');
+  assert.equal(status.warnings.length,1);
+  assert.match(status.warnings[0],/verdict.*48 hours/);
+  const both=inspectionFreshness(archive,Date.parse(data.generated_at)+49*3600000);
+  assert.equal(both.warnings.length,2);
+});
+test('inventory freshness is independent of verdicts and an empty archive never reports a successful inspection',()=>{
+  const data=report();
+  data.inventory_at=first;
+  const status=inspectionFreshness(readInspections(data),Date.parse(now)+48*3600000);
+  assert.equal(status.text,'Latest verdict 2027-01-09 11:00 UTC');
+  assert.deepEqual(status.warnings,['Check the inventory refresh.']);
+  const empty=readInspections({...report(),pages:[['/new/',true,...Array(10).fill(null)]],days:[],changes:[]});
+  assert.equal(empty.latestVerdict,null);
+  assert.equal(empty.latestAttempt,null);
+  assert.match(inspectionFreshness(empty,Date.parse(now)).text,/No saved inspection verdict/);
 });
 test('private GitHub fetch handles raw gzip or a transparently decoded response',async()=>{
   const session={token:'fixture',signal:new AbortController().signal};

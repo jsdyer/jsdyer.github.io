@@ -40,7 +40,8 @@ export const burstValues=r=>[r.held,r.kept,r.keptIps,r.keptActionIps];
 export function burstRows(report){
   if(!(report.hours || (count(report.days)&&report.days>=1&&report.days<=7)) || modeOf(report)!=='opens'||!Array.isArray(report.burstReview))return null;
   const rows=new Map();
-  for(const {tool,held,kept,estimate,actionEstimate} of report.burstReview){
+  for(const item of report.burstReview){
+    const {tool,held,kept,estimate,actionEstimate}=item||{};
     if(typeof tool!=='string'||excluded.has(tool)||rows.has(tool)||!count(held)||!count(kept)||
        (estimate!==null&&(!count(estimate)||estimate>kept||Boolean(estimate)!==Boolean(kept)))||
        (actionEstimate!==null&&!count(actionEstimate)))return null;
@@ -48,8 +49,10 @@ export function burstRows(report){
   }
   return rows.size?rows:null;
 }
-export const weeklyAvailable=report=>report.days>=2&&report.days<=7&&Array.isArray(report.weeklyActionReach)&&
+const weeklyReported=report=>report.days>=2&&report.days<=7&&Array.isArray(report.weeklyActionReach)&&
   typeof report.weeklyBegan==='string'&&Number.isFinite(Date.parse(report.weeklyBegan));
+export const weeklyAvailable=(report,rows=dailyEstimates(report))=>weeklyReported(report)&&rows?.size===report.weeklyActionReach.length&&
+  [...rows.values()].every(r=>r.weekCovered!==undefined);
 export function dailyEstimates(report){
   if(report.hours!==undefined||!count(report.days)||report.days<=1||report.days>365||
      isBreakdown(modeOf(report))||!Array.isArray(report.dailyActions))return null;
@@ -61,18 +64,18 @@ export function dailyEstimates(report){
        rows.has(tool)||!count(opens)||!count(measured)||(!opens&&!measured))return null;
     rows.set(tool,{actionSignals:measured,actionOpens:opens,actionIps:null});
   }
-  if(weeklyAvailable(report)){
-    const seen=new Set();
+  if(weeklyReported(report)){
+    // A damaged weekly IP report cannot invalidate the independent daily
+    // counts. Publish estimates only when the complete set reconciles.
+    const weekly=new Map();
     for(const item of report.weeklyActionReach){
       const {tool,covered,estimate}=item||{},row=rows.get(tool);
-      if(!row||seen.has(tool)||!count(covered)||covered>row.actionSignals||
+      if(!row||weekly.has(tool)||!count(covered)||covered>row.actionSignals||
         (estimate!==null&&(!count(estimate)||estimate>covered||Boolean(estimate)!==Boolean(covered)||
-        (row.actionSignals>0&&!covered))))return null;
-      seen.add(tool);
-      row.actionIps=estimate;
-      row.weekCovered=covered;
+        (row.actionSignals>0&&!covered))))return rows;
+      weekly.set(tool,{...row,actionIps:estimate,weekCovered:covered});
     }
-    if(seen.size!==rows.size)return null;
+    if(weekly.size===rows.size)return weekly;
   }
   return rows;
 }

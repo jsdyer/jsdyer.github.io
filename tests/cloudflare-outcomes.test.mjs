@@ -215,3 +215,18 @@ test('the public sample hint only selects an aggregate bucket',async t=>{
   assert.deepEqual(rows.map(x=>x.sample),[0,1]);
   assert.doesNotMatch(JSON.stringify(rows),/private-example|private-name/);
 });
+
+test('recording failures have independent windows and heartbeat without changing lookup totals',async t=>{
+  const {db,sql}=storage(t),now=new Date('2026-12-27T00:15:00Z');
+  const read=async days=>(await outcomeReport(db,url('/admin/errors?days='+days),now)).body;
+  assert.equal((await read(1)).archive_at,null);
+  sql.exec(`INSERT INTO recording_health VALUES('2026-12-26','Tool reach',3,'2026-12-26T23:46:00.000Z'),
+    ('2026-12-26','Archive heartbeat',0,'2026-12-26T23:45:00.000Z')`);
+  assert.deepEqual((await read(1)).recording,[]);
+  assert.equal((await read(1)).archive_at,'2026-12-26T23:45:00.000Z');
+  const weekly=await read(7);
+  assert.equal(weekly.recording.length,1);
+  assert.equal(weekly.recording[0].failures,3);
+  assert.deepEqual(weekly.rows,[]);
+  assert.deepEqual(weekly.daily,[]);
+});

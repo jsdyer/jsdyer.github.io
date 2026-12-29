@@ -727,3 +727,9 @@ python3 tests/drawer-tool-activity-browser.py
 ACTIVITY_MIRROR=/path/to/snapshots python3 tests/activity-explorers-browser.py
 TOOL_ACTIVITY_SAMPLES=/path/to/snapshots python3 tests/tool-activity-browser.py
 ```
+
+### Statistics recording health
+
+Admin → Live errors shows the most recent completed Visitor API archive run. The existing quarter-hour schedule records a heartbeat after all maintenance jobs complete. The overview calls attention to a missing heartbeat or a delay over 45 minutes. A failed ranking save leaves dependent maintenance for a subsequent pass, while independent jobs still run. Check the cron history and the affected date before drawing conclusions about coverage.
+
+The Worker creates `recording_health` on demand. Each UTC day has at most one row per fixed stage, containing the total failed operations and the last minute, plus one heartbeat row. The owner report reads the selected 1, 7 or 30 days separately from route failures. No request contents, addresses, tool names or exception text are recorded. These counts start with this deployment. Multiple operations can fail for one visit. If D1 is completely unavailable, the Worker can only emit a fixed console warning. Never replay a pageview to repair a secondary estimate.

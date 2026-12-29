@@ -142,8 +142,20 @@ export function historyModel(data, days=30, now=Date.now()) {
   const langs=Object.entries(languages).map(([label,value])=>row(label,value)).sort(bySize);
   const parts=[row('Application & scripts',t.source),row('Tests',t.tests),row('Markup',t.markup),row('Styles',t.styles)].sort(bySize);
   const coverage=number(t.measured)+' of '+number(t.expected)+' repositories';
+  const notices=[];
+  if(now-Date.parse(observed)>48*3600000)notices.push('Latest complete reading is over two days old. Check the private collection run.');
+  if(data.siteCounters){
+    const {missing,observed:times}=data.siteCounters;
+    const names={facts:'Facts',feed:'Feed cards',pageviews:'Lifetime views'};
+    check(Array.isArray(missing) && times && missing.every(k=>Object.hasOwn(names,k)));
+    for(const key of missing){
+      const at=times[key];
+      check(at===undefined || (typeof at==='string' && at.slice(0,10)===last && Date.parse(at)<=Date.parse(observed)));
+      notices.push(names[key]+(at?' last read at '+at.slice(11,16)+' UTC. The latest attempt failed.':' unavailable for this reading.'));
+    }
+  }
   return {days,period:'Measured '+last+' · '+observed.slice(11,16)+' UTC · '+coverage,
-    notice:now-Date.parse(observed)>48*3600000?'Latest complete reading is over two days old. Check the private collection run.':'',
+    notice:notices.join(' '),
     metrics:[[t.code,'lines of code'],[t.commits,'commits in history'],[t.files,'source files']],
     source:'Daily scan scheduled for 06:26 UTC. Refresh reads the last saved report. Tool counts follow the last catalogue revision each day, carrying unchanged values forward. Commits use UTC committer dates across the current public catalogue repositories, once per repository, including merges and earlier work. Changing that set can change historical totals. The bot marker catches only some automation. cloc counts nonblank, non-comment lines by tracked path. Filters skip known data, generated files, vendor code, bundles and files over 2 MiB. Copies and unmarked generated files may remain. A test file counts as a test first. Only complete scans add snapshots.',
     charts:[growth(catalogue,listings,last),...activity(calendar,timeline[0],last,days),

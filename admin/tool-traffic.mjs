@@ -14,6 +14,22 @@ const pct = value => value.toLocaleString("en-CA",{style:"percent",maximumFracti
 const ratio = value => value.toLocaleString("en-CA",{minimumFractionDigits:1,maximumFractionDigits:1});
 const orderViews = (a,b) => b.views-a.views || a.title.localeCompare(b.title,"en-CA");
 
+// Reach is optional. Keep a valid covered count when the estimate is capped,
+// but never pick one of two conflicting samples for the same counter.
+export function viewEstimates(samples) {
+  const rows=new Map(), seen=new Set();
+  if(!Array.isArray(samples))return rows;
+  for(const item of samples){
+    const {tool,measured,estimate}=item||{};
+    if(typeof tool!=='string'||!tool)continue;
+    if(seen.has(tool)){rows.delete(tool);continue;}
+    seen.add(tool);
+    if(valid(measured)&&measured>0&&(estimate===null||valid(estimate)&&estimate>0&&estimate<=measured))
+      rows.set(tool,{measured,estimate});
+  }
+  return rows;
+}
+
 // First-input reports are counted when the interaction happens. A page can
 // have opened before this window, so never divide these by openings or use
 // them to infer which pageviews belonged to people.
@@ -38,7 +54,7 @@ export function toolTraffic(metrics, tools, sections=false) {
   views.delete("site");
   const recent = Boolean(metrics.hours || metrics.days === 1);
   const weekly=!recent && metrics.days>1&&metrics.days<=7&&Array.isArray(metrics.weekViews);
-  const reach = byTool(recent ? metrics.reach : weekly?metrics.weekViews:[]);
+  const reach = viewEstimates(recent ? metrics.reach : weekly?metrics.weekViews:[]);
   const breakdown = byTool(metrics.breakdown);
   const minuteSummary=dailyMinutes(metrics);
   const compare = metrics.compare === true;
@@ -50,8 +66,8 @@ export function toolTraffic(metrics, tools, sections=false) {
   const individual = [...new Set([...tools.keys(), ...views.keys(), ...(interactions?.keys()||[]), ...(actions?.keys()||[])])].map(id => {
     const count = views.get(id)?.views || 0;
     const row = breakdown.get(id), sample = reach.get(id);
-    const measured = valid(sample?.measured) && sample.measured <= count ? sample.measured : 0;
-    const estimate = valid(sample?.estimate) && sample.estimate && sample.estimate <= measured ? sample.estimate : null;
+    const measured = sample?.measured <= count ? sample.measured : 0;
+    const estimate = measured ? sample.estimate : null;
     const paired = compare && valid(row?.earlier) && valid(row?.later) && row.earlier+row.later <= count;
     const pulse = count ? minutePulse(row?.minutes,count,metrics) : null;
     const peak=valid(row?.peak) && row.peak <= count ? row.peak : null;
@@ -82,7 +98,7 @@ export function toolTraffic(metrics, tools, sections=false) {
   if(breadth) for(const row of active) row.overlap=breadth.entries.get(row.id);
   return {rows, active, breadth,sectionBreadth:separate?overlap:null,bySection:sections,
     recent,weekly,hasMinuteSummary:minuteSummary.size>0,
-    hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics))),
+    hasActions:Boolean(actions),hasActionIps:Boolean(actions&&(recent||weeklyAvailable(metrics,actions))),
     hasReview:active.some(r=>r.kept!==null)||Boolean(weekly&&modeOf(metrics)==='opens'&&Array.isArray(metrics.burstReview)),
     hasInputs:Boolean(interactions),interactionTotal:total("inputs"), hasPulse:active.some(r=>r.pulse), compare:compare && active.length>0 && active.every(r=>r.delta!==null),
     total:total("views"), measured:total("measured"), earlier:total("earlier"), later:total("later"),

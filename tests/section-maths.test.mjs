@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {trafficEvidence} from '../admin/drawer-traffic.mjs';
+import {trafficEvidence, popularityRows, evidenceCsv} from '../admin/drawer-traffic.mjs';
 import {minutePulse, toolTraffic} from '../admin/tool-traffic.mjs';
 import {addActions, combineEvidence, combineTraffic, comparisonViews, families, matchesName, productRows} from '../admin/traffic-sections.mjs';
 
@@ -133,6 +133,51 @@ test('switching product and section views preserves all five traffic filters and
     assert.equal(drawer.sectionRows.length,3);
     const row=drawer.rows.find(r=>r.tool==='webhistory');
     assert.deepEqual([row.opens,row.reloads,row.clear,row.flagged,row.recorded],[14,4,18,6,26]);
+  }
+});
+
+const catalog=records.map(r=>({...r,access:'browser'}));
+const evidence=(tool,opens,flagged=0,reloads=0)=>({
+  tool, opens, flagged, reloads, recorded:opens+flagged+reloads, screened:opens+flagged+reloads,
+  known:opens+reloads, activeDays:opens?1:0, interactions:0
+});
+
+test('only sections with selected views affect IP estimates, even when other sections have late actions',()=>{
+  for(const [mode,views] of Object.entries({opens:7,clear:9,all:12,automation:3,reloads:2})){
+    const late={tool:'pluginera',opens:0,measured:1,estimate:1};
+    const sibling=mode==='all'?[]:[mode==='opens'||mode==='clear'?evidence('webhistory',0,4):evidence('webhistory',4)];
+    const report={days:1,from:'2026-12-25',through:'2026-12-25',screening:{mode},
+      toolEvidence:[...sibling,evidence('browserwars',7,3,2)],
+      reach:[{tool:'browserwars',measured:views,estimate:2}],tools:[{tool:'browserwars',views}],
+      actionReach:[late],actionReachBegan:'2026-12-24T03:00:00Z'};
+    const drawer=trafficEvidence(report,catalog);
+    const [product]=popularityRows(drawer);
+    const [ranking]=toolTraffic(report,tools).active;
+    assert.deepEqual([product.viewIps,product.viewCovered],[ranking.estimate,ranking.measured],mode);
+    assert.ok(evidenceCsv(drawer,[product]).includes(',"'+mode+'",2,'+views+','),mode);
+    if(!['automation','reloads'].includes(mode))assert.equal(product.actionIps,1);
+  }
+});
+
+test('Data Drawer merges rolling timestamps, keeps view coverage and never adds distinct IPs',()=>{
+  const report={...window,screening:{mode:'opens'},
+    toolEvidence:[evidence('webhistory',10),evidence('browserwars',13)],
+    tools:[{tool:'webhistory',views:10},{tool:'browserwars',views:13}],
+    reach:[{tool:'webhistory',measured:9,estimate:4},{tool:'browserwars',measured:12,estimate:4}],
+    breakdown:[{tool:'webhistory',minutes:{1:6,10:3,32:1}},{tool:'browserwars',minutes:{10:4,13:2,50:7}}]};
+  const drawer=trafficEvidence(report,catalog);
+  const [product]=drawer.rows;
+  assert.equal(product.viewCovered,21);
+  assert.ok(product.viewIps==null);
+  assert.deepEqual([product.activeMinutes,product.minutePeak,product.fiveViews,product.outsideFive],[5,7,9,14]);
+  assert.deepEqual(drawer.sectionRows.map(row=>row.activeMinutes),[3,3]);
+  assert.ok(!('minutes' in product));
+  assert.ok(evidenceCsv(drawer,popularityRows(drawer)).includes(',"opens","",21,5,7,9,14,'));
+  for(const minutes of [undefined,{10:4,13:2},{10:4,13:2,61:7}]){
+    const [partial]=trafficEvidence({...report,breakdown:[report.breakdown[0],{tool:'browserwars',minutes}],
+      reach:report.reach.slice(0,1)},catalog).rows;
+    assert.equal(partial.viewCovered,9);
+    for(const key of ['viewIps','activeMinutes','minutePeak','fiveViews','outsideFive'])assert.ok(partial[key]==null,key);
   }
 });
 

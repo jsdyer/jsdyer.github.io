@@ -67,6 +67,8 @@ def check_search_crawl(browser):
                                       service_workers='block')
         reads, lookups, errors = [], [], []
         snapshot = inspections()
+        # A later sitemap refresh did not return any new inspection verdicts.
+        snapshot['generated_at'] = snapshot['inventory_at'] = '2027-01-07T11:30:00Z'
         rotation = dict(status='ready', planned_at='2027-01-06T08:50:00.000Z',
                         until='2027-01-06T08:42:00Z', sampled=True, watched=1, watched_visits=0,
                         eligible=2, priority=[[TRACKED_PATH, '2027-01-06T08:15:00Z', 304]],
@@ -159,6 +161,7 @@ def check_search_crawl(browser):
             expect(after).to_have_js_property('disabled', True)
             page.click('#gc-compare')
             expect(after).to_have_js_property('disabled', False)
+            expect(page.locator('#gc-index-note')).to_contain_text('Latest verdict 2027-01-06 09:00 UTC')
             page.select_option('#gc-filter', 'after')
             expect(tools).to_contain_text('ATIP Records Explorer')
             expect(tools).to_contain_text('Discovered - currently not indexed')
@@ -182,6 +185,8 @@ def check_search_crawl(browser):
             # The comparison has already loaded the private inspection report.
             # Switching tool and stage must not send URLs to a second endpoint.
             page.locator('#ip-panel > summary').click()
+            expect(page.locator('#ip-status')).to_contain_text('Latest verdict 2027-01-06 09:00 UTC')
+            expect(page.locator('#ip-end')).to_have_value('2027-01-06')
             cards = page.locator('#ip-cards')
             expect(cards).to_be_visible()
             page.locator('#ip-queue > summary').click()

@@ -1,4 +1,4 @@
-import {productRows,combineEvidence,matchesName,breakdown,sectionNote,families} from './traffic-sections.mjs';
+import {productRows,combineEvidence,mergeMinutes,matchesName,breakdown,sectionNote,families} from './traffic-sections.mjs';
 // The drawer can compare three independent series in the same time window.
 // Retain only reviewed aggregates and public catalogue labels in its cache.
 import {actionEstimates,weeklyAvailable,actionRank,signalScope,signalRank,weekNote,weekHeaders,burstScope,burstSorts,burstRows,burstHeaders,burstValues,actionHeaders,actionValues,actionExplanation,actionScope,actionCoverage,waitingForActions} from './action-reach.mjs';
@@ -6,7 +6,7 @@ import {isAutomationFamily} from './audience.mjs';
 import {catalogueLink} from './tool-link.mjs';
 import {wrappingChoice,burstLabels,rankingHelp,fieldButton,fieldHints,hintPrompt,burstComparison} from './ranking-help.mjs';
 import {dailyMinutes,minuteSorts,minuteHeaders,minuteValues,minuteLabels,minuteNote} from './minute-rankings.mjs';
-import {minutePulse} from './tool-traffic.mjs';
+import {minutePulse,viewEstimates} from './tool-traffic.mjs';
 import {number} from './drawer-model.mjs';
 import {modeOf,isBreakdown,filterHelp} from './traffic-filter.mjs';
 
@@ -41,6 +41,7 @@ export function trafficEvidence(report,catalog) {
   } else if (!day(report.from) || !day(report.through) || !count(days) || !days || days>365 ||
       Date.parse(report.through)-Date.parse(report.from)!==(days-1)*86400000) return null;
   const actions=actionEstimates(report),review=burstRows(report);
+  const weekly=weeklyAvailable(report,actions);
   const dailyComparison=report.days>1 && !report.hours;
   const listings=new Map(catalog.filter(t=>t.access==='browser').map(t=>[t.id,t]));
   const tools=new Map();
@@ -73,11 +74,11 @@ export function trafficEvidence(report,catalog) {
       ...Object.fromEntries(fields.map(k=>[k,0])),clear:null,outsidePeak:null,detail:true,signals:[]});
     Object.assign(tools.get(tool),values);
   }
+  const selected=initialRank.get(modeOf(report));
   const samples=rolling||days===1?report.reach:days<=7?report.weekViews:null;
-  if(Array.isArray(samples))for(const {tool,measured,estimate} of samples){
+  for(const [tool,{measured,estimate}] of viewEstimates(samples)){
     const row=tools.get(tool);
-    if(row&&row.detail&&count(measured)&&measured>0&&measured<=row[initialRank.get(modeOf(report))]&&
-       (estimate===null||count(estimate)&&estimate>0&&estimate<=measured))
+    if(row?.detail&&measured<=row[selected])
       Object.assign(row,{viewIps:estimate,viewCovered:measured});
   }
   const declared=date(report.crawlerToolsBegan), checked=date(report.crawlerChecksBegan);
@@ -99,13 +100,15 @@ export function trafficEvidence(report,catalog) {
   const rows=Array.from(tools.values()).filter(t=>t.recorded||t.interactions||t.actionSignals||t.actionOpens);
   const summaries=dailyMinutes(report);
   const maps=new Map((Array.isArray(report.breakdown)?report.breakdown:[]).map(item=>[item?.tool,item?.minutes]));
+  function rollingSummary(row,minutes) {
+    const pulse=minutePulse(minutes,row.opens,report);
+    if(pulse)Object.assign(row,{activeMinutes:pulse.active,minutePeak:Math.max(...Object.values(minutes)),
+      fiveViews:pulse.five,outsideFive:pulse.covered>5?row.opens-pulse.five:null});
+  }
   for(const row of rows) {
-    if(!row.detail||!row.opens||modeOf(report)!=='opens')continue;
-    if(rolling) {
-      const minutes=maps.get(row.tool), pulse=minutePulse(minutes,row.opens,report);
-      if(pulse)Object.assign(row,{activeMinutes:pulse.active,minutePeak:Math.max(...Object.values(minutes)),
-        fiveViews:pulse.five,outsideFive:pulse.covered>5?row.opens-pulse.five:null});
-    } else {
+    if(!row.detail||!row.opens||selected!=='opens')continue;
+    if(rolling)rollingSummary(row,maps.get(row.tool));
+    else {
       const sample=summaries.get(row.tool);
       if(sample&&sample.outsideFive+sample.fiveViews===row.opens)Object.assign(row,sample);
     }
@@ -116,14 +119,20 @@ export function trafficEvidence(report,catalog) {
   }
   if(rows.some(t=>t.signals.reduce((n,r)=>n+r.views,0)>t.flagged))measured=false;
   if(!measured)for(const row of rows)row.signals=[];
-  const grouped=productRows(rows,listings,'tool',combineEvidence);
+  const grouped=productRows(rows,listings,'tool',parts=>{
+    const product=combineEvidence(parts,selected);
+    const active=parts.filter(r=>r.opens);
+    if(rolling&&active.length>1&&active.every(r=>r.activeMinutes!=null))
+      rollingSummary(product,mergeMinutes(active.map(r=>maps.get(r.tool))));
+    return product;
+  });
   const parents=families(listings);
   const sectionRows=parents.size ? rows.map(r=>parents.has(r.tool)?{...r,title:r.title+" · Main section"}:r) : null;
   return {rows:grouped,sectionRows,mode:modeOf(report),measured,declared,checked,hasPeak:rows.some(t=>t.outsidePeak!==null),
     minuteKeys:minuteSorts.map(([key])=>key).filter(key=>rows.some(r=>r[key]!=null)),
     hours:rolling?report.hours:null,from:rolling?date(report.from):report.from,through:rolling?date(report.through):report.through,
-    hasViewIps:Array.isArray(samples),hasReview:rows.some(r=>r.kept!==undefined)||Boolean(days<=7&&modeOf(report)==='opens'&&Array.isArray(report.burstReview)),weeklyBegan:actions&&weeklyAvailable(report)?date(report.weeklyBegan):'',
-    hasActionIps:Boolean(actions&&(rolling||days===1||weeklyAvailable(report))),
+    hasViewIps:Array.isArray(samples),hasReview:rows.some(r=>r.kept!==undefined)||Boolean(days<=7&&modeOf(report)==='opens'&&Array.isArray(report.burstReview)),weeklyBegan:weekly?date(report.weeklyBegan):'',
+    hasActionIps:Boolean(actions&&(rolling||days===1||weekly)),
     hasActions:Boolean(actions),actionBegan:actions?date(report.actionReachBegan):'',
     began:date(report.interactionsBegan),families:[...new Set(rows.flatMap(t=>t.signals.map(r=>r.family)))].sort(order)};
 }

@@ -106,3 +106,37 @@ test('weekly partial IP estimates and longer action totals are distinct in both 
   assert.equal(toolTraffic({...data,weeklyBegan:'invalid'},listings).hasActionIps,false);
   assert.equal(trafficEvidence({...data,screening:{mode:'reloads'}},catalog).hasActions,false);
 });
+
+test('incomplete weekly estimates leave independently counted actions intact without partial IP data',()=>{
+  const sky={tool:'sky',covered:3,estimate:2}, sea={tool:'sea',covered:0,estimate:0};
+  for(const weeklyActionReach of [[sky],[sky,sky],[sky,null],[sky,{...sea,covered:2}],[sky,sea,sea]]){
+    const data={...report,hours:undefined,days:7,from:'2026-12-22',through:'2026-12-28',
+      weeklyBegan:'2026-12-27T15:00:00.000Z',weeklyActionReach,
+      dailyActions:[{tool:'sky',opens:4,measured:3},{tool:'sea',opens:2,measured:0}]};
+    const main=toolTraffic(data,listings),drawer=trafficEvidence(data,catalog);
+    for(const model of [main,drawer]){
+      assert.equal(model.hasActions,true);
+      assert.equal(model.hasActionIps,false);
+      const row=model.rows.find(r=>(r.id||r.tool)==='sky');
+      assert.deepEqual([row.actionSignals,row.actionOpens,row.actionIps,row.weekCovered],[3,4,null,undefined]);
+    }
+    for(const csv of [rankingCsv(main.rows,main,data),evidenceCsv(drawer,drawer.rows)]){
+      assert.match(csv,/First meaningful actions by action time/);
+      assert.doesNotMatch(csv,/Estimated unique IPs with a meaningful action|Weekly IP counting began/);
+    }
+  }
+});
+
+test('invalid optional IP and burst rows cannot take down pageview and action reports',()=>{
+  const sky={tool:'sky',measured:5,estimate:2},sea={tool:'sea',measured:6,estimate:null};
+  for(const reach of [[sky,sea,{...sky,estimate:1}],[null,sea],[{...sky,estimate:7},sea]]){
+    const data={...report,screening:{mode:'opens'},reach,burstReview:[null]};
+    const main=toolTraffic(data,listings),drawer=trafficEvidence(data,catalog);
+    const skyRank=main.rows.find(t=>t.id==='sky'), skyCard=drawer.rows.find(t=>t.tool==='sky');
+    const seaRank=main.rows.find(t=>t.id==='sea'), seaCard=drawer.rows.find(t=>t.tool==='sea');
+    assert.deepEqual([skyRank.views,skyRank.actionSignals,skyCard.opens,skyCard.actionSignals],[5,3,5,3]);
+    assert.equal(skyRank.measured,0);
+    assert.ok(skyCard.viewCovered==null);
+    assert.deepEqual([seaRank.measured,seaRank.estimate,seaCard.viewCovered,seaCard.viewIps],[6,null,6,null]);
+  }
+});

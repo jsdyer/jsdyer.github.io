@@ -1,3 +1,4 @@
+import {recordingStatus} from './errors.mjs';
 import {explainLookup,groupLookups} from './lookup-diagnosis.mjs';
 import {elapsed,sampleDetail} from './report-time.mjs';
 import {lateOnly,reportAge,reviewCounts,diagnosis} from './tool-outcomes.mjs';
@@ -54,8 +55,14 @@ export function describe(key,data,now=Date.now()) {
     const detail=open.length ? count(open.length,'failure group')+' without a later success.\n'+
       examples(unresolved.map(g=>g.route+' · '+explainLookup(g.rows[0]).title)) :
       total?'All listed routes answered later. A different search may have succeeded.':'No failures recorded in this period.';
-    return result(open.length?'urgent':data.truncated?'review':'quiet',label,detail,
-      (total?summary+' ':'')+note,data.truncated?'Partial log. Try a shorter period.':'');
+    const stats=recordingStatus(data);
+    const attention=stats?.missed || stats?.overdue;
+    const messages=[data.truncated?'Partial log. Try a shorter period.':'',
+      stats?.missed?count(stats.missed,'failed statistics operation')+'. See recording history.':'',
+      stats?.overdue?'Check archive schedule. '+stats.summary:''].filter(Boolean);
+    return result(open.length?'urgent':attention||data.truncated?'review':'quiet',
+      attention&&!open.length?'Check statistics':label,
+      attention&&!total?'No recorded lookup failures.':detail,(total?summary+' ':'')+note,messages.join(' '));
   }
   if (key==='outcomes') {
     const bad=data.rows.filter(x=>x.status==='attention');

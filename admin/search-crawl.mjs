@@ -4,7 +4,7 @@ import {loadHttp} from './edge-requests.mjs';
 import {number,bytes,recent} from './edge-model.mjs';
 import {catalogueLink} from './tool-link.mjs';
 import {initializeProgress} from './index-progress.mjs';
-import {loadInspections} from './url-inspection.mjs';
+import {loadInspections,showInspectionFreshness} from './url-inspection.mjs';
 import {summarizeCrawls,legacyGoogle,inspectionGroups} from './search-crawl-model.mjs';
 
 const byId=id=>document.getElementById('gc-'+id);
@@ -231,8 +231,9 @@ export function initializeSearchCrawl(catalog,session) {
       if(signal.aborted)return;
       inspections=inspectionGroups(snapshot.pages,catalog);
       for(const option of filter.options)option.disabled=false;
-      note.textContent='Google snapshot from '+stamp(snapshot.generated_at)+' UTC. Compare each front page with its last successful inspection. '+
-        'A later fetch does not confirm indexing. Use “Most discovered pages awaiting crawl” to rank tools by checked URLs Google found and has yet to crawl. Unchecked URLs stay separate.';
+      showInspectionFreshness(note,snapshot);
+      note.append(' Compare each front page with its last successful inspection. '+
+        'A later fetch does not confirm indexing. Use “Most discovered pages awaiting crawl” to rank tools by checked URLs Google found and has yet to crawl. Unchecked URLs stay separate.');
       button.textContent='Refresh inspection comparison';
       drawTools();
       try{

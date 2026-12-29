@@ -83,3 +83,15 @@ test('worker group count stays distinct from attempts and stored tests',()=>{
   assert.match(summary.note,/2 retained tests/);
   assert.equal(describe('worker',{...data,truncated:true},now).label,'≥ 1 route to check');
 });
+
+test('statistics failures and missed schedules surface even with no failed lookups',()=>{
+  const worker={generated_at:at,days:7,rows:[],recording:[],archive_at:null};
+  assert.equal(describe('worker',worker).level,'review');
+  worker.archive_at=new Date(now-46*60000).toISOString();
+  assert.match(describe('worker',worker).warning,/archive schedule/);
+  worker.archive_at=new Date(now-15*60000).toISOString();
+  assert.equal(describe('worker',worker).level,'quiet');
+  worker.recording.push({stage:'Audience',failures:2});
+  assert.equal(describe('worker',worker).label,'Check statistics');
+  assert.match(describe('worker',worker).warning,/2 failed statistics operations/);
+});

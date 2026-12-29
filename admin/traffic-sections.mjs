@@ -71,6 +71,12 @@ export function addReview(active) {
 }
 
 // Combine only minute series whose coverage has already been validated.
+export function mergeMinutes(series) {
+  const minutes={};
+  for(const values of series)for(const [k,v] of Object.entries(values))minutes[k]=(minutes[k]||0)+v;
+  return minutes;
+}
+
 // Daily peaks, active date counts and address estimates cannot be added.
 export function combineTraffic(rows, metrics, minutePulse) {
   const active=rows.filter(r=>r.views);
@@ -87,8 +93,7 @@ export function combineTraffic(rows, metrics, minutePulse) {
   const paired=active.every(r=>r.delta!=null);
   for(const key of ['earlier','later','delta'])out[key]=paired?sum(active,key):null;
   if(active.every(r=>r.pulse && r.minutes)){
-    const minutes={};
-    for(const row of active)for(const [k,v] of Object.entries(row.minutes))minutes[k]=(minutes[k]||0)+v;
+    const minutes=mergeMinutes(active.map(r=>r.minutes));
     const pulse=minutePulse(minutes,views,metrics);
     if(pulse) Object.assign(out,{minutes,pulse,activeMinutes:pulse.active,
       peak:Math.max(...Object.values(minutes)),fiveViews:pulse.five,
@@ -97,7 +102,7 @@ export function combineTraffic(rows, metrics, minutePulse) {
   return out;
 }
 
-export function combineEvidence(rows) {
+export function combineEvidence(rows,selected='opens') {
   if(rows.length===1)return {...rows[0]};
   const active=rows.filter(r=>r.opens);
   const result={detail:rows.every(r=>r.detail),signals:rows.flatMap(r=>r.signals),
@@ -106,6 +111,14 @@ export function combineEvidence(rows) {
     ...addActions(rows),...addReview(active)};
   for(const k of ['recorded','screened','flagged','known','opens','reloads','interactions'])result[k]=sum(rows,k);
   result.clear=result.screened?result.screened-result.flagged:null;
+  // Coverage counts views. IP estimates are distinct within just one
+  // section and follow the selected filter, independently of opens.
+  const viewed=rows.filter(r=>r[selected]>0);
+  const covered=sum(viewed,'viewCovered');
+  if(covered){
+    result.viewCovered=covered;
+    result.viewIps=viewed.length===1?viewed[0].viewIps:null;
+  }
   if(rows.some(r=>r!==active[0] && r.actionSignals>0))result.keptActionIps=null;
   if(active.length===1)for(const k of ['activeMinutes','minutePeak','fiveViews','outsideFive'])result[k]=active[0][k];
   return result;

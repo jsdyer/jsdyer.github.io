@@ -35,6 +35,7 @@ def mock_errors(page):
             paper=dict(rows[-1],last_at=BEFORE)
             report.update(rows=[row, paper, dict(rows[-1],status=504,code='loc_timeout')])
         if days==7:
+            report.update(archive_at=AFTER,recording=[dict(day=AT[:10],stage='Network and country',failures=2,last_at=AT)])
             metric=dict(day=AT[:10],route=row['route'],sample=1,status=200,code='ok',hits=9,elapsed_ms=1800,first_at=AT)
             report['daily']=[metric,dict(metric,status=502,code=row['code'],hits=1,elapsed_ms=600,sample=0)]
         route.fulfill(headers=HEADERS,json=report if len(calls) != 5 else {"error":"Unexpected"})
@@ -79,6 +80,8 @@ def exercise_errors(page, calls, sample_requests):
     expect(page.locator("#worker-log")).to_be_visible()
     panel = page.locator("#errors")
     expect(panel).to_contain_text("5 recorded failures")
+    expect(page.locator("#errors-recording")).to_contain_text("2 failed statistics operations")
+    expect(page.locator("#errors-recording")).to_contain_text("Network and country × 2")
     assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
     assert "Headline Vault and Old News Oddities" in panel.inner_text()
     assert "Order unknown" in panel.inner_text()

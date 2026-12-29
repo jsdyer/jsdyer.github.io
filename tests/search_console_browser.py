@@ -40,7 +40,8 @@ def fixture():
 def inspections():
     first, now = '2027-01-02T10:00:00Z', '2027-01-07T11:00:00Z'
     path = '/scfixture-' + 'deep-' * 25 + '/'
-    return dict(schema=1, property='sc-domain:coolcode.ca', generated_at=now, inventory_at=now,
+    refreshed = '2027-01-07T23:29:00Z'
+    return dict(schema=1, property='sc-domain:coolcode.ca', generated_at=refreshed, inventory_at=refreshed,
                 quota=dict(date='2027-01-07', limit=2000, reserve=100, used=14),
                 pages=[[path, True, now, 'NEUTRAL', TERM, first, 'SUCCESSFUL', 'ALLOWED',
                         'INDEXING_ALLOWED', 'other', now, None],
@@ -164,6 +165,8 @@ def check_search_console(browser):
             assert not lookups
             page.click('nav[aria-label="Admin navigation"] a[href="#url-inspection"]')
             expect(page.locator('#ui-body')).to_be_visible()
+            expect(page.locator('#ui-status')).to_contain_text('Latest verdict 2027-01-07 11:00 UTC')
+            expect(page.locator('#ui-status')).to_contain_text('Inventory 2027-01-07 23:29 UTC')
             assert lookups == [SAVED_INSPECTION if saved else INSPECTION]
             expect(page.locator('#ui-matches')).to_contain_text('1–12 of 15')
             page.click('#ui-next')
