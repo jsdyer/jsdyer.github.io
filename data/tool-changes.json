@@ -82,7 +82,7 @@
   "archive-shelf": {
     "date": "2026-12-22",
     "path": "archive-shelf/index.html",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/74a86dcd03f35ef4bd735958f5d4e58d83da3050"
   },
   "arrivalclock": {
@@ -116,10 +116,9 @@
     "url": "https://github.com/jsdyer/atipmetrics/commit/439f6c83a471339be15a5fedbff7d16bc7228b2a"
   },
   "atlanticdial": {
-    "date": "2026-12-06",
-    "path": "web/app.mjs",
-    "through": "64cb464cc9456e4c5ff6800ed53a4924d4022dc9",
-    "url": "https://github.com/jsdyer/atlanticdial/commit/3ea87018b530e1a169f97d35b5eba63408a689c8"
+    "date": "2026-12-29",
+    "path": "merged/dialback/scripts/build.py",
+    "url": "https://github.com/jsdyer/atlanticdial/commit/b929987d5a8831a81e4d15d4ef61afe023390559"
   },
   "atlas-canada": {
     "date": "2026-12-24",
@@ -1133,9 +1132,9 @@
     "url": "https://github.com/jsdyer/ispreportcard/commit/1a260f14cac76f6d2a9650448c8d433201cc3a6c"
   },
   "ix-ledger": {
-    "date": "2026-12-28",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/f9a6ec78c310b9178ddcd338feacdf91e90d7c38"
+    "date": "2026-12-29",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/ix-ledger/commit/45cf2f5e96d7f8aef2e3aea39428a9f6f5d5a228"
   },
   "jobadcompare": {
     "date": "2026-12-21",
@@ -1165,7 +1164,7 @@
   "lanwatch": {
     "date": "2026-11-12",
     "path": "tools/lanwatch/lanwatch.py",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/93e026d5f6cb1190b86911db465b08b304e0abec"
   },
   "lastmilepercentile": {
@@ -1223,7 +1222,7 @@
   "logbook": {
     "date": "2026-11-12",
     "path": "tools/logbook/logbook.php",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "lostcode": {
@@ -1293,9 +1292,9 @@
     "url": "https://github.com/jsdyer/marinenames/commit/e82981186386891446f107eac599e983b31e1d2f"
   },
   "marketshadows": {
-    "date": "2026-12-06",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/marketshadows/commit/45fb5882a4c3ebddb8c41151700ebbe0cc975b1a"
+    "date": "2026-12-29",
+    "path": "scripts/import_robintrack.py",
+    "url": "https://github.com/jsdyer/marketshadows/commit/2a4af1bd5b13bdc85f5ffaf2b8b09f8cd6020f6d"
   },
   "marketweekend": {
     "date": "2026-12-28",
@@ -1516,6 +1515,7 @@
   "packet-detour": {
     "date": "2026-12-28",
     "path": "packet-detour/canadian-k-root-routes/index.html",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/fed5bf2b6180da372518fa065ef22ddd4bd44136"
   },
   "packetpocket": {
@@ -1524,9 +1524,9 @@
     "url": "https://github.com/jsdyer/packetpocket/commit/faa771a7092a3a57e137ec79df1bb6db8b183fc4"
   },
   "pantryprices": {
-    "date": "2026-12-26",
-    "path": "web/till.mjs",
-    "url": "https://github.com/jsdyer/pantryprices/commit/c2222134030317608edfe60756d6acdcbd1b2c29"
+    "date": "2026-12-29",
+    "path": "scripts/historical_pages.py",
+    "url": "https://github.com/jsdyer/pantryprices/commit/b6b4de1f65dca5f03f6fad7590d13cd20dd171ea"
   },
   "paperchequetrail": {
     "date": "2026-12-26",
@@ -1733,7 +1733,7 @@
   "protocol-cabinet": {
     "date": "2026-12-06",
     "path": "protocol-cabinet/cabinet.css",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/89370136610e0bb7f052b9ab81988a65dba8bcb9"
   },
   "publicartatlas": {
@@ -1774,7 +1774,7 @@
   "rack-recipes": {
     "date": "2026-12-22",
     "path": "rack-recipes/index.html",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/74a86dcd03f35ef4bd735958f5d4e58d83da3050"
   },
   "rackexpiry": {
@@ -2224,9 +2224,9 @@
     "url": "https://github.com/jsdyer/subscriptionaudit/commit/dc0343965c5054cbe0b56401ff210294d1670481"
   },
   "sunledger": {
-    "date": "2026-12-27",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/sunledger/commit/6000d77f9294cfea857a0c6d094de8e57ba2f35d"
+    "date": "2026-12-29",
+    "path": "merged/sunletter/scripts/build.py",
+    "url": "https://github.com/jsdyer/sunledger/commit/d33388e9487f4af37d56b0267fb37adba94036eb"
   },
   "sunshineledger": {
     "date": "2026-12-20",
@@ -2241,7 +2241,7 @@
   "switchboard": {
     "date": "2026-11-12",
     "path": "tools/switchboard/public/index.php",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "takedown-watcher": {
@@ -2253,7 +2253,7 @@
   "tape-index": {
     "date": "2026-12-18",
     "path": "tools/tape-index/tape_index.py",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/f97ae34ea728e549035c06965ef0b49d11d98adc"
   },
   "tariffbench": {
@@ -2267,9 +2267,9 @@
     "url": "https://github.com/jsdyer/tariffxray/commit/e377ebfead194d0c442968ea161d57778803f0ee"
   },
   "telecompulse": {
-    "date": "2026-12-26",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/telecompulse/commit/21785d7807cdc408beb00ff65ed6484958c8f75a"
+    "date": "2026-12-29",
+    "path": "web/long-distance/calls.css",
+    "url": "https://github.com/jsdyer/telecompulse/commit/917a8eaf58bfbcb530943b26d394529eda2037a6"
   },
   "tenancyclock": {
     "date": "2026-12-24",
@@ -2315,7 +2315,7 @@
   "timefold": {
     "date": "2026-11-19",
     "path": "tools/timefold/app/archive.php",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/1b65768fffae387e6b9a3c2175529fea9caea1a5"
   },
   "torrentlens": {
@@ -2366,7 +2366,7 @@
   "transitreceipt": {
     "date": "2026-12-25",
     "path": "scripts/build.py",
-    "through": "dfb37b514209b90aaca06fb1d1554a4156b06bdd",
+    "through": "6b429f6acadb21674cb862f7e51a8d00f234cbf8",
     "url": "https://github.com/jsdyer/transitreceipt/commit/cc8f1512e5a2f308a56de7b714f38a356c24ec52"
   },
   "translationdesk": {
@@ -2392,9 +2392,9 @@
     "url": "https://github.com/jsdyer/tripbrief/commit/c84d5597732b6490a3e7cb27caa558d2bb563b5a"
   },
   "tuitiontrail": {
-    "date": "2026-12-22",
-    "path": "scripts/international.py",
-    "url": "https://github.com/jsdyer/tuitiontrail/commit/ca481441db45b86d85dfce79426941a89668ecc4"
+    "date": "2026-12-29",
+    "path": "scripts/records.py",
+    "url": "https://github.com/jsdyer/tuitiontrail/commit/a1c24c47ddaa223c6ea980763a6d0b3b2f20442d"
   },
   "unexplainedfiles": {
     "date": "2026-12-19",
@@ -2427,10 +2427,9 @@
     "url": "https://github.com/jsdyer/waitatlas/commit/92de85a6b41bee7a37dd4c8c3025c163c1925b67"
   },
   "warningreplay": {
-    "date": "2026-12-23",
-    "path": "scripts/polar.py",
-    "through": "641a8375141eebc115beac4fec7a65ed634f138e",
-    "url": "https://github.com/jsdyer/warningreplay/commit/0f2db6bf025dca10d656581b9ece0e7f5aaf8041"
+    "date": "2026-12-29",
+    "path": "scripts/archive.py",
+    "url": "https://github.com/jsdyer/warningreplay/commit/19d3d7834739c58117d4665c9a72d6670ce47229"
   },
   "waternotice": {
     "date": "2026-12-28",
@@ -2450,7 +2449,7 @@
   "waystation": {
     "date": "2026-12-14",
     "path": "tools/waystation/internal/viewer/static/app.js",
-    "through": "09de5e3d10e46f90d0ef20537fa3c8d01c7c30a0",
+    "through": "a8702b19b3fa7b8ba221289dcc04a4fe354085e0",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/819c8958935dfc346f2498a741d5d828089eae1d"
   },
   "weatherarchive": {
