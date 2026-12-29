@@ -35,7 +35,8 @@ class OutcomeTests(unittest.TestCase):
                     doc = {'checkedAt': self.stamp, 'latest': '2026-10-31', 'rows': 9}
                     if '/booths/' in path:
                         return dict(doc, capturedAt='2026-11-01T12:00:00Z', history=1)
-                    return dict(doc, tables={k: {'rows': i} for k, i in (('ski', 4), ('clay', 3), ('ice', 2))})
+                    counts = {'ski': 4, 'clay': 3, 'ice': 2, 'history': 8, 'rentals': 6, 'snowshoes': 5}
+                    return dict(doc, rows=sum(counts.values()), tables={k: {'rows': i} for k, i in counts.items()})
                 if '/jobs?' in path:
                     return {'jobs': [{'steps': [{'name': self.step, 'conclusion': 'success'}]}]}
                 return result
@@ -57,7 +58,8 @@ class OutcomeTests(unittest.TestCase):
                 self.assertEqual(row['execution']['collection_result'], 'success')
                 self.assertEqual(row['status'], 'checked')
                 self.assertEqual(row['output']['checks'][0]['url'], f'https://coolcode.ca/{slug}/data/{area}/status.json')
-                self.assertCountEqual([c['value'] for c in row['counts']], [9, 1] if area == 'booths' else [9, 4, 3, 2])
+                expected = [9, 1] if area == 'booths' else [28, 4, 3, 2, 8, 6, 5]
+                self.assertCountEqual([c['value'] for c in row['counts']], expected)
                 reader.stamp = wd.stamp(NOW - dt.timedelta(hours=37))
                 old = observe(target, [tool], NOW, reader)
                 self.assertEqual(old['output']['status'], 'stale')
