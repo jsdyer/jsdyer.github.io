@@ -217,7 +217,7 @@ function receipt(data,y) {
     card.append(list,note('Canadian study averages in '+y+' dollars. Select a speed for regional prices. Bands change between studies and may overlap.'),
       link(bill.url,'ISED · '+bill.study+' price study ↗','ca-source'))
   }else{
-    for(const v of devices)list.append(wrap('',link('/retrocomputerstore/#market=CAD&model='+v.model,v.name),
+    for(const v of devices)list.append(wrap('',link('/decadebox/retrocomputerstore/#market=CAD&model='+v.model,v.name),
       text('b',(v.approx?'≈ ':'')+money(v.price))))
     card.append(list,note('Individual Canadian advertised prices. Choose a model to see it in today’s dollars.'))
     for(const [url,source] of new Map(devices.map(v=>[v.url,v.source])))card.append(cite({url,source}))

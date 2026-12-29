@@ -1424,9 +1424,10 @@
         "record": "cineplex-online-booking"
       },
       {
-        "tool": "retrocomputerstore",
+        "tool": "decadebox",
         "label": "Could you afford a Commodore 64?",
-        "help": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals."
+        "help": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals.",
+        "example": "retrocomputerstore/"
       },
       {
         "tool": "priceatlas",
@@ -1469,11 +1470,12 @@
         "example": "cart-flip/"
       },
       {
-        "tool": "retrocomputerstore",
+        "tool": "decadebox",
         "label": "In 1983, did a second disk drive cost more than a whole computer?",
         "help": "Compare the Model 4 in two configurations. Swap the extra computer and see which order costs less in the original Canadian newspaper ad.",
         "selection": "#dilemma=1983&view=answer",
-        "preview": "driveprice"
+        "preview": "driveprice",
+        "example": "retrocomputerstore/"
       }
     ],
     "experiences": [
@@ -3629,13 +3631,14 @@
         "preview": "analogbench"
       },
       {
-        "tool": "retrocomputerstore",
+        "tool": "decadebox",
         "label": "What could you buy for a home computer budget?",
         "help": "Try a dated price from a Newfoundland newspaper ad. Check the currency, add the extras and compare the original price with an inflation adjustment.",
         "field_note": {
           "slug": "newfoundland-radio-shack-model-100",
           "label": "One portable in Lewisporte, two in Gander and a dollar left"
-        }
+        },
+        "example": "retrocomputerstore/"
       }
     ],
     "experiences": [
@@ -5033,16 +5036,18 @@
         "preview": "sanctionsledger"
       },
       {
-        "tool": "brandtrail",
+        "tool": "mergerdiary",
         "label": "Did WIND Mobile and Shaw end up with the same buyer?",
         "help": "Follow WIND to Freedom Mobile. Compare the two April 3, 2023 transactions and open the announcements to see what each buyer acquired.",
-        "selection": "#record=wind&vs=shaw"
+        "selection": "#record=wind&vs=shaw",
+        "example": "brandtrail/"
       },
       {
-        "tool": "dotcomledger",
+        "tool": "webhistory",
         "label": "How much did Amazon lose per $100 in sales in 2000?",
         "help": "Compare Amazon with eBay in the same year. Look at how each company recorded revenue before interpreting the gap. Then try Webvan to see how a loss can exceed sales.",
-        "selection": "#company=amazon&vs=ebay&year=2000&metric=net"
+        "selection": "#company=amazon&vs=ebay&year=2000&metric=net",
+        "example": "dotcomledger/"
       }
     ]
   },
@@ -5792,18 +5797,20 @@
         "preview": "bookgraveyard"
       },
       {
-        "tool": "wordtimeline",
+        "tool": "headlinevault",
         "preview": "missingyear",
         "label": "When did Toronto and the telephone take the lead?",
         "help": "Find the missing year on a newspaper front page. Two pairs of words changed places in English books in the same year. Check the annual figures for both.",
-        "selection": "#issue=double&view=answer"
+        "selection": "#issue=double&view=answer",
+        "example": "wordtimeline/"
       },
       {
-        "tool": "wordtimeline",
+        "tool": "headlinevault",
         "label": "Which city name appeared more often in books?",
         "help": "Start with the saved Montreal and Toronto pair. Turn smoothing off to see individual years, then compare the peaks. Counts depend on spelling and case and can include other meanings of a place name.",
         "preview": "wordtimeline",
-        "selection": "#first=Montreal&second=Toronto&lang=en&start=1800&end=2022&smooth=3&year=1967"
+        "selection": "#first=Montreal&second=Toronto&lang=en&start=1800&end=2022&smooth=3&year=1967",
+        "example": "wordtimeline/"
       },
       {
         "tool": "wordweave",
@@ -5945,18 +5952,20 @@
         "preview": "cardchronicle"
       },
       {
-        "tool": "mintmarks",
+        "tool": "collectorcatalogue",
         "preview": "cointray",
         "label": "How much of the money came from toonies?",
         "help": "Flip the 1997 coin tray from pieces to face value. Try another year or open the six mintages to check the arithmetic.",
-        "selection": "?tray=1997&coin=200&view=answer"
+        "selection": "?tray=1997&coin=200&view=answer",
+        "example": "mintmarks/"
       },
       {
-        "tool": "mintmarks",
+        "tool": "collectorcatalogue",
         "label": "How unusual was the 1991 Canadian quarter?",
         "help": "Choose the quarter and select 1991. Compare the totals for 1990 and 1992, then look at another denomination in 1991. Production figures alone cannot tell you what a coin is worth.",
         "preview": "mintmarks",
-        "selection": "?coin=25&year=1991&vs=1992"
+        "selection": "?coin=25&year=1991&vs=1992",
+        "example": "mintmarks/"
       },
       {
         "tool": "collectorcatalogue",
@@ -6629,11 +6638,12 @@
         "example": "firstonline/"
       },
       {
-        "tool": "dotcomledger",
+        "tool": "webhistory",
         "label": "How much did Amazon lose per $100 in sales in 2000?",
         "help": "Compare Amazon with eBay in the same year. Look at how each company recorded revenue before interpreting the gap. Then try Webvan to see how a loss can exceed sales.",
         "selection": "#company=amazon&vs=ebay&year=2000&metric=net",
-        "preview": "dotcomledger"
+        "preview": "dotcomledger",
+        "example": "dotcomledger/"
       },
       {
         "tool": "internetgraveyard",
@@ -6667,11 +6677,12 @@
         "example": "streaminghistory/"
       },
       {
-        "tool": "brandtrail",
+        "tool": "mergerdiary",
         "label": "Who bought Freedom Mobile when Rogers got Shaw?",
         "help": "Connect each name to its buyer on a switchboard. Compare the two April 2023 deals, then try the other rounds or build your own pair from the records.",
         "selection": "#answer=telecom",
-        "preview": "brandtrail"
+        "preview": "brandtrail",
+        "example": "brandtrail/"
       },
       {
         "tool": "internetgraveyard",
@@ -6680,10 +6691,11 @@
         "selection": "#service=msn-messenger&trail=buddies"
       },
       {
-        "tool": "brandtrail",
+        "tool": "mergerdiary",
         "label": "Who bought GeoCities and Netscape in 1999?",
         "help": "Compare the two deals, then look up the other names bought by Yahoo and AOL. Follow GeoCities to see how long the homepages lasted after the sale.",
-        "selection": "#record=geocities&vs=netscape"
+        "selection": "#record=geocities&vs=netscape",
+        "example": "brandtrail/"
       },
       {
         "tool": "webhistory",
@@ -6734,10 +6746,11 @@
         "example": "firstonline/"
       },
       {
-        "tool": "dotcomledger",
+        "tool": "webhistory",
         "label": "How did CNET and RealNetworks turn operating losses into net profits?",
         "help": "Switch from net result to operating result for 1999. Look up the investment sales behind CNET’s figures, then find other years when the two measures had opposite signs.",
-        "selection": "#company=cnet&vs=realnetworks&year=1999&metric=net"
+        "selection": "#company=cnet&vs=realnetworks&year=1999&metric=net",
+        "example": "dotcomledger/"
       }
     ]
   },
@@ -7439,7 +7452,7 @@
         }
       },
       {
-        "tool": "brandtrail",
+        "tool": "mergerdiary",
         "label": "Rogers closed its merger with Shaw on April 3, 2023. Who bought Freedom Mobile that same day?",
         "selection": "#answer=telecom",
         "help": "Videotron bought Freedom Mobile. Rogers closed the Shaw deal separately that day. Follow the name changes back to WIND Mobile and read the two closing announcements.",
@@ -7455,7 +7468,8 @@
           "download": "Closing announcement",
           "url": "https://www.quebecor.com/en/-/quebecor-closes-acquisition-of-freedom-mobile-934630",
           "link": "Trace both deals in Brand Trail"
-        }
+        },
+        "example": "brandtrail/"
       },
       {
         "tool": "arrivalclock",
@@ -7573,7 +7587,7 @@
         "example": "firstonline/"
       },
       {
-        "tool": "mintmarks",
+        "tool": "collectorcatalogue",
         "label": "Toonies made up under 3% of the coins in six 1997 mintages. How much of every $100 in face value came from toonies?",
         "selection": "?tray=1997&coin=200&view=answer",
         "help": "About $75. The Mint made 16,942,000 toonies, worth $33,884,000 of the $45,062,980 in this selection. The tray covers pennies, nickels, dimes, quarters, loonies and toonies. It measures production, so it can’t tell you what’s in a pocket today.",
@@ -7589,7 +7603,8 @@
           "download": "Toonie mintages",
           "url": "https://www.mint.ca/en/discover/canadian-circulation/2-dollars",
           "link": "Flip the tray in Mint Marks"
-        }
+        },
+        "example": "mintmarks/"
       },
       {
         "tool": "skygeometry",
@@ -7766,7 +7781,7 @@
         "example": "browserwars/"
       },
       {
-        "tool": "wordtimeline",
+        "tool": "headlinevault",
         "label": "In English books, “Toronto” passed “Montreal” and “telephone” passed “telegraph”. Both leads held through 2022. When did they begin?",
         "selection": "#issue=double&view=answer",
         "help": "In 1901, Toronto appeared 23.44 times per million words and Montreal 22.92. Telephone and telegraph came in at 16.99 and 16.32. These are annual frequencies for the exact spellings in the question, before smoothing.",
@@ -7782,7 +7797,8 @@
           "download": "Annual frequencies",
           "url": "https://books.google.com/ngrams/graph?content=Toronto%2CMontreal%2Ctelephone%2Ctelegraph&year_start=1890&year_end=2022&corpus=en&smoothing=0",
           "link": "Turn the page in Word Timeline"
-        }
+        },
+        "example": "wordtimeline/"
       },
       {
         "tool": "streetnamesakes",
@@ -8243,7 +8259,7 @@
         }
       },
       {
-        "tool": "retrocomputerstore",
+        "tool": "decadebox",
         "label": "Which cost more in a 1983 ad, a second Model 4 disk drive or a 16K Extended Colour Computer?",
         "selection": "#dilemma=1983&view=answer",
         "help": "The drive cost $1 more. The two-drive model was $2,999 versus $2,499 for one drive. A separate 16K Extended Colour Computer was on sale for $499. These are the advertised Canadian prices.",
@@ -8259,7 +8275,8 @@
           "download": "Newspaper ad, p. 41",
           "url": "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41",
           "link": "Swap the second computer in Retro Computer Store"
-        }
+        },
+        "example": "retrocomputerstore/"
       },
       {
         "tool": "fireballledger",

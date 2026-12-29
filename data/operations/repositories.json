@@ -652,12 +652,6 @@
     ]
   },
   {
-    "repo": "jsdyer/brandtrail",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/breachledger",
     "branch": "main",
     "workflows": [
@@ -1819,12 +1813,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/dotcomledger",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/drawledger",
@@ -3933,12 +3921,6 @@
     ]
   },
   {
-    "repo": "jsdyer/mintmarks",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/missionmedia",
     "branch": "main",
     "workflows": [],
@@ -5374,12 +5356,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/retrocomputerstore",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/returnledger",
@@ -6977,12 +6953,6 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/wordtimeline",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/wordweave",

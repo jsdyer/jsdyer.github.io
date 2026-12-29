@@ -98,7 +98,8 @@ class SharedLayout(unittest.TestCase):
         owners = {r["id"]: r["parent"] for r in json.loads((ROOT / "data/unlisted-tools.json").read_text()) if r.get("parent")}
         transfers = connections.handoffs(ROOT, tools)
         links = tool_paths.links(ROOT, tools, transfers)
-        indices, cards = related_questions(ROOT, tools, ids, transfers, [])
+        features = {}
+        indices, cards = related_questions(ROOT, tools, ids, transfers, [], feature_slots=features)
         for original, packed in zip(cards, pack_prompts(ids, cards), strict=True):
             name, text, *extra = packed
             path = extra[0] if extra else ""
@@ -128,7 +129,16 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["contractpatterns"], "/bidwindow/long-deadlines/")
         self.assertEqual(destinations["inflation-basket"], "/pantryprices/history/")
         self.assertEqual(destinations["campusshift"], "/tuitiontrail/")
-        self.assertEqual(destinations["retrocomputerstore"], "/sharewareshelf/skinparade/")
+        # The store is a section with its own question and its own onward link.
+        for child, route in (
+                ("dotcomledger", "/mergerdiary/brandtrail/#answer=telecom"),
+                ("brandtrail", "/corporateghosts/provinces.html"),
+                ("wordtimeline", "/bookgraveyard/#race=anne&view=play"),
+                ("consolechronicle", "/decadebox/retrocomputerstore/#dilemma=1983&view=play"),
+                ("retrocomputerstore", "/sharewareshelf/skinparade/"),
+                ("mintmarks", "/fraudpulse/#notes=race&view=play")):
+            index, path, _, _ = cards[features[child]]
+            self.assertEqual("/" + ids[index] + "/" + path, route)
         self.assertEqual(destinations["gateclock"], "/terminalpulse/")
         self.assertEqual(destinations["schoolcompass"], "/carecompass/")
         self.assertEqual(destinations["businessbench"], "/mainstreetcensus/")
@@ -156,7 +166,8 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["decadebox"], "/ballparkdiary/#seriesgame=jays&view=play")
         self.assertEqual(destinations["eclipseatlas"], "/cityglow/#lights=toronto&view=play")
         self.assertEqual(destinations["recallradar"], "/foodlabledger/#shelf=olive&view=play")
-        self.assertEqual(destinations["hardwarebench"], "/retrocomputerstore/#dilemma=1983&view=play")
+        for source in ("hardwarebench", "lostcode", "householdrewind"):
+            self.assertEqual(destinations[source], "/decadebox/retrocomputerstore/#dilemma=1983&view=play")
         self.assertEqual(destinations["cameracabinet"], "/fireballledger/#shutter=2026-01-30&view=play")
         self.assertEqual(destinations["libraryworkbench"], "/bookgraveyard/#race=anne&view=play")
         self.assertEqual(destinations["parcelbench"], "/postmarkplaces/#stamp=halifax&view=play")
@@ -165,7 +176,6 @@ class SharedLayout(unittest.TestCase):
         self.assertEqual(destinations["cratershelf"], "/otherworldnames/#rings=canada&view=play")
         self.assertEqual(destinations["petnamewaves"], "/namewaves/#race=iceland&view=play")
         self.assertEqual(destinations["transitreceipt"], "/ferrycountss/#boats=woodside&view=play")
-        self.assertEqual(destinations["mintmarks"], "/fraudpulse/#notes=race&view=play")
         self.assertEqual(destinations["streetnamesakes"], "/publicartatlas/#pins=ottawa&view=play")
         self.assertEqual(destinations["skygeometry"], "/sciencearcade/sparecycles/#spin=j1913,j2039&view=play")
 

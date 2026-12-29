@@ -16119,7 +16119,7 @@
   {
     "id": "headlinevault",
     "title": "Headline Vault",
-    "description": "Search historic newspapers, explore Old News Oddities, compare U.S. news coverage and follow places and topics in world news.",
+    "description": "Search historic newspapers, browse Old News Oddities, guess the year in Word Timeline or compare US and world coverage.",
     "category": "media",
     "tags": [
       "newspapers",
@@ -16139,7 +16139,16 @@
       "oldnews-oddities",
       "curiosities",
       "sea serpents",
-      "mystery airships"
+      "mystery airships",
+      "Word Timeline",
+      "guess the year",
+      "Google Books",
+      "Ngram Viewer",
+      "word frequency",
+      "newspaper game",
+      "phrases",
+      "English",
+      "French"
     ],
     "icon": "folder-search",
     "url": "/headlinevault/",
@@ -16148,7 +16157,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Library of Congress, UBC and Trove supply newspaper records. Media Cloud indexes U.S. news. GDELT supplies a weekly sample of place and topic mentions.",
+      "detail": "Library of Congress, UBC and Trove supply newspaper records. Word Timeline compares phrases in Google Books. Media Cloud indexes US news and GDELT supplies place and topic mentions.",
       "probes": [
         {
           "url": "https://coolcode.ca/headlinevault/coverage/captures/freshness.json",
@@ -16195,7 +16204,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In Old News Oddities, open the sea serpent reports and choose Surprise me. Compare the wording with the original scan, save a clipping and try the same phrase across a different decade. Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Keep the result in this tab and compare a second topic across the same weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks. In World news, try Election for Canada and the United Kingdom. Each bar shows the fraction of articles mentioning that place that also carry the tag. Change either place or search the week’s GDELT tags. Check how often both places appear together and which days account for their coverage. The locations come from article text and may differ from the publisher’s country."
+      "note": "Try Guess the year to see when hockey overtook lacrosse in English books. Word Timeline uses a fictional front page and Google Books frequencies. Return to the newspaper archive to check what papers printed at the time. In Old News Oddities, open the sea serpent reports and choose Surprise me. Compare the wording with the original scan, save a clipping and try the same phrase across a different decade. Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Keep the result in this tab and compare a second topic across the same weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks. In World news, try Election for Canada and the United Kingdom. Each bar shows the fraction of articles mentioning that place that also carry the tag. Change either place or search the week’s GDELT tags. Check how often both places appear together and which days account for their coverage. The locations come from article text and may differ from the publisher’s country."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -16238,6 +16247,10 @@
       {
         "title": "Sea Serpent Reports in Historic Newspapers",
         "path": "oldnews-oddities/topics/sea-serpent-sightings/"
+      },
+      {
+        "title": "Guess the missing year on a newspaper front page",
+        "path": "wordtimeline/"
       }
     ]
   },
@@ -21606,46 +21619,6 @@
         "path": "rss-readers.html"
       }
     ]
-  },
-  {
-    "id": "retrocomputerstore",
-    "title": "Retro Computer Store",
-    "description": "Compare the cost of a second drive and a second computer in a 1983 Canadian ad. Shop vintage computers and adjust your order for inflation.",
-    "category": "projects",
-    "tags": [
-      "retro",
-      "computers",
-      "Commodore",
-      "Apple",
-      "IBM",
-      "history",
-      "nostalgia",
-      "hardware",
-      "inflation",
-      "Radio Shack",
-      "TRS-80",
-      "price quiz"
-    ],
-    "icon": "library-big",
-    "url": "/retrocomputerstore/",
-    "source": "https://github.com/jsdyer/retrocomputerstore",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Period newspaper ads, manufacturer and museum prices, Statistics Canada and US Bureau of Labor Statistics CPI."
-    },
-    "sync_manifest": true,
-    "task_label": "Vintage computer prices and budgets",
-    "dataset": {
-      "title": "Vintage computer prices by model and market",
-      "file": "data/machines.json",
-      "format": "JSON",
-      "section": "sources"
-    },
-    "readme": {
-      "note": "Which cost more in 1983, a second disk drive or a second computer? Pick one, swap in another Colour Computer and check the prices in the Newfoundland flyer. Shop the Canadian or US shelf and set a budget. Each market uses its own annual CPI."
-    }
   },
   {
     "id": "charttimemachine",
@@ -31836,7 +31809,7 @@
   {
     "id": "mergerdiary",
     "title": "Merger Diary",
-    "description": "Search the Competition Bureau’s current and archived merger tables. Follow the parties, the review dates and the recorded outcome.",
+    "description": "Search Canadian merger reviews by party, date or outcome. In Brand Trail, match brands with buyers and trace the deals.",
     "category": "disclosures",
     "tags": [
       "mergers",
@@ -31847,7 +31820,21 @@
       "companies",
       "remedies",
       "transactions",
-      "NAICS"
+      "NAICS",
+      "Brand Trail",
+      "brandtrail",
+      "technology",
+      "ownership",
+      "brands",
+      "WIND Mobile",
+      "Rogers",
+      "MTS",
+      "company history",
+      "Freedom Mobile",
+      "Videotron",
+      "Shaw",
+      "matching game",
+      "internet history"
     ],
     "icon": "workflow",
     "url": "/mergerdiary/",
@@ -31856,7 +31843,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Competition Bureau review tables are checked weekly. Older records give the conclusion month.",
+      "detail": "Competition Bureau review tables are checked weekly. Older records give the conclusion month. Brand Trail uses selected historical transactions from company statements and filings.",
       "probes": [
         {
           "url": "https://coolcode.ca/mergerdiary/data/status.json",
@@ -31877,7 +31864,7 @@
       ]
     },
     "readme": {
-      "note": "Search Rogers, then filter to consent agreements or a particular year. A concluded review describes the Bureau’s action. Verify completion of the transaction separately."
+      "note": "Search Rogers, then filter to consent agreements or a particular year. A concluded review describes the Bureau’s action. Verify completion of the transaction separately. In Brand Trail, compare the path from WIND to Freedom Mobile with the separate sale of Shaw, then turn the two names into a matching game."
     },
     "task_label": "Search Canadian merger reviews and outcomes",
     "sync_manifest": true,
@@ -31885,7 +31872,13 @@
       "title": "Competition Bureau review records",
       "file": "data/index.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Who bought Freedom Mobile and Shaw?",
+        "path": "brandtrail/"
+      }
+    ]
   },
   {
     "id": "powerreturn",
@@ -32052,50 +32045,9 @@
     }
   },
   {
-    "id": "mintmarks",
-    "title": "Mint Marks",
-    "description": "Flip the tray from coin counts to face value. Guess the share of each coin and explore Canadian mintages by year.",
-    "category": "money",
-    "tags": [
-      "numismatics",
-      "coins",
-      "quarter",
-      "penny",
-      "nickel",
-      "dime",
-      "mintage",
-      "Numista",
-      "loonie",
-      "toonie",
-      "face value",
-      "coin tray",
-      "pocket change",
-      "Royal Canadian Mint"
-    ],
-    "icon": "wallet",
-    "url": "/mintmarks/",
-    "source": "https://github.com/jsdyer/mintmarks",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Selected Royal Canadian Mint circulation counts for 1908–2024, checked December 24, 2026. Optional Numista searches run on request."
-    },
-    "readme": {
-      "note": "Pick the 1997 toonie and guess its share of every $100. Flip between the number of coins and their face value, then try the penny in the same year. Open the Mint figures to see the exact totals and the source for each denomination. Look up a coin to compare two years or search Numista separately."
-    },
-    "task_label": "How much of the money came from toonies?",
-    "sync_manifest": true,
-    "dataset": {
-      "title": "Royal Canadian Mint circulation counts and face values for six selected denominations, 1908–2024",
-      "file": "mintages.csv",
-      "format": "CSV"
-    }
-  },
-  {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Catalogue collectibles, track costs and look up coins on Numista. Pick a winning envelope in an 1892 stamp shop.",
+    "description": "Catalogue collectibles, look up Canadian coin mintages, flip a tray of pocket change or try an 1892 stamp challenge.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -32114,7 +32066,15 @@
       "Canadian Philatelist",
       "1892",
       "packet puzzle",
-      "1892 dollar challenge"
+      "1892 dollar challenge",
+      "Mint Marks",
+      "Canadian coins",
+      "mintage",
+      "Royal Canadian Mint",
+      "coin tray",
+      "face value",
+      "toonie",
+      "quarter"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -32123,10 +32083,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory. Stamp Shelf uses the January and March 1892 Canadian Philatelist, page 2 of each issue. Imaginary purchases stay separate from the inventory."
+      "detail": "Your inventory stays in your browser. Mint Marks uses selected Royal Canadian Mint circulation counts from 1908 to 2024. Optional lookups contact Numista through CoolCode. Stamp Shelf uses two 1892 issues of The Canadian Philatelist."
     },
     "readme": {
-      "note": "Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
+      "note": "In Mint Marks, guess how much of the face value of the 1997 coin tray came from toonies. Flip the tray to compare their share by count and by value. For a coin you own, try comparing 1991 and 1992 quarters under Find a coin on Numista. Both comparisons use saved Mint figures and keep your entries private. Guess which 1892 envelope lists more stamp varieties. Load an order slip, change the budget or see what the same packet numbers bought in March. The imaginary order never enters your catalogue. Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. A lot of three coins counts as three items in one entry. Enter the price for the whole lot, or leave it blank for an unknown price. Totals are recomputed from the entries when you restore a backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true,
@@ -32134,6 +32094,10 @@
       {
         "title": "Spend a dollar at an 1892 stamp dealer",
         "path": "stampshelf/"
+      },
+      {
+        "title": "How many coins did Canada mint the year you were born?",
+        "path": "mintmarks/"
       }
     ]
   },
@@ -32480,7 +32444,7 @@
   {
     "id": "webhistory",
     "title": "Web History",
-    "description": "Compare web page sizes over time. Test a dial-up connection, try an old inbox or search the 2015 web directory.",
+    "description": "Compare web page sizes and dial-up speeds. Try an old inbox, search a 2015 directory or compare dot-com profits.",
     "category": "explorers",
     "tags": [
       "web history",
@@ -32557,7 +32521,32 @@
       "directorydays",
       "historical domains",
       "Angelfire",
-      ".ca"
+      ".ca",
+      "Dot-com Ledger",
+      "dotcomledger",
+      "dot-com bubble",
+      "SEC filings",
+      "company earnings",
+      "revenue",
+      "profit margin",
+      "Amazon",
+      "eBay",
+      "Webvan",
+      "Netflix",
+      "Google",
+      "Yahoo",
+      "Priceline",
+      "Akamai",
+      "Ask Jeeves",
+      "CNET",
+      "DoubleClick",
+      "EarthLink",
+      "InfoSpace",
+      "iVillage",
+      "Monster",
+      "Overstock",
+      "RealNetworks",
+      "VeriSign"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/webhistory/",
@@ -32566,7 +32555,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026. Mail History uses dated provider announcements. Directory Days compares the March 2015 DMOZ directory with the December 2026 Tranco top million.",
+      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026. Mail History uses dated provider announcements. Directory Days compares the March 2015 DMOZ directory with the December 2026 Tranco top million. Dot-com Ledger covers annual results from 18 companies’ SEC filings for 1999–2003.",
       "cadence": "Historical edition",
       "probes": [
         {
@@ -32594,7 +32583,7 @@
     "sync_manifest": true,
     "task_label": "Explore how the web grew at different connection speeds",
     "readme": {
-      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time."
+      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time. Open Dot-com Ledger to see how much Amazon and eBay earned or lost per US$100 of revenue in 2000."
     },
     "use_cases": [
       {
@@ -32612,61 +32601,12 @@
       {
         "title": "Find a Website in the 2015 DMOZ Directory and Compare Categories",
         "path": "directorydays/"
+      },
+      {
+        "title": "Compare early Internet companies’ sales and profits",
+        "path": "dotcomledger/"
       }
     ]
-  },
-  {
-    "id": "wordtimeline",
-    "title": "Word Timeline",
-    "description": "Guess the missing year on a newspaper front page, then check the words in centuries of English and French books.",
-    "category": "explorers",
-    "tags": [
-      "words",
-      "language",
-      "books",
-      "English",
-      "French",
-      "Canadian spelling",
-      "Google Books",
-      "Ngram Viewer",
-      "history",
-      "phrases",
-      "vocabulary",
-      "word frequency",
-      "linguistics",
-      "hockey",
-      "lacrosse",
-      "Montréal",
-      "Toronto",
-      "Google Books Ngram",
-      "spelling over time",
-      "word frequencies",
-      "phrases in books",
-      "Canadian English",
-      "compare words",
-      "word history",
-      "phrase history",
-      "Ngrams",
-      "newspaper game",
-      "guess the year",
-      "Montreal",
-      "telephone",
-      "telegraph"
-    ],
-    "icon": "scroll-text",
-    "url": "/wordtimeline/",
-    "source": "https://github.com/jsdyer/wordtimeline",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Google Books Ngram Viewer supplies historical frequencies for saved word pairs and optional custom comparisons."
-    },
-    "sync_manifest": true,
-    "task_label": "When did Toronto and the telephone take the lead?",
-    "readme": {
-      "note": "Guess the year Toronto passed Montreal in English books. A second pair of words changed places in the very same year. Compare the figures on the front page, then open either chart to check the year and follow the lead through 2022. Play eight stories or try your own comparison. For words outside the saved collection you can choose to load the Google Books chart or follow its link."
-    }
   },
   {
     "id": "workplacesafety",
@@ -34467,7 +34407,7 @@
   {
     "id": "decadebox",
     "title": "Decade Box",
-    "description": "Pick a day in 1995. Hear its weather, chart leader and baseball scores, date a home movie, price groceries or try dial-up.",
+    "description": "Pick a day in 1995 for songs, weather, groceries and baseball. Date a home movie, try dial-up or shop a 1983 computer ad.",
     "category": "media",
     "tags": [
       "1995",
@@ -34488,7 +34428,20 @@
       "Expos",
       "rotary telephone",
       "home movies",
-      "Raspberry Pi"
+      "Raspberry Pi",
+      "Retro Computer Store",
+      "retrocomputerstore",
+      "retro",
+      "computers",
+      "Commodore",
+      "Apple",
+      "IBM",
+      "history",
+      "hardware",
+      "inflation",
+      "Radio Shack",
+      "TRS-80",
+      "price quiz"
     ],
     "icon": "cassette-tape",
     "url": "/decadebox/",
@@ -34497,7 +34450,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated 1995 temperatures, monthly prices, RPM singles and Blue Jays and Expos scores power a desk, a phone and three video mysteries.",
+      "detail": "Dated 1995 temperatures, monthly prices, RPM singles and Blue Jays and Expos scores power a desk, a phone and three video mysteries. The Retro Computer Store compares period ads and manufacturer prices with Canadian and US inflation data.",
       "probes": [
         {
           "label": "Data retrieved",
@@ -34526,7 +34479,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news."
+      "note": "On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news. Step back to a 1983 Radio Shack flyer in the Retro Computer Store. Would you buy a second drive or a second computer?"
     },
     "install_url": "https://github.com/jsdyer/decadebox/tree/main/phone",
     "requirements": "Python 3.9+ to save WAV files. The offline telephone player uses Linux with aplay and a keyboard or USB dial adapter.",
@@ -34538,6 +34491,10 @@
       {
         "path": "dial-a-day/",
         "title": "Dial a Day · Call any date in 1995"
+      },
+      {
+        "title": "Shop a 1983 Canadian computer ad",
+        "path": "retrocomputerstore/"
       }
     ],
     "install_name": "Dial a Day offline telephone"
@@ -35816,47 +35773,6 @@
     }
   },
   {
-    "id": "brandtrail",
-    "title": "Brand Trail",
-    "description": "Match brands to buyers, check the original deals and make a challenge with two names. Follow WIND, Freedom Mobile and Shaw.",
-    "category": "disclosures",
-    "tags": [
-      "technology",
-      "acquisitions",
-      "ownership",
-      "brands",
-      "WIND Mobile",
-      "Rogers",
-      "MTS",
-      "company history",
-      "Freedom Mobile",
-      "Videotron",
-      "Shaw",
-      "mergers",
-      "matching game",
-      "internet history"
-    ],
-    "icon": "workflow",
-    "url": "/brandtrail/",
-    "source": "https://github.com/jsdyer/brandtrail",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Selected historical transactions documented in company statements and public filings. Each event has a date and source."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Match Freedom Mobile and Shaw to two separate deals on April 3, 2023. Follow the cables to the original announcements, then compare WIND with Shaw. Search two names to make your own challenge. A path ends at the last recorded event and may predate a later sale."
-    },
-    "task_label": "Who bought Freedom Mobile when Rogers got Shaw?",
-    "dataset": {
-      "title": "Selected corporate acquisitions, mergers and name changes with dated evidence",
-      "file": "data/events.json",
-      "format": "JSON"
-    }
-  },
-  {
     "id": "internetgraveyard",
     "title": "Internet Graveyard",
     "description": "Find out what happened to a website, app or game. Check which features survived a shutdown and compare game editions.",
@@ -36299,46 +36215,6 @@
         "path": "skinparade/"
       }
     ]
-  },
-  {
-    "id": "dotcomledger",
-    "title": "Dot-com Ledger",
-    "description": "Compare how much early web companies earned or lost per $100 of revenue. Find years when an operating loss became a net profit or the reverse.",
-    "category": "disclosures",
-    "tags": [
-      "Internet history",
-      "dot-com bubble",
-      "SEC filings",
-      "company earnings",
-      "revenue",
-      "profit margin",
-      "Amazon",
-      "eBay",
-      "Webvan",
-      "Netflix",
-      "Google",
-      "Yahoo",
-      "Priceline"
-    ],
-    "icon": "chart-no-axes-combined",
-    "url": "/dotcomledger/",
-    "source": "https://github.com/jsdyer/dotcomledger",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "reference",
-      "detail": "Annual results for 1999–2003 from 18 companies’ US Securities and Exchange Commission filings, including Google’s IPO prospectus."
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "CNET earned $371.10 per US$100 of revenue in 1999 despite an operating loss of $54.42 per $100. Choose All companies and filter for opposite results to find five more cases. CNET’s filing explains the gains on Snap.com and Vignette."
-    },
-    "task_label": "Compare Dot-Com Earnings and Losses per $100 in Revenue",
-    "dataset": {
-      "title": "Annual sales and results of selected Internet companies in US securities filings",
-      "file": "data/ledger.json",
-      "format": "JSON"
-    }
   },
   {
     "id": "daybudget",

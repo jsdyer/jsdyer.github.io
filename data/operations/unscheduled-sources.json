@@ -39,10 +39,6 @@
     "status": "edition",
     "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
   },
-  "brandtrail": {
-    "status": "curated",
-    "reason": "Company announcements and filings require review to separate renames, changes of control and completed deals."
-  },
   "cameracabinet": {
     "status": "curated",
     "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
@@ -97,7 +93,7 @@
   },
   "collectorcatalogue": {
     "status": "live",
-    "reason": "Temporary Numista matches and optional details share the Mint Marks allowance. Only the chosen reference enters a local inventory. No catalogue import runs."
+    "reason": "Temporary Numista matches and optional details share the Mint Marks allowance. Only the chosen reference enters a local inventory. No catalogue import runs. Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived."
   },
   "committeereceipt": {
     "status": "curated",
@@ -121,7 +117,7 @@
   },
   "decadebox": {
     "status": "edition",
-    "reason": "The fixed 1995 edition combines national charts, prices, station observations and 288 Toronto and Montréal baseball games. Review the source editions and recorded phrases together before extending it."
+    "reason": "The fixed 1995 edition combines national charts, prices, station observations and 288 Toronto and Montréal baseball games. Review the source editions and recorded phrases together before extending it. Historical configurations, market prices and citations are individually checked. Both CPI series use the same fixed comparison year."
   },
   "dependencyxray": {
     "status": "live",
@@ -134,10 +130,6 @@
   "disclosureatlas": {
     "status": "curated",
     "reason": "Inquiry and legal casefiles are selected, sourced and updated by editorial review."
-  },
-  "dotcomledger": {
-    "status": "curated",
-    "reason": "Curated historical annual statements. Adding another issuer requires checking the reporting period, units and line items against its filings."
   },
   "drifttracks": {
     "status": "edition",
@@ -235,10 +227,6 @@
     "status": "curated",
     "reason": "Visitor access, seasonal fair listings and former parks require individual review. Follow the operator links for dates, admission prices and closures."
   },
-  "mintmarks": {
-    "status": "curated",
-    "reason": "Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived."
-  },
   "missionmedia": {
     "status": "curated",
     "reason": "NASA media searches run live. Curated collections require review of IDs, media types and dates."
@@ -306,10 +294,6 @@
   "rentaldesk": {
     "status": "curated",
     "reason": "The reference requires reading each jurisdiction’s legal and administrative sources before changing its review date."
-  },
-  "retrocomputerstore": {
-    "status": "curated",
-    "reason": "Historical configurations, market prices and citations are individually checked. Both CPI series use the same fixed comparison year."
   },
   "roadplanhistory": {
     "status": "edition",
@@ -389,15 +373,11 @@
   },
   "webhistory": {
     "status": "edition",
-    "reason": "A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator."
+    "reason": "A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. Curated historical annual statements. Adding another issuer requires checking the reporting period, units and line items against its filings."
   },
   "whichbin": {
     "status": "curated",
     "reason": "Toronto item names and identifiers are reconciled with disposal streams, packaging exceptions and local collection rules by hand."
-  },
-  "wordtimeline": {
-    "status": "live",
-    "reason": "Historical examples run locally. A custom comparison opens a Google Books chart only on request."
   },
   "wordweave": {
     "status": "live",

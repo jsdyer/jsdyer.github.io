@@ -79,7 +79,11 @@ def check_sampler(browser, base):
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
-                route = {'junkdrawer': '/householdrewind/junkdrawer/',
+                route = {'mintmarks': '/collectorcatalogue/mintmarks/',
+                         'retrocomputerstore': '/decadebox/retrocomputerstore/',
+                         'wordtimeline': '/headlinevault/wordtimeline/',
+                         'brandtrail': '/mergerdiary/brandtrail/',
+                         'junkdrawer': '/householdrewind/junkdrawer/',
                          'dialback': '/atlanticdial/dialback/',
                          'parkencounters': '/parkvisits/parkencounters/',
                          'stampshelf': '/collectorcatalogue/stampshelf/',

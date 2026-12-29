@@ -3,10 +3,10 @@
   "checked_at": "2026-12-28T11:15:41+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 496,
+  "catalogue_tools": 491,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 487,
+  "listed_source_repositories": 482,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -587,6 +587,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "brandtrail",
+      "status": "merged",
+      "reason": "Published by mergerdiary under /mergerdiary/brandtrail/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
+    },
+    {
       "repo": "browserwars",
       "status": "merged",
       "reason": "Published by webhistory under /webhistory/browserwars/. Retain the original repository and measurement history.",
@@ -669,6 +675,12 @@
       "status": "personal-or-business-site",
       "reason": "Independent recipe and fan site published at donairpizza.com.",
       "reviewed_at": "2026-11-27"
+    },
+    {
+      "repo": "dotcomledger",
+      "status": "merged",
+      "reason": "Published by webhistory under /webhistory/dotcomledger/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
     },
     {
       "repo": "ferrywindow",
@@ -773,6 +785,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "mintmarks",
+      "status": "merged",
+      "reason": "Published by collectorcatalogue under /collectorcatalogue/mintmarks/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
+    },
+    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -843,6 +861,12 @@
       "status": "merged",
       "reason": "Published by gearautopsy under /gearautopsy/radioid/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-28"
+    },
+    {
+      "repo": "retrocomputerstore",
+      "status": "merged",
+      "reason": "Published by decadebox under /decadebox/retrocomputerstore/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
     },
     {
       "repo": "seabusclock",
@@ -939,6 +963,12 @@
       "status": "merged",
       "reason": "Published by bbsatlas under /bbsatlas/usenetatlas/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-28"
+    },
+    {
+      "repo": "wordtimeline",
+      "status": "merged",
+      "reason": "Published by headlinevault under /headlinevault/wordtimeline/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-29"
     },
     {
       "repo": "yesterdaysgroceries",

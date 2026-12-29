@@ -58,7 +58,7 @@ def compact_script(source):
     return re.sub(r"(?m)^(if|for|while) \(", r"\1(", source)
 
 
-def related_questions(root, tools, ids, transfers, excluded):
+def related_questions(root, tools, ids, transfers, excluded, *, feature_slots=None):
     """Pack one reviewed neighbour per tool. No visit history or live search."""
     src = root / "data/tool-questions.json"
     if not src.is_file():
@@ -115,8 +115,19 @@ def related_questions(root, tools, ids, transfers, excluded):
             targets.append(None)
     # Keep repeated route prefixes together in the compressed toolbar.
     # Stable ordering preserves ties without touching the chosen neighbour.
-    bank = sorted(dict.fromkeys(k for k in targets if k), key=lambda k: cards[k][1])
+    # A section may be the only place that points to a particular question.
+    # Keep its exact question key, since several targets can share a parent.
+    features = cfg.get("features", {})
+    for feature, target in features.items():
+        if (feature not in owners or "/" in feature or target not in cards
+                or owners.get(target, target) == owners[feature]):
+            raise ValueError("Review the merged tool question for " + feature)
+    needed = dict.fromkeys(k for k in targets if k)
+    needed.update(dict.fromkeys(features.values()))
+    bank = sorted(needed, key=lambda k: cards[k][1])
     slots = {key: i for i, key in enumerate(bank)}
+    if feature_slots is not None:
+        feature_slots.update({feature: slots[target] for feature, target in features.items()})
     return [slots.get(k) for k in targets], [cards[k] for k in bank]
 
 
@@ -225,17 +236,10 @@ def write_layout(stage, root, tools):
     feature_parents = {t['id']: t['parent'] for t in unlisted_tools(root, tools) if t.get('parent')}
     settings["merged"] = feature_parents
     transfers = connections.handoffs(root, tools)
-    settings["suggestions"], settings["prompts"] = related_questions(
-        root, tools, ids, transfers, settings["excludeTools"])
-    # A merged tool can have a more relevant neighbour than its parent.
-    cards = {ids[row[0]]: i for i, row in enumerate(settings["prompts"])}
-    settings["prompts"] = pack_prompts(ids, settings["prompts"])
     settings["featureCards"] = {}
-    src = root / "data/tool-questions.json"
-    for feature, target in (json.loads(src.read_text()).get("features", {}) if src.exists() else {}).items():
-        if feature not in feature_parents or target not in cards or target == feature_parents[feature]:
-            raise ValueError("Review the merged tool question for " + feature)
-        settings["featureCards"][feature] = cards[target]
+    settings["suggestions"], prompts = related_questions(
+        root, tools, ids, transfers, settings["excludeTools"], feature_slots=settings["featureCards"])
+    settings["prompts"] = pack_prompts(ids, prompts)
     for row in transfers:
         for side in ('from_id', 'to_id'):
             if row[side] not in EDITORIAL:

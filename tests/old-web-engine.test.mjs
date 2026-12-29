@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {keys,settings} from '../assets/old-web/config.mjs'
-import {search,sources,matcher,state,arrange,encode} from '../assets/old-web/engine.mjs'
+import {filePath,search,sources,matcher,state,arrange,encode} from '../assets/old-web/engine.mjs'
 const file=(key,q='',year=null)=>search(key,sources[key].files.map(name=>JSON.parse(readFileSync(new URL('../assets/old-web/'+name,import.meta.url)))),{q,year,order:'best'})
 
 test('Collection manifest and saved searches',()=>{
@@ -50,4 +50,9 @@ test('Cross-source order alternates collections or uses time with undated result
  assert.deepEqual(arrange(batches,'best').map(x=>x.title),['a','c','b'])
  assert.deepEqual(arrange(batches,'early').map(x=>x.title),['b','a','c'])
  assert.deepEqual(arrange(batches,'late').map(x=>x.title),['a','b','c'])
+})
+
+test('Old Web Explorer reads the two financial archives at their permanent section URLs',()=>{
+  assert.equal(filePath('dotcomledger','data/ledger.json'),'/webhistory/dotcomledger/data/ledger.json')
+  assert.equal(filePath('brandtrail','data/events.json'),'/mergerdiary/brandtrail/data/events.json')
 })

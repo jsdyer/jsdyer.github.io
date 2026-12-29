@@ -133,5 +133,38 @@
       "format": "JSON"
     },
     "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
+  },
+  "mintmarks": {
+    "dataset": {
+      "title": "Royal Canadian Mint circulation counts and face values for six selected denominations, 1908–2024",
+      "file": "mintages.csv",
+      "format": "CSV"
+    },
+    "detail": "Selected Royal Canadian Mint circulation counts for 1908–2024, checked December 24, 2026. Optional Numista searches run on request."
+  },
+  "retrocomputerstore": {
+    "dataset": {
+      "title": "Vintage computer prices by model and market",
+      "file": "data/machines.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "detail": "Period newspaper ads, manufacturer and museum prices, Statistics Canada and US Bureau of Labor Statistics CPI."
+  },
+  "brandtrail": {
+    "dataset": {
+      "title": "Selected corporate acquisitions, mergers and name changes with dated evidence",
+      "file": "data/events.json",
+      "format": "JSON"
+    },
+    "detail": "Selected historical transactions documented in company statements and public filings. Each event has a date and source."
+  },
+  "dotcomledger": {
+    "dataset": {
+      "title": "Annual sales and results of selected Internet companies in US securities filings",
+      "file": "data/ledger.json",
+      "format": "JSON"
+    },
+    "detail": "Annual results for 1999–2003 from 18 companies’ US Securities and Exchange Commission filings, including Google’s IPO prospectus."
   }
 }

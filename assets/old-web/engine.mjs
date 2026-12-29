@@ -45,7 +45,8 @@ export function arrange(batches,order){
   const orderBy=compare(order)
   return rows.sort((a,b)=>(order==='best'?a.slot-b.slot:0)||orderBy(a,b))
 }
-const moved = {firstonline:'/householdrewind/firstonline/', browserwars:'/webhistory/browserwars/', pluginera:'/webhistory/pluginera/',
+const moved = {dotcomledger:'/webhistory/dotcomledger/', brandtrail:'/mergerdiary/brandtrail/',
+  firstonline:'/householdrewind/firstonline/', browserwars:'/webhistory/browserwars/', pluginera:'/webhistory/pluginera/',
   mailhistory:'/webhistory/mailhistory/', directorydays:'/webhistory/directorydays/', tldtimeline:'/domainalmanac/tldtimeline/', stillplayable:'/internetgraveyard/stillplayable/',
   streaminghistory:'/formatshift/streaminghistory/', usenetatlas:'/bbsatlas/usenetatlas/', skinparade:'/sharewareshelf/skinparade/'}
 const toolRoot = key => moved[key] || '/'+key+'/'

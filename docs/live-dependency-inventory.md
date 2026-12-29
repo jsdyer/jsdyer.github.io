@@ -62,7 +62,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | cinematrail | - | - | Filters an edited list of cinemas. Visitors open external screening calendars directly. |
 | circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
-| collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
+| collectorcatalogue | mintmarks | - | Collector Catalogue and Mint Marks share optional Numista searches, temporary detail previews and the existing Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | commonslens | - | Wikimedia Commons | Media search |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
@@ -98,7 +98,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | hardwarebench | - | - | Parses benchmark files and compares job times and measured power on this device. |
 | harvestcompare | - | NRCan GeoNames, Agriculture and Agri-Food Canada Annual Crop Inventory | Search a Canadian location and read annual crop pixels. Regional trends and sample fields use saved editions. |
 | hauntatlas | - | - | Reviewed stories and historical evidence are included locally. Open archival links on request. |
-| headlinevault | newspapers, headlinevault | - | Library of Congress including Oddities, Trove and weekly U.S. Media Cloud counts |
+| headlinevault | newspapers, headlinevault | Google Books Ngram Viewer | Library of Congress including Oddities, Trove and weekly U.S. Media Cloud counts. Word Timeline opens a custom Google Books chart only on request. |
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
@@ -122,7 +122,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | mediaechoes | - | Internet Archive | Collection search |
 | meetbytime | - | - | Daily Halifax Transit GTFS snapshot. Both itineraries are calculated locally. |
 | midwayatlas | - | - | The planner uses a saved park directory and visitor-entered prices. Operators publish dates and admission rules. |
-| mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
 | moneyplayground | - | - | Uses fictional paycheques and adjustable bills to calculate a monthly balance in the browser. |
 | movebench | - | - | Published spending tables |
@@ -201,7 +200,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | welllayers | - | Ontario well records | Well logs |
 | whichbin | - | - | Saved Toronto item catalogue and local label recognition. |
 | wikitrails | - | Wikipedia | Article search |
-| wordtimeline | - | Google Books Ngram Viewer | Historical examples run locally. A custom comparison opens a Google Books chart only on request. |
 | wordweave | - | Datamuse, FreeDictionaryAPI.com | Word searches, multilingual definitions and pronunciation |
 | workplacesafety | - | - | The tool compares archived Ontario visits and orders. British Columbia penalties have their own separate historical view and link to the official search. |
 <!-- routes:end -->
