@@ -346,11 +346,19 @@ def recreation(d):
 def recreation_prices(d):
     """Match each table to its own latest saved edition, even if row counts coincide."""
     from import_checks import count, digest, instant, unique
-    prefixes = {'ice': 'youth-ice-rates', 'ski': 'canada-lift-ticket-prices', 'clay': 'canada-pottery-memberships'}
+    sources = {
+        'ice': ('ice', 'youth-ice-rates'),
+        'ski': ('ski', 'canada-lift-ticket-prices'),
+        'clay': ('clay', 'canada-pottery-memberships'),
+        'history': ('ice', 'canada-ice-price-history'),
+        'rentals': ('ski', 'canada-ski-rental-prices'),
+        'snowshoes': ('ski', 'canada-snowshoe-lenders'),
+    }
     tables, checked, days = d['tables'], instant(d['checkedAt']), set()
-    if tables.keys() != prefixes.keys():
+    if tables.keys() != sources.keys():
         return False
     for key, table in tables.items():
+        host, prefix = sources[key]
         history = table['history']
         if (not history or instant(table['checkedAt']) != checked
                 or any(table[k] != history[-1][k] for k in
@@ -361,14 +369,21 @@ def recreation_prices(d):
         for row in history:
             captured = instant(row['capturedAt'])
             day = date.fromisoformat(row['date'])
+            if key == 'history':
+                if row['season'] != 'multi-year':
+                    return False
+                suffix = ''
+            else:
+                if not re.fullmatch(r'20\d\d(?:-\d\d)?', row['season']):
+                    return False
+                suffix = '-' + row['season']
             # Multiple different editions may be captured on the same local day.
             stem = f"{key}/{day.isoformat()}-{row['digest'][:12]}"
             if (not count(row['rows']) or not digest(row['digest']) or not digest(row['sha256'])
                     or captured > checked or (previous and previous > captured)
                     or not captured.date() - timedelta(days=1) <= day <= captured.date()
                     or not date.fromisoformat(row['first']) <= date.fromisoformat(row['latest']) <= captured.date()
-                    or not re.fullmatch(r'20\d\d(?:-\d\d)?', row['season'])
-                    or row['source'] != f"https://{key}.meadowtrove.com/data/{prefixes[key]}-{row['season']}.csv"
+                    or row['source'] != f"https://{host}.meadowtrove.com/data/{prefix}{suffix}.csv"
                     or not re.fullmatch(re.escape(stem) + r'(?:-\d{6})?\.json', row['file'])
                     or row['csv'] != row['file'][:-5] + '.csv'):
                 return False

@@ -1970,11 +1970,14 @@
     "href": "/recreationatlas/prices/",
     "parent": "recreationatlas",
     "kind": "explore",
-    "intro": "Split an hour of ice between players. Compare rental prices, adult lift tickets or pottery memberships and check earlier snapshots.",
+    "intro": "Split an hour of ice, track rink rates by year, compare lift tickets, ski rentals and pottery fees, or find snowshoes to borrow.",
     "aliases": [
       "arena rental rates",
       "ski passes",
       "pottery fees",
+      "ice rental history",
+      "ski rentals",
+      "snowshoe loans",
       "Meadow Trove"
     ],
     "related": [
@@ -1992,10 +1995,11 @@
     "href": "/marketweekend/vendor-fees/",
     "parent": "marketweekend",
     "kind": "tools",
-    "intro": "Compare a day at a farmers’ market with a full craft show or convention. Check booth size, taxes and what the fee covers.",
+    "intro": "Compare booth fees at markets, craft shows and conventions. See how past fees change the number of sales needed to cover a table.",
     "aliases": [
       "market stall fees",
       "craft fair table costs",
+      "booth fee history",
       "artist alley",
       "Meadow Trove"
     ],

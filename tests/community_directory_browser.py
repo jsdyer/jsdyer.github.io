@@ -47,6 +47,7 @@ def check_community_directory(browser, url):
             for term, anchor, dest in (
                 ('Lumo', 'lumo-meals', '/priceatlas/mealreceipt/'),
                 ('Meadow Trove', 'meadow-trove', '/recreationatlas/prices/'),
+                ('snowshoe loans', 'meadow-trove', '/recreationatlas/prices/'),
                 ('booth fees', 'meadow-trove', '/marketweekend/vendor-fees/'),
                 ('Toronto racks', 'toronto-asset-ids', '/datasetdiff/?example=bike-racks'),
                 ('W3C', 'accessible-tables', '/accessreceipt/'),

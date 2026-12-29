@@ -229,16 +229,28 @@ class CommunityImports(unittest.TestCase):
 
     def test_recreation_prices_validate_each_source_and_allow_unchanged_editions(self):
         tables = {}
-        for key, prefix in [('ice', 'youth-ice-rates'), ('ski', 'canada-lift-ticket-prices'),
-                            ('clay', 'canada-pottery-memberships')]:
+        for key, host, file, season in [
+                ('ice', 'ice', 'youth-ice-rates-2026', '2026'),
+                ('ski', 'ski', 'canada-lift-ticket-prices-2026-27', '2026-27'),
+                ('clay', 'clay', 'canada-pottery-memberships-2026', '2026'),
+                ('history', 'ice', 'canada-ice-price-history', 'multi-year'),
+                ('rentals', 'ski', 'canada-ski-rental-prices-2026-27', '2026-27'),
+                ('snowshoes', 'ski', 'canada-snowshoe-lenders-2026', '2026')]:
             stem = f'{key}/2026-12-14-{SHA[:12]}'
             item = dict(date='2026-12-14', capturedAt=PREV, file=stem+'.json', csv=stem+'.csv',
-                        first='2026-12-12', latest='2026-12-13', season='2026', rows=2, digest=SHA,
-                        sha256='a'*64, source=f'https://{key}.meadowtrove.com/data/{prefix}-2026.csv')
+                        first='2026-12-12', latest='2026-12-13', season=season, rows=2, digest=SHA,
+                        sha256='a'*64, source=f'https://{host}.meadowtrove.com/data/{file}.csv')
             tables[key] = dict(item, history=[item], checkedAt=NOW)
-        d = dict(tables=tables, checkedAt=NOW, history=['2026-12-14'], rows=6, latest='2026-12-13')
+        d = dict(tables=tables, checkedAt=NOW, history=['2026-12-14'], rows=12, latest='2026-12-13')
         old = tables['ski']['history'][0]
+        def changed(key, **fields):
+            row = dict(tables[key]['history'][0], **fields)
+            return dict(d, tables={**tables, key: dict(row, history=[row], checkedAt=NOW)})
+
         self.check('recreationatlas/data/prices/status.json', d, dict(d, rows=8), dict(d, history=[]),
+                   dict(d, tables={k: t for k, t in tables.items() if k != 'snowshoes'}, rows=10),
+                   changed('history', season='2027'), changed('rentals', source=old['source']),
+                   changed('snowshoes', source=tables['snowshoes']['source'].replace('ski.', 'ice.')),
                    dict(d, tables=dict(tables, ice=tables['ski'])),
                    dict(d, tables=dict(tables, ski=dict(tables['ski'], checkedAt=PREV))),
                    dict(d, tables=dict(tables, ski=dict(tables['ski'], history=[dict(old, rows=1)]))),

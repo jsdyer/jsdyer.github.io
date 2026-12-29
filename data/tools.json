@@ -25542,7 +25542,7 @@
   {
     "id": "recreationatlas",
     "title": "Recreation Atlas",
-    "description": "Map Canadian facilities, compare ice, ski and pottery prices, check Toronto drop-in times or explore US campgrounds.",
+    "description": "Map Canadian facilities, compare ice, ski and pottery fees, find snowshoe loans, Toronto drop-ins or US campgrounds.",
     "category": "places",
     "tags": [
       "sports",
@@ -25557,7 +25557,10 @@
       "ice rentals",
       "ski lift tickets",
       "pottery studios",
-      "Meadow Trove"
+      "Meadow Trove",
+      "ski rentals",
+      "snowshoe loans",
+      "ice fee history"
     ],
     "icon": "map",
     "url": "/recreationatlas/",
@@ -25566,7 +25569,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada facilities, Toronto swim and skate times, Recreation.gov listings and Meadow Trove prices from Canadian operators.",
+      "detail": "Statistics Canada facilities, Toronto swim and skate times, Recreation.gov listings and Meadow Trove prices and loan terms from Canadian operators.",
       "probes": [
         {
           "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
@@ -25608,10 +25611,10 @@
             "path": [
               "rows"
             ],
-            "unit": "rink, ski and pottery listings"
+            "unit": "price and lending records"
           },
-          "value": "2026-12-28",
-          "count": 269
+          "value": "2026-12-29",
+          "count": 643
         },
         {
           "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
@@ -25684,6 +25687,78 @@
           },
           "value": "2026-12-22–2026-12-26",
           "count": 82
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "history",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "history",
+            "latest"
+          ],
+          "label": "Ice fee history check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "history",
+              "rows"
+            ],
+            "unit": "hourly rates by fee year"
+          },
+          "value": "2026-12-25–2026-12-28",
+          "count": 205
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "rentals",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "rentals",
+            "latest"
+          ],
+          "label": "Ski rental check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "rentals",
+              "rows"
+            ],
+            "unit": "adult ski rental listings"
+          },
+          "value": "2026-12-25–2026-12-27",
+          "count": 63
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/data/prices/status.json",
+          "path": [
+            "tables",
+            "snowshoes",
+            "first"
+          ],
+          "end_path": [
+            "tables",
+            "snowshoes",
+            "latest"
+          ],
+          "label": "Snowshoe loan check dates",
+          "count_at": {
+            "path": [
+              "tables",
+              "snowshoes",
+              "rows"
+            ],
+            "unit": "snowshoe lenders"
+          },
+          "value": "2026-12-23–2026-12-27",
+          "count": 106
         }
       ]
     },
@@ -25705,13 +25780,13 @@
         "path": "places/toronto-drop-in/"
       },
       {
-        "title": "Compare ice rentals, lift tickets and pottery memberships",
+        "title": "Compare recreation prices, track rink fees and find snowshoe loans",
         "path": "prices/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions. Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov. Open Recreation prices to compare an hour of ice, an adult ski day or a pottery membership. Select a province and a rate, split ice time across players and check earlier captures for changes. Prices and eligibility come from selected operators via Meadow Trove."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions. Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov. Open Recreation prices to split rink fees across players, compare lift tickets, ski rentals or pottery memberships, and find snowshoe loans. Ice history shows posted and proposed rates by fee year. Meadow Trove supplies prices and lending terms from selected operators."
     },
     "task_label": "Canadian recreation map and Toronto drop-in schedules"
   },
@@ -31646,7 +31721,8 @@
       "vendor fees",
       "craft shows",
       "booth costs",
-      "Meadow Trove"
+      "Meadow Trove",
+      "booth fee history"
     ],
     "icon": "shopping-basket",
     "url": "/marketweekend/",
@@ -31655,7 +31731,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Market operators publish schedules. Market Stall Real Prices lists Canadian vendor fees and organizer links.",
+      "detail": "Market operators publish schedules. Meadow Trove supplies Canadian vendor fees, organizer links and selected past prices.",
       "probes": [
         {
           "url": "https://coolcode.ca/marketweekend/config.json",
@@ -31709,7 +31785,7 @@
       ]
     },
     "readme": {
-      "note": "Riley Park has a holiday closure on December 26, 2026. Try the next published date or compare the cost of selling at a market for a day with a whole craft show."
+      "note": "Enter $10 left per sale to compare the 51 sales needed to cover a Toronto Comic Arts Festival table in 2025 with 54 in 2027, including HST."
     },
     "task_label": "Find farmers’ market dates and holiday closures",
     "sync_manifest": true,
