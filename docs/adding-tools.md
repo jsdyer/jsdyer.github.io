@@ -192,6 +192,12 @@ requests a longer wait than remains, the importer defers further downloads.
 It keeps the saved copy for each failed or deferred item and reports the
 affected IDs. The next scheduled refresh checks them again.
 
+If main advances during a data refresh, the publisher can replay its generated
+commit on top of the newer catalogue. It validates the directory and catalogue
+again and allows up to three ordinary pushes. An overlapping edit stops the
+publication. Review that edit and run Catalogue · Refresh data dates again
+from current main. The refresh journal still records the observation.
+
 Open `http://localhost:8000/`, search for the tool and check its category. External
 project routes are deployed independently and will return 404 on this local server;
 check those at `https://coolcode.ca/<repo>/`. The homepage contains the complete
