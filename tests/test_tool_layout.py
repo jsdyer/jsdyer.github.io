@@ -69,7 +69,7 @@ class SharedLayout(unittest.TestCase):
         icon.write_text('<svg viewBox="0 0 64 64"><rect fill="#142639"/><path fill="#FFBC48"/></svg>')
         self.build()
         ui = (self.root / "assets/tool-layout.js").read_text()
-        self.assertIn('"marks":"1"', ui)
+        self.assertIn('"flags":"1"', ui)
         self.assertIn('--cc-accent: #FFBC48', (self.root / "assets/tool-layout.css").read_text())
         icon.rename(marks / "unknown.svg")
         with self.assertRaisesRegex(ValueError, "tool and palette"):
@@ -119,6 +119,11 @@ class SharedLayout(unittest.TestCase):
                 self.assertIn(target, links[key])
             self.assertTrue(label.strip() and text.endswith("?"))
             destinations[key] = "/" + target + "/" + path
+        self.assertEqual(destinations["mainstreetcensus"], "/businessbench/rent-and-profit/")
+        self.assertEqual(destinations["contractpatterns"], "/bidwindow/long-deadlines/")
+        self.assertEqual(destinations["inflation-basket"], "/pantryprices/history/")
+        self.assertEqual(destinations["campusshift"], "/tuitiontrail/")
+        self.assertEqual(destinations["retrocomputerstore"], "/sharewareshelf/skinparade/")
         self.assertEqual(destinations["gateclock"], "/terminalpulse/")
         self.assertEqual(destinations["schoolcompass"], "/carecompass/")
         self.assertEqual(destinations["businessbench"], "/mainstreetcensus/")

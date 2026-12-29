@@ -11,7 +11,10 @@
   const path = location.pathname;
   const tool = path.split('/')[1];
   const atRoot = path === "/" + tool + "/" || path === "/" + tool + "/index.html";
-  const isTool = tools.includes(tool);
+  const toolIndex = tools.indexOf(tool);
+  // The catalogue packs per-tool availability into one digit.
+  const flags = Number(settings.flags[toolIndex]);
+  const isTool = toolIndex >= 0;
   const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(path);
   const editorial = /^\/(about|directory|field-notes|topics|datasets|results)(\/|$)/.test(path);
   const body = document.body;
@@ -33,7 +36,7 @@
   // A tool can graduate to its own static identity without coordinating a hub release.
   const icons = [...document.querySelectorAll('link[rel~="icon" i]')];
   const branded = isTool && icons.every(icon => icon.href === location.origin + '/favicon.svg')
-    && settings.marks[tools.indexOf(tool)] === '1';
+    && Boolean(flags & 1);
   const markURL = '/assets/tool-marks/' + tool + '.svg';
   if (branded) {
     const icon = element('link');
@@ -90,7 +93,7 @@
     afterResult(holder);
   }
   // Only the landing page represents the whole tool. A record can have its own dates.
-  const dated = settings.dates[tools.indexOf(tool)];
+  const dated = settings.dates[toolIndex];
   if (isTool && heading && dated && atRoot) {
     const [day, source] = dated.split('+');
     const pretty = value => {
@@ -120,7 +123,7 @@
   const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
   const incoming = new URL(arrival);
   const landing = atRoot && !incoming.search && !incoming.hash && !location.hash;
-  if (discovery && heading && settings.examples[tools.indexOf(tool)] === '1' && landing) {
+  if (discovery && heading && Boolean(flags & 2) && landing) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
@@ -178,13 +181,13 @@
     const bottom = panel('cc-links');
     nav = element('nav');
     nav.setAttribute('aria-label', 'Around CoolCode');
-    const example = settings.handoffs?.[tools.indexOf(tool)];
+    const example = settings.handoffs?.[toolIndex];
     if (example) nav.append(link({label:'Try two tools together →', href:'/connections/#pass-' + example}));
-    for (const index of settings.subjects[tools.indexOf(tool)] || []) {
+    for (const index of settings.subjects[toolIndex] || []) {
       const slug = Object.keys(groups)[index];
       nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));
     }
-    if (settings.questions[tools.indexOf(tool)] === '1') {
+    if (Boolean(flags & 4)) {
       nav.append(link({href:'/facts/questions/?tool='+encodeURIComponent(tool), label:'Questions about this tool'}));
     }
     nav.append(link({href:'/link/#tool='+tool,label:'Share or link to this tool'}), ...settings.footer.map(link));
@@ -195,7 +198,7 @@
   // extra examples above depend on arriving without a saved selection.
   const child = path.split('/')[2];
   const source = settings.merged[child] === tool ? child : tool;
-  const cardIndex = settings.featureCards[source] ?? settings.suggestions[tools.indexOf(tool)];
+  const cardIndex = settings.featureCards[source] ?? settings.suggestions[toolIndex];
   const question = settings.showFacts && (isTool || source !== tool) &&
     !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
     settings.prompts[cardIndex];
@@ -208,7 +211,7 @@
       const id = anchor[0] === '!' ? anchor.slice(1) : slug + '-' + anchor;
       return {topic, fact, href: '/facts/' + slug + '/#' + id};
     }));
-  const guides = discovery && isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
+  const guides = discovery && isTool && atRoot ? settings.connections.filter(row => row[2].includes(toolIndex)) : [];
   if (!guides.length && !settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');
   const bar = element('aside');

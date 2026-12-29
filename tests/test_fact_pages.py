@@ -192,7 +192,7 @@ class FactPagesTest(unittest.TestCase):
                 first = tools_by_id[key]["data_info"]["probes"][0]
                 self.assertEqual(expand(probe[1:]), first["value"][:10], key)
                 self.assertEqual(settings["dateLabels"][int(probe[0])], first["label"], key)
-        for field in ("subjects", "handoffs", "questions"):
+        for field in ("subjects", "handoffs", "flags"):
             self.assertEqual(len(settings[field]), len(ids))
         handoffs = {}
         for row in connections.handoffs(root, catalogue):
@@ -208,7 +208,11 @@ class FactPagesTest(unittest.TestCase):
                 owners.add(key)
             if row["topicSlug"] in groups:
                 subjects.setdefault(key, set()).add(row["topicSlug"])
-        self.assertEqual(settings["questions"], "".join("1" if key in owners else "0" for key in ids))
+        for key, digit in zip(ids, settings["flags"], strict=True):
+            self.assertIn(digit, "01234567")
+            self.assertEqual(bool(int(digit) & 4), key in owners, key)
+            self.assertEqual(bool(int(digit) & 2), (stage / f"assets/examples/{key}.json").is_file(), key)
+            self.assertEqual(bool(int(digit) & 1), (root / f"assets/tool-marks/{key}.svg").is_file(), key)
         slugs = list(groups)
         for key, positions in zip(ids, settings["subjects"]):
             self.assertEqual({slugs[i] for i in positions or []}, subjects.get(key, set()), key)

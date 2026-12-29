@@ -274,11 +274,11 @@ def write_layout(stage, root, tools):
     if rules:
         css = (root / "assets/tool-layout.css").read_text()
         (stage / "assets/tool-layout.css").write_text(css + "\n".join(rules) + "\n")
-    # Each feature uses one character per tool, in the same order as dates.
+    # One digit per tool, in the same order as dates. Its three bits preserve
+    # every combination of the mark, examples and questions independently.
     owners = set(questions) | {row["owner"] for row in public_questions.explorations(root, tools)}
-    settings["questions"] = "".join("1" if key in owners else "0" for key in ids)
-    settings["examples"] = "".join("1" if key in examples_by_id else "0" for key in ids)
-    settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
+    settings["flags"] = "".join(
+        str((key in marks) + 2 * (key in examples_by_id) + 4 * (key in owners)) for key in ids)
     # Place the large facts block first so repeated tool IDs and paths in the
     # scripts remain close enough to the catalogue for gzip to reuse them.
     # Keep prompt names, paths and merged slugs next to the tool ID list.
