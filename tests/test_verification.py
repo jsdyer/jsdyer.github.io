@@ -50,6 +50,29 @@ class VerificationTest(unittest.TestCase):
         self.assertTrue(self.previous['open'][0]['unconfirmed'])
         self.assertFalse(self.previous['recovered'])
 
+    def test_reviewed_visitor_description_needs_new_pass_for_same_tool_and_width(self):
+        from replay_litmus import eclipseatlas
+        previous = 'Find Halifax NS by province abbreviation and verify local coverage at the April 2024 eclipse peak.'
+        tools = [dict(self.tool, id=slug) for slug in ('eclipseatlas', 'unrelated')]
+
+        def observe(offset, task, narrow, wide, prior=None):
+            stamp = (self.now + timedelta(minutes=offset)).isoformat()
+            case = dict(task=task, screens={'360':narrow, '1280':wide})
+            visits = dict(checked_at=stamp, cases={t['id']:case for t in tools})
+            return v.assess(tools, dict(checked_at=stamp, visitor_checks=visits),
+                            self.now + timedelta(minutes=offset), {}, {}, {}, prior)
+
+        failed = observe(0, previous, 'task', 'task')
+        same_time = observe(0, eclipseatlas.__doc__, 'pass', 'pass', failed)
+        self.assertEqual(len(same_time['open']), 4)
+        partial = observe(1, eclipseatlas.__doc__, 'pass', 'retry', same_time)
+        self.assertEqual([i['key'] for i in partial['recovered']], ['360/'+previous])
+        self.assertEqual(len(partial['open']), 3)
+        restored = observe(2, eclipseatlas.__doc__, 'pass', 'pass', partial)
+        self.assertEqual(len(restored['recovered']), 2)
+        self.assertEqual({i['tool'] for i in restored['open']}, {'unrelated'})
+        self.assertEqual(restored['tools']['eclipseatlas']['visitor'], 'pass')
+
     def test_escalation_and_source_specific_recovery(self):
         self.out['retained_areas']=['A','B']
         for hours,tier in [(0,0),(24,1),(48,2),(96,3)]:

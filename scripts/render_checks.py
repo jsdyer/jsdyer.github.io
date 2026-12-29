@@ -77,12 +77,13 @@ def observe(tools, previous, now):
     ordered = [slug for _, slug in sorted(order)]
     retry = [slug for slug in ordered if slug in results and
              {'timeout', 'load', 'retry', 'unavailable'}.intersection(results[slug]['screens'].values())]
-    # After the first sweep, use any unused retry slots to verify layout
-    # fixes. Preserve the original sample until a browser actually retests it.
+    # After the first sweep, use unused retry slots to verify layout and
+    # startup fixes. Preserve the original sample until a browser actually retests it.
     if len(results) == len(order):
         retry.extend(slug for checked, slug in sorted(order)
                      if (now-checked).total_seconds() >= 3600
-                     and 'layout' in results[slug]['screens'].values() and slug not in retry)
+                     and {'layout', 'task'}.intersection(results[slug]['screens'].values())
+                     and slug not in retry)
     selected = list(dict.fromkeys(retry[:RECHECKS] + ordered))[:BATCH]
     if selected:
         try:
@@ -196,8 +197,13 @@ async def screen(browser, slug, width):
         response = await page.goto(target, wait_until='domcontentloaded', timeout=10000)
         if not response or response.status != 200:
             return 'load'
-        await page.wait_for_timeout(400)
-        shape = await page.evaluate(RENDER)
+        # Some data tools build the first panel after fetching multiple files.
+        # Recheck only an empty first paint within the existing screen budget.
+        for delay in (400, 300, 500, 800):
+            await page.wait_for_timeout(delay)
+            shape = await page.evaluate(RENDER)
+            if errors or shape['content']:
+                break
         address = urlsplit(page.url)
         if 'load' in errors:
             return 'load'

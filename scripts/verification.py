@@ -10,6 +10,13 @@ STAGES = ('source', 'collect', 'import', 'publish', 'page', 'render', 'visitor')
 ORDER = ('failed', 'review', 'unknown', 'limited', 'pass', 'na')
 ESCALATION_HOURS = (24, 72, 168)
 
+# Only reviewed descriptions of the same exercise may retire an old incident.
+# A passing check of a different task on the same tool is insufficient.
+VISITOR_PREDECESSORS = {
+    ('eclipseatlas', 'Find Halifax NS by province abbreviation and verify the Sun’s covered area at the April 2024 eclipse peak.'):
+        'Find Halifax NS by province abbreviation and verify local coverage at the April 2024 eclipse peak.',
+}
+
 
 def age(now, at):
     try:
@@ -213,6 +220,10 @@ def assess(tools, report, now, delivery, editions, samples, previous=None, rende
                 value = item.get('screens', {}).get(width)
                 state = {'pass':'pass', 'retry':'limited', 'unavailable':'unknown', None:'unknown'}.get(value, 'failed')
                 signal(stage, width + '/' + key, state, width + ' px · ' + str(value), at)
+                if stage == 'visitor' and state == 'pass':
+                    earlier = VISITOR_PREDECESSORS.get((slug, key))
+                    if earlier and (stage, width + '/' + earlier) in before:
+                        signal(stage, width + '/' + earlier, 'pass', at=at)
         for stage, at in [('page', (page or {}).get('checked_at')), ('render', render.get('checked_at')),
                           ('visitor', visits.get('checked_at'))]:
             if at and 'pass' in states[stage] and any(age(now, t) < age(now, at) for t in latest):

@@ -49,11 +49,11 @@ class RenderChecks(unittest.TestCase):
         self.assertEqual(sum(v['screens']==SCREEN for v in saved.values()),24)
 
     @patch.object(rc, 'browser_results')
-    def test_revisit_old_layout_alerts_without_stealing_first_sweep_or_transport_slots(self, launch):
+    def test_revisit_layout_and_startup_alerts_without_stealing_first_sweep_or_transport_slots(self, launch):
         tools = [dict(TOOL,id=f'tool{i:02}',url=f'/tool{i:02}/') for i in range(40)]
         old = {t['id']:dict(checked_at=(NOW-timedelta(days=1)).isoformat(), screens=SCREEN)
                for t in tools}
-        for i, code in enumerate(['layout']*5+['timeout']):
+        for i, code in enumerate(['task']+['layout']*4+['timeout']):
             old[f'tool{30+i}'] = dict(checked_at=(NOW-timedelta(hours=2)).isoformat(),
                                        screens={'360':code,'1280':'pass'})
         old['tool36'] = dict(checked_at=NOW.isoformat(),screens={'360':'layout','1280':'pass'})
@@ -146,6 +146,11 @@ class RenderSamples(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(browser.new_context.call_args.kwargs['user_agent'].startswith('CoolCodeCheck/1.0 '))
         self.assertEqual(browser.new_context.call_args.kwargs['extra_http_headers']['Sec-GPC'], '1')
         context.close.assert_awaited_once()
+        page.wait_for_timeout.assert_awaited_once_with(400)
+        page.evaluate.side_effect = [{'content':False, 'width':True}, {'content':True, 'width':True}]
+        self.assertEqual(await rc.screen(browser, 'demo', 1280), 'pass')
+        page.wait_for_timeout.assert_awaited_with(300)
+        page.evaluate.side_effect = None
         page.evaluate.return_value['width'] = False
         self.assertEqual(await rc.screen(browser, 'demo', 360), 'layout')
         page.evaluate.return_value['content'] = False
