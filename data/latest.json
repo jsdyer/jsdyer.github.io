@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-29T08:30:22Z",
+  "checked": "2026-12-29T14:58:10Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-29T08:30:22Z",
+      "ok": "2026-12-29T14:58:10Z",
       "failed": false
     }
   },
@@ -74,12 +74,12 @@
     {
       "id": "item-4bac6a0b694fe5a705",
       "tool": "buoybench",
-      "when": "2026-12-29T07:05:00Z",
+      "when": "2026-12-29T13:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.3 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.80 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 5.2 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 3.10 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400258/2026-12-29-0705-4400258-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400258/2026-12-29-1305-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-29T08:30:22Z"
@@ -87,15 +87,28 @@
     {
       "id": "item-0cbe46147f912fb39a",
       "tool": "buoybench",
-      "when": "2026-12-29T04:05:00Z",
+      "when": "2026-12-29T11:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 5.3 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 6 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.65 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400150/2026-12-29-0405-4400150-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400150/2026-12-29-1105-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-29T08:30:22Z"
+    },
+    {
+      "id": "item-3fd066cf1152354705",
+      "tool": "dockdiary",
+      "when": "2026-12-29T08:52:15Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · King St E / Victoria St (2) went from 18 to 0 available bikes",
+      "detail": "Dec 29 at 02:50 EST · 18 bikes, 5 return spaces. Dec 29 at 03:52 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=c65017b05f2efe0b6377b1646bdc4a23#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-29T14:58:10Z"
     },
     {
       "id": "item-ef9ac828fac4c83e8e",
@@ -103,7 +116,7 @@
       "when": "2026-12-29T00:45:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 55-minute traveller wait",
-      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 102 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 159 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-28#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -135,6 +148,32 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-28T23:27:08Z"
+    },
+    {
+      "id": "item-aaf0bebd9a97ec9e33",
+      "tool": "hotspotledger",
+      "when": "2026-12-28T20:49:00Z",
+      "kind": "Bird checklist",
+      "title": "Wascana Lake · Mallard count of 130",
+      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=sk&b=west",
+      "source": "https://ebird.org/checklist/S420663256",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-29T14:58:10Z"
+    },
+    {
+      "id": "item-c518277d853d4453a9",
+      "tool": "hotspotledger",
+      "when": "2026-12-28T19:57:00Z",
+      "kind": "Bird checklist",
+      "title": "Iona Beach · Dunlin count of 1,600",
+      "detail": "An eBird checklist in Richmond reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=west&b=east",
+      "source": "https://ebird.org/checklist/S420663593",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-29T14:58:10Z"
     },
     {
       "id": "item-65db39f4aa4e8125c9",
@@ -200,6 +239,19 @@
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-28T03:28:07Z"
+    },
+    {
+      "id": "item-8f5d173f86a2e87685",
+      "tool": "patchsignal",
+      "when": "2026-12-28",
+      "kind": "Catalogue addition",
+      "title": "CISA lists a known exploited flaw in Rocket Software Rocket Terminal Emulator",
+      "detail": "CISA describes CVE-2026-155261 as “Missing Authentication for Critical Function Vulnerability”. CISA added 3 vulnerabilities across 3 vendors that day.",
+      "url": "/patchsignal/#cve=CVE-2026-155261",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261",
+      "publisher": "US CISA",
+      "weight": 3,
+      "first": "2026-12-29T14:58:10Z"
     },
     {
       "id": "item-61f61f3e1927a14d44",
@@ -891,6 +943,19 @@
       "first": "2026-12-23T15:29:00Z"
     },
     {
+      "id": "item-0ad92b83dc588711b0",
+      "tool": "dockdiary",
+      "when": "2026-12-22T22:52:14Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Bleecker St / St James Ave went from 0 to 19 available bikes",
+      "detail": "Dec 22 at 17:04 EST · 0 bikes, 22 return spaces. Dec 22 at 17:52 EST · 19 bikes, 3 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=8502630b8e52fcdf52b5ae7b28671f74#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-22T06:04:29Z"
+    },
+    {
       "id": "item-72cfa0837a17223402",
       "tool": "borderpulse",
       "when": "2026-12-22T22:48:00Z",
@@ -901,32 +966,6 @@
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
-      "first": "2026-12-23T03:29:20Z"
-    },
-    {
-      "id": "item-0ad92b83dc588711b0",
-      "tool": "dockdiary",
-      "when": "2026-12-22T21:48:11Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Sherbourne St / Wellesley St E went from 0 to 19 available bikes",
-      "detail": "Dec 22 at 15:48 EST · 0 bikes, 31 return spaces. Dec 22 at 16:48 EST · 19 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=2904c293698dc248004b5f43e1a28f80#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-22T06:04:29Z"
-    },
-    {
-      "id": "item-1504acf732b7960fb4",
-      "tool": "dockdiary",
-      "when": "2026-12-22T21:23:54Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Calixa-Lavallé / Rachel went from 0 to 20 available bikes",
-      "detail": "Dec 22 at 15:23 EST · 0 bikes, 29 return spaces. Dec 22 at 16:23 EST · 20 bikes, 9 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=0149a5fbf59f0bdee3b4df2bc5de7581#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
       "first": "2026-12-23T03:29:20Z"
     },
     {
