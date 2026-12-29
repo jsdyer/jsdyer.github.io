@@ -1,83 +1,109 @@
 {
-  "checked": "2026-12-29T03:28:06Z",
+  "checked": "2026-12-29T08:30:22Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-29T03:28:06Z",
+      "ok": "2026-12-29T08:30:22Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-4bac6a0b694fe5a705",
+      "tool": "buoybench",
+      "when": "2026-12-29T07:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 4.3 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.80 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400258/2026-12-29-0705-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-29T08:30:22Z"
+    },
+    {
+      "id": "item-0cbe46147f912fb39a",
+      "tool": "buoybench",
+      "when": "2026-12-29T04:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 5.3 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261229/WXO-DD/observations/swob-ml/marine/moored-buoys/20261229/4400150/2026-12-29-0405-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-29T08:30:22Z"
+    },
     {
       "id": "item-ef9ac828fac4c83e8e",
       "tool": "borderpulse",
       "when": "2026-12-29T00:45:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 55-minute traveller wait",
-      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 49 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 102 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-28#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -87,12 +113,12 @@
     {
       "id": "item-697f744038ec930a80",
       "tool": "buoybench",
-      "when": "2026-12-28T22:05:00Z",
+      "when": "2026-12-28T23:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.4 m at Halifax Harbour",
+      "title": "Significant wave height reached 2.7 m at Halifax Harbour",
       "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.45 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261228/WXO-DD/observations/swob-ml/marine/moored-buoys/20261228/4400258/2026-12-28-2205-4400258-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261228/WXO-DD/observations/swob-ml/marine/moored-buoys/20261228/4400258/2026-12-28-2305-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-28T23:27:08Z"
@@ -100,12 +126,12 @@
     {
       "id": "item-04bb6d9fac39190387",
       "tool": "buoybench",
-      "when": "2026-12-28T22:05:00Z",
+      "when": "2026-12-28T23:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.6 m at La Have Bank",
+      "title": "Significant wave height reached 2.7 m at La Have Bank",
       "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261228/WXO-DD/observations/swob-ml/marine/moored-buoys/20261228/4400150/2026-12-28-2205-4400150-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261228/WXO-DD/observations/swob-ml/marine/moored-buoys/20261228/4400150/2026-12-28-2305-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-28T23:27:08Z"
@@ -5053,6 +5079,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-29",
+      "title": "The Rings and Moons of Uranus",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+      "credit": "NASA, ESA, CSA, STScI",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/uranus.jpg"
+    },
+    {
       "date": "2026-12-28",
       "title": "Moon Corona, Halo, and Arcs over Manitoba",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
@@ -5155,14 +5189,6 @@
       "credit": "Nicola Bugin",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/11499.png"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Filaments on the Rotating Sun",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
-      "credit": "Alessandro Ravagnin (Unione Astrofili Italiani)",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg"
     }
   ]
 }
