@@ -162,6 +162,7 @@ def main():
     parser.add_argument("--tool", action="append", help="Import only this catalogue ID (repeatable)")
     parser.add_argument("--check", action="store_true", help="Verify the saved copy without changing it")
     parser.add_argument("--local", action="store_true", help="Check only guides in this checkout")
+    parser.add_argument("--batch-github", action="store_true", help="Use gh to batch public project reads")
     parser.add_argument("--with-manifests", action="store_true",
                         help="Also import listing copy from opted-in standalone project manifests")
     args = parser.parse_args()
@@ -174,9 +175,15 @@ def main():
     selected = [tool for tool in tools if (not wanted or tool["id"] in wanted) and
                 (not args.local or tool["source"].startswith("https://github.com/jsdyer/jsdyer.github.io/tree/main/"))]
     github = GitHubReads()
-    errors = import_notes(selected, github=github)
+    guide = partial(guide_source, github=github)
+    manifest = partial(github.read, manifest_source)
+    if args.batch_github and not args.local:
+        from guide_batches import prefetch
+        reader = prefetch(selected, args.with_manifests)
+        guide, manifest = reader("guide", guide), reader("manifest", manifest)
+    errors = import_notes(selected, guide)
     if args.with_manifests:
-        errors.extend(import_manifests(selected, partial(github.read, manifest_source)))
+        errors.extend(import_manifests(selected, manifest))
     if github.retries:
         print(f"Retried {github.retries} GitHub reads after temporary gateway errors.")
     revised = (json.dumps(tools, ensure_ascii=False, indent=2) + "\n").encode()

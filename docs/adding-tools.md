@@ -186,7 +186,13 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Guide and manifest downloads start at most eight times per second, with a
+The scheduled importer uses `--batch-github` with GitHub CLI. It reads public
+README and tool.json files in groups of 20 projects. It checks repository
+identity, visibility, file type, size and completeness before applying the
+same guide and manifest validation as a local import. Private or renamed
+projects require review. Missing responses fall back to individual downloads.
+
+Individual downloads start at most eight times per second, with a
 shared two-minute pause budget. A GitHub HTTP 502, 503 or 504 triggers a
 retry after five seconds and a final attempt after another 20 seconds. If GitHub
 requests a longer wait than remains, the importer defers further downloads.

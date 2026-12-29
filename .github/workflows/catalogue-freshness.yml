@@ -18,6 +18,7 @@ on:
       - 'scripts/refresh_tool_changes.py'
       - 'scripts/save_refresh_history.py'
       - 'scripts/sync_guides.py'
+      - 'scripts/guide_batches.py'
       - 'scripts/sync_feed.py'
       - 'scripts/sync_manifests.py'
 
@@ -49,7 +50,9 @@ jobs:
       - name: Read tool README notes and opted-in project listing copy
         id: guides
         continue-on-error: true
-        run: python3 scripts/sync_guides.py --with-manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_guides.py --with-manifests --batch-github
       - name: Check tool source changes separately from data refreshes
         id: changes
         continue-on-error: true
