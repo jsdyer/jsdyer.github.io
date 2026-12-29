@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-29T00:54:18Z",
+  "checked": "2026-12-29T01:00:40Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-29T00:54:18Z",
+      "ok": "2026-12-29T01:00:40Z",
       "failed": false
     }
   },
@@ -74,11 +74,11 @@
     {
       "id": "item-ef9ac828fac4c83e8e",
       "tool": "borderpulse",
-      "when": "2026-12-29T00:00:00Z",
+      "when": "2026-12-29T00:45:00Z",
       "kind": "Border wait reported",
-      "title": "Peace Bridge reported a 39-minute traveller wait",
-      "detail": "At 2026-12-28 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 7 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=peace-bridge&day=2026-12-28#quick",
+      "title": "St-Bernard-de-Lacolle reported a 55-minute traveller wait",
+      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 15 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-28#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
