@@ -13458,8 +13458,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-29 00:00 UTC",
-          "count": 61313
+          "value": "2026-12-29 01:00 UTC",
+          "count": 61385
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -13468,7 +13468,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-28 23:50 UTC"
+          "value": "2026-12-29 00:50 UTC"
         },
         {
           "label": "Edmonton and Winnipeg bus performance checked",
@@ -13494,7 +13494,7 @@
             "checked"
           ],
           "precision": "minute",
-          "value": "2026-12-28 23:50 UTC"
+          "value": "2026-12-29 00:50 UTC"
         },
         {
           "label": "Halifax bus network forecasts and positions checked",
@@ -13503,7 +13503,7 @@
             "snapshot"
           ],
           "precision": "minute",
-          "value": "2026-12-29 00:00 UTC"
+          "value": "2026-12-29 01:00 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/sweden.json",
@@ -13538,8 +13538,8 @@
             ],
             "unit": "matched trips"
           },
-          "value": "2026-12-28 23:50 UTC",
-          "count": 46
+          "value": "2026-12-29 00:49 UTC",
+          "count": 47
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/helsinki.json",
@@ -13584,7 +13584,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-28 23:50 UTC"
+          "value": "2026-12-29 00:49 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13594,7 +13594,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-28 23:50 UTC"
+          "value": "2026-12-29 00:49 UTC"
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/boards.json",
@@ -13604,7 +13604,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-28 23:50 UTC"
+          "value": "2026-12-29 00:49 UTC"
         },
         {
           "label": "VIA Rail reports checked",
@@ -17461,8 +17461,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-28 23:52 UTC",
-          "count": 27890
+          "value": "2026-12-29 01:03 UTC",
+          "count": 27937
         }
       ]
     },
@@ -19592,7 +19592,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-29 00:05 UTC",
+          "value": "2026-12-29 01:04 UTC",
           "count": 230
         },
         {
@@ -24130,8 +24130,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-28 23:52 UTC",
-          "count": 540
+          "value": "2026-12-29 00:51 UTC",
+          "count": 541
         },
         {
           "label": "PEI gauge archive",
@@ -24242,8 +24242,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-28 23:52 UTC",
-          "count": 423
+          "value": "2026-12-29 00:51 UTC",
+          "count": 424
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -30941,7 +30941,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-29 00:34 UTC",
+          "value": "2026-12-29 01:01 UTC",
           "count": 327
         },
         {
@@ -30957,7 +30957,7 @@
             "unit": "periods with multiple editions"
           },
           "precision": "minute",
-          "value": "2026-12-29 00:34 UTC",
+          "value": "2026-12-29 01:01 UTC",
           "count": 4273
         },
         {
@@ -30989,7 +30989,7 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-29 00:34 UTC",
+          "value": "2026-12-29 01:01 UTC",
           "count": 1215
         }
       ]
