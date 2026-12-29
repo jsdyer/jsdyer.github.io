@@ -85,6 +85,8 @@ test('a source report is distinct from its receiver workflow',async()=>{
   assert.equal(result.states.abusepulse,'Source denied access');
   assert.equal(result.states.carecompass,'Submitted to GitHub');
   assert.equal(result.states.waitatlas,'Source rate limit');
+  assert.deepEqual(result.attempted,['abusepulse','bikecounts','carecompass','documenttrail',
+    'gamblingregulatorwatch','recallradar','schoolcompass','waitatlas']);
   assert.equal(result.sent,1);
   assert.equal(result.selected,9);
   assert.equal(result.waiting,1);

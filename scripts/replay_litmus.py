@@ -2229,6 +2229,11 @@ def servicepromise(page, expect):
 
 def lightkeeper(page, expect):
     """Find Sambro by H3632, open the light profile and return to its historical comparison with the navigation warning."""
+    # On phones the archive link lives inside the collapsed map menu.
+    menu = page.locator("details.view-links")
+    if menu.count() and not menu.evaluate("entry => entry.open"):
+        menu.locator("summary").click()
+        expect(menu).to_have_attribute("open", "")
     page.click('a[href="./history/"]')
     expect(page.locator("#workbench")).to_be_visible()
     page.fill("#query", "H3632")

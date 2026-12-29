@@ -20,6 +20,18 @@ def screens(previous=None):
 
 
 class VisitorChecks(unittest.TestCase):
+    def test_lightkeeper_uses_the_mobile_disclosure_only_when_collapsed(self):
+        for opened in (False, True):
+            page, expect = Mock(), Mock()
+            menu = Mock()
+            menu.evaluate.return_value = opened
+            page.locator.side_effect = lambda selector: menu if selector == 'details.view-links' else Mock()
+            replay.lightkeeper(page, expect)
+            self.assertEqual(menu.locator.return_value.click.call_count, 0 if opened else 1)
+            page.click.assert_any_call('a[href="./history/"]')
+            page.fill.assert_called_once_with('#query', 'H3632')
+
+
     def test_halifax_eclipse_uses_corrected_obscuration_and_retains_the_place_check(self):
         page, expect = Mock(), Mock()
         CASES['eclipseatlas'](page, expect)

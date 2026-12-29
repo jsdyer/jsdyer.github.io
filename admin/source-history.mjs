@@ -95,6 +95,7 @@ export function verifyPass(run) {
   if (codes.length!==passOrder.length || codes.some(code=>!Object.hasOwn(labels,code))) throw Error('Unexpected codes');
   return {url:web(passRepo)+'runs/'+run.id,when:run.created_at,
     states:Object.fromEntries(passOrder.map((id,i)=>[id,labels[codes[i]]])),
+    attempted:passOrder.filter((_,i)=>!['skip','wait','unknown'].includes(codes[i])),
     selected:codes.filter(code=>code!=='skip').length,
     sent:codes.filter(code=>code==='sent').length,
     waiting:codes.filter(code=>code==='wait').length};
@@ -140,6 +141,8 @@ export function showPasses(passes, box, link) {
       const line=document.createElement('p');
       line.append(link(pass.when.slice(0,16).replace('T',' ')+' UTC',pass.url),' · '+
         pass.selected+' selected · '+pass.waiting+' in cooldown · '+pass.sent+' submitted.');
+      const outcomes=pass.attempted.map(id=>projects[id]+' · '+pass.states[id]);
+      if(outcomes.length)line.append(document.createElement('br'),outcomes.join(' / '));
       details.append(line);
     }
     box.append(details);
@@ -152,7 +155,15 @@ export function showSources(rows, status, list, link, passes) {
     counts[row.state]++;
     const li = document.createElement('li');
     li.append(link(projects[row.repo],web(row.repo)+'workflows/'+workflow));
-    if(passes?.[0]?.states[row.repo])li.append(' · VPS · '+passes[0].states[row.repo]);
+    if(passes?.[0]?.states[row.repo]){
+      li.append(' · VPS · '+passes[0].states[row.repo]);
+      // A quiet follow-up pass must not obscure a recent refusal or timeout.
+      const last=passes.find(pass=>pass.attempted.includes(row.repo));
+      if(last && last!==passes[0]){
+        const when=last.when.slice(0,16).replace('T',' ')+' UTC';
+        li.append(' · ',link('Last attempt '+when,last.url),' · '+last.states[row.repo]);
+      }
+    }
     li.append(' · Receiver · '+row.label);
     if (row.url) li.append(' · ',link('Requested '+row.when,row.url));
     list.append(li);

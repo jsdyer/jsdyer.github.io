@@ -322,11 +322,14 @@ def check_admin_traffic(browser, url):
         page.route("**/actions/workflows/vps-recovery.yml/runs?**",receiver)
         def pass_history(route):
             assert "authorization" not in route.request.headers
-            route.fulfill(headers=public_headers, json={"total_count":1,"workflow_runs":[{
+            report = {
                 "actor":{"login":"jsdyer-coolcode-watchdog[bot]"},"repository":{"full_name":"jsdyer/jsdyer.github.io"},
                 "path":".github/workflows/source-pass.yml","id":321,"run_attempt":1,"head_branch":"main",
                 "created_at":"2026-12-24T14:29:00Z","event":"workflow_dispatch","status":"completed",
-                "conclusion":"success","display_title":"Source pass v1 denied skip skip wait sent skip skip skip skip skip timeout"}]})
+                "conclusion":"success","display_title":"Source pass v1 denied skip skip wait sent skip skip skip skip skip timeout"}
+            old = dict(report,id=319,created_at="2026-12-24T02:30:00Z",
+                       display_title="Source pass v1 skip skip skip limited wait skip skip skip skip skip skip")
+            route.fulfill(headers=public_headers, json={"total_count":2,"workflow_runs":[old,report]})
         page.route("**/actions/workflows/source-pass.yml/runs?**",pass_history)
         page.get_by_label("History",exact=True).select_option("sources")
         expect(page.locator("#activity-body")).to_contain_text("11 without runs · 0 unavailable")
@@ -334,6 +337,11 @@ def check_admin_traffic(browser, url):
         expect(page.locator("#activity-body")).to_contain_text("4 selected · 1 in cooldown · 1 submitted")
         expect(page.locator("#activity-body")).to_contain_text("Source denied access")
         expect(page.locator("#activity-body")).to_contain_text("Source timed out")
+        bike = page.locator("#activity-body li").filter(has_text="Bike Counts")
+        expect(bike).to_contain_text("In cooldown · Last attempt 2026-12-24 02:30 UTC · Source rate limit")
+        expect(bike.locator('a[href$="/runs/319"]')).to_have_count(1)
+        page.get_by_text("Earlier VPS reports", exact=True).click()
+        expect(page.locator("#activity-body details").filter(has_text="Earlier VPS reports")).to_contain_text("Bike Counts · Source rate limit")
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
