@@ -387,3 +387,99 @@ test('a rejected minute dimension falls back to the original rich report', async
   assert.deepEqual(await analytics({ZONE:'test',ZONE_ANALYTICS_TOKEN:'stub'},ms,ms+60000,true),[]);
   assert.equal(attempts,2);
 });
+
+import {recoverBrowser} from '../services/cloudflare-edge/collector.mjs';
+
+const minute=60000;
+const rehearsal=async (db,start=day,finished=false)=>{
+  const until=new Date(start+DAY).toISOString();
+  const data={day:new Date(start).toISOString().slice(0,10),from:start===day?FIRST:new Date(start).toISOString(),until,
+    browser:{until:finished?until:new Date(start+DAY-minute).toISOString(),tools:[]},requests:205,
+    security:{events:100},searchCrawl:{sampled:true},requestCuts:[[1440,205]]};
+  db.prepare('INSERT INTO edge_days(day,until_ms,limited,packed,summary,published) VALUES(?,?,?,?,?,?)')
+    .bind(data.day,start+DAY,0,await pack(data),'unchanged','untouched').run();
+  return data;
+};
+function clock(){
+  const state=new Map();
+  return {state,get:key=>state.get(key),put:(key,value)=>state.set(key,value)};
+}
+
+test('a failed browser close retries after rollover and never rewrites HTTP or the public projection',async t=>{
+  const db=database(),storage=clock(),now=day+DAY+15*minute;
+  t.after(()=>db.sqlite.close());
+  const original=await rehearsal(db),before=read(db);
+  let unavailable=true,queries=0;
+  const env={ARCHIVE:db,ANALYTICS_SQL:{async query({query,params}) {
+    queries++;
+    assert.deepEqual(params,{start:FIRST,end:original.until});
+    if(unavailable)throw Error('private response');
+    return {data:query.includes('Pageload')?[{requestPath:'/carecompass/',refererHost:'private.example',n:2}]:[]};
+  }}};
+  await recoverBrowser(env,storage,now-1);
+  assert.equal(queries,0);
+  await assert.rejects(recoverBrowser(env,storage,now),/Closed browser summary deferred/);
+  assert.deepEqual(read(db),before);
+  assert.doesNotMatch(JSON.stringify([...storage.state]),/private|carecompass/);
+  unavailable=false;
+  await recoverBrowser(env,storage,now+59*minute);
+  assert.equal(queries,2);
+  await recoverBrowser(env,storage,now+60*minute);
+  const after=read(db),record=await unpack(after.packed);
+  assert.deepEqual({...after,packed:before.packed},{...before});
+  assert.deepEqual({...record,browser:original.browser},original);
+  assert.equal(record.browser.until,original.until);
+  assert.deepEqual(record.browser.tools[0].sources,[{source:'Other external',count:2}]);
+  assert.doesNotMatch(after.published+JSON.stringify(record),/private/);
+  await recoverBrowser(env,clock(),now+80*minute);
+  assert.equal(queries,4);
+  assert.deepEqual(read(db),after);
+});
+
+test('closed recovery splits capped queries, combines provider groups and rejects unresolved saturation',async t=>{
+  const db=database(),storage=clock(),now=day+DAY+15*minute;
+  t.after(()=>db.sqlite.close());
+  const original=await rehearsal(db),before=read(db);
+  const requestPath='/carecompass/';
+  let capped=true;
+  const env={ARCHIVE:db,ANALYTICS_SQL:{async query({query,params}) {
+    if(capped || params.start===FIRST && params.end===original.until)return {data:Array(5000).fill({})};
+    return {data:query.includes('Pageload')?[{requestPath,refererHost:'google.com',n:2}]:
+      [{requestPath,lcp:1550000,inp:150000,n:5}]};
+  }}};
+  await assert.rejects(recoverBrowser(env,storage,now),/deferred/);
+  assert.deepEqual(read(db),before);
+  capped=false;
+  // Identical timing groups across both windows do not lift the privacy minimum.
+  await recoverBrowser(env,storage,now+60*minute);
+  const report=await unpack(read(db).packed);
+  assert.deepEqual(report.browser.tools,[{tool:'carecompass',views:4,samples:10,
+    sources:[{source:'Google',count:4}],lcpMs:null,inpMs:null}]);
+});
+
+test('closed recovery yields to a concurrent writer and skips sealed dates while catching up',async t=>{
+  const db=database(),storage=clock(),now=day+2*DAY+15*minute;
+  t.after(()=>db.sqlite.close());
+  const first=await rehearsal(db),latest=await rehearsal(db,day+DAY,true);
+  const packed=await pack({...first,security:{events:123}});
+  let overlap=true,queries=0;
+  const env={ARCHIVE:db,ANALYTICS_SQL:{async query() {
+    queries++;
+    if(overlap) {
+      db.prepare('UPDATE edge_days SET packed=? WHERE day=?').bind(packed,first.day).run();
+      overlap=false;
+    }
+    return {data:[]};
+  }}};
+  const get=async()=>unpack(db.prepare('SELECT packed FROM edge_days WHERE day=?').bind(first.day).first().packed);
+  await recoverBrowser(env,storage,now);
+  assert.equal(queries,0);
+  await recoverBrowser(env,storage,now+10*minute);
+  assert.equal((await get()).browser.until,first.browser.until);
+  await recoverBrowser(env,storage,now+20*minute);
+  const record=await get();
+  assert.equal(record.security.events,123);
+  assert.equal(record.browser.until,first.until);
+  assert.deepEqual(record.browser.tools,[]);
+  assert.deepEqual(await unpack(read(db).packed),latest);
+});

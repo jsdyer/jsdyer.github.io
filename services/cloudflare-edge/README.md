@@ -43,6 +43,12 @@ The existing Analytics SQL binding reads events.rumPageloadEvents and events.rum
 
 **Admin → HTTP requests** splits CoolCode checks into fixed job groups from each day's checksFrom boundary. Earlier names remain unassigned. Some checks predate the dedicated labels. The daily public projection adds aggregate bytes per qualifying program, plus eligible job labels with residual suppression. It has no individual timing or source information. Robot Watch keeps its 24-hour delay after the date closes. The directory from /radarscope/data/directory.json updates through Radar Scope's daily job. Admin → Crawler directory shows additions, edits and removals. Review changes against declared names and published ranges before modifying either classifier. New Radar listings cannot grant trust or modify counts automatically.
 
+#### Recovering a missed browser close
+
+If a browser query fails during the final HTTP window, the HTTP cursor can still reach midnight. The existing clock revisits up to seven closed UTC dates, starting at 00:15 UTC. It checks one date at a time, spaces catch-up checks ten minutes apart and retries an unavailable date after an hour. A completed date needs no additional analytics queries or D1 writes. For a capped query the recovery pass can split each affected dataset into at most four disjoint intervals. It combines matching provider groups before calculating daily totals, privacy thresholds and timing percentiles. If any interval remains incomplete, the last usable browser reading stays in place.
+
+After a deployment, compare the private browser's `until` with the HTTP cutoff on the last closed dates. The repair changes only `edge_days.packed` when the entire previous record still matches. The HTTP totals, signal cursors, public projection and comparison summary stay intact. Alarm storage keeps only seven dates and their next check times. No schema or binding changes are required.
+
 ### Cache trial
 
 On December 25, 2026 at 21:18 UTC, enabled Smart Tiered Cache and one zone cache rule, CoolCode public data trial. Make only GET and HEAD at coolcode.ca with an empty query eligible for /carecompass/data/latest.json and /govtrackercensus/data/current.json. Keep origin Cache-Control (currently max-age=600) and cache keys intact. Compare recorded HITs with requests for each file, and check ETag and edition against each new publication. Bytes delivered do not measure origin transfer. To undo, disable this rule in Cache Rules, purge only these two URLs and turn off Tiered Cache in Caching if no other experiment needs it.

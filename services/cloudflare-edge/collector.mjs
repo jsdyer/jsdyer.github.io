@@ -217,6 +217,48 @@ export async function collect(env, now=Date.now(), source=analytics) {
   return until<due || repair;
 }
 
+// Closing HTTP collection seals its cursor even if the independent browser
+// query failed. Recheck one closed day at a time without reopening traffic,
+// resending public data, or overwriting a concurrent feed update.
+export async function recoverBrowser(env,storage,now=Date.now()) {
+  if(!env.ANALYTICS_SQL?.query)return;
+  const key='browser-close-v1',minute=60000,today=now-now%DAY;
+  const state=await storage.get(key);
+  if(state?.next>now || now<today+15*minute)return;
+  const checks={};
+  let attempted=false,failed=false;
+  for(let ago=1;ago<=7;ago++) {
+    const start=today-ago*DAY,end=start+DAY,day=dayOf(start);
+    if(end<=Date.parse(FIRST))break;
+    const previous=state?.checks?.[day];
+    if(previous===0 || previous>now) {checks[day]=previous;continue;}
+    if(attempted) {checks[day]=now+10*minute;continue;}
+    attempted=true;
+    try {
+      const row=await env.ARCHIVE.prepare('SELECT packed FROM edge_days WHERE day=? AND until_ms=?')
+        .bind(day,end).first();
+      if(!row) {checks[day]=now+60*minute;continue;}
+      const r=await unpack(row.packed);
+      if(r.day!==day||Date.parse(r.from)!==Math.max(start,Date.parse(FIRST))||Date.parse(r.until)!==end)
+        throw Error('Invalid HTTP boundary');
+      if(r.browser?.until!==r.until) {
+        await refreshBrowser(env,r,true);
+        if(r.browser?.until!==r.until)throw Error('Invalid browser boundary');
+        const update=await env.ARCHIVE.prepare('UPDATE edge_days SET packed=? WHERE day=? AND until_ms=? AND packed=?')
+          .bind(await pack(r),day,end,row.packed).run();
+        if((update.meta?.changes??update.changes)!==1) {checks[day]=now+10*minute;continue;}
+      }
+      checks[day]=0;
+    } catch {
+      checks[day]=now+60*minute;
+      failed=true;
+    }
+  }
+  const next=Math.min(today+DAY+15*minute,...Object.values(checks).filter(Boolean));
+  await storage.put(key,{next,checks});
+  if(failed)throw Error('Closed browser summary deferred');
+}
+
 export async function publicHistory(db,now) {
   // Wait a full day after midnight UTC. Only read the pre-redacted projections.
   const {results}=await db.prepare(`SELECT published FROM edge_days

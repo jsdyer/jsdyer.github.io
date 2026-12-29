@@ -35,9 +35,13 @@ function percentile(values){
   return null;
 }
 export function summarizeBrowser(from,until,loads,vitals){
+  if([loads,vitals].some(rows=>!Array.isArray(rows)||rows.length>=5000))throw Error('Incomplete browser query');
+  return summarize(from,until,loads,vitals);
+}
+
+function summarize(from,until,loads,vitals){
   const tools=new Map();
   for(const rows of [loads,vitals]) {
-    if(!Array.isArray(rows)||rows.length>=5000)throw Error('Incomplete browser query');
     for(const row of rows) {
       if(typeof row.requestPath!=='string')throw Error('Missing path field');
       const tool=/^\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(archivePath(row.requestPath))?.[1];
@@ -75,12 +79,34 @@ export function summarizeBrowser(from,until,loads,vitals){
 
 // Recompute a complete UTC day to the latest boundary. Percentiles are never
 // added or averaged. A failed or capped query leaves the prior report unchanged.
-export async function refreshBrowser(env,r) {
+export async function refreshBrowser(env,r,recover=false) {
   if(!env.ANALYTICS_SQL?.query)return;
   const end=Date.parse(r.until),last=Date.parse(r.browser?.until??'');
   if(last>=end || (last+3600000>end && end%86400000))return;
-  const params={start:r.from,end:r.until};
-  const [loads,vitals]=await Promise.all(queries.map(async query=>
-    (await env.ANALYTICS_SQL.query({query,params})).data));
-  r.browser=summarizeBrowser(r.from,r.until,loads,vitals);
+  const [loads,vitals]=await Promise.all(queries.map(query=>
+    completeGroups(env.ANALYTICS_SQL,query,r.from,r.until,recover?2:0)));
+  r.browser=summarize(r.from,r.until,loads,vitals);
+}
+
+// Only the independent recovery pass may subdivide a capped day. Merge
+// identical SQL groups before applying the privacy minimum or calculating
+// percentiles. Splitting one timing across two queries is still one group.
+async function completeGroups(sql,query,start,end,depth) {
+  const {data}=await sql.query({query,params:{start,end}});
+  if(!Array.isArray(data))throw Error('Missing browser query');
+  if(data.length<5000)return data;
+  if(!depth)throw Error('Incomplete browser query');
+  const mid=new Date(Math.floor((Date.parse(start)+Date.parse(end))/2000)*1000).toISOString();
+  const merged=new Map();
+  for(const [a,b] of [[start,mid],[mid,end]]) {
+    for(const row of await completeGroups(sql,query,a,b,depth-1)) {
+      const n=Number(row.n);
+      if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid volume');
+      const key=JSON.stringify([row.requestPath,row.refererHost,row.lcp,row.inp]);
+      const prior=merged.get(key);
+      if(prior)prior.n+=n;
+      else merged.set(key,{...row,n});
+    }
+  }
+  return [...merged.values()];
 }

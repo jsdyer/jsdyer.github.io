@@ -1,6 +1,6 @@
 import {inspectionHints} from './inspection-hints.mjs';
 import { DurableObject } from 'cloudflare:workers';
-import {collect,observe,publicHistory,analytics} from './collector.mjs';
+import {collect,observe,publicHistory,analytics,recoverBrowser} from './collector.mjs';
 import {publicTrails} from './trails.mjs';
 import {archiveStudies,publicStudies} from './studies.mjs';
 import {archiveBehaviour,archiveOwner,publicBehaviour} from './behaviour.mjs';
@@ -51,6 +51,11 @@ export class ArchiveClock extends DurableObject {
     }
     await this.env.ARCHIVE.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
       .bind(now,result).run();
+    try {
+      await recoverBrowser(this.env,this.ctx.storage,now);
+    } catch {
+      console.error('Closed browser summary deferred.');
+    }
     try {
       await archiveResources(this.env,this.ctx.storage,now);
     } catch {
