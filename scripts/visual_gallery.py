@@ -324,6 +324,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'driveprice': 'Radio Shack Canada · The Pilot, May 18, 1983 · Memorial University of Newfoundland Digital Archives Initiative.',
+    'shuttertrip': 'NASA/JPL Center for Near Earth Object Studies · U.S. Government sensor data · January 30, 2026 at 10:25:37 UTC.',
+    'bookrace': 'Project Gutenberg · L. M. Montgomery, Anne of Green Gables (45) and Sara Jeannette Duncan, The Imperialist (5301) · CoolCode word estimates.',
+    'postalpair': 'Library and Archives Canada · Post offices and postmasters · RG3-D-3 · Halifax Sub Office no. 21, IdNumber 26239.',
     'wreckcalendar': 'Maritime Museum of the Atlantic · Marine Heritage Shipwrecks Database · Open Government Licence – Nova Scotia.',
     'cartflip': 'Adapted from Statistics Canada · Table 18-10-0245-01 · Monthly average retail prices for selected products.',
     'marsrings': 'IAU · USGS Gazetteer of Planetary Nomenclature · Mars, crater diameters.',

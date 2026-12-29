@@ -677,6 +677,13 @@
         "help": "Trace three names between the two countries, reveal the birth counts behind each rank and look up your own name.",
         "selection": "#race=iceland&view=answer",
         "preview": "namerace"
+      },
+      {
+        "tool": "postmarkplaces",
+        "label": "How far apart are the dates on this Halifax post office card?",
+        "help": "Compare the three pairs on Halifax Sub Office no. 21, then find Fort Michener and the five cards with matching dates. The dates alone cannot establish hours of service.",
+        "selection": "#stamp=halifax&view=answer",
+        "preview": "postalpair"
       }
     ],
     "experiences": [
@@ -1460,6 +1467,13 @@
         "selection": "#basket=BC-NS-2026-10&view=answer",
         "preview": "cartflip",
         "example": "cart-flip/"
+      },
+      {
+        "tool": "retrocomputerstore",
+        "label": "In 1983, did a second disk drive cost more than a whole computer?",
+        "help": "Compare the Model 4 in two configurations. Swap the extra computer and see which order costs less in the original Canadian newspaper ad.",
+        "selection": "#dilemma=1983&view=answer",
+        "preview": "driveprice"
       }
     ],
     "experiences": [
@@ -2742,6 +2756,13 @@
         "help": "See all three at the same scale. Magnify Yellowknife 200 times and find each crater in the planetary gazetteer.",
         "selection": "#rings=canada&view=answer",
         "preview": "marsrings"
+      },
+      {
+        "tool": "fireballledger",
+        "label": "How far does a fireball travel while a camera shutter is open?",
+        "help": "Move the shutter speed slider from a short exposure to a long one. Compare the distance travelled by different fireballs at their recorded entry speeds.",
+        "selection": "#shutter=2026-01-30&view=answer",
+        "preview": "shuttertrip"
       }
     ],
     "experiences": [
@@ -5779,6 +5800,13 @@
         "help": "Set a Kanopy film to four tickets. Compare allowances, check the tickets left over and follow a library’s own link. Look for a warning where two pages give different limits.",
         "selection": "#service=kanopy",
         "example": "libraryperks/"
+      },
+      {
+        "tool": "bookgraveyard",
+        "label": "How close is the finish between Anne of Green Gables and The Imperialist?",
+        "help": "Set a reading pace, watch the last 500 words and try two more books. The estimates use the words in these particular texts.",
+        "selection": "#race=anne&view=answer",
+        "preview": "bookrace"
       }
     ],
     "experiences": [
@@ -8175,6 +8203,82 @@
           "url": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__Nofn__x_nofneldra/MAN11103.px/",
           "link": "Trace both rankings in Name Waves"
         }
+      },
+      {
+        "tool": "retrocomputerstore",
+        "label": "Which cost more in a 1983 ad, a second Model 4 disk drive or a 16K Extended Colour Computer?",
+        "selection": "#dilemma=1983&view=answer",
+        "help": "The drive cost $1 more. The two-drive model was $2,999 versus $2,499 for one drive. A separate 16K Extended Colour Computer was on sale for $499. These are the advertised Canadian prices.",
+        "round": {
+          "category": "Computer shop",
+          "choices": [
+            "2nd drive",
+            "Colour PC",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "Radio Shack Canada · The Pilot, May 18, 1983 · Memorial University of Newfoundland Digital Archives Initiative",
+          "download": "Newspaper ad, p. 41",
+          "url": "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41",
+          "link": "Swap the second computer in Retro Computer Store"
+        }
+      },
+      {
+        "tool": "fireballledger",
+        "label": "At 71.1 km/s, how far would a fireball go in 1/60 of a second?",
+        "selection": "#shutter=2026-01-30&view=answer",
+        "help": "1,185 metres. Divide 71,100 metres per second by 60. This uses the January 30, 2026 report and assumes steady speed. The length of a streak in a photo also depends on the view.",
+        "round": {
+          "category": "Fireballs",
+          "choices": [
+            "12 m",
+            "119 m",
+            "1,185 m"
+          ],
+          "answer": 2,
+          "source": "NASA/JPL Center for Near Earth Object Studies · U.S. Government sensor data · January 30, 2026 at 10:25:37 UTC",
+          "download": "CNEOS fireball reports",
+          "url": "https://cneos.jpl.nasa.gov/fireballs/",
+          "link": "Adjust the shutter in Fireball Ledger"
+        }
+      },
+      {
+        "tool": "bookgraveyard",
+        "label": "At 250 words a minute, how far apart do Anne of Green Gables and The Imperialist finish?",
+        "selection": "#race=anne&view=answer",
+        "help": "About 50 seconds. The Imperialist finishes first. These texts have an estimated 104,514 and 104,724 words. After nearly seven hours, just 210 words separate them.",
+        "round": {
+          "category": "Book race",
+          "choices": [
+            "50 seconds",
+            "5 minutes",
+            "50 minutes"
+          ],
+          "answer": 0,
+          "source": "Project Gutenberg · L. M. Montgomery, Anne of Green Gables (45) and Sara Jeannette Duncan, The Imperialist (5301) · CoolCode word estimates",
+          "download": "The Imperialist",
+          "url": "https://www.gutenberg.org/ebooks/5301",
+          "link": "Race another pair in Book Graveyard"
+        }
+      },
+      {
+        "tool": "postmarkplaces",
+        "label": "Halifax Sub Office no. 21 recorded an opening on November 30, 1954. How much later is the closing date?",
+        "selection": "#stamp=halifax&view=answer",
+        "help": "1 day. The closing date is December 1. This is the middle of three pairs on the same card. Its next pair is 984 days apart. The entries do not record how many hours the counter served customers.",
+        "round": {
+          "category": "Postal dates",
+          "choices": [
+            "7 days",
+            "1 day",
+            "30 days"
+          ],
+          "answer": 1,
+          "source": "Library and Archives Canada · Post offices and postmasters · RG3-D-3 · Halifax Sub Office no. 21, IdNumber 26239",
+          "download": "Original LAC record",
+          "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=26239",
+          "link": "See every pair in Postmark Places"
+        }
       }
     ],
     "sets": [
@@ -8193,7 +8297,8 @@
       "Double takes",
       "Close calls",
       "Quick spins",
-      "Twists & turns"
+      "Twists & turns",
+      "Small margins"
     ]
   },
   "make-and-test": {

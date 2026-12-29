@@ -8505,7 +8505,7 @@
   {
     "id": "postmarkplaces",
     "title": "Postmark Places",
-    "description": "Explore 29,404 Canadian post office records, search postmaster names and mail routes, or match an old postmark.",
+    "description": "Guess the gap between two postal dates, search 29,404 Canadian office records, find postmasters or match an old postmark.",
     "category": "places",
     "tags": [
       "Langley",
@@ -8540,7 +8540,10 @@
       "Valentine’s Day",
       "florist",
       "post office opening dates",
-      "Prince Edward Island"
+      "Prince Edward Island",
+      "Halifax Sub Office",
+      "Fort Michener",
+      "postal date quiz"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -8571,7 +8574,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces. Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown. Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. At the 1876 postal counter, subtract one cent from $20.01 to halve the fee for one order. Try $24.01 to see how five orders bring the fee down to 13¢. Enter any amount up to $10,000 to compare the fewest orders with the lowest total fee. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date. Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened."
+      "note": "Guess the missing closing date on the Halifax Sub Office no. 21 card. One pair of dates is a day apart. Open the other two pairs to see why that gap cannot tell us the lifetime of the office. Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces. Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown. Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. At the 1876 postal counter, subtract one cent from $20.01 to halve the fee for one order. Try $24.01 to see how five orders bring the fee down to 13¢. Enter any amount up to $10,000 to compare the fewest orders with the lowest total fee. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change. Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date. Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -16457,7 +16460,7 @@
   {
     "id": "bookgraveyard",
     "title": "Book Graveyard",
-    "description": "Read Canadian classics, compare poems and editions, and see how Seattle book borrowing changed around film and TV releases.",
+    "description": "Race two Canadian classics, read a passage, compare editions and poems, or track Seattle borrowing around screen releases.",
     "category": "media",
     "tags": [
       "books",
@@ -16475,7 +16478,11 @@
       "film adaptations",
       "Seattle",
       "Seattle library checkouts",
-      "monthly borrowing history"
+      "monthly borrowing history",
+      "book race",
+      "reading time",
+      "Anne of Green Gables",
+      "The Imperialist"
     ],
     "icon": "library-big",
     "url": "/bookgraveyard/",
@@ -16531,7 +16538,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a book by a Canadian author. Open Poetry to compare two poems. Search a remembered phrase in PoetryDB, use a result for A or B, and jump to the matching line. Find books opens related Project Gutenberg records by language. Try E. Pauline Johnson’s poetry and follow a collection back to Open Library to compare editions. Open Borrow Waves to compare Seattle Public Library checkouts before and after a U.S. film or series premiere. Start with Yann Martel’s Life of Pi, switch between print and e-books or inspect the full history. Choose Find another title or Seattle borrowing on a reading desk result. Select the matching catalogue labels and set any month. Check the creator and format, since near matches can include other works. Only complete periods get a percentage change. These are Seattle checkouts. Timing alone does not explain a change. Open Borrowed Pages to compare titles in one month. Try November 2006 in print, then switch to e-books, digital audiobooks or audio discs. Choose a title for its full history or open its rank in Chart Watch."
+      "note": "Choose Race two classics to guess how far apart two readers finish at the same pace. In the saved copies, Anne of Green Gables and The Imperialist differ by about 210 words. At 250 words a minute that is about 50 seconds in nearly seven hours. Change the reading speed, tap a title for a passage or race a different pair. The chart zooms in on the final stretch at the moment the first reader finishes. Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a book by a Canadian author. Open Poetry to compare two poems. Search a remembered phrase in PoetryDB, use a result for A or B, and jump to the matching line. Find books opens related Project Gutenberg records by language. Try E. Pauline Johnson’s poetry and follow a collection back to Open Library to compare editions. Open Borrow Waves to compare Seattle Public Library checkouts before and after a U.S. film or series premiere. Start with Yann Martel’s Life of Pi, switch between print and e-books or inspect the full history. Choose Find another title or Seattle borrowing on a reading desk result. Select the matching catalogue labels and set any month. Check the creator and format, since near matches can include other works. Only complete periods get a percentage change. These are Seattle checkouts. Timing alone does not explain a change. Open Borrowed Pages to compare titles in one month. Try November 2006 in print, then switch to e-books, digital audiobooks or audio discs. Choose a title for its full history or open its rank in Chart Watch."
     },
     "task_label": "Canadian Author and Public Domain Book Finder",
     "use_cases": [
@@ -17548,14 +17555,17 @@
   {
     "id": "fireballledger",
     "title": "Fireball Ledger",
-    "description": "Find recorded fireballs near a Canadian city or your coordinates, compare source energies and inspect changes between NASA/JPL catalogue captures.",
+    "description": "Try a fireball shutter-speed challenge, find reports near you and compare energies across NASA/JPL catalogue captures.",
     "category": "field-kit",
     "tags": [
       "astronomy",
       "fireballs",
       "meteors",
       "history",
-      "space"
+      "space",
+      "shutter speed",
+      "meteor photography",
+      "fireball quiz"
     ],
     "icon": "history",
     "url": "/fireballledger/",
@@ -17595,7 +17605,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare two fireballs at 38 km. One flashed above Manitoba and one above southern Africa. Their estimated impact energies differ by about 30 times. Switch to **Energy in light** to see why the ratio changes. Choose another height and follow either event to its original fields. Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
+      "note": "Try **Catch a fireball**. Pick the distance a fireball would cover during one exposure, then move the shutter-speed slider. **See report** opens the original entry velocity components. The estimate assumes a steady speed. The apparent length of a streak in a photo also depends on your viewpoint and lens. Compare two fireballs at 38 km. One flashed above Manitoba and one above southern Africa. Their estimated impact energies differ by about 30 times. Switch to **Energy in light** to see why the ratio changes. Choose another height and follow either event to its original fields. Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
     },
     "task_label": "Fireball Sightings and Energy Comparison",
     "use_cases": [
@@ -21565,7 +21575,7 @@
   {
     "id": "retrocomputerstore",
     "title": "Retro Computer Store",
-    "description": "Shop vintage computers at documented Canadian and US prices. Browse Newfoundland newspaper ads, set a budget and adjust your order for inflation.",
+    "description": "Compare the cost of a second drive and a second computer in a 1983 Canadian ad. Shop vintage computers and adjust your order for inflation.",
     "category": "projects",
     "tags": [
       "retro",
@@ -21576,7 +21586,10 @@
       "history",
       "nostalgia",
       "hardware",
-      "inflation"
+      "inflation",
+      "Radio Shack",
+      "TRS-80",
+      "price quiz"
     ],
     "icon": "library-big",
     "url": "/retrocomputerstore/",
@@ -21596,7 +21609,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Start with the US$595 Commodore 64, add it to an imaginary order and change the spending limit. Try the Canadian shelf for The Bay’s VIC-20, Apple prices and two ads for the same Radio Shack Model 100. Each market uses its own annual CPI."
+      "note": "Which cost more in 1983, a second disk drive or a second computer? Pick one, swap in another Colour Computer and check the prices in the Newfoundland flyer. Shop the Canadian or US shelf and set a budget. Each market uses its own annual CPI."
     }
   },
   {

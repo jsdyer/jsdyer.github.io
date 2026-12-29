@@ -7157,6 +7157,54 @@
       "action": "Race the names",
       "alt": "Ranked paths connect Aron, Oliver and Alexander between Canada and Iceland. Oliver and Óliver are ninth in both 2021 lists.",
       "title": "Which boys’ name ranked ninth in both Canada and Iceland?"
+    },
+    {
+      "id": "driveprice",
+      "group": "internet",
+      "kind": "compare",
+      "image": "driveprice.webp",
+      "project": "Retro Computer Store",
+      "href": "/retrocomputerstore/#dilemma=1983&view=answer",
+      "description": "Compare the Model 4 in two configurations. Swap the extra computer and see which order costs less in the original Canadian newspaper ad.",
+      "action": "Swap computers",
+      "alt": "The second drive costs $500 and the 16K Extended Colour Computer costs $499. The two orders total $2,999 and $2,998.",
+      "title": "In 1983, did a second disk drive cost more than a whole computer?"
+    },
+    {
+      "id": "shuttertrip",
+      "group": "sky",
+      "kind": "compare",
+      "image": "shuttertrip.webp",
+      "project": "Fireball Ledger",
+      "href": "/fireballledger/#shutter=2026-01-30&view=answer",
+      "description": "Move the shutter speed slider from a short exposure to a long one. Compare the distance travelled by different fireballs at their recorded entry speeds.",
+      "action": "Slide the shutter",
+      "alt": "A fireball crosses a night sky. At 71.1 kilometres per second, the object would travel 1,185 metres in one sixtieth of a second.",
+      "title": "How far does a fireball travel while a camera shutter is open?"
+    },
+    {
+      "id": "bookrace",
+      "group": "arts",
+      "kind": "compare",
+      "image": "bookrace.webp",
+      "project": "Book Graveyard",
+      "href": "/bookgraveyard/#race=anne&view=answer",
+      "description": "Set a reading pace, watch the last 500 words and try two more books. The estimates use the words in these particular texts.",
+      "action": "Race two books",
+      "alt": "At 250 words a minute The Imperialist reaches the finish with 210 words left in Anne of Green Gables, about 50 seconds apart.",
+      "title": "How close is the finish between Anne of Green Gables and The Imperialist?"
+    },
+    {
+      "id": "postalpair",
+      "group": "maps",
+      "kind": "compare",
+      "image": "postalpair.webp",
+      "project": "Postmark Places",
+      "href": "/postmarkplaces/#stamp=halifax&view=answer",
+      "description": "Compare the three pairs on Halifax Sub Office no. 21, then find Fort Michener and the five cards with matching dates. The dates alone cannot establish hours of service.",
+      "action": "Reveal the dates",
+      "alt": "Illustrated opening and closing marks for the middle entry on the Halifax card read November 30 and December 1, 1954.",
+      "title": "How far apart are the dates on this Halifax post office card?"
     }
   ]
 }

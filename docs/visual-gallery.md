@@ -10,6 +10,10 @@ Use the gallery links and reduced motion. Wait for both the data and the local f
 
 | Card | Viewport width | Component | Check before saving |
 | --- | ---: | --- | --- |
+| driveprice | 856 | `#dilemma` | 1983 ad, 16K Extended. Capture 808 × 505 from (24, 46). |
+| shuttertrip | 884 | `#shutter` | 1/60 s, January 30, 2026. Capture 808 × 505 from (38, 46). |
+| bookrace | 790 | `#race` | 250 words per minute. Capture 776 × 485 from (7, 48). |
+| postalpair | 920 | `#postgame` | Halifax, 1954. Capture 880 × 550 from (20, 49). |
 | saturday-flip | 900 | `#days` | Route 7, fall 2025. Compare weekdays with Saturdays. |
 | same-decisions | 1220 | `#contrast` | April–June 2026. Show 36 and 471 positions under 25 positive assessments each. |
 | kobo-photos | 1280 | `#photo-dates` | Glo and Clara Colour. Include the four dates and both device names. |
