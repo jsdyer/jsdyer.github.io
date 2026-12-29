@@ -79,7 +79,10 @@ def check_sampler(browser, base):
                 active.locator('button').nth(choice).tap()
                 expect(active.locator('.reveal')).to_contain_text(text)
                 marker = '?' if tool in {'aircheckdiary', 'parkingledger', 'drifttracks', 'streetworkdiary', 'mintmarks', 'campcalendar'} else '#'
-                route = {'stampshelf': '/collectorcatalogue/stampshelf/',
+                route = {'junkdrawer': '/householdrewind/junkdrawer/',
+                         'dialback': '/atlanticdial/dialback/',
+                         'parkencounters': '/parkvisits/parkencounters/',
+                         'stampshelf': '/collectorcatalogue/stampshelf/',
                          'applianceplate': '/tariffbench/applianceplate/',
                          'lastpayphone': '/telecompulse/lastpayphone/',
                          'starlisten': '/skygeometry/starlisten/',
@@ -92,7 +95,8 @@ def check_sampler(browser, base):
                          'priceatlas': '/priceatlas/cart-flip/',
                          'sparecycles': '/sciencearcade/sparecycles/',
                          'tapechange': '/formatshift/tapechange/'}.get(tool, '/' + tool + '/')
-                assert active.locator('.explore').get_attribute('href').startswith(route + marker)
+                href = active.locator('.explore').get_attribute('href')
+                assert href.startswith(route + marker), (tool, href, route + marker)
                 assert active.locator('.scene use').get_attribute('href') == '#scene-' + tool
                 assert page.locator('#scene-' + tool).count() == 1
                 assert active.locator('small a').get_attribute('href').startswith('https://')
