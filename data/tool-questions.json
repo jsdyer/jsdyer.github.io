@@ -21,6 +21,10 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "hiddenwater": "lakeprofiles",
+    "bidwindow": "citycheques",
+    "trawldeck": "clamground",
+    "parkvisits": "crossingcam",
     "drawledger": "processinghistory",
     "lightkeeper": "tide-and-dark",
     "airpair": "pollutantledger",
@@ -79,6 +83,10 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "lakeprofiles": {"question": "Which trout did Ontario stock more of?", "path": "#rainbow=ontario&view=play", "label": "Lake Profiles"},
+    "citycheques": {"question": "Who got paid more, Michelin or Costco?", "path": "#tie=suppliers&view=play", "label": "City Cheques"},
+    "clamground": {"question": "Which county canned more clams?", "path": "#cannery=1931&view=play", "label": "Clam Grounds"},
+    "crossingcam": {"question": "How close were Banff’s elk counts?", "path": "#gap=buffalo&view=play", "label": "Crossing Cam"},
     "cardchronicle": {"question": "How big were Magic sets the year you started playing?"},
     "oceanobservatory": {"question": "Is it warmer 100 metres down?", "path": "?layers=scotia&below=100&months=3-8&period=B5C2#layers"},
     "nasa": {"question": "Why is there a ring in Québec?", "path": "?region=eye&first=2022-01-20&second=2022-08-16#canada"},

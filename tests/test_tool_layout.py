@@ -7,12 +7,28 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from tool_layout import NO_COUNTER, pack_prompts, related_questions, write_layout
+from tool_layout import NO_COUNTER, compact_script, pack_prompts, related_questions, write_layout
 import connections
 import tool_paths
 
 
 class SharedLayout(unittest.TestCase):
+    def test_compaction_preserves_literals_operators_and_line_breaks(self):
+        code = r"""
+            const title = 'One = two? A : B';
+            const path = /a = b | c/;
+            const quote = "a \"x = y\"";
+            const sum = a + +b;
+            return
+              (sum);
+        """
+        result = compact_script(code)
+        for literal in ["'One = two? A : B'", "/a = b | c/", r'"a \"x = y\""', 'a + +b', 'return\n(sum)']:
+            self.assertIn(literal, result)
+        self.assertLess(len(result), len(code))
+        template = 'const label = `two  words`;'
+        self.assertEqual(compact_script(template), template)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -175,6 +191,10 @@ class SharedLayout(unittest.TestCase):
             self.assertEqual(destinations[source], "/decadebox/retrocomputerstore/#dilemma=1983&view=play")
         self.assertEqual(destinations["libraryworkbench"], "/bookgraveyard/#race=anne&view=play")
         self.assertEqual(destinations["parcelbench"], "/postmarkplaces/#stamp=halifax&view=play")
+        self.assertEqual(destinations["hiddenwater"], "/lakeprofiles/#rainbow=ontario&view=play")
+        self.assertEqual(destinations["bidwindow"], "/citycheques/#tie=suppliers&view=play")
+        self.assertEqual(destinations["trawldeck"], "/clamground/#cannery=1931&view=play")
+        self.assertEqual(destinations["parkvisits"], "/crossingcam/#gap=buffalo&view=play")
         self.assertEqual(destinations["ferrycountss"], "/shipwrecks/#calendar=1873&view=play")
         self.assertEqual(destinations["basketmath"], "/priceatlas/cart-flip/#basket=BC-NS-2026-10&view=play")
         self.assertEqual(destinations["cratershelf"], "/otherworldnames/#rings=canada&view=play")

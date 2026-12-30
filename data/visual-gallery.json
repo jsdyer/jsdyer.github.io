@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-29",
+  "modified": "2026-12-30",
   "featured": [
     "garry-footsteps",
     "illusionlab",
@@ -7265,6 +7265,54 @@
       "action": "Reveal the dates",
       "alt": "Illustrated opening and closing marks for the middle entry on the Halifax card read November 30 and December 1, 1954.",
       "title": "How far apart are the dates on this Halifax post office card?"
+    },
+    {
+      "id": "rainbowtrout",
+      "group": "coasts",
+      "kind": "compare",
+      "image": "rainbowtrout.webp",
+      "project": "Lake Profiles",
+      "href": "/lakeprofiles/#rainbow=ontario&view=answer",
+      "description": "Compare yearlings stocked in three Ontario lakes from 2017 to 2025. Switch off Viel, where the name is unofficial, to see the lead change.",
+      "action": "Switch lakes",
+      "alt": "Two trout above a chart comparing 3,350 brook trout with 3,000 rainbow trout across three lakes.",
+      "title": "Which trout wins at Rainbow Lake?"
+    },
+    {
+      "id": "supplierpair",
+      "group": "public-records",
+      "kind": "compare",
+      "image": "supplierpair.webp",
+      "project": "City Cheques",
+      "href": "/citycheques/#tie=suppliers&view=answer",
+      "description": "Read two supplier totals side by side. Change either year, try two years against one or explore the 23 amounts that appear in both cities’ lists.",
+      "action": "Flip the years",
+      "alt": "Illustrated Surrey and Burnaby receipts each show $69,507 for different suppliers in different years.",
+      "title": "Which city paid more, Surrey to Michelin or Burnaby to Costco?"
+    },
+    {
+      "id": "clamcases",
+      "group": "coasts",
+      "kind": "compare",
+      "image": "clamcases.webp",
+      "project": "Clam Grounds",
+      "href": "/clamground/#cannery=1931&view=answer",
+      "description": "Follow Digby and Halifax from the wharf to the cannery in the 1931 returns. Compare the two counties in barrels landed, cases canned or dollars reported.",
+      "action": "Compare the catch",
+      "alt": "A waterfront cannery beside two bars showing 554 cases for Digby and 2,090 for Halifax.",
+      "title": "Did the county that landed more clams also can more?"
+    },
+    {
+      "id": "buffaloelk",
+      "group": "play",
+      "kind": "compare",
+      "image": "buffaloelk.webp",
+      "project": "Crossing Cam",
+      "href": "/crossingcam/#gap=buffalo&view=answer",
+      "description": "Compare elk detections at one Banff wildlife crossing. Then switch from counts to calendar days. The image dates span different seasons and the same animal can appear repeatedly.",
+      "action": "Compare dates",
+      "alt": "An elk against the Rockies beside two bars for 2,166 and 2,159 detections. Seven ticks mark the difference.",
+      "title": "How close were the two elk counts at Buffalo?"
     }
   ]
 }

@@ -6698,7 +6698,9 @@
       "habitat",
       "commercial landings",
       "Atlantic Canada",
-      "British Columbia"
+      "British Columbia",
+      "1931 cannery challenge",
+      "quahogs"
     ],
     "icon": "anchor",
     "url": "/clamground/",
@@ -6707,7 +6709,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "DFO reports habitat and annual commercial landings. The 1931 fisheries return gives clam barrels and canned cases for ten Nova Scotia counties.",
+      "detail": "DFO reports habitat and annual commercial landings. The 1931 fisheries return gives barrels, canned cases and dollar values for ten Nova Scotia counties.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6741,7 +6743,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Nova Scotia and New Brunswick over the same years to see where DFO published landings or marked them x for confidentiality. For a local historical view, choose a county in the 1931 returns and check its barrels or canned cases against the linked scan of page 84."
+      "note": "Compare Nova Scotia and New Brunswick over the same years to see where DFO published landings or marked them x for confidentiality. In the 1931 cannery challenge, guess which county reported more canned cases, switch to landed barrels or dollars, then check the highlighted rows on page 84."
     },
     "task_label": "Maritime Clam Habitat and Landings",
     "result_directory": {
@@ -8752,13 +8754,15 @@
   {
     "id": "lakeprofiles",
     "title": "Lake Profiles",
-    "description": "Compare Halifax lake oxygen profiles and explore Ontario and Manitoba fish-stocking histories.",
+    "description": "Guess which trout Ontario stocked more of, find fish stocking records or dive into Halifax lakes.",
     "category": "places",
     "tags": [
       "halifax",
       "lakes",
       "water",
-      "environment"
+      "environment",
+      "trout",
+      "fish stocking"
     ],
     "icon": "map",
     "url": "/lakeprofiles/",
@@ -8815,7 +8819,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Chocolate Lake on August 18, 2022 and August 16, 2024. The temperatures differed by 0.2°C at the surface and 12.2°C at 11 metres. Move the slider between the samples, try another lake or choose **Inspect both visits** to see the instruments and download the original readings. Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
+      "note": "Try Chocolate Lake on August 18, 2022 and August 16, 2024. The temperatures differed by 0.2°C at the surface and 12.2°C at 11 metres. Move the slider between the samples, try another lake or choose **Inspect both visits** to see the instruments and download the original readings. Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition. Try the Rainbow Lake challenge. Pick brook trout, rainbow trout or a tie, then remove Viel to see how including an unofficial lake name changes the result. Open the stocking records to check each yearling count. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
     },
     "task_label": "Halifax Lake Oxygen and Temperature Profiles",
     "result_directory": {
@@ -35224,7 +35228,7 @@
   {
     "id": "citycheques",
     "title": "City Cheques",
-    "description": "See what Surrey and Burnaby paid suppliers in 2024 and 2025. Compare two years and jump to the exact PDF page.",
+    "description": "Guess who got more, Michelin or Costco. Search 2024 and 2025 supplier payments from Surrey and Burnaby and open the source PDFs.",
     "category": "disclosures",
     "tags": [
       "municipal suppliers",
@@ -35234,7 +35238,10 @@
       "Burnaby",
       "Microsoft",
       "TELUS",
-      "payments"
+      "payments",
+      "Michelin",
+      "Costco",
+      "quiz"
     ],
     "icon": "history",
     "url": "/citycheques/",
@@ -35265,7 +35272,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Microsoft to see two differently named payees. Open a bar to check the printed amount on the PDF page. A missing year can mean a different name, a payment below the threshold or a line outside this index."
+      "note": "Guess which supplier got more, then change the years or explore matching totals across the two cities. Tap a supplier to check the PDF. In the full search, a missing year can mean a different name, a payment below the threshold or a line outside this index."
     },
     "task_label": "Look Up Surrey and Burnaby Supplier Payments",
     "dataset": {
@@ -35915,7 +35922,7 @@
   {
     "id": "crossingcam",
     "title": "Crossing Cam",
-    "description": "Guess which animals appeared more often at Banff wildlife crossings. Explore Parks Canada’s camera records along the Trans-Canada Highway from 2014 to 2017.",
+    "description": "Guess the gap between two elk counts, then compare image dates. Explore 181 Parks Canada camera records at Banff wildlife crossings from 2014 to 2017.",
     "category": "explorers",
     "tags": [
       "Parks Canada",
@@ -35927,7 +35934,9 @@
       "grizzly bears",
       "elk",
       "wolves",
-      "quiz"
+      "quiz",
+      "Buffalo crossing",
+      "camera detections"
     ],
     "icon": "camera",
     "url": "/crossingcam/",
@@ -35951,7 +35960,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open TCH Beehive East for 2015. From January 9 to November 26 the camera recorded 13 grizzly bears and 11 hikers and runners. Select either bar to check its column in CSV record 11. Repeat appearances can count more than once. Filter by a species to find other records or save the matching rows."
+      "note": "Guess the gap between two elk counts at Buffalo. Switch to Compare dates to see how different the image spans were. Tap either bar for the original record. For the five-question game, open TCH Beehive East for 2015. From January 9 to November 26 the camera recorded 13 grizzly bears and 11 hikers and runners. Select either bar to check its column in CSV record 11. Repeat appearances can count more than once. Filter by a species to find other records or save the matching rows."
     },
     "task_label": "Did this Banff crossing record more grizzlies or hikers?",
     "dataset": {

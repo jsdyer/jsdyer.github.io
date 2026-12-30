@@ -342,6 +342,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'rainbowtrout': 'Ontario Ministry of Natural Resources · Fish stocking · Open Government Licence – Ontario.',
+    'supplierpair': 'City of Surrey · 2025 Statement of Financial Information, p. 132 · City of Burnaby · 2024 Statement of Financial Information, p. 77.',
+    'clamcases': 'Dominion Bureau of Statistics · Fisheries Statistics of Canada, 1931 · Table I, p. 84.',
+    'buffaloelk': 'Parks Canada · Wildlife Crossing Structures – Banff · records 24 and 25 · Open Government Licence – Canada.',
     'driveprice': 'Radio Shack Canada · The Pilot, May 18, 1983 · Memorial University of Newfoundland Digital Archives Initiative.',
     'shuttertrip': 'NASA/JPL Center for Near Earth Object Studies · U.S. Government sensor data · January 30, 2026 at 10:25:37 UTC.',
     'bookrace': 'Project Gutenberg · L. M. Montgomery, Anne of Green Gables (45) and Sara Jeannette Duncan, The Imperialist (5301) · CoolCode word estimates.',

@@ -954,6 +954,13 @@
         "label": "Which police service accounted for most of the extra traffic tickets?",
         "help": "Compare January to June in 2025 and 2026. Switch from percentages to counts and open the tickets row. How many of the 3,971 additional tickets came from the RCMP?",
         "preview": "dispatchledger"
+      },
+      {
+        "tool": "clamground",
+        "label": "Did the county that landed more clams also can more?",
+        "help": "Follow Digby and Halifax from the wharf to the cannery in the 1931 returns. Compare the two counties in barrels landed, cases canned or dollars reported.",
+        "selection": "#cannery=1931&view=answer",
+        "preview": "clamcases"
       }
     ],
     "experiences": [
@@ -1233,6 +1240,13 @@
           "slug": "route-555-crowded-direction",
           "label": "Only one bus route cleared a 50-point gap in both directions"
         }
+      },
+      {
+        "tool": "citycheques",
+        "label": "Which city paid more, Surrey to Michelin or Burnaby to Costco?",
+        "help": "Read two supplier totals side by side. Change either year, try two years against one or explore the 23 amounts that appear in both cities’ lists.",
+        "selection": "#tie=suppliers&view=answer",
+        "preview": "supplierpair"
       }
     ],
     "experiences": [
@@ -2486,6 +2500,13 @@
         "tool": "whalegrid",
         "label": "Can a fishing closure and reopening happen at the same time?",
         "help": "Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions."
+      },
+      {
+        "tool": "lakeprofiles",
+        "label": "Which trout wins at Rainbow Lake?",
+        "help": "Compare yearlings stocked in three Ontario lakes from 2017 to 2025. Switch off Viel, where the name is unofficial, to see the lead change.",
+        "selection": "#rainbow=ontario&view=answer",
+        "preview": "rainbowtrout"
       }
     ],
     "experiences": [
@@ -3062,6 +3083,13 @@
         "help": "Pick an item from the drawer. Among Canadian households with cellphones to get rid of in 2023, 37% still had them. Try the same question for computers, then switch to drop-offs.",
         "selection": "#device=phones&action=kept&year=2023&place=1",
         "example": "junkdrawer/"
+      },
+      {
+        "tool": "crossingcam",
+        "label": "How close were the two elk counts at Buffalo?",
+        "help": "Compare elk detections at one Banff wildlife crossing. Then switch from counts to calendar days. The image dates span different seasons and the same animal can appear repeatedly.",
+        "selection": "#gap=buffalo&view=answer",
+        "preview": "buffaloelk"
       }
     ],
     "experiences": [
@@ -8440,6 +8468,82 @@
           "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=26239",
           "link": "See every pair in Postmark Places"
         }
+      },
+      {
+        "tool": "lakeprofiles",
+        "label": "Which trout did Ontario stock more of in three lakes called Rainbow Lake?",
+        "selection": "#rainbow=ontario&view=answer",
+        "help": "Ontario released 3,350 brook trout and 3,000 rainbow trout as yearlings in 2017–25. Leave out Viel, where the lake name is unofficial, and rainbow trout lead by 700.",
+        "round": {
+          "category": "Rainbow Lake",
+          "choices": [
+            "Brook trout",
+            "Rainbow trout",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "Ontario · Fish stocking · seven yearling records",
+          "download": "Ontario stocking data",
+          "url": "https://data.ontario.ca/dataset/fish-stocking",
+          "link": "Switch lakes in Lake Profiles"
+        }
+      },
+      {
+        "tool": "citycheques",
+        "label": "Who got more, Michelin from Surrey in 2025 or Costco from Burnaby in 2024?",
+        "selection": "#tie=suppliers&view=answer",
+        "help": "Each city reported $69,507. These are annual supplier totals. The reports don’t say what was bought. Try one year against two for a $257 finish.",
+        "round": {
+          "category": "City payments",
+          "choices": [
+            "Michelin",
+            "Costco",
+            "A tie"
+          ],
+          "answer": 2,
+          "source": "Surrey 2025, p. 132 · Burnaby 2024, p. 77 · Both reports in City Cheques",
+          "download": "Surrey report",
+          "url": "https://www.surrey.ca/sites/default/files/corporate-reports/CR_2026-R120.pdf#page=132",
+          "link": "Flip the years in City Cheques"
+        }
+      },
+      {
+        "tool": "clamground",
+        "label": "Digby landed more barrels of clams and quahogs than Halifax. Which county reported more cases of canned clams?",
+        "selection": "#cannery=1931&view=answer",
+        "help": "Halifax reported 2,090 cases to Digby’s 554. At the dock, Digby led by 11,373 barrels to 3,840. Barrels landed and cases canned measure different things.",
+        "round": {
+          "category": "Nova Scotia · 1931",
+          "choices": [
+            "Digby",
+            "Halifax",
+            "A tie"
+          ],
+          "answer": 1,
+          "source": "Dominion Bureau of Statistics · Fisheries Statistics of Canada, 1931 · Table I, p. 84",
+          "download": "Original table",
+          "url": "https://publications.gc.ca/collections/collection_2018/statcan/24-201/CS24-201-1931-eng.pdf#page=87",
+          "link": "Compare counties in Clam Grounds"
+        }
+      },
+      {
+        "tool": "crossingcam",
+        "label": "The camera spotted elk 2,166 times in the 2016 sample. How close was the 2017 count?",
+        "selection": "#gap=buffalo&view=answer",
+        "help": "Just 7 apart. The 2017 count was 2,159. The images span 303 days in 2016 and 171 in 2017. An elk can appear repeatedly and the dates don’t establish camera uptime.",
+        "round": {
+          "category": "Banff · Buffalo",
+          "choices": [
+            "70",
+            "700",
+            "7"
+          ],
+          "answer": 2,
+          "source": "Parks Canada · Wildlife Crossing Structures – Banff · records 24 and 25, column J",
+          "download": "Banff camera data",
+          "url": "https://open.canada.ca/data/en/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8",
+          "link": "Compare dates in Crossing Cam"
+        }
       }
     ],
     "sets": [
@@ -8459,7 +8563,8 @@
       "Close calls",
       "Quick spins",
       "Twists & turns",
-      "Small margins"
+      "Small margins",
+      "Wild guesses"
     ]
   },
   "make-and-test": {

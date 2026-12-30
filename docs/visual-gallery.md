@@ -10,6 +10,10 @@ Use the gallery links and reduced motion. Wait for both the data and the local f
 
 | Card | Viewport width | Component | Check before saving |
 | --- | ---: | --- | --- |
+| rainbowtrout | 928 | `#rainbow` | All three lakes selected. Capture 904 × 565 from (12, 48). |
+| supplierpair | 936 | `#tie` | Surrey 2025 and Burnaby 2024. Capture 936 × 585 from (0, 44). |
+| clamcases | 1104 | `#cannery` | Digby and Halifax, canned cases. Capture 1104 × 690 from (0, 44). |
+| buffaloelk | 848 | `#gap` | Buffalo, elk counts. Capture 784 × 490 from (32, 44). |
 | driveprice | 856 | `#dilemma` | 1983 ad, 16K Extended. Capture 808 × 505 from (24, 46). |
 | shuttertrip | 884 | `#shutter` | 1/60 s, January 30, 2026. Capture 808 × 505 from (38, 46). |
 | bookrace | 790 | `#race` | 250 words per minute. Capture 776 × 485 from (7, 48). |

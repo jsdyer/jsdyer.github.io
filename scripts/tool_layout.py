@@ -53,9 +53,24 @@ def compact_script(source):
         return source
     source = re.sub(r"(?m)^[ \t]+", "", source)
     source = re.sub(r"\n{2,}", "\n", source)
-    # Only rewrite statement prefixes. Keep literal strings and expressions intact.
+    # Only rewrite statement prefixes on lines with regexes or placeholders.
     source = re.sub(r"(?m)^((?:const|let) \w+) = ", r"\1=", source)
-    return re.sub(r"(?m)^(if|for|while) \(", r"\1(", source)
+    source = re.sub(r"(?m)^(if|for|while) \(", r"\1(", source)
+    # Compact the two static templates before inserting the catalogue.
+    # Leave quoted text, regular expressions and automatic semicolon
+    # insertion alone. Avoid joining adjacent + or - into ++ or --.
+    quoted = re.compile(r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')""")
+    space = re.compile(r"(?<=[=<>?:,;{}()\[\]|&*]) +| +(?=[=<>?:,;{}()\[\]|&*])")
+    result = []
+    for line in source.splitlines(keepends=True):
+        parts = quoted.split(line)
+        if not any("/" in part for part in parts[::2]):
+            parts[::2] = [space.sub("", part) for part in parts[::2]]
+            line = "".join(parts)
+            if line.endswith((";\n", "{\n", ",\n")):
+                line = line[:-1]
+        result.append(line)
+    return "".join(result)
 
 
 def related_questions(root, tools, ids, transfers, excluded, *, feature_slots=None):

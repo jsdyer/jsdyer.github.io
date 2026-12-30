@@ -68,6 +68,8 @@ def check_sampler(browser, base):
                   ('otherworldnames', 1, '301 times'), ('namewaves', 1, '1,326 registrations')]),
             (17, [('retrocomputerstore', 0, '$1 more'), ('fireballledger', 2, '1,185 metres'),
                   ('bookgraveyard', 0, '210 words'), ('postmarkplaces', 1, '984 days')]),
+            (18, [('lakeprofiles', 0, '3,350 brook trout'), ('citycheques', 2, '$69,507'),
+                  ('clamground', 1, '2,090 cases'), ('crossingcam', 2, '2,159')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:
