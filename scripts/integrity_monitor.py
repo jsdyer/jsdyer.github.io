@@ -22,6 +22,8 @@ CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
 # Editorial sections have public source files but no standalone catalogue listing.
 CARE_GUIDE = 'https://coolcode.ca/directory/doctorcompass/config.json'
 RELOCATED_PROBES = {
+    ('maplelabel', 'https://coolcode.ca/maplelabel/labelcompare/data/examples.json'):
+        ('labelcompare', 'https://coolcode.ca/labelcompare/data/examples.json'),
     ('doctorcompass', CARE_GUIDE): ('doctorcompass', 'https://coolcode.ca/doctorcompass/config.json'),
     ('parkvisits', 'https://coolcode.ca/parkvisits/parkencounters/series.json'):
         ('parkencounters', 'https://coolcode.ca/parkencounters/series.json'),

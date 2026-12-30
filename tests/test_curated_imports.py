@@ -91,9 +91,9 @@ class CuratedImports(unittest.TestCase):
     def test_barcode_preserves_normalization(self):
         r = dict(sha256=HASH, raw=dict(code='0069000019832', product=dict(code='0069000019832')),
                  sourceUrl='https://example.test/product/069000019832?x=y')
-        self.check('labelcompare', dict(records=[r]))
+        self.check('maplelabel/labelcompare/data/examples.json', dict(records=[r]))
         r['raw']['product']['code'] = '0069000019833'
-        self.check('labelcompare', dict(records=[r]), False)
+        self.check('maplelabel/labelcompare/data/examples.json', dict(records=[r]), False)
 
     def test_disclosure_cites_source_local_to_case(self):
         cases = [dict(slug=s, related=[other], sources=[dict(id=s)], timeline=[dict(source=s)],

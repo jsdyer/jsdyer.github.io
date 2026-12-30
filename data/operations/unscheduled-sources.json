@@ -179,10 +179,6 @@
     "status": "edition",
     "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together. Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
   },
-  "labelcompare": {
-    "status": "live",
-    "reason": "Open Food Facts lookups and optional NutriGraphAPI checks run on demand. Starter labels are dated examples. Receipt history stays local."
-  },
   "mapeditions": {
     "status": "edition",
     "reason": "Browse the saved index and local comparisons. Additional Ontario topographic scans and original sheets come from the collection."
@@ -197,7 +193,7 @@
   },
   "marketshadows": {
     "status": "edition",
-    "reason": "Robintrack covers observations from May 2018 to August 2020. The archive is fixed. CIRO uploads and pasted tables stay in the browser."
+    "reason": "Robintrack covers observations from May 2018 to August 2020. The archive is fixed. CIRO uploads and pasted tables stay in the browser. Ticker Check runs on demand. Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices."
   },
   "measurebench": {
     "status": "live",
@@ -334,10 +330,6 @@
   "testedshelf": {
     "status": "curated",
     "reason": "Only reviewed project tables with compatible columns are selected. Check model fields and links to notices before adding a new report."
-  },
-  "tickercheck": {
-    "status": "live",
-    "reason": "Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices."
   },
   "townheritage": {
     "status": "curated",

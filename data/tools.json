@@ -1068,37 +1068,9 @@
     ]
   },
   {
-    "id": "trackerxray",
-    "title": "Tracker X-Ray",
-    "description": "Inspect HAR waterfalls, compare individual requests and create a reduced capture for sharing.",
-    "category": "security",
-    "tags": [
-      "HAR",
-      "privacy",
-      "network",
-      "requests",
-      "waterfall",
-      "comparison"
-    ],
-    "icon": "radar",
-    "url": "/trackerxray/",
-    "source": "https://github.com/jsdyer/trackerxray",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "HAR files and measured page timing are processed locally; captured URLs are never replayed."
-    },
-    "readme": {
-      "note": "Inspect this page’s load, or import your own HAR to see its request waterfall and metadata. Compare two captures by endpoint or exact URL, then inspect individual changes. Make a sanitized copy to remove values, bodies and vendor fields; review what remains before sharing it. All capture processing stays in your browser."
-    },
-    "sync_manifest": true,
-    "task_label": "HAR File Viewer and Request Comparison"
-  },
-  {
     "id": "headerautopsy",
     "title": "Header Autopsy",
-    "description": "Inspect HTTP headers, understand status codes and compare dated response captures.",
+    "description": "Read HTTP headers, interpret status codes and inspect request timing. Compare two responses or two HAR captures.",
     "category": "security",
     "tags": [
       "har",
@@ -1110,7 +1082,16 @@
       "payments",
       "status codes",
       "HTTP",
-      "RFC"
+      "RFC",
+      "Tracker X-Ray",
+      "waterfall",
+      "request timing",
+      "sanitized HAR",
+      "HAR",
+      "privacy",
+      "network",
+      "requests",
+      "comparison"
     ],
     "icon": "list-filter",
     "url": "/headerautopsy/",
@@ -1119,10 +1100,10 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Inspect pasted headers, a local HAR or a dated HTTP redirect and its final response."
+      "detail": "Inspect a saved redirect, pasted headers or local HAR files. Tracker X-Ray measures its own page load without replaying captured requests."
     },
     "readme": {
-      "note": "Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence. Follow a recognized Content-Type to MIME Cabinet for file extensions. Only a preset format ID travels, never the capture or parameters."
+      "note": "Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence. Follow a recognized Content-Type to MIME Cabinet for file extensions. Only a preset format ID travels, never the capture or parameters. Choose Time a page load to inspect Tracker X-Ray’s own requests, then compare two local HAR files."
     },
     "sync_manifest": true,
     "task_label": "HTTP Header Analyzer",
@@ -1134,6 +1115,10 @@
       {
         "title": "Compare HTTP 301 redirect and 200 response headers",
         "path": "http-redirect-comparison/"
+      },
+      {
+        "title": "Inspect a network waterfall or compare two HAR files",
+        "path": "trackerxray/"
       }
     ]
   },
@@ -6162,7 +6147,7 @@
   {
     "id": "marketshadows",
     "title": "Market Shadows",
-    "description": "Read CIRO short-sale data in your browser or replay historical Robinhood holder counts with Robintrack.",
+    "description": "Read Canadian short-sale reports, compare stock symbols across exchanges or replay historical Robinhood holder counts.",
     "category": "money",
     "tags": [
       "ciro",
@@ -6174,7 +6159,17 @@
       "robintrack",
       "robinhood",
       "cruise lines",
-      "historical stock popularity"
+      "historical stock popularity",
+      "Ticker Check",
+      "FIGI",
+      "OpenFIGI",
+      "tickers",
+      "share class",
+      "symbols",
+      "exchange",
+      "Canadian equities",
+      "cross-listed",
+      "CDR"
     ],
     "icon": "chart-candlestick",
     "url": "/marketshadows/",
@@ -6183,10 +6178,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Open CIRO reports locally or compare daily holder counts from a fixed Robintrack archive."
+      "detail": "CIRO files stay in the browser. Robintrack supplies historical counts. Compare dated OpenFIGI listings or look up a symbol on demand."
     },
     "readme": {
-      "note": "Open a CIRO corrections CSV to see the signed change in shares for the original trade period. In Robintrack Replay, watch Norwegian Cruise Line climb from 1,004 to 119,633 holders in 35 days. These are historical user counts."
+      "note": "Open a CIRO corrections CSV to see the signed change in shares for the original trade period. In Robintrack Replay, watch Norwegian Cruise Line climb from 1,004 to 119,633 holders in 35 days. These are historical user counts. Open Ticker Check to see how BCE can refer to two different companies. Select RY to compare Royal Bank listings in Canada and the US."
     },
     "sync_manifest": true,
     "task_label": "Canadian Short Sales and Short Positions",
@@ -6194,6 +6189,10 @@
       {
         "path": "robintrack/",
         "title": "Robintrack Replay · When did cruise lines overtake Amazon in holder counts?"
+      },
+      {
+        "title": "Check ticker symbols across exchanges",
+        "path": "tickercheck/"
       }
     ]
   },
@@ -16157,55 +16156,6 @@
     }
   },
   {
-    "id": "labelcompare",
-    "title": "Label Compare",
-    "description": "Compare food labels by barcode: nutrition, ingredients, allergens and missing information side by side.",
-    "category": "money",
-    "tags": [
-      "food",
-      "barcodes",
-      "nutrition",
-      "ingredients",
-      "allergens",
-      "GTIN",
-      "check digit",
-      "NutriGraphAPI"
-    ],
-    "icon": "shopping-basket",
-    "url": "/labelcompare/",
-    "source": "https://github.com/jsdyer/labelcompare",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Compare live and saved Open Food Facts labels, check GTIN digits locally and follow a NutriGraphAPI example. Optional receipt history stays on your device.",
-      "probes": [
-        {
-          "label": "Starter labels captured",
-          "url": "https://coolcode.ca/labelcompare/data/examples.json",
-          "path": [
-            "capturedAt"
-          ],
-          "count_at": {
-            "path": [
-              "records"
-            ],
-            "unit": "label examples",
-            "measure": "length"
-          },
-          "precision": "minute",
-          "value": "2026-12-18 03:09 UTC",
-          "count": 4
-        }
-      ]
-    },
-    "sync_manifest": true,
-    "readme": {
-      "note": "Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change. Check the barcode on a package locally. Try Nutella B-ready to compare the same GTIN on Open Food Facts and NutriGraphAPI. They can share source data."
-    },
-    "task_label": "Food Barcode and Nutrition Label Comparison"
-  },
-  {
     "id": "headlinevault",
     "title": "Headline Vault",
     "description": "Search historic newspapers, browse Old News Oddities, guess the year in Word Timeline or compare US and world coverage.",
@@ -22330,7 +22280,7 @@
   {
     "id": "maplelabel",
     "title": "Maple Label",
-    "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Type or photograph two meat inspection numbers to see which establishment each identifies.",
+    "description": "Compare Canadian product origins, factories and ownership. Check meat inspection numbers or use food barcodes to compare nutrition and ingredients.",
     "task_label": "Compare Canadian Product Labels and Ingredient Origins",
     "category": "explorers",
     "tags": [
@@ -22352,7 +22302,15 @@
       "household products",
       "Made in Canada",
       "same plant",
-      "CFIA inspection marks"
+      "CFIA inspection marks",
+      "Label Compare",
+      "food",
+      "barcodes",
+      "nutrition",
+      "allergens",
+      "GTIN",
+      "check digit",
+      "NutriGraphAPI"
     ],
     "icon": "badge-check",
     "url": "/maplelabel/",
@@ -22374,7 +22332,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly product checks; meat-establishment directory refreshed manually",
-      "detail": "Named product origin claims and a separately dated CFIA meat-establishment number lookup. Product wording is checked monthly; the establishment file is refreshed separately.",
+      "detail": "Product claims are checked monthly. CFIA establishment records have a separate date. Compare saved Open Food Facts labels or look up barcodes on demand.",
       "probes": [
         {
           "label": "Monitored source wording last matched",
@@ -22398,12 +22356,29 @@
             "reviewed_at"
           ],
           "value": "2026-11-27"
+        },
+        {
+          "label": "Starter labels captured",
+          "url": "https://coolcode.ca/maplelabel/labelcompare/data/examples.json",
+          "path": [
+            "capturedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "label examples",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-18 03:09 UTC",
+          "count": 4
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Try Same plant? to compare two inspection marks from meat packaging. Try 361 and 430 together, then check two matching numbers. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available. Check food authenticity in Food Lab Ledger. Explore targeted testing by product. The results describe the tested samples and do not identify the products in this directory."
+      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Try Same plant? to compare two inspection marks from meat packaging. Try 361 and 430 together, then check two matching numbers. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available. Check food authenticity in Food Lab Ledger. Explore targeted testing by product. The results describe the tested samples and do not identify the products in this directory. Use Label Compare to compare nutrients and ingredients by barcode. A barcode prefix alone cannot establish where a product was made."
     },
     "use_cases": [
       {
@@ -22441,6 +22416,10 @@
       {
         "path": "same-plant/",
         "title": "Do two meat packages identify the same establishment?"
+      },
+      {
+        "title": "Compare nutrition and ingredients by barcode",
+        "path": "labelcompare/"
       }
     ]
   },
@@ -23804,7 +23783,7 @@
   {
     "id": "subscriptionaudit",
     "title": "Subscription Audit",
-    "description": "Add recurring bills to see your monthly and annual costs. Compare a cable bundle with seasonal streaming, or check payment fees.",
+    "description": "Compare recurring bills, payment fees and streaming costs. Try a first paycheque challenge to see how one bill changes a budget.",
     "category": "money",
     "tags": [
       "subscriptions",
@@ -23830,7 +23809,19 @@
       "Canada",
       "cable",
       "streaming calendar",
-      "bundle prices"
+      "bundle prices",
+      "Money Playground",
+      "budget simulator",
+      "first job",
+      "first paycheque",
+      "cash flow",
+      "financial literacy",
+      "monthly bills",
+      "compound interest",
+      "savings",
+      "inflation",
+      "purchasing power",
+      "classroom"
     ],
     "icon": "wallet",
     "url": "/subscriptionaudit/",
@@ -23839,7 +23830,7 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Calculations use the invoice amounts, billing frequencies, fees, usage and payment time you enter."
+      "detail": "Your bills, payment terms and usage stay in your browser. Money Playground uses fictional paycheques and costs."
     },
     "result_directory": {
       "path": "examples/",
@@ -23848,7 +23839,7 @@
     "task_label": "Calculate Subscription Costs and Cost per Use",
     "sync_manifest": true,
     "readme": {
-      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually. Choose a monthly TV bill under Cable or streaming to see two years of budget totals, including one-time switching costs."
+      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually. Choose a monthly TV bill under Cable or streaming to see two years of budget totals, including one-time switching costs. In Money Playground, try trimming $24 from a fictional monthly subscription bill to cover a bike repair in May."
     },
     "use_cases": [
       {
@@ -23858,6 +23849,10 @@
       {
         "title": "Compare Cable and Streaming Costs by Month",
         "path": "cordcutbench/"
+      },
+      {
+        "title": "Try the first paycheque challenge",
+        "path": "moneyplayground/"
       }
     ]
   },
@@ -32034,7 +32029,7 @@
   {
     "id": "clockchanges",
     "title": "Clock Changes",
-    "description": "Watch clocks jump, repeat an hour or skip a date. Compare local time in three places at the same instant.",
+    "description": "Replay clock changes, compare local times in three places or fix shifted events and duplicates in a calendar file.",
     "category": "places",
     "tags": [
       "time zones",
@@ -32043,7 +32038,23 @@
       "Yukon",
       "UTC",
       "date line",
-      "clocks"
+      "clocks",
+      "Calendar Repair",
+      "calendar",
+      "ICS",
+      "iCalendar",
+      "iCal",
+      "VEVENT",
+      "duplicate events",
+      "time shift",
+      "floating time",
+      "recurring events",
+      "Outlook",
+      "Google Calendar",
+      "Apple Calendar",
+      "import",
+      "repair",
+      "offline"
     ],
     "icon": "history",
     "url": "/clockchanges/",
@@ -32052,10 +32063,10 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "IANA time zone rules reconstruct clock changes. Earlier records can be incomplete and future rules can change."
+      "detail": "IANA time zone rules reconstruct clock changes. Early records can be incomplete and future rules can change. Calendar files stay in your tab."
     },
     "readme": {
-      "note": "Start in St. John’s on October 30, 1988. Press Replay jump and watch Sunday turn back into Saturday. Check the suggested local time to see both matching UTC instants. Try Samoa to find a missing Friday. Choose another zone and year to see every transition in that year."
+      "note": "Start in St. John’s on October 30, 1988. Press Replay jump and watch Sunday turn back into Saturday. Check the suggested local time to see both matching UTC instants. Try Samoa to find a missing Friday. Choose another zone and year to see every transition in that year. If an imported event looks wrong, open Calendar Repair. Try assigning America/Halifax to Film club in the example and check the UTC preview."
     },
     "task_label": "Replay a clock change or check a missing local time",
     "sync_manifest": true,
@@ -32063,7 +32074,13 @@
       "title": "Civil time transitions and city shortcuts",
       "file": "zones.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Find duplicate or shifted calendar events",
+        "path": "calendarrepair/"
+      }
+    ]
   },
   {
     "id": "eclipseatlas",
@@ -33475,44 +33492,6 @@
     }
   },
   {
-    "id": "calendarrepair",
-    "title": "Calendar Repair",
-    "description": "Find duplicate events, correct shifted times and download a repaired ICS calendar with a change report. Your file stays in this tab.",
-    "category": "media",
-    "tags": [
-      "calendar",
-      "ICS",
-      "iCalendar",
-      "iCal",
-      "VEVENT",
-      "duplicate events",
-      "time zones",
-      "time shift",
-      "floating time",
-      "recurring events",
-      "Outlook",
-      "Google Calendar",
-      "Apple Calendar",
-      "import",
-      "repair",
-      "offline"
-    ],
-    "icon": "calendar-days",
-    "url": "/calendarrepair/",
-    "source": "https://github.com/jsdyer/calendarrepair",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "The browser compares events in your ICS file and applies only the repairs you choose."
-    },
-    "sync_manifest": true,
-    "task_label": "Repair Duplicate Calendar Events and Shifted ICS Times",
-    "readme": {
-      "note": "Try the Harbour walk example. Remove the second copy, then give Film club a Halifax time zone. A 19:30 start on January 14 becomes 23:30 UTC. Review the new start and end before saving a separate calendar and change report. All-day dates and recurring series keep their original times."
-    }
-  },
-  {
     "id": "returnledger",
     "title": "Return Ledger",
     "description": "Compare a price drop with your receipt, track returns, refunds and warranties, and export calendar reminders.",
@@ -34642,40 +34621,6 @@
     ]
   },
   {
-    "id": "moneyplayground",
-    "title": "Money Playground",
-    "description": "Try a fictional first paycheque. Change one monthly bill and see whether you can cover a surprise expense.",
-    "category": "money",
-    "tags": [
-      "budget simulator",
-      "first job",
-      "first paycheque",
-      "cash flow",
-      "financial literacy",
-      "monthly bills",
-      "subscriptions",
-      "compound interest",
-      "savings",
-      "inflation",
-      "purchasing power",
-      "classroom"
-    ],
-    "icon": "wallet",
-    "url": "/moneyplayground/",
-    "source": "https://github.com/jsdyer/moneyplayground",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Fictional budgets and adjustable assumptions power both experiments in your browser."
-    },
-    "sync_manifest": true,
-    "task_label": "Try a First Paycheque and Find the First Short Month",
-    "readme": {
-      "note": "Start with the bike repair. The year ends with $160 but May comes up $120 short. Lower subscriptions from $100 to $76 a month and check May again. Then try depositing the $24 difference each month and compare the result with its purchasing power."
-    }
-  },
-  {
     "id": "cardchronicle",
     "title": "Card Chronicle",
     "description": "Find the Magic sets from the year you started playing. Compare release calendars and set sizes across two years.",
@@ -34786,38 +34731,6 @@
         "title": "Will I make it to the gate at a Canadian airport?"
       }
     ]
-  },
-  {
-    "id": "tickercheck",
-    "title": "Ticker Check",
-    "description": "Compare Canadian and US ticker symbols by market and share class. Look up a symbol with OpenFIGI and see which identifiers change across listings.",
-    "category": "money",
-    "tags": [
-      "stocks",
-      "FIGI",
-      "OpenFIGI",
-      "tickers",
-      "share class",
-      "symbols",
-      "exchange",
-      "Canadian equities",
-      "cross-listed",
-      "CDR"
-    ],
-    "icon": "chart-candlestick",
-    "url": "/tickercheck/",
-    "source": "https://github.com/jsdyer/tickercheck",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Selected dated OpenFIGI records and on-demand identifier lookups."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare Stock Tickers and Share Classes",
-    "readme": {
-      "note": "Compare the Canadian and US records for RY. They have different composite identifiers and the same share class. Try IBM to see a Canadian depositary receipt and a US common share. BCE shows two companies sharing a ticker. Select another pair or request a new symbol using OpenFIGI exchange and currency filters."
-    }
   },
   {
     "id": "federalcompetitions",

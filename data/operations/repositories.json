@@ -801,12 +801,6 @@
     ]
   },
   {
-    "repo": "jsdyer/calendarrepair",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/campcalendar",
     "branch": "main",
     "workflows": [
@@ -3231,12 +3225,6 @@
     ]
   },
   {
-    "repo": "jsdyer/labelcompare",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/lakeprofiles",
     "branch": "main",
     "workflows": [
@@ -3880,12 +3868,6 @@
   },
   {
     "repo": "jsdyer/missionmedia",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/moneyplayground",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -6336,12 +6318,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/tickercheck",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/tide-and-dark",
     "branch": "main",
     "workflows": [
@@ -6428,12 +6404,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/trackerxray",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tradelicence",

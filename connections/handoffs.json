@@ -655,7 +655,7 @@
     "label": "A local calendar file",
     "question": "Will my return deadline land on the right day?",
     "from": "/returnledger/",
-    "to": "/calendarrepair/",
+    "to": "/clockchanges/calendarrepair/",
     "action": "Export the example deadlines from Return Ledger as an ICS calendar. Open that file in Calendar Repair and check the date for the trail shoes. The deadline is an all-day event. The file stays on your device and you choose when to open it.",
     "example": "Inspect the calendar file",
     "topics": "return policy refund purchase warranty dates calendar ICS all-day events local file"

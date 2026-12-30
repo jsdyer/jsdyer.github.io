@@ -231,7 +231,7 @@ const lookupChecks = [
     expected:'Expected a transit feed header dated within 30 minutes', valid:transitHeader,
   },
   {
-    id:'food-label', tool:'labelcompare', name:'Label Compare · Open Food Facts',
+    id:'food-label', tool:'maplelabel', name:'Maple Label · Label Compare · Open Food Facts',
     url:'https://world.openfoodfacts.org/api/v3/product/069000019832?fields=code,product_name,product_name_en,nutriments&lc=en&cc=ca',
     expected:'Expected the sample barcode, product name and nutrition data',
     valid:({code, product:p}) => /^0*69000019832$/.test(code) && present(p?.product_name_en || p?.product_name) &&

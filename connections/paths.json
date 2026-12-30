@@ -52,7 +52,6 @@
   ],
   "Understand your browser’s privacy": [
     "browserreceipt",
-    "trackerxray",
     "headerautopsy",
     "ipsnapshot"
   ],
@@ -136,7 +135,6 @@
   ],
   "Inspect a service you run": [
     "headerautopsy",
-    "trackerxray",
     "logbook",
     "fedifootprint"
   ],
@@ -850,12 +848,11 @@
   "Compare package sizes and recipe costs": [
     "basketmath",
     "priceatlas",
-    "labelcompare",
+    "maplelabel",
     "recipemath"
   ],
   "Check a food product": [
     "maplelabel",
-    "labelcompare",
     "foodlabledger",
     "recallradar"
   ],
@@ -957,7 +954,6 @@
   ],
   "Explore markets and company finances": [
     "filingdelta",
-    "tickercheck",
     "marketshadows",
     "mergerdiary",
     "insolvencyatlas"
@@ -1032,10 +1028,9 @@
     "measuredhere"
   ],
   "Check calendar dates before importing": [
-    "calendarrepair",
+    "clockchanges",
     "returnledger",
-    "eventradar",
-    "clockchanges"
+    "eventradar"
   ],
   "Keep track of purchases and renewals": [
     "returnledger",
@@ -1200,7 +1195,6 @@
     "screenradar"
   ],
   "Make a first paycheque last through the year": [
-    "moneyplayground",
     "subscriptionaudit",
     "internetbills",
     "inflation-basket"

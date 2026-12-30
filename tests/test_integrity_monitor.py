@@ -159,6 +159,16 @@ class Hourly(unittest.TestCase):
         self.assertFalse(warning)
         self.assertTrue(check_catalogue([a], [a,b])[1])
 
+    def test_maple_label_keeps_the_starter_label_baseline(self):
+        from import_checks import import_rule
+        old = dict(url='https://coolcode.ca/labelcompare/data/examples.json',
+                   path=['capturedAt'], precision='minute',
+                   count_at=dict(path=['records'], measure='length', unit='label examples'))
+        current = dict(old, url='https://coolcode.ca/maplelabel/labelcompare/data/examples.json')
+        self.assertEqual(identity('labelcompare', old), identity('maplelabel', current))
+        self.assertIsNotNone(import_rule('maplelabel', current['url']))
+        self.assertNotEqual(identity('maplelabel', current), identity('maplelabel', dict(current, count_at={})))
+
     def test_relocated_files_keep_previous_readings_and_check_the_new_url(self):
         for host, section, name, field in (
                 ('parkvisits', 'parkencounters', 'series.json', 'checked'),

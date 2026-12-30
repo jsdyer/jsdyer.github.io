@@ -35,7 +35,7 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 | Mobility | `SWISS_GTFS_RT_TOKEN` | Transit Receipt trip update summary | `/swiss` |
 | Mobility | `DB_CLIENT_ID` and `DB_CLIENT_SECRET` | Transit Receipt station lifts and escalators | `/facilities?station=1071` |
 | Mobility | `SCHIPHOL_CLIENT_ID` and `SCHIPHOL_CLIENT_SECRET` | Gate Clock trip or pickup | `/schiphol?flight=KL1001&date=YYYY-MM-DD` with an Amsterdam calendar date |
-| Reference | `OPENFIGI_API_KEY` | Ticker Check, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
+| Reference | `OPENFIGI_API_KEY` | Ticker Check in Market Shadows, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
 | Reference | `ONET_API_KEY` | Skill Overlap in Job Ad Compare, once the CoolCode URL is registered | `/skills?code=15-1254.00` |
 | Reference | `RETROACHIEVEMENTS_API_KEY` | Achievement Atlas in Arcade Chronicle, use a Web API key | `/achievements?console=1` |
 

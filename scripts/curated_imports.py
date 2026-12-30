@@ -272,7 +272,7 @@ CHECKS = {
     'arttimeline/data/collection.json': ('provider and object IDs and artwork dates', art),
     'arttimeline/data/mac.json': ('museum object IDs and artwork dates', art),
     'arttimeline/data/colours.json': ('public domain status, object IDs and colour ranges', colours),
-    'labelcompare/data/examples.json': ('product barcodes against requested and returned codes', labels),
+    'maplelabel/labelcompare/data/examples.json': ('product barcodes against requested and returned codes', labels),
     'disclosureatlas/data/edition.json': ('featured case, related cases and supporting references', disclosure),
     'ghostlinks/cases.json': ('archive dates, original addresses and redirect chains', replays),
     'streamatlas/data/stations.json': ('radio queries, limits and unique station IDs', streams),

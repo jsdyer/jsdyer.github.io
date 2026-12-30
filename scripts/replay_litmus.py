@@ -1331,7 +1331,7 @@ def returnledger(page, expect):
     dates = re.findall(rb"^DTSTART;VALUE=DATE:([0-9]{8})\r?$", data, re.MULTILINE)
     assert len(set(dates)) == 3 and data.count(b"BEGIN:VEVENT") == 3
     assert b"Trail shoes" in data and b"Alder Sporting Goods" not in data
-    page.goto("https://coolcode.ca/calendarrepair/", wait_until="domcontentloaded")
+    page.goto("https://coolcode.ca/clockchanges/calendarrepair/", wait_until="domcontentloaded")
     page.set_input_files("#file", {"name": "deadlines.ics", "mimeType": "text/calendar", "buffer": data})
     cards = page.locator("#events .grid")
     expect(cards).to_have_count(3)

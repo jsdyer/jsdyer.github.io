@@ -3,10 +3,10 @@
   "checked_at": "2026-12-28T11:15:41+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 481,
+  "catalogue_tools": 476,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 472,
+  "listed_source_repositories": 467,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -623,6 +623,12 @@
       "reviewed_at": "2026-12-28"
     },
     {
+      "repo": "calendarrepair",
+      "status": "merged",
+      "reason": "Published by clockchanges under /clockchanges/calendarrepair/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "repo": "cameracabinet",
       "status": "merged",
       "reason": "Published by photolab under /photolab/cameracabinet/. Retain the original repository and measurement history.",
@@ -791,6 +797,12 @@
       "reviewed_at": "2026-12-28"
     },
     {
+      "repo": "labelcompare",
+      "status": "merged",
+      "reason": "Published by maplelabel under /maplelabel/labelcompare/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "repo": "labnextdoor",
       "status": "merged",
       "reason": "Published by sciencearcade under /sciencearcade/labnextdoor/. Retain the original repository and measurement history.",
@@ -831,6 +843,12 @@
       "status": "merged",
       "reason": "Published by collectorcatalogue under /collectorcatalogue/mintmarks/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-29"
+    },
+    {
+      "repo": "moneyplayground",
+      "status": "merged",
+      "reason": "Published by subscriptionaudit under /subscriptionaudit/moneyplayground/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "repo": "nethush-com",
@@ -995,6 +1013,12 @@
       "reviewed_at": "2026-12-30"
     },
     {
+      "repo": "tickercheck",
+      "status": "merged",
+      "reason": "Published by marketshadows under /marketshadows/tickercheck/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "repo": "tidedial",
       "status": "merged",
       "reason": "Published by tide-and-dark under /tide-and-dark/tidedial/. Retain the original repository and measurement history.",
@@ -1011,6 +1035,12 @@
       "status": "merged",
       "reason": "Published by mapeditions under /mapeditions/torontofireplates/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-26"
+    },
+    {
+      "repo": "trackerxray",
+      "status": "merged",
+      "reason": "Published by headerautopsy under /headerautopsy/trackerxray/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "repo": "unreleased",

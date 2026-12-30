@@ -31,11 +31,12 @@
         "preview": "sliptoline"
       },
       {
-        "tool": "moneyplayground",
+        "tool": "subscriptionaudit",
         "label": "Could you finish the year with money and still come up short in May?",
         "help": "Run the bike repair example. Check the balance in May and December. Lower the monthly bill by $24 and see how much of the repair you can cover by May.",
         "selection": "?scene=bike",
-        "fact": "compare-bike"
+        "fact": "compare-bike",
+        "example": "moneyplayground/"
       },
       {
         "tool": "accountcheck",
@@ -1406,9 +1407,10 @@
         "help": "Browse dated notices, then follow the official record to check the affected model or lot and the action the issuer recommends."
       },
       {
-        "tool": "labelcompare",
+        "tool": "maplelabel",
         "label": "How do two food labels compare?",
-        "help": "Enter two barcodes to compare the listed ingredients, allergens and serving sizes."
+        "help": "Enter two barcodes to compare the listed ingredients, allergens and serving sizes.",
+        "example": "labelcompare/"
       },
       {
         "tool": "priceatlas",
@@ -2256,10 +2258,11 @@
         "fact": "compare-render"
       },
       {
-        "tool": "calendarrepair",
+        "tool": "clockchanges",
         "label": "Why does a calendar show the same walk twice?",
         "help": "In the Halifax weekend example, remove the duplicate Harbour walk. Choose Fix time for Film club and select Halifax. Check that the January screening at 19:30 now starts at 23:30 UTC before exporting the corrected calendar.",
-        "preview": "calendarrepair"
+        "preview": "calendarrepair",
+        "example": "calendarrepair/"
       },
       {
         "tool": "distropilot",
@@ -5103,11 +5106,12 @@
         "preview": "bankfamily"
       },
       {
-        "tool": "tickercheck",
+        "tool": "marketshadows",
         "label": "Do two listings with the same ticker represent the same shares?",
         "help": "Compare the Canadian and US entries for IBM. Look at the instrument type and share class identifiers. Switch to RY for a different result.",
         "preview": "tickercheck",
-        "selection": "#example=IBM"
+        "selection": "#example=IBM",
+        "example": "tickercheck/"
       },
       {
         "tool": "mergerdiary",
@@ -5447,10 +5451,11 @@
         "preview": "ipsnapshot"
       },
       {
-        "tool": "trackerxray",
+        "tool": "headerautopsy",
         "label": "How many requests did this page make?",
         "help": "Choose Inspect this page’s load to start without a file. Select a host to filter the request list. The bar measures request count, while the size figure reports recorded response bytes.",
-        "preview": "trackerxray"
+        "preview": "trackerxray",
+        "example": "trackerxray/"
       },
       {
         "tool": "packetpocket",

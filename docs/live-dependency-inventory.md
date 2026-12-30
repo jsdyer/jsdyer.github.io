@@ -102,7 +102,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | jobadcompare | - | O*NET via Reference Worker | Saved Job Bank aggregates and local ad parsing. Skill Overlap — Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
-| labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
 | mapeditions | - | OCUL Scholars Portal | Browse the saved index and local comparisons. Additional Ontario topographic scans and original sheets come from the collection. |
@@ -110,7 +109,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
-| marketshadows | - | - | The fixed Robintrack replay loads daily counts from this site. Visitor-supplied CIRO reports stay in the browser. |
+| maplelabel | labelcompare | Open Food Facts | Label Compare checks barcodes on demand. Its optional NutriGraphAPI request uses the existing Worker route. The dated starter labels are refreshed by hand, separately from monthly product checks. |
+| marketshadows | - | OpenFIGI via Reference Worker | The fixed Robintrack replay loads daily counts from this site. Visitor-supplied CIRO reports stay in the browser. Ticker Check uses saved cross-listings or an optional ticker lookup. |
 | marketweekend | - | - | Market hours and closures use saved calendars. Vendor comparisons use archived Meadow Trove fees. Filtering and sales calculations stay in the browser. |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
@@ -118,7 +118,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | meetbytime | - | - | Daily Halifax Transit GTFS snapshot. Both itineraries are calculated locally. |
 | midwayatlas | - | - | The planner uses a saved park directory and visitor-entered prices. Operators publish dates and admission rules. |
 | missionmedia | - | NASA | Media search |
-| moneyplayground | - | - | Uses fictional paycheques and adjustable bills to calculate a monthly balance in the browser. |
 | movebench | - | - | Published spending tables |
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
@@ -176,11 +175,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | sliptoline | - | - | Saved 2025 directions with links to CRA instructions and benefit calendars. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
 | streamatlas | - | Radio Browser | Station search |
-| subscriptionaudit | - | - | Subscription lists and TV bundle previews stay in the browser, including switching costs. |
+| subscriptionaudit | - | - | Subscription lists and TV bundle previews stay in the browser, including switching costs. Money Playground uses a separate fictional budget. |
 | sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Utility rates, archived BC Hydro bills and rate blocks, historical fridge scales and the shared appliance catalogue with a dated fallback sample. Green Button files, household inputs, Heat Bench fuel comparisons and EV schedules stay in the browser. |
-| tickercheck | - | - | Compare saved cross-listings locally or look up a ticker with OpenFIGI. Identifiers describe securities, not market prices. |
 | tide-and-dark | - | Environment and Climate Change Canada, CHS water levels | Optional weather. Tide Dial includes two local plans. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |

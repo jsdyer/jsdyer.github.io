@@ -165,7 +165,7 @@
     ]
   },
   {
-    "href": "/tickercheck/#example=IBM",
+    "href": "/marketshadows/tickercheck/#example=IBM",
     "title": "Do two listings with the same ticker represent the same shares?",
     "aliases": [
       "OpenFIGI",
@@ -5117,7 +5117,7 @@
     ]
   },
   {
-    "href": "/calendarrepair/",
+    "href": "/clockchanges/calendarrepair/",
     "title": "Find a repeated walk in a calendar file",
     "aliases": [
       "duplicate calendar event",
@@ -5213,7 +5213,7 @@
     ]
   },
   {
-    "href": "/moneyplayground/?scene=bike",
+    "href": "/subscriptionaudit/moneyplayground/?scene=bike",
     "title": "Test a bike repair against May’s bank balance",
     "aliases": [
       "cash shortfall in May",
@@ -9271,6 +9271,29 @@
       "elk camera quiz",
       "Buffalo crossing",
       "Banff elk"
+    ]
+  },
+  {
+    "href": "/headerautopsy/trackerxray/",
+    "title": "Tracker X-Ray · Inspect a network waterfall or compare HAR files",
+    "aliases": [
+      "Tracker X-Ray",
+      "HAR viewer",
+      "HAR comparison",
+      "waterfall",
+      "network request timing"
+    ]
+  },
+  {
+    "href": "/maplelabel/labelcompare/",
+    "title": "Label Compare · Compare two foods by barcode",
+    "aliases": [
+      "Label Compare",
+      "GTIN",
+      "Open Food Facts",
+      "food nutrition",
+      "compare ingredients",
+      "NutriGraphAPI"
     ]
   }
 ]
