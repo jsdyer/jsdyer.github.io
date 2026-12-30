@@ -1226,8 +1226,8 @@
       {
         "tool": "routemirror",
         "label": "Which bus had the biggest crowding difference in both peaks?",
-        "help": "Compare fall 2025 weekdays on Route 555. Change the day to Saturday and check how much the two gaps shrink.",
-        "selection": "?view=days&route=555&year=2025&season=Fall&day=Weekday#days",
+        "help": "Compare fall 2025 weekdays on Route 555. Check the Saturday column to see how much the two gaps shrink.",
+        "selection": "?view=days&route=555&year=2025&season=Fall&day=Sat#days",
         "field_note": {
           "slug": "route-555-crowded-direction",
           "label": "Only one bus route cleared a 50-point gap in both directions"
