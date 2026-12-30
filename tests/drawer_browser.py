@@ -84,6 +84,21 @@ def check_drawer(browser):
                     'questions': dict(began=end.isoformat(), rows=[
                         dict(tool='businessbench', target='businesssurvival', shown=8, followed=2)])
                 })
+            elif url.path == '/admin/growth-tools':
+                query = parse_qs(url.query)
+                days = int(query['days'][0])
+                assert query['through'] == ['2026-12-29'] and days in (2, 4)
+                series = []
+                for d in range(30-days, 30):
+                    def item(tool, kept, held, covered, actions):
+                        return dict(tool=tool, opens=kept+held, kept=kept, held=held, actionOpens=covered,
+                                    keptActions=actions if d >= 28 else None)
+                    series.append(dict(day=f'2026-12-{d}', rule='revised', actionComplete=d >= 28, tools=[
+                        item('nightfinder', d-12, d, d-12, 1),
+                        item('observatoryatlas', d-25, 0, d-25, 1),
+                        item('atip', 37-d, 0, 37-d, 0)]))
+                route.fulfill(headers=headers, json={'days': days, 'from': series[0]['day'],
+                              'through': '2026-12-29', 'rows': series})
             elif url.path in ('/admin/growth', '/admin/search-referrals'):
                 daily.append(url.path)
                 assert parse_qs(url.query) == {'days': ['7']}
@@ -304,6 +319,22 @@ def check_drawer(browser):
         page.click('#dd-growth')
         growth = page.locator('#dd-growth-report')
         expect(growth.locator('.gr-answer')).to_contain_text('53 → 57')
+        tools = growth.locator('.gt-panel')
+        expect(tools.locator('.gt-summary')).to_contain_text('53 → 57 opens (+4)')
+        expect(tools.locator('.gt-summary')).to_contain_text('First meaningful actions — → 4')
+        tools.get_by_label('Find a tool or section').fill('Observatory Atlas')
+        expect(tools.locator('.gt-list details')).to_have_count(1)
+        tools.locator('.gt-list summary').click()
+        expect(tools.locator('.gt-links')).to_contain_text('Observatory Atlas · 3 → 7 opens')
+        expect(tools.locator('.gt-links a').last).to_have_attribute('href', '/nightfinder/observatoryatlas/')
+        for width in (320, 390, 1280):
+            page.set_viewport_size(dict(width=width, height=820))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.set_viewport_size(dict(width=360, height=800))
+        tools.get_by_role('button', name='Compare the last two days').click()
+        expect(tools.locator('.gt-summary')).to_contain_text('First meaningful actions 2 → 2')
+        tools.get_by_label('Rank by').select_option('loss')
+        expect(tools.locator('.gt-list summary').first).to_contain_text('ATIP')
         growth.get_by_role('button', name='Action IPs').click()
         expect(growth.locator('.gr-readout')).to_contain_text('≈4 (partial)')
         growth.get_by_role('slider').press('ArrowRight')
@@ -321,6 +352,7 @@ def check_drawer(browser):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.evaluate("location.hash='#growth'")
         expect(page.locator('#growth-report .gr-answer')).to_contain_text('53 → 57')
+        expect(page.locator('#growth-report .gt-summary')).to_contain_text('53 → 57 opens (+4)')
         page.evaluate("location.hash='#search-referrals'")
         expect(page.locator('#search-referrals-report .gr-answer')).to_contain_text('4 opens · 1 Web click')
         assert daily == ['/admin/growth', '/admin/search-referrals'] * 2

@@ -1,6 +1,9 @@
 // The two owner views share definitions, daily charts and coverage rules.
 // Keep their periods independent of the pageview filter and the ranking window.
 import {growthDays,searchDays,recentGrowth,incomplete,matchingGoogle,engines} from './growth-model.mjs';
+import {comparisonDates,growthTools,rankedGrowth} from './growth-tools.mjs';
+import {sum} from './traffic-sections.mjs';
+import {catalogueLink} from './tool-link.mjs';
 import {loadSearchHistory} from './search-console.mjs';
 import {actionExplanation,actionCoverage,burstScope} from './action-reach.mjs';
 
@@ -237,7 +240,203 @@ function renderSearch(parent,model,metric,state){
     el('p','DuckDuckGo and Bing use their own browser referral counts. Google Web clicks apply only to the Google view. The main traffic filter has no effect here.')));
 }
 
-function reportPanel(parent,session,request,kind,drawer){
+const signed=n=>(n>0?'+':'')+fmt(n);
+const pair=(a,b)=>fmt(a)+' → '+fmt(b);
+const fullRange=p=>p.start===p.end?p.start:p.start+' to '+p.end;
+
+function growthSummary(root,model){
+  const {all,rows,gain,loss,fresh,lost,both,periods}=model;
+  const {before,after,change}=all;
+  const summary=el('div',null,'gt-summary');
+  const breadth=key=>rows.filter(r=>r[key].kept>0).length;
+  summary.append(el('strong',pair(before.kept,after.kept)+' opens ('+signed(change)+')'),
+    el('span',pair(breadth('before'),breadth('after'))+' active tools · '+fmt(gain.length)+' gained · '+fmt(loss.length)+' lost opens'));
+  const compare=periods.every(p=>p.measured);
+  if(compare){
+    summary.append(el('span','First meaningful actions '+pair(before.keptActions,after.keptActions)));
+  }else{
+    summary.append(el('span','First meaningful actions '+pair(before.keptActions,after.keptActions)+
+      ' · A period with incomplete tracking dates has no action total.'));
+  }
+  root.append(summary);
+  const counts=(min,max)=>['before','after'].map(key=>rows.filter(r=>r[key].kept>=min && r[key].kept<=max).length);
+  const activity=table('Number of tools by opens outside bursts',['Opens per tool','Earlier','Later'],[
+    ['1',...counts(1,1)],['2–3',...counts(2,3)],['4–9',...counts(4,9)],['10+',...counts(10,Infinity)]
+  ]);
+  const contribution=table('Where the change came from',['Tools active','Tools','Net opens'],
+    [['Later only',fresh],['Earlier only',lost],['Both periods',both]]
+      .map(([label,group])=>[label,fmt(group.length),signed(sum(group,'change'))]));
+  const detail=disclosure('How widely did traffic spread?',
+    el('p',units(gain.length,'tools')+' added '+fmt(sum(gain,'change'))+' opens. '+units(loss.length,'tools')+
+      ' lost '+fmt(-sum(loss,'change'))+'. Of the '+fmt(fresh.length)+' tools active only in the later period, '+
+      fmt(fresh.filter(r=>r.after.kept===1).length)+' had just one open.'),
+    contribution,activity);
+  const coverage=p=>fmt(p.actionOpens)+' of '+fmt(p.opens);
+  detail.append(el('p','Action tracking covered '+coverage(before)+' earlier opens and '+coverage(after)+
+    ' later opens, before burst exclusions. Read-only pages can lack controls. Actions use the time of the action, which may be on a later date.'));
+  root.append(detail);
+}
+
+function toolDetails(item,row,model){
+  const link=el('div',null,'gt-links');
+  link.append(catalogueLink(model.catalogById.get(row.id),row.title));
+  if(row.sections){
+    for(const section of row.sections){
+      if(!section.row)continue;
+      const line=el('div');
+      const {before,after}=section.row;
+      line.append(section.id===row.id?section.name:catalogueLink({...model.catalogById.get(section.id),title:section.name},section.name),
+        ' · '+pair(before.kept,after.kept)+' opens · '+pair(before.keptActions,after.keptActions)+' actions');
+      link.append(line);
+    }
+  }
+  const details=table('Daily counts · '+row.title+' · UTC',
+    ['Day','Filtered opens','Set aside','Outside bursts',['Covered','Opens with action tracking before setting bursts aside'],
+      ['Actions','First meaningful actions outside suspicious bursts']],
+    row.daily.map((r,i)=>[model.days[i],...[r.opens,r.held,r.kept,r.actionOpens,r.keptActions].map(fmt)]));
+  item.append(link,details);
+}
+
+function growthRanking(root,model){
+  const controls=el('div',null,'gt-filters');
+  const search=el('label','Find a tool or section'),query=el('input');
+  query.type='search';
+  query.autocomplete='off';
+  search.append(query);
+  const filter=select('Show',[
+    ['all','All recorded tools'],['gain','Gained opens'],['loss','Lost opens'],['fresh','Later only'],
+    ['lost','Earlier only'],['both','Active in both'],['actions','Later actions'],['repeat','Actions in both']
+  ]);
+  const sort=select('Rank by',[
+    ['gain','Largest gain'],['loss','Largest drop'],['opens','Later opens'],['actions','Later actions'],['name','Tool name']
+  ]);
+  const scope=el('p',null,'gr-note'),list=el('div',null,'gt-list');
+  scope.setAttribute('role','status');
+  list.tabIndex=0;
+  list.setAttribute('role','region');
+  list.setAttribute('aria-label','Growth by tool results');
+  const clear=button('Reset',()=>{
+    query.value='';
+    filter.pick.value='all';
+    sort.pick.value='gain';
+    draw();
+  });
+  controls.append(search,filter.field,sort.field,clear);
+  const max=Math.max(1,...model.rows.map(r=>Math.abs(r.change)));
+  function draw(){
+    const rows=rankedGrowth(model.rows,query.value,filter.pick.value,sort.pick.value);
+    scope.textContent=rows.length?
+      units(rows.length,'tools')+' · '+pair(sum(rows.map(r=>r.before),'kept'),sum(rows.map(r=>r.after),'kept'))+
+      ' opens ('+signed(sum(rows,'change'))+') · Expand a tool for daily and section counts.':
+      'No tools match these filters.';
+    list.hidden=!rows.length;
+    list.replaceChildren();
+    const heading=el('div',null,'gt-head');
+    for(const label of ['Tool','Opens','Change','First actions'])heading.append(el('span',label));
+    list.append(heading);
+    for(const row of rows){
+      const item=el('details'),head=el('summary');
+      const diff=el('span',null,'gt-diff');
+      const stripe=el('i');
+      stripe.style.width=100*Math.abs(row.change)/max+'%';
+      if(row.change<0)diff.classList.add('gt-loss');
+      diff.append(stripe,el('b',signed(row.change)));
+      const opens=el('span',pair(row.before.kept,row.after.kept));
+      const actions=el('span',pair(row.before.keptActions,row.after.keptActions));
+      opens.prepend(el('small','Opens '));
+      actions.prepend(el('small','First actions '));
+      head.append(el('span',row.title),opens,diff,actions);
+      item.append(head);
+      item.ontoggle=()=>{
+        if(item.open && item.childElementCount===1)toolDetails(item,row,model);
+      };
+      list.append(item);
+    }
+    list.scrollTop=0;
+  }
+  query.oninput=filter.pick.onchange=sort.pick.onchange=draw;
+  root.append(controls,scope,list);
+  draw();
+}
+
+// Use an independent request so a missing tool archive cannot hide the main
+// chart. A custom comparison may reach dates outside the chart's visible range.
+function growthBreakdown(root,session,request,catalog,drawer){
+  const controls=el('form',null,'gr-controls');
+  const duration=el('label','Days per period'),size=el('input');
+  Object.assign(size,{type:'number',min:'1',max:'365',step:'1',required:true});
+  duration.append(size);
+  const end=el('label','Last complete day · UTC'),date=el('input');
+  Object.assign(date,{type:'date',min:'2026-01-01',required:true});
+  end.append(date);
+  const compare=el('button','Compare');
+  compare.type='submit';
+  const reset=button('Use chart dates',()=>apply(defaults));
+  controls.append(duration,end,compare,reset);
+  const status=el('p',null,'gr-note'),body=el('div');
+  status.setAttribute('role','status');
+  root.append(el(drawer?'h5':'h4','Growth by tool'),controls,status,body);
+  let serial=0,defaults;
+  function clear(){
+    serial++;
+    body.replaceChildren();
+    compare.disabled=false;
+    status.textContent='';
+  }
+  controls.oninput=()=>{
+    clear();
+    status.textContent='Choose Compare to load these dates.';
+  };
+  function apply(query){
+    size.value=String(query.days/2);
+    date.value=query.through;
+    controls.requestSubmit();
+  }
+  controls.onsubmit=async e=>{
+    e.preventDefault();
+    clear();
+    const id=serial,query={days:2*size.valueAsNumber,through:date.value};
+    status.textContent='Reading saved tool counts…';
+    compare.disabled=true;
+    try{
+      const packet=await request('/admin/growth-tools?'+new URLSearchParams(query),session);
+      if(session.signal.aborted || serial!==id)return;
+      const model=growthTools(packet,query,catalog);
+      if(model.missing){
+        status.textContent=units(model.missing,'days')+' missing from the tool archive. Try a different end date or a shorter period.';
+        return;
+      }
+      status.textContent=model.periods.map(fullRange).join(' vs ')+' · UTC · Opens and first actions outside bursts.';
+      if(model.mixed)body.append(el('strong','The burst rule changed in these dates. Compare cautiously or select dates with one rule.'));
+      growthSummary(body,model);
+      if(query.days>2)body.append(button('Compare the last two days',()=>apply({days:2,through:query.through})));
+      body.append(el('p','Sections count under their current tool. Earlier → later. A dash means unavailable. A zero means measured with no events.','gr-note'));
+      growthRanking(body,model);
+    }catch(error){
+      if(session.signal.aborted || serial!==id)return;
+      if([401,403].includes(error.status))return session.lock();
+      body.replaceChildren();
+      status.textContent='Could not read the tool breakdown. Check the dates and try Compare again.';
+    }finally{
+      if(serial===id)compare.disabled=false;
+    }
+  };
+  return rows=>{
+    clear();
+    root.hidden=!rows;
+    if(!rows)return;
+    defaults=comparisonDates(rows);
+    reset.disabled=!defaults;
+    if(defaults)apply(defaults);
+    else{
+      size.value='1';
+      date.value=rows.findLast(r=>!r.current)?.day??'';
+      status.textContent='No consecutive complete days with one burst rule in the chart. Select another end date to compare saved days.';
+    }
+  };
+}
+
+function reportPanel(parent,session,request,kind,drawer,catalog){
   const search=kind==='search-referrals';
   const box=el('div',null,'gr-panel');
   box.hidden=true;
@@ -274,6 +473,9 @@ function reportPanel(parent,session,request,kind,drawer){
   });
   switches.hidden=true;
   box.append(title,controls,note,switches,output);
+  const tools=el('div',null,'gt-panel');
+  const updateTools=search?null:growthBreakdown(tools,session,request,catalog,drawer);
+  if(updateTools)box.append(tools);
   parent.append(box);
   function draw(){
     if(!model)return;
@@ -293,6 +495,7 @@ function reportPanel(parent,session,request,kind,drawer){
     switches.hidden=true;
     output.replaceChildren();
     model=null;
+    updateTools?.(null);
     try {
       const [data,history]=await Promise.all([request(url,session),search?loadSearchHistory(session).catch(err=>{
         if([401,403].includes(err.status))throw err;
@@ -304,6 +507,7 @@ function reportPanel(parent,session,request,kind,drawer){
       switches.hidden=false;
       note.textContent=data.from+' to '+data.through+' · '+(search?'Pacific time':'UTC')+' · Independent of the main traffic filter.';
       draw();
+      updateTools?.(model);
     }catch(error){
       if(session.signal.aborted)return;
       if([401,403].includes(error.status))return session.lock();
@@ -323,7 +527,7 @@ function reportPanel(parent,session,request,kind,drawer){
   };
 }
 
-export function dailyReports(parent,session,request,drawer=false){
-  const panels=['growth','search-referrals'].map(kind=>reportPanel(parent,session,request,kind,drawer));
+export function dailyReports(parent,session,request,catalog,drawer=false){
+  const panels=['growth','search-referrals'].map(kind=>reportPanel(parent,session,request,kind,drawer,catalog));
   return kind=>panels.map(activate=>activate(kind)).includes(true);
 }

@@ -39,13 +39,14 @@ function setup(t){
     assert.equal(result.status,204);
   };
   const read=(query='days=7',headers=owner)=>worker.fetch(new Request(origin+'/admin/growth?'+query,{headers}),env);
+  const byTool=(query='days=4',headers=owner)=>worker.fetch(new Request(origin+'/admin/growth-tools?'+query,{headers}),env);
   const rows=async query=>{
     const response=await read(query);
     assert.equal(response.status,200);
     assert.equal(response.headers.get('cache-control'),'no-store');
     return (await response.json()).rows;
   };
-  return {sql,send,read,rows,tick:()=>worker.scheduled({cron:'*/15 * * * *'},env)};
+  return {sql,send,read,byTool,rows,tick:()=>worker.scheduled({cron:'*/15 * * * *'},env)};
 }
 
 test('growth history is private, bounded, date-paged and empty until observation',async t=>{
@@ -161,4 +162,90 @@ test('an unsupported open has no action coverage, and a later measured zero is d
   assert.equal(observed.actionOpens,1);
   assert.equal(observed.opens,2);
   for(const field of ['actionSignals','keptActions','actionTools','actionIps'])assert.equal(observed[field],0);
+});
+
+test('growth by tool is private, paged by closed UTC dates and leaves gaps intact',async t=>{
+  const {byTool,send,tick,sql}=setup(t);
+  assert.equal((await byTool('',{})).status,401);
+  assert.equal((await byTool('',{...owner,Origin:'https://example.org'})).status,403);
+  for(const query of ['days=0','days=731','days=1&days=2','days=1&traffic=all','through=2026-12-27',
+    'through=2026-02-30','through=2026-12-26&through=2026-12-26'])
+    assert.equal((await byTool(query)).status,400);
+  const initial=await byTool('days=730');
+  assert.equal(initial.headers.get('cache-control'),'no-store');
+  const {through,days,rows}=await initial.json();
+  assert.deepEqual([through,days,rows],['2026-12-26',730,[]]);
+  await send('namewaves',1);
+  sql.exec('DELETE FROM detail_minutes');
+  t.mock.timers.tick(day+15*minute);await tick();
+  assert.deepEqual((await (await byTool()).json()).rows,[]);
+  assert.equal(sql.prepare('SELECT count(*) n FROM growth_tool_history').get().n,0);
+});
+
+test('tool archive keeps burst and coverage counts, including late actions, after review maps expire',async t=>{
+  const {byTool,send,tick,sql}=setup(t);
+  for(let i=1;i<=8;i++){
+    await send('namewaves',i);
+    await send('namewaves',i,'tool-action');
+  }
+  await send('atip',9,'pageview',{actions:false});
+  await send('skinparade',10,'pageview',{nav:'reload'});
+  t.mock.timers.tick(day-minute);
+  await send('domainsales',11);
+  t.mock.timers.tick(minute);
+  await tick();
+  const read=async()=> (await (await byTool('days=2&through=2026-12-28')).json()).rows;
+  assert.deepEqual((await (await byTool()).json()).rows,[]);
+  await send('domainsales',11,'tool-action');
+  t.mock.timers.tick(15*minute);await tick();
+  await send('atip',12);await send('atip',12,'tool-action');
+  t.mock.timers.tick(day);await tick();
+  const result=await read();
+  assert.deepEqual(result.map(r=>[r.day,r.rule,r.actionComplete]),[
+    ['2026-12-27','revised',true],['2026-12-28','revised',true]]);
+  const tools=r=>r.tools.slice().sort((a,b)=>a.tool.localeCompare(b.tool));
+  assert.deepEqual(tools(result[0]),[
+    {tool:'atip',opens:1,held:0,kept:1,actionOpens:0,keptActions:null},
+    {tool:'domainsales',opens:1,held:0,kept:1,actionOpens:1,keptActions:0},
+    {tool:'namewaves',opens:8,held:8,kept:0,actionOpens:8,keptActions:0}
+  ]);
+  assert.deepEqual(tools(result[1]),[
+    {tool:'atip',opens:1,held:0,kept:1,actionOpens:1,keptActions:1},
+    {tool:'domainsales',opens:0,held:0,kept:0,actionOpens:0,keptActions:1}
+  ]);
+  t.mock.timers.tick(9*day);await tick();
+  assert.equal(sql.prepare("SELECT count(*) n FROM review_days WHERE day<='2026-12-28'").get().n,0);
+  assert.deepEqual(await read(),result);
+  const archive=sql.prepare("SELECT summary FROM growth_tool_history WHERE day<='2026-12-28' ORDER BY day").all();
+  assert.deepEqual(archive.map(r=>JSON.parse(r.summary)),result);
+  assert.doesNotMatch(JSON.stringify(archive),/192\.0\.2|fixture|marks|bits|minute|browser|asn|estimate|addr/i);
+});
+
+test('older sealed days backfill once without rewriting totals or filling in incomplete actions',async t=>{
+  const {byTool,send,tick,sql}=setup(t);
+  await send('atip',1,'pageview',{actions:false});
+  t.mock.timers.tick(59*minute);
+  await send('namewaves',2);
+  await send('namewaves',2,'tool-action');
+  sql.exec('DELETE FROM review_marks');
+  t.mock.timers.tick(day-44*minute);await tick();
+  // Previous version: original burst review and site-wide history only.
+  sql.exec(`DROP TABLE growth_tool_history;
+    UPDATE review_days SET counts=json_remove(counts,'$.rule');
+    UPDATE growth_history SET summary=json_set(summary,'$.rule','original')`);
+  const history=()=>sql.prepare('SELECT * FROM growth_history').all();
+  const previous=history();
+  const read=async()=> (await (await byTool('days=1')).json()).rows;
+  const [row]=await read();
+  assert.equal(row.rule,'original');
+  assert.equal(row.actionComplete,false);
+  assert.equal(row.tools.find(r=>r.tool==='namewaves').actionOpens,1);
+  assert.ok(row.tools.every(r=>r.keptActions===null));
+  assert.equal(sql.prepare('SELECT count(*) n FROM growth_tool_history').get().n,0);
+  await tick();
+  assert.equal(sql.prepare('SELECT count(*) n FROM growth_tool_history').get().n,1);
+  sql.exec("UPDATE review_days SET counts='{}'");
+  await tick();
+  assert.deepEqual(await read(),[row]);
+  assert.deepEqual(history(),previous);
 });

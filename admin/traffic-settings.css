@@ -1,0 +1,13 @@
+#ip-exclusions { min-width:0; width:100% }
+#ip-exclusions details { margin:0; border:0; padding:.7rem 0 0 }
+#ip-exclusions summary { font-size:.96rem; font-weight:650; color:#255e50 }
+#ip-exclusions p { margin:.65rem 0; max-width:80ch }
+#ip-exclusions form { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end; margin:.7rem 0 }
+#ip-exclusions label:not([hidden]) { display:grid; gap:.25rem }
+#ip-exclusions :is(input,select,label,button) { min-width:0; max-width:100%; margin:0 }
+#ip-exclusions :is(input,select,button) { font-size:1rem; min-height:2.7rem }
+#ip-exclusions ul { list-style:none; padding:0; margin:.7rem 0 }
+#ip-exclusions li { display:flex; align-items:center; justify-content:space-between; gap:.7rem; flex-wrap:wrap; padding:.65rem 0; border-top:1px solid #cadad3 }
+#ip-exclusions small { display:block; font-size:.89rem }
+#ip-exclusions button[type=button] { background:white; border:1px solid #366c5e; color:#254b3e }
+#ip-exclusions [role=status] { font-weight:650 }

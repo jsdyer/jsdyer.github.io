@@ -170,7 +170,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const groups=root.querySelectorAll('[data-dd-group]');
   const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity'],
     ['#dd-growth','growth'],['#dd-search-referrals','search-referrals']]);
-  const dailyView=dailyReports($('daily'),session,privateRequest,true);
+  const dailyView=dailyReports($('daily'),session,privateRequest,catalog,true);
   const ranges=new Map([['website','Website'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
   const activitySelection={};
   // Only Website can report rolling windows. The other two reports

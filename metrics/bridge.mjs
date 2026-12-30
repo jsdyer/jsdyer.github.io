@@ -40,12 +40,26 @@ function sourceOfPage(parent,nav,data) {
   }
 }
 
+// Keep a known opt-out for the lifetime of this page, including queued
+// actions. Unchecking the setting takes effect on the next page load.
+const exclusionKey = 'coolcode:exclude-browser';
+let excluded = false;
+function browserExcluded(parent) {
+  try {
+    if (parent.localStorage.getItem(exclusionKey) === '1') excluded = true;
+  } catch {
+    // Storage can be unavailable. Preserve any known exclusion and GPC/DNT.
+  }
+  return excluded;
+}
+
 function permitted(parent) {
   try {
     return parent !== window && parent.location.origin === 'https://coolcode.ca' &&
       parent === window.top && parent.navigator.globalPrivacyControl !== true &&
       parent.navigator.doNotTrack !== '1' && parent.doNotTrack !== '1' &&
-      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
+      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' &&
+      !browserExcluded(parent);
   } catch { return false; }
 }
 function post(data) {
@@ -185,6 +199,9 @@ function watchActivity(parent,tool,nav,sent) {
 }
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
+  window.addEventListener('storage', event => {
+    if (event.key === exclusionKey && event.newValue === '1') excluded = true;
+  });
   let counted=false;
   let questionPage;
   function question({tool,target,kind}) {

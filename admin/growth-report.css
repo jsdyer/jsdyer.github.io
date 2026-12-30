@@ -58,3 +58,53 @@
 .gr-panel .gr-table th[title] { text-decoration:underline dotted; text-underline-offset:.24em }
 .gr-panel :is(summary,th) { color:var(--gr-bar) }
 #dd-preview .gr-panel details p { margin-top:.6rem }
+
+/* Keep a full tool name and the signed change together, even on phones. */
+.gt-panel { container:growth-tools / inline-size; margin-top:1.15rem; border-top:2px solid var(--gr-line) }
+.gt-panel :is(h4,h5) { margin:.8rem 0; font-size:1.28rem }
+.gt-panel .gr-controls { gap:.5rem }
+.gt-panel input[type=number] { width:8rem }
+.gt-panel :is(input,select) { font-size:.95rem; min-width:0; width:100%; min-height:2.7rem }
+.gt-summary { display:grid; gap:.25rem; margin:.7rem 0; border-left:4px solid var(--gr-bar); background:var(--gr-faint); padding:.65rem .85rem }
+.gt-summary strong { color:var(--gr-bar); font-size:1.2rem }
+.gt-filters { display:grid; grid-template-columns:1fr 12rem 11rem auto; gap:.6rem; align-items:end }
+.gt-list {
+  max-height:34rem; overflow:auto; border:1px solid var(--gr-line); border-radius:.5rem;
+  scroll-padding-top:3rem; font-size:.94rem
+}
+.gt-list:focus-visible { outline:3px solid #a6490e; outline-offset:2px }
+.gt-panel .gt-list details { margin:0; padding:0; border:0; border-bottom:1px solid var(--gr-line) }
+.gt-list :is(summary,.gt-head) {
+  display:grid; grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr; align-items:center; gap:.7rem;
+  padding:.6rem .8rem; text-align:right
+}
+.gt-list .gt-head { background:var(--gr-faint); font-weight:650; font-size:.85rem; position:sticky; top:0; z-index:3 }
+.gt-list :is(summary,.gt-head)>:first-child { text-align:left }
+.gt-list summary { min-height:2.85rem; line-height:1.35 }
+.gt-list summary::-webkit-details-marker { display:none }
+.gt-list summary:focus-visible { outline-offset:-3px }
+:is(#dashboard,#dd-preview) .gt-list summary small { display:none; margin:0 }
+.gt-list summary span:first-child::before { content:'▸ '; color:var(--gr-help) }
+.gt-list details[open] summary span:first-child::before { content:'▾ ' }
+.gt-list :is(details[open] summary,summary:hover) { background:var(--gr-faint) }
+.gt-list .gt-diff { display:grid; grid-template-columns:1fr minmax(3.25rem,auto); gap:.35rem; align-items:center }
+.gt-diff i { display:block; height:.55rem; border-radius:0 .2rem .2rem 0; background:currentColor }
+.gt-diff.gt-loss { color:#994517 }
+.gt-links { padding:.65rem .8rem .2rem; line-height:1.6 }
+.gt-list .gr-table { margin:.6rem .8rem 1rem; max-height:17rem }
+@container growth-tools (max-width: 44rem) {
+  .gt-panel :is(.gt-filters,.gr-controls) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .gt-filters label:first-child,.gt-filters button { grid-column:1/-1 }
+  .gt-list .gt-head,.gt-list .gt-diff i { display:none }
+  .gt-panel .gt-list summary { grid-template-columns:minmax(0,1fr) max-content; gap:.3rem .6rem; text-align:left }
+  :is(#dashboard,#dd-preview) .gt-list summary small { display:inline; color:var(--gr-help); font-weight:500 }
+  .gt-list .gt-diff { grid-area:1 / 2; display:block; text-align:right }
+  .gt-list summary span:last-child { text-align:right }
+}
+@container growth-tools (max-width: 29rem) {
+  .gt-panel :is(.gt-filters,.gr-controls) { grid-template-columns:minmax(0,1fr); gap:.45rem }
+  .gt-panel input[type=number] { width:100% }
+  .gt-panel .gt-list summary { padding:.65rem .6rem }
+  .gt-list summary span:is(:nth-child(2),:last-child) { grid-column:1/-1; text-align:left }
+  .gt-list .gr-table { margin-inline:.35rem }
+}

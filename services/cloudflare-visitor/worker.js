@@ -5269,6 +5269,8 @@ async function archivedTraffic(db,url) {
 // counters. Only this UTC date's aggregate positions are aligned in memory.
 const growthSchema=`CREATE TABLE IF NOT EXISTS growth_history(
   day TEXT PRIMARY KEY, summary TEXT NOT NULL) WITHOUT ROWID`;
+const growthToolSchema=`CREATE TABLE IF NOT EXISTS growth_tool_history(
+  day TEXT PRIMARY KEY, summary TEXT NOT NULL) WITHOUT ROWID`;
 const growthPurpose=secret=>'daily-action-growth-v1|'+secret;
 async function growthMark(secret,addr,minute,tool) {
   const day=Math.floor(minute/minutesPerDay),key=await cohortKey(growthPurpose(secret));
@@ -5321,7 +5323,7 @@ async function growthDay(db,day,minute,secret,began,sealed){
   // Historical totals take precedence, even on dates where a new rule
   // could classify the same burst differently. No synthetic daily points
   // from overlapping 48-hour or seven-day ranking summaries.
-  if(!sealed||sealed.rule==='revised'&&start>=minute-retentionMinutes){
+  if(!sealed||secret&&sealed.rule==='revised'&&start>=minute-retentionMinutes){
     const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
     skips=interval.review;
     if(!sealed){
@@ -5360,32 +5362,63 @@ async function growthDay(db,day,minute,secret,began,sealed){
     actionTools=counts.filter(n=>n>0).length;
     if(skips)actionIps=await growthReach(db,start,end,secret,skips,keptActions);
   }
-  return {day,current,rule:sealed&&!sealed.rule?'original':'revised',
+  const summary={day,current,rule:sealed&&!sealed.rule?'original':'revised',
     partial,opens,held,kept:complete?opens-held:null,actionOpens,actionSignals,
     actionPartial:partial||!measured||began.action>start||actionOpens!==opens||keptActions==null,
     keptActions,actionTools,actionIps};
+  // A missing day is a gap. A sealed day with zero opens can still have a
+  // first action on a page opened immediately before midnight.
+  if(!sealed||partial||current)return {summary,breakdown:null};
+  const counts=toolMap(tools),coverage=toolMap(activity);
+  const actionComplete=keptActions!=null&&began.action<=start;
+  const counters=[];
+  for(const tool of new Set([...counts.keys(),...coverage.keys()])){
+    const opens=counts.get(tool)?.views??0,record=reviewed.get(tool);
+    const counter=coverage.get(tool),actionOpens=counter?.opens??0;
+    if(!opens&&!actionOpens&&!counter?.measured)continue;
+    counters.push({tool,opens,held:record?.held??0,kept:record?.kept??0,actionOpens,
+      keptActions:actionComplete&&(actionOpens||counter?.measured)?record?.a.n??0:null});
+  }
+  // Never carry review maps, addresses, minute series or tool IP estimates
+  // into this table. Parent/section grouping belongs to the reading client.
+  return {summary,breakdown:{day,rule:summary.rule,actionComplete,tools:counters}};
 }
 
-async function growthHistory(db,minute,secret,from,through,archive){
+async function growthHistory(db,minute,secret,from,through,mode){
+  const archive=mode==='archive',byTool=mode==='tools';
+  const missing=archive?'g.day IS NULL OR t.day IS NULL':byTool?'t.day IS NULL':'g.day IS NULL';
   const [starts,pending,saved]= (await db.batch([
-    db.prepare(growthSchema),db.prepare(reviewDaySchema),
+    db.prepare(growthSchema),db.prepare(growthToolSchema),db.prepare(reviewDaySchema),
     db.prepare('CREATE TABLE IF NOT EXISTS open_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
       (SELECT min(first_minute) FROM action_reach_start) AS action`),
-    db.prepare(`SELECT day,counts FROM review_days r WHERE day BETWEEN ? AND ?
-      AND NOT EXISTS (SELECT 1 FROM growth_history g WHERE g.day=r.day) ORDER BY day`).bind(from,through),
-    ...(archive?[]:[db.prepare('SELECT summary FROM growth_history WHERE day BETWEEN ? AND ? ORDER BY day').bind(from,through)])
-  ])).slice(4);
+    db.prepare(`SELECT r.day,r.counts,g.summary AS existing,t.day AS archived FROM review_days r
+      LEFT JOIN growth_history g ON r.day=g.day LEFT JOIN growth_tool_history t ON r.day=t.day
+      WHERE r.day BETWEEN ? AND ? AND (${missing}) ORDER BY r.day`).bind(from,through),
+    ...(archive?[]:[db.prepare(`SELECT summary FROM ${byTool?'growth_tool_history':'growth_history'}
+      WHERE day BETWEEN ? AND ? ORDER BY day`).bind(from,through)])
+  ])).slice(5);
   const began=starts.results[0];
   const rows=archive?[]:saved.results.map(r=>JSON.parse(r.summary));
   if(began.open==null)return rows;
   const writes=[];
-  for(const {day,counts} of pending.results){
+  for(const {day,counts,existing,archived} of pending.results){
     if(day<minuteDate(began.open)||day>=minuteDate(minute))continue;
-    const row=await growthDay(db,day,minute,secret,began,JSON.parse(counts));
-    if(archive)writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(row)));
-    else rows.push(row);
+    const original=existing?JSON.parse(existing):null;
+    if(original?.partial)continue;
+    const {summary,breakdown}=await growthDay(db,day,minute,existing?null:secret,began,JSON.parse(counts));
+    if(archive&&!existing)
+      writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(summary)));
+    if(!archive&&!byTool)rows.push(summary);
+    if(!breakdown||archived)continue;
+    // Backfill only from still-available sealed days that reconcile with
+    // the original headline. Never replace either saved record at read time.
+    if(original&&['rule','opens','held','kept','actionOpens','actionSignals','keptActions']
+      .some(key=>original[key]!==summary[key]))continue;
+    if(archive)writes.push(db.prepare('INSERT OR IGNORE INTO growth_tool_history VALUES(?,?)')
+      .bind(day,JSON.stringify(breakdown)));
+    else if(byTool)rows.push(breakdown);
   }
   if(archive){
     if(writes.length)await db.batch(writes);
@@ -5393,25 +5426,30 @@ async function growthHistory(db,minute,secret,from,through,archive){
   }
   // Never persist a running day or a provisional estimate before the
   // quarter-hour job has sealed yesterday. Older missing reviews stay gaps.
-  for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
+  if(!byTool)for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
     if(day>=from&&day<=through&&day>=minuteDate(began.open)&&!rows.some(r=>r.day===day))
-      rows.push(await growthDay(db,day,minute,secret,began,null));
+      rows.push((await growthDay(db,day,minute,secret,began,null)).summary);
   }
   return rows.sort((a,b)=>a.day.localeCompare(b.day));
 }
 async function saveGrowth(db,minute,secret){
-  return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),true);
+  return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),'archive');
 }
-async function growthReport(db,url,now,secret){
-  const p=url.searchParams,through=p.get('through')??dayOf(now),length=p.get('days')??'30';
+async function growthReport(db,url,now,secret,byTool=false){
+  const last=byTool?dayOf(new Date(now.getTime()-dayMs)):dayOf(now);
+  const p=url.searchParams,through=p.get('through')??last,length=p.get('days')??'30';
+  const limit=byTool?730:365;
   if([...p].length!==Number(p.has('through'))+Number(p.has('days'))||
-    !/^[1-9]\d{0,2}$/.test(length)||Number(length)>365||
+    !/^[1-9]\d{0,2}$/.test(length)||Number(length)>limit||
     !/^\d{4}-\d{2}-\d{2}$/.test(through)||!Number.isFinite(Date.parse(through))||
-    dayOf(new Date(through))!==through||through>dayOf(now)||through<'2026-01-01')
-    return errorResponse(400,'Choose 1 to 365 days and a valid UTC end date.');
+    dayOf(new Date(through))!==through||through>last||through<'2026-01-01')
+    return errorResponse(400,`Choose 1 to ${limit} days and a UTC end date through ${last}.`);
   const days=Number(length),from=dayOf(new Date(Date.parse(through)-(days-1)*dayMs));
-  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,false);
+  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,byTool?'tools':'site');
   return {body:{from,through,days,rows}};
+}
+async function growthToolsReport(db,url,now){
+  return growthReport(db,url,now,null,true);
 }
 
 // Fixed, site-wide source groups. Never persist referring hosts, paths, search
@@ -5501,6 +5539,87 @@ async function searchReferralReport(db,url,now){
     row[key]=(row[key]??0)+n;
   }
   return {body:{from,through,days,began,rows,legacy:Array.from(legacy.values())}};
+}
+
+// Optional owner rules apply only to new counter events. This is not an
+// address log. No per-request key, hit count, address or prefix goes to D1.
+const exclusionSchema=`CREATE TABLE IF NOT EXISTS owner_traffic_exclusions(
+  id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL, family INTEGER NOT NULL,
+  created INTEGER NOT NULL, expires INTEGER NOT NULL) WITHOUT ROWID`;
+const exclusionCache=new WeakMap();
+function exclusionMaintenance(db,now){
+  return [db.prepare(exclusionSchema),
+    db.prepare('DELETE FROM owner_traffic_exclusions WHERE expires>0 AND expires<=?').bind(now)];
+}
+function exactAddress(input){
+  if(typeof input!=='string'||input.length>48)return null;
+  const raw=input.trim();
+  // Do not accept address ranges, ports, scopes or legacy octal/short IPv4.
+  if(/^(?:0|[1-9]\d{0,2})(?:\.(?:0|[1-9]\d{0,2})){3}$/.test(raw))
+    return raw.split('.').every(n=>Number(n)<=255)?raw:null;
+  if(!raw.includes(':')||!/^[:.a-fA-F0-9]+$/.test(raw))return null;
+  try{
+    const address=new URL('https://['+raw+']/').hostname.slice(1,-1);
+    const mapped=/^::ffff:([a-f0-9]{1,4}):([a-f0-9]{1,4})$/.exec(address);
+    if(mapped)return mapped.slice(1).flatMap(word=>{
+      const n=parseInt(word,16);return [n>>>8,n&255];
+    }).join('.');
+    return address;
+  }catch{return null;}
+}
+async function exclusionTag(secret,address){
+  const key=await cohortKey('owner-traffic-exclusion-v1|'+secret);
+  return ownerHex(await crypto.subtle.sign('HMAC',key,encoder.encode(address)));
+}
+async function excludedTraffic(db,request,secret){
+  if(!secret)return false;
+  const address=exactAddress(request.headers.get('CF-Connecting-IP'));
+  if(!address)return false;
+  const now=Date.now();
+  let snapshot=exclusionCache.get(db);
+  if(!snapshot||now>=snapshot.until){
+    // Cache only owner settings, including an empty list. Never send a
+    // visitor's address or computed tag as a database lookup parameter.
+    const query=db.prepare('SELECT digest,expires FROM owner_traffic_exclusions');
+    const {results}=snapshot?await query.all():(await db.batch([db.prepare(exclusionSchema),query]))[1];
+    snapshot={until:now+30000,rules:new Map(results.map(r=>[r.digest,r.expires]))};
+    exclusionCache.set(db,snapshot);
+  }
+  if(!snapshot.rules.size)return false;
+  const expiry=snapshot.rules.get(await exclusionTag(secret,address));
+  return expiry===0||expiry>now;
+}
+async function trafficExclusions(db,request,url,secret){
+  if(url.search)return errorResponse(400,'Use the settings form without query parameters.');
+  if(!secret)return errorResponse(503,'Address exclusions unavailable.');
+  const current=exactAddress(request.headers.get('CF-Connecting-IP'));
+  const currentTag=current?await exclusionTag(secret,current):null;
+  const now=Date.now(),batch=exclusionMaintenance(db,now);
+  if(request.method==='POST'){
+    if(!isJSON(request))return errorResponse(415,'Use JSON.');
+    const data=await body(request,300);
+    if(data.action==='remove'&&onlyKeys(data,['action','id'])&&typeof data.id==='string'&&
+       /^[a-f0-9-]{36}$/.test(data.id)){
+      batch.push(db.prepare('DELETE FROM owner_traffic_exclusions WHERE id=?').bind(data.id));
+    }else{
+      const own=data.action==='current'&&onlyKeys(data,['action','days']);
+      const address=own?current:data.action==='add'&&onlyKeys(data,['action','days','address'])?exactAddress(data.address):null;
+      if(!address||![1,7,30,0].includes(data.days))
+        return errorResponse(400,'Choose a duration and one IPv4 or IPv6 address.');
+      const digest=own?currentTag:await exclusionTag(secret,address);
+      // New identity when replacing an entry so an older tab cannot
+      // accidentally remove a newly renewed rule.
+      batch.push(db.prepare(`INSERT INTO owner_traffic_exclusions(id,digest,family,created,expires)
+        VALUES(?,?,?,?,?) ON CONFLICT(digest) DO UPDATE SET id=excluded.id,
+        created=excluded.created,expires=excluded.expires`).bind(crypto.randomUUID(),digest,
+          address.includes(':')?6:4,now,data.days?now+data.days*86400000:0));
+    }
+  }else if(request.method!=='GET')return errorResponse(405,'Use GET or POST.');
+  batch.push(db.prepare('SELECT id,digest,family,created,expires FROM owner_traffic_exclusions ORDER BY created DESC,id'));
+  const {results}=(await db.batch(batch)).at(-1);
+  exclusionCache.delete(db);
+  return {body:{available:Boolean(current),rules:results.map(({digest,id,family,created,expires})=>
+    ({id,family,created,expires,current:digest===currentTag}))}};
 }
 
 // These events never enter countEvent, reach, referral or pageview tables.
@@ -6649,7 +6768,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -6698,6 +6817,8 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
+    if (path==='/admin/ip-exclusions')return trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
+    if (path==='/admin/growth-tools'&&request.method==='GET')return growthToolsReport(db,url,new Date());
     if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
@@ -6722,6 +6843,9 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
+  // Suppress the entire event family before counting, including actions
+  // and referrals. Issue reports, votes and other services are independent.
+  if(!isReport && await excludedTraffic(db,request,env.TOOL_REACH_KEY))return {status:204};
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
   if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
@@ -6804,6 +6928,7 @@ export default {
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
+      run('Activity maintenance',()=>db.batch(exclusionMaintenance(db,now.getTime()))),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
       run('Request history',()=>requestHistory(db,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),

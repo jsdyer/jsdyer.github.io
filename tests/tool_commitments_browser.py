@@ -656,6 +656,45 @@ def check_page_views(browser, built):
                 tool.wait_for_timeout(80)
             assert [e for e in events if e["type"] != "engaged"] == (
                 [view, signal] if accepted else [view]), events
+        # Opting out in another tab also drops pending interactions, actions
+        # and new events in a previously loaded counter.
+        events.clear()
+        response_status = None
+        with tool.expect_request("**/event"):
+            tool.goto(actions)
+        tool.click("#random-name")
+        page.evaluate("localStorage.setItem('coolcode:exclude-browser', '1')")
+        tool.evaluate("""frames[0].countToolEvent({
+          type:'click', tool:'namewaves', variant:'a', experiment:'featured'
+        })""")
+        page.evaluate("localStorage.removeItem('coolcode:exclude-browser')")
+        response_status = 204
+        with tool.expect_response("**/event"):
+            waiting.pop().fulfill(status=204, headers={"Access-Control-Allow-Origin": origin})
+        tool.evaluate("""frames[0].countToolEvent({
+          type:'click', tool:'namewaves', variant:'a', experiment:'featured'
+        })""")
+        tool.wait_for_timeout(80)
+        assert events == [view], events
+        # Both public loaders must skip measurement while the toolbar still runs.
+        events.clear()
+        requested.clear()
+        page.evaluate("localStorage.setItem('coolcode:exclude-browser', '1')")
+        tool.goto(actions)
+        tool.click("#random-name")
+        page.goto(start)
+        assert page.locator("cc-finder").count() == 1
+        assert "/metrics/bridge.html" not in requested and not events, events
+        page.evaluate("localStorage.removeItem('coolcode:exclude-browser')")
+        # A storage restriction alone must not invent a preference.
+        restricted = context.new_page()
+        restricted.add_init_script("""Object.defineProperty(window, 'localStorage', {
+          get() { throw new DOMException('blocked', 'SecurityError') }
+        })""")
+        with restricted.expect_response("**/event"):
+            restricted.goto(origin + "/about/")
+        assert len(events) == 1 and events[0]["tool"] == "site", events
+        restricted.close()
         # A static article, toolbar, or close-only dialog has no eligible task.
         # A matching tool name alone is insufficient for the six custom pages too.
         for slug in ("namewaves", "robotwatch"):

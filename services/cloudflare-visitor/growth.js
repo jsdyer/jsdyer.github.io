@@ -3,6 +3,8 @@
 // counters. Only this UTC date's aggregate positions are aligned in memory.
 const growthSchema=`CREATE TABLE IF NOT EXISTS growth_history(
   day TEXT PRIMARY KEY, summary TEXT NOT NULL) WITHOUT ROWID`;
+const growthToolSchema=`CREATE TABLE IF NOT EXISTS growth_tool_history(
+  day TEXT PRIMARY KEY, summary TEXT NOT NULL) WITHOUT ROWID`;
 const growthPurpose=secret=>'daily-action-growth-v1|'+secret;
 async function growthMark(secret,addr,minute,tool) {
   const day=Math.floor(minute/minutesPerDay),key=await cohortKey(growthPurpose(secret));
@@ -55,7 +57,7 @@ async function growthDay(db,day,minute,secret,began,sealed){
   // Historical totals take precedence, even on dates where a new rule
   // could classify the same burst differently. No synthetic daily points
   // from overlapping 48-hour or seven-day ranking summaries.
-  if(!sealed||sealed.rule==='revised'&&start>=minute-retentionMinutes){
+  if(!sealed||secret&&sealed.rule==='revised'&&start>=minute-retentionMinutes){
     const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
     skips=interval.review;
     if(!sealed){
@@ -94,32 +96,63 @@ async function growthDay(db,day,minute,secret,began,sealed){
     actionTools=counts.filter(n=>n>0).length;
     if(skips)actionIps=await growthReach(db,start,end,secret,skips,keptActions);
   }
-  return {day,current,rule:sealed&&!sealed.rule?'original':'revised',
+  const summary={day,current,rule:sealed&&!sealed.rule?'original':'revised',
     partial,opens,held,kept:complete?opens-held:null,actionOpens,actionSignals,
     actionPartial:partial||!measured||began.action>start||actionOpens!==opens||keptActions==null,
     keptActions,actionTools,actionIps};
+  // A missing day is a gap. A sealed day with zero opens can still have a
+  // first action on a page opened immediately before midnight.
+  if(!sealed||partial||current)return {summary,breakdown:null};
+  const counts=toolMap(tools),coverage=toolMap(activity);
+  const actionComplete=keptActions!=null&&began.action<=start;
+  const counters=[];
+  for(const tool of new Set([...counts.keys(),...coverage.keys()])){
+    const opens=counts.get(tool)?.views??0,record=reviewed.get(tool);
+    const counter=coverage.get(tool),actionOpens=counter?.opens??0;
+    if(!opens&&!actionOpens&&!counter?.measured)continue;
+    counters.push({tool,opens,held:record?.held??0,kept:record?.kept??0,actionOpens,
+      keptActions:actionComplete&&(actionOpens||counter?.measured)?record?.a.n??0:null});
+  }
+  // Never carry review maps, addresses, minute series or tool IP estimates
+  // into this table. Parent/section grouping belongs to the reading client.
+  return {summary,breakdown:{day,rule:summary.rule,actionComplete,tools:counters}};
 }
 
-async function growthHistory(db,minute,secret,from,through,archive){
+async function growthHistory(db,minute,secret,from,through,mode){
+  const archive=mode==='archive',byTool=mode==='tools';
+  const missing=archive?'g.day IS NULL OR t.day IS NULL':byTool?'t.day IS NULL':'g.day IS NULL';
   const [starts,pending,saved]= (await db.batch([
-    db.prepare(growthSchema),db.prepare(reviewDaySchema),
+    db.prepare(growthSchema),db.prepare(growthToolSchema),db.prepare(reviewDaySchema),
     db.prepare('CREATE TABLE IF NOT EXISTS open_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
       (SELECT min(first_minute) FROM action_reach_start) AS action`),
-    db.prepare(`SELECT day,counts FROM review_days r WHERE day BETWEEN ? AND ?
-      AND NOT EXISTS (SELECT 1 FROM growth_history g WHERE g.day=r.day) ORDER BY day`).bind(from,through),
-    ...(archive?[]:[db.prepare('SELECT summary FROM growth_history WHERE day BETWEEN ? AND ? ORDER BY day').bind(from,through)])
-  ])).slice(4);
+    db.prepare(`SELECT r.day,r.counts,g.summary AS existing,t.day AS archived FROM review_days r
+      LEFT JOIN growth_history g ON r.day=g.day LEFT JOIN growth_tool_history t ON r.day=t.day
+      WHERE r.day BETWEEN ? AND ? AND (${missing}) ORDER BY r.day`).bind(from,through),
+    ...(archive?[]:[db.prepare(`SELECT summary FROM ${byTool?'growth_tool_history':'growth_history'}
+      WHERE day BETWEEN ? AND ? ORDER BY day`).bind(from,through)])
+  ])).slice(5);
   const began=starts.results[0];
   const rows=archive?[]:saved.results.map(r=>JSON.parse(r.summary));
   if(began.open==null)return rows;
   const writes=[];
-  for(const {day,counts} of pending.results){
+  for(const {day,counts,existing,archived} of pending.results){
     if(day<minuteDate(began.open)||day>=minuteDate(minute))continue;
-    const row=await growthDay(db,day,minute,secret,began,JSON.parse(counts));
-    if(archive)writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(row)));
-    else rows.push(row);
+    const original=existing?JSON.parse(existing):null;
+    if(original?.partial)continue;
+    const {summary,breakdown}=await growthDay(db,day,minute,existing?null:secret,began,JSON.parse(counts));
+    if(archive&&!existing)
+      writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(summary)));
+    if(!archive&&!byTool)rows.push(summary);
+    if(!breakdown||archived)continue;
+    // Backfill only from still-available sealed days that reconcile with
+    // the original headline. Never replace either saved record at read time.
+    if(original&&['rule','opens','held','kept','actionOpens','actionSignals','keptActions']
+      .some(key=>original[key]!==summary[key]))continue;
+    if(archive)writes.push(db.prepare('INSERT OR IGNORE INTO growth_tool_history VALUES(?,?)')
+      .bind(day,JSON.stringify(breakdown)));
+    else if(byTool)rows.push(breakdown);
   }
   if(archive){
     if(writes.length)await db.batch(writes);
@@ -127,23 +160,28 @@ async function growthHistory(db,minute,secret,from,through,archive){
   }
   // Never persist a running day or a provisional estimate before the
   // quarter-hour job has sealed yesterday. Older missing reviews stay gaps.
-  for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
+  if(!byTool)for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
     if(day>=from&&day<=through&&day>=minuteDate(began.open)&&!rows.some(r=>r.day===day))
-      rows.push(await growthDay(db,day,minute,secret,began,null));
+      rows.push((await growthDay(db,day,minute,secret,began,null)).summary);
   }
   return rows.sort((a,b)=>a.day.localeCompare(b.day));
 }
 async function saveGrowth(db,minute,secret){
-  return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),true);
+  return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),'archive');
 }
-async function growthReport(db,url,now,secret){
-  const p=url.searchParams,through=p.get('through')??dayOf(now),length=p.get('days')??'30';
+async function growthReport(db,url,now,secret,byTool=false){
+  const last=byTool?dayOf(new Date(now.getTime()-dayMs)):dayOf(now);
+  const p=url.searchParams,through=p.get('through')??last,length=p.get('days')??'30';
+  const limit=byTool?730:365;
   if([...p].length!==Number(p.has('through'))+Number(p.has('days'))||
-    !/^[1-9]\d{0,2}$/.test(length)||Number(length)>365||
+    !/^[1-9]\d{0,2}$/.test(length)||Number(length)>limit||
     !/^\d{4}-\d{2}-\d{2}$/.test(through)||!Number.isFinite(Date.parse(through))||
-    dayOf(new Date(through))!==through||through>dayOf(now)||through<'2026-01-01')
-    return errorResponse(400,'Choose 1 to 365 days and a valid UTC end date.');
+    dayOf(new Date(through))!==through||through>last||through<'2026-01-01')
+    return errorResponse(400,`Choose 1 to ${limit} days and a UTC end date through ${last}.`);
   const days=Number(length),from=dayOf(new Date(Date.parse(through)-(days-1)*dayMs));
-  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,false);
+  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,byTool?'tools':'site');
   return {body:{from,through,days,rows}};
+}
+async function growthToolsReport(db,url,now){
+  return growthReport(db,url,now,null,true);
 }

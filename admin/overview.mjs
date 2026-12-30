@@ -97,6 +97,7 @@ function reportFinder(signal) {
   const synonyms={
     '#statistics':'traffic visitors views opens activity ips stats feedback inbox spikes',
     '#growth':'daily chart traffic burst trends meaningful actions action ips',
+    '#my-traffic':'exclude this browser my visits device ignore opt out ip address exclusions',
     '#search-referrals':'referrer google duckduckgo bing reconciliation traffic clicks gsc',
     '#errors':'hourly worker requests failures log',
     '#integrity':'data visitor checks tests issues',

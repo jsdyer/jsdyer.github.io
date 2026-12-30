@@ -57,7 +57,10 @@ function setup(t) {
   const history=(query,headers=owner)=>worker.fetch(new Request(host+'/admin/ranking-history?'+query,{headers}),env);
   const tick=()=>worker.scheduled({cron:'*/15 * * * *'},env);
   const referrals=(query='?days=7',headers=owner)=>worker.fetch(new Request(host+'/admin/search-referrals'+query,{headers}),env);
-  return {send,read,sql,stats,history,tick,postEvent,referrals};
+  const rules=(change,headers={},auth=owner)=>worker.fetch(new Request(host+'/admin/ip-exclusions',{
+    headers:{Origin:host,...auth,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.56',...headers},
+    ...(change?{method:'POST',body:JSON.stringify(change)}:{})}),env);
+  return {send,read,sql,stats,history,tick,postEvent,referrals,rules};
 }
 
 test('one accepted open per tool across all six panels, zero additional pageviews or engagement events',async t=>{
@@ -593,4 +596,75 @@ test('a first action just over Pacific midnight belongs to the landing date, inc
   const results=await (await referrals('?days=2')).json();
   assert.deepEqual(results.rows.map(r=>r.bing.actions),[1,0]);
   assert.equal(results.through,'2027-07-10');
+});
+
+test('address rules require the owner, enforce exact addresses and never disclose or persist an IP',async t=>{
+  const {rules,sql}=setup(t);
+  const action={action:'current',days:1};
+  assert.equal((await rules(null,{},{})).status,401);
+  assert.equal((await rules(action,{},{})).status,401);
+  assert.equal((await rules(action,{Origin:'https://elsewhere.example'})).status,403);
+  assert.equal((await rules(action,{'Content-Type':'text/plain'})).status,415);
+  for(const address of ['','192.0.2.0/24','192.0.2.56:80','192.0.2.256','192.00.2.56','192.2','*','2001:db8::/64','fe80::1%2','::1::2']){
+    assert.equal((await rules({action:'add',address,days:1})).status,400,address);
+  }
+  assert.equal((await rules({...action,days:-1})).status,400);
+  assert.equal((await rules({...action,address:'192.0.2.56'})).status,400);
+  assert.equal((await rules(action,{'CF-Connecting-IP':''})).status,400);
+  const response=await rules();
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await response.json(),{available:true,rules:[]});
+  const ip='2001:0db8:0:0:0:0:0:2';
+  const {rules:[rule]}=await (await rules({action:'add',address:ip,days:0})).json();
+  assert.deepEqual(Object.keys(rule).sort(),['created','current','expires','family','id']);
+  assert.equal(rule.family,6);
+  assert.equal(rule.current,false);
+  assert.equal(rule.expires,0);
+  const saved=sql.prepare('SELECT * FROM owner_traffic_exclusions').get();
+  assert.match(saved.digest,/^[0-9a-f]{64}$/);
+  assert.doesNotMatch(JSON.stringify(saved),/2001:|db8:/);
+  const conn={'CF-Connecting-IP':'2001:db8::2'};
+  const renewed=await (await rules(action,conn)).json();
+  assert.equal(renewed.rules.length,1);
+  const [updated]=renewed.rules;
+  assert.equal(updated.current,true);
+  assert.notEqual(updated.id,rule.id);
+  assert.equal(updated.expires-updated.created,86400000);
+  const stale=await (await rules({action:'remove',id:rule.id})).json();
+  assert.equal(stale.rules.length,1);
+  t.mock.timers.tick(86400001);
+  assert.deepEqual((await (await rules()).json()).rules,[]);
+  assert.equal(sql.prepare('SELECT count(*) n FROM owner_traffic_exclusions').get().n,0);
+});
+
+test('exact IP opt-out skips new opens, actions, reach and referrers while keeping history and neighbours',async t=>{
+  const {rules,postEvent,sql,send}=setup(t);
+  const tool='pantryprices',nav='navigate',action={type:'tool-action',tool,nav};
+  const open={type:'pageview',tool,nav,actions:true,via:'google.com',searchSource:'google'};
+  const group='X-CoolCode-Referral';
+  const first=await postEvent(open);
+  assert.ok(first.headers.get(group));
+  assert.equal(await send(action),204);
+  const prior=()=>['counts','traffic_open_days','action_days','action_reach_minutes','source_days']
+    .map(name=>sql.prepare('SELECT * FROM '+name).all());
+  const before=prior();
+  assert.ok(before.every(rows=>rows.length));
+  const {rules:[self]}=await (await rules({action:'current',days:7})).json();
+  assert.equal(self.current,true);
+  assert.equal(self.family,4);
+  for(const address of ['192.0.2.56','::ffff:192.0.2.56']){
+    const headers={'CF-Connecting-IP':address};
+    const excluded=await postEvent(open,headers);
+    assert.equal(excluded.status,204);
+    assert.equal(excluded.headers.get(group),null);
+    assert.equal(await send(action,headers),204);
+    assert.equal(await send({type:'engaged',tool,nav},headers),204);
+  }
+  assert.deepEqual(prior(),before);
+  const other={'CF-Connecting-IP':'192.0.2.57'};
+  assert.ok((await postEvent(open,other)).headers.get(group));
+  assert.equal((await (await rules(null,other)).json()).rules[0].current,false);
+  assert.deepEqual((await (await rules({action:'remove',id:self.id})).json()).rules,[]);
+  assert.ok((await postEvent(open)).headers.get(group));
+  assert.equal(sql.prepare('SELECT sum(total) n FROM traffic_open_days WHERE tool=?').get(tool).n,3);
 });

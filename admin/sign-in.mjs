@@ -7,6 +7,7 @@ import {
 } from './session.mjs';
 import { getMetrics } from './stats.mjs';
 import { openSection } from './overview.mjs';
+import { initializeBrowserExclusion } from './browser-exclusion.mjs';
 
 // A tab can stay open across releases. Offer a fresh document without
 // discarding a visitor report, imported CSV or an unsaved lineup.
@@ -143,6 +144,7 @@ async function start(restoring = false) {
     );
     await openDashboard(session, metrics);
     if (current !== session) return;
+    initializeBrowserExclusion(session.signal);
     const lockButton = document.getElementById('sign-out');
     document.getElementById('session-kind').textContent = session.saved
       ? 'Saved on this browser for up to 30 days'

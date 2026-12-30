@@ -6,6 +6,52 @@ from traffic_browser import metrics_fixture
 from drawer_browser import history_fixture
 
 
+CONNECTION = dict(id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', current=True, family=4,
+                  created=1798502400000, expires=1798588800000)
+MANUAL = dict(id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', current=False, family=6,
+              created=1798502460000, expires=0)
+
+
+def exercise_ip_exclusions(page, requests):
+    assert not requests  # A local browser preference never requests an IP rule.
+    choice = page.locator('#exclude-browser')
+    panel = page.locator('#ip-exclusions')
+    status = panel.get_by_role('status')
+    submit = panel.get_by_role('button', name='Exclude IP')
+    panel.locator('summary').click()
+    expect(status).to_have_text('No active IP exclusions.')
+    submit.click()
+    expect(status).to_contain_text('This IP is excluded for every browser')
+    expect(panel.locator('li')).to_contain_text('IPv4 · This connection')
+    expect(panel.locator('li')).to_contain_text('Expires')
+    expect(choice).to_be_checked()
+    choice.uncheck()
+    expect(panel.locator('li')).to_have_count(1)
+    storage = 'JSON.stringify([localStorage,sessionStorage])'
+    before = page.evaluate(storage)
+    panel.get_by_label('IP to exclude').select_option('add')
+    panel.get_by_label('Duration').select_option('0')
+    address = panel.get_by_label('IPv4 or IPv6')
+    address.fill(' 2001:db8::17 ')
+    submit.click()
+    expect(panel.locator('li')).to_have_count(2)
+    expect(panel.locator('li').first).to_contain_text('Until removed')
+    expect(address).to_have_value('')
+    assert '2001:db8' not in panel.inner_text() and '2001:db8' not in page.url
+    assert page.evaluate(storage) == before
+    panel.get_by_role('button', name='Remove IPv4').click()
+    expect(status).to_contain_text('This connection does not match')
+    expect(panel.locator('li')).to_contain_text('IPv6')
+    panel.get_by_role('button', name='Remove IPv6').click()
+    expect(status).to_have_text('Rule removed. No active IP exclusions.')
+    expect(choice).not_to_be_checked()
+    assert page.evaluate(storage) == before
+    choice.check()
+    assert requests == [None, dict(action='current', days=1),
+                        dict(action='add', days=0, address='2001:db8::17'),
+                        dict(action='remove', id=CONNECTION['id']), dict(action='remove', id=MANUAL['id'])]
+
+
 def check_owner_session(browser):
     base = 'https://coolcode.ca'
     service = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
@@ -13,6 +59,8 @@ def check_owner_session(browser):
     context = browser.new_context()
     grants = []
     logins = []
+    ip_requests = []
+    rules = []
     offline = False
     token = 'local-test-only'
     cookie = '__Host-cc_owner=' + 'a' * 64
@@ -59,6 +107,19 @@ def check_owner_session(browser):
             route.fulfill(status=401, headers=headers)
         elif path == '/admin/stats':
             route.fulfill(json=metrics_fixture(req.url), headers=headers)
+        elif path == '/admin/ip-exclusions':
+            assert req.url == service + path and not req.header_value('Referer')
+            if req.method == 'GET':
+                ip_requests.append(None)
+            else:
+                assert req.method == 'POST' and req.header_value('Content-Type') == 'application/json'
+                data = req.post_data_json
+                ip_requests.append(data)
+                if data['action'] == 'remove':
+                    rules[:] = [r for r in rules if r['id'] != data['id']]
+                else:
+                    rules.insert(0, CONNECTION if data['action'] == 'current' else MANUAL)
+            route.fulfill(json=dict(available=True, rules=rules), headers=headers)
         elif path == '/admin/saved/drawer-history':
             route.fulfill(json=history_fixture(), headers=headers)
         else:
@@ -81,9 +142,42 @@ def check_owner_session(browser):
         page.click('[data-dd-group="history"]')
         expect(page.locator('#dd-metrics')).to_contain_text('54,321')
         other = context.new_page()
-        other.goto(base + '/admin/')
+        other.goto(base + '/admin/#my-traffic')
         expect(other.locator('#dashboard')).to_be_visible()
         assert logins == ['Bearer ' + token]
+        # This setting belongs to the profile and remains independent of the owner session.
+        choice = other.get_by_role('checkbox', name='Exclude this browser')
+        expect(choice).not_to_be_checked()
+        other.evaluate("""() => {
+          const write = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(key, value) {
+            if (key === 'coolcode:exclude-browser') throw new Error('blocked');
+            return write.call(this, key, value);
+          };
+        }""")
+        choice.click()
+        expect(choice).not_to_be_checked()
+        expect(other.locator('#exclude-browser-status')).to_contain_text('Could not save')
+        page.check('#exclude-browser')
+        expect(choice).to_be_checked()
+        other.reload()
+        expect(choice).to_be_checked()
+        choice.uncheck()
+        expect(page.locator('#exclude-browser')).not_to_be_checked()
+        assert not page.evaluate("localStorage.getItem('coolcode:exclude-browser')")
+        choice.check()
+        expect(page.locator('#exclude-browser')).to_be_checked()
+        exercise_ip_exclusions(other, ip_requests)
+        other.evaluate("""() => {
+          const read = Storage.prototype.getItem;
+          Storage.prototype.getItem = function(key) {
+            if (key === 'coolcode:exclude-browser') throw new Error('blocked');
+            return read.call(this, key);
+          };
+        }""")
+        other.evaluate("window.dispatchEvent(new StorageEvent('storage', {key:'coolcode:exclude-browser'}))")
+        expect(choice).to_be_disabled()
+        expect(other.locator('#exclude-browser-status')).to_contain_text('Cannot check')
         offline = True
         other.click('#sign-out')
         expect(other.locator('#forget-owner')).to_be_visible()
@@ -96,5 +190,6 @@ def check_owner_session(browser):
         expect(page.locator('#unlock')).to_be_enabled()
         expect(page.locator('#dashboard')).to_be_hidden()
         assert not any(c['name'] == '__Host-cc_owner' for c in context.cookies())
+        assert page.evaluate("localStorage.getItem('coolcode:exclude-browser')") == '1'
     finally:
         context.close()

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="./tool-performance.css">
 <link rel="stylesheet" href="./search-console.css">
 <link rel="stylesheet" href="./growth-report.css">
+<link rel="stylesheet" href="./traffic-settings.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
@@ -41,7 +42,7 @@
 <p>Leave unchecked on shared computers. Lock admin signs this browser out. Expiring or revoking the GitHub token also ends access.</p>
 <button id="unlock" type="submit" disabled>Unlock admin</button>
 <p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
-<details><summary>Token permissions and where it goes</summary><p>The collector checks the GitHub owner on each private request. Without a saved session the token stays in this tab. With one, Cloudflare holds an encrypted copy and the browser holds the separate key in a protected cookie. The dashboard stores only a sign-in preference in local storage. Your browser must allow partitioned cookies for the collector.</p>
+<details><summary>Token permissions and where it goes</summary><p>The collector checks the GitHub owner on each private request. Without a saved session the token stays in this tab. With one, Cloudflare holds an encrypted copy and the browser holds the separate key in a protected cookie. Local storage can hold sign-in and traffic preferences. It never holds the token. Your browser must allow partitioned cookies for the collector.</p>
 <p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and homepage selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. For the full API key inventory, include jsdyer/coolcode-admin with Contents read access, or open a downloaded inventory in this tab. The Linux watchdog uses a separate GitHub App.</p></details>
 <button type="button" id="forget-owner" hidden>Finish signing out</button>
 <p id="sign-in-status" role="status"></p>
@@ -51,6 +52,17 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
+<section id="my-traffic" aria-label="My traffic">
+<div id="browser-preference">
+<label><input type="checkbox" id="exclude-browser" autocomplete="off" aria-describedby="exclude-browser-status"> Exclude this browser</label>
+<p class="desk-note" id="exclude-browser-status" role="status"></p>
+</div>
+<details class="desk-note"><summary>What this browser setting covers</summary>
+<p>Skip future CoolCode pageviews, referrals and actions across tabs, even after locking Admin or changing networks. Reload tabs opened before this feature was added. Past counts, Cloudflare request logs and Google Search Console stay unchanged.</p>
+<p>Set this once per browser profile on each device. Clearing site data removes the setting. Uncheck it to resume on new page loads, subject to privacy controls and any IP exclusions.</p>
+</details>
+<div id="ip-exclusions"></div>
+</section>
 <div class="report-finder">
 <input id="find-report" type="search" aria-label="Find an admin report" placeholder="Find a report…" autocomplete="off" aria-controls="admin-links">
 <button type="button" id="toggle-reports" aria-controls="admin-links" aria-expanded="false">All reports</button>
@@ -58,6 +70,7 @@
 <nav id="admin-links" aria-label="Admin navigation">
 <a href="#statistics">Stats &amp; reports</a>
 <a href="#growth">Tool growth</a>
+<a href="#my-traffic">My traffic</a>
 <a href="#search-referrals">Google &amp; search referrals</a>
 <a href="#search-crawl">Googlebot &amp; search crawlers</a>
 <a href="#url-inspection">URL inspection</a>

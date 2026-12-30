@@ -1873,7 +1873,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1922,6 +1922,8 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
+    if (path==='/admin/ip-exclusions')return trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
+    if (path==='/admin/growth-tools'&&request.method==='GET')return growthToolsReport(db,url,new Date());
     if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
@@ -1946,6 +1948,9 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
+  // Suppress the entire event family before counting, including actions
+  // and referrals. Issue reports, votes and other services are independent.
+  if(!isReport && await excludedTraffic(db,request,env.TOOL_REACH_KEY))return {status:204};
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
   if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
@@ -2028,6 +2033,7 @@ export default {
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
+      run('Activity maintenance',()=>db.batch(exclusionMaintenance(db,now.getTime()))),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
       run('Request history',()=>requestHistory(db,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),

@@ -75,3 +75,67 @@ test('reject ambiguous dates and impossible values',()=>{
   assert.throws(()=>growthDays({...data,rows:[{...rows[0],kept:1}]},period));
   assert.throws(()=>searchDays({...data,rows:[{...rows[0],bing:{opens:2,total:1}}]},period));
 });
+
+import {comparisonDates,growthTools,rankedGrowth} from '../admin/growth-tools.mjs';
+
+const catalog=[
+  {id:'almanac',title:'Almanac'},{id:'sales',title:'Sales · Almanac',parent:'almanac'},
+  {id:'timeline',title:'Timeline · Almanac',parent:'almanac'},{id:'atlas',title:'Atlas'}
+];
+const point=(tool,kept,held=0,actionOpens=0,keptActions=null)=>({tool,kept,held,opens:kept+held,actionOpens,keptActions});
+const selected={days:4,through:dates[3]};
+const breakdown={...selected,from:dates[0],rows:[
+  [point('almanac',2),point('sales',1),point('atlas',3)],
+  [point('almanac',2,2,2),point('old-id',2)],
+  [point('sales',3,1,4,2),point('almanac',1),point('later',4,0,4,0)],
+  [point('sales',5,0,5,3),point('almanac',1,0,1,0),point('atlas',1),point('late-action',0,0,0,1)]
+].map((tools,i)=>({tools,day:dates[i],actionComplete:i>=2,rule:'original'}))};
+
+test('tool breakdown uses the latest comparable pair of complete dates and can reach back past rule changes',()=>{
+  const daily=growthDays(data,period);
+  assert.deepEqual(comparisonDates(daily),{days:4,through:dates[4]});
+  daily[4].rule='original';
+  assert.deepEqual(comparisonDates(daily),selected);
+  daily[3].partial=true;
+  assert.deepEqual(comparisonDates(daily),{days:2,through:dates[2]});
+  daily[1].partial=true;
+  assert.equal(comparisonDates(daily),null);
+});
+
+test('tool growth merges sections once and keeps unsupported actions distinct from measured zero',()=>{
+  const result=growthTools(breakdown,selected,catalog);
+  const {all,rows,fresh,lost,both,gain,loss}=result;
+  assert.equal(all.before.kept,10);
+  assert.equal(all.after.kept,15);
+  assert.equal(all.after.held,1);
+  assert.equal(all.before.keptActions,null);
+  assert.equal(all.after.keptActions,6);
+  assert.equal(all.after.actionOpens,14);
+  assert.deepEqual([fresh.length,lost.length,both.length,gain.length,loss.length],[1,1,2,2,2]);
+  const top=rankedGrowth(rows,'','all','gain')[0];
+  assert.equal(top.title,'Almanac');
+  assert.equal(top.change,5);
+  assert.equal(top.after.keptActions,5);
+  assert.equal(top.sections.find(s=>s.id==='sales').row.change,7);
+  assert.deepEqual(top.daily.map(d=>d.kept),[3,2,4,6]);
+  assert.deepEqual(rankedGrowth(rows,'SALES','gain','opens').map(r=>r.id),['almanac']);
+  assert.deepEqual(rankedGrowth(rows,'','actions','actions').map(r=>r.id),['almanac','late-action']);
+  assert.equal(rankedGrowth(rows,'','fresh','name')[0].after.keptActions,0);
+  assert.equal(rankedGrowth(rows,'atlas','both','loss')[0].after.keptActions,null);
+  assert.equal(rankedGrowth(rows,'','lost','loss')[0].id,'old-id');
+});
+
+test('a gap blocks growth, dated rule changes remain visible and malformed tools fail closed',()=>{
+  const missing={...breakdown,rows:breakdown.rows.slice(1)};
+  assert.deepEqual(growthTools(missing,selected,catalog),{missing:1});
+  const changed=structuredClone(breakdown);
+  changed.rows[2].rule='revised';
+  assert.equal(growthTools(changed,selected,catalog).mixed,true);
+  for(const bad of [point('site',3), point('a',-1), point('sales',1),
+    {...point('a',1),opens:2},point('a',1,0,0,-1)]){
+    const invalid=structuredClone(breakdown);
+    invalid.rows[0].tools.push(bad);
+    assert.throws(()=>growthTools(invalid,selected,catalog));
+  }
+  assert.throws(()=>growthTools(breakdown,{...selected,through:dates[4]},catalog));
+});
