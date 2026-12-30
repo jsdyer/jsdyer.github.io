@@ -26,13 +26,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | abuse-kit | - | DNS, RDAP, RIPEstat | Optional enrichment |
 | accessreceipt | - | - | Saved results and local imports |
 | accountcheck | - | - | Rate differences, fee waivers, plan terms and monthly usage stay in the calculator. |
-| achievementatlas | - | - | Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
 | afterthevote | - | - | Curated Vancouver votes and dated evidence with local search. |
 | aidatlas | - | - | The coverage view compares saved Canadian aid activity counts with dated IATI Datastore counts. |
 | airpair | - | Open-Meteo, Environment and Climate Change Canada (MSC GeoMet) | Optional forecasts and ERA5 wind at a public monitor. Check AQHI requests observations and forecasts by public reporting area from aqhi-observations-realtime and aqhi-forecasts-realtime. The place list, NAPS, Fire M3, the Taiwan MOENV comparison with Langley and Washington ZIP lookup use saved files. Read current US conditions on AirNow. |
 | analogbench | - | - | The guide matches tape formats, console revisions and signal paths. Manuals open on request. |
 | apiarchaeology | - | - | Archived examples and local imports |
-| arcadechronicle | - | - | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. Pinball Years uses curated lists or a local CSV. |
+| arcadechronicle | - | RetroAchievements via Reference Worker | Local clues filter a catalogue of arcade machine specifications. Source manuals open on request. Pinball Years uses curated lists or a local CSV. Achievement Atlas — Local examples and progress work without an account. Load a console list from RetroAchievements on request. |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
@@ -41,7 +40,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bankrates | - | - | Published Bank of Canada series and three Bank of Thailand checks covering policy, loans and deposits. |
 | bbsatlas | - | - | FidoNet and Usenet comparisons use saved directories and proposal results. |
-| bcplacenames | - | BC Geographical Names | Place search |
 | benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
 | breachledger | - | - | Searches the saved Canadian notice index locally. Official notices and school directories open by choice. |
@@ -76,7 +74,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | drivecohort | - | - | Saved Backblaze records and local imports |
 | edge-map | - | Cloudflare | Map requests and Colo Check timing runs |
 | eventradar | - | Has Things | City feeds alongside saved listings |
-| explainthelight | - | Fireball Ledger, Satellite Pass, NOAA | Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | federalcompetitions | - | - | Saved Public Service Commission files. Comparison runs in the browser. |
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Optional sailing lookup, including the four directions between Metro Vancouver and Nanaimo. Planning uses example or entered times until a visitor selects a departure. |
@@ -104,7 +101,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | inflation-basket | - | - | Saved Statistics Canada and INEGI monthly indexes. Spending inputs and comparisons stay in the browser. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
-| jobadcompare | - | - | Saved Job Bank aggregates and local ad parsing. |
+| jobadcompare | - | O*NET via Reference Worker | Saved Job Bank aggregates and local ad parsing. Skill Overlap — Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
 | labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
@@ -125,7 +122,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | movebench | - | - | Published spending tables |
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
-| nightfinder | - | Open-Meteo | Optional forecast. Observatory Atlas uses reviewed programs and station codes. Check current viewing conditions and booking with the operator. |
+| namesforget | - | BC Geographical Names | The national index refreshes independently. BC Place Names Explorer requests provincial records for a selected name or point. |
+| nightfinder | - | Open-Meteo, Fireball Ledger, Satellite Pass, NOAA | Optional forecast. Observatory Atlas uses reviewed programs and station codes. Check current viewing conditions and booking with the operator. Explain the Light — Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | observatory | - | - | Reads Radar Scope’s published daily archive on CoolCode. A bundled dated copy covers outages. The simulations run in the browser. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
 | openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
@@ -136,7 +134,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | parkingtimeline | - | - | Saved sign and street files with local schedule and image processing. |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
-| photolab | - | - | Photo editing, print layouts and Illusion Lab camera geometry stay in the browser. Camera Cabinet uses a saved film and battery list. Prices and rejected exposures stay local. |
+| photolab | - | That One WebSocket relay | Photo editing, print layouts and Illusion Lab camera geometry stay in the browser. Camera Cabinet uses a saved film and battery list. Prices and rejected exposures stay local. That One marks and exports pictures locally. Starting or joining a two-person session shares a reduced photo and picks through the relay. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
@@ -175,7 +173,6 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | sharewareshelf | - | Internet Archive | The shelf and Winamp skins use saved indexes. Visitors can request file metadata from the Internet Archive. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | signalrelics | signalrelics | - | The optional Canadian collection search uses the shared Worker for Ingenium metadata and checks full object-record links. Historical equipment selections use saved records; original collection pages open by choice. |
-| skilloverlap | - | - | Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request. |
 | sliptoline | - | - | Saved 2025 directions with links to CRA instructions and benefit calendars. |
 | stationkit | - | ECCC GeoMet | The directory and dated examples load locally. Check latest sends only the selected MSC station ID as the search value for a surface observation. Generated device programs use that same public feed in live mode. |
 | streamatlas | - | Radio Browser | Station search |

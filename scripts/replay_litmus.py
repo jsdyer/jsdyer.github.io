@@ -1507,7 +1507,7 @@ def benchmarkwalk(page, expect):
     expect(page.locator("#gcm")).to_contain_text("415133")
     expect(page.locator("#municipality")).to_contain_text(re.compile("langley", re.I))
     link = urlsplit(page.locator("#names").get_attribute("href"))
-    assert link.path == "/bcplacenames/"
+    assert link.path in ("/bcplacenames/", "/namesforget/bcplacenames/")
     params = parse_qs(link.fragment)
     lat, lon = map(float, params["near"][0].split(","))
     assert abs(lat - 49.185609) < 0.00001 and abs(lon + 122.675335) < 0.00001
@@ -1539,7 +1539,7 @@ def tidedial(page, expect):
 
 def explainthelight(page, expect):
     """Check the Manitoba example across midnight UTC and verify the date passed to Fireball Ledger."""
-    page.goto("https://coolcode.ca/explainthelight/?example=manitoba", wait_until="domcontentloaded")
+    page.goto("https://coolcode.ca/nightfinder/explainthelight/?example=manitoba", wait_until="domcontentloaded")
     expect(page.locator("#utc")).to_contain_text("2026-09-11 01:12:00 UTC")
     expect(page.locator("#fireball")).to_contain_text("01:12:11")
     expect(page.locator("#magnetic")).to_contain_text(re.compile(r"Kp\s+1\b"))

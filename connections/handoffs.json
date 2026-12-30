@@ -482,7 +482,7 @@
     "label": "A BC place name",
     "question": "Which nearby names have changed status?",
     "from": "/namesforget/#q=JAGOL&group=bc",
-    "to": "/bcplacenames/#near=49.166389,-122.584444&km=10",
+    "to": "/namesforget/bcplacenames/#near=49.166389,-122.584444&km=10",
     "action": "Open the Fort Langley record and choose Look up nearby BC naming decisions. Review the point and radius, then select Explore names to query the provincial service. Check the status and decision dates of individual records.",
     "example": "Look up nearby BC naming decisions"
   },
@@ -490,7 +490,7 @@
     "id": "historic-map-neighbours",
     "label": "A provincial reference point",
     "question": "Which historic sites are mapped near a BC place?",
-    "from": "/bcplacenames/#name=3589",
+    "from": "/namesforget/bcplacenames/#name=3589",
     "to": "/forgottenplaces/?nearLat=49.166662&nearLon=-122.583674&nearKm=25#nearby",
     "action": "Use the historic places link on a provincial record to search within 25 km of its published point. Only sites with mapped locations appear. Nearby records may describe different places.",
     "example": "Find mapped sites near Fort Langley"
@@ -705,7 +705,7 @@
     "label": "A survey marker in Langley",
     "question": "Which names are on record near survey marker 88H4682?",
     "from": "/benchmarkwalk/?gcm=415133",
-    "to": "/bcplacenames/#near=49.185609,-122.675335&km=10",
+    "to": "/namesforget/bcplacenames/#near=49.185609,-122.675335&km=10",
     "action": "Find tablet 88H4682 in Benchmark Walk. Follow the link to BC Place Names Explorer, check the 10 km radius and select Explore names to query the province. The point comes from the survey record. A nearby place can have a different name or history.",
     "example": "Explore names around the Langley marker",
     "topics": "British Columbia survey monuments GCM 415133 MASCOT place names names history Township of Langley"
@@ -724,7 +724,7 @@
     "id": "manitoba-light",
     "label": "A local time and a fireball record",
     "question": "What did sensors record near The Pas on September 10, 2026?",
-    "from": "/explainthelight/?example=manitoba",
+    "from": "/nightfinder/explainthelight/?example=manitoba",
     "to": "/fireballledger/?day=2026-09-11",
     "action": "Open the Manitoba example at 8:12 pm. The time converts to September 11 at 01:12 UTC. Follow the UTC date into Fireball Ledger and look for the peak at 01:12:11. Compare the coordinates as well as the time. A close match still leaves the cause of an individual sighting uncertain.",
     "example": "Check the September 11 UTC records",

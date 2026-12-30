@@ -1,8 +1,4 @@
 {
-  "achievementatlas": {
-    "status": "live",
-    "reason": "Local examples and progress work without an account. Load a console list from RetroAchievements on request."
-  },
   "adreceipt": {
     "status": "edition",
     "reason": "Published placement files end in 2023–24. Review agency coverage, revisions and signed adjustments before extending the series."
@@ -17,7 +13,7 @@
   },
   "arcadechronicle": {
     "status": "curated",
-    "reason": "Control layouts and original cabinet configurations are verified individually against operator documentation and machine records."
+    "reason": "Control layouts and original cabinet configurations are verified individually against operator documentation and machine records. Local examples and progress work without an account. Load a console list from RetroAchievements on request."
   },
   "arrivalclock": {
     "status": "edition",
@@ -135,10 +131,6 @@
     "status": "edition",
     "reason": "The main collection is the named December 2015 NYPL archive with two selected Library of Congress examples."
   },
-  "explainthelight": {
-    "status": "live",
-    "reason": "Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
-  },
   "federalcompetitions": {
     "status": "edition",
     "reason": "Dated Public Service Commission advertisement files. The partial 2026–27 edition and source suppression rules require review before adding a file."
@@ -185,7 +177,7 @@
   },
   "jobadcompare": {
     "status": "edition",
-    "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together."
+    "reason": "Fixed August to November 2026 edition of direct Job Bank postings. Occupations, geography, pay periods and available fields are reviewed together. Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
   },
   "labelcompare": {
     "status": "live",
@@ -229,7 +221,7 @@
   },
   "nightfinder": {
     "status": "live",
-    "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts. A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions."
+    "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts. A station code cannot establish public access. Review visitor programs with operators and use their links for current dates, booking and weather decisions. Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
   },
   "observatory": {
     "status": "live",
@@ -257,7 +249,7 @@
   },
   "photolab": {
     "status": "curated",
-    "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices."
+    "reason": "Camera aliases, film and battery requirements are checked against model documentation. Visitors enter their own pack prices. That One uses a sample image or a visitor photo. The optional session relay has no source collection job."
   },
   "plateflip": {
     "status": "edition",
@@ -314,10 +306,6 @@
   "shipcheck": {
     "status": "edition",
     "reason": "The December 2026 CDC edition is paired with a fixed 2027 port schedule. A newer edition needs the ship names and dates reconciled again."
-  },
-  "skilloverlap": {
-    "status": "live",
-    "reason": "Compare the saved O*NET edition locally. Check one job against O*NET Web Services on request."
   },
   "sliptoline": {
     "status": "edition",

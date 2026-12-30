@@ -4365,12 +4365,18 @@
   {
     "id": "namesforget",
     "title": "Names That Time Forgot",
-    "description": "Trace Canadian place names, features and their locations.",
+    "description": "Search Canadian place names and nearby features. Check BC naming decisions and compare official and other recorded names.",
     "category": "places",
     "tags": [
       "geography",
       "settlement",
-      "historical"
+      "historical",
+      "BC Place Names Explorer",
+      "bc",
+      "place names",
+      "history",
+      "maps",
+      "nearby"
     ],
     "icon": "map-pin",
     "url": "/namesforget/",
@@ -4379,7 +4385,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Canadian Geographical Names Database supplies names for land and underwater features.",
+      "detail": "Natural Resources Canada supplies land and underwater names. BC Place Names Explorer requests provincial records for a name or location you choose.",
       "probes": [
         {
           "url": "https://coolcode.ca/namesforget/data/manifest.json",
@@ -4400,38 +4406,16 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose a province, territory or undersea area and search a name, feature type or reference locality. Open a mapped name to find nearby names, explore mapped historic places or look up provincial naming decisions in BC. Distances use published reference points. Use the official lookup for historical status."
+      "note": "Try Fort Langley. Choose a result to explore nearby Canadian names or send its published coordinates to BC Place Names Explorer. Review the point before requesting provincial records. Reference points can differ from entrances and boundaries."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Geographic Names Lookup"
-  },
-  {
-    "id": "bcplacenames",
-    "title": "BC Place Names Explorer",
-    "description": "Explore nearby BC place names, official and recorded names, and naming decisions.",
-    "category": "places",
-    "tags": [
-      "bc",
-      "place names",
-      "geography",
-      "history",
-      "maps",
-      "nearby"
-    ],
-    "icon": "map",
-    "url": "/bcplacenames/",
-    "source": "https://github.com/jsdyer/bcplacenames",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "live",
-      "detail": "The BC Geographical Names service returns matches for the name or location you choose."
-    },
-    "readme": {
-      "note": "Choose a name to explore official Canadian features or historic sites around its published point. A nearby link from another tool fills in coordinates for you. Select Explore names to contact the provincial service. Search a name or nearby coordinates, inspect a naming decision and export the visible page as CSV or GeoJSON. Nearby official-status filtering applies to the current page only, and a reference point is not a feature boundary or entrance."
-    },
-    "sync_manifest": true,
-    "task_label": "British Columbia Place Names and Origins"
+    "task_label": "Canadian Geographic Names Lookup",
+    "use_cases": [
+      {
+        "title": "Look up a BC naming decision",
+        "path": "bcplacenames/"
+      }
+    ]
   },
   {
     "id": "hiddenwater",
@@ -5124,7 +5108,7 @@
   {
     "id": "nightfinder",
     "title": "Nightfinder",
-    "description": "Find a public telescope night, track a target, compare Moon-down darkness or frame a satellite pass above your horizon.",
+    "description": "Plan a telescope night, track the Moon or satellites and check a light you saw against dated sky records.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -5161,7 +5145,21 @@
       "MPC",
       "online viewing",
       "planetarium",
-      "radio astronomy"
+      "radio astronomy",
+      "Explain the Light",
+      "explainthelight",
+      "meteor",
+      "fireball",
+      "aurora",
+      "northern lights",
+      "geomagnetic storm",
+      "Kp",
+      "satellite",
+      "UFO",
+      "NASA",
+      "GFZ",
+      "sighting",
+      "JPL"
     ],
     "icon": "telescope",
     "url": "/nightfinder/",
@@ -5170,10 +5168,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Local calculations use Astronomy Engine and optional Satellite Pass orbit snapshots. Cloud requests send coordinates to Open-Meteo only when requested. Observatory Atlas uses operator listings and Minor Planet Center station codes."
+      "detail": "Local Astronomy Engine calculations and saved JPL, GFZ and CelesTrak records. Optional updates use CoolCode and NOAA. Cloud forecasts send coordinates to Open-Meteo on request. Observatory Atlas uses operator listings and Minor Planet Center codes."
     },
     "readme": {
-      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon. Search for Trottier in Burnaby. Open the Observatory Atlas card to check dates, reservations and access. Choose Tonight’s sky on the card to see the Moon and darkness for that site."
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. In Find an observing session, try the Langley example. The Hercules Cluster clears the 30° cutoff in darkness for 42 sampled minutes. Switch the hour to 30 minutes, then inspect the start on the altitude chart. In the Ontario reconstruction, a light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon. Search for Trottier in Burnaby. Open the Observatory Atlas card to check dates, reservations and access. Choose Tonight’s sky on the card to see the Moon and darkness for that site. Try the Manitoba flash in the sighting checker. The sensor peak came 11 seconds later. Change the direction to southwest to see why a time match alone cannot identify a light."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -5189,6 +5187,10 @@
       {
         "path": "observatoryatlas/",
         "title": "Find a public observatory or telescope night"
+      },
+      {
+        "title": "Check a sky sighting against fireballs, magnetic activity and satellite passes",
+        "path": "explainthelight/"
       }
     ],
     "project_sitemap": true
@@ -5397,7 +5399,7 @@
   {
     "id": "photolab",
     "title": "Photo Lab",
-    "description": "Plan a shot, find instant film, edit photos locally, inspect metadata, sample colours, measure stamps or preview prints.",
+    "description": "Plan a shot, check film, edit or inspect photos, mark your picks on a picture and preview prints.",
     "category": "field-kit",
     "tags": [
       "exif",
@@ -5470,7 +5472,17 @@
       "counter game",
       "Sun 660",
       "photo road trip",
-      "film counter"
+      "film counter",
+      "That One",
+      "thatone",
+      "choose",
+      "two phones",
+      "groceries",
+      "mark",
+      "shopping",
+      "annotations",
+      "sharing",
+      "pair"
     ],
     "icon": "camera",
     "url": "/photolab/",
@@ -5479,10 +5491,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Photos stay local. Checks cover exported metadata. Signatures stay unverified. Print Proof saves measured trim on request. Earthrise is from NASA. Illusion Lab models perspective. Camera Cabinet uses manufacturer guides and your film prices."
+      "detail": "Editing and marked copies stay local. Metadata checks do not verify signatures. That One shares a reduced photo and picks only in a live session. Print Proof can save trim. Earthrise comes from NASA. Camera Cabinet uses manufacturer guides."
     },
     "readme": {
-      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset. Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor. In Camera Cabinet, try the Polaroid Sun 660 shutter. See why the film counter can show two when the pack is empty. Look up your camera to check the film, battery and cost per print."
+      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy. Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link. In Stamp Tray, open the two Langley Prairie cancellations in Postmark Places. The name moved to a different office between May 15 and May 17, 1911. Scan your own stamps with a ruler or print an inventory of the six illustrations. Try the 5 × 7 frame and choose Check print borders. The crop and colours carry into Print Proof. Enter the measured trim from your lab or load a saved lab preset. Open Illusion Lab and line up a distant lighthouse with your hand. Double the distance to the lighthouse, then use Move prop to restore the effect. After the shoot, open the photo in the editor. In Camera Cabinet, try the Polaroid Sun 660 shutter. See why the film counter can show two when the pack is empty. Look up your camera to check the film, battery and cost per print. In That One, pick two jars on the practice shelf and try Sold out. Save the marked picture locally or invite someone to pick from your own photo. Only a live session sends a reduced photo and choices through a relay."
     },
     "sync_manifest": true,
     "task_label": "Photo Metadata Viewer and Remover",
@@ -5502,6 +5514,10 @@
       {
         "path": "cameracabinet/",
         "title": "Try a Polaroid Sun 660 film counter"
+      },
+      {
+        "title": "Mark a first pick and a backup on a photo",
+        "path": "thatone/"
       }
     ]
   },
@@ -33628,44 +33644,6 @@
     }
   },
   {
-    "id": "explainthelight",
-    "title": "Explain the Light",
-    "description": "Check a light in the sky against fireball records, magnetic activity and dated satellite passes for your place and time.",
-    "category": "field-kit",
-    "tags": [
-      "night sky",
-      "meteor",
-      "fireball",
-      "aurora",
-      "northern lights",
-      "geomagnetic storm",
-      "Kp",
-      "satellite",
-      "ISS",
-      "astronomy",
-      "UFO",
-      "NASA",
-      "GFZ",
-      "Canada",
-      "sighting",
-      "JPL"
-    ],
-    "icon": "satellite",
-    "url": "/explainthelight/",
-    "source": "https://github.com/jsdyer/explainthelight",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Check saved NASA/JPL fireballs, GFZ magnetic activity and CelesTrak orbit data with optional updates from CoolCode and NOAA."
-    },
-    "sync_manifest": true,
-    "task_label": "Investigate a Light in the Night Sky",
-    "readme": {
-      "note": "Try the Manitoba flash at 20:12 on September 10, 2026 in The Pas. A NASA/JPL sensor peak came 11 seconds later, about 99 km northeast. Switch the direction to southwest and check again to see why a time match alone cannot identify a sighting."
-    }
-  },
-  {
     "id": "analogbench",
     "title": "Analog Bench",
     "description": "Identify a tape or a vintage console model and check which player, cable or converter works with your TV.",
@@ -34347,7 +34325,7 @@
   {
     "id": "arcadechronicle",
     "title": "Arcade Chronicle",
-    "description": "Identify arcade games by controls and screen, then find pinball machines from the same year. Compare designs or try a release-year quiz.",
+    "description": "Identify arcade games by their controls, browse pinball by year or compare RetroAchievements sets across consoles.",
     "category": "media",
     "tags": [
       "arcade machines",
@@ -34385,7 +34363,15 @@
       "release year",
       "pinball museum",
       "model years",
-      "flippers"
+      "flippers",
+      "Achievement Atlas",
+      "RetroAchievements",
+      "games",
+      "achievements",
+      "consoles",
+      "Game Boy",
+      "Sega",
+      "sets"
     ],
     "icon": "gamepad-2",
     "url": "/arcadechronicle/",
@@ -34394,7 +34380,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years. Pinball model years come from selected public collections or your own local CSV."
+      "detail": "Arcade manuals and MAME document cabinet details. Pinball Years uses public lists or a local CSV. Achievement Atlas compares selected RetroAchievements sets with optional console lookups."
     },
     "sync_manifest": true,
     "task_label": "Identify Vintage Arcade Machines by Their Controls",
@@ -34403,12 +34389,16 @@
       "section": "sources"
     },
     "readme": {
-      "note": "A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness. Choose a cabinet and open its pinball link to see designs from the same year."
+      "note": "A vertical screen and a trackball fit Centipede and Millipede. Look for exploding DDT targets to identify Millipede. Pick a cabinet to see pinball from its year, or open Achievement Atlas to compare the arcade and NES releases of Donkey Kong."
     },
     "use_cases": [
       {
         "title": "Explore pinball machines by decade and maker",
         "path": "pinballyears/"
+      },
+      {
+        "title": "Compare achievements for the arcade and NES versions of Donkey Kong",
+        "path": "achievementatlas/"
       }
     ]
   },
@@ -34826,68 +34816,6 @@
     }
   },
   {
-    "id": "skilloverlap",
-    "title": "Skill Overlap",
-    "description": "Compare the skills and everyday tasks of two jobs. Explore U.S. O*NET occupations and see which skills matter most in both.",
-    "category": "money",
-    "tags": [
-      "career",
-      "occupation",
-      "job skills",
-      "O*NET",
-      "skills comparison",
-      "SOC",
-      "career change",
-      "work",
-      "transferable skills"
-    ],
-    "icon": "workflow",
-    "url": "/skilloverlap/",
-    "source": "https://github.com/jsdyer/skilloverlap",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "O*NET 31.1 importance ratings and sample tasks cover 910 U.S. occupations. Compare the saved edition locally or request a separate Web Services check."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare Skills Between Two Occupations",
-    "readme": {
-      "note": "Compare Web Developers with Network and Computer Systems Administrators. At 50 points, 15 of the 35 skills meet the cutoff for both jobs. Select a skill to read its definition, or choose a similar job to try another comparison."
-    }
-  },
-  {
-    "id": "achievementatlas",
-    "title": "Achievement Atlas",
-    "description": "Compare RetroAchievements sets by game and console. Find a short list to try and track your progress privately.",
-    "category": "media",
-    "tags": [
-      "RetroAchievements",
-      "games",
-      "achievements",
-      "retro gaming",
-      "consoles",
-      "Game Boy",
-      "Sega",
-      "Nintendo",
-      "sets"
-    ],
-    "icon": "gamepad-2",
-    "url": "/achievementatlas/",
-    "source": "https://github.com/jsdyer/achievementatlas",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "mixed",
-      "detail": "Browse a dated selection of base sets from RetroAchievements. A separate console lookup requests game names and counts. Progress stays in this tab."
-    },
-    "sync_manifest": true,
-    "task_label": "Compare Retro Game Achievement Sets",
-    "readme": {
-      "note": "Compare Tetris on Game Boy and NES. The saved sets have 13 and 37 achievements. Enter 5 earned in A to see 8 left, or choose a different pair from the collection."
-    }
-  },
-  {
     "id": "federalcompetitions",
     "title": "Federal Competitions",
     "description": "Guess how many applications a GC Jobs posting filtered out. Look up a competition or compare application counts across federal jobs.",
@@ -35081,7 +35009,7 @@
   {
     "id": "jobadcompare",
     "title": "Job Ad Compare",
-    "description": "Compare the pay and shifts in a job ad with Canadian Job Bank postings for the same occupation and pay period in two regions.",
+    "description": "Compare pay and shifts in Canadian job ads. Explore the skills two occupations share using U.S. O*NET profiles.",
     "category": "money",
     "tags": [
       "Canada",
@@ -35094,7 +35022,17 @@
       "weekends",
       "job postings",
       "work schedules",
-      "benefits"
+      "benefits",
+      "Skill Overlap",
+      "career",
+      "occupation",
+      "job skills",
+      "O*NET",
+      "skills comparison",
+      "SOC",
+      "career change",
+      "work",
+      "transferable skills"
     ],
     "icon": "wallet",
     "url": "/jobadcompare/",
@@ -35103,7 +35041,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "August to November 2026 direct Job Bank postings from Employment and Social Development Canada. Pasted ads stay in this tab."
+      "detail": "Canadian pay and shifts come from August to November 2026 Job Bank postings. Skill Overlap uses U.S. O*NET 31.1. Pasted ads stay in this tab."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Job Ads",
@@ -35118,8 +35056,14 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Try the line cook example and check how many hourly ads in Halifax and BC’s Lower Mainland–Southwest flag weekends. Filter for weekends to see how the sample and median starting pay change."
-    }
+      "note": "Try the line cook listing. Compare weekend shifts in Halifax and BC’s Lower Mainland–Southwest. Then open Skill Overlap to compare restaurant cooks with head cooks. The U.S. profiles describe skills and tasks. Choose Canadian Job Bank records separately for pay."
+    },
+    "use_cases": [
+      {
+        "title": "Which skills do two jobs share?",
+        "path": "skilloverlap/"
+      }
+    ]
   },
   {
     "id": "parkingtimeline",
@@ -37541,38 +37485,5 @@
       }
     ],
     "install_name": "Blink Log and Hum Hunt recorders"
-  },
-  {
-    "id": "thatone",
-    "title": "That One",
-    "description": "Mark the exact item in a photo, pick a backup and send your choice to someone else.",
-    "category": "projects",
-    "tags": [
-      "photo",
-      "choose",
-      "two phones",
-      "groceries",
-      "mark",
-      "shopping",
-      "annotations",
-      "sharing",
-      "pair"
-    ],
-    "icon": "messages-square",
-    "url": "/thatone/",
-    "source": "https://github.com/jsdyer/thatone",
-    "hosting": "project",
-    "access": "browser",
-    "data_info": {
-      "mode": "local",
-      "detail": "Mark a picture on this device. An optional two-person session sends a reduced photo and selections through a relay."
-    },
-    "task_label": "Pick an item together in a photo",
-    "sync_manifest": true,
-    "install_url": "https://github.com/jsdyer/thatone#optional-self-hosted-relay",
-    "requirements": "Static web server for local use. Live sessions also require a Cloudflare Worker and a Durable Object.",
-    "readme": {
-      "note": "Tap First pick and choose a jar on the practice shelf. Set the quantity, select a backup and try Sold out. Save the marked picture or open a photo and invite someone to pick with you."
-    }
   }
 ]

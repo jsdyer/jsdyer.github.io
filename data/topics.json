@@ -499,9 +499,10 @@
         "help": "Compare two directory editions side by side and follow the citation to the printed listing. Street numbers and business names can change between editions."
       },
       {
-        "tool": "bcplacenames",
+        "tool": "namesforget",
         "label": "What other names appear in the provincial record for a BC place?",
-        "help": "Compare recorded names and naming decisions, then check nearby places against the location in your source."
+        "help": "Compare recorded names and naming decisions, then check nearby places against the location in your source.",
+        "example": "bcplacenames/"
       },
       {
         "tool": "ghostlinks",
@@ -1705,10 +1706,12 @@
         }
       },
       {
-        "tool": "skilloverlap",
+        "tool": "jobadcompare",
         "label": "Which skills could you take to another job?",
         "help": "Compare web development and network administration. Move the cutoff to see which skills matter most in both. O*NET ratings describe US occupations. Canadian hiring requirements can differ.",
-        "preview": "skilloverlap"
+        "preview": "skilloverlap",
+        "example": "skilloverlap/",
+        "selection": "#a=15-1254.00&b=15-1244.00&cut=50&sort=shared"
       },
       {
         "tool": "carecompass",
@@ -3625,10 +3628,12 @@
         "selection": "#control=trackball&screen=vertical"
       },
       {
-        "tool": "achievementatlas",
+        "tool": "arcadechronicle",
         "label": "Which version of Tetris has the shorter achievement list?",
         "help": "Compare the Game Boy and NES sets, then enter how many achievements you have earned on each. Check what remains without linking a gaming account.",
-        "preview": "achievementatlas"
+        "preview": "achievementatlas",
+        "example": "achievementatlas/",
+        "selection": "#a=508&b=2022"
       },
       {
         "tool": "arcadechronicle",
@@ -3795,10 +3800,12 @@
     "intro": "What did someone report, what did an instrument measure and what can an archive confirm? Try a flash in Manitoba, compare two investigations and track down a hotel legend.",
     "tasks": [
       {
-        "tool": "explainthelight",
+        "tool": "nightfinder",
         "label": "Is a close match in time enough?",
         "help": "Open the Manitoba flash. Compare the observer’s time and direction with the sensor record. Change the direction to southwest and check which part of the match still holds.",
-        "preview": "explainthelight"
+        "preview": "explainthelight",
+        "example": "explainthelight/",
+        "selection": "?example=manitoba"
       },
       {
         "tool": "unexplainedfiles",
@@ -8547,9 +8554,10 @@
         "example": "printproof/"
       },
       {
-        "tool": "thatone",
+        "tool": "photolab",
         "label": "Can you point to the right jar?",
-        "help": "Choose two jars of cherry jam and a backup. Press Sold out to see which one to bring home. Save the marked picture, or share a private invitation with one person."
+        "help": "Choose two jars of cherry jam and a backup. Press Sold out to see which one to bring home. Save the marked picture, or share a private invitation with one person.",
+        "example": "thatone/"
       },
       {
         "tool": "sunledger",

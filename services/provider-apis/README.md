@@ -36,8 +36,8 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 | Mobility | `DB_CLIENT_ID` and `DB_CLIENT_SECRET` | Transit Receipt station lifts and escalators | `/facilities?station=1071` |
 | Mobility | `SCHIPHOL_CLIENT_ID` and `SCHIPHOL_CLIENT_SECRET` | Gate Clock trip or pickup | `/schiphol?flight=KL1001&date=YYYY-MM-DD` with an Amsterdam calendar date |
 | Reference | `OPENFIGI_API_KEY` | Ticker Check, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
-| Reference | `ONET_API_KEY` | Skill Overlap, once the CoolCode URL is registered | `/skills?code=15-1254.00` |
-| Reference | `RETROACHIEVEMENTS_API_KEY` | Achievement Atlas, use a Web API key | `/achievements?console=1` |
+| Reference | `ONET_API_KEY` | Skill Overlap in Job Ad Compare, once the CoolCode URL is registered | `/skills?code=15-1254.00` |
+| Reference | `RETROACHIEVEMENTS_API_KEY` | Achievement Atlas in Arcade Chronicle, use a Web API key | `/achievements?console=1` |
 
 Deutsche Bahn requires FaSta access and an allowed station number. Schiphol requires the Public Flight API with OAuth client credentials. Keep the two raw fields of each application together. Each pair makes one provider check, with two matching health records. Schiphol access tokens live only in Worker memory. Flight lookups bypass result storage and a valid empty match cannot resolve a previous rejection. The scheduled diagnostic uses a fixed public schedule query without a traveller's flight number. Check the private renewal report from Admin → API keys for review dates and rotation notices.
 

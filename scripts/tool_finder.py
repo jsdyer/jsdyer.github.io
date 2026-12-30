@@ -74,7 +74,7 @@ RELATED = (
     "strikewatch transitreceipt ferryrecord",
     "portwindow harbournow dockdiary ferryrecord tidereceipt buoybench",
     "carecompass schoolcompass recreationatlas benefitcalendar movebench census-lens",
-    "namewaves streetnamesakes namesforget bcplacenames census-lens postmarkplaces",
+    "namewaves streetnamesakes namesforget census-lens postmarkplaces",
 )
 
 

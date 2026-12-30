@@ -46,12 +46,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/achievementatlas",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/addresschronicle",
     "branch": "main",
     "workflows": [
@@ -458,12 +452,6 @@
   },
   {
     "repo": "jsdyer/bbsatlas",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/bcplacenames",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -2014,12 +2002,6 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
-  },
-  {
-    "repo": "jsdyer/explainthelight",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
   },
   {
     "repo": "jsdyer/exploitgraveyard",
@@ -5904,12 +5886,6 @@
     "guarded_paths": []
   },
   {
-    "repo": "jsdyer/skilloverlap",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
     "repo": "jsdyer/skyarchive",
     "branch": "main",
     "workflows": [
@@ -6355,12 +6331,6 @@
   },
   {
     "repo": "jsdyer/tfsaroom",
-    "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
-  },
-  {
-    "repo": "jsdyer/thatone",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

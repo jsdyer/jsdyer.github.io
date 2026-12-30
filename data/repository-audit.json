@@ -3,10 +3,10 @@
   "checked_at": "2026-12-28T11:15:41+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 486,
+  "catalogue_tools": 481,
   "public_repositories": 551,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 477,
+  "listed_source_repositories": 472,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -563,6 +563,12 @@
   "needs_review": [],
   "excluded": [
     {
+      "repo": "achievementatlas",
+      "status": "merged",
+      "reason": "Published by arcadechronicle under /arcadechronicle/achievementatlas/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "repo": "and",
       "status": "archived-template",
       "reason": "Archived unused starter. Contains the uninitialized CoolCode browser tool template.",
@@ -585,6 +591,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "bcplacenames",
+      "status": "merged",
+      "reason": "Published by namesforget under /namesforget/bcplacenames/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "repo": "brandtrail",
@@ -699,6 +711,12 @@
       "status": "merged",
       "reason": "Published by webhistory under /webhistory/dotcomledger/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-29"
+    },
+    {
+      "repo": "explainthelight",
+      "status": "merged",
+      "reason": "Published by nightfinder under /nightfinder/explainthelight/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "repo": "ferrywindow",
@@ -905,6 +923,12 @@
       "reviewed_at": "2026-12-26"
     },
     {
+      "repo": "skilloverlap",
+      "status": "merged",
+      "reason": "Published by jobadcompare under /jobadcompare/skilloverlap/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
+    },
+    {
       "repo": "skinparade",
       "status": "merged",
       "reason": "Published by sharewareshelf under /sharewareshelf/skinparade/. Retain the original repository and measurement history.",
@@ -963,6 +987,12 @@
       "status": "merged",
       "reason": "Published by formatshift under /formatshift/tapechange/. Retain the original repository and measurement history.",
       "reviewed_at": "2026-12-27"
+    },
+    {
+      "repo": "thatone",
+      "status": "merged",
+      "reason": "Published by photolab under /photolab/thatone/. Retain the original repository and measurement history.",
+      "reviewed_at": "2026-12-30"
     },
     {
       "repo": "tidedial",

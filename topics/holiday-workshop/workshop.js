@@ -21,7 +21,7 @@
     canada:['Find marine species on both Canadian coasts','/marinenames/'],
     emoji:['Read curious headlines in Old News Oddities','/oldnews-oddities/'],
     photo:['Try two instant film formats','/instantfilm/'],
-    labour:['Compare the skills in two occupations','/skilloverlap/'],
+    labour:['Compare the skills in two occupations','/jobadcompare/skilloverlap/'],
     pirate:['Find a wreck off Nova Scotia','/wrecks/'],
     reconciliation:['Read the Calls to Action','https://nctr.ca/about/truth-and-reconciliation-commission-of-canada-calls-to-action/'],
     halloween:['Explore Canadian ghost stories','/hauntatlas/'],

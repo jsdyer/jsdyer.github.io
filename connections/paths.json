@@ -461,7 +461,6 @@
   ],
   "Explore games and gaming history": [
     "openingdiary",
-    "achievementatlas",
     "arcadechronicle",
     "mediaechoes",
     "decadebox"
@@ -494,7 +493,6 @@
   ],
   "Trace a historic place name": [
     "namesforget",
-    "bcplacenames",
     "forgottenplaces",
     "postmarkplaces"
   ],
@@ -922,11 +920,10 @@
   ],
   "Compare job prospects": [
     "vacancywindow",
-    "skilloverlap",
+    "jobadcompare",
     "metroeconomy",
     "wagewindow",
-    "lmiatrail",
-    "jobadcompare"
+    "lmiatrail"
   ],
   "Prepare to study in Canada": [
     "tuitiontrail",
@@ -1064,9 +1061,8 @@
   ],
   "Trace a survey marker and nearby names": [
     "benchmarkwalk",
-    "bcplacenames",
-    "forgottenplaces",
-    "namesforget"
+    "namesforget",
+    "forgottenplaces"
   ],
   "Build and check a tide clock": [
     "tide-and-dark",
@@ -1075,7 +1071,7 @@
     "clockdrift"
   ],
   "Investigate a light in the sky": [
-    "explainthelight",
+    "nightfinder",
     "fireballledger",
     "auroratrace",
     "satpasses"
@@ -1110,12 +1106,11 @@
   ],
   "Plan a public observing night": [
     "nightfinder",
-    "explainthelight",
     "satpasses"
   ],
   "Check a report of lights in the sky": [
     "unexplainedfiles",
-    "explainthelight",
+    "nightfinder",
     "strangeskies",
     "fireballledger"
   ],
@@ -1307,7 +1302,7 @@
   "Check what survives on an older console": [
     "internetgraveyard",
     "analogbench",
-    "achievementatlas"
+    "arcadechronicle"
   ],
   "Explore radio astronomy results": [
     "skygeometry",
@@ -1509,7 +1504,7 @@
     "photolab"
   ],
   "Shop for someone else": [
-    "thatone",
+    "photolab",
     "pantryprices",
     "priceatlas",
     "recallradar"
