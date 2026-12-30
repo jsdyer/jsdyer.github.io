@@ -524,7 +524,11 @@
       {
         "tool": "freenet-echo",
         "label": "Revisit Canada’s early community networks",
-        "help": "Choose a network such as the Vancouver Community Network or Chebucto Community Net and follow its dated archived pages."
+        "help": "Choose a network such as the Vancouver Community Network or Chebucto Community Net and follow its dated archived pages.",
+        "field_note": {
+          "slug": "ottawa-halifax-freenets",
+          "label": "Ottawa and Halifax opened their FreeNets 500 days apart"
+        }
       },
       {
         "tool": "postmarkplaces",
@@ -1218,6 +1222,16 @@
         "label": "Which crossing on 96 Avenue saw the most trains?",
         "help": "Three crossings share a road in Langley, B.C. Switch from trains to vehicles and see which one moves from last to first in Transport Canada’s 2023 estimates.",
         "preview": "langley-trains"
+      },
+      {
+        "tool": "routemirror",
+        "label": "Which bus had the biggest crowding difference in both peaks?",
+        "help": "Compare fall 2025 weekdays on Route 555. Change the day to Saturday and check how much the two gaps shrink.",
+        "selection": "?view=days&route=555&year=2025&season=Fall&day=Weekday#days",
+        "field_note": {
+          "slug": "route-555-crowded-direction",
+          "label": "Only one bus route cleared a 50-point gap in both directions"
+        }
       }
     ],
     "experiences": [
@@ -2787,6 +2801,16 @@
         "help": "Move the shutter speed slider from a short exposure to a long one. Compare the distance travelled by different fireballs at their recorded entry speeds.",
         "selection": "#shutter=2026-01-30&view=answer",
         "preview": "shuttertrip"
+      },
+      {
+        "tool": "fireballledger",
+        "label": "Which fireballs peaked minutes apart?",
+        "help": "Find both March 23, 2011 entries in the table. Check which one has coordinates before looking for it on the map.",
+        "selection": "?day=2011-03-23#rows",
+        "field_note": {
+          "slug": "fireballs-eight-minutes-apart",
+          "label": "Two fireballs eight minutes apart. How far apart in the sky?"
+        }
       }
     ],
     "experiences": [
@@ -3959,6 +3983,16 @@
         "help": "Find the freight shed on the 1884 insurance map. Slide the divider to the 1890 edition, then zoom both maps together to compare the building footprints and tracks.",
         "preview": "torontofireplates",
         "example": "torontofireplates/results/front-street-rail-yards/"
+      },
+      {
+        "tool": "langleychanges",
+        "label": "Where else can I check an application that disappeared from a map?",
+        "help": "Look up these two Willoughby folders. Compare when they were last visible with the milestones in the Township’s own task history.",
+        "selection": "#find-application=08-14-0211",
+        "field_note": {
+          "slug": "willoughby-active-map",
+          "label": "Four Willoughby files left the map with one last word in common"
+        }
       }
     ],
     "experiences": [
@@ -4656,6 +4690,25 @@
         "help": "Compare two hours with exactly 390 boardings. Watch the rush change direction, then pick another hour on the harbour.",
         "selection": "#boats=woodside&view=answer",
         "preview": "boatsplit"
+      },
+      {
+        "tool": "transitreceipt",
+        "label": "How do I check a holiday timetable?",
+        "help": "Transit Receipt tracks published schedules. For Metro Vancouver’s New Year’s Eve 2026 fares and last departures, use the Field Note and check the operator’s current alerts.",
+        "field_note": {
+          "slug": "translink-new-years-eve-tap-out",
+          "label": "TransLink goes free at 5 p.m. on New Year’s Eve. Do you still tap out?"
+        }
+      },
+      {
+        "tool": "winterroadcalendar",
+        "label": "Did the Dettah Ice Road open earlier or close later?",
+        "help": "Look up the season that lasted 72 days. The Field Note adds the 2025–26 dates from the latest territorial workbook.",
+        "record": "dettah-ice-road",
+        "field_note": {
+          "slug": "dettah-ice-road-three-winters",
+          "label": "Where the Dettah Ice Road gained 51 days"
+        }
       }
     ],
     "experiences": [
@@ -5188,7 +5241,11 @@
         "tool": "adreceipt",
         "label": "Where does federal advertising money go?",
         "help": "Slide $100 between five kinds of advertising. Open the federal receipt, then see how much of the internet share went to search and social media.",
-        "selection": "#year=2023-2024&category=Internet"
+        "selection": "#year=2023-2024&category=Internet",
+        "field_note": {
+          "slug": "ottawa-reddit-x-advertising",
+          "label": "When did Reddit overtake X in Ottawa’s ad spending?"
+        }
       },
       {
         "tool": "forcescount",
@@ -5940,7 +5997,11 @@
         "label": "How many payphones are left in Canada?",
         "help": "In 2013 large providers reported 84,870 payphones. Play the timeline and see how far the count dropped. Then try annual revenue per phone.",
         "selection": "#year=2019&mode=count",
-        "example": "lastpayphone/"
+        "example": "lastpayphone/",
+        "field_note": {
+          "slug": "canadian-payphone-revenue",
+          "label": "A Canadian payphone earned about 27 cents a day"
+        }
       }
     ],
     "experiences": [
@@ -6480,9 +6541,13 @@
       },
       {
         "tool": "parkingledger",
-        "label": "Which Vancouver blocks had the most tickets?",
-        "help": "Tap the 800 Richards Street sign. It had 17,625 entries in 2025. Compare 2026 with 2025 to see the same nine months in each year, then pick a month to compare bylaw sections.",
-        "selection": "#vancouver"
+        "label": "Which Vancouver blocks had the most tickets marked issued?",
+        "help": "Compare all records with issued tickets for the 800 block of Richards Street in 2025. See why the year-over-year trend changes direction.",
+        "selection": "?street=RICHARDS+ST&block=800&vanYear=2025&compare=2024#vancouver",
+        "field_note": {
+          "slug": "vancouver-richards-parking-tickets",
+          "label": "How 800 Richards fell from first to sixth in Vancouver’s parking records"
+        }
       },
       {
         "tool": "streetworkdiary",
@@ -6509,6 +6574,16 @@
         "label": "Could two historic sites finish just one visit apart?",
         "help": "Grand-Pré in Nova Scotia and L’Anse aux Meadows in Newfoundland almost tied in 2012–13. Try the years on either side, then see what happened to two historic ships.",
         "preview": "one-visit"
+      },
+      {
+        "tool": "fraudpulse",
+        "label": "Which counterfeit coins show up in the police seizure figures?",
+        "help": "Compare coins detected in circulation with those seized before they could be spent. Check 2023 and 2025 separately.",
+        "selection": "?view=counterfeit",
+        "field_note": {
+          "slug": "counterfeit-toonies-29-coins",
+          "label": "Two piles of counterfeit toonies and a gap of 29 coins"
+        }
       }
     ]
   },
@@ -6899,9 +6974,14 @@
       },
       {
         "tool": "shelternights",
-        "label": "How often did Toronto warming centres fill up on freezing nights?",
-        "help": "Select below 0°C and compare seasons. Clear the filter to check why two city reports give different capacities on December 22, 2026.",
-        "preview": "shelternights"
+        "label": "Why did Toronto report two capacities for the same night?",
+        "help": "Check the two December 22 totals. A warming centre can remain occupied after admissions close. These records describe past nights.",
+        "preview": "shelternights",
+        "selection": "#date=2026-12-22",
+        "field_note": {
+          "slug": "toronto-warming-centres-83",
+          "label": "Why Toronto’s warming centres looked 58% full and 100% full on the same night"
+        }
       },
       {
         "tool": "courtclock",

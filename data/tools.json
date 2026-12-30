@@ -4652,7 +4652,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Willoughby and Watch this search. When you return, expand a project to see which files changed, then mark the check reviewed. Search 08-23-0220 to compare six Township applications with separate source links. Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
+      "note": "Choose Willoughby and Watch this search. When you return, expand a project to see which files changed, then mark the check reviewed. Search 08-14-0211 to compare two Township files. No longer listed means the map omitted a file at our last check. ACTIVE can be the last posted status. Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
     },
     "task_label": "Langley Development Application and Permit Tracker",
     "use_cases": [
@@ -33241,7 +33241,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Play the Ticket Clock quiz or try Rush hour. In 2025, unpaid parking machines led at 3 pm and rush-hour stops led at 4 pm. Pick an offence to trace its history. In Vancouver, choose 800 Richards Street and compare the same nine months of 2025 and 2026."
+      "note": "Play the Ticket Clock quiz or try Rush hour. In 2025, unpaid parking machines led at 3 pm and rush-hour stops led at 4 pm. Pick an offence to trace its history. In Vancouver, switch 800 Richards Street from all records to issued tickets only. In 2025 it goes from first with 17,625 records to sixth with 2,170 marked issued."
     }
   },
   {
@@ -36759,7 +36759,7 @@
   {
     "id": "shelternights",
     "title": "Shelter Nights",
-    "description": "Find Toronto nights when warming centres or shelters filled up. Compare use on cold nights by season, service, sector and capacity type.",
+    "description": "Compare reported occupancy and capacity at Toronto warming centres and shelters by night, service and temperature. Historical records only.",
     "category": "explorers",
     "tags": [
       "Toronto",
@@ -36799,7 +36799,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select December 22, 2026 to compare 83 occupied warming spaces with two published capacity figures. Switch to family shelter rooms to see why beds and rooms need separate denominators. Choose a temperature band to compare equivalent nights across winters."
+      "note": "Choose Compare Dec 22, 2026. Toronto’s warming centre program file shows 83 occupied beds out of 143. The daily summary shows 83 occupied spaces out of 83. A centre can close to new guests while people stay for referrals. Neither count shows live availability. Compare winters using the program file and one temperature range."
     },
     "task_label": "Toronto Shelter Occupancy on Cold Nights"
   },

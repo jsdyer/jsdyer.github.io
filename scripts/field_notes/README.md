@@ -157,3 +157,22 @@ Check both comparison views and the file exercise on a phone and desktop. Follow
 This is a fixed publication snapshot. From the English and French downloads of Canada.ca web analytics dataset 477da0bc-a3f8-4054-b7be-3a27a575f413 ending November 2026, align the 36 dates in the header, total visits and chatgpt.com rows. Verify both languages agree. Join the French file’s Conversational AI tools row by month. Use the English referring domain rows excluding Typed/Bookmarked for the ranks and median change. Keep the two dimensions separate.
 
 For daily-shares.csv use Cloudflare Radar’s worldwide web crawler time series with metric REFERER, percentage normalization, limit 25 and UTC 1-day buckets for September 1 through December 28 inclusive. Keep the six provider columns in the CSV header without rescaling. Compare medians of unrounded daily observations and use a trailing window of up to seven readings for the chart. Run python3 -m unittest discover -s tests -p test_chatgpt_referral_note.py. After building, try all six choices and both links at /field-notes/where-did-chatgpt-referrals-go/. Verify the demo tag remains with both policies and the second referrer is blank. Keep any correction, chart, preview, RSS and article dates aligned and publish from main.
+
+## Eleven data stories · December 30, 2026
+
+These articles use fixed public snapshots. Each note lists the sources and the calculation beneath the chart. Every comparison starts with ordinary HTML and uses records.js to switch between locally stored views. Keep the defaults and alternate views in sync. Shared styles are in records.css.
+
+* For Vancouver group by street, block and status, ranking full years with and without the IS filter. Compare both leader lists. Retain unknown seizure dates in the Quebec coin lots as empty fields. Compare the sum with the RCMP table without assuming a link between the records.
+* For advertising keep the totals in figure 5 even where printed platform sums differ. For payphones divide annual per-phone revenue by actual calendar days before rounding. For FreeNets use the public opening milestones and the Toronto directory’s guest modem speed.
+* For Toronto use both the dated web reports and the program file. Never interpolate admissions or overflow. For Willoughby follow the six linked snapshots by folder and keep observation dates separate from decision dates.
+* For transit compare the December 17 announcement with the holiday schedule as observed on December 30. Keep the dates attached to the tap example. Mark later timetable corrections with the time they were observed. Rank the fall weekday buses using unrounded loads, keeping only direction reversals for the two-way ranking.
+* For Dettah read opening and closing pairs in column P of the territorial workbook. For fireballs sort all peak times before checking coordinate completeness.
+
+From the repository root, use Python 3.11 or later. For the share cards install the browser requirements in tests/browser-requirements.txt and Playwright Chromium or set CHROMIUM_PATH to the installed executable.
+
+```sh
+python3 scripts/field_notes/render_dec30.py
+python3 -m unittest discover -s tests -p 'test_dec30*.py'
+```
+
+For edits, update the chart options, CSVs, preview, article dates, feed, topic and index together. Check the controls with a keyboard, at phone widths and on desktop. Follow the catalogue build and publication process above. Check canonical pages, linked tools, downloads, RSS and sitemap after Pages publishes main. These articles add no separate refresh job.
