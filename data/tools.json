@@ -567,7 +567,7 @@
       "detail": "Georgia Tech IODA supplies outage signals for a window of up to 30 days."
     },
     "readme": {
-      "note": "Try Rogers in July 2022. Select the low point on active probing and compare the other charts at the same time. Routing and probing count IPv4 address blocks. Background traffic counts distinct source addresses per minute. A drop cannot tell you how many customers lost service. Open a provider or region for recent readings."
+      "note": "Try Rogers in July 2022. Select the low point on active probing and compare the other charts at the same time. Routing and probing count IPv4 address blocks. Background traffic counts distinct source addresses per minute. A drop cannot tell you how many customers lost service. Open a provider or region for recent readings. On the TELUS page, compare two filings about the same Alberta fibre cut and check what provincial signals can show."
     },
     "sync_manifest": true,
     "task_label": "Canadian Internet Outage Check",
@@ -2663,7 +2663,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed. Try the visit clock. Pause for 29 minutes and then 31 minutes between the same two pages. See why one open tab can contribute two visits, then compare real monthly page views per visit. Open Canada & US to compare how people reached government sites in 2025. Switch between device and software views and choose a US department."
+      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed. Try the visit clock. Pause for 29 minutes and then 31 minutes between the same two pages. See why one open tab can contribute two visits, then compare real monthly page views per visit. Open Canada & US to compare how people reached government sites in 2025. Switch between device and software views and choose a US department. On the chatgpt.com trend, compare 99 referring domains in autumn 2026. Switch from percentage change to visits lost to see why different domains lead the list."
     },
     "sync_manifest": true,
     "task_label": "Government of Canada Website Traffic",
@@ -12753,7 +12753,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On November 18, 2026 all eight completed traces from Beauharnois AS16276 to Vancouver AS396993 matched a DE-CIX New York member interface. The border diagram shows that evidence beside the reverse direction, where eight traces reached Beauharnois with no exchange match. Open the annotated hop to view one underlying Atlas result."
+      "note": "On November 18, 2026 all eight completed traces from Beauharnois AS16276 to Vancouver AS396993 matched a DE-CIX New York member interface. The border diagram shows that evidence beside the reverse direction, where eight traces reached Beauharnois with no exchange match. Open the annotated hop to view one underlying Atlas result. Compare Toronto and Vancouver over 30 sampled dates. Check why the New York matches support a US crossing and why the reverse path remains uncertain."
     },
     "task_label": "Canadian Internet Routing and Exchange Evidence"
   },
