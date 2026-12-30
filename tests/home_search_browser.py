@@ -70,6 +70,16 @@ def check_home_search(browser):
         page.keyboard.press("Control+k")
         expect(field).to_be_focused()
         expect(results.locator("li")).to_have_count(5)
+        # A former product name should go straight to the corresponding section.
+        for name, path in (
+            ("Calendar Repair", "clockchanges/calendarrepair"),
+            ("Label Compare", "maplelabel/labelcompare"),
+            ("Money Playground", "subscriptionaudit/moneyplayground"),
+            ("Ticker Check", "marketshadows/tickercheck"),
+            ("Tracker X-Ray", "headerautopsy/trackerxray"),
+        ):
+            field.fill(name)
+            expect(results.locator("li a").first).to_have_attribute("href", f"https://coolcode.ca/{path}/")
         field.fill("charityflwos")
         first = results.locator("li a").first
         expect(first).to_have_attribute("href", "https://coolcode.ca/charityflows/")
