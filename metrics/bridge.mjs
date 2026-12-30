@@ -40,29 +40,24 @@ function sourceOfPage(parent,nav,data) {
   }
 }
 
-// Keep a known opt-out for the lifetime of this page, including queued
-// actions. Unchecking the setting takes effect on the next page load.
-const exclusionKey = 'coolcode:exclude-browser';
-let excluded = false;
-function browserExcluded(parent) {
-  try {
-    if (parent.localStorage.getItem(exclusionKey) === '1') excluded = true;
-  } catch {
-    // Storage can be unavailable. Preserve any known exclusion and GPC/DNT.
-  }
-  return excluded;
-}
-
 function permitted(parent) {
   try {
     return parent !== window && parent.location.origin === 'https://coolcode.ca' &&
       parent === window.top && parent.navigator.globalPrivacyControl !== true &&
       parent.navigator.doNotTrack !== '1' && parent.doNotTrack !== '1' &&
-      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' &&
-      !browserExcluded(parent);
+      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
   } catch { return false; }
 }
 function post(data) {
+  // Recheck at send time for changes made in Admin on another tab.
+  // The marker is only for reporting. No account or device ID is sent.
+  try {
+    if (window.parent.localStorage.getItem('coolcode:exclude-browser') === '1') {
+      data = {...data, ownerTraffic:true};
+    }
+  } catch {
+    // Keep the normal measurement when local storage is unavailable.
+  }
   return fetch(SERVICE + '/event', {method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'text/plain'},
     credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(() => null);
 }
@@ -199,9 +194,6 @@ function watchActivity(parent,tool,nav,sent) {
 }
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
-  window.addEventListener('storage', event => {
-    if (event.key === exclusionKey && event.newValue === '1') excluded = true;
-  });
   let counted=false;
   let questionPage;
   function question({tool,target,kind}) {

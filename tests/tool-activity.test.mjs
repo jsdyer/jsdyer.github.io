@@ -637,7 +637,7 @@ test('address rules require the owner, enforce exact addresses and never disclos
   assert.equal(sql.prepare('SELECT count(*) n FROM owner_traffic_exclusions').get().n,0);
 });
 
-test('exact IP opt-out skips new opens, actions, reach and referrers while keeping history and neighbours',async t=>{
+test('exact IP rules mark new opens and actions without dropping reach or referrers',async t=>{
   const {rules,postEvent,sql,send}=setup(t);
   const tool='pantryprices',nav='navigate',action={type:'tool-action',tool,nav};
   const open={type:'pageview',tool,nav,actions:true,via:'google.com',searchSource:'google'};
@@ -656,15 +656,18 @@ test('exact IP opt-out skips new opens, actions, reach and referrers while keepi
     const headers={'CF-Connecting-IP':address};
     const excluded=await postEvent(open,headers);
     assert.equal(excluded.status,204);
-    assert.equal(excluded.headers.get(group),null);
+    assert.ok(excluded.headers.get(group));
     assert.equal(await send(action,headers),204);
     assert.equal(await send({type:'engaged',tool,nav},headers),204);
   }
-  assert.deepEqual(prior(),before);
+  assert.notDeepEqual(prior(),before);
+  const marked=()=>sql.prepare('SELECT sum(opens) o,sum(actions) a FROM owner_counter_minutes').get();
+  assert.deepEqual({...marked()},{o:2,a:2});
   const other={'CF-Connecting-IP':'192.0.2.57'};
   assert.ok((await postEvent(open,other)).headers.get(group));
   assert.equal((await (await rules(null,other)).json()).rules[0].current,false);
   assert.deepEqual((await (await rules({action:'remove',id:self.id})).json()).rules,[]);
   assert.ok((await postEvent(open)).headers.get(group));
-  assert.equal(sql.prepare('SELECT sum(total) n FROM traffic_open_days WHERE tool=?').get(tool).n,3);
+  assert.equal(sql.prepare('SELECT sum(total) n FROM traffic_open_days WHERE tool=?').get(tool).n,5);
+  assert.deepEqual({...marked()},{o:2,a:2});
 });

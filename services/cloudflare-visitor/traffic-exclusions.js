@@ -1,11 +1,11 @@
-// Optional owner rules apply only to new counter events. This is not an
+// Owner rules mark a subset of recorded traffic. This is not an
 // address log. No per-request key, hit count, address or prefix goes to D1.
 const exclusionSchema=`CREATE TABLE IF NOT EXISTS owner_traffic_exclusions(
   id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL, family INTEGER NOT NULL,
   created INTEGER NOT NULL, expires INTEGER NOT NULL) WITHOUT ROWID`;
 const exclusionCache=new WeakMap();
 function exclusionMaintenance(db,now){
-  return [db.prepare(exclusionSchema),
+  return [...ownerInit(db,Math.floor(now/minuteMs)),db.prepare(exclusionSchema),
     db.prepare('DELETE FROM owner_traffic_exclusions WHERE expires>0 AND expires<=?').bind(now)];
 }
 function exactAddress(input){
@@ -77,4 +77,23 @@ async function trafficExclusions(db,request,url,secret){
   exclusionCache.delete(db);
   return {body:{available:Boolean(current),rules:results.map(({digest,id,family,created,expires})=>
     ({id,family,created,expires,current:digest===currentTag}))}};
+}
+
+// One owner subset, regardless of whether the browser, the current address,
+// or both matched. The normal event is always counted. No rule ID here.
+const ownerStartSchema='CREATE TABLE IF NOT EXISTS owner_tracking_start(id INTEGER PRIMARY KEY,minute INTEGER NOT NULL)';
+const ownerMinuteSchema=`CREATE TABLE IF NOT EXISTS owner_counter_minutes(
+  minute INTEGER NOT NULL,tool TEXT NOT NULL,opens INTEGER NOT NULL,actions INTEGER NOT NULL,
+  PRIMARY KEY(minute,tool)) WITHOUT ROWID`;
+const ownerDaySchema=`CREATE TABLE IF NOT EXISTS owner_counter_days(
+  day TEXT PRIMARY KEY,summary TEXT NOT NULL) WITHOUT ROWID`;
+function ownerInit(db,minute){
+  return [db.prepare(ownerStartSchema),db.prepare(ownerMinuteSchema),db.prepare(ownerDaySchema),
+    db.prepare('INSERT OR IGNORE INTO owner_tracking_start VALUES(1,?)').bind(minute)];
+}
+function ownerCount(db,now,tool,action){
+  const minute=Math.floor(now.getTime()/minuteMs);
+  return [...ownerInit(db,minute),db.prepare(`INSERT INTO owner_counter_minutes VALUES(?,?,?,?)
+    ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+excluded.opens,actions=actions+excluded.actions`)
+    .bind(minute,tool,Number(!action),Number(action))];
 }

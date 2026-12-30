@@ -5541,14 +5541,14 @@ async function searchReferralReport(db,url,now){
   return {body:{from,through,days,began,rows,legacy:Array.from(legacy.values())}};
 }
 
-// Optional owner rules apply only to new counter events. This is not an
+// Owner rules mark a subset of recorded traffic. This is not an
 // address log. No per-request key, hit count, address or prefix goes to D1.
 const exclusionSchema=`CREATE TABLE IF NOT EXISTS owner_traffic_exclusions(
   id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL, family INTEGER NOT NULL,
   created INTEGER NOT NULL, expires INTEGER NOT NULL) WITHOUT ROWID`;
 const exclusionCache=new WeakMap();
 function exclusionMaintenance(db,now){
-  return [db.prepare(exclusionSchema),
+  return [...ownerInit(db,Math.floor(now/minuteMs)),db.prepare(exclusionSchema),
     db.prepare('DELETE FROM owner_traffic_exclusions WHERE expires>0 AND expires<=?').bind(now)];
 }
 function exactAddress(input){
@@ -5622,6 +5622,250 @@ async function trafficExclusions(db,request,url,secret){
     ({id,family,created,expires,current:digest===currentTag}))}};
 }
 
+// One owner subset, regardless of whether the browser, the current address,
+// or both matched. The normal event is always counted. No rule ID here.
+const ownerStartSchema='CREATE TABLE IF NOT EXISTS owner_tracking_start(id INTEGER PRIMARY KEY,minute INTEGER NOT NULL)';
+const ownerMinuteSchema=`CREATE TABLE IF NOT EXISTS owner_counter_minutes(
+  minute INTEGER NOT NULL,tool TEXT NOT NULL,opens INTEGER NOT NULL,actions INTEGER NOT NULL,
+  PRIMARY KEY(minute,tool)) WITHOUT ROWID`;
+const ownerDaySchema=`CREATE TABLE IF NOT EXISTS owner_counter_days(
+  day TEXT PRIMARY KEY,summary TEXT NOT NULL) WITHOUT ROWID`;
+function ownerInit(db,minute){
+  return [db.prepare(ownerStartSchema),db.prepare(ownerMinuteSchema),db.prepare(ownerDaySchema),
+    db.prepare('INSERT OR IGNORE INTO owner_tracking_start VALUES(1,?)').bind(minute)];
+}
+function ownerCount(db,now,tool,action){
+  const minute=Math.floor(now.getTime()/minuteMs);
+  return [...ownerInit(db,minute),db.prepare(`INSERT INTO owner_counter_minutes VALUES(?,?,?,?)
+    ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+excluded.opens,actions=actions+excluded.actions`)
+    .bind(minute,tool,Number(!action),Number(action))];
+}
+
+// Private, reversible growth overlay. The ordinary archives are never updated.
+// No rule identifier, address, input value or sequence of events is copied to
+// these daily aggregates. A seven-date guard prevents duplicate imports.
+const ownerPastSchema=`CREATE TABLE IF NOT EXISTS owner_past_totals(
+  day TEXT NOT NULL,tool TEXT NOT NULL,opens INTEGER NOT NULL,actions INTEGER NOT NULL,
+  covered INTEGER NOT NULL,separate INTEGER NOT NULL,PRIMARY KEY(day,tool)) WITHOUT ROWID`;
+const ownerGuardSchema=`CREATE TABLE IF NOT EXISTS owner_past_checks(
+  code TEXT PRIMARY KEY,expires INTEGER NOT NULL) WITHOUT ROWID`;
+function ownerHistoryInit(db,minute){
+  return [...ownerInit(db,minute),db.prepare(exclusionSchema),db.prepare(ownerPastSchema),
+    db.prepare(ownerGuardSchema),db.prepare(reviewDaySchema),db.prepare(reviewMarkSchema)];
+}
+
+// Fold the temporary owner subset with exactly the same minute boundaries
+// and burst windows as the growth archive. Preserve days with no owner events.
+async function ownerDay(db,day,minute,began){
+  const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
+  const {review,rows}=await reviewInterval(db,start-4,Math.min(end+2,minute+1));
+  const events=await db.prepare(`SELECT minute,tool,opens,actions FROM owner_counter_minutes
+    WHERE minute>=? AND minute<?`).bind(start,end).all();
+  const tools=Object.create(null);
+  const held=r=>review.get(r.tool)?.skip.has(r.minute);
+  for(const r of events.results){
+    if(held(r))continue;
+    const count=tools[r.tool]??={opens:0,actions:0};
+    count.opens+=r.opens;
+    count.actions+=r.actions;
+  }
+  let prior=0;
+  for(const r of rows)if(r.minute>=start&&r.minute<Math.min(began,end)&&!held(r))prior+=r.views;
+  return {tools,prior};
+}
+async function saveOwnerDays(db,minute){
+  const [start,ready]=(await db.batch([...ownerHistoryInit(db,minute),
+    db.prepare('SELECT minute FROM owner_tracking_start WHERE id=1'),
+    db.prepare(`SELECT g.day FROM growth_tool_history g LEFT JOIN owner_counter_days o ON o.day=g.day
+      WHERE o.day IS NULL AND g.day>=? AND g.day<?`).bind(minuteDate(minute-retentionMinutes),minuteDate(minute))])).slice(-2);
+  const began=start.results[0].minute;
+  for(const {day} of ready.results){
+    if(day<minuteDate(began)||dateMinute(day)<minute-retentionMinutes)continue;
+    const summary=await ownerDay(db,day,minute,began);
+    await db.prepare('INSERT OR IGNORE INTO owner_counter_days VALUES(?,?)').bind(day,JSON.stringify(summary)).run();
+  }
+  await db.batch([db.prepare('DELETE FROM owner_counter_minutes WHERE minute<?').bind(minute-retentionMinutes),
+    db.prepare('DELETE FROM owner_past_checks WHERE expires<=?').bind(minute)]);
+}
+
+// Reuse the seven pre-existing weekly positions for this authenticated
+// connection only. Require a match in every generation. There is no
+// history search by supplied address. IP sharing and collisions remain possible.
+function weeklyMultiplicity(marks){
+  const slots=new Uint32Array(7);
+  for(const [name,bits] of Object.entries(marks)){
+    if(!/^d[0-6]w\d+$/.test(name))continue;
+    let word=Number(bits)>>>0;
+    while(word){slots[Number(name[1])]++;word=(word&(word-1))>>>0;}
+  }
+  return slots.every(n=>n>0)?Math.max(...slots):0;
+}
+async function pastEstimate(marks,limit,parts,key,addr,day,tool,offset){
+  const n=marks?.n??0;
+  if(!n||n>limit||!Number.isSafeInteger(n))return [0,0];
+  const distinct=weeklyMultiplicity(marks);
+  if(!distinct||distinct>n)return [0,0];
+  const tests=[];
+  for(let i=0;i<7;i++){
+    const bytes=await crypto.subtle.sign('HMAC',key,encoder.encode((day+i)+'|'+tool+'|'+addr));
+    const bit=new DataView(bytes).getUint16(offset)%reachSize;
+    const word='d'+((day+i)%7)+'w'+(bit>>>5),mask=2**(bit%32);
+    if(!(marks[word]&mask))return [0,n];
+    tests.push([word,mask]);
+  }
+  if(distinct===1)return [n,n];
+  // Minute aggregates can separate repeats on a mixed day. Only use
+  // them if they reconcile with the original, outside-burst population.
+  if(parts.length&&parts.reduce((s,m)=>s+(m.n||0),0)===n){
+    const merged={};
+    for(const m of parts)combineWeek(merged,m);
+    if(Object.keys(merged).length===Object.keys(marks).length&&
+       Object.keys(merged).every(k=>merged[k]===marks[k])){
+      let matched=0,unknown=0;
+      for(const m of parts)if(tests.every(([k,b])=>m[k]&b)){
+        const count=weeklyMultiplicity(m);
+        if(count===1)matched+=m.n;
+        else if(count>1){matched++;unknown+=Math.max(0,m.n-count);}
+      }
+      if(matched)return [Math.min(matched,n-distinct+1),n-unknown];
+    }
+  }
+  // A mixed group establishes one likely visit. Leave ambiguous repeats in.
+  return [1,distinct];
+}
+
+async function estimatePast(db,minute,cutoff,addr,secret,code,began){
+  const first=minuteDate(minute-6*minutesPerDay),last=minuteDate(cutoff);
+  const [saved,recent]=await db.batch([
+    db.prepare('SELECT day,counts FROM review_days WHERE day>=? AND day<=?').bind(first,last),
+    db.prepare(`SELECT minute,tool,v,a FROM review_marks WHERE minute>=? AND minute<? ORDER BY minute`)
+      .bind(minute-retentionMinutes,cutoff)]);
+  const days=new Map(saved.results.map(r=>[r.day,JSON.parse(r.counts).full]));
+  const groups=new Map();
+  for(const row of recent.results){
+    const day=minuteDate(row.minute),id=day+'|'+row.tool;
+    if(!groups.has(id))groups.set(id,{v:[],a:[]});
+    for(const key of ['v','a']){
+      const marks=JSON.parse(row[key]);
+      if(marks.n)groups.get(id)[key].push(marks);
+    }
+  }
+  // The start date can still be open. Never borrow later views or
+  // classify an older, sealed day again with a different rule.
+  const split=dateMinute(last);
+  // If the cutoff falls inside a sealed date, do not read the full day as
+  // pre-rule traffic. Only a matching classifier and complete minute range
+  // can separate its earlier portion. A gap is safer than a double count.
+  if(days.has(last))days.delete(last);
+  const sealed=saved.results.find(r=>r.day===last);
+  if(cutoff>split&&split>=minute-retentionMinutes&&
+      (!sealed||JSON.parse(sealed.counts).rule==='revised')){
+    days.set(last,await reduceReview(db,split,cutoff,split-4,Math.min(minute+1,cutoff+2)));
+  }
+  const viewKey=await cohortKey('view-week-v1|'+secret),actionKey=await cohortKey('action-week-v1|'+secret);
+  const writes=[];
+  for(const [day,records] of days){
+    const index=Math.floor(dateMinute(day)/minutesPerDay);
+    if(!Array.isArray(records)||dateMinute(day)>=cutoff)continue;
+    const totals=await Promise.all(records.map(async r=>{
+      const parts=groups.get(day+'|'+r.tool);
+      const [opens,covered]=await pastEstimate(r.v,r.kept,parts?.v??[],viewKey,addr,index,r.tool,4);
+      const [actions]=await pastEstimate(r.a,r.a?.n??0,parts?.a??[],actionKey,addr,index,r.tool,0);
+      return [r.tool,opens,actions,covered];
+    }));
+    const rows=totals.filter(r=>r[2]||r[3]);
+    if(rows.length)writes.push(db.prepare(`INSERT INTO owner_past_totals(day,tool,opens,actions,covered,separate)
+      SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),json_extract(value,'$[2]'),json_extract(value,'$[3]'),?
+      FROM json_each(?) WHERE NOT EXISTS(SELECT 1 FROM owner_past_checks WHERE code=?)
+      ON CONFLICT(day,tool) DO UPDATE SET opens=opens+excluded.opens,actions=actions+excluded.actions,
+        covered=max(covered,excluded.covered),separate=min(separate,excluded.separate)`).bind(day,
+        Number(cutoff<=began||day<minuteDate(began)),JSON.stringify(rows),code));
+  }
+  // D1 batches are transactional. Concurrent tabs cannot import twice.
+  writes.push(db.prepare('INSERT OR IGNORE INTO owner_past_checks VALUES(?,?)')
+    .bind(code,minute+7*minutesPerDay));
+  await db.batch(writes);
+}
+
+async function checkOwnerHistory(db,request,secret,minute){
+  const addr=exactAddress(request.headers.get('CF-Connecting-IP'));
+  if(!secret||!addr)return false;
+  const [rules,seen,start]=(await db.batch([...ownerHistoryInit(db,minute),
+    db.prepare('SELECT digest,created FROM owner_traffic_exclusions WHERE expires=0 OR expires>?').bind(Date.now()),
+    db.prepare('SELECT code FROM owner_past_checks WHERE expires>?').bind(minute),
+    db.prepare('SELECT minute FROM owner_tracking_start WHERE id=1')])).slice(-3);
+  if(!rules.results.length)return false;
+  const tag=await exclusionTag(secret,addr);
+  const rule=rules.results.find(r=>r.digest===tag);
+  if(!rule)return false;
+  const code=await exclusionTag(secret,'past|'+addr);
+  if(!seen.results.some(r=>r.code===code)){
+    await db.prepare('DELETE FROM owner_past_checks WHERE expires<=?').bind(minute).run();
+    const until=Math.min(minute,Math.max(start.results[0].minute,Math.floor(rule.created/minuteMs)));
+    await estimatePast(db,minute,until,addr,secret,code,start.results[0].minute);
+  }
+  return true;
+}
+
+// Return additive deltas beside the original fields. Unique IP estimates,
+// reach, initial coverage and the burst classification never get subtracted.
+async function privateGrowth(db,request,url,now,secret,byTool){
+  const options=url.searchParams.getAll('mine');
+  if(!options.length)return growthReport(db,url,now,secret,byTool);
+  if(options.length!==1||options[0]!=='hide')return errorResponse(400,'Unknown owner filter.');
+  const query=new URL(url.href);
+  query.searchParams.delete('mine');
+  const result=await growthReport(db,query,now,secret,byTool);
+  if(!('rows' in result.body))return result;
+  const {rows,from,through}=result.body,minute=Math.floor(now.getTime()/minuteMs);
+  const current=await checkOwnerHistory(db,request,secret,minute);
+  const [start,archived,past,anyPast,toolCounts]=(await db.batch([...ownerHistoryInit(db,minute),
+    db.prepare('SELECT minute FROM owner_tracking_start WHERE id=1'),
+    db.prepare('SELECT day,summary FROM owner_counter_days WHERE day BETWEEN ? AND ?').bind(from,through),
+    db.prepare('SELECT day,tool,opens,actions,covered,separate FROM owner_past_totals WHERE day BETWEEN ? AND ?').bind(from,through),
+    db.prepare('SELECT 1 AS present FROM owner_past_totals LIMIT 1'),
+    db.prepare(`SELECT day,summary FROM growth_tool_history WHERE day BETWEEN ? AND ?
+      AND day IN (SELECT day FROM owner_past_totals) AND ?=0`).bind(from,through,Number(byTool))])).slice(-5);
+  const began=start.results[0].minute;
+  const stored=new Map(archived.results.map(r=>[r.day,JSON.parse(r.summary)]));
+  const recorded=new Map(toolCounts.results.map(r=>[r.day,JSON.parse(r.summary).tools]));
+  const retro=new Map();
+  for(const r of past.results){
+    if(!retro.has(r.day))retro.set(r.day,new Map());
+    retro.get(r.day).set(r.tool,r);
+  }
+  for(const row of rows){
+    const {day}=row,counts=retro.get(day),items=row.tools??recorded.get(day);
+    const kept=byTool?row.tools.reduce((s,t)=>s+t.kept,0):row.kept??0;
+    const signals=byTool?row.tools.reduce((s,t)=>s+(t.keptActions??0),0):row.keptActions??0;
+    let marked=stored.get(day);
+    if(!marked&&day>=minuteDate(began)&&dateMinute(day)>=minute-retentionMinutes)
+      marked=await ownerDay(db,day,minute,began);
+    const subset=marked?.tools??{};
+    const prior=marked?Math.min(kept,marked.prior):kept;
+    let opens=0,actions=0,covered=0;
+    const tally=items??Array.from(new Set([...Object.keys(subset),...(counts?.keys()??[])]),
+      tool=>({tool,kept,keptActions:signals}));
+    for(const item of tally){
+      const live=subset[item.tool],old=counts?.get(item.tool);
+      const exact=live?.opens??0,used=live?.actions??0;
+      // Historic and marked periods are disjoint before launch. For later
+      // registrations the browser may already have marked a matching visit.
+      const add=(tagged,estimate)=>day<minuteDate(began)||old?.separate?
+        tagged+(estimate??0):Math.max(tagged,estimate??0);
+      const mine={opens:Math.min(item.kept,add(exact,old?.opens)),
+        actions:Math.min(item.keptActions??0,add(used,old?.actions))};
+      opens+=mine.opens;
+      actions+=mine.actions;
+      covered+=old?.covered??0;
+      if(byTool)item.mine=mine;
+    }
+    row.mine={opens:Math.min(kept,opens),actions:Math.min(signals,actions),
+      estimated:!!counts,uncovered:Math.max(0,prior-covered)};
+  }
+  return {body:{...result.body,mine:{current,retro:!!anyPast.results.length}}};
+}
+
 // These events never enter countEvent, reach, referral or pageview tables.
 // Keep the city vocabulary lazy on the gateway's other request paths.
 let oldWebCities;
@@ -5692,7 +5936,7 @@ async function saveActivity(db,now,tool,rows){
     ' ON CONFLICT(day,tool,dimension,feature,value) DO UPDATE SET total=total+1')
     .bind(...rows.flatMap(row=>[dayOf(now),tool,...row])).run();
 }
-async function recordActivity(db,request,input,now,secret){
+async function recordActivity(db,request,input,now,secret,marked=false){
   const {tool,used,marks,nav}=input;
   const bad=()=>errorResponse(400,'Unknown tool activity.');
   if(!knownActivity(tool)||Object.keys(input).some(key=>!activityFields.has(key))||
@@ -5727,7 +5971,7 @@ async function recordActivity(db,request,input,now,secret){
   if(used && secret && !reachExcluded.has(tool)){
     const addr=request.headers.get('CF-Connecting-IP');
     if(addr) {
-      await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+      await saveActionReach(db,now,tool,secret,addr,marked).catch(()=>{});
       if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
     }
   }
@@ -5869,7 +6113,7 @@ async function actionHistoryReport(db,start,end,minute,weekly){
   })};
 }
 
-async function saveActionReach(db,now,tool,secret=null,addr=null){
+async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
   const minute=Math.floor(now.getTime()/minuteMs);
   const batch=[...actionMaintenance(db,minute),...actionHistory(db,minute)];
   batch.push(db.prepare(`INSERT INTO action_days VALUES(?,?,?,?)
@@ -5882,6 +6126,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,opens) VALUES(?,?,1)
       ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+1`).bind(minute,tool));
   } else {
+    if(marked)batch.push(...ownerCount(db,now,tool,true));
     batch.push(await weekUpdate(db,now,tool,secret,addr,batch));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
     // Add a daily sketch to the same atomic write. Never prevent a regular
@@ -5899,7 +6144,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
   await db.batch(batch);
 }
 
-async function recordToolAction(db,request,input,now,secret) {
+async function recordToolAction(db,request,input,now,secret,marked=false) {
   const {tool,nav,automated}=input;
   if(!onlyKeys(input,['type','tool','nav','automated','referral']) || !known.has(tool) ||
       knownActivity(tool) || reachExcluded.has(tool) || (automated!==undefined && typeof automated!=='boolean'))
@@ -5908,7 +6153,7 @@ async function recordToolAction(db,request,input,now,secret) {
   if(!addr || !secret || !isOpen(automationDetection(request,automated).family===null,navigationKind(nav)))
     return {status:204};
   if(!await allowed(db,request,now,'tool-action'))return errorResponse(429,'Please try again later.');
-  await saveActionReach(db,now,tool,secret,addr);
+  await saveActionReach(db,now,tool,secret,addr,marked);
   if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
   return {status:204};
 }
@@ -6817,9 +7062,18 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
-    if (path==='/admin/ip-exclusions')return trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
-    if (path==='/admin/growth-tools'&&request.method==='GET')return growthToolsReport(db,url,new Date());
-    if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
+    // Only a verified owner on the same connection can import earlier
+    // estimates. Ordinary visits cannot trigger a historical lookup.
+    if (path==='/admin/ip-exclusions'){
+      const response=await trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
+      if('rules' in response.body && response.body.rules.some(r=>r.current))
+        await checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false);
+      return response;
+    }
+    if (path==='/admin/stats'&&request.method==='GET'&&ctx?.waitUntil)
+      ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false));
+    if (['/admin/growth-tools','/admin/growth'].includes(path)&&request.method==='GET')
+      return privateGrowth(db,request,url,new Date(),env.TOOL_REACH_KEY,path==='/admin/growth-tools');
     if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
@@ -6843,12 +7097,14 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
-  // Suppress the entire event family before counting, including actions
-  // and referrals. Issue reports, votes and other services are independent.
-  if(!isReport && await excludedTraffic(db,request,env.TOOL_REACH_KEY))return {status:204};
-  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  // Never use an owner marker to reject or skip a normal counter event.
+  const browserOwner=!isReport&&input.ownerTraffic===true;
+  if(browserOwner)delete input.ownerTraffic;
+  const marked=!isReport&&['pageview','tool-activity','tool-action'].includes(input.type)&&
+    (browserOwner||await excludedTraffic(db,request,env.TOOL_REACH_KEY).catch(()=>false));
+  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
-  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
@@ -6874,6 +7130,8 @@ async function handle(request,env,ctx) {
     const batch=screenedStatements(db,row,now,clear,nav);
     if(row.tool==='site'||!reachExcluded.has(row.tool))
       batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection));
+    if(marked&&isOpen(clear,nav)&&!reachExcluded.has(row.tool))
+      batch.push(...ownerCount(db,now,row.tool,false));
     await countEvent(db,row,now,batch,{clear,nav});
     const track=(stage,task)=>trackWrite(db,stage,now,task);
     const work=[track('Network and country',recordOrigins(db,dayOf(now),request.cf?.country,network,secret)),
@@ -6928,7 +7186,10 @@ export default {
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
-      run('Activity maintenance',()=>db.batch(exclusionMaintenance(db,now.getTime()))),
+      run('Activity maintenance',async()=>{
+        await db.batch(exclusionMaintenance(db,now.getTime()));
+        if(growth)await saveOwnerDays(db,minute);
+      }),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
       run('Request history',()=>requestHistory(db,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),

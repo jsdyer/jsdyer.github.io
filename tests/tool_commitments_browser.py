@@ -656,44 +656,49 @@ def check_page_views(browser, built):
                 tool.wait_for_timeout(80)
             assert [e for e in events if e["type"] != "engaged"] == (
                 [view, signal] if accepted else [view]), events
-        # Opting out in another tab also drops pending interactions, actions
-        # and new events in a previously loaded counter.
+        # Marking a browser keeps every event. Only the boolean marker is
+        # added, including when another tab marks the profile mid-request.
         events.clear()
         response_status = None
         with tool.expect_request("**/event"):
             tool.goto(actions)
         tool.click("#random-name")
         page.evaluate("localStorage.setItem('coolcode:exclude-browser', '1')")
-        tool.evaluate("""frames[0].countToolEvent({
-          type:'click', tool:'namewaves', variant:'a', experiment:'featured'
-        })""")
-        page.evaluate("localStorage.removeItem('coolcode:exclude-browser')")
         response_status = 204
-        with tool.expect_response("**/event"):
+        marked_action = dict(signal, ownerTraffic=True)
+        is_marked_action = lambda r: r.request.method == "POST" and r.request.post_data_json == marked_action
+        with tool.expect_response(is_marked_action):
             waiting.pop().fulfill(status=204, headers={"Access-Control-Allow-Origin": origin})
-        tool.evaluate("""frames[0].countToolEvent({
-          type:'click', tool:'namewaves', variant:'a', experiment:'featured'
-        })""")
-        tool.wait_for_timeout(80)
-        assert events == [view], events
-        # Both public loaders must skip measurement while the toolbar still runs.
+        assert events == [view, dict(marked_action, type="engaged"), marked_action], events
+        # Both public loaders count marked loads and the toolbar still runs.
         events.clear()
-        requested.clear()
-        page.evaluate("localStorage.setItem('coolcode:exclude-browser', '1')")
-        tool.goto(actions)
-        tool.click("#random-name")
-        page.goto(start)
+        with tool.expect_response("**/event"):
+            tool.goto(actions)
+        with tool.expect_response(is_marked_action):
+            tool.click("#random-name")
+        assert events == [dict(view, ownerTraffic=True), dict(marked_action, type="engaged"), marked_action], events
+        events.clear()
+        with page.expect_response("**/event"):
+            page.goto(start)
         assert page.locator("cc-finder").count() == 1
-        assert "/metrics/bridge.html" not in requested and not events, events
+        assert events == [dict(automated_view("ix-ledger"), ownerTraffic=True)], events
+        click = dict(type="click", tool="namewaves", variant="a", experiment="featured")
+        with tool.expect_response("**/event"):
+            tool.evaluate("data => frames[0].countToolEvent(data)", click)
+        assert events[-1] == dict(click, ownerTraffic=True)
         page.evaluate("localStorage.removeItem('coolcode:exclude-browser')")
+        with tool.expect_response("**/event"):
+            tool.evaluate("data => frames[0].countToolEvent(data)", click)
+        assert events[-1] == click
         # A storage restriction alone must not invent a preference.
+        events.clear()
         restricted = context.new_page()
         restricted.add_init_script("""Object.defineProperty(window, 'localStorage', {
           get() { throw new DOMException('blocked', 'SecurityError') }
         })""")
         with restricted.expect_response("**/event"):
             restricted.goto(origin + "/about/")
-        assert len(events) == 1 and events[0]["tool"] == "site", events
+        assert len(events) == 1 and events[0]["tool"] == "site" and "ownerTraffic" not in events[0], events
         restricted.close()
         # A static article, toolbar, or close-only dialog has no eligible task.
         # A matching tool name alone is insufficient for the six custom pages too.
@@ -795,6 +800,8 @@ def check_page_views(browser, built):
             page.route(url, lambda route: route.fulfill(content_type="text/html", body='<script defer src="/assets/page-views.js"></script>'))
             page.goto(url)
             assert "/metrics/bridge.html" not in requested, path
+        # Marking traffic never overrides privacy signals.
+        page.evaluate("localStorage.setItem('coolcode:exclude-browser', '1')")
         page.add_init_script("Object.defineProperty(navigator, 'doNotTrack', {get: () => '1'})")
         requested.clear()
         page.goto(origin + "/facts/")

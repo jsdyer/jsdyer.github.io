@@ -26,6 +26,10 @@ def check_drawer(browser):
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'
     periods, github, history, daily = [], [], [], []
+    fail_owner = None
+
+    def owner_day(d):
+        return dict(opens=int(d >= 28), actions=int(d >= 28), estimated=d <= 28, uncovered=26 if d == 26 else 0)
 
     def repository(name, month, language):
         return dict(name=name, full_name='jsdyer/' + name, private=False, visibility='public',
@@ -97,24 +101,39 @@ def check_drawer(browser):
                         item('nightfinder', d-12, d, d-12, 1),
                         item('observatoryatlas', d-25, 0, d-25, 1),
                         item('atip', 37-d, 0, 37-d, 0)]))
-                route.fulfill(headers=headers, json={'days': days, 'from': series[0]['day'],
-                              'through': '2026-12-29', 'rows': series})
+                packet = {'days': days, 'from': series[0]['day'], 'through': '2026-12-29', 'rows': series}
+                if query.get('mine') == ['hide'] and fail_owner != 'tools':
+                    packet['mine'] = dict(current=False, retro=True)
+                    for day in series:
+                        day['mine'] = owner_day(int(day['day'][-2:]))
+                        for tool in day['tools']:
+                            count = day['mine']['opens'] if tool['tool'] == 'observatoryatlas' else 0
+                            tool['mine'] = dict(opens=count, actions=count)
+                route.fulfill(headers=headers, json=packet)
             elif url.path in ('/admin/growth', '/admin/search-referrals'):
                 daily.append(url.path)
-                assert parse_qs(url.query) == {'days': ['7']}
+                query = parse_qs(url.query)
+                hiding = query.pop('mine', []) == ['hide']
+                assert query == {'days': ['7']} and (not hiding or url.path == '/admin/growth')
+                if hiding and fail_owner == 'growth':
+                    route.fulfill(status=503, headers=headers, json={})
+                    return
                 rows = []
                 for d in range(26, 31):
                     row = dict(day=f'2026-12-{d}', current=d == 30, partial=False)
                     if url.path == '/admin/growth':
                         row.update(rule='revised', opens=d*2, held=d, kept=d, actionIps=d-25,
                                    actionTools=d-25, actionOpens=d, actionSignals=d-25,
-                                   keptActions=d-25, actionPartial=True)
+                                   keptActions=2 if d >= 28 else None, actionPartial=True)
+                        if hiding:
+                            row['mine'] = owner_day(d)
                     else:
                         row.update(google=dict(total=10, opens=4, actions=1), bing=dict(total=2, opens=1, actions=1),
                                    duckduckgo=dict(total=6, opens=5, actions=0), googleOther=dict(total=0, opens=0, actions=0))
                     rows.append(row)
                 route.fulfill(headers=headers, json={'days': 7, 'from': '2026-12-24', 'through': '2026-12-30',
-                              'rows': rows, 'legacy': [dict(day='2026-12-26', google=5, duckduckgo=3, bing=3)]})
+                              'rows': rows, 'legacy': [dict(day='2026-12-26', google=5, duckduckgo=3, bing=3)],
+                              **({'mine': dict(current=False, retro=True)} if hiding else {})})
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
@@ -319,6 +338,7 @@ def check_drawer(browser):
         page.click('#dd-growth')
         growth = page.locator('#dd-growth-report')
         expect(growth.locator('.gr-answer')).to_contain_text('53 → 57')
+        expect(growth.get_by_label('Hide my traffic')).not_to_be_checked()
         tools = growth.locator('.gt-panel')
         expect(tools.locator('.gt-summary')).to_contain_text('53 → 57 opens (+4)')
         expect(tools.locator('.gt-summary')).to_contain_text('First meaningful actions — → 4')
@@ -356,6 +376,45 @@ def check_drawer(browser):
         page.evaluate("location.hash='#search-referrals'")
         expect(page.locator('#search-referrals-report .gr-answer')).to_contain_text('4 opens · 1 Web click')
         assert daily == ['/admin/growth', '/admin/search-referrals'] * 2
+        page.evaluate("location.hash='#dd-growth'")
+        growth.get_by_label('Hide my traffic').check()
+        expect(growth.locator('.gr-answer')).to_contain_text('Partial check · 53 → 55')
+        expect(growth.locator('.gr-answer')).to_contain_text('Original opens 53 → 57 · Hidden 0 → 2')
+        expect(growth.locator('.gr-answer')).not_to_contain_text('%')
+        expect(growth.locator('.gr-switch')).to_be_hidden()
+        expect(growth.locator('.gr-readout')).to_contain_text('2026-12-29 UTC')
+        expect(growth.locator('.gr-readout')).to_contain_text('Shown opens 28')
+        expect(growth.locator('.gr-readout')).to_contain_text('Original opens 29')
+        expect(tools.locator('.gt-summary')).to_contain_text('Estimate · 27 → 28 opens')
+        expect(tools.locator('.gt-summary')).to_contain_text('First meaningful actions 1 → 1')
+        tools.get_by_role('combobox', name='Show').select_option('hidden')
+        expect(tools.locator('.gt-list details')).to_have_count(1)
+        tools.locator('.gt-list summary').click()
+        expect(tools.locator('.gt-links')).to_contain_text('Observatory Atlas · 2 → 3 opens')
+        assert page.evaluate("localStorage.getItem('coolcode:admin:growth:hide')") == '1'
+        for width in (320, 390, 1280):
+            page.set_viewport_size(dict(width=width, height=820))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.evaluate("location.hash='#growth'")
+        admin = page.locator('#growth-report')
+        expect(admin.get_by_label('Hide my traffic')).to_be_checked()
+        expect(admin.locator('.gr-answer')).to_contain_text('53 → 55')
+        expect(admin.locator('.gt-summary')).to_contain_text('Partial check · 53 → 55 opens')
+        expect(admin.locator('.gt-summary')).to_contain_text('Original actions — → 4 · Hidden — → 2')
+        fail_owner = 'tools'
+        admin.get_by_role('button', name='Compare', exact=True).click()
+        expect(admin.locator('.gt-panel')).to_contain_text('Owner check unavailable')
+        expect(admin.locator('.gt-summary')).to_have_count(0)
+        fail_owner = 'growth'
+        admin.get_by_role('button', name='Refresh', exact=True).click()
+        expect(admin).to_contain_text('Owner check unavailable')
+        expect(admin.locator('.gr-answer')).to_have_count(0)
+        fail_owner = None
+        admin.get_by_label('Hide my traffic').uncheck()
+        expect(admin.locator('.gr-answer')).to_contain_text('53 → 57')
+        expect(admin.locator('.gt-summary')).to_contain_text('53 → 57 opens (+4)')
+        expect(growth.get_by_label('Hide my traffic')).not_to_be_checked()
+        assert page.evaluate("localStorage.getItem('coolcode:admin:growth:hide')") is None
         page.click('#sign-out')
         expect(page.locator('#gate')).to_be_visible()
         expect(page.locator('#dashboard')).to_be_empty()

@@ -11,7 +11,7 @@ async function saveActivity(db,now,tool,rows){
     ' ON CONFLICT(day,tool,dimension,feature,value) DO UPDATE SET total=total+1')
     .bind(...rows.flatMap(row=>[dayOf(now),tool,...row])).run();
 }
-async function recordActivity(db,request,input,now,secret){
+async function recordActivity(db,request,input,now,secret,marked=false){
   const {tool,used,marks,nav}=input;
   const bad=()=>errorResponse(400,'Unknown tool activity.');
   if(!knownActivity(tool)||Object.keys(input).some(key=>!activityFields.has(key))||
@@ -46,7 +46,7 @@ async function recordActivity(db,request,input,now,secret){
   if(used && secret && !reachExcluded.has(tool)){
     const addr=request.headers.get('CF-Connecting-IP');
     if(addr) {
-      await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+      await saveActionReach(db,now,tool,secret,addr,marked).catch(()=>{});
       if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
     }
   }
@@ -188,7 +188,7 @@ async function actionHistoryReport(db,start,end,minute,weekly){
   })};
 }
 
-async function saveActionReach(db,now,tool,secret=null,addr=null){
+async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
   const minute=Math.floor(now.getTime()/minuteMs);
   const batch=[...actionMaintenance(db,minute),...actionHistory(db,minute)];
   batch.push(db.prepare(`INSERT INTO action_days VALUES(?,?,?,?)
@@ -201,6 +201,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,opens) VALUES(?,?,1)
       ON CONFLICT(minute,tool) DO UPDATE SET opens=opens+1`).bind(minute,tool));
   } else {
+    if(marked)batch.push(...ownerCount(db,now,tool,true));
     batch.push(await weekUpdate(db,now,tool,secret,addr,batch));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
     // Add a daily sketch to the same atomic write. Never prevent a regular
@@ -218,7 +219,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
   await db.batch(batch);
 }
 
-async function recordToolAction(db,request,input,now,secret) {
+async function recordToolAction(db,request,input,now,secret,marked=false) {
   const {tool,nav,automated}=input;
   if(!onlyKeys(input,['type','tool','nav','automated','referral']) || !known.has(tool) ||
       knownActivity(tool) || reachExcluded.has(tool) || (automated!==undefined && typeof automated!=='boolean'))
@@ -227,7 +228,7 @@ async function recordToolAction(db,request,input,now,secret) {
   if(!addr || !secret || !isOpen(automationDetection(request,automated).family===null,navigationKind(nav)))
     return {status:204};
   if(!await allowed(db,request,now,'tool-action'))return errorResponse(429,'Please try again later.');
-  await saveActionReach(db,now,tool,secret,addr);
+  await saveActionReach(db,now,tool,secret,addr,marked);
   if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
   return {status:204};
 }

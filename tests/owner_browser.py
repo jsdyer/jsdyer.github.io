@@ -17,11 +17,13 @@ def exercise_ip_exclusions(page, requests):
     choice = page.locator('#exclude-browser')
     panel = page.locator('#ip-exclusions')
     status = panel.get_by_role('status')
-    submit = panel.get_by_role('button', name='Exclude IP')
+    submit = panel.get_by_role('button', name='Mark IP as mine')
     panel.locator('summary').click()
-    expect(status).to_have_text('No active IP exclusions.')
+    expect(panel).to_contain_text('seven UTC dates')
+    expect(panel).to_contain_text('reopen signed-in Admin from each matching IP')
+    expect(status).to_have_text('No active IP rules.')
     submit.click()
-    expect(status).to_contain_text('This IP is excluded for every browser')
+    expect(status).to_contain_text('This IP is marked as yours for every browser')
     expect(panel.locator('li')).to_contain_text('IPv4 · This connection')
     expect(panel.locator('li')).to_contain_text('Expires')
     expect(choice).to_be_checked()
@@ -29,7 +31,7 @@ def exercise_ip_exclusions(page, requests):
     expect(panel.locator('li')).to_have_count(1)
     storage = 'JSON.stringify([localStorage,sessionStorage])'
     before = page.evaluate(storage)
-    panel.get_by_label('IP to exclude').select_option('add')
+    panel.get_by_label('IP to mark').select_option('add')
     panel.get_by_label('Duration').select_option('0')
     address = panel.get_by_label('IPv4 or IPv6')
     address.fill(' 2001:db8::17 ')
@@ -43,7 +45,7 @@ def exercise_ip_exclusions(page, requests):
     expect(status).to_contain_text('This connection does not match')
     expect(panel.locator('li')).to_contain_text('IPv6')
     panel.get_by_role('button', name='Remove IPv6').click()
-    expect(status).to_have_text('Rule removed. No active IP exclusions.')
+    expect(status).to_have_text('Rule removed. No active IP rules.')
     expect(choice).not_to_be_checked()
     assert page.evaluate(storage) == before
     choice.check()
@@ -146,8 +148,11 @@ def check_owner_session(browser):
         expect(other.locator('#dashboard')).to_be_visible()
         assert logins == ['Bearer ' + token]
         # This setting belongs to the profile and remains independent of the owner session.
-        choice = other.get_by_role('checkbox', name='Exclude this browser')
+        choice = other.get_by_role('checkbox', name='Mark this browser as mine')
         expect(choice).not_to_be_checked()
+        expect(other.locator('#exclude-browser-status')).to_contain_text('Hide my traffic')
+        other.locator('#my-traffic > details > summary').click()
+        expect(other.locator('#my-traffic')).to_contain_text('Tool growth or Data Drawer → Growth')
         other.evaluate("""() => {
           const write = Storage.prototype.setItem;
           Storage.prototype.setItem = function(key, value) {
@@ -160,6 +165,7 @@ def check_owner_session(browser):
         expect(other.locator('#exclude-browser-status')).to_contain_text('Could not save')
         page.check('#exclude-browser')
         expect(choice).to_be_checked()
+        expect(other.locator('#exclude-browser-status')).to_contain_text('New visits still count')
         other.reload()
         expect(choice).to_be_checked()
         choice.uncheck()

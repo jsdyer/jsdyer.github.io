@@ -1922,9 +1922,18 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
-    if (path==='/admin/ip-exclusions')return trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
-    if (path==='/admin/growth-tools'&&request.method==='GET')return growthToolsReport(db,url,new Date());
-    if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
+    // Only a verified owner on the same connection can import earlier
+    // estimates. Ordinary visits cannot trigger a historical lookup.
+    if (path==='/admin/ip-exclusions'){
+      const response=await trafficExclusions(db,request,url,env.TOOL_REACH_KEY);
+      if('rules' in response.body && response.body.rules.some(r=>r.current))
+        await checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false);
+      return response;
+    }
+    if (path==='/admin/stats'&&request.method==='GET'&&ctx?.waitUntil)
+      ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false));
+    if (['/admin/growth-tools','/admin/growth'].includes(path)&&request.method==='GET')
+      return privateGrowth(db,request,url,new Date(),env.TOOL_REACH_KEY,path==='/admin/growth-tools');
     if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
@@ -1948,12 +1957,14 @@ async function handle(request,env,ctx) {
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
   if(path==='/event' && input.type==='missing')return {status:204};
-  // Suppress the entire event family before counting, including actions
-  // and referrals. Issue reports, votes and other services are independent.
-  if(!isReport && await excludedTraffic(db,request,env.TOOL_REACH_KEY))return {status:204};
-  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  // Never use an owner marker to reject or skip a normal counter event.
+  const browserOwner=!isReport&&input.ownerTraffic===true;
+  if(browserOwner)delete input.ownerTraffic;
+  const marked=!isReport&&['pageview','tool-activity','tool-action'].includes(input.type)&&
+    (browserOwner||await excludedTraffic(db,request,env.TOOL_REACH_KEY).catch(()=>false));
+  if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
-  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY);
+  if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='old-web')return recordOldWeb(db,request,input,new Date());
   if(path==='/event' && input.type==='engaged'){
     return recordInteraction(db,request,env.TOOL_REACH_KEY,input,new Date());
@@ -1979,6 +1990,8 @@ async function handle(request,env,ctx) {
     const batch=screenedStatements(db,row,now,clear,nav);
     if(row.tool==='site'||!reachExcluded.has(row.tool))
       batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection));
+    if(marked&&isOpen(clear,nav)&&!reachExcluded.has(row.tool))
+      batch.push(...ownerCount(db,now,row.tool,false));
     await countEvent(db,row,now,batch,{clear,nav});
     const track=(stage,task)=>trackWrite(db,stage,now,task);
     const work=[track('Network and country',recordOrigins(db,dayOf(now),request.cf?.country,network,secret)),
@@ -2033,7 +2046,10 @@ export default {
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
-      run('Activity maintenance',()=>db.batch(exclusionMaintenance(db,now.getTime()))),
+      run('Activity maintenance',async()=>{
+        await db.batch(exclusionMaintenance(db,now.getTime()));
+        if(growth)await saveOwnerDays(db,minute);
+      }),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
       run('Request history',()=>requestHistory(db,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),

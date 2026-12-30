@@ -1,4 +1,4 @@
-// Shared with the public counter. Store only an opt-out flag, independent of sign-in.
+// Keep the existing owner preference. The counter now marks visits for a report filter.
 const key = 'coolcode:exclude-browser';
 
 export function initializeBrowserExclusion(signal) {
@@ -16,12 +16,12 @@ export function initializeBrowserExclusion(signal) {
     }
     if (requested !== undefined && requested !== box.checked) {
       status.textContent = 'Could not save this change. Check site storage and try again.';
+    } else if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') {
+      status.textContent = 'A browser privacy signal prevents counting, even when marked.';
     } else if (box.checked) {
-      status.textContent = 'Excluded on this profile across networks. Past counts stay unchanged.';
-    } else if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') {
-      status.textContent = 'This browser already requests no tracking.';
+      status.textContent = 'New visits still count. Choose “Hide my traffic” in Growth to filter them out.';
     } else {
-      status.textContent = 'Skip future views and actions. Set this on each browser and device you use.';
+      status.textContent = 'Keep counting visits and mark yours for the “Hide my traffic” filter in Growth.';
     }
   }
 

@@ -139,3 +139,57 @@ test('a gap blocks growth, dated rule changes remain visible and malformed tools
   }
   assert.throws(()=>growthTools(breakdown,{...selected,through:dates[4]},catalog));
 });
+
+test('personal view adjusts only measured counts once and rejects unmarked responses',()=>{
+  const query={...period,mine:'hide'};
+  const marked={...data,mine:{current:false,retro:true},rows:rows.map((r,i)=>({
+    ...r,keptActions:i?1:null,mine:{opens:i>2?1:0,actions:i>2?1:0,estimated:i<3,uncovered:i<3?i:0}
+  }))};
+  const daily=growthDays(marked,query);
+  assert.equal(daily[0].keptActions,null);
+  assert.equal(daily[1].mine.uncovered,1);
+  assert.equal(daily[3].keptActions,0);
+  assert.equal(daily[3].kept,2);
+  assert.equal(daily[3].opens,6);
+  assert.equal(daily[3].held,3);
+  assert.equal(recentGrowth(daily,'kept').later.value,5);
+  assert.equal(recentGrowth(growthDays(marked,period),'kept').later.value,7);
+  assert.equal(growthDays({...marked,rows:marked.rows.slice(1)},query)[0].kept,null);
+  assert.throws(()=>growthDays(data,query));
+  for(const mine of [undefined,{opens:4,actions:0,estimated:false,uncovered:0},
+    {opens:0,actions:2,estimated:false,uncovered:0},{opens:0,actions:0,estimated:false,uncovered:-1}]){
+    const bad=structuredClone(marked);
+    bad.rows[3].mine=mine;
+    assert.throws(()=>growthDays(bad,query));
+  }
+});
+
+test('hidden tool visits and late actions reconcile across sections, totals and gaps',()=>{
+  const query={...selected,mine:'hide'};
+  const packet=structuredClone(breakdown);
+  packet.mine={current:true};
+  for(const [i,day] of packet.rows.entries()){
+    day.mine={opens:i>=2?2:0,actions:i===3?2:i===2?1:0,estimated:i<3,uncovered:i===1?4:0};
+    for(const t of day.tools){
+      const marked=t.tool==='sales' && i>=2;
+      t.mine={opens:marked?2:0,actions:marked || t.tool==='late-action'?1:0};
+    }
+  }
+  const {all,rows}=growthTools(packet,query,catalog);
+  assert.equal(all.before.kept,10);
+  assert.equal(all.before.mine.uncovered,4);
+  assert.equal(all.before.keptActions,null);
+  assert.equal(all.after.kept,11);
+  assert.equal(all.after.mine.opens,4);
+  assert.equal(all.after.keptActions,3);
+  assert.equal(all.after.mine.actions,3);
+  assert.equal(all.after.held,1);
+  assert.equal(all.after.actionOpens,14);
+  assert.equal(rows.find(t=>t.id==='late-action').after.keptActions,0);
+  assert.equal(rows.find(t=>t.id==='almanac').after.kept,6);
+  assert.deepEqual(rankedGrowth(rows,'','hidden','name').map(t=>t.id),['almanac','late-action']);
+  assert.equal(growthTools(packet,selected,catalog).all.after.kept,15);
+  assert.throws(()=>growthTools(breakdown,query,catalog));
+  packet.rows[3].mine.opens=0;
+  assert.throws(()=>growthTools(packet,query,catalog));
+});

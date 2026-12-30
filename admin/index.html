@@ -54,12 +54,13 @@
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
 <section id="my-traffic" aria-label="My traffic">
 <div id="browser-preference">
-<label><input type="checkbox" id="exclude-browser" autocomplete="off" aria-describedby="exclude-browser-status"> Exclude this browser</label>
+<label><input type="checkbox" id="exclude-browser" autocomplete="off" aria-describedby="exclude-browser-status"> Mark this browser as mine</label>
 <p class="desk-note" id="exclude-browser-status" role="status"></p>
 </div>
-<details class="desk-note"><summary>What this browser setting covers</summary>
-<p>Skip future CoolCode pageviews, referrals and actions across tabs, even after locking Admin or changing networks. Reload tabs opened before this feature was added. Past counts, Cloudflare request logs and Google Search Console stay unchanged.</p>
-<p>Set this once per browser profile on each device. Clearing site data removes the setting. Uncheck it to resume on new page loads, subject to privacy controls and any IP exclusions.</p>
+<details class="desk-note"><summary>How to view growth without my visits</summary>
+<p>CoolCode keeps counting your visits and actions. Choose <strong>Hide my traffic</strong> in Tool growth or Data Drawer → Growth to subtract marked opens and meaningful actions outside suspicious bursts. Turn it off to see the full totals again. Other measures and reports stay unchanged.</p>
+<p>Mark each browser profile on each device. The mark follows you across networks and tabs, even after locking Admin. Unchecking this box or clearing site data stops marking new activity from this browser. Separate IP rules still apply.</p>
+<p>The browser mark applies going forward. To estimate earlier activity, see the IP option below.</p>
 </details>
 <div id="ip-exclusions"></div>
 </section>

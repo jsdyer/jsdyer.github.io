@@ -1,7 +1,7 @@
 // Aggregate sealed UTC dates only. Daily counts are additive across sections.
 // Treat an absent tool on a reported day as inactive, never fill in a missing day.
 import {productRows, matchesName, sum} from './traffic-sections.mjs';
-import {recentGrowth} from './growth-model.mjs';
+import {recentGrowth,withoutMine,ownerCounts} from './growth-model.mjs';
 
 const dayMs=86400000;
 const date=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
@@ -22,15 +22,18 @@ export function comparisonDates(rows){
 }
 
 function aggregate(items,measured){
-  const opens=sum(items,'opens'),held=sum(items,'held'),kept=opens-held;
+  const opens=sum(items,'opens'),held=sum(items,'held'),kept=sum(items,'kept');
   const actionOpens=sum(items,'actionOpens'),actions=sum(items,'keptActions');
+  const mine=items.some(r=>r.mine)?ownerCounts(items):null;
   // A late action can fall on a date with no covered open. Do not clamp it.
-  const known=measured && (actionOpens>0 || actions>0) &&
+  const known=measured && (actionOpens>0 || actions>0 || mine?.actions>0) &&
     items.every(r=>r.keptActions!=null || !r.actionOpens);
-  return {opens,kept,held,actionOpens,keptActions:known?actions:null};
+  return {opens,kept,held,actionOpens,keptActions:known?actions:null,mine};
 }
 
-export function growthTools(data,{days,through},catalog){
+export function growthTools(data,{days,through,mine},catalog){
+  const hide=mine==='hide';
+  if(hide)check(typeof data?.mine?.current==='boolean');
   check(count(days) && days>0 && days%2===0 && data?.days===days &&
     date(through) && data.through===through && date(data.from) &&
     Date.parse(through)-Date.parse(data.from)===(days-1)*dayMs &&
@@ -39,11 +42,11 @@ export function growthTools(data,{days,through},catalog){
   const catalogById=new Map(catalog.filter(t=>t.access!=='install').map(t=>[t.id,t]));
   const series=new Map();
   let prior='';
-  for(const {day,rule,actionComplete,tools} of dates){
+  for(const {day,rule,actionComplete,tools,mine:dayMine} of dates){
     check(date(day) && day>=data.from && day<=through && prior<day && ['original','revised'].includes(rule) &&
       typeof actionComplete==='boolean' && Array.isArray(tools));
     prior=day;
-    for(const {tool,opens,held,kept,actionOpens,keptActions} of tools){
+    for(const {tool,opens,held,kept,actionOpens,keptActions,mine:toolMine} of tools){
       check(typeof tool==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool) &&
         !['site','noticeguide','pwncheck-kanon'].includes(tool) &&
         [opens,held,kept,actionOpens].every(count) && held+kept===opens &&
@@ -51,7 +54,13 @@ export function growthTools(data,{days,through},catalog){
       if(!series.has(tool))series.set(tool,new Map());
       const map=series.get(tool);
       check(!map.has(day));
-      map.set(day,{opens,held,kept,actionOpens,keptActions:actionComplete?keptActions:null});
+      const row={opens,held,kept,actionOpens,keptActions:actionComplete?keptActions:null};
+      map.set(day,hide?withoutMine(row,toolMine,false):row);
+    }
+    if(hide){
+      withoutMine({kept:sum(tools,'kept'),keptActions:sum(tools,'keptActions')},dayMine);
+      const counts=ownerCounts(tools);
+      check(counts.opens===dayMine.opens && counts.actions===dayMine.actions);
     }
   }
   if(dates.length!==days)return {missing:days-dates.length};
@@ -70,18 +79,29 @@ export function growthTools(data,{days,through},catalog){
   const rows=productRows(individual,catalogById,'id',members=>
     totals(dates.map((d,i)=>aggregate(members.map(row=>row.daily[i]),d.actionComplete))));
   const all=totals(dates.map((d,i)=>aggregate(rows.map(r=>r.daily[i]),d.actionComplete)));
+  if(hide){
+    // Only the report-wide day has coverage counts. Never attribute a gap
+    // or an estimated IP match to a particular tool without evidence.
+    all.daily.forEach((r,i)=>{
+      const {day,mine,rule,actionComplete}=dates[i];
+      Object.assign(r,{day,mine,rule,actionPartial:!actionComplete || r.actionOpens!==r.opens});
+    });
+    all.before.mine=ownerCounts(dates.slice(0,days/2));
+    all.after.mine=ownerCounts(dates.slice(days/2));
+  }
   const gain=rows.filter(r=>r.change>0),loss=rows.filter(r=>r.change<0);
   const fresh=rows.filter(r=>!r.before.kept && r.after.kept);
   const lost=rows.filter(r=>r.before.kept && !r.after.kept);
   const both=rows.filter(r=>r.before.kept && r.after.kept);
-  return {rows,periods,days:dates.map(d=>d.day),mixed:dates.some(d=>d.rule!==dates[0].rule),
+  return {rows,periods,hide,days:dates.map(d=>d.day),mixed:dates.some(d=>d.rule!==dates[0].rule),
     catalogById,all,gain,loss,fresh,lost,both};
 }
 
 const filters={
   all:()=>true,gain:r=>r.change>0,loss:r=>r.change<0,fresh:r=>!r.before.kept && r.after.kept>0,
   lost:r=>r.before.kept>0 && !r.after.kept,both:r=>r.before.kept && r.after.kept,
-  actions:r=>r.after.keptActions>0,repeat:r=>r.before.keptActions>0 && r.after.keptActions>0
+  actions:r=>r.after.keptActions>0,repeat:r=>r.before.keptActions>0 && r.after.keptActions>0,
+  hidden:r=>[r.before,r.after].some(p=>p.mine?.opens || p.mine?.actions)
 };
 const name=(a,b)=>a.title.localeCompare(b.title,'en-CA');
 const opens=(a,b)=>b.after.kept-a.after.kept || name(a,b);

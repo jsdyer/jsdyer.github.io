@@ -4,8 +4,9 @@ export function initializeAddressExclusions(root,session,request){
   if(!root)return;
   const el=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n;};
   const button=text=>{const b=el('button',text);b.type='button';return b;};
-  const panel=el('details'), title=el('summary','Optional · Exclude an exact IP address');
-  const note=el('p','Use this for a connection you control. Everyone sharing that public IP will be left out of new CoolCode counters. An address can change or be reassigned. The browser switch is safer when you travel.');
+  const panel=el('details'), title=el('summary','Optional · Mark an exact IP address');
+  const note=el('p','Use this for a connection you control. Everyone sharing that public IP will count as yours in the Growth filter. An address can change or be reassigned. Marking the browser is more precise on shared networks.');
+  const history=el('p','Earlier visits can be estimated for the last seven UTC dates. After adding a rule, reopen signed-in Admin from each matching IP before the rule or data expires. The first matching Admin request starts the estimate automatically.');
   const form=el('form');
   form.autocomplete='off';
   const target=el('select'), period=el('select'), input=el('input');
@@ -20,15 +21,15 @@ export function initializeAddressExclusions(root,session,request){
   input.maxLength=48;
   input.placeholder='One address, no ranges';
   const manual=label('IPv4 or IPv6',input);
-  const submit=el('button','Exclude IP');
+  const submit=el('button','Mark IP as mine');
   submit.type='submit';
   const refresh=button('Refresh IP rules');
   const status=el('p'),list=el('ul');
   status.setAttribute('role','status');
   const help=el('p','Only the exact address matches. A device may alternate between IPv4 and IPv6. We store a keyed code for the match and never display the address. Changes can take up to 30 seconds. Earlier counts stay intact.');
   help.className='desk-note';
-  form.append(label('IP to exclude',target),manual,label('Duration',period),submit);
-  panel.append(title,note,form,help,status,list,refresh);
+  form.append(label('IP to mark',target),manual,label('Duration',period),submit);
+  panel.append(title,note,history,form,help,status,list,refresh);
   root.append(panel);
   const when=ms=>new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC';
   let pending=false;
@@ -50,16 +51,16 @@ export function initializeAddressExclusions(root,session,request){
       label.append(el('strong','IPv'+r.family+(r.current?' · This connection':'')),
         el('small','Added '+when(r.created)+(r.expires?' · Expires '+when(r.expires):' · Until removed')));
       const remove=button('Remove');
-      remove.setAttribute('aria-label','Remove IPv'+r.family+' exclusion added '+when(r.created));
+      remove.setAttribute('aria-label','Remove IPv'+r.family+' rule added '+when(r.created));
       remove.onclick=()=>load({action:'remove',id:r.id});
       item.append(label,remove);
       list.append(item);
     }
     list.hidden=!list.childElementCount;
     const changed=action==='remove'?'Rule removed. ':action?'Rule saved. ':'';
-    status.textContent=changed+(!data.rules.length?'No active IP exclusions.':
+    status.textContent=changed+(!data.rules.length?'No active IP rules.':
       !data.available?'Unable to check this connection.':
-      data.rules.some(r=>r.current)?'This IP is excluded for every browser.':'This connection does not match an active IP rule.');
+      data.rules.some(r=>r.current)?'This IP is marked as yours for every browser.':'This connection does not match an active IP rule.');
   }
   async function load(change=null){
     if(pending||session.signal.aborted)return;

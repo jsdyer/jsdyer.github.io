@@ -63,7 +63,7 @@ def exercise_errors(page, calls, sample_requests):
     page.fill("#find-report","indexing progress")
     expect(page.locator("#admin-links a:visible")).to_have_count(1)
     expect(page.locator("#admin-links a:visible")).to_have_attribute("href","#search-crawl")
-    page.fill("#find-report","exclude browser")
+    page.fill("#find-report","mark browser")
     expect(page.locator("#admin-links a:visible")).to_have_attribute("href","#my-traffic")
     page.fill("#find-report","no-such-report")
     expect(page.locator("#find-empty")).to_be_visible()

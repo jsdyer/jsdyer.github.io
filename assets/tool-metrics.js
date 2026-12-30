@@ -40,11 +40,6 @@
     // A storage-restricted tab keeps diagnostics disabled.
   }
 
-  try {
-    if (window.localStorage.getItem('coolcode:exclude-browser') === '1') return;
-  } catch {
-    // A browser without site storage keeps the normal privacy checks.
-  }
   const frame = document.createElement('iframe');
   frame.hidden = true;
   frame.title = 'Anonymous site counter';

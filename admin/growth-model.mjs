@@ -31,12 +31,31 @@ function dates(data,query){
   return Array.from({length:diff+1},(_,i)=>{
     const day=iso(start+i*ms);
     const row=byDay.get(day);
-    if(row)check(flag(row.current) && (!row.current || day===data.through) && flag(row.partial));
-    return row??{day,partial:true,current:false};
+    if(row)check(!row.gap && flag(row.current) && (!row.current || day===data.through) && flag(row.partial));
+    return row??{day,partial:true,current:false,gap:true};
   });
 }
 
+// Only the two additive counts outside bursts have a matching owner count.
+// Keep the recorded source fields intact. Reject missing marks instead of
+// passing a stale, unadjusted response off as a personal comparison.
+export function withoutMine(row,mine,daily=true){
+  check(count(mine?.opens) && mine.opens<=(row.kept??0) &&
+    count(mine.actions) && mine.actions<=(row.keptActions??0));
+  if(daily)check(flag(mine.estimated) && count(mine.uncovered) && mine.uncovered<=(row.kept??0));
+  return {...row,mine,kept:row.kept==null?null:row.kept-mine.opens,
+    keptActions:row.keptActions==null?null:row.keptActions-mine.actions};
+}
+
+export function ownerCounts(rows){
+  const total=k=>rows.reduce((n,r)=>n+(r.mine?.[k]??0),0);
+  return {opens:total('opens'),actions:total('actions'),uncovered:total('uncovered'),
+    estimated:rows.some(r=>r.mine?.estimated)};
+}
+
 export function growthDays(data,query){
+  const hide=query.mine==='hide';
+  if(hide)check(flag(data?.mine?.current));
   return dates(data,query).map(r=>{
     const {day,partial,current}=r;
     const row={day,partial,current,rule:['original','revised'].includes(r.rule)?r.rule:null};
@@ -44,7 +63,7 @@ export function growthDays(data,query){
     check(row.opens===null || row.kept===null || row.held===null || row.opens===row.kept+row.held);
     check(r.actionPartial==null || flag(r.actionPartial));
     row.actionPartial=r.actionPartial??true;
-    return row;
+    return hide && !r.gap?withoutMine(row,r.mine):row;
   });
 }
 
