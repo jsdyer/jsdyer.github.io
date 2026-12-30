@@ -3,7 +3,8 @@
 import {DAY,dayOf,iso,FIRST,omit,jobName} from './history.mjs';
 import {pack,unpack,trafficQuery,zoneRows} from './collector.mjs';
 import {accumulate} from './sequences.mjs';
-import {watchMinute,watchPath,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
+import {mergeEvidence,observeSalmon} from './http-cases.mjs';
+import {watchMinute,watchPath,publicWatches,studyFamilies,ownerOnlyFamilies} from './patterns.mjs';
 import {identify} from './studies.mjs';
 import {archivePath,classify} from './labels.mjs';
 import {directories} from './directory-reference.mjs';
@@ -90,6 +91,7 @@ export function ingest(record,rows,from,end) {
     add(bot,'requests',n);
     add(bot,'bytes',bytes);
     add(bot.status,code,n);
+    if(publicWatches.has(family))observeSalmon(record,family,p,code,method);
     if(redirects.has(code))add(bot,'redirects',n);
     if(p==='/robots.txt' && (method==='GET'||method==='HEAD'))(patterns.rules[family]??={})[at]=1;
     const feed=feedPaths.get(p);
@@ -311,6 +313,11 @@ export async function capture(db,day,now,read,until=Date.parse(day)+DAY) {
   if(until>Math.min(now,end) || until<=Math.max(first,start))throw Error('Invalid coverage');
   const record=old?await unpack(old.packed):
     {version:2,day,partial:start<first,sampled:false,bots:{},additions:{},pending:[]};
+  if(day==='2026-12-30' && !record.salmonSeeded) {
+    const seed=await db.prepare('SELECT packed FROM edge_case_evidence WHERE day=? AND study=?')
+      .bind(day,'salmon-redirect-v1').first();
+    if(seed)mergeEvidence(record,await unpack(seed.packed),publicWatches);
+  }
   // The final pass resumes the same cursor after midnight. Pending splits
   // already cover their entire parent, including legacy all-day checkpoints.
   let next=record.pending.at(-1)?.[1]??record.through??Math.max(first,start);

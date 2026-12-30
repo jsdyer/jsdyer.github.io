@@ -306,6 +306,9 @@ def outputs(root, tools, registry, overrides):
     owner = owner.replace('/* TRAFFIC_REPOSITORIES */', json.dumps(traffic_repos))
     referrals = (root / 'admin/repo-referrers.mjs').read_text().split('\n', 1)[1].replace('export function ', 'function ')
     template = template.replace('/* OWNER_SESSIONS */', owner + referrals)
+    # Use the same strict, data-only contract as the archive and Admin.
+    model = (root / 'admin/http-case-model.mjs').read_text().replace('export ', '')
+    template = template.replace('/* HTTP_CASE_MODEL */', model)
     if template.count('/* PRIVATE_TRAFFIC_ARCHIVE */') != 1:
         raise ValueError('Worker template must have one private traffic archive marker')
     kinds = (root / 'admin/request-kinds.mjs').read_text().replace('export const ', 'const ')

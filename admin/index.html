@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="./rhythm-charts.css">
 <link rel="stylesheet" href="./study-charts.css">
 <link rel="stylesheet" href="./watch-charts.css">
+<link rel="stylesheet" href="./http-case-picker.css">
+<link rel="stylesheet" href="./http-case.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <link rel="stylesheet" href="./search-console.css">
 <link rel="stylesheet" href="./growth-report.css">
@@ -89,7 +91,7 @@
 <a href="#incidents">Incident archive</a>
 <a href="#edge-requests">HTTP requests</a>
 <a href="#crawler-behaviour">Crawler behaviour</a>
-<a href="#crawler-patterns">Crawler matches &amp; replays</a>
+<a href="#crawler-patterns">Crawler matches, HTTP cases &amp; replays</a>
 <a href="#crawler-directory">Crawler directory</a>
 <a href="#github-traffic">GitHub traffic</a>
 <a href="#data-drawer">Data Drawer</a>
@@ -518,20 +520,34 @@
 </div>
 <p><small>Private archive · Includes single requests. The collector checks four-minute windows after allowing eight minutes for Cloudflare to report traffic. Refresh to see the latest capture. <a href="/robotwatch/#behaviour">Robot Watch</a> and <a href="/observatory/#behaviour">Observatory</a> delay publication and hide small counts.</small></p>
 </details></section>
-<section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s captures</small></summary>
+<section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s HTTP cases</small></summary>
 <div class="cp-head">
-  <h3>What matched?</h3>
-  <a href="#cp-replays">Jump to case replays ↓</a>
+  <h3>What stood out in the last two weeks?</h3>
+  <span><a href="#cp-calendar">Pattern calendar ↓</a> · <a href="#cp-replays">Original replays ↓</a></span>
 </div>
 <p class="cp-copy">The collector checks traffic every four minutes, allowing eight minutes for reporting. A match describes a pattern under a reported name. Several machines can share a name, and anyone can copy it.</p>
 <form id="cp-range">
   <label>Through date · UTC<input id="cp-date" type="date" required></label>
   <button type="submit">Refresh</button><button id="cp-today" type="button">Today</button>
-  <label>Pattern<select id="cp-kind"><option value="">All patterns</option></select></label>
-  <label>Reported name<select id="cp-name"><option value="">All matching names</option></select></label>
 </form>
 <p id="cp-status" role="status"></p>
 <div id="cp-results" hidden>
+  <div id="cp-http">
+    <h3>Automatic HTTP case files</h3>
+    <p class="cp-copy">One case per reported crawler name and UTC day. Cases can change until the day closes. These counts include file requests and failed requests, even when no page view is recorded.</p>
+    <p id="cp-http-status" role="status"></p>
+    <div id="cp-http-picker" hidden></div>
+    <details class="cp-method"><summary>What opens a case?</summary>
+      <p>Any one of these is enough for a single name on a UTC day. We look for at least 2,000 requests in five minutes, 50,000 in a day, 1,000 responses with HTTP 404, 5,000 redirects or 5,000 requests to a single tool.</p>
+      <p>We also check for at least 100 different Salmon Lines records that returned 404 at an address missing <code>/series/</code>. Each record must appear in the December 30, 2026 sitemap. This check starts that day. A match cannot establish the cause or the sender’s intent.</p>
+    </details>
+  </div>
+  <h3 id="cp-calendar">Pattern calendar</h3>
+  <p class="cp-copy">These filters apply to the calendar below. Its checks look for repeat behaviour and run independently of HTTP case files.</p>
+  <div id="cp-filters">
+    <label>Pattern<select id="cp-kind"><option value="">All patterns</option></select></label>
+    <label>Reported name<select id="cp-name"><option value="">All matching names</option></select></label>
+  </div>
   <p id="cp-overview"></p>
   <p class="cp-copy" id="cp-rule" hidden></p>
   <div id="cp-days" role="group" aria-label="Daily matches, including earlier matches"></div>
@@ -552,7 +568,7 @@
   <button type="button" id="cp-compare" hidden>Compare with recent matches ↑</button>
   <div id="cp-chart"></div>
 </div>
-<p class="cp-copy">Only signed-in owners see these captures here. <a href="/robotwatch/#patterns">Robot Watch</a> and <a href="/observatory/#patterns">Observatory</a> wait at least 24 hours after each UTC day closes. Publishing a new case also requires review.</p>
+<p class="cp-copy">Only signed-in owners see these captures here. <a href="/robotwatch/#patterns">Robot Watch</a> and <a href="/observatory/#patterns">Observatory</a> wait at least 24 hours after each UTC day closes. HTTP cases publish automatically after checks. The original replays are reviewed separately.</p>
 </details></section>
 <section id="edge-requests"><details id="edge-panel"><summary>HTTP requests <small>Cloudflare · Our checks, file caching, verified bots and firewall events</small></summary>
 <div class="edge-intro">

@@ -5,6 +5,8 @@ import {renderReplay} from './pattern-replay.mjs';
 import {renderRhythm} from './rhythm-charts.mjs';
 import {renderStudy} from './study-charts.mjs';
 import {renderWatch} from './watch-charts.mjs';
+import {validateHttpCase} from './http-case-model.mjs';
+import {casePicker} from './http-case-picker.mjs';
 
 const $=name=>document.getElementById('cp-'+name);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -30,6 +32,31 @@ export function initializePatterns(session) {
   const panel=$('panel'),date=$('date'),name=$('name'),kind=$('kind');
   let days=[],cases=[],selected='',replay='',cleanup,serial=0,timer,follow=true;
   let fresh=new Set();
+  const http=casePicker($('http-picker'),(item,caption)=>{
+    const capture=days.find(row=>row.day===item.day);
+    const state=capture.closed?'Closed':'Provisional';
+    caption.append(el('strong',state+' · Through '+clock(capture.through,item.day)+' UTC'));
+  });
+  function showHttpCases() {
+    const status=$('http-status');
+    try {
+      const captures=days.filter(row=>Object.hasOwn(row,'httpCases'));
+      const ids=new Set();
+      const items=captures.flatMap(row=>row.httpCases.map(item=>{
+        validateHttpCase(item,row.day,row.day);
+        if(ids.has(item.id))throw Error('Duplicate HTTP case');
+        ids.add(item.id);
+        return item;
+      }));
+      http.update(items);
+      const count=captures.filter(row=>row.httpCases.length).length;
+      status.textContent=(count?'Cases on '+count+(count===1?' date':' dates'):'No HTTP cases returned')+
+        ' · '+days[0].day+' to '+days.at(-1).day+' UTC';
+    } catch {
+      http.clear();
+      status.textContent='Could not verify the HTTP cases. Refresh to retry.';
+    }
+  }
   date.min=firstDay;
   date.max=date.value=today();
   for(const [key,p] of pairs) {
@@ -159,6 +186,7 @@ export function initializePatterns(session) {
       const oldEnd=days.at(-1)?.day;
       if(!auto || !selected || selected===oldEnd)selected=end;
       days=rows;
+      showHttpCases();
       const names=new Set(days.flatMap(d=>d.signals.flatMap(s=>[s.family,s.other].filter(Boolean))));
       const oldName=name.value;
       name.replaceChildren(new Option('All matching names',''),...[...names].sort().map(v=>new Option(v,v)));
@@ -190,7 +218,7 @@ export function initializePatterns(session) {
     selected=latest?.day??days.at(-1).day;
     render();
     kind.focus({preventScroll:true});
-    $('range').scrollIntoView({block:'start'});
+    $('calendar').scrollIntoView({block:'start'});
   });
   bind(date,'change',choose);
   bind($('range'),'submit',e=>{e.preventDefault();choose();});
@@ -206,6 +234,8 @@ export function initializePatterns(session) {
     ++serial;
     clearTimeout(timer);
     cleanup?.();
+    http.clear();
+    $('http-status').replaceChildren();
     cleanup=null;
     days=[];cases=[];fresh.clear();
     for(const id of ['days','overview','rule','status','matches','choices','caption','chart','rules'])$(id).replaceChildren();

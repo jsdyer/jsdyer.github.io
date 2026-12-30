@@ -1851,11 +1851,27 @@ async function reviewedPatterns(db) {
   return cases;
 }
 
+const validateOwnerCase=(()=>{
+  /* HTTP_CASE_MODEL */
+  return validateHttpCase;
+})();
+
 function validPatternSummary(row,day,captured) {
   const start=Date.parse(day),end=start+dayMs;
   const fields=(obj,keys)=>obj && typeof obj==='object' && !Array.isArray(obj) &&
     Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k));
-  if(!fields(row,['day','through','captured','partial','sampled','closed','signals']) ||
+  const keys=['day','through','captured','partial','sampled','closed','signals'];
+  if(row && Object.hasOwn(row,'httpCases')) {
+    keys.push('httpCases');
+    if(!Array.isArray(row.httpCases))return false;
+    const ids=new Set();
+    for(const item of row.httpCases) {
+      validateOwnerCase(item,day,day);
+      if(ids.has(item.id)||(!row.closed&&!item.partial))return false;
+      ids.add(item.id);
+    }
+  }
+  if(!fields(row,keys) ||
      row.day!==day || row.captured!==captured || !Number.isSafeInteger(captured) || captured>Date.now() ||
      !Number.isSafeInteger(row.through) || row.through<=start || row.through>Math.min(end,captured) ||
      row.closed!==(row.through===end) || typeof row.partial!=='boolean' ||

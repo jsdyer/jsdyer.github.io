@@ -63,6 +63,21 @@ test('visitor and collector agree on every reviewed replay and crawler family',(
   assert.deepEqual(new Set(JSON.parse(names.replaceAll("'",'"'))),new Set([...studyFamilies,...ownerOnlyFamilies]));
 });
 
+test('automatic HTTP cards are available privately at the first checkpoint, with a strict schema',async t=>{
+  const {read,save}=setup(t);
+  const card={day:end,id:end+'-http-googlebot',family:'Googlebot',requests:2200,
+    missing:1050,redirects:0,bins:null,top:null,peak:null,gap:null,
+    sampled:true,partial:true,reasons:['missing']};
+  save({...today,httpCases:[card]});
+  assert.equal((await read(range,{Origin:origin})).status,401);
+  assert.deepEqual((await (await read(range+'&cases=0')).json()).days[0].httpCases,[card]);
+  for(const httpCases of [[card,card],[{...card,url:'private'}],[{...card,partial:false}],
+      [{...card,day:start,id:start+'-http-googlebot'}],[{...card,redirects:9}]]) {
+    save({...today,httpCases});
+    assert.equal((await read()).status,503);
+  }
+});
+
 test('private names can appear before public study review, including paired matches',async t=>{
   const {read,save}=setup(t);
   const signals=ownerOnlyFamilies.map(family=>({...today.signals[3],family}));

@@ -5,6 +5,7 @@ import {publicTrails} from './trails.mjs';
 import {archiveStudies,publicStudies} from './studies.mjs';
 import {archiveBehaviour,archiveOwner,publicBehaviour} from './behaviour.mjs';
 import {archiveOwnerPatterns,archivePatterns,publicPatterns} from './patterns.mjs';
+import {publicHttpCases} from './http-cases.mjs';
 import {archiveResources} from './resource.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
@@ -93,14 +94,15 @@ export default {
   async fetch(request,env,ctx) {
     const u=new URL(request.url);
     if(u.pathname==='/private/inspection-hints')return inspectionHints(request,env);
-    if(request.method!=='GET'||!['/public/crawlers','/public/trails','/public/studies','/public/behaviour','/public/patterns'].includes(u.pathname)||u.search)
+    if(request.method!=='GET'||!['/public/crawlers','/public/trails','/public/studies','/public/behaviour','/public/patterns','/public/http-cases'].includes(u.pathname)||u.search)
       return new Response('Not found',{status:404});
     // Recheck on the scheduled public import if an alarm was ever lost.
     if(Date.now()-checked>3600000) {
       checked=Date.now();
       ctx.waitUntil(env.CLOCK.getByName('coolcode.ca').arm());
     }
-    const read=u.pathname==='/public/patterns'?publicPatterns:
+    const read=u.pathname==='/public/http-cases'?publicHttpCases:
+      u.pathname==='/public/patterns'?publicPatterns:
       u.pathname==='/public/behaviour'?publicBehaviour:
       u.pathname==='/public/studies'?publicStudies:
       u.pathname==='/public/trails'?publicTrails:publicHistory;

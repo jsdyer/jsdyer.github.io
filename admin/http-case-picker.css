@@ -1,0 +1,7 @@
+.http-filters{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:.85rem 0}
+.http-filters label{display:grid;gap:.28rem;flex:1 1 13rem;min-width:0;max-width:100%;margin:0;font-weight:650;font-size:.94rem}
+.http-filters label:last-child{flex:1.5 1 18rem}
+.http-filters label select{margin:0;min-height:44px;min-width:0;width:100%;max-width:100%;font-size:1rem}
+.http-caption{margin:.6rem 0 .8rem;font-size:.95rem;font-weight:630;overflow-wrap:anywhere}
+.http-caption a,.http-caption strong{display:block;margin-top:.2rem}
+@media print{.http-filters{display:none}}

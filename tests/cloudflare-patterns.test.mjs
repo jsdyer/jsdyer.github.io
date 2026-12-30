@@ -443,3 +443,85 @@ test('the four watch checks respect the release date and immutable daily archive
   assert.deepEqual(released[0].signals.map(s=>s.kind),['focus','self']);
   assert.doesNotMatch(JSON.stringify(released),/watch|names|checksFrom|userAgent|task\)/);
 });
+
+import {makeHttpCases,publicHttpCases,mergeEvidence} from '../services/cloudflare-edge/http-cases.mjs';
+import {salmonIds} from '../services/cloudflare-edge/salmon-reference.mjs';
+import {publicWatches} from '../services/cloudflare-edge/patterns.mjs';
+const http=record=>makeHttpCases(record,start+DAY,publicWatches);
+
+test('HTTP cases combine triggers, count distinct reference IDs and retain no arbitrary path',()=>{
+  assert.equal(new Set(salmonIds).size,3815);
+  const items=salmonIds.slice(0,100).flatMap((key,i)=>[
+    item(bot,14,'/salmonlines/'+key+'?secret=hidden',10,'GET',404),
+    item(bot,14,'/salmonlines/'+key+'/',1,'GET',404),
+    item(bot,16,'/salmonlines/series/'+key+'/',1,i<50?'GET':'HEAD',i%2?304:200),
+    item(other,16,'/salmonlines/series/'+key+'/')
+  ]);
+  const control=run([...items.slice(0,-4),item(bot,14,'/salmonlines/99999999-9999',1,'GET',404)]);
+  assert.equal(http(control)[0].gap,null);
+  const record=run([...items,item(bot,18,'/salmonlines/',5000,'HEAD',301),
+    item(bot,300,'/',43800),item('SofyaBot',0,'/',70000)]);
+  const [file]=http(record);
+  assert.equal(http(record).length,1);
+  assert.deepEqual(file.gap,{unique:100,paired:50});
+  assert.deepEqual(file.top,{tool:'salmonlines',requests:6200});
+  assert.deepEqual(file.reasons,['gap','burst','volume','missing','redirects','tool']);
+  assert.equal(file.requests,50000);
+  assert.equal(file.bins.length,96);
+  assert.doesNotMatch(JSON.stringify([record.salmon,file]),/secret|hidden|salmonlines\/|99999999/);
+  assert.equal(JSON.stringify(project(record)).includes('salmonlines/'),false);
+});
+
+test('launch evidence union is idempotent, keyed by name and day and safe against invalid ordinals',()=>{
+  const day='2026-12-30',record={day,salmon:{Googlebot:{0:2}}};
+  const seed={day,salmon:{Googlebot:{0:1,1:3}}};
+  mergeEvidence(record,seed,publicWatches);
+  mergeEvidence(record,seed,publicWatches);
+  assert.deepEqual(record.salmon,{Googlebot:{0:3,1:3}});
+  assert.throws(()=>mergeEvidence(fixture(),seed,publicWatches));
+  assert.throws(()=>mergeEvidence(record,{day,salmon:{Googlebot:{3815:3}}},publicWatches));
+  assert.throws(()=>mergeEvidence(record,{day,salmon:{private:{100:3}}},publicWatches));
+});
+
+test('rolling windows cross quarter hours, partial histories and small complements stay hidden',()=>{
+  const observations=[item(bot,14,'/',1000),item(bot,18,'/',1000),item(bot,33,'/',20),item(bot,72,'/',4)];
+  const record=run(observations);
+  const [file]=http(record);
+  assert.equal(file.peak,2000);
+  assert.deepEqual(file.bins.slice(0,6),[1000,1000,null,0,null,0]);
+  assert.equal(http(run([item(bot,14,'/',1000),item(bot,19,'/',1000)])).length,0);
+  const partial=makeHttpCases(record,start+80*60000,publicWatches)[0];
+  assert.equal(partial.partial,true);
+  assert.equal(partial.bins[6],null);
+  const legacy=run([item(bot,20,'/salmonlines/',6000,'GET',404),item(bot,25,'/',7)]);
+  legacy.pulse.since+=1000;
+  assert.equal(http(legacy).length,0);
+  legacy.bots[bot].requests=6020;
+  const [earlier]=http(legacy);
+  assert.equal(earlier.bins,null);
+  assert.equal(earlier.top,null);
+  assert.equal(earlier.peak,null);
+});
+
+test('one private checkpoint per update, embargo to UTC day + 2 and strict permanent release',async t=>{
+  const {sql,db,owner}=setup(t);
+  const saved=run([item(bot,0,'/',1300,'GET',404),item(bot,7,'/',500)]);
+  const insert=sql.prepare('INSERT OR REPLACE INTO edge_behaviour_days(day,captured_ms,packed,published) VALUES (?,?,?,?)');
+  const t1=start+900000;
+  insert.run(day,t1,await pack({...saved,through:t1}),null);
+  await archiveOwnerPatterns(db,t1);
+  assert.equal(owner(day).httpCases[0].partial,true);
+  assert.equal((await publicHttpCases(db,start+2*DAY)).cases.length,0);
+  insert.run(day,start+DAY,await pack({...saved,through:start+DAY}),'{}');
+  await archiveOwnerPatterns(db,start+DAY);
+  await archiveOwnerPatterns(db,start+DAY);
+  assert.equal((await publicHttpCases(db,start+2*DAY-1)).cases.length,0);
+  const result=await publicHttpCases(db,start+2*DAY);
+  assert.deepEqual(result,{version:1,cases:http(saved)});
+  assert.equal((await publicHttpCases(db,start+62*DAY)).cases.length,0);
+  const row=owner(day);
+  assert.equal(row.httpCases[0].partial,false);
+  row.httpCases[0].headers='private';
+  sql.prepare('UPDATE edge_pattern_private SET summary=? WHERE day=?').run(JSON.stringify(row),day);
+  await assert.rejects(publicHttpCases(db,start+2*DAY));
+});

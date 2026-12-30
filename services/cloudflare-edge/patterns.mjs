@@ -2,6 +2,7 @@
 // analytics requests, page events, client identifiers or arbitrary URLs.
 import {automatic,DAY,dayOf,FIRST,omit} from './history.mjs';
 import {unpack} from './collector.mjs';
+import {makeHttpCases} from './http-cases.mjs';
 import {sequences} from './sequences.mjs';
 import {directories} from './directory-reference.mjs';
 import {browserTools} from './inventory.mjs';
@@ -191,7 +192,7 @@ function rhythms(signals,known,record,through,prior) {
   return !!(tail && prior.sampled);
 }
 
-const publicWatches=new Set([...publicSequences,'SeltzSitemapFetcher']);
+export const publicWatches=new Set([...publicSequences,'SeltzSitemapFetcher']);
 const watchStart='2026-12-28';
 
 // Find the longest consecutive series within a single UTC day. At most
@@ -316,6 +317,8 @@ export async function archiveOwnerPatterns(db,now) {
     const result=detectFor(ownerFamilies,record,supplement?JSON.parse(supplement):null,previous);
     const summary={day,through,captured,sampled:result.sampled,partial:!closed||result.partial,closed,
       signals:ownerSignals(result.signals,prior,through)};
+    const httpCases=makeHttpCases(record,through,publicWatches);
+    if(httpCases.length)summary.httpCases=httpCases;
     await db.prepare(`INSERT INTO edge_pattern_private(day,captured_ms,summary) VALUES(?,?,?)
       ON CONFLICT(day) DO UPDATE SET captured_ms=excluded.captured_ms,summary=excluded.summary
       WHERE edge_pattern_private.captured_ms=? AND edge_pattern_private.captured_ms<excluded.captured_ms`)

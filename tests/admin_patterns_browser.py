@@ -74,6 +74,10 @@ def check_patterns(browser, width=360, dist=None):
     signal = dict(kind='rhythm', family='Example', other=None, tool=None, volume=12,
                   metric=30, firstSeen=through-240000, lastSeen=through, active=True)
     row = dict(day='2026-12-28', through=through, captured=through+480000,
+               httpCases=[dict(id='2026-12-28-http-googlebot', day='2026-12-28', family='Googlebot',
+                               sampled=True, partial=True, requests=3300, missing=1300, redirects=None,
+                               peak=1200, bins=[900,1200,1200]+[None]*93, top=None, gap=None,
+                               reasons=['missing'])],
                sampled=True, closed=False, partial=True, signals=[
                    signal, dict(signal, kind='continuous',family='Swift',volume=998,metric=1000),
                    dict(signal,kind='render',family='Finch',other='Finch-render',volume=160,metric=70),
@@ -111,7 +115,7 @@ def check_patterns(browser, width=360, dist=None):
                 return route.fulfill(status=status, headers=headers, json=dict(
                     version=1, start=start, end=end, days=[row] if start<=row['day']<=end else [],
                     cases=[] if query.get('cases')==['0'] else examples()))
-        if '/public/patterns' in req.url or 'patterns.json' in req.url:
+        if '/public/patterns' in req.url or 'patterns.json' in req.url or 'http-cases' in req.url:
             errors.append('Accessed public feed')
         return route.fulfill(status=404, headers=headers)
     try:
@@ -125,6 +129,13 @@ def check_patterns(browser, width=360, dist=None):
         p.click('#unlock')
         block = p.locator('#cp-panel')
         expect(block).to_contain_text('12 distinct minutes')
+        http=p.locator('#cp-http')
+        expect(http.locator('.http-caption')).to_contain_text('Provisional · Through 06:00 UTC')
+        expect(http.locator('figure.http-case')).to_be_visible()
+        expect(http.locator('#http-choice')).to_have_value('2026-12-28-http-googlebot')
+        http.locator('.hc-time').press('Home')
+        expect(http.locator('.hc-reading')).to_contain_text('900 requests')
+        assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         expect(p.locator('#cp-choices button')).to_have_count(15)
         expect(p.locator('#cp-kind option')).to_have_count(16)
         expect(p.locator('#cp-matches')).to_contain_text('998 of 1,000 minutes')
@@ -145,10 +156,18 @@ def check_patterns(browser, width=360, dist=None):
                                    firstSeen=through,lastSeen=through,active=True))
         row['signals'].append(dict(signal,kind='backoff',family='Robin',volume=52,metric=2421,
                                    firstSeen=through,lastSeen=through,active=True))
+        row['httpCases'].append(dict(row['httpCases'][0], family='Common Crawl', id='2026-12-28-http-common-crawl',
+                                     requests=2300, missing=0, peak=2300, bins=[2300]+[None]*95, reasons=['burst']))
         p.clock.fast_forward(241000)
         expect(p.locator('#cp-matches')).to_contain_text('Earlier only')
         expect(p.locator('#cp-status')).to_contain_text('2 new matches')
         assert requests[-1]['cases']==['0']
+        expect(http.locator('#http-choice option')).to_have_count(2)
+        expect(http.locator('.hc-time')).to_have_value('0')
+        http.locator('#http-trigger').select_option('burst')
+        expect(http.locator('#http-choice')).to_have_value('2026-12-28-http-common-crawl')
+        expect(http.locator('.hc-reading')).to_contain_text('2,300 requests')
+        expect(http.locator('a')).to_have_count(0)
         expect(chart.get_by_role('button',name='Cumulative')).to_have_attribute('aria-pressed','true')
         for kind,evidence in [('pauses','45 and 45 minutes'),('continuous','998 of 1,000 minutes'),
                               ('render','70 to under 80 percentage points')]:
@@ -242,6 +261,27 @@ def check_patterns(browser, width=360, dist=None):
         expect(p.locator('.cp-hit')).to_have_count(1)
         p.select_option('#cp-kind','boundary')
         expect(p.locator('#cp-matches')).to_contain_text('No matches')
+        row['httpCases'][0]['day']='2026-12-27'
+        p.clock.fast_forward(241000)
+        expect(http).to_contain_text('Could not verify')
+        expect(http.locator('figure')).to_have_count(0)
+        expect(p.locator('#cp-matches')).to_contain_text('No matches')
+        row.pop('httpCases')
+        p.clock.fast_forward(241000)
+        expect(http).to_contain_text('No HTTP cases returned')
+        # The URL experiment is available to the owner during the UTC day it matches.
+        through+=2*86400000
+        row.update(day='2026-12-30',through=through,captured=through+480000,signals=[],
+                   httpCases=[dict(id='2026-12-30-http-shapbot',day='2026-12-30',family='ShapBot',
+                                   sampled=True,partial=True,requests=1700,missing=650,redirects=None,
+                                   peak=None,bins=None,top=None,gap=dict(unique=130,paired=90),reasons=['gap'])])
+        p.clock.fast_forward(2*86400000)
+        expect(http.locator('.http-caption')).to_contain_text('Provisional')
+        expect(http.locator('#http-choice')).to_have_value('2026-12-30-http-shapbot')
+        expect(http.locator('.hc-result')).to_have_text('/salmonlines/12345-67/')
+        http.get_by_role('button',name='After redirect').press('Enter')
+        expect(http.locator('.hc-result')).to_have_text('/salmonlines/series/12345-67/')
+        assert block.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         p.locator('#cp-panel > summary').click()
         before = len(requests)
         p.clock.fast_forward(241000)
