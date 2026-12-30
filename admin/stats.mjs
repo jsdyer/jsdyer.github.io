@@ -1,3 +1,4 @@
+import {aiPanel} from './ai-referrals.mjs';
 import {breakdown,comparisonViews,families,matchesName,sectionNote} from './traffic-sections.mjs';
 import {rankingHistory} from './traffic-history.mjs';
 import {dailyReports} from './growth-report.mjs';
@@ -825,6 +826,7 @@ function renderExperiments(target, rows, cards, tools) {
 // Referrers have their own clock and denominator. Reuse the signed-in seven-day
 // response until a new snapshot is requested. No joins to filtered or hourly rows.
 function referralPanel(root,session,initial) {
+  const aiFilters={};
   const panel = section(root,"Referrers");
   panel.classList.add("source-window");
   const period = choice(periods.filter(([id])=>id!=="custom"&&!id.endsWith("h")));
@@ -833,7 +835,7 @@ function referralPanel(root,session,initial) {
   const toolbar = el("div",undefined,"stats-toolbar");
   toolbar.append(field("Referrer period",period),reload);
   const note = status(), output = el("div");
-  const scope=el("p","Browser pageviews across CoolCode · Includes bots and refreshes. This report uses its own UTC dates. The traffic filter does not apply here.");
+  const scope=el("p","Original sitewide referrers · Includes bots and refreshes. The traffic filter does not apply here. AI referrals have a separate filter below.");
   const edge=el("a","Cloudflare HTTP totals");
   edge.href="#edge-requests";
   const context=el("p","The counter keeps sitewide referrers separately from tool opens. ");
@@ -855,6 +857,7 @@ function referralPanel(root,session,initial) {
       if(modeOf(data)!=="all" || data.hours) throw Error("Daily report required.");
       note.textContent=(data.from===data.through ? data.through : data.from+" to "+data.through)+
         " UTC · Read "+new Date().toISOString().slice(11,16)+" UTC";
+      output.append(aiPanel(data,false,aiFilters));
       renderReferrals(output,data);
     } catch(error) {
       if(session.signal.aborted || ticket!==serial)return;

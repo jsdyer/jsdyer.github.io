@@ -5,7 +5,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect
-from traffic_browser import check_weekly_export, metrics_fixture
+from traffic_browser import ai_metrics_fixture, check_ai_panel, check_weekly_export, metrics_fixture
 
 
 def history_fixture():
@@ -26,6 +26,7 @@ def check_drawer(browser):
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'
     periods, github, history, daily = [], [], [], []
+    ai_state = None
     fail_owner = None
 
     def owner_day(d):
@@ -55,6 +56,14 @@ def check_drawer(browser):
             elif url.path == '/admin/stats':
                 query = parse_qs(url.query)
                 periods.append(query['days'][0] if 'days' in query else query['hours'][0]+'h')
+                if ai_state and set(query) == {'days'}:
+                    assert request.method == 'GET' and not request.header_value('Referer')
+                    stats = ai_metrics_fixture(request.url)
+                    if ai_state == 'empty':
+                        stats['aiSources'] = dict(first=None, partial=[], rows=[])
+                    elif ai_state == 'unavailable':
+                        stats['aiSources'] = None
+                    return route.fulfill(json=stats, headers=headers)
                 opens = query.get('traffic') == ['opens'] and query.get('days') != ['7']
                 stats = metrics_fixture(request.url.replace('traffic=opens', 'traffic=clear') if opens else request.url)
                 if opens:
@@ -421,5 +430,56 @@ def check_drawer(browser):
         expect(preview).to_have_count(0)
         assert token not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
         assert len(github) == 2
+
+        # Open the AI drawer directly before unlocking. Use a separate fixture
+        # with both days of tagged traffic and a checked date with no matches.
+        ai_state = 'ready'
+        page.goto(base + '/admin/#dd-ai-referrals')
+        page.fill('#owner-token', token)
+        page.click('#unlock')
+        expect(page.locator('#dd-ai-referrals')).to_have_attribute('aria-pressed', 'true')
+        drawer = page.locator('#dd-ai-referrals-report')
+        expect(drawer.locator('.ai-head')).to_be_visible()
+        before = periods.copy()
+        check_ai_panel(page, drawer)
+        assert periods == before
+        expect(page.locator('#dd-filter')).to_be_hidden()
+        period = page.get_by_label('AI referrals date range')
+        expect(period.locator('option[value$="h"]')).to_have_count(0)
+        period.select_option('30')
+        expect(drawer.locator('.ai-note')).to_contain_text('3 of 30 UTC dates')
+        expect(drawer.get_by_label('AI service')).to_have_value('chatgpt')
+        expect(drawer.get_by_label('AI traffic')).to_have_value('all')
+        assert periods[-1] == '30'
+        ai_state = 'empty'
+        period.select_option('90')
+        expect(drawer).to_contain_text('No AI measurement')
+        expect(drawer.locator('table')).to_have_count(0)
+        ai_state = 'ready'
+        page.click('[data-dd-group="website"]')
+        expect(drawer).to_have_count(0)
+        page.evaluate("location.hash='#referrers'")
+        report = page.locator('#ai-referrals-report')
+        sources = page.locator('.referral-report')
+        expect(sources).to_contain_text('10 of 10 pageviews covered')
+        expect(sources).to_contain_text('4 measured with an unknown source')
+        saved_sources = sources.inner_text()
+        before = periods.copy()
+        check_ai_panel(page, report)
+        assert saved_sources == sources.inner_text() and periods == before
+        page.get_by_label('Referrer period').select_option('1')
+        expect(report.locator('.ai-note')).to_contain_text('1 of 1 UTC dates')
+        expect(report.get_by_label('AI service')).to_have_value('chatgpt')
+        expect(report.get_by_label('AI traffic')).to_have_value('all')
+        expect(report.locator('tbody tr')).to_have_count(1)
+        expect(sources).to_contain_text('6 of 6 pageviews covered')
+        ai_state = 'unavailable'
+        page.get_by_role('button', name='Refresh referrers', exact=True).click()
+        expect(report).to_contain_text('AI referral data is unavailable')
+        expect(report.locator('table')).to_have_count(0)
+        expect(sources).to_contain_text('6 of 6 pageviews covered')
+        page.click('#sign-out')
+        expect(page.locator('#dashboard')).to_be_empty()
+        assert 'aiSources' not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
     finally:
         context.close()

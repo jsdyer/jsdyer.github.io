@@ -153,6 +153,87 @@ def metrics_fixture(url):
             "available_from": "2026-10-01", "daily": [{"day": through.isoformat(), "views": 10}]}
 
 
+def ai_metrics_fixture(url):
+    """Two different AI signals refer to one page load when they arrive together."""
+    m = metrics_fixture(url)
+    rows = [
+        ('2026-11-19', 'chatgpt', 'ref', 1, 1),
+        ('2026-11-19', 'chatgpt', 'tag', 1, 0),
+        ('2026-11-19', 'chatgpt', 'both', 1, 0),
+        ('2026-11-19', 'claude', 'tag', 1, 0),
+        ('2026-11-19', '', 'conflict', 1, 0),
+        ('2026-11-18', '', 'checked', 0, 0),
+        ('2026-11-17', 'chatgpt', 'tag', 1, 0),
+        ('2026-11-17', 'chatgpt', 'both', 0, 1),
+        ('2026-11-17', 'gemini', 'ref', 1, 0),
+    ]
+    m['aiSources'] = dict(first='2026-11-17', partial=['2026-11-19'], rows=[
+        dict(day=d, service=s, signal=k, opens=n, automated=a)
+        for d, s, k, n, a in rows if d >= m['from']])
+    # Only Nov 19 meets the original domain threshold. All three tagged-only
+    # pageviews stay under Unknown. Neither report changes the raw pageviews.
+    m['sources'] = [dict(day=d, kind=k, domain=h, views=n) for d, k, h, n in [
+        ('2026-11-19', 'external', 'chatgpt.com', 3),
+        ('2026-11-19', 'unknown', '', 2),
+        ('2026-11-19', 'other', '', 1),
+        ('2026-11-18', 'unknown', '', 1),
+        ('2026-11-17', 'unknown', '', 1),
+        ('2026-11-17', 'other', '', 2),
+    ] if d >= m['from']]
+    m['daily'] = [dict(day=d, views=n) for d, n in
+                  [('2026-11-17', 3), ('2026-11-18', 1), ('2026-11-19', 6)] if d >= m['from']]
+    if m['days'] == 1:
+        m.update(tools=[dict(tool='site', views=6)], totalViews=6)
+    return m
+
+
+def check_ai_panel(page, panel):
+    """Exercise both private views with identical signals and no query changes."""
+    expect(panel).to_be_visible()
+    location = page.url
+    storage = page.evaluate('JSON.stringify([localStorage,sessionStorage])')
+    headline = panel.locator('.ai-head')
+    expect(headline).to_contain_text('6 combined')
+    expect(headline).to_contain_text('3 (50.0%)')
+    expect(panel.locator('.ai-note')).to_contain_text('3 of 7 UTC dates')
+    expect(panel.locator('.ai-note')).to_contain_text('1 arrival with conflicting signals')
+    expect(panel.locator('tbody th')).to_have_text(['2026-11-19 *', '2026-11-18', '2026-11-17 *'])
+    expect(panel.locator('tbody tr').nth(1).locator('td')).to_have_text(['0'] * 4)
+    service, mode = panel.get_by_label('AI service'), panel.get_by_label('AI traffic')
+    service.select_option('chatgpt')
+    expect(panel.locator('.ai-counts b')).to_have_text(['1', '2', '1'])
+    expect(headline).to_contain_text('4 combined')
+    mode.select_option('automated')
+    expect(panel.locator('.ai-counts b')).to_have_text(['1', '0', '1'])
+    expect(headline).to_contain_text('2 combined')
+    mode.select_option('all')
+    expect(panel.locator('.ai-counts b')).to_have_text(['2', '2', '2'])
+    expect(headline).to_contain_text('6 combined')
+    expect(panel.locator('tbody tr').first.locator('td')).to_have_text(['2', '1', '1', '4'])
+    service.select_option('claude')
+    expect(headline).to_contain_text('1 (100.0%)')
+    service.select_option('perplexity')
+    expect(headline).to_contain_text('0 combined')
+    expect(headline).not_to_contain_text('%')
+    service.select_option('chatgpt')
+    panel.locator('summary').press('Enter')
+    expect(panel.locator('details')).to_contain_text('utm_source')
+    panel.locator('summary').press('Enter')
+    original = page.viewport_size
+    for width in (320, 390, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert panel.evaluate('p=>p.scrollWidth<=p.clientWidth+1')
+        assert panel.locator('.ai-counts div').evaluate_all(
+            'items=>items.every(i=>i.scrollWidth<=i.clientWidth+1)')
+        # The table can scroll sideways but labels must fit inside their cells.
+        assert panel.locator('table th, table td').evaluate_all(
+            'cells=>cells.every(c=>c.scrollWidth<=c.clientWidth+1)')
+    page.set_viewport_size(original)
+    assert page.url == location
+    assert page.evaluate('JSON.stringify([localStorage,sessionStorage])') == storage
+
+
 def check_ranking_display(page, rolling):
     ranking = page.locator(".traffic-ranking")
     order = page.get_by_role("combobox", name="Rank by", exact=True)

@@ -151,3 +151,9 @@ python3 -m unittest discover -s tests -p test_vancouver_note.py
 ```
 
 Check both comparison views and the file exercise on a phone and desktop. Follow the normal hub test and publication steps above. Verify the article, its share image, the Field Notes feed and the link from Anatomy of a web page. This is a fixed historical example with no scheduled refresh.
+
+## Where did the ChatGPT referrals go? · December 30, 2026
+
+This is a fixed publication snapshot. From the English and French downloads of Canada.ca web analytics dataset 477da0bc-a3f8-4054-b7be-3a27a575f413 ending November 2026, align the 36 dates in the header, total visits and chatgpt.com rows. Verify both languages agree. Join the French file’s Conversational AI tools row by month. Use the English referring domain rows excluding Typed/Bookmarked for the ranks and median change. Keep the two dimensions separate.
+
+For daily-shares.csv use Cloudflare Radar’s worldwide web crawler time series with metric REFERER, percentage normalization, limit 25 and UTC 1-day buckets for September 1 through December 28 inclusive. Keep the six provider columns in the CSV header without rescaling. Compare medians of unrounded daily observations and use a trailing window of up to seven readings for the chart. Run python3 -m unittest discover -s tests -p test_chatgpt_referral_note.py. After building, try all six choices and both links at /field-notes/where-did-chatgpt-referrals-go/. Verify the demo tag remains with both policies and the second referrer is blank. Keep any correction, chart, preview, RSS and article dates aligned and publish from main.

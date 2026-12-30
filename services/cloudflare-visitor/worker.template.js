@@ -986,6 +986,44 @@ async function readSources(db,start,end) {
   return rows[1].results;
 }
 
+// Independent private aggregates with a fixed vocabulary. The existing
+// domain table and its suppression threshold are deliberately unchanged.
+const aiDomains=new Map([
+  ['chatgpt',['chatgpt.com','openai.com']],['claude',['claude.ai']],
+  ['perplexity',['perplexity.ai']],['gemini',['google.com']],
+  ['copilot',['microsoft.com']],['grok',['grok.com']],
+  ['deepseek',['deepseek.com']],['mistral',['mistral.ai']]
+]);
+const aiDailySchema=`CREATE TABLE IF NOT EXISTS ai_referral_days(
+  day TEXT NOT NULL, service TEXT NOT NULL, signal TEXT NOT NULL,
+  opens INTEGER NOT NULL, automated INTEGER NOT NULL,
+  PRIMARY KEY(day,service,signal)) WITHOUT ROWID`;
+async function recordAiSource(db,input,now,clear){
+  const {ai,via}=input;
+  if(input.nav!=='navigate'||typeof via!=='string'||sourceModes.has(via)&&via!=='unknown'||
+     typeof ai!=='string'||ai.length>24)return;
+  const day=dayOf(now);
+  if(ai==='none'){
+    // One row per active date, even without any matches. Ignore repeats.
+    await db.batch([db.prepare(aiDailySchema),db.prepare(
+      "INSERT OR IGNORE INTO ai_referral_days VALUES(?,'','checked',0,0)").bind(day)]);
+    return;
+  }
+  const [service,signal]=ai==='conflict'?['','conflict']:ai.split(':');
+  if(ai!=='conflict'&&(!aiDomains.has(service)||!['ref','tag','both'].includes(signal)||
+     ai!==service+':'+signal||(signal==='tag'?via!=='unknown':!aiDomains.get(service).includes(via))))return;
+  await db.batch([db.prepare(aiDailySchema),db.prepare(`INSERT INTO ai_referral_days VALUES(?,?,?,?,?)
+    ON CONFLICT(day,service,signal) DO UPDATE SET opens=opens+excluded.opens,automated=automated+excluded.automated`)
+    .bind(day,service,signal,Number(clear),Number(!clear))]);
+}
+async function readAiSources(db,start,end){
+  const rows=await db.batch([db.prepare(aiDailySchema),db.prepare(recordingSchema),
+    db.prepare('SELECT min(day) AS first FROM ai_referral_days'),
+    db.prepare('SELECT day,service,signal,opens,automated FROM ai_referral_days WHERE day BETWEEN ? AND ? ORDER BY day DESC,service,signal').bind(start,end),
+    db.prepare("SELECT day FROM recording_health WHERE stage='Referrers' AND failures>0 AND day BETWEEN ? AND ?").bind(start,end)]);
+  return {first:rows[2].results[0].first,rows:rows[3].results,partial:rows[4].results.map(r=>r.day)};
+}
+
 // A separate traffic series keeps pageviews without recognised automation.
 // It has its own start time and reach maps. Never subtract two unique estimates:
 // one address can make both ordinary and automated requests in a window.
@@ -1482,6 +1520,7 @@ async function stats(db,url,now,secret) {
     extra.botDays=await readBotDays(db,start,end).catch(()=>null);
     Object.assign(extra,await readAudience(db,start,end).catch(()=>({audienceDays:null,audience:null})));
     extra.sources=await readSources(db,start,end).catch(()=>null);
+    extra.aiSources=await readAiSources(db,start,end).catch(()=>null);
     Object.assign(extra,await readOrigins(db,start,end).catch(()=>({countries:null,networks:null})));
     extra.automationDays=await readAutomationDays(db,start,end).catch(()=>null);
   }
@@ -2002,6 +2041,8 @@ async function handle(request,env,ctx) {
     const actionReady=Boolean(addr) && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
       (knownActivity(row.tool)?input.activity===true:input.actions===true);
     if(actionReady)work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
+    if(input.ai!==undefined && nav==='navigate')
+      work.push(track('Referrers',recordAiSource(db,input,now,clear)));
     if(input.searchSource!==undefined){
       // The original count has committed. A failed optional report must
       // never cause the browser to count a pageview twice.

@@ -1,3 +1,4 @@
+import {aiPanel} from './ai-referrals.mjs';
 import {rankingHistory} from './traffic-history.mjs';
 import {dailyReports} from './growth-report.mjs';
 import {browserCharts} from './field-model.mjs';
@@ -162,6 +163,7 @@ function figures(target, chart) {
 }
 
 export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) {
+  const aiFilters={};
   const root=document.getElementById('dd-preview');
   const panel=root.closest('details');
   const $=id=>root.querySelector('#dd-'+id);
@@ -169,9 +171,9 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
   const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity'],
-    ['#dd-growth','growth'],['#dd-search-referrals','search-referrals']]);
+    ['#dd-ai-referrals','ai-referrals'],['#dd-growth','growth'],['#dd-search-referrals','search-referrals']]);
   const dailyView=dailyReports($('daily'),session,privateRequest,catalog,true);
-  const ranges=new Map([['website','Website'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
+  const ranges=new Map([['website','Website'],['ai-referrals','AI referrals'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
   const activitySelection={};
   // Only Website can report rolling windows. The other two reports
   // accept UTC day counts only, so keep their last valid choice.
@@ -247,6 +249,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     $('evidence')?.remove();
     $('compare-tools')?.remove();
     $('recent-actions')?.remove();
+    $('ai-referrals-report')?.remove();
     $('old-web-report')?.remove();
     $('tool-activity-report')?.remove();
     const results=$('results');
@@ -256,6 +259,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
       if(!isBreakdown(filter.value))panel.querySelector('h4').after(recentRanking());
       results.append(panel);
     }
+    if (model.ai) results.append(aiPanel(model.ai,true,aiFilters));
     if (model.oldWeb) results.append(renderOldWeb(model.oldWeb));
     if (model.evidence) {
       const panel=renderEvidence(model.evidence,catalog);
@@ -316,6 +320,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     const current=saved.get(group);
     if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||((current.hours?current.hours+'h':String(current.days))===period.value && current.mode===filter.value)) &&
         (group!=='tool-activity'||current.activity.days===Number(period.value)) &&
+        (group!=='ai-referrals'||current.ai.days===Number(period.value)) &&
         (group!=='old-web'||current.oldWeb.days===Number(period.value)) &&
         (group!=='history'||current.days===Number(windowDays.value))) return display(current);
     $('results').hidden=true;
@@ -324,6 +329,10 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     try {
       let model;
       if (group==='website') model=websiteModel(await getMetrics({...session,signal},period.value,filter.value));
+      else if (group==='ai-referrals') {
+        const {aiSources,from,through,days}=await getMetrics({...session,signal},period.value,'all');
+        model={ai:{aiSources,from,through,days}};
+      }
       else if (group==='tool-activity') {
         const days=Number(period.value);
         const report=await privateRequest('/admin/tool-activity?days='+days,{...session,signal});

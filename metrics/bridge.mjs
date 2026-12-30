@@ -22,6 +22,32 @@ function referralGroup(response){
   const referral=response.headers?.get?.('X-CoolCode-Referral');
   return referral && /^\d{4}-\d\d-\d\d\|(google|googleOther|duckduckgo|bing)\|[0-9a-f]{24}$/.test(referral)?{referral}:{};
 }
+// Test the initial navigation before an app can replace its visible URL.
+// Only the fixed signal below can leave this page, never a query or subdomain.
+const assistants=new Map([
+  ['chatgpt.com','chatgpt'],['chat.openai.com','chatgpt'],
+  ['claude.ai','claude'],['perplexity.ai','perplexity'],
+  ['gemini.google.com','gemini'],['copilot.microsoft.com','copilot'],
+  ['grok.com','grok'],['chat.deepseek.com','deepseek'],['chat.mistral.ai','mistral']
+]);
+const assistantNames=new Set(assistants.values());
+function aiSignal(parent,via){
+  try{
+    if(via==='internal')return;
+    const ref=parent.document.referrer;
+    const host=ref?new URL(ref).hostname.toLowerCase().replace(/\.$/,''):'';
+    const source=assistants.get(host)||assistants.get(via);
+    const initial=parent.performance.getEntriesByType('navigation')[0]?.name;
+    const params=initial?new URL(initial).searchParams:new URLSearchParams(parent.location.search);
+    const values=params.getAll('utm_source').map(v=>v.trim().toLowerCase());
+    const tags=new Set(values.map(v=>assistants.get(v)||(assistantNames.has(v)?v:'')));
+    const tag=[...tags].find(Boolean);
+    if(tag&&(tags.size>1||(source&&source!==tag)||(!source&&ref)))return 'conflict';
+    if(!source&&!tag)return 'none';
+    return (source||tag)+':'+(source&&tag?'both':source?'ref':'tag');
+  }catch{return;}
+}
+
 function sourceOfPage(parent,nav,data) {
   if(nav==='reload'||nav==='history')return nav;
   try {
@@ -245,6 +271,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       counted=true;
       data.nav=navigation(parent);
       data.via=sourceOfPage(parent,data.nav,data);
+      if(data.nav==='navigate')data.ai=aiSignal(parent,data.via);
       if(parent.navigator.webdriver===true)data.automated=true;
       if(!data.automated && !excludedTools.has(data.tool) &&
           (data.nav==='navigate'||data.nav==='history')) {

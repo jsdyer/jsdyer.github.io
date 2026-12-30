@@ -524,6 +524,12 @@ The Worker validates the same ICANN suffix rules a second time. After accepting 
 
 The suffix data in `metrics/referral-suffixes.mjs` is derived from the [Public Suffix List](https://publicsuffix.org/list/) under MPL 2.0. This is a list of registration boundaries, not a list of traffic sources. Private hosting rules are deliberately omitted so account subdomains collapse to the hosting site. For an update, fetch the official list once, inspect the upstream version and licence, run `node scripts/referral_suffixes.mjs /path/to/public_suffix_list.dat`, then regenerate the Worker and run `node --test tests/traffic-sources.test.mjs`. Review the changes and deploy the Worker before Pages. Never fetch rules from a visitor's browser at a third party.
 
+### Private AI sources
+
+For fresh, non-internal navigation the bridge checks the initial navigation URL and the referring host locally. The existing request can include a fixed service plus one of ref, tag and both, or the token none or conflict. The Worker checks the token against the existing domain or unknown category before counting. An unrecognised tag provides no attribution. A recognised tag beside an inconsistent referrer or mixed tags is counted separately. Never transmit a raw query. The original browser counters and small-source rule are independent.
+
+The private daily all-traffic stats response includes aiSources. The ai_referral_days table is created on demand, with aggregate counts of filtered opens and detected automation by UTC date, fixed service and signal. A repeated no-match marker is ignored for the same date. No backfill, cookie, external service, new binding or timer is required. Check both admin reports with tests/drawer_browser.py and run node --test tests/traffic-sources.test.mjs tests/tool-activity.test.mjs. Regenerate with python3 scripts/sync_operations.py, deploy and verify the Worker content before publishing the bridge and admin build. For rollback restore the previous bridge and dashboard first, then the previous Worker version. Keep historical rows intact.
+
 [Try the GitHub referral experiment](../../docs/referrer-test.md) to check a normal browser navigation without an additional test event.
 
 

@@ -5535,6 +5535,17 @@
         "preview": "rfctrail"
       },
       {
+        "tool": "canadaanalytics",
+        "example": "trends/chatgpt/",
+        "selection": "#referrers",
+        "label": "Which referring sites lost the most visits to Canada.ca?",
+        "help": "Compare September and November 2026. Switch between the steepest percentage drop and the most visits lost. Check how a missing browser referrer affects the count.",
+        "field_note": {
+          "slug": "where-did-chatgpt-referrals-go",
+          "label": "Where did the ChatGPT referrals go?"
+        }
+      },
+      {
         "tool": "webhistory",
         "label": "How much heavier have web pages become?",
         "help": "Choose Whole page and Median, then pick start and end crawls. Switch to Images or JavaScript to isolate one component. The transfer estimate excludes browser work and connection setup.",

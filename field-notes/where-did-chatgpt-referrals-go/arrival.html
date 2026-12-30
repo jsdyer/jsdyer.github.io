@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>What arrived? · CoolCode</title>
+<style>
+body{color:#102f42;font:1rem/1.6 system-ui;margin:.7rem;overflow-wrap:anywhere}
+b{color:#165778}
+</style></head>
+<body>
+<div>Referrer · <b id="ref">Checking…</b></div>
+<div>Source tag · <b id="tag">Checking…</b></div>
+<script>
+document.querySelector('#ref').textContent = document.referrer
+  ? (new URL(document.referrer).origin === location.origin ? location.host : 'Another site') : 'Blank';
+document.querySelector('#tag').textContent = new URLSearchParams(location.search).get('utm_source') === 'demo' ? 'demo' : 'No demo tag';
+</script>
+</body></html>

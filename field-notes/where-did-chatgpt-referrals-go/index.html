@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where did the ChatGPT referrals go? · CoolCode</title>
+  <meta name="description" content="Canada.ca lost 502,699 visits from one row of its analytics report. Try two links in your browser to see how a click can arrive without a referring site.">
+  <link rel="canonical" href="https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="../feed.xml">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../paired.css">
+  <link rel="stylesheet" href="story.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CoolCode.ca">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Where did the ChatGPT referrals go?">
+  <meta property="og:description" content="Canada.ca lost 502,699 visits from one row of its analytics report. Try two links in your browser to see how a click can arrive without a referring site.">
+  <meta property="og:url" content="https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/">
+  <meta property="og:image" content="https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Canada.ca visits attributed to chatgpt.com fell from 513,925 in September 2026 to 107,979 in October and 11,226 in November, down 97.8%.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Canada.ca visits attributed to chatgpt.com fell from 513,925 in September 2026 to 107,979 in October and 11,226 in November, down 97.8%.">
+  <meta property="article:published_time" content="2026-12-30T03:45:00-04:00">
+  <meta property="article:modified_time" content="2026-12-30T03:45:00-04:00">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Where did the ChatGPT referrals go?", "mainEntityOfPage": "https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/", "url": "https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/", "description": "Canada.ca lost 502,699 visits from one row of its analytics report. Try two links in your browser to see how a click can arrive without a referring site.", "datePublished": "2026-12-30T03:45:00-04:00", "dateModified": "2026-12-30T03:45:00-04:00", "author": {"@type": "Person", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/#jeffrey-dyer"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "image": "https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/share.png", "inLanguage": "en-CA", "articleSection": "Web analytics", "isAccessibleForFree": true, "keywords": ["referring domain", "Canada.ca", "ChatGPT", "web analytics", "Cloudflare Radar"], "about": [{"@type": "WebApplication", "name": "Canada.ca Pulse", "url": "https://coolcode.ca/canadaanalytics/trends/chatgpt/"}], "citation": ["https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413", "https://blog.cloudflare.com/ai-search-crawl-refer-ratio-on-radar/", "https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CoolCode", "item": "https://coolcode.ca/"}, {"@type": "ListItem", "position": 2, "name": "Field Notes", "item": "https://coolcode.ca/field-notes/"}, {"@type": "ListItem", "position": 3, "name": "Where did the ChatGPT referrals go?", "item": "https://coolcode.ca/field-notes/where-did-chatgpt-referrals-go/"}]}]</script>
+  <script defer src="chart.js"></script>
+</head>
+<body class="sea">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="mast-inner">
+    <a class="wordmark" href="/"><span aria-hidden="true">&gt;_</span> CoolCode<span class="domain">.ca</span></a>
+    <nav aria-label="Site"><a href="/#directory">All tools</a><a href="../">Field Notes</a><a href="../feed.xml">RSS feed</a></nav>
+  </div></header>
+  <main class="wrap" id="main"><article>
+    <header class="deck">
+  <div class="kicker"><a href="/topics/how-web-pages-work/">Web analytics</a> <span>/</span> <a href="#test">Try two links</a> <span>/</span> <a href="#sources">Get the data</a></div>
+  <h1>Where did the ChatGPT referrals go?</h1>
+  <div class="by">By Jeffrey Dyer · <time datetime="2026-12-30">30 December 2026</time></div>
+</header>
+<p class="lead">In September, Canada.ca counted 513,925 visits from chatgpt.com. In November it counted 11,226. I wanted to know what happened to the other half million.</p>
+<figure class="plate" id="canada">
+  <div class="eyebrow">Canada.ca · September to November 2026</div>
+  <h2>One referring domain lost 97.8% of its visits</h2>
+  <div class="bars">
+    <div><span>September</span><i style="--n:100%"></i><b>513,925</b></div>
+    <div><span>October</span><i style="--n:21.01%"></i><b>107,979</b></div>
+    <div><span>November</span><i style="--n:2.18%"></i><b>11,226</b></div>
+  </div>
+  <figcaption>Visits credited to chatgpt.com in the <a href="canada-months.csv">December release</a>. Across the whole site, visits rose 4.3%.</figcaption>
+</figure>
+<div class="prose">
+  <p>The first thing I checked was the rest of the list. The English download contains 100 rows, including one called “Typed/Bookmarked”. Among the <a href="/canadaanalytics/trends/chatgpt/#referrers">99 named domains</a>, the median change was a decline of 2.1%. ChatGPT had the largest percentage drop. It slid from 15th place to 81st.</p>
+  <p>Then I tried to make a referral disappear.</p>
+  <aside class="exercise" id="test">
+    <h2>Send yourself the same link twice</h2>
+    <p>Both links open the same small page in the box below. Both carry <code>?utm_source=demo</code>. The second asks your browser to leave out the referring site.</p>
+    <div class="try"><a href="arrival.html?utm_source=demo" referrerpolicy="origin" target="result">1 · Send the site name</a>
+    <a href="arrival.html?utm_source=demo" referrerpolicy="no-referrer" target="result">2 · Omit the referrer</a></div>
+    <iframe name="result" title="What the destination page received" srcdoc="<p style='font:16px system-ui;padding:10px'>Choose a link above to run the test.</p>"></iframe>
+    <p class="fine">This runs entirely on CoolCode. The example page reads the browser’s <code>document.referrer</code> and a fixed demo tag. It has no analytics script. A privacy setting may hide the source on both attempts.</p>
+  </aside>
+  <p>In my browser, the first link supplied a site name. The second left the referrer blank. Both delivered the tag. I also tested two local sites in Chromium. Opening a new tab with <code>noopener</code> alone kept the referrer. Adding <code>noreferrer</code> removed it.</p>
+  <p>Those are two ways for a destination to recognise the same click. A browser can supply the address of the previous site. A publisher can put a label in the link itself. The label can also travel with a link copied into an email, long after the original click.</p>
+  <h2>Could Adobe have moved the visits?</h2>
+  <p>Canada.ca <a href="https://www.canada.ca/en/transparency/privacy.html">uses Adobe Analytics</a>. Adobe reports the <a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referring-domain">referring domain</a> separately from the <a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type">type of referrer</a>. The same visit can appear under both chatgpt.com and Conversational AI tools.</p>
+  <p>The dates help here. Adobe <a href="https://experienceleague.adobe.com/en/docs/analytics/release-notes/previous/2025">introduced that category on October 15, 2025</a>. A month later Canada.ca still recorded 513,169 visits under chatgpt.com. The category had been around for almost a year when this fall’s decline began.</p>
+  <p>I found an odd difference between the two government downloads. Only the French-labelled file includes the AI category. Both give exactly the same monthly counts for chatgpt.com. The AI category also fell, from 583,256 visits in September 2026 to 77,125 in November.</p>
+  <p>On a fresh visit without a referrer, Adobe can put a click under “Typed/Bookmarked” even if the link contains <code>utm_source=chatgpt.com</code>. A separate report can check for that tag. The public tables don’t show whether Canada.ca did.</p>
+  <h2>What did other sites see?</h2>
+  <p>Cloudflare Radar gave me an independent check. It measures the share of referrals from a set of search and AI sites across its network. I pulled the daily readings. The drop shows up there too.</p>
+</div>
+<figure class="plate" id="experiment">
+  <div class="eyebrow">Worldwide · Cloudflare Radar · 119 days</div>
+  <h2>Did the referrer come back?</h2>
+  <div id="controls" hidden>
+    <label>Source <select id="provider"></select></label>
+    <label>View <select id="mode"><option value="median">Trailing 7-day median</option><option value="daily">Daily readings</option></select></label>
+  </div>
+  <div id="graph" hidden>
+    <p id="change"></p>
+    <svg id="plot" role="img" aria-label="Daily share of tracked referrals"></svg>
+    <input type="range" min="0" max="118" value="118" id="date" aria-label="Select a day between September 1 and December 28">
+    <output for="date" id="reading" aria-live="polite"></output>
+    <p class="fine">Select a point or use the arrow keys. Each source has its own scale. The line uses the available days during the first week.</p>
+  </div>
+  <div class="summary" aria-live="polite">
+    <div>Sep <b>0.298%</b></div><div>Oct <b>0.078%</b></div><div>Nov <b>0.079%</b></div><div>Dec 1–28 <b>0.195%</b></div>
+  </div>
+  <figcaption>Monthly median of each day’s share of tracked referrals, initially for chatgpt.com. These percentages use the platforms in Radar’s comparison as their denominator. <a href="daily-shares.csv">Download all six series</a>.</figcaption>
+</figure>
+<div class="prose">
+  <p>ChatGPT’s median daily share fell 73.5% from September to November. Over the same period Google’s share rose 0.6%, Bing’s fell 5.5% and Claude’s rose 13.6%. These are relative changes in shares. Canada.ca counts visits, so the two drops can’t be compared point for point.</p>
+  <h2>Four days can move a seven-day line</h2>
+  <p>At the right edge of the chart the line shoots up. Switch to daily readings. December 22 through 25 were all unusually high. That gives those four days a majority in the seven-day window ending December 28. The median was 0.737% that day, while the actual daily reading was 0.172%.</p>
+  <p>There’s still a rebound if I take all four dates out. The remaining December days have a median share of 0.189%, about 2.4 times November’s 0.079%. That’s still short of September’s 0.298%.</p>
+  <p>There’s a clue from October. <a href="https://www.seroundtable.com/utm-parameters-missing-chatgpt-42299.html">Search Engine Roundtable reported</a> that Adobe’s Cedric Huesler observed ChatGPT links opening with <code>noreferrer</code> and without the source tag. On October 15 he reported that the tag had returned. Getting the tag back doesn’t tell us whether the browser also resumed sending the referrer.</p>
+  <p>One publisher could check both signals on the same visits. In the week starting November 22, <a href="https://seomator.com/blog/crawl-to-refer-ratio-ai-crawlers-llm-bots">SEOmator recorded 259 sessions with a ChatGPT tag</a>. None carried a chatgpt.com referrer. In the week starting December 20, 84 of 229 did. Those numbers tell us what happened on that site alone.</p>
+  <h2>The question the spreadsheet can’t answer</h2>
+  <p>Some clicks can lose their source on the way to a page. Canada.ca credited 502,699 fewer visits to chatgpt.com. Its report can’t establish whether anyone deliberately changed the way these visits were counted. It also can’t tell us how many people stopped clicking.</p>
+  <p>To get closer, I’d ask for three counts from the same period. How many visits had only the ChatGPT referrer? How many had only the tag? How many had both? Add those three groups once each. Any click that lost both clues would still be invisible in that comparison.</p>
+  <section id="sources" class="sources">
+    <h2>Check the figures</h2>
+    <div class="downloads"><a href="canada-months.csv" download>Canada.ca monthly counts</a><a href="daily-shares.csv" download>Worldwide daily shares</a></div>
+    <p><a href="https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413">Employment and Social Development Canada</a> publishes a rolling 36-month report. This extract uses the English and French downloads ending November 2026. The AI type column comes from the French file. Its zeros before October 2025 predate Adobe’s category. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+    <p>Use the <a href="/canadaanalytics/referrals-2026.csv">saved referring domains</a> to repeat the ranking. For each named English row, divide November’s count by September’s and subtract one. Rank each month by the number of strictly larger counts plus one.</p>
+    <p><a href="https://blog.cloudflare.com/ai-search-crawl-refer-ratio-on-radar/">Cloudflare Radar</a> data under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. I selected six series from the <a href="https://developers.cloudflare.com/api/resources/radar/subresources/bots/subresources/web_crawlers/methods/timeseries_groups/">crawler time series API</a>, using REFERER, worldwide, percentage normalization, limit 25 and UTC days from September 1 to December 28, 2026. Each CSV value is already a percentage. I calculated medians and relative changes from unrounded readings. Both extracts were prepared December 30.</p>
+    <p>For the browser test, compare <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy">referrer policies</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noreferrer">the noreferrer attribute</a>. The demonstration shows what a browser can do. It cannot establish the settings used for an individual ChatGPT click.</p>
+  </section>
+</div>
+</article>
+<nav class="more" aria-label="Explore further"><h2>Try the comparison</h2><ul>
+  <li><a href="/canadaanalytics/trends/chatgpt/#referrers">Compare the 99 referring domains</a></li>
+  <li><a href="/canadaanalytics/visits-vs-page-views/">What counts as a visit?</a></li>
+  <li><a href="/about/#referrer-test">Check your own referring site</a></li>
+  <li><a href="/topics/how-web-pages-work/">How web pages work</a></li>
+</ul></nav>
+</main>
+<footer><div class="foot-inner"><a href="../">All field notes</a><a href="/about/#contact">Suggest a correction</a><a href="../feed.xml">Subscribe via RSS</a></div></footer>
+</body></html>

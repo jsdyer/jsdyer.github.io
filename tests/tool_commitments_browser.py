@@ -352,7 +352,7 @@ def check_page_views(browser, built):
 
     def automated_view(tool, nav="navigate"):
         return {"type":"pageview", "tool":tool, "automated":True, "nav":nav,
-                "via":"reload" if nav == "reload" else "unknown"}
+                "via":"reload" if nav == "reload" else "unknown", **({"ai":"none"} if nav=="navigate" else {})}
 
     context.route("**/*", serve)
     try:
@@ -444,7 +444,7 @@ def check_page_views(browser, built):
             dict(type="suggestion", tool="postmarkplaces", target="collectorcatalogue", nav="navigate", kind=kind)
             for kind in ("show", "follow")]
         assert [event for event in events if event["type"] == "pageview"] == [
-            dict(type="pageview", tool="postmarkplaces", nav="navigate", via="unknown")]
+            dict(type="pageview", tool="postmarkplaces", nav="navigate", via="unknown", ai="none")]
         assert not any(event["type"] in ("tool-action", "tool-activity") for event in events)
         prompt.close()
         # Town Heritage is now a public project and keeps its existing measurement ID.
@@ -475,7 +475,7 @@ def check_page_views(browser, built):
             with tool.expect_response("**/event"):
                 tool.goto(url)
             tool.wait_for_function("!!window.observing")
-            initial = {"type":"pageview", "tool":"townheritage", "nav":"navigate", "via":"unknown"}
+            initial = {"type":"pageview", "tool":"townheritage", "nav":"navigate", "via":"unknown", "ai":"none"}
             assert events == [initial]
             tool.evaluate("""() => {
                 document.dispatchEvent(new KeyboardEvent("keydown", {key:"z"}));
@@ -793,6 +793,31 @@ def check_page_views(browser, built):
             expect(page.locator("#referrer-test [role=status]")).to_contain_text("HTTP 204")
             assert len(events) == 1 and events[0]["via"] == expected and events[0]["nav"] == "navigate"
             assert "hidden" not in json.dumps(events) and "branch" not in json.dumps(events)
+        # Only a fixed category may leave the page, even after an app cleans its URL.
+        ai_page = context.new_page()
+        ai_page.route(origin + "/namewaves/**", lambda r: r.fulfill(content_type="text/html",
+            body="""<script>history.replaceState(null,'','/namewaves/')</script>
+            <script defer src="/assets/page-views.js"></script>"""))
+        for ref, query, expected in [
+            ("", "utm_source=chatgpt.com", "chatgpt:tag"),
+            ("chatgpt.com", "utm_source=ChatGPT.COM", "chatgpt:both"),
+            ("chatgpt.com", "q=chatgpt.com", "chatgpt:ref"),
+            ("", "utm_source=chatgpt.com.example", "none"),
+            ("", "utm_source=chatgpt%2Ecom&utm_source=claude", "conflict"),
+            ("", "utm_source=claude.ai", "claude:tag"),
+            ("gemini.google.com", "utm_source=gemini", "gemini:both"),
+            ("copilot.microsoft.com", "q=hello", "copilot:ref"),
+            ("www.perplexity.ai", "utm_source=chatgpt.com", "conflict"),
+            ("google.com", "utm_source=chatgpt.com", "conflict"),
+            ("coolcode.ca", "utm_source=chatgpt.com", None),
+        ]:
+            events.clear()
+            with ai_page.expect_response("**/event"):
+                ai_page.goto(origin+"/namewaves/?private=hidden&"+query,
+                             referer=("https://"+ref+"/hidden?test=hidden") if ref else None)
+            assert len(events)==1 and events[0].get("ai")==expected, events
+            assert "hidden" not in json.dumps(events) and "utm_source" not in json.dumps(events)
+        ai_page.close()
         for path in ("admin", "metrics", "report", "v2", "noticeguide", "pwncheck-kanon", "unknown"):
             requested.clear()
             # Even if a template accidentally includes the counter, fail closed.

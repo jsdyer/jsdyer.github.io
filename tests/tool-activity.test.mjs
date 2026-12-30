@@ -671,3 +671,40 @@ test('exact IP rules mark new opens and actions without dropping reach or referr
   assert.equal(sql.prepare('SELECT sum(total) n FROM traffic_open_days WHERE tool=?').get(tool).n,5);
   assert.deepEqual({...marked()},{o:2,a:2});
 });
+
+test('AI signals are disjoint UTC arrivals, retain original referrers and separate automation',async t=>{
+  const {send,sql,stats}=setup(t);
+  const view={type:'pageview',tool:'atip',nav:'navigate',via:'unknown'};
+  const {aiBreakdown}=await import('../admin/ai-referrals.mjs');
+  await send(view);
+  assert.deepEqual((await stats('days=1')).aiSources.rows,[]);
+  const reports=[
+    {ai:'none'}, {ai:'none'}, {ai:'chatgpt:tag'},
+    {via:'chatgpt.com',ai:'chatgpt:ref'}, {via:'chatgpt.com',ai:'chatgpt:both'},
+    {via:'chatgpt.com',ai:'chatgpt:both',automated:true},
+    {via:'claude.ai',ai:'claude:ref'}, {via:'google.com',ai:'gemini:both'},
+    {ai:'conflict',via:'bing.com'}, {ai:'perplexity:tag',automated:true},
+    {ai:'chatgpt:tag',nav:'reload',via:'reload'}, {ai:'chatgpt:tag',nav:'history',via:'history'},
+    {ai:'chatgpt:tag',via:'internal'}, {ai:'chatgpt:tag',nav:'unknown'},
+    {ai:'chatgpt:tag',via:'google.com'}, {ai:'chatgpt:both'}, {ai:'fake:tag'},
+    {ai:'private?secret=example'}, {ai:'chatgpt:tag:secret'}
+  ];
+  for(const r of reports)assert.equal(await send({...view,...r}),204);
+  const report=await stats('days=7');
+  assert.equal(report.totalViews,1+reports.length);
+  assert.equal(report.sources.find(r=>r.domain==='chatgpt.com').views,3);
+  const p=report.aiSources;
+  assert.equal(p.first,'2026-12-27');
+  assert.equal(p.rows.filter(r=>r.signal==='checked').length,1);
+  assert.deepEqual(aiBreakdown(p,'chatgpt').total,{ref:1,tag:1,both:1,total:3,conflict:1});
+  assert.equal(aiBreakdown(p,'chatgpt','automated').total.both,1);
+  assert.equal(aiBreakdown(p,'chatgpt','all').total.total,4);
+  assert.equal(aiBreakdown(p).total.total,5);
+  assert.equal(aiBreakdown(p,'','all').total.total,7);
+  assert.equal(aiBreakdown(p,'','automated').total.total,2);
+  assert.equal(aiBreakdown(p,'copilot').total.total,0);
+  assert.equal(aiBreakdown({...p,rows:[...p.rows,p.rows[0]]}),null);
+  assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM ai_referral_days').all()),/secret|\.com|atip|192\.0/);
+  assert.equal((await stats('hours=48')).aiSources,undefined);
+  assert.equal((await stats('days=7&traffic=opens')).aiSources,undefined);
+});
