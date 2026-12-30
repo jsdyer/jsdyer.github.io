@@ -157,6 +157,18 @@ def pack_prompts(ids, prompts):
     return packed
 
 
+def prompt_columns(ids, prompts):
+    """Group labels, questions, paths and optional tool indices for the toolbar."""
+    columns = [[], [], [], []]
+    for row in pack_prompts(ids, prompts):
+        for i, column in enumerate(columns):
+            value = str(row[i]) if i < len(row) else ""
+            if "|" in value:
+                raise ValueError("Use plain text without a pipe in toolbar prompts")
+            column.append(value)
+    return ["|".join(column) for column in columns]
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -254,7 +266,7 @@ def write_layout(stage, root, tools):
     settings["featureCards"] = {}
     settings["suggestions"], prompts = related_questions(
         root, tools, ids, transfers, settings["excludeTools"], feature_slots=settings["featureCards"])
-    settings["prompts"] = pack_prompts(ids, prompts)
+    settings["prompts"] = prompt_columns(ids, prompts)
     for row in transfers:
         for side in ('from_id', 'to_id'):
             if row[side] not in EDITORIAL:

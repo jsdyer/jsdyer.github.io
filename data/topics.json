@@ -1248,6 +1248,13 @@
         "help": "Read two supplier totals side by side. Change either year, try two years against one or explore the 23 amounts that appear in both cities’ lists.",
         "selection": "#tie=suppliers&view=answer",
         "preview": "supplierpair"
+      },
+      {
+        "tool": "schoolhouseledger",
+        "label": "Which school spent more in 1894–95?",
+        "help": "Count the desks at Aldergrove and Cloverdale. Switch from the annual budget to spending per pupil, then compare all seven schools in the local collection.",
+        "selection": "#desks=1895&view=answer",
+        "preview": "sevenschools"
       }
     ],
     "experiences": [
@@ -2242,6 +2249,13 @@
         "tool": "removalrecord",
         "label": "Why are there two September removal totals?",
         "help": "Choose September 2026. Compare the dated report to Parliament with the separate CBSA table. Keep monthly enforcement apart from the inventory of outstanding cases."
+      },
+      {
+        "tool": "expensereceipt",
+        "label": "When do two nights have a higher hotel limit than three?",
+        "help": "Compare stays on either side of June 1 in Invermere. Try another month or find all four reversals among 3,135 comparisons. Federal lodging limits exclude local taxes and service charges.",
+        "selection": "#nights=invermere&view=answer",
+        "preview": "hotelturn"
       }
     ],
     "handoff": "grant-recipient"
@@ -4747,6 +4761,13 @@
           "slug": "dettah-ice-road-three-winters",
           "label": "Where the Dettah Ice Road gained 51 days"
         }
+      },
+      {
+        "tool": "bikecounts",
+        "label": "Can an hour of bike trips beat a whole day?",
+        "help": "Race a Toronto rush hour against a Sunday in December. Go forward one hour to flip the result, or try three dates with the same daily total.",
+        "selection": "#sprint=toronto&view=answer",
+        "preview": "rushhour"
       }
     ],
     "experiences": [
@@ -5895,6 +5916,13 @@
         "label": "Who took The Power of Love to No. 1 the fastest?",
         "help": "Huey Lewis and the News, Jennifer Rush and Céline Dion all topped Canada’s RPM singles chart with that title. Follow their first 13 chart weeks and see which two sang the same song.",
         "preview": "three-titles"
+      },
+      {
+        "tool": "maplegarage",
+        "label": "What could you play in a 1957 Dodge Regent?",
+        "help": "Open the dashboard of a Windsor-built car to find a surprising music option. Try another museum question or compare the top speeds on two dials.",
+        "selection": "#dash=regent&view=answer",
+        "preview": "regentdash"
       }
     ],
     "handoff": "artist-albums"
@@ -8549,6 +8577,82 @@
           "url": "https://open.canada.ca/data/en/dataset/d5fd45b9-7c70-4339-a68b-e60d7cbf42e8",
           "link": "Compare dates in Crossing Cam"
         }
+      },
+      {
+        "tool": "bikecounts",
+        "label": "Which had more bike-share starts, July 23 from 5 to 6 pm or all of December 21?",
+        "selection": "#sprint=toronto&view=answer",
+        "help": "The July hour won by 18 starts, 5,285 to 5,267. January 4 and March 30 also had exactly 5,267 starts. Move ahead one hour and the whole day wins.",
+        "round": {
+          "category": "Toronto · 2025",
+          "choices": [
+            "One hour",
+            "Whole day",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "Toronto Parking Authority · Bike Share Toronto · 2025 local start times",
+          "download": "Ridership data",
+          "url": "https://open.toronto.ca/dataset/bike-share-toronto-ridership-data/",
+          "link": "Race another date in Bike Counts"
+        }
+      },
+      {
+        "tool": "maplegarage",
+        "label": "Which music player could you order in a 1957 Dodge Regent?",
+        "selection": "#dash=regent&view=answer",
+        "help": "A record player was an optional extra on the Windsor-built Regent. The Canadian Automotive Museum also lists a three-speed automatic.",
+        "round": {
+          "category": "Windsor · 1957",
+          "choices": [
+            "8-track",
+            "Record player",
+            "Cassette deck"
+          ],
+          "answer": 1,
+          "source": "Canadian Automotive Museum · 1957 Dodge Regent",
+          "download": "Museum record",
+          "url": "https://www.canadianautomotivemuseum.com/cars/1957-dodge-regent",
+          "link": "Explore the dash in Maple Garage"
+        }
+      },
+      {
+        "tool": "schoolhouseledger",
+        "label": "Aldergrove enrolled 26 pupils. Cloverdale enrolled 66. Which school spent more that year?",
+        "selection": "#desks=1895&view=answer",
+        "help": "Both reported $640 in annual spending. So did the other five schools in this collection. Divide by enrolment to see what that meant per pupil.",
+        "round": {
+          "category": "BC · 1894–95",
+          "choices": [
+            "Aldergrove",
+            "Cloverdale",
+            "A tie"
+          ],
+          "answer": 2,
+          "source": "BC public schools · 24th annual report · printed pages 260 and 274",
+          "download": "Original report",
+          "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=70",
+          "link": "Count desks in Schoolhouse Ledger"
+        }
+      },
+      {
+        "tool": "expensereceipt",
+        "label": "Which stay had the higher total federal hotel limit, June 1–2 or May 29–31?",
+        "selection": "#nights=invermere&view=answer",
+        "help": "Two June nights at $204 totalled $408. Three May nights at $125 totalled $375. That’s a $33 difference in federal limits. Actual room prices can vary.",
+        "round": {
+          "category": "Invermere · BC · 2026",
+          "choices": [
+            "2 nights",
+            "3 nights",
+            "A tie"
+          ],
+          "answer": 0,
+          "source": "Public Services and Procurement Canada · City rate limits · rows 34880–34881",
+          "download": "Hotel rate data",
+          "url": "https://open.canada.ca/data/en/dataset/7f5b2c8f-f3e8-47b2-a5b6-0f736f3613eb",
+          "link": "Flip the calendar in Expense Receipt"
+        }
       }
     ],
     "sets": [
@@ -8569,7 +8673,8 @@
       "Quick spins",
       "Twists & turns",
       "Small margins",
-      "Wild guesses"
+      "Wild guesses",
+      "Field trips"
     ]
   },
   "make-and-test": {

@@ -201,7 +201,7 @@
   const cardIndex = settings.featureCards[source] ?? settings.suggestions[toolIndex];
   const question = settings.showFacts && (isTool || source !== tool) &&
     !document.querySelector('html[data-coolcode-redirect],meta[name="robots" i][content*="noindex" i],meta[http-equiv="refresh" i]') &&
-    settings.prompts[cardIndex];
+    cardIndex != null && settings.prompts.map(column => column.split('|')[cardIndex]);
   // The builder only omits the index on an exact ASCII label match.
   const target = question && (tools[question[3]] || question[0].toLowerCase().replaceAll(' ', ''));
   const strip = discovery || question;

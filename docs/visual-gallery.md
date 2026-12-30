@@ -10,6 +10,10 @@ Use the gallery links and reduced motion. Wait for both the data and the local f
 
 | Card | Viewport width | Component | Check before saving |
 | --- | ---: | --- | --- |
+| rushhour | 976 | `#sprint` | July 23 at 5 pm versus December 21. Capture 968 × 605 from (4, 48). |
+| regentdash | 720 | `#dash` | Regent with the player revealed. Capture 720 × 450 from (0, 44). |
+| sevenschools | 930 | `#desks` | Aldergrove and Cloverdale, annual spending. Capture 920 × 575 from (5, 44). |
+| hotelturn | 1216 | `#nights` | Invermere, May and June 2026. Capture 1200 × 750 from (8, 52). |
 | rainbowtrout | 928 | `#rainbow` | All three lakes selected. Capture 904 × 565 from (12, 48). |
 | supplierpair | 936 | `#tie` | Surrey 2025 and Burnaby 2024. Capture 936 × 585 from (0, 44). |
 | clamcases | 1104 | `#cannery` | Digby and Halifax, canned cases. Capture 1104 × 690 from (0, 44). |

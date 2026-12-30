@@ -7536,7 +7536,7 @@
   {
     "id": "schoolhouseledger",
     "title": "Schoolhouse Ledger",
-    "description": "Compare enrolment, daily attendance and spending in historic Lower Mainland schools.",
+    "description": "Guess which BC school spent more in 1894–95. Compare spending per pupil and explore six years of attendance in Langley and Surrey.",
     "category": "places",
     "tags": [
       "Langley",
@@ -7544,7 +7544,11 @@
       "public schools",
       "history",
       "attendance",
-      "education"
+      "education",
+      "Aldergrove",
+      "Cloverdale",
+      "school spending",
+      "enrolment"
     ],
     "icon": "map",
     "url": "/schoolhouseledger/",
@@ -7586,7 +7590,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In 1894–95 Langley enrolled 32 pupils and averaged 19.79 present each day. Langley East enrolled 23 and averaged 12.85. Open Attendance over time to compare the daily average per 100 enrolled, raw attendance or enrolment. Select a year for the original report pages. Annual enrolment includes pupils who joined or left during the year, so the ratio cannot measure individual absences. Earlier attendance tables and the report-year financial figures cover different periods."
+      "note": "Aldergrove enrolled 26 pupils and Cloverdale enrolled 66. Guess which school spent more in 1894–95, then try Per pupil and compare all seven schools. Open School records to see attendance across years. Enrolment includes anyone who joined or left during the year, so the daily average cannot measure individual absences."
     },
     "task_label": "Historical Lower Mainland School Records",
     "result_directory": {
@@ -26917,7 +26921,7 @@
   {
     "id": "bikecounts",
     "title": "Bike Counts",
-    "description": "Find Toronto bike-share destinations, compare Toronto and Buenos Aires by season or explore street counters in Halifax, Montréal and Vancouver.",
+    "description": "Race one Toronto bike-share hour against a whole day. Explore station journeys, compare seasons with Buenos Aires and check Canadian street counters.",
     "category": "places",
     "tags": [
       "bicycle traffic",
@@ -26940,7 +26944,9 @@
       "bike journeys",
       "Toronto after dark",
       "Nuit Blanche",
-      "World Series Game 7"
+      "World Series Game 7",
+      "rush hour",
+      "bike race"
     ],
     "icon": "route",
     "url": "/bikecounts/",
@@ -27047,7 +27053,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "In Toronto after dark, compare World Series Game 7 and Nuit Blanche. They were the two busiest midnight hours for Bike Share Toronto in 2025. Step back to 23:00 to see the order reverse. Choose 01:00 to see why one bar is striped. Look up another night or select a count to check its source. Choose a city and a street, bridge or trail. Try Macdonald Bridge Bikeway in Halifax and switch between inbound and outbound. The optional search ignores accents. Show all clears the filters for the selected city. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week. Bike share compares local trip starts in Toronto and Buenos Aires. Choose the same months or shift six months to put the two summers together. Filter to weekends and select a month to see the busiest local hours. The index sets each system’s daily average to 100 across matched month pairs. The networks have different sizes and coverage. In Toronto bike journeys, choose a station, switch between origins and destinations, then pick another station to compare both directions. Morning and evening use trip start times. Returning to the same station is counted separately. Open matched stations in Dock Diary for recent availability."
+      "note": "Race one July rush hour against a whole December day in Toronto. Change the hour or try the three dates tied at 5,267 trip starts. Open Dates to choose any pair from 2025. In Toronto after dark, compare World Series Game 7 and Nuit Blanche. They were the two busiest midnight hours for Bike Share Toronto in 2025. Step back to 23:00 to see the order reverse. Choose 01:00 to see why one bar is striped. Look up another night or select a count to check its source. Choose a city and a street, bridge or trail. Try Macdonald Bridge Bikeway in Halifax and switch between inbound and outbound. The optional search ignores accents. Show all clears the filters for the selected city. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week. Bike share compares local trip starts in Toronto and Buenos Aires. Choose the same months or shift six months to put the two summers together. Filter to weekends and select a month to see the busiest local hours. The index sets each system’s daily average to 100 across matched month pairs. The networks have different sizes and coverage. In Toronto bike journeys, choose a station, switch between origins and destinations, then pick another station to compare both directions. Morning and evening use trip start times. Returning to the same station is counted separately. Open matched stations in Dock Diary for recent availability."
     },
     "task_label": "Explore bicycle counters and compare bike-share trips"
   },
@@ -28232,7 +28238,7 @@
   {
     "id": "expensereceipt",
     "title": "Expense Receipt",
-    "description": "Explore federal travel and hospitality disclosures, compare trip costs and look up nightly hotel guides by city and date.",
+    "description": "Compare federal hotel limits for two nights versus three, check a city’s seasonal calendar or look up Canadian travel and hospitality disclosures.",
     "category": "disclosures",
     "tags": [
       "expenses",
@@ -28242,7 +28248,9 @@
       "disclosures",
       "hotel rates",
       "accommodation",
-      "city rate limits"
+      "city rate limits",
+      "Invermere",
+      "hotel challenge"
     ],
     "icon": "receipt-text",
     "url": "/expensereceipt/",
@@ -28277,7 +28285,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once. Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes. For Saint Paul, Alberta, PSPC confirmed the $140 limit for both 2020 and 2021."
+      "note": "Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once. Try two nights against three in Invermere. Change the month or city to see when the shorter stay has a higher federal hotel limit. Check three nights in Halifax. June 30, 2026 uses $217 and the next two nights use $225 each. Choose another city, year or start date to see how the federal guide changes. For Saint Paul, Alberta, PSPC confirmed the $140 limit for both 2020 and 2021."
     },
     "task_label": "Federal travel and hospitality expense disclosures",
     "use_cases": [
@@ -30631,7 +30639,7 @@
   {
     "id": "maplegarage",
     "title": "Maple Garage",
-    "description": "Explore Canadian assembly towns and compare documented cars across decades. Switch to U.S. model years to see how a make’s lineup changed.",
+    "description": "Play a vintage dashboard quiz, compare Canadian cars and assembly towns or check U.S. model years.",
     "category": "places",
     "tags": [
       "Canada",
@@ -30648,7 +30656,10 @@
       "NHTSA",
       "vPIC",
       "U.S. model years",
-      "car models"
+      "car models",
+      "Dodge Regent",
+      "dashboard quiz",
+      "top speeds"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/maplegarage/",
@@ -30668,7 +30679,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Find a Canadian assembly town, compare two cars and follow the museum or factory record. In U.S. model years, compare one make in two years from 1996 onward. Try Toyota in 2008 and 2025 and choose Both years to see which model IDs recur. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
+      "note": "Guess a 1957 dashboard option, then choose Top speeds to compare two museum cars. Find a Canadian assembly town, compare two cars and follow the museum or factory record. In U.S. model years, compare one make in two years from 1996 onward. Try Toyota in 2008 and 2025 and choose Both years to see which model IDs recur. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
     }
   },
   {

@@ -7313,6 +7313,54 @@
       "action": "Compare dates",
       "alt": "An elk against the Rockies beside two bars for 2,166 and 2,159 detections. Seven ticks mark the difference.",
       "title": "How close were the two elk counts at Buffalo?"
+    },
+    {
+      "id": "rushhour",
+      "group": "travel",
+      "kind": "compare",
+      "image": "rushhour.webp",
+      "project": "Bike Counts",
+      "href": "/bikecounts/#sprint=toronto&view=answer",
+      "description": "Race a Toronto rush hour against a Sunday in December. Go forward one hour to flip the result, or try three dates with the same daily total.",
+      "action": "Race another date",
+      "alt": "Illustrated cyclists beside two bars comparing 5,285 starts in one July hour and 5,267 in one December day.",
+      "title": "Can an hour of bike trips beat a whole day?"
+    },
+    {
+      "id": "regentdash",
+      "group": "arts",
+      "kind": "compare",
+      "image": "regentdash.webp",
+      "project": "Maple Garage",
+      "href": "/maplegarage/#dash=regent&view=answer",
+      "description": "Open the dashboard of a Windsor-built car to find a surprising music option. Try another museum question or compare the top speeds on two dials.",
+      "action": "Turn the dial",
+      "alt": "A vinyl record sits inside an illustrated dashboard between two gauges, with an open road visible through the windshield.",
+      "title": "What could you play in a 1957 Dodge Regent?"
+    },
+    {
+      "id": "sevenschools",
+      "group": "maps",
+      "kind": "compare",
+      "image": "sevenschools.webp",
+      "project": "Schoolhouse Ledger",
+      "href": "/schoolhouseledger/#desks=1895&view=answer",
+      "description": "Count the desks at Aldergrove and Cloverdale. Switch from the annual budget to spending per pupil, then compare all seven schools in the local collection.",
+      "action": "Compare classrooms",
+      "alt": "Two sets of classroom desks represent 26 and 66 pupils. Each school reported $640 in annual spending.",
+      "title": "Which school spent more in 1894–95?"
+    },
+    {
+      "id": "hotelturn",
+      "group": "money",
+      "kind": "compare",
+      "image": "hotelturn.webp",
+      "project": "Expense Receipt",
+      "href": "/expensereceipt/#nights=invermere&view=answer",
+      "description": "Compare stays on either side of June 1 in Invermere. Try another month or find all four reversals among 3,135 comparisons. Federal lodging limits exclude local taxes and service charges.",
+      "action": "Change the month",
+      "alt": "A hotel at dusk beside two calendar cards. Two June nights have a combined limit of $408 and three May nights have a limit of $375.",
+      "title": "When do two nights have a higher hotel limit than three?"
     }
   ]
 }

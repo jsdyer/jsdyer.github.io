@@ -342,6 +342,10 @@ FULL_NOTICES.update({
                     '<a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">daily highs</a> for 1995. ' + OGL_CANADA),
 })
 PREVIEW_CREDITS = {
+    'rushhour': 'Toronto Parking Authority · Bike Share Toronto ridership, 2025 · Contains information licensed under the Open Government Licence – Toronto.',
+    'regentdash': 'Canadian Automotive Museum · 1957 Dodge Regent · original dashboard illustration.',
+    'sevenschools': 'British Columbia · Twenty-fourth annual report of the public schools, 1894–95 · printed pages 260 and 274.',
+    'hotelturn': 'Public Services and Procurement Canada · 2026 city rate limits · Open Government Licence – Canada.',
     'rainbowtrout': 'Ontario Ministry of Natural Resources · Fish stocking · Open Government Licence – Ontario.',
     'supplierpair': 'City of Surrey · 2025 Statement of Financial Information, p. 132 · City of Burnaby · 2024 Statement of Financial Information, p. 77.',
     'clamcases': 'Dominion Bureau of Statistics · Fisheries Statistics of Canada, 1931 · Table I, p. 84.',

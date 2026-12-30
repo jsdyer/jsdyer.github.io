@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from tool_layout import NO_COUNTER, compact_script, pack_prompts, related_questions, write_layout
+from tool_layout import NO_COUNTER, compact_script, pack_prompts, prompt_columns, related_questions, write_layout
 import connections
 import tool_paths
 
@@ -121,6 +121,13 @@ class SharedLayout(unittest.TestCase):
             path = extra[0] if extra else ""
             target = ids[extra[1]] if len(extra) == 2 else name.lower().replace(" ", "")
             self.assertEqual([ids.index(target), path, name, text], original)
+        columns = prompt_columns(ids, cards)
+        for original, row in zip(cards, zip(*(column.split("|") for column in columns), strict=True), strict=True):
+            label, question, path, index = row
+            slug = ids[int(index)] if index else label.lower().replace(" ", "")
+            self.assertEqual([ids.index(slug), path, label, question], original)
+        with self.assertRaisesRegex(ValueError, "pipe"):
+            prompt_columns(ids, [[0, "", "Tool", "First | second?"]])
         destinations = {}
         for key, slot in zip(ids, indices, strict=True):
             if key in NO_COUNTER:
@@ -191,6 +198,10 @@ class SharedLayout(unittest.TestCase):
             self.assertEqual(destinations[source], "/decadebox/retrocomputerstore/#dilemma=1983&view=play")
         self.assertEqual(destinations["libraryworkbench"], "/bookgraveyard/#race=anne&view=play")
         self.assertEqual(destinations["parcelbench"], "/postmarkplaces/#stamp=halifax&view=play")
+        self.assertEqual(destinations["dockdiary"], "/bikecounts/#sprint=toronto&view=play")
+        self.assertEqual(destinations["carbench"], "/maplegarage/#dash=regent&view=play")
+        self.assertEqual(destinations["tuitiontrail"], "/schoolhouseledger/#desks=1895&view=play")
+        self.assertEqual(destinations["citycheques"], "/expensereceipt/#nights=invermere&view=play")
         self.assertEqual(destinations["hiddenwater"], "/lakeprofiles/#rainbow=ontario&view=play")
         self.assertEqual(destinations["bidwindow"], "/citycheques/#tie=suppliers&view=play")
         self.assertEqual(destinations["trawldeck"], "/clamground/#cannery=1931&view=play")

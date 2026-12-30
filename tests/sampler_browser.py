@@ -70,6 +70,8 @@ def check_sampler(browser, base):
                   ('bookgraveyard', 0, '210 words'), ('postmarkplaces', 1, '984 days')]),
             (18, [('lakeprofiles', 0, '3,350 brook trout'), ('citycheques', 2, '$69,507'),
                   ('clamground', 1, '2,090 cases'), ('crossingcam', 2, '2,159')]),
+            (19, [('bikecounts', 0, '18 starts'), ('maplegarage', 1, 'optional extra'),
+                  ('schoolhouseledger', 2, '$640'), ('expensereceipt', 0, '$33')]),
         ]:
             assert page.url.endswith('#set=' + str(number))
             for tool, choice, text in rounds:

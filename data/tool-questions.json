@@ -21,6 +21,10 @@
     "printproof": "skyarchive"
   },
   "featured": {
+    "dockdiary": "bikecounts",
+    "carbench": "maplegarage",
+    "tuitiontrail": "schoolhouseledger",
+    "citycheques": "expensereceipt",
     "hiddenwater": "lakeprofiles",
     "bidwindow": "citycheques",
     "trawldeck": "clamground",
@@ -83,6 +87,10 @@
     "carecompass": "schoolcompass"
   },
   "questions": {
+    "bikecounts": {"question": "Can one hour beat a day of bike trips?", "path": "#sprint=toronto&view=play", "label": "Bike Counts"},
+    "maplegarage": {"question": "What played music in a 1957 Dodge?", "path": "#dash=regent&view=play", "label": "Maple Garage"},
+    "schoolhouseledger": {"question": "Which school spent more in 1895?", "path": "#desks=1895&view=play", "label": "Schoolhouse Ledger"},
+    "expensereceipt": {"question": "Can two nights have a higher hotel limit?", "path": "#nights=invermere&view=play", "label": "Expense Receipt"},
     "lakeprofiles": {"question": "Which trout did Ontario stock more of?", "path": "#rainbow=ontario&view=play", "label": "Lake Profiles"},
     "citycheques": {"question": "Who got paid more, Michelin or Costco?", "path": "#tie=suppliers&view=play", "label": "City Cheques"},
     "clamground": {"question": "Which county canned more clams?", "path": "#cannery=1931&view=play", "label": "Clam Grounds"},
@@ -233,7 +241,6 @@
     "rentaldesk": {"question": "How do deposits vary by province?"},
     "plantatlas": {"question": "Will your seeds mature before frost?", "path": "#seed"},
     "pollutantledger": {"question": "Did the Mint release more copper or nickel to air?", "path": "?pair=mint&from=2024&to=2025#compare"},
-    "expensereceipt": {"question": "What’s the federal hotel rate here?", "path": "#hotels"},
     "depotfinder": {"question": "Where can you recycle a PC?"},
     "streaminghistory": {"question": "When did Canada get Spotify?", "path": "#event=spotify-canada"}
   }
