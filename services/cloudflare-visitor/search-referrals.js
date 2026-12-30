@@ -62,6 +62,14 @@ async function searchReferralReport(db,url,now){
   ]);
   const began=result[3].results[0]?.began??null;
   const failures=new Set(result[6].results.map(r=>r.day));
+  // Reserve can omit non-opens from raw search totals. Do not present a
+  // Pacific day overlapping an affected UTC date as a full comparison.
+  const reserves=await db.prepare(`SELECT day FROM d1_budget_days WHERE reserveAt IS NOT NULL
+    AND day BETWEEN ? AND date(?, '+1 day')`).bind(from,through).all().catch(e=>{
+      if(/no such table: (?:main\.)?d1_budget_days/i.test(String(e)))return {results:[]};
+      throw e;
+    });
+  for(const row of reserves.results)failures.add(row.day);
   const rows=Array.from({length:days},(_,i)=>{
     const day=dayOf(new Date(Date.parse(from)+i*dayMs)),covered=began&&day>=began;
     // UTC write diagnostics overlap two Pacific dates. Mark both conservatively.

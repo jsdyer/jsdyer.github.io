@@ -444,7 +444,8 @@ def check_page_views(browser, built):
             dict(type="suggestion", tool="postmarkplaces", target="collectorcatalogue", nav="navigate", kind=kind)
             for kind in ("show", "follow")]
         assert [event for event in events if event["type"] == "pageview"] == [
-            dict(type="pageview", tool="postmarkplaces", nav="navigate", via="unknown", ai="none")]
+            dict(type="pageview", tool="postmarkplaces", nav="navigate", via="unknown", ai="none",
+                 visitDay="first", journey="start")]
         assert not any(event["type"] in ("tool-action", "tool-activity") for event in events)
         prompt.close()
         # Town Heritage is now a public project and keeps its existing measurement ID.
@@ -476,7 +477,8 @@ def check_page_views(browser, built):
                 tool.goto(url)
             tool.wait_for_function("!!window.observing")
             initial = {"type":"pageview", "tool":"townheritage", "nav":"navigate", "via":"unknown", "ai":"none"}
-            assert events == [initial]
+            landed = dict(initial, journey="start") if first == "pointerdown" else initial
+            assert events == [landed], events
             tool.evaluate("""() => {
                 document.dispatchEvent(new KeyboardEvent("keydown", {key:"z"}));
                 document.dispatchEvent(new PointerEvent("pointerdown"));
@@ -490,7 +492,7 @@ def check_page_views(browser, built):
             assert tool.evaluate("window.observing.aborted")
             tool.keyboard.press("a")
             tool.locator("input").click()
-            assert events == [initial, {"type":"engaged","tool":"townheritage","nav":"navigate"}], events
+            assert events == [landed, {"type":"engaged","tool":"townheritage","nav":"navigate"}], events
         events.clear()
         with tool.expect_response("**/event"):
             tool.reload()
@@ -551,7 +553,8 @@ def check_page_views(browser, built):
         events.clear()
         with tool.expect_response("**/event"):
             tool.goto(actions)
-        assert events == [view]
+        second = dict(view, journey="second", journeySource="other")
+        assert events == [second], events
         with tool.expect_response("**/event"):
             tool.keyboard.press("Tab")
         tool.fill("#finder", "not-a-tool-search")
@@ -564,12 +567,12 @@ def check_page_views(browser, built):
           document.querySelector('#random-name').click();
         }""")
         tool.fill("#name", "private search")
-        assert events == [view, dict(signal, type="engaged")], events
+        assert events == [second, dict(signal, type="engaged")], events
         with tool.expect_response(is_action):
             tool.locator("#name").blur()
         tool.click("#random-name")
         tool.locator("#area").press("ArrowDown")
-        assert events == [view, dict(signal, type="engaged"), signal], events
+        assert events == [second, dict(signal, type="engaged"), signal], events
         for control in ("#area", "form button", "#random-name span", "#csv", "#pair"):
             events.clear()
             with tool.expect_response("**/event"):
@@ -596,6 +599,7 @@ def check_page_views(browser, built):
             committed = dict(signal)
             if source:
                 first["searchSource"] = source
+                first["journey"] = "start"
                 committed["referral"] = "2026-12-29|" + source + "|" + "a" * 24
             with tool.expect_response("**/event"):
                 tool.keyboard.press("Tab")
@@ -622,7 +626,10 @@ def check_page_views(browser, built):
             events.clear()
             with tool.expect_response("**/event"):
                 tool.goto(landing)
-            assert events == [dict(view, tool=key)], events
+            landed = dict(view, tool=key)
+            if key == "terminalpulse":
+                landed.update(journey="second", journeySource="bing")
+            assert events == [landed], events
             with tool.expect_response("**/event"):
                 tool.click("cc-discovery button")
             if "step" not in attrs and key != "mainstreetcensus":
@@ -632,7 +639,7 @@ def check_page_views(browser, built):
             with tool.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json == expected):
                 tool.click(".compare")
             tool.click(".compare")
-            assert [e for e in events if e["type"] != "engaged"] == [dict(view, tool=key), expected], events
+            assert [e for e in events if e["type"] != "engaged"] == [landed, expected], events
             tool.unroute(landing)
         # An early action waits for the open. Recheck visibility, privacy
         # and the deadline when the server eventually responds.

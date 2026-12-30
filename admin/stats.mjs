@@ -988,14 +988,24 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     applied = period.value === "custom" ? String(amount.valueAsNumber) + unit.value : period.value;
     refresh();
   });
-  let updating=false, timer;
+  let updating=false, timer, resumeAt=0;
+  function updateBudget(budget){
+    resumeAt=0;
+    if(!budget)return;
+    if(['low','reserve'].includes(budget.mode)){
+      resumeAt=Date.parse(budget.day)+86400000;
+      lastTick.textContent="D1 "+(budget.mode==="reserve"?"reserve":"low usage")+" mode. Automatic updates pause until 00:00 UTC. Manual refresh remains available.";
+    }else if(budget.burstAt){
+      lastTick.textContent="Burst protection reduced some secondary breakdowns today. Filtered opens still count.";
+    }
+  }
   const canRead=()=>live.checked && !access.hidden && !document.hidden && !session.signal.aborted &&
       !load.disabled && !updating && results.querySelector(".stats-section") &&
       (!root.closest("details")||root.closest("details").open);
   function schedule() {
     clearTimeout(timer);
     if(!session.signal.aborted&&live.checked&&!document.hidden)
-      timer=setTimeout(tick,62000-Date.now()%60000);
+      timer=setTimeout(tick,Math.max(62000-Date.now()%60000,resumeAt-Date.now()+2000));
   }
   function inspecting(page) {
     if (page.contains(document.activeElement))return true;
@@ -1012,9 +1022,11 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     const ticket=serial;
     updating=true;
     try{
-      const metrics=await getMetrics(session,applied,filter.value);
+      const metrics=await getMetrics(session,applied,filter.value,true);
       if(ticket!==serial||session.signal.aborted||!live.checked||document.hidden||!old.isConnected||
          inspecting(old))return;
+      updateBudget(metrics.budget);
+      if(metrics.paused)return;
       const next=section(document.createDocumentFragment(),"Pageviews");
       renderViews(next,metrics);
       old.replaceWith(next);
@@ -1037,7 +1049,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       }
     }finally{updating=false;schedule();}
   }
-  live.onchange=()=>{lastTick.textContent=live.checked?"Updates after each completed minute.":"";schedule();};
+  live.onchange=()=>{if(!resumeAt)lastTick.textContent=live.checked?"Updates after each completed minute.":"";schedule();};
   document.addEventListener("visibilitychange",schedule,{signal:session.signal});
   session.signal.addEventListener("abort",()=>{clearTimeout(timer);quickTraffic("");},{once:true});
   refresh(modeOf(initialMetrics)===filter.value ? initialMetrics : null);
@@ -1146,6 +1158,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       });
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied, filter.value), issues, savedMetrics ? null : refreshNames()]);
       if (serial !== request || session.signal.aborted) return;
+      updateBudget(metrics.budget);
+      schedule();
       tools.clear();
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
@@ -1232,14 +1246,15 @@ function renderInbox(target, reports, tools, apply) {
   target.append(list);
 }
 
-export async function getMetrics(session, period, mode="all") {
+export async function getMetrics(session, period, mode="all", live=false) {
   const key = String(period);
   const valid = key === "3m" || (/^[1-9]\d?h$/.test(key) && Number(key.slice(0,-1)) <= 48)
     || (/^[1-9]\d{0,2}$/.test(key) && Number(key) <= 365);
   if (!valid) throw new Error("Unknown reporting period.");
   const query = key.endsWith("h") ? "hours=" + key.slice(0,-1) : key.endsWith("m") ? "months=" + key.slice(0,-1) : "days=" + key;
   if (!filters.has(mode)) throw Error("Unknown traffic filter.");
-  const data = await privateRequest("/admin/stats?" + query + (mode==="all" ? "" : "&traffic="+mode), session);
+  const data = await privateRequest("/admin/stats?" + query + (mode==="all" ? "" : "&traffic="+mode) + (live?"&live=1":""), session);
+  if(live && data.paused===true && ["low","reserve"].includes(data.budget?.mode))return data;
   if(!matchesFilter(data,mode)) throw Error("The returned counts do not match the selected filter. Refresh to try again.");
   if ((key.endsWith("h") && data.hours !== Number(key.slice(0,-1))) ||
       (key.endsWith("m") && data.months !== Number(key.slice(0,-1))) ||

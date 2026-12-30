@@ -1,6 +1,6 @@
 // The two owner views share definitions, daily charts and coverage rules.
 // Keep their periods independent of the pageview filter and the ranking window.
-import {growthDays,searchDays,recentGrowth,incomplete,matchingGoogle,engines,ownerCounts} from './growth-model.mjs';
+import {growthDays,searchDays,recentGrowth,incomplete,matchingGoogle,searchEngagement,engines,ownerCounts} from './growth-model.mjs';
 import {comparisonDates,growthTools,rankedGrowth} from './growth-tools.mjs';
 import {sum} from './traffic-sections.mjs';
 import {catalogueLink} from './tool-link.mjs';
@@ -216,6 +216,93 @@ function renderGrowth(parent,rows,metric,state){
       el('p','The chart compares the last seven completed days with the previous seven when possible, otherwise two against two or one against one. A gap, partial coverage or a rule change interrupts the comparison. Daily IP and tool estimates are averaged across days.')));
 }
 
+function referralRates(parent,rows){
+  const comparison=searchEngagement(rows);
+  if(!comparison)return;
+  const {sources,days,provisional}=comparison;
+  const box=el('div',null,'gr-engagement');
+  const heading='Which referrals lead to tool use?';
+  const list=el('dl');
+  list.setAttribute('aria-label',heading);
+  box.append(el('strong',heading),el('p',units(days,provisional?'partial Pacific days':'complete Pacific days')+
+    ' · '+fullRange(comparison)+(provisional?' · Waiting for a complete day before showing rates.':''),'gr-note'));
+  for(const {key,total,actions,opens,rate} of sources){
+    const item=el('div'), name=el('dt',engines[key]);
+    if(rate!==null){
+      const percent=rate>0 && rate<.001?'<0.1':rate<1 && rate>.999?'>99.9':fmt(100*rate);
+      const value=el('b',percent+'%');
+      value.title='First meaningful actions divided by filtered opens from '+engines[key];
+      name.append(' ',value);
+    }
+    const counts=el('dd',(actions==null?'Actions unavailable':units(actions,'actions'))+' · '+units(opens,'opens'));
+    counts.title=sourceMeasures.actions[1]+' '+sourceMeasures.opens[1];
+    const reports=el('dd',units(total,'page reports'));
+    reports.title=sourceMeasures.total[1];
+    item.append(name,counts,reports);
+    list.append(item);
+  }
+  box.append(list,el('p','The rate divides first meaningful tool actions within 30 minutes by all filtered opens from that source, including read-only pages. Your visits and suspicious bursts can still count.','gr-note'));
+  const fewest=Math.min(...sources.filter(s=>s.rate!==null).map(s=>s.opens));
+  if(fewest<20)box.append(el('p','Small sample · With '+units(fewest,'opens')+
+    ', one action changes the rate by '+fmt(100/fewest)+' percentage points.','gr-note'));
+  parent.append(box);
+}
+
+function visitPanel(session,request){
+  const output=el('div'),note=el('p',null,'gr-note');
+  note.setAttribute('role','status');
+  const refresh=button('Refresh visits',load);
+  const panel=disclosure('Returning browsers and second tools · UTC',refresh,note,output);
+  panel.className='gr-visits';
+  const coverage=r=>[r.current?'Today':'',r.limited?'Limited':''].filter(Boolean).join(' · ');
+  let loaded=false;
+  async function load(){
+    if(refresh.disabled || session.signal.aborted)return;
+    refresh.disabled=true;
+    note.textContent='Reading daily tool visits…';
+    output.replaceChildren();
+    try{
+      const [{visitDays},data]=await Promise.all([import('./visit-days.mjs'),request('/admin/visit-days',session)]);
+      if(session.signal.aborted)return;
+      const {days,totals}=visitDays(data);
+      const latest=days[0],limited=days.filter(r=>r.limited).length;
+      note.textContent=latest?'Latest 30 UTC days · '+units(days.length,'recorded dates')+
+        (latest.current?' · Today is in progress':'')+(limited?' · '+limited+' with reduced coverage':'')+
+        '. The Pacific dates and filters below do not apply.':
+        'No visits recorded yet. Counting starts with this feature. Earlier traffic cannot supply these figures.';
+      if(latest){
+        const answer=el('div',null,'gt-summary');
+        const sources=el('dl');
+        for(const r of totals){
+          const item=el('div');
+          item.append(el('dt',engines[r.key]??'Other or unknown'),
+            el('dd',units(r.starts,'starts')+' · '+units(r.seconds,'second tools')));
+          sources.append(item);
+        }
+        answer.append(el('span',[latest.day+' UTC',coverage(latest)].filter(Boolean).join(' · ')),
+          el('strong',fmt(latest.returning)+' returning · '+fmt(latest.first)+' first seen'),
+          el('span',units(latest.starts,'starts')+' · '+units(latest.seconds,'second tools')));
+        output.append(answer,el('p','The first tool open per browser each UTC day counts once. A saved earlier date means returning. Clearing storage can make a returning browser look new.','gr-note'),
+          el('strong','All recorded dates · source of the first tool'),sources,
+          el('p','A start opens a 30-minute window in one tab. A new search starts another. The first different tool counts once for the starting source, on the day it opens. That can be after midnight.','gr-note'),
+          disclosure('Daily figures · tool visits',table('Tool visits · UTC',
+            ['UTC date','First seen','Returning','Starts','Second tools','Coverage'],
+            days.map(r=>[r.day,fmt(r.first),fmt(r.returning),fmt(r.starts),fmt(r.seconds),coverage(r)||'Recorded']))));
+      }
+      output.append(disclosure('Coverage and privacy',
+        el('p','The browser keeps a date and a temporary tab marker. This report stores daily totals with no visitor ID. The same browser can count on several dates.'),
+        el('p','Known automation, owner matches, reloads and history visits are excluded. Blocked storage can prevent counting. Limited days omit periods of reduced D1 usage. Missing dates have no recorded figures. No earlier visits were reconstructed.')));
+      loaded=true;
+    }catch(error){
+      if(session.signal.aborted)return;
+      if([401,403].includes(error.status))return session.lock();
+      note.textContent='Visit totals unavailable. Try refreshing this report.';
+    }finally{if(!session.signal.aborted)refresh.disabled=false;}
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open&&!loaded)load();},{signal:session.signal});
+  return panel;
+}
+
 function renderSearch(parent,model,metric,state){
   const {rows,legacy,last}=model;
   const key=state.engine, engine=engines[key], google=key==='google';
@@ -252,6 +339,7 @@ function renderSearch(parent,model,metric,state){
     parent.append(chart(rows,lines,'PT',state.searchDay??start?.day,r=>{state.searchDay=r.day;}));
   }
   parent.append(el('p',definition+' Stripes mean missing or pending. Lighter bars are partial.','gr-note'));
+  referralRates(parent,rows);
   const dayColumns=['Pacific date',...Object.values(sourceMeasures), 'Coverage'];
   if(google)dayColumns.push('Web clicks','Web impressions');
   parent.append(disclosure('Daily figures · '+engine,table(engine+' · Pacific dates',dayColumns,
@@ -260,13 +348,6 @@ function renderSearch(parent,model,metric,state){
       return [r.day,fmt(sample?.total),fmt(sample?.opens),fmt(sample?.actions),!sample?'—':r.current?'Today':r.partial?'Partial':'Complete',
         ...(google?[r.clicks==null?pending:fmt(r.clicks),r.impressions==null?pending:fmt(r.impressions)]:[])];
     }))));
-  const comparable=rows.filter(r=>!r.current && !r.partial && r.google && r.duckduckgo && r.bing);
-  if(comparable.length){
-    parent.append(table('Google, DuckDuckGo and Bing · '+comparable.length+' shared complete Pacific '+(comparable.length===1?'day':'days'),
-      ['Source',...Object.values(sourceMeasures)],['google','duckduckgo','bing'].map(k=>[engines[k],
-        ...Object.keys(sourceMeasures).map(measure=>comparable.every(r=>r[k][measure]!=null)?
-          fmt(comparable.reduce((sum,r)=>sum+r[k][measure],0)):'—')])));
-  }
   if(legacy.length){
     const archive=disclosure('Original referring domains · UTC',
       el('p','The older sitewide report combines subdomains, including email and documents. It includes detected automation. Domains with fewer than three reports in a UTC day are hidden. A dash means there is no visible count.'),
@@ -570,7 +651,9 @@ function reportPanel(parent,session,request,kind,drawer,catalog){
     return b;
   });
   switches.hidden=true;
-  box.append(title,controls,note,switches,output);
+  box.append(title);
+  if(search)box.append(visitPanel(session,request));
+  box.append(controls,note,switches,output);
   const tools=el('div',null,'gt-panel');
   const updateTools=search?null:growthBreakdown(tools,session,request,catalog,drawer,state);
   const hide=search?null:hideTraffic(controls,session,()=>{

@@ -74,12 +74,52 @@ function permitted(parent) {
       navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
   } catch { return false; }
 }
+
+// Optional flags on the existing pageview. No browser key, prior date,
+// previous tool, expiry or path leaves the tab.
+const visitKey='coolcode:last-tool-day',journeyKey='coolcode:tool-visit';
+const sources=new Set(['google','googleOther','duckduckgo','bing','other']);
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function visitSignals(parent,data) {
+  const now=Date.now();
+  try {
+    const storage=parent.localStorage;
+    const today=new Date(now).toISOString().slice(0,10),previous=storage.getItem(visitKey);
+    if(previous!==today){
+      const prior=/^\d{4}-\d\d-\d\d$/.test(previous) && previous<today &&
+        Number.isFinite(Date.parse(previous)) && new Date(previous).toISOString().slice(0,10)===previous;
+      storage.setItem(visitKey,today);
+      data.visitDay=prior?'return':'first';
+    }
+  } catch { /* An unavailable date is not a new browser. */ }
+  try {
+    const tab=parent.sessionStorage,raw=tab.getItem(journeyKey),expires=now+30*60*1000;
+    let prior;
+    try { prior=JSON.parse(raw); } catch { /* Discard invalid local state. */ }
+    const live=Number.isSafeInteger(prior?.expires) && prior.expires>now && prior.expires<=expires;
+    const complete=live && Object.keys(prior).length===1;
+    const active=live && typeof prior.tool==='string' && prior.tool.length<=64 && slug.test(prior.tool) &&
+      !excludedTools.has(prior.tool) && sources.has(prior.source);
+    if(data.searchSource || (!active && !complete)){
+      tab.setItem(journeyKey,JSON.stringify({tool:data.tool,expires,source:data.searchSource||'other'}));
+      data.journey='start';
+    } else if(active && prior.tool!==data.tool){
+      // Drop even the first tool and source as soon as a second one opens.
+      // Keep the original deadline to avoid counting a third tool again.
+      tab.setItem(journeyKey,JSON.stringify({expires:prior.expires}));
+      data.journey='second';
+      data.journeySource=prior.source;
+    }
+  } catch { /* Blocked tab storage must never prevent a normal pageview. */ }
+}
 function post(data) {
   // Recheck at send time for changes made in Admin on another tab.
   // The marker is only for reporting. No account or device ID is sent.
   try {
     if (window.parent.localStorage.getItem('coolcode:exclude-browser') === '1') {
       data = {...data, ownerTraffic:true};
+    } else if(data.type==='pageview' && data.nav==='navigate' && !data.automated && !excludedTools.has(data.tool)){
+      visitSignals(window.parent,data);
     }
   } catch {
     // Keep the normal measurement when local storage is unavailable.
@@ -256,7 +296,6 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       if(response?.ok&&permitted(parent))return post(data);
     }).catch(()=>{});
   }
-  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   window.countToolEvent = event => {
     if(!permitted(parent))return;
     if (!event || typeof event.tool !== 'string' || event.tool.length > 64 || !slug.test(event.tool)) return;

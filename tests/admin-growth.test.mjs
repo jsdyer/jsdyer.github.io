@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {growthDays, recentGrowth, searchDays, matchingGoogle} from '../admin/growth-model.mjs';
+import {growthDays, recentGrowth, searchDays, matchingGoogle, searchEngagement} from '../admin/growth-model.mjs';
 
 const dates=['07','08','09','10','11','12'].map(d=>'2026-03-'+d);
 const period={from:dates[0],through:dates.at(-1),days:dates.length};
@@ -67,6 +67,36 @@ test('neither legacy UTC domains nor a missing search export supply a Pacific co
   assert.equal(unavailable[0].google.opens,9);
   assert.equal(unavailable[0].clicks,null);
   assert.equal(matchingGoogle(unavailable),null);
+});
+
+test('referral rates use pooled opens on shared, complete Pacific dates, independent of Google exports',()=>{
+  const {rows}=searchDays(referrals,period,null);
+  assert.equal(searchEngagement(rows),null);
+  for(const i of [0,1,3,5])rows[i].bing={total:2,opens:1,actions:1};
+  rows[3].bing={total:21,opens:9,actions:0};
+  assert.deepEqual(searchEngagement(rows),{
+    days:2,start:dates[1],end:dates[3],provisional:false,sources:[
+      {key:'google',total:24,opens:18,actions:4,rate:4/18},
+      {key:'duckduckgo',total:6,opens:6,actions:0,rate:0},
+      {key:'bing',total:23,opens:10,actions:1,rate:.1}
+    ]
+  });
+});
+
+test('partial counts, zero opens and unavailable actions never produce a misleading rate',()=>{
+  const {rows}=searchDays(referrals,period,history);
+  rows[0].bing={total:4,opens:3,actions:2};
+  rows[5].bing={total:2,opens:1,actions:0};
+  const preview=searchEngagement(rows);
+  assert.equal(preview.provisional,true);
+  assert.equal(preview.sources[2].opens,4);
+  assert.ok(preview.sources.every(s=>s.rate===null));
+  rows[2].bing={total:1,opens:0,actions:0};
+  rows[2].google.actions=null;
+  const comparison=searchEngagement(rows);
+  assert.equal(comparison.provisional,false);
+  assert.equal(comparison.sources[0].actions,null);
+  assert.deepEqual(comparison.sources.map(s=>s.rate),[null,0,null]);
 });
 
 test('reject ambiguous dates and impossible values',()=>{

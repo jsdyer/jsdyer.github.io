@@ -190,7 +190,7 @@ async function actionHistoryReport(db,start,end,minute,weekly){
 
 async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=[...actionMaintenance(db,minute),...actionHistory(db,minute)];
+  const batch=[actionMaintenance,actionHistory];
   batch.push(db.prepare(`INSERT INTO action_days VALUES(?,?,?,?)
     ON CONFLICT(day,tool) DO UPDATE SET opens=opens+excluded.opens,measured=measured+excluded.measured`)
     .bind(dayOf(now),tool,Number(!addr),Number(Boolean(addr))));
@@ -216,7 +216,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
       .bind(minute,tool,...bits.map(([word,value],i)=>JSON.stringify({
         [word]:value,...(i===0&&growth?{growth:{n:1,[growth.word]:growth.mask}}:{})})),...args));
   }
-  await db.batch(batch);
+  await writeCounters(db,minute,batch);
 }
 
 async function recordToolAction(db,request,input,now,secret,marked=false) {

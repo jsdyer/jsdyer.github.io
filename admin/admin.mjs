@@ -17,6 +17,7 @@ import {initializeServiceStatus} from './service-status.mjs';
 import {initializeActivity} from './activity.mjs';
 import {initializeCanadaChecks} from './canada-panel.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
+import {initializeBudget} from './d1-budget.mjs';
 import {initializeHomepage,initializeV2} from './homepage.mjs';
 import {initializeErrors} from './errors.mjs';
 import {initializeProviders} from './provider-health.mjs';
@@ -129,7 +130,8 @@ export async function openDashboard(session, initialMetrics) {
   const overview=initializeOverview(session);
   const bindTraffic=trafficSelection(initialMetrics);
   const reports=initializeStats(measured, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames,bindTraffic);
-  initializeDrawer(measured, session, initialMetrics, bindTraffic);
+  const showBudget=initializeBudget(session,privateRequest);
+  initializeDrawer(measured, session, initialMetrics, bindTraffic,showBudget);
   initializeSearchConsole(measured, session);
   initializeEdge(measured,session);
   initializeSearchCrawl(catalog,session);

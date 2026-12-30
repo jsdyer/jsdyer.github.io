@@ -127,3 +127,22 @@ export function matchingGoogle(rows){
     total:sum(r=>r.google.total),opens:sum(r=>r.google.opens),clicks:sum(r=>r.clicks),
     actions:common.every(r=>r.google.actions!==null)?sum(r=>r.google.actions):null}:null;
 }
+
+// Referral actions use the arrival's Pacific date. The UTC growth series
+// counts by action time and cannot supply missing referral actions.
+export function searchEngagement(rows){
+  const keys=['google','duckduckgo','bing'];
+  const shared=rows.filter(r=>keys.every(k=>r[k]));
+  if(!shared.length)return null;
+  const complete=shared.filter(r=>!r.current && !r.partial);
+  const provisional=!complete.length;
+  const days=provisional?shared:complete;
+  const sources=keys.map(key=>{
+    const sum=field=>days.reduce((n,r)=>n+r[key][field],0);
+    const opens=sum('opens');
+    const actions=days.every(r=>r[key].actions!=null)?sum('actions'):null;
+    return {key,total:sum('total'),opens,actions,
+      rate:!provisional && opens && actions!=null?actions/opens:null};
+  });
+  return {days:days.length,start:days[0].day,end:days.at(-1).day,provisional,sources};
+}

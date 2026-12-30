@@ -10,8 +10,8 @@ import {busyMinutes,detailSlice,asnReport} from '../admin/traffic-detail.mjs';
 import {countrySummary} from '../admin/country-map.mjs';
 
 const src=readFileSync(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
-const {default:worker,stats}=await import('data:text/javascript;base64,'+
-  Buffer.from(src+'\nexport {stats}').toString('base64'));
+const {default:worker,stats,checkD1Budget,d1Mode}=await import('data:text/javascript;base64,'+
+  Buffer.from(src+'\nexport {stats,checkD1Budget,d1Mode}').toString('base64'));
 const origin='https://coolcode.ca';
 function setup(t) {
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-24T07:00:00Z')});
@@ -425,6 +425,46 @@ test('first daily request report imports available legacy minutes once, includin
   await send({type:'missing',kind:'page'});
   assert.equal((await read('all','days=1')).requestDays[0].views,2);
 });
+test('a burst reuses committed maintenance without losing any counter increments',async t=>{
+  const {send,sql,env}=setup(t);
+  t.mock.timers.tick(4*86400000);
+  const query=t.mock.method(env.DB,'prepare');
+  const expiry=()=>query.mock.calls.map(c=>c.arguments[0]).filter(q=>/^DELETE FROM \w+_minutes /.test(q));
+  const open={tool:'namewaves',actions:true};
+  assert.equal(await send(open),204);
+  const first=expiry();
+  for(const table of ['count','detail','agent','reach','action_reach','automation'])
+    assert.ok(first.some(q=>q.startsWith('DELETE FROM '+table+'_minutes ')),table);
+  query.mock.resetCalls();
+  for(let i=0;i<3;i++)assert.equal(await send(open),204);
+  assert.equal(await send({tool:'namewaves',type:'engaged'}),204);
+  assert.equal(await send({tool:'namewaves',type:'tool-action',asn:undefined,country:undefined}),204);
+  assert.deepEqual(expiry(),[]);
+  for(const [table,field] of [['counts','opened'],['count_minutes','opened'],['detail_minutes','views'],
+    ['agent_minutes','opens'],['reach_minutes','measured'],['action_reach_minutes','opens'],
+    ['automation_minutes','measured'],['action_days','opens']])
+    assert.equal(sql.prepare('SELECT sum('+field+') n FROM '+table).get().n,4,table);
+  for(const table of ['action_reach_minutes','action_days'])
+    assert.equal(sql.prepare('SELECT sum(measured) n FROM '+table).get().n,1);
+  t.mock.timers.tick(60000);
+  assert.equal(await send(open),204);
+  assert.deepEqual(expiry().sort(),first.sort());
+});
+test('a failed counter transaction cannot suppress expiry on the next attempt',async t=>{
+  const {send,sql}=setup(t);
+  t.mock.timers.tick(4*86400000);
+  assert.equal(await send(),204);
+  t.mock.timers.tick((48*60+1)*60000);
+  sql.exec("CREATE TRIGGER fail BEFORE INSERT ON detail_minutes BEGIN SELECT RAISE(ABORT,'test'); END");
+  assert.equal(await send(),503);
+  sql.exec('DROP TRIGGER fail');
+  assert.equal(await send(),204);
+  for(const table of ['count_minutes','detail_minutes','agent_minutes']){
+    const rows=sql.prepare('SELECT minute FROM '+table).all();
+    assert.deepEqual(rows.map(row=>row.minute),[Date.now()/60000],table);
+  }
+  assert.equal(sql.prepare('SELECT sum(total) n FROM counts').get().n,2);
+});
 test('first-minute markers only write when coverage actually moves earlier',async t=>{
   const {send,sql}=setup(t);
   assert.equal(await send(),204);
@@ -579,4 +619,144 @@ test('ranking failures surface in the schedule, other jobs keep working and succ
   await tick();
   assert.equal(sql.prepare("SELECT last_at FROM recording_health WHERE stage='Archive heartbeat'").get().last_at,'2026-12-24T07:15:00.000Z');
   assert.equal(sql.prepare("SELECT sum(failures) n FROM recording_health").get().n,1);
+});
+
+function budgetSetup(t,stamp='2026-12-30T12:00:00.000Z') {
+  const fixture=setup(t),{sql,env}=fixture;
+  t.mock.timers.setTime(Date.parse(stamp));
+  let reading={rowsRead:500,rowsWritten:200}, checks=0;
+  const sample=()=>({...reading,start:new Date().toISOString().slice(0,10)+'T00:00:00.000Z',end:new Date().toISOString()});
+  env.ADMIN_METRICS={d1Usage:async()=>{checks++;return sample()}};
+  const check=async overrides=>{
+    Object.assign(reading,overrides);
+    await checkD1Budget(env,new Date());
+  };
+  const request=async(path,auth=true)=>{
+    const headers=auth?{Authorization:'Bearer dashboard-test'}:{};
+    return worker.fetch(new Request(origin+'/admin/'+path,{headers}),env);
+  };
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id:911357}));
+  const today=()=>sql.prepare('SELECT * FROM d1_budget_days WHERE day=?').get(new Date().toISOString().slice(0,10));
+  return {...fixture,sample,check,request,today,checks:()=>checks};
+}
+
+test('D1 high water, time remaining, closed owner endpoints, stale data and UTC rollover',async t=>{
+  const {request,sql,env,today,check,sample}=budgetSetup(t,'2026-12-30T23:00:00Z');
+  assert.equal((await request('d1-budget',false)).status,401);
+  assert.equal((await request('verify-owner',false)).status,401);
+  const before=sql.prepare('select total_changes() n').get().n;
+  assert.deepEqual(await (await request('verify-owner')).json(),{verified:true});
+  assert.equal(sql.prepare('select total_changes() n').get().n,before);
+  assert.equal(d1Mode({...sample(),rowsRead:4499999,rowsWritten:89999},new Date()),'normal');
+  assert.equal(d1Mode({...sample(),rowsRead:4500000},new Date()),'low');
+  assert.equal(d1Mode({...sample(),rowsWritten:90000},new Date()),'low');
+  t.mock.timers.tick(1000);
+  assert.equal(d1Mode({...sample(),rowsRead:4500000},new Date()),'normal');
+  assert.equal(d1Mode({...sample(),rowsWritten:97000},new Date()),'reserve');
+  assert.throws(()=>d1Mode({...sample(),rowsRead:null},new Date()));
+  assert.throws(()=>d1Mode({...sample(),end:'2026-12-30T19:00:00Z'},new Date()));
+  await check({rowsRead:4500000});
+  assert.equal(today().mode,'normal');
+  await check({rowsRead:4850000});
+  await check({rowsRead:4000000});
+  assert.equal(today().mode,'reserve');
+  assert.equal(today().rowsRead,4850000);
+  env.ADMIN_METRICS.d1Usage=async()=>{throw Error('unavailable')};
+  await assert.rejects(check());
+  assert.equal(today().mode,'reserve');
+  const live=await (await request('stats?days=7&live=1')).json();
+  assert.equal(live.paused,true);
+  assert.equal(live.budget.mode,'reserve');
+  t.mock.timers.tick(3600000);
+  assert.equal(today(),undefined);
+  const result=await (await request('d1-budget')).json();
+  assert.equal(result.today,'2026-12-31');
+  assert.equal(result.days.length,1);
+  assert.equal(result.days[0].mode,'reserve');
+  assert.equal('lastProbe' in result.days[0],false);
+});
+
+test('non-open burst keeps raw, crawler and open counts with one extra check across tools',async t=>{
+  const {sql,send,check,checks,today}=budgetSetup(t);
+  await check();
+  const crawler={'User-Agent':'Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)'};
+  for(let i=0;i<16;i++)assert.equal(await send({},crawler),204);
+  assert.equal(checks(),2);
+  assert.ok(today().burstAt);
+  assert.equal(today().mode,'normal');
+  assert.equal(sql.prepare("SELECT sum(views) n FROM crawler_minutes").get().n,16);
+  assert.equal(sql.prepare("SELECT sum(raw) n FROM agent_minutes").get().n,12);
+  assert.equal(sql.prepare("SELECT sum(views) n FROM detail_minutes").get().n,16);
+  for(let i=0;i<14;i++)assert.equal(await send({tool:'businessbench',nav:'reload'}),204);
+  assert.equal(checks(),2);
+  assert.equal(await send({actions:true}),204);
+  const counter=sql.prepare("SELECT total,opened FROM counts WHERE tool='atip'").get();
+  assert.equal(counter.total,17);
+  assert.equal(counter.opened,1);
+  assert.equal(sql.prepare("SELECT sum(raw) n FROM agent_minutes").get().n,25);
+  t.mock.timers.tick(60000);
+  assert.equal(await send({},crawler),204);
+  assert.equal(sql.prepare("SELECT sum(raw) n FROM agent_minutes").get().n,26);
+});
+
+test('low and reserve preserve meaningful actions, filtered rankings and sources, avoid non-open writes in reserve',async t=>{
+  const {sql,send,check,checks,request,today}=budgetSetup(t);
+  await check({rowsWritten:77000});
+  assert.equal(await send({nav:'reload'}),204);
+  assert.equal(checks(),1);
+  t.mock.timers.tick(121000);
+  assert.equal(await send({nav:'reload'}),204);
+  assert.equal(checks(),2);
+  await check({rowsWritten:90100});
+  assert.equal(today().mode,'low');
+  const day=today().day;
+  assert.equal(await send({nav:'reload'}),204);
+  assert.equal(await send({via:'bing.com',searchSource:'bing',actions:true}),204);
+  assert.equal(await send({type:'tool-action',tool:'atip',nav:'navigate',asn:undefined,country:undefined}),204);
+  assert.equal(sql.prepare('SELECT sum(opens) n FROM search_referral_days').get().n,1);
+  assert.equal(sql.prepare('SELECT sum(measured) n FROM action_reach_minutes').get().n,1);
+  await check({rowsWritten:97000});
+  const changes=()=>sql.prepare('select total_changes() n').get().n;
+  const before=changes();
+  assert.equal(await send({nav:'reload'}),204);
+  assert.equal(await send({automated:true}),204);
+  assert.equal(changes(),before);
+  assert.equal(await send({actions:true,ownerTraffic:true}),204);
+  assert.equal(sql.prepare('SELECT sum(opens) n FROM owner_counter_minutes').get().n,1);
+  assert.equal(sql.prepare('SELECT sum(total) n FROM counts').get().n,5);
+  assert.equal(sql.prepare('SELECT sum(opened) n FROM counts').get().n,2);
+  assert.equal(sql.prepare("SELECT sum(views) n FROM detail_minutes WHERE nav='navigate'").get().n,2);
+  assert.equal(sql.prepare('SELECT sum(raw) n FROM agent_minutes').get().n,2);
+  assert.equal(today().day,day);
+  assert.ok(today().lowAt && today().reserveAt);
+  const fresh=await (await request('stats?hours=2&traffic=opens')).json();
+  assert.equal(fresh.budget.mode,'reserve');
+  assert.ok(Array.isArray(fresh.tools));
+  t.mock.timers.tick(86400000);
+  assert.equal(await send({nav:'reload'}),204);
+  assert.equal(sql.prepare('SELECT sum(total) n FROM counts').get().n,6);
+});
+
+test('browser-day report counts eligible starts only and follows a later tool without storing the pair',async t=>{
+  const {request,send,check,sql}=budgetSetup(t);
+  const start={visitDay:'first',journey:'start',via:'duckduckgo.com',searchSource:'duckduckgo'};
+  assert.equal((await request('visit-days',false)).status,401);
+  await check();
+  for(const extra of [{ownerTraffic:true},{automated:true},{nav:'history'},{nav:'reload'},{tool:'site'},{tool:'noticeguide'}]){
+    const status=await send({...start,...extra});
+    assert.ok([204,400].includes(status));
+  }
+  assert.deepEqual((await (await request('visit-days')).json()).days,[]);
+  assert.equal(await send(start,{'Sec-GPC':'1'}),204);
+  assert.equal(await send(start),204);
+  assert.equal(await send({journey:'second',journeySource:'duckduckgo',tool:'namewaves'}),204);
+  await check({rowsRead:4500000});
+  assert.equal(await send({visitDay:'return',journey:'start'}),204);
+  const report=await (await request('visit-days')).json();
+  assert.equal(report.days.length,1);
+  const [row]=report.days;
+  assert.deepEqual([row.first,row.returning,row.starts,row.seconds,row.limited],[1,0,1,1,true]);
+  assert.deepEqual(row.sources.duckduckgo,{starts:1,seconds:1});
+  assert.doesNotMatch(JSON.stringify(report),/namewaves|atip|192\.0\.2/);
+  assert.equal(sql.prepare("SELECT sum(opened) n FROM counts WHERE tool='atip'").get().n,4);
 });

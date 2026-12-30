@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
 import companion from '../services/cloudflare-admin/worker.mjs';
 
 const path = 'https://admin.example/admin/cloudflare';
 const origin = 'https://coolcode.ca';
 const headers = {Origin: origin, Authorization: 'Bearer owner-test-only', 'X-Private-Report': 'do not forward'};
 
-function setup(identity = Response.json({tools: [], experiments: []})) {
+function setup(identity = Response.json({verified: true})) {
   const calls = [], queries = [];
   const env = {
     REPORTS_DATABASE_ID: 'fixed-db',
@@ -27,9 +28,62 @@ function setup(identity = Response.json({tools: [], experiments: []})) {
   return {env, calls, queries};
 }
 
+// Exercise the deployed entry module in Node. Stub only the platform base
+// class and remove the loader hook before running the tests.
+const hook = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier !== 'cloudflare:workers') return next(specifier, context);
+    const stub = 'export class WorkerEntrypoint { constructor(ctx, env) { this.env = env; } }';
+    return {url: 'data:text/javascript,' + encodeURIComponent(stub), shortCircuit: true};
+  },
+});
+const {default: Metrics} = await import('../services/cloudflare-admin/entry.mjs').finally(() => hook.deregister());
+
+test('service-only RPC reads just account D1 totals since UTC midnight and ignores caller parameters', async t => {
+  const {env, calls, queries} = setup();
+  const entry = new Metrics({}, env);
+  const clock = t.mock.method(Date, 'now', () => Date.parse('2026-12-31T23:59:59.999Z'));
+  for (const day of ['2026-12-31', '2027-01-01']) {
+    const start = day + 'T00:00:00.000Z', end = new Date(Date.now()).toISOString();
+    assert.deepEqual(await entry.d1Usage({db: 'ignore', start: '2020-01-01'}), {
+      start, end, rowsRead: 815489, rowsWritten: 68002,
+    });
+    assert.equal(queries.length, 1);
+    const {query, params} = queries.shift();
+    assert.deepEqual(params, {start, end});
+    assert.match(query, /FROM events\.d1BackendRequest/);
+    assert.doesNotMatch(query, /databaseId|GROUP BY|scriptName/i);
+    clock.mock.mockImplementation(() => Date.parse('2027-01-01T00:00:00.001Z'));
+  }
+  for (const url of ['https://admin.example/d1Usage', path + '/d1Usage']) {
+    assert.equal((await entry.fetch(new Request(url, {headers}))).status, 404);
+  }
+  assert.equal(calls.length, 0);
+  assert.equal(queries.length, 0);
+});
+
+test('service-only RPC refuses malformed measurements and distinguishes an empty interval', async () => {
+  const {env} = setup();
+  const entry = new Metrics({}, env);
+  const row = {batches: 1, rowsRead: 25, rowsWritten: 12};
+  for (const data of [null, [], [row, row], [{...row, batches: 0}], [{...row, rowsRead: null}],
+      [{...row, rowsWritten: -1}], [{...row, rowsWritten: Number.MAX_SAFE_INTEGER + 1}]]) {
+    env.ANALYTICS_SQL.query = () => ({data});
+    await assert.rejects(entry.d1Usage());
+  }
+  env.ANALYTICS_SQL.query = () => ({data: [{batches: 0, rowsRead: null, rowsWritten: null}]});
+  const measured = await entry.d1Usage();
+  assert.equal(measured.rowsWritten, 0);
+  assert.equal(measured.rowsRead, 0);
+  env.ANALYTICS_SQL.query = () => { throw Error('private provider details'); };
+  await assert.rejects(entry.d1Usage(), {message: 'query_failed'});
+  delete env.ANALYTICS_SQL;
+  await assert.rejects(entry.d1Usage(), {message: 'analytics_binding_missing'});
+});
+
 test('authenticated GET queries the fixed script and database over the same 24 hours', async () => {
   const {env, calls, queries} = setup();
-  const response = await companion.fetch(new Request(path, {headers}), env);
+  const response = await new Metrics({}, env).fetch(new Request(path, {headers}));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
@@ -39,7 +93,8 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.deepEqual(data.database, {readQueries: 4, writeQueries: 1, rowsRead: 7, rowsWritten: 2});
   assert.equal(Date.parse(data.end) - Date.parse(data.start), 86400000);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/stats?days=7');
+  assert.equal(calls[0].url, 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/verify-owner');
+  assert.equal(calls[0].method, 'GET');
   assert.equal(calls[0].redirect, 'manual');
   assert.deepEqual(Object.fromEntries(calls[0].headers), {authorization: headers.Authorization, origin});
   assert.equal(queries.length, 4);
@@ -103,7 +158,8 @@ test('owner check failures never trigger analytics or forward private response c
     [new Response('upstream private text', {status: 403}), 403],
     [new Response('upstream private text', {status: 429}), 429],
     [new Response('upstream private text', {status: 500}), 503],
-    [new Response('upstream private text'), 503], [Response.json({tools: []}), 503],
+    [new Response('upstream private text'), 503], [Response.json({tools: [], experiments: []}), 503],
+    [Response.json({verified: false}), 503], [Response.json({verified: 'true'}), 503],
   ]) {
     const {env, queries} = setup(reply);
     const response = await companion.fetch(new Request(path, {headers}), env);

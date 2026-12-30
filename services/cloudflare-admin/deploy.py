@@ -10,9 +10,9 @@ from uuid import UUID, uuid4
 WORKER = 'coolcode-admin-metrics'
 
 
-def upload_body(source, database):
+def upload_body(database):
     metadata = {
-        'main_module': 'worker.mjs',
+        'main_module': 'entry.mjs',
         'compatibility_date': '2026-11-19',
         'bindings': [
             {'type': 'analytics', 'name': 'ANALYTICS_SQL'},
@@ -22,8 +22,9 @@ def upload_body(source, database):
     }
     boundary = uuid4().hex
     parts = []
-    for name, mime, value in [('metadata', 'application/json', json.dumps(metadata).encode()),
-                              ('worker.mjs', 'application/javascript+module', source)]:
+    modules = [(name, 'application/javascript+module', Path(__file__).with_name(name).read_bytes())
+               for name in ('entry.mjs', 'worker.mjs')]
+    for name, mime, value in [('metadata', 'application/json', json.dumps(metadata).encode()), *modules]:
         header = (f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"; filename="{name}"\r\n'
                   f'Content-Type: {mime}\r\n\r\n').encode()
         parts.extend((header, value, b'\r\n'))
@@ -40,8 +41,7 @@ def main():
     if not token:
         raise ValueError('A Cloudflare deployment token is required.')
     url = f'https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts/{WORKER}'
-    source = Path(__file__).with_name('worker.mjs').read_bytes()
-    body, content_type = upload_body(source, database)
+    body, content_type = upload_body(database)
     for method, endpoint, data, mime in [
         ('PUT', url, body, content_type),
         ('POST', url + '/subdomain', b'{"enabled":true,"previews_enabled":false}', 'application/json'),

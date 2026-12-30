@@ -67,6 +67,24 @@
 .gr-panel .gr-table th[title] { text-decoration:underline dotted; text-underline-offset:.24em }
 .gr-panel :is(summary,th) { color:var(--gr-bar) }
 #dd-preview .gr-panel details p { margin-top:.6rem }
+.gr-engagement { margin-top:1rem; border-top:1px solid var(--gr-line); padding-top:.8rem; container-type:inline-size }
+.gr-engagement dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:.6rem 0 }
+.gr-engagement dl div { padding-left:.65rem; border-left:3px solid var(--gr-line) }
+.gr-engagement dt { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.15rem .5rem; font-weight:650; color:var(--gr-bar) }
+.gr-engagement dd { margin:0; font-size:.95rem }
+.gr-engagement dd:last-child { font-size:.85rem; color:var(--gr-help) }
+.gr-visits { container-type:inline-size }
+.gr-panel .gr-visits > button { margin-top:.55rem }
+.gr-visits dl { margin:.45rem 0; font-size:.92rem; font-variant-numeric:tabular-nums }
+.gr-visits dl div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.15rem .7rem; border-bottom:1px solid var(--gr-line); padding:.35rem 0 }
+.gr-visits dt { font-weight:650; color:var(--gr-bar) }
+.gr-visits dd { margin:0 }
+@container (max-width:24rem) {
+  .gr-visits dl div { display:grid }
+}
+@container (max-width:42rem) {
+  .gr-engagement dl { grid-template-columns:1fr }
+}
 
 /* Keep a full tool name and the signed change together, even on phones. */
 .gt-panel { container:growth-tools / inline-size; margin-top:1.15rem; border-top:2px solid var(--gr-line) }

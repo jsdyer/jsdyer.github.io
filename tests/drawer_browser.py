@@ -1,5 +1,5 @@
 """Exercise the private Data Drawer with the owner fixture and no external requests."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -26,6 +26,8 @@ def check_drawer(browser):
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'
     periods, github, history, daily = [], [], [], []
+    budget = []
+    visits = []
     ai_state = None
     fail_owner = None
 
@@ -143,6 +145,26 @@ def check_drawer(browser):
                 route.fulfill(headers=headers, json={'days': 7, 'from': '2026-12-24', 'through': '2026-12-30',
                               'rows': rows, 'legacy': [dict(day='2026-12-26', google=5, duckduckgo=3, bing=3)],
                               **({'mine': dict(current=False, retro=True)} if hiding else {})})
+            elif url.path == '/admin/visit-days':
+                assert request.method == 'GET' and not request.header_value('Referer') and not url.query
+                visits.append(request.url)
+                sources = {name: dict(starts=0, seconds=0) for name in ('bing','duckduckgo','google','googleOther','other')}
+                sources['bing'] = dict(starts=1, seconds=2)
+                row = dict(day='2026-12-30', first=1, returning=3, limited=True, starts=1, seconds=2, sources=sources)
+                route.fulfill(headers=headers, json=dict(today=row['day'], days=[row] if len(visits) != 2 else []))
+            elif url.path == '/admin/d1-budget':
+                assert request.method == 'GET' and not request.header_value('Referer') and not url.query
+                budget.append(request.url)
+                now = datetime(2026, 12, 30, 12, 15, tzinfo=timezone.utc)
+                at = int(now.timestamp()*1000)
+                row = dict(day='2026-12-30', checked=at, rowsRead=1250000, rowsWritten=92123,
+                           lowAt=at, reserveAt=None, burstAt=at-300000, mode='low')
+                if len(budget) == 2:
+                    row.update(mode='reserve', rowsWritten=98000, reserveAt=at)
+                if len(budget) == 3:
+                    row.update(checked=at-36*60000, mode='normal', lowAt=None, rowsWritten=2000)
+                route.fulfill(headers=headers, json=dict(today=row['day'], now=now.isoformat(),
+                                                       days=[row] if len(budget) < 4 else []))
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
@@ -373,19 +395,73 @@ def check_drawer(browser):
         referrals = page.locator('#dd-search-referrals-report')
         expect(referrals.locator('.gr-answer')).to_contain_text('4 opens · 1 Web click')
         expect(referrals.locator('.gr-readout')).to_contain_text('Pending')
+        engagement = referrals.locator('.gr-engagement')
+        expect(engagement).to_contain_text('4 complete Pacific days')
+        expect(engagement.locator('dt')).to_have_text(['Google 25%', 'DuckDuckGo 0%', 'Bing 100%'])
+        expect(engagement).to_contain_text('4 actions · 16 opens')
+        expect(engagement).to_contain_text('one action changes the rate by 25 percentage points')
         referrals.locator('.gr-switch select').select_option('duckduckgo')
         expect(referrals.locator('.gr-readout')).to_contain_text('DuckDuckGo opens 5')
         expect(referrals.locator('.gr-readout')).not_to_contain_text('Web clicks')
+        assert not visits
+        visit = referrals.locator('.gr-visits')
+        visit.locator('summary').first.click()
+        expect(visit.locator('.gt-summary')).to_contain_text('Today · Limited')
+        expect(visit.locator('.gt-summary')).to_contain_text('3 returning · 1 first seen')
+        expect(visit.locator('dl div').filter(has_text='Bing')).to_contain_text('1 start · 2 second tools')
+        expect(visit).not_to_contain_text('%')
+        visit.get_by_text('Daily figures · tool visits').click()
         for width in (320, 390, 1280):
             page.set_viewport_size(dict(width=width, height=820))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert engagement.evaluate('el => el.scrollWidth <= el.clientWidth')
+            assert visit.evaluate('el => el.scrollWidth <= el.clientWidth')
+        visit.get_by_role('button', name='Refresh visits').click()
+        expect(visit).to_contain_text('No visits recorded yet')
+        expect(visit.locator('dl')).to_have_count(0)
         page.evaluate("location.hash='#growth'")
         expect(page.locator('#growth-report .gr-answer')).to_contain_text('53 → 57')
         expect(page.locator('#growth-report .gt-summary')).to_contain_text('53 → 57 opens (+4)')
         page.evaluate("location.hash='#search-referrals'")
         expect(page.locator('#search-referrals-report .gr-answer')).to_contain_text('4 opens · 1 Web click')
+        expect(page.locator('#search-referrals-report .gr-engagement dt')).to_have_text(
+            ['Google 25%', 'DuckDuckGo 0%', 'Bing 100%'])
+        assert len(visits) == 2
+        admin_visits = page.locator('#search-referrals-report .gr-visits')
+        admin_visits.locator('summary').first.click()
+        expect(admin_visits.locator('.gt-summary')).to_contain_text('3 returning · 1 first seen')
+        assert len(visits) == 3
         assert daily == ['/admin/growth', '/admin/search-referrals'] * 2
+        assert not budget
+        page.evaluate("location.hash='#dd-budget'")
+        drawer_budget = page.locator('#dd-budget-report')
+        expect(drawer_budget.locator('.d1-state')).to_contain_text('Low usage')
+        expect(drawer_budget).to_contain_text('7,877 left')
+        expect(drawer_budget).to_contain_text('Surge recorded at 12:10 UTC')
+        expect(drawer_budget.get_by_role('meter', name='Rows read against daily D1 limit')).to_have_attribute('max', '5000000')
+        expect(page.locator('#dd-results')).to_be_hidden()
+        expect(page.locator('#dd-filter')).to_be_hidden()
+        drawer_budget.locator('summary').click()
+        expect(drawer_budget.locator('li')).to_contain_text('Low usage 12:15')
+        page.evaluate("location.hash='#cloudflare'")
+        admin_budget = page.locator('#cloudflare-budget')
+        expect(admin_budget.locator('.d1-state')).to_contain_text('Low usage')
+        assert len(budget) == 1
+        for width in (320, 390, 1280):
+            page.set_viewport_size(dict(width=width, height=844))
+            for report in (drawer_budget, admin_budget):
+                assert report.evaluate('el => el.scrollWidth <= el.clientWidth && el.clientWidth > 0')
+        admin_budget.get_by_role('button', name='Refresh safeguard').click()
+        expect(drawer_budget.locator('.d1-state')).to_contain_text('Reserve')
+        expect(admin_budget).to_contain_text('2,000 left')
+        drawer_budget.get_by_role('button', name='Refresh safeguard').click()
+        expect(admin_budget.locator('.d1-state')).to_contain_text('D1 reading overdue')
+        admin_budget.get_by_role('button', name='Refresh safeguard').click()
+        expect(drawer_budget.locator('.d1-state')).to_contain_text('No current D1 reading')
+        expect(drawer_budget.get_by_role('meter')).to_have_count(0)
+        assert len(budget) == 4
         page.evaluate("location.hash='#dd-growth'")
+        expect(drawer_budget).to_be_hidden()
         growth.get_by_label('Hide my traffic').check()
         expect(growth.locator('.gr-answer')).to_contain_text('Partial check · 53 → 55')
         expect(growth.locator('.gr-answer')).to_contain_text('Original opens 53 → 57 · Hidden 0 → 2')

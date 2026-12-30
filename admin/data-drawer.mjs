@@ -162,7 +162,7 @@ function figures(target, chart) {
   target.replaceChildren(table);
 }
 
-export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) {
+export function initializeDrawer(catalog, session, initialMetrics, bindTraffic, showBudget) {
   const aiFilters={};
   const root=document.getElementById('dd-preview');
   const panel=root.closest('details');
@@ -170,7 +170,7 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const browserPeriod=$('browser-period'),httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
-  const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity'],
+  const deepLinks=new Map([['#dd-budget','budget'],['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity'],
     ['#dd-ai-referrals','ai-referrals'],['#dd-growth','growth'],['#dd-search-referrals','search-referrals']]);
   const dailyView=dailyReports($('daily'),session,privateRequest,catalog,true);
   const ranges=new Map([['website','Website'],['ai-referrals','AI referrals'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
@@ -313,10 +313,15 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     httpPeriod.hidden=group!=='http';
     browserPeriod.hidden=group!=='browser';
     const active=dailyView(group);
-    refresh.hidden=active || group==='catalogue';
+    $('budget-report').hidden=group!=='budget';
+    refresh.hidden=active || group==='budget' || group==='catalogue';
     status.textContent='';
     refresh.disabled=false;
-    if(active){$('results').hidden=true;return;}
+    if(active || group==='budget'){
+      $('results').hidden=true;
+      if(group==='budget')showBudget();
+      return;
+    }
     const current=saved.get(group);
     if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||((current.hours?current.hours+'h':String(current.days))===period.value && current.mode===filter.value)) &&
         (group!=='tool-activity'||current.activity.days===Number(period.value)) &&

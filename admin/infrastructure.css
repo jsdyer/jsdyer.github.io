@@ -84,6 +84,33 @@
 .infra-efficiency strong {display:block}
 .infra-efficiency small {display:block; color:#365269; line-height:1.4}
 .infra-chart > small {display:block; line-height:1.4; color:#435e58}
+.d1-budget {
+  --d1-ink:#1f594d; --d1-soft:#eef6f2; --d1-line:#bccfc7;
+  margin:.85rem 0; padding:clamp(.6rem,2vw,1rem); color:#173a32; background:white;
+  border:1px solid var(--d1-line); border-radius:.6rem; font-variant-numeric:tabular-nums;
+  font-size:.94rem; line-height:1.4; overflow-wrap:anywhere
+}
+#dd-preview .d1-budget {--d1-ink:#293d99; --d1-soft:#edf2ff; --d1-line:#ccd5e9; color:inherit}
+.d1-heading,.d1-budget li {display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .8rem}
+.d1-heading {justify-content:space-between; color:var(--d1-ink); font-size:1.1rem}
+.d1-heading button {font-size:.9rem; min-height:2.6rem}
+.d1-state {
+  display:grid; gap:.1rem; margin:.6rem 0; padding:.55rem .7rem;
+  color:var(--d1-ink); background:var(--d1-soft); border-left:4px solid currentColor
+}
+.d1-state strong {font-size:1.08rem}
+.d1-state:not([data-mode=normal]) {background:#fff2dc; color:#793c09}
+.d1-state[data-mode=reserve] {background:#ffedeb; color:#912d1e}
+.d1-budget dl {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.65rem 1.4rem; margin:.65rem 0}
+.d1-budget dd {margin:0; font-size:1.18rem; font-weight:700}
+.d1-budget small {display:block; font-size:.85rem}
+.d1-budget meter {width:100%; display:block; height:1rem; margin-bottom:.15rem}
+.d1-budget details {border-top:1px solid var(--d1-line); margin:.65rem 0 0; padding-top:.55rem}
+.d1-budget summary {color:var(--d1-ink)}
+.d1-budget ul {list-style:none; margin:0; padding:0}
+.d1-budget li {font-size:.88rem; border-top:1px solid var(--d1-line); margin-top:.45rem; padding-top:.45rem}
+.d1-budget li small {flex-basis:100%; color:var(--d1-ink)}
+.d1-budget p,#dd-preview .d1-budget p {margin:.55rem 0}
 #activity-body > ol > li:focus {outline:2px solid #af4518; outline-offset:3px; scroll-margin-top:1rem}
 @media (max-width:28rem) {
   .infra-bars {gap:1px}

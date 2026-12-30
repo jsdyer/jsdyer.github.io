@@ -3443,10 +3443,10 @@ const eventLimitSchema=`CREATE TABLE IF NOT EXISTS event_limits (
   PRIMARY KEY(bucket,kind,client)) WITHOUT ROWID`;
 
 // Discard prior daily salts and expired counters the first time a new UTC day is used.
-async function allowed(db, request, now, kind) {
+async function allowed(db, request, now, kind, existingSalt=undefined) {
   const day = dayOf(now);
   const ms = now.getTime();
-  let salt = await db.prepare('SELECT secret FROM salts WHERE day=?').bind(day).first('secret');
+  let salt = existingSalt ?? await db.prepare('SELECT secret FROM salts WHERE day=?').bind(day).first('secret');
   if (!salt) {
     await db.batch([
       db.prepare('INSERT OR IGNORE INTO salts(day,secret) VALUES(?,?)').bind(day,crypto.randomUUID()),
@@ -3508,6 +3508,26 @@ async function owner(request) {
 // Daily counts remain the historical record. Minute totals let the owner compare
 // rolling windows without keeping an event stream or any visitor identifier.
 const minuteMs=60000, dayMs=86400000;
+// During a burst, successive events in this isolate have the same expiry
+// cutoff. Keep just the last successful UTC minute per database and setup
+// function. No request data or in-flight work is shared. Cold starts and
+// overlapping calls can repeat setup safely. Reports always check expiry.
+const maintenanceMinutes=new WeakMap();
+async function writeCounters(db,minute,steps) {
+  let completed=maintenanceMinutes.get(db);
+  if(!completed)maintenanceMinutes.set(db,completed=new Map());
+  const statements=[],checks=[];
+  for(const step of steps){
+    // Prepared increments and coverage markers always run in the transaction.
+    if(typeof step!=='function'){statements.push(step);continue;}
+    if(completed.get(step)===minute)continue;
+    statements.push(...step(db,minute));
+    checks.push(step);
+  }
+  if(!statements.length)return;
+  await db.batch(statements);
+  for(const check of checks)completed.set(check,minute);
+}
 const recentSchema=`CREATE TABLE IF NOT EXISTS count_minutes (
   minute INTEGER NOT NULL, tool TEXT NOT NULL, experiment TEXT NOT NULL,
   variant TEXT NOT NULL, type TEXT NOT NULL, total INTEGER NOT NULL,
@@ -3668,7 +3688,7 @@ async function addWeekViews(db,now,tool,secret,addr,modes){
     });
   }
   const minute=Math.floor(now.getTime()/minuteMs);
-  await db.batch([...weekViewsMaintenance(db,minute),
+  await writeCounters(db,minute,[weekViewsMaintenance,
     db.prepare(`INSERT INTO view_week_days VALUES(?,?,?,?) ON CONFLICT(day,tool) DO UPDATE
       SET bits=json_set(bits,${changes.join(',')})`)
       .bind(dayOf(now),tool,minute,JSON.stringify(initial),...args),
@@ -3695,7 +3715,7 @@ async function readWeekViews(db,start,end,minute,mode){
 
 // Count failed operations separately from visits, lookup outcomes and drills.
 // This allowlist is deliberately independent of any request or exception text.
-const recordingStages=new Set(['Network and country','Tool reach','Weekly reach','Tool activity',
+const recordingStages=new Set(['Visit totals','Network and country','Tool reach','Weekly reach','Tool activity',
   'Action coverage','Automation','Audience','Referrers','Lookup logging','Unusual requests',
   'Event storage','Ranking archive','Traffic archive','Crawler lists','Tool claims',
   'Request history','Activity maintenance','Archive heartbeat']);
@@ -3720,7 +3740,7 @@ function trackWrite(db,stage,now,task) {
 
 async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown') {
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=reachMaintenance(db,minute);
+  const batch=[reachMaintenance];
   if (row.type==='pageview' && !reachExcluded.has(row.tool) && addr && secret) {
     const compact=dayOf(now)>=compactCounterDay,day=Math.floor(minute/minutesPerDay);
     const modes=['all'];
@@ -3737,12 +3757,12 @@ async function recordReach(db,row,now,addr,secret,clear=undefined,nav='unknown')
     if(compact)batch.push(reachUpsert(db,reachTables.all,minute,row.tool,groups));
     else for(const group of groups)batch.push(reachUpsert(db,reachTables[group.mode],minute,row.tool,[group]));
     if(dayOf(now)>='2026-12-27'){
-      await db.batch(batch);
+      await writeCounters(db,minute,batch);
       await trackWrite(db,'Weekly reach',now,addWeekViews(db,now,row.tool,secret,addr,modes));
       return;
     }
   }
-  await db.batch(batch);
+  await writeCounters(db,minute,batch);
 }
 
 function reachEstimate(words,measured) {
@@ -4083,8 +4103,8 @@ async function recordAutomation(db,now,addr,secret,signal,detection=null) {
     return col+'=json_set('+col+','+set+(flagged?','+set:'')+')';
   }).join(',');
   const params=words.flatMap(row=>row.flatMap((v,i)=>i%2?[v]:['$.'+v,'$.'+v]));
-  await db.batch([
-    ...signalMaintenance(db,minute),
+  await writeCounters(db,minute,[
+    signalMaintenance,
     ...botTally(db,dayOf(now),detection),
     db.prepare(`INSERT INTO automation_minutes(minute,measured,checked,verified,declared,automated,a,b,c)
       VALUES(?,1,?,?,?,?,${initial},${initial},${initial})
@@ -4259,9 +4279,12 @@ function screenedMaintenance(db,minute,opens=false) {
     db.prepare('DELETE FROM screened_minutes WHERE minute<?').bind(minute-48*60)
   ];
 }
+function pageviewMaintenance(db,minute) {
+  return [...screenedMaintenance(db,minute),...screenedMaintenance(db,minute,true)];
+}
 function screenedStatements(db,row,now,clear,nav) {
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=screenedMaintenance(db,minute);
+  const batch=[pageviewMaintenance];
   batch.push(db.prepare(`INSERT INTO screening_start(id,first_minute) VALUES(1,?)
     ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute
     WHERE excluded.first_minute<first_minute`).bind(minute));
@@ -4272,7 +4295,6 @@ function screenedStatements(db,row,now,clear,nav) {
       DO UPDATE SET measured=measured+1,total=total+excluded.total`)
       .bind(unit==='day'?dayOf(now):minute,row.tool,row.experiment,Number(clear)));
   }
-  batch.push(...screenedMaintenance(db,minute,true));
   // Older clients and browsers with no navigation timing have no open
   // classification. They cannot establish coverage or silently become opens.
   if(nav!=='unknown'){
@@ -5490,6 +5512,84 @@ async function growthToolsReport(db,url,now){
   return growthReport(db,url,now,null,true);
 }
 
+// Private account-level limits. One row per UTC date, never keyed by visitor,
+// tool or network. Keep a high-water mark for the day, including corrections
+// arriving out of order, and never let an analytics outage clear protection.
+const budgetSchema=`CREATE TABLE IF NOT EXISTS d1_budget_days(
+  day TEXT PRIMARY KEY, checked INTEGER, rowsRead INTEGER, rowsWritten INTEGER,
+  mode TEXT NOT NULL DEFAULT 'normal', lowAt INTEGER, reserveAt INTEGER,
+  burstAt INTEGER, lastProbe INTEGER) WITHOUT ROWID`;
+const budgetFields='day,checked,rowsRead,rowsWritten,mode,lowAt,reserveAt,burstAt';
+const budgetModes={reads:5000000,writes:100000,low:90,reserve:97,lead:60,detail:12};
+function d1Mode(sample,now){
+  const start=Date.parse(dayOf(now)), at=Date.parse(sample?.end);
+  if(sample?.start!==new Date(start).toISOString() || !Number.isFinite(at) ||
+     at<start || at>=start+dayMs || Math.abs(now.getTime()-at)>2*minuteMs ||
+     ![sample.rowsRead,sample.rowsWritten].every(n=>Number.isSafeInteger(n)&&n>=0))
+    throw Error('D1 reading unavailable');
+  const {reads,writes,reserve,low,lead}=budgetModes;
+  const used=p=>sample.rowsRead>=reads*p/100||sample.rowsWritten>=writes*p/100;
+  return used(reserve)?'reserve':used(low)&&start+dayMs-at>=lead*minuteMs?'low':'normal';
+}
+async function checkD1Budget(env,now,trigger='timer'){
+  const db=env.DB,day=dayOf(now),ms=now.getTime();
+  if(!env.ADMIN_METRICS?.d1Usage)return;
+  if(trigger!=='timer'){
+    const burst=trigger==='burst';
+    // The global claim bounds extra checks across tools, workers and locations.
+    // A failed probe leaves the previous valid reading and the retry delay intact.
+    const claimed=await db.prepare(`INSERT INTO d1_budget_days(day,burstAt,lastProbe)
+      VALUES(?,?,?) ON CONFLICT(day) DO UPDATE SET
+      burstAt=coalesce(burstAt,excluded.burstAt),lastProbe=excluded.lastProbe
+      WHERE lastProbe IS NULL OR lastProbe<=? OR (burstAt IS NULL AND excluded.burstAt IS NOT NULL) RETURNING day`)
+      .bind(day,burst?ms:null,ms,ms-2*minuteMs).first();
+    if(!claimed)return;
+  }else await db.prepare(budgetSchema).run();
+  const sample=await env.ADMIN_METRICS.d1Usage();
+  const mode=d1Mode(sample,now), checked=Date.parse(sample.end);
+  await db.prepare(`INSERT INTO d1_budget_days(day,checked,rowsRead,rowsWritten,mode,lowAt,reserveAt)
+    VALUES(?,?,?,?,?,?,?) ON CONFLICT(day) DO UPDATE SET
+      checked=max(coalesce(checked,0),excluded.checked),
+      rowsRead=max(coalesce(rowsRead,0),excluded.rowsRead),
+      rowsWritten=max(coalesce(rowsWritten,0),excluded.rowsWritten),
+      mode=CASE WHEN mode='reserve' OR excluded.mode='reserve' THEN 'reserve'
+                WHEN mode='low' OR excluded.mode='low' THEN 'low' ELSE 'normal' END,
+      lowAt=coalesce(lowAt,excluded.lowAt), reserveAt=coalesce(reserveAt,excluded.reserveAt)`)
+    .bind(day,checked,sample.rowsRead,sample.rowsWritten,mode,
+      mode==='low'?checked:null,mode==='reserve'?checked:null).run();
+}
+async function d1BudgetReport(db,now){
+  const today=dayOf(now);
+  const {results:days}=await db.prepare('SELECT '+budgetFields+
+    ' FROM d1_budget_days WHERE day<=? ORDER BY day DESC LIMIT 7').bind(today).all();
+  return {body:{now:now.toISOString(),today,days}};
+}
+async function d1Status(db,now){
+  return db.prepare('SELECT '+budgetFields+' FROM d1_budget_days WHERE day=?').bind(dayOf(now)).first();
+}
+// Fold two small primary-key lookups into the salt query required by the
+// existing limiter. No extra D1 round trip, request counter or address map.
+// Count only reports rejected by the open filter for the fast burst brake.
+async function pageBudget(db,now,row,open){
+  const minute=Math.floor(now.getTime()/minuteMs),day=dayOf(now);
+  const count=open?'0':`coalesce((SELECT total-opened FROM count_minutes
+    WHERE minute=? AND tool=? AND experiment=? AND variant='' AND type='pageview'),0)`;
+  const query=`SELECT s.secret,b.mode,b.lastProbe,b.checked,b.rowsRead,b.rowsWritten,b.burstAt,${count} AS previous
+    FROM (SELECT ? AS day) d LEFT JOIN salts s ON s.day=d.day
+    LEFT JOIN d1_budget_days b ON b.day=d.day`;
+  const found=await db.prepare(query).bind(...(open?[]:[minute,row.tool,row.experiment]),day).first();
+  const burst=!open && found.previous>=budgetModes.detail;
+  // Once either allowance reaches 75%, check on the next eligible report
+  // after two minutes. There is no extra timer or query per visitor.
+  const near=found.rowsRead>=budgetModes.reads*.75 || found.rowsWritten>=budgetModes.writes*.75;
+  const due=now.getTime()-2*minuteMs;
+  const check=burst && !found.burstAt || (found.lastProbe??0)<=due &&
+    (burst || near && (found.checked??0)<=due);
+  return {salt:found.secret, reduced:burst || found.mode==='low' || found.mode==='reserve',
+    omit:!open && found.mode==='reserve',
+    probe:check&&found.mode!=='reserve'?(burst?'burst':'pressure'):null};
+}
+
 // Fixed, site-wide source groups. Never persist referring hosts, paths, search
 // terms, tool IDs, address buckets or individual arrivals in this report.
 const searchSources=new Map([
@@ -5554,6 +5654,14 @@ async function searchReferralReport(db,url,now){
   ]);
   const began=result[3].results[0]?.began??null;
   const failures=new Set(result[6].results.map(r=>r.day));
+  // Reserve can omit non-opens from raw search totals. Do not present a
+  // Pacific day overlapping an affected UTC date as a full comparison.
+  const reserves=await db.prepare(`SELECT day FROM d1_budget_days WHERE reserveAt IS NOT NULL
+    AND day BETWEEN ? AND date(?, '+1 day')`).bind(from,through).all().catch(e=>{
+      if(/no such table: (?:main\.)?d1_budget_days/i.test(String(e)))return {results:[]};
+      throw e;
+    });
+  for(const row of reserves.results)failures.add(row.day);
   const rows=Array.from({length:days},(_,i)=>{
     const day=dayOf(new Date(Date.parse(from)+i*dayMs)),covered=began&&day>=began;
     // UTC write diagnostics overlap two Pacific dates. Mark both conservatively.
@@ -5577,6 +5685,51 @@ async function searchReferralReport(db,url,now){
     row[key]=(row[key]??0)+n;
   }
   return {body:{from,through,days,began,rows,legacy:Array.from(legacy.values())}};
+}
+
+// Browser-day and tab markers are independent. Only a UTC day and fixed
+// numeric counters survive. The router checks eligibility before calling.
+const visitGroups=['google','googleOther','duckduckgo','bing','other'];
+const visitColumns=['first_seen','return_seen',...visitGroups.flatMap(g=>[g+'_starts',g+'_seconds'])];
+const visitDaySchema=`CREATE TABLE IF NOT EXISTS visit_days(
+  day TEXT PRIMARY KEY,${visitColumns.map(c=>c+' INTEGER NOT NULL').join(',')}) WITHOUT ROWID`;
+const visitDayUpsert=`INSERT INTO visit_days(day,${visitColumns.join(',')})
+  VALUES(?,${visitColumns.map(()=>'?').join(',')})
+  ON CONFLICT(day) DO UPDATE SET ${visitColumns.map(c=>c+'='+c+'+excluded.'+c).join(',')}`;
+
+async function recordVisitDay(db,input,now){
+  const first=input.visitDay==='first',returning=input.visitDay==='return';
+  const start=input.journey==='start';
+  const second=input.journey==='second' && visitGroups.includes(input.journeySource);
+  if(!first&&!returning&&!start&&!second)return;
+  const source=second?input.journeySource:
+    visitGroups.includes(input.searchSource)&&searchSources.get(input.searchSource)?.includes(input.via)
+      ?input.searchSource:'other';
+  const counts=visitGroups.flatMap(g=>[Number(start&&g===source),Number(second&&g===source)]);
+  await db.batch([db.prepare(visitDaySchema),
+    db.prepare(visitDayUpsert).bind(dayOf(now),Number(first),Number(returning),...counts)]);
+}
+
+async function visitDaysReport(db,now){
+  const today=dayOf(now),from=dayOf(new Date(now.getTime()-29*dayMs));
+  const result=await db.batch([db.prepare(visitDaySchema),db.prepare(budgetSchema),
+    db.prepare(`SELECT v.*, (b.lowAt IS NOT NULL OR b.reserveAt IS NOT NULL) AS limited
+      FROM visit_days v LEFT JOIN d1_budget_days b ON b.day=v.day
+      WHERE v.day BETWEEN ? AND ? ORDER BY v.day DESC LIMIT 30`).bind(from,today)]);
+  // A second tool may open after midnight. Keep its actual UTC date and
+  // never cap seconds to starts or infer a conversion rate from these counts.
+  const days=result[2].results.map(row=>{
+    let starts=0,seconds=0;
+    const sources=Object.fromEntries(visitGroups.map(g=>{
+      const totals={starts:row[g+'_starts'],seconds:row[g+'_seconds']};
+      starts+=totals.starts;
+      seconds+=totals.seconds;
+      return [g,totals];
+    }));
+    return {day:row.day,first:row.first_seen,returning:row.return_seen,starts,seconds,
+      sources,limited:Boolean(row.limited)};
+  });
+  return {body:{today,days}};
 }
 
 // Owner rules mark a subset of recorded traffic. This is not an
@@ -6153,7 +6306,7 @@ async function actionHistoryReport(db,start,end,minute,weekly){
 
 async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
   const minute=Math.floor(now.getTime()/minuteMs);
-  const batch=[...actionMaintenance(db,minute),...actionHistory(db,minute)];
+  const batch=[actionMaintenance,actionHistory];
   batch.push(db.prepare(`INSERT INTO action_days VALUES(?,?,?,?)
     ON CONFLICT(day,tool) DO UPDATE SET opens=opens+excluded.opens,measured=measured+excluded.measured`)
     .bind(dayOf(now),tool,Number(!addr),Number(Boolean(addr))));
@@ -6179,7 +6332,7 @@ async function saveActionReach(db,now,tool,secret=null,addr=null,marked=false){
       .bind(minute,tool,...bits.map(([word,value],i)=>JSON.stringify({
         [word]:value,...(i===0&&growth?{growth:{n:1,[growth.word]:growth.mask}}:{})})),...args));
   }
-  await db.batch(batch);
+  await writeCounters(db,minute,batch);
 }
 
 async function recordToolAction(db,request,input,now,secret,marked=false) {
@@ -6276,12 +6429,12 @@ function detailMaintenance(db,minute) {
     ...['detail','region','use','unusual','agent','crawler'].map(prefix=>
       db.prepare('DELETE FROM '+prefix+'_minutes WHERE minute<?').bind(minute-retentionMinutes))];
 }
-async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
+async function diagnosticStatements(db,row,now,request,secret,nav,detection,reduced=false) {
   const minute=Math.floor(now.getTime()/minuteMs),day=dayOf(now);
   const asn=networkGroup(request.cf?.asn)==='unknown'?0:request.cf.asn;
   const clear=detection.family===null,opens=isOpen(clear,nav);
   const reason=detection.signal[1]?'Verified bot · '+detection.family:detection.family||'clear';
-  const batch=detailMaintenance(db,minute);
+  const batch=[detailMaintenance];
   batch.push(db.prepare(`INSERT INTO detail_start(id,first_minute) VALUES(1,?)
     ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute`).bind(minute));
   batch.push(db.prepare(`INSERT INTO detail_minutes(minute,tool,asn,browser,reason,nav,views)
@@ -6293,6 +6446,9 @@ async function diagnosticStatements(db,row,now,request,secret,nav,detection) {
   batch.push(db.prepare('INSERT OR IGNORE INTO crawler_tool_start(id,first_minute) VALUES(1,?)').bind(minute),
     db.prepare('INSERT OR IGNORE INTO crawler_start(id,first_minute) VALUES(1,?)').bind(minute),
     ...await crawlerTally(db,request,minute,day,row.tool,detection.family,labelUA));
+  // Keep the minute evidence and crawler totals even when we trim the
+  // secondary agent, country and network breakdowns.
+  if(reduced)return batch;
   batch.push(
     db.prepare('INSERT OR IGNORE INTO agent_start(id,first_minute) VALUES(1,?)').bind(minute),
     db.prepare(`INSERT INTO agent_minutes(minute,tool,label,raw,clear,opens,reloads)
@@ -6334,7 +6490,7 @@ async function recordInteraction(db,request,secret,input,now){
   if(!isOpen(automationDetection(request,input.automated).family===null,navigationKind(input.nav)))return {status:204};
   if(!await allowed(db,request,now,'interaction'))return errorResponse(429,'Please try again later.');
   const minute=Math.floor(now.getTime()/minuteMs);
-  await db.batch([...detailMaintenance(db,minute),
+  await writeCounters(db,minute,[detailMaintenance,
     ...['day','minute'].map(unit=>db.prepare(`INSERT INTO use_${unit}s(${unit},tool,views) VALUES(?,?,1)
       ON CONFLICT(${unit},tool) DO UPDATE SET views=views+1`).bind(unit==='day'?dayOf(now):minute,input.tool))]);
   return {status:204};
@@ -6540,8 +6696,8 @@ async function countEvent(db,row,now,additional=[],classification=null) {
   const tally=(table,unit,stamp)=>db.prepare(`INSERT INTO ${table}(${unit},tool,experiment,variant,type,total${columns})
     VALUES(?,?,?,?,?,1${compact?',?,?,?,?,?':''}) ON CONFLICT(${unit},tool,experiment,variant,type)
     DO UPDATE SET total=total+1${increments}`).bind(stamp,...fields,...measures);
-  await db.batch([
-    ...recentMaintenance(db,minute),
+  await writeCounters(db,minute,[
+    recentMaintenance,
     db.prepare('INSERT INTO count_coverage(id,first_minute) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute').bind(minute),
     tally('count_minutes','minute',minute),tally('counts','day',dayOf(now)),
     ...additional,
@@ -7052,7 +7208,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -7088,6 +7244,9 @@ async function handle(request,env,ctx) {
       }
       return denied;
     }
+    if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
+    if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
+    if(path==='/admin/d1-budget'&&request.method==='GET')return d1BudgetReport(db,new Date());
     if(savedPath)return ownerService(request,path,restored.auth,env.ADMIN_METRICS);
     if (path==='/admin/homepage') return manageHomepage(request,db);
     if (path==='/admin/errors'&&request.method==='POST') {
@@ -7109,13 +7268,21 @@ async function handle(request,env,ctx) {
         await checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false);
       return response;
     }
-    if (path==='/admin/stats'&&request.method==='GET'&&ctx?.waitUntil)
-      ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(Date.now()/minuteMs)).catch(()=>false));
+    if (path==='/admin/stats'&&request.method==='GET'){
+      const now=new Date();
+      const budget=env.ADMIN_METRICS?await d1Status(db,now).catch(()=>null):null;
+      const live=url.searchParams.get('live')==='1';
+      if(live && budget && budget.mode!=='normal')return {body:{paused:true,budget}};
+      if(!live && ctx?.waitUntil)
+        ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(now.getTime()/minuteMs)).catch(()=>false));
+      const response=await stats(db,url,now,env.TOOL_REACH_KEY);
+      if(budget&&!response.status)Object.assign(response.body,{budget});
+      return response;
+    }
     if (['/admin/growth-tools','/admin/growth'].includes(path)&&request.method==='GET')
       return privateGrowth(db,request,url,new Date(),env.TOOL_REACH_KEY,path==='/admin/growth-tools');
     if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
-    if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
       const input=await body(request,300);
@@ -7139,7 +7306,7 @@ async function handle(request,env,ctx) {
   // Never use an owner marker to reject or skip a normal counter event.
   const browserOwner=!isReport&&input.ownerTraffic===true;
   if(browserOwner)delete input.ownerTraffic;
-  const marked=!isReport&&['pageview','tool-activity','tool-action'].includes(input.type)&&
+  let marked=!isReport&&['tool-activity','tool-action'].includes(input.type)&&
     (browserOwner||await excludedTraffic(db,request,env.TOOL_REACH_KEY).catch(()=>false));
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
@@ -7151,51 +7318,65 @@ async function handle(request,env,ctx) {
   const row=isReport ? reportRecord(input) : eventRecord(input);
   if (!row) return errorResponse(400,isReport?'Check the tool, category and description.':'Invalid event.');
   const now=new Date();
-  if (!await allowed(db,request,now,isReport?'report':'event')) return errorResponse(429,'Please try again later.');
+  if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
+  const page=row.type==='pageview'&&env.TOOL_REACH_KEY;
+  const detection=page?automationDetection(request,input.automated):null;
+  const clear=detection?.family===null,nav=navigationKind(input.nav),open=isOpen(clear,nav);
+  // During rollout an older database may not yet have the guard table.
+  // Preserve normal recording and the full limiter on a failed guard read.
+  const budget=page&&env.ADMIN_METRICS?await pageBudget(db,now,row,open).catch(()=>null):null;
+  if(budget?.omit)return {status:204};
+  if (!await allowed(db,request,now,isReport?'report':'event',budget?.salt)) return errorResponse(429,'Please try again later.');
   if (isReport) {
     const id=crypto.randomUUID();
     await db.prepare("INSERT INTO reports(id,tool,category,description,created,status) VALUES(?,?,?,?,?,'open')").bind(id,row.tool,row.category,row.description,now.toISOString()).run();
     return {status:201,body:{ok:true,id}};
   }
   let referral;
-  if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
     const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
     const addr=request.headers.get('CF-Connecting-IP');
-    const detection=automationDetection(request,input.automated),clear=detection.family===null;
-    const nav=navigationKind(input.nav);
+    if(open)marked=browserOwner||await excludedTraffic(db,request,secret).catch(()=>false);
+    const reduced=budget?.reduced===true;
     // All three headline series, their coverage and the investigation counts
     // commit together. The old detached screening write could lose a view.
     const batch=screenedStatements(db,row,now,clear,nav);
     if(row.tool==='site'||!reachExcluded.has(row.tool))
-      batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection));
+      batch.push(...await diagnosticStatements(db,row,now,request,secret,nav,detection,reduced));
     if(marked&&isOpen(clear,nav)&&!reachExcluded.has(row.tool))
       batch.push(...ownerCount(db,now,row.tool,false));
     await countEvent(db,row,now,batch,{clear,nav});
     const track=(stage,task)=>trackWrite(db,stage,now,task);
-    const work=[track('Network and country',recordOrigins(db,dayOf(now),request.cf?.country,network,secret)),
-      track('Tool reach',recordReach(db,row,now,addr,secret,clear,nav))];
+    const work=[];
+    if(budget?.probe)work.push(checkD1Budget(env,now,budget.probe).catch(()=>console.warn('D1 usage check unavailable')));
+    if(!reduced)work.push(track('Network and country',recordOrigins(db,dayOf(now),request.cf?.country,network,secret)));
+    if(!reduced||open)work.push(track('Tool reach',recordReach(db,row,now,addr,secret,clear,nav)));
     // Do not replay a counted pageview when an independent estimate fails.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
       work.push(track('Tool activity',saveActivity(db,now,row.tool,[['open','','']])));
     const actionReady=Boolean(addr) && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
       (knownActivity(row.tool)?input.activity===true:input.actions===true);
     if(actionReady)work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
-    if(input.ai!==undefined && nav==='navigate')
+    if((!reduced||open)&&input.ai!==undefined && nav==='navigate')
       work.push(track('Referrers',recordAiSource(db,input,now,clear)));
+    // Browser-day and second-tool counts ride on the ordinary open. Keep
+    // both independent from the original series and the per-site referrals.
+    if(open && nav==='navigate' && !reduced && !marked && !reachExcluded.has(row.tool)
+        && (input.visitDay||input.journey))
+      work.push(track('Visit totals',recordVisitDay(db,input,now)));
     if(input.searchSource!==undefined){
       // The original count has committed. A failed optional report must
       // never cause the browser to count a pageview twice.
       referral=await track('Referrers',searchArrival(db,input,now,secret,clear,nav,actionReady));
     }
-    if(addr && !reachExcluded.has(row.tool)) {
+    if(!reduced && addr && !reachExcluded.has(row.tool)) {
       work.push(track('Automation',recordAutomation(db,now,addr,secret,detection.signal,detection)),
         track('Audience',recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access')));
     }
     if(ctx?.waitUntil) ctx.waitUntil(Promise.all(work));
     else await Promise.all(work);
   } else await countEvent(db,row,now);
-  if(row.type==='pageview' && typeof input.via==='string'){
+  if(row.type==='pageview' && (!budget?.reduced||open) && typeof input.via==='string'){
     const tally=trackWrite(db,'Referrers',now,recordSource(db,input.via,now,env.TOOL_REACH_KEY));
     if(ctx?.waitUntil) ctx.waitUntil(tally);
     else await tally;
@@ -7214,6 +7395,9 @@ export default {
   async scheduled(event,env) {
     const db=env.DB,now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
     if(!event?.cron)return archiveTraffic(db,minute);
+    // Account analytics run without an open dashboard. An unavailable meter
+    // must not prevent existing archive, classification and retention jobs.
+    await checkD1Budget(env,now).catch(()=>console.warn('D1 usage check unavailable'));
     // Try every independent job. Save rankings before expiring their inputs.
     const run=async(stage,task)=>{
       try {await task();return true;}

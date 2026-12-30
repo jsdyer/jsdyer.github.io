@@ -113,6 +113,16 @@ For API changes, regenerate and deploy as above. Run
 CoolCode Origin header. If testing writes live, withdraw test ballots with their
 original keys and check the result. Never seed example votes.
 
+## D1 daily protection and visit totals
+
+The private routes `GET /admin/d1-budget`, `GET /admin/visit-days` and `GET /admin/verify-owner` use normal owner authorization. The last one only verifies the owner and avoids loading seven days of reports. The automatic stats request uses `live=1` so the service can pause it before running a large query. Existing manual requests remain available.
+
+1. Review the free daily allowances and thresholds in `d1-budget.js` and the labels in `admin/d1-budget.mjs`. Keep the launch procedure and [report definitions](../../docs/site-administration.md#cloudflare-usage) in sync. The account readings use the existing service binding and timer. No visitor makes a separate analytics call.
+2. Initialize the additive `budgetSchema` if deploying before the next quarter-hour. The timer also creates the table. `visit-days.js` creates its separate aggregate table on demand. No existing rows or event schemas need migration.
+3. Regenerate with `python3 scripts/sync_operations.py`. Run `node --test tests/cloudflare-open-diagnostics.test.mjs tests/cloudflare-admin.test.mjs tests/visit-days.test.mjs tests/bridge-visits.test.mjs` and the Worker type check. Publish the visitor code first, then the metrics companion with both modules. Verify the 15-minute trigger, saved settings and module hashes before publishing Admin and the counting bridge.
+4. Check anonymous requests to the private routes return 401. After the next quarter-hour confirm a current UTC timestamp and plausible account totals in the safeguard card. One row per date stores the most recent check time, high-water marks and first activations. A failed reading leaves the last mode intact. Simulate limits with the SQLite tests, without generating production traffic.
+5. The new daily browser counts use existing pageview requests. A marked eligible open updates one row. Earlier data stays intact. The first visit after release can be a long-time reader with no saved date. Pageviews remain independent of storage availability. No additional cron, secret or VPS change is needed.
+
 ## Optional Shield Check comparison
 
 Only use `POST /api/shieldcheck/compare` after the visitor chooses the relay.
@@ -158,6 +168,8 @@ Owner-only GET `/admin/stats` accepts one of `days` (whole numbers 1–365, defa
 Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp up to the exclusive `through` timestamp. The `hourly` trend uses 60-minute slots starting at `from`. Short reports also return `intervals` on the same time origin, with `slotMinutes` of 5 for 1–2 hours and 15 for 3–12 hours. `available_from` gives the first observed date or minute for the selected resolution, or null before counts exist. A late start means partial coverage. Never apportion earlier daily counts across hours.
 
 The first measured event or rolling report creates `count_minutes` and the single-row `count_coverage` marker in the existing D1 binding. Each accepted event increments both daily and minute aggregates in one transaction. Only minute totals within 48 hours plus the current minute are kept on the next event or rolling read. The dimensions match the daily counter. Neither table adds a visitor identifier. Deploy the generated Worker before publishing the new admin controls, then compare a rolling report and a daily report. Run `node --test tests/cloudflare-{traffic,visitor}.test.mjs` from the root.
+
+During bursts, `writeCounters` skips repeated schema and expiry checks that already committed in the same Worker instance, database and UTC minute. It stores only the minute for each maintenance function. Cold starts, concurrent calls and failed batches can repeat those checks safely. Each accepted increment still runs, and rolling reads retain their expiry checks. This saves SQL statements while keeping the same data writes. Run `node --test tests/cloudflare-open-diagnostics.test.mjs tests/tool-activity.test.mjs` after regeneration to check repeated opens, rollback and expiry.
 
 ### Private tool reach and audience overlap
 

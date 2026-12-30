@@ -1,5 +1,5 @@
 const origin = 'https://coolcode.ca';
-const ownerCheck = 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/stats?days=7';
+const ownerCheck = 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/verify-owner';
 
 // Roll up outcomes and D1 activity on Cloudflare. Keep the aggregate-only
 // statements available if a dataset does not support time grouping.
@@ -23,7 +23,10 @@ async function workerActivity(env, start, end) {
   return {start, end, invocations: count(rows[0].invocations)};
 }
 
-async function accountUsage(env, start, end) {
+const midnightUTC = end => end.slice(0, 10) + 'T00:00:00.000Z';
+
+export async function accountUsage(env, end) {
+  const start = midnightUTC(end);
   const rows = await readRows(env, `SELECT COUNT(*) AS batches,
     SUM(rowsRead) AS rowsRead, SUM(rowsWritten) AS rowsWritten
     FROM events.d1BackendRequest
@@ -59,7 +62,7 @@ async function verifyOwner(env, authorization) {
     if (response.status === 429) return 429;
     if (response.status !== 200 || !response.headers.get('Content-Type')?.includes('application/json')) return 503;
     const data = await response.json();
-    return Array.isArray(data.tools) && Array.isArray(data.experiments) ? 200 : 503;
+    return data?.verified === true ? 200 : 503;
   } catch {
     return 503;
   }
@@ -170,12 +173,11 @@ export default {
 
     const now = Date.now();
     const start = new Date(now - 86400000).toISOString(), end = new Date(now).toISOString();
-    const midnight = end.slice(0, 10) + 'T00:00:00.000Z';
     const [worker, database, account, accountWorkers] = await Promise.allSettled([
       metrics(env, workerQuery, {start, end, script:'coolcode-visitor-api'}, workerTotals),
       metrics(env, databaseQuery, {start, end, db:env.REPORTS_DATABASE_ID}, databaseTotals),
-      accountUsage(env, midnight, end),
-      workerActivity(env, midnight, end),
+      accountUsage(env, end),
+      workerActivity(env, midnightUTC(end), end),
     ]);
     const issues = {};
     const groups = {worker, database, account, accountWorkers};
