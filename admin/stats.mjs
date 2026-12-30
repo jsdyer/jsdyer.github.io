@@ -1,5 +1,6 @@
 import {breakdown,comparisonViews,families,matchesName,sectionNote} from './traffic-sections.mjs';
 import {rankingHistory} from './traffic-history.mjs';
+import {dailyReports} from './growth-report.mjs';
 import {actionExplanation,signalScope,weekNote,actionCoverage,waitingForActions} from './action-reach.mjs';
 import {rankingHelp,wrappingChoice,fieldGlossary,columnHints,hintPrompt,burstComparison} from './ranking-help.mjs';
 import {compareTraffic} from "./traffic-comparison.mjs";
@@ -629,7 +630,12 @@ function renderTrend(target, metrics, report) {
     inside?.(index);
     investigate?.(index);
   }});
-  if (!rolling) dailyPanel(drilldown,rows);
+  if (!rolling) {
+    const growth=el("a","Check tool growth outside suspicious bursts →");
+    growth.href="#growth";
+    target.append(growth);
+    dailyPanel(drilldown,rows);
+  }
   target.append(drilldown);
   target.append(details);
 }
@@ -834,7 +840,9 @@ function referralPanel(root,session,initial) {
   const performance=el("a","Tool performance");
   performance.href="#tool-performance";
   context.append("Open ",performance," for Cloudflare’s separate sample of sources by tool. ",edge," have no referrers. The firewall report can show some for security events only.");
-  panel.append(scope,context,toolbar,note,output);
+  const compare=el("a","Compare Google, DuckDuckGo and Bing referrals with filtered opens and tool actions.");
+  compare.href="#search-referrals";
+  panel.append(scope,context,compare,toolbar,note,output);
   let serial=0;
   async function read(saved) {
     const ticket=++serial;
@@ -866,6 +874,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const tools = new Map([...unlisted, ...catalog.filter(t => t.access === "browser")].map(t => [t.id, t]));
   const markView=reportNavigation(root);
+  const dailyView=dailyReports(root,session,privateRequest);
   const referrals=referralPanel(root,session,initialMetrics);
   const archive=section(root,"Incident archive");
   const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
@@ -928,7 +937,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     guide.hidden=view!=="counting";
     archive.hidden=view!=="incidents";
     if(!archive.hidden)loadArchive();
-    access.hidden=!referrals.hidden || !guide.hidden || !archive.hidden;
+    access.hidden=dailyView(view) || !referrals.hidden || !guide.hidden || !archive.hidden;
     access.dataset.report=view;
     access.firstElementChild.hidden=view==="country-map" || view==="user-agents";
     filterHelp.hidden=!overview && view!=="tool-rankings" && (view==="user-agents" || !isBreakdown(filter.value));

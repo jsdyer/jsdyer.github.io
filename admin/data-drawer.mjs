@@ -1,4 +1,5 @@
 import {rankingHistory} from './traffic-history.mjs';
+import {dailyReports} from './growth-report.mjs';
 import {browserCharts} from './field-model.mjs';
 import {readBrowser} from './browser-source.mjs';
 import {loadHttp} from './edge-requests.mjs';
@@ -167,7 +168,9 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
   const browserPeriod=$('browser-period'),httpPeriod=$('http-period'), filter=$('filter'), period=$('period'), status=$('status'), refresh=$('refresh');
   const windowDays=$('window'), series=$('series');
   const groups=root.querySelectorAll('[data-dd-group]');
-  const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity']]);
+  const deepLinks=new Map([['#dd-old-web','old-web'],['#dd-tool-activity','tool-activity'],
+    ['#dd-growth','growth'],['#dd-search-referrals','search-referrals']]);
+  const dailyView=dailyReports($('daily'),session,privateRequest,true);
   const ranges=new Map([['website','Website'],['old-web','Old Web'],['tool-activity','Tool Activity']]);
   const activitySelection={};
   // Only Website can report rolling windows. The other two reports
@@ -305,9 +308,11 @@ export function initializeDrawer(catalog, session, initialMetrics, bindTraffic) 
     period.setAttribute('aria-label',(ranges.get(group)||'Website')+' date range');
     httpPeriod.hidden=group!=='http';
     browserPeriod.hidden=group!=='browser';
-    refresh.hidden=group==='catalogue';
+    const active=dailyView(group);
+    refresh.hidden=active || group==='catalogue';
     status.textContent='';
     refresh.disabled=false;
+    if(active){$('results').hidden=true;return;}
     const current=saved.get(group);
     if (!fresh && current && !['http','browser'].includes(group) && (group!=='website'||((current.hours?current.hours+'h':String(current.days))===period.value && current.mode===filter.value)) &&
         (group!=='tool-activity'||current.activity.days===Number(period.value)) &&

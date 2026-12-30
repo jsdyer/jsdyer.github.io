@@ -37,14 +37,16 @@ function setup(t) {
     },async batch(q){return q.map(s=>s.run());}
   };
   const env={DB:db,TOOL_REACH_KEY:'test-only'};
-  const send=async (data,headers={})=>{
+  const postEvent=async (data,headers={},asn)=>{
     const req=new Request(host+'/event',{method:'POST',headers:{Origin:host,'User-Agent':'Mozilla/5.0 Chrome/127.0',
       'CF-Connecting-IP':'192.0.2.56',...headers},body:JSON.stringify(data)});
+    if(asn!==undefined)Object.defineProperty(req,'cf',{value:{asn}});
     const work=[];
     const response=await worker.fetch(req,env,{waitUntil(p){work.push(p)}});
     await Promise.all(work);
-    return response.status;
+    return response;
   };
+  const send=async (...args)=>(await postEvent(...args)).status;
   const read=(query='?days=7',headers=owner)=>worker.fetch(new Request(host+'/admin/tool-activity'+query,{headers}),env);
   const stats=async (query='hours=48&traffic=opens',headers=owner)=>{
     const response=await worker.fetch(new Request(host+'/admin/stats?'+query,{headers}),env);
@@ -54,7 +56,8 @@ function setup(t) {
   };
   const history=(query,headers=owner)=>worker.fetch(new Request(host+'/admin/ranking-history?'+query,{headers}),env);
   const tick=()=>worker.scheduled({cron:'*/15 * * * *'},env);
-  return {send,read,sql,stats,history,tick};
+  const referrals=(query='?days=7',headers=owner)=>worker.fetch(new Request(host+'/admin/search-referrals'+query,{headers}),env);
+  return {send,read,sql,stats,history,tick,postEvent,referrals};
 }
 
 test('one accepted open per tool across all six panels, zero additional pageviews or engagement events',async t=>{
@@ -312,6 +315,75 @@ test('burst comparison withstands rotating IPs and recomputes reach for returnin
   assert.ok(Date.now()>first);
 });
 
+test('near-uniform burst spans networks and minutes, preserving opens, actions and closed history',async t=>{
+  const {send,stats,sql,tick,history}=setup(t),tool='namewaves',nav='navigate';
+  const open={type:'pageview',tool,nav,actions:true},action={type:'tool-action',tool,nav};
+  const ip=i=>({'CF-Connecting-IP':'192.0.2.'+i});
+  // The first minute has seven opens. The second has twelve and eleven
+  // inputs. Neither minute alone qualifies. Four distinct networks in total.
+  for(let i=1;i<=19;i++){
+    if(i===8)t.mock.timers.tick(60000);
+    const asn=64512+(i<8?0:2)+i%2;
+    assert.equal(await send(open,ip(i),asn),204);
+    if(i!==19)assert.equal(await send({type:'engaged',tool,nav},ip(i),asn),204);
+    if(i===2)assert.equal(await send(action,ip(i),asn),204);
+  }
+  t.mock.timers.tick(5*60000);
+  await send(open,ip(2));await send(action,ip(2));
+  t.mock.timers.tick(60000);
+  const expected=[{tool,held:19,kept:1,estimate:1,actionEstimate:1}];
+  for(const period of ['hours=48','days=1','days=7']){
+    const r=await stats(period+'&traffic=opens');
+    assert.equal(r.totalViews,20);
+    assert.equal(r.interactions[0].views,18);
+    assert.deepEqual(r.burstReview,expected);
+  }
+  t.mock.timers.tick(Date.parse('2026-12-28T00:00:00Z')-Date.now());
+  await tick();
+  const read=async window=>(await (await history('tool='+tool+'&days=30&window='+window)).json()).rows[0];
+  const closed=await read('48h');
+  assert.deepEqual([closed.opens,closed.inputs,closed.actionSignals,closed.held,closed.kept],[20,18,2,19,1]);
+  assert.equal((await read('7d')).held,19);
+  // Simulate an older, already-finalized snapshot at the same cutoff.
+  // A retry must never overwrite it using the newly deployed rule.
+  sql.exec(`UPDATE ranking_history SET summary=json_set(summary,'$.tools.namewaves.held',0,
+    '$.tools.namewaves.kept',20) WHERE period='48h'`);
+  await tick();
+  assert.equal((await read('48h')).held,0);
+  t.mock.timers.tick(15*60000);
+  await tick();
+  const saved=sql.prepare("SELECT counts FROM review_days WHERE day='2026-12-27'").get().counts;
+  assert.doesNotMatch(saved,/network|6451[2-5]|Chrome|asn/);
+  t.mock.timers.tick(3*86400000);
+  await send(open,ip(2));
+  assert.deepEqual((await stats('days=7&traffic=opens')).burstReview,[{...expected[0],kept:2}]);
+});
+
+test('one exception needs 16 opens, 4 known networks and an identified, single browser family',async t=>{
+  const {send,stats}=setup(t),tool='namewaves',nav='navigate';
+  let held=0,total=0;
+  for(const [n,p,networks,family,flag] of [
+    [9,8,4,'same',false],[15,1,4,'same',false],[16,14,4,'same',false],
+    [16,15,3,'same',false],[16,15,4,'mixed',false],[16,1,4,'other',false],
+    [16,1,4,'same',true],[16,15,4,'same',true],[8,8,1,'same',true]
+  ]){
+    for(let i=0;i<n;i++){
+      const asn=i%4<networks?64512+i%4:0;
+      const headers={'CF-Connecting-IP':'192.0.2.'+(++total)};
+      if(family==='mixed'&&!i)headers['User-Agent']='Mozilla/5.0 Firefox/135.0';
+      if(family==='other')headers['User-Agent']='Unclassified';
+      await send({type:'pageview',tool,nav},headers,asn);
+      if(i<p)await send({type:'engaged',tool,nav},headers,asn);
+    }
+    if(flag)held+=n;
+    t.mock.timers.tick(4*60000);
+    const report=await stats();
+    assert.equal(report.burstReview[0].held,held,[n,p,networks,family].join(' '));
+    assert.equal(report.totalViews,total);
+  }
+  assert.equal((await stats('days=7&traffic=opens')).burstReview[0].held,held);
+});
+
 test('Today uses covered action IPs and keeps later actions outside a burst',async t=>{
   const {send,stats}=setup(t),tool='namewaves',nav='navigate';
   const open={type:'pageview',tool,nav,actions:true},action={type:'tool-action',tool,nav};
@@ -452,4 +524,73 @@ test('weekly summary crosses midnight, excludes opens before the window and neve
   const missing=await stats('days=7&traffic=opens');
   assert.deepEqual(missing.burstReview,[]);
   assert.deepEqual(missing.minuteSummary,[]);
+});
+
+test('search reconciliation keeps original UTC referrers apart from Pacific counts, including the six activity tools',async t=>{
+  const {referrals,postEvent,send,sql}=setup(t);
+  assert.equal((await referrals('',{})).status,401);
+  assert.equal((await referrals('',{...owner,Origin:'https://other.example'})).status,403);
+  for(const q of ['?days=0','?days=366','?days=2&days=3','?through=2026-02-30','?through=2026-12-27','?other=0'])
+    assert.equal((await referrals(q)).status,400);
+  const initial=await referrals();
+  assert.equal(initial.headers.get('cache-control'),'no-store');
+  assert.ok((await initial.json()).rows.every(r=>r.google===null));
+  const pg={type:'pageview',nav:'navigate',tool:'pantryprices',via:'google.com',actions:true};
+  for(let i=0;i<3;i++)assert.equal(await send(pg),204); // pre-upgrade client
+  const old=await (await referrals()).json();
+  assert.equal(old.began,null);
+  const group='X-CoolCode-Referral';
+  const first=await postEvent({...pg,searchSource:'google'});
+  const tag=first.headers.get(group);
+  assert.match(first.headers.get('access-control-expose-headers'),/X-CoolCode-Referral/);
+  assert.match(tag,/^2026-12-26\|google\|[0-9a-f]{24}$/);
+  assert.equal((await postEvent({...pg,via:'google.ca',searchSource:'google',tool:'tuitiontrail'},
+    {'CF-Connecting-IP':'192.0.2.90'})).headers.get(group),tag);
+  for(const extra of [{nav:'reload',via:'reload'},{nav:'history',via:'history'},{automated:true},{nav:'unknown'},
+    {via:'google.example'},{via:'bing.com'},{via:'google.com',searchSource:'another'}]){
+    assert.equal((await postEvent({...pg,searchSource:'google',...extra})).headers.get(group),null);
+  }
+  for(const signal of ['DNT','Sec-GPC'])
+    assert.equal((await postEvent({...pg,searchSource:'google'},{[signal]:'1'})).headers.get(group),null);
+  const other=await postEvent({...pg,actions:false,searchSource:'googleOther'});
+  assert.equal(other.headers.get(group),null);
+  const duck=await postEvent({...pg,tool:'businessbench',activity:true,via:'duckduckgo.com',searchSource:'duckduckgo'});
+  await send({...pg,via:'bing.com',searchSource:'bing'});
+  const count=()=>sql.prepare("select sum(total) as n from counts where type='pageview'").get().n;
+  const before=count();
+  await send({type:'tool-action',nav:'navigate',tool:pg.tool,referral:tag});
+  await send({type:'tool-action',nav:'navigate',tool:pg.tool,referral:tag.replace('google','bing')});
+  await send({type:'tool-action',nav:'history',tool:pg.tool,referral:tag});
+  await send({type:'tool-activity',tool:'businessbench',nav:'navigate',used:true,
+    marks:[{id:'region',first:true,choice:'bc'}],referral:duck.headers.get(group)});
+  assert.equal(count(),before);
+  t.mock.timers.tick(8*3600000);
+  const report=await (await referrals('?days=3')).json();
+  const [missing,yesterday,today]=report.rows;
+  assert.equal(report.began,'2026-12-26');
+  assert.equal(missing.bing,null);
+  assert.equal(yesterday.partial,true);
+  assert.deepEqual(yesterday.google,{total:4,opens:2,actions:1});
+  assert.deepEqual(yesterday.googleOther,{total:1,opens:1,actions:0});
+  assert.deepEqual(yesterday.bing,{total:1,opens:1,actions:0});
+  assert.deepEqual(yesterday.duckduckgo,{total:1,opens:1,actions:1});
+  assert.deepEqual(today.google,{total:0,opens:0,actions:0});
+  assert.equal(today.current,true);
+  assert.deepEqual(report.legacy,[{day:'2026-12-27',google:8,duckduckgo:null,bing:null}]);
+  assert.deepEqual(sql.prepare('pragma table_info(search_referral_days)').all().map(x=>x.name),
+    ['day','source','total','opens','actions']);
+  assert.ok(!JSON.stringify(report).includes('pantryprices'));
+});
+
+test('a first action just over Pacific midnight belongs to the landing date, including summer time',async t=>{
+  const {referrals,postEvent,send}=setup(t);
+  t.mock.timers.setTime(Date.parse('2027-07-10T06:59:59Z'));
+  const tag=(await postEvent({type:'pageview',tool:'pantryprices',actions:true,via:'bing.com',nav:'navigate',
+    searchSource:'bing'})).headers.get('X-CoolCode-Referral');
+  assert.match(tag,/^2027-07-09\|bing\|/);
+  t.mock.timers.tick(5000);
+  await send({type:'tool-action',tool:'pantryprices',nav:'navigate',referral:tag});
+  const results=await (await referrals('?days=2')).json();
+  assert.deepEqual(results.rows.map(r=>r.bing.actions),[1,0]);
+  assert.equal(results.through,'2027-07-10');
 });

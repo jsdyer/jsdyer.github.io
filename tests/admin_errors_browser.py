@@ -66,7 +66,7 @@ def exercise_errors(page, calls, sample_requests):
     page.fill("#find-report","no-such-report")
     expect(page.locator("#find-empty")).to_be_visible()
     page.press("#find-report","Escape")
-    expect(page.locator("#admin-links a:visible")).to_have_count(27)
+    expect(page.locator("#admin-links a:visible")).to_have_count(29)
     detail=page.locator('#attention-list li:has([data-source="worker"]) details')
     expect(detail.locator("span")).to_be_hidden()
     detail.locator("summary").click()

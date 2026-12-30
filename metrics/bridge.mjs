@@ -11,14 +11,28 @@ function navigation(parent) {
   } catch { /* Navigation timing is optional. */ }
   return 'unknown';
 }
-function sourceOfPage(parent,nav) {
+// Resolve only fixed categories locally. Never send a subdomain, path or query.
+function searchHost(host,site) {
+  if(site==='google.com'||site==='google.ca')
+    return host===site||host==='www.'+site?'google':'googleOther';
+  if(site==='duckduckgo.com' && /^(?:(?:www|html|lite)\.)?duckduckgo\.com$/.test(host))return 'duckduckgo';
+  if(site==='bing.com' && /^(?:www\.)?bing\.com$/.test(host))return 'bing';
+}
+function referralGroup(response){
+  const referral=response.headers?.get?.('X-CoolCode-Referral');
+  return referral && /^\d{4}-\d\d-\d\d\|(google|googleOther|duckduckgo|bing)\|[0-9a-f]{24}$/.test(referral)?{referral}:{};
+}
+function sourceOfPage(parent,nav,data) {
   if(nav==='reload'||nav==='history')return nav;
   try {
     const previous=parent.document.referrer;
     if(!previous)return 'unknown';
     const url=new URL(previous);
     if(!['http:','https:'].includes(url.protocol) || url.username || url.password)return 'unknown';
-    const site=referralDomain(url.hostname.replace(/\.$/,''));
+    const host=url.hostname.replace(/\.$/,'');
+    const site=referralDomain(host);
+    const group=searchHost(host,site);
+    if(group)data.searchSource=group;
     if(site==='coolcode.ca')return 'internal';
     return site||'unknown';
   } catch {
@@ -101,7 +115,7 @@ function watchTool(parent,tool,nav,sent,type) {
       parent.document.visibilityState==='visible' && !parent.document.prerendering;
   }
   function deliver(response) {
-    if(response?.ok && eligible())return post({type,tool,nav});
+    if(response?.ok && eligible())return post({type,tool,nav,...(type==='tool-action'?referralGroup(response):{})});
   }
   function seen(e) {
     if(!e.isTrusted || parent.document.visibilityState!=='visible')return;
@@ -163,7 +177,7 @@ function watchActivity(parent,tool,nav,sent) {
     if(!eligible()||!registry?.[tool]?.features)return;
     const send=payload=>sent.then(response=>{
       if(response?.ok&&eligible()&&parent.document.visibilityState==='visible'&&!parent.document.prerendering)
-        return post({type:'tool-activity',tool,nav,...payload});
+        return post({type:'tool-activity',tool,nav,...payload,...(payload.used?referralGroup(response):{})});
     }).catch(()=>{});
     const stop=tracker.observe(parent,tool,registry[tool].features,rules[group],send,eligible);
     sent.then(response=>{if(!response?.ok)stop();}).catch(stop);
@@ -221,7 +235,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     } else if (event.type === 'pageview' && !counted) {
       counted=true;
       data.nav=navigation(parent);
-      data.via=sourceOfPage(parent,data.nav);
+      data.via=sourceOfPage(parent,data.nav,data);
       if(parent.navigator.webdriver===true)data.automated=true;
       if(!data.automated && !excludedTools.has(data.tool) &&
           (data.nav==='navigate'||data.nav==='history')) {

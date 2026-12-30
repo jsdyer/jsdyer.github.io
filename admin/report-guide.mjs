@@ -2,7 +2,8 @@
 // filtered request finishes. No response data or session state in URLs.
 import {actionExplanation,actionScope,actionCoverage} from './action-reach.mjs';
 export const reports = new Map([
-  ['statistics','Overview'], ['referrers','Referrers'], ['country-map','Country map'],
+  ['statistics','Overview'], ['growth','Tool growth'], ['search-referrals','Search referrals'],
+  ['referrers','Referrers'], ['country-map','Country map'],
   ['networks','Networks (ASN)'], ['user-agents','User agents'],
   ['tool-rankings','Tool rankings'], ['spikes','Spikes'], ['incidents','Incident archive'],
   ['counting','What we keep']

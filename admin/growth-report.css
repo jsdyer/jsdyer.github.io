@@ -1,0 +1,60 @@
+/* Owner panels share layout, with the local palette on each surface. */
+.gr-panel {
+  --gr-bar:#236955; --gr-faint:#edf5ef; --gr-line:#c1d5cb; --gr-help:#3c5a4e;
+  margin-top:1rem; min-width:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+#dd-preview .gr-panel {
+  --gr-bar:#3649b7; --gr-faint:#eef2ff; --gr-line:#c4cdeb; --gr-help:#394e79;
+  background:white; border:1px solid var(--gr-line); border-radius:.8rem; padding:clamp(.7rem,2cqw,1.4rem)
+}
+.gr-panel :is(.gr-controls,.gr-switch,.gr-readout,.gr-axis,figcaption) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .65rem
+}
+.gr-panel .gr-controls,.gr-panel .gr-switch { align-items:end }
+.gr-panel label { display:grid; gap:.25rem; min-width:0; max-width:100%; margin:0; font-size:.88rem }
+.gr-panel :is(label select,input[type=date],button) { font-size:.95rem; min-width:0; max-width:100%; min-height:2.7rem; margin:0 }
+.gr-panel button { font-weight:650; background:white; border:1px solid var(--gr-bar); color:var(--gr-bar) }
+.gr-panel button[aria-pressed=true],.gr-panel button:hover { background:var(--gr-bar); color:white }
+.gr-panel .gr-switch button { border-radius:1.4rem }
+.gr-panel .gr-note,#dd-preview .gr-panel .gr-note { color:var(--gr-help); font-size:.91rem; margin:.65rem 0; line-height:1.45 }
+.gr-panel .gr-answer { display:grid; gap:.3rem; margin-top:.9rem; background:var(--gr-faint); padding:.9rem; border-radius:.65rem; line-height:1.28 }
+.gr-panel .gr-answer b { font-size:clamp(1.3rem,3vw,1.95rem); letter-spacing:-.04em; color:var(--gr-bar) }
+.gr-panel .gr-answer small { color:var(--gr-help); font-size:.92rem }
+.gr-chart { margin:1rem 0 .35rem }
+.gr-chart figcaption { font-size:.86rem; font-weight:650 }
+.gr-chart figcaption span::before { content:''; display:inline-block; margin-right:.35rem; width:.9em; height:.9em; background:var(--gr-bar) }
+.gr-chart figcaption span+span::before,.gr-plot>span>span+span { background:#a44d1a }
+.gr-plot {
+  position:relative; height:7.6rem; display:flex; margin:.75rem 0 .25rem; border-bottom:1px solid var(--gr-help);
+  background:repeating-linear-gradient(to bottom,var(--gr-line) 0 1px,transparent 1px 50%)
+}
+.gr-plot>span { display:flex; flex:1 1 0; justify-content:center; align-items:end; position:relative; min-width:0 }
+.gr-plot>span>span { flex:1 1 0; height:100%; max-width:78%; background:var(--gr-bar) }
+.gr-plot>span>span:has(+span),.gr-plot>span>span+span { max-width:40% }
+.gr-plot>span>.gr-gap { background:repeating-linear-gradient(135deg,var(--gr-line) 0 1px,transparent 1px 6px) }
+.gr-plot>span>.gr-partial { opacity:.65 }
+.gr-plot .gr-selected { background:#f7e1b9 }
+.gr-plot .gr-selected::after {
+  content:''; position:absolute; top:-.45rem; left:50%; transform:translateX(-50%); border:.35rem solid transparent; border-top-color:#6c3500
+}
+.gr-panel .gr-plot input[type=range] {
+  margin:0; padding:0; border:0; cursor:crosshair; position:absolute; inset:0; opacity:0; width:100%; height:100%;
+  appearance:none; touch-action:pan-y
+}
+.gr-plot input::-webkit-slider-thumb { appearance:none; width:var(--day-width); height:7.6rem }
+.gr-plot input::-moz-range-thumb { width:var(--day-width); height:7.6rem; border:0 }
+.gr-plot:focus-within { outline:3px solid #a6490e; outline-offset:4px }
+.gr-panel .gr-axis { justify-content:space-between; font-size:.82rem; color:var(--gr-help) }
+.gr-panel .gr-readout { margin-top:.45rem; padding:.55rem .7rem; background:var(--gr-faint); border-radius:.4rem; font-size:.91rem }
+.gr-panel details { margin:.8rem 0; padding:.65rem 0; border:0; border-top:1px solid var(--gr-line) }
+.gr-panel .gr-table { overflow:auto; max-height:25rem; max-width:100%; margin:.8rem 0; border:1px solid var(--gr-line); border-radius:.45rem }
+.gr-table:focus-visible { outline:3px solid #a6490e; outline-offset:2px }
+.gr-panel .gr-table table,#dd-preview .gr-panel .gr-table table { display:table; table-layout:auto; margin:0; font-size:.88rem }
+.gr-table caption { padding:.6rem; text-align:left; font-weight:650 }
+.gr-table :is(th,td) { text-align:right; vertical-align:bottom; overflow-wrap:normal; min-width:5rem }
+.gr-table th:first-child { text-align:left; white-space:nowrap; position:sticky; left:0; background:white }
+.gr-panel .gr-table thead th { position:sticky; top:0; background:var(--gr-faint); z-index:1 }
+.gr-panel .gr-table thead th:first-child { z-index:2 }
+.gr-panel .gr-table th[title] { text-decoration:underline dotted; text-underline-offset:.24em }
+.gr-panel :is(summary,th) { color:var(--gr-bar) }
+#dd-preview .gr-panel details p { margin-top:.6rem }

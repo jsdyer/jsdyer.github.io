@@ -3788,21 +3788,25 @@ async function breadthSummary(maps,tools,day,secret) {
   return {measured,total,bands,singleTools,singleAudience:singles.size,rows};
 }
 
-// Compare aggregate behaviour, never people. Arrival bursts need both
-// a concentrated browser family and a uniform first-input count. An
-// ordinary shared link can qualify. Leave every original total intact.
+// Compare aggregate behaviour, never people. A single exception to a
+// uniform first-input count needs a larger, distributed cluster. A shared
+// link can qualify. Leave every original total intact.
 function reviewWindows(detail,inputs,tools){
   const found=new Map();
   if(!detail||detail.truncated||!detail.began)return found;
   const byTool=new Map(),presses=new Map(inputs.map(r=>[r.tool,JSON.parse(r.timeline)]));
-  for(const {tool,minute,views,browser,nav,reason} of detail.rows){
+  for(const {tool,minute,views,browser,nav,reason,asn,networks} of detail.rows){
     if(reason!=='clear'||!['navigate','history'].includes(nav)||reachExcluded.has(tool))continue;
     if(!byTool.has(tool))byTool.set(tool,new Map());
     const times=byTool.get(tool);
-    if(!times.has(minute))times.set(minute,{n:0,browser});
+    if(!times.has(minute))times.set(minute,{n:0,browser,networks:new Set()});
     const row=times.get(minute);
     row.n+=views;
     if(row.browser!==browser)row.browser=null;
+    // Hourly reports have one ASN per row. Sealing a date first groups
+    // the same rows by minute. Zero is the unknown network sentinel.
+    for(const id of networks?JSON.parse(networks):[asn])
+      if(id>0&&row.networks.size<4)row.networks.add(id);
   }
   for(const {tool,views} of tools){
     const times=byTool.get(tool);
@@ -3811,12 +3815,18 @@ function reviewWindows(detail,inputs,tools){
     for(const [minute,row] of times){
       if(!row.browser)continue;
       let n=0,p=0;
+      const distinct=new Set();
       for(let m=minute;m<minute+3;m++){
         const r=times.get(m);
         if(r&&r.browser!==row.browser)break;
         n+=r?.n??0;
         p+=presses.get(tool)?.[m]??0;
-        if(r&&n>=8&&(p===0||p===n))for(let k=minute;k<=m;k++)skip.add(k);
+        if(!r)continue;
+        for(const id of r.networks)distinct.add(id);
+        const uniform=n>=8&&(p===0||p===n);
+        const near=n>=16&&(p===1||p===n-1)&&distinct.size>=4&&
+          row.browser!=='Unknown'&&row.browser!=='Other';
+        if(uniform||near)for(let k=minute;k<=m;k++)skip.add(k);
       }
     }
     const held=Array.from(skip).reduce((n,m)=>n+(times.get(m)?.n??0),0);
@@ -4807,7 +4817,7 @@ function reviewMaintenance(db,minute){
 // Combine browser families within a minute before applying the existing rule.
 async function reviewInterval(db,start,end){
   const [detail,press]=await db.batch([
-    db.prepare(`SELECT minute,tool,SUM(views) views,CASE WHEN min(browser)=max(browser)
+    db.prepare(`SELECT minute,tool,SUM(views) views,json_group_array(DISTINCT asn) networks,CASE WHEN min(browser)=max(browser)
       THEN min(browser) END browser,'clear' reason,'navigate' nav FROM detail_minutes
       WHERE minute>=? AND minute<? AND reason='clear' AND nav IN ('navigate','history')
       AND tool!='site' GROUP BY minute,tool`).bind(start,end),
@@ -5012,7 +5022,7 @@ async function saveRankings(db,minute){
     const full=await reduceReview(db,start,midnight,start-4,midnight+2);
     const first=await reduceReview(db,start,midnight,start,midnight+2);
     await db.prepare('INSERT OR IGNORE INTO review_days VALUES(?,?)')
-      .bind(minuteDate(midnight-1),JSON.stringify({full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
+      .bind(minuteDate(midnight-1),JSON.stringify({rule:'revised',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
   }
   // A provisional sample survives a missed midnight job. The closing run
   // replaces it, never vice versa. No admin session is required.
@@ -5254,6 +5264,245 @@ async function archivedTraffic(db,url) {
   return {body:{...state,items,next:rows.length>50?items.at(-1).id:null}};
 }
 
+// Daily, private site-wide estimates. Never add tool estimates or daily
+// estimates. A tool-specific offset obscures overlap in the sparse minute
+// counters. Only this UTC date's aggregate positions are aligned in memory.
+const growthSchema=`CREATE TABLE IF NOT EXISTS growth_history(
+  day TEXT PRIMARY KEY, summary TEXT NOT NULL) WITHOUT ROWID`;
+const growthPurpose=secret=>'daily-action-growth-v1|'+secret;
+async function growthMark(secret,addr,minute,tool) {
+  const day=Math.floor(minute/minutesPerDay),key=await cohortKey(growthPurpose(secret));
+  const [bin,offset]=await Promise.all([cohortBin(key,'action|'+day+'|'+addr),offsetFor(key,day,tool)]);
+  const bit=(bin+offset)&65535,word='b'+(bit>>>5);
+  return {word,path:'$.growth.'+word,mask:2**(bit%32)};
+}
+
+async function growthReach(db,start,end,secret,skips,keptActions) {
+  if(!secret||keptActions==null)return null;
+  if(!keptActions)return 0;
+  const {results}=await db.prepare(`SELECT minute,tool,measured,json_extract(a,'$.growth') marks
+    FROM action_reach_minutes WHERE minute>=? AND minute<? AND measured>0`).bind(start,end).all();
+  const maps=new Map();
+  let measured=0;
+  for(const {minute,tool,measured:n,marks} of results){
+    if(reachExcluded.has(tool)||skips.get(tool)?.skip.has(minute))continue;
+    const bits=marks&&JSON.parse(marks);
+    if(bits?.n!==n)return null;
+    if(!maps.has(tool))maps.set(tool,{spots:new Set(),measured:0,covered:0});
+    const row=maps.get(tool);
+    row.measured+=n;row.covered+=n;measured+=n;
+    for(const [word,mask] of Object.entries(bits)){
+      if(!word.startsWith('b'))continue;
+      const base=Number(word.slice(1))*32;
+      for(let i=0;i<32;i++)if(Number(mask)&(1<<i))row.spots.add(base+i);
+    }
+  }
+  if(measured!==keptActions)return null;
+  const tools=Array.from(maps,([tool,row])=>({tool,views:row.measured}));
+  const summary=await breadthSummary(maps,tools,Math.floor(start/minutesPerDay),growthPurpose(secret));
+  if(!summary?.total||summary.measured!==keptActions)return null;
+  return Math.min(measured,Math.round(-65536*Math.log1p(-summary.total/65536)));
+}
+
+// Review the same UTC minutes as the ranking job, including boundary context
+// from either side of midnight. Ignore the context in the day's actual totals.
+async function growthDay(db,day,minute,secret,began,sealed){
+  const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
+  const current=day===minuteDate(minute);
+  const [views,actions]=await db.batch([
+    db.prepare(`SELECT tool,sum(total) views FROM traffic_open_days
+      WHERE day=? AND total>0 AND tool!='site' GROUP BY tool`).bind(day),
+    ...(began.action==null?[]:[db.prepare('SELECT tool,opens,measured FROM action_days WHERE day=?').bind(day)])
+  ]);
+  const tools=views.results.filter(r=>!reachExcluded.has(r.tool));
+  const activity=actions?.results.filter(r=>!reachExcluded.has(r.tool))??[];
+  const opens=tools.reduce((n,r)=>n+r.views,0);
+  let reviewed=toolMap(sealed?.full),skips=null;
+  // Historical totals take precedence, even on dates where a new rule
+  // could classify the same burst differently. No synthetic daily points
+  // from overlapping 48-hour or seven-day ranking summaries.
+  if(!sealed||sealed.rule==='revised'&&start>=minute-retentionMinutes){
+    const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
+    skips=interval.review;
+    if(!sealed){
+      reviewed=new Map();
+      for(const {minute:at,views,tool} of interval.rows){
+        if(at<start||at>=end||!skips.has(tool))continue;
+        if(!reviewed.has(tool))reviewed.set(tool,{kept:0,held:0,removed:0,a:{}});
+        reviewed.get(tool)[skips.get(tool).skip.has(at)?'held':'kept']+=views;
+      }
+      const {results}=activity.length?await db.prepare(`SELECT tool,minute,measured FROM action_reach_minutes
+        WHERE minute>=? AND minute<? AND measured>0`).bind(start,end).all():{results:[]};
+      for(const row of results){
+        if(!reviewed.has(row.tool))reviewed.set(row.tool,{kept:0,held:0,removed:0,a:{}});
+        const r=reviewed.get(row.tool);
+        if(skips.get(row.tool)?.skip.has(row.minute))r.removed+=row.measured;
+        else r.a.n=(r.a.n||0)+row.measured;
+      }
+    }
+  }
+  const complete=tools.every(({tool,views})=>{
+    const r=reviewed.get(tool);
+    return r&&r.held+r.kept===views;
+  });
+  const held=complete?tools.reduce((n,r)=>n+reviewed.get(r.tool).held,0):null;
+  const partial=!complete||began.open==null||began.open>start||(!current&&!sealed);
+  const measured=began.action!=null&&began.action<end&&activity.length>0;
+  const actionOpens=measured?activity.reduce((n,r)=>n+r.opens,0):null;
+  const actionSignals=measured?activity.reduce((n,r)=>n+r.measured,0):null;
+  let keptActions=null,actionTools=null,actionIps=null;
+  if(measured&&complete&&activity.every(({tool,measured})=>{
+    const r=reviewed.get(tool);
+    return ((r?.a.n||0)+(r?.removed||0))===measured;
+  })){
+    const counts=activity.map(({tool})=>reviewed.get(tool)?.a.n||0);
+    keptActions=counts.reduce((n,v)=>n+v,0);
+    actionTools=counts.filter(n=>n>0).length;
+    if(skips)actionIps=await growthReach(db,start,end,secret,skips,keptActions);
+  }
+  return {day,current,rule:sealed&&!sealed.rule?'original':'revised',
+    partial,opens,held,kept:complete?opens-held:null,actionOpens,actionSignals,
+    actionPartial:partial||!measured||began.action>start||actionOpens!==opens||keptActions==null,
+    keptActions,actionTools,actionIps};
+}
+
+async function growthHistory(db,minute,secret,from,through,archive){
+  const [starts,pending,saved]= (await db.batch([
+    db.prepare(growthSchema),db.prepare(reviewDaySchema),
+    db.prepare('CREATE TABLE IF NOT EXISTS open_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
+    db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
+      (SELECT min(first_minute) FROM action_reach_start) AS action`),
+    db.prepare(`SELECT day,counts FROM review_days r WHERE day BETWEEN ? AND ?
+      AND NOT EXISTS (SELECT 1 FROM growth_history g WHERE g.day=r.day) ORDER BY day`).bind(from,through),
+    ...(archive?[]:[db.prepare('SELECT summary FROM growth_history WHERE day BETWEEN ? AND ? ORDER BY day').bind(from,through)])
+  ])).slice(4);
+  const began=starts.results[0];
+  const rows=archive?[]:saved.results.map(r=>JSON.parse(r.summary));
+  if(began.open==null)return rows;
+  const writes=[];
+  for(const {day,counts} of pending.results){
+    if(day<minuteDate(began.open)||day>=minuteDate(minute))continue;
+    const row=await growthDay(db,day,minute,secret,began,JSON.parse(counts));
+    if(archive)writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(row)));
+    else rows.push(row);
+  }
+  if(archive){
+    if(writes.length)await db.batch(writes);
+    return;
+  }
+  // Never persist a running day or a provisional estimate before the
+  // quarter-hour job has sealed yesterday. Older missing reviews stay gaps.
+  for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
+    if(day>=from&&day<=through&&day>=minuteDate(began.open)&&!rows.some(r=>r.day===day))
+      rows.push(await growthDay(db,day,minute,secret,began,null));
+  }
+  return rows.sort((a,b)=>a.day.localeCompare(b.day));
+}
+async function saveGrowth(db,minute,secret){
+  return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),true);
+}
+async function growthReport(db,url,now,secret){
+  const p=url.searchParams,through=p.get('through')??dayOf(now),length=p.get('days')??'30';
+  if([...p].length!==Number(p.has('through'))+Number(p.has('days'))||
+    !/^[1-9]\d{0,2}$/.test(length)||Number(length)>365||
+    !/^\d{4}-\d{2}-\d{2}$/.test(through)||!Number.isFinite(Date.parse(through))||
+    dayOf(new Date(through))!==through||through>dayOf(now)||through<'2026-01-01')
+    return errorResponse(400,'Choose 1 to 365 days and a valid UTC end date.');
+  const days=Number(length),from=dayOf(new Date(Date.parse(through)-(days-1)*dayMs));
+  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,false);
+  return {body:{from,through,days,rows}};
+}
+
+// Fixed, site-wide source groups. Never persist referring hosts, paths, search
+// terms, tool IDs, address buckets or individual arrivals in this report.
+const searchSources=new Map([
+  ['google',['google.com','google.ca']],['googleOther',['google.com','google.ca']],
+  ['duckduckgo',['duckduckgo.com']],['bing',['bing.com']]
+]);
+const searchDailySchema=`CREATE TABLE IF NOT EXISTS search_referral_days (
+  day TEXT NOT NULL, source TEXT NOT NULL, total INTEGER NOT NULL,
+  opens INTEGER NOT NULL, actions INTEGER NOT NULL,
+  PRIMARY KEY(day,source)) WITHOUT ROWID`;
+const searchCalendar=new Intl.DateTimeFormat('en-CA',{
+  timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'
+});
+function searchDay(now){
+  const parts=Object.fromEntries(searchCalendar.formatToParts(now).map(({type,value})=>[type,value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+}
+// Every eligible landing in a source group on one Pacific date gets the
+// SAME code. No user IDs, individual times, cookies or per-visit lookup.
+// The standard 30-minute observer returns that code on its first action.
+async function sourceGroupCode(secret,day,source){
+  const group=day+'|'+source;
+  const signed=await crypto.subtle.sign('HMAC',await cohortKey(secret),encoder.encode('search-day-v1|'+group));
+  return group+'|'+Array.from(new Uint8Array(signed,0,12),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function searchArrival(db,input,now,secret,clear,nav,actionReady){
+  const source=input.searchSource;
+  if(!searchSources.get(source)?.includes(input.via) || nav==='history'||nav==='reload')return;
+  const day=searchDay(now),opened=Number(isOpen(clear,nav));
+  await db.batch([db.prepare(searchDailySchema),db.prepare(
+    `INSERT INTO search_referral_days(day,source,total,opens,actions) VALUES(?,?,1,?,0)
+      ON CONFLICT(day,source) DO UPDATE SET total=total+1,opens=opens+excluded.opens`)
+    .bind(day,source,opened)]);
+  if(opened&&actionReady)return sourceGroupCode(secret,day,source);
+}
+async function recordReferralAction(db,input,now,secret){
+  if(typeof input.referral!=='string'||input.referral.length>60||input.nav!=='navigate'||!secret)return;
+  const [day,source]=input.referral.split('|');
+  if(!searchSources.has(source) || (day!==searchDay(now) && day!==searchDay(new Date(now.getTime()-30*minuteMs))))return;
+  if(input.referral!==await sourceGroupCode(secret,day,source))return;
+  // Never create an action-only row. As with the other aggregate counts,
+  // the client supplies the one-shot signal. Counts cannot identify people.
+  await db.prepare(`UPDATE search_referral_days SET actions=actions+1
+    WHERE day=? AND source=? AND actions<opens`).bind(day,source).run();
+}
+async function searchReferralReport(db,url,now){
+  const params=url.searchParams,today=searchDay(now),through=params.get('through')??today;
+  const n=params.get('days')??'30',days=Number(n);
+  if([...params].length!==Number(params.has('days'))+Number(params.has('through')) ||
+     !/^[1-9]\d{0,2}$/.test(n)||days>365||!/^\d{4}-\d\d-\d\d$/.test(through)||
+     !Number.isFinite(Date.parse(through))||dayOf(new Date(through))!==through||
+     through>today||through<'2026-01-01')return errorResponse(400,'Choose 1–365 days and a valid Pacific end date.');
+  const from=dayOf(new Date(Date.parse(through)-(days-1)*dayMs));
+  const result=await db.batch([db.prepare(searchDailySchema),db.prepare(referralSchema),db.prepare(recordingSchema),
+    db.prepare('SELECT min(day) began FROM search_referral_days'),
+    db.prepare('SELECT day,source,total,opens,actions FROM search_referral_days WHERE day BETWEEN ? AND ?').bind(from,through),
+    db.prepare(`SELECT day,site,SUM(total) n FROM source_days
+      WHERE day BETWEEN ? AND ? AND total>=3 AND site IN ('google.ca','google.com','duckduckgo.com','bing.com')
+      GROUP BY day,site ORDER BY day`).bind(from,through),
+    db.prepare(`SELECT day FROM recording_health WHERE stage='Referrers' AND failures>0
+      AND day BETWEEN ? AND date(?, '+1 day')`).bind(from,through)
+  ]);
+  const began=result[3].results[0]?.began??null;
+  const failures=new Set(result[6].results.map(r=>r.day));
+  const rows=Array.from({length:days},(_,i)=>{
+    const day=dayOf(new Date(Date.parse(from)+i*dayMs)),covered=began&&day>=began;
+    // UTC write diagnostics overlap two Pacific dates. Mark both conservatively.
+    const next=dayOf(new Date(Date.parse(day)+dayMs));
+    const partial=!covered||day===began||day===today||failures.has(day)||failures.has(next)
+      ||day>=searchDay(new Date(now.getTime()-30*minuteMs));
+    return {day,current:day===today,partial,...Object.fromEntries(
+      Array.from(searchSources.keys(),k=>[k,covered?{total:0,opens:0,actions:0}:null]))};
+  });
+  for(const {day,source,total,opens,actions} of result[4].results){
+    if(!searchSources.has(source))continue;
+    rows[(Date.parse(day)-Date.parse(from))/dayMs][source]={total,opens,actions};
+  }
+  // Domain totals are UTC and can include non-search services. They can't
+  // be moved to a Pacific day or used to invent missing past conversions.
+  const legacy=new Map();
+  for(const {day,site,n} of result[5].results){
+    const key=site==='bing.com'?'bing':site==='duckduckgo.com'?'duckduckgo':'google';
+    if(!legacy.has(day))legacy.set(day,{day,google:null,duckduckgo:null,bing:null});
+    const row=legacy.get(day);
+    row[key]=(row[key]??0)+n;
+  }
+  return {body:{from,through,days,began,rows,legacy:Array.from(legacy.values())}};
+}
+
 // These events never enter countEvent, reach, referral or pageview tables.
 // Keep the city vocabulary lazy on the gateway's other request paths.
 let oldWebCities;
@@ -5313,7 +5562,7 @@ async function oldWebReport(db,url,now){
 
 // Published definitions only. Keep the allowlist identical to the client.
 const activityTools = /** @type {Record<string,{title:string,features:Record<string,{label:string,choices?:Record<string,string>,finishes?:string}>}>} */ ({"businessbench":{"title":"Business Bench","features":{"industry-search":{"label":"Industry search used"},"industry":{"label":"Industry sector chosen","choices":{"agriculture":"Agriculture, forestry and fishing","mining":"Mining, oil and gas","utilities":"Utilities","construction":"Construction","manufacturing":"Manufacturing","wholesale":"Wholesale trade","retail":"Retail trade","transport":"Transportation and storage","information":"Information and cultural industries","finance":"Finance and insurance","property":"Real estate and leasing","professional":"Professional and technical services","management":"Management of companies","support":"Administrative and waste services","education":"Education","health":"Health and social assistance","arts":"Arts and recreation","hospitality":"Accommodation and food services","services":"Other services"}},"region":{"label":"Benchmark region chosen","choices":{"ca":"Canada","nl":"Newfoundland and Labrador","pe":"Prince Edward Island","ns":"Nova Scotia","nb":"New Brunswick","atlantic":"Atlantic Canada","qc":"Quebec","on":"Ontario","mb":"Manitoba","sk":"Saskatchewan","ab":"Alberta","prairies":"Prairies","bc":"British Columbia","yt":"Yukon","territories":"Territories combined"}},"compare":{"label":"Two-industry comparison adjusted"},"margin-demo":{"label":"Example margin calculation tried"},"margin-start":{"label":"Margin calculation started"},"margin-done":{"label":"Margin result displayed","finishes":"margin-start"},"scenario":{"label":"Sales or costs scenario adjusted"},"lease-start":{"label":"Lease test started"},"lease-done":{"label":"Lease estimate displayed","finishes":"lease-start"},"lease-unit":{"label":"Rent period chosen","choices":{"month":"Monthly","year":"Annual"}},"rent":{"label":"Rent increase scenario adjusted"},"puzzle-start":{"label":"Profit puzzle started"},"puzzle-done":{"label":"Profit puzzle solution revealed","finishes":"puzzle-start"},"print":{"label":"Print profile requested"}}},"importtrail":{"title":"Import Trail","features":{"catalog-search":{"label":"Catalogue search submitted"},"catalog-example":{"label":"Catalogue example tried"},"sector":{"label":"Product category chosen","choices":{"animals":"Animals and seafood","chemicals":"Chemicals and personal care","clothing":"Clothing","electronics":"Electronics","food":"Food and drink","glass":"Glass, stone and jewellery","household":"Household","leather":"Leather and bags","machinery":"Machinery and computers","metals":"Metals and tools","minerals":"Minerals and fuels","optics":"Optics, instruments and clocks","other":"Other goods","plants":"Plants and crops","plastics":"Plastics and rubber","recreation":"Recreation","textiles":"Textiles","transport":"Transport","wood":"Wood, paper and print"}},"year":{"label":"Trade year chosen","choices":{"y2022":"2022","y2023":"2023","y2024":"2024","y2025":"2025"}},"origin":{"label":"Trade origin chosen","choices":{"us":"United States","cn":"China","mx":"Mexico","jp":"Japan","de":"Germany","gb":"United Kingdom","fr":"France","it":"Italy","br":"Brazil","in":"India","kr":"South Korea","vn":"Vietnam","tw":"Taiwan","nl":"Netherlands","es":"Spain","ch":"Switzerland","co":"Colombia","cl":"Chile","pe":"Peru","au":"Australia","th":"Thailand","id":"Indonesia","ph":"Philippines","cr":"Costa Rica","ke":"Kenya","et":"Ethiopia","other":"Other origins"}},"aisle":{"label":"Grocery comparison chosen","choices":{"apples":"Apples","strawberries":"Strawberries","tomatoes":"Tomatoes","pineapples":"Pineapples"}},"results":{"label":"Result type chosen","choices":{"lists":"Importer lists","values":"Values only","all":"All results"}},"preview":{"label":"Trade preview requested"},"firm-filter":{"label":"Importer list filtered"},"compare-start":{"label":"Importer comparison explored"},"compare-group":{"label":"Importer group selected","finishes":"compare-start","choices":{"both":"Both years","earlier":"Earlier year only","later":"Later year only"}},"shares":{"label":"Origin Shares settings changed"},"units":{"label":"Origin Shares measure chosen","choices":{"share":"Share of value","cad":"Canadian dollars"}},"export":{"label":"Export requested","choices":{"results":"Search results","comparison":"Year comparison","list":"Importer list","shares":"Origin Shares"}}}},"gamblingregulatorwatch":{"title":"Gambling Regulator Watch","features":{"directory":{"label":"Alberta site directory explored"},"operator":{"label":"Operator directory searched"},"quick":{"label":"Quick lookup submitted"},"preview":{"label":"Operator preview requested"},"records":{"label":"Operator record type chosen","choices":{"licences":"Register entries","actions":"Published actions","repeat":"Repeat cases","foreign":"Cross-border matches","all":"All records"}},"website-start":{"label":"Website check started"},"website-done":{"label":"Website check returned a report","finishes":"website-start"},"example":{"label":"Sample lookup tried"},"regulator":{"label":"Regulator chosen","choices":{"aglc":"Alberta","agco":"Ontario","tobique":"Tobique","kahnawake":"Kahnaw\u00e0:ke","mgcb":"Michigan","ngc":"Nevada","njccc":"New Jersey","ksa":"Netherlands","ukgc":"Great Britain","mga":"Malta","acma":"Australia","cga":"Cura\u00e7ao"}},"compare":{"label":"Regulator comparison adjusted"},"grouping":{"label":"Site grouping chosen","choices":{"operator":"Group by operator name","site":"Count sites"}},"actions":{"label":"Enforcement records filtered"},"detail":{"label":"Enforcement record expanded"},"fees":{"label":"Licence fees link followed"},"fee-start":{"label":"Fee calculation started"},"fee-done":{"label":"Fee estimate displayed","finishes":"fee-start"},"export":{"label":"CSV requested","choices":{"operators":"Operators","actions":"Published actions"}}}},"robotwatch":{"title":"Robot Watch","features":{"filters":{"label":"Public case list filtered or sorted"},"crawler-filters":{"label":"Crawler directory or traffic filtered"},"case":{"label":"Public case selected"},"replay":{"label":"Public replay started","choices":{"drawer-dec24":"Data Drawer \u00b7 Dec 24, 2026","planets-dec24":"Planet Papers \u00b7 Dec 24, 2026","cancon-dec22":"CanCon Atlas \u00b7 Dec 22, 2026","business-dec22":"Business Bench \u00b7 Dec 22, 2026","planets-dec22":"Planet Papers \u00b7 Dec 22, 2026","other":"Other published bursts"}},"replay-finished":{"label":"Full replay finished","finishes":"replay"},"compare":{"label":"Case comparison shown"},"quiz":{"label":"Bot quiz started"},"quiz-finished":{"label":"Last quiz question answered","finishes":"quiz"},"pattern":{"label":"Crawler pattern selected","choices":{"boundary":"Provincial border","sitemap":"Sitemap preference","rhythm":"Regular checks","split":"Different routes","continuous":"Nearly continuous","pauses":"Similar pauses","render":"Pages and files"}},"experiments":{"label":"Experiment filters changed"},"export":{"label":"CSV requested","choices":{"daily":"Daily totals","requests":"Requests by name"}}}},"domainalmanac":{"title":"Domain Market Almanac","features":{"comparison":{"label":"Extension comparison started"},"comparison-ready":{"label":"Valid comparison submitted","finishes":"comparison"},"extension":{"label":"New extensions in submitted results","choices":{"ca":".ca","com":".com","org":".org","net":".net","ai":".ai","io":".io","de":".de","co":".co","info":".info","co-uk":".co.uk","cc":".cc","top":".top","xyz":".xyz","us":".us","tv":".tv","me":".me","eu":".eu","com-au":".com.au","to":".to","es":".es","biz":".biz","fr":".fr","mobi":".mobi","nl":".nl","at":".at","cn":".cn","ch":".ch","it":".it","app":".app","club":".club","in":".in","ly":".ly","vip":".vip","dev":".dev","tech":".tech","games":".games","lol":".lol","other":"Other listed extensions"}},"period":{"label":"Sales period selected","choices":{"week":"Past week","month":"Past month","quarter":"Past 3 months","year":"Past year","two-years":"Past 2 years","three-years":"Past 3 years","five-years":"Past 5 years","all":"All recorded sales","retail":"All-time retail","wholesale":"All-time wholesale"}},"measure":{"label":"Sales measure selected","choices":{"sales":"Sales count","total":"Total USD","average":"Average USD","highest":"Highest USD"}},"example":{"label":"Preset comparison selected"},"keyword":{"label":"Retail keyword lookup submitted"},"outlier":{"label":"Highest-sale calculation expanded"},"export":{"label":"Sales CSV requested"}}},"sharewareshelf":{"title":"Shareware Shelf","features":{"filters":{"label":"Shelf or archive folder filtered"},"estimate":{"label":"File transfer estimate adjusted"},"modem":{"label":"Connection speed selected","choices":{"kb14":"14.4 kbps","kb28":"28.8 kbps","kb33":"33.6 kbps","kb53":"53.2 kbps","kb56":"56 kbps","kb128":"128 kbps","kb1500":"1,500 kbps"}},"queue-preset":{"label":"Queue preset loaded","choices":{"pc":"2000s PC setup","im":"Instant messaging"}},"queue-add":{"label":"File added manually to queue"},"budget":{"label":"Call time exercise started"},"budget-results":{"label":"Timed results opened","finishes":"budget","choices":{"fit":"Within limit","long":"Over limit"}},"floppy":{"label":"Floppy disk exercise used","choices":{"fits":"Fits on disk","over":"Oversized files","packages":"Compare packages","edge":"Near the disk limit"}},"marathon":{"label":"Whole shelf estimate explored"},"item":{"label":"Software item opened","choices":{"browse":"From results","random":"Surprise me"}},"export":{"label":"Timed results CSV requested"}}}});
-const activityFields=new Set(['type','tool','nav','automated','used','marks']);
+const activityFields=new Set(['type','tool','nav','automated','used','marks','referral']);
 const markFields=new Set(['id','first','choice']);
 const knownActivity=tool=>typeof tool==='string' && Object.hasOwn(activityTools,tool);
 
@@ -5358,7 +5607,10 @@ async function recordActivity(db,request,input,now,secret){
   // An unavailable reach estimate must not break the daily feature totals.
   if(used && secret && !reachExcluded.has(tool)){
     const addr=request.headers.get('CF-Connecting-IP');
-    if(addr)await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+    if(addr) {
+      await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+      if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
+    }
   }
   return {status:204};
 }
@@ -5423,9 +5675,8 @@ async function toolActivityReport(db,url,now){
   return {body:{days,from,through,availableFrom:coverage.results[0].began,tools,questions:await questionReport(db,from,through).catch(()=>null)}};
 }
 
-// The recent ranking uses a separate purpose and only tool-local marks.
-// Keep coverage in the same sparse minute row, independent of pageviews.
-// No cross-tool map or per-address rows are needed for this question.
+// The ranking still uses only tool-local words. A separate daily aggregate
+// for the overall growth chart expires with these same minute rows.
 function actionMaintenance(db,minute) {
   return [
     db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
@@ -5514,18 +5765,24 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
   } else {
     batch.push(await weekUpdate(db,now,tool,secret,addr,batch));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
-    const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?)');
+    // Add a daily sketch to the same atomic write. Never prevent a regular
+    // tool action from being recorded if its optional coverage is unavailable.
+    const growth=await growthMark(secret,addr,minute,tool).catch(()=>null);
+    const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?'+
+      (col==='a'&&growth?",'$.growth.n',coalesce(json_extract(a,'$.growth.n'),0)+1,?,coalesce(json_extract(a,?),0) | ?":"")+')');
+    const args=bits.flatMap(([word,value])=>['$.'+word,'$.'+word,value]);
+    if(growth)args.splice(3,0,growth.path,growth.path,growth.mask);
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)
       ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,${updates.join(',')}`)
-      .bind(minute,tool,...bits.map(([word,value])=>JSON.stringify({[word]:value})),
-        ...bits.flatMap(([word,value])=>['$.'+word,'$.'+word,value])));
+      .bind(minute,tool,...bits.map(([word,value],i)=>JSON.stringify({
+        [word]:value,...(i===0&&growth?{growth:{n:1,[growth.word]:growth.mask}}:{})})),...args));
   }
   await db.batch(batch);
 }
 
 async function recordToolAction(db,request,input,now,secret) {
   const {tool,nav,automated}=input;
-  if(!onlyKeys(input,['type','tool','nav','automated']) || !known.has(tool) ||
+  if(!onlyKeys(input,['type','tool','nav','automated','referral']) || !known.has(tool) ||
       knownActivity(tool) || reachExcluded.has(tool) || (automated!==undefined && typeof automated!=='boolean'))
     return errorResponse(400,'Unknown tool action.');
   const addr=request.headers.get('CF-Connecting-IP');
@@ -5533,6 +5790,7 @@ async function recordToolAction(db,request,input,now,secret) {
     return {status:204};
   if(!await allowed(db,request,now,'tool-action'))return errorResponse(429,'Please try again later.');
   await saveActionReach(db,now,tool,secret,addr);
+  if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
   return {status:204};
 }
 
@@ -5557,6 +5815,7 @@ async function readActionReach(db,start,end,minute,review=new Map()) {
       compare.actions.measured+=measured;
     }
     if(measured)for(const [word,mask] of Object.entries(JSON.parse(bits))) {
+      if(!word.startsWith('w'))continue;
       const index=Number(word.slice(1));
       row.words[index]|=mask;
       if(kept)compare.actions.words[index]|=mask;
@@ -6390,7 +6649,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -6439,6 +6698,8 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
+    if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
+    if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
@@ -6477,6 +6738,7 @@ async function handle(request,env,ctx) {
     await db.prepare("INSERT INTO reports(id,tool,category,description,created,status) VALUES(?,?,?,?,?,'open')").bind(id,row.tool,row.category,row.description,now.toISOString()).run();
     return {status:201,body:{ok:true,id}};
   }
+  let referral;
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
     const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
@@ -6495,9 +6757,14 @@ async function handle(request,env,ctx) {
     // Do not replay a counted pageview when an independent estimate fails.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
       work.push(track('Tool activity',saveActivity(db,now,row.tool,[['open','','']])));
-    if(addr && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
-        (knownActivity(row.tool)?input.activity===true:input.actions===true))
-      work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
+    const actionReady=Boolean(addr) && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
+      (knownActivity(row.tool)?input.activity===true:input.actions===true);
+    if(actionReady)work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
+    if(input.searchSource!==undefined){
+      // The original count has committed. A failed optional report must
+      // never cause the browser to count a pageview twice.
+      referral=await track('Referrers',searchArrival(db,input,now,secret,clear,nav,actionReady));
+    }
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(track('Automation',recordAutomation(db,now,addr,secret,detection.signal,detection)),
         track('Audience',recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access')));
@@ -6517,7 +6784,7 @@ async function handle(request,env,ctx) {
     if (ctx?.waitUntil) ctx.waitUntil(work);
     else await work;
   }
-  return {status:204};
+  return referral?{status:204,headers:{'X-CoolCode-Referral':referral}}:{status:204};
 }
 
 export default {
@@ -6533,6 +6800,7 @@ export default {
       if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
       await saveRankings(db,minute);
     });
+    const growth=ranked&&await run('Ranking archive',()=>saveGrowth(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
@@ -6541,7 +6809,7 @@ export default {
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);
-    if(!archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    if(!growth || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
@@ -6572,7 +6840,7 @@ export default {
         headers['Access-Control-Allow-Methods']='GET, POST, PATCH, DELETE, OPTIONS';
       }
       headers['Access-Control-Max-Age']='600';
-      headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At';
+      headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
     }
     let result;
     try { result=await handle(request,env,ctx); }

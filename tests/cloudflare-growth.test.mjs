@@ -1,0 +1,164 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {upgradeTraffic} from './traffic-schema.mjs';
+
+const source=readFileSync(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
+const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
+const origin='https://coolcode.ca',owner={Authorization:'Bearer local-fixture'};
+const day=86400000,minute=60000;
+function setup(t){
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-27T00:00:00Z')});
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id:911357}));
+  const sql=new DatabaseSync(':memory:');
+  t.after(()=>sql.close());
+  sql.exec(`CREATE TABLE counts(day TEXT,tool TEXT,experiment TEXT,variant TEXT,type TEXT,total INTEGER,
+    PRIMARY KEY(day,tool,experiment,variant,type));
+    CREATE TABLE reports(status TEXT);
+    CREATE TABLE salts(day TEXT PRIMARY KEY,secret TEXT);
+    INSERT INTO salts VALUES('2026-12-27','fixture');
+    CREATE TABLE limits(bucket INTEGER,kind TEXT,client TEXT,hits INTEGER,expiry INTEGER,PRIMARY KEY(bucket,kind,client));`);
+  upgradeTraffic(sql);
+  const db={
+    prepare(query){
+      return {args:[],bind(...values){this.args=values;return this;},
+        run(){return {results:sql.prepare(query).all(...this.args)};},
+        async all(){return this.run();},
+        async first(field){const row=sql.prepare(query).get(...this.args);return field?row?.[field]:row;}};
+    },async batch(q){return q.map(s=>s.run());}
+  };
+  const env={DB:db,TOOL_REACH_KEY:'fixture-key'};
+  const send=async(tool,num,type='pageview',props={})=>{
+    const req=new Request(origin+'/event',{method:'POST',headers:{Origin:origin,'User-Agent':'Mozilla/5.0 Chrome/127.0',
+      'CF-Connecting-IP':'192.0.2.'+num},body:JSON.stringify({
+        tool,type,nav:'navigate',...(type==='pageview'?{actions:true}:{}),...props})});
+    const work=[];
+    const result=await worker.fetch(req,env,{waitUntil(p){work.push(p)}});
+    await Promise.all(work);
+    assert.equal(result.status,204);
+  };
+  const read=(query='days=7',headers=owner)=>worker.fetch(new Request(origin+'/admin/growth?'+query,{headers}),env);
+  const rows=async query=>{
+    const response=await read(query);
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('cache-control'),'no-store');
+    return (await response.json()).rows;
+  };
+  return {sql,send,read,rows,tick:()=>worker.scheduled({cron:'*/15 * * * *'},env)};
+}
+
+test('growth history is private, bounded, date-paged and empty until observation',async t=>{
+  const {read,rows}=setup(t);
+  assert.equal((await read('days=7',{})).status,401);
+  for(const query of ['days=0','days=366','days=1&days=2','days=5&traffic=all','through=2026-12-28',
+    'through=2026-02-30','through=2026-12-27&through=2026-12-27'])assert.equal((await read(query)).status,400);
+  assert.deepEqual(await rows('days=365'),[]);
+});
+
+test('daily action reach merges across tools outside the burst, then only scalar counts survive',async t=>{
+  const {sql,send,rows,tick}=setup(t);
+  for(const [tool,num] of [['namewaves',1],['namewaves',2],['atip',2],['atip',2]]){
+    await send(tool,num);
+    await send(tool,num,'tool-action');
+  }
+  // Same network address can be both inside and outside a flagged burst.
+  t.mock.timers.tick(6*minute);
+  for(let i=1;i<=8;i++){
+    await send('namewaves',i);
+    await send('namewaves',i,'tool-action');
+  }
+  await send('namewaves',9,'pageview',{automated:true});
+  await send('namewaves',10,'pageview',{nav:'reload'});
+  const expected={day:'2026-12-27',current:true,rule:'revised',partial:false,opens:12,held:8,kept:4,
+    actionOpens:12,actionSignals:12,actionPartial:false,keptActions:4,actionTools:2,actionIps:2};
+  assert.deepEqual(await rows('days=1'),[expected]);
+  t.mock.timers.tick(day-6*minute);
+  await tick();
+  assert.equal((await rows('through=2026-12-27'))[0].partial,true);
+  assert.equal(sql.prepare('SELECT count(*) n FROM growth_history').get().n,0);
+  t.mock.timers.tick(15*minute);await tick();
+  const closed={...expected,current:false};
+  assert.deepEqual(await rows('through=2026-12-27'),[closed]);
+  await send('atip',2);
+  assert.equal((await rows('days=1'))[0].actionIps,0);
+  await send('atip',2,'tool-action');
+  assert.equal((await rows('days=1'))[0].actionIps,1);
+  t.mock.timers.tick(9*day);await tick();
+  assert.equal(sql.prepare('SELECT count(*) n FROM action_reach_minutes').get().n,0);
+  assert.equal(sql.prepare("SELECT count(*) n FROM review_days WHERE day='2026-12-27'").get().n,0);
+  assert.deepEqual(await rows('through=2026-12-27'),[closed]);
+  assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM growth_history').all()),/192\.0\.2|fixture|namewaves|atip|bits|marks|browser|asn/);
+});
+
+test('earlier sealed totals keep their rule and do not invent daily site-wide IP estimates',async t=>{
+  const {sql,send,rows,tick}=setup(t);
+  await send('namewaves',1);await send('namewaves',1,'tool-action');
+  await send('atip',2,'pageview',{actions:false});
+  sql.exec("UPDATE action_reach_minutes SET a=json_remove(a,'$.growth')");
+  const [live]=await rows('days=1');
+  assert.equal(live.actionIps,null);
+  assert.equal(live.actionTools,1);
+  assert.equal(live.actionPartial,true);
+  t.mock.timers.tick(day+15*minute);await tick();
+  const original=sql.prepare("SELECT * FROM ranking_history").all();
+  // Simulate an older, sealed UTC date without a rule version.
+  sql.exec(`DELETE FROM growth_history;
+    UPDATE review_days SET counts=json_remove(counts,'$.rule') WHERE day='2026-12-27'`);
+  await tick();
+  const old=(await rows('through=2026-12-27'))[0];
+  assert.equal(old.rule,'original');
+  assert.equal(old.actionIps,null);
+  assert.equal(old.actionTools,1);
+  assert.equal(old.kept,2);
+  assert.deepEqual(sql.prepare("SELECT * FROM ranking_history").all(),original);
+  sql.exec("UPDATE review_days SET counts='{}'");
+  await tick();
+  assert.deepEqual(await rows('through=2026-12-27'),[old]);
+});
+
+test('gaps in diagnostics leave filtered opens intact without treating them as reviewed',async t=>{
+  const {sql,send,rows}=setup(t);
+  await send('atip',1);
+  sql.exec('DELETE FROM detail_minutes');
+  const [row]=await rows('days=1');
+  assert.equal(row.opens,1);
+  assert.equal(row.partial,true);
+  for(const field of ['held','kept','keptActions','actionIps','actionTools'])assert.equal(row[field],null);
+});
+
+test('a burst spanning midnight is evaluated together and counted in each UTC day only once',async t=>{
+  const {send,rows,tick}=setup(t);
+  t.mock.timers.tick(day-minute);
+  for(let group=0;group<2;group++){
+    for(let i=1;i<=4;i++){
+      await send('namewaves',i);
+      await send('namewaves',i,'tool-action');
+    }
+    t.mock.timers.tick(minute);
+  }
+  t.mock.timers.tick(14*minute);
+  await tick();
+  const result=await rows('days=2');
+  assert.deepEqual(result.map(r=>[r.day,r.current,r.opens,r.held,r.kept,r.actionSignals,r.keptActions,r.actionIps,r.actionTools]),
+    [['2026-12-27',false,4,4,0,4,0,0,0],['2026-12-28',true,4,4,0,4,0,0,0]]);
+  await send('namewaves',1);
+  await send('namewaves',1,'tool-action');
+  const today=(await rows('days=1'))[0];
+  assert.deepEqual([today.held,today.kept,today.actionIps,today.actionTools],[4,1,1,1]);
+});
+
+test('an unsupported open has no action coverage, and a later measured zero is distinct',async t=>{
+  const {send,rows}=setup(t);
+  await send('namewaves',1,'pageview',{actions:false});
+  const [waiting]=await rows('days=1');
+  assert.equal(waiting.actionPartial,true);
+  assert.equal(waiting.opens,1);
+  for(const field of ['actionSignals','actionOpens','keptActions','actionTools','actionIps'])assert.equal(waiting[field],null);
+  await send('namewaves',2);
+  const [observed]=await rows('days=1');
+  assert.equal(observed.actionPartial,true);
+  assert.equal(observed.actionOpens,1);
+  assert.equal(observed.opens,2);
+  for(const field of ['actionSignals','keptActions','actionTools','actionIps'])assert.equal(observed[field],0);
+});

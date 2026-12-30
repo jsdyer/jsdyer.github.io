@@ -96,6 +96,8 @@ function reportFinder(signal) {
   const toggle=document.getElementById('toggle-reports'),empty=document.getElementById('find-empty');
   const synonyms={
     '#statistics':'traffic visitors views opens activity ips stats feedback inbox spikes',
+    '#growth':'daily chart traffic burst trends meaningful actions action ips',
+    '#search-referrals':'referrer google duckduckgo bing reconciliation traffic clicks gsc',
     '#errors':'hourly worker requests failures log',
     '#integrity':'data visitor checks tests issues',
     '#outcomes':'tool checks updates workflows failures',

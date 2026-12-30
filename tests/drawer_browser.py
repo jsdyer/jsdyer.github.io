@@ -25,7 +25,7 @@ def check_drawer(browser):
     dist = Path(__file__).resolve().parents[1] / 'dist'
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'
-    periods, github, history = [], [], []
+    periods, github, history, daily = [], [], [], []
 
     def repository(name, month, language):
         return dict(name=name, full_name='jsdyer/' + name, private=False, visibility='public',
@@ -84,10 +84,34 @@ def check_drawer(browser):
                     'questions': dict(began=end.isoformat(), rows=[
                         dict(tool='businessbench', target='businesssurvival', shown=8, followed=2)])
                 })
+            elif url.path in ('/admin/growth', '/admin/search-referrals'):
+                daily.append(url.path)
+                assert parse_qs(url.query) == {'days': ['7']}
+                rows = []
+                for d in range(26, 31):
+                    row = dict(day=f'2026-12-{d}', current=d == 30, partial=False)
+                    if url.path == '/admin/growth':
+                        row.update(rule='revised', opens=d*2, held=d, kept=d, actionIps=d-25,
+                                   actionTools=d-25, actionOpens=d, actionSignals=d-25,
+                                   keptActions=d-25, actionPartial=True)
+                    else:
+                        row.update(google=dict(total=10, opens=4, actions=1), bing=dict(total=2, opens=1, actions=1),
+                                   duckduckgo=dict(total=6, opens=5, actions=0), googleOther=dict(total=0, opens=0, actions=0))
+                    rows.append(row)
+                route.fulfill(headers=headers, json={'days': 7, 'from': '2026-12-24', 'through': '2026-12-30',
+                              'rows': rows, 'legacy': [dict(day='2026-12-26', google=5, duckduckgo=3, bing=3)]})
             elif url.path == '/admin/reports':
                 route.fulfill(json={'reports': []}, headers=headers)
             else:
                 route.fulfill(status=503, headers=headers)
+        elif request.url == 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/search-console.json?ref=main':
+            if request.method == 'OPTIONS':
+                route.fulfill(status=204, headers=headers)
+                return
+            assert request.header_value('Authorization') == 'Bearer ' + token
+            assert not request.header_value('Referer')
+            route.fulfill(headers=headers, json=dict(version=1, generated='2026-12-29T21:00:00Z',
+                days=[dict(date='2026-12-27', site=[1, 153, 8.4], limited=[], tools=[], queries=[], pairs=[])]))
         elif request.url == 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/drawer-history.json?ref=main':
             if request.method == 'OPTIONS':
                 route.fulfill(status=204, headers=headers)
@@ -276,6 +300,30 @@ def check_drawer(browser):
         expect(activity.locator('ol li')).to_contain_text('Business Bench → Business Survival')
         expect(activity.locator('ol li')).to_contain_text('8 shown')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not daily
+        page.click('#dd-growth')
+        growth = page.locator('#dd-growth-report')
+        expect(growth.locator('.gr-answer')).to_contain_text('53 → 57')
+        growth.get_by_role('button', name='Action IPs').click()
+        expect(growth.locator('.gr-readout')).to_contain_text('≈4 (partial)')
+        growth.get_by_role('slider').press('ArrowRight')
+        expect(growth.locator('.gr-readout')).to_contain_text('today so far')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('#dd-search-referrals')
+        referrals = page.locator('#dd-search-referrals-report')
+        expect(referrals.locator('.gr-answer')).to_contain_text('4 opens · 1 Web click')
+        expect(referrals.locator('.gr-readout')).to_contain_text('Pending')
+        referrals.locator('.gr-switch select').select_option('duckduckgo')
+        expect(referrals.locator('.gr-readout')).to_contain_text('DuckDuckGo opens 5')
+        expect(referrals.locator('.gr-readout')).not_to_contain_text('Web clicks')
+        for width in (320, 390, 1280):
+            page.set_viewport_size(dict(width=width, height=820))
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.evaluate("location.hash='#growth'")
+        expect(page.locator('#growth-report .gr-answer')).to_contain_text('53 → 57')
+        page.evaluate("location.hash='#search-referrals'")
+        expect(page.locator('#search-referrals-report .gr-answer')).to_contain_text('4 opens · 1 Web click')
+        assert daily == ['/admin/growth', '/admin/search-referrals'] * 2
         page.click('#sign-out')
         expect(page.locator('#gate')).to_be_visible()
         expect(page.locator('#dashboard')).to_be_empty()

@@ -333,7 +333,11 @@ def check_page_views(browser, built):
             if response_status is None:
                 waiting.append(route)
                 return
-            route.fulfill(status=response_status, headers={"Access-Control-Allow-Origin": origin})
+            headers = {"Access-Control-Allow-Origin": origin}
+            if events[-1].get("searchSource"):
+                headers["Access-Control-Expose-Headers"] = "X-CoolCode-Referral"
+                headers["X-CoolCode-Referral"] = "2026-12-29|" + events[-1]["searchSource"] + "|" + "a" * 24
+            route.fulfill(status=response_status, headers=headers)
             return
         if url.netloc != "coolcode.ca":
             route.abort()
@@ -576,6 +580,29 @@ def check_page_views(browser, built):
                 else:
                     tool.click(control)
             assert [e for e in events if e["type"] != "engaged"] == [view, signal], events
+        # Send only the coarse source group. Return the group receipt once,
+        # on a committed tool action, never on an incidental key press.
+        for host, domain, source in [
+            ("www.google.ca", "google.ca", "google"),
+            ("mail.google.com", "google.com", "googleOther"),
+            ("lite.duckduckgo.com", "duckduckgo.com", "duckduckgo"),
+            ("www.bing.com", "bing.com", "bing"),
+            ("google.com.example.org", "example.org", None),
+        ]:
+            events.clear()
+            with tool.expect_response("**/event"):
+                tool.goto(actions, referer="https://" + host + "/private?q=hidden")
+            first = dict(view, via=domain)
+            committed = dict(signal)
+            if source:
+                first["searchSource"] = source
+                committed["referral"] = "2026-12-29|" + source + "|" + "a" * 24
+            with tool.expect_response("**/event"):
+                tool.keyboard.press("Tab")
+            with tool.expect_response("**/event"):
+                tool.click("#random-name")
+            tool.click("#random-name")
+            assert events == [first, dict(signal, type="engaged"), committed], events
         # Compare only within the relevant tool. Reselecting a tab and
         # interacting with a toolbar lookalike should never credit an action.
         for key, group, attrs in [

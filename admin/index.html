@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="./watch-charts.css">
 <link rel="stylesheet" href="./tool-performance.css">
 <link rel="stylesheet" href="./search-console.css">
+<link rel="stylesheet" href="./growth-report.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
@@ -56,6 +57,8 @@
 </div>
 <nav id="admin-links" aria-label="Admin navigation">
 <a href="#statistics">Stats &amp; reports</a>
+<a href="#growth">Tool growth</a>
+<a href="#search-referrals">Google &amp; search referrals</a>
 <a href="#search-crawl">Googlebot &amp; search crawlers</a>
 <a href="#url-inspection">URL inspection</a>
 <a href="#search-console">Search dashboard</a>
@@ -244,6 +247,8 @@
     <div class="dd-row">
       <div id="dd-groups" class="dd-switch" role="group" aria-label="Explore CoolCode">
         <button type="button" data-dd-group="website" aria-pressed="true">Website</button>
+        <button type="button" id="dd-growth" data-dd-group="growth" aria-pressed="false">Growth</button>
+        <button type="button" id="dd-search-referrals" data-dd-group="search-referrals" aria-pressed="false">Search referrals</button>
         <button type="button" id="dd-tool-activity" data-dd-group="tool-activity" aria-pressed="false">Tool Activity</button>
         <button type="button" id="dd-old-web" data-dd-group="old-web" aria-pressed="false">Old Web</button>
         <button type="button" data-dd-group="browser" aria-pressed="false">Browser performance</button>
@@ -262,6 +267,7 @@
     </div>
     <p class="dd-report-links">More traffic reports · <a href="#tool-performance">Tool performance and sources</a> · <a href="#crawler-directory">Crawler directory</a> · <a href="#edge-requests">HTTP requests and files</a> · <a href="#referrers">Referrers</a> · <a href="#country-map">Country map</a> · <a href="#networks">Networks</a> · <a href="#user-agents">User agents</a> · <a href="#incidents">Incident archive</a> · <a href="#counting">What we keep</a></p>
     <p id="dd-status" role="status"></p>
+    <div id="dd-daily"></div>
     <div id="dd-results" hidden>
       <div id="dd-metrics"></div>
       <div class="dd-row dd-picks">
@@ -288,6 +294,7 @@
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Tool rankings, referrers, country map, networks, spikes and issues</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
 <section id="search-console"><details id="sc-panel"><summary>Google Search Console <small>Daily search trends, URL inspection, tools, search terms and the V2+ launch</small></summary>
+  <p><a href="#search-referrals">Compare Google Web clicks with search referrals, filtered opens and meaningful actions.</a></p>
   <details id="url-inspection"><summary>URL inspection <small>Find a page, check its index status and see what changed</small></summary>
     <div class="ui-head">
       <p class="sc-help" id="ui-status" role="status">Open to read the private inspection archive.</p>

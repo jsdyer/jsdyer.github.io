@@ -602,21 +602,25 @@ async function breadthSummary(maps,tools,day,secret) {
   return {measured,total,bands,singleTools,singleAudience:singles.size,rows};
 }
 
-// Compare aggregate behaviour, never people. Arrival bursts need both
-// a concentrated browser family and a uniform first-input count. An
-// ordinary shared link can qualify. Leave every original total intact.
+// Compare aggregate behaviour, never people. A single exception to a
+// uniform first-input count needs a larger, distributed cluster. A shared
+// link can qualify. Leave every original total intact.
 function reviewWindows(detail,inputs,tools){
   const found=new Map();
   if(!detail||detail.truncated||!detail.began)return found;
   const byTool=new Map(),presses=new Map(inputs.map(r=>[r.tool,JSON.parse(r.timeline)]));
-  for(const {tool,minute,views,browser,nav,reason} of detail.rows){
+  for(const {tool,minute,views,browser,nav,reason,asn,networks} of detail.rows){
     if(reason!=='clear'||!['navigate','history'].includes(nav)||reachExcluded.has(tool))continue;
     if(!byTool.has(tool))byTool.set(tool,new Map());
     const times=byTool.get(tool);
-    if(!times.has(minute))times.set(minute,{n:0,browser});
+    if(!times.has(minute))times.set(minute,{n:0,browser,networks:new Set()});
     const row=times.get(minute);
     row.n+=views;
     if(row.browser!==browser)row.browser=null;
+    // Hourly reports have one ASN per row. Sealing a date first groups
+    // the same rows by minute. Zero is the unknown network sentinel.
+    for(const id of networks?JSON.parse(networks):[asn])
+      if(id>0&&row.networks.size<4)row.networks.add(id);
   }
   for(const {tool,views} of tools){
     const times=byTool.get(tool);
@@ -625,12 +629,18 @@ function reviewWindows(detail,inputs,tools){
     for(const [minute,row] of times){
       if(!row.browser)continue;
       let n=0,p=0;
+      const distinct=new Set();
       for(let m=minute;m<minute+3;m++){
         const r=times.get(m);
         if(r&&r.browser!==row.browser)break;
         n+=r?.n??0;
         p+=presses.get(tool)?.[m]??0;
-        if(r&&n>=8&&(p===0||p===n))for(let k=minute;k<=m;k++)skip.add(k);
+        if(!r)continue;
+        for(const id of r.networks)distinct.add(id);
+        const uniform=n>=8&&(p===0||p===n);
+        const near=n>=16&&(p===1||p===n-1)&&distinct.size>=4&&
+          row.browser!=='Unknown'&&row.browser!=='Other';
+        if(uniform||near)for(let k=minute;k<=m;k++)skip.add(k);
       }
     }
     const held=Array.from(skip).reduce((n,m)=>n+(times.get(m)?.n??0),0);
@@ -1863,7 +1873,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report','/poll'].includes(path);
-  const adminPath=['/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -1912,6 +1922,8 @@ async function handle(request,env,ctx) {
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
     if (path==='/admin/incidents'&&request.method==='GET') return archivedTraffic(db,url);
+    if (path==='/admin/growth'&&request.method==='GET') return growthReport(db,url,new Date(),env.TOOL_REACH_KEY);
+    if (path==='/admin/search-referrals'&&request.method==='GET') return searchReferralReport(db,url,new Date());
     if (path==='/admin/ranking-history'&&request.method==='GET') return rankingReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date(),env.TOOL_REACH_KEY);
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
@@ -1950,6 +1962,7 @@ async function handle(request,env,ctx) {
     await db.prepare("INSERT INTO reports(id,tool,category,description,created,status) VALUES(?,?,?,?,?,'open')").bind(id,row.tool,row.category,row.description,now.toISOString()).run();
     return {status:201,body:{ok:true,id}};
   }
+  let referral;
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
     const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
@@ -1968,9 +1981,14 @@ async function handle(request,env,ctx) {
     // Do not replay a counted pageview when an independent estimate fails.
     if(input.activity===true && knownActivity(row.tool) && isOpen(clear,nav))
       work.push(track('Tool activity',saveActivity(db,now,row.tool,[['open','','']])));
-    if(addr && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
-        (knownActivity(row.tool)?input.activity===true:input.actions===true))
-      work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
+    const actionReady=Boolean(addr) && !reachExcluded.has(row.tool) && isOpen(clear,nav) &&
+      (knownActivity(row.tool)?input.activity===true:input.actions===true);
+    if(actionReady)work.push(track('Action coverage',saveActionReach(db,now,row.tool)));
+    if(input.searchSource!==undefined){
+      // The original count has committed. A failed optional report must
+      // never cause the browser to count a pageview twice.
+      referral=await track('Referrers',searchArrival(db,input,now,secret,clear,nav,actionReady));
+    }
     if(addr && !reachExcluded.has(row.tool)) {
       work.push(track('Automation',recordAutomation(db,now,addr,secret,detection.signal,detection)),
         track('Audience',recordAudience(db,dayOf(now),addr,secret,clear,request.cf?.country==='CA',network==='access')));
@@ -1990,7 +2008,7 @@ async function handle(request,env,ctx) {
     if (ctx?.waitUntil) ctx.waitUntil(work);
     else await work;
   }
-  return {status:204};
+  return referral?{status:204,headers:{'X-CoolCode-Referral':referral}}:{status:204};
 }
 
 export default {
@@ -2006,6 +2024,7 @@ export default {
       if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
       await saveRankings(db,minute);
     });
+    const growth=ranked&&await run('Ranking archive',()=>saveGrowth(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
@@ -2014,7 +2033,7 @@ export default {
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);
-    if(!archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    if(!growth || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
@@ -2045,7 +2064,7 @@ export default {
         headers['Access-Control-Allow-Methods']='GET, POST, PATCH, DELETE, OPTIONS';
       }
       headers['Access-Control-Max-Age']='600';
-      headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At';
+      headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
     }
     let result;
     try { result=await handle(request,env,ctx); }

@@ -33,7 +33,7 @@ export function actionEstimates(report) {
 
 export const signalRank='Most first meaningful actions';
 export const signalScope='One supported action per filtered page load, counted when it happens. Repeat visits can count again. Use up to seven UTC days for distinct action IPs.';
-export const burstScope='The comparison sets aside minutes with 8 or more filtered opens on one tool from the same browser family in up to 3 minutes, where first presses total zero or exactly match opens. IPs are estimated again outside those minutes. Later actions can still count. Shared links can look similar. A dash means the necessary counts are missing. Original totals stay intact.';
+export const burstScope='We check one tool and one browser family over up to 3 consecutive minutes. With 8 or more filtered opens we set the minutes aside if first presses total zero or exactly match opens. With 16 or more opens, an identified browser family and at least 4 known networks (ASNs), we also flag one first press or one fewer press than opens. Shared links can look similar. We estimate IPs again outside those minutes. Later actions can still count. A dash means the necessary counts are missing. Original totals stay intact. Saved results keep the rule used at the time.';
 export const burstSorts=[['kept','Opens outside suspicious bursts'],['keptIps','Unique IPs outside suspicious bursts'],['keptActionIps','Action IPs outside suspicious bursts']];
 export const burstHeaders=['Filtered opens set aside','Filtered opens outside suspicious bursts','Estimated IPs outside suspicious bursts','Estimated action IPs outside suspicious bursts'];
 export const burstValues=r=>[r.held,r.kept,r.keptIps,r.keptActionIps];

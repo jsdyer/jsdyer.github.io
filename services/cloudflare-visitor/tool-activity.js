@@ -1,6 +1,6 @@
 // Published definitions only. Keep the allowlist identical to the client.
 const activityTools = /** @type {Record<string,{title:string,features:Record<string,{label:string,choices?:Record<string,string>,finishes?:string}>}>} */ (/* ACTIVITY_DEFINITIONS */);
-const activityFields=new Set(['type','tool','nav','automated','used','marks']);
+const activityFields=new Set(['type','tool','nav','automated','used','marks','referral']);
 const markFields=new Set(['id','first','choice']);
 const knownActivity=tool=>typeof tool==='string' && Object.hasOwn(activityTools,tool);
 
@@ -45,7 +45,10 @@ async function recordActivity(db,request,input,now,secret){
   // An unavailable reach estimate must not break the daily feature totals.
   if(used && secret && !reachExcluded.has(tool)){
     const addr=request.headers.get('CF-Connecting-IP');
-    if(addr)await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+    if(addr) {
+      await saveActionReach(db,now,tool,secret,addr).catch(()=>{});
+      if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
+    }
   }
   return {status:204};
 }
@@ -110,9 +113,8 @@ async function toolActivityReport(db,url,now){
   return {body:{days,from,through,availableFrom:coverage.results[0].began,tools,questions:await questionReport(db,from,through).catch(()=>null)}};
 }
 
-// The recent ranking uses a separate purpose and only tool-local marks.
-// Keep coverage in the same sparse minute row, independent of pageviews.
-// No cross-tool map or per-address rows are needed for this question.
+// The ranking still uses only tool-local words. A separate daily aggregate
+// for the overall growth chart expires with these same minute rows.
 function actionMaintenance(db,minute) {
   return [
     db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
@@ -201,18 +203,24 @@ async function saveActionReach(db,now,tool,secret=null,addr=null){
   } else {
     batch.push(await weekUpdate(db,now,tool,secret,addr,batch));
     const bits=await reachBits('tool-action-v1|'+secret,addr,tool,Math.floor(minute/minutesPerDay));
-    const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?)');
+    // Add a daily sketch to the same atomic write. Never prevent a regular
+    // tool action from being recorded if its optional coverage is unavailable.
+    const growth=await growthMark(secret,addr,minute,tool).catch(()=>null);
+    const updates=['a','b','c'].map(col=>col+'=json_set('+col+',?,coalesce(json_extract('+col+',?),0) | ?'+
+      (col==='a'&&growth?",'$.growth.n',coalesce(json_extract(a,'$.growth.n'),0)+1,?,coalesce(json_extract(a,?),0) | ?":"")+')');
+    const args=bits.flatMap(([word,value])=>['$.'+word,'$.'+word,value]);
+    if(growth)args.splice(3,0,growth.path,growth.path,growth.mask);
     batch.push(db.prepare(`INSERT INTO action_reach_minutes(minute,tool,measured,a,b,c) VALUES(?,?,1,?,?,?)
       ON CONFLICT(minute,tool) DO UPDATE SET measured=measured+1,${updates.join(',')}`)
-      .bind(minute,tool,...bits.map(([word,value])=>JSON.stringify({[word]:value})),
-        ...bits.flatMap(([word,value])=>['$.'+word,'$.'+word,value])));
+      .bind(minute,tool,...bits.map(([word,value],i)=>JSON.stringify({
+        [word]:value,...(i===0&&growth?{growth:{n:1,[growth.word]:growth.mask}}:{})})),...args));
   }
   await db.batch(batch);
 }
 
 async function recordToolAction(db,request,input,now,secret) {
   const {tool,nav,automated}=input;
-  if(!onlyKeys(input,['type','tool','nav','automated']) || !known.has(tool) ||
+  if(!onlyKeys(input,['type','tool','nav','automated','referral']) || !known.has(tool) ||
       knownActivity(tool) || reachExcluded.has(tool) || (automated!==undefined && typeof automated!=='boolean'))
     return errorResponse(400,'Unknown tool action.');
   const addr=request.headers.get('CF-Connecting-IP');
@@ -220,6 +228,7 @@ async function recordToolAction(db,request,input,now,secret) {
     return {status:204};
   if(!await allowed(db,request,now,'tool-action'))return errorResponse(429,'Please try again later.');
   await saveActionReach(db,now,tool,secret,addr);
+  if(input.referral)await trackWrite(db,'Referrers',now,recordReferralAction(db,input,now,secret));
   return {status:204};
 }
 
@@ -244,6 +253,7 @@ async function readActionReach(db,start,end,minute,review=new Map()) {
       compare.actions.measured+=measured;
     }
     if(measured)for(const [word,mask] of Object.entries(JSON.parse(bits))) {
+      if(!word.startsWith('w'))continue;
       const index=Number(word.slice(1));
       row.words[index]|=mask;
       if(kept)compare.actions.words[index]|=mask;

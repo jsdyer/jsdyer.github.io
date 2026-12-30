@@ -39,7 +39,7 @@ function reviewMaintenance(db,minute){
 // Combine browser families within a minute before applying the existing rule.
 async function reviewInterval(db,start,end){
   const [detail,press]=await db.batch([
-    db.prepare(`SELECT minute,tool,SUM(views) views,CASE WHEN min(browser)=max(browser)
+    db.prepare(`SELECT minute,tool,SUM(views) views,json_group_array(DISTINCT asn) networks,CASE WHEN min(browser)=max(browser)
       THEN min(browser) END browser,'clear' reason,'navigate' nav FROM detail_minutes
       WHERE minute>=? AND minute<? AND reason='clear' AND nav IN ('navigate','history')
       AND tool!='site' GROUP BY minute,tool`).bind(start,end),
@@ -244,7 +244,7 @@ async function saveRankings(db,minute){
     const full=await reduceReview(db,start,midnight,start-4,midnight+2);
     const first=await reduceReview(db,start,midnight,start,midnight+2);
     await db.prepare('INSERT OR IGNORE INTO review_days VALUES(?,?)')
-      .bind(minuteDate(midnight-1),JSON.stringify({full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
+      .bind(minuteDate(midnight-1),JSON.stringify({rule:'revised',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
   }
   // A provisional sample survives a missed midnight job. The closing run
   // replaces it, never vice versa. No admin session is required.
