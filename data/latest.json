@@ -1,76 +1,141 @@
 {
-  "checked": "2026-12-29T20:54:06Z",
+  "checked": "2026-12-30T03:32:42Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-29T20:54:06Z",
+      "ok": "2026-12-30T03:32:42Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-7a6f16a2a32a84a011",
+      "tool": "buoybench",
+      "when": "2026-12-30T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.7 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.90 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261230/WXO-DD/observations/swob-ml/marine/moored-buoys/20261230/4600131/2026-12-30-0105-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-30T03:32:42Z"
+    },
+    {
+      "id": "item-6b60fa35330805a839",
+      "tool": "borderpulse",
+      "when": "2026-12-30T00:45:00Z",
+      "kind": "Border wait reported",
+      "title": "St-Bernard-de-Lacolle reported a 55-minute traveller wait",
+      "detail": "At 2026-12-29 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 41 saved numeric reports for 2026-12-30 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-29#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-30T03:32:42Z"
+    },
+    {
+      "id": "item-29c013715104226cca",
+      "tool": "nasa",
+      "when": "2026-12-29T23:51:00Z",
+      "kind": "Calculated close approach",
+      "title": "2004 EU22 · 43,967,185 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 114.33 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-29 snapshot.",
+      "url": "/nasa/?capture=2026-12-29#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3177201",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-30T03:32:42Z"
+    },
+    {
+      "id": "item-3fd066cf1152354705",
+      "tool": "dockdiary",
+      "when": "2026-12-29T22:48:15Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Queen St W / John St went from 23 to 0 available bikes",
+      "detail": "Dec 29 at 16:52 EST · 23 bikes, 0 return spaces. Dec 29 at 17:48 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=14971ec1c8aa07165b67710a2afb84c2#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-30T03:32:42Z"
+    },
+    {
+      "id": "item-ef9ac828fac4c83e8e",
+      "tool": "borderpulse",
+      "when": "2026-12-29T21:59:00Z",
+      "kind": "Border wait reported",
+      "title": "St-Bernard-de-Lacolle reported a 90-minute traveller wait",
+      "detail": "At 2026-12-29 16:59 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 284 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-29#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 4,
+      "first": "2026-12-29T00:54:18Z"
+    },
     {
       "id": "item-4741b351decf02da96",
       "tool": "dockdiary",
@@ -80,19 +145,6 @@
       "detail": "Dec 29 at 10:47 MST · 18 bikes, 0 return spaces. Dec 29 at 11:49 MST · 6 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
       "url": "/dockdiary/?network=mobibikes&station=9ec4163496363b31ab475cb851b57b21#station-name",
       "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-29T20:54:06Z"
-    },
-    {
-      "id": "item-3f6e5bcd5081967c96",
-      "tool": "dockdiary",
-      "when": "2026-12-29T17:40:51Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · de Bellechasse / de Lanaudière went from 0 to 11 available bikes",
-      "detail": "Dec 29 at 11:50 EST · 0 bikes, 19 return spaces. Dec 29 at 12:40 EST · 11 bikes, 8 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=07151bf35f8c11187f1e4e0c0311b250#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-29T20:54:06Z"
@@ -148,19 +200,6 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-29T08:30:22Z"
-    },
-    {
-      "id": "item-ef9ac828fac4c83e8e",
-      "tool": "borderpulse",
-      "when": "2026-12-29T00:45:00Z",
-      "kind": "Border wait reported",
-      "title": "St-Bernard-de-Lacolle reported a 55-minute traveller wait",
-      "detail": "At 2026-12-28 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 247 saved numeric reports for 2026-12-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-28#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 2,
-      "first": "2026-12-29T00:54:18Z"
     },
     {
       "id": "item-239b00a8068c44ce2f",
@@ -5033,162 +5072,6 @@
       "detail": "Canada’s Cyber Centre updated AV26-1218 and 2 other notices, including notices on Zyxel and [Control systems] Codesys. The US known-exploited catalogue includes 0 of the 1 distinct CVE identifiers cited across these updates.",
       "url": "/exploitgraveyard/?ca=AV26-1218",
       "source": "https://www.cyber.gc.ca/en/alerts-advisories/apache-struts-security-advisory-av26-1218",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b11cae8fbd5dff5f93",
-      "tool": "buoybench",
-      "when": "2026-11-30T23:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.5 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.65 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261130/WXO-DD/observations/swob-ml/marine/moored-buoys/20261130/4400258/2026-11-30-2305-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-7c7f267738a05c4f69",
-      "tool": "dockdiary",
-      "when": "2026-11-30T17:49:27Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Yaletown-Roundhouse Station went from 0 to 11 available return spaces",
-      "detail": "Nov 30 at 09:54 MST · 16 bikes, 0 return spaces. Nov 30 at 10:49 MST · 5 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=32603a87cfca71d0f7dfa3513bad69d5#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-08T03:04:26Z"
-    },
-    {
-      "id": "item-4f0dd8a9c14376d5ea",
-      "tool": "roadpulse",
-      "when": "2026-11-30T14:29:47Z",
-      "kind": "Road reports compared",
-      "title": "British Columbia road listings rose from 330 to 371",
-      "detail": "Compare the 30 Nov 08:37 and 30 Nov 14:29 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
-      "url": "/roadpulse/#explorer",
-      "source": "https://www.drivebc.ca/",
-      "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-1e36d69d02dfc1fcdf",
-      "tool": "hotspotledger",
-      "when": "2026-11-30T11:31:00Z",
-      "kind": "Bird checklist",
-      "title": "Hartlen Point · Black-legged Kittiwake count of 182",
-      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=east&b=west",
-      "source": "https://ebird.org/checklist/S414213749",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b8d6fa8c8dff5ec073",
-      "tool": "borderpulse",
-      "when": "2026-11-30T00:45:00Z",
-      "kind": "Border wait reported",
-      "title": "St-Bernard-de-Lacolle reported a 45-minute traveller wait",
-      "detail": "At 2026-11-29 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 219 saved numeric reports for 2026-11-30 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-11-29#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-926ef83a4a913d5410",
-      "tool": "voterecord",
-      "when": "2026-11-30",
-      "kind": "House vote",
-      "title": "Commons vote 214 splits 165 to 153",
-      "detail": "Motion to proceed to Orders of the Day · Agreed To. 8 paired. The narrowest margin among 6 recorded votes that day.",
-      "url": "/voterecord/#q=45-1+%23214",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/214",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ca92ed4b9526b68ca9",
-      "tool": "consultationwatch",
-      "when": "2026-11-30",
-      "kind": "Consultation opened",
-      "title": "Consultation on mecoprop-p and its associated end-use products, Proposed Re-evaluation Decision PRVD2026-06",
-      "detail": "Health Canada listed 2027-02-28 as the end of the comment period. Check the original consultation for changes.",
-      "url": "/consultationwatch/?scope=all&q=C-0001194",
-      "source": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/consultations/proposed-re-evaluation-decisions/2026/mecoprop-p.html",
-      "publisher": "Federal consultation",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-85899ddd3be0ca22fa",
-      "tool": "recallradar",
-      "when": "2026-11-30",
-      "kind": "Safety notice updated",
-      "title": "Transport Canada Recall - 2026564 - FIAT CHRYSLER AUTOMOBILES",
-      "detail": "The notice lists “Lights And Instruments”. This was one of 2 notices from TC with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=TC#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2026564-fiat-chrysler-automobiles",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-81ecfe3a67d616df21",
-      "tool": "recallradar",
-      "when": "2026-11-30",
-      "kind": "Safety notice updated",
-      "title": "Marine Clean Collagen Lemon Lime: The affected lots may contain foreign matter",
-      "detail": "The notice lists “Product quality”. This was one of 2 notices from Drugs and health products with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/marine-clean-collagen-lemon-lime-affected-lots-may-contain-foreign-matter",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-52f520685bbac438c2",
-      "tool": "patchsignal",
-      "when": "2026-11-30",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in Rejetto HTTP File Server (HFS)",
-      "detail": "CISA describes CVE-2026-61500 as “Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability”. CISA added 2 vulnerabilities across 2 vendors that day.",
-      "url": "/patchsignal/#cve=CVE-2026-61500",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-61500",
-      "publisher": "US CISA",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-fc1164520d671cad47",
-      "tool": "bidwindow",
-      "when": "2026-11-30",
-      "kind": "Tender published",
-      "title": "Soda Lime",
-      "detail": "Department of National Defence (DND) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2027-01-06 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-549-9593872#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275856%2FA",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e9ef1df751d65fda9d",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-30",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 2 notices including an advisory on [Control systems] ABB",
-      "detail": "Canada’s Cyber Centre updated AV26-1215 and 1 other notice, including notices on Dell.",
-      "url": "/exploitgraveyard/?ca=AV26-1215",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/control-systems-abb-security-advisory-av26-1215",
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
