@@ -124,3 +124,22 @@ test('refresh points preserve workflow outcomes independently of recorded checks
   assert.equal(flagged.metrics[flagged.initial],'Unavailable');
   assert.equal(flagged.points.length,1);
 });
+
+test('D1 write peak excludes partial hours but includes their rows in the 24-hour comparison',()=>{
+  const report = fixture();
+  assert.equal(usageEfficiency(report).writePeak,null);
+  report.hourly.database[0].rowsWritten=100;
+  report.hourly.database[2].rowsWritten=40;
+  report.hourly.database[6].rowsWritten=40;
+  report.database.rowsWritten=182;
+  const {writePeak,peak}=usageEfficiency(report);
+  assert.equal(peak,null);
+  assert.match(writePeak.label,/06:00:00 – 07:00:00 UTC/);
+  assert.equal(writePeak.rowsWritten,40);
+  assert.equal(writePeak.remaining,142);
+  assert.equal(writePeak.share,40/182);
+  report.database.rowsWritten++;
+  assert.equal(usageEfficiency(report).writePeak,null);
+  delete report.hourly;
+  assert.equal(usageEfficiency(report).writePeak,null);
+});

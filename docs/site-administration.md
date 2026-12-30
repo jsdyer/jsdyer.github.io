@@ -576,7 +576,9 @@ Choose **Check from across Canada** for fresh results from public Globalping pro
 
 ## Cloudflare usage
 
-Open [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) and choose **Refresh Cloudflare usage**. The first three meters cover all sites in the account from 00:00 UTC. Recent activity may take a few minutes to appear.
+Open [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) and choose **Refresh Cloudflare usage**. The first three meters estimate usage across all sites in the account from 00:00 UTC. Analytics can lag or be sampled. Confirm the quota in Cloudflare before changing plans.
+
+To spot concentrated writes, look below the meters for the busiest full hour in the reporting database. Compare its share of the rolling 24 hours with the other 23 hours combined. The latest full hour wins ties. Partial hours count towards the total and cannot win the peak. If hourly counts are incomplete, inconsistent or zero across complete hours, the comparison stays hidden. It uses the existing response without extra requests or database operations.
 
 * [Workers Free](https://developers.cloudflare.com/workers/platform/limits/#daily-requests) allows 100,000 requests each UTC day. The first meter estimates activity from the number of Worker invocations across the account. Use [Requests Today in the Workers dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages) for Cloudflare’s quota reading.
 * [D1 Free](https://developers.cloudflare.com/d1/platform/pricing/) separately allows 100,000 rows written and 5 million rows read per UTC day across every D1 database. One request can update a daily count, a minute count and other summaries, or skip the database entirely. Index updates and row deletions can count towards writes. [Cloudflare resets the allowance at midnight UTC](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/).

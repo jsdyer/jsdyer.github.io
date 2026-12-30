@@ -201,18 +201,22 @@ export function usageEfficiency(report, database = hourlyModel(report,'database'
     if (validatedTotals(report[group],group)) rates.push(...ratesFor(report[group],group));
   }
   if (!rates.length) return null;
-  let peak = null;
+  let peak = null, writePeak = null;
   for (const [i,point] of (database?.points || []).entries()) {
     if (point.partial) continue;
-    const {readQueries,rowsRead} = report.hourly.database[i];
+    const {readQueries,rowsRead,rowsWritten} = report.hourly.database[i];
+    if (rowsWritten && (!writePeak || rowsWritten >= writePeak.rowsWritten)) {
+      const total = report.database.rowsWritten;
+      writePeak = {label:point.label,rowsWritten,share:rowsWritten/total,remaining:total-rowsWritten};
+    }
     if (!rowsRead || (peak && rowsRead < peak.rowsRead)) continue;
     peak = {label:point.label,rowsRead,readQueries,share:rowsRead/report.database.rowsRead,
       perQuery:ratio(rowsRead,readQueries),overall:ratio(report.database.rowsRead,report.database.readQueries)};
   }
-  return {rates,peak};
+  return {rates,peak,writePeak};
 }
 
-function efficiencyPanel({rates,peak}) {
+function efficiencyPanel({rates,peak,writePeak}) {
   const box = el('section',undefined,'infra-efficiency');
   const list = el('dl');
   for (const [label,rate] of rates) {
@@ -221,6 +225,13 @@ function efficiencyPanel({rates,peak}) {
     list.append(item);
   }
   box.append(el('h4','Work per request and query · last 24 hours'),list);
+  if (writePeak) {
+    const paragraph = el('p');
+    paragraph.append(el('strong','Most rows written in a full hour · '+writePeak.label),
+      ' '+value(writePeak.rowsWritten)+' rows ('+shareText(writePeak.share)+' of all writes to the reporting database). '+
+      'The other 23 hours accounted for '+value(writePeak.remaining)+(writePeak.remaining===1?' row.':' rows.'));
+    box.append(paragraph);
+  }
   if (peak) {
     const paragraph = el('p');
     paragraph.append(el('strong','Most rows read in a full hour · '+peak.label),

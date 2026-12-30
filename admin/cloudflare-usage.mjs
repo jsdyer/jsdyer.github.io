@@ -52,11 +52,11 @@ function dailyUsage({account, accountWorkers, end, issues}) {
   const hasWorkers = valid(accountWorkers, ['invocations']);
   const list = element('dl', '');
   for (const [field, label, limit] of freeLimits) {
-    const estimate = field === 'invocations';
-    if (estimate ? !hasWorkers : !hasD1) continue;
-    const used = (estimate ? accountWorkers : account)[field];
+    const isWorker = field === 'invocations';
+    if (isWorker ? !hasWorkers : !hasD1) continue;
+    const used = (isWorker ? accountWorkers : account)[field];
     const item = element('div', '');
-    const value = element('dd', (estimate ? '≈' : '') + numbers.format(used) + ' of ' + numbers.format(limit));
+    const value = element('dd', '≈' + numbers.format(used) + ' of ' + numbers.format(limit));
     const bar = element('meter', '');
     bar.max = limit;
     bar.value = Math.min(limit, used);
@@ -67,8 +67,8 @@ function dailyUsage({account, accountWorkers, end, issues}) {
     bar.setAttribute('aria-label', label + ' against daily limit');
     const percent = Math.floor(used * 1000 / limit) / 10;
     const share = (used && !percent ? 'Under 0.1' : numbers.format(percent)) + '%';
-    const status = estimate ? share + ' · Estimated invocations' :
-      used >= limit ? 'Daily limit reached' : share + ' used · ' + numbers.format(limit - used) + ' left';
+    const status = isWorker ? share + ' · Estimated invocations' :
+      used >= limit ? 'Estimate at or above limit. Check Cloudflare usage.' : share + ' estimated · ' + numbers.format(limit - used) + ' left';
     value.append(element('small', status), bar);
     item.append(element('dt', label), value);
     list.append(item);
@@ -77,7 +77,7 @@ function dailyUsage({account, accountWorkers, end, issues}) {
   if (!hasWorkers) box.append(element('p', datasetIssue('Account-wide Workers', issues?.accountWorkers)));
   if (!hasD1) box.append(element('p', datasetIssue('Account-wide D1', issues?.account)));
   box.append(element('small', utc(start) + ' to ' + utc(end).slice(11) +
-    ' UTC. Resets at 00:00 UTC. Recent usage may take a few minutes to appear.'));
+    ' UTC. Resets at 00:00 UTC. Analytics estimates may lag or use sampling. Check the Cloudflare dashboard before changing plans.'));
   return box;
 }
 
