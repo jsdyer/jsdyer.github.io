@@ -725,11 +725,18 @@ function apiRoute(url, env) {
   let p, target;
   if (path.startsWith('/api/podcastroute/')) {
     if (!env.PODCASTINDEX_API_KEY || !env.PODCASTINDEX_API_SECRET) apiThrow(503,'not_configured','Podcast search is awaiting the site API configuration.');
-    plan.group='podcast'; plan.maximum=1500; plan.window=86400000; plan.sign=true;
+    // Never persist directory responses, even if the origin omits cache instructions.
+    // A zero TTL bypasses both legacy cache lookups and inserts. Keep request limits.
+    plan.group='podcast'; plan.ttl=0; plan.maximum=1500; plan.window=86400000; plan.sign=true;
     target=new URL('https://api.podcastindex.org/api/1.0/');
     if (path==='/api/podcastroute/search') {p=apiParams(url,['q']); target.pathname+='search/byterm'; target.searchParams.set('q',p('q',/^.{2,120}$/u)); target.searchParams.set('max','40');}
     else if (path==='/api/podcastroute/episodes') {p=apiParams(url,['id']); target.pathname+='episodes/byfeedid'; target.searchParams.set('id',p('id',/^[1-9]\d{0,14}$/)); target.searchParams.set('max','100'); target.searchParams.set('fulltext','1');}
     else if (path==='/api/podcastroute/feed') {p=apiParams(url,['url']); target.pathname+='podcasts/byfeedurl'; target.searchParams.set('url',apiPublicURL(p('url',/^.{1,2048}$/)).href);}
+    else if (path==='/api/podcastroute/show' || path==='/api/podcastroute/episode') {
+      p=apiParams(url,['id']);
+      target.pathname+=path.endsWith('/show')?'podcasts/byfeedid':'episodes/byid';
+      target.searchParams.set('id',p('id',/^[1-9]\d{0,19}$/));
+    }
     else apiThrow(404,'unknown_endpoint','Unknown podcast endpoint.');
   } else if (path.startsWith('/api/channelqueue/')) {
     if (!env.YOUTUBE_API_KEY) apiThrow(503,'not_configured','YouTube lookup is awaiting the site API configuration.');
@@ -810,7 +817,8 @@ async function apiUpstream(plan,env) {
   let current=target, response; const signal=AbortSignal.timeout(plan.timeout||12000);
   try {
   for(let redirect=0;redirect<4;redirect++){
-    response=await fetch(current.href,{headers,redirect:'manual',signal});
+    response=await fetch(current.href,{headers,redirect:'manual',signal,
+      ...(plan.group==='podcast'?{cache:'no-store'}:{})});
     if(response.status>=300&&response.status<400){
       await response.body?.cancel();
       if(!plan.feed || redirect===3) apiThrow(502,'source_redirect','The source returned an unsupported redirect.');
@@ -6884,6 +6892,7 @@ const monitoredRoutes = new Set([
   '/api/measurebench/answer','/api/mintmarks/search','/api/mintmarks/detail','/api/arttimeline/harvard','/api/headlinevault/trove','/api/datasetexplorer/us','/api/newspapers/search','/api/parcelbench/office',
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
+  '/api/podcastroute/episode','/api/podcastroute/show',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
   '/api/radarscenes/nearby','/api/radarscenes/observations','/api/radarscenes/outline',
   '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'

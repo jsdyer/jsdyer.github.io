@@ -244,7 +244,7 @@ production verification on November 25, 2026.
 
 | Tool | Secret bindings | Routes below `/api/` (GET unless noted) |
 | --- | --- | --- |
-| Podcast Route | `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET` | `podcastroute/search?q=`, `episodes?id=`, `feed?url=` |
+| Podcast Route | `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET` | `podcastroute/search?q=`, `episodes?id=`, `feed?url=`, `show?id=`, `episode?id=` (live only, no edge or D1 response caching) |
 | Channel Queue | `YOUTUBE_API_KEY` | `channelqueue/channel?id=` or `handle=`, `playlist?id=&pageToken=`, `videos?ids=`, `search?q=` |
 | Recipe Math (USDA only) | `FDC_API_KEY` | `recipemath/search?q=&page=`, `food?id=` |
 | Distro Pilot | None | `distropilot/project?name=` |

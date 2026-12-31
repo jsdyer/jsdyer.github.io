@@ -104,7 +104,8 @@ test('Podcast Index signatures are correct and credentials are not cached or ret
     return Response.json({status:'true',feeds:[{id:7,title:'Astronomy'}]});});
   const first=await(await run('/api/podcastroute/search?q=astronomy',env)).json();
   const second=await(await run('/api/podcastroute/search?q=astronomy',env)).json();
-  assert.deepEqual(first,second);assert.equal(calls,1);assert.ok(first.fetched_at);
+  assert.deepEqual(first.data,second.data);assert.equal(calls,2);assert.ok(first.fetched_at);
+  assert.equal(env.sql.prepare('SELECT COUNT(*) AS n FROM gateway_cache').get().n,0);
   const cache=JSON.stringify(env.sql.prepare('SELECT * FROM gateway_cache').all());
   for(const secret of [env.PODCASTINDEX_API_KEY,env.PODCASTINDEX_API_SECRET])assert.equal(cache.includes(secret),false);
 });
@@ -569,4 +570,25 @@ test('label gateway refuses redirects without forwarding credentials or changing
   assert.equal(r.status,502);
   assert.equal(count,1);
   assert.equal(r.headers.get('Location'),null);
+});
+
+test('Podcast Route refreshes saved references without persisting any provider response',async t=>{
+  const env=environment(), hits=[];
+  stub(t,async(url,options)=>{
+    const u=new URL(url);
+    assert.equal(options.cache,'no-store');
+    hits.push(u.pathname);
+    return Response.json({status:'true',description:'transient'},{headers:{'Cache-Control':'public, max-age=7200'}});
+  });
+  for(const query of ['episode?id=8','show?id=42','episodes?id=42','feed?url=https%3A%2F%2Fexample.org%2Fa.xml']){
+    const res=await run('/api/podcastroute/'+query,env);
+    assert.equal(res.status,200);
+    assert.match(res.headers.get('Cache-Control'),/no-store/);
+  }
+  assert.deepEqual(hits.map(path=>path.split('/').slice(-2).join('/')),['episodes/byid','podcasts/byfeedid','episodes/byfeedid','podcasts/byfeedurl']);
+  assert.equal(env.sql.prepare('SELECT COUNT(*) AS n FROM gateway_cache').get().n,0);
+  for(const path of ['episode?id=-12','show?id=42&id=8','episode?id=8&url=bad']){
+    assert.equal((await run('/api/podcastroute/'+path,env)).status,400);
+  }
+  assert.equal(hits.length,4);
 });

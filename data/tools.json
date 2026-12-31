@@ -19053,10 +19053,10 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "Podcast Index supplies directory and episode metadata on request; audio plays from publishers. Queues, subscriptions, notes and listening progress stay on your device."
+      "detail": "Podcast Index supplies live details on request. This browser saves bookmarks, notes and playback positions. Publishers serve the audio."
     },
     "readme": {
-      "note": "Search a subject or open an indexed RSS feed, then explore a show and filter its latest 100 indexed episodes by keywords, language at show level, and duration. If a phrase returns no shows, try one of its words with the suggested search buttons. Only your chosen search goes to the directory. Unknown durations are explicitly included or excluded. Follow shows, import/export subscriptions as OPML, and keep a queue with notes and listening positions automatically saved in this browser on your device; publisher audio and available chapter/transcript links remain on their original hosts."
+      "note": "Search by topic or RSS feed and filter the latest 100 indexed episodes by keyword or listening time. Follow shows and queue episodes as bookmarks. Load up to five titles at a time or open one item for current details. Queue order, notes and playback positions stay on this device even when the directory is unavailable. JSON backups and OPML bookmarks omit directory metadata."
     },
     "sync_manifest": true,
     "task_label": "Podcast and Episode Finder"

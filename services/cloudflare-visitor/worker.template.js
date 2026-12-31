@@ -1613,6 +1613,7 @@ const monitoredRoutes = new Set([
   '/api/measurebench/answer','/api/mintmarks/search','/api/mintmarks/detail','/api/arttimeline/harvard','/api/headlinevault/trove','/api/datasetexplorer/us','/api/newspapers/search','/api/parcelbench/office',
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
+  '/api/podcastroute/episode','/api/podcastroute/show',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
   '/api/radarscenes/nearby','/api/radarscenes/observations','/api/radarscenes/outline',
   '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'
