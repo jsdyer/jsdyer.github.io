@@ -29,6 +29,35 @@
 .gr-panel .gr-answer { display:grid; gap:.3rem; margin-top:.9rem; background:var(--gr-faint); padding:.9rem; border-radius:.65rem; line-height:1.28 }
 .gr-panel .gr-answer b { font-size:clamp(1.3rem,3vw,1.95rem); letter-spacing:-.04em; color:var(--gr-bar) }
 .gr-panel .gr-answer small { color:var(--gr-help); font-size:.92rem }
+.gr-panel .gr-selected-day { display:grid; gap:.3rem; container-type:inline-size }
+.gr-panel :is(.gr-totals,.gr-checks dl) { display:flex; gap:.45rem 1rem; flex-wrap:wrap; margin:.25rem 0 }
+.gr-panel .gr-totals div,.gr-panel .gr-checks dl div { display:grid; gap:.2rem; align-content:space-between }
+.gr-panel :is(.gr-totals,.gr-checks dl) dt { font-size:.9rem; font-weight:600; color:var(--gr-help) }
+.gr-panel :is(.gr-totals,.gr-checks dl) dd { margin:0; color:var(--gr-bar); font-weight:700; line-height:1.15; white-space:nowrap }
+.gr-panel .gr-totals div { flex:1 0 auto; max-width:100% }
+.gr-panel .gr-totals dd { font-size:clamp(1.4rem,3vw,2rem); letter-spacing:-.025em }
+.gr-panel .gr-checks { container-type:inline-size }
+.gr-panel .gr-checks dl { padding:.5rem 0; border-bottom:1px solid var(--gr-line) }
+.gr-panel .gr-checks dl div { flex:1 1 0; border-left:3px solid var(--gr-line); padding-left:.6rem }
+.gr-panel .gr-checks dl div:last-child { border-color:var(--gr-bar) }
+.gr-panel .gr-checks dd { font-size:1.15rem }
+.gr-panel .gr-checks dl div:not(:first-child,:last-child) dd { color:#994517 }
+@container (max-width:45rem) {
+  .gr-panel .gr-checks dl { display:grid }
+  .gr-panel .gr-checks dl div { display:flex; justify-content:space-between; align-items:center; gap:.5rem }
+}
+@container (max-width:24rem) {
+  .gr-panel .gr-totals { display:grid }
+  .gr-panel .gr-totals div { display:flex; justify-content:space-between; align-items:center; gap:.5rem }
+}
+@media (max-width:30rem) {
+  .gr-panel[id$="growth-report"] > .gr-controls { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:.4rem }
+  .gr-panel[id$="growth-report"] > .gr-controls :is(select,input[type=date],button) { width:100%; padding-inline:.25rem }
+  .gr-panel[id$="growth-report"] > .gr-controls .gr-hide { grid-column:1/-1 }
+  .gr-panel[id$="growth-report"] .gr-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem; align-items:stretch }
+  .gr-panel[id$="growth-report"] .gr-switch[hidden] { display:none }
+  .gr-panel[id$="growth-report"] .gr-switch button { padding:.35rem .25rem; font-size:.86rem; line-height:1.25 }
+}
 .gr-chart { margin:1rem 0 .35rem }
 .gr-chart figcaption { font-size:.86rem; font-weight:650 }
 .gr-chart figcaption span::before { content:''; display:inline-block; margin-right:.35rem; width:.9em; height:.9em; background:var(--gr-bar) }

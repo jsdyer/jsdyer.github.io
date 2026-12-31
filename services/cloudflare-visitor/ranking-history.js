@@ -49,6 +49,7 @@ async function reviewInterval(db,start,end){
   for(const r of detail.results)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
   const review=reviewWindows({rows:detail.results,began:true},press.results,
     Array.from(counts,([tool,views])=>({tool,views})));
+  await reviewDistributed(db,review,press.results,start,end);
   return {review,rows:detail.results,press:press.results};
 }
 function combineWeek(target,source){
@@ -70,7 +71,7 @@ async function reduceReview(db,start,end,from=start,through=end){
     series.get(tool).set(minute,views);
   }
   function entry(tool){
-    if(!totals.has(tool))totals.set(tool,{tool,held:0,kept:0,v:{},a:{},removed:0,active:0,peak:0,five:0});
+    if(!totals.has(tool))totals.set(tool,{tool,held:0,distributed:0,kept:0,v:{},a:{},removed:0,active:0,peak:0,five:0});
     return totals.get(tool);
   }
   for(const {minute,tool,views} of rows){
@@ -81,6 +82,7 @@ async function reduceReview(db,start,end,from=start,through=end){
     let five=0;
     for(let j=0;j<5;j++)five+=series.get(tool).get(minute-j)||0;
     r.five=Math.max(r.five,five);
+    if(review.get(tool).distributed.has(minute))r.distributed+=views;
     if(review.get(tool).skip.has(minute))r.held+=views;
     else r.kept+=views;
   }
@@ -244,7 +246,7 @@ async function saveRankings(db,minute){
     const full=await reduceReview(db,start,midnight,start-4,midnight+2);
     const first=await reduceReview(db,start,midnight,start,midnight+2);
     await db.prepare('INSERT OR IGNORE INTO review_days VALUES(?,?)')
-      .bind(minuteDate(midnight-1),JSON.stringify({rule:'revised',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
+      .bind(minuteDate(midnight-1),JSON.stringify({rule:'distributed',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
   }
   // A provisional sample survives a missed midnight job. The closing run
   // replaces it, never vice versa. No admin session is required.

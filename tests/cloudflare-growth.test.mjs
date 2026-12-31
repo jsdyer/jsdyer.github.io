@@ -71,7 +71,7 @@ test('daily action reach merges across tools outside the burst, then only scalar
   }
   await send('namewaves',9,'pageview',{automated:true});
   await send('namewaves',10,'pageview',{nav:'reload'});
-  const expected={day:'2026-12-27',current:true,rule:'revised',partial:false,opens:12,held:8,kept:4,
+  const expected={day:'2026-12-27',current:true,rule:'distributed',distributed:0,partial:false,opens:12,held:8,kept:4,
     actionOpens:12,actionSignals:12,actionPartial:false,keptActions:4,actionTools:2,actionIps:2};
   assert.deepEqual(await rows('days=1'),[expected]);
   t.mock.timers.tick(day-6*minute);
@@ -202,16 +202,16 @@ test('tool archive keeps burst and coverage counts, including late actions, afte
   t.mock.timers.tick(day);await tick();
   const result=await read();
   assert.deepEqual(result.map(r=>[r.day,r.rule,r.actionComplete]),[
-    ['2026-12-27','revised',true],['2026-12-28','revised',true]]);
+    ['2026-12-27','distributed',true],['2026-12-28','distributed',true]]);
   const tools=r=>r.tools.slice().sort((a,b)=>a.tool.localeCompare(b.tool));
   assert.deepEqual(tools(result[0]),[
-    {tool:'atip',opens:1,held:0,kept:1,actionOpens:0,keptActions:null},
-    {tool:'domainsales',opens:1,held:0,kept:1,actionOpens:1,keptActions:0},
-    {tool:'namewaves',opens:8,held:8,kept:0,actionOpens:8,keptActions:0}
+    {tool:'atip',opens:1,held:0,distributed:0,kept:1,actionOpens:0,keptActions:null},
+    {tool:'domainsales',opens:1,held:0,distributed:0,kept:1,actionOpens:1,keptActions:0},
+    {tool:'namewaves',opens:8,held:8,distributed:0,kept:0,actionOpens:8,keptActions:0}
   ]);
   assert.deepEqual(tools(result[1]),[
-    {tool:'atip',opens:1,held:0,kept:1,actionOpens:1,keptActions:1},
-    {tool:'domainsales',opens:0,held:0,kept:0,actionOpens:0,keptActions:1}
+    {tool:'atip',opens:1,held:0,distributed:0,kept:1,actionOpens:1,keptActions:1},
+    {tool:'domainsales',opens:0,held:0,distributed:0,kept:0,actionOpens:0,keptActions:1}
   ]);
   t.mock.timers.tick(9*day);await tick();
   assert.equal(sql.prepare("SELECT count(*) n FROM review_days WHERE day<='2026-12-28'").get().n,0);
@@ -248,4 +248,92 @@ test('older sealed days backfill once without rewriting totals or filling in inc
   await tick();
   assert.deepEqual(await read(),[row]);
   assert.deepEqual(history(),previous);
+});
+
+test('cross-tool distribution separates repeated silent opens and publishes only a sealed delayed case',async t=>{
+  const {sql,send,rows,tick,byTool}=setup(t);
+  const tools=['namewaves','atip','domainsales'];
+  for(let i=0;i<30;i++){
+    for(const [j,tool] of tools.entries())await send(tool,3*i+j+1);
+    t.mock.timers.tick(minute);
+  }
+  const beginning=Date.parse('2026-12-27T00:00:00Z')/minute;
+  const assign=sql.prepare("UPDATE detail_minutes SET asn=1000+(minute-?)*3+? WHERE tool=?");
+  for(const [j,tool] of tools.entries())assign.run(beginning,j,tool);
+  const totals=()=>sql.prepare("SELECT sum(total) AS n FROM counts WHERE type='pageview'").get().n;
+  const check=async()=> (await rows('days=1&through=2026-12-27'))[0];
+  const live=await check();
+  assert.equal(totals(),90);
+  assert.deepEqual([live.opens,live.distributed,live.held,live.kept],[90,90,90,0]);
+  sql.exec('UPDATE detail_minutes SET asn=99');
+  assert.equal((await check()).kept,90);
+  for(const [j,tool] of tools.entries())assign.run(beginning,j,tool);
+  sql.exec("UPDATE detail_minutes SET browser='Safari' WHERE tool='atip'");
+  assert.equal((await check()).kept,90);
+  sql.exec("UPDATE detail_minutes SET browser='Chrome'");
+  // A real interaction protects its tool around the signal, even without a press.
+  t.mock.timers.tick(minute);
+  await send('domainsales',90,'tool-action');
+  const after=await check();
+  assert.deepEqual([after.distributed,after.kept,after.keptActions,after.actionIps],[88,2,1,1]);
+  await tick();
+  const snapshot=()=>sql.prepare('SELECT * FROM distributed_reviews WHERE day=?').get('2026-12-27');
+  const provisional=snapshot();
+  assert.equal(provisional.sealed,0);
+  assert.equal(JSON.parse(provisional.evidence).opens,88);
+  t.mock.timers.tick(15*minute);await tick();
+  assert.deepEqual(snapshot(),provisional);
+  sql.exec("INSERT OR REPLACE INTO d1_budget_days(day,mode) VALUES('2026-12-27','low')");
+  t.mock.timers.tick(60*minute);await tick();
+  assert.deepEqual(snapshot(),provisional);
+  t.mock.timers.tick(day-91*minute);await tick();
+  assert.equal(snapshot().sealed,1);
+  assert.equal((await check()).kept,2);
+  assert.equal((await (await byTool()).json()).rows[0].tools.reduce((n,r)=>n+r.distributed,0),88);
+  const DB={prepare(q){return {bind(...args){return {all:async()=>({results:sql.prepare(q).all(...args)})}}}}};
+  const feed=async()=> (await worker.fetch(new Request(origin+'/public/distributed-cases'),{DB})).json();
+  assert.deepEqual(await feed(),{version:1,cases:[]});
+  t.mock.timers.tick(day);
+  const cases=(await feed()).cases;
+  assert.equal(cases.length,1);
+  assert.equal(cases[0].opens,88);
+  assert.equal(cases[0].bins.length,24);
+  assert.doesNotMatch(JSON.stringify(cases),/timeline|browser|marks|actionIps|Chrome|192\.0\.2|asn/i);
+  assert.equal(totals(),90);
+});
+
+test('replay checks the previous complete revised date once and preserves original growth totals',async t=>{
+  const {sql,send,rows,tick,byTool}=setup(t);
+  const first=Date.parse('2026-12-27T00:00Z')/minute;
+  const tools=['atip','namewaves','domainsales'];
+  for(let i=0;i<25;i++){
+    for(const [j,tool] of tools.entries())await send(tool,i*3+j+1);
+    t.mock.timers.tick(minute);
+  }
+  // The old short-only version kept all 75. Supply the original network
+  // evidence before running the upgrade against that archived date.
+  t.mock.timers.tick(day-10*minute);await tick();
+  const archive=()=>sql.prepare('SELECT summary FROM growth_history ORDER BY day LIMIT 1').get().summary;
+  sql.exec(`UPDATE growth_history SET summary=json_remove(json_set(summary,'$.rule','revised'),'$.distributed');
+    UPDATE growth_tool_history SET summary=json_set(summary,'$.rule','revised');
+    DELETE FROM distributed_reviews`);
+  const original=archive();
+  for(const [i,name] of tools.entries())sql.prepare('UPDATE detail_minutes SET asn=100+(minute-?)*3+? WHERE tool=?').run(first,i,name);
+  await tick();await tick();
+  const [result]=await rows('days=1&through=2026-12-27');
+  assert.deepEqual([result.rule,result.opens,result.held,result.distributed,result.kept],['distributed',75,75,75,0]);
+  assert.equal(archive(),original);
+  const toolRows=await (await byTool('days=1')).json();
+  assert.equal(toolRows.rows[0].tools.every(r=>r.distributed===25&&r.kept===0),true);
+  assert.equal(sql.prepare('SELECT count(*) n FROM distributed_reviews WHERE overlay=1').get().n,1);
+});
+
+test('publication withholds small bins and second bins needed to prevent differencing',async()=>{
+  const module=await import('data:text/javascript;base64,'+Buffer.from(source+'\nexport {releasedDistributedCase};').toString('base64'));
+  const start=Date.parse('2026-12-31T00:00Z')/minute;
+  const row=module.releasedDistributedCase({day:'2026-12-31',opens:100,networks:45,
+    tools:[{tool:'atip',opens:80},{tool:'namewaves',opens:17},{tool:'site',opens:3}],
+    timeline:[[start,80],[start+60,17],[start+120,3]]});
+  assert.deepEqual(row.bins.slice(0,4),[80,null,null,0]);
+  assert.deepEqual(row.tools,[{tool:'atip',opens:80}]);
 });

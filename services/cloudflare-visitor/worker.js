@@ -3858,7 +3858,7 @@ function reviewWindows(detail,inputs,tools){
       }
     }
     const held=Array.from(skip).reduce((n,m)=>n+(times.get(m)?.n??0),0);
-    found.set(tool,{skip,held,kept:views-held,words:new Uint32Array(reachSize/32),covered:0});
+    found.set(tool,{skip,held,times,distributed:new Set(),kept:views-held,words:new Uint32Array(reachSize/32),covered:0});
   }
   return found;
 }
@@ -4895,6 +4895,7 @@ async function reviewInterval(db,start,end){
   for(const r of detail.results)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
   const review=reviewWindows({rows:detail.results,began:true},press.results,
     Array.from(counts,([tool,views])=>({tool,views})));
+  await reviewDistributed(db,review,press.results,start,end);
   return {review,rows:detail.results,press:press.results};
 }
 function combineWeek(target,source){
@@ -4916,7 +4917,7 @@ async function reduceReview(db,start,end,from=start,through=end){
     series.get(tool).set(minute,views);
   }
   function entry(tool){
-    if(!totals.has(tool))totals.set(tool,{tool,held:0,kept:0,v:{},a:{},removed:0,active:0,peak:0,five:0});
+    if(!totals.has(tool))totals.set(tool,{tool,held:0,distributed:0,kept:0,v:{},a:{},removed:0,active:0,peak:0,five:0});
     return totals.get(tool);
   }
   for(const {minute,tool,views} of rows){
@@ -4927,6 +4928,7 @@ async function reduceReview(db,start,end,from=start,through=end){
     let five=0;
     for(let j=0;j<5;j++)five+=series.get(tool).get(minute-j)||0;
     r.five=Math.max(r.five,five);
+    if(review.get(tool).distributed.has(minute))r.distributed+=views;
     if(review.get(tool).skip.has(minute))r.held+=views;
     else r.kept+=views;
   }
@@ -5090,7 +5092,7 @@ async function saveRankings(db,minute){
     const full=await reduceReview(db,start,midnight,start-4,midnight+2);
     const first=await reduceReview(db,start,midnight,start,midnight+2);
     await db.prepare('INSERT OR IGNORE INTO review_days VALUES(?,?)')
-      .bind(minuteDate(midnight-1),JSON.stringify({rule:'revised',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
+      .bind(minuteDate(midnight-1),JSON.stringify({rule:'distributed',full,first:JSON.stringify(full)===JSON.stringify(first)?null:first})).run();
   }
   // A provisional sample survives a missed midnight job. The closing run
   // replaces it, never vice versa. No admin session is required.
@@ -5121,6 +5123,218 @@ async function rankingReport(db,url,now){
     rows.push({day,end:cutoff,toolViews,...row});
   }
   return {body:{tool,window,days,from,through,rows}};
+}
+
+// A second pass over the *same* eligible minute buckets as the short-burst
+// check. No per-request storage or outside lookup. A single popular link,
+// missing network data or an ordinary group behind one NAT cannot qualify.
+function distributedWindows(review,inputs,actions){
+  const protectedMinutes=new Map(), groups=new Map();
+  function protect(tool,minute){
+    if(!protectedMinutes.has(tool))protectedMinutes.set(tool,new Set());
+    for(let m=minute-3;m<=minute+3;m++)protectedMinutes.get(tool).add(m);
+  }
+  for(const {tool,timeline} of inputs)for(const [at,n] of Object.entries(JSON.parse(timeline)))
+    if(n>0)protect(tool,Number(at));
+  for(const {tool,minute} of actions)protect(tool,minute);
+  for(const [tool,record] of review){
+    if(record.kept<10)continue;
+    for(const [minute,row] of record.times){
+      if(record.skip.has(minute)||!row.browser||['Unknown','Other'].includes(row.browser)||
+          !row.networks.size||protectedMinutes.get(tool)?.has(minute))continue;
+      const id=minuteDate(minute)+'|'+row.browser;
+      if(!groups.has(id))groups.set(id,[]);
+      groups.get(id).push({minute,tool,row});
+    }
+  }
+  function classify(rows){
+    if(rows.length<24)return;
+    const tools=new Map();
+    for(const {tool,row} of rows){
+      if(!tools.has(tool))tools.set(tool,{n:0,minutes:0,asns:new Set()});
+      const item=tools.get(tool);
+      item.n+=row.n;item.minutes++;
+      for(const id of row.networks)item.asns.add(id);
+    }
+    for(const [key,r] of tools)if(r.n<10||r.minutes<8||r.asns.size<8)tools.delete(key);
+    if(tools.size<3||[...tools.values()].filter(x=>x.n>=20).length<2)return;
+    const candidates=rows.filter(r=>tools.has(r.tool));
+    const networks=new Set();
+    for(const item of tools.values())for(const id of item.asns)networks.add(id);
+    if(networks.size<30||candidates.at(-1).minute-candidates[0].minute<20||
+       candidates.reduce((n,r)=>n+r.row.n,0)<60)return;
+    for(const {minute,tool,row} of candidates){
+      const item=review.get(tool);
+      item.skip.add(minute);
+      item.distributed.add(minute);
+      item.held+=row.n;
+      item.kept-=row.n;
+    }
+  }
+  for(const rows of groups.values()){
+    rows.sort((a,b)=>a.minute-b.minute);
+    let start=0;
+    for(let i=1;i<=rows.length;i++)if(i===rows.length||rows[i].minute-rows[i-1].minute>8){
+      classify(rows.slice(start,i));
+      start=i;
+    }
+  }
+}
+async function reviewDistributed(db,review,press,start,end){
+  // On quiet windows, avoid even the range scan of the action counter.
+  const possible=[...review.values()].filter(x=>x.kept>=10);
+  if(possible.length<3||possible.reduce((n,r)=>n+r.kept,0)<60)return;
+  const {results}=await db.prepare(`SELECT minute,tool FROM action_reach_minutes
+    WHERE minute>=? AND minute<? AND measured>0`).bind(start,end).all();
+  distributedWindows(review,press,results);
+}
+
+// Only aggregate case facts survive. No IP estimates per tool, offsets,
+// network IDs, user agents, paths, request IDs or individual timestamps.
+function distributedCase(review,day){
+  const tools=[],bins=new Map(),asns=new Set(),browsers=new Set();
+  let opens=0,first=Infinity,last=0;
+  for(const [tool,r] of review){
+    let n=0;
+    for(const at of r.distributed){
+      if(minuteDate(at)!==day)continue;
+      const row=r.times.get(at),slot=at-at%15;
+      bins.set(slot,(bins.get(slot)||0)+row.n);
+      n+=row.n;opens+=row.n;
+      first=Math.min(first,at);last=Math.max(last,at);
+      for(const id of row.networks)asns.add(id);
+      browsers.add(row.browser);
+    }
+    if(n&&known.has(tool))tools.push({tool,opens:n});
+    else if(n)throw Error('Unknown case tool');
+  }
+  if(!opens)return null;
+  return {day,first,last,opens,networks:asns.size,browser:browsers.size===1?[...browsers][0]:'Multiple',
+    tools:tools.sort((a,b)=>b.opens-a.opens||a.tool.localeCompare(b.tool)),
+    timeline:[...bins].sort((a,b)=>a[0]-b[0])};
+}
+
+const distributedSchema=`CREATE TABLE IF NOT EXISTS distributed_reviews(
+  day TEXT PRIMARY KEY, checked INTEGER NOT NULL, sealed INTEGER NOT NULL,
+  report TEXT NOT NULL, evidence TEXT, overlay INTEGER NOT NULL
+) WITHOUT ROWID`;
+function saveDistributed(db,minute,summary,file,sealed,overlay=false){
+  // One replaceable checkpoint per date. Old or concurrent runs cannot
+  // change a sealed date. Only the aggregate projection can be published.
+  return db.prepare(`INSERT INTO distributed_reviews(day,checked,sealed,report,evidence,overlay)
+    VALUES(?,?,?,?,?,?) ON CONFLICT(day) DO UPDATE SET checked=excluded.checked,
+    sealed=excluded.sealed,report=excluded.report,evidence=excluded.evidence,overlay=excluded.overlay
+    WHERE sealed=0 AND (excluded.sealed=1 OR checked<excluded.checked)`)
+    .bind(summary.day,minute,Number(sealed),JSON.stringify(summary),
+      file?JSON.stringify(file):null,Number(overlay));
+}
+
+// Applying a second-pass deduction never modifies an old archive or the
+// original totals. A qualifying window cannot contain an action or a short
+// burst in any of its withheld tool minutes.
+function overlayDistributed(row,file,byTool){
+  if(row.rule!=='revised'||row.partial)return row;
+  if(byTool){
+    const withheld=new Map((file?.tools??[]).map(r=>[r.tool,r.opens]));
+    const tools=row.tools.map(r=>{
+      const n=Number(withheld.get(r.tool)??0);
+      return {...r,distributed:n,kept:r.kept-n,held:r.held+n};
+    });
+    if(tools.some(r=>r.kept<0)||tools.reduce((n,r)=>n+r.distributed,0)!==(file?.opens??0))return row;
+    return {...row,rule:'distributed',tools};
+  }
+  const n=file?.opens??0;
+  if(row.kept==null||row.kept<n)return row;
+  return {...row,rule:'distributed',distributed:n,kept:row.kept-n,held:row.held+n};
+}
+
+async function checkpointDistributed(db,minute,secret){
+  const today=minuteDate(minute),yesterday=minuteDate(minute-minutesPerDay);
+  const [,status,previous,live]=await db.batch([
+    db.prepare(budgetSchema),
+    db.prepare('SELECT mode FROM d1_budget_days WHERE day=?').bind(today),
+    db.prepare(`SELECT g.summary,t.summary AS tools FROM growth_history g
+      JOIN growth_tool_history t USING(day) LEFT JOIN distributed_reviews d USING(day)
+      WHERE g.day=? AND coalesce(d.sealed,0)=0`).bind(yesterday),
+    db.prepare('SELECT checked FROM distributed_reviews WHERE day=?').bind(today)]);
+  const prior=previous.results[0];
+  if(prior&&minute%minutesPerDay>=3){
+    // Only a complete date with its midnight context still available can
+    // be replayed. Reconcile each tool before accepting the saved overlay.
+    const old=JSON.parse(prior.summary),tools=JSON.parse(prior.tools);
+    const start=dateMinute(yesterday);
+    if(!old.partial&&old.rule==='revised'&&tools.rule==='revised'&&start-4>=minute-retentionMinutes){
+      const {review,rows}=await reviewInterval(db,start-4,start+minutesPerDay+2);
+      const counts=new Map();
+      for(const r of rows){
+        if(r.minute<start||r.minute>=start+minutesPerDay||!review.has(r.tool))continue;
+        const pair=counts.get(r.tool)??{n:0,short:0};
+        pair.n+=r.views;
+        const rec=review.get(r.tool);
+        if(rec.skip.has(r.minute)&&!rec.distributed.has(r.minute))pair.short+=r.views;
+        counts.set(r.tool,pair);
+      }
+      const matches=tools.tools.every(r=>r.opens===(counts.get(r.tool)?.n??0)&&
+        r.held===(counts.get(r.tool)?.short??0));
+      if(matches&&[...counts.values()].reduce((n,r)=>n+r.n,0)===old.opens){
+        const file=distributedCase(review,yesterday);
+        await saveDistributed(db,minute,overlayDistributed(old,file,false),file,true,true).run();
+      }
+    }
+  }
+  // An hourly snapshot lets the case monitor run without an open dashboard.
+  // Keep normal midnight closure even when provisional scans are suspended.
+  if(['low','reserve'].includes(status.results[0]?.mode)||minute%minutesPerDay<3||
+     Math.floor((live.results[0]?.checked??-1)/60)===Math.floor(minute/60))return;
+  const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
+    (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
+  if(start?.open==null)return;
+  const {summary,file}=await growthDay(db,today,minute,secret,start,null);
+  if(!summary.partial)await saveDistributed(db,minute,summary,file,false).run();
+}
+
+function releasedDistributedCase(row){
+  const {opens,networks,day}=row;
+  if(!Number.isSafeInteger(opens)||!Number.isSafeInteger(networks)||opens<60||networks<30||
+     networks>opens||!validEdgeDay(day))throw Error('Invalid distributed counts');
+  const tools=[];
+  const seen=new Set(),bins=new Array(24).fill(0);
+  let total=0;
+  for(const item of row.tools){
+    const {tool,opens:n}=item;
+    if(seen.has(tool)||!Number.isSafeInteger(n)||n<1)throw Error('Invalid distributed tools');
+    seen.add(tool);total+=n;
+    if(n>=10&&!reachExcluded.has(tool)&&tool!=='robotwatch'&&
+       tool.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool))tools.push({tool,opens:n});
+  }
+  if(total!==opens)throw Error('Incomplete distributed tools');
+  const remainder=opens-tools.reduce((n,r)=>n+r.opens,0);
+  if(remainder>0&&remainder<10)tools.pop();
+  for(const [at,n] of row.timeline){
+    if(!Number.isSafeInteger(at)||minuteDate(at)!==day||at%15||!Number.isSafeInteger(n)||n<1)
+      throw Error('Invalid distributed times');
+    bins[Math.floor((at%minutesPerDay)/60)]+=n;
+  }
+  if(bins.reduce((n,x)=>n+x,0)!==opens)throw Error('Incomplete distributed times');
+  // Prevent differencing a single small bin against the daily total.
+  let hidden=0;
+  for(let i=0;i<24;i++)if(bins[i]>0&&bins[i]<10){hidden+=bins[i];bins[i]=null;}
+  if(hidden&&hidden<10){
+    const smallest=Math.min(...bins.filter(n=>n>0));
+    bins[bins.indexOf(smallest)]=null;
+  }
+  return {day,opens,networks,tools,bins};
+}
+async function distributedFeed(db){
+  const cutoff=dayOf(new Date(Date.now()-2*dayMs));
+  const {results}=await db.prepare(`SELECT day,evidence FROM distributed_reviews
+    WHERE day<=? AND sealed=1 AND evidence IS NOT NULL ORDER BY day DESC LIMIT 366`).bind(cutoff).all();
+  const cases=results.map(r=>{
+    const data=JSON.parse(r.evidence);
+    if(data.day!==r.day||data.day>cutoff)throw Error('Invalid release date');
+    return releasedDistributedCase(data);
+  });
+  return {body:{version:1,cases},headers:{'Cache-Control':'public, max-age=1800'}};
 }
 
 // Private, aggregate evidence only. Never feed this table to public Robot Watch.
@@ -5376,7 +5590,7 @@ async function growthReach(db,start,end,secret,skips,keptActions) {
 
 // Review the same UTC minutes as the ranking job, including boundary context
 // from either side of midnight. Ignore the context in the day's actual totals.
-async function growthDay(db,day,minute,secret,began,sealed){
+async function growthDay(db,day,minute,secret,began,sealed,intervals=null){
   const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
   const current=day===minuteDate(minute);
   const [views,actions]=await db.batch([
@@ -5391,14 +5605,16 @@ async function growthDay(db,day,minute,secret,began,sealed){
   // Historical totals take precedence, even on dates where a new rule
   // could classify the same burst differently. No synthetic daily points
   // from overlapping 48-hour or seven-day ranking summaries.
-  if(!sealed||secret&&sealed.rule==='revised'&&start>=minute-retentionMinutes){
+  if(!sealed||secret&&['revised','distributed'].includes(sealed.rule)&&start>=minute-retentionMinutes){
     const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
+    if(intervals)intervals.set(day,interval);
     skips=interval.review;
     if(!sealed){
       reviewed=new Map();
       for(const {minute:at,views,tool} of interval.rows){
         if(at<start||at>=end||!skips.has(tool))continue;
-        if(!reviewed.has(tool))reviewed.set(tool,{kept:0,held:0,removed:0,a:{}});
+        if(!reviewed.has(tool))reviewed.set(tool,{kept:0,held:0,distributed:0,removed:0,a:{}});
+        if(skips.get(tool).distributed.has(at))reviewed.get(tool).distributed+=views;
         reviewed.get(tool)[skips.get(tool).skip.has(at)?'held':'kept']+=views;
       }
       const {results}=activity.length?await db.prepare(`SELECT tool,minute,measured FROM action_reach_minutes
@@ -5430,13 +5646,16 @@ async function growthDay(db,day,minute,secret,began,sealed){
     actionTools=counts.filter(n=>n>0).length;
     if(skips)actionIps=await growthReach(db,start,end,secret,skips,keptActions);
   }
-  const summary={day,current,rule:sealed&&!sealed.rule?'original':'revised',
+  const rule=sealed?(sealed.rule||'original'):'distributed';
+  const summary={day,current,rule,
+    ...(rule==='distributed'?{distributed:complete?tools.reduce((n,r)=>n+(reviewed.get(r.tool).distributed||0),0):null}:{}),
     partial,opens,held,kept:complete?opens-held:null,actionOpens,actionSignals,
     actionPartial:partial||!measured||began.action>start||actionOpens!==opens||keptActions==null,
     keptActions,actionTools,actionIps};
   // A missing day is a gap. A sealed day with zero opens can still have a
   // first action on a page opened immediately before midnight.
-  if(!sealed||partial||current)return {summary,breakdown:null};
+  const file=skips&&!partial&&rule==='distributed'?distributedCase(skips,day):null;
+  if(!sealed||partial||current)return {summary,file,breakdown:null};
   const counts=toolMap(tools),coverage=toolMap(activity);
   const actionComplete=keptActions!=null&&began.action<=start;
   const counters=[];
@@ -5444,19 +5663,19 @@ async function growthDay(db,day,minute,secret,began,sealed){
     const opens=counts.get(tool)?.views??0,record=reviewed.get(tool);
     const counter=coverage.get(tool),actionOpens=counter?.opens??0;
     if(!opens&&!actionOpens&&!counter?.measured)continue;
-    counters.push({tool,opens,held:record?.held??0,kept:record?.kept??0,actionOpens,
+    counters.push({tool,opens,...(rule==='distributed'?{distributed:record?.distributed??0}:{}),held:record?.held??0,kept:record?.kept??0,actionOpens,
       keptActions:actionComplete&&(actionOpens||counter?.measured)?record?.a.n??0:null});
   }
   // Never carry review maps, addresses, minute series or tool IP estimates
   // into this table. Parent/section grouping belongs to the reading client.
-  return {summary,breakdown:{day,rule:summary.rule,actionComplete,tools:counters}};
+  return {summary,file,breakdown:{day,rule:summary.rule,actionComplete,tools:counters}};
 }
 
-async function growthHistory(db,minute,secret,from,through,mode){
+async function growthHistory(db,minute,secret,from,through,mode,intervals=null){
   const archive=mode==='archive',byTool=mode==='tools';
   const missing=archive?'g.day IS NULL OR t.day IS NULL':byTool?'t.day IS NULL':'g.day IS NULL';
   const [starts,pending,saved]= (await db.batch([
-    db.prepare(growthSchema),db.prepare(growthToolSchema),db.prepare(reviewDaySchema),
+    db.prepare(distributedSchema),db.prepare(growthSchema),db.prepare(growthToolSchema),db.prepare(reviewDaySchema),
     db.prepare('CREATE TABLE IF NOT EXISTS open_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare('CREATE TABLE IF NOT EXISTS action_reach_start(id INTEGER PRIMARY KEY,first_minute INTEGER NOT NULL)'),
     db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
@@ -5464,18 +5683,23 @@ async function growthHistory(db,minute,secret,from,through,mode){
     db.prepare(`SELECT r.day,r.counts,g.summary AS existing,t.day AS archived FROM review_days r
       LEFT JOIN growth_history g ON r.day=g.day LEFT JOIN growth_tool_history t ON r.day=t.day
       WHERE r.day BETWEEN ? AND ? AND (${missing}) ORDER BY r.day`).bind(from,through),
-    ...(archive?[]:[db.prepare(`SELECT summary FROM ${byTool?'growth_tool_history':'growth_history'}
-      WHERE day BETWEEN ? AND ? ORDER BY day`).bind(from,through)])
-  ])).slice(5);
+    ...(archive?[]:[db.prepare(`SELECT g.summary,d.overlay,d.evidence FROM ${byTool?'growth_tool_history':'growth_history'} g
+      LEFT JOIN distributed_reviews d ON g.day=d.day AND d.overlay=1 AND d.sealed=1
+      WHERE g.day BETWEEN ? AND ? ORDER BY g.day`).bind(from,through)])
+  ])).slice(6);
   const began=starts.results[0];
-  const rows=archive?[]:saved.results.map(r=>JSON.parse(r.summary));
+  const rows=archive?[]:saved.results.map(r=>r.overlay?
+    overlayDistributed(JSON.parse(r.summary),JSON.parse(r.evidence),byTool):JSON.parse(r.summary));
   if(began.open==null)return rows;
   const writes=[];
   for(const {day,counts,existing,archived} of pending.results){
     if(day<minuteDate(began.open)||day>=minuteDate(minute))continue;
     const original=existing?JSON.parse(existing):null;
     if(original?.partial)continue;
-    const {summary,breakdown}=await growthDay(db,day,minute,existing?null:secret,began,JSON.parse(counts));
+    const {summary,file,breakdown}=await growthDay(db,day,minute,existing?null:secret,began,JSON.parse(counts));
+    if(archive&&!existing&&!summary.partial&&summary.rule==='distributed'&&
+       (file?.opens??0)===summary.distributed)
+      writes.push(saveDistributed(db,minute,summary,file,true));
     if(archive&&!existing)
       writes.push(db.prepare('INSERT OR IGNORE INTO growth_history VALUES(?,?)').bind(day,JSON.stringify(summary)));
     if(!archive&&!byTool)rows.push(summary);
@@ -5496,14 +5720,14 @@ async function growthHistory(db,minute,secret,from,through,mode){
   // quarter-hour job has sealed yesterday. Older missing reviews stay gaps.
   if(!byTool)for(const day of [minuteDate(minute-minutesPerDay),minuteDate(minute)]){
     if(day>=from&&day<=through&&day>=minuteDate(began.open)&&!rows.some(r=>r.day===day))
-      rows.push((await growthDay(db,day,minute,secret,began,null)).summary);
+      rows.push((await growthDay(db,day,minute,secret,began,null,intervals)).summary);
   }
   return rows.sort((a,b)=>a.day.localeCompare(b.day));
 }
 async function saveGrowth(db,minute,secret){
   return growthHistory(db,minute,secret,minuteDate(minute-6*minutesPerDay),minuteDate(minute),'archive');
 }
-async function growthReport(db,url,now,secret,byTool=false){
+async function growthReport(db,url,now,secret,byTool=false,intervals=null){
   const last=byTool?dayOf(new Date(now.getTime()-dayMs)):dayOf(now);
   const p=url.searchParams,through=p.get('through')??last,length=p.get('days')??'30';
   const limit=byTool?730:365;
@@ -5513,7 +5737,7 @@ async function growthReport(db,url,now,secret,byTool=false){
     dayOf(new Date(through))!==through||through>last||through<'2026-01-01')
     return errorResponse(400,`Choose 1 to ${limit} days and a UTC end date through ${last}.`);
   const days=Number(length),from=dayOf(new Date(Date.parse(through)-(days-1)*dayMs));
-  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,byTool?'tools':'site');
+  const rows=await growthHistory(db,Math.floor(now.getTime()/minuteMs),secret,from,through,byTool?'tools':'site',intervals);
   return {body:{from,through,days,rows}};
 }
 async function growthToolsReport(db,url,now){
@@ -5855,9 +6079,9 @@ function ownerHistoryInit(db,minute){
 
 // Fold the temporary owner subset with exactly the same minute boundaries
 // and burst windows as the growth archive. Preserve days with no owner events.
-async function ownerDay(db,day,minute,began){
+async function ownerDay(db,day,minute,began,interval=null){
   const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
-  const {review,rows}=await reviewInterval(db,start-4,Math.min(end+2,minute+1));
+  const {review,rows}=interval??await reviewInterval(db,start-4,Math.min(end+2,minute+1));
   const events=await db.prepare(`SELECT minute,tool,opens,actions FROM owner_counter_minutes
     WHERE minute>=? AND minute<?`).bind(start,end).all();
   const tools=Object.create(null);
@@ -5958,7 +6182,7 @@ async function estimatePast(db,minute,cutoff,addr,secret,code,began){
   if(days.has(last))days.delete(last);
   const sealed=saved.results.find(r=>r.day===last);
   if(cutoff>split&&split>=minute-retentionMinutes&&
-      (!sealed||JSON.parse(sealed.counts).rule==='revised')){
+      (!sealed||['revised','distributed'].includes(JSON.parse(sealed.counts).rule))){
     days.set(last,await reduceReview(db,split,cutoff,split-4,Math.min(minute+1,cutoff+2)));
   }
   const viewKey=await cohortKey('view-week-v1|'+secret),actionKey=await cohortKey('action-week-v1|'+secret);
@@ -6014,7 +6238,8 @@ async function privateGrowth(db,request,url,now,secret,byTool){
   if(options.length!==1||options[0]!=='hide')return errorResponse(400,'Unknown owner filter.');
   const query=new URL(url.href);
   query.searchParams.delete('mine');
-  const result=await growthReport(db,query,now,secret,byTool);
+  const intervals=new Map();
+  const result=await growthReport(db,query,now,secret,byTool,intervals);
   if(!('rows' in result.body))return result;
   const {rows,from,through}=result.body,minute=Math.floor(now.getTime()/minuteMs);
   const current=await checkOwnerHistory(db,request,secret,minute);
@@ -6039,7 +6264,7 @@ async function privateGrowth(db,request,url,now,secret,byTool){
     const signals=byTool?row.tools.reduce((s,t)=>s+(t.keptActions??0),0):row.keptActions??0;
     let marked=stored.get(day);
     if(!marked&&day>=minuteDate(began)&&dateMinute(day)>=minute-retentionMinutes)
-      marked=await ownerDay(db,day,minute,began);
+      marked=await ownerDay(db,day,minute,began,intervals.get(day));
     const subset=marked?.tools??{};
     const prior=marked?Math.min(kept,marked.prior):kept;
     let opens=0,actions=0,covered=0;
@@ -6833,6 +7058,7 @@ async function stats(db,url,now,secret) {
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
   const review=extra.inputTimelines&&extra.interactionsBegan?
     reviewWindows(extra.diagnostics,extra.inputTimelines,tools.results):new Map();
+  if(review.size)await reviewDistributed(db,review,extra.inputTimelines,start,end);
   delete extra.inputTimelines;
   if (rolling || range.days===1) {
     if(!filtered)extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
@@ -7287,7 +7513,11 @@ async function patternHistory(db,url) {
         throw Error('Invalid pattern summary');
       return row;
     });
-    return {body:{version:1,start,end,days,cases:skipCases?[]:await reviewedPatterns(db)}};
+    const saved=await db.prepare(`SELECT evidence FROM distributed_reviews
+      WHERE day BETWEEN ? AND ? AND evidence IS NOT NULL ORDER BY day`).bind(start,end).all();
+    const distributedCases=saved.results.map(row=>JSON.parse(row.evidence));
+    return {body:{version:1,start,end,days,cases:skipCases?[]:await reviewedPatterns(db),
+      distributedCases}};
   } catch {
     return errorResponse(503,'Crawler patterns are unavailable.');
   }
@@ -7301,6 +7531,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/event','/report','/poll'].includes(path);
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
+    return distributedFeed(db);
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
   }
@@ -7499,6 +7731,7 @@ export default {
       await saveRankings(db,minute);
     });
     const growth=ranked&&await run('Ranking archive',()=>saveGrowth(db,minute,env.TOOL_REACH_KEY));
+    const checkpoint=growth&&await run('Ranking archive',()=>checkpointDistributed(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
@@ -7511,7 +7744,7 @@ export default {
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);
-    if(!growth || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    if(!checkpoint || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {

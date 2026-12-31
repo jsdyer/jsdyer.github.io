@@ -1,6 +1,6 @@
 // The two owner views share definitions, daily charts and coverage rules.
 // Keep their periods independent of the pageview filter and the ranking window.
-import {growthDays,searchDays,recentGrowth,incomplete,matchingGoogle,searchEngagement,engines,ownerCounts} from './growth-model.mjs';
+import {growthDays,searchDays,recentGrowth,incomplete,matchingGoogle,searchEngagement,engines,ownerCounts,shortBursts} from './growth-model.mjs';
 import {comparisonDates,growthTools,rankedGrowth} from './growth-tools.mjs';
 import {sum} from './traffic-sections.mjs';
 import {catalogueLink} from './tool-link.mjs';
@@ -15,9 +15,9 @@ const short=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZon
 const brief=d=>short.format(Date.parse(d));
 const range=({start,end})=>start===end?brief(start):brief(start)+'–'+brief(end);
 const growthMeasures={
-  kept:['Opens','Filtered tool opens outside suspicious bursts'],
-  actionIps:['Action IPs','Estimated daily IPs with a meaningful action outside suspicious bursts'],
-  actionTools:['Tools used','Tools or sections with at least one meaningful action outside suspicious bursts']
+  kept:['Opens','Tool opens after traffic checks'],
+  actionIps:['Action IPs','Estimated daily IPs with a meaningful action after traffic checks.'],
+  actionTools:['Tools used','Tools or sections with at least one meaningful action after traffic checks.']
 };
 const sourceMeasures={
   total:['Reports','Page reports from the selected hosts, including detected automation. Excludes known reloads and back or forward visits.'],
@@ -144,76 +144,128 @@ function adjustment(before,after){
 }
 function impact(before,after){
   const partial=before.mine.uncovered || after.mine.uncovered;
-  return 'Original opens '+pair(recorded(before),recorded(after))+' · Hidden '+pair(before.mine.opens,after.mine.opens)+
+  return 'Before hiding my traffic '+pair(recorded(before),recorded(after))+' · Hidden '+pair(before.mine.opens,after.mine.opens)+
     (partial?' · Unchecked opens '+pair(before.mine.uncovered,after.mine.uncovered)+
       (before.mine.estimated || after.mine.estimated?' · Includes estimates':''):'');
 }
-function selectedImpact(r){
-  if(r.kept==null)return 'No data';
-  const actions=r.keptActions==null?'No action data':'First actions '+fmt(r.keptActions)+' of '+fmt(recordedActions(r))+
-    ' ('+fmt(r.mine.actions)+' hidden)'+(r.actionPartial?' · Partial tracking':'');
-  return coverage(r)+' · Hidden '+units(r.mine.opens,'opens')+' · '+actions;
-}
+
+const openColumns=[
+  ['Eligible opens','Tool opens after screening recognized automation, refreshes and unknown navigation'],
+  'Short bursts',['Distributed','Additional highly suspicious opens spread across networks'],
+  'After checks'
+];
+const openValues=r=>[r.opens,shortBursts(r),r.distributed,recorded(r)].map(fmt);
+const ruleName=r=>r.rule==='distributed'?'Both checks':r.rule?'Short only · '+r.rule:'—';
+
 function dailyGrowth(rows,hide){
-  if(hide)return disclosure('Daily growth figures and coverage',
-    table('Daily counts outside bursts · UTC',
-      ['Day','Opens shown','Original opens','Hidden opens','Actions shown','Original actions','Hidden actions',
-        'Owner check','Open data','Action data','Burst rule'],
-      rows.toReversed().map(r=>[r.day,fmt(r.kept),fmt(recorded(r)),fmt(r.mine?.opens),fmt(r.keptActions),
-        fmt(recordedActions(r)),fmt(r.keptActions==null?null:r.mine?.actions),coverage(r),
-        r.kept==null?'—':growthLabel(r,'kept'),r.keptActions==null?'—':growthLabel(r,'keptActions'),r.rule??'—'])));
+  const ownerColumns=hide?['My opens','Opens shown','My actions','Actions shown','Owner check']:[];
   return disclosure('Daily growth figures and coverage',
-    table('Daily tool counts · UTC', ['Day', 'Opens', ['Set aside','Opens in flagged minutes'], 'Outside bursts',
-      ['Covered','Filtered opens with action tracking, before burst exclusions'], 'First actions', 'Actions outside bursts',
-      'Action IPs outside bursts','Tools used outside bursts','Open data','Action data','Burst rule'],
-    rows.toReversed().map(r=>[r.day,fmt(r.opens),fmt(r.held),fmt(r.kept),fmt(r.actionOpens),fmt(r.actionSignals),
-      fmt(r.keptActions),estimate(r.actionIps),fmt(r.actionTools),r.kept==null?'—':growthLabel(r,'kept'),
-      r.actionTools==null?'—':growthLabel(r,'actionTools'),r.rule??'—'])));
+    table('Daily tool counts · UTC', ['Day',...openColumns,...ownerColumns,
+      ['Covered','Eligible opens with action tracking, before traffic checks'], 'First actions', 'Actions after checks',
+      ...(!hide?['Action IPs','Tools used']:[]),'Open data','Action data','Checks'],
+    rows.toReversed().map(r=>[r.day,...openValues(r),
+      ...(hide?[fmt(r.mine?.opens),fmt(r.kept),fmt(r.keptActions==null?null:r.mine?.actions),fmt(r.keptActions),coverage(r)]:[]),
+      fmt(r.actionOpens),fmt(r.actionSignals),fmt(recordedActions(r)),...(!hide?[estimate(r.actionIps),fmt(r.actionTools)]:[]),
+      r.kept==null?'—':growthLabel(r,'kept'),r.keptActions==null?'—':growthLabel(r,'keptActions'),ruleName(r)])),
+    el('p','A dash means the count is unavailable. Older days marked “Short only” retain the earlier check. The distributed check needs detailed traffic that expires.'));
 }
+
+function selectedGrowth(r,hide){
+  const box=el('div',null,'gr-selected-day'),totals=el('dl',null,'gr-totals');
+  const stat=(name,value)=>{
+    const group=el('div');
+    group.append(el('dt',name),el('dd',value));
+    totals.append(group);
+  };
+  stat('Shown opens',fmt(r.kept));
+  stat('IPs with a meaningful action',estimate(r.actionIps));
+  box.append(el('strong',r.day+' UTC'+(r.current?' · today so far':r.partial?' · partial':'')),totals);
+  if(r.kept==null){
+    box.append(el('small',r.opens==null?'No figures for this day.':units(r.opens,'eligible opens')+' · Traffic checks incomplete.'));
+    return box;
+  }
+  const actions=r.keptActions==null?'No action count':units(r.keptActions,'first actions')+
+    (hide?' shown ('+fmt(r.mine.actions)+' hidden)':'');
+  const tracking=r.actionOpens==null?'Action tracking unavailable':
+    (r.actionPartial?'Partial tracking':'Tracking')+' · '+fmt(r.actionOpens)+' of '+units(r.opens,'eligible opens')+' covered';
+  box.append(el('small',actions+' · '+tracking));
+  if(hide)box.append(el('small','Action IPs and tools used include your traffic.'));
+  return box;
+}
+
+function exclusionSteps(r,hide){
+  const box=el('div',null,'gr-checks');
+  if(r.kept==null)return box;
+  const list=el('dl');
+  list.setAttribute('aria-label','How eligible opens became shown opens');
+  const step=(label,n,deduct=true)=>{
+    const group=el('div');
+    group.append(el('dt',label),el('dd',(deduct && n?'−':'')+fmt(n)));
+    list.append(group);
+  };
+  step('Eligible opens',r.opens,false);
+  if(r.rule==='distributed' && r.distributed==null)step('Suspicious opens',r.held);
+  else {
+    step('Short bursts',shortBursts(r));
+    step('Distributed traffic',r.distributed);
+  }
+  if(hide)step('My traffic',r.mine.opens);
+  step('Shown opens',r.kept,false);
+  box.append(list);
+  const notes=['Eligible opens already exclude recognized bots, reloads and unknown navigation.'];
+  if(r.rule==='distributed')notes.push('The distributed check flags highly suspicious traffic across many networks. Each excluded open counts once.');
+  else notes.push('Only the short burst check applied on this date. The distributed check needs more detailed records.');
+  if(hide)notes.push('My traffic · '+coverage(r)+'.');
+  const note=el('p',notes.join(' '),'gr-note');
+  if(r.distributed>0){
+    const link=el('a','Inspect distributed cases');
+    link.href='#crawler-patterns';
+    note.append(' ',link);
+  }
+  box.append(note);
+  return box;
+}
+
 function renderGrowth(parent,rows,metric,state){
   const [name,definition]=growthMeasures[metric], format=metric==='actionIps'?estimate:fmt;
   const recent=recentGrowth(rows,metric);
-  const answer=el('div',null,'gr-answer');
-  const hide=Boolean(state.mine);
-  answer.append(el('strong',hide?'Opens outside bursts after hiding matches':definition));
+  const answer=el('div',null,'gr-answer'),day=el('div'),selected=el('div');
+  const hide=Boolean(state.mine),adjusted=hide && metric==='kept';
+  answer.append(day);
   if(recent){
     const {earlier,later,size}=recent;
     const period=p=>({kept:p.value,mine:ownerCounts(rows.filter(r=>r.day>=p.start && r.day<=p.end))});
     const before=period(earlier),after=period(later);
-    const {partial,prefix}=hide?adjustment(before,after):{prefix:''};
+    const {partial,prefix}=adjusted?adjustment(before,after):{prefix:''};
     const diff=later.value-earlier.value;
     const delta=earlier.value && !partial?' ('+(diff>0?'+':'')+fmt(100*diff/earlier.value)+'%)':'';
-    answer.append(el('b',prefix+format(earlier.value)+' → '+format(later.value)+delta),
-      el('small',range(earlier)+' vs '+range(later)+' UTC · '+(partial?'Unchecked visits remain visible.':size>1 && metric!=='kept'?'daily averages':'complete days')));
-    if(hide)answer.append(el('small',impact(before,after)));
-  }else{
-    const latest=rows.findLast(r=>r[metric]!=null && !r.current)??rows.findLast(r=>r[metric]!=null);
-    if(latest)answer.append(el('b',format(latest[metric])+' · '+brief(latest.day)),
-      el('small',(hide?coverage(latest)+' · ':'')+growthLabel(latest,metric)+' · Growth needs consecutive complete days with the same burst rule.'));
-    else answer.append(el('small','No coverage for this measure on the selected dates. Earlier estimates cannot be reconstructed.'));
+    answer.append(el('small',name+' · '+range(earlier)+' vs '+range(later)+' UTC · '+prefix+
+      format(earlier.value)+' → '+format(later.value)+delta+
+      (partial?' · Unchecked visits remain visible.':size>1 && metric!=='kept'?' · daily averages':'')));
+    if(adjusted)answer.append(el('small',impact(before,after)));
   }
   parent.append(answer);
-  if(rows.some(r=>r[metric]!=null)){
-    const selected=el('p',null,'gr-note');
-    const start=rows.findLast(r=>!r.current && !r.partial && r[metric]!=null)??rows.findLast(r=>!r.current && r[metric]!=null);
-    const lines=[{label:hide?'Shown opens':name,value:r=>r[metric],format,
-      partial:r=>incomplete(r,metric) || Boolean(r.mine?.uncovered)}];
-    if(hide)lines.push({label:'Original opens',value:recorded,partial:r=>incomplete(r,'kept')});
-    const plot=chart(rows,lines,'UTC',state.day??start?.day,r=>{
-      state.day=r.day;
-      selected.textContent=hide?selectedImpact(r):
-        'Filtered opens '+fmt(r.opens)+' · Set aside '+fmt(r.held)+' · Covered for actions '+fmt(r.actionOpens)+
-        (r.rule?' · '+r.rule+' burst rule':'');
-    });
-    parent.append(plot,selected);
-  }
-  if(metric!=='kept')parent.append(el('p','Partial values include recorded actions. Some opens may lack a supported control. Check covered opens in the daily figures.','gr-note'));
-  parent.append(el('p','Striped gaps have no data. Lighter bars are partial. Tools only. The main traffic filter does not apply.','gr-note'),
+  const lines=[{label:metric==='kept'?'Shown opens':name,value:r=>r[metric],format,
+    partial:r=>incomplete(r,metric) || (adjusted && Boolean(r.mine?.uncovered))}];
+  if(metric==='kept')lines.push({label:'Eligible opens',value:r=>r.opens,partial:r=>incomplete(r,'kept')});
+  const plot=chart(rows,lines,'UTC',state.day,r=>{
+    state.day=r.day;
+    day.replaceChildren(selectedGrowth(r,hide));
+    selected.replaceChildren(exclusionSteps(r,hide));
+  });
+  if(metric==='actionTools')parent.append(el('p',definition,'gr-note'));
+  if(metric==='actionIps')parent.append(el('p','Each IP that uses a tool after traffic checks counts about once per UTC day, even across tools. A search, filter change or download can qualify. Shared Wi-Fi can combine people, changing networks can count someone twice, and automated browsers can use controls.','gr-note'));
+  parent.append(plot,selected);
+  if(!recent)parent.append(el('p','Comparisons need consecutive complete days with the same traffic checks.','gr-note'));
+  parent.append(el('p','Striped gaps have no data. Lighter bars are partial. Growth covers tools only and runs its own checks.','gr-note'),
     dailyGrowth(rows,hide),disclosure('How growth is measured',
-      el('p','Filtered tool opens exclude recognized automation, refreshes and unknown navigation. Back and forward visits can count. '+burstScope),
-      el('p',actionExplanation+' First actions use action time. '+actionCoverage),
-      el('p','Action IPs estimate distinct network addresses across tools once per UTC day. Shared networks can combine people. Switching networks can count one person twice. Tools used counts each measured tool or separate section once per day.'),
-      el('p','The chart compares the last seven completed days with the previous seven when possible, otherwise two against two or one against one. A gap, partial coverage or a rule change interrupts the comparison. Daily IP and tool estimates are averaged across days.')));
+      el('p','Eligible opens can include back and forward visits. '+burstScope),
+      el('p',actionExplanation+' The first qualifying action within 30 minutes counts when it happens. '+actionCoverage),
+      el('p','Action IPs estimate distinct network addresses across tools once per UTC day. Tools used counts each measured tool or separate section once per day.'),
+      el('p','The chart compares the last seven completed days with the previous seven when possible, otherwise two against two or one against one. A gap, partial coverage or a change in traffic checks interrupts the comparison. Daily IP and tool estimates are averaged across days.')));
+  if(hide)parent.append(disclosure('What does Hide my traffic change?',
+    el('p','Growth subtracts marked browser and IP matches from opens and first actions after traffic checks. The action IP estimate and tools used can include your own visits because the same IP or tool can also belong to another visitor. All counts stay saved.'),
+    el('p','A matching Admin connection can estimate up to seven recent UTC dates. Saved estimates remain after an IP rule expires. Shared IPs and mixed groups can include other people. Older or unchecked opens stay visible.')));
 }
 
 function referralRates(parent,rows){
@@ -390,11 +442,11 @@ function growthSummary(root,model){
       ' · A period with incomplete tracking dates has no action total.'));
   }
   if(model.hide && (before.keptActions!=null || after.keptActions!=null))
-    summary.append(el('span','Original actions '+pair(recordedActions(before),recordedActions(after))+' · Hidden '+
+    summary.append(el('span','Actions before hiding my traffic '+pair(recordedActions(before),recordedActions(after))+' · Hidden '+
       pair(...[before,after].map(p=>p.keptActions==null?null:p.mine.actions))));
   root.append(summary);
   const counts=(min,max)=>['before','after'].map(key=>rows.filter(r=>r[key].kept>=min && r[key].kept<=max).length);
-  const activity=table('Number of tools by opens outside bursts',['Opens per tool','Earlier','Later'],[
+  const activity=table('Number of tools by opens after checks',['Opens per tool','Earlier','Later'],[
     ['1',...counts(1,1)],['2–3',...counts(2,3)],['4–9',...counts(4,9)],['10+',...counts(10,Infinity)]
   ]);
   const contribution=table('Where the change came from',['Tools active','Tools','Net opens'],
@@ -407,7 +459,7 @@ function growthSummary(root,model){
     contribution,activity);
   const coverage=p=>fmt(p.actionOpens)+' of '+fmt(p.opens);
   detail.append(el('p','Action tracking covered '+coverage(before)+' earlier opens and '+coverage(after)+
-    ' later opens, before any burst or owner exclusions. Read-only pages can lack controls. Actions use the time of the action, which may be on a later date.'));
+    ' later opens, before traffic checks or owner exclusions. Read-only pages can lack controls. Actions use the time of the action, which may be on a later date.'));
   if(model.hide)detail.append(dailyGrowth(all.daily,true));
   root.append(detail);
 }
@@ -425,14 +477,13 @@ function toolDetails(item,row,model){
       link.append(line);
     }
   }
-  const details=model.hide?table('Daily counts outside bursts · '+row.title+' · UTC',
-    ['Day','Opens shown','Original opens','Hidden opens','Actions shown','Original actions','Hidden actions','All tools · owner check'],
-    row.daily.map((r,i)=>[model.days[i],fmt(r.kept),fmt(recorded(r)),fmt(r.mine?.opens??0),fmt(r.keptActions),
-      fmt(recordedActions(r)),fmt(r.keptActions==null?null:r.mine?.actions??0),coverage(model.all.daily[i])])):
-    table('Daily counts · '+row.title+' · UTC',
-    ['Day','Filtered opens','Set aside','Outside bursts',['Covered','Opens with action tracking before setting bursts aside'],
-      ['Actions','First meaningful actions outside suspicious bursts']],
-    row.daily.map((r,i)=>[model.days[i],...[r.opens,r.held,r.kept,r.actionOpens,r.keptActions].map(fmt)]));
+  const details=table('Daily counts · '+row.title+' · UTC',
+    ['Day',...openColumns,...(model.hide?['My opens','Opens shown']:[]),
+      ['Covered','Eligible opens with action tracking, before traffic checks'],'Actions after checks',
+      ...(model.hide?['My actions','Actions shown','All tools · owner check']:[]),'Checks'],
+    row.daily.map((r,i)=>[model.days[i],...openValues(r),...(model.hide?[fmt(r.mine?.opens??0),fmt(r.kept)]:[]),
+      fmt(r.actionOpens),fmt(recordedActions(r)),...(model.hide?[fmt(r.keptActions==null?null:r.mine?.actions??0),
+        fmt(r.keptActions),coverage(model.all.daily[i])]:[]),ruleName(r)]));
   item.append(link,details);
 }
 
@@ -443,7 +494,7 @@ function growthRanking(root,model){
   query.autocomplete='off';
   search.append(query);
   const filter=select('Show',[
-    ['all','All recorded tools'],['gain','Gained opens'],['loss','Lost opens'],['fresh','Later only'],
+    ['all','All recorded tools'],['distributed','Distributed traffic'],['gain','Gained opens'],['loss','Lost opens'],['fresh','Later only'],
     ['lost','Earlier only'],['both','Active in both'],['actions','Later actions'],['repeat','Actions in both'],
     ...(model.hide?[['hidden','With hidden traffic']]:[])
   ]);
@@ -553,9 +604,9 @@ function growthBreakdown(root,session,request,catalog,drawer,state){
         status.textContent=units(model.missing,'days')+' missing from the tool archive. Try a different end date or a shorter period.';
         return;
       }
-      status.textContent=model.periods.map(fullRange).join(' vs ')+' · UTC · Opens and first actions outside bursts'+
+      status.textContent=model.periods.map(fullRange).join(' vs ')+' · UTC · Opens and first actions after traffic checks'+
         (model.hide?' with matches hidden.':'.');
-      if(model.mixed)body.append(el('strong','The burst rule changed in these dates. Compare cautiously or select dates with one rule.'));
+      if(model.mixed)body.append(el('strong','The traffic checks changed during these dates. Compare cautiously or select dates with one rule.'));
       growthSummary(body,model);
       if(query.days>2)body.append(button('Compare the last two days',()=>apply({days:2,through:query.through})));
       body.append(el('p','Sections count under their current tool. Earlier → later. A dash means unavailable. A zero means measured with no events.','gr-note'));
@@ -580,7 +631,7 @@ function growthBreakdown(root,session,request,catalog,drawer,state){
     else{
       size.value='1';
       date.value=rows.findLast(r=>!r.current)?.day??'';
-      status.textContent='No consecutive complete days with one burst rule in the chart. Select another end date to compare saved days.';
+      status.textContent='No consecutive complete days with the same traffic checks in the chart. Select another end date to compare saved days.';
     }
   };
 }
@@ -620,7 +671,7 @@ function reportPanel(parent,session,request,kind,drawer,catalog){
   const box=el('div',null,'gr-panel');
   box.hidden=true;
   box.id=(drawer?'dd-':'')+kind+'-report';
-  const title=el(drawer?'h4':'h3',search?'Google and other search referrals':'Tool growth outside suspicious bursts');
+  const title=el(drawer?'h4':'h3',search?'Google and other search referrals':'Tool growth after traffic checks');
   const controls=el('div',null,'gr-controls');
   const {field,pick}=select('Show',[7,30,90,365].map(n=>[n,n+' days']));
   const dateField=el('label','Through · '+(search?'Pacific':'UTC')+' '),end=el('input');
@@ -695,15 +746,14 @@ function reportPanel(parent,session,request,kind,drawer,catalog){
       }):null]);
       if(id!==serial || session.signal.aborted)return;
       model=search?searchDays(data,query,history):growthDays(data,query);
-      state.day=state.searchDay=null;
+      if(preserve!==true)state.day=state.searchDay=null;
       state.mine=query.mine?data.mine:null;
-      if(state.mine)key='kept';
-      switches.hidden=Boolean(state.mine);
+      switches.hidden=false;
       note.textContent=data.from+' to '+data.through+' · '+(search?'Pacific time':'UTC')+' · Independent of the main traffic filter.';
       if(state.mine){
         const match=state.mine.current?'This IP matches a rule. ':'No active rule for this IP. Saved matches still apply. ';
         const prompt=state.mine.retro===false?'Open Admin from a connection marked in My traffic to estimate recent history. ':'';
-        note.append(el('span',match+prompt+'Clear the checkbox to see all recorded counts.','gr-match'));
+        note.append(el('span',(match+prompt).trim(),'gr-match'));
       }
       if(!search){
         const settings=el('a','My traffic settings');
@@ -711,9 +761,6 @@ function reportPanel(parent,session,request,kind,drawer,catalog){
         note.append(' ',settings);
       }
       draw();
-      if(state.mine)output.append(disclosure('What does Hide my traffic change?',
-        el('p','Growth hides marked browser and IP matches from opens and first actions outside bursts. All counts stay saved. Action IPs and tools used cannot be adjusted, so those charts are hidden.'),
-        el('p','A matching Admin connection can estimate up to seven recent UTC dates. Saved estimates remain after an IP rule expires. Shared IPs and mixed groups can include other people. Older or unchecked opens stay visible.')));
       updateTools?.(model);
     }catch(error){
       if(session.signal.aborted)return;

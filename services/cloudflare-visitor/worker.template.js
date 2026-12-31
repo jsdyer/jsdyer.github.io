@@ -664,7 +664,7 @@ function reviewWindows(detail,inputs,tools){
       }
     }
     const held=Array.from(skip).reduce((n,m)=>n+(times.get(m)?.n??0),0);
-    found.set(tool,{skip,held,kept:views-held,words:new Uint32Array(reachSize/32),covered:0});
+    found.set(tool,{skip,held,times,distributed:new Set(),kept:views-held,words:new Uint32Array(reachSize/32),covered:0});
   }
   return found;
 }
@@ -1554,6 +1554,7 @@ async function stats(db,url,now,secret) {
     .catch(()=>({diagnostics:null,interactions:null,asns:null,mapCountries:null})));
   const review=extra.inputTimelines&&extra.interactionsBegan?
     reviewWindows(extra.diagnostics,extra.inputTimelines,tools.results):new Map();
+  if(review.size)await reviewDistributed(db,review,extra.inputTimelines,start,end);
   delete extra.inputTimelines;
   if (rolling || range.days===1) {
     if(!filtered)extra.automation=await readAutomation(db,rolling?start:Math.floor(minute/minutesPerDay)*minutesPerDay,
@@ -1942,7 +1943,11 @@ async function patternHistory(db,url) {
         throw Error('Invalid pattern summary');
       return row;
     });
-    return {body:{version:1,start,end,days,cases:skipCases?[]:await reviewedPatterns(db)}};
+    const saved=await db.prepare(`SELECT evidence FROM distributed_reviews
+      WHERE day BETWEEN ? AND ? AND evidence IS NOT NULL ORDER BY day`).bind(start,end).all();
+    const distributedCases=saved.results.map(row=>JSON.parse(row.evidence));
+    return {body:{version:1,start,end,days,cases:skipCases?[]:await reviewedPatterns(db),
+      distributedCases}};
   } catch {
     return errorResponse(503,'Crawler patterns are unavailable.');
   }
@@ -1956,6 +1961,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/event','/report','/poll'].includes(path);
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
+    return distributedFeed(db);
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
   }
@@ -2154,6 +2161,7 @@ export default {
       await saveRankings(db,minute);
     });
     const growth=ranked&&await run('Ranking archive',()=>saveGrowth(db,minute,env.TOOL_REACH_KEY));
+    const checkpoint=growth&&await run('Ranking archive',()=>checkpointDistributed(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
       run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
@@ -2166,7 +2174,7 @@ export default {
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);
-    if(!growth || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    if(!checkpoint || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {

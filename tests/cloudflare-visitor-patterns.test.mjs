@@ -39,7 +39,8 @@ function setup(t) {
   });
   const db=new DatabaseSync(':memory:'),sql=[];
   t.after(()=>db.close());
-  db.exec('CREATE TABLE edge_pattern_private(day TEXT PRIMARY KEY,captured_ms INTEGER,summary TEXT);'+
+  db.exec('CREATE TABLE distributed_reviews(day TEXT PRIMARY KEY,evidence TEXT);'+
+    'CREATE TABLE edge_pattern_private(day TEXT PRIMARY KEY,captured_ms INTEGER,summary TEXT);'+
     'CREATE TABLE edge_pattern_cases(id TEXT PRIMARY KEY,day TEXT,reviewed TEXT)');
   const DB={prepare(query){
     sql.push(query);
@@ -95,14 +96,14 @@ test('both sign-ins see current provisional and earlier matches behind no-store'
   assert.equal(reply.status,200);
   assert.equal(reply.headers.get('Cache-Control'),'no-store');
   assert.equal(reply.headers.get('Access-Control-Allow-Origin'),origin);
-  assert.deepEqual(await reply.json(),{version:1,start,end,days:[prior,today],cases:fixtures});
-  assert.equal(sql.length,2);
+  assert.deepEqual(await reply.json(),{version:1,start,end,distributedCases:[],days:[prior,today],cases:fixtures});
+  assert.equal(sql.length,3);
   assert.ok(sql.every(q=>q.startsWith('SELECT ')&&!/packed|edge_case_evidence|edge_behaviour_days/.test(q)));
   const res=await worker.fetch(new Request(base+'session',{method:'POST',headers:{...headers,'X-CoolCode-Session':'1'}}),{DB});
   const Cookie=res.headers.get('Set-Cookie').split(';')[0];
   const saved=await read('?start='+end+'&end='+end,{Origin:origin,Cookie,'X-CoolCode-Session':'1'},'GET',example);
   assert.equal(saved.headers.get('Access-Control-Allow-Credentials'),'true');
-  assert.deepEqual(await saved.json(),{version:1,start:end,end,days:[today],cases:fixtures});
+  assert.deepEqual(await saved.json(),{version:1,start:end,end,distributedCases:[],days:[today],cases:fixtures});
 });
 
 test('absent, changed and unapproved replays cannot leak data or block other matches',async t=>{
@@ -114,16 +115,17 @@ test('absent, changed and unapproved replays cannot leak data or block other mat
   replay({id:'unapproved',day:start,extra:'secret'});
   db.prepare('UPDATE edge_pattern_cases SET day=? WHERE id=?').run(start,fixtures[3].id);
   assert.deepEqual(await (await read(range,headers,'GET',example)).json(),
-    {version:1,start,end,days:[today],cases:[fixtures[0]]});
-  assert.deepEqual(await (await read()).json(),{version:1,start,end,days:[today],cases:[]});
+    {version:1,start,end,distributedCases:[],days:[today],cases:[fixtures[0]]});
+  assert.deepEqual(await (await read()).json(),{version:1,start,end,distributedCases:[],days:[today],cases:[]});
 });
 
 test('auto-refresh skips the replay table and missing capture dates stay absent',async t=>{
   const {db,read,save,sql}=setup(t);
   save(today);
   db.exec('DROP TABLE edge_pattern_cases');
-  assert.deepEqual(await (await read(range+'&cases=0')).json(),{version:1,start,end,days:[today],cases:[]});
-  assert.equal(sql.length,1);
+  assert.deepEqual(await (await read(range+'&cases=0')).json(),{version:1,start,end,distributedCases:[],days:[today],cases:[]});
+  assert.equal(sql.length,2);
+  assert.match(sql[1],/FROM distributed_reviews/);
   assert.match(sql[0],/FROM edge_pattern_private/);
 });
 

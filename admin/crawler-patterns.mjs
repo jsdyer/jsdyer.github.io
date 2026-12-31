@@ -6,6 +6,7 @@ import {renderRhythm} from './rhythm-charts.mjs';
 import {renderStudy} from './study-charts.mjs';
 import {renderWatch} from './watch-charts.mjs';
 import {validateHttpCase} from './http-case-model.mjs';
+import {caseViewer} from './distributed-case.mjs';
 import {casePicker} from './http-case-picker.mjs';
 
 const $=name=>document.getElementById('cp-'+name);
@@ -37,6 +38,35 @@ export function initializePatterns(session) {
     const state=capture.closed?'Closed':'Provisional';
     caption.append(el('strong',state+' · Through '+clock(capture.through,item.day)+' UTC'));
   });
+  function showDistributed(items,range) {
+    const box=$('distributed-chart');
+    if(!items?.length){
+      box.textContent='No distributed cases returned for this date range.';
+      return;
+    }
+    try {
+      const rows=items.map(row=>{
+        const start=Date.parse(row.day)/60000,bins=Array(96).fill(0);
+        if(row.day<range.start||row.day>range.end||!Number.isInteger(start)||
+           row.first<start||row.last>=start+1440||row.last<row.first)throw Error('Case outside interval');
+        for(const [at,n] of row.timeline){
+          const i=(at-start)/15;
+          if(!Number.isInteger(i)||i<0||i>=96||bins[i]||!Number.isSafeInteger(n)||n<1)throw Error('Invalid interval');
+          bins[i]=n;
+        }
+        if(bins.reduce((sum,n)=>sum+n,0)!==row.opens||
+           row.tools.reduce((sum,tool)=>sum+tool.opens,0)!==row.opens)throw Error('Incomplete case');
+        return {...row,bins};
+      });
+      caseViewer(box,rows,(row,note)=>{
+        note.textContent=clock(row.first*60000,row.day)+'–'+clock(row.last*60000,row.day)+
+          ' UTC · '+row.tools.length+' tools · Reported browser '+row.browser+
+          (row.day===today()?' · Today so far':'');
+      },15);
+    } catch {
+      box.textContent='Could not verify the distributed cases. Refresh to retry.';
+    }
+  }
   function showHttpCases() {
     const status=$('http-status');
     try {
@@ -186,6 +216,7 @@ export function initializePatterns(session) {
       const oldEnd=days.at(-1)?.day;
       if(!auto || !selected || selected===oldEnd)selected=end;
       days=rows;
+      showDistributed(packet.distributedCases,range);
       showHttpCases();
       const names=new Set(days.flatMap(d=>d.signals.flatMap(s=>[s.family,s.other].filter(Boolean))));
       const oldName=name.value;
@@ -236,6 +267,7 @@ export function initializePatterns(session) {
     cleanup?.();
     http.clear();
     $('http-status').replaceChildren();
+    $('distributed-chart').replaceChildren();
     cleanup=null;
     days=[];cases=[];fresh.clear();
     for(const id of ['days','overview','rule','status','matches','choices','caption','chart','rules'])$(id).replaceChildren();

@@ -13,9 +13,9 @@ function ownerHistoryInit(db,minute){
 
 // Fold the temporary owner subset with exactly the same minute boundaries
 // and burst windows as the growth archive. Preserve days with no owner events.
-async function ownerDay(db,day,minute,began){
+async function ownerDay(db,day,minute,began,interval=null){
   const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
-  const {review,rows}=await reviewInterval(db,start-4,Math.min(end+2,minute+1));
+  const {review,rows}=interval??await reviewInterval(db,start-4,Math.min(end+2,minute+1));
   const events=await db.prepare(`SELECT minute,tool,opens,actions FROM owner_counter_minutes
     WHERE minute>=? AND minute<?`).bind(start,end).all();
   const tools=Object.create(null);
@@ -116,7 +116,7 @@ async function estimatePast(db,minute,cutoff,addr,secret,code,began){
   if(days.has(last))days.delete(last);
   const sealed=saved.results.find(r=>r.day===last);
   if(cutoff>split&&split>=minute-retentionMinutes&&
-      (!sealed||JSON.parse(sealed.counts).rule==='revised')){
+      (!sealed||['revised','distributed'].includes(JSON.parse(sealed.counts).rule))){
     days.set(last,await reduceReview(db,split,cutoff,split-4,Math.min(minute+1,cutoff+2)));
   }
   const viewKey=await cohortKey('view-week-v1|'+secret),actionKey=await cohortKey('action-week-v1|'+secret);
@@ -172,7 +172,8 @@ async function privateGrowth(db,request,url,now,secret,byTool){
   if(options.length!==1||options[0]!=='hide')return errorResponse(400,'Unknown owner filter.');
   const query=new URL(url.href);
   query.searchParams.delete('mine');
-  const result=await growthReport(db,query,now,secret,byTool);
+  const intervals=new Map();
+  const result=await growthReport(db,query,now,secret,byTool,intervals);
   if(!('rows' in result.body))return result;
   const {rows,from,through}=result.body,minute=Math.floor(now.getTime()/minuteMs);
   const current=await checkOwnerHistory(db,request,secret,minute);
@@ -197,7 +198,7 @@ async function privateGrowth(db,request,url,now,secret,byTool){
     const signals=byTool?row.tools.reduce((s,t)=>s+(t.keptActions??0),0):row.keptActions??0;
     let marked=stored.get(day);
     if(!marked&&day>=minuteDate(began)&&dateMinute(day)>=minute-retentionMinutes)
-      marked=await ownerDay(db,day,minute,began);
+      marked=await ownerDay(db,day,minute,began,intervals.get(day));
     const subset=marked?.tools??{};
     const prior=marked?Math.min(kept,marked.prior):kept;
     let opens=0,actions=0,covered=0;

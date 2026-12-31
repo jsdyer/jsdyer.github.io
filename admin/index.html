@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./search-crawl.css">
 <link rel="stylesheet" href="./crawler-behaviour.css">
 <link rel="stylesheet" href="./crawler-patterns.css">
+<link rel="stylesheet" href="./distributed-case.css">
 <link rel="stylesheet" href="./pattern-replay.css">
 <link rel="stylesheet" href="./rhythm-charts.css">
 <link rel="stylesheet" href="./study-charts.css">
@@ -60,7 +61,7 @@
 <p class="desk-note" id="exclude-browser-status" role="status"></p>
 </div>
 <details class="desk-note"><summary>How to view growth without my visits</summary>
-<p>CoolCode keeps counting your visits and actions. Choose <strong>Hide my traffic</strong> in Tool growth or Data Drawer → Growth to subtract marked opens and meaningful actions outside suspicious bursts. Turn it off to see the full totals again. Other measures and reports stay unchanged.</p>
+<p>CoolCode keeps counting your visits and actions. Choose <strong>Hide my traffic</strong> in Tool growth or Data Drawer → Growth to hide marked opens and first actions after the short burst and distributed traffic checks. The IP and tool estimates can still include your traffic. Turn the setting off to include your opens and actions again.</p>
 <p>Mark each browser profile on each device. The mark follows you across networks and tabs, even after locking Admin. Unchecking this box or clearing site data stops marking new activity from this browser. Separate IP rules still apply.</p>
 <p>The browser mark applies going forward. To estimate earlier activity, see the IP option below.</p>
 </details>
@@ -520,7 +521,7 @@
 </div>
 <p><small>Private archive · Includes single requests. The collector checks four-minute windows after allowing eight minutes for Cloudflare to report traffic. Refresh to see the latest capture. <a href="/robotwatch/#behaviour">Robot Watch</a> and <a href="/observatory/#behaviour">Observatory</a> delay publication and hide small counts.</small></p>
 </details></section>
-<section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Includes today’s HTTP cases</small></summary>
+<section id="crawler-patterns"><details id="cp-panel"><summary>Crawler matches &amp; replays <small>Private · Today’s growth and HTTP cases</small></summary>
 <div class="cp-head">
   <h3>What stood out in the last two weeks?</h3>
   <span><a href="#cp-calendar">Pattern calendar ↓</a> · <a href="#cp-replays">Original replays ↓</a></span>
@@ -532,6 +533,16 @@
 </form>
 <p id="cp-status" role="status"></p>
 <div id="cp-results" hidden>
+  <div id="cp-distributed">
+    <h3>Distributed tool opens</h3>
+    <p class="cp-copy">These browser reports passed the short burst check. The longer check set them aside in Tool growth. Original counts stay intact. These cases update hourly until the UTC day closes. To save database capacity, updates may pause until the final check.</p>
+    <div id="cp-distributed-chart"></div>
+    <details class="cp-method"><summary>How can a slow crawl qualify?</summary>
+      <p>Look for at least 60 opens using the same browser family on 30 or more networks over at least 20 minutes. A gap over eight minutes breaks the sequence. Each UTC date starts a new check.</p>
+      <p>At least three tools must each have ten opens across eight active minutes and eight networks. Two need at least 20 opens each. First presses and meaningful actions protect that tool’s activity within three minutes on either side. A popular link or gaps in action tracking can still mimic automation.</p>
+      <p>One daily case combines the qualifying opens. The public Robot Watch archive waits at least 24 hours after UTC close and omits small groups. Network counts refer to autonomous systems. One network may serve many people.</p>
+    </details>
+  </div>
   <div id="cp-http">
     <h3>Automatic HTTP case files</h3>
     <p class="cp-copy">One case per reported crawler name and UTC day. Cases can change until the day closes. These counts include file requests and failed requests, even when no page view is recorded.</p>

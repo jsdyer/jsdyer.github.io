@@ -53,13 +53,28 @@ export function ownerCounts(rows){
     estimated:rows.some(r=>r.mine?.estimated)};
 }
 
+export const growthRules=['original','revised','distributed'];
+
+// Distributed opens are already included in held. A day saved with an
+// earlier rule has no distributed measure, even when its total held is zero.
+export function distributedCount(rule,held,n){
+  check(n==null || (rule==='distributed' && count(n) && count(held) && n<=held));
+  return n??null;
+}
+
+export function shortBursts(row){
+  if(row.held==null || (row.rule==='distributed' && row.distributed==null))return null;
+  return row.held-(row.distributed??0);
+}
+
 export function growthDays(data,query){
   const hide=query.mine==='hide';
   if(hide)check(flag(data?.mine?.current));
   return dates(data,query).map(r=>{
     const {day,partial,current}=r;
-    const row={day,partial,current,rule:['original','revised'].includes(r.rule)?r.rule:null};
+    const row={day,partial,current,rule:growthRules.includes(r.rule)?r.rule:null};
     for(const key of ['opens','held','kept','actionIps','actionTools','actionSignals','keptActions','actionOpens'])row[key]=value(r[key]);
+    row.distributed=distributedCount(row.rule,row.held,r.distributed);
     check(row.opens===null || row.kept===null || row.held===null || row.opens===row.kept+row.held);
     check(r.actionPartial==null || flag(r.actionPartial));
     row.actionPartial=r.actionPartial??true;

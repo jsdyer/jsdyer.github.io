@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {growthDays, recentGrowth, searchDays, matchingGoogle, searchEngagement} from '../admin/growth-model.mjs';
+import {growthDays, shortBursts, recentGrowth, searchDays, matchingGoogle, searchEngagement} from '../admin/growth-model.mjs';
 
 const dates=['07','08','09','10','11','12'].map(d=>'2026-03-'+d);
 const period={from:dates[0],through:dates.at(-1),days:dates.length};
@@ -222,4 +222,47 @@ test('hidden tool visits and late actions reconcile across sections, totals and 
   assert.throws(()=>growthTools(breakdown,query,catalog));
   packet.rows[3].mine.opens=0;
   assert.throws(()=>growthTools(packet,query,catalog));
+});
+
+test('short and distributed exclusions reconcile before the personal adjustment',()=>{
+  const day={...rows.at(-1),rule:'distributed',opens:479,held:322,distributed:301,kept:157,
+    actionIps:14,keptActions:17,actionPartial:true,mine:{opens:3,actions:1,estimated:false,uncovered:0}};
+  const packet={...data,rows:[day],mine:{current:false}};
+  const result=growthDays(packet,{...period,mine:'hide'}).at(-1);
+  assert.deepEqual([result.opens,shortBursts(result),result.distributed,result.mine.opens,result.kept],
+    [479,21,301,3,154]);
+  assert.deepEqual([result.keptActions,result.actionIps],[16,14]);
+  assert.equal(growthDays(packet,period).at(-1).kept,157);
+  assert.equal(day.kept,157);
+  for(const distributed of [323,1.5,-2])assert.throws(()=>growthDays({...data,rows:[{...day,distributed}]},period));
+});
+
+test('earlier dates show a missing distributed check distinctly from a measured zero',()=>{
+  const sample=structuredClone(data);
+  Object.assign(sample.rows[4],{rule:'distributed',distributed:0});
+  const daily=growthDays(sample,period);
+  assert.deepEqual([daily[3].distributed,daily[4].distributed],[null,0]);
+  assert.deepEqual([shortBursts(daily[3]),shortBursts(daily[4])],[3,4]);
+  assert.equal(recentGrowth(daily,'kept'),null);
+  assert.equal(shortBursts({...daily[4],distributed:null}),null);
+  assert.throws(()=>growthDays({...data,rows:[{...rows[1],distributed:1}]},period));
+});
+
+test('distributed counts in sections roll up once, including tools with no remaining opens',()=>{
+  const sample=structuredClone(breakdown);
+  for(const day of sample.rows.slice(-2)){
+    day.rule='distributed';
+    for(const row of day.tools)row.distributed=row.held;
+  }
+  sample.rows[3].tools.push({...point('quiet',0,20),distributed:18});
+  const {rows,all,mixed}=growthTools(sample,selected,catalog);
+  assert.equal(mixed,true);
+  assert.deepEqual(all.daily.map(r=>r.distributed),[null,null,1,18]);
+  assert.deepEqual(all.daily.map(shortBursts),[0,2,0,2]);
+  assert.equal(all.after.distributed,19);
+  assert.equal(all.before.distributed,null);
+  assert.equal(all.after.kept,15);
+  assert.deepEqual(rankedGrowth(rows,'','distributed','name').map(t=>t.id),['almanac','quiet']);
+  sample.rows[3].tools.at(-1).distributed=21;
+  assert.throws(()=>growthTools(sample,selected,catalog));
 });

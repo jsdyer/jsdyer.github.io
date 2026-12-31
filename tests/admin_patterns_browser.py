@@ -114,6 +114,11 @@ def check_patterns(browser, width=360, dist=None):
                 start, end = query['start'][0], query['end'][0]
                 return route.fulfill(status=status, headers=headers, json=dict(
                     version=1, start=start, end=end, days=[row] if start<=row['day']<=end else [],
+                    distributedCases=[dict(day=row['day'],first=through//60000-60,last=through//60000-30,
+                        opens=104, networks=80, browser='Chrome',
+                        tools=[dict(tool='demo-one', opens=54), dict(tool='demo-two', opens=25), dict(tool='demo-three', opens=25)],
+                        timeline=[[through//60000-60,49],[through//60000-45,34],[through//60000-30,21]])]
+                        if start<=row['day']<=end else [],
                     cases=[] if query.get('cases')==['0'] else examples()))
         if '/public/patterns' in req.url or 'patterns.json' in req.url or 'http-cases' in req.url:
             errors.append('Accessed public feed')
@@ -129,6 +134,13 @@ def check_patterns(browser, width=360, dist=None):
         p.click('#unlock')
         block = p.locator('#cp-panel')
         expect(block).to_contain_text('12 distinct minutes')
+        wave=p.locator('#cp-distributed')
+        expect(wave).to_contain_text('104 flagged opens across 80 networks')
+        expect(wave).to_contain_text('05:00–05:30 UTC')
+        expect(wave).to_contain_text('demo-one')
+        wave.get_by_role('button',name='By 15 minutes').click()
+        expect(wave.locator('.dc-bars')).to_contain_text('05:15')
+        expect(wave.locator('.dc-bars')).to_contain_text('34')
         http=p.locator('#cp-http')
         expect(http.locator('.http-caption')).to_contain_text('Provisional · Through 06:00 UTC')
         expect(http.locator('figure.http-case')).to_be_visible()

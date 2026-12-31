@@ -44,3 +44,6 @@
 #cp-http-picker{margin-bottom:1rem}
 #cp-http-picker .http-caption strong{color:var(--cp-green)}
 #cp-calendar{scroll-margin:1rem}
+#cp-distributed{margin-block:1rem 1.35rem}
+#cp-distributed-chart{margin-block:.8rem}
+#cp-distributed-chart label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
