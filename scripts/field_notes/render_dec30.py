@@ -170,7 +170,8 @@ def stories():
     # https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve
     # https://www.translink.ca/rider-guide/holiday-guide
     service = rows(slug)
-    assert [int(r['gap_minutes']) for r in service] == [12, 3, 1, 0, 0]
+    assert [int(r['original_gap_minutes']) for r in service] == [12, 3, 1, 0, 0]
+    assert all(r['confirmed_departure_pt'] == r['holiday_schedule_as_seen_2026_12_30'] for r in service)
     yield (slug,'dusk','SkyTrain and SeaBus  /  Metro Vancouver  /  December 31, 2026',
            'New Year’s Eve transit goes free at 5 p.m.',
            '<div class="gate"><div><span>Tapped in before 5 p.m.?</span><b>Tap out as usual</b></div>'

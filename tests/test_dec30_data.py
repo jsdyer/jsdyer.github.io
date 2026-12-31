@@ -49,16 +49,35 @@ class DecemberDataTests(unittest.TestCase):
         self.assertEqual(int(issued[4]["records"]) - int(issued[5]["records"]), 6)
 
     def test_last_trains(self):
-        trains = rows("translink-new-years-eve-tap-out")
+        slug = "translink-new-years-eve-tap-out"
+        trains = rows(slug)
+        expected = {"Production Way–University": "01:52", "YVR–Airport": "02:08",
+                    "Lougheed": "02:12", "Richmond–Brighouse": "02:15", "King George": "02:16"}
+        self.assertEqual({r["destination"]:r["confirmed_departure_pt"] for r in trains}, expected)
+        page = (NOTES / slug / "index.html").read_text(encoding="utf-8")
+        table = page.split('<h2 id="last-trains">')[1].split("</table>")[0]
+        self.assertEqual(table.count('scope="row"'), 5)
+        self.assertEqual(len({r["verified_at"] for r in trains}), 1)
+        for row in trains:
+            self.assertEqual(row["departure_date"], "2027-01-01")
+            verified = datetime.fromisoformat(row["verified_at"])
+            self.assertEqual(verified.date(), date(2026, 12, 31))
+            self.assertIn(f'"dateModified": "{row["verified_at"]}"', page)
+            time = expected[row["destination"]]
+            self.assertIn(f'<th scope="row">{row["destination"]}</th><td><strong>'
+                          f'<time datetime="2027-01-01T{time}">{time.lstrip("0")}&nbsp;a.m.</time>', table)
+        for obsolete in ("1:40", "2:05", "2:11"):
+            self.assertNotIn(obsolete, table)
+        # Preserve the original snapshot for the correction record.
         self.assertEqual(len({r["destination"] for r in trains}), 5)
         gaps = []
         for row in trains:
-            a, b = [datetime.strptime(row[key], "%H:%M") for key in ("announcement", "holiday_schedule")]
+            a, b = [datetime.strptime(row[key], "%H:%M") for key in ("announcement_as_seen_2026_12_30", "holiday_schedule_as_seen_2026_12_30")]
             gap = (b - a) // timedelta(minutes=1)
-            self.assertEqual(gap, int(row["gap_minutes"]))
+            self.assertEqual(gap, int(row["original_gap_minutes"]))
             gaps.append(gap)
         self.assertEqual(sorted(gaps), [0, 0, 1, 3, 12])
-        self.assertEqual(sorted((r["announcement"], r["holiday_schedule"]) for r in trains),
+        self.assertEqual(sorted((r["announcement_as_seen_2026_12_30"], r["holiday_schedule_as_seen_2026_12_30"]) for r in trains),
                          [("01:40", "01:52"), ("02:05", "02:08"), ("02:11", "02:12"),
                           ("02:15", "02:15"), ("02:16", "02:16")])
 
