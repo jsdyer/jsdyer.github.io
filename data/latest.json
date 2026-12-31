@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-31T03:32:42Z",
+  "checked": "2026-12-31T08:06:12Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-31T03:32:42Z",
+      "ok": "2026-12-31T08:06:12Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-cc12460a3b7cda6318",
+      "tool": "dockdiary",
+      "when": "2026-12-31T07:47:33Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Jarvis St / Isabella St went from 10 to 0 available bikes",
+      "detail": "Dec 31 at 01:39 EST · 10 bikes, 29 return spaces. Dec 31 at 02:47 EST · 0 bikes, 39 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=15fc89637ebe1c3e63fbe123d70819ee#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-31T08:06:12Z"
+    },
+    {
+      "id": "item-f44fdb959f9fbbac20",
+      "tool": "dockdiary",
+      "when": "2026-12-31T07:37:18Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · de Maisonneuve / Mackay went from 0 to 15 available bikes",
+      "detail": "Dec 31 at 01:36 EST · 0 bikes, 19 return spaces. Dec 31 at 02:37 EST · 15 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=43901e34c2828088f32cd01b582f9f6e#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-31T08:06:12Z"
+    },
+    {
+      "id": "item-e4fd7f03b519f87996",
+      "tool": "buoybench",
+      "when": "2026-12-31T05:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.4 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.60 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261231/WXO-DD/observations/swob-ml/marine/moored-buoys/20261231/4600131/2026-12-31-0505-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-31T08:06:12Z"
+    },
     {
       "id": "item-6aad439fefc9dd767a",
       "tool": "roadpulse",
@@ -90,7 +129,7 @@
       "when": "2026-12-31T01:18:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 240-minute traveller wait",
-      "detail": "At 2026-12-30 20:18 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 49 saved numeric reports for 2026-12-31 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-30 20:18 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 104 saved numeric reports for 2026-12-31 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-30#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -4687,19 +4726,6 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-8a992934bbf9f6810a",
-      "tool": "dockdiary",
-      "when": "2026-12-03T20:49:43Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Bute & Comox went from 0 to 14 available bikes",
-      "detail": "Dec 03 at 12:35 MST · 0 bikes, 21 return spaces. Dec 03 at 13:49 MST · 14 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=434b6f4e7fc30198f901b60fc905f609#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-11T09:31:34Z"
-    },
-    {
       "id": "item-eb5bbac9f23a0ed346",
       "tool": "hotspotledger",
       "when": "2026-12-03T18:14:00Z",
@@ -5144,6 +5170,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-31",
+      "title": "A Year of Launches",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+      "credit": "Steven Madow",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg"
+    },
+    {
       "date": "2026-12-30",
       "title": "Geminids Above the Road to a New Year",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
@@ -5246,14 +5280,6 @@
       "credit": "NASA, Fermi Mission, Swift Mission; h/t: D. Palmer",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Geminids Between Winter Walnut Trees",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-      "credit": "Eder Galway",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg"
     }
   ]
 }
