@@ -1,0 +1,11 @@
+# Keep VPS state, credentials and backup receipts out of the public repository.
+*.sqlite*
+*.db*
+*.sql
+*.gpg*
+*.pem
+.env*
+cloudflare
+status.json
+cc-move*/
+private-coolcode-backups/

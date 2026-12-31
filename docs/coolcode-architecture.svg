@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1580" width="1200" height="1580" role="img" aria-labelledby="title desc">
+<title id="title">CoolCode architecture and VPS migration</title>
+<desc id="desc">The public site runs on GitHub Pages behind Cloudflare. GitHub Actions update tools with help from the VPS watchdog and optional source recovery. Four Workers use the reporting database. Three other D1 stores are separate. A private VPS mirror and later traffic cutover are shown as separate stages.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
+<style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
+<rect width="1200" height="1580" rx="20" fill="#f7f7f1"/>
+<path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
+<text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
+<text x="1155" y="36" class="tag teal" text-anchor="end">31 DEC 2026</text>
+<text x="44" y="86" class="title light" text-anchor="start">What runs where</text>
+<text x="44" y="114" class="note light" text-anchor="start">Follow each row from left to right. Dashed boxes show work that still needs to go live.</text>
+<rect x="44" y="157" width="22" height="16" rx="4" fill="#e9ecfb" stroke="#6360ad"/>
+<text x="78" y="171" class="note" text-anchor="start">GitHub</text>
+<rect x="237" y="157" width="22" height="16" rx="4" fill="#fcecd9" stroke="#b56310"/>
+<text x="271" y="171" class="note" text-anchor="start">Cloudflare</text>
+<rect x="451" y="157" width="22" height="16" rx="4" fill="#dbf3ec" stroke="#117960"/>
+<text x="485" y="171" class="note" text-anchor="start">VPS</text>
+<rect x="617" y="157" width="22" height="16" rx="4" fill="#ffffff" stroke="#778d89"/>
+<text x="651" y="171" class="note" text-anchor="start">Browser or external service</text>
+<g id="part01"><rect x="42" y="197" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="218" class="tag light" text-anchor="start">01</text>
+<text x="92" y="218" class="sec" text-anchor="start">Serving pages and tools</text>
+<text x="1156" y="218" class="note muted" text-anchor="end">Static pages can stay up during a VPS outage.</text>
+</g>
+<rect x="44" y="236" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5" />
+<text x="62" y="265" class="name" text-anchor="start">Visitor</text>
+<text x="62" y="290" class="note muted" text-anchor="start">Requests coolcode.ca</text>
+<text x="62" y="310" class="note muted" text-anchor="start">or opens a tool.</text>
+<path d="M390 279L423 279" class="line" />
+<rect x="430" y="236" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="448" y="265" class="name" text-anchor="start">Cloudflare proxy</text>
+<text x="448" y="290" class="note muted" text-anchor="start">DNS, HTTPS and caching for</text>
+<text x="448" y="310" class="note muted" text-anchor="start">the public site.</text>
+<path d="M776 279L809 279" class="line" />
+<rect x="816" y="236" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5" />
+<text x="834" y="265" class="name" text-anchor="start">GitHub Pages</text>
+<text x="834" y="290" class="note muted" text-anchor="start">Hub, project pages and</text>
+<text x="834" y="310" class="note muted" text-anchor="start">published data files.</text>
+<rect x="44" y="337" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5" />
+<text x="62" y="366" class="name" text-anchor="start">Live lookup</text>
+<text x="62" y="391" class="note muted" text-anchor="start">Some tools request fresh data.</text>
+<text x="62" y="411" class="note muted" text-anchor="start">Others use published files.</text>
+<path d="M390 380L423 380" class="line" />
+<rect x="430" y="337" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="448" y="366" class="name" text-anchor="start">Tool API Workers</text>
+<text x="448" y="391" class="note muted" text-anchor="start">Visitor, Mobility and Reference</text>
+<text x="448" y="411" class="note muted" text-anchor="start">handle selected requests.</text>
+<path d="M776 380L809 380" class="line" />
+<rect x="816" y="337" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5" />
+<text x="834" y="366" class="name" text-anchor="start">Data providers</text>
+<text x="834" y="391" class="note muted" text-anchor="start">External APIs can fail even if</text>
+<text x="834" y="411" class="note muted" text-anchor="start">the tool page still loads.</text>
+<rect x="44" y="438" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5" />
+<text x="62" y="467" class="name" text-anchor="start">Harbour Now</text>
+<text x="62" y="492" class="note muted" text-anchor="start">The map loads in the browser.</text>
+<text x="62" y="512" class="note muted" text-anchor="start">Vessel updates use a live API.</text>
+<path d="M390 481L423 481" class="line" />
+<rect x="430" y="438" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5" />
+<text x="448" y="467" class="name" text-anchor="start">VPS proxy and container</text>
+<text x="448" y="492" class="note muted" text-anchor="start">HTTPS to a local service.</text>
+<text x="448" y="512" class="note muted" text-anchor="start">The collector receives AIS data.</text>
+<path d="M776 481L809 481" class="line" />
+<rect x="816" y="438" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5" />
+<text x="834" y="467" class="name" text-anchor="start">Harbour SQLite</text>
+<text x="834" y="492" class="note muted" text-anchor="start">Separate vessel history.</text>
+<text x="834" y="512" class="note muted" text-anchor="start">Back up its own data volume.</text>
+<path d="M44 547H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="part02"><rect x="42" y="566" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="587" class="tag light" text-anchor="start">02</text>
+<text x="92" y="587" class="sec" text-anchor="start">Keeping the catalogue fresh</text>
+<text x="1156" y="587" class="note muted" text-anchor="end">The watchdog requests a run. The collector can fetch data itself.</text>
+</g>
+<rect x="44" y="607" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5" />
+<text x="62" y="636" class="name" text-anchor="start">Watchdog</text>
+<text x="62" y="661" class="note muted" text-anchor="start">Checks for overdue workflows</text>
+<text x="62" y="681" class="note muted" text-anchor="start">every five minutes.</text>
+<path d="M390 650L423 650" class="line" />
+<rect x="430" y="607" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5" />
+<text x="448" y="636" class="name" text-anchor="start">GitHub Actions</text>
+<text x="448" y="661" class="note muted" text-anchor="start">Runs the selected repo’s job.</text>
+<text x="448" y="681" class="note muted" text-anchor="start">Tests and builds releases.</text>
+<path d="M776 650L809 650" class="line" />
+<rect x="816" y="607" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5" />
+<text x="834" y="636" class="name" text-anchor="start">Repositories and Pages</text>
+<text x="834" y="661" class="note muted" text-anchor="start">Store reviewed changes and</text>
+<text x="834" y="681" class="note muted" text-anchor="start">publish derived files.</text>
+<rect x="44" y="708" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5" />
+<text x="62" y="737" class="name" text-anchor="start">Source recovery</text>
+<text x="62" y="762" class="note muted" text-anchor="start">Selected fetches on the VPS</text>
+<text x="62" y="782" class="note muted" text-anchor="start">when scheduled sources fail.</text>
+<path d="M390 751L423 751" class="line" />
+<rect x="430" y="708" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5" />
+<text x="448" y="737" class="name" text-anchor="start">Local queue and sender</text>
+<text x="448" y="762" class="note muted" text-anchor="start">Keeps cooldown and retry state.</text>
+<text x="448" y="782" class="note muted" text-anchor="start">Uses a scoped GitHub App.</text>
+<path d="M776 751L809 751" class="line" />
+<rect x="816" y="708" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5" />
+<text x="834" y="737" class="name" text-anchor="start">Receiver workflows</text>
+<text x="834" y="762" class="note muted" text-anchor="start">Accept and check submissions</text>
+<text x="834" y="782" class="note muted" text-anchor="start">for participating tools.</text>
+<path d="M44 817H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="part03"><rect x="42" y="836" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="857" class="tag light" text-anchor="start">03</text>
+<text x="92" y="857" class="sec" text-anchor="start">Recording and reviewing traffic</text>
+<text x="1156" y="857" class="note muted" text-anchor="end">Four Workers connect to coolcode-reports.</text>
+</g>
+<rect x="44" y="878" width="322" height="92" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="62" y="907" class="name" text-anchor="start">Visitor API</text>
+<text x="62" y="932" class="note muted" text-anchor="start">Opens, interactions, reviews,</text>
+<text x="62" y="952" class="note muted" text-anchor="start">Admin queries and snapshots.</text>
+<rect x="44" y="986" width="322" height="92" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="62" y="1015" class="name" text-anchor="start">Edge history</text>
+<text x="62" y="1040" class="note muted" text-anchor="start">Cloudflare HTTP analytics,</text>
+<text x="62" y="1060" class="note muted" text-anchor="start">sampled requests and cases.</text>
+<rect x="432" y="902" width="332" height="150" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="450" y="931" class="name" text-anchor="start">coolcode-reports</text>
+<text x="450" y="956" class="note muted" text-anchor="start">D1  /  reporting and operations</text>
+<text x="450" y="976" class="note muted" text-anchor="start">Also holds non-traffic records.</text>
+<text x="450" y="996" class="note muted" text-anchor="start">The Admin and counting paths</text>
+<text x="450" y="1016" class="note muted" text-anchor="start">share this database today.</text>
+<rect x="830" y="878" width="326" height="92" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="848" y="907" class="name" text-anchor="start">Public counter</text>
+<text x="848" y="932" class="note muted" text-anchor="start">Reads two saved rows on</text>
+<text x="848" y="952" class="note muted" text-anchor="start">a cache miss.</text>
+<rect x="830" y="986" width="326" height="92" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="848" y="1015" class="name" text-anchor="start">RobotWatch collector</text>
+<text x="848" y="1040" class="note muted" text-anchor="start">Reads reporting evidence for</text>
+<text x="848" y="1060" class="note muted" text-anchor="start">the separate archive below.</text>
+<path d="M372 922L424 947" class="line" />
+<path d="M372 1030L424 1006" class="line" />
+<path d="M771 947L822 922" class="line" />
+<path d="M771 1006L822 1030" class="line" />
+<path d="M992 1081L992 1103" class="line" />
+<rect x="44" y="1110" width="340" height="90" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="62" y="1139" class="name" text-anchor="start">coolcode-beacons</text>
+<text x="62" y="1164" class="note muted" text-anchor="start">Shared lighthouse designs.</text>
+<text x="62" y="1184" class="note muted" text-anchor="start">Separate from traffic.</text>
+<rect x="430" y="1110" width="340" height="90" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="448" y="1139" class="name" text-anchor="start">coolcode-provider-health</text>
+<text x="448" y="1164" class="note muted" text-anchor="start">API budgets, caches and</text>
+<text x="448" y="1184" class="note muted" text-anchor="start">provider status.</text>
+<rect x="816" y="1110" width="340" height="90" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5" />
+<text x="834" y="1139" class="name" text-anchor="start">coolcode-robotwatch</text>
+<text x="834" y="1164" class="note muted" text-anchor="start">Archive and delayed feed for</text>
+<text x="834" y="1184" class="note muted" text-anchor="start">GitHub publication.</text>
+<path d="M44 1221H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="part04"><rect x="42" y="1240" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="1261" class="tag light" text-anchor="start">04</text>
+<text x="92" y="1261" class="sec" text-anchor="start">Moving reporting safely</text>
+<text x="1156" y="1261" class="note muted" text-anchor="end">Proposed stages  /  D1 remains authoritative today.</text>
+</g>
+<rect x="44" y="1281" width="340" height="88" rx="12" fill="#eff8f5" stroke="#117960" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="62" y="1310" class="name" text-anchor="start">1   Read-only mirror</text>
+<text x="62" y="1335" class="note muted" text-anchor="start">Copy selected D1 aggregates</text>
+<text x="62" y="1355" class="note muted" text-anchor="start">and replay the filters on SQLite.</text>
+<path d="M390 1324L423 1324" class="line" stroke-dasharray="6 4"/>
+<rect x="430" y="1281" width="340" height="88" rx="12" fill="#eff8f5" stroke="#117960" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="448" y="1310" class="name" text-anchor="start">2   Test independent intake</text>
+<text x="448" y="1335" class="note muted" text-anchor="start">Durable event IDs, retries and</text>
+<text x="448" y="1355" class="note muted" text-anchor="start">duplicate checks before switching.</text>
+<path d="M776 1324L809 1324" class="line" stroke-dasharray="6 4"/>
+<rect x="816" y="1281" width="340" height="88" rx="12" fill="#eff8f5" stroke="#117960" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="834" y="1310" class="name" text-anchor="start">3   VPS reporting</text>
+<text x="834" y="1335" class="note muted" text-anchor="start">Detailed analysis on the VPS.</text>
+<text x="834" y="1355" class="note muted" text-anchor="start">Send small totals to Cloudflare.</text>
+<rect x="44" y="1392" width="1112" height="143" fill="#163e3b" rx="12"/>
+<text x="68" y="1426" class="tag teal" text-anchor="start">BEFORE REPLACING A VPS</text>
+<text x="68" y="1461" class="sec light" text-anchor="start">GitHub preserves the code. A tested off-host backup preserves state.</text>
+<text x="68" y="1494" class="note light" text-anchor="start">Keep credentials, database copies, queue contents, proxy configuration and service overrides private.</text>
+<text x="68" y="1517" class="note light" text-anchor="start">Rehearse the restore first. Only one host should run each scheduled job.</text>
+<text x="44" y="1564" class="tag muted" text-anchor="start">COOLCODE   /   OPERATIONS</text>
+<text x="1156" y="1564" class="note muted" text-anchor="end">Full inventory and recovery steps in docs/architecture.md</text>
+</svg>
