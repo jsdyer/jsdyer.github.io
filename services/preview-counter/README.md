@@ -8,13 +8,22 @@ The read-only `coolcode-preview-counter` Worker returns three sitewide totals in
 - Each series has its own `first` and `last` UTC dates. A measured day with zero included loads counts toward coverage. The client treats an absent or inconsistent series as unavailable. Display a dash while opens are unavailable, including during rollout to older clients. Never substitute pageviews or subtract the totals to estimate bots.
 - All three series can count someone reopening a page. None counts people. Network type and country do not affect inclusion. In browsers supporting the prerendering API the shared counter waits until activation, then checks privacy settings and eligibility as usual.
 
-The two read-only SQL views combine historical aggregates with the screened fields on new pageview rows. Apply the [counter migration](../cloudflare-visitor/counter-2026-12-26.sql) once to the reporting database before deploying this reader. A missing view is a coverage failure. Keep the compatibility views in place across releases.
+The original SQL views combine historical aggregates with the screened fields on new pageview rows. The public reader uses two saved rows, keyed by ID. No request scans either view. Apply the [counter migration](../cloudflare-visitor/counter-2026-12-26.sql) once to the reporting database before deploying this reader. A missing view is a coverage failure. Keep the compatibility views in place across releases.
 
 ## Publication and verification
 
-Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs tests/cloudflare-growth.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy the compatible visitor Worker first. Verify its initial scheduled snapshot, then deploy `worker.mjs` as a content-only update to the existing counter before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-reports and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
+Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs tests/cloudflare-growth.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy the compatible visitor Worker first. Verify both the initial public_page_totals and counter_snapshot rows, then deploy `worker.mjs` as a content-only update to the existing counter before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-reports and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
 
-Verify the response fields, CORS and cache headers with `curl -i https://coolcode-preview-counter.jeffdyer.workers.dev/total`. Compare with these independent read-only queries privately.
+Verify the response fields, CORS and cache headers with `curl -i https://coolcode-preview-counter.jeffdyer.workers.dev/total`. Check the two saved rows first. The scheduled job writes public_page_totals on the existing quarter-hour clock. A cold start reads the original counts and legacy screened rows once. Thereafter the running prefix covers closed days. Each update reads from the previous UTC split forward, including missed days. The split advances on the first tick at least five minutes after midnight. Repeated or out-of-order ticks cannot double-count or regress the snapshot. Public opens keep their separate review timestamp and last successful value under budget pressure. The public Worker only reads, including on a cache miss.
+
+The producer is in services/cloudflare-visitor/public-counter.js and worker.template.js. Regenerate with python3 scripts/sync_operations.py. Deploy the visitor before the reader, use its existing schedule, and check that the stamp advances. Do not add a new trigger. For a historical correction before the prefix, reset split to the empty string and both past and pastIncluded to zero in the projection alone, leaving the source tables intact. Rebuild with pageTotalsRollup and pageTotalsParams. If intentionally lowering a lifetime total, replace the projection in a transaction after private reconciliation. Compare the saved totals first.
+
+```sql
+SELECT datetime(p.stamp*60,'unixepoch'),p.views,p.fViews,c.kept,datetime(c.checked*60,'unixepoch')
+FROM public_page_totals p LEFT JOIN counter_snapshot c ON c.id=1 WHERE p.id=1;
+```
+
+Use the following more expensive checks only when investigating a persistent discrepancy.
 
 ```sql
 SELECT MIN(day), MAX(day), SUM(total) FROM counts WHERE type='pageview';
@@ -26,7 +35,7 @@ SELECT MIN(day), MAX(day), SUM(eligible), SUM(eligible-toolShort-toolDistributed
   FROM counter_days;
 ```
 
-The homepage and Admin use `assets/page-count.mjs` with no credentials or referrer. One shared response is cached for up to a minute. Raw and screened pageview subtotals advance at 00:05 UTC. The headline opens read uses a single primary key and never scans traffic history. It refreshes independently of the subtotal cache. In normal operation the existing visitor job updates opens hourly. During D1 savings the last review stands. Visible pages check every 15 minutes and on return. Older responses without a review timestamp leave the new display blank.
+The homepage and Admin use `assets/page-count.mjs` with no credentials or referrer. One shared response is cached for up to a minute. Raw and screened pageview totals refresh every 15 minutes, even during review pauses. The headline opens read uses a single primary key and never scans traffic history. It refreshes independently of the subtotal cache. In normal operation the existing visitor job updates opens hourly. During D1 savings the last review stands. Visible pages check every 15 minutes and on return. Older responses without a review timestamp leave the new display blank.
 
 In Admin under **Stats & reports → Pageviews**, the original eligible opens and four separate deductions appear alongside the three sitewide totals above the selected period, including when the traffic filter excludes automation or the selected window has no screening coverage. Select **All recorded views** and expand **Check the all-time total** to reconcile the original lifetime count with the independent site and tool totals. The pageview filter reports coverage and exclusions for the same window. The public and private readings may differ briefly due to timing or cache age. If a difference persists check dates, bindings, screening coverage and the saved review and the fixed queries before investigating collection.
 

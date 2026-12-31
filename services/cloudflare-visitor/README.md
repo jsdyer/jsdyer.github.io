@@ -799,3 +799,9 @@ To update the rule, edit the source fragment, regenerate with `python3 scripts/s
 * D1 stores a small daily row in `counter_days` and a single reconciled row in `counter_snapshot`. The same batch writes both. No new event-time queries, timestamps per visitor, page histories, source identifiers or per-visit writes. The original views, eligible opens, tool rankings and released case records stay separate. The private stats route exposes the latest arithmetic in `counterReview`. Public responses return only the reviewed opens, its dates and the two pre-existing view totals.
 
 After editing, regenerate using `python3 scripts/sync_operations.py`. Run the growth and counter tests and the type check. Deploy and verify the visitor Worker first. Let the existing 15-minute timer create both tables and populate the initial review, then verify the arithmetic and deploy [the counter reader](../preview-counter/README.md#publication-and-verification) and Pages. No new binding, Cron Trigger or watchdog action is required.
+
+## Small public snapshots and VPS validation
+
+The existing quarter-hour task updates a single rolling public_page_totals row separately from the hourly reviewed counter. See [the counter deployment and verification steps](../preview-counter/README.md). Raw and screened totals keep their original definitions. Unchanged daily aggregates before the saved split are never reread on the public path.
+
+The [private analytics mirror](../analytics-vps/README.md) can replay the reviewed totals on the VPS. This stage changes neither ingestion nor the source for Admin, Robot Watch or the public counters. Avoid running more than one replica against the same account.

@@ -149,3 +149,50 @@ async function publishCounter(db,minute,summary,input){
   writes.push(db.prepare(counterRollup).bind(minute));
   await db.batch(writes);
 }
+
+// id=1 contains the immutable prefix before split and the last public totals.
+// Bootstrap once, then start each scan at the previous split (indexed UTC day).
+// Prefix and current totals advance in one statement, even after missed ticks.
+const pageTotalsSchema=`CREATE TABLE IF NOT EXISTS public_page_totals(
+  id INTEGER PRIMARY KEY CHECK(id=1), stamp INTEGER NOT NULL, split TEXT NOT NULL,
+  past INTEGER NOT NULL, pastIncluded INTEGER NOT NULL,
+  first TEXT NOT NULL,last TEXT NOT NULL,views INTEGER NOT NULL,
+  fFirst TEXT,fLast TEXT,fViews INTEGER)`;
+const pageTotalsRollup=`WITH
+  prev AS (SELECT * FROM public_page_totals WHERE id=1),
+  tail AS (
+    SELECT day,total raw,CASE WHEN screened>0 THEN included END clear
+    FROM counts WHERE day>=coalesce((SELECT split FROM prev),'') AND day<=?3 AND type='pageview'
+    UNION ALL
+    SELECT day,NULL,total FROM screened_days
+    WHERE day>=coalesce((SELECT split FROM prev),'') AND day<=?3
+  ),
+  totals AS (
+    SELECT min(CASE WHEN raw IS NOT NULL THEN day END) rf,
+      max(CASE WHEN raw IS NOT NULL THEN day END) rl,
+      min(CASE WHEN clear IS NOT NULL THEN day END) ff,
+      max(CASE WHEN clear IS NOT NULL THEN day END) fl,
+      coalesce((SELECT past FROM prev),0) + coalesce(sum(raw),0) nr,
+      coalesce((SELECT pastIncluded FROM prev),0) + coalesce(sum(clear),0) nf,
+      coalesce((SELECT past FROM prev),0) + coalesce(sum(CASE WHEN day<?2 THEN raw END),0) pr,
+      coalesce((SELECT pastIncluded FROM prev),0) + coalesce(sum(CASE WHEN day<?2 THEN clear END),0) pf
+    FROM tail
+  )
+  INSERT INTO public_page_totals
+  SELECT 1,?1,?2,pr,pf,coalesce(p.first,rf),coalesce(rl,p.last),nr,
+    coalesce(p.fFirst,ff),coalesce(fl,p.fLast),CASE WHEN coalesce(p.fFirst,ff) IS NOT NULL THEN nf END
+  FROM totals LEFT JOIN prev p ON 1
+  WHERE coalesce(p.first,rf) IS NOT NULL AND nr>=nf AND nf>=0
+    AND (p.id IS NULL OR (p.stamp<?1 AND p.split<=?2 AND nr>=p.views AND nf>=coalesce(p.fViews,0)))
+  ON CONFLICT(id) DO UPDATE SET stamp=excluded.stamp,split=excluded.split,
+    past=excluded.past,pastIncluded=excluded.pastIncluded,first=excluded.first,last=excluded.last,
+    views=excluded.views,fFirst=excluded.fFirst,fLast=excluded.fLast,fViews=excluded.fViews`;
+function pageTotalsParams(now){
+  const day=d=>d.toISOString().slice(0,10);
+  // Keep yesterday mutable for five minutes to allow late writes.
+  return [Math.floor(now.getTime()/60000),day(new Date(now.getTime()-300000)),day(now)];
+}
+async function refreshPageTotals(db,now){
+  await db.prepare(pageTotalsSchema).run();
+  await db.prepare(pageTotalsRollup).bind(...pageTotalsParams(now)).run();
+}

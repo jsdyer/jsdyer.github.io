@@ -2158,6 +2158,7 @@ export default {
       try {await task();return true;}
       catch {await recordingFailure(db,stage,now);return false;}
     };
+    const pages=await run('Traffic archive',()=>refreshPageTotals(db,now));
     const ranked=await run('Ranking archive',async()=>{
       if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
       await saveRankings(db,minute);
@@ -2176,7 +2177,7 @@ export default {
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);
-    if(!checkpoint || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
+    if(!pages || !checkpoint || !archived || !jobs.every(Boolean))throw Error('Statistics maintenance incomplete');
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
