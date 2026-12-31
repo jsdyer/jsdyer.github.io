@@ -225,16 +225,16 @@ test('hidden tool visits and late actions reconcile across sections, totals and 
 });
 
 test('short and distributed exclusions reconcile before the personal adjustment',()=>{
-  const day={...rows.at(-1),rule:'distributed',opens:479,held:322,distributed:301,kept:157,
-    actionIps:14,keptActions:17,actionPartial:true,mine:{opens:3,actions:1,estimated:false,uncovered:0}};
+  const day={...rows.at(-1),rule:'distributed',opens:500,held:220,distributed:180,kept:280,
+    actionIps:10,keptActions:12,actionPartial:true,mine:{opens:3,actions:1,estimated:false,uncovered:0}};
   const packet={...data,rows:[day],mine:{current:false}};
   const result=growthDays(packet,{...period,mine:'hide'}).at(-1);
   assert.deepEqual([result.opens,shortBursts(result),result.distributed,result.mine.opens,result.kept],
-    [479,21,301,3,154]);
-  assert.deepEqual([result.keptActions,result.actionIps],[16,14]);
-  assert.equal(growthDays(packet,period).at(-1).kept,157);
-  assert.equal(day.kept,157);
-  for(const distributed of [323,1.5,-2])assert.throws(()=>growthDays({...data,rows:[{...day,distributed}]},period));
+    [500,40,180,3,277]);
+  assert.deepEqual([result.keptActions,result.actionIps],[11,10]);
+  assert.equal(growthDays(packet,period).at(-1).kept,280);
+  assert.equal(day.kept,280);
+  for(const distributed of [221,1.5,-2])assert.throws(()=>growthDays({...data,rows:[{...day,distributed}]},period));
 });
 
 test('earlier dates show a missing distributed check distinctly from a measured zero',()=>{
