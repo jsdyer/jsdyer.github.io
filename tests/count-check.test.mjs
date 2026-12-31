@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {balances} from '../admin/count-check.mjs';
+import {balances,reviewBalances} from '../admin/count-check.mjs';
 import {publicCount} from '../assets/page-count.mjs';
 
 test('an exact split, daily trend and independent remainder must agree', () => {
@@ -49,7 +49,7 @@ test('old readers keep their fields and an absent or invalid filtered total cann
 test('opens have independent coverage and never fall back to pageview totals',async t=>{
   const raw={first:'2026-11-19',last:'2026-12-25',views:500};
   const filtered={first:'2026-12-24',last:'2026-12-25',views:75};
-  const opens={first:'2026-12-25',last:'2026-12-25',views:42};
+  const opens={first:'2026-12-25',last:'2026-12-25',views:42,checked:'2026-12-25T15:00:00.000Z'};
   let data={...raw,filtered};
   t.mock.method(globalThis,'fetch',async()=>Response.json(data));
   assert.equal((await publicCount()).opens,null);
@@ -57,7 +57,9 @@ test('opens have independent coverage and never fall back to pageview totals',as
   assert.deepEqual((await publicCount()).opens,opens);
   data.opens={...opens,views:0};
   assert.equal((await publicCount()).opens.views,0);
-  for (const bad of [{views:76},{views:-1},{views:'1'},{first:'2026-12-23'},{last:'2026-12-32'}]){
+  for (const bad of [{views:76},{views:-1},{views:'1'},{first:'2026-12-23'},{last:'2026-12-32'},
+    {checked:undefined},{checked:null},{checked:'2026-12-24T12:00:00.000Z'},{checked:'2026-12-32T12:00:00.000Z'},
+    {checked:'2026-12-25T24:00:00.000Z'},{checked:'2026-12-25T12:00Z'}]){
     data.opens={...opens,...bad};
     const result=await publicCount();
     assert.equal(result.opens,null);
@@ -67,4 +69,16 @@ test('opens have independent coverage and never fall back to pageview totals',as
   assert.deepEqual((await publicCount()).opens,opens);
   data.opens={...opens,views:501};
   assert.equal((await publicCount()).opens,null);
+});
+
+test('the Admin calculation uses one review and every category of exclusions exactly once',()=>{
+  const review={eligible:360,toolShort:40,toolDistributed:100,siteShort:20,siteDistributed:80,
+    kept:120,checked:'2026-12-25T15:00:00.000Z'};
+  assert.equal(reviewBalances(review),true);
+  assert.equal(reviewBalances({...review,siteDistributed:200,kept:0}),true);
+  for (const field of ['eligible','toolShort','toolDistributed','siteShort','siteDistributed','kept']) {
+    assert.equal(reviewBalances({...review,[field]:review[field]+1}),false);
+  }
+  for (const bad of [null,{}, {...review,siteShort:-1,kept:141},{...review,checked:undefined},
+    {...review,checked:'2026-11-31T15:00:00.000Z'}])assert.equal(reviewBalances(bad),false);
 });

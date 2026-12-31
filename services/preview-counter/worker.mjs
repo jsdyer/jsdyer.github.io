@@ -20,7 +20,18 @@ function totals(row) {
 // load that day was flagged. Sum included loads directly, never infer past ones.
 const recordedSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM counts WHERE type='pageview' AND day";
 const filteredSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM traffic_screened_days WHERE day";
-const opensSQL = "SELECT MIN(day) AS first, MAX(day) AS last, SUM(total) AS views FROM traffic_open_days WHERE day";
+// The hourly visitor job has already reconciled tool and site evidence.
+// Do not serve the old unreviewed total if the snapshot is absent or invalid.
+async function reviewed(db,now){
+  const row=await db.prepare(`SELECT first,last,kept AS views,checked FROM counter_snapshot
+    WHERE id=1 AND kept>=0 AND min(toolShort,toolDistributed,siteShort,siteDistributed)>=0
+    AND kept+toolShort+toolDistributed+siteShort+siteDistributed=eligible`).first();
+  if(!Number.isSafeInteger(row?.checked)||row.checked<0||row.checked>Math.floor(now.getTime()/60000))return null;
+  const checked=new Date(row.checked*60000).toISOString();
+  const result=totals(row);
+  if(!result||result.last>checked.slice(0,10))return null;
+  return {...result,checked};
+}
 async function count(db, cache, origin, ctx, split, sql, name) {
   const older = new Request(origin + '/' + name + 'subtotal-v1/' + split);
   const cached = await cache.match(older);
@@ -45,16 +56,17 @@ export default {
       return new Response(null, {status:404, headers});
     }
     try {
-      const key = new Request(url.origin + "/total-v5");
+      const key = new Request(url.origin + "/total-v6");
       const hit = await caches.default.match(key);
       if (hit) return hit;
-      // All series share the same cutoff. Let late writes settle at midnight.
+      // Only raw and screened pageviews use the five-minute daily cutoff.
+      // A reviewed day can change after that cutoff, including after a pause.
       const now = new Date();
       const split = (now.getUTCHours() || now.getUTCMinutes()>=5 ? now :
         new Date(now.getTime()-86400000)).toISOString().slice(0,10);
       const read = (sql,name) => count(env.COUNTS,caches.default,url.origin,ctx,split,sql,name);
       const [opens,filtered,row] = await Promise.all([
-        read(opensSQL,'opens-').catch(()=>null),read(filteredSQL,'filtered-').catch(()=>null),
+        reviewed(env.COUNTS,now).catch(()=>null),read(filteredSQL,'filtered-').catch(()=>null),
         read(recordedSQL,'')]);
       if (!row) throw Error();
       // Keep the original top-level contract for earlier pages and Admin.

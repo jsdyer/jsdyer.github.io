@@ -12,6 +12,12 @@ function series(row) {
 function within(row, parent) {
   return row && row.views <= parent.views && row.first >= parent.first && row.last <= parent.last ? row : null;
 }
+// Earlier versions of /total returned eligible opens in the same field.
+// Only a dated review can supply the homepage number.
+export function validReviewTime(stamp) {
+  return typeof stamp === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:00\.000Z$/.test(stamp)
+    && Number.isFinite(Date.parse(stamp)) && new Date(stamp).toISOString() === stamp;
+}
 export async function publicCount() {
   const response = await fetch("https://coolcode-preview-counter.jeffdyer.workers.dev/total", {
     credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
@@ -21,7 +27,9 @@ export async function publicCount() {
   const data = await response.json(), row = series(data);
   if (!row) throw Error("Invalid counter");
   const filtered = within(series(data.filtered),row);
-  // Older snapshots have only pageviews. Never relabel those as opens.
-  const opens = within(series(data.opens),filtered || row);
+  const candidate = within(series(data.opens),filtered || row);
+  const checked = data.opens?.checked;
+  const opens = candidate && validReviewTime(checked) && checked.slice(0,10) >= candidate.last
+    ? {...candidate,checked} : null;
   return {...row, filtered, opens, readAt: new Date().toISOString()};
 }

@@ -1539,6 +1539,8 @@ async function stats(db,url,now,secret) {
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   const extra={};
+  const counterReview=await privateCounterReview(db).catch(()=>null);
+  if(counterReview)extra.counterReview=counterReview;
   if(filtered) {
     extra.screening={...all.results[0],...(mode==='clear'?{}:{mode}),began,requestedAt:now.toISOString()};
   } else if (!rolling) {

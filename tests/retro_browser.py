@@ -17,13 +17,17 @@ def check_counter(browser):
             payload["filtered"] = {"first":"2026-12-24","last":"2026-12-24","views":796}
             if len(reads) <= 2:
                 payload["opens"] = {"first":"2026-12-24","last":"2026-12-24",
-                                    "views":32 if len(reads) == 1 else 0}
+                                    "views":32 if len(reads) == 1 else 0,
+                                    "checked":"2026-12-24T18:15:00.000Z"}
+            elif len(reads) == 3:
+                # A pre-upgrade response has an eligible count but no review.
+                payload["opens"] = {"first":"2026-12-24","last":"2026-12-24","views":400}
             route.fulfill(status=200 if len(reads) <= 3 else 503,
                           headers={"Access-Control-Allow-Origin":"https://coolcode.ca"}, json=payload)
         elif url == "https://coolcode.ca/":
             route.fulfill(path=root / "index.html")
         elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
-              or url == "https://coolcode.ca/assets/page-count.mjs?v=3"):
+              or url == "https://coolcode.ca/assets/page-count.mjs?v=4"):
             route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
                           content_type="text/javascript")
         else:
@@ -45,6 +49,8 @@ def check_counter(browser):
         expect(page.locator("#count-note")).to_contain_text("2026")
         expect(page.locator("#site-stats .count-label")).to_have_text("Filtered opens")
         expect(page.locator("#site-stats")).to_contain_text("Excludes reloads")
+        expect(page.locator("#site-stats")).to_contain_text("distributed crawls")
+        expect(page.locator("#count-time")).to_have_text("Reviewed 2026-12-24 18:15 UTC")
         expect(page.locator("#counter")).to_have_attribute("aria-label","32 filtered opens since " +
             page.locator("#count-note").inner_text().removeprefix("Since ") + ". How counting works")
         assert len(reads) == 1

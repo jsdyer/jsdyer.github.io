@@ -337,3 +337,109 @@ test('publication withholds small bins and second bins needed to prevent differe
   assert.deepEqual(row.bins.slice(0,4),[80,null,null,0]);
   assert.deepEqual(row.tools,[{tool:'atip',opens:80}]);
 });
+
+test('reviewed counter includes a distributed homepage, preserves original site and tool counts and pauses safely',async t=>{
+  const {sql,send,tick,rows}=setup(t);
+  const start=Date.now()/minute,home='aaaaaaaaaaaaaaaa',topic='bbbbbbbbbbbbbbbb';
+  for(let i=0;i<25;i++){
+    for(const [j,tool] of ['namewaves','domainsales','atip','site'].entries())await send(tool,4*i+j+1);
+    t.mock.timers.tick(minute);
+  }
+  // Fixture site IDs replace the unrelated mock response for the page registry.
+  sql.prepare("UPDATE counts SET experiment=? WHERE tool='site'").run(home);
+  sql.prepare("UPDATE count_minutes SET experiment=? WHERE tool='site'").run(home);
+  sql.prepare("UPDATE detail_minutes SET asn=500+(minute-?)*5+length(tool)").run(start);
+  const add=async(page,n,first)=>{
+    for(let i=0;i<n;i++)await send('site',first+i);
+    sql.prepare("UPDATE counts SET experiment=? WHERE tool='site' AND experiment=''").run(page);
+    sql.prepare("UPDATE count_minutes SET experiment=? WHERE tool='site' AND experiment=''").run(page);
+  };
+  // A separate topic can share the family and a minute without being swept up.
+  await add(topic,2,110);
+  sql.exec("UPDATE detail_minutes SET asn=700 WHERE tool='site' AND asn=0");
+  t.mock.timers.tick(10*minute);
+  await add('cccccccccccccccc',8,120);
+  sql.exec("UPDATE detail_minutes SET asn=701 WHERE tool='site' AND asn=0");
+  t.mock.timers.tick(10*minute);
+  await tick();
+  const snap=()=>sql.prepare('SELECT * FROM counter_snapshot').get();
+  const original=snap();
+  assert.deepEqual([original.eligible,original.toolShort,original.toolDistributed,original.siteShort,
+    original.siteDistributed,original.kept],[110,0,75,8,25,2]);
+  assert.equal((await rows('days=1'))[0].held,75);
+  assert.equal(sql.prepare('SELECT sum(total) n FROM traffic_open_days').get().n,110);
+  assert.equal(sql.prepare("SELECT sum(total) n FROM counts WHERE type='pageview'").get().n,110);
+  await tick();
+  assert.deepEqual(snap(),original);
+  sql.exec("INSERT OR REPLACE INTO d1_budget_days(day,mode) VALUES('2026-12-27','reserve')");
+  t.mock.timers.tick(60*minute);
+  await send('namewaves',170);await tick();
+  assert.deepEqual(snap(),original);
+  t.mock.timers.tick(day-90*minute);
+  await tick();
+  assert.equal(snap().kept,3);
+  assert.equal(snap().eligible,111);
+  assert.equal(snap().last,'2026-12-27'); // quiet morning, previous coverage still valid
+  assert.equal(sql.prepare("SELECT sealed FROM counter_days WHERE day='2026-12-27'").get().sealed,1);
+  t.mock.timers.tick(3*day);
+  await tick();
+  assert.equal(snap().kept,3);
+  assert.equal(snap().siteDistributed,25);
+  assert.equal(snap().toolDistributed,75);
+});
+
+test('historical deductions require a complete saved review and each older opening is counted once',async t=>{
+  const {sql,send,tick}=setup(t);
+  await send('namewaves',1);
+  t.mock.timers.tick(15*minute);
+  await tick();
+  sql.exec(`DELETE FROM counter_days;DELETE FROM counter_snapshot;
+    INSERT INTO open_days VALUES('2026-12-24','site','',15,15,0,0),('2026-12-25','atip','',25,25,0,0);
+    INSERT INTO growth_history VALUES('2026-12-25','{"day":"2026-12-25","opens":25,"held":12,"kept":13,"partial":false}'),
+      ('2026-12-24','{"day":"2026-12-24","opens":12,"held":12,"kept":0,"partial":false}');`);
+  await tick();
+  const snapshot=()=>sql.prepare('SELECT * FROM counter_snapshot').get();
+  assert.deepEqual([snapshot().first,snapshot().eligible,snapshot().toolShort,snapshot().kept],
+    ['2026-12-24',41,12,29]);
+  t.mock.timers.tick(60*minute);await tick();
+  assert.equal(snapshot().kept,29);
+  assert.equal(sql.prepare("SELECT sum(total) n FROM open_days").get().n,40);
+});
+
+test('site checks keep mixed, unidentified, mismatched and unrelated traffic and never double deduct',async()=>{
+  const {siteCounterReview}=await import('data:text/javascript;base64,'+Buffer.from(source+
+    '\nexport {siteCounterReview}').toString('base64'));
+  const day='2030-01-10',start=Date.parse(day)/60000;
+  const page='aaaaaaaaaaaaaaaa',second='bbbbbbbbbbbbbbbb';
+  const pages=[],site=[],times=new Map();
+  for(let i=0;i<23;i++){
+    const minute=start+i;
+    times.set(minute,{browser:'Chrome'});
+    pages.push({page,minute,views:i===1?8:1});
+    site.push({minute,views:i===1?8:1,browser:'Chrome',networks:JSON.stringify([10+i]),nav:'navigate',reason:'clear'});
+  }
+  const review=new Map([['tool',{distributed:new Set(times.keys()),times}]]);
+  const result=()=>siteCounterReview({site,pages,review},day,30);
+  assert.deepEqual(result(),{siteShort:11,siteDistributed:19});
+  assert.equal(siteCounterReview({site,pages,review},day,31),null);
+  pages[1].page=second;
+  assert.deepEqual(result(),{siteShort:8,siteDistributed:22});
+  site[1].browser=null;site[5].networks='[0]';site[6].views=12;pages[7].page='';
+  assert.deepEqual(result(),{siteShort:0,siteDistributed:19});
+  for(const r of site)r.networks='[77]';
+  assert.deepEqual(result(),{siteShort:0,siteDistributed:0});
+  for(const [i,r] of site.entries()){r.networks=JSON.stringify([10+i]);r.browser='Safari';}
+  pages[1].page='';
+  assert.deepEqual(result(),{siteShort:0,siteDistributed:0});
+  // A sustained crawl across multiple site pages qualifies independently.
+  site.length=pages.length=0;
+  review.clear();
+  for(let i=0;i<75;i++){
+    const minute=start+i;
+    pages.push({page:[page,second,'cccccccccccccccc'][i%3],minute,views:1});
+    site.push({minute,views:1,browser:'Chrome',networks:JSON.stringify([i+100]),nav:'navigate',reason:'clear'});
+  }
+  assert.deepEqual(siteCounterReview({pages,site,review},day,75),{siteShort:0,siteDistributed:75});
+  for(const e of pages)e.page=page;
+  assert.deepEqual(siteCounterReview({pages,site,review},day,75),{siteShort:0,siteDistributed:0});
+});

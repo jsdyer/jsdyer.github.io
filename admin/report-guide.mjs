@@ -46,7 +46,7 @@ export function reportGuide(section) {
   add(section,'h4','What does each traffic filter show?');
   const counters=add(section,'dl');
   add(counters,'dt','Filtered opens');
-  add(counters,'dd','The homepage number. It excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown. The browser labels a refresh as a reload. Following a link normally counts as a navigation whether you use the same tab or open a new one. No tab ID is saved.');
+  add(counters,'dd','The original eligible opens before burst and crawl checks. This filter excludes detected automation, every refresh and loads with an unknown navigation type. A page loaded by going back or forward can count. There is no timed cooldown. The browser labels a refresh as a reload. Following a link normally counts as a navigation whether you use the same tab or open a new one. No tab ID is saved.');
   add(counters,'dt','Filtered pageviews');
   add(counters,'dd','Choose “Exclude detected automation” to include refreshes and other loads without a known navigation type. Detected bots are still excluded.');
   add(counters,'dt','All recorded views');
@@ -55,6 +55,7 @@ export function reportGuide(section) {
   add(counters,'dd','Browser reports flagged as automated. Includes flagged refreshes and flagged views with unknown navigation. Older views from before screening are left out.');
   add(counters,'dt','Refreshes only');
   add(counters,'dd','Browser reports marked as reloads that passed automation screening. Reopening a link can count as another open, even in the same tab.');
+  add(section,'p','The homepage counts eligible opens after removing suspicious bursts and distributed crawls. Overview shows the original and adjusted totals for tools and site pages together. Older dates have fewer checks where the minute records have expired.');
   add(section,'p','The filters overlap. Opening a tool and refreshing twice gives 1 filtered open, 2 refreshes, 0 flagged views and 3 pageviews in both the filtered and all recorded totals, assuming all reports arrive with known navigation and pass screening. The counters started on different dates, so subtracting all-time totals cannot tell you how many people refreshed.');
   add(section,'p','First interactions count the first mouse, touch or key press on a visible page within 30 minutes of a filtered open. We count the press when it happens, even if the page opened in the previous period.');
   const http=add(section,'p');

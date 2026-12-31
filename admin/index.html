@@ -588,7 +588,7 @@
   <p>One page can request its HTML, an image and a data file. That’s three requests, even if the browser never reports a view. A single crawler trying thousands of missing addresses can cause a spike here without opening a single tool in a browser.</p>
   <details><summary>How does this compare with the homepage number?</summary>
     <p><strong>HTTP requests</strong> count traffic for the proxied site. A browser can reuse local files, so some visits may make no new request. Tests and monitoring can count here.</p>
-    <p><strong>All recorded views</strong> count browser reports, including recognised automation. <strong>Filtered pageviews</strong> remove detected automation. <strong>Filtered opens</strong> also remove refreshes and unknown navigation types. The homepage shows filtered opens.</p>
+    <p><strong>All recorded views</strong> count browser reports, including recognised automation. <strong>Filtered pageviews</strong> remove detected automation. <strong>Filtered opens</strong> also remove refreshes and unknown navigation types. The homepage also sets aside suspicious bursts and distributed crawls where the evidence allows.</p>
     <p>Only requests to the visitor API use that Worker. Fetching a site file through Cloudflare does not run the counter. A program that sends a browser report can still appear in both places.</p>
     <p>A first interaction is a separate signal such as pressing a key or starting a swipe. No request is linked to a person or matched to a browser event. Subtracting the counts cannot tell us how many bots visited.</p>
     <a href="#tool-performance">Compare speed and referrers</a> · <a href="#statistics">Explore browser reports</a> · <a href="#counting">Read the counting rules</a>

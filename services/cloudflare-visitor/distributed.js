@@ -123,13 +123,15 @@ function overlayDistributed(row,file,byTool){
 
 async function checkpointDistributed(db,minute,secret){
   const today=minuteDate(minute),yesterday=minuteDate(minute-minutesPerDay);
-  const [,status,previous,live]=await db.batch([
+  const [,status,previous,live,,,snapshot]=await db.batch([
     db.prepare(budgetSchema),
     db.prepare('SELECT mode FROM d1_budget_days WHERE day=?').bind(today),
     db.prepare(`SELECT g.summary,t.summary AS tools FROM growth_history g
       JOIN growth_tool_history t USING(day) LEFT JOIN distributed_reviews d USING(day)
       WHERE g.day=? AND coalesce(d.sealed,0)=0`).bind(yesterday),
-    db.prepare('SELECT checked FROM distributed_reviews WHERE day=?').bind(today)]);
+    db.prepare('SELECT checked FROM distributed_reviews WHERE day=?').bind(today),
+    db.prepare(counterDaysSchema),db.prepare(counterSnapshotSchema),
+    db.prepare('SELECT checked FROM counter_snapshot WHERE id=1')]);
   const prior=previous.results[0];
   if(prior&&minute%minutesPerDay>=3){
     // Only a complete date with its midnight context still available can
@@ -158,12 +160,15 @@ async function checkpointDistributed(db,minute,secret){
   // An hourly snapshot lets the case monitor run without an open dashboard.
   // Keep normal midnight closure even when provisional scans are suspended.
   if(['low','reserve'].includes(status.results[0]?.mode)||minute%minutesPerDay<3||
-     Math.floor((live.results[0]?.checked??-1)/60)===Math.floor(minute/60))return;
+     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
   if(start?.open==null)return;
-  const {summary,file}=await growthDay(db,today,minute,secret,start,null);
-  if(!summary.partial)await saveDistributed(db,minute,summary,file,false).run();
+  const {summary,file,counterInput}=await growthDay(db,today,minute,secret,start,null,null,true);
+  if(!summary.partial){
+    await saveDistributed(db,minute,summary,file,false).run();
+    await publishCounter(db,minute,summary,counterInput);
+  }
 }
 
 function releasedDistributedCase(row){

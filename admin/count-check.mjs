@@ -1,8 +1,15 @@
-import {publicCount} from "../assets/page-count.mjs";
+import {publicCount,validReviewTime} from "../assets/page-count.mjs?v=4";
 
 const n = value => value.toLocaleString("en-CA");
 const valid = v => Number.isSafeInteger(v) && v >= 0;
 const time = t => t.slice(0,19).replace("T"," ") + " UTC";
+
+export function reviewBalances(review) {
+  if (!validReviewTime(review?.checked)) return false;
+  const {eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept}=review;
+  return [eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept].every(valid) &&
+    kept+toolShort+toolDistributed+siteShort+siteDistributed===eligible;
+}
 
 // The SQL lifetime total, split, date-window remainder and selected report
 // share one D1 batch. The independent public snapshot can lag.
@@ -30,16 +37,26 @@ export async function countCheck(parent, metrics) {
   }
   line("h4","Sitewide pageview totals");
   const opens = line("strong","Checking filtered opens…",line("p",""));
+  const review = metrics.counterReview;
+  const reviewed = reviewBalances(review);
+  if (reviewed) {
+    line("strong",n(review.eligible)+" original eligible opens − "+n(review.eligible-review.kept)+
+      " excluded = "+n(review.kept)+" after checks",line("p",""));
+    line("small","Short bursts · Tools "+n(review.toolShort)+" · Site pages "+n(review.siteShort));
+    line("small","Distributed crawls · Tools "+n(review.toolDistributed)+" · Site pages "+n(review.siteDistributed));
+    line("small","Reviewed "+time(review.checked)+". Site pages include the homepage. Older opens stay in the total where evidence is missing. Reviews normally run hourly and can pause to conserve D1 usage.");
+  } else {
+    line("small",review ? "The review figures disagree. Refresh to check again." : "Original eligible opens and exclusions unavailable.");
+  }
   const primary = line("strong","Checking filtered pageviews…",line("p",""));
   const original = line("strong","Checking all recorded views…",line("p",""));
-  const note = line("small","Only filtered opens leave out reloads and unknown navigation. The start dates can differ. The reporting period and traffic filter apply below. ");
+  const note = line("small","Eligible opens exclude detected automation, reloads and unknown navigation. The period, traffic filter and Hide my traffic setting leave these totals unchanged. ");
   const link = line("a","Homepage counter",note);
   link.href = "/#site-stats";
   const status = line("small","");
   status.setAttribute("role","status");
 
-  // A filtered report has no raw lifetime breakdown to reconcile. Both
-  // headlines still come from the same snapshot, even for an empty window.
+  // A filtered report has no raw lifetime breakdown to reconcile.
   const a = metrics.screening ? null : metrics.lifetime;
   const ok = a && balances(metrics);
   let check;
@@ -59,6 +76,11 @@ export async function countCheck(parent, metrics) {
     opens.textContent = row.opens ?
       n(row.opens.views)+" filtered opens since "+row.opens.first+" UTC · Shown on the homepage" :
       "Filtered homepage opens unavailable.";
+    if (reviewed && row.opens && row.opens.checked===review.checked && row.opens.views!==review.kept) {
+      line("small","The homepage and Admin totals differ for the same review. Refresh to check again.").setAttribute("role","alert");
+    } else if (row.opens && (!reviewed || row.opens.checked!==review.checked)) {
+      line("small","Homepage review "+time(row.opens.checked)+". Compare only figures from the same review.");
+    }
     primary.textContent = row.filtered ?
       n(row.filtered.views)+" filtered pageviews since "+row.filtered.first+" UTC · Includes reloads" :
       "Filtered pageviews unavailable.";

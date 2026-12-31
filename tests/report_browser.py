@@ -89,6 +89,8 @@ def check_admin_traffic(browser, url):
                     route.fulfill(status=503, headers=headers)
                     return
                 payload = metrics_fixture(route.request.url)
+                payload["counterReview"] = dict(eligible=4,toolShort=1,toolDistributed=0,
+                    siteShort=0,siteDistributed=1,kept=2,checked="2026-11-19T06:00:00.000Z")
                 if traffic_state == "unmeasured":
                     payload.update(tools=[], sitePages=[], daily=[], totalViews=0, available_from=None)
                 if new_tool:
@@ -102,6 +104,7 @@ def check_admin_traffic(browser, url):
             assert route.request.method == "GET"
             assert not {"authorization","referer","cookie"}.intersection(route.request.headers)
             route.fulfill(headers=public_headers, json={"first":"2026-10-01","last":"2026-11-19","views":28,
+                "opens":{"first":"2026-11-19","last":"2026-11-19","views":2,"checked":"2026-11-19T06:00:00.000Z"},
                 "filtered":{"first":"2026-11-19","last":"2026-11-19","views":4}})
         page.route("https://coolcode-preview-counter.jeffdyer.workers.dev/total", counter)
         page.route("https://collector.test/**", collector)
@@ -426,6 +429,11 @@ def check_admin_traffic(browser, url):
         assert page.get_by_label("Find a tool").input_value() == "nightfinder"
         assert page.get_by_text("10 recorded pageviews in this period.", exact=False).is_visible()
         comparison = page.locator("#counter-check")
+        expect(comparison).to_contain_text("2 filtered opens since 2026-11-19 UTC")
+        expect(comparison).to_contain_text("4 original eligible opens − 2 excluded = 2 after checks")
+        expect(comparison).to_contain_text("Short bursts · Tools 1 · Site pages 0")
+        expect(comparison).to_contain_text("Distributed crawls · Tools 0 · Site pages 1")
+        expect(comparison).to_contain_text("Reviewed 2026-11-19 06:00:00 UTC")
         expect(comparison.get_by_text("4 filtered pageviews since 2026-11-19 UTC", exact=False)).to_be_visible()
         expect(comparison.get_by_text("28 recorded pageviews since 2026-10-01 UTC", exact=False)).to_be_visible()
         comparison.locator("summary").click()

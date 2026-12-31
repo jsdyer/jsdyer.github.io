@@ -37,20 +37,24 @@ function reviewMaintenance(db,minute){
 }
 // One definition for rolling reports, saved snapshots and seven-date reports.
 // Combine browser families within a minute before applying the existing rule.
-async function reviewInterval(db,start,end){
-  const [detail,press]=await db.batch([
+async function reviewInterval(db,start,end,withSite=false){
+  const [detail,press,pages]=await db.batch([
     db.prepare(`SELECT minute,tool,SUM(views) views,json_group_array(DISTINCT asn) networks,CASE WHEN min(browser)=max(browser)
       THEN min(browser) END browser,'clear' reason,'navigate' nav FROM detail_minutes
       WHERE minute>=? AND minute<? AND reason='clear' AND nav IN ('navigate','history')
-      AND tool!='site' GROUP BY minute,tool`).bind(start,end),
+      ${withSite?'':"AND tool!='site'"} GROUP BY minute,tool`).bind(start,end),
     db.prepare(`SELECT tool,json_group_object(minute,views) timeline,SUM(views) views
-      FROM use_minutes WHERE minute>=? AND minute<? GROUP BY tool`).bind(start,end)]);
+      FROM use_minutes WHERE minute>=? AND minute<? GROUP BY tool`).bind(start,end),
+    ...(withSite?[db.prepare(`SELECT minute,experiment page,SUM(total) views FROM traffic_open_minutes
+      WHERE minute>=? AND minute<? AND tool='site' AND total>0 GROUP BY minute,experiment`).bind(start,end)]:[])]);
+  const rows=withSite?detail.results.filter(r=>r.tool!=='site'):detail.results;
   const counts=new Map();
-  for(const r of detail.results)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
-  const review=reviewWindows({rows:detail.results,began:true},press.results,
+  for(const r of rows)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
+  const review=reviewWindows({rows,began:true},press.results,
     Array.from(counts,([tool,views])=>({tool,views})));
   await reviewDistributed(db,review,press.results,start,end);
-  return {review,rows:detail.results,press:press.results};
+  return {review,rows,press:press.results,...(withSite?{
+    site:detail.results.filter(r=>r.tool==='site'),pages:pages.results}: {})};
 }
 function combineWeek(target,source){
   for(const [key,n] of Object.entries(source))

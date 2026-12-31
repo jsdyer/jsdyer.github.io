@@ -4883,20 +4883,24 @@ function reviewMaintenance(db,minute){
 }
 // One definition for rolling reports, saved snapshots and seven-date reports.
 // Combine browser families within a minute before applying the existing rule.
-async function reviewInterval(db,start,end){
-  const [detail,press]=await db.batch([
+async function reviewInterval(db,start,end,withSite=false){
+  const [detail,press,pages]=await db.batch([
     db.prepare(`SELECT minute,tool,SUM(views) views,json_group_array(DISTINCT asn) networks,CASE WHEN min(browser)=max(browser)
       THEN min(browser) END browser,'clear' reason,'navigate' nav FROM detail_minutes
       WHERE minute>=? AND minute<? AND reason='clear' AND nav IN ('navigate','history')
-      AND tool!='site' GROUP BY minute,tool`).bind(start,end),
+      ${withSite?'':"AND tool!='site'"} GROUP BY minute,tool`).bind(start,end),
     db.prepare(`SELECT tool,json_group_object(minute,views) timeline,SUM(views) views
-      FROM use_minutes WHERE minute>=? AND minute<? GROUP BY tool`).bind(start,end)]);
+      FROM use_minutes WHERE minute>=? AND minute<? GROUP BY tool`).bind(start,end),
+    ...(withSite?[db.prepare(`SELECT minute,experiment page,SUM(total) views FROM traffic_open_minutes
+      WHERE minute>=? AND minute<? AND tool='site' AND total>0 GROUP BY minute,experiment`).bind(start,end)]:[])]);
+  const rows=withSite?detail.results.filter(r=>r.tool!=='site'):detail.results;
   const counts=new Map();
-  for(const r of detail.results)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
-  const review=reviewWindows({rows:detail.results,began:true},press.results,
+  for(const r of rows)counts.set(r.tool,(counts.get(r.tool)||0)+r.views);
+  const review=reviewWindows({rows,began:true},press.results,
     Array.from(counts,([tool,views])=>({tool,views})));
   await reviewDistributed(db,review,press.results,start,end);
-  return {review,rows:detail.results,press:press.results};
+  return {review,rows,press:press.results,...(withSite?{
+    site:detail.results.filter(r=>r.tool==='site'),pages:pages.results}: {})};
 }
 function combineWeek(target,source){
   for(const [key,n] of Object.entries(source))
@@ -5250,13 +5254,15 @@ function overlayDistributed(row,file,byTool){
 
 async function checkpointDistributed(db,minute,secret){
   const today=minuteDate(minute),yesterday=minuteDate(minute-minutesPerDay);
-  const [,status,previous,live]=await db.batch([
+  const [,status,previous,live,,,snapshot]=await db.batch([
     db.prepare(budgetSchema),
     db.prepare('SELECT mode FROM d1_budget_days WHERE day=?').bind(today),
     db.prepare(`SELECT g.summary,t.summary AS tools FROM growth_history g
       JOIN growth_tool_history t USING(day) LEFT JOIN distributed_reviews d USING(day)
       WHERE g.day=? AND coalesce(d.sealed,0)=0`).bind(yesterday),
-    db.prepare('SELECT checked FROM distributed_reviews WHERE day=?').bind(today)]);
+    db.prepare('SELECT checked FROM distributed_reviews WHERE day=?').bind(today),
+    db.prepare(counterDaysSchema),db.prepare(counterSnapshotSchema),
+    db.prepare('SELECT checked FROM counter_snapshot WHERE id=1')]);
   const prior=previous.results[0];
   if(prior&&minute%minutesPerDay>=3){
     // Only a complete date with its midnight context still available can
@@ -5285,12 +5291,15 @@ async function checkpointDistributed(db,minute,secret){
   // An hourly snapshot lets the case monitor run without an open dashboard.
   // Keep normal midnight closure even when provisional scans are suspended.
   if(['low','reserve'].includes(status.results[0]?.mode)||minute%minutesPerDay<3||
-     Math.floor((live.results[0]?.checked??-1)/60)===Math.floor(minute/60))return;
+     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
   if(start?.open==null)return;
-  const {summary,file}=await growthDay(db,today,minute,secret,start,null);
-  if(!summary.partial)await saveDistributed(db,minute,summary,file,false).run();
+  const {summary,file,counterInput}=await growthDay(db,today,minute,secret,start,null,null,true);
+  if(!summary.partial){
+    await saveDistributed(db,minute,summary,file,false).run();
+    await publishCounter(db,minute,summary,counterInput);
+  }
 }
 
 function releasedDistributedCase(row){
@@ -5335,6 +5344,158 @@ async function distributedFeed(db){
     return releasedDistributedCase(data);
   });
   return {body:{version:1,cases},headers:{'Cache-Control':'public, max-age=1800'}};
+}
+
+// One check per UTC hour, never a scan or write on a page load. Retain
+// only daily counts and the latest lifetime snapshot, not page selections,
+// browser labels, minute series, addresses or network identifiers.
+const counterDaysSchema=`CREATE TABLE IF NOT EXISTS counter_days(
+  day TEXT PRIMARY KEY,checked INTEGER NOT NULL,sealed INTEGER NOT NULL,
+  eligible INTEGER NOT NULL, toolShort INTEGER NOT NULL, toolDistributed INTEGER NOT NULL,
+  siteShort INTEGER NOT NULL,siteDistributed INTEGER NOT NULL) WITHOUT ROWID`;
+const counterSnapshotSchema=`CREATE TABLE IF NOT EXISTS counter_snapshot(
+  id INTEGER PRIMARY KEY CHECK(id=1), checked INTEGER NOT NULL, first TEXT NOT NULL,last TEXT NOT NULL,
+  eligible INTEGER NOT NULL,toolShort INTEGER NOT NULL,toolDistributed INTEGER NOT NULL,
+  siteShort INTEGER NOT NULL,siteDistributed INTEGER NOT NULL,kept INTEGER NOT NULL)`;
+const counterRollup=`INSERT INTO counter_snapshot
+  SELECT 1,?,min(day),max(day),sum(eligible),sum(toolShort),sum(toolDistributed),
+    sum(siteShort),sum(siteDistributed),sum(eligible-toolShort-toolDistributed-siteShort-siteDistributed)
+  FROM counter_days HAVING count(*)>0
+  ON CONFLICT(id) DO UPDATE SET checked=excluded.checked,first=excluded.first,last=excluded.last,
+    eligible=excluded.eligible,toolShort=excluded.toolShort,toolDistributed=excluded.toolDistributed,
+    siteShort=excluded.siteShort,siteDistributed=excluded.siteDistributed,kept=excluded.kept
+  WHERE excluded.checked>=counter_snapshot.checked`;
+async function privateCounterReview(db){
+  const row=await db.prepare(`SELECT eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept,checked
+    FROM counter_snapshot WHERE id=1`).first();
+  return row?{...row,checked:new Date(row.checked*minuteMs).toISOString()}:null;
+}
+
+// D1 knows the approved page key separately from the browser and network
+// totals. Attribute a browser only for a reconciled, homogeneous minute.
+// Only single-page minutes can supply evidence of network diversity.
+function siteCounterReview(interval,day,expected){
+  const {site,pages,review}=interval;
+  const groups=new Map(),details=new Map(site.map(r=>[r.minute,r]));
+  let total=0;
+  for(const row of pages){
+    if(minuteDate(row.minute)===day)total+=row.views;
+    if(!groups.has(row.minute))groups.set(row.minute,[]);
+    groups.get(row.minute).push(row);
+  }
+  if(total!==expected)return null;
+  const counts=new Map(),rows=[];
+  for(const [minute,list] of groups){
+    const detail=details.get(minute);
+    if(!detail?.browser||['Unknown','Other'].includes(detail.browser)||
+       detail.views!==list.reduce((s,r)=>s+r.views,0))continue;
+    const ids=JSON.parse(detail.networks);
+    if(!ids.length||ids.some(id=>!Number.isSafeInteger(id)||id<=0))continue;
+    for(const {page,views} of list){
+      if(!/^[a-f0-9]{16}$/.test(page))continue;
+      counts.set(page,(counts.get(page)||0)+views);
+      rows.push({...detail,tool:page,views,networks:list.length===1?detail.networks:'[]'});
+    }
+  }
+  // Site pages have no first-press counters. Reuse the uniform short-window
+  // threshold per approved page. Never let pooled site visits flag a tool.
+  const byPage=reviewWindows({rows,began:true},[],Array.from(counts,([tool,views])=>({tool,views})));
+  // A crawl across site pages alone can also meet the full distributed
+  // rule. Keep it independent of tool rankings and of Robot Watch cases.
+  distributedWindows(byPage,[],[]);
+  const nearWave=new Set();
+  for(const r of review.values())for(const at of r.distributed){
+    if(minuteDate(at)!==day)continue;
+    const family=r.times.get(at).browser;
+    for(let m=at-8;m<=at+8;m++)nearWave.add(family+'|'+m);
+  }
+  let siteShort=0,siteDistributed=0;
+  for(const r of byPage.values()){
+    const candidates=new Map();
+    for(const [minute,row] of r.times){
+      if(minuteDate(minute)!==day)continue;
+      if(r.distributed.has(minute)){siteDistributed+=row.n;continue;}
+      if(r.skip.has(minute)){siteShort+=row.n;continue;}
+      if(!nearWave.has(row.browser+'|'+minute))continue;
+      if(!candidates.has(row.browser))candidates.set(row.browser,[]);
+      candidates.get(row.browser).push([minute,row]);
+    }
+    for(const list of candidates.values()){
+      list.sort((a,b)=>a[0]-b[0]);
+      let from=0;
+      for(let i=1;i<=list.length;i++)if(i===list.length||list[i][0]-list[i-1][0]>8){
+        const networks=new Set();
+        let active=0,opens=0,all=0;
+        for(let j=from;j<i;j++){
+          const row=list[j][1];
+          all+=row.n;
+          if(!row.networks.size)continue;
+          for(const id of row.networks)networks.add(id);
+          active++;opens+=row.n;
+        }
+        if(opens>=10&&active>=8&&networks.size>=8)siteDistributed+=all;
+        from=i;
+      }
+    }
+  }
+  return {siteShort,siteDistributed};
+}
+
+function counterDayWrite(db,day,minute,sealed,totals,report,siteCounts){
+  const {eligible,site,tools}=totals;
+  const held=report?.held??0,distributed=report?.distributed??0;
+  const {siteShort,siteDistributed}=siteCounts;
+  if(![eligible,site,tools,held,distributed,siteShort,siteDistributed].every(n=>Number.isSafeInteger(n)&&n>=0)||
+     site+tools>eligible||held>tools||distributed>held||siteShort+siteDistributed>site||
+     (report&&(report.day!==day||report.opens!==tools||report.kept!==tools-held)))
+    throw Error('Counter totals do not reconcile');
+  return db.prepare(`INSERT INTO counter_days VALUES(?,?,?,?,?,?,?,?)
+    ON CONFLICT(day) DO UPDATE SET checked=excluded.checked,sealed=excluded.sealed,
+    eligible=excluded.eligible,toolShort=excluded.toolShort,toolDistributed=excluded.toolDistributed,
+    siteShort=excluded.siteShort,siteDistributed=excluded.siteDistributed
+    WHERE counter_days.sealed=0 AND (excluded.sealed=1 OR excluded.checked>counter_days.checked)`)
+    .bind(day,minute,Number(sealed),eligible,held-distributed,distributed,siteShort,siteDistributed);
+}
+
+// Bootstrap from saved daily reviews, then read only new closed dates on
+// rollover. Never infer exclusions from a spike, a partial review or a ratio.
+async function publishCounter(db,minute,summary,input){
+  const today=minuteDate(minute),yesterday=minuteDate(minute-minutesPerDay);
+  if(!input||summary.partial||summary.day!==today)return;
+  const siteCounts=siteCounterReview(input.interval,today,input.site);
+  if(!siteCounts)return; // a late write crossed the two reads, retry next tick
+  const last=await db.prepare('SELECT day FROM counter_days WHERE sealed=1 ORDER BY day DESC LIMIT 1').first();
+  const writes=[];
+  if(!last||last.day<yesterday){
+    const {results}=await db.prepare(`WITH totals AS (
+        SELECT day,sum(total) eligible,sum(CASE WHEN tool='site' THEN total ELSE 0 END) site,
+          sum(CASE WHEN tool NOT IN ('site','noticeguide','pwncheck-kanon') THEN total ELSE 0 END) tools
+        FROM traffic_open_days WHERE day>? AND day<? GROUP BY day)
+      SELECT t.*,coalesce(d.report,g.summary) report FROM totals t
+      LEFT JOIN growth_history g USING(day) LEFT JOIN distributed_reviews d ON d.day=t.day AND d.sealed=1
+      ORDER BY t.day`).bind(last?.day??'',today).all();
+    for(const row of results){
+      const old=row.report?JSON.parse(row.report):null;
+      // Prior releases or late arrivals can leave one date unreconciled.
+      // Never use it to erase opens or stall later dates.
+      const report=old&&!old.partial&&old.day===row.day&&old.opens===row.tools&&
+        Number.isSafeInteger(old.held)&&old.held>=0&&old.held<=row.tools&&old.kept===row.tools-old.held&&
+        Number.isSafeInteger(old.distributed??0)&&(old.distributed??0)>=0&&(old.distributed??0)<=old.held?old:null;
+      let counts={siteShort:0,siteDistributed:0};
+      if(row.day===yesterday&&row.site>0&&dateMinute(yesterday)-4>=minute-retentionMinutes){
+        const start=dateMinute(yesterday);
+        const interval=await reviewInterval(db,start-4,start+minutesPerDay+2,true);
+        counts=siteCounterReview(interval,yesterday,row.site)??counts;
+      }
+      writes.push(counterDayWrite(db,row.day,minute,true,row,report,counts));
+    }
+  }
+  // A quiet start to a UTC date must not extend the observation range past
+  // the last screened pageview. A measured zero still has a coverage row.
+  if(input.covered)writes.push(counterDayWrite(db,today,minute,false,
+    {eligible:input.eligible,tools:summary.opens,site:input.site},summary,siteCounts));
+  writes.push(db.prepare(counterRollup).bind(minute));
+  await db.batch(writes);
 }
 
 // Private, aggregate evidence only. Never feed this table to public Robot Watch.
@@ -5590,23 +5751,25 @@ async function growthReach(db,start,end,secret,skips,keptActions) {
 
 // Review the same UTC minutes as the ranking job, including boundary context
 // from either side of midnight. Ignore the context in the day's actual totals.
-async function growthDay(db,day,minute,secret,began,sealed,intervals=null){
+async function growthDay(db,day,minute,secret,began,sealed,intervals=null,withSite=false){
   const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
   const current=day===minuteDate(minute);
   const [views,actions]=await db.batch([
     db.prepare(`SELECT tool,sum(total) views FROM traffic_open_days
-      WHERE day=? AND total>0 AND tool!='site' GROUP BY tool`).bind(day),
+      WHERE day=? ${withSite?'':"AND total>0 AND tool!='site'"} GROUP BY tool`).bind(day),
     ...(began.action==null?[]:[db.prepare('SELECT tool,opens,measured FROM action_days WHERE day=?').bind(day)])
   ]);
-  const tools=views.results.filter(r=>!reachExcluded.has(r.tool));
+  const tools=views.results.filter(r=>r.views>0&&!reachExcluded.has(r.tool));
   const activity=actions?.results.filter(r=>!reachExcluded.has(r.tool))??[];
   const opens=tools.reduce((n,r)=>n+r.views,0);
-  let reviewed=toolMap(sealed?.full),skips=null;
+  let reviewed=toolMap(sealed?.full),skips=null,counterInput=null;
   // Historical totals take precedence, even on dates where a new rule
   // could classify the same burst differently. No synthetic daily points
   // from overlapping 48-hour or seven-day ranking summaries.
   if(!sealed||secret&&['revised','distributed'].includes(sealed.rule)&&start>=minute-retentionMinutes){
-    const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
+    const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2),withSite);
+    if(withSite)counterInput={interval,covered:views.results.length>0,eligible:views.results.reduce((sum,r)=>sum+r.views,0),
+      site:views.results.find(r=>r.tool==='site')?.views??0};
     if(intervals)intervals.set(day,interval);
     skips=interval.review;
     if(!sealed){
@@ -5655,7 +5818,7 @@ async function growthDay(db,day,minute,secret,began,sealed,intervals=null){
   // A missing day is a gap. A sealed day with zero opens can still have a
   // first action on a page opened immediately before midnight.
   const file=skips&&!partial&&rule==='distributed'?distributedCase(skips,day):null;
-  if(!sealed||partial||current)return {summary,file,breakdown:null};
+  if(!sealed||partial||current)return {summary,file,breakdown:null,counterInput};
   const counts=toolMap(tools),coverage=toolMap(activity);
   const actionComplete=keptActions!=null&&began.action<=start;
   const counters=[];
@@ -7043,6 +7206,8 @@ async function stats(db,url,now,secret) {
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   const extra={};
+  const counterReview=await privateCounterReview(db).catch(()=>null);
+  if(counterReview)extra.counterReview=counterReview;
   if(filtered) {
     extra.screening={...all.results[0],...(mode==='clear'?{}:{mode}),began,requestedAt:now.toISOString()};
   } else if (!rolling) {

@@ -17,25 +17,25 @@
   document.addEventListener('visibilitychange',weekly);
   setInterval(weekly,60000);
 
-  // Never substitute pageviews for opens when an older response is cached.
+  // Older responses had no review time. Leave the display blank in that case.
   if (location.origin !== 'https://coolcode.ca') return;
   const startDate = row => format.format(new Date(row.first+'T00:00:00Z')) + ' UTC';
   function display(row) {
-    const opens = row?.opens;
+    const opens = row?.opens?.checked ? row.opens : null;
     const value = opens ? String(opens.views).padStart(6,'0') : '—';
     const label = opens ? opens.views.toLocaleString('en-CA') +
       ' filtered opens since ' + startDate(opens) : 'Filtered opens unavailable';
     $('counter').textContent = value;
     $('counter').setAttribute('aria-label', label + '. How counting works');
     $('count-note').textContent = opens ? 'Since ' + startDate(opens) : 'Filtered opens unavailable. Retrying shortly.';
-    $('count-time').textContent = opens ? 'Read at ' + row.readAt.slice(11,16) + ' UTC · Checks every minute' : '';
+    $('count-time').textContent = opens ? 'Reviewed ' + opens.checked.slice(0,16).replace('T',' ') + ' UTC' : '';
   }
   let pending = false;
   async function refreshCounter() {
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const {publicCount} = await import('/assets/page-count.mjs?v=3');
+      const {publicCount} = await import('/assets/page-count.mjs?v=4');
       display(await publicCount());
     } catch {
       display(null);
@@ -45,5 +45,5 @@
   }
   refreshCounter();
   document.addEventListener('visibilitychange', refreshCounter);
-  setInterval(refreshCounter, 60000);
+  setInterval(refreshCounter, 15 * 60000);
 })();

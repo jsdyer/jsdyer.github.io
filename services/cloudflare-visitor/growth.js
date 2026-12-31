@@ -42,23 +42,25 @@ async function growthReach(db,start,end,secret,skips,keptActions) {
 
 // Review the same UTC minutes as the ranking job, including boundary context
 // from either side of midnight. Ignore the context in the day's actual totals.
-async function growthDay(db,day,minute,secret,began,sealed,intervals=null){
+async function growthDay(db,day,minute,secret,began,sealed,intervals=null,withSite=false){
   const start=dateMinute(day),end=Math.min(start+minutesPerDay,minute+1);
   const current=day===minuteDate(minute);
   const [views,actions]=await db.batch([
     db.prepare(`SELECT tool,sum(total) views FROM traffic_open_days
-      WHERE day=? AND total>0 AND tool!='site' GROUP BY tool`).bind(day),
+      WHERE day=? ${withSite?'':"AND total>0 AND tool!='site'"} GROUP BY tool`).bind(day),
     ...(began.action==null?[]:[db.prepare('SELECT tool,opens,measured FROM action_days WHERE day=?').bind(day)])
   ]);
-  const tools=views.results.filter(r=>!reachExcluded.has(r.tool));
+  const tools=views.results.filter(r=>r.views>0&&!reachExcluded.has(r.tool));
   const activity=actions?.results.filter(r=>!reachExcluded.has(r.tool))??[];
   const opens=tools.reduce((n,r)=>n+r.views,0);
-  let reviewed=toolMap(sealed?.full),skips=null;
+  let reviewed=toolMap(sealed?.full),skips=null,counterInput=null;
   // Historical totals take precedence, even on dates where a new rule
   // could classify the same burst differently. No synthetic daily points
   // from overlapping 48-hour or seven-day ranking summaries.
   if(!sealed||secret&&['revised','distributed'].includes(sealed.rule)&&start>=minute-retentionMinutes){
-    const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2));
+    const interval=await reviewInterval(db,start-4,Math.min(minute+1,end+2),withSite);
+    if(withSite)counterInput={interval,covered:views.results.length>0,eligible:views.results.reduce((sum,r)=>sum+r.views,0),
+      site:views.results.find(r=>r.tool==='site')?.views??0};
     if(intervals)intervals.set(day,interval);
     skips=interval.review;
     if(!sealed){
@@ -107,7 +109,7 @@ async function growthDay(db,day,minute,secret,began,sealed,intervals=null){
   // A missing day is a gap. A sealed day with zero opens can still have a
   // first action on a page opened immediately before midnight.
   const file=skips&&!partial&&rule==='distributed'?distributedCase(skips,day):null;
-  if(!sealed||partial||current)return {summary,file,breakdown:null};
+  if(!sealed||partial||current)return {summary,file,breakdown:null,counterInput};
   const counts=toolMap(tools),coverage=toolMap(activity);
   const actionComplete=keptActions!=null&&began.action<=start;
   const counters=[];
