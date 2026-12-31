@@ -1,0 +1,24 @@
+[Unit]
+Description=CoolCode read-only D1 history and SQLite comparison
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=coolcode-analytics
+StateDirectoryMode=0700
+LoadCredential=cloudflare:/etc/coolcode-analytics/cloudflare
+ExecStart=/usr/bin/python3 -I -B /opt/coolcode-analytics/mirror.py
+TimeoutStartSec=12min
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes

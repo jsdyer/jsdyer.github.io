@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh CoolCode SQLite after each quarter-hour review
+
+[Timer]
+OnCalendar=*-*-* *:05,20,35,50:00 UTC
+RandomizedDelaySec=30
+Persistent=yes
+
+[Install]
+WantedBy=timers.target
