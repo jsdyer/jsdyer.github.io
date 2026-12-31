@@ -1142,7 +1142,7 @@
       {
         "workflow": "refresh-showtimes.yml",
         "crons": [
-          "41 10 * * *"
+          "41 18 * * *"
         ],
         "inputs": {
           "include_live": "false"

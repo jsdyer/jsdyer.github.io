@@ -1654,7 +1654,7 @@
       "branch": "main",
       "workflow": "refresh-showtimes.yml",
       "crons": [
-        "41 10 * * *"
+        "41 18 * * *"
       ],
       "inputs": {
         "include_live": "false"
@@ -1681,7 +1681,7 @@
       ],
       "collection_steps": [
         "Refresh public archive",
-        "Refresh live pilot on Mondays and Thursdays"
+        "Refresh Ottawa listings when due"
       ]
     },
     {
