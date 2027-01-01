@@ -13,11 +13,11 @@
     "id": "post-office-dates", "topic": "Data surprises", "tool": "Postmark Places", "when": "18 Dec 2026", "updated": "2027-01-01",
     "title": "Did the post office close before it opened?",
     "figures": [["31,176", "Rows in the worksheet"], ["74", "Closing date comes first"], ["63", "Office IDs involved"]],
-    "story": "The opening and closing columns in a Library and Archives Canada workbook look like the start and end of one period. At Aylmer East Sub no.2 in Quebec, four rows put the closing date first. Could a row describe a closure followed by a reopening?",
-    "change": "We went back to the original worksheet. Three offices each had four such pairs. That pattern would be easy to miss in a tally of bad dates. Postmark Places flags both ends for review and leaves them out of the counts. We still need to establish what the pair means before we can use either date.",
-    "check": "Group questionable dates by record ID. Look at the other rows for that ID before deciding that someone reversed two columns.",
+    "story": "At Aylmer East Sub no.2 in Quebec, one row in a Library and Archives Canada workbook says the office opened on October 27, 1966 and closed on July 26 of the same year. Three offices each had four rows with the closing date first. Could a row pair a closure with a later reopening?",
+    "change": "We checked the postmaster records for the same office. July 26 matches a vacancy and October 27 matches the next appointment. Across the 72 pairs with exact days, 60 opening dates match an appointment at the same office. Those matches alone can’t tell us whether the office closed between appointments. Postmark Places flags all 74 pairs and leaves both dates out of the counts.",
+    "check": "Before swapping two dates, look for a related event on each day. Use the office ID to connect the worksheets.",
     "links": [["Inspect Aylmer East", "/postmarkplaces/archive/#mode=offices&office=20501"], ["How we counted", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/lessons.md#checking-the-post-office-dates"], ["Source totals", "/postmarkplaces/archive/data/manifest.json"]],
-    "keywords": "Library and Archives Canada LAC RG3 dates postmaster Quebec reopening 20501"
+    "keywords": "Library and Archives Canada LAC RG3 dates postmaster Quebec Aylmer East reopening vacancy appointment 20501"
   },
   {
     "id": "airport-crawl", "topic": "Robot visits", "tool": "Flight Weather", "when": "25 Dec 2026", "updated": "2027-01-01",

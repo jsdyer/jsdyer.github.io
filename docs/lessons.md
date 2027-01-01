@@ -46,3 +46,17 @@ We used the same date rules as Postmark Places. Both dates must be readable with
 Of the 74 rows where the closing date precedes the opening date, 72 have day precision on both sides. Two have only a year for the closing date. A separate check that accepted any calendar year also picked up a closing year written as 0907. We excluded that value under the published date rules without guessing a replacement year.
 
 The [Aylmer East example](https://coolcode.ca/postmarkplaces/archive/#mode=offices&office=20501) has five rows. Four have the closing date first. The pattern leaves an open question about whether each row describes a single period of operation. The public index marks the dates for review and excludes both endpoints from event counts. No dates were swapped and the source workbook stays private.
+
+### Checking the dates against appointments
+
+We compared the 72 pairs with exact days to the **PostMaster** worksheet. Within the same **IdNumber**, we looked for an **AppointmentDate** equal to the opening day and a **VacancyDate** equal to the closing day. Each flagged row counts once, even if several entries match. The two matches can come from different entries.
+
+| Exact match at the same office | Flagged rows |
+| --- | ---: |
+| Opening and closing | 16 |
+| Opening only | 44 |
+| Closing only | 5 |
+| Neither | 7 |
+| **Total** | **72** |
+
+That gives 60 opening matches and 21 closing matches. For Aylmer East (office 20501), row 24632 lists a closing on July 26, 1966 and an opening on October 27, 1966. The first day matches a vacancy and the second matches the next appointment. Both dates match in three of the four flagged pairs for that office. These are comparisons within the same extract. A change of postmaster alone cannot establish that service stopped or explain how the two columns were paired.
