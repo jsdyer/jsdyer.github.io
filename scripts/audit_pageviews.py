@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 from playwright.sync_api import Error, sync_playwright
@@ -18,7 +19,7 @@ def check(browser, tool, url):
     def intercept(route):
         request = route.request
         if urlsplit(request.url).path.endswith("/event") and request.method == "POST":
-            events.append((request.url, request.post_data))
+            events.append((request.url, request.post_data, request.headers.get("content-type", "")))
             route.fulfill(status=204, headers={"Access-Control-Allow-Origin": "*"})
         elif (request.url.startswith(SITE + "/") and request.method == "GET"
               and request.resource_type in {"document", "script", "stylesheet"}):
@@ -40,12 +41,16 @@ def check(browser, tool, url):
             page.wait_for_timeout(350)
             if len(events) != visit:
                 return f"expected {visit} report(s), observed {len(events)}"
-            endpoint, body = events[-1]
+            endpoint, body, content_type = events[-1]
             if endpoint != "https://coolcode-visitor-api.jeffdyer.workers.dev/event":
                 return "unexpected counter destination"
+            if urlsplit(endpoint).hostname == "intake.coolcode.ca" and not re.fullmatch(
+                    r"text/plain;cc=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", content_type):
+                return "missing direct delivery nonce"
             if json.loads(body or "null") != {"type": "pageview", "tool": tool, "automated": True,
                                               "nav": "navigate" if visit == 1 else "reload",
-                                              "via": "unknown" if visit == 1 else "reload"}:
+                                              "via": "unknown" if visit == 1 else "reload",
+                                              **({"ai": "none"} if visit == 1 else {})}:
                 return "unexpected pageview fields"
         return None
     except (Error, ValueError) as error:

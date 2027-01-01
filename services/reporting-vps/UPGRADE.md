@@ -1,0 +1,121 @@
+# Reporting upgrades and recovery
+
+Use the root shell on the reporting VPS. Work from a freshly extracted release
+with the four sibling service directories `reporting-vps`, `analytics-vps`,
+`cloudflare-visitor` and `preview-counter`. The Node image includes the generated
+visitor and counter code. Rebuild it when that code changes.
+
+## Upgrade a running receiver
+
+Use this procedure only for releases compatible with the current database
+schema, delivery protocol, Apache configuration and secrets. Finish the D1
+handoff first. Reserve a quiet window. Apache may return 503 while Docker
+replaces the process. The browser has a short retry window and a prolonged
+outage can lose events that have never been acknowledged.
+
+From the **new** release's `reporting-vps` directory, run
+
+```bash
+python3 -I /opt/coolcode-reporting/cutover.py status
+bash upgrade.sh intake.coolcode.ca
+python3 -I /opt/coolcode-reporting/cutover.py probe
+python3 -I /opt/coolcode-reporting/cutover.py status
+```
+
+The upgrade checks the existing image and container labels, prepares the image,
+checks both signing keys over HTTPS and requests a backup from the running
+process. It verifies the SQLite files, drained inbox and key fingerprints
+before stopping the old receiver. It keeps a root-only copy under
+`/var/backups/coolcode-reporting/upgrade-*`. Only complete directories with a
+`complete` marker are usable. Repeating the same release checks the installation
+without replacing the receiver.
+
+The new process must serve loopback and HTTPS health, pass both signed probes
+and publish a fresh live status. On failure, the script restarts the prior
+container with the **current** data, retaining deliveries since the snapshot.
+It never reverts the databases or edits Worker settings. After success it
+removes the old stopped container and retains its image. Confirm `live`,
+`pending=0` and `error=none`. A power failure or Docker daemon outage can
+interrupt automatic recovery. Inspect `docker ps -a --filter name=coolcode-reporting`
+and the private status file before restarting a previous container. Never run
+two receivers against the same data directory.
+
+## Make a private restore point
+
+Keep an encrypted off-host copy of the complete snapshot, the full
+`/etc/coolcode-reporting` directory including `runtime/reach` if enabled, and the
+matching release revision. Also preserve the original seed and marker in
+`/var/backups/coolcode-reporting` for audits. Keep credentials out of Git and
+shell history. A database copy alone cannot recover the encrypted inbox or
+the Worker signing keys. The commands below make a local archive only.
+
+```bash
+(
+  set -euo pipefail
+  umask 077
+  snapshot=$(docker exec coolcode-reporting node server.mjs backup)
+  python3 -I /opt/coolcode-reporting/maintenance.py archive "$snapshot"
+)
+```
+
+Copy the reported archive and private configuration to your encrypted
+off-host backup. Restore-test them before reformatting. The original
+`/var/lib/coolcode-reporting/backup-*` snapshot and its verified private copy
+both consume disk space. Monitor retention on the VPS.
+
+## Restore a complete snapshot on an empty VPS
+
+Recovery stops at the backup time. For a planned move, keep the old VPS intact
+and arrange a single-writer handoff before changing DNS. Do not send traffic
+to both independent copies. A live snapshot alone cannot transfer events
+accepted afterwards.
+
+Prepare Docker, Apache, TLS and the same service release. Restore the matching
+private configuration first to `/etc/coolcode-reporting` including its runtime
+subdirectory. Place the verified snapshot in `/root/reporting-snapshot` with
+its `complete` marker. The following assumes a fresh host with no existing
+reporting service user, group, container or state directory. It corrects
+numeric ownership for the new host. Run from the matching `reporting-vps` directory.
+
+```bash
+(
+  set -euo pipefail
+  umask 077
+  account=coolcode-reporting
+  config=/etc/$account
+  data=/var/lib/$account
+  snapshot=/root/reporting-snapshot
+  test ! -e "$data" && test ! -L "$data" || exit 1
+  test -d "$config/runtime"
+  test -f "$config/inbox"
+  test -f "$config/visitor"
+  test -f "$config/robot"
+  python3 -I maintenance.py verify "$snapshot"
+  groupadd --system "$account"
+  useradd --system --gid "$account" --home-dir "$data" --no-create-home --shell /sbin/nologin "$account"
+  chown root:root "$config" "$config"/{visitor,robot,inbox}
+  chmod 0700 "$config"
+  chmod 0600 "$config"/{visitor,robot,inbox}
+  chown "$account:$account" "$config/runtime"
+  chmod 0700 "$config/runtime"
+  for key in visitor robot inbox reach; do
+    path="$config/runtime/$key"
+    if test -f "$path"; then
+      chown "$account:$account" "$path"
+      chmod 0400 "$path"
+    fi
+  done
+  install -d -m 0700 -o "$account" -g "$account" "$data"
+  for file in inbox.sqlite reports.sqlite ready.sqlite.checked.json reach.sha256; do
+    if test "$file" = reach.sha256 && test ! -f "$snapshot/$file"; then continue; fi
+    install -m 0600 -o "$account" -g "$account" "$snapshot/$file" "$data/$file"
+  done
+  bash install.sh intake.coolcode.ca
+  python3 -I /opt/coolcode-reporting/cutover.py probe
+  python3 -I /opt/coolcode-reporting/cutover.py status
+)
+```
+
+Public probes must resolve to the intended VPS. Verify routing separately
+when moving DNS. Keep the old host and backup until fresh traffic and counts
+have been checked. Do not run `finish` or re-import D1 over a restored live copy.

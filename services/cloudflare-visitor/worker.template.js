@@ -1956,7 +1956,8 @@ async function patternHistory(db,url) {
 }
 
 async function handle(request,env,ctx) {
-  const db=env.DB, url=new URL(request.url),path=url.pathname;
+  let db=env.DB;
+  const url=new URL(request.url),path=url.pathname;
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
@@ -1964,7 +1965,7 @@ async function handle(request,env,ctx) {
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
-    return distributedFeed(db);
+    return distributedFeed(reportingDb(env));
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
   }
@@ -1999,6 +2000,9 @@ async function handle(request,env,ctx) {
       }
       return denied;
     }
+    if(env.REPORTING_VPS && ['/admin/visit-days','/admin/ip-exclusions','/admin/growth-tools','/admin/growth',
+        '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
+        '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
     if(path==='/admin/d1-budget'&&request.method==='GET')return d1BudgetReport(db,new Date());
@@ -2025,9 +2029,9 @@ async function handle(request,env,ctx) {
     }
     if (path==='/admin/stats'&&request.method==='GET'){
       const now=new Date();
-      const budget=env.ADMIN_METRICS?await d1Status(db,now).catch(()=>null):null;
+      const budget=env.ADMIN_METRICS?await d1Status(env.DB,now).catch(()=>null):null;
       const live=url.searchParams.get('live')==='1';
-      if(live && budget && budget.mode!=='normal')return {body:{paused:true,budget}};
+      if(live && !env.REPORTING_VPS && budget && budget.mode!=='normal')return {body:{paused:true,budget}};
       if(!live && ctx?.waitUntil)
         ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(now.getTime()/minuteMs)).catch(()=>false));
       const response=await stats(db,url,now,env.TOOL_REACH_KEY);
@@ -2054,6 +2058,12 @@ async function handle(request,env,ctx) {
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
+  if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
+  return storeEvent(request,env,ctx,input,isReport);
+}
+
+async function storeEvent(request,env,ctx,input,isReport){
+  const db=env.DB,path=isReport?'/report':'/event';
   // Cached 404 scripts can outlive the move to Cloudflare HTTP totals.
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
@@ -2062,7 +2072,7 @@ async function handle(request,env,ctx) {
   const browserOwner=!isReport&&input.ownerTraffic===true;
   if(browserOwner)delete input.ownerTraffic;
   let marked=!isReport&&['tool-activity','tool-action'].includes(input.type)&&
-    (browserOwner||await excludedTraffic(db,request,env.TOOL_REACH_KEY).catch(()=>false));
+    (browserOwner||await excludedTraffic(env.edgeDB||db,request,env.TOOL_REACH_KEY).catch(()=>false));
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
   if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
@@ -2091,7 +2101,7 @@ async function handle(request,env,ctx) {
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
     const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
     const addr=request.headers.get('CF-Connecting-IP');
-    if(open)marked=browserOwner||await excludedTraffic(db,request,secret).catch(()=>false);
+    if(open)marked=browserOwner||await excludedTraffic(env.edgeDB||db,request,secret).catch(()=>false);
     const reduced=budget?.reduced===true;
     // All three headline series, their coverage and the investigation counts
     // commit together. The old detached screening write could lose a view.
@@ -2148,7 +2158,8 @@ async function handle(request,env,ctx) {
 
 export default {
   async scheduled(event,env) {
-    const db=env.DB,now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+    const db=reportingDb(env),now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+    if(env.REPORTING_VPS && event?.cron)return vpsScheduled(env,db,now,minute);
     if(!event?.cron)return archiveTraffic(db,minute);
     // Account analytics run without an open dashboard. An unavailable meter
     // must not prevent existing archive, classification and retention jobs.
@@ -2167,13 +2178,13 @@ export default {
     const checkpoint=growth&&await run('Ranking archive',()=>checkpointDistributed(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
-      run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
+      run('Crawler lists',()=>refreshCrawlerLists(env.DB,minute)),
       run('Activity maintenance',async()=>{
         await db.batch(exclusionMaintenance(db,now.getTime()));
         if(growth)await saveOwnerDays(db,minute);
       }),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
-      run('Request history',()=>requestHistory(db,minute)),
+      run('Request history',()=>requestHistory(env.DB,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);

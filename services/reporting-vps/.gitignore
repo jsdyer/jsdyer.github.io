@@ -1,0 +1,12 @@
+*.sqlite*
+*.checked.json
+*.key
+*.env
+.env*
+__pycache__/
+runtime/
+reach
+visitor
+inbox
+robot
+status.json

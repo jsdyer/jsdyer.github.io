@@ -5290,7 +5290,7 @@ async function checkpointDistributed(db,minute,secret){
   }
   // An hourly snapshot lets the case monitor run without an open dashboard.
   // Keep normal midnight closure even when provisional scans are suspended.
-  if(['low','reserve'].includes(status.results[0]?.mode)||minute%minutesPerDay<3||
+  if((!db.vps && ['low','reserve'].includes(status.results[0]?.mode))||minute%minutesPerDay<3||
      [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
@@ -6498,6 +6498,260 @@ async function privateGrowth(db,request,url,now,secret,byTool){
       estimated:!!counts,uncovered:Math.max(0,prior-covered)};
   }
   return {body:{...result.body,mine:{current,retro:!!anyPast.results.length}}};
+}
+
+// This switch is deliberately all-or-nothing. An invalid secret is an error,
+// never a reason to increment the old database after an ambiguous response.
+function vpsConfig(env) {
+  const [url,key,extra]=String(env.REPORTING_VPS).split('#');
+  if(extra!==undefined||!/^https:\/\/[a-z0-9.-]+\/coolcode-intake\/v1$/.test(url)||!/^[0-9a-f]{64}$/.test(key))
+    throw Error('Invalid reporting configuration');
+  return {url,key};
+}
+async function vpsCall(env,payload) {
+  const {url,key}=vpsConfig(env);
+  const raw=JSON.stringify({v:1,...payload});
+  const stamp=String(Date.now());
+  const signature=ownerHex(await crypto.subtle.sign('HMAC',await cohortKey(key),encoder.encode(stamp+'\n'+raw)));
+  const response=await fetch(url,{method:'POST',redirect:'manual',body:raw,
+    signal:AbortSignal.timeout(payload.op==='event'?4500:20000),
+    headers:{'Content-Type':'application/json','X-CC-Time':stamp,'X-CC-Signature':signature}});
+  if(response.status===429 && payload.op==='event'){
+    const result=await response.json();
+    if(result.limited===true)return {limited:true};
+  }
+  if(response.status!==200)throw Error('Reporting unavailable');
+  return response.json();
+}
+const vpsBindings=new WeakMap();
+function reportingDb(env){
+  if(!env.REPORTING_VPS)return env.DB;
+  const prior=vpsBindings.get(env);
+  if(prior)return prior;
+  const refs=new WeakMap();
+  function prepare(sql,args=[]){
+    const statement={
+      bind(...params){return prepare(sql,params);},
+      async all(){return (await batch([statement]))[0];},
+      async run(){return statement.all();},
+      async first(field){
+        const row=(await statement.all()).results[0];
+        if(!row)return null;
+        return field===undefined?row:row[field];
+      }
+    };
+    refs.set(statement,[sql,args]);
+    return statement;
+  }
+  async function batch(statements){
+    // The only cross-store batches combine independent reads or housekeeping.
+    // Never split a set of reporting increments between stores.
+    const local=[],remote=[],positions=[];
+    for(const statement of statements){
+      const [sql,args]=refs.get(statement);
+      if(/\b(?:edge_\w+|unusual_\w+|reports|api_\w+|crawler_lists|crawler_refresh|owner_traffic_exclusions)\b/i.test(sql)){
+        positions.push([0,local.length]);
+        local.push(args.length?env.DB.prepare(sql).bind(...args):env.DB.prepare(sql));
+      }else{
+        positions.push([1,remote.length]);
+        remote.push([sql,args]);
+      }
+    }
+    const sets=await Promise.all([local.length?env.DB.batch(local):[],
+      remote.length?vpsCall(env,{op:'batch',items:remote}).then(data=>data.results):[]]);
+    if(sets[1]?.length!==remote.length)throw Error('Incomplete reporting batch');
+    return positions.map(([group,index])=>sets[group][index]);
+  }
+  const db={prepare,batch,vps:true};
+  vpsBindings.set(env,db);
+  return db;
+}
+async function publishVpsTotals(env,db){
+  const specs=[
+    ['public_page_totals','stamp','id,stamp,split,past,pastIncluded,first,last,views,fFirst,fLast,fViews'],
+    ['counter_snapshot','checked','id,checked,first,last,eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept']
+  ];
+  const rows=await db.batch(specs.map(([table,,fields])=>db.prepare('SELECT '+fields+' FROM '+table+' WHERE id=1')));
+  const writes=[];
+  for(const [i,[table,stamp,fields]] of specs.entries()){
+    const row=rows[i].results[0];
+    if(!row)continue;
+    const names=fields.split(',');
+    writes.push(env.DB.prepare('INSERT INTO '+table+'('+fields+') VALUES('+names.map(()=>'?').join(',')+
+      ') ON CONFLICT(id) DO UPDATE SET '+names.slice(1).map(k=>k+'=excluded.'+k).join(',')+
+      ' WHERE excluded.'+stamp+'>'+table+'.'+stamp).bind(...names.map(k=>row[k])));
+  }
+  if(writes.length)await env.DB.batch(writes);
+}
+
+// These edge-owned lists are small and contain no raw visitor addresses.
+// Refresh on the existing schedule for browsers talking to Apache directly.
+async function vpsReferenceData(env){
+  const rules=await env.DB.prepare('SELECT id,digest,family,created,expires FROM owner_traffic_exclusions').all();
+  await vpsCall(env,{op:'batch',items:[['DELETE FROM owner_traffic_exclusions',[]],
+    ...rules.results.map(r=>['INSERT INTO owner_traffic_exclusions VALUES(?,?,?,?,?)',[r.id,r.digest,r.family,r.created,r.expires]])]});
+  const sources=await env.DB.prepare('SELECT source,fetched,edition,prefixes FROM crawler_lists').all();
+  if(sources.results.length)await vpsCall(env,{op:'batch',items:sources.results.map(r=>
+    ['INSERT OR REPLACE INTO crawler_lists VALUES(?,?,?,?)',[r.source,r.fetched,r.edition,r.prefixes]])});
+}
+
+// Also exported in the private Docker image. Keep computationally expensive
+// scoring next to SQLite, even when the free Worker request budget runs out.
+async function vpsMaintenance(db,now,secret,phase){
+  const minute=Math.floor(now.getTime()/minuteMs);
+  if(phase!=='finish'){
+    await refreshPageTotals(db,now);
+    await saveRankings(db,minute);
+    if(phase==='prepare')return;
+    if(!secret)throw Error('Local review needs the matching key');
+    await saveGrowth(db,minute,secret);
+    await checkpointDistributed(db,minute,secret);
+  }
+  await archiveTraffic(db,minute);
+  await db.batch(exclusionMaintenance(db,now.getTime()));
+  await saveOwnerDays(db,minute);
+  await preserveToolClaims(db,minute);
+  await db.batch([...actionMaintenance(db,minute),...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]);
+  await recordHealth(db,'Archive heartbeat',now);
+}
+async function vpsScheduled(env,db,now,minute){
+  if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
+  if(!await drainVps(env))throw Error('Reporting queue still pending');
+  const reach=ownerHex(await crypto.subtle.digest('SHA-256',encoder.encode(env.TOOL_REACH_KEY)));
+  const health=await vpsCall(env,{op:'ping',reach});
+  if(!health.ready)return;
+  const review=await vpsCall(env,{op:'review',phase:'start'});
+  if(!review.complete){
+    // Short transitional phase before direct.py verifies the local reach key.
+    await saveGrowth(db,minute,env.TOOL_REACH_KEY);
+    await checkpointDistributed(db,minute,env.TOOL_REACH_KEY);
+    await vpsCall(env,{op:'review',phase:'finish'});
+  }
+  await publishVpsTotals(env,db);
+  await checkD1Budget(env,now).catch(()=>console.warn('D1 usage check unavailable'));
+  await requestHistory(env.DB,minute);
+  await refreshCrawlerLists(env.DB,minute);
+  await vpsReferenceData(env);
+}
+
+// Run the same validators, classification and aggregation as the D1 writer.
+// Only prepared aggregate changes and the hashed limiter leave the Worker.
+// The VPS commits the limit with the durable inbox entry. A second
+// transaction commits the receipt and all aggregate updates together.
+async function vpsPlan(request,env,input) {
+  const items=[];
+  let limit=null;
+  function prepare(sql,args=[]) {
+    return {
+      bind(...values) {return prepare(sql,values);},
+      async first(column) {
+        if(sql==='SELECT secret FROM salts WHERE day=?' && column==='secret'){
+          const key=await cohortKey(vpsConfig(env).key);
+          return ownerHex(await crypto.subtle.sign('HMAC',key,encoder.encode('cc-event-salt-v1|'+args[0])));
+        }
+        if(sql.startsWith('INSERT INTO event_limits(') && !limit && args.length===3){
+          limit=args;
+          return {hits:1};
+        }
+        if(sql==='SELECT fetched,prefixes FROM crawler_lists WHERE source=?')
+          return env.DB.prepare(sql).bind(...args).first();
+        throw new Error('Unhandled reporting read');
+      },
+      async run() {
+        // JSON must round-trip all parameters. Never silently turn an
+        // undefined value, non-finite number or binary argument into null.
+        if(args.some(a=>a!==null && typeof a!=='string' && !Number.isFinite(a)))
+          throw new Error('Unsupported reporting parameter');
+        items.push([sql,args]);
+        return {success:true,results:[]};
+      }
+    };
+  }
+  const recorder={prepare,batch:statements=>Promise.all(statements.map(s=>s.run()))};
+  const result=await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false);
+  if(items.length && !limit)throw new Error('Missing event limiter');
+  const pulse=items.length&&input.type==='pageview'?
+    [Math.floor(Date.now()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;
+  return {result,items,limit,pulse};
+}
+
+// An ambiguous timeout can follow a commit. Reuse the exact same ID, bucket,
+// and original reporting minute on the immediate retry and cron replay.
+async function deliverVpsEvent(env,plan) {
+  const reply=await vpsCall(env,plan);
+  if(reply?.accepted===true && reply.limited!==true && typeof reply.duplicate==='boolean')return true;
+  if(reply?.limited===true && reply.accepted!==true)return false;
+  throw new Error('Missing reporting receipt');
+}
+
+// D1 stores only encrypted, unacknowledged operations during an outage.
+// Drain with the original key before rotating the reporting secret.
+const vpsOutboxSchema=`CREATE TABLE IF NOT EXISTS vps_event_outbox (
+  created INTEGER NOT NULL, id TEXT NOT NULL, iv BLOB NOT NULL, sealed BLOB NOT NULL,
+  PRIMARY KEY(created,id)) WITHOUT ROWID`;
+async function vpsOutboxKey(env) {
+  const key=await cohortKey(vpsConfig(env).key);
+  const raw=await crypto.subtle.sign('HMAC',key,encoder.encode('cc-vps-outbox-v1'));
+  return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+}
+function vpsEnvelope(iv,created,id) {
+  return {name:'AES-GCM',iv,additionalData:encoder.encode('v1|'+created+'|'+id)};
+}
+async function queueVpsEvent(env,plan) {
+  const created=Date.now(),iv=crypto.getRandomValues(new Uint8Array(12));
+  const sealed=await crypto.subtle.encrypt(vpsEnvelope(iv,created,plan.id),await vpsOutboxKey(env),
+    encoder.encode(JSON.stringify(plan)));
+  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),
+    env.DB.prepare('INSERT INTO vps_event_outbox(created,id,iv,sealed) VALUES(?,?,?,?)')
+      .bind(created,plan.id,iv.buffer,sealed)]);
+  if(writes[1]?.success!==true)throw new Error('Reporting queue unavailable');
+}
+async function vpsEvent(request,env,input) {
+  const {result,items,limit}=await vpsPlan(request,env,input);
+  if(!items.length)return result;
+  const plan={op:'event',id:crypto.randomUUID(),items,limit};
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      return await deliverVpsEvent(env,plan)?result:errorResponse(429,'Please try again later.');
+    }catch{}
+  }
+  try{
+    await queueVpsEvent(env,plan);
+    console.warn('Reporting event queued for retry');
+    return result;
+  }catch{
+    console.error('Reporting delivery and queue unavailable');
+    return errorResponse(503,'Reporting unavailable. Please try again later.');
+  }
+}
+
+async function drainVps(env) {
+  let rows;
+  try{
+    rows=(await env.DB.prepare(
+      'SELECT created,id,iv,sealed FROM vps_event_outbox ORDER BY created,id LIMIT 16').all()).results;
+  }catch(e){
+    if(/no such table: (?:main\.)?vps_event_outbox\b/i.test(String(e)))return true;
+    throw e;
+  }
+  if(!rows.length)return true;
+  const key=await vpsOutboxKey(env),confirmed=[];
+  for(const {created,id,iv,sealed} of rows){
+    try{
+      const raw=await crypto.subtle.decrypt(vpsEnvelope(new Uint8Array(iv),created,id),key,new Uint8Array(sealed));
+      const plan=JSON.parse(new TextDecoder().decode(raw));
+      if(plan.op!=='event'||plan.id!==id)throw new Error('Invalid queued event');
+      // A definitive limiter rejection is terminal too. Never retry a
+      // rejected event in a later bucket to get around the original cap.
+      if(!await deliverVpsEvent(env,plan))console.warn('Queued reporting event rate limited');
+      confirmed.push(env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(created,id));
+    }catch{
+      console.warn('Reporting queue replay incomplete');
+      break;
+    }
+  }
+  if(confirmed.length)await env.DB.batch(confirmed);
+  return confirmed.length===rows.length && !await env.DB.prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
 }
 
 // These events never enter countEvent, reach, referral or pageview tables.
@@ -7736,7 +7990,8 @@ async function patternHistory(db,url) {
 }
 
 async function handle(request,env,ctx) {
-  const db=env.DB, url=new URL(request.url),path=url.pathname;
+  let db=env.DB;
+  const url=new URL(request.url),path=url.pathname;
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
@@ -7744,7 +7999,7 @@ async function handle(request,env,ctx) {
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
-    return distributedFeed(db);
+    return distributedFeed(reportingDb(env));
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
   }
@@ -7779,6 +8034,9 @@ async function handle(request,env,ctx) {
       }
       return denied;
     }
+    if(env.REPORTING_VPS && ['/admin/visit-days','/admin/ip-exclusions','/admin/growth-tools','/admin/growth',
+        '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
+        '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
     if(path==='/admin/d1-budget'&&request.method==='GET')return d1BudgetReport(db,new Date());
@@ -7805,9 +8063,9 @@ async function handle(request,env,ctx) {
     }
     if (path==='/admin/stats'&&request.method==='GET'){
       const now=new Date();
-      const budget=env.ADMIN_METRICS?await d1Status(db,now).catch(()=>null):null;
+      const budget=env.ADMIN_METRICS?await d1Status(env.DB,now).catch(()=>null):null;
       const live=url.searchParams.get('live')==='1';
-      if(live && budget && budget.mode!=='normal')return {body:{paused:true,budget}};
+      if(live && !env.REPORTING_VPS && budget && budget.mode!=='normal')return {body:{paused:true,budget}};
       if(!live && ctx?.waitUntil)
         ctx.waitUntil(checkOwnerHistory(db,request,env.TOOL_REACH_KEY,Math.floor(now.getTime()/minuteMs)).catch(()=>false));
       const response=await stats(db,url,now,env.TOOL_REACH_KEY);
@@ -7834,6 +8092,12 @@ async function handle(request,env,ctx) {
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
+  if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
+  return storeEvent(request,env,ctx,input,isReport);
+}
+
+async function storeEvent(request,env,ctx,input,isReport){
+  const db=env.DB,path=isReport?'/report':'/event';
   // Cached 404 scripts can outlive the move to Cloudflare HTTP totals.
   // Acknowledge even obsolete categories before rate accounting. Rejecting
   // one here would still write a visitor API error in the outer handler.
@@ -7842,7 +8106,7 @@ async function handle(request,env,ctx) {
   const browserOwner=!isReport&&input.ownerTraffic===true;
   if(browserOwner)delete input.ownerTraffic;
   let marked=!isReport&&['tool-activity','tool-action'].includes(input.type)&&
-    (browserOwner||await excludedTraffic(db,request,env.TOOL_REACH_KEY).catch(()=>false));
+    (browserOwner||await excludedTraffic(env.edgeDB||db,request,env.TOOL_REACH_KEY).catch(()=>false));
   if(path==='/event' && input.type==='tool-activity')return recordActivity(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
   if(path==='/event' && input.type==='suggestion')return recordQuestion(db,request,input,new Date());
   if(path==='/event' && input.type==='tool-action')return recordToolAction(db,request,input,new Date(),env.TOOL_REACH_KEY,marked);
@@ -7871,7 +8135,7 @@ async function handle(request,env,ctx) {
   if(row.type==='pageview' && env.TOOL_REACH_KEY) {
     const secret=env.TOOL_REACH_KEY,network=networkGroup(request.cf?.asn);
     const addr=request.headers.get('CF-Connecting-IP');
-    if(open)marked=browserOwner||await excludedTraffic(db,request,secret).catch(()=>false);
+    if(open)marked=browserOwner||await excludedTraffic(env.edgeDB||db,request,secret).catch(()=>false);
     const reduced=budget?.reduced===true;
     // All three headline series, their coverage and the investigation counts
     // commit together. The old detached screening write could lose a view.
@@ -7928,7 +8192,8 @@ async function handle(request,env,ctx) {
 
 export default {
   async scheduled(event,env) {
-    const db=env.DB,now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+    const db=reportingDb(env),now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+    if(env.REPORTING_VPS && event?.cron)return vpsScheduled(env,db,now,minute);
     if(!event?.cron)return archiveTraffic(db,minute);
     // Account analytics run without an open dashboard. An unavailable meter
     // must not prevent existing archive, classification and retention jobs.
@@ -7947,13 +8212,13 @@ export default {
     const checkpoint=growth&&await run('Ranking archive',()=>checkpointDistributed(db,minute,env.TOOL_REACH_KEY));
     const archived=await run('Traffic archive',()=>archiveTraffic(db,minute));
     const jobs=await Promise.all([
-      run('Crawler lists',()=>refreshCrawlerLists(db,minute)),
+      run('Crawler lists',()=>refreshCrawlerLists(env.DB,minute)),
       run('Activity maintenance',async()=>{
         await db.batch(exclusionMaintenance(db,now.getTime()));
         if(growth)await saveOwnerDays(db,minute);
       }),
       run('Tool claims',()=>preserveToolClaims(db,minute)),
-      run('Request history',()=>requestHistory(db,minute)),
+      run('Request history',()=>requestHistory(env.DB,minute)),
       ranked && run('Activity maintenance',()=>db.batch([...actionMaintenance(db,minute),
         ...actionHistory(db,minute),...weekViewsMaintenance(db,minute)]))
     ]);

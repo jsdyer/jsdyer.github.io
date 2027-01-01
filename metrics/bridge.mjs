@@ -71,7 +71,7 @@ function permitted(parent) {
     return parent !== window && parent.location.origin === 'https://coolcode.ca' &&
       parent === window.top && parent.navigator.globalPrivacyControl !== true &&
       parent.navigator.doNotTrack !== '1' && parent.doNotTrack !== '1' &&
-      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
+      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
   } catch { return false; }
 }
 
@@ -112,6 +112,28 @@ function visitSignals(parent,data) {
     }
   } catch { /* Blocked tab storage must never prevent a normal pageview. */ }
 }
+// Only the direct receiver durably deduplicates retries. Each event gets an
+// independent random nonce. Keep it out of payloads, URLs and browser storage.
+async function directPost(body) {
+  if (typeof globalThis.crypto?.randomUUID !== 'function') return null;
+  const headers = {'Content-Type':'text/plain;cc=' + crypto.randomUUID()};
+  for (let attempt=0; attempt<2; attempt++) {
+    if (attempt) await new Promise(resolve=>setTimeout(resolve, 750 + Math.random()*500));
+    if (!permitted(window.parent)) return null;
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(), 8000);
+    try {
+      const response = await fetch(SERVICE + '/event', {method:'POST',body,headers,
+        credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,redirect:'error',signal:controller.signal});
+      if (attempt || response.ok || (response.status !== 408 && response.status < 500)) return response;
+    } catch {
+      // The receiver may have committed before the response was lost.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
 function post(data) {
   // Recheck at send time for changes made in Admin on another tab.
   // The marker is only for reporting. No account or device ID is sent.
@@ -124,6 +146,7 @@ function post(data) {
   } catch {
     // Keep the normal measurement when local storage is unavailable.
   }
+  if (SERVICE === 'https://intake.coolcode.ca') return directPost(JSON.stringify(data));
   return fetch(SERVICE + '/event', {method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'text/plain'},
     credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(() => null);
 }

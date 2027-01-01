@@ -1,0 +1,99 @@
+# CoolCode reporting on the VPS
+
+The one-time handoff uses the existing D1 Read credential. No D1 edit token, blocking SQL export, three-day wait or permanent mirror is required. The original D1 database and comparison mirror are preserved. The mirror alone lacks some working tables. Start the receiver empty, then transfer the frozen reporting tables into a separate database.
+
+**Release state** — the Visitor Worker and RobotWatch collector use the original bindings until each receives its own `REPORTING_VPS` secret. Publishing this repository alone leaves browser destinations unchanged. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
+
+## 1. Prepare the VPS
+
+Use a new DNS-only A record for `intake.coolcode.ca` pointing to the VPS. Only set AAAA if IPv6 reaches this same Apache instance. Use an AlmaLinux root shell. Requires running Docker, httpd with an existing default *:443 virtual host, ssl, proxy, proxy_http, headers and authz_core, public ports 80 and 443, an existing Certbot account, Python 3.12 and the read-only mirror configuration. Run from a trusted checkout with these four services extracted at the same pinned revision.
+
+```bash
+(
+  set -euo pipefail
+  cd services/reporting-vps
+  httpd -t
+  systemctl is-active httpd docker
+  test -s /etc/coolcode-analytics/cloudflare
+  python3 -I -B -m unittest discover -s . -p 'test_*.py'
+  python3 -I tls.py --install
+  bash install.sh intake.coolcode.ca
+  python3 -I /opt/coolcode-reporting/cutover.py probe
+)
+```
+
+For an archive extracted with `--strip-components=2` use `cd "$ops/reporting-vps"` instead. The helper checks existing defaults, creates a dedicated Certbot webroot and TLS host, checks configuration and rolls back its own changes if verification fails. Check certificate renewal with `systemctl status certbot-renew.timer`. The installer binds Docker only at `127.0.0.1:18761` with a dedicated account and bridge. Do not expose this port. If Apache fails, inspect `httpd -S`, `httpd -M`, `getenforce` and `ausearch -m AVC -ts recent` locally. Resolve only the required proxy permission. Never disable SELinux for this installation. Run the same installer again after correcting a failed check.
+
+After certificate validation, switch the DNS record to **Proxied**. Use Full (strict) TLS for this origin. No Worker route or Worker custom domain on this hostname. Do not redirect the signed path or cache POSTs. Check the zone's [request transform](intake-transform.json). It sets, overriding incoming values, ASN and verified-bot status for the public event path. Provision the rule once without overwriting unrelated rules. Apache overwrites the peer address. The service checks the peer against Cloudflare's [published ranges](https://www.cloudflare.com/ips/) and refuses missing telemetry. Check those ranges on upgrades. These fields inform analytics only. They never authorize SQL.
+
+```bash
+python3 -I /opt/coolcode-reporting/cutover.py probe
+python3 -I /opt/coolcode-reporting/cutover.py status
+```
+
+Both roles must pass a signed first delivery and identical retry over HTTPS. The probe never increments a real counter. Expect `capture` and zero pending before switch. Check worker versions, bindings, schedules, and current account headroom. The mirror's first successful closed-day comparison is evidence about history only.
+
+## 2. Switch event storage once
+
+In the Cloudflare dashboard open **Workers & Pages**, choose the indicated Worker, then **Settings → Variables and Secrets**. Use type **Secret**, name `REPORTING_VPS`. Each private file holds its own complete URL and key separated by a hash sign. Paste the complete single line without quotes. Do this only in a private terminal. Never put the contents in chat, shell history, URLs, commits, screenshots or logs.
+
+1. Run `cat /etc/coolcode-reporting/robot`. Save and deploy its value to **coolcode-robotwatch-collector**. The collector defers case sealing while the VPS catches up. Its independent archive stays on D1.
+2. Run `cat /etc/coolcode-reporting/visitor`. Save and deploy that different value to **coolcode-visitor-api**. Use a 100% deployment. This is the writer switch. Do not gradually split traffic, edit other secrets or leave a previous version serving. Verify both deployments and the new setting names. Leave the public preview Worker alone.
+3. Close old Admin tabs, pause manual reporting edits and wait for a natural accepted event. Expect `capture` with `firstDelivery` above zero and `pending` positive. If empty, check DNS, clock, the deployed version, HMAC configuration, proxy responses, and Worker logs for queue warnings. Do not invent test pageviews or force a seed. During capture the public counter still shows the last complete snapshot and private reports may be temporarily unavailable.
+
+```bash
+python3 -I /opt/coolcode-reporting/cutover.py status
+python3 -I /opt/coolcode-reporting/cutover.py finish
+```
+
+`finish` waits until 150 seconds after the first accepted delivery for old requests to drain, stops only `coolcode-analytics.timer`, waits for its service to finish and copies the 75 reporting tables, two indexes and four views. The 58-table mirror remains separate. Two bounded read-only passes validate the schema, daily totals, integrity and every row of 68 stable tables. Seven changing edge snapshots are copied once. Each pass allows up to 240,000 D1 rows read and checks cost after each statement. This is a one-time allowance, above the steady-state target. Review usage first. No exports, table deletes or resets on D1. Separate reports, sessions, moderation, gateway and poll data stay in D1.
+
+The frozen seed and verification receipt are preserved under `/var/backups/coolcode-reporting`. The receiver checks the digest, creates its working copy, replays the inbox in arrival order, then checks pageviews against the baseline plus accepted pageviews. Expect `live`, `pending 0`, `error=none`. More than one event type can be applied, so `applied` can exceed the raw pageview increase. If the copy fails before promotion, keep capture on, check the error and run `finish` again after fixing it. A verified partial release can resume. Once replaying, inspect status and fix forward. Do not reset the inbox, restart the original writer, remove secrets or reimport a live database.
+
+After the first full review, compare the unchanged D1 history with the frozen seed once. This extra bounded read checks for late old-writer commits. It excludes the two public snapshots, expiring event limits and editable exclusions in addition to the seven edge snapshots. If it reports a difference, keep both copies. Compare individual keys against the archived seed offline before applying a reviewed correction. No discrepancy is automatically added to a live total.
+
+```bash
+python3 -I /opt/coolcode-reporting/cutover.py audit
+python3 -I /opt/coolcode-reporting/robots.py
+```
+
+## 3. Bypass Workers on browser analytics
+
+Keep the Worker path while locating the existing `TOOL_REACH_KEY`. The key lets the same network contribute to compatible approximate reach maps and owner-exclusion rules across the change. The Worker sends a fingerprint on its existing quarter-hour schedule. After that first scheduled check, enter the original locally at the hidden prompt. If it is lost, leave the compatibility path enabled and arrange a coordinated rotation. A new secret can split estimates for overlapping periods and requires re-entering exclusions. It cannot reconstruct old client identities.
+
+```bash
+python3 -I /opt/coolcode-reporting/direct.py
+python3 -I /opt/coolcode-reporting/check_direct.py
+```
+
+The check uses the retired `missing` event, which exercises the intake checks without adding a view, plus a public counter check. Allow a scheduled review to run before retrying if the projected count is behind. The CLI never edits GitHub. Only after these pass, publish the browser change from the hub source checkout on a development machine. Review the generated diff, run the checks and publish through the repository's normal noreply release procedure.
+
+```bash
+python3 services/reporting-vps/enable_direct.py --verified
+node --test tests/*.test.mjs services/reporting-vps/*.test.mjs
+python3 scripts/check_integration.py
+python3 scripts/build.py
+python3 scripts/check_integration.py --built
+```
+
+Verify the published bridge and counter call `https://intake.coolcode.ca/event` and `/total` only. Older tabs and pinned scripts can still reach the Worker. Both paths use the same plan, reach key, receipt store and SQLite. Each event has one destination. Reports, polls and authenticated Admin still use Workers. The direct public counter uses a one-minute cache of saved projections. The old counter reads only the two small D1 projections. The raw projection refreshes each review, with distributed screening normally hourly. Coverage and eligibility checks can defer an update.
+
+## What survives errors
+
+* The server records encrypted pending operations locally before acknowledgement. It stores an independent random event receipt and the reporting changes in one SQLite transaction. A replay after a crash cannot increment twice. The payload clears only after success. Signed Worker retries keep the original minute and receipt ID. An ambiguous failure goes to an encrypted D1 outbox, never to the old D1 counter. The existing scheduled job drains up to 16 per quarter hour. Inspect an accumulating queue promptly. Keep the reporting key unchanged while any items remain.
+* A browser directly retries an ambiguous delivery once with the same random ID. It respects opt-outs and never falls back to the Worker. No database can recover an event that never reaches durable storage. A network outage, opt-out, blocking, exhausted resources or an unavailable browser can prevent delivery. IDs distinguish retries of one message, not repeated independent page loads. A deliberate limiter rejection is not counted.
+* HTTP-only crawlers are outside the browser counter. Keep the existing Cloudflare HTTP aggregates and RobotWatch evidence alongside it. A declared bot name is not identity proof, and an open without a follow-up action does not establish automation.
+* Protect the data directory and configuration together. The VPS stores no raw client IP, full agent, arbitrary URL or browser cookie in the pulse tables. Apache disables dedicated vhost access logging. Review system-wide logging separately. The SQL endpoint requires a signed envelope and accepts only trusted Worker operations. The private collector key cannot read owner data or write reports. Protect the visitor key like a database credential.
+* Keep an encrypted off-host backup and test restore before any reformat. See [backup and restoration](UPGRADE.md). Do not copy an active WAL file pair by hand. A disk failure can still lose changes since the last backup.
+
+## Private robot review
+
+```bash
+python3 -I /opt/coolcode-reporting/robots.py --minutes 60
+python3 -I /opt/coolcode-reporting/robots.py --minutes 360
+python3 -I /opt/coolcode-reporting/robots.py --history 2027-01-01
+```
+
+Read-only local queries. The default compares the latest complete hour with the same UTC interval yesterday. Review peaks, ASNs, reloads, bot declarations, interaction coverage and approximate action IPs together. The existing detail window is 48 hours. Direct pageviews also produce **30 days at one-second resolution** and **365 days at one-minute resolution** by tool, navigation and automation family. No backfill is possible for detail never collected. Older public case archives and daily totals keep their own retention.
+
+Monitor `status.json` age, pending rows, `reviewError`, last review, disk use and backup age independently. A local review runs every quarter hour with the verified key even if Workers run out. Public Worker projections, reference lists and outbound case publication can lag during an edge outage. D1 and Worker usage still require measurement. See the [capacity audit](../../docs/capacity-audit.md).

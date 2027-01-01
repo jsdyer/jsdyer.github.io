@@ -1,0 +1,26 @@
+{
+  "name": "CoolCode intake headers",
+  "kind": "zone",
+  "phase": "http_request_late_transform",
+  "rules": [
+    {
+      "action": "rewrite",
+      "description": "Trusted reporting network and bot fields",
+      "enabled": true,
+      "ref": "cc_intake_v1",
+      "expression": "(http.host eq \"intake.coolcode.ca\" and http.request.uri.path eq \"/event\")",
+      "action_parameters": {
+        "headers": {
+          "x-cc-asn": {
+            "operation": "set",
+            "expression": "to_string(ip.src.asnum)"
+          },
+          "x-cc-verified": {
+            "operation": "set",
+            "expression": "to_string(cf.client.bot)"
+          }
+        }
+      }
+    }
+  ]
+}

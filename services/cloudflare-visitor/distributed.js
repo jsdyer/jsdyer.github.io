@@ -159,7 +159,7 @@ async function checkpointDistributed(db,minute,secret){
   }
   // An hourly snapshot lets the case monitor run without an open dashboard.
   // Keep normal midnight closure even when provisional scans are suspended.
-  if(['low','reserve'].includes(status.results[0]?.mode)||minute%minutesPerDay<3||
+  if((!db.vps && ['low','reserve'].includes(status.results[0]?.mode))||minute%minutesPerDay<3||
      [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();

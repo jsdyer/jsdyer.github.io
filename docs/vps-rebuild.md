@@ -1,5 +1,7 @@
 # Rebuilding the CoolCode VPS
 
+For the January reporting move, use the [direct VPS handoff](../services/reporting-vps/README.md) and [paired SQLite backup](../services/reporting-vps/UPGRADE.md). After direct capture starts, keep the Worker configured for the receiver. Do not use the old comparison timer as a production writer.
+
 **Before erasing a host, restore its private state elsewhere and test the replacement.** A spare VPS or an isolated restore VM provides a way back. A snapshot on the only disk scheduled for reformatting cannot do that. Rehearse with outbound jobs and external publication disabled. Never post credentials, private reports, configuration archives or database files to GitHub, issue trackers or chat.
 
 This guide covers the scheduler, optional source recovery and separate tool services. Follow the [analytics runbook](../services/analytics-vps/README.md) independently for D1 and the private SQLite mirror. A D1 export has no VPS volumes, watchdog retry history, GitHub App key, DNS zone or web server configuration. See the [service diagram](architecture.md) and [copying CoolCode](copying-coolcode.md).

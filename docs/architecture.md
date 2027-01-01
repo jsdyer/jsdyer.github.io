@@ -51,12 +51,34 @@ The four databases draw from the same daily account allowance. Track **rows read
 
 Use per-database Cloudflare Analytics outside D1. Alert at 80% of either allocation or when usage trends toward exhausting it before UTC midnight. Investigate the most expensive route, cache misses, scheduled work and rejected writes. Defer optional recomputations first. Avoid storing a D1 row for each quota check. Revisit placement when a service regularly exhausts its share. A shared limit cannot guarantee isolation.
 
-## Migration order
+## Direct reporting handoff
 
-1. Leave production on D1. Run the [read-only comparison](../services/analytics-vps/README.md) and test restore on another machine. The mirror copies approved history, not private operational tables.
-2. Before a blocking export, provide independent durable intake for all affected writes or explicitly accept an interruption. The current [browser bridge](../metrics/bridge.mjs) and [Worker](../services/cloudflare-visitor/worker.js) do not guarantee redelivery. A missing report cannot be reconstructed from a page request. See the [backup and handoff procedure](../services/analytics-vps/README.md#before-a-production-switch).
-3. Reconcile a fixed boundary and replay new events exactly once. Keep the old reporting history intact. Retain issue reports, moderation, polls and other operational features until each has a tested destination. Compare raw and filtered counts, Admin, public snapshots and the delayed RobotWatch feed before switching reads.
-4. Keep rollback and replay available. A VPS outage should leave the public pages and a timestamped last good snapshot available. Avoid routing an unbounded backlog back into D1.
+The diagram at the top is the December baseline. The [January capacity audit](capacity-audit.md) explains the change. Use the [pinned release handoff instructions](../services/reporting-vps/README.md) for setup, verification and restore. A published receiver does not mean DNS, secrets or browser routes have changed.
+
+```mermaid
+flowchart TD
+    B[Browser] --> C[Cloudflare proxy]
+    C -->|Site assets| G[GitHub Pages]
+    C -->|Direct events and totals after verification| A[Apache HTTPS]
+    B -->|Older clients and Admin| V[Visitor Worker]
+    V -->|Signed plans and statistics| A
+    V -->|Settings, issues and cached totals| D[Reports D1]
+    V -->|Encrypted retry only during outages| Q[D1 outbox]
+    Q -->|Replay same ID| A
+    A --> S[Local reporting service]
+    S --> I[Encrypted SQLite inbox]
+    I -->|Idempotent replay| R[Reporting SQLite]
+    R -->|Private review| L[Robot and traffic reports]
+    R -->|Read-only signed queries| T[RobotWatch collector]
+    T --> H[RobotWatch D1 archive]
+    H -->|Delayed evidence| P[Public cases]
+    D -.->|One verified seed| R
+```
+
+1. Verify the dedicated HTTPS receiver and both signing roles. No traffic changes during installation.
+2. Configure RobotWatch first. Switch the whole Visitor Worker deployment to durable capture. Leave the browser bridge on its existing route.
+3. Drain old writes, stop the comparison timer, verify a frozen seed and replay accepted messages exactly once. Audit old D1 against the frozen seed. Never restore an older live writer blindly.
+4. Match the reach key, confirm trusted proxy headers and check direct access. Publish the browser switch separately. Keep the Worker compatibility route for older pages. Test backups and track the remaining shared quotas.
 
 ## Small additions with a high recovery value
 

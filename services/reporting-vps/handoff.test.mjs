@@ -1,0 +1,169 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {createHash,randomUUID,createHmac} from 'node:crypto';
+import {tmpdir} from 'node:os';
+import {readFileSync,writeFileSync,rmSync,mkdtempSync,existsSync} from 'node:fs';
+import {Store} from './store.mjs';
+import {receiver,serve,scheduler} from './server.mjs';
+import {publicRoutes} from './public.mjs';
+import preview from '../preview-counter/worker.mjs';
+import {d1} from './sqlite.mjs';
+
+const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
+const schema=['SCHEMA','EMPTY'].map(k=>read('./seed.py').split('\n'+k+' = """')[1].split('"""')[0]).join('\n');
+const source=read('../cloudflare-visitor/worker.js')+'\nexport {vpsPlan,drainVps,vpsMaintenance};';
+const {default:worker,vpsPlan,drainVps,vpsMaintenance}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const keys={visitor:'a'.repeat(64),robot:'e'.repeat(64)},secret='d'.repeat(64);
+const endpoint='https://intake.coolcode.ca/coolcode-intake/v1',origin='https://coolcode.ca';
+const sha=x=>createHash('sha256').update(x).digest('hex');
+function create(t){
+  const dir=mkdtempSync(tmpdir()+'/reporting-');
+  const store=new Store(dir,secret,true);
+  t.after(()=>{store.close();rmSync(dir,{recursive:true,force:true});});
+  return store;
+}
+function seed(store){
+  const db=store.dir+'/ready.sqlite';
+  const sql=new DatabaseSync(db);
+  sql.exec(schema);
+  sql.close();
+  writeFileSync(db+'.checked.json',JSON.stringify({version:1,tables:75,verified:true,sha256:sha(readFileSync(db))}));
+}
+function sign(raw,key){
+  const time=String(Date.now());
+  return {'x-cc-time':time,'x-cc-signature':createHmac('sha256',key).update(time+'\n'+raw).digest('hex')};
+}
+test('signed HTTP protocol rejects unsigned, modified and wrong-role messages; probes never change counts',async t=>{
+  const store=create(t),server=serve(store,keys);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>server.close());
+  const url='http://127.0.0.1:'+server.address().port+'/coolcode-intake/v1';
+  const send=(body,headers)=>fetch(url,{method:'POST',body,headers});
+  const raw=JSON.stringify({v:1,op:'probe',id:randomUUID()});
+  assert.equal((await send(raw,{})).status,403);
+  assert.equal((await send(raw+' ',sign(raw,keys.robot))).status,403);
+  for(const key of Object.values(keys))for(const duplicate of [false,true])
+    assert.deepEqual(await (await send(raw,sign(raw,key))).json(),{ok:true,duplicate});
+  const attack=JSON.stringify({v:1,op:'event'});
+  assert.equal((await send(attack,sign(attack,keys.robot))).status,403);
+  assert.equal(store.publish().firstDelivery,0);
+});
+test('durable inbox, promotion, interrupted receipt, rollback, authorization and backups',async t=>{
+  const store=create(t);
+  const event={limit:[1,'event','1'.repeat(32)],id:randomUUID(),
+    items:[["INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1)",['2027-01-01','atip','','','pageview']]]};
+  assert.equal(store.enqueue(event).duplicate,false);
+  assert.equal(store.enqueue(event).duplicate,true);
+  assert.equal(store.pending(),1);
+  assert.equal(Buffer.from(store.inbox.prepare('SELECT payload FROM inbox').get().payload).includes('atip'),false);
+  const old=store.inbox.prepare('SELECT payload FROM inbox').get().payload;
+  seed(store);
+  store.inbox.exec("CREATE TRIGGER test_crash BEFORE UPDATE ON inbox BEGIN SELECT RAISE(ABORT,'crash'); END");
+  await assert.rejects(store.pump(),/crash/);
+  assert.equal(store.total(),1);
+  store.inbox.exec('DROP TRIGGER test_crash');
+  await store.pump();
+  assert.equal(store.total(),1);
+  assert.equal(store.publish().applied,1);
+  assert.equal(store.pending(),0);
+  const copy=store.backup();
+  const restart=new Store(copy,secret);
+  assert.equal(restart.enqueue(event).duplicate,true);
+  assert.equal(restart.total(),1);
+  restart.close();
+  for(const sql of ['ATTACH DATABASE ? AS injected','PRAGMA database_list','SELECT * FROM _cc_receipts',"SELECT load_extension('x')"])
+    await assert.rejects(store.batch([[sql,[]]]));
+  for(const sql of ['SELECT * FROM counts','WITH q AS (SELECT 1) DELETE FROM counts','SELECT * FROM owner_traffic_exclusions'])
+    await assert.rejects(store.batch([[sql,[]]],true));
+  await store.batch([['SELECT * FROM traffic_open_minutes',[]],['SELECT * FROM json_each(?)',['[]']]],true);
+  assert.ok(old.length);
+  store.enqueue({...event,id:randomUUID(),items:[["UPDATE counts SET total=444",[]],['INSERT INTO no_such_table VALUES(1)',[]]]});
+  await assert.rejects(store.pump());
+  assert.equal(store.pending(),1);
+  assert.equal(store.total(),1);
+  assert.equal(store.ready(),false);
+});
+test('real Worker, encrypted outage retry, seed, local browser deduplication, Admin and scheduled screening agree',async t=>{
+  const store=create(t),receive=receiver(store,keys,scheduler(store,vpsMaintenance,store.dir));
+  const edge=new DatabaseSync(':memory:');
+  edge.exec(schema+'CREATE TABLE reports(id TEXT,status TEXT);');
+  t.after(()=>edge.close());
+  const env={DB:d1(edge),TOOL_REACH_KEY:'fixture-secret',REPORTING_VPS:endpoint+'#'+keys.visitor};
+  let calls=0,drop=true;
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2027-01-01T00:00:00Z')});
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if(url==='https://api.github.com/user')return Response.json({id:911357});
+    if(url!==endpoint)return new Response(null,{status:503});
+    calls++;
+    assert.ok(!init.body.includes('192.0.2.')&&!init.body.includes('fixture-secret'));
+    let ack;
+    try{ack=await receive(new Headers(init.headers),init.body);}
+    catch(err){console.error(err.message,JSON.parse(init.body).items?.map(i=>i[0].slice(0,35)).slice(0,4)); throw err;}
+    if(drop)throw Error('Response lost after commit');
+    return Response.json(ack);
+  });
+  const page={tool:'namewaves',type:'pageview',nav:'navigate',actions:true};
+  async function send(extra={},ip=1){
+    const request=new Request(origin+'/event',{method:'POST',body:JSON.stringify({...page,...extra}),
+      headers:{Origin:origin,'User-Agent':'Mozilla/5.0 Chrome/127.0','CF-Connecting-IP':'192.0.2.'+ip}});
+    request.cf={country:'CA',asn:64500};
+    assert.equal((await worker.fetch(request,env)).status,204);
+  }
+  await send();
+  assert.equal(store.pending(),1);
+  assert.equal(edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n,1);
+  drop=false;
+  assert.equal(await drainVps(env),true);
+  assert.equal(store.publish().duplicates,2);
+  assert.equal(edge.prepare('SELECT count(*) n FROM counts').get().n,0);
+  seed(store);
+  await store.pump();
+  await send({type:'tool-action',actions:undefined});
+  await send({tool:'site'});
+  await send({automated:true});
+  await send({nav:'reload'});
+  t.mock.timers.tick(6*60000);
+  for(let i=0;i<8;i++)await send({tool:'atip'},i+10);
+  t.mock.timers.tick(9*60000);
+  calls=0;
+  await worker.scheduled({cron:'*/15 * * * *'},env);
+  t.diagnostic('Scheduled reporting HTTPS calls '+calls);
+  assert.ok(calls<30);
+  assert.equal(store.total(),12);
+  assert.equal(edge.prepare('SELECT views FROM public_page_totals').get().views,12);
+  assert.equal(edge.prepare('SELECT kept FROM counter_snapshot').get().kept,2);
+  assert.equal(edge.prepare('SELECT count(*) n FROM counts').get().n,0);
+  const admin=await worker.fetch(new Request(origin+'/admin/growth?days=1',{headers:{Authorization:'Bearer fixture-owner'}}),env);
+  assert.equal(admin.status,200);
+  const {rows:[r]}=await admin.json();
+  assert.deepEqual([r.opens,r.held,r.kept,r.keptActions],[9,8,1,1]);
+  for(const path of ['stats?hours=1','visit-days','search-referrals','ranking-history?tool=atip&window=48h&days=30','tool-activity','old-web','incidents']){
+    calls=0;
+    const resp=await worker.fetch(new Request(origin+'/admin/'+path,{headers:{Authorization:'Bearer fixture-owner'}}),env);
+    t.diagnostic(path+' '+resp.status+' calls '+calls);
+    assert.ok(resp.status===200 && calls<50,path);
+  }
+  const prior=globalThis.caches;
+  t.after(()=>{if(prior===undefined)delete globalThis.caches;else globalThis.caches=prior;});
+  const browser=publicRoutes(store,store.dir,env.REPORTING_VPS,vpsPlan,preview);
+  const h={'x-cc-peer':'104.16.1.1','cf-connecting-ip':'192.0.2.20','cf-ipcountry':'CA','x-cc-asn':'64500','x-cc-verified':'false',origin,
+    'user-agent':'Mozilla/5.0 Chrome/127.0','content-type':'text/plain;cc='+randomUUID()};
+  const direct=(headers=h)=>browser('/event','POST',headers,JSON.stringify(page));
+  assert.equal((await direct({...h,'x-cc-peer':'192.0.2.1'})).status,403);
+  assert.equal((await direct()).status,503);
+  writeFileSync(store.dir+'/reach',env.TOOL_REACH_KEY);
+  assert.equal((await direct({...h,dnt:'1'})).status,204);
+  assert.equal(store.total(),12);
+  assert.equal((await direct()).status,204);
+  assert.equal((await direct()).status,204);
+  assert.equal(store.total(),13);
+  for(const table of ['_cc_pulse','_cc_pulse_minutes'])assert.equal(store.db.prepare('SELECT sum(views) v FROM '+table).get().v,1);
+  t.mock.timers.tick(15*60000);
+  calls=0;
+  await worker.scheduled({cron:'*/15 * * * *'},env);
+  t.diagnostic('With local key HTTPS calls '+calls);
+  assert.ok(calls<8);
+  assert.equal(store.publish().reviewError,false);
+  assert.equal((await (await browser('/total','GET',h,'')).json()).views,13);
+});

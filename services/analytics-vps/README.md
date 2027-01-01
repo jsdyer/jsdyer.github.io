@@ -1,5 +1,7 @@
 # CoolCode traffic on the VPS
 
+For the January reporting move, use the [direct VPS handoff](../reporting-vps/README.md) and [paired SQLite backup](../reporting-vps/UPGRADE.md). After direct capture starts, keep the Worker configured for the receiver. Do not use the old comparison timer as a production writer.
+
 This service is a read-only D1 replica and an independent SQLite calculation of the public counters. D1 still receives browser events and serves the live Admin and public totals. The replica cannot switch production traffic, write to Cloudflare, open a port or install a public database browser. No changes to the source checker, watchdog, web server or firewall are needed.
 
 **Start here** · [Fresh AlmaLinux setup](#check-the-first-runs) · [Already installed](#check-a-running-installation) · [Switch checklist](#before-a-production-switch) · [Full backup](#optional-encrypted-full-export) · [Move hosts](#move-an-existing-mirror)

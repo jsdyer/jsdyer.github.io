@@ -1,5 +1,7 @@
 # CoolCode visitor Worker
 
+For the January reporting move, use the [direct VPS handoff](../reporting-vps/README.md) and [paired SQLite backup](../reporting-vps/UPGRADE.md). After direct capture starts, keep the Worker configured for the receiver. Do not use the old comparison timer as a production writer.
+
 `worker.template.js`, `request-history.js`, `../../admin/request-kinds.mjs`, `agent-label.js`, `crawler-networks.js`, `tool-evidence.js`, `incident-archive.js`, `old-web.js`, `tool-activity.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
 `planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.

@@ -1,0 +1,53 @@
+# CoolCode capacity audit
+
+1 January 2027 · All dates and resets below use UTC. The measurements precede the direct reporting switch. The recommendations are proposals. This audit changed no production settings.
+
+**Move event storage and reporting to the VPS first. Then reduce edge archive writes and origin downloads.** All five free Worker schedules are occupied. New tools can still use static data, browser processing and the existing VPS scheduler.
+
+## What consumed the budget
+
+Cloudflare account analytics, 31 December and 1 January before 07:50. The second period covers only 7 hours 50 minutes.
+
+| D1 database | Dec 31 reads | Dec 31 writes | Jan 1 reads | Jan 1 writes |
+| --- | ---: | ---: | ---: | ---: |
+| coolcode-reports | 4,932,099 | 97,781 | 846,567 | 65,085 |
+| coolcode-robotwatch | 5,197 | 654 | 1,002 | 208 |
+| coolcode-provider-health | 575 | 78 | 224 | 38 |
+| coolcode-beacons | 24 | 0 | 8 | 0 |
+| **All four** | **4,937,895** | **98,513** | **847,801** | **65,331** |
+
+The [Free D1 allowances](https://developers.cloudflare.com/d1/platform/pricing/) are 5 million reads and 100,000 writes daily across the account. Hitting either can stop queries on all four until midnight. The [5% operating target](architecture.md#where-d1-can-grow) is **250,000 reads and 5,000 writes combined**. On Dec 31 the other three databases together used 5,796 reads and 732 writes. Keep those three for now. Adding databases cannot isolate this quota. The largest was 15.6 MB at review against [500 MB per database](https://developers.cloudflare.com/d1/platform/limits/).
+
+* Dec 25–31 daily writes ranged from 51,523 to 98,513. Bots add load, but these numbers include ordinary visits, maintenance, Admin and monitoring. A rejected or filtered view can still require writes. The [read-only mirror](../services/analytics-vps/README.md) budgets 90,000 reads and zero writes. Retire the timer after verified promotion.
+* Sampled query data points to daily traffic totals and minute history for expensive reads. One open can update many tables. Moving analysis and ingestion together removes both sources of pressure. Test indexes on a copy first, since writes to indexed columns also update the index.
+* **The 5% goal remains at risk after cutover.** Statements targeting `edge_*` alone accounted for roughly 3,940 writes/day over Dec 28–30 and 4,040 on Dec 31. Adding the other three databases leaves roughly 230 writes on a similar day, before gateway, poll, counter, budget and retry work. These are estimates. The existing [90% and 97% emergency thresholds](../services/cloudflare-visitor/d1-budget.js) cannot enforce 5%.
+
+## What to change next
+
+| Priority | Finding | Action and test |
+| --- | --- | --- |
+| 1. Reporting | New browser traffic can bypass Worker execution for `/event` and `/total` through the proxied VPS hostname. Legacy clients still call Workers. Scheduled jobs, signed reporting calls, Admin and the tool gateway remain. | Verify fresh raw and screened counts, counter snapshots, action coverage and RobotWatch publication. Compare ASN and bot-verification coverage separately because direct requests may lack Worker metadata. Confirm no pending receipts or encrypted retries before retiring old paths or rotating keys. |
+| 2. Edge history | [ArchiveClock](../services/cloudflare-edge/worker.mjs) normally wakes every two minutes and can catch up every 20 seconds. Day, heartbeat and signal tables accounted for roughly three quarters of estimated edge writes on Dec 31. | Separate collection cadence from D1 publication. Keep durable cursors, combine unchanged checks, and move repeated private rollups to the VPS. If slowing collection, account for the [five-minute window and adaptive splitting](../services/cloudflare-edge/collector.mjs). Verify contiguous minutes and recovery after downtime. Aim for the existing 2,000-write reports allocation. |
+| 3. Tool lookups | The [shared gateway](../services/cloudflare-visitor/gateway.js) updates its client limiter before reading its D1 cache. A miss can add budget, payload and cleanup queries. [Provider APIs](../services/provider-apis/) share another database. [Beacons](../services/beacons/worker.mjs) counts attempted writes. | Throttle before storage, combine identical in-flight public lookups and share one budget across providers. Move growing cache or limiter state to the VPS. Respect provider quotas, private searches and no-store responses. Keep saved editions available when live calls fail. |
+| 4. Monitoring | A full outage can also consume D1 through the legacy retry queue. The current batch of 16 per 15-minute tick clears at most 64 per hour without additional runs. | Use an external heartbeat. Alert on oldest unprocessed event, stalled cursors, stale backups, rejected requests and projected daily usage. Test bounded catch-up before relying on it. A browser request that reached neither durable store has no receipt to replay. |
+
+## Bandwidth and publishing
+
+The local hub build contained 5,247 files totaling 147.6 MB. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) permits a 1 GB published site, has a 100 GB/month soft bandwidth limit and times out deployments after 10 minutes. The hub uses a [custom Actions workflow](../.github/workflows/pages.yml), exempt from the soft ten-builds-per-hour limit. Individual project sites have their own builds.
+
+**Bandwidth deserves attention before build size.** Cloudflare estimated 411,074 external requests and 8.34 GB delivered on Dec 31 across the apex and www hosts. The homepage alone accounted for about 1.91 GB and 6,077 origin HTTP 200 responses. The current explicit cache rule covers two trial JSON files. Other assets can still use [default caching](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/).
+
+Across Dec 26–31, responses reporting origin HTTP 200 delivered 37.29 GB to clients, about 186 GB over 30 days at that pace. **This measures [proxy output](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/#edgeresponsebytes) across sites.** Compression, cache tiers and separate project origins prevent treating it as GitHub's meter. Prioritize reducing the 1.10 MB generated homepage, caching versioned static assets and testing a short shared TTL on public HTML and eligible JSON. Compare origin 200 counts, served bytes and update lag before expanding. Keep Admin, writes, reports, private results and personalized responses out of shared caching.
+
+## Shared limits outside D1
+
+* **Workers.** Twelve scripts, ten CoolCode-prefixed. All [five Free cron slots](https://developers.cloudflare.com/workers/platform/limits/) are in use by Visitor, RobotWatch collector, Beacons, Mobility and Reference. Reuse an existing schedule or use a VPS timer. Dec 31 had 14,267 estimated invocations across the account, including 11,128 Visitor and 2,346 counter. Jan 1 already had 10,502. These include scheduled work and differ from the [100,000 daily request meter](https://developers.cloudflare.com/workers/platform/pricing/). Visitor cron CPU averaged about 24 ms on Dec 31 against a nominal 10 ms Free budget. No CPU terminations appeared in the sampled outcomes. Move heavy work to the VPS before increasing frequency. Also track 128 MB isolate memory, 50 external subrequests per invocation and [Durable Object use](https://developers.cloudflare.com/durable-objects/platform/pricing/) separately.
+* **GitHub automation.** On Dec 31 the hub had 52 workflow runs, 51 successful and one cancelled. [Standard public runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) are free, with [plan-dependent concurrency](https://docs.github.com/en/actions/reference/limits). [Schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can be delayed or dropped, and public repository schedules can stop after 60 inactive days. Stagger heavy jobs and monitor published timestamps.
+* **Watchdog and APIs.** The [registry](../services/refresh-watchdog/targets.json) covers 375 workflows in 330 repositories and 534 freshness checks. Keep the five-minute pass, caches, cooldowns and ten-dispatch cap. The separate [outcomes job](../services/refresh-watchdog/report_outcomes.py) estimates 844 GitHub reads for that target count. A typical [repository token](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) gets 1,000/hour, while installation budgets differ. Check the actual response headers. Respect retry delays and [Cloudflare API limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/) across scripts and dashboard use. [Source recovery](../services/source-recovery/README.md) still depends on GitHub for publication.
+* **VPS.** Reporting shares one failure domain with the watchdog, source checks and Harbour Now. [SQLite WAL](https://sqlite.org/wal.html) allows one writer per database. The [receiver](../services/reporting-vps/server.mjs) serializes work, returning 503 when its waiting limit is reached. Measure queue age, write latency, disk growth including receipts and WAL, backup age, memory and bandwidth under a replay test on a copy. Keep [consistent snapshots](https://www.sqlite.org/backup.html) of both databases and protected credentials off-host. Rehearse [restoration](vps-rebuild.md) before reformatting. RAM alone cannot establish a traffic multiplier.
+
+## Repeat the audit
+
+Use Cloudflare Analytics SQL with half-open UTC windows. Sum `rowsRead` and `rowsWritten` by database in `events.d1BackendRequest`. Check [D1 metrics](https://developers.cloudflare.com/d1/observability/metrics-analytics/) against the account usage panel. Use sampled `events.d1Queries` grouped by statement only for attribution, since its estimates can differ from account totals. Count `events.workersInvocations` by script, type and outcome. Compare zone GraphQL `httpRequestsAdaptiveGroups` with `events.httpRequests` filtered to external requests and origin status. Keep raw queries, paths and account details private.
+
+After the switch, alert at 200,000 reads or 4,000 writes, or earlier if the daily projection crosses the 5% goal. For the same margin on Worker requests, warn at 4,000 against a daily target of 5,000 on the usage meter. These are proposed alerts. Check a full UTC day, then seven days including a busy period. Repeat after each major route change. Run `python3 scripts/audit_live_dependencies.py` to update coverage. Of 465 browser tools, 26 reviewed entries used the shared Worker and 294 still needed review. Treat the lookup inventory as a lower bound.
