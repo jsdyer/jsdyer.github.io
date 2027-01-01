@@ -1,76 +1,89 @@
 {
-  "checked": "2027-01-01T03:28:25Z",
+  "checked": "2027-01-01T08:36:20Z",
   "sources": {
     "voterecord": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2027-01-01T03:28:25Z",
+      "ok": "2027-01-01T08:36:20Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-a5a128d4e770edfdaa",
+      "tool": "dockdiary",
+      "when": "2027-01-01T05:48:06Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Biidaasige Park West went from 18 to 0 available bikes",
+      "detail": "Dec 31 at 23:52 EST · 18 bikes, 0 return spaces. Jan 01 at 00:48 EST · 0 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=63213a2aaecf229afc92c742ef974147#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2027-01-01T08:36:20Z"
+    },
     {
       "id": "item-04962ae02dbf9cf4f8",
       "tool": "roadpulse",
@@ -90,7 +103,7 @@
       "when": "2027-01-01T00:00:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 70-minute traveller wait",
-      "detail": "At 2026-12-31 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 46 saved numeric reports for 2027-01-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-31 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 96 saved numeric reports for 2027-01-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-31#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -5157,6 +5170,14 @@
   ],
   "apod": [
     {
+      "date": "2027-01-01",
+      "title": "An Atlas of the Southern Summer Sky",
+      "page": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "credit": "Zihang Zhou",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/Outlook-2mtpqwvm.jpg"
+    },
+    {
       "date": "2026-12-31",
       "title": "A Year of Launches",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
@@ -5259,14 +5280,6 @@
       "credit": "Anna Milovanova",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Candidate GRB Lens Pair",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
-      "credit": "NASA, Fermi Mission, Swift Mission; h/t: D. Palmer",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg"
     }
   ]
 }
