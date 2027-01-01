@@ -7504,7 +7504,10 @@
     "task_label": "B.C. and Nova Scotia ferry records and Canadian sailing information",
     "result_directory": {
       "path": "routes/",
-      "title": "B.C. ferry traffic histories and ferry operator sailing information"
+      "title": "B.C. ferry traffic histories and ferry operator sailing information",
+      "additional_paths": [
+        "reliability/"
+      ]
     },
     "use_cases": [
       {
@@ -8699,7 +8702,8 @@
       "title": "Postal histories by office, place and postmark name",
       "additional_paths": [
         "postal-directory-1874/",
-        "archive/"
+        "archive/",
+        "saskatoon/"
       ]
     },
     "dataset": {

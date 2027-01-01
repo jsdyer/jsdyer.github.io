@@ -90,10 +90,11 @@ The outage queue admits at most 1,000 records per UTC day across legacy and back
 
 ## Rehearse without affecting production
 
-From the repository root with Node 24.24 or newer run the following test. It uses isolated SQLite, the generated Worker, the signed receiver, a temporary directory and a simulated clock. It sends no real events. It checks a 60-second outage, a lost direct response, a lost and an incomplete batch acknowledgement, a full daily admission budget and recovery with 18 unique pageviews. The browser test in `tests/outage_browser.py` exercises the deployed frame's CSP and the same-ID retry with locally intercepted requests.
+From the repository root with Node 24.24 or newer run the following test. It uses isolated SQLite, the generated Worker, the signed receiver, a temporary directory and a simulated clock. It sends no real events. It checks a 60-second outage, a lost direct response, a lost and an incomplete batch acknowledgement, a full daily admission budget and recovery with 18 unique pageviews. For the optional extended run, five simulated clients fill all 1,000 slots. The next event must be refused. The test advances the clock over 16 successful replay ticks, checking the remaining queue at each step and reconciling the receipts after a restart. This is a correctness check using local SQLite. Actual Cloudflare service and CPU limits can extend recovery. The browser test in `tests/outage_browser.py` exercises the deployed frame's CSP and the same-ID retry with locally intercepted requests.
 
 ```bash
 node --test --test-name-pattern='one-minute outage' services/reporting-vps/handoff.test.mjs
+CC_TEST_FULL_OUTAGE=1 node --test --test-name-pattern='one-minute outage' services/reporting-vps/handoff.test.mjs
 node --test tests/direct-reporting.test.mjs services/reporting-vps/*.test.mjs
 python3 -I -B -m unittest discover -s services/reporting-vps -p 'test_*.py'
 ```

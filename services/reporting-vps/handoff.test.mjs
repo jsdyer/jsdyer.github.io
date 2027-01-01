@@ -286,43 +286,54 @@ test('one-minute outage, lost direct and batch acknowledgements, replay after re
   assert.equal(await backup(fresh,{}, {...env,REPORTING_VPS:null}),503);
   assert.equal(await backup(fresh,{'sec-gpc':'1'}),204);
   assert.equal(edge.prepare("SELECT 1 FROM sqlite_schema WHERE name='vps_event_outbox'").get(),undefined);
-  for(const id of [lost,fresh,...Array.from({length:16},()=>randomUUID())]){
+  // The extended drill fills the actual admission budget across five
+  // synthetic clients. Each stays below the normal per-client threshold.
+  const volume=process.env.CC_TEST_FULL_OUTAGE==='1'?1000:18;
+  let index=0;
+  for(const id of [lost,fresh,...Array.from({length:volume-2},()=>randomUUID())]){
+    headers['cf-connecting-ip']='192.0.2.'+(20+Math.floor(index++/200));
     assert.equal(await backup(id),202);
   }
   const queued=()=>edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n;
-  assert.equal(queued(),18);
+  assert.equal(queued(),volume);
   const ciphertext=edge.prepare('SELECT sealed FROM vps_event_outbox LIMIT 1').get().sealed;
   assert.ok(!Buffer.from(ciphertext).includes('pageview'));
   assert.equal(store.total(),1);
   assert.equal(edge.prepare('SELECT count(*) n FROM counts').get().n,0);
   assert.equal(await drainVps(env),false);
-  assert.equal(queued(),18);
-  edge.exec('UPDATE vps_outage_days SET admissions=1000');
+  assert.equal(queued(),volume);
+  assert.equal(edge.prepare('SELECT admissions FROM vps_outage_days').get().admissions,volume);
+  if(volume<1000)edge.exec('UPDATE vps_outage_days SET admissions=1000');
   assert.equal(await backup(randomUUID()),503);
-  assert.equal(queued(),18);
+  assert.equal(queued(),volume);
   t.mock.timers.tick(60000);
   live=loseAck=true;
   await assert.rejects(drainVps(env,true),/lost batch/);
-  assert.equal(queued(),18);
+  assert.equal(queued(),volume);
   loseAck=false;
   badAck=true;
   await assert.rejects(drainVps(env,true),/Incomplete replay/);
-  assert.equal(queued(),18);
+  assert.equal(queued(),volume);
   badAck=false;
+  for(let left=volume;left>64;left-=64){
+    await assert.rejects(worker.scheduled({cron:'*/15 * * * *'},env),/still pending/);
+    assert.equal(queued(),left-64);
+    t.mock.timers.tick(900000);
+  }
   await worker.scheduled({cron:'*/15 * * * *'},env);
   assert.equal(queued(),0);
-  assert.equal(batches,4);
-  assert.equal(store.total(),18);
+  assert.equal(batches,2+Math.ceil(volume/16));
+  assert.equal(store.total(),volume);
   assert.equal(store.pending(),0);
-  assert.equal(store.state().applied,18);
-  assert.equal(store.db.prepare('SELECT count(*) n FROM _cc_receipts').get().n,18);
-  assert.equal(store.db.prepare('SELECT sum(views) n FROM _cc_pulse WHERE second=?').get(start/1000).n,18);
+  assert.equal(store.state().applied,volume);
+  assert.equal(store.db.prepare('SELECT count(*) n FROM _cc_receipts').get().n,volume);
+  assert.equal(store.db.prepare('SELECT sum(views) n FROM _cc_pulse WHERE second=?').get(start/1000).n,volume);
   assert.equal((await direct(fresh)).status,204);
   assert.equal(await backup(lost),204);
-  assert.equal(store.total(),18);
+  assert.equal(store.total(),volume);
   assert.equal(queued(),0);
   const restart=new Store(store.backup(),secret);
-  try{assert.equal(restart.total(),18);assert.equal(restart.ready(),true);}finally{restart.close();}
+  try{assert.equal(restart.total(),volume);assert.equal(restart.ready(),true);}finally{restart.close();}
 });
 
 test('only the verified owner can fetch the aggregate VPS overview, including while the host is down',async t=>{
