@@ -42,3 +42,12 @@ test('do not label missing route samples as a measured zero', () => {
     assert.equal(routeModel(data,'1h'),null);
   }
 });
+
+test('optional older route evidence exposes approved labels only',()=>{
+  const legacy=[{kind:'preflight',format:'content-type',calls:12,sgSource:7,singapore:10}];
+  const sample={...routes,rows:[event],legacy};
+  assert.equal(routeModel(sample,'1h').legacy[0].label,'OPTIONS · content type');
+  for(const bad of [{kind:'user content'},{format:'user header'},{calls:2}]){
+    assert.equal(routeModel({...sample,legacy:[{...legacy[0],...bad}]},'1h').legacy,undefined);
+  }
+});

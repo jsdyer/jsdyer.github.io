@@ -100,5 +100,11 @@ export function checkedWorkerWindow(value){
   const [a,b]=rows;
   for(let i=2;i<8;i++)if(a[i]!==null&&b[i]!==null)valid(safe(a[i]-b[i]));
   if(a[3]!==null&&b[3]!==null)valid(safe((a[2]-a[3])-(b[2]-b[3])));
-  return {version:1,rows};
+  if(!Object.hasOwn(value,'legacy'))return {version:1,rows};
+  const {start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}=value.legacy;
+  valid(start===1246&&end===1262);
+  for(const [group,portion] of [[post,postSin],[post,postSG],[post,views],[options,optionsSin],[options,optionsSG]]){
+    valid(open(group)&&open(portion)&&safe(group-portion));
+  }
+  return {version:1,rows,legacy:{start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}};
 }

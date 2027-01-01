@@ -43,6 +43,29 @@ test('record only route aggregates on SQLite, no D1 request writes, gate private
     batch:async([schema,insert])=>{schema.run();insert();}}});
   assert.equal(JSON.parse(edge.prepare('SELECT sample FROM worker_route_status').get().sample).rows.length,4);
 });
+test('older endpoint preflight caching and finite type buckets leave the emergency endpoint alone',async t=>{
+  const db=new DatabaseSync(':memory:');t.after(()=>db.close());
+  const jobs=[],ctx={waitUntil:p=>jobs.push(p)};
+  t.mock.method(globalThis,'fetch',async (_,request)=>{
+    const {items}=JSON.parse(request.body);
+    assert.doesNotMatch(request.body,/sensitive|private-value/);
+    return Response.json({results:items.map(([sql,args])=>({results:db.prepare(sql).all(...args)}))});
+  });
+  for(const path of ['/event','/event-backup','/admin/vps']){
+    const req=new Request('https://worker.invalid'+path,{method:'OPTIONS',
+      headers:{Origin:'https://coolcode.ca','Access-Control-Request-Headers':'sensitive, private-value'}});
+    req.cf={colo:'SIN',country:'SG'};
+    const res=await worker.fetch(req,env,ctx);
+    assert.equal(res.headers.get('Access-Control-Max-Age'),path==='/event'?'7200':'600');
+  }
+  const req=new Request('https://worker.invalid/event',{method:'POST',headers:{Origin:'https://coolcode.ca',
+    'Content-Type':'text/plain'},body:JSON.stringify({type:'missing'})});
+  req.cf={colo:'LHR',country:'GB'};
+  assert.equal((await worker.fetch(req,env,ctx)).status,204);
+  await Promise.all(jobs);
+  const sample=await routeSample(env,'1h');
+  assert.deepEqual(sample.legacy.map(r=>[r.kind,r.format,r.calls]).sort(),[['missing','plain',1],['preflight','other-header',1]]);
+});
 test('failed diagnostics cannot turn an accepted response into a retry storm',async t=>{
   const jobs=[],ctx={waitUntil:p=>jobs.push(p)};
   const calls=t.mock.method(globalThis,'fetch',async()=>{throw Error('offline');});

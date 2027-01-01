@@ -2085,7 +2085,10 @@ async function handle(request,env,ctx) {
     ctx?.waitUntil?.(retry.then(()=>{},()=>{}));
     return retry;
   }
-  if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
+  if(!isReport && env.REPORTING_VPS){
+    olderKinds.set(request,input?.type);
+    return vpsEvent(request,env,input);
+  }
   return storeEvent(request,env,ctx,input,isReport);
 }
 
@@ -2257,7 +2260,9 @@ async function serveVisitor(request,env,ctx) {
         headers['Access-Control-Allow-Headers']='Authorization, Content-Type, X-CoolCode-Session';
         headers['Access-Control-Allow-Methods']='GET, POST, PATCH, DELETE, OPTIONS';
       }
-      headers['Access-Control-Max-Age']='600';
+      // Older clients can reuse a successful preflight. Every POST still
+      // goes through the same origin, schema and rate checks.
+      headers['Access-Control-Max-Age']=lookupPath==='/event'?'7200':'600';
       headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
     }
     let result;

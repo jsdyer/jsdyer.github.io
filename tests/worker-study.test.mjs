@@ -42,3 +42,11 @@ test('the collector only asks for closed days, throttles attempts and updates on
   for(const t of ['00:59','01:00','01:15'])await archiveWorkerStudy(env,storage,Date.parse('2027-01-02T'+t+'Z'));
   assert.equal(writes,1);
 });
+test('the optional route sample releases fixed numeric fields only and enforces small complements',()=>{
+  const legacy={start:1246,end:1262,post:60,options:55,postSin:21,optionsSin:23,postSG:21,optionsSG:26,views:28};
+  const panel={...windows,legacy};
+  assert.deepEqual(checkedWorkerWindow({...windows,legacy:{...legacy,secret:'redact'}}),panel);
+  for(const bad of [{start:1},{views:2},{optionsSG:52},{optionsSin:65}]){
+    assert.throws(()=>checkedWorkerWindow({...panel,legacy:{...legacy,...bad}}));
+  }
+});

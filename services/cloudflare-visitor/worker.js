@@ -6706,8 +6706,12 @@ function meterRoute(request,env,ctx,started,status){
     Number(meterRepeats.has(request)),Number(meterPages.has(request))];
   // Never retry diagnostics, wait on them in the response path, or feed them
   // to the emergency event queue. Back off locally if the VPS stops answering.
+  const items=[[routeSchema,[]],[routeIncrement,args]];
+  if(route==='/event'&&status===204&&(method==='POST'||method==='OPTIONS')){
+    items.push([olderSchema,[]],olderShape(request,args[0],args[4],args[5]));
+  }
   routeBusy++;
-  ctx.waitUntil(vpsCall(env,{op:'batch',items:[[routeSchema,[]],[routeIncrement,args]]},2200)
+  ctx.waitUntil(vpsCall(env,{op:'batch',items},2200)
     .catch(()=>{routeRetryAfter=Date.now()+60000;}).finally(()=>{routeBusy--;}));
 }
 async function routeSample(env,range,now=Date.now()){
@@ -6716,9 +6720,12 @@ async function routeSample(env,range,now=Date.now()){
     [`SELECT route,method,status,SUM(calls) AS calls,SUM(singapore) AS singapore,SUM(sgSource) AS sgSource,
       SUM(siteOrigin) AS siteOrigin,SUM(repeats) AS repeats,SUM(pageviews) AS pageviews,MIN(minute) AS firstMinute
       FROM worker_route_minutes WHERE minute>=? AND minute<? GROUP BY route,method,status ORDER BY calls DESC LIMIT 512`,
+    [start/60000,end/60000]],[olderSchema,[]],
+    [`SELECT kind,format,SUM(calls) AS calls,SUM(singapore) AS singapore,SUM(sgSource) AS sgSource
+      FROM worker_legacy_minutes WHERE minute>=? AND minute<? GROUP BY kind,format ORDER BY calls DESC`,
     [start/60000,end/60000]]]});
   const rows=results[1].results;
-  return {version:1,start,end,first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
+  return {version:1,start,end,legacy:results[3].results,first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
     rows:rows.map(({firstMinute,...rest})=>rest)};
 }
 // One rolling owner-only summary on the existing quarter-hour schedule.
@@ -6729,6 +6736,25 @@ async function saveRouteSample(env){
   await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS worker_route_status(id INTEGER PRIMARY KEY,sample TEXT)'),
     env.DB.prepare('INSERT INTO worker_route_status VALUES(1,?) ON CONFLICT(id) DO UPDATE SET sample=excluded.sample')
       .bind(JSON.stringify(data))]);
+}
+
+// Characterize the older endpoint without keeping headers or event bodies.
+// An OPTIONS call can be created directly. It need not have a matching POST.
+const olderKinds=new WeakMap();
+const olderSchema=`CREATE TABLE IF NOT EXISTS worker_legacy_minutes(
+  minute INTEGER,kind TEXT,format TEXT,calls INTEGER,singapore INTEGER,sgSource INTEGER,
+  PRIMARY KEY(minute,kind,format)) WITHOUT ROWID`;
+function olderShape(request,minute,singapore,source){
+  const preflight=request.method==='OPTIONS';
+  const names=request.headers.get('Access-Control-Request-Headers')?.trim().toLowerCase();
+  const format=preflight?(!names?'none':names==='content-type'?'content-type':'other-header'):
+    ({'text/plain':'plain','application/json':'json'}[(request.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()]);
+  const kind=preflight?'preflight':olderKinds.get(request);
+  const tag=['pageview','tool-activity','tool-action','engaged','impression','click','suggestion',
+    'old-web','missing','browser-error'].includes(kind)?kind:(preflight?'preflight':'other');
+  return [`INSERT INTO worker_legacy_minutes VALUES(?,?,?,1,?,?) ON CONFLICT(minute,kind,format)
+    DO UPDATE SET calls=calls+1,singapore=singapore+excluded.singapore,sgSource=sgSource+excluded.sgSource`,
+    [minute,tag,format==='json'||format==='plain'||preflight?format:'other',singapore,source]];
 }
 
 // This path has no free-text fields. Keep the validators aligned with
@@ -8285,7 +8311,10 @@ async function handle(request,env,ctx) {
     ctx?.waitUntil?.(retry.then(()=>{},()=>{}));
     return retry;
   }
-  if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
+  if(!isReport && env.REPORTING_VPS){
+    olderKinds.set(request,input?.type);
+    return vpsEvent(request,env,input);
+  }
   return storeEvent(request,env,ctx,input,isReport);
 }
 
@@ -8457,7 +8486,9 @@ async function serveVisitor(request,env,ctx) {
         headers['Access-Control-Allow-Headers']='Authorization, Content-Type, X-CoolCode-Session';
         headers['Access-Control-Allow-Methods']='GET, POST, PATCH, DELETE, OPTIONS';
       }
-      headers['Access-Control-Max-Age']='600';
+      // Older clients can reuse a successful preflight. Every POST still
+      // goes through the same origin, schema and rate checks.
+      headers['Access-Control-Max-Age']=lookupPath==='/event'?'7200':'600';
       headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
     }
     let result;

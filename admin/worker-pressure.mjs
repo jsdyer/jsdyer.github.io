@@ -97,7 +97,26 @@ export function routeModel(data,range) {
     if (row.status >= 400) errors += row.calls;
   }
   if (!count(calls)) return null;
-  return {rows:[...data.rows].sort((a,b)=>b.calls-a.calls), calls, options, errors};
+  const legacy = olderCalls(data.legacy);
+  return {rows:[...data.rows].sort((a,b)=>b.calls-a.calls), calls, options, errors,...(legacy.length?{legacy}:{})};
+}
+
+const formats = new Map([['plain','plain text'],['json','JSON'],['other','other format'],
+  ['content-type','content type'],['other-header','additional headers'],['none','no header list']]);
+const kinds = new Map([['pageview','Pageview'],['tool-activity','Tool activity'],['tool-action','First action'],
+  ['engaged','Engagement'],['impression','Impression'],['click','Click'],['suggestion','Suggestion'],
+  ['old-web','Old Web'],['missing','Old missing page report'],['browser-error','Browser error'],
+  ['other','Other report'],['preflight','OPTIONS']]);
+function olderCalls(rows) {
+  if (!Array.isArray(rows) || rows.length>64) return [];
+  const out=[];
+  for (const row of rows) {
+    if (!row || !kinds.has(row.kind) || !formats.has(row.format) || !count(row.calls) || !row.calls ||
+        !count(row.singapore) || row.singapore>row.calls || !count(row.sgSource) || row.sgSource>row.calls) return [];
+    out.push({label:kinds.get(row.kind)+' · '+formats.get(row.format),
+      calls:row.calls,singapore:row.singapore,sgSource:row.sgSource});
+  }
+  return out;
 }
 
 function selector(title,options) {
@@ -165,6 +184,25 @@ export function routePanel(session,privateRequest) {
     }
     body.append(el('small','OPTIONS can be a browser permission check. A single report can trigger multiple calls.' +
       (report.rows.length === 512 ? ' Limited to the busiest 512 groups.' : '')));
+    if (report.legacy?.length) {
+      const info=el('details');
+      info.append(el('summary','What reached the older /event address?'),
+        el('p','These samples started later. Each row counts HTTP 204 responses. An OPTIONS request can arrive without a report. The old address has no browser delivery ID to prove a replay.'));
+      const rows=el('table');
+      const head=rows.createTHead().insertRow();
+      for (const title of ['Report or check','Calls','SIN','SG']) {
+        const th=el('th',title);
+        th.scope='col';head.append(th);
+      }
+      const group=rows.createTBody();
+      for (const item of report.legacy) {
+        const tr=group.insertRow(),th=el('th',item.label);
+        th.scope='row';tr.append(th);
+        for (const value of [item.calls,item.singapore,item.sgSource]) tr.insertCell().textContent=n(value);
+      }
+      info.append(rows,el('small','SIN is the processing location. SG is the network country. A call can appear in both columns.'));
+      body.append(info);
+    }
   }
   async function load() {
     const ticket = ++serial;
