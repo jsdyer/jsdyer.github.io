@@ -87,6 +87,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_CONNECT(self):
+        # This loopback server never forwards traffic to the public internet.
+        self.send_error(403)
+
 
 def main():
     # Leave a useful stack in CI if a browser operation stops making progress.
@@ -102,7 +106,11 @@ def main():
     screenshots.mkdir(exist_ok=True)
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            # Local catalogue checks open many homepages. Their unmocked poll
+            # reads would hit the live VPS and fall back to a rejected Worker
+            # call per page. Keep all contexts local, including popup windows.
+            # Playwright fixtures still intercept the specific API contracts.
+            browser = p.chromium.launch(proxy={"server": url, "bypass": "127.0.0.1,localhost"})
             from finder_canada_browser import check as check_canadian_examples
             check_canadian_examples(browser, ROOT / "dist")
             plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
