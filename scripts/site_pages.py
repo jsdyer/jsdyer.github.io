@@ -7,7 +7,7 @@ import re
 SECTIONS = {
     "": "Homepages", "v1": "Homepages", "field-notes": "Field Notes",
     "facts": "Facts", "ask": "Questions", "topics": "Topics",
-    "connections": "Connections", "about": "About", "directory": "Directory", "explore": "Explore CoolCode",
+    "lessons": "About", "connections": "Connections", "about": "About", "directory": "Directory", "explore": "Explore CoolCode",
     "places": "Connections", "sources": "Datasets",
     "datasets": "Datasets", "results": "Results", "feed": "Feed", "updates": "Updates", "news": "Site News",
 }

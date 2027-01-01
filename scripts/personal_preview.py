@@ -17,7 +17,8 @@ def link(label, url):
 def note(item):
     day = date.fromisoformat(item["date"])
     links = " · ".join(link(*pair) for pair in item["links"])
-    return f'''<article><time datetime="{day}">{day.strftime("%B")} {day.day}, {day.year}</time>
+    anchor = f' id="{escape(item["anchor"])}"' if item.get("anchor") else ""
+    return f'''<article{anchor}><time datetime="{day}">{day.strftime("%B")} {day.day}, {day.year}</time>
       <h2>{escape(item["heading"])}</h2><p>{escape(item["body"])}</p><p>{links}</p></article>'''
 
 
@@ -57,7 +58,8 @@ def build(root, preview, catalogue, save_versioned):
     bench = f'''<section class="bench-card" id="workbench-notes" data-no-print>
       <div><h2><a href="/workbench/">From the workbench</a></h2>
       <time datetime="{notes[0]['date']}">{latest.strftime("%B")} {latest.day}, {latest.year}</time>
-      <p>{escape(notes[0]["heading"])} {teaser} {link("Read the notebook →", "/workbench/")}</p></div>
+      <p>{escape(notes[0]["heading"])} {teaser} {link("Read the notebook →", "/workbench/")}</p>
+      <p>{link("Things we learned →", "/lessons/")} Robot visits, blocked downloads and the forecast for December 32.</p></div>
       <div><h2><a href="/thanks/">A little help along the way</a></h2>
       <p>The people, public collections and software behind CoolCode. {link("Thank you →", "/thanks/")}</p></div>
     </section>'''

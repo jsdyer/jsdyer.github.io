@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Things we learned · CoolCode.ca</title>
+  <meta name="description" content="A searchable notebook of surprises from building CoolCode.ca. Explore robot visits, blocked downloads, impossible dates and the fixes worth remembering.">
+  <meta property="article:modified_time" content="{{DATE}}">
+  <link rel="canonical" href="https://coolcode.ca/lessons/">
+  <link rel="alternate" type="application/rss+xml" title="Things we learned" href="/lessons/feed.xml">
+  <link rel="icon" href="/assets/lessons-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/lessons.css">
+  <script defer src="/assets/lessons.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reading">Skip to the lessons</a>
+  <main class="notebook">
+    <header class="cover">
+      <div class="kicker"><a href="/">CoolCode.ca</a> <span>/</span> Project notebook</div>
+      <h1>Things we <em>learned</em></h1>
+      <p>Robot visits, blocked downloads and a forecast for December 32. Here’s what surprised us while building CoolCode and what we’d check next time.</p>
+      <div class="credit">By Jeffrey Dyer <span>·</span> Updated <time datetime="{{DATE}}">{{HUMAN_DATE}}</time></div>
+      <img src="/assets/lessons-cover.svg" width="352" height="214" alt="">
+    </header>
+    <div class="controls" hidden>
+      <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg>
+        <input type="search" autocomplete="off" aria-label="Search lessons" placeholder="Search lessons, e.g. 403" maxlength="150"></div>
+      <div class="filters" role="group" aria-label="Filter lessons by topic">{{FILTERS}}</div>
+    </div>
+    <div class="shelf">
+      <nav class="catalog" aria-label="Lesson index">
+        <div class="list-top"><span role="status" id="result-count">{{COUNT}} lessons</span><button type="button" hidden id="reset-list">Clear filters</button></div>
+        <button class="picker" hidden type="button" aria-expanded="false" aria-controls="lesson-list">Browse lessons</button>
+        <ol id="lesson-list">{{INDEX}}</ol>
+      </nav>
+      <div id="reading" tabindex="-1">
+        <div class="empty" hidden>
+          <h2>No matching lessons</h2>
+          <p>Try a shorter search, a tool name or another topic.</p>
+          <button type="button" id="restore">Show all lessons</button>
+        </div>
+        {{LESSONS}}
+        <div class="turn" hidden>
+          <button type="button" id="back">← Previous</button>
+          <button type="button" id="copy">Copy link</button>
+          <button type="button" id="next">Next lesson →</button>
+          <span role="status" id="copied"></span>
+          <input hidden id="permalink" aria-label="Link to this lesson" readonly>
+        </div>
+      </div>
+    </div>
+    <footer><p>I add a lesson when I can show what happened and what’s worth trying again. The figures describe the dates shown. Found something I missed? <a href="/report/">Let me know</a>.</p>
+      <nav aria-label="More about CoolCode"><a href="/lessons/feed.xml">RSS feed</a><a href="/field-notes/">Field Notes</a><a href="/about/">About CoolCode</a><a href="/">Home</a></nav>
+    </footer>
+  </main>
+</body>
+</html>

@@ -113,6 +113,8 @@ def main():
             browser = p.chromium.launch(proxy={"server": url, "bypass": "127.0.0.1,localhost"})
             from finder_canada_browser import check as check_canadian_examples
             check_canadian_examples(browser, ROOT / "dist")
+            from lessons_browser import check as check_lessons
+            check_lessons(browser, ROOT / "dist")
             plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
             plain.goto(url + "/rackrecipes/")
             plain.wait_for_url(url + "/rack-recipes/")

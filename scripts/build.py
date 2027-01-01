@@ -18,6 +18,7 @@ from catalogue_api import write_catalogue_api
 from community_directory import write_community_directory
 from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
+import lessons
 from news_preview import latest_notes, newest_timestamp
 from tool_layout import write_layout, write_finder
 from site_pages import write_site_pages
@@ -822,11 +823,11 @@ def write_search_files(stage, tools, gallery=None):
         modified = newest_timestamp(stage / "news/feed.xml")
         if modified:
             modification_dates["/news/"] = modified
-    for folder in ("field-notes", "topics", "facts", "connections", "directory"):
+    for folder in ("field-notes", "topics", "facts", "connections", "directory", "lessons"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
             routes.add(route)
-            if folder == "field-notes":
+            if folder in ("field-notes", "lessons"):
                 head = FieldNoteHead()
                 head.feed(article.read_text(encoding="utf-8").partition("</head>")[0])
                 if head.lastmod:
@@ -971,6 +972,7 @@ def build(root=ROOT):
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")
         write_community_directory(stage, root)
         write_fact_pages(stage, root)
+        lessons.build(stage, root)
         home_sections = write_home_preview(stage, root, categories, tools)
         connections.write_connections(stage, root, tools)
         write_topics(stage, tools, root)

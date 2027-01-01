@@ -1,0 +1,182 @@
+[
+  {
+    "id": "december-32", "topic": "Data surprises", "tool": "Buoy Bench", "when": "Nov–Dec 2026", "updated": "2027-01-01",
+    "title": "The forecast for December 32",
+    "figures": [["Dec 31, 8 pm", "Halifax time · AST"], ["Dec 32, 00:00", "UTC in the file"], ["Jan 1, 00:00", "UTC from the offset"]],
+    "story": "The Halifax Harbour forecast gave us two clocks. The local one said 8 pm on New Year’s Eve. Four hours ahead, the UTC clock had reached midnight, but the calendar had kept counting. One impossible date stopped the whole refresh, including the buoy readings.",
+    "change": "Five files we’d saved a month earlier said November 31. In December, 92 of 332 files we checked had the problem. Buoy Bench now saves the original XML at month end when it catches an invalid date. It can recover the time from a valid local timestamp and its explicit offset. If neither works, it keeps the previous forecast with its old date and lets the observations through.",
+    "check": "Test midnight at the end of a short month, a leap February and a year. Keep the bad input so you can replay the failure.",
+    "links": [["Read the two timestamps", "/datadrawer/oddities/#forecast"], ["November XML archive", "/buoybench/#month-end?month=2026-11"], ["December XML archive", "/buoybench/#month-end?month=2026-12"]],
+    "keywords": "weather ECCC timezone invalid dates rollover"
+  },
+  {
+    "id": "counting-visits", "topic": "Robot visits", "tool": "Robot Watch", "when": "25 Dec 2026", "updated": "2027-01-01",
+    "title": "Did 386,053 people visit on Christmas?",
+    "figures": [["386,053", "HTTP requests"], ["1,371", "Browser views"], ["85", "Eligible opens"]],
+    "story": "On Christmas Day, 332,834 requests carried names associated with automation. One program can ask for thousands of pages. Even a single reader can request a page, its images and a dozen supporting files.",
+    "change": "We show Cloudflare’s sampled HTTP estimates separately from browser views and the public counter. These figures cover part of the day and the counters started at slightly different times. The 85 opens were eligible before further checks. Subtracting one column from another won’t give a headcount.",
+    "check": "Before explaining a spike, write down what each counter measures, when it started and which visits it excludes.",
+    "links": [["Replay the Christmas crawl", "/robotwatch/#christmas-crawl"], ["How CoolCode counts", "/about/#counting"]],
+    "keywords": "bots analytics pageviews crawlers traffic requests"
+  },
+  {
+    "id": "two-requests", "topic": "Getting data", "tool": "Library of Congress", "when": "30 Nov 2026", "updated": "2027-01-01",
+    "title": "It worked on my computer. Why the 403?",
+    "figures": [["Results", "Search from my computer"], ["403", "Same search from a Cloudflare Worker"]],
+    "story": "I was looking for Halifax in old newspapers. The Library of Congress returned results to my computer but refused the same search from a Cloudflare Worker. Testing only from home would have made the problem invisible.",
+    "change": "I sent the Library both examples. On November 30 their team told me they’d changed an access rule. Cloudflare was making the request in this case. The error code alone couldn’t tell us which system made the decision.",
+    "check": "Run the same small example from the place where the job normally runs. Give the publisher both results, the times and the public URL, with any private details removed.",
+    "links": [["Read the workbench entry", "/workbench/#newspaper-search"], ["People who helped", "/thanks/#library-of-congress"]],
+    "keywords": "forbidden blocking cloudflare workers API newspapers"
+  },
+  {
+    "id": "permit-dates", "topic": "Data surprises", "tool": "Data Drawer", "when": "1 Jan 2027", "updated": "2027-01-01",
+    "title": "The 191 permits that switched back",
+    "figures": [["53,164", "Matched permit numbers"], ["435", "Issue dates changed"], ["191", "Back to November’s date"]],
+    "story": "Vancouver’s March 2017 total went from 609 permits to 608. In December we’d saved totals, so we couldn’t name a missing permit. A student team’s November copy gave us something better to compare against a fresh City file. We found 433 different dates.",
+    "change": "We saved the individual records. Comparing two City downloads on January 1 revealed 435 changes, a different comparison. Of those, 191 returned to the date in the November copy. BU468027 went from June 7 to January 11 and back to June 7, all in 2017. Its notes describe two construction stages. We still don’t know how the City chose the dates.",
+    "check": "Save stable IDs alongside totals. Compare added, absent and edited records separately, then check whether yesterday’s changes stuck.",
+    "links": [["Follow one permit", "/datadrawer/oddities/#vancouver"], ["Inspect the 435 changes", "/datadrawer/oddities/scan/?reason=permit_date&pair=1"]],
+    "keywords": "CSV building permits issue date revisions Vancouver"
+  },
+  {
+    "id": "missing-folder", "topic": "Robot visits", "tool": "Salmon Lines", "when": "30 Dec 2026", "updated": "2027-01-01",
+    "title": "A missing folder behind 1,814 dead ends",
+    "figures": [["1,814", "Record IDs with a 404"], ["954", "Also seen at a working address"]],
+    "story": "Requests carrying the ShapBot name kept asking for Salmon Lines records. The IDs looked familiar. The addresses were missing a whole piece of the path, /series/.",
+    "change": "We froze a copy of the sitemap and matched the IDs. For 954, we also saw a successful or unchanged response at the listed address under the same name that day. Robot Watch uses an example link to show how a redirect could change where that link points. The logs can’t tell us who built the shorter links, which request came first or whether one client made both.",
+    "check": "Group broken links by the part that stayed the same. Test any proposed repair against a saved list of real destinations before redirecting traffic.",
+    "links": [["Try the redirect simulation", "/robotwatch/cases/2026-12-30-http-shapbot/"]],
+    "keywords": "404 crawler bot path HTTP URLs sitemap"
+  },
+  {
+    "id": "one-crossing", "topic": "Reliability", "tool": "Border Pulse", "when": "24 Nov 2026", "updated": "2027-01-01",
+    "title": "One missing crossing hid three good reports",
+    "figures": [["4", "Crossings expected"], ["3", "Wait reports available"], ["1", "Wait unknown"]],
+    "story": "Aldergrove disappeared from the national border wait feed. Our check required all four crossings. That one gap caused Border Pulse to discard three perfectly usable reports.",
+    "change": "The collector now checks that it received a valid national feed, then handles each crossing separately. It keeps the other reports and the historical record. Aldergrove gets an explicit gap. A driver can tell the difference between no reported delay and no report.",
+    "check": "Remove one record from a test feed. Then try an empty response. A missing item and a failed download need different handling.",
+    "links": [["Explore Border Pulse", "/borderpulse/"], ["Read the repair log", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/collector-repairs-2026-11-24.md"]],
+    "keywords": "CBSA missing data null zero partial failure"
+  },
+  {
+    "id": "cat-search", "topic": "Design", "tool": "Archive Shelf", "when": "19 Nov 2026", "updated": "2027-01-01",
+    "title": "66 matches for “cat” and no cats",
+    "figures": [["66 pages", "With catalogue labels"], ["0 pages", "With labels excluded"]],
+    "story": "Searching nine early issues on Archive Shelf for “cat” looked promising. Every matching page contained the same little abbreviation printed on government publications. “Cat. no.” was short for catalogue number.",
+    "change": "We added a switch to leave catalogue labels out of the search. On that November collection of 75 pages, every match vanished. Someone looking up a catalogue number can still include those labels. The collection has grown since this test.",
+    "check": "Try a short, ordinary word. Read the matching lines before celebrating the result count. A page header can drown out the text people came for.",
+    "links": [["Try Archive Shelf", "/archive-shelf/"], ["Read the Field Note", "/field-notes/reading-the-tools/"]],
+    "keywords": "filter boilerplate false positives catalog search"
+  },
+  {
+    "id": "database-budget", "topic": "Reliability", "tool": "Site reporting", "when": "31 Dec 2026", "updated": "2027-01-01",
+    "title": "Which counter nearly filled the database budget?",
+    "figures": [["4,937,895", "Rows read across four databases"], ["98,513", "Rows written out of 100,000"]],
+    "story": "On December 31, four Cloudflare D1 databases together came close to both daily allowances. Splitting the bill by database made the choice clear. Reporting alone accounted for 4,932,099 reads and 97,781 writes.",
+    "change": "We moved routine reporting to SQLite on our own server behind Cloudflare. A browser can retry through a Worker after delivery failures, keeping the original event ID so one visit doesn’t count twice. The figures above are the baseline before the move. They measure database work, and don’t establish an outage or the savings.",
+    "check": "Break usage down by service before changing anything. Compare complete days with the same reset time and check for duplicate events on retries.",
+    "links": [["See the usage breakdown", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/capacity-audit.md#what-consumed-the-budget"], ["Trace a report", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/architecture.md#reporting-and-the-public-site"]],
+    "keywords": "cloudflare D1 quotas limits VPS analytics workers"
+  },
+  {
+    "id": "health-check", "topic": "Getting data", "tool": "Site monitoring", "when": "Jan 2027", "updated": "2027-01-01",
+    "title": "The health check got stopped at the door",
+    "figures": [["403", "What the monitor saw"], ["Unknown", "Whether the service was healthy"]],
+    "story": "Our reporting check went through Cloudflare on its way to our own server. Cloudflare’s Browser Integrity Check took issue with the default identity our Python client sent. A refusal at that point told us very little about the service behind it.",
+    "change": "We kept the protection enabled. The monitoring requests now identify the CoolCode checker, and the check reports which step failed and what response it got. This time we could identify the filter because we controlled that end of the request.",
+    "check": "Trace the request one step at a time. Check whether the application even saw it before restarting a healthy service.",
+    "links": [["Read the monitoring notes", "https://github.com/jsdyer/jsdyer.github.io/blob/55cde11d5379f7f56fa1dc5a05c900287437d946/services/reporting-vps/README.md#updating-the-checks-on-an-existing-receiver"]],
+    "keywords": "Cloudflare blocked monitor user agent proxy forbidden"
+  },
+  {
+    "id": "honey", "topic": "Data surprises", "tool": "Data Drawer", "when": "8–15 Dec 2026", "updated": "2027-01-01",
+    "title": "Quebec’s honey estimate fell $5.54 million in a week",
+    "figures": [["$21.151M", "Quebec estimate · Dec 8"], ["$15.611M", "Quebec estimate · Dec 15"]],
+    "story": "Both Statistics Canada releases valued the very same 2025 Quebec honey harvest. Even the estimated weight changed, from 4,495,000 to 4,003,000 pounds. A chart showing only the newest file would lose the earlier estimate entirely.",
+    "change": "Data Drawer puts the two releases side by side. The national value fell by $3.34 million, less than Quebec alone. Alberta’s estimate rose by $2.593 million, offsetting part of the drop. Those changes describe revisions to the estimates for one year.",
+    "check": "Keep the harvest year and the date you saw the estimate in separate fields. Check the components as well as the total.",
+    "links": [["Compare the estimates", "/datadrawer/oddities/#honey"], ["Inspect the value history", "/datadrawer/revisions/?drawer=honey&period=2025-01&id=v47893&earlier=0&later=1"]],
+    "keywords": "StatCan statistics Canada money revision vintage baseline"
+  },
+  {
+    "id": "census-recovery", "topic": "Getting data", "tool": "Census Lens", "when": "24 Nov 2026", "updated": "2027-01-01",
+    "title": "The site was back. Was the download fixed?",
+    "figures": [["15", "Archives recovered"], ["5,335", "Geographies validated"], ["HTTP 403", "GitHub download response"]],
+    "story": "Statistics Canada downloads failed from both Linux and macOS jobs on GitHub. Repeating the job on a different operating system still left us on the same hosting network.",
+    "change": "We recovered all 15 public archives from a separate network, checked the contents and published the snapshot with a record of how we got it. The website passed its checks while the automatic download still failed. The census years stayed 2016 and 2021.",
+    "check": "Track the last successful download separately from the last successful deployment. Retest the original route before closing the issue.",
+    "links": [["Read the recovery log", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/collector-repairs-2026-11-24.md"], ["Inspect the saved snapshot", "https://github.com/jsdyer/census-lens/commit/bc524c21fa7fb5a623ac7ab8f0404efc2e4e3c55"]],
+    "keywords": "retry fallback server GitHub Actions 403 forbidden backup blocked"
+  },
+  {
+    "id": "crawl-study", "topic": "Robot visits", "tool": "Crawl study", "when": "26 Dec 2026", "updated": "2027-01-01",
+    "title": "How did a robot find that page?",
+    "figures": [["24 of 24", "Link only"], ["0 of 24", "Sitemap only"], ["24 of 24", "Both routes"]],
+    "story": "We could see a request for a page, but how did the crawler learn its address? We published matching sets of reference cards. Some had ordinary links, some appeared only in a sitemap, and some had both.",
+    "change": "In a partial December 26 sample, requests labelled PerplexityBot reached all 24 link-only cards, all 24 listed both ways and none of the sitemap-only group. Requests labelled ShapBot on December 30 reached 16 sitemap-only cards. Different days and self-reported names make these clues, and a missing request in a sample can still turn up later.",
+    "check": "Vary one discovery route at a time. Link to the experiment overview when explaining it, or your own write-up could give away the hidden route.",
+    "links": [["See how the groups work", "/crawl-study/"], ["Compare crawler observations", "/robotwatch/#experiments"]],
+    "keywords": "robots links search engine experiment bots discovery"
+  },
+  {
+    "id": "moving-target", "topic": "Data surprises", "tool": "Service Promise", "when": "Dec 2026–Jan 2027", "updated": "2027-01-01",
+    "title": "The same 978 replies went from pass to fail",
+    "figures": [["90%", "Earlier target"], ["90.6%", "Result in both files"], ["95%", "Later target"]],
+    "story": "The Canadian Nuclear Safety Commission acknowledged 978 of 1,079 import and export licence applications within two business days in 2023–24. The federal inventory showed the target met in our December 17 copy and missed in the January 1 file.",
+    "change": "We compared the target alongside the counts. The threshold in the record changed. The same pattern showed up for 2024–25. The files don’t tell us whether someone corrected an entry or a policy changed. The clock stops when staff acknowledge the application. Approval is a separate step.",
+    "check": "Save the numerator, denominator, definition and target with each verdict. Recalculate the verdict under each rule.",
+    "links": [["See both reporting years", "/datadrawer/oddities/#standard"]],
+    "keywords": "CNSC threshold federal performance licence licensing standard"
+  },
+  {
+    "id": "ferry-html", "topic": "Design", "tool": "Alderney ferry", "when": "27 Nov 2026", "updated": "2027-01-01",
+    "title": "Can you catch a ferry without JavaScript?",
+    "figures": [["06:30", "First sailing in the test"], ["5,558", "Encoded bytes in two responses"]],
+    "story": "We switched JavaScript off and tried to find the first Alderney ferry. The browser could still show the date and the 06:30 sailing. It could follow archive photograph links, too. On the separate map page, the satellite switch didn’t work.",
+    "change": "Putting the essential answer in the HTML let us read the timetable even when none of the interactive features worked. The byte count came from that browser test. Loading time on a dial-up line would depend on more than the size of those two responses.",
+    "check": "Disable scripts and try the one thing a reader came to do. Make the answer and its date available before the extras load.",
+    "links": [["See the browser test", "/field-notes/reading-the-alderney-ferry-timetable/"]],
+    "keywords": "accessibility progressive enhancement performance slow dial-up HTML"
+  },
+  {
+    "id": "poll-cache", "topic": "Reliability", "tool": "Homepage poll", "when": "1 Jan 2027", "updated": "2027-01-01",
+    "title": "120 readers can share one lookup",
+    "figures": [["120", "Simultaneous test reads"], ["1", "Call to the Worker"], ["5 min", "Refresh interval"]],
+    "story": "A poll can show the same public result to everyone. If a hundred readers arrive just as that result expires, a simple time limit can still let a hundred identical requests through.",
+    "change": "The server shares a refresh that’s already in progress. In a local test, 120 simultaneous reads made a single call to the Worker. A later read refreshed the result after five minutes. Submitting a vote stays separate. Real traffic savings still need measuring.",
+    "check": "Test a burst right when the saved result expires. Count outgoing requests and make sure each vote still travels independently.",
+    "links": [["Read the test", "https://github.com/jsdyer/jsdyer.github.io/blob/main/services/reporting-vps/poll.test.mjs#L17-L45"], ["See how the poll works", "https://github.com/jsdyer/jsdyer.github.io/blob/main/services/reporting-vps/OPERATIONS.md#homepage-poll"]],
+    "keywords": "caching stampede concurrent cloudflare workers requests"
+  },
+  {
+    "id": "maps", "topic": "Design", "tool": "Contaminated Places", "when": "24 Nov 2026", "updated": "2027-01-01",
+    "title": "The 924 records outside the map",
+    "figures": [["24,433", "Federal records"], ["23,509", "Mapped records"], ["924", "Outside the map"]],
+    "story": "It’s tempting to pan around a map and call that the whole inventory. In one November release, subtracting the mapped records from the federal total left 924 records you couldn’t inspect by clicking a pin.",
+    "change": "The tool also offered a search and a CSV of the full results. They give readers a way to inspect the inventory beyond what’s visible on the map. The gap alone doesn’t explain why any particular record was left off.",
+    "check": "Count the records going into the map and coming out of it. Show both totals and give readers another way to get to the rest.",
+    "links": [["See the release counts", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/integration-2026-11-24.md#implemented-releases"]],
+    "keywords": "coordinates pins map coverage CSV inventory"
+  },
+  {
+    "id": "overlapping-jobs", "topic": "Reliability", "tool": "Data Drawer", "when": "1 Jan 2027", "updated": "2027-01-01",
+    "title": "Two updates reached the same file",
+    "figures": [["35", "Airport readings recovered"], ["6", "Victoria parking readings recovered"]],
+    "story": "A scheduled collection was in progress while a code update changed Data Drawer. Both touched the data history. Stopping publication protected the newer work, but the earlier job had already collected readings we couldn’t get back by asking for the current values.",
+    "change": "The job had saved its output separately. We compared it with the published history and added only the missing observations. That recovered a particular moment at airport screening lines and Victoria parkades without replacing newer records.",
+    "check": "Save the collector output before publishing. If two updates overlap, check for duplicates and gaps before merging their histories.",
+    "links": [["See the recovered readings", "https://github.com/jsdyer/datadrawer/commit/503b56e6c805ba977fcf5275a0813b23ea56cfce"], ["Read the publishing script", "https://github.com/jsdyer/datadrawer/blob/main/scripts/publish-capture.sh"]],
+    "keywords": "git actions deploy race conflict lost backup artifact"
+  },
+  {
+    "id": "walking-time", "topic": "Design", "tool": "Transfer Window", "when": "28 Nov 2026", "updated": "2027-01-01",
+    "title": "A seven-minute connection with two minutes to spare",
+    "figures": [["4:24", "Scheduled arrival"], ["4:31", "First connection"], ["4:46", "Next departure"]],
+    "story": "On the November 30 schedule at Carvolth, there were seven minutes between the 555 arriving and the 501 leaving. Budget five minutes to walk from one stop to the other and the margin shrinks to two. What if your first bus runs five minutes late?",
+    "change": "Transfer Window lets riders supply the walk and the delay. In that example, the five-minute delay pushes the connection all the way to 4:46. A timetable gives us the bus times. The rider knows more about the walk.",
+    "check": "Find the assumption that changes the answer. Put it beside the result and let the reader try a different value.",
+    "links": [["Try the Carvolth example", "/field-notes/carvolth-555-to-501-connection/"]],
+    "keywords": "transit schedule user controls Langley delay"
+  }
+]

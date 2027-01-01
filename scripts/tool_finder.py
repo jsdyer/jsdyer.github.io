@@ -158,6 +158,12 @@ def write_index(stage, root, tools):
         row[5].extend(details)
 
     data = root / "data"
+    if (data / "lessons.json").is_file():
+        import lessons
+        add("/lessons/", "Things we learned", "CoolCode", "Project notebook", aliases=["lessons", "fixes"])
+        for entry in lessons.load(root):
+            add("/lessons/#" + entry["id"], entry["title"], "Things we learned",
+                entry["tool"], entry["topic"], entry["keywords"], kind="site")
     categories = {c["id"]: c["title"] for c in read(data / "categories.json", [])}
     notes = read(data / "personal-tool-notes.json", {})
     for tool in tools:

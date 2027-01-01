@@ -25,6 +25,9 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   command. Check the installed version before recommending a reinstall when
   possible. Registry updates arrive automatically. Never assume that a published
   runtime change has already been installed on the VPS.
+- After a documented incident, repair or surprising test, consider updating
+  [Things we learned](docs/lessons.md). Keep earlier observations and shared
+  links intact. Use verified public evidence and a practical check for next time.
 - On both tool homes and individual records, show the primary action or answer
   on the first phone screen. Keep the field, button and result together. Move
   optional settings, guides and recommendations below them. Preserve working
