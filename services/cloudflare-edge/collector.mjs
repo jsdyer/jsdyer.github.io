@@ -1,3 +1,4 @@
+import {releaseTimeGrid} from './time-grid.mjs';
 import {advanceSweeps,releaseSweeps} from './sweeps.mjs';
 import {advanceProbes,FIRST_PROBE_DAY,releaseProbes} from './probes.mjs';
 import {refreshBrowser} from './browser.mjs';
@@ -210,7 +211,8 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const summary=JSON.stringify({until,requests:r.requests,sampled:r.sampled,cuts});
   changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,summary,
     current?.until_ms??0,current?.limited??0,current?.packed??null));
-  if(done && (r.sweepState || r.probes?.slots?.length)) {
+  const timeGrid=done?releaseTimeGrid(r):undefined;
+  if(done && (r.sweepState || r.probes?.slots?.length || timeGrid)) {
     // A single companion write on UTC close, guarded by the same winning
     // report as the main cursor. The working occupancy maps are not public.
     const state=r.sweepState;
@@ -218,7 +220,7 @@ export async function collect(env, now=Date.now(), source=analytics) {
     try { probes=releaseProbes(r.probes); }
     catch { console.warn('Request pattern release unavailable for this date.'); }
     const out=JSON.stringify({day:key,partial:!state||state.partial||state.until!==until,
-      sampled:!!state?.sampled,best:releaseSweeps(state,release(r)),probes});
+      sampled:!!state?.sampled,best:releaseSweeps(state,release(r)),probes,timeGrid});
     changes.push(db.prepare(`INSERT INTO edge_trails(day,runs)
       SELECT day,? FROM edge_days WHERE day=? AND until_ms=? AND packed=?
       ON CONFLICT(day) DO UPDATE SET runs=excluded.runs`).bind(out,key,until,packed));

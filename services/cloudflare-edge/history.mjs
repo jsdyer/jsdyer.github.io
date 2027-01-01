@@ -158,6 +158,9 @@ export function advance(previous, from, end, rows, limited=false, labels=null) {
       add(target,'requests',n);add(target,'bytes',bytes);add(target,'missing',missing);
       add(target,'crawlers',crawlers);add(target,'large',watched?n:0);
     }
+    // Only release a full day of these counters when all 24 hours agree
+    // with the independent daily checks total.
+    if(family==='CoolCode checks')add(hour,'checks',n);
     const label=surface(d.clientRequestPath,id,watched,code);
     search?.(d,family,id,label,n,bytes,code,sample);
     const program=family || 'No recognised name';
