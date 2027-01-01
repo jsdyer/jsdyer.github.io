@@ -706,17 +706,19 @@
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>
 </details></section>
 <section id="vps">
-<details id="vps-panel"><summary>VPS overview <small>SQLite, delivery queues and server health</small></summary>
+<details id="vps-panel"><summary>VPS overview <small>SQLite, delivery queues, server health and browser errors</small></summary>
 <div class="vp">
   <div class="vp-bar">
     <div class="vp-tabs" role="group" aria-label="VPS reports">
       <button type="button" aria-pressed="true" data-vp-tab="overview">Overview</button>
       <button type="button" aria-pressed="false" data-vp-tab="server">Server</button>
+      <button type="button" aria-pressed="false" data-vp-tab="errors">Browser errors</button>
     </div>
     <div class="vp-controls">
       <select id="vp-db" aria-label="SQLite database"><option value="both">Combined</option><option value="reports">Reports</option><option value="inbox">Inbox</option></select>
       <select id="vp-range" aria-label="SQLite workload period"><option value="today">Today · UTC</option><option value="24">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
-      <button id="vp-refresh" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M20 10a8 8 0 0 0-14-4M4 14a8 8 0 0 0 14 4"/></svg>Refresh</button>
+      <select id="vp-error-range" aria-label="Browser error period" hidden><option value="today">Today · UTC</option><option value="7" selected>Last 7 days · UTC</option><option value="30">Last 30 days · UTC</option></select>
+      <button id="vp-refresh" type="button" aria-label="Refresh" title="Refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M20 10a8 8 0 0 0-14-4M4 14a8 8 0 0 0 14 4"/></svg><span>Refresh</span></button>
     </div>
   </div>
   <div id="vp-status" role="status"></div>

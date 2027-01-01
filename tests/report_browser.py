@@ -434,6 +434,8 @@ def check_admin_traffic(browser, url):
         expect(comparison).to_contain_text("Short bursts · Tools 1 · Site pages 0")
         expect(comparison).to_contain_text("Distributed crawls · Tools 0 · Site pages 1")
         expect(comparison).to_contain_text("Reviewed 2026-11-19 06:00:00 UTC")
+        expect(comparison).to_contain_text("The VPS normally reviews opens every 15 minutes.")
+        expect(comparison).to_contain_text("D1-only reviews run hourly")
         expect(comparison.get_by_text("4 filtered pageviews since 2026-11-19 UTC", exact=False)).to_be_visible()
         expect(comparison.get_by_text("28 recorded pageviews since 2026-10-01 UTC", exact=False)).to_be_visible()
         comparison.locator("summary").click()

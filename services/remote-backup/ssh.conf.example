@@ -1,0 +1,14 @@
+Host coolcode-export
+    HostName REPLACE_WITH_VPS_PRIVATE_IP
+    HostKeyAlias coolcode-export
+    HostKeyAlgorithms ssh-ed25519
+    User coolcode-fetch
+    IdentityFile ~/.ssh/coolcode-fetch
+    IdentitiesOnly yes
+    UserKnownHostsFile ~/.ssh/coolcode-host
+    GlobalKnownHostsFile /dev/null
+    UpdateHostKeys no
+    ForwardAgent no
+    ConnectTimeout 15
+    ServerAliveInterval 30
+    ServerAliveCountMax 3

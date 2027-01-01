@@ -3468,7 +3468,7 @@ async function allowed(db, request, now, kind, existingSalt=undefined) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action'||kind==='suggestion') && day>=compactCounterDay){
+  if((kind==='event'||kind==='browser-error'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action'||kind==='suggestion') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)
@@ -5288,10 +5288,11 @@ async function checkpointDistributed(db,minute,secret){
       }
     }
   }
-  // An hourly snapshot lets the case monitor run without an open dashboard.
-  // Keep normal midnight closure even when provisional scans are suspended.
+  // Review local SQLite each quarter hour. Keep D1's hourly budget and
+  // normal midnight closure even when provisional scans are suspended.
+  const interval=db.vps?15:60;
   if((!db.vps && ['low','reserve'].includes(status.results[0]?.mode))||minute%minutesPerDay<3||
-     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
+     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/interval)===Math.floor(minute/interval)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
   if(start?.open==null)return;
@@ -6653,6 +6654,36 @@ async function vpsScheduled(env,db,now,minute){
   await vpsReferenceData(env);
 }
 
+// This path has no free-text fields. Keep the validators aligned with
+// metrics/bridge.mjs. Consent is a client choice, not authentication.
+const diagnosticSources=new Set(['app.js','app.mjs','main.js','main.mjs','model.js','model.mjs','index.js','index.mjs',
+  'script.js','script.mjs','ui.js','ui.mjs','common.js','common.mjs','tool-metrics.js','tool-index.js','featured.js','inline','other-module']);
+const diagnosticKinds=new Set(['TypeError','ReferenceError','RangeError','SyntaxError','URIError','EvalError','AggregateError','Error']);
+async function browserDiagnostic(request,db,input){
+  if(!onlyKeys(input,['type','tool','kind','source','line','column','via','consent','automated'])||
+      input.consent!==true||typeof input.automated!=='boolean'||!known.has(input.tool)||
+      ['noticeguide','pwncheck-kanon'].includes(input.tool)||!diagnosticKinds.has(input.kind)||
+      !diagnosticSources.has(input.source)||!['error','rejection'].includes(input.via)||
+      !Number.isSafeInteger(input.line)||input.line<1||input.line>1000000||
+      !Number.isSafeInteger(input.column)||input.column<0||input.column>1000000)
+    return errorResponse(400,'Invalid diagnostic.');
+  const now=new Date(),stamp=now.getTime();
+  if(!await allowed(db,request,now,'browser-error'))return errorResponse(429,'Please try again later.');
+  const flagged=automationDetection(request,input.automated).family===null?0:1;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS browser_error_days(
+      day TEXT,tool TEXT,kind TEXT,source TEXT,line INTEGER,col INTEGER,via TEXT,
+      events INTEGER,automated INTEGER,first_ms INTEGER,last_ms INTEGER,
+      PRIMARY KEY(day,tool,kind,source,line,col,via)) WITHOUT ROWID`),
+    db.prepare(`INSERT INTO browser_error_days(day,tool,kind,source,line,col,via,events,automated,first_ms,last_ms)
+      VALUES(?,?,?,?,?,?,?,1,?,?,?) ON CONFLICT(day,tool,kind,source,line,col,via) DO UPDATE SET
+      events=events+1,automated=automated+excluded.automated,
+      first_ms=min(first_ms,excluded.first_ms),last_ms=max(last_ms,excluded.last_ms)`)
+      .bind(dayOf(now),input.tool,input.kind,input.source,input.line,input.column,input.via,flagged,stamp,stamp)
+  ]);
+  return {status:204};
+}
+
 // Run the same validators, classification and aggregation as the D1 writer.
 // Only prepared aggregate changes and the hashed limiter leave the Worker.
 // The VPS commits the limit with the durable inbox entry. A second
@@ -6687,7 +6718,8 @@ async function vpsPlan(request,env,input) {
     };
   }
   const recorder={prepare,batch:statements=>Promise.all(statements.map(s=>s.run()))};
-  const result=await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false);
+  const result=input?.type==='browser-error'?await browserDiagnostic(request,recorder,input):
+    await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false);
   if(items.length && !limit)throw new Error('Missing event limiter');
   const pulse=items.length&&input.type==='pageview'?
     [Math.floor(Date.now()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;

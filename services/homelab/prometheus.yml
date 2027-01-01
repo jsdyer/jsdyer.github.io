@@ -1,0 +1,36 @@
+global:
+  scrape_interval: 3m
+  scrape_timeout: 15s
+  evaluation_interval: 1m
+
+storage:
+  tsdb:
+    retention:
+      time: 30d
+
+rule_files: [/etc/prometheus/alerts.yml]
+
+scrape_configs:
+  - job_name: coolcode
+    metrics_path: /probe
+    static_configs:
+      - targets: ['https://coolcode.ca/']
+        labels: {instance: homepage, module: homepage}
+      - targets: ['https://intake.coolcode.ca/total']
+        labels: {instance: intake, module: counter}
+    relabel_configs: &probe
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [module]
+        target_label: __param_module
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # Maximum 48 scheduled probes per day with one continuously running instance.
+  - job_name: coolcode-backup
+    scrape_interval: 30m
+    metrics_path: /probe
+    static_configs:
+      - targets: ['https://coolcode-preview-counter.jeffdyer.workers.dev/total']
+        labels: {instance: worker, module: counter}
+    relabel_configs: *probe

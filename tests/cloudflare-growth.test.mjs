@@ -388,6 +388,23 @@ test('reviewed counter includes a distributed homepage, preserves original site 
   assert.equal(snap().toolDistributed,75);
 });
 
+test('D1-only deployments still review provisional counts hourly',async t=>{
+  const {sql,send,tick}=setup(t);
+  const snapshot=()=>sql.prepare('SELECT checked,eligible FROM counter_snapshot').get();
+  await send('namewaves',1);
+  t.mock.timers.tick(15*minute);
+  await tick();
+  const first=snapshot();
+  assert.equal(first.eligible,1);
+  await send('atip',2);
+  t.mock.timers.tick(15*minute);
+  await tick();
+  assert.deepEqual(snapshot(),first);
+  t.mock.timers.tick(30*minute);
+  await tick();
+  assert.equal(snapshot().eligible,2);
+});
+
 test('historical deductions require a complete saved review and each older opening is counted once',async t=>{
   const {sql,send,tick}=setup(t);
   await send('namewaves',1);

@@ -92,3 +92,50 @@ The [January capacity audit](capacity-audit.md) explains the change. Use the [pi
 - Send the watchdog's existing optional heartbeat to an external monitor such as [Healthchecks](https://healthchecks.io/). Add separate success and freshness checks for the backups and collector. Monitoring on the same VPS cannot report that the host has disappeared.
 - Back up consistent SQLite copies and private configuration to an independent machine, for example [restic over SFTP](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) to a NAS on a private network. Keep a versioned copy the VPS cannot erase and store the recovery key separately. Respect retention for short-lived detail.
 - Restore on a spare VM before any reformat. Run with outbound jobs disabled, validate the restored data and timestamps, then transfer one timer at a time. Repeat the exercise after schema changes. Keep the recovery record outside both GitHub and the VPS.
+
+## Add a second Linux box
+
+The public site continues to work if the home network is offline. A small Linux server, a spare PC or a NAS with Linux can do two independent jobs. Both are optional. No home IP, tunnel, database port or credential belongs on the public site.
+
+```mermaid
+flowchart TD
+    H[Home Linux host] -->|Private SSH pull| F[Encrypted export on VPS]
+    V[VPS verified snapshot] -->|Encrypt with public certificate| F
+    H -->|Keep separate generations| A[Private backup vault]
+    A -->|Manual restore test| R[Isolated restore host]
+    H --> M[Prometheus]
+    M --> E[Blackbox exporter]
+    E -->|Public GET| S[CoolCode homepage]
+    E -->|Public GET| T[VPS total]
+    E -->|Public GET| W[Worker backup total]
+```
+
+1. Start with [public monitoring](../services/homelab/README.md). It needs no account or API key. It stores 30 days of local history and tests real responses. A normal HTTP success does not prove that new reports are arriving. Check the latest review in Admin too.
+2. Set up [encrypted off-site recovery](../services/remote-backup/README.md) with keys you generate. Publish a verified pair on the VPS, pull it from the second computer and restore a copy in isolation. Publishing and pulling are separate manual operations. The recovery point is the last successfully pulled snapshot. No automatic failover is configured.
+3. If both the VPS and home go quiet, an outside observer helps. [Healthchecks.io](https://healthchecks.io/docs/) can watch for a missing signal after a successful scheduled job. Use a distinct private ping URL per job. Start with the watchdog and backup verification once scheduled. Do not include logs, database details or visitor information. External notifications require separate setup.
+
+### What to watch
+
+| Symptom | First check |
+| --- | --- |
+| Only the homepage is down | Pages publication, cached asset, DNS or proxy issue |
+| VPS total fails, Worker total succeeds | Apache, container and queued deliveries. The saved review can remain available while intake is down |
+| All three probes fail from home | Confirm from a second network before blaming production |
+| Counter stops advancing while raw views rise | Check review time, direct automation signals, reloads, short bursts and distributed crawls |
+| JavaScript errors appear after a release | Open Admin → VPS → Browser errors. Compare the affected tool and coordinates with the published source |
+| Empty browser error list | Check opt-in, script coverage and the browser smoke tests. No reports alone cannot establish health |
+
+Opt-in browser diagnostics travel over the same direct path as analytics. Only approved labels and line/column numbers are reported. They stay separate from visitor counts. The old Sentry integration was limited to seven tools and the catalogue. Keep old history available. Reconsider hosted error tracking for release regressions if a project needs it, after reviewing the fields and permissions. There is no automatic forwarding to another provider.
+
+## Hardware experiments
+
+These are future experiments. The [catalogue MCP server](../services/catalogue-mcp/README.md) already finds tools and source links. It has no access to the LAN. Keep any hardware reader on the home host, with explicit inputs and a read-only role. Keep device control separate. A local browser file import is an easy first connection that works without opening a port.
+
+| Experiment | Local input | What to build |
+| --- | --- | --- |
+| Desk display | Latest successful Prometheus checks and their timestamps | An ESP32 status light for the homepage, live counter and backup. Show a separate stale state if the home collector stops |
+| Observing conditions | [Home Assistant MQTT sensor](https://www.home-assistant.io/integrations/sensor.mqtt/) readings | Compare actual temperature, humidity and light with [Nightfinder](https://coolcode.ca/nightfinder/) plans. Record which predictions matched your backyard |
+| Telescope pointing check | A saved plate solution and read-only mount coordinates | Compare the centre of an image in [Plate Solve Lab](https://coolcode.ca/platesolvelab/) with the reported pointing. Match UTC times and coordinate frames first. Start with simulator data and omit the observer location |
+| Satellite pass reminder | Selected pass times from [Satellite Pass](https://coolcode.ca/satpasses/) | Count down on an e-paper display. Expire old predictions automatically and retain the last successful update time |
+
+For a later local MCP extension, start with a single tool that reads an approved, bounded summary file. Return the observation time, units and stale flag. Do not let the model supply a network address, command or file path. No public inbound route or remote telescope motion is needed.

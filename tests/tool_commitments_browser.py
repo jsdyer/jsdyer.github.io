@@ -356,6 +356,44 @@ def check_page_views(browser, built):
 
     context.route("**/*", serve)
     try:
+        # A real script error during parsing, before the bridge can be ready.
+        diagnostic = context.new_page()
+        outgoing = []
+        diagnostic.on("request", lambda request: outgoing.append(request.url))
+        tool_url = origin + "/headlinevault/daily/?q=private"
+        diagnostic.route(tool_url, lambda route: route.fulfill(content_type="text/html", body=(
+            '<!doctype html><script src="/assets/tool-metrics.js"></script>'
+            '<script src="/headlinevault/app.mjs?key=hidden"></script><main data-no-coolcode-discovery><h1>Test</h1></main>')))
+        diagnostic.route(origin + "/headlinevault/app.mjs?key=hidden", lambda route: route.fulfill(
+            content_type="text/javascript", body='throw new TypeError("private input");'))
+        diagnostic.route(origin + "/headlinevault/main.js", lambda route: route.fulfill(
+            content_type="text/javascript", body='Promise.reject(new Error("private rejection"));'))
+        for enabled in (True, False):
+            diagnostic.goto(origin + "/about/#browser-errors", wait_until="networkidle")
+            diagnostic.get_by_role("button", name=("Enable" if enabled else "Disable") + " for this tab").click()
+            events.clear()
+            diagnostic.goto(tool_url, wait_until="networkidle")
+            assert [e["type"] for e in events] == (["pageview", "browser-error"] if enabled else ["pageview"]), events
+            if enabled:
+                problem = events[1]
+                assert 0 < problem["column"] <= 1000000
+                assert problem == dict(type="browser-error", tool="headlinevault", kind="TypeError", source="app.mjs",
+                                       line=1, column=problem["column"], via="error", consent=True, automated=True)
+                # Revoke while a rejected promise report is waiting to retry.
+                response_status = 503
+                with diagnostic.expect_response(lambda r: r.status == 503 and r.url.endswith("/event")):
+                    diagnostic.add_script_tag(url=origin + "/headlinevault/main.js")
+                diagnostic.evaluate("sessionStorage.removeItem('coolcode:vps-diagnostics-consent')")
+                response_status = 204
+                # Wait past the 750–1,250 ms retry window in the frame.
+                diagnostic.wait_for_timeout(1500)
+                assert len(events) == 3 and events[2]["via"] == "rejection", events
+                assert "private" not in json.dumps(events)
+                # Restore the choice to test the visible Disable button next.
+                diagnostic.evaluate("sessionStorage.setItem('coolcode:vps-diagnostics-consent', 'enabled')")
+        assert not any("sentry.io" in url or "/event-backup" in url for url in outgoing)
+        diagnostic.close()
+
         # A speculative load may never activate. Exercise both bundles offline.
         for include in ("tool-metrics.js", "page-views.js"):
             speculative = context.new_page()

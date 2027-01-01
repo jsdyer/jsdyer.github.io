@@ -23,6 +23,17 @@ def check_vps(browser, screenshots=None):
            databases=dict(reports=dict(bytes=18000000,walBytes=800000,tables=75),inbox=dict(bytes=300000,walBytes=70000,tables=5)),
            host=dict(at=now-5000,uptime=738800,cores=8,load=0.32,ramTotal=16*2**30,ramFree=9*2**30,
                      services=dict(apache=True,docker=True,watchdog=True,sources=True),backup=now-640000),workload=w)
+    first=now-40*3600000
+    issue=dict(tool='headlinevault',kind='TypeError',source='app.mjs',line=318,column=14,
+               via='error',events=17,automated=3,first=first,last=now-2000)
+    rejection=dict(tool='halifaxtimelens',kind='ReferenceError',source='other-module',line=36,column=0,
+                   via='rejection',events=4,automated=0,first=first,last=now-32000)
+    empty=dict(events=0,automated=0,groups=0,rows=[])
+    week=dict(events=21,automated=3,groups=2,rows=[issue,rejection])
+    month=dict(events=120,automated=3,groups=101,rows=[issue,rejection])
+    r['browserErrors']=dict(since=first,ranges={'today':empty,'7':week,'30':month})
+    r['botActivity']=dict(views=120,flagged=18,end=now,top=[dict(family='Headless browser',views=16),dict(family='Script',views=2)])
+    online=True
     def intercept(route):
         req = route.request
         loc = urlsplit(req.url)
@@ -35,7 +46,6 @@ def check_vps(browser, screenshots=None):
         if req.url == 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/vps':
             assert req.headers.get('authorization')=='Bearer owner-fixture'
             requests.append(req.url)
-            online=len(requests)==1
             return route.fulfill(headers={'Access-Control-Allow-Origin':'https://coolcode.ca'},
               json=dict(checked=now,state='connected' if online else 'unreachable',report=r if online else None,
                         edge=dict(pending=0 if online else 4,oldest=None)))
@@ -65,14 +75,62 @@ def check_vps(browser, screenshots=None):
         expect(page.locator('.vp-cards')).to_contain_text('13,005')
         page.locator('[data-vp-tab="server"]').click()
         expect(page.locator('.vp-boxes')).to_contain_text('Watchdog timer')
+        expect(page.locator('.vp-bots')).to_contain_text('18 of 120 pageviews flagged')
+        expect(page.locator('.vp-bots')).to_contain_text('Ending 2027-01-01 10:20 UTC')
+        expect(page.locator('.vp-bots')).to_contain_text('Headless browser 16 · Script 2')
+        assert page.locator('#vps').evaluate("e=>e.scrollWidth <= e.clientWidth+1")
         if screenshots:
             page.set_viewport_size({'width':1280,'height':910})
             page.locator('#vps').screenshot(path=f'{screenshots}/vps-server.png')
+        page.locator('[data-vp-tab="errors"]').click()
+        expect(page.locator('#vp-db')).to_be_hidden()
+        expect(page.locator('#vp-range')).to_be_hidden()
+        expect(page.locator('#vp-error-range')).to_have_value('7')
+        expect(page.locator('.vp-error-counts strong')).to_have_text(['21','2','3'])
+        rows=page.locator('.vp-issues tbody tr:visible')
+        expect(rows).to_have_count(2)
+        expect(rows.first).to_contain_text('Line 318 · Col 14')
+        expect(rows.first).to_contain_text('3 automated · 14 other')
+        expect(rows.first).to_contain_text('2026-12-30')
+        expect(rows.first).to_contain_text('2027-01-01')
+        expect(rows.last).to_contain_text('Promise rejection')
+        expect(rows.last).not_to_contain_text('Col 0')
+        for width in [1280,390,320]:
+            page.set_viewport_size({'width':width,'height':900})
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            assert page.locator('#vps').evaluate("e=>e.scrollWidth <= e.clientWidth+1")
+            if screenshots:
+                page.locator('#vps').screenshot(path=f'{screenshots}/errors-{width}.png')
+        search=page.get_by_role('searchbox',name='Filter browser errors by tool')
+        search.fill('Headline')
+        expect(rows).to_have_count(1)
+        expect(rows.first).to_contain_text('headlinevault')
+        search.fill('absent')
+        expect(page.locator('.vp-issue-result')).to_contain_text('No matching issues')
+        expect(rows).to_have_count(0)
+        search.fill('')
+        page.locator('#vp-error-range').select_option('30')
+        expect(page.locator('.vp-issue-result')).to_contain_text('top 2 of 101')
+        page.locator('#vp-error-range').select_option('today')
+        expect(page.locator('.vp-empty')).to_contain_text('No browser errors reported')
+        expect(page.locator('.vp-error-counts strong')).to_have_text(['0','0','0'])
+        page.locator('[data-vp-tab="overview"]').click()
+        expect(page.locator('#vp-db')).to_have_value('inbox')
+        expect(page.locator('#vp-range')).to_have_value('7')
+        expect(page.locator('#vp-error-range')).to_be_hidden()
         assert len(requests)==1
+        page.locator('[data-vp-tab="errors"]').click()
+        page.locator('#vp-error-range').select_option('7')
+        del r['browserErrors']
+        page.locator('#vp-refresh').click()
+        expect(page.locator('.vp-empty')).to_contain_text('Install the reporting update')
+        expect(rows).to_have_count(0)
+        online=False
         page.locator('#vp-refresh').click()
         expect(page.locator('#vp-status')).to_contain_text('4 waiting')
-        expect(page.locator('.vp-boxes')).to_have_count(0)
-        assert len(requests)==2
+        expect(page.locator('#vp-content')).to_be_empty()
+        expect(page.locator('#vp-error-range')).to_be_hidden()
+        assert len(requests)==3
         page.get_by_role('button',name='Lock admin').click()
         expect(page.locator('#dashboard')).to_be_hidden()
         expect(page.locator('#vps')).to_have_count(0)

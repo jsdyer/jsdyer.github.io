@@ -127,13 +127,13 @@ function deliveryId() {
 // The final destination only accepts the original UUID. Older Workers
 // reject this path, so a rollback cannot mint a second receipt.
 const outageEndpoint = 'https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup';
-async function directPost(body) {
+async function directPost(body,allow=()=>true) {
   const id = deliveryId();
   if (!id) return null;
   const headers = {'Content-Type':'text/plain;cc=' + id};
   for (let attempt=0; attempt<3; attempt++) {
     if (attempt===1) await new Promise(resolve=>setTimeout(resolve, 750 + Math.random()*500));
-    if (!permitted(window.parent)) return null;
+    if (!permitted(window.parent)||!allow()) return null;
     const controller = new AbortController();
     const timer = setTimeout(()=>controller.abort(), attempt===2 ? 10000 : 4000);
     try {
@@ -298,6 +298,27 @@ function watchActivity(parent,tool,nav,sent) {
 if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.parent)) {
   const parent=window.parent;
   let counted=false;
+  let pageTool;
+  const reported=new Set();
+  function consent(){
+    try{return parent.sessionStorage.getItem('coolcode:vps-diagnostics-consent')==='enabled';}
+    catch{return false;}
+  }
+  function diagnostic({tool,source,kind,line,column,via}){
+    if(SERVICE!=='https://intake.coolcode.ca'||tool!==pageTool||!consent()||reported.size>=3||
+        ['noticeguide','pwncheck-kanon'].includes(tool)||
+        !['app.js','app.mjs','main.js','main.mjs','model.js','model.mjs','index.js','index.mjs',
+          'script.js','script.mjs','ui.js','ui.mjs','common.js','common.mjs','tool-metrics.js','tool-index.js',
+          'featured.js','inline','other-module'].includes(source)||
+        !['TypeError','ReferenceError','RangeError','SyntaxError','URIError','EvalError','AggregateError','Error'].includes(kind)||
+        !['error','rejection'].includes(via)||!Number.isSafeInteger(line)||line<1||line>1000000||
+        !Number.isSafeInteger(column)||column<0||column>1000000)return;
+    const signature=[source,line,column,kind].join('|');
+    if(reported.has(signature))return;
+    reported.add(signature);
+    const safe={type:'browser-error',tool,kind,source,line,column,via,consent:true,automated:parent.navigator.webdriver===true};
+    directPost(JSON.stringify(safe),consent).catch(()=>{});
+  }
   let questionPage;
   function question({tool,target,kind}) {
     const page=questionPage;
@@ -336,6 +357,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
   window.countToolEvent = event => {
     if(!permitted(parent))return;
     if (!event || typeof event.tool !== 'string' || event.tool.length > 64 || !slug.test(event.tool)) return;
+    if(event.type==='browser-error')return diagnostic(event);
     if(event.type==='suggestion')return question(event);
     if(event.type==='old-web')return oldWeb(event);
     const data = {type:event.type, tool:event.tool};
@@ -345,6 +367,7 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
       data.variant = event.variant; data.experiment = event.experiment;
     } else if (event.type === 'pageview' && !counted) {
       counted=true;
+      pageTool=event.tool;
       data.nav=navigation(parent);
       data.via=sourceOfPage(parent,data.nav,data);
       if(data.nav==='navigate')data.ai=aiSignal(parent,data.via);

@@ -44,7 +44,7 @@ export async function countCheck(parent, metrics) {
       " excluded = "+n(review.kept)+" after checks",line("p",""));
     line("small","Short bursts · Tools "+n(review.toolShort)+" · Site pages "+n(review.siteShort));
     line("small","Distributed crawls · Tools "+n(review.toolDistributed)+" · Site pages "+n(review.siteDistributed));
-    line("small","Reviewed "+time(review.checked)+". Site pages include the homepage. Older opens stay in the total where evidence is missing. Reviews normally run hourly and can pause to conserve D1 usage.");
+    line("small","Reviewed "+time(review.checked)+". Site pages include the homepage. Older opens stay in the total where evidence is missing. The VPS normally reviews opens every 15 minutes. D1-only reviews run hourly and can pause to conserve usage.");
   } else {
     line("small",review ? "The review figures disagree. Refresh to check again." : "Original eligible opens and exclusions unavailable.");
   }

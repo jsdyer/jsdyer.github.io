@@ -172,12 +172,106 @@ function server(report,edge){
   wrap.append(block('Services',[...services,['Host check',stamp(host?.at)],['Last local backup',stamp(host?.backup)]]));
   wrap.append(block('Deliveries',[['Waiting on VPS',number(report.pending)],['Waiting on Cloudflare',number(edge?.pending)],['Oldest on Cloudflare',stamp(edge?.oldest)],['Applied',number(report.applied)],['Retries ignored',number(report.duplicates)],['Rate-limited today · UTC',number(report.throttledToday)]]));
   wrap.append(block('Reporting',[['Raw pageviews',number(report.raw)],['Last delivery',stamp(report.lastDelivery)],['Last review',stamp(report.lastReview)],['Reports file',size(report.databases.reports.bytes)],['Inbox file',size(report.databases.inbox.bytes)],['Write-ahead logs',size(sum(report.databases,'both','walBytes'))]]));
+  const bots=report.botActivity;
+  if(bots){
+    const card=el('div','box'),header=el('div','chart-title'),body=el('div','row');
+    card.classList.add('vp-bots');
+    header.append(el('strong','','Bot signals · Last 60 complete minutes'),el('span','muted','Ending '+stamp(bots.end)));
+    body.append(el('strong','',bots.views?number(bots.flagged)+' of '+number(bots.views)+' pageviews flagged':'No pageviews recorded'));
+    if(bots.top.length)body.append(el('span','',bots.top.map(item=>item.family+' '+number(item.views)).join(' · ')));
+    card.append(header,body,el('div','note','Software labels can be spoofed. Unflagged traffic can still include bots.'));
+    wrap.append(card);
+  }
   return wrap;
+}
+// Only the approved fields in the signed summary can reach this view.
+// Keep the full period totals visible when filtering the list of top issues.
+function browserErrors(report,filter){
+  const box=el('div','box');
+  const diagnostics=report.browserErrors;
+  const period=diagnostics?.ranges?.[$('error-range').value];
+  if(!period||!Array.isArray(period.rows)){
+    box.append(el('p','empty',diagnostics===undefined?
+      'Install the reporting update on the VPS to see browser errors.':
+      'Browser error data is unavailable. Refresh to try again.'));
+    return box;
+  }
+  const counts=el('div','error-counts');
+  for(const [label,n] of [['Reports',period.events],['Distinct issues',period.groups],['Flagged as automated',period.automated]]){
+    const cell=el('div');
+    cell.append(el('span','',label),el('strong','',number(n)));
+    counts.append(cell);
+  }
+  const end=Math.floor(report.asOf/day)*day;
+  const days=Number($('error-range').value)||1;
+  const header=el('div','chart-title');
+  header.append(el('strong','','All tools'),el('span','muted',
+    (days>1?date(end-(days-1)*day)+' to ':'')+stamp(report.asOf)));
+  box.append(header,counts);
+  if(period.rows.length){
+    const title=el('div','chart-title'),search=el('input','tool-filter');
+    search.type='search';
+    search.autocomplete='off';
+    search.placeholder='Filter by tool';
+    search.setAttribute('aria-label','Filter browser errors by tool');
+    search.value=filter.tool;
+    title.append(el('strong','','Most frequent issues'),search);
+    const result=el('div','issue-result');
+    result.setAttribute('role','status');
+    const grid=el('table','issues');
+    grid.setAttribute('aria-label','Browser errors by frequency');
+    const headings=['Tool and error','Source','First seen · UTC','Last seen · UTC','Reports'];
+    const head=grid.createTHead().insertRow();
+    for(const text of headings)head.append(el('th','',text));
+    const body=grid.createTBody();
+    function info(row,primary,secondary){
+      const cell=row.insertCell();
+      cell.append(el('strong','',primary),el('span','muted',secondary));
+    }
+    function seen(row,when,label){
+      const cell=row.insertCell();
+      const mobile=el('span','mobile-label',label+' · UTC');
+      mobile.setAttribute('aria-hidden','true');
+      cell.append(mobile,el('span','',date(when)),el('span','muted',new Date(when).toISOString().slice(11,19)));
+    }
+    for(const item of period.rows){
+      const row=body.insertRow();
+      info(row,item.tool,item.kind+(item.via==='rejection'?' · Promise rejection':''));
+      info(row,item.source,item.line?'Line '+item.line+(item.column?' · Col '+item.column:''):'Line unknown');
+      seen(row,item.first,'First seen');
+      seen(row,item.last,'Last seen');
+      info(row,number(item.events),number(item.automated)+' automated · '+number(item.events-item.automated)+' other');
+    }
+    const truncated=period.groups>period.rows.length;
+    function update(){
+      filter.tool=search.value;
+      const term=filter.tool.trim().toLowerCase();
+      let shown=0;
+      period.rows.forEach((item,i)=>{
+        const match=item.tool.toLowerCase().includes(term);
+        body.rows[i].hidden=!match;
+        if(match)shown++;
+      });
+      grid.hidden=!shown;
+      result.textContent=(shown?number(shown)+(shown===1?' issue':' issues')+' shown':'No matching issues')+
+        (truncated?' · Filter covers the top '+number(period.rows.length)+' of '+number(period.groups)+' issues':'');
+    }
+    search.addEventListener('input',update);
+    update();
+    box.append(title,result,grid);
+  }else box.append(el('p','empty','No browser errors reported for this period.'));
+  const note=el('div','note');
+  note.append(el('span','','Only opted-in tabs send reports, up to three distinct issues per page. Automation flags are estimates.'),
+    el('span','','Reports omit error messages, URLs, form values and full stacks.'));
+  if(diagnostics.since)note.append(el('span','','Earliest retained report · '+stamp(diagnostics.since)));
+  box.append(note);
+  return box;
 }
 export function initializeVps(session,request,initial=null){
   const panel=document.getElementById('vps-panel');
   if(!panel)return;
   const tabs=panel.querySelectorAll('[data-vp-tab]');
+  const filter={tool:''};
   let sample=initial,tab='overview',metric=0,loading=false;
   const output=$('content'),notice=$('status');
   function render(refocus=false){
@@ -185,7 +279,8 @@ export function initializeVps(session,request,initial=null){
     const report=sample?.report,edge=sample?.edge;
     const online=!!report;
     for(const button of tabs)button.setAttribute('aria-pressed',button.dataset.vpTab===tab);
-    for(const key of ['db','range'])$(key).hidden=tab==='server'||!online;
+    for(const key of ['db','range'])$(key).hidden=tab!=='overview'||!online;
+    $('error-range').hidden=tab!=='errors'||!report?.browserErrors?.ranges;
     notice.replaceChildren();
     if(!online){
       const upgrade=sample?.state==='upgrade';
@@ -208,6 +303,7 @@ export function initializeVps(session,request,initial=null){
     if(report.host&&report.asOf-report.host.at>=720000)issues.push('Host status is stale.');
     else if(report.host&&Object.values(report.host.services).includes(false))issues.push('A service is inactive. Open Server for details.');
     if(issues.length)output.append(el('div','warning',issues.join(' ')));
+    if(tab==='errors'){output.append(browserErrors(report,filter));return;}
     if(tab==='server'){output.append(server(report,edge));return;}
     const db=$('db').value,data=series(report,db,$('range').value);
     const cards=el('div','cards');
@@ -242,6 +338,7 @@ export function initializeVps(session,request,initial=null){
       if(session.signal.aborted)return;
       if([401,403].includes(error.status))return session.lock();
       sample=null;
+      for(const key of ['db','range','error-range'])$(key).hidden=true;
       output.replaceChildren();
       notice.textContent='Could not check reporting. Refresh to try again.';
     }finally{
@@ -251,7 +348,7 @@ export function initializeVps(session,request,initial=null){
   }
   for(const button of tabs)button.onclick=()=>{tab=button.dataset.vpTab;if(sample)render();};
   $('refresh').onclick=load;
-  $('range').onchange=$('db').onchange=()=>{if(sample)render();};
+  $('error-range').onchange=$('range').onchange=$('db').onchange=()=>{if(sample)render();};
   if(sample)render();
   panel.addEventListener('toggle',()=>{if(panel.open&&!sample)void load();},{signal:session.signal});
 }

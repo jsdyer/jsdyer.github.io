@@ -158,7 +158,7 @@ python3 scripts/build.py
 python3 scripts/check_integration.py --built
 ```
 
-Verify that healthy browser requests call only `https://intake.coolcode.ca/event` and `/total` for reporting and the counter. Older tabs and pinned scripts can still reach the Worker. Both paths use the same plan, reach key, receipt store and SQLite. All delivery attempts for a new browser event share one ID. Reports, polls and authenticated Admin still use Workers. The direct public counter uses a one-minute cache of saved projections. The old counter reads only the two small D1 projections. The raw projection refreshes each review, with distributed screening normally hourly. Coverage and eligibility checks can defer an update.
+Verify that healthy browser requests call only `https://intake.coolcode.ca/event` and `/total` for reporting and the counter. Older tabs and pinned scripts can still reach the Worker. Both paths use the same plan, reach key, receipt store and SQLite. All delivery attempts for a new browser event share one ID. Reports, polls and authenticated Admin still use Workers. The direct public counter uses a one-minute cache of saved projections. The old counter reads only the two small D1 projections. The VPS normally refreshes raw totals and checks for bursts and distributed crawls every 15 minutes, even during D1 savings. Coverage and eligibility checks can defer an update.
 
 ## What survives errors
 

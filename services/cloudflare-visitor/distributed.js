@@ -157,10 +157,11 @@ async function checkpointDistributed(db,minute,secret){
       }
     }
   }
-  // An hourly snapshot lets the case monitor run without an open dashboard.
-  // Keep normal midnight closure even when provisional scans are suspended.
+  // Review local SQLite each quarter hour. Keep D1's hourly budget and
+  // normal midnight closure even when provisional scans are suspended.
+  const interval=db.vps?15:60;
   if((!db.vps && ['low','reserve'].includes(status.results[0]?.mode))||minute%minutesPerDay<3||
-     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/60)===Math.floor(minute/60)))return;
+     [live,snapshot].every(r=>Math.floor((r.results[0]?.checked??-1)/interval)===Math.floor(minute/interval)))return;
   const start=await db.prepare(`SELECT (SELECT min(first_minute) FROM open_start) AS open,
     (SELECT min(first_minute) FROM action_reach_start) AS action`).first();
   if(start?.open==null)return;

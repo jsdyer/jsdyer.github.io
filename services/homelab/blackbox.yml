@@ -1,0 +1,30 @@
+modules:
+  homepage:
+    prober: http
+    timeout: 12s
+    http:
+      method: GET
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      fail_if_not_ssl: true
+      follow_redirects: false
+      headers:
+        User-Agent: CoolCodeMonitor/1.0 (+https://coolcode.ca/)
+      body_size_limit: 4MB
+      fail_if_body_not_matches_regexp:
+        - '(?i)<title>[^<]*CoolCode'
+  counter:
+    prober: http
+    timeout: 12s
+    http:
+      method: GET
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      fail_if_not_ssl: true
+      follow_redirects: false
+      headers:
+        User-Agent: CoolCodeMonitor/1.0 (+https://coolcode.ca/)
+      body_size_limit: 16KB
+      fail_if_body_not_matches_regexp:
+        - '"opens"\s*:\s*\{[^}]*"checked"\s*:\s*"[0-9]{4}-'
+        - '"opens"\s*:\s*\{[^}]*"views"\s*:\s*[0-9]+'

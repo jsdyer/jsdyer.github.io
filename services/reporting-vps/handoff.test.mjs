@@ -373,3 +373,81 @@ test('only the verified owner can fetch the aggregate VPS overview, including wh
   assert.deepEqual(down.edge,{pending:1,oldest:42});
   assert.equal(down.report,null);
 });
+
+test('private browser errors aggregate across direct and outage delivery, never as activity or pageviews',async t=>{
+  const {overview}=await import('./overview.mjs');
+  const store=create(t);
+  seed(store);
+  await store.pump();
+  const edge=new DatabaseSync(':memory:');
+  edge.exec(schema);
+  t.after(()=>edge.close());
+  const env={DB:d1(edge),TOOL_REACH_KEY:'fixture-secret',REPORTING_VPS:endpoint+'#'+keys.visitor};
+  const start=Date.parse('2027-01-30T15:00:00Z');
+  t.mock.timers.enable({apis:['Date'],now:start});
+  writeFileSync(store.dir+'/reach',env.TOOL_REACH_KEY);
+  writeFileSync(store.dir+'/reach.sha256',sha(env.TOOL_REACH_KEY));
+  const old=globalThis.caches;
+  t.after(()=>{if(old===undefined)delete globalThis.caches;else globalThis.caches=old;});
+  const browser=publicRoutes(store,store.dir,env.REPORTING_VPS,vpsPlan,preview);
+  const issue={type:'browser-error',tool:'headlinevault',source:'app.mjs',kind:'TypeError',
+    via:'error',line:21,column:7,consent:true,automated:false};
+  const h=id=>({'x-cc-peer':'104.16.1.1','cf-connecting-ip':'192.0.2.20','cf-ipcountry':'CA','x-cc-asn':'64500',
+    'x-cc-verified':'false',origin,'user-agent':'Mozilla/5.0 Chrome/127.0','content-type':'text/plain;cc='+id});
+  const direct=async (diff={},id=randomUUID(),extra={})=>
+    (await browser('/event','POST',{...h(id),...extra},JSON.stringify({...issue,...diff}))).status;
+  for(const diff of [{message:'private'},{stack:'private'},{tool:'noticeguide'},{tool:'pwncheck-kanon'},
+    {tool:'unknown/private'},{via:'load'},{kind:'bad'},{source:'private.js'},{line:0},{column:1e7},
+    {consent:false},{consent:undefined},{automated:1}])assert.equal(await direct(diff),400);
+  for(const priv of ['dnt','sec-gpc'])assert.equal(await direct({},randomUUID(),{[priv]:'1'}),204);
+  const errors=()=>overview(store).browserErrors;
+  assert.equal(errors().ranges.today.events,0);
+  assert.equal(store.pending(),0);
+  const first=randomUUID();
+  assert.equal(await direct({},first),204);
+  assert.equal(await direct({},first),204);
+  assert.equal(errors().ranges.today.events,1);
+  assert.equal(await direct({automated:true}),204);
+  assert.equal(await direct({tool:'site',via:'rejection'},randomUUID(),{'x-cc-verified':'true'}),204);
+  const today=errors().ranges.today;
+  assert.deepEqual([today.events,today.groups,today.automated],[3,2,2]);
+  assert.deepEqual({...today.rows[0]},{tool:'headlinevault',source:'app.mjs',kind:'TypeError',
+    via:'error',line:21,column:7,events:2,automated:1,first:start,last:start});
+  assert.equal(edge.prepare("SELECT 1 FROM sqlite_schema WHERE name IN ('browser_error_days','vps_event_outbox')").get(),undefined);
+  let live=false;
+  const receive=receiver(store,keys);
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if(url!==endpoint||!live)return new Response(null,{status:503});
+    return Response.json(await receive(new Headers(init.headers),init.body));
+  });
+  t.mock.timers.tick(86400000);
+  for(const id of [first,randomUUID()]){
+    const req=new Request(origin+'/event-backup',{method:'POST',headers:h(id),body:JSON.stringify(issue)});
+    assert.equal((await worker.fetch(req,env)).status,202);
+  }
+  assert.equal(edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n,2);
+  live=true;
+  assert.equal(await drainVps(env,true),true);
+  await store.pump();
+  assert.equal(edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n,0);
+  assert.equal(errors().ranges.today.events,1);
+  assert.equal(errors().ranges[7].events,4);
+  assert.equal(errors().ranges[7].rows[0].first,start);
+  assert.equal(errors().ranges[7].rows[0].last,Date.now());
+  assert.equal(store.total(),0);
+  assert.equal(store.db.prepare('SELECT count(*) AS n FROM _cc_pulse').get().n,0);
+  t.mock.timers.tick(7*86400000);
+  assert.equal(errors().ranges[7].events,0);
+  assert.equal(errors().ranges[30].events,4);
+  t.mock.timers.tick(22*86400000);
+  await scheduler(store,async()=>{},store.dir)('timer');
+  assert.equal(store.db.prepare('SELECT sum(events) AS n FROM browser_error_days').get().n,1);
+  for(let line=1;line<=102;line++)assert.equal(await direct({line}),204);
+  const many=errors().ranges.today;
+  assert.deepEqual([many.events,many.groups,many.rows.length],[102,102,100]);
+  const end=Date.now()/60000;
+  for(const [minute,bot,n] of [[end-61,'stale',2],[end-60,'WebDriver',3],[end-1,'unclassified',4],[end,'now',7]])
+    store.db.prepare("INSERT INTO _cc_pulse_minutes VALUES(?,'atip','navigate',?,?)").run(minute,bot,n);
+  assert.deepEqual(JSON.parse(JSON.stringify(overview(store).botActivity)),
+    {views:7,flagged:3,top:[{family:'WebDriver',views:3}],end:Date.now()});
+});

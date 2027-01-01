@@ -47,8 +47,11 @@ export function publicRoutes(store,config,visitor,plan,preview){
     let input;
     try{input=JSON.parse(raw);}catch{return reply(400);}
     if(!input||typeof input!=='object'||Array.isArray(input))return reply(400);
+    // Match the Worker classifier's input budget. Preserve only the subrequest
+    // marker so crawler range checks never attribute a Worker IP to a visitor.
     const request=new Request(origin+'/event',{method:'POST',headers:{Origin:origin,
-      'CF-Connecting-IP':client,'User-Agent':(headers['user-agent']||'').slice(0,512)}});
+      'CF-Connecting-IP':client,'User-Agent':(headers['user-agent']||'').slice(0,1024),
+      ...(headers['cf-worker']!==undefined?{'CF-Worker':'1'}:{})}});
     const asn=headers['x-cc-asn'],verified=headers['x-cc-verified'];
     if(!/^[0-9]{1,10}$/.test(asn)||Number(asn)>4294967295||!['true','false'].includes(verified))return reply(503);
     request.cf={country:headers['cf-ipcountry'],asn:Number(asn),botManagement:{verifiedBot:verified==='true'}};

@@ -76,6 +76,13 @@ def inspect_db(root, name, day, minute, minutes, check):
             result['recentRaw'] = number(db.execute(
                 "SELECT coalesce(sum(total),0) FROM count_minutes WHERE minute>=? AND minute<? AND type='pageview'",
                 (minute-minutes, minute)).fetchone()[0])
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='browser_error_days'").fetchone():
+                reports, issues, signals = db.execute(
+                    'SELECT coalesce(sum(events),0),count(*),coalesce(sum(automated),0) '
+                    'FROM browser_error_days WHERE day=?', (day,)).fetchone()
+                result.update(browserErrors=number(reports), browserIssues=number(issues), errorSignals=number(signals))
+            else:
+                result.update(browserErrors=0, browserIssues=0, errorSignals=0)
             if check:
                 total = db.execute("SELECT coalesce(sum(total),0) FROM counts WHERE type='pageview'").fetchone()[0]
                 result['rawMatches'] = total == result['raw']
@@ -123,6 +130,8 @@ def show(data):
         r = data['reports']
         print('Raw pageviews   all time', r['raw'], data['day'], 'UTC', r['dayRaw'],
               f"last {data['minutes']} complete minutes", r['recentRaw'])
+        print('Browser errors', data['day'], 'UTC   reports', r['browserErrors'], 'issues', r['browserIssues'],
+              'flagged as automated', r['errorSignals'])
         if 'rawMatches' in r:
             print('Raw counter matches pageview sum', r['rawMatches'])
     print(f"Filesystem   {data['freeBytes']/2**30:.2f} GiB available of {data['totalBytes']/2**30:.2f} GiB")

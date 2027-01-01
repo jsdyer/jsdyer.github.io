@@ -32,6 +32,8 @@ export function scheduler(store,maintenance,config='/config'){
       await maintenance(local,now,key,phase==='finish'?'finish':'full');
       store.db.prepare('DELETE FROM _cc_pulse WHERE second<?').run((minute-90*1440)*60);
       store.db.prepare('DELETE FROM _cc_pulse_minutes WHERE minute<?').run(minute-730*1440);
+      if(store.db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='browser_error_days'").get())
+        store.db.prepare('DELETE FROM browser_error_days WHERE day<?').run(new Date(now.getTime()-29*86400000).toISOString().slice(0,10));
       if(store.total()!==store.db.prepare('SELECT total FROM _cc_base').get().total)throw Error('Unexpected counter drift');
       store.lastReview=now.getTime();
       store.reviewError=false;

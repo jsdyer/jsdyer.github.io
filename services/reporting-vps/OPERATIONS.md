@@ -100,3 +100,18 @@ python3 -I -B -m unittest discover -s services/reporting-vps -p 'test_*.py'
 ```
 
 Deploy the generated Worker first and confirm bindings and the schedule. Publish the browser second. Older Worker releases reject the dedicated backup route, so rolling back the Worker removes this protection. The two receiver generations can coexist across the upgrade because batch delivery requires an explicit capability in the signed ping response. Never run two processes against the same live files.
+
+## Browser errors and automation
+
+```bash
+cd /opt/coolcode-reporting
+python3 -I db_status.py --check
+python3 -I robots.py --minutes 60
+python3 -I outbox_status.py
+```
+
+The first two checks are local. The last reads the Worker queue in Cloudflare D1. Compare the private Admin VPS overview with the same UTC day or completed minutes. The browser error counts start at zero. SQLite creates `browser_error_days` on the first valid opt-in report. Reports share a delivery ID across direct retries and encrypted outage replay. They never add a pageview, meaningful action or bot pulse. The service groups by UTC date, tool, error class, script label, line, column and channel. Local maintenance keeps today and 29 previous UTC dates. Older backups follow their own retention policy. A server-side consent flag is required, but cannot prove that a browser request is genuine.
+
+The Server tab shows the previous 60 complete minutes of raw pageviews with direct automation signals. It excludes the minute in progress. A clean signal can still belong to a distributed crawl. The separate quarter-hour local review can screen those opens out of the public total and growth views while preserving the original count. Unavailable page registry data can prevent screening of site opens. Check the latest review time and look for missing data before interpreting a quiet interval.
+
+After changing the receiver, rebuild and upgrade with the matching generated Visitor Worker source. Deploy the Worker for outage delivery and keep the existing authenticated Admin route. No change to the reach key or restart of the D1 mirror is required. See the [service map](../../docs/architecture.md) for optional off-host monitoring and backups.

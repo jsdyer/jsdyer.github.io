@@ -274,7 +274,7 @@ async function allowed(db, request, now, kind, existingSalt=undefined) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  if((kind==='event'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action'||kind==='suggestion') && day>=compactCounterDay){
+  if((kind==='event'||kind==='browser-error'||kind==='interaction'||kind==='old-web'||kind==='tool-activity'||kind==='tool-action'||kind==='suggestion') && day>=compactCounterDay){
     // The primary key also supports expiry. No second index or row ID.
     // A partially upgraded database might already have today's salt.
     const take=()=>db.prepare(`INSERT INTO event_limits(bucket,kind,client,hits) VALUES(?,?,?,1)

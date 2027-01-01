@@ -1,0 +1,38 @@
+groups:
+  - name: coolcode
+    rules:
+      - alert: ProbeCollectionFailed
+        expr: last_over_time(up{job=~"coolcode(-backup)?"}[35m]) == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: 'Prometheus could not collect the {{ $labels.instance }} probe'
+          description: Check the blackbox container and the target error before diagnosing the site.
+
+      - alert: EndpointCheckFailed
+        expr: |
+          (last_over_time(probe_success{job=~"coolcode(-backup)?"}[35m]) == 0)
+            and on(job,instance) (last_over_time(up{job=~"coolcode(-backup)?"}[35m]) == 1)
+        for: 4m
+        labels: {severity: warning}
+        annotations:
+          summary: 'The latest {{ $labels.instance }} check failed'
+          description: Check DNS, TLS, status and response content. The backup is sampled only every 30 minutes.
+
+      - alert: PublicCertificateExpiring
+        expr: last_over_time(probe_ssl_earliest_cert_expiry{job=~"coolcode(-backup)?"}[35m]) - time() < 21 * 86400
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: 'The {{ $labels.instance }} public TLS chain expires within 21 days'
+          description: Check the public certificate chain. A proxy can present a different certificate from Apache.
+
+      - alert: SlowEndpoint
+        expr: |
+          (avg_over_time(probe_duration_seconds{job="coolcode"}[15m]) > 3)
+            and on(job,instance) (last_over_time(probe_success{job="coolcode"}[5m]) == 1)
+        for: 6m
+        labels: {severity: warning}
+        annotations:
+          summary: 'The {{ $labels.instance }} check averages over 3 seconds'
+          description: Compare DNS, connect, TLS and transfer timings against the other endpoint and home connectivity.
