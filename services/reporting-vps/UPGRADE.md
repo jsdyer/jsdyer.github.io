@@ -21,7 +21,10 @@ bash upgrade.sh intake.coolcode.ca
 python3 -I /opt/coolcode-reporting/cutover.py probe
 python3 -I /opt/coolcode-reporting/check_direct.py
 python3 -I /opt/coolcode-reporting/cutover.py status
+python3 -I /opt/coolcode-reporting/robotwatch.py --minutes 60
 ```
+
+The [private RobotWatch meter](OPERATIONS.md#robotwatch-on-the-vps) starts with the new receiver. Allow two complete minutes before checking coverage. Older Worker samples may already be present. No new credentials, Worker deployment or firewall changes are needed for this meter.
 
 The upgrade checks the existing image and container labels, prepares the image,
 checks both signing keys over HTTPS and requests a backup from the running

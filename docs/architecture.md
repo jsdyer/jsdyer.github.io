@@ -18,6 +18,7 @@ flowchart TD
     Q -->|Same event ID| V
     A --> S[VPS reporting service]
     S -->|Public poll refresh on demand| V
+    S -->|Private request counts by minute| R
     S -->|Events| I[Encrypted SQLite inbox]
     I -->|Apply once| R[Reporting SQLite]
     R -->|Saved totals and reports| S
@@ -27,6 +28,8 @@ flowchart TD
 ```
 
 Fresh browser code sends events and reads totals through the Cloudflare proxy at `intake.coolcode.ca` and Apache. Healthy requests bypass Workers. After two transient delivery failures a browser can send the same event ID to the Visitor Worker. If signed delivery also fails, the Worker can hold encrypted changes in D1 and retry every quarter hour. A separate Worker can serve the last reviewed public count during an outage. See [queue limits and the recovery drill](../services/reporting-vps/OPERATIONS.md).
+
+The [private RobotWatch comparison](../services/reporting-vps/OPERATIONS.md#robotwatch-on-the-vps) separates browser requests at the VPS, internal work, outbound poll refreshes and calls already made to the Worker. Only the VPS-first path can use a local decision to avoid an upstream invocation. A direct call to the older Worker address bypasses that decision. Monitoring adds no blocking rules.
 
 The historical reporting copy was a one-time transfer. The comparison timer stays disabled. A local review runs on the VPS and a signed scheduled request can also start it. A completed quarter hour is processed once. Public filtered opens come from the latest completed screening, which can lag raw pageviews.
 

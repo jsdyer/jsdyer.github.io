@@ -14,6 +14,10 @@ for(const cidr of ('173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/2
   proxy.addSubnet(ip,Number(bits),isIP(ip)===6?'ipv6':'ipv4');
 }
 const origin='https://coolcode.ca';
+export function trustedPeer(peer){
+  const version=isIP(peer);
+  return !!version && proxy.check(peer,version===6?'ipv6':'ipv4');
+}
 const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, GET, OPTIONS',
  'Access-Control-Allow-Headers':'Content-Type','Access-Control-Expose-Headers':'X-CoolCode-Referral',
  'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -42,12 +46,18 @@ function publicPoll(data){
     exact(tally,keys) && keys.every(k=>Number.isSafeInteger(tally[k]) && tally[k]>=0));
 }
 
-export function pollReader(get=fetch,now=Date.now){
+export function pollReader(get=fetch,now=Date.now,observe){
   let pending,snapshot,at,next=0;
   async function refresh(){
-    const res=await get('https://coolcode-visitor-api.jeffdyer.workers.dev/poll',{
-      method:'GET',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(3000),
-      headers:{Origin:origin,Accept:'application/json','User-Agent':'CoolCodePublicPoll/1.0 (+https://coolcode.ca/)'}});
+    let res;
+    try{
+      res=await get('https://coolcode-visitor-api.jeffdyer.workers.dev/poll',{
+        method:'GET',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(3000),
+        headers:{Origin:origin,Accept:'application/json','User-Agent':'CoolCodePublicPoll/1.0 (+https://coolcode.ca/)'}});
+    }finally{
+      // Only actual refresh attempts, never the number of callers sharing one.
+      try{observe?.(res?.status||0);}catch{ /* Diagnostics cannot delay serving a saved snapshot. */ }
+    }
     if(res.status!==200 || !/^application\/json(?:;|$)/i.test(res.headers.get('Content-Type')||'')){
       await res.body?.cancel();
       return;
@@ -79,14 +89,13 @@ export function pollReader(get=fetch,now=Date.now){
 
 export function publicRoutes(store,config,visitor,plan,preview){
   let cache,until=0,db;
-  const poll=pollReader();
+  const poll=pollReader(fetch,Date.now,status=>store.traffic?.refresh(status));
   // The preview module also runs at the edge. Its only cache entry here is
   // an aggregate /total response with a short lifetime.
   globalThis.caches={default:{match:async()=>Date.now()<until?cache?.clone():undefined,
     put:async(_key,response)=>{cache=response;until=Date.now()+60000;}}};
   return async(path,method,headers,raw)=>{
-    const peer=headers['x-cc-peer'];
-    if(!isIP(peer)||!proxy.check(peer,isIP(peer)===6?'ipv6':'ipv4'))return reply(403);
+    if(!trustedPeer(headers['x-cc-peer']))return reply(403);
     if(headers.origin && headers.origin!==origin)return reply(403);
     if(method==='OPTIONS')return reply(204);
     if(path==='/poll')return method==='GET' && !raw ? poll() : reply(405);

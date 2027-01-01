@@ -87,3 +87,49 @@ test('host status keeps only approved numeric fields and service flags',t=>{
     assert.equal(overview(store).host,null);
   }
 });
+
+test('private RobotWatch separates Worker samples, receiver legs, empty minutes and blind spots',async t=>{
+  const {intakeSummary}=await import('./overview.mjs');
+  const db=new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  const end=100*60000;
+  const sample=()=>intakeSummary(db,end+55000);
+  assert.deepEqual(sample(),{end,visitor:null,local:null});
+  db.exec(`CREATE TABLE _cc_intake_coverage(minute,mask,peak,peakSecond);
+    CREATE TABLE _cc_intake_minutes(minute,route,method,status,calls,sgSource);
+    CREATE TABLE worker_route_minutes(minute,route,method,status,calls,sgSource,singapore);
+    CREATE TABLE worker_legacy_minutes(minute,kind,calls);
+    INSERT INTO _cc_intake_coverage VALUES(40,63,0,NULL),(42,15,4,2520),(43,63,4,2580),(100,63,18,6001);
+    INSERT INTO _cc_intake_minutes VALUES
+      (39,'/event','POST',204,700,1),(42,'/event','POST',204,6,3),(43,'/total','GET',200,5,3),
+      (43,'/event','OPTIONS',204,2,1),(43,'/poll','GET',503,2,0),(44,'/private-query','GET',0,1,0),
+      (44,'/coolcode-intake/v1','POST',200,110,0),(45,'/coolcode-intake/v1','GET',200,3,0),
+      (45,'@poll-refresh','GET',0,1,0),(100,'/event','POST',204,400,1);
+    INSERT INTO worker_route_minutes VALUES
+      (40,'/event','OPTIONS',204,8,5,6),(41,'/event','POST',204,10,2,4),
+      (41,'/event-backup','POST',202,2,2,2),(41,'/event-backup','OPTIONS',204,1,0,1),
+      (42,'/poll','GET',403,3,1,1),(100,'/event','POST',204,100,0,0);
+    INSERT INTO worker_legacy_minutes VALUES(39,'pageview',90),(40,'pageview',6),(41,'suggestion',4);
+    PRAGMA query_only=ON`);
+  const data=sample(),{local,visitor}=data;
+  assert.equal(data.end,end);
+  assert.deepEqual(local.minutes.slice(0,6),[0,null,6,9,1,null]);
+  assert.equal(local.calls,16);
+  assert.equal(local.sg,7);
+  assert.equal(local.peakAt,2520000);
+  assert.equal(local.bridge,110);
+  assert.equal(local.health,3);
+  assert.equal(local.refresh,1);
+  assert.equal(local.refreshErrors,1);
+  assert.equal(local.errors,2);
+  assert.equal(local.closed,1);
+  assert.equal(visitor.calls,24);
+  assert.equal(visitor.legacy,18);
+  assert.equal(visitor.fallbackPosts,2);
+  assert.equal(visitor.fallbackChecks,1);
+  assert.equal(visitor.sg,7);
+  assert.equal(visitor.sin,10);
+  assert.deepEqual(visitor.types,{views:6,suggestions:4});
+  assert.deepEqual(visitor.minutes.slice(0,4),[8,13,3,null]);
+  assert.doesNotMatch(JSON.stringify(data),/private-query|coolcode-intake|@poll/);
+});

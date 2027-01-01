@@ -137,3 +137,30 @@ After changing the receiver, rebuild and upgrade with the matching generated Vis
 Run `python3 -I /opt/coolcode-reporting/db_status.py --minutes 60` or use `--minutes 1440 --json` for up to 24 hours of completed UTC minutes. The top groups are from local worker_route_minutes. These optional aggregate counts have no automatic expiry. Only successfully delivered diagnostic samples appear. Check the account total in Cloudflare for billing and the private admin panel for hourly trends. The panel includes the current minute.
 
 OPTIONS means a browser or client asked about cross-origin access. Origin means the expected site header was supplied. The SG and SIN columns overlap and cannot identify who ran a request. A repeated ID identifies a previously received delivery. Legacy /event has no stable browser delivery ID, so identical payloads alone cannot establish a replay. Use /event-backup for current emergency requests. Never stop the fallback to measure the difference.
+
+### RobotWatch on the VPS
+
+Open [Admin](https://coolcode.ca/admin/#vps) → **VPS overview → RobotWatch** for the last 60 completed UTC minutes. The tab reuses the private overview response. To compare a longer period or revisit a spike, run the local read-only report as root. No Cloudflare call is needed.
+
+```bash
+cd /opt/coolcode-reporting
+python3 -I robotwatch.py --minutes 60
+python3 -I robotwatch.py --minutes 1440
+python3 -I robotwatch.py --minutes 60 --through 2027-01-01T23:09Z
+```
+
+The end time is exclusive. A past interval can have Worker samples but no VPS measurements if it predates installation. The hourly pace extrapolates the sampled Worker calls only. Check the Cloudflare account total against the 10,000 daily target.
+
+| Where the request goes | What to look for | Where a future limit could help |
+| --- | --- | --- |
+| Browser → intake → Apache → reporting service | Public POSTs, permission checks, counter and poll reads, HTTP errors and early disconnects | The VPS can decide whether to make an optional upstream call. Events and totals already stay local under normal conditions. |
+| VPS → Visitor Worker | Compare outbound poll refresh attempts with public poll reads | The current cache shares a refresh across readers and waits at least five minutes between attempts per process. |
+| Browser → Worker → VPS | Older `/event` samples and separate `/event-backup` attempts, followed by internal work | A direct Worker request has already used an invocation before reaching Apache. A VPS rule cannot save that invocation. |
+
+Keep these counts separate. One pageview can generate several HTTP requests, and a refresh can appear in both sets of samples. A suggestion report can mean a suggestion was displayed without any click. Check the emergency queue independently with `python3 -I outbox_status.py` (a small D1 read). No emergency POST in the sample does not guarantee an empty queue.
+
+The meter only observes. It does not change firewall rules, delivery or retries. If adding a limit later, test how browsers respond before enforcing it. Dropping a direct request can cause a retry through the emergency Worker. A failed public poll can also send a reader there. Keep the emergency route independent of the VPS.
+
+The service batches counters into `_cc_intake_minutes` and `_cc_intake_coverage` in reporting SQLite about every ten seconds. These private aggregates have no automatic expiry. They store fixed route and method groups, response codes, counts, a Singapore network subtotal for known public routes from trusted proxies, and the busiest public second in each minute. They omit IPs, raw paths, queries, header text, bodies and identifiers. Inbound requests with DNT or GPC enabled are skipped. The meter cannot see static Pages traffic, requests stopped before Node or network port scans.
+
+The time of a VPS sample is when the reply finishes or the connection closes. All six ten-second intervals must be observed for a fully measured minute. An interruption can leave a partial minute or a gap. Unflushed observations may be lost on a crash. The meter buffers at most five minute buckets during database errors. These limits affect diagnostics separately from the durable event inbox. A complete heartbeat describes receiver coverage only. It cannot prove all clients delivered their reports.

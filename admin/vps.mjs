@@ -169,6 +169,92 @@ function block(name,rows){
   }
   return card;
 }
+function intakeView(data){
+  const wrap=el('div','traffic');
+  if(!data){
+    wrap.append(el('p','empty','The VPS has no request summary yet. This view needs the RobotWatch reporting update.'));
+    return wrap;
+  }
+  const {end,local,visitor}=data;
+  const start=end-3600000;
+  const when=stamp(start)+' to '+(date(start)===date(end)?clock(end)+' UTC':stamp(end));
+  const header=el('div','foot');
+  header.append(el('strong','','Last 60 complete minutes'),el('span','',when));
+  wrap.append(header);
+  if(!visitor&&!local){
+    wrap.append(el('p','empty','No observations yet. The first minute can be partial.'));
+    return wrap;
+  }
+  const charts=el('div','traffic-charts');
+  const draw=(title,series,subtitle,scope)=>{
+    const chart=el('div','chart');
+    const head=el('div','chart-title');
+    head.append(el('strong','',title),el('strong','traffic-num',number(series?.calls)));
+    chart.append(head);
+    if(!series){
+      chart.append(el('p','empty','No measurements in this window.'));
+      return chart;
+    }
+    const points=series.minutes.map((value,i)=>({value,time:start+i*60000,
+      partial:!!series.masks&&series.masks[i]!==63}));
+    const detail=i=>{
+      const p=points[i];
+      return clock(p.time)+' UTC · '+(p.value===null?'No count available':
+        number(p.value)+' '+(p.value===1?'call':'calls')+(p.partial?' · partial minute':''));
+    };
+    const busiest=points.reduce((best,p,i)=>(p.value??-1)>(points[best].value??-1)?i:best,0);
+    if(points.some(p=>p.value!==null)){
+      bars(chart,points,{name:title,val:p=>p.value,label:p=>clock(p.time),detail,start:busiest});
+      const slots=chart.querySelectorAll('.vp-slot');
+      points.forEach((p,i)=>{if(p.partial&&p.value!==null)slots[i].classList.add('partial');});
+    }else chart.append(el('p','empty','No measured counts yet.'));
+    chart.append(el('div','note',subtitle),el('div','traffic-explain',scope));
+    return chart;
+  };
+  const complete=local?.masks.filter(n=>n===63).length;
+  const peak=local?.peakAt?' · Peak '+number(local.peak)+' in one second at '+
+    new Date(local.peakAt).toISOString().slice(11,19)+' UTC':'';
+  charts.append(draw('Public VPS requests',local,number(complete)+' of 60 minutes fully sampled'+peak,
+    'Only requests that reached the reporting service. Stripes mark missing counts. Gold marks partial minutes.'),
+    draw('Visitor Worker samples',visitor,visitor?.legacy?number(visitor.legacy)+' of '+number(visitor.calls)+
+      ' at the older /event address ('+(100*visitor.legacy/visitor.calls).toFixed(1)+'%)':'No older /event calls sampled.',
+      'Calls here have already reached Cloudflare. Sampling can miss calls. Stripes mean no sample.'));
+  wrap.append(charts,el('p','traffic-method','Each chart uses its own scale. A report can appear at several steps, so keep the totals separate. Privacy opt-outs are excluded from public request samples.'));
+  const boxes=el('div','boxes');
+  if(local){
+    boxes.append(block('What reached the VPS?',[
+      ['Reports · POST /event',number(local.events)],['Permission checks · OPTIONS',number(local.checks)],
+      ['Counter reads · GET /total',number(local.totals)],['Poll reads · GET /poll',number(local.polls)],
+      ['Other public calls',number(local.other)],['Singapore network',number(local.sg)],
+      ['HTTP 4xx or 5xx',number(local.errors)],['Closed before reply',number(local.closed)]
+    ]));
+  }
+  if(visitor){
+    const rows=[['Reports · POST',number(visitor.posts)],['Permission checks · OPTIONS',number(visitor.checks)],
+      ['Singapore network',number(visitor.sg)],['Singapore data centre',number(visitor.sin)]];
+    if(visitor.types)rows.push(['Pageview reports',number(visitor.types.views)],['Suggestion reports',number(visitor.types.suggestions)]);
+    const older=block('Older Worker address · /event',rows);
+    older.append(el('div','note','Location counts overlap. Report types cover successful 204 samples. Showing a suggestion can trigger a report without a click.'));
+    boxes.append(older);
+  }
+  if(local){
+    const relay=block('Server work · separate counts',[
+      ['Internal endpoint requests',number(local.bridge)],['Health checks',number(local.health)],
+      ['Poll refreshes sent to Worker',number(local.refresh)],['Refreshes without HTTP 200',number(local.refreshErrors)]
+    ]);
+    relay.append(el('div','note','Many public poll reads can share one refresh. Internal requests include monitoring and admin work.'));
+    boxes.append(relay);
+  }
+  if(visitor){
+    const backup=block('Emergency Worker · /event-backup',[
+      ['Delivery attempts · POST',number(visitor.fallbackPosts)],['Permission checks · OPTIONS',number(visitor.fallbackChecks)]
+    ]);
+    backup.append(el('div','note','A permission check alone sends no report. See Cloudflare queue above for reports waiting to be delivered.'));
+    boxes.append(backup);
+  }
+  wrap.append(boxes,el('div','note','Observation only. A VPS firewall cannot prevent a call made directly to the Worker. Use the Cloudflare panel for the account total.'));
+  return wrap;
+}
 function server(report,edge){
   const wrap=el('div','boxes');
   const {disk,host,process}=report;
@@ -500,6 +586,7 @@ export function initializeVps(session,request,initial=null){
       return;
     }
     if(tab==='errors'){output.append(browserErrors(report,filter));return;}
+    if(tab==='traffic'){output.append(intakeView(report.intake));return;}
     if(tab==='server'){output.append(server(report,edge));return;}
     const db=$('db').value,data=series(report,db,$('range').value);
     const cards=el('div','cards');

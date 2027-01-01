@@ -33,6 +33,15 @@ def check_vps(browser, screenshots=None):
     month=dict(events=120,automated=3,groups=101,rows=[issue,rejection])
     r['browserErrors']=dict(since=first,ranges={'today':empty,'7':week,'30':month})
     r['botActivity']=dict(views=120,flagged=18,end=now,top=[dict(family='Headless browser',views=16),dict(family='Script',views=2)])
+    intake_minutes=[None if i<4 else 3+(i*7)%9+max(0,6-abs(i-24))*4 for i in range(60)]
+    samples=[None if i%10==0 else 3+(i*9)%13 for i in range(60)]
+    local=dict(minutes=intake_minutes,masks=[None]*4+[61]+[63]*55,peak=6,peakAt=now-2160000,
+               calls=sum(n or 0 for n in intake_minutes),checks=12,totals=35,polls=64,other=3,sg=10,
+               errors=5,closed=1,bridge=1900,health=13,refresh=9,refreshErrors=1)
+    local['events']=local['calls']-114
+    visitor=dict(minutes=samples,calls=sum(n or 0 for n in samples),legacy=320,checks=120,posts=200,sg=90,sin=106,
+                 errors=12,fallbackPosts=3,fallbackChecks=5,types=dict(views=113,suggestions=87))
+    r['intake']=dict(end=now,local=local,visitor=visitor)
     online=True
     history_requests=[]
     def historic_sample(period):
@@ -121,6 +130,29 @@ def check_vps(browser, screenshots=None):
         if screenshots:
             page.set_viewport_size({'width':1280,'height':910})
             page.locator('#vps').screenshot(path=f'{screenshots}/vps-server.png')
+        page.locator('[data-vp-tab="traffic"]').click()
+        traffic=page.locator('.vp-traffic')
+        expect(traffic).to_contain_text('55 of 60 minutes fully sampled')
+        expect(traffic).to_contain_text('320 of')
+        expect(traffic).to_contain_text('Poll refreshes sent to Worker')
+        expect(traffic).to_contain_text('Emergency Worker')
+        expect(traffic.locator('.vp-chart')).to_have_count(2)
+        expect(traffic.locator('.vp-slot.partial')).to_have_count(1)
+        slider=traffic.locator('.vp-plot').first
+        slider.press('Home')
+        expect(slider).to_have_attribute('aria-valuenow','1')
+        expect(traffic.locator('.vp-readout').first).to_contain_text('No count available')
+        for _ in range(4):
+            slider.press('ArrowRight')
+        expect(traffic.locator('.vp-readout').first).to_contain_text('partial minute')
+        slider.press('End')
+        for width in [1280,390,320]:
+            page.set_viewport_size({'width':width,'height':940})
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            assert page.locator('#vps').evaluate("e=>e.scrollWidth <= e.clientWidth+1")
+            if screenshots:
+                page.locator('#vps').screenshot(path=f'{screenshots}/traffic-{width}.png')
+        assert len(requests)==1 and not history_requests
         page.locator('[data-vp-tab="errors"]').click()
         expect(page.locator('#vp-db')).to_be_hidden()
         expect(page.locator('#vp-range')).to_be_hidden()

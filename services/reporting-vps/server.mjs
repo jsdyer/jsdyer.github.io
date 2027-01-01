@@ -7,6 +7,7 @@ import {d1,workload} from './sqlite.mjs';
 import {Store} from './store.mjs';
 import {overview,workloadHistory} from './overview.mjs';
 import {publicRoutes} from './public.mjs';
+import {intakeTraffic} from './traffic.mjs';
 
 function check(condition,status=400){
   if(!condition)throw Object.assign(new Error('Request rejected'),{status});
@@ -107,6 +108,7 @@ export function serve(store,keys,browser,review){
     return promise;
   }
   const receive=receiver(store,keys,review);
+  const traffic=store.traffic=intakeTraffic();
   let nextReview=0;
   const path='/coolcode-intake/v1';
   const timer=setInterval(()=>{
@@ -114,6 +116,7 @@ export function serve(store,keys,browser,review){
     ticking=true;
     serialize(async()=>{
       await store.pump();
+      traffic.flush(store.db);
       try{observeIntake(store);}catch{console.error('Missing intake observation');}
       if(review && store.ready() && Date.now()>=nextReview && Date.now()%900000>=120000){
         nextReview=Date.now()+60000;
@@ -122,12 +125,14 @@ export function serve(store,keys,browser,review){
       const file=store.dir+'/backup.request';
       if(existsSync(file)){
         unlinkSync(file);
+        traffic.flush(store.db,true);
         const dir=store.backup();
         writeFileSync(store.dir+'/backup.result',dir+'\n');
       }
     }).catch(()=>console.error('Check private reporting status')).finally(()=>{ticking=false;});
   },2000);
   const server=createServer({requestTimeout:15000,headersTimeout:10000,maxHeaderSize:16384},async (req,res)=>{
+    traffic.observe(req,res);
     const json=(status,value)=>{
       res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
       res.end(JSON.stringify(value));
@@ -173,7 +178,10 @@ export function serve(store,keys,browser,review){
   server.on('close',()=>clearInterval(timer));
   server.shutdown=()=>{
     clearInterval(timer);
-    server.close(()=>last.then(()=>store.close()));
+    server.close(()=>last.then(()=>{
+      traffic.flush(store.db,true);
+      store.close();
+    }));
   };
   return server;
 }

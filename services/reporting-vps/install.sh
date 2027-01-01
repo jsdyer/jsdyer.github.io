@@ -31,7 +31,7 @@ done
   fail 'Run from services/reporting-vps with services/analytics-vps beside it.'
 local_docker() { docker --host unix:///var/run/docker.sock "$@"; }
 local_docker info >/dev/null
-files=(Dockerfile server.mjs store.mjs sqlite.mjs overview.mjs public.mjs)
+files=(Dockerfile server.mjs store.mjs sqlite.mjs overview.mjs public.mjs traffic.mjs)
 visitor=../cloudflare-visitor/worker.js
 preview=../preview-counter/worker.mjs
 release=$(sha256sum "${files[@]}" "$visitor" "$preview" | sha256sum | cut -d' ' -f1)

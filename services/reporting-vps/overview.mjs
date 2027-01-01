@@ -51,6 +51,87 @@ function botActivity(db,now){
   return {views:sum(rows),flagged:sum(signals),top:signals.slice(0,5),end:minute*60000};
 }
 
+// The same report can appear at multiple points. Keep the scopes separate.
+// Only return numbers and fixed field names. All reads use minute-key ranges.
+export function intakeSummary(db,now){
+  if(!db)return null;
+  const end=Math.floor(now/60000),start=end-60;
+  const has=db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?");
+  const empty=()=>Array(60).fill(null);
+  const local={calls:0,events:0,checks:0,polls:0,totals:0,other:0,sg:0,errors:0,closed:0,
+    bridge:0,health:0,refresh:0,refreshErrors:0,peak:0,peakAt:null,
+    masks:empty(),minutes:empty()};
+  const visitor={calls:0,legacy:0,checks:0,posts:0,sg:0,sin:0,errors:0,
+    fallbackPosts:0,fallbackChecks:0,minutes:empty()};
+  if(has.get('_cc_intake_minutes')&&has.get('_cc_intake_coverage')){
+    const coverage=db.prepare(`SELECT minute,mask,peak,peakSecond FROM _cc_intake_coverage
+      WHERE minute>=? AND minute<? ORDER BY minute`).all(start,end);
+    for(const row of coverage){
+      const i=count(row.minute-start);
+      if(i>=60||count(row.mask)>63)throw Error('Invalid coverage');
+      local.masks[i]=row.mask;
+      if(row.mask===63)local.minutes[i]=0;
+      if(count(row.peak)>local.peak){
+        if(Math.floor(count(row.peakSecond)/60)!==row.minute)throw Error('Invalid peak');
+        local.peak=row.peak;
+        local.peakAt=row.peakSecond*1000;
+      }
+    }
+    for(const r of db.prepare(`SELECT minute,route,method,status,calls,sgSource FROM _cc_intake_minutes
+      WHERE minute>=? AND minute<?`).all(start,end)){
+      const n=count(r.calls),i=count(r.minute-start);
+      if(i>=60||count(r.sgSource)>n)throw Error('Invalid request sample');
+      if(r.route==='@poll-refresh'){
+        local.refresh+=n;
+        if(r.status!==200)local.refreshErrors+=n;
+      }else if(r.route==='/coolcode-intake/v1'){
+        if(r.method==='GET')local.health+=n;
+        else local.bridge+=n;
+      }else{
+        local.calls+=n;
+        local.minutes[i]=(local.minutes[i]??0)+n;
+        local.sg+=r.sgSource;
+        if(r.status>=400)local.errors+=n;
+        if(r.status===0)local.closed+=n;
+        if(r.method==='OPTIONS')local.checks+=n;
+        else if(r.route==='/event'&&r.method==='POST')local.events+=n;
+        else if(r.route==='/total'&&r.method==='GET')local.totals+=n;
+        else if(r.route==='/poll'&&r.method==='GET')local.polls+=n;
+        else local.other+=n;
+      }
+    }
+  }
+  if(has.get('worker_route_minutes')){
+    for(const r of db.prepare(`SELECT minute,route,method,status,calls,sgSource,singapore FROM worker_route_minutes
+      WHERE minute>=? AND minute<?`).all(start,end)){
+      const n=count(r.calls),i=count(r.minute-start);
+      if(i>=60||count(r.sgSource)>n||count(r.singapore)>n)throw Error('Invalid Worker sample');
+      visitor.calls+=n;
+      visitor.minutes[i]=(visitor.minutes[i]??0)+n;
+      if(r.status>=400)visitor.errors+=n;
+      if(r.route==='/event'){
+        visitor.legacy+=n;
+        visitor.sin+=r.singapore;
+        visitor.sg+=r.sgSource;
+        if(r.method==='OPTIONS')visitor.checks+=n;
+        if(r.method==='POST')visitor.posts+=n;
+      }
+      if(r.route==='/event-backup'){
+        if(r.method==='POST')visitor.fallbackPosts+=n;
+        if(r.method==='OPTIONS')visitor.fallbackChecks+=n;
+      }
+    }
+    if(has.get('worker_legacy_minutes')){
+      const types=db.prepare(`SELECT sum(CASE WHEN kind='pageview' THEN calls ELSE 0 END) AS views,
+        sum(CASE WHEN kind='suggestion' THEN calls ELSE 0 END) AS suggestions
+        FROM worker_legacy_minutes WHERE minute>=? AND minute<? AND kind<>'preflight'`).get(start,end);
+      if(types.views!=null)visitor.types={views:count(types.views),suggestions:count(types.suggestions)};
+    }
+  }
+  return {end:end*60000,local:local.masks.some(n=>n!=null)||local.calls?local:null,
+    visitor:visitor.calls?visitor:null};
+}
+
 function browserErrors(db,now){
   if(!db)return null;
   const exists=db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='browser_error_days'").get();
@@ -88,6 +169,7 @@ export function overview(store){
   return {
     host:hostHealth(store.dir),throttledToday:store.throttledToday(),
     botActivity:optional(botActivity,reports,now),browserErrors:optional(browserErrors,reports,now),
+    intake:optional(intakeSummary,reports,now),
     version:1,asOf:now,phase,applied:count(applied),
     pending:count(store.pending()),duplicates:count(duplicates),
     raw:phase==='capture'?null:count(reports.prepare('SELECT total FROM _cc_base').get().total),
