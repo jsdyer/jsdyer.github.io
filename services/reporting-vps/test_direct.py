@@ -16,6 +16,8 @@ class Direct(unittest.TestCase):
         runtime = root / 'runtime'
         runtime.mkdir(mode=0o700)
         self.target = runtime / 'reach'
+        for name in ('visitor', 'robot', 'inbox'):
+            (root / name).write_bytes(b'independent-'+name.encode())
         (runtime / 'visitor').touch(mode=0o400)
         self.enterContext(patch.multiple(direct, CONFIG=root, DATA=root))
         self.enterContext(patch.object(direct.cutover, 'state', return_value=root.stat()))
@@ -46,6 +48,12 @@ class Direct(unittest.TestCase):
     def test_mismatch_never_installed(self):
         self.prompt.return_value = 'other'
         with self.assertRaises(direct.Refused):
+            direct.install()
+        self.assertFalse(self.target.exists())
+
+    def test_reused_reporting_key_refused_even_if_fingerprint_matches(self):
+        (self.target.parent.parent / 'robot').write_bytes(b'https://example.test/path#fixture\n')
+        with self.assertRaisesRegex(direct.Refused, 'independent'):
             direct.install()
         self.assertFalse(self.target.exists())
 

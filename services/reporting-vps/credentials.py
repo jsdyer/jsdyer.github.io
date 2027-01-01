@@ -1,11 +1,12 @@
 """Private installation helpers. Do not print key material or put it in Docker metadata."""
+import getpass
 import os
 from pathlib import Path
 import re
-import secrets
 import stat
 import sys
 import tempfile
+import warnings
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,6 +16,24 @@ CONFIG = Path('/etc/coolcode-reporting')
 STATE = Path('/var/lib/coolcode-reporting')
 ADMIN = (0, 0)
 KEYS = ('visitor', 'robot', 'inbox')
+PROMPTS = {
+    'visitor': '1/3 Visitor REPORTING_VPS (URL#key, hidden): ',
+    'robot': '2/3 RobotWatch REPORTING_VPS (URL#key, hidden): ',
+    'inbox': '3/3 VPS inbox (64 lowercase hex characters, hidden): ',
+}
+
+
+def supplied(name, start):
+    # Never fall back to echoed input, command-line arguments, or generation.
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', getpass.GetPassWarning)
+        try:
+            value = getpass.getpass(PROMPTS[name]).encode('ascii')
+        except (UnicodeError, EOFError, getpass.GetPassWarning, KeyboardInterrupt):
+            raise Refused('Input cancelled or unavailable. Use a private interactive terminal.') from None
+    if not value.startswith(start) or not re.fullmatch(b'[0-9a-f]{64}', value[len(start):]):
+        raise Refused(f'Invalid {name} value. Check its format and hostname, then rerun.')
+    return value + b'\n'
 
 
 def private_dir(directory, uid, gid):
@@ -60,19 +79,24 @@ def provision(host, uid, gid, *, existing=False):
     if not complete and (existing or any(STATE.iterdir()) or any(runtime.iterdir())):
         raise Refused('Existing deployment without complete keys. Restore /etc/coolcode-reporting first.')
     seen = set()
+    values = {}
     for name in KEYS:
         path = CONFIG / name
         start = b'' if name == 'inbox' else prefix
-        new = None if present(path) else start + secrets.token_hex(32).encode() + b'\n'
-        data = key_file(path, *ADMIN, 0o600, new)
+        data = key_file(path, *ADMIN, 0o600) if present(path) else supplied(name, start)
         key = data.removesuffix(b'\n').removeprefix(start)
         if not data.startswith(start) or not re.fullmatch(b'[a-f0-9]{64}', key) or key in seen:
             raise Refused(f'Unexpected endpoint, duplicated or invalid value in {path}. Left unchanged.')
         seen.add(key)
+        values[name] = data
+    # Validate the entire set before persisting any input. Never overwrite
+    # stored values when reinstalling, upgrading or resuming after a crash.
+    for name, data in values.items():
+        key_file(CONFIG / name, *ADMIN, 0o600, data)
     # Container sees only this read-only directory. The root-only parent
     # keeps the host service account away from the mounted copies.
     for name in KEYS:
-        key_file(runtime / name, uid, gid, 0o400, (CONFIG / name).read_bytes())
+        key_file(runtime / name, uid, gid, 0o400, values[name])
 
 
 if __name__ == '__main__':

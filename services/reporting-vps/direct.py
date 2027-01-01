@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the existing TOOL_REACH_KEY once, after a matching signed proof.
+"""Install the active TOOL_REACH_KEY once, after a matching signed proof.
 
 This command enables local processing only. It never changes the browser URL.
 """
@@ -48,9 +48,12 @@ def install():
     # Fail closed on noninteractive terminals rather than falling back to echoed input.
     with warnings.catch_warnings():
         warnings.simplefilter('error', getpass.GetPassWarning)
-        value = getpass.getpass('Original TOOL_REACH_KEY (hidden): ').encode('utf-8')
+        value = getpass.getpass('Current TOOL_REACH_KEY (hidden): ').encode('utf-8')
     ensure(value and value == value.strip() and hmac.compare_digest(hashlib.sha256(value).hexdigest().encode(), expected),
-           'The supplied value does not match the signed Worker fingerprint. No changes made.')
+           'Value differs from the last signed fingerprint. Check the saved value and the next quarter-hour review.')
+    for name in ('visitor', 'robot', 'inbox'):
+        other = (CONFIG / name).read_bytes().rstrip(b'\n').split(b'#')[-1]
+        ensure(not hmac.compare_digest(value, other), 'The reach key must be independent of all three reporting keys.')
     with tempfile.NamedTemporaryFile(dir=runtime, mode='wb') as file:
         file.write(value)
         file.flush()

@@ -4,6 +4,21 @@ The one-time handoff uses the existing D1 Read credential. No D1 edit token, blo
 
 **Release state** — the Visitor Worker and RobotWatch collector use the original bindings until each receives its own `REPORTING_VPS` secret. Publishing this repository alone leaves browser destinations unchanged. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
 
+## 0. Save the keys yourself
+
+Use the owner-input installer in this revision. Earlier revisions could generate three credentials automatically. On a fresh installation this installer never generates application keys. If a previous attempt configured the receiver, do not generate substitutes or remove its files. Preserve the originals and verify their private backups before proceeding.
+
+For each new value use your password manager's cryptographic generator for 32 bytes as lowercase hex. Alternatively run `openssl rand -hex 32` separately in a private, unrecorded terminal for each value and save the result immediately. Use four different values. Keep two entries as full, single-line configuration strings. Replace the placeholder after the literal hash sign. Never open these strings as links.
+
+| Password manager label | Exact saved format | Where to use it |
+| --- | --- | --- |
+| CoolCode Visitor reporting | `https://intake.coolcode.ca/coolcode-intake/v1#VISITOR_HEX` | First hidden installer prompt, then `REPORTING_VPS` on `coolcode-visitor-api` |
+| CoolCode RobotWatch reporting | `https://intake.coolcode.ca/coolcode-intake/v1#ROBOT_HEX` | Second prompt, then `REPORTING_VPS` on `coolcode-robotwatch-collector` |
+| CoolCode inbox encryption | 64 lowercase hex characters only | Third prompt, VPS only |
+| CoolCode TOOL_REACH_KEY | Current saved reach value, or 64 new lowercase hex characters if lost | Visitor Worker and the later `direct.py` prompt |
+
+If you already replaced and saved the reach key, keep that value. If you have no copy, keep the existing Worker binding active until step 3. No changes are needed to `ZONE_ANALYTICS_TOKEN`, `LOC_DIAGNOSTIC_CONFIG`, `LOC_USER_AGENT`, the mirror's D1 Read token, the watchdog, GitHub tokens or any provider keys.
+
 ## 1. Prepare the VPS
 
 Use a new DNS-only A record for `intake.coolcode.ca` pointing to the VPS. Only set AAAA if IPv6 reaches this same Apache instance. Use an AlmaLinux root shell. Requires running Docker, httpd with an existing default *:443 virtual host, ssl, proxy, proxy_http, headers and authz_core, public ports 80 and 443, an existing Certbot account, Python 3.12 and the read-only mirror configuration. Run from a trusted checkout with these four services extracted at the same pinned revision.
@@ -15,12 +30,15 @@ Use a new DNS-only A record for `intake.coolcode.ca` pointing to the VPS. Only s
   httpd -t
   systemctl is-active httpd docker
   test -s /etc/coolcode-analytics/cloudflare
+  test -x /usr/bin/certbot
   python3 -I -B -m unittest discover -s . -p 'test_*.py'
   python3 -I tls.py --install
   bash install.sh intake.coolcode.ca
   python3 -I /opt/coolcode-reporting/cutover.py probe
 )
 ```
+
+When prompted, paste the saved Visitor URL with its key, then the RobotWatch URL with its key, then the inbox key alone. Do not type keys into the shell as commands. The installer stores these three values on the VPS in `/etc/coolcode-reporting/{visitor,robot,inbox}` (root only, 0600) and in a restricted read-only runtime mount (0400). The later direct step adds `runtime/reach`. No Cloudflare credentials are created by the installer. Certbot handles its normal certificate private key separately. Keep the configuration and encrypted backups off GitHub.
 
 For an archive extracted with `--strip-components=2` use `cd "$ops/reporting-vps"` instead. The helper checks existing defaults, creates a dedicated Certbot webroot and TLS host, checks configuration and rolls back its own changes if verification fails. Check certificate renewal with `systemctl status certbot-renew.timer`. The installer binds Docker only at `127.0.0.1:18761` with a dedicated account and bridge. Do not expose this port. If Apache fails, inspect `httpd -S`, `httpd -M`, `getenforce` and `ausearch -m AVC -ts recent` locally. Resolve only the required proxy permission. Never disable SELinux for this installation. Run the same installer again after correcting a failed check.
 
@@ -35,11 +53,11 @@ Both roles must pass a signed first delivery and identical retry over HTTPS. The
 
 ## 2. Switch event storage once
 
-In the Cloudflare dashboard open **Workers & Pages**, choose the indicated Worker, then **Settings → Variables and Secrets**. Use type **Secret**, name `REPORTING_VPS`. Each private file holds its own complete URL and key separated by a hash sign. Paste the complete single line without quotes. Do this only in a private terminal. Never put the contents in chat, shell history, URLs, commits, screenshots or logs.
+In the Cloudflare dashboard open **Workers & Pages**, choose the indicated Worker, then **Settings → Variables and Secrets**. Use type **Secret**, name `REPORTING_VPS`. Copy the same full value used at the corresponding installer prompt from the password manager, without quotes. Never paste these into chat, shell history, a browser address bar, commits, screenshots or logs. Configure RobotWatch first even though the installer prompted for Visitor first.
 
-1. Run `cat /etc/coolcode-reporting/robot`. Save and deploy its value to **coolcode-robotwatch-collector**. The collector defers case sealing while the VPS catches up. Its independent archive stays on D1.
-2. Run `cat /etc/coolcode-reporting/visitor`. Save and deploy that different value to **coolcode-visitor-api**. Use a 100% deployment. This is the writer switch. Do not gradually split traffic, edit other secrets or leave a previous version serving. Verify both deployments and the new setting names. Leave the public preview Worker alone.
-3. Close old Admin tabs, pause manual reporting edits and wait for a natural accepted event. Expect `capture` with `firstDelivery` above zero and `pending` positive. If empty, check DNS, clock, the deployed version, HMAC configuration, proxy responses, and Worker logs for queue warnings. Do not invent test pageviews or force a seed. During capture the public counter still shows the last complete snapshot and private reports may be temporarily unavailable.
+1. Deploy the saved **RobotWatch** value to **coolcode-robotwatch-collector**. The collector defers case sealing while the VPS catches up. Its independent archive stays on D1.
+2. Deploy the saved **Visitor** value to **coolcode-visitor-api**. Use a 100% deployment. This is the writer switch. Do not gradually split traffic, edit other secrets or leave a previous version serving. Verify both deployments and the new setting names. Leave the public preview Worker alone.
+3. Close old Admin tabs, pause manual reporting edits and wait for a natural accepted event. Expect `capture` with `firstDelivery` above zero and `pending` positive. If empty, check DNS, clock, the deployed version, HMAC configuration, proxy responses, and Worker logs for queue warnings. Do not invent test pageviews or force a seed. If the signing key is wrong, pending entries may already depend on it for decryption. Keep all copies and diagnose before changing either side. During capture the public counter still shows the last complete snapshot and private reports may be temporarily unavailable.
 
 ```bash
 python3 -I /opt/coolcode-reporting/cutover.py status
@@ -50,7 +68,7 @@ python3 -I /opt/coolcode-reporting/cutover.py finish
 
 The frozen seed and verification receipt are preserved under `/var/backups/coolcode-reporting`. The receiver checks the digest, creates its working copy, replays the inbox in arrival order, then checks pageviews against the baseline plus accepted pageviews. Expect `live`, `pending 0`, `error=none`. More than one event type can be applied, so `applied` can exceed the raw pageview increase. If the copy fails before promotion, keep capture on, check the error and run `finish` again after fixing it. A verified partial release can resume. Once replaying, inspect status and fix forward. Do not reset the inbox, restart the original writer, remove secrets or reimport a live database.
 
-After the first full review, compare the unchanged D1 history with the frozen seed once. This extra bounded read checks for late old-writer commits. It excludes the two public snapshots, expiring event limits and editable exclusions in addition to the seven edge snapshots. If it reports a difference, keep both copies. Compare individual keys against the archived seed offline before applying a reviewed correction. No discrepancy is automatically added to a live total.
+After the first full review (a positive `lastReviewUtcMs`, `reviewError False` and a recent status), compare the unchanged D1 history with the frozen seed once. This extra bounded read checks for late old-writer commits. It excludes the two public snapshots, expiring event limits and editable exclusions in addition to the seven edge snapshots. If it reports a difference, keep both copies. Compare individual keys against the archived seed offline before applying a reviewed correction. No discrepancy is automatically added to a live total.
 
 ```bash
 python3 -I /opt/coolcode-reporting/cutover.py audit
@@ -59,12 +77,19 @@ python3 -I /opt/coolcode-reporting/robots.py
 
 ## 3. Bypass Workers on browser analytics
 
-Keep the Worker path while locating the existing `TOOL_REACH_KEY`. The key lets the same network contribute to compatible approximate reach maps and owner-exclusion rules across the change. The Worker sends a fingerprint on its existing quarter-hour schedule. After that first scheduled check, enter the original locally at the hidden prompt. If it is lost, leave the compatibility path enabled and arrange a coordinated rotation. A new secret can split estimates for overlapping periods and requires re-entering exclusions. It cannot reconstruct old client identities.
+First preserve a [paired backup](UPGRADE.md#make-a-private-restore-point) and the frozen D1 seed. Leave the browser and Worker routes unchanged through these checks.
+
+1. If you saved the active `TOOL_REACH_KEY`, keep it. If unsure, test the saved candidate after the next successful quarter-hour review. A mismatch leaves the VPS unchanged. If there is no recoverable copy, replace the existing `TOOL_REACH_KEY` **in place** on `coolcode-visitor-api` with your saved fourth value using Secret type and deploy at 100%. Keep `REPORTING_VPS` unchanged. Never deploy a version without the reach key. Prefer a UTC day boundary for a planned replacement.
+2. If rotating, record the UTC time and recreate saved owner IP exclusions under Admin → My traffic settings. Preserve all historical tables. Treat reach estimates spanning the change as non-comparable until the 48-hour and seven-day windows have rolled over. A repeated IP can look like two. Rotating does not erase raw view counts.
+3. Wait for a successful quarter-hour Worker invocation **after** the latest change. It sends a fingerprint without disclosing the key. Check status. Enter the currently active reach value once through the hidden prompt. A stale fingerprint requires another successful review. If the key is already installed, skip `direct.py`. Never replace it on just one side after direct processing starts.
 
 ```bash
-python3 -I /opt/coolcode-reporting/direct.py
-python3 -I /opt/coolcode-reporting/check_direct.py
+python3 -I /opt/coolcode-reporting/cutover.py status
+python3 -I /opt/coolcode-reporting/direct.py &&
+  python3 -I /opt/coolcode-reporting/check_direct.py
 ```
+
+Repeat the [paired backup](UPGRADE.md#make-a-private-restore-point) with the final configuration. If only the public test failed, check DNS cache, proxy, headers and counter freshness, then rerun only `check_direct.py`.
 
 The check uses the retired `missing` event, which exercises the intake checks without adding a view, plus a public counter check. Allow a scheduled review to run before retrying if the projected count is behind. The CLI never edits GitHub. Only after these pass, publish the browser change from the hub source checkout on a development machine. Review the generated diff, run the checks and publish through the repository's normal noreply release procedure.
 
