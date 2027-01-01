@@ -20,6 +20,7 @@ import stat
 import subprocess
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, ProxyHandler, build_opener
 import uuid
 
@@ -35,6 +36,22 @@ READY = 'ready.sqlite'
 MARKER = READY + '.checked.json'
 MIRROR = 'coolcode-analytics'
 FIELDS = ('firstDelivery', 'lastDelivery', 'applied', 'pending', 'duplicates', 'seedRaw', 'raw')
+USER_AGENT = 'CoolCodeReporting/1.0 (+https://coolcode.ca/)'
+
+
+def open_probe(opener, request, stage):
+    """Identify the operator client. Report failure location without private request or response data."""
+    request.add_header('User-Agent', USER_AGENT)
+    request.add_header('Accept', 'application/json')
+    request.add_header('Cache-Control', 'no-cache')
+    try:
+        return opener.open(request, timeout=15)
+    except HTTPError as error:
+        with error:
+            ray = (error.headers or {}).get('CF-Ray', '')
+            trace = ' (Cloudflare Ray ' + ray + ')' if re.fullmatch(r'[a-fA-F0-9]{12,32}(?:-[A-Z]{3})?', ray) else ''
+            raise Refused(f'{stage} returned HTTP {error.code}{trace}. Check the proxy and receiver. '
+                          'Keep routing and keys unchanged.') from None
 
 
 def millis():
@@ -91,19 +108,19 @@ def probe():
     ensure(targets[0][0] == targets[1][0] and targets[0][1] != targets[1][1],
            'Use one intake URL and two distinct keys.')
     opener = build_opener(ProxyHandler({}), seed.mirror.NoRedirect())
-    with opener.open(Request(targets[0][0]), timeout=15) as response:
+    with open_probe(opener, Request(targets[0][0]), 'Receiver health GET') as response:
         ensure(response.status == 200, 'Receiver health check failed.')
         health = json.loads(response.read(1025))
         ensure(health == {'service': 'coolcode-reporting', 'version': 1}
                and type(health['version']) is int, 'Unexpected receiver health response.')
-    for url, key in targets:
+    for role, (url, key) in zip(('Visitor', 'RobotWatch'), targets):
         body = json.dumps(dict(v=1, op='probe', id=str(uuid.uuid4())), separators=(',', ':')).encode()
         for duplicate in (False, True):
             stamp = str(millis())
             signature = hmac.digest(key.encode('ascii'), stamp.encode() + b'\n' + body, 'sha256').hex()
             req = Request(url, data=body, headers={'Content-Type': 'application/json',
                           'X-CC-Time': stamp, 'X-CC-Signature': signature})
-            with opener.open(req, timeout=15) as response:
+            with open_probe(opener, req, role + (' repeat POST' if duplicate else ' first POST')) as response:
                 ensure(response.status == 200, 'HTTPS receiver probe failed.')
                 raw = response.read(16385)
             ensure(len(raw) <= 16384, 'Oversized receiver response.')

@@ -23,10 +23,11 @@ def check():
     # A retired event category passes all transport and credential checks,
     # but short-circuits before any counter, rate or receipt write.
     request = urllib.request.Request(BASE + '/event', data=b'{"type":"missing"}', headers=headers)
-    with opener.open(request, timeout=15) as resp:
+    with cutover.open_probe(opener, request, 'Public event POST') as resp:
         ensure(resp.status == 204 and resp.headers.get('Access-Control-Allow-Origin') == origin,
                'Public intake failed. Inspect proxy and transform settings.')
-    with opener.open(urllib.request.Request(BASE + '/total', headers={'Origin': origin}), timeout=15) as resp:
+    total = urllib.request.Request(BASE + '/total', headers={'Origin': origin})
+    with cutover.open_probe(opener, total, 'Public total GET') as resp:
         result = json.loads(resp.read(4096))
         ensure(resp.status == 200 and resp.headers.get('Access-Control-Allow-Origin') == origin
                and type(result['views']) is int and result['views'] >= data['seedRaw'] and

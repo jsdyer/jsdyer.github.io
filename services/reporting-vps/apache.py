@@ -107,7 +107,8 @@ def probe(host=None, *, vacant=False):
               if host else http.client.HTTPConnection('127.0.0.1', PORT, timeout=4))
     where = 'HTTPS' if host else 'Loopback'
     try:
-        client.request('GET', PATH, headers={'Cache-Control': 'no-cache', 'Accept': 'application/json'})
+        client.request('GET', PATH, headers={'Cache-Control': 'no-cache', 'Accept': 'application/json',
+                                             'User-Agent': 'CoolCodeReporting/1.0 (+https://coolcode.ca/)'})
         response = client.getresponse()
         if vacant:
             if response.status not in (404, 410):

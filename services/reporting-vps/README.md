@@ -51,6 +51,28 @@ python3 -I /opt/coolcode-reporting/cutover.py status
 
 Both roles must pass a signed first delivery and identical retry over HTTPS. The probe never increments a real counter. Expect `capture` and zero pending before switch. Check worker versions, bindings, schedules, and current account headroom. The mirror's first successful closed-day comparison is evidence about history only.
 
+### Updating the checks on an existing receiver
+
+The private health and public validation requests identify themselves as `CoolCodeReporting/1.0`. The default Python client identity triggered Browser Integrity Check on the proxied hostname. Keep protection on. If the health GET returns 403, check its time and Ray ID under Cloudflare security events. The checks report the failed stage and HTTP status without sending request bodies, signatures or credentials to the terminal.
+
+For an existing receiver from the owner-input release, run the following from the updated `services/reporting-vps` directory as root. No Docker restart, credential prompts or DNS changes are required.
+
+```bash
+(
+  set -euo pipefail
+  dest=/opt/coolcode-reporting
+  test -s "$dest/seed.py"
+  python3 -I -B -m unittest discover -s . -p 'test_*.py'
+  for name in cutover.py check_direct.py apache.py; do
+    install -o root -g root -m 0600 "$name" "$dest/$name"
+  done
+  python3 -I "$dest/cutover.py" status
+  python3 -I "$dest/cutover.py" probe
+)
+```
+
+When `finish` fails on the first receiver health check before the drain message, it has neither disabled the mirror nor queried D1. If the new probes pass, both Workers are fully switched, and status still shows healthy capture with queued deliveries, retry `finish` once. If the phase is replaying or live, keep the existing state and inspect status instead.
+
 ## 2. Switch event storage once
 
 In the Cloudflare dashboard open **Workers & Pages**, choose the indicated Worker, then **Settings → Variables and Secrets**. Use type **Secret**, name `REPORTING_VPS`. Copy the same full value used at the corresponding installer prompt from the password manager, without quotes. Never paste these into chat, shell history, a browser address bar, commits, screenshots or logs. Configure RobotWatch first even though the installer prompted for Visitor first.

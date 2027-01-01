@@ -7,8 +7,10 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 import uuid
 
+import check_direct
 import cutover as ct
 import test_seed
 
@@ -66,6 +68,8 @@ class HandoffTest(unittest.TestCase):
     def open(self, req, timeout):
         self.assertEqual(timeout, 15)
         self.assertEqual(req.full_url, self.url)
+        self.assertEqual(req.get_header('User-agent'), 'CoolCodeReporting/1.0 (+https://coolcode.ca/)')
+        self.assertEqual(req.get_header('Accept'), 'application/json')
         if req.get_method() == 'GET':
             return Response({'service': 'coolcode-reporting', 'version': 1})
         index = len(self.requests)
@@ -88,6 +92,33 @@ class HandoffTest(unittest.TestCase):
         self.assertNotEqual(self.requests[0], self.requests[2])
         self.assertNotIn(self.keys[0], self.output.getvalue())
         self.assertFalse(self.fixture.calls)
+
+    def test_blocked_health_stops_before_mirror_and_d1_with_safe_diagnostic(self):
+        error = HTTPError(self.url, 403, 'private', {'CF-Ray':'0123456789abcdef-YHZ'},
+                          io.BytesIO(b'private-response'))
+        with patch.object(self, 'open', side_effect=error):
+            with self.assertRaisesRegex(ct.Refused, 'Receiver health GET returned HTTP 403') as caught:
+                ct.finish()
+        self.assertIn('0123456789abcdef-YHZ', str(caught.exception))
+        self.assertNotIn('private', str(caught.exception))
+        self.stop.assert_not_called()
+        self.assertFalse(self.fixture.calls)
+        self.assertEqual(ct.status()['pending'],3)
+
+    def test_direct_checks_identify_client_and_keep_retired_event(self):
+        self.update(phase='live',pending=0,raw=3,seedRaw=2)
+        event = Response({})
+        event.status = 204
+        total = Response({'views':3, 'opens':{'views':1}, 'filtered':{'views':2}})
+        for message in (event,total):
+            message.headers = {'Access-Control-Allow-Origin':'https://coolcode.ca'}
+        with patch.object(check_direct.urllib.request, 'build_opener', return_value=self), \
+             patch.object(self, 'open', side_effect=[event,total]) as send:
+            check_direct.check()
+        self.assertEqual(send.call_count, 2)
+        for call in send.call_args_list:
+            self.assertEqual(call.args[0].get_header('User-agent'),ct.USER_AGENT)
+        self.assertEqual(json.loads(send.call_args_list[0].args[0].data),{'type':'missing'})
 
     def test_probe_requires_true_duplicate(self):
         with patch.object(self, 'open', side_effect=lambda req, **kw: Response(
