@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/desk.css">
 <link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css"><link rel="stylesheet" href="./homepage.css"><link rel="stylesheet" href="./verification.css">
 <link rel="stylesheet" href="./infrastructure.css">
+<link rel="stylesheet" href="./vps.css">
 <link rel="stylesheet" href="./traffic-trend.css"><link rel="stylesheet" href="./tool-traffic.css">
 <link rel="stylesheet" href="./traffic-comparison.css">
 <link rel="stylesheet" href="./signals.css"><link rel="stylesheet" href="./audience.css">
@@ -98,6 +99,7 @@
 <a href="#data-drawer">Data Drawer</a>
 <a href="#services">Service status</a>
 <a href="#cloudflare">Cloudflare usage</a>
+<a href="#vps">VPS overview</a>
 <a href="#activity">Update log</a>
 <a href="#homepage">Homepage &amp; polls</a>
 <a href="#main-home">Main homepage</a>
@@ -702,6 +704,24 @@
 <button id="refresh-cloudflare" type="button">Refresh Cloudflare usage</button>
 <p role="status" id="cloudflare-message"></p><div id="cloudflare-results"></div>
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>
+</details></section>
+<section id="vps">
+<details id="vps-panel"><summary>VPS overview <small>SQLite, delivery queues and server health</small></summary>
+<div class="vp">
+  <div class="vp-bar">
+    <div class="vp-tabs" role="group" aria-label="VPS reports">
+      <button type="button" aria-pressed="true" data-vp-tab="overview">Overview</button>
+      <button type="button" aria-pressed="false" data-vp-tab="server">Server</button>
+    </div>
+    <div class="vp-controls">
+      <select id="vp-db" aria-label="SQLite database"><option value="both">Combined</option><option value="reports">Reports</option><option value="inbox">Inbox</option></select>
+      <select id="vp-range" aria-label="Reporting period"><option value="today">Today · UTC</option><option value="24">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+      <button id="vp-refresh" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M20 10a8 8 0 0 0-14-4M4 14a8 8 0 0 0 14 4"/></svg>Refresh</button>
+    </div>
+  </div>
+  <div id="vp-status" role="status"></div>
+  <div id="vp-content"></div>
+</div>
 </details></section>
 <section id="activity"><details id="activity-panel"><summary>Update log <small>Browse past runs, refresh attempts and changes by project</small></summary>
 <p>For current problems, see <a href="#integrity">Data integrity</a> and <a href="#outcomes">Tool outcomes</a>.</p><div id="activity-body"></div></details></section>

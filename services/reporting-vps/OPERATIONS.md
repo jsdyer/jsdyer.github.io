@@ -18,6 +18,21 @@ python3 -I /opt/coolcode-reporting/db_status.py --check
 
 The upgrade reuses all current keys, the inbox, receipts, reports and original baseline. It verifies a paired local backup before replacing the container. If the new container fails its checks the installer attempts to start the previous image with the current data. See [upgrade and backup](UPGRADE.md). Check available disk first, including room for the Docker layers and two copies of both databases. Keep an encrypted backup on another host. The original mirror, seed, `finish` and `recover_temp.py` are not part of an upgrade.
 
+## Owner dashboard
+
+[Open VPS overview](https://coolcode.ca/admin/#vps) with the usual Admin sign-in. The direct bookmark requests just the private summary, so it can show the Cloudflare queue even during a VPS outage. [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) remains in the full Admin dashboard. Its Worker and D1 figures are independent of the SQLite counters.
+
+Select a database, UTC period and metric to change the graph. Use the arrow keys or open **View numbers** for exact values. The screen makes a fresh request when opened or refreshed. Changing tabs, periods, metrics or databases uses the current sample. The service keeps quarter-hour samples for 48 hours and daily counts for 90 days. The 24-hour chart includes the current partial quarter and 95 preceding quarters. A striped period is missing. Totals include only available observations.
+
+**Server** shows disk space on the reporting volume, RAM, load, uptime, queue depth, the latest verified local snapshot and service states. Low disk space means under 5% or under 2 GiB free. Rate-limited attempts are counted separately by minute for 90 days. They never contribute to views. Repeated rejected attempts can include the same client.
+
+The upgrade enables `coolcode-host-health.timer`. Every five minutes it saves aggregate host numbers and four service states in a private local file. Only the owner can request these through Admin. The container has no Docker socket. Timer status shows whether the timer is active. Check job results separately. The backup field checks local verified archive markers and says nothing about off-host copies.
+
+```bash
+systemctl status coolcode-host-health.timer coolcode-host-health.service --no-pager
+systemctl show coolcode-watchdog.service coolcode-source-checks.service -p Id -p Result -p ExecMainStatus
+```
+
 ## Local checks
 
 These commands never query Cloudflare. Use the first line for a quick overview. Stop a running watch with Ctrl+C.

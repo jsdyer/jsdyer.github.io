@@ -324,3 +324,41 @@ test('one-minute outage, lost direct and batch acknowledgements, replay after re
   const restart=new Store(store.backup(),secret);
   try{assert.equal(restart.total(),18);assert.equal(restart.ready(),true);}finally{restart.close();}
 });
+
+test('only the verified owner can fetch the aggregate VPS overview, including while the host is down',async t=>{
+  const store=create(t),receive=receiver(store,keys);
+  const db=new DatabaseSync(':memory:');
+  t.after(()=>db.close());
+  const env={DB:d1(db),REPORTING_VPS:endpoint+'#'+keys.visitor};
+  let owner=123,online=true,calls=0;
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if(url==='https://api.github.com/user')return Response.json({id:owner});
+    assert.equal(url,endpoint);
+    assert.deepEqual(JSON.parse(init.body),{v:1,op:'overview'});
+    calls++;
+    if(!online)throw Error('connection refused');
+    return Response.json(await receive(new Headers(init.headers),init.body));
+  });
+  const path=origin+'/admin/vps';
+  const get=(extra='')=>worker.fetch(new Request(path+extra,{headers:{Authorization:'Bearer fixture-owner'}}),env);
+  assert.equal((await worker.fetch(new Request(path),env)).status,401);
+  assert.equal((await get()).status,403);
+  assert.equal(calls,0);
+  owner=911357;
+  assert.equal((await get('?sql=hidden')).status,400);
+  const response=await get(),data=await response.json();
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('Cache-Control'),/no-store/);
+  assert.equal(data.state,'connected');
+  assert.equal(data.edge.pending,0);
+  assert.equal(data.report.phase,'capture');
+  assert.equal(calls,1);
+  const raw=JSON.stringify({v:1,op:'overview'});
+  await assert.rejects(receive(new Headers(sign(raw,keys.robot)),raw),{status:403});
+  db.exec('CREATE TABLE vps_event_outbox(created,id);INSERT INTO vps_event_outbox VALUES(42,1)');
+  online=false;
+  const down=await (await get()).json();
+  assert.equal(down.state,'unreachable');
+  assert.deepEqual(down.edge,{pending:1,oldest:42});
+  assert.equal(down.report,null);
+});

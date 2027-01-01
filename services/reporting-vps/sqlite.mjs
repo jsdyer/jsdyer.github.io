@@ -82,21 +82,31 @@ export function d1(database) {
 // actually returned is not the number scanned, nor an estimate of D1 billing.
 const blank=()=>({statements:0,rowsReturned:0,rowsChanged:0,errors:0});
 const utcDay=ms=>new Date(ms).toISOString().slice(0,10);
-const dayMs=86400000;
+const dayMs=86400000,quarterMs=900000;
+const databases=['inbox','reports'],fields=Object.keys(blank());
+function readCounters(path){
+  const info=lstatSync(path);
+  if(!info.isFile()||info.size>100000)throw Error();
+  const saved=JSON.parse(readFileSync(path,'utf8'));
+  if(saved.version!==1)throw Error();
+  return saved;
+}
+function writeCounters(path,body){
+  try{unlinkSync(path+'.new');}catch(error){if(error.code!=='ENOENT')throw error;}
+  writeFileSync(path+'.new',body+'\n',{flag:'wx',mode:0o600});
+  renameSync(path+'.new',path);
+}
 function previousDays(path) {
   const days={};
   try {
-    const info=lstatSync(path);
-    if(!info.isFile()||info.size>100000)throw Error();
-    const saved=JSON.parse(readFileSync(path,'utf8'));
-    if(saved.version!==1)throw Error();
+    const saved=readCounters(path);
     // Copy only the expected counters, even if the file has been edited.
     for(const [date,day] of Object.entries(saved.days)){
       if(!Number.isSafeInteger(day.since)||utcDay(day.since)!==date)throw Error();
       days[date]={since:day.since};
-      for(const name of ['inbox','reports']){
+      for(const name of databases){
         const values=days[date][name]=blank();
-        for(const field of Object.keys(values)){
+        for(const field of fields){
           const n=day[name][field];
           if(!Number.isSafeInteger(n)||n<0)throw Error();
           values[field]=n;
@@ -107,15 +117,34 @@ function previousDays(path) {
   return days;
 }
 
+// Compact sidecar rows contain only a UTC timestamp and eight numeric totals.
+// Never backfill downtime from a daily total or interpret missing bins as zero.
+function previousBuckets(path){
+  const {buckets}=readCounters(path);
+  if(!Array.isArray(buckets)||buckets.length>192)throw Error();
+  let last=-1;
+  return buckets.map(row=>{
+    if(!Array.isArray(row)||row.length!==9||row.some(n=>!Number.isSafeInteger(n)||n<0)||
+        row[0]%quarterMs||row[0]<=last)throw Error();
+    last=row[0];
+    const bucket={start:last,inbox:blank(),reports:blank()};
+    let i=1;
+    for(const name of databases)for(const field of fields)bucket[name][field]=row[i++];
+    return bucket;
+  });
+}
+
 // Instrument only the two live server connections. Do not modify SQLite
 // prototypes, the replay diagnostic, offline backups or any other process.
 function meterConnection(db,counters) {
-  const prepare=db.prepare;
+  const {prepare,exec}=db;
   function total(){
     const sql=prepare.call(db,'SELECT total_changes() AS n');
     try{return sql.get().n;}finally{sql.close?.();}
   }
   let previous=total(),methods;
+  // Rotate before a direct exec() can change rows in a new quarter.
+  db.exec=function(...args){counters();return exec.apply(this,args);};
   db.prepare=function(...args){
     let sql;
     try{sql=prepare.apply(this,args);}
@@ -138,7 +167,7 @@ function meterConnection(db,counters) {
     }
     return Object.assign(sql,methods);
   };
-  return {db,detach(){db.prepare=prepare;},sample(stats){
+  return {db,detach(){db.prepare=prepare;db.exec=exec;},sample(stats){
     // One unmetered read per flush. total_changes includes trigger, exec()
     // and rolled-back work. Unlike changes() it never reuses the previous
     // DML count on SELECT, CREATE, empty batches or ignored inserts.
@@ -149,28 +178,43 @@ function meterConnection(db,counters) {
 }
 
 export function workload(store) {
-  const path=store.dir+'/workload.json',meters={};
-  let days,day,midnight=0,warned=false,closed=false;
+  const path=store.dir+'/workload.json',series=store.dir+'/workload-15m.json',meters={};
+  let days,day,buckets=[],bucket,baseline,lastSeries,persist=true,warned=false,closed=false;
   function warn(){
     if(!warned)console.warn('Check private SQLite workload counters');
     warned=true;
   }
   try{days=previousDays(path);}
-  catch{warn();return {attach(){},flush(){},close(){}};}
+  catch{warn();return {attach(){},flush(){},close(){},snapshot(){return null;}};}
+  try{buckets=previousBuckets(series);}
+  catch(error){if(error.code!=='ENOENT'){warn();persist=false;}}
   function sample(){
     for(const [name,meter] of Object.entries(meters)){
       try{meter.sample(day[name]);}catch{warn();}
     }
+    for(const name of databases)for(const field of fields){
+      bucket[name][field]+=day[name][field]-baseline[name][field];
+      baseline[name][field]=day[name][field];
+    }
   }
   function current(){
     const now=Date.now();
-    if(now>=midnight||now<midnight-dayMs){
+    if(!bucket||now>=bucket.start+quarterMs||now<bucket.start){
       if(day)sample();
-      midnight=(Math.floor(now/dayMs)+1)*dayMs;
       const date=utcDay(now);
       day=days[date]??={since:now,inbox:blank(),reports:blank()};
       const first=utcDay(now-89*dayMs);
       for(const key of Object.keys(days))if(key<first||key>date)delete days[key];
+      const start=Math.floor(now/quarterMs)*quarterMs;
+      buckets=buckets.filter(row=>row.start>start-2*dayMs&&row.start<=start);
+      bucket=buckets.at(-1);
+      if(bucket?.start!==start){
+        bucket={start,inbox:blank(),reports:blank()};
+        buckets.push(bucket);
+      }
+      // Start at the last durable daily totals, even if the sidecar only
+      // started today. A restarted server can resume the same partial bin.
+      baseline={inbox:{...day.inbox},reports:{...day.reports}};
     }
     return day;
   }
@@ -180,22 +224,34 @@ export function workload(store) {
       try{meters[name]=meterConnection(db,()=>current()[name]);}catch{warn();}
     }
   }
+  function collect(){
+    current();
+    attach();
+    sample();
+  }
+  function snapshot(){
+    if(closed)return null;
+    try{
+      collect();
+      const since=Math.min(...Object.values(days).map(row=>row.since));
+      return structuredClone({since,updated:Date.now(),days,buckets});
+    }catch{warn();return null;}
+  }
   function flush(){
     try{
-      current();
-      attach();
-      sample();
-      const body=JSON.stringify({version:1,updated:Date.now(),days});
-      try{unlinkSync(path+'.new');}catch(error){if(error.code!=='ENOENT')throw error;}
-      writeFileSync(path+'.new',body+'\n',{flag:'wx',mode:0o600});
-      renameSync(path+'.new',path);
+      collect();
+      writeCounters(path,JSON.stringify({version:1,updated:Date.now(),days}));
+      if(!persist)return;
+      const rows=buckets.map(row=>[row.start,...Object.values(row.inbox),...Object.values(row.reports)]);
+      const body=JSON.stringify({version:1,buckets:rows});
+      if(body!==lastSeries){writeCounters(series,body);lastSeries=body;}
     }catch{warn();}
   }
   flush();
   const timer=setInterval(flush,30000);
   timer.unref();
   process.once('exit',flush);
-  return {attach,flush,close(){
+  return {attach,flush,snapshot,close(){
     if(closed)return;
     closed=true;
     clearInterval(timer);

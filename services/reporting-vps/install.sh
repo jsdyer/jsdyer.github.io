@@ -31,7 +31,7 @@ done
   fail 'Run from services/reporting-vps with services/analytics-vps beside it.'
 local_docker() { docker --host unix:///var/run/docker.sock "$@"; }
 local_docker info >/dev/null
-files=(Dockerfile server.mjs store.mjs sqlite.mjs public.mjs)
+files=(Dockerfile server.mjs store.mjs sqlite.mjs overview.mjs public.mjs)
 visitor=../cloudflare-visitor/worker.js
 preview=../preview-counter/worker.mjs
 release=$(sha256sum "${files[@]}" "$visitor" "$preview" | sha256sum | cut -d' ' -f1)
@@ -175,3 +175,14 @@ done
 install -m 0600 -o root -g root ../analytics-vps/{mirror,history,verify}.py "$ops/analytics-vps/"
 
 echo 'Reporting endpoint verified. No Worker settings or D1 records have been changed.'
+
+# Host service status comes from a fixed local summary. Keep Docker, /proc
+# and systemd on the host and out of the reporting API's permissions.
+for kind in timer service; do
+  install -m 0644 -o root -g root "coolcode-host-health.$kind" /etc/systemd/system/
+done
+systemctl daemon-reload
+systemctl enable --now coolcode-host-health.timer
+if ! systemctl start coolcode-host-health.service; then
+  echo 'Host sample unavailable. Reporting remains live. Inspect systemctl status coolcode-host-health.service.' >&2
+fi

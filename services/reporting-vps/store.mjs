@@ -87,6 +87,10 @@ export class Store {
     this.inbox.exec('PRAGMA cache_size=-8192');
     if(this.state().fingerprint!==hash(this.key))throw Error('Incorrect inbox key');
     if(this.state().phase!=='capture') this.open();
+    // Works for existing inboxes too. Keep limiter attempts separate from
+    // accepted deliveries, receipts, pageviews and all client identifiers.
+    this.inbox.exec(`CREATE TABLE IF NOT EXISTS throttled_minutes(
+      minute INTEGER PRIMARY KEY, attempts INTEGER NOT NULL)`);
     this.error=null;
     this.publish();
   }
@@ -101,7 +105,20 @@ export class Store {
   }
   state(){return this.inbox.prepare('SELECT * FROM state').get();}
   pending(){return this.inbox.prepare('SELECT count(*) n FROM inbox WHERE payload IS NOT NULL').get().n;}
+  throttledToday(){
+    const start=Math.floor(Date.now()/86400000)*1440;
+    return this.inbox.prepare(`SELECT coalesce(sum(attempts),0) AS n FROM throttled_minutes
+      WHERE minute>=? AND minute<?`).get(start,start+1440).n;
+  }
   publish(){
+    // The receiver heartbeat runs even when no new events arrive. Expire
+    // minutes once per minute without making acceptance depend on cleanup.
+    const minute=Math.floor(Date.now()/60000);
+    if(this.lastThrottleSweep!==minute){
+      this.lastThrottleSweep=minute;
+      try{this.inbox.prepare('DELETE FROM throttled_minutes WHERE minute<=?').run(minute-90*1440);}
+      catch{console.warn('Check local throttle history retention');}
+    }
     const {fingerprint,...status}=this.state();
     status.pending=this.pending();
     status.raw=this.db && status.phase!=='capture'?this.db.prepare('SELECT total FROM _cc_base').get().total:null;
@@ -151,19 +168,36 @@ export class Store {
         value=>typeof value==='string'&&value.length<=128));
     requireValid(Array.isArray(limit)&&limit.length===3&&Number.isSafeInteger(limit[0]) &&
       /^[a-z-]{1,24}$/.test(limit[1])&&/^[0-9a-f]{32}$/.test(limit[2]));
-    return atomic(this.inbox,()=>{
-      if(this.inbox.prepare('SELECT 1 FROM inbox WHERE id=?').get(id)){
-        this.inbox.exec('UPDATE state SET duplicates=duplicates+1');
-        return {accepted:true,duplicate:true};
-      }
-      const now=Date.now();
-      this.inbox.prepare('DELETE FROM rate WHERE bucket<?').run(Math.floor(now/300000)-288);
-      if(!this.inbox.prepare(`INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(bucket,kind,client)
-        DO UPDATE SET hits=hits+1 WHERE hits<240`).run(...limit).changes)return {limited:true};
-      this.inbox.prepare('INSERT INTO inbox(id,payload) VALUES(?,?)').run(id,encrypt(this.key,id,{items,pulse}));
-      this.inbox.prepare('UPDATE state SET firstDelivery=CASE WHEN firstDelivery=0 THEN ? ELSE firstDelivery END,lastDelivery=?').run(now,now);
-      return {accepted:true,duplicate:false};
-    });
+    let rejectedMinute;
+    try{
+      return atomic(this.inbox,()=>{
+        if(this.inbox.prepare('SELECT 1 FROM inbox WHERE id=?').get(id)){
+          this.inbox.exec('UPDATE state SET duplicates=duplicates+1');
+          return {accepted:true,duplicate:true};
+        }
+        const now=Date.now();
+        this.inbox.prepare('DELETE FROM rate WHERE bucket<?').run(Math.floor(now/300000)-288);
+        if(!this.inbox.prepare(`INSERT INTO rate VALUES(?,?,?,1) ON CONFLICT(bucket,kind,client)
+          DO UPDATE SET hits=hits+1 WHERE hits<240`).run(...limit).changes){
+          // Rejected IDs never enter the inbox. Repeated rejected attempts
+          // count separately, at actual arrival time even during replay.
+          rejectedMinute=Math.floor(now/60000);
+          this.inbox.prepare(`INSERT INTO throttled_minutes(minute,attempts) VALUES(?,1)
+            ON CONFLICT(minute) DO UPDATE SET attempts=attempts+1`).run(rejectedMinute);
+          return {limited:true};
+        }
+        this.inbox.prepare('INSERT INTO inbox(id,payload) VALUES(?,?)').run(id,encrypt(this.key,id,{items,pulse}));
+        this.inbox.prepare('UPDATE state SET firstDelivery=CASE WHEN firstDelivery=0 THEN ? ELSE firstDelivery END,lastDelivery=?').run(now,now);
+        return {accepted:true,duplicate:false};
+      });
+    }catch(error){
+      // A failed history write must not turn an already rejected attempt
+      // into a retryable outage. Never suppress errors on other deliveries.
+      if(rejectedMinute===undefined||this.inbox.isTransaction)throw error;
+      if(this.lastThrottleWarning!==rejectedMinute)console.warn('Local throttle history incomplete');
+      this.lastThrottleWarning=rejectedMinute;
+      return {limited:true};
+    }
   }
   async apply({id,payload}){
     const {items,pulse}=decrypt(this.key,id,payload);

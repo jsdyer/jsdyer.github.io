@@ -1962,7 +1962,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
-  const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
     return distributedFeed(reportingDb(env));
@@ -2003,6 +2003,10 @@ async function handle(request,env,ctx) {
     if(env.REPORTING_VPS && ['/admin/visit-days','/admin/ip-exclusions','/admin/growth-tools','/admin/growth',
         '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
         '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
+    if(path==='/admin/vps'){
+      if(request.method!=='GET'||url.search)return errorResponse(400,'Read the dashboard without parameters.');
+      return {body:await vpsOverview(env)};
+    }
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
     if(path==='/admin/d1-budget'&&request.method==='GET')return d1BudgetReport(db,new Date());

@@ -149,3 +149,75 @@ test('a live seed, replayed ID and read-only RobotWatch queries share the meter 
   assert.equal(days.reduce((n,day)=>n+day.reports.rowsChanged,0),4);
   assert.equal(days.reduce((n,day)=>n+day.reports.errors,0),1);
 });
+
+test('owner snapshots span quarter and UTC boundaries, omit gaps and survive partial-bin restarts',t=>{
+  const {store,path,start}=fixture(t),since=Date.now(),quarter=900000;
+  const first=since+10000-quarter,series=store.dir+'/workload-15m.json';
+  const meter=start();
+  const initialFiles=[path,series].map(p=>readFileSync(p,'utf8'));
+  store.db.exec('CREATE TABLE events(id INTEGER PRIMARY KEY)');
+  store.db.prepare('INSERT INTO events VALUES(1),(2) RETURNING id').all();
+  store.inbox.prepare('SELECT 1').get();
+  const before=meter.snapshot();
+  const reports={...empty,statements:1,rowsReturned:2,rowsChanged:2};
+  const inbox={...empty,statements:1,rowsReturned:1};
+  assert.deepEqual(before,{since,updated:since,days:{[date]:{since,inbox,reports}},buckets:[{start:first,inbox,reports}]});
+  before.buckets[0].reports.statements=100;
+  before.days[date].inbox.injected='private';
+  assert.deepEqual(meter.snapshot().buckets,[{start:first,inbox,reports}]);
+  assert.deepEqual([path,series].map(p=>readFileSync(p,'utf8')),initialFiles,'dashboard read wrote files');
+  t.mock.timers.tick(10000);
+  store.db.exec('DELETE FROM events');
+  assert.throws(()=>store.inbox.prepare('SELECT * FROM sensitive'));
+  meter.close();
+  assert.equal(statSync(series).mode&0o777,0o600);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(path))).sort(),['days','updated','version']);
+  const resume=start();
+  store.db.prepare('SELECT COUNT(*) FROM events').get();
+  const second={start:first+quarter,inbox:{...empty,errors:1},reports:{...reports,rowsReturned:1}};
+  assert.deepEqual(resume.snapshot().buckets,[{start:first,inbox,reports},second]);
+  resume.close();
+  t.mock.timers.tick(3*quarter);
+  const later=start();
+  store.inbox.prepare('SELECT 42').get();
+  const snap=later.snapshot();
+  assert.deepEqual(snap.buckets,[{start:first,inbox,reports},second,{start:first+4*quarter,inbox,reports:empty}]);
+  assert.deepEqual(snap.days['2027-01-02'],{since:since+10000,inbox:{...inbox,errors:1},reports:second.reports});
+  assert.doesNotMatch(JSON.stringify(snap)+readFileSync(series,'utf8'),/private|sensitive|SELECT|events/);
+});
+
+test('15-minute history keeps 192 bins while daily totals remain available',t=>{
+  const {store,start}=fixture(t),meter=start();
+  const query=store.inbox.prepare('SELECT 1');
+  for(let i=0;i<195;i++){
+    t.mock.timers.tick(900000);
+    query.get();
+  }
+  const snap=meter.snapshot();
+  assert.equal(snap.buckets.length,192);
+  assert.equal(snap.buckets[0].start,Math.floor(Date.now()/900000)*900000-191*900000);
+  assert.equal(snap.buckets.reduce((n,row)=>n+row.inbox.rowsReturned,0),192);
+  assert.equal(Object.values(snap.days).reduce((n,row)=>n+row.inbox.rowsReturned,0),195);
+  assert.deepEqual(start().snapshot(),snap);
+});
+
+test('an invalid dashboard sidecar cannot leak fields, disable daily counters or fabricate old intervals',t=>{
+  const {store,start,days}=fixture(t),series=store.dir+'/workload-15m.json';
+  const warning=t.mock.method(console,'warn',()=>{});
+  const older=start();
+  store.inbox.prepare('SELECT 1').get();
+  older.close();
+  t.mock.timers.tick(900000);
+  const invalid=JSON.stringify({version:1,buckets:[[0,0,0,0,0,0,0,1,'private']]});
+  writeFileSync(series,invalid);
+  const meter=start();
+  store.db.prepare('SELECT 42').get();
+  const snap=meter.snapshot();
+  assert.equal(warning.mock.callCount(),1);
+  assert.equal(snap.buckets.length,1);
+  assert.equal(snap.buckets[0].reports.rowsReturned,1);
+  assert.equal(snap.days[date].inbox.rowsReturned,1);
+  assert.doesNotMatch(JSON.stringify(snap),/private/);
+  assert.deepEqual(days(),snap.days);
+  assert.equal(readFileSync(series,'utf8'),invalid);
+});

@@ -40,6 +40,8 @@ The historical reporting copy was a one-time transfer. The comparison timer stay
 | Traffic and Admin | The VPS records traffic, reviews bursts and serves reports. The Visitor Worker authenticates Admin and forwards reporting queries. Edge HTTP history remains in D1. | A tool can load while reporting fails. A request seen at the proxy, a successful event write, a filtered open and a meaningful action are different things. Keep original counts and applied deductions separately. |
 | RobotWatch | Cloudflare collects evidence and publishes a delayed feed. GitHub archives and builds the public site. | A fresh page can show old evidence. Check the collector heartbeat, archive dates, release delay and the latest successful publication. Preserve historical cases. |
 
+See [VPS overview](https://coolcode.ca/admin/#vps) for the two delivery queues, service health and SQLite activity. [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) still covers account quotas. The [operations guide](../services/reporting-vps/OPERATIONS.md) explains the local host timer, measurements, backup and outage checks.
+
 The scheduler, source recovery, vessel collector, RobotWatch collector and analytics mirror do different work. The VPS is a shared failure point for the jobs installed there. The source inventory describes deployable software. Run the [host inventory](../services/analytics-vps/inventory.sh) to find what is actually installed.
 
 ## Worker source and state

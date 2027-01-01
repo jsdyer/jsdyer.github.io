@@ -12,14 +12,33 @@ async function vpsCall(env,payload) {
   const stamp=String(Date.now());
   const signature=ownerHex(await crypto.subtle.sign('HMAC',await cohortKey(key),encoder.encode(stamp+'\n'+raw)));
   const response=await fetch(url,{method:'POST',redirect:'manual',body:raw,
-    signal:AbortSignal.timeout(payload.op==='event'?4500:20000),
+    signal:AbortSignal.timeout(payload.op==='event'?4500:payload.op==='overview'?6000:20000),
     headers:{'Content-Type':'application/json','X-CC-Time':stamp,'X-CC-Signature':signature}});
   if(response.status===429 && payload.op==='event'){
     const result=await response.json();
     if(result.limited===true)return {limited:true};
   }
+  if(response.status===400 && payload.op==='overview')return {upgrade:true};
   if(response.status!==200)throw Error('Reporting unavailable');
   return response.json();
+}
+// Owner-only summary. The emergency queue remains visible if the VPS
+// is unreachable. Do not make a database failure look like an empty queue.
+async function vpsOverview(env){
+  async function outbox(){
+    try{
+      const row=await env.DB.prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
+      if(Number.isSafeInteger(row?.pending)&&row.pending>=0&&
+        (!row.pending||Number.isSafeInteger(row.oldest)))return {pending:row.pending,oldest:row.oldest};
+    }catch(e){
+      if(/no such table: (?:main\.)?vps_event_outbox\b/i.test(String(e)))return {pending:0,oldest:null};
+    }
+    return null;
+  }
+  const [edge,report]=await Promise.all([outbox(),env.REPORTING_VPS?
+    vpsCall(env,{op:'overview'}).catch(()=>null):null]);
+  return {checked:Date.now(),edge,report:report?.version===1?report:null,
+    state:report?.version===1?'connected':report?.upgrade?'upgrade':env.REPORTING_VPS?'unreachable':'unconfigured'};
 }
 const vpsBindings=new WeakMap();
 function reportingDb(env){

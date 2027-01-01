@@ -5,6 +5,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import {d1,workload} from './sqlite.mjs';
 import {Store} from './store.mjs';
+import {overview} from './overview.mjs';
 import {publicRoutes} from './public.mjs';
 
 function check(condition,status=400){
@@ -53,6 +54,7 @@ export function receiver(store,keys,review){
       check(data.op==='robot',403);
       return store.batch(data.items,true);
     }
+    if(data.op==='overview')return overview(store);
     if(data.op==='ping'){
       check(/^[0-9a-f]{64}$/.test(data.reach));
       const file=store.dir+'/reach.sha256';

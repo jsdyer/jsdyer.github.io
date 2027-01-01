@@ -6514,14 +6514,33 @@ async function vpsCall(env,payload) {
   const stamp=String(Date.now());
   const signature=ownerHex(await crypto.subtle.sign('HMAC',await cohortKey(key),encoder.encode(stamp+'\n'+raw)));
   const response=await fetch(url,{method:'POST',redirect:'manual',body:raw,
-    signal:AbortSignal.timeout(payload.op==='event'?4500:20000),
+    signal:AbortSignal.timeout(payload.op==='event'?4500:payload.op==='overview'?6000:20000),
     headers:{'Content-Type':'application/json','X-CC-Time':stamp,'X-CC-Signature':signature}});
   if(response.status===429 && payload.op==='event'){
     const result=await response.json();
     if(result.limited===true)return {limited:true};
   }
+  if(response.status===400 && payload.op==='overview')return {upgrade:true};
   if(response.status!==200)throw Error('Reporting unavailable');
   return response.json();
+}
+// Owner-only summary. The emergency queue remains visible if the VPS
+// is unreachable. Do not make a database failure look like an empty queue.
+async function vpsOverview(env){
+  async function outbox(){
+    try{
+      const row=await env.DB.prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
+      if(Number.isSafeInteger(row?.pending)&&row.pending>=0&&
+        (!row.pending||Number.isSafeInteger(row.oldest)))return {pending:row.pending,oldest:row.oldest};
+    }catch(e){
+      if(/no such table: (?:main\.)?vps_event_outbox\b/i.test(String(e)))return {pending:0,oldest:null};
+    }
+    return null;
+  }
+  const [edge,report]=await Promise.all([outbox(),env.REPORTING_VPS?
+    vpsCall(env,{op:'overview'}).catch(()=>null):null]);
+  return {checked:Date.now(),edge,report:report?.version===1?report:null,
+    state:report?.version===1?'connected':report?.upgrade?'upgrade':env.REPORTING_VPS?'unreachable':'unconfigured'};
 }
 const vpsBindings=new WeakMap();
 function reportingDb(env){
@@ -8029,7 +8048,7 @@ async function handle(request,env,ctx) {
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
-  const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
     return distributedFeed(reportingDb(env));
@@ -8070,6 +8089,10 @@ async function handle(request,env,ctx) {
     if(env.REPORTING_VPS && ['/admin/visit-days','/admin/ip-exclusions','/admin/growth-tools','/admin/growth',
         '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
         '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
+    if(path==='/admin/vps'){
+      if(request.method!=='GET'||url.search)return errorResponse(400,'Read the dashboard without parameters.');
+      return {body:await vpsOverview(env)};
+    }
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
     if(path==='/admin/d1-budget'&&request.method==='GET')return d1BudgetReport(db,new Date());

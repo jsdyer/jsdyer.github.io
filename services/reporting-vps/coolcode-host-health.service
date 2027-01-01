@@ -1,0 +1,17 @@
+[Unit]
+Description=Summarize local host resources for the CoolCode owner
+After=local-fs.target
+ConditionPathIsDirectory=/var/lib/coolcode-reporting
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -B /opt/coolcode-reporting/host_health.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/coolcode-reporting
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=30

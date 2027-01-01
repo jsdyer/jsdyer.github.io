@@ -16,6 +16,7 @@ import {initializeScheduledChecks} from './scheduled-checks.mjs';
 import {initializeServiceStatus} from './service-status.mjs';
 import {initializeActivity} from './activity.mjs';
 import {initializeCanadaChecks} from './canada-panel.mjs';
+import {initializeVps} from './vps.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
 import {initializeBudget} from './d1-budget.mjs';
 import {initializeHomepage,initializeV2} from './homepage.mjs';
@@ -178,6 +179,7 @@ export async function openDashboard(session, initialMetrics) {
   initializeServiceStatus(session.signal, samples);
   initializeCanadaChecks(session.signal);
   initializeCloudflareUsage(session);
+  initializeVps(session,privateRequest);
   initializeHomepage(session);
   initializeV2(session,catalog);
 }

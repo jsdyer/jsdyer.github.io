@@ -20,6 +20,7 @@ from bank_comparison_browser import check_bank_comparison
 from modes_browser import check_modes
 from retro_browser import check_retro
 from outage_browser import check_outage
+from admin_vps_browser import check_vps
 from catalogue_api_browser import check_catalogue_api
 from facts_browser import check_facts
 from curiosity_browser import check_curiosity
@@ -420,6 +421,7 @@ def main():
             check_modes(browser, url)
             check_retro(browser, url)
             check_outage(browser)
+            check_vps(browser)
             check_catalogue_api(browser, url)
             check_print(browser, url)
             check_new_home_exhibits(browser, url)

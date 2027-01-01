@@ -5,7 +5,7 @@ import {
   savedPreference,
   setPreference,
 } from './session.mjs';
-import { getMetrics } from './stats.mjs';
+import { getMetrics, privateRequest } from './stats.mjs';
 import { openSection } from './overview.mjs';
 import { initializeBrowserExclusion } from './browser-exclusion.mjs';
 
@@ -104,6 +104,77 @@ window.addEventListener('storage', (event) => {
   )
     lock('Signed out in another tab.');
 });
+// A direct VPS bookmark must work during a reporting outage. Only
+// mount the owner panel after the Worker has independently checked access.
+async function showVps(session) {
+  const initial = await privateRequest('/admin/vps', session);
+  const {initializeVps} = await import('./vps.mjs');
+  if (current !== session) return;
+  const panel = document.getElementById('dashboard-layout').content.querySelector('#vps').cloneNode(true);
+  const bar = document.createElement('div');
+  bar.className = 'vp-links';
+  const notice = document.createElement('span');
+  notice.setAttribute('role','status');
+  const lockButton = document.createElement('button');
+  lockButton.textContent = 'Lock admin';
+  lockButton.onclick = () => signOut();
+  for (const [text,hash] of [['All reports','#overview'],['Cloudflare usage','#cloudflare']]) {
+    const link = document.createElement('a');
+    link.href = hash;
+    link.textContent = text;
+    bar.append(link);
+  }
+  bar.append(notice, lockButton);
+  dashboard.replaceChildren(bar,panel);
+  panel.querySelector('details').open = true;
+  initializeVps(session, privateRequest, initial);
+  gate.hidden = true;
+  dashboard.hidden = false;
+  let busy = false;
+  const change = async () => {
+    if (location.hash === '#vps' || busy || !panel.isConnected) return;
+    busy = true;
+    notice.textContent = 'Opening reports…';
+    try {
+      await showReports(session);
+      window.removeEventListener('hashchange',change);
+    } catch (e) {
+      if (session.signal.aborted) return;
+      if (e.status === 401 || e.status === 403) return session.lock();
+      if (!panel.isConnected) return lock('Reopen admin to try again.');
+      history.replaceState(null, '', '#vps');
+      notice.textContent = 'Other reports are unavailable. Try again later.';
+    } finally { busy = false; }
+  };
+  window.addEventListener('hashchange',change,{signal:session.signal});
+  if(location.hash !== '#vps') void change();
+}
+
+async function showReports(session) {
+    // The collector checks the GitHub identity before returning any statistics.
+    const metrics = await getMetrics(session, 7);
+    const { openDashboard } = await import('./admin.mjs');
+    if (current !== session) return;
+    dashboard.replaceChildren(
+      document.getElementById('dashboard-layout').content.cloneNode(true),
+    );
+    await openDashboard(session, metrics);
+    if (current !== session) return;
+    initializeBrowserExclusion(session.signal);
+    const lockButton = document.getElementById('sign-out');
+    document.getElementById('session-kind').textContent = session.saved
+      ? 'Saved on this browser for up to 30 days'
+      : 'This tab only';
+    lockButton.addEventListener('click', () => signOut());
+    gate.hidden = true;
+    dashboard.hidden = false;
+    document
+      .getElementById('refresh-overview')
+      .addEventListener('click', checkEdition);
+    if (!openSection(location.hash))
+      document.getElementById('overview').focus({ preventScroll: true });
+}
+
 async function start(restoring = false) {
   if (current || ending || (!restoring && !tokenInput.value.trim())) return;
   const controller = new AbortController();
@@ -135,28 +206,8 @@ async function start(restoring = false) {
       );
       session.token = '';
     }
-    // The collector checks the GitHub identity before returning any statistics.
-    const metrics = await getMetrics(session, 7);
-    const { openDashboard } = await import('./admin.mjs');
-    if (current !== session) return;
-    dashboard.replaceChildren(
-      document.getElementById('dashboard-layout').content.cloneNode(true),
-    );
-    await openDashboard(session, metrics);
-    if (current !== session) return;
-    initializeBrowserExclusion(session.signal);
-    const lockButton = document.getElementById('sign-out');
-    document.getElementById('session-kind').textContent = session.saved
-      ? 'Saved on this browser for up to 30 days'
-      : 'This tab only';
-    lockButton.addEventListener('click', () => signOut());
-    gate.hidden = true;
-    dashboard.hidden = false;
-    document
-      .getElementById('refresh-overview')
-      .addEventListener('click', checkEdition);
-    if (!openSection(location.hash))
-      document.getElementById('overview').focus({ preventScroll: true });
+    if (location.hash === '#vps') await showVps(session);
+    else await showReports(session);
   } catch (error) {
     if (current !== session) return;
     if (session.saved && [401, 403].includes(error.status)) {

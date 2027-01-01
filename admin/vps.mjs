@@ -1,0 +1,257 @@
+// All filtering, charts and tabs reuse a single owner-authorized sample.
+const quarter=900000,day=86400000, databases=['reports','inbox'];
+const fields=['statements','rowsReturned','rowsChanged','errors'];
+const names=['SQL statements','Rows returned','Rows changed','SQL errors'];
+const format=new Intl.NumberFormat('en-CA');
+const number=n=>Number.isFinite(n)?format.format(n):'—';
+const size=n=>n>=2**30?(n/2**30).toFixed(1)+' GiB':n>=2**20?(n/2**20).toFixed(1)+' MiB':Math.ceil(n/1024)+' KiB';
+const date=t=>new Date(t).toISOString().slice(0,10);
+const clock=t=>new Date(t).toISOString().slice(11,16);
+const stamp=t=>t?date(t)+' '+clock(t)+' UTC':'—';
+const duration=s=>s>=86400?Math.floor(s/86400)+'d '+Math.floor(s/3600%24)+'h':s>=3600?Math.floor(s/3600)+'h '+Math.floor(s/60%60)+'m':Math.floor(s/60)+'m';
+const selected=id=>id==='both'?databases:[id];
+const $=id=>document.getElementById('vp-'+id);
+function el(tag,cls='',text=''){
+  const node=document.createElement(tag);
+  if(cls)node.className='vp-'+cls;
+  node.textContent=text;
+  return node;
+}
+function action(name,cls,fn){
+  const btn=el('button',cls,name);
+  btn.type='button';
+  btn.addEventListener('click',fn);
+  return btn;
+}
+function sum(row,db,field){
+  const values=selected(db).map(name=>row?.[name]?.[field]);
+  return values.every(n=>Number.isSafeInteger(n)&&n>=0)?values.reduce((a,b)=>a+b,0):null;
+}
+export function series(report,db,range){
+  const w=report.workload,now=report.asOf;
+  const daily=range==='7'||range==='30';
+  const step=daily?day:quarter,last=Math.floor(now/step)*step;
+  const count=daily?Number(range):range==='today'?1+Math.floor((now%day)/step):96;
+  const first=last-(count-1)*step;
+  const byTime=new Map((w?.buckets||[]).map(b=>[b.start,b]));
+  const points=Array.from({length:count},(_,i)=>{
+    const time=first+i*step;
+    const data=daily?w?.days?.[date(time)]:byTime.get(time);
+    return {time,values:fields.map(k=>sum(data,db,k))};
+  });
+  const totals=fields.map((key,i)=>{
+    // A daily total may survive a missing quarter-hour sample file.
+    if(range==='today')return sum(w?.days?.[date(now)],db,key);
+    const values=points.map(p=>p.values[i]).filter(n=>n!==null);
+    return values.length?values.reduce((a,b)=>a+b):null;
+  });
+  return {points,totals,daily,step};
+}
+function status(text,tone='ok'){
+  return el('span','state '+tone,text);
+}
+function spark(points,index){
+  const values=points.map(p=>p.values[index]),max=Math.max(1,...values);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 160 24');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',values.map((n,i)=>n===null?'':(i&&values[i-1]!==null?'L':'M')+
+    (i*160/Math.max(1,values.length-1)).toFixed(2)+' '+(22-20*n/max).toFixed(2)).join(' '));
+  svg.append(path);
+  return svg;
+}
+function chart(data,index){
+  const {points,daily,step}=data;
+  const available=points.filter(p=>p.values[index]!==null);
+  const panel=el('div','chart');
+  const heading=el('div','chart-title');
+  heading.append(el('strong','',names[index]),el('span','muted',daily?'Daily · UTC':'15 minutes · UTC'));
+  panel.append(heading);
+  if(!available.length){
+    panel.append(el('p','empty','No workload samples for this period.'));
+    return panel;
+  }
+  const val=p=>p.values[index];
+  const max=Math.max(1,...available.map(val));
+  const unit=10**Math.floor(Math.log10(max));
+  const ceiling=Math.max(4,Math.ceil(max/unit*2)*unit/2);
+  const top=Math.ceil(ceiling/4)*4;
+  const ticks=el('div','ticks'),plot=el('div','plot'),area=el('div','area');
+  const short=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:1});
+  for(let n=4;n>=0;n--)ticks.append(el('span','',short.format(top*n/4)));
+  const labels=el('div','labels');
+  const label=p=>daily?date(p.time).slice(5):clock(p.time);
+  const info=el('div','readout');
+  const detail=i=>{
+    const p=points[i];
+    return (daily?date(p.time):date(p.time)+' · '+clock(p.time)+'–'+clock(p.time+step))+
+      ' UTC'+(i===points.length-1?' so far':'')+'   ·   '+(val(p)===null?'No sample':number(val(p))+' '+names[index].toLowerCase());
+  };
+  let active=-1;
+  function show(i){
+    i=Math.min(points.length-1,Math.max(i,0));
+    if(active===i)return;
+    if(active>=0)plot.children[active].classList.remove('current');
+    active=i;
+    plot.children[active].classList.add('current');
+    info.textContent=detail(i);
+    plot.setAttribute('aria-valuenow',i+1);
+    plot.setAttribute('aria-valuetext',info.textContent);
+  }
+  plot.tabIndex=0;
+  plot.setAttribute('role','slider');
+  plot.setAttribute('aria-label',names[index]+' by time');
+  plot.setAttribute('aria-valuemin','1');
+  plot.setAttribute('aria-valuemax',points.length);
+  plot.addEventListener('keydown',e=>{
+    const target={ArrowRight:active+1,ArrowLeft:active-1,ArrowUp:active+1,ArrowDown:active-1,Home:0,End:points.length-1};
+    if(!Object.hasOwn(target,e.key))return;
+    e.preventDefault();show(target[e.key]);
+  });
+  points.forEach((p,i)=>{
+    const slot=el('div','slot');
+    if(val(p)!==null){
+      const bar=el('div','column');
+      bar.style.height=val(p)?'max(2px,'+(100*val(p)/top)+'%)':'0';
+      slot.append(bar);
+    }else slot.classList.add('missing');
+    slot.addEventListener('pointerenter',()=>show(i));
+    slot.addEventListener('click',()=>show(i));
+    plot.append(slot);
+  });
+  const labelCount=Math.min(points.length,5);
+  for(let i=0;i<labelCount;i++)labels.append(el('span','',label(points[Math.round(i*(points.length-1)/Math.max(1,labelCount-1))])));
+  show(points.length-1);
+  area.append(ticks,plot,labels);
+  panel.append(info,area);
+  const note=el('div','foot');
+  note.append(el('span','',available.length+' of '+points.length+' periods measured'+
+    (available.length<points.length?' · Stripes mark gaps':'')+' · Last period in progress'));
+  const table=el('details','data');
+  table.append(el('summary','','View numbers'));
+  table.addEventListener('toggle',()=>{
+    if(!table.open||table.children.length>1)return;
+    const grid=el('table');
+    const head=grid.createTHead().insertRow();
+    for(const text of ['UTC',...names])head.append(el('th','',text));
+    const body=grid.createTBody();
+    for(const p of points.slice().reverse()){
+      const row=body.insertRow();
+      row.insertCell().textContent=daily?date(p.time):stamp(p.time).slice(0,-4);
+      for(const n of p.values)row.insertCell().textContent=number(n);
+    }
+    table.append(grid);
+  });
+  note.append(table);
+  panel.append(note);
+  return panel;
+}
+function block(name,rows){
+  const card=el('div','box');
+  card.append(el('h3','',name));
+  for(const [label,value] of rows){
+    const row=el('div','row');
+    row.append(el('span','',label),typeof value==='string'?el('strong','',value):value);
+    card.append(row);
+  }
+  return card;
+}
+function server(report,edge){
+  const wrap=el('div','boxes');
+  const {disk,host,process}=report;
+  const fresh=host&&report.asOf-host.at<720000&&host.at<=report.asOf+60000;
+  const items=[['Disk free',size(disk.free)+' of '+size(disk.total)],['Reporting memory',size(process.rss)],['Reporting uptime',duration(process.uptime)]];
+  if(fresh)items.push(['RAM available',size(host.ramFree)+' of '+size(host.ramTotal)],['Load · 1 minute',host.load.toFixed(2)+' on '+host.cores+' CPUs'],['Host uptime',duration(host.uptime)]);
+  wrap.append(block('Resources',items));
+  const services=[['apache','Apache'],['docker','Docker'],['watchdog','Watchdog timer'],['sources','Source checks timer']].map(([key,name])=>{
+    const active=fresh?host.services[key]:null;
+    return [name,active==null?'Unknown':active?status('Active'):status('Inactive','warn')];
+  });
+  wrap.append(block('Services',[...services,['Host check',stamp(host?.at)],['Last local backup',stamp(host?.backup)]]));
+  wrap.append(block('Deliveries',[['Waiting on VPS',number(report.pending)],['Waiting on Cloudflare',number(edge?.pending)],['Oldest on Cloudflare',stamp(edge?.oldest)],['Applied',number(report.applied)],['Retries ignored',number(report.duplicates)],['Rate-limited today · UTC',number(report.throttledToday)]]));
+  wrap.append(block('Reporting',[['Raw pageviews',number(report.raw)],['Last delivery',stamp(report.lastDelivery)],['Last review',stamp(report.lastReview)],['Reports file',size(report.databases.reports.bytes)],['Inbox file',size(report.databases.inbox.bytes)],['Write-ahead logs',size(sum(report.databases,'both','walBytes'))]]));
+  return wrap;
+}
+export function initializeVps(session,request,initial=null){
+  const panel=document.getElementById('vps-panel');
+  if(!panel)return;
+  const tabs=panel.querySelectorAll('[data-vp-tab]');
+  let sample=initial,tab='overview',metric=0,loading=false;
+  const output=$('content'),notice=$('status');
+  function render(refocus=false){
+    output.replaceChildren();
+    const report=sample?.report,edge=sample?.edge;
+    const online=!!report;
+    for(const button of tabs)button.setAttribute('aria-pressed',button.dataset.vpTab===tab);
+    for(const key of ['db','range'])$(key).hidden=tab==='server'||!online;
+    notice.replaceChildren();
+    if(!online){
+      const upgrade=sample?.state==='upgrade';
+      notice.append(status(upgrade?'Upgrade needed':'VPS unavailable','warn'),
+        el('span','',upgrade?'Install the reporting update on the VPS.':'Could not reach the reporting service.'),
+        el('span','right','Cloudflare queue · '+(edge?number(edge.pending)+' waiting':'Unknown')));
+      return;
+    }
+    const warning=report.receiverError||report.reviewError||report.phase!=='live';
+    const low=report.disk.free<Math.max(report.disk.total*0.05,2*2**30);
+    notice.append(status(warning?'Check reporting':'Reporting online',warning?'warn':'ok'),
+      el('span','','VPS queue · '+number(report.pending)),
+      el('span','','Cloudflare queue · '+(edge?number(edge.pending):'Unknown')),
+      el('span','right','Updated '+clock(sample.checked)+' UTC'));
+    const issues=[];
+    if(low)issues.push('Low disk space. '+size(report.disk.free)+' free of '+size(report.disk.total)+'.');
+    if(report.receiverError)issues.push('Check the reporting inbox.');
+    if(report.reviewError||report.asOf-(report.lastReview||report.asOf)>1800000)issues.push('Check the scheduled review.');
+    if(edge?.pending&&edge.oldest<sample.checked-1800000)issues.push('Cloudflare has been holding events for over 30 minutes.');
+    if(report.host&&report.asOf-report.host.at>=720000)issues.push('Host status is stale.');
+    else if(report.host&&Object.values(report.host.services).includes(false))issues.push('A service is inactive. Open Server for details.');
+    if(issues.length)output.append(el('div','warning',issues.join(' ')));
+    if(tab==='server'){output.append(server(report,edge));return;}
+    const db=$('db').value,data=series(report,db,$('range').value);
+    const cards=el('div','cards');
+    const values=[...data.totals.slice(0,3),sum(report.databases,db,'bytes')+sum(report.databases,db,'walBytes'),sum(report.databases,db,'tables')];
+    for(const [i,title] of [...names.slice(0,3),'Storage now','Tables'].entries()){
+      const card=i<3?action('','card',()=>{metric=i;render(true);}):el('div','card');
+      card.append(el('span','',title),el('strong','',i===3?size(values[i]):number(values[i])));
+      if(i<3){
+        card.setAttribute('aria-pressed',metric===i);
+        card.append(spark(data.points,i));
+      }else card.append(el('small','',i===3?'Includes logs':'Current count'));
+      cards.append(card);
+    }
+    output.append(cards,chart(data,metric));
+    const foot=el('div','foot');
+    foot.append(el('span','','Rows returned count query results. Changes include rolled-back work.'),
+      el('span','','SQL errors · '+number(data.totals[3])));
+    output.append(foot);
+    if(refocus)cards.children[metric].focus({preventScroll:true});
+  }
+  async function load(){
+    if(loading)return;
+    loading=true;
+    $('refresh').disabled=true;
+    notice.textContent='Checking VPS and delivery queues…';
+    try{
+      const data=await request('/admin/vps',session);
+      if(session.signal.aborted)return;
+      sample=data;
+      render();
+    }catch(error){
+      if(session.signal.aborted)return;
+      if([401,403].includes(error.status))return session.lock();
+      sample=null;
+      output.replaceChildren();
+      notice.textContent='Could not check reporting. Refresh to try again.';
+    }finally{
+      loading=false;
+      if(!session.signal.aborted&&panel.isConnected)$('refresh').disabled=false;
+    }
+  }
+  for(const button of tabs)button.onclick=()=>{tab=button.dataset.vpTab;if(sample)render();};
+  $('refresh').onclick=load;
+  $('range').onchange=$('db').onchange=()=>{if(sample)render();};
+  if(sample)render();
+  panel.addEventListener('toggle',()=>{if(panel.open&&!sample)void load();},{signal:session.signal});
+}

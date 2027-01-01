@@ -100,6 +100,7 @@ function reportFinder(signal) {
     '#my-traffic':'mark this browser as mine hide my traffic visits device ip address rules',
     '#search-referrals':'referrer google duckduckgo bing reconciliation traffic clicks gsc returning browsers second tools visits',
     '#cloudflare':'d1 database rows read writes quota limits safeguard low usage reserve budget',
+    '#vps':'sqlite server database rows returned changed storage disk queue backup apache docker watchdog memory uptime',
     '#errors':'hourly worker requests failures log',
     '#integrity':'data visitor checks tests issues',
     '#outcomes':'tool checks updates workflows failures',
