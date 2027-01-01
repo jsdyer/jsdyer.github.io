@@ -15331,7 +15331,7 @@
       }
     ],
     "readme": {
-      "note": "Try Sitemap gaps to spot crawlers that reached pages outside a sitemap. Look for returning patterns across dates, then open a reviewed case to replay the evidence. Choose Distributed opens to see when a slow wave of browser reports crossed many networks and why those opens were set aside in the growth chart."
+      "note": "Compare Cloudflare requests, JavaScript pageviews and opens kept by the counter on one UTC date. Replay a burst to see its previous five minutes and the peak. The daily CSV includes sampling flags and leaves unpublished figures blank."
     },
     "task_label": "How can hundreds of IP addresses appear in a crawler burst?",
     "dataset": {
