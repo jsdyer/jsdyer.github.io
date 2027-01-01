@@ -41,6 +41,13 @@ def check_personal(browser, base):
         expect(page.locator('#jeffrey summary')).to_have_text("Why I build these tools")
         page.goto(base + "/thanks/")
         expect(page.get_by_role("heading", name="City of Vancouver Archives")).to_be_visible()
+        for anchor in ('shared', 'everyday', 'observations', 'counting', 'networks'):
+            page.locator(f'.credit-nav a[href="#{anchor}"]').click()
+            expect(page.locator(f'#{anchor}:target')).to_be_in_viewport()
+            page.locator(f'section[aria-labelledby="{anchor}"] .credit-back').click()
+            expect(page.locator('#credit-index')).to_be_in_viewport()
+        expect(page.locator('#communicator a[href*="ve7sar.blogspot.com"]')).to_be_visible()
+        expect(page.locator('#four-stars a[href="/sciencearcade/four-stars/"]')).to_be_visible()
         page.locator('.credit-nav a[href="#tips"]').click()
         expect(page.locator('#tips')).to_be_in_viewport()
         assert page.locator('.credits [href*="utm_"], .credits [href^="mailto:"]').count() == 0

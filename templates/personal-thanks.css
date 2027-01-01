@@ -4,6 +4,7 @@ main { max-width:62rem; margin:auto; padding-bottom:2rem; line-height:1.6; overf
 .letter .eyebrow { font:650 .76rem/1.5 var(--mono); color:var(--muted); letter-spacing:.06em; text-transform:uppercase }
 .post { width:100%; height:auto }
 .credit-nav { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; padding:.75rem 0 1.4rem }
+.credit-back { display:inline-block; padding:.55rem 0; margin-top:1rem; font-size:.92rem }
 .credit-nav a { padding:.35rem 0; font-weight:650 }
 main :is(h2, article)[id] { scroll-margin-top:1.5rem }
 .credits article:target { outline:2px solid currentColor; outline-offset:.55rem }
@@ -29,11 +30,16 @@ footer { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; justify-content:space-b
 @media (max-width:700px) {
   .credits,dl,.letter { display:block }
   .post { display:none }
+  .letter { padding:.75rem 0 0 }
+  .letter p:not(.signature,.eyebrow) { font-size:1rem }
+  .letter .signature { margin:.3rem 0 }
+  .credit-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .75rem; font-size:.94rem; padding:.5rem 0 1rem }
+  .credit-nav a { display:flex; align-items:center; min-height:2.55rem; padding:.25rem 0 }
   .credits article+article,dt:not(:first-child) { margin-top:1.5rem }
   .mast { flex-wrap:wrap }
 }
 @media print {
-  .post,.eyebrow,.credit-nav { display:none }
+  .post,.eyebrow,.credit-nav,.credit-back { display:none }
   .letter { display:block; padding:0 }
   .letter p,.letter .signature { font:inherit; margin:.25em 0 }
   h1,h1 em { font:bold 18pt/1.1 Arial,sans-serif; color:inherit; letter-spacing:normal }

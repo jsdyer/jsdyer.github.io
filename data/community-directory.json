@@ -2964,6 +2964,213 @@
           "url": "/populationledger/#region=Nunavut&sort=name"
         }
       ]
+    },
+    {
+      "id": "halifax-aerial-photos",
+      "category": "maps-archives",
+      "name": "Halifax Municipal Archives — Historical aerial photographs",
+      "url": "https://www.halifax.ca/about-halifax/municipal-archives/exhibits/historical-aerial-photos",
+      "description": "Find aerial photographs by year and area, learn how to request a copy and follow the Archives’ links to other ways to explore Halifax from above.",
+      "related": [
+        {
+          "label": "Halifax Time Lens · Cogswell and Scotia Square",
+          "url": "/halifaxtimelens/records/cogswell-scotia-square/#works"
+        }
+      ]
+    },
+    {
+      "id": "tpug",
+      "category": "developers",
+      "name": "Toronto PET Users Group (TPUG)",
+      "url": "https://www.tpug.ca/links/",
+      "description": "Browse Commodore clubs, emulators, software archives and repair resources. Look under Fun Stuff for The Bay’s Canadian VIC-20 offer.",
+      "related": [
+        {
+          "label": "Decade Box · Retro Computer Store · The Bay’s VIC-20",
+          "url": "/decadebox/retrocomputerstore/#market=CAD&model=vic-ca"
+        }
+      ]
+    },
+    {
+      "id": "sarc-communicator",
+      "category": "science",
+      "name": "Surrey Amateur Radio Communications — The Communicator",
+      "url": "https://ve7sar.blogspot.com/2026/12/the-communicator-january-february-2027.html",
+      "description": "Read the January–February 2027 issue. On pages 27–29, Jeffrey Dyer’s “From Frequencies to Orbit” explores Canadian radio bands, geomagnetic activity and satellite passes.",
+      "related": [
+        {
+          "label": "Spectrum Explorer · Amateur call signs",
+          "url": "/spectrum-explorer/amateur-call-signs/"
+        },
+        {
+          "label": "Aurora Trace",
+          "url": "/auroratrace/"
+        },
+        {
+          "label": "Satellite Pass",
+          "url": "/satpasses/"
+        }
+      ]
+    },
+    {
+      "id": "chromastar",
+      "category": "science",
+      "name": "Saint Mary’s University — ChromaStar",
+      "url": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+      "description": "Build a model star in Dr. Ian Short’s simulator. Change its temperature or surface gravity and inspect the dark absorption lines in the synthetic spectrum.",
+      "related": [
+        {
+          "label": "Science Arcade · Compare four stars",
+          "url": "/sciencearcade/four-stars/"
+        }
+      ]
+    },
+    {
+      "id": "ipsnd",
+      "category": "maps-archives",
+      "name": "Internet Pinball Serial Number Database",
+      "url": "https://ipsnd.net/stats.aspx?ctl00_ContentPlaceHolderMain_RadGridDataChangePage=1&id=10",
+      "description": "Explore IPSND registrations by country. A machine registered by successive owners in two countries contributes to both totals.",
+      "related": [
+        {
+          "label": "Arcade Chronicle · Pinball Years · One machine, two countries",
+          "url": "/arcadechronicle/pinballyears/#ipsnd"
+        }
+      ]
+    },
+    {
+      "id": "digitalnz",
+      "category": "maps-archives",
+      "name": "National Library of New Zealand — DigitalNZ",
+      "url": "https://digitalnz.org/",
+      "description": "Search across New Zealand collections for digitized photographs, newspapers and other records. Follow each item back to the institution that holds it.",
+      "related": [
+        {
+          "label": "Data Drawer · New Zealand catalogue by decade",
+          "url": "/datadrawer/?card=new-zealand-catalogue-decades"
+        }
+      ]
+    },
+    {
+      "id": "vanix-fees",
+      "category": "internet",
+      "name": "Vancouver Internet Exchange — Port fees",
+      "url": "https://vanix.ca/fee-schedule/",
+      "description": "Compare annual VANIX fees with one-time installation charges. The schedule explains how one service can include ports at different locations.",
+      "related": [
+        {
+          "label": "IX Ledger · Compare 2026 and 2027 port prices",
+          "url": "/ix-ledger/?exchange=863#vanix-pricing"
+        }
+      ]
+    },
+    {
+      "id": "routeviews",
+      "category": "internet",
+      "name": "University of Oregon — RouteViews",
+      "url": "https://www.routeviews.org/routeviews/",
+      "description": "Explore historical internet routing tables and updates collected from participating networks. Compare the routes visible from different locations on the same day.",
+      "related": [
+        {
+          "label": "Route Archaeologist · How to count distinct prefixes",
+          "url": "/routearchaeologist/#rvMethod"
+        }
+      ]
+    },
+    {
+      "id": "rcmp-coins",
+      "category": "security",
+      "name": "RCMP — Counterfeit currency statistics",
+      "url": "https://rcmp.ca/en/forensic-science-and-identification-services/national-forensic-laboratory-services/statistics-pertaining-counterfeit-canadian-currency#t6",
+      "description": "Compare counterfeit loonies and toonies passed or seized in Table 6. The seizure counts cover exhibits submitted to the National Anti-Counterfeiting Bureau for analysis.",
+      "related": [
+        {
+          "label": "FraudPulse · Counterfeit notes and coin records",
+          "url": "/fraudpulse/?view=counterfeit"
+        }
+      ]
+    },
+    {
+      "id": "ieso-eclipse",
+      "category": "science",
+      "name": "Independent Electricity System Operator — Ontario’s solar eclipse",
+      "url": "https://www.ieso.ca/en/Sector-Participants/IESO-News/2024/04/Managing-the-Electricity-Grid-During-the-Solar-Eclipse",
+      "description": "See how Ontario’s grid operators handled the drop in solar generation during the April 8, 2024 eclipse. Compare the timing with hourly electricity demand.",
+      "related": [
+        {
+          "label": "Grid Pulse · Ontario’s hourly demand",
+          "url": "/gridpulse/?series=on&source=hourly#calculator"
+        }
+      ]
+    },
+    {
+      "id": "richmond-creation-stations",
+      "category": "developers",
+      "name": "Richmond Public Library — Creation Stations",
+      "url": "https://www.yourlibrary.ca/creation-stations/",
+      "description": "Check equipment, booking rules and fees before bringing a model to a Richmond library 3D printer.",
+      "related": [
+        {
+          "label": "Library Workbench · Estimate a print job",
+          "url": "/libraryworkbench/#print-planner"
+        }
+      ]
+    },
+    {
+      "id": "mobi-rates",
+      "category": "travel",
+      "name": "Mobi by Rogers — Vancouver bike share rates",
+      "url": "https://www.mobibikes.ca/en/offers-subscription",
+      "description": "Compare classic bike and e-bike rates in Vancouver. Check which plans include riding time and when another unlock fee applies.",
+      "related": [
+        {
+          "label": "Dock Diary · Compare one ride with two",
+          "url": "/dockdiary/#mobi-fares"
+        }
+      ]
+    },
+    {
+      "id": "noc",
+      "category": "industry",
+      "name": "Employment and Social Development Canada — National Occupational Classification",
+      "url": "https://noc.esdc.gc.ca/",
+      "description": "Search official Canadian occupation profiles by title or NOC code. Check the duties, exclusions and classification version before comparing wages.",
+      "related": [
+        {
+          "label": "Wage Window · Search occupations by code",
+          "url": "/wagewindow/"
+        },
+        {
+          "label": "LMIA Trail · Look up an occupation",
+          "url": "/lmiatrail/"
+        }
+      ]
+    },
+    {
+      "id": "settlewell-noc",
+      "category": "industry",
+      "name": "Settlewell — Find a Canadian occupation code",
+      "url": "https://settlewell.ca/guides/find-noc-code-teer",
+      "description": "This independent guide in English and French walks through matching job duties to an official NOC profile, reading its TEER category and checking an older code.",
+      "related": [
+        {
+          "label": "Wage Window · Compare regional pay for an occupation",
+          "url": "/wagewindow/"
+        }
+      ]
+    },
+    {
+      "id": "inaturalist",
+      "category": "science",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/",
+      "description": "Explore wildlife and fungi observations by place, date and species. Community identifications may change after a sighting is first recorded.",
+      "related": [
+        {
+          "label": "Mushroom Calendar · Compare sightings by month",
+          "url": "/mushroomcalendar/"
+        }
+      ]
     }
   ]
 }

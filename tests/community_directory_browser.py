@@ -45,6 +45,12 @@ def check_community_directory(browser, url):
             page.locator('#halifax-municipal-archives').wait_for()
             assert not field.input_value()
             for term, anchor, dest in (
+                ('TPUG', 'tpug', '/decadebox/retrocomputerstore/#market=CAD&model=vic-ca'),
+                ('From Frequencies to Orbit', 'sarc-communicator', '/spectrum-explorer/'),
+                ('Cogswell', 'halifax-aerial-photos', '/halifaxtimelens/records/'),
+                ('ChromaStar', 'chromastar', '/sciencearcade/four-stars/'),
+                ('IPSND', 'ipsnd', '/arcadechronicle/pinballyears/#ipsnd'),
+                ('TEER', 'settlewell-noc', '/wagewindow/'),
                 ('Lumo', 'lumo-meals', '/priceatlas/mealreceipt/'),
                 ('Meadow Trove', 'meadow-trove', '/recreationatlas/prices/'),
                 ('snowshoe loans', 'meadow-trove', '/recreationatlas/prices/'),
