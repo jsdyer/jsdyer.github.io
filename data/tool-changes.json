@@ -71,9 +71,9 @@
     "url": "https://github.com/jsdyer/apiarchaeology/commit/483ba8dd8ce059d7d2c980dcf06ed92e37580ea2"
   },
   "arcadechronicle": {
-    "date": "2026-12-30",
-    "path": "merged/achievementatlas/scripts/build.py",
-    "url": "https://github.com/jsdyer/arcadechronicle/commit/a0b038ee055bf048cccfea8acd8e72b06861e694"
+    "date": "2026-12-31",
+    "path": "merged/pinballyears/web/app.mjs",
+    "url": "https://github.com/jsdyer/arcadechronicle/commit/f63cf6322adebcb67ac9f1dd01270db877b5f0fd"
   },
   "archive-shelf": {
     "date": "2026-12-22",
@@ -225,7 +225,7 @@
   "borderpulse": {
     "date": "2026-12-27",
     "path": "web/replay.mjs",
-    "through": "37558bb831b72a8ba2f641c22baeb60ba565c7f5",
+    "through": "876bf6428bc4331b8681c00896b69cb20c57e02a",
     "url": "https://github.com/jsdyer/borderpulse/commit/5977bf6ed50d98dc96d81b2539c9c8d7dfa41f33"
   },
   "breachledger": {
@@ -533,7 +533,7 @@
   "datadrawer": {
     "date": "2026-12-30",
     "path": "web/index.html",
-    "through": "bf8a381ca482910524b0b222e9fee8038a4f948d",
+    "through": "25a27f422b198bd80ab28965619a8cd3d9885da2",
     "url": "https://github.com/jsdyer/datadrawer/commit/9e3354eeda2540ed69188495900cd08f82cc6824"
   },
   "datasetdiff": {
@@ -948,13 +948,13 @@
   "gridpulse": {
     "date": "2026-12-30",
     "path": "scripts/regional.py",
-    "through": "f3b3af6fe86d63118c64596e36347a4cc1c091fc",
+    "through": "471279f27b66c8ab9f57a6ed87ef95fdc648213b",
     "url": "https://github.com/jsdyer/gridpulse/commit/c36774e5dd2c25befd878d560d7a264487ba061d"
   },
   "gridreceipt": {
     "date": "2026-12-25",
     "path": "scripts/rewind.py",
-    "through": "4fa3a3b3c6caa3859206a1a78cc258bb33efcd7a",
+    "through": "aeb641a88e4b25ae093181be6eccbbee5c2b17c5",
     "url": "https://github.com/jsdyer/gridreceipt/commit/2faadae75362f1b46c0d51cfab24112ed80e4751"
   },
   "halifaxnext": {
@@ -963,9 +963,9 @@
     "url": "https://github.com/jsdyer/halifaxnext/commit/6c951c4cd42ba138300b60f2fe2dda5f85287c9e"
   },
   "halifaxtimelens": {
-    "date": "2026-12-22",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/halifaxtimelens/commit/69968769734ba5f1ab71f7074a253e21a0c7b9d2"
+    "date": "2027-01-01",
+    "path": "scripts/streets.py",
+    "url": "https://github.com/jsdyer/halifaxtimelens/commit/61996b223a3b4f84b745eb75a38be39cb3e785b2"
   },
   "hansardlines": {
     "date": "2026-12-20",
@@ -1089,9 +1089,9 @@
     "url": "https://github.com/jsdyer/ispreportcard/commit/1a260f14cac76f6d2a9650448c8d433201cc3a6c"
   },
   "ix-ledger": {
-    "date": "2026-12-30",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/7d995d089181037008caf5217bab38ba87252f1f"
+    "date": "2026-12-31",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/ix-ledger/commit/c4bd745e21d21200c07bb61b03c22d3ccbe8867a"
   },
   "jobadcompare": {
     "date": "2026-12-30",
@@ -1484,7 +1484,7 @@
   "parkready": {
     "date": "2026-12-02",
     "path": "scripts/alberta.py",
-    "through": "fcc586adf719bfdcfacfbb0c07b58e80ee173674",
+    "through": "bf036395d26459ca5de7991822101546772e21bf",
     "url": "https://github.com/jsdyer/parkready/commit/20ef51068c504d43dbca3b673987659790d67b18"
   },
   "parkvisits": {
@@ -1751,9 +1751,9 @@
     "url": "https://github.com/jsdyer/rebateroutes/commit/3eade77b350c44e64aab4a735c3b63508f13c68c"
   },
   "recallradar": {
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/recallradar/commit/15f1fea6cd515a36f98e83f8462ab348cf34d067"
+    "url": "https://github.com/jsdyer/recallradar/commit/d12250c37a81b25178664eba61a1a58493f2b171"
   },
   "recipemath": {
     "date": "2026-12-14",
@@ -2274,7 +2274,7 @@
   "transitreceipt": {
     "date": "2026-12-25",
     "path": "scripts/build.py",
-    "through": "40ce2dfa396e420e9f7fa645020cd6a95885a4c0",
+    "through": "3c3f316f853119f00ed538754e4678d3f04ec99b",
     "url": "https://github.com/jsdyer/transitreceipt/commit/cc8f1512e5a2f308a56de7b714f38a356c24ec52"
   },
   "translationdesk": {
@@ -2364,6 +2364,7 @@
   "weatherarchive": {
     "date": "2026-12-30",
     "path": "app.mjs",
+    "through": "753eebe7d8aa4da656a582ca89f0cd685dfc6d48",
     "url": "https://github.com/jsdyer/weatherarchive/commit/4debb7fe9e7ddfd9bcde9a6a160f9f4a3fb76a33"
   },
   "weatherwindow": {

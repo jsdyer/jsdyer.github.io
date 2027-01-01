@@ -1,76 +1,128 @@
 {
-  "checked": "2026-12-31T20:38:19Z",
+  "checked": "2027-01-01T03:28:25Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-31T20:38:19Z",
+      "ok": "2027-01-01T03:28:25Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-04962ae02dbf9cf4f8",
+      "tool": "roadpulse",
+      "when": "2027-01-01T02:21:37Z",
+      "kind": "Road reports compared",
+      "title": "British Columbia road listings fell from 337 to 300",
+      "detail": "Compare the 31 Dec 19:57 and 01 Jan 02:21 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/#explorer",
+      "source": "https://www.drivebc.ca/",
+      "publisher": "DriveBC",
+      "weight": 3,
+      "first": "2027-01-01T03:28:25Z"
+    },
+    {
+      "id": "item-a47276d53bd2c7a17e",
+      "tool": "borderpulse",
+      "when": "2027-01-01T00:00:00Z",
+      "kind": "Border wait reported",
+      "title": "St-Bernard-de-Lacolle reported a 70-minute traveller wait",
+      "detail": "At 2026-12-31 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 46 saved numeric reports for 2027-01-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-31#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 4,
+      "first": "2027-01-01T03:28:25Z"
+    },
+    {
+      "id": "item-b5f6dd391314b22a19",
+      "tool": "flightweather",
+      "when": "2027-01-01T00:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 10°C apart",
+      "detail": "At the same observation time, CYVR reported 8°C and CYHZ reported -2°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20270101_0000",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2027-01-01T03:28:25Z"
+    },
+    {
+      "id": "item-019be3b5fff28551e3",
+      "tool": "flightweather",
+      "when": "2026-12-31T22:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 11°C apart",
+      "detail": "At the same observation time, CYVR reported 8°C and CYHZ reported -3°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261231_2200",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2027-01-01T03:28:25Z"
+    },
     {
       "id": "item-55ef32de933d5b46ee",
       "tool": "bidwindow",
@@ -168,7 +220,7 @@
       "when": "2026-12-31T01:18:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 240-minute traveller wait",
-      "detail": "At 2026-12-30 20:18 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 266 saved numeric reports for 2026-12-31 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-30 20:18 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 329 saved numeric reports for 2026-12-31 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-30#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -5101,214 +5153,6 @@
       "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-bb733799d1c50460e1",
-      "tool": "statusledger",
-      "when": "2026-12-02T23:06:36Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Disruption with some GitHub services",
-      "detail": "GitHub reported minor impact. Its recorded start and resolution were 42 min apart.",
-      "url": "/statusledger/?capture=2026-12-31T20%3A33%3A58Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
-      "source": "https://www.githubstatus.com/incidents/fz3np48rbd0h",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-6fc936eb32243f8f1d",
-      "tool": "buoybench",
-      "when": "2026-12-02T23:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.5 m at Sentry Shoal",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 0.70 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261202/WXO-DD/observations/swob-ml/marine/moored-buoys/20261202/4600131/2026-12-02-2305-4600131-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ad120d68136fbcd0bc",
-      "tool": "borderpulse",
-      "when": "2026-12-02T22:40:00Z",
-      "kind": "Border wait reported",
-      "title": "Pacific Highway reported a 60-minute traveller wait",
-      "detail": "At 2026-12-02 15:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 180 saved numeric reports for 2026-12-02 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-02#quick",
-      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
-      "publisher": "CBSA wait reports",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-fdcabbb6cb03b2ed39",
-      "tool": "statusledger",
-      "when": "2026-12-02T20:51:24Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Webhooks and Actions",
-      "detail": "GitHub reported critical impact affecting Webhooks, Issues, Pull Requests. Its recorded start and resolution were 4 h 25 min apart.",
-      "url": "/statusledger/?capture=2026-12-31T20%3A33%3A58Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
-      "source": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
-      "publisher": "GitHub",
-      "weight": 5,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-af665e52b06a91fdf1",
-      "tool": "nasa",
-      "when": "2026-12-02T06:36:00Z",
-      "kind": "Calculated close approach",
-      "title": "499582 (2010 TH19) · 13,004,033 km from Earth",
-      "detail": "NASA’s saved orbit estimate put this approach at 33.81 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-02 snapshot.",
-      "url": "/nasa/?capture=2026-12-02#asteroids",
-      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2499582",
-      "publisher": "NASA JPL",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a9fd42f28d9711141a",
-      "tool": "dockdiary",
-      "when": "2026-12-02T04:42:16Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · de la Commune / Nazareth went from 0 to 12 available return spaces",
-      "detail": "Dec 01 at 22:29 EST · 19 bikes, 0 return spaces. Dec 01 at 23:42 EST · 7 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=5f462acfd90871dd996460ef16c841c7#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-54b912a70a11c22316",
-      "tool": "flightweather",
-      "when": "2026-12-02T03:00:00Z",
-      "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 10°C apart",
-      "detail": "At the same observation time, CYVR reported 8°C and CYHZ reported -2°C. These are airport temperatures.",
-      "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261202_0300",
-      "publisher": "NOAA Aviation Weather Center",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-fe3e83386838c29dec",
-      "tool": "roadpulse",
-      "when": "2026-12-02T02:26:44Z",
-      "kind": "Road reports compared",
-      "title": "British Columbia road listings fell from 370 to 326",
-      "detail": "Compare the 01 Dec 20:29 and 02 Dec 02:26 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
-      "url": "/roadpulse/#explorer",
-      "source": "https://www.drivebc.ca/",
-      "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-620f727cefa7ff0c67",
-      "tool": "dockdiary",
-      "when": "2026-12-02T00:57:08Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Howard St / Sherbourne St went from 0 to 17 available bikes",
-      "detail": "Dec 01 at 18:55 EST · 0 bikes, 28 return spaces. Dec 01 at 19:57 EST · 17 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=908d3c912d6d67c7a5e2bb94d1ae7df3#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a35439dfa872d88fdc",
-      "tool": "voterecord",
-      "when": "2026-12-02",
-      "kind": "House vote",
-      "title": "Commons vote 235 splits 169 to 153",
-      "detail": "Motion to proceed to Orders of the Day · Agreed To. 6 paired. The narrowest margin among 4 recorded votes that day.",
-      "url": "/voterecord/#q=45-1+%23235",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/235",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a287e32956fa1e37a8",
-      "tool": "bankrates",
-      "when": "2026-12-02",
-      "kind": "Rate published",
-      "title": "Canada 5-year yield reaches 3.61%, its highest in 20 readings",
-      "detail": "The previous reading was 3.56%. The 20 published observations since 2026-11-04 range from 3.35% to 3.61%.",
-      "url": "/bankrates/?view=rates&series=BD.CDN.5YR.DQ.YLD&compare=&from=2026-11-04&through=2026-12-02",
-      "source": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-11-04&end_date=2026-12-02",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-dcf50a520591c3b8d5",
-      "tool": "recallradar",
-      "when": "2026-12-02",
-      "kind": "Safety notice updated",
-      "title": "RELX ALPHA-1 Refill Pod and Device Kit recalled due to lack of child-resistant packaging",
-      "detail": "The notice lists “Labelling and packaging”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/relx-alpha-1-refill-pod-and-device-kit-recalled-due-lack-child-resistant-packaging",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-452cbe2ae38fdda512",
-      "tool": "recallradar",
-      "when": "2026-12-02",
-      "kind": "Safety notice updated",
-      "title": "Teva-5 ASA 400mg tablets: Out-of-specification (dissolution)",
-      "detail": "The notice lists “Product quality”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/teva-5-asa-400mg-tablets-out-specification-dissolution",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-cad5ecea6995175c5f",
-      "tool": "exploitgraveyard",
-      "when": "2026-12-02",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 6 notices including an advisory on Citrix",
-      "detail": "Canada’s Cyber Centre updated AV26-1223 and 5 other notices, including notices on WatchGuard and [Control systems] Advantech. The US known-exploited catalogue includes 0 of the 4 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1223",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-c3ecc14d2ccefe9dce",
-      "tool": "bidwindow",
-      "when": "2026-12-02",
-      "kind": "Tender published",
-      "title": "Engraving System",
-      "detail": "Department of National Defence (DND) listed this opportunity among 14 notices in the open file with this publication date. The file gives a closing time of 2027-01-05 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-472-80712997#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270864%2FB",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-6f16bfd8292a9610b6",
-      "tool": "oicdiary",
-      "when": "2026-12-02",
-      "kind": "Order approved",
-      "title": "Appointment of a Judge of the Superior Court of Justice of Ontario, and a Judge ex officio of the Court of…",
-      "detail": "Cabinet approved P.C. 2026-1206, one of 22 orders in this collection approved that day. Appointment of Scott Rollwagen of the City of Toronto, in the Province of Ontario, Barrister-at-law, to be a Judge of the Superior Court of Justice of Ontario, and a…",
-      "url": "/oicdiary/#at=2026-12-28T12%3A58%3A27Z&order=2026-1206",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49419&lang=en&pc-number=2026-1206",
-      "publisher": "Privy Council Office",
-      "weight": 2,
-      "first": "2026-12-08T03:04:26Z"
     }
   ],
   "apod": [
