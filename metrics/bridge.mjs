@@ -1,5 +1,5 @@
 import {referralDomain} from './referral-site.mjs';
-import {SERVICE} from '../assets/service.mjs';
+const SERVICE = 'https://intake.coolcode.ca';
 
 // A missing referrer is common even when the browser knows how the page
 // opened. Never classify missing navigation timing as a fresh open.
@@ -114,9 +114,20 @@ function visitSignals(parent,data) {
 }
 // Only the direct receiver durably deduplicates retries. Each event gets an
 // independent random nonce. Keep it out of payloads, URLs and browser storage.
+function deliveryId() {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return crypto.randomUUID();
+  // Browsers with Web Crypto predating randomUUID can still send v4 IDs.
+  if (typeof globalThis.crypto?.getRandomValues !== 'function') return null;
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
 async function directPost(body) {
-  if (typeof globalThis.crypto?.randomUUID !== 'function') return null;
-  const headers = {'Content-Type':'text/plain;cc=' + crypto.randomUUID()};
+  const id = deliveryId();
+  if (!id) return null;
+  const headers = {'Content-Type':'text/plain;cc=' + id};
   for (let attempt=0; attempt<2; attempt++) {
     if (attempt) await new Promise(resolve=>setTimeout(resolve, 750 + Math.random()*500));
     if (!permitted(window.parent)) return null;

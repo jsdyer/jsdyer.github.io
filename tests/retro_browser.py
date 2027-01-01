@@ -10,7 +10,7 @@ def check_counter(browser):
     reads = []
     def serve(route):
         url = route.request.url
-        if url == "https://coolcode-preview-counter.jeffdyer.workers.dev/total":
+        if url == "https://intake.coolcode.ca/total":
             reads.append(url)
             assert route.request.method == "GET" and "referer" not in route.request.headers
             payload = {"first":"2026-11-19","last":"2026-12-24","views":8123}
@@ -27,7 +27,7 @@ def check_counter(browser):
         elif url == "https://coolcode.ca/":
             route.fulfill(path=root / "index.html")
         elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
-              or url == "https://coolcode.ca/assets/page-count.mjs?v=4"):
+              or url == "https://coolcode.ca/assets/page-count.mjs?v=5"):
             route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
                           content_type="text/javascript")
         else:
@@ -42,7 +42,7 @@ def check_counter(browser):
             expect(page.locator("#site-stats")).not_to_contain_text("796")
             expect(page.locator("#site-stats")).not_to_contain_text("All recorded views")
         def refresh():
-            with page.expect_response("https://coolcode-preview-counter.jeffdyer.workers.dev/total"):
+            with page.expect_response("https://intake.coolcode.ca/total"):
                 page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         expect_primary("000032")
         expect(page.locator('.trial-strip a[href="#site-stats"]')).to_have_text("Site stats")

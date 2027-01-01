@@ -124,3 +124,19 @@ test('opt-outs prevent initial and pending delivery',async t=>{
     delete navigator[name];
   }
 });
+
+test('older Web Crypto produces one v4 ID per event and reuses it only on retry',async t=>{
+  const {calls,send,advance}=await open(t,n=>({ok:n>1,status:n>1?204:503}));
+  const cryptoDescriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');
+  const getRandomValues=globalThis.crypto.getRandomValues.bind(globalThis.crypto);
+  t.after(()=>Object.defineProperty(globalThis,'crypto',cryptoDescriptor));
+  Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues}});
+  send();
+  await advance(1500);
+  send();
+  assert.equal(calls.length,3);
+  const ids=calls.map(c=>c.options.headers['Content-Type']);
+  for(const id of ids)assert.match(id,/^text\/plain;cc=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.equal(ids[0],ids[1]);
+  assert.notEqual(ids[0],ids[2]);
+});

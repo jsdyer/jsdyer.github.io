@@ -42,7 +42,7 @@ def check(browser, tool, url):
             if len(events) != visit:
                 return f"expected {visit} report(s), observed {len(events)}"
             endpoint, body, content_type = events[-1]
-            if endpoint != "https://coolcode-visitor-api.jeffdyer.workers.dev/event":
+            if endpoint != "https://intake.coolcode.ca/event":
                 return "unexpected counter destination"
             if urlsplit(endpoint).hostname == "intake.coolcode.ca" and not re.fullmatch(
                     r"text/plain;cc=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", content_type):

@@ -106,7 +106,7 @@ def check_admin_traffic(browser, url):
             route.fulfill(headers=public_headers, json={"first":"2026-10-01","last":"2026-11-19","views":28,
                 "opens":{"first":"2026-11-19","last":"2026-11-19","views":2,"checked":"2026-11-19T06:00:00.000Z"},
                 "filtered":{"first":"2026-11-19","last":"2026-11-19","views":4}})
-        page.route("https://coolcode-preview-counter.jeffdyer.workers.dev/total", counter)
+        page.route("https://intake.coolcode.ca/total", counter)
         page.route("https://collector.test/**", collector)
         from admin_errors_browser import exercise_errors, mock_samples, mock_errors
         sample_requests = []

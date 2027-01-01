@@ -35,7 +35,7 @@
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const {publicCount} = await import('/assets/page-count.mjs?v=4');
+      const {publicCount} = await import('/assets/page-count.mjs?v=5');
       display(await publicCount());
     } catch {
       display(null);

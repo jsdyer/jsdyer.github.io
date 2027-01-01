@@ -19,7 +19,7 @@ export function validReviewTime(stamp) {
     && Number.isFinite(Date.parse(stamp)) && new Date(stamp).toISOString() === stamp;
 }
 export async function publicCount() {
-  const response = await fetch("https://coolcode-preview-counter.jeffdyer.workers.dev/total", {
+  const response = await fetch("https://intake.coolcode.ca/total", {
     credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
     signal: AbortSignal.timeout(12000),
   });

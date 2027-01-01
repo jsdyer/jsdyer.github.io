@@ -1,4 +1,4 @@
-import {publicCount,validReviewTime} from "../assets/page-count.mjs?v=4";
+import {publicCount,validReviewTime} from "../assets/page-count.mjs?v=5";
 
 const n = value => value.toLocaleString("en-CA");
 const valid = v => Number.isSafeInteger(v) && v >= 0;

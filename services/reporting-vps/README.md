@@ -2,7 +2,7 @@
 
 The one-time handoff uses the existing D1 Read credential. No D1 edit token, blocking SQL export, three-day wait or permanent mirror is required. The original D1 database and comparison mirror are preserved. The mirror alone lacks some working tables. Start the receiver empty, then transfer the frozen reporting tables into a separate database.
 
-**Release state** — the Visitor Worker and RobotWatch collector use the original bindings until each receives its own `REPORTING_VPS` secret. Publishing this repository alone leaves browser destinations unchanged. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
+**Browser routing** — this revision sends browser events and public counter reads to the VPS through the Cloudflare proxy. Preserve the signed `REPORTING_VPS` bindings for the Visitor Worker and RobotWatch collector. For a replacement host, restore the live databases and configuration instead of repeating the initial D1 transfer. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
 
 ## 0. Save the keys yourself
 
@@ -146,7 +146,7 @@ python3 -I /opt/coolcode-reporting/direct.py &&
 
 Repeat the [paired backup](UPGRADE.md#make-a-private-restore-point) with the final configuration. If only the public test failed, check DNS cache, proxy, headers and counter freshness, then rerun only `check_direct.py`.
 
-The check uses the retired `missing` event, which exercises the intake checks without adding a view, plus a public counter check. Allow a scheduled review to run before retrying if the projected count is behind. The CLI never edits GitHub. Only after these pass, publish the browser change from the hub source checkout on a development machine. Review the generated diff, run the checks and publish through the repository's normal noreply release procedure.
+The check uses the retired `missing` event, which exercises the intake checks without adding a view, plus a public counter check. Allow a scheduled review to run before retrying if the projected count is behind. The CLI never edits GitHub. For an older checkout still using the Worker endpoints, publish the browser change only after these pass. The switch helper is idempotent and reports zero changes on an activated checkout. Review the generated diff, run the checks and publish through the repository's normal noreply release procedure.
 
 ```bash
 python3 services/reporting-vps/enable_direct.py --verified
