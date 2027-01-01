@@ -112,9 +112,9 @@ def stories():
            f'Two toonie counts, {national-local} coins apart',
            f'<div class="halves"><div><b>Two Quebec lots</b><strong>{local:,}</strong>'
            f'<span>{int(lots[0]["coins"]):,} + {int(lots[1]["coins"]):,} coins</span></div>'
-           f'<div class="hot"><b>Canadian total</b><strong>{national:,}</strong>'
+           f'<div class="hot"><b>RCMP Table 6</b><strong>{national:,}</strong>'
            '<span>Counterfeit toonies seized</span></div></div>',
-           'The totals alone cannot establish whether the Canadian count includes either lot.')
+           'The lab confirmed the seizures were included. The table gives no counts by case.')
 
     slug = 'ottawa-reddit-x-advertising'
     r = rows(slug)[-1]

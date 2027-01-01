@@ -176,3 +176,19 @@ python3 -m unittest discover -s tests -p 'test_dec30*.py'
 ```
 
 For edits, update the chart options, CSVs, preview, article dates, feed, topic and index together. Check the controls with a keyboard, at phone widths and on desktop. Follow the catalogue build and publication process above. Check canonical pages, linked tools, downloads, RSS and sitemap after Pages publishes main. These articles add no separate refresh job.
+
+### Ontario on April 8, 2024
+
+Download the [IESO demand CSV](https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024.csv)
+and [generator output XML](https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml)
+as `demand.csv` and `hourly.xml`. Run the comparison from the repository root.
+
+```sh
+python3 scripts/field_notes/ontario_eclipse.py demand.csv hourly.xml > /tmp/ontario-eclipse.csv
+diff -u field-notes/quebec-electricity-montreal-eclipse/ontario.csv /tmp/ontario-eclipse.csv
+```
+
+The two sources join on date and hour ending in fixed EST. For a full hour the
+numerical MWh value also gives the hourly mean in MW. The generator report only
+covers grid generation. The data cannot isolate how much of the Ontario demand
+change came from local solar panels. The original Québec ranking uses only Québec data.
