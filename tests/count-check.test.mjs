@@ -18,7 +18,7 @@ test('both displays read only a valid anonymous public snapshot',async t=>{
   const good={first:'2026-11-19',last:'2026-12-01',views:56};
   let row=good;
   t.mock.method(globalThis,'fetch',async (url, options)=>{
-    assert.equal(url,'https://intake.coolcode.ca/total');
+    assert.ok(url==='https://intake.coolcode.ca/total'||(!row&&url.includes('coolcode-preview-counter.')));
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'no-referrer');
     assert.equal(options.redirect,'error');

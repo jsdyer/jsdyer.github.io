@@ -25,16 +25,18 @@ assert.match(run(),/No files written/);
 assert.equal(read('metrics/bridge.mjs'),original);
 run('--verified');
 assert.match(run('--verified'),/Updated 0 site files/);
+const backup='https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup';
 const intake='https://intake.coolcode.ca';
 const url=path=>pathToFileURL(join(root,path)).href;
 
 test('activation pins bridge and anonymous totals, leaving unrelated routes intact',async t=>{
   assert.equal(read('assets/service.mjs'),service);
   assert.ok(read('metrics/bridge.html').includes("connect-src 'self' "+intake+"/event"));
+  assert.ok(read('metrics/bridge.html').includes(intake+'/event '+backup));
   assert.ok(!read('metrics/bridge.mjs').includes('assets/service.mjs'));
-  assert.ok(!read('assets/page-count.mjs').includes('workers.dev'));
+  assert.ok(read('assets/page-count.mjs').includes('coolcode-preview-counter.jeffdyer.workers.dev/total'));
   for(const file of ['v2/assets/retro.js','admin/count-check.mjs'])
-    assert.ok(read(file).includes('page-count.mjs?v=5'));
+    assert.ok(read(file).includes('page-count.mjs?v=6'));
   const {publicCount}=await import(url('assets/page-count.mjs'));
   const calls=[];
   t.mock.method(globalThis,'fetch',async (address,options)=>{
@@ -45,7 +47,7 @@ test('activation pins bridge and anonymous totals, leaving unrelated routes inta
     throw Error('broken connection');
   });
   await assert.rejects(publicCount(),/broken connection/);
-  assert.deepEqual(calls,[intake+'/total']);
+  assert.deepEqual(calls,[intake+'/total','https://coolcode-preview-counter.jeffdyer.workers.dev/total']);
 });
 
 let page=0;
@@ -79,11 +81,11 @@ test('ambiguous response retries the same event once. A fresh event gets a diffe
   send();
   await advance(1500);
   await advance(60000);
-  assert.equal(calls.length,2);
-  send();
   assert.equal(calls.length,3);
-  for(const {address,options} of calls){
-    assert.equal(address,intake+'/event');
+  send();
+  assert.equal(calls.length,4);
+  assert.deepEqual(calls.map(c=>c.address), [intake+'/event',intake+'/event',backup,intake+'/event']);
+  for(const {options} of calls){
     assert.equal(options.method,'POST');
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'no-referrer');
@@ -95,7 +97,8 @@ test('ambiguous response retries the same event once. A fresh event gets a diffe
   }
   assert.equal(calls[0].options.body,calls[1].options.body);
   assert.deepEqual(calls[0].options.headers,calls[1].options.headers);
-  assert.notDeepEqual(calls[1].options.headers,calls[2].options.headers);
+  assert.deepEqual(calls[1].options.headers,calls[2].options.headers);
+  assert.notDeepEqual(calls[2].options.headers,calls[3].options.headers);
 });
 
 test('a timeout retries once and a rate limit never retries',async t=>{
@@ -139,4 +142,27 @@ test('older Web Crypto produces one v4 ID per event and reuses it only on retry'
   for(const id of ids)assert.match(id,/^text\/plain;cc=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   assert.equal(ids[0],ids[1]);
   assert.notEqual(ids[0],ids[2]);
+});
+
+test('a public snapshot retains its review timestamp and is read only on transient failure',async t=>{
+  const {publicCount}=await import(url('assets/page-count.mjs'));
+  const latest='2027-01-01', checked=latest+'T08:00:00.000Z';
+  const saved={views:82,first:latest,last:latest};
+  const calls=[];
+  let code=503;
+  t.mock.method(globalThis,'fetch',async (address,options)=>{
+    calls.push(address);
+    assert.equal(options.credentials,'omit');
+    assert.equal(options.referrerPolicy,'no-referrer');
+    if(address===intake+'/total'&&code!==200)return new Response(null,{status:code});
+    return Response.json({...saved,opens:{...saved,views:17,checked}});
+  });
+  const data=await publicCount();
+  assert.equal(data.opens.checked,checked);
+  assert.equal(data.backup,true);
+  code=429;
+  await assert.rejects(publicCount(),/unavailable/);
+  code=200;
+  assert.equal((await publicCount()).backup,false);
+  assert.deepEqual(calls,[intake+'/total','https://coolcode-preview-counter.jeffdyer.workers.dev/total',intake+'/total',intake+'/total']);
 });

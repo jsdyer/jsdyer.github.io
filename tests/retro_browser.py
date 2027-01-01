@@ -24,10 +24,16 @@ def check_counter(browser):
                 payload["opens"] = {"first":"2026-12-24","last":"2026-12-24","views":400}
             route.fulfill(status=200 if len(reads) <= 3 else 503,
                           headers={"Access-Control-Allow-Origin":"https://coolcode.ca"}, json=payload)
+        elif url == "https://coolcode-preview-counter.jeffdyer.workers.dev/total":
+            assert len(reads) == 4
+            route.fulfill(status=200, headers={"Access-Control-Allow-Origin":"https://coolcode.ca"},
+                          json={"first":"2026-11-19","last":"2026-12-24","views":8123,
+                                "opens":{"first":"2026-12-24","last":"2026-12-24","views":27,
+                                         "checked":"2026-12-24T18:15:00.000Z"}})
         elif url == "https://coolcode.ca/":
             route.fulfill(path=root / "index.html")
         elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
-              or url == "https://coolcode.ca/assets/page-count.mjs?v=5"):
+              or url == "https://coolcode.ca/assets/page-count.mjs?v=6"):
             route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
                           content_type="text/javascript")
         else:
@@ -61,7 +67,8 @@ def check_counter(browser):
         expect(page.locator("#count-note")).to_contain_text("unavailable")
         expect(page.locator("#count-time")).to_be_empty()
         refresh()
-        expect_primary("—")
+        expect_primary("000027")
+        expect(page.locator("#count-time")).to_have_text("Saved snapshot · Reviewed 2026-12-24 18:15 UTC")
         assert len(reads) == 4
     finally:
         page.close()

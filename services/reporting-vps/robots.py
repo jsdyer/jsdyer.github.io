@@ -2,7 +2,7 @@
 """Private traffic review from the VPS SQLite database. All times UTC.
 
 Default is the last 60 completed minutes. Compare the same interval one day
-earlier. Use --history YYYY-MM-DD for the separate direct-only archive.
+earlier. Use --history YYYY-MM-DD for the local pulse archive.
 Read-only. No network calls or external lookups.
 """
 import argparse
@@ -199,7 +199,7 @@ def quota(views, minutes):
 
 def report(db, start, end, archive=False):
     print('Private reporting review · UTC · end exclusive')
-    print('Direct archive only · minute retention 365 days' if archive else
+    print('VPS pulse archive · minute retention 730 days' if archive else
           'All recorded traffic · minute retention 48 hours · before burst, distributed and owner exclusions')
     selected = None
     prior = None
@@ -228,8 +228,8 @@ def report(db, start, end, archive=False):
         print('Rolling peaks in recorded views  ' + peaks(series,a,b))
         print('Busiest minutes  ' + ' | '.join(f'{stamp(m)} {n:,}' for m,n in series.most_common(5)))
         seconds = pulse(db,a,b)
-        print(f'Direct-only views at second resolution (30 days)  {sum(seconds.values()):,}  '
-              + peaks(seconds,a*60,b*60,True) if seconds else 'No retained direct second samples.')
+        print(f'VPS pulse views at second resolution (90 days)  {sum(seconds.values()):,}  '
+              + peaks(seconds,a*60,b*60,True) if seconds else 'No retained per-second samples.')
         print(f'{len(series)} of {b-a} minutes had recorded views. Gaps can also mean unavailable tracking.')
     if not selected:
         return
@@ -265,7 +265,7 @@ def window(args, now):
             raise ValueError('Conflicting options.')
         start = int(datetime.strptime(args.history,'%Y-%m-%d').replace(tzinfo=timezone.utc).timestamp()//60)
         end = min(now,start+DAY)
-        if not now-365*DAY <= start < end:
+        if not now-730*DAY <= start < end:
             raise ValueError('Date outside archive.')
         return start,end
     end = int(datetime.strptime(args.through,'%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc).timestamp()//60) \
@@ -280,7 +280,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--minutes',type=int,help='1 to 1440 completed minutes, default 60')
     parser.add_argument('--through',metavar='YYYY-MM-DDTHH:MMZ',help='Exclusive end within retained 48 hours')
-    parser.add_argument('--history',metavar='YYYY-MM-DD',help='Direct-only UTC archive date')
+    parser.add_argument('--history',metavar='YYYY-MM-DD',help='VPS pulse UTC archive date')
     args = parser.parse_args()
     try:
         start,end = window(args,int(time.time()//60))

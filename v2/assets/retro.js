@@ -28,14 +28,14 @@
     $('counter').textContent = value;
     $('counter').setAttribute('aria-label', label + '. How counting works');
     $('count-note').textContent = opens ? 'Since ' + startDate(opens) : 'Filtered opens unavailable. Retrying shortly.';
-    $('count-time').textContent = opens ? 'Reviewed ' + opens.checked.slice(0,16).replace('T',' ') + ' UTC' : '';
+    $('count-time').textContent = opens ? (row.backup ? 'Saved snapshot · Reviewed ' : 'Reviewed ') + opens.checked.slice(0,16).replace('T',' ') + ' UTC' : '';
   }
   let pending = false;
   async function refreshCounter() {
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const {publicCount} = await import('/assets/page-count.mjs?v=5');
+      const {publicCount} = await import('/assets/page-count.mjs?v=6');
       display(await publicCount());
     } catch {
       display(null);

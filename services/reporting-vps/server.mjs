@@ -3,7 +3,7 @@ import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {existsSync,readFileSync,writeFileSync,renameSync,unlinkSync} from 'node:fs';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
-import {d1} from './sqlite.mjs';
+import {d1,workload} from './sqlite.mjs';
 import {Store} from './store.mjs';
 import {publicRoutes} from './public.mjs';
 
@@ -29,8 +29,8 @@ export function scheduler(store,maintenance,config='/config'){
         return {complete:false};
       }
       await maintenance(local,now,key,phase==='finish'?'finish':'full');
-      store.db.prepare('DELETE FROM _cc_pulse WHERE second<?').run((minute-30*1440)*60);
-      store.db.prepare('DELETE FROM _cc_pulse_minutes WHERE minute<?').run(minute-365*1440);
+      store.db.prepare('DELETE FROM _cc_pulse WHERE second<?').run((minute-90*1440)*60);
+      store.db.prepare('DELETE FROM _cc_pulse_minutes WHERE minute<?').run(minute-730*1440);
       if(store.total()!==store.db.prepare('SELECT total FROM _cc_base').get().total)throw Error('Unexpected counter drift');
       store.lastReview=now.getTime();
       store.reviewError=false;
@@ -58,19 +58,30 @@ export function receiver(store,keys,review){
       const file=store.dir+'/reach.sha256';
       writeFileSync(file+'.new',data.reach+'\n',{mode:0o600});
       renameSync(file+'.new',file);
-      return {ready:store.ready()};
+      return {ready:store.ready(),batchEvents:true};
     }
     if(data.op==='review'){
       check(['start','finish'].includes(data.phase));
       return review(data.phase);
     }
     if(data.op==='batch')return store.batch(data.items);
-    check(data.op==='event');
-    const ack=store.enqueue({id:data.id,items:data.items,limit:data.limit});
+    const batch=data.op==='events';
+    check(batch||data.op==='event');
+    const plans=batch?data.plans:[data];
+    check(Array.isArray(plans)&&plans.length>0&&plans.length<=16);
+    let limitedCount=0;
+    const ids=[];
+    let ack;
+    for(const plan of plans){
+      check(plan?.op==='event');
+      ack=store.enqueue(plan);
+      if(ack.limited)limitedCount++;
+      ids.push(plan.id);
+    }
     // A receipt means durably queued. Failure applying the change keeps the
     // original encrypted payload, stalls maintenance and surfaces in status.
     try{await store.pump();}catch{console.error('Reporting replay paused');}
-    return ack;
+    return batch?{ids,limitedCount}:ack;
   };
 }
 
@@ -157,6 +168,7 @@ async function main(){
   check(keys.robot!==keys.visitor && Object.values(keys).every(k=>/^[a-f0-9]{64}$/.test(k)));
   const store=new Store(dir,value('inbox'),action==='init');
   if(action==='init'){store.close();return;}
+  store.meter=workload(store);
   const {vpsPlan,vpsMaintenance}=await import('./visitor.mjs'),{default:preview}=await import('./preview.mjs');
   const browser=publicRoutes(store,config,value('visitor'),vpsPlan,preview);
   serve(store,keys,browser,scheduler(store,vpsMaintenance)).listen(18761,'0.0.0.0');

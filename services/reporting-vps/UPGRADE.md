@@ -10,8 +10,8 @@ visitor and counter code. Rebuild it when that code changes.
 Use this procedure only for releases compatible with the current database
 schema, delivery protocol, Apache configuration and secrets. Finish the D1
 handoff first. Reserve a quiet window. Apache may return 503 while Docker
-replaces the process. The browser has a short retry window and a prolonged
-outage can lose events that have never been acknowledged.
+replaces the process. Updated browsers can retry through the [encrypted emergency queue](OPERATIONS.md).
+Older tabs, closed browsers and unavailable or full queues can still lose events.
 
 From the **new** release's `reporting-vps` directory, run
 

@@ -9,7 +9,9 @@ flowchart TD
     B[Browser] --> C[Cloudflare proxy]
     C -->|Site assets| G[GitHub Pages]
     C -->|Events and totals| A[Apache HTTPS]
-    B -->|Older clients and Admin| V[Visitor Worker]
+    B -->|Outage retries, older clients, poll and Admin| V[Visitor Worker]
+    B -->|Saved counter on outage| Preview[Preview Worker]
+    Preview -->|Last review| D
     V -->|Signed events and reports| A
     V -->|Settings, issues and cached totals| D[Reports D1]
     V -->|Encrypted retries during outages| Q[D1 outbox]
@@ -23,7 +25,7 @@ flowchart TD
     H -->|Delayed evidence| P[Public cases]
 ```
 
-Fresh browser code sends events and requests totals through `intake.coolcode.ca`. This hostname uses the Cloudflare proxy and Apache. The event path does not invoke a Worker. The Visitor Worker handles older tabs and publishes small counter snapshots to D1 every quarter hour for older clients. Both event routes use the same SQLite inbox. Only the Worker route can use the D1 retry queue. The direct browser retries a temporary failure once with the original event ID.
+Fresh browser code sends events and reads totals through the Cloudflare proxy at `intake.coolcode.ca` and Apache. Healthy requests bypass Workers. After two transient delivery failures a browser can send the same event ID to the Visitor Worker. If signed delivery also fails, the Worker can hold encrypted changes in D1 and retry every quarter hour. A separate Worker can serve the last reviewed public count during an outage. See [queue limits and the recovery drill](../services/reporting-vps/OPERATIONS.md).
 
 The historical reporting copy was a one-time transfer. The comparison timer stays disabled. A local review runs on the VPS and a signed scheduled request can also start it. A completed quarter hour is processed once. Public filtered opens come from the latest completed screening, which can lag raw pageviews.
 

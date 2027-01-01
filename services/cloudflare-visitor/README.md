@@ -807,3 +807,7 @@ After editing, regenerate using `python3 scripts/sync_operations.py`. Run the gr
 The existing quarter-hour task updates a single rolling public_page_totals row separately from the hourly reviewed counter. See [the counter deployment and verification steps](../preview-counter/README.md). Raw and screened totals keep their original definitions. Unchanged daily aggregates before the saved split are never reread on the public path.
 
 The [private analytics mirror](../analytics-vps/README.md) can replay the reviewed totals on the VPS. This stage changes neither ingestion nor the source for Admin, Robot Watch or the public counters. Avoid running more than one replica against the same account.
+
+## Reporting outage recovery
+
+The primary browser target is the proxied VPS. The Visitor Worker accepts a final retry on `/event-backup` with the original version-4 event ID. Its encrypted D1 queue and scheduled delivery also serve older Worker clients. Deploy the Worker before the browser and preserve existing secrets, bindings and the quarter-hour schedule. A receiver upgrade enables batch acknowledgement automatically. See [operations and tests](../reporting-vps/OPERATIONS.md).

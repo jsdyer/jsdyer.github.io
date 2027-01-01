@@ -1,0 +1,86 @@
+# CoolCode reporting operations
+
+Run these commands as root on the VPS. The healthy data path is browser → Cloudflare reverse proxy → Apache → local encrypted inbox → reporting SQLite. The counter reads a reviewed snapshot. Admin, the homepage poll, some tool lookups, scheduled work and older clients still depend on Workers.
+
+## Existing live host
+
+Use the pinned GitHub revision from the release message. From a full checkout at that revision run the following commands. For an archive with the four service directories directly under the extraction directory, start in `reporting-vps` instead.
+
+```bash
+cd services/reporting-vps
+df -h /var/lib/coolcode-reporting /var/lib/docker /var/backups
+python3 -I /opt/coolcode-reporting/maintenance.py live
+bash upgrade.sh intake.coolcode.ca
+python3 -I /opt/coolcode-reporting/cutover.py probe
+python3 -I /opt/coolcode-reporting/check_direct.py
+python3 -I /opt/coolcode-reporting/db_status.py --check
+```
+
+The upgrade reuses all current keys, the inbox, receipts, reports and original baseline. It verifies a paired local backup before replacing the container. If the new container fails its checks the installer attempts to start the previous image with the current data. See [upgrade and backup](UPGRADE.md). Check available disk first, including room for the Docker layers and two copies of both databases. Keep an encrypted backup on another host. The original mirror, seed, `finish` and `recover_temp.py` are not part of an upgrade.
+
+## Local checks
+
+These commands never query Cloudflare. Use the first line for a quick overview. Stop a running watch with Ctrl+C.
+
+```bash
+cd /opt/coolcode-reporting
+python3 -I db_status.py
+watch -n 30 python3 -I /opt/coolcode-reporting/db_status.py
+python3 -I db_status.py --minutes 60
+python3 -I db_status.py --day "$(date -u -d yesterday +%F)"
+python3 -I db_status.py --json
+python3 -I db_status.py --check
+python3 -I robots.py --minutes 60
+python3 -I robots.py --history "$(date -u -d yesterday +%F)"
+docker stats --no-stream coolcode-reporting
+docker logs --since 30m --tail 50 coolcode-reporting
+df -h /var/lib/coolcode-reporting
+du -sh /var/lib/coolcode-reporting /var/backups/coolcode-reporting
+```
+
+Expect `live`, a fresh heartbeat, no receiver or review error and a queue that returns to zero. A duplicate counts an attempted redelivery that SQLite already knows about. Applied receipts include actions and other events. Only pageviews increment the raw view total. Check again after a minute if pending rises. A restart can leave the review timestamp empty until the next quarter hour. Keep logs private.
+
+The default is today's UTC total and the last 15 complete minutes. `--day` changes the daily totals. The rolling window always ends at the current minute. `--check` adds SQLite quick checks and reconciles raw pageviews against the baseline plus changes. Run it occasionally, especially after a restart. A large read can hold a WAL snapshot open and delay reclamation. Keep both WAL files intact.
+
+### Daily SQLite activity
+
+The live Node process records only totals in `/var/lib/coolcode-reporting/workload.json` every 30 seconds, with 90 UTC days of history. They start at installation. Other processes such as this CLI are outside the meter. The latest interval can be lost at shutdown and the file is separate from the event databases. A missing measurement means unknown. Check the snapshot age.
+
+| Field | Interpretation |
+| --- | --- |
+| Statements | Successful prepared statement runs, including local health and housekeeping queries. Direct SQL executed through exec is outside this count. |
+| Rows returned | Rows SQLite returned to the service. A count over a million rows returns one. This cannot estimate the number of rows scanned or Cloudflare charges. |
+| Rows changed | SQLite total_changes deltas on each database connection, including trigger work and changes later rolled back. Index maintenance and physical disk writes use different units. |
+| Errors | Failed prepared statement compilation or execution. Inspect the receiver status separately for replay failures. |
+| File and WAL | Current main file and write-ahead log sizes. Reusable pages are already inside the main file. |
+
+SQLite can cache up to a target of 64 MiB for reports and 8 MiB for the inbox. WAL and FULL synchronization stay enabled. The private archive retains anonymized pageview counts grouped by tool, navigation and bot family for 90 days per second and 730 days per minute. The richer cross-source diagnostic window remains 48 hours. Earlier missing detail cannot be reconstructed. The original abuse limiter and bot classification still apply.
+
+## An outage
+
+One event gets one random receipt ID. A fresh browser tries the VPS twice. On network failure, timeout, HTTP 408 or 5xx it can try the Visitor Worker once at `/event-backup` with the same ID. Explicit rejections such as 429 stop the retry. The Worker verifies the input and tries signed delivery. If unavailable, it stores an encrypted plan under the existing Visitor key and returns 202 only after confirmation from D1. These records have no separate public count. The reviewed counter can use the last saved Worker snapshot with its original date when the direct read fails.
+
+The Visitor Worker retries on its existing 15-minute schedule. With the original receiver it processes up to 16 records per run. With the upgraded receiver it can send four batches of 16. Confirmed IDs are removed from D1 after durable local acceptance or definitive rate limiting. A lost acknowledgement can leave the same event in both queues. The persistent receipt prevents double counting. Keep the Visitor and inbox keys intact. Never restart the old mirror to clear this queue.
+
+Check the remote queue **on demand** with the existing mirror D1 Read credential. This uses one or two aggregate queries. Avoid putting the remote command under watch.
+
+```bash
+python3 -I /opt/coolcode-reporting/outbox_status.py
+python3 -I /opt/coolcode-reporting/db_status.py
+```
+
+After recovery the next scheduled run should reduce remote pending. New deliveries can resume directly before older events arrive. Check both queues and their ages. If the Cloudflare count stops falling inspect the scheduled Visitor Worker outcomes and run `python3 -I /opt/coolcode-reporting/cutover.py probe` to verify signatures. If local pending persists check disk space, Docker and the last review. Preserve the data directory, backups and keys.
+
+The outage queue admits at most 1,000 records per UTC day across legacy and backup traffic to limit D1 exposure. A new admission updates one budget row, inserts one encrypted row and eventually needs a deletion. A full queue budget returns 503. This does not cap total D1 or Worker usage. An event can still be missed if the browser closes before fallback, both routes fail, quotas run out or a client blocks reporting. Late data may miss a previously sealed review, especially across midnight. Review raw totals and screening after any extended interruption. This queue handles browser analytics only. It cannot replace an off-host backup or keep all VPS services online.
+
+## Rehearse without affecting production
+
+From the repository root with Node 24.24 or newer run the following test. It uses isolated SQLite, the generated Worker, the signed receiver, a temporary directory and a simulated clock. It sends no real events. It checks a 60-second outage, a lost direct response, a lost and an incomplete batch acknowledgement, a full daily admission budget and recovery with 18 unique pageviews. The browser test in `tests/outage_browser.py` exercises the deployed frame's CSP and the same-ID retry with locally intercepted requests.
+
+```bash
+node --test --test-name-pattern='one-minute outage' services/reporting-vps/handoff.test.mjs
+node --test tests/direct-reporting.test.mjs services/reporting-vps/*.test.mjs
+python3 -I -B -m unittest discover -s services/reporting-vps -p 'test_*.py'
+```
+
+Deploy the generated Worker first and confirm bindings and the schedule. Publish the browser second. Older Worker releases reject the dedicated backup route, so rolling back the Worker removes this protection. The two receiver generations can coexist across the upgrade because batch delivery requires an explicit capability in the signed ping response. Never run two processes against the same live files.

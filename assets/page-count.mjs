@@ -19,10 +19,15 @@ export function validReviewTime(stamp) {
     && Number.isFinite(Date.parse(stamp)) && new Date(stamp).toISOString() === stamp;
 }
 export async function publicCount() {
-  const response = await fetch("https://intake.coolcode.ca/total", {
+  const get = url => fetch(url, {
     credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(5000),
   });
+  const primary = await get("https://intake.coolcode.ca/total").catch(() => null);
+  // One read of the last published snapshot during an origin outage.
+  // Preserve the original review time and never replace a rejected request.
+  const backup = !primary || primary.status === 408 || primary.status >= 500;
+  const response = backup ? await get("https://coolcode-preview-counter.jeffdyer.workers.dev/total") : primary;
   if (!response.ok) throw Error("Counter unavailable");
   const data = await response.json(), row = series(data);
   if (!row) throw Error("Invalid counter");
@@ -31,5 +36,5 @@ export async function publicCount() {
   const checked = data.opens?.checked;
   const opens = candidate && validReviewTime(checked) && checked.slice(0,10) >= candidate.last
     ? {...candidate,checked} : null;
-  return {...row, filtered, opens, readAt: new Date().toISOString()};
+  return {...row, filtered, opens, backup, readAt: new Date().toISOString()};
 }

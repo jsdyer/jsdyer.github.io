@@ -61,20 +61,31 @@ async function vpsOutboxKey(env) {
 function vpsEnvelope(iv,created,id) {
   return {name:'AES-GCM',iv,additionalData:encoder.encode('v1|'+created+'|'+id)};
 }
+// Single, account-independent admission budget for this reporting queue.
+// The claim and insert share a transactional D1 batch. A denied claim
+// cannot reuse the previous ticket, even with the same browser UUID.
+const outageBudgetSchema=`CREATE TABLE IF NOT EXISTS vps_outage_days (
+  day TEXT PRIMARY KEY, admissions INTEGER NOT NULL, ticket TEXT NOT NULL) WITHOUT ROWID`;
+const outageAdmissions=1000;
 async function queueVpsEvent(env,plan) {
   const created=Date.now(),iv=crypto.getRandomValues(new Uint8Array(12));
   const sealed=await crypto.subtle.encrypt(vpsEnvelope(iv,created,plan.id),await vpsOutboxKey(env),
     encoder.encode(JSON.stringify(plan)));
-  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),
-    env.DB.prepare('INSERT INTO vps_event_outbox(created,id,iv,sealed) VALUES(?,?,?,?)')
-      .bind(created,plan.id,iv.buffer,sealed)]);
-  if(writes[1]?.success!==true)throw new Error('Reporting queue unavailable');
+  const day=new Date(created).toISOString().slice(0,10),ticket=crypto.randomUUID();
+  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),env.DB.prepare(outageBudgetSchema),
+    env.DB.prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
+      admissions=admissions+1,ticket=excluded.ticket WHERE admissions<?`).bind(day,ticket,outageAdmissions),
+    env.DB.prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
+      WHERE day=? AND ticket=? RETURNING 1 AS saved`).bind(created,plan.id,iv.buffer,sealed,day,ticket)]);
+  if(writes[3]?.results?.[0]?.saved!==1)throw Error('Reporting queue unavailable');
 }
-async function vpsEvent(request,env,input) {
-  const {result,items,limit}=await vpsPlan(request,env,input);
+async function vpsEvent(request,env,input,originalId=null) {
+  const {result,items,limit,pulse}=await vpsPlan(request,env,input);
   if(!items.length)return result;
-  const plan={op:'event',id:crypto.randomUUID(),items,limit};
-  for(let attempt=0;attempt<2;attempt++){
+  const plan={op:'event',id:originalId||crypto.randomUUID(),items,limit,pulse};
+  // A browser backup follows two failed attempts. Give the signed route
+  // one chance before recording encrypted work. Legacy clients still get two.
+  for(let attempt=0;attempt<(originalId?1:2);attempt++){
     try{
       return await deliverVpsEvent(env,plan)?result:errorResponse(429,'Please try again later.');
     }catch{}
@@ -82,14 +93,21 @@ async function vpsEvent(request,env,input) {
   try{
     await queueVpsEvent(env,plan);
     console.warn('Reporting event queued for retry');
-    return result;
+    return originalId?{...result,status:202}:result;
   }catch{
     console.error('Reporting delivery and queue unavailable');
     return errorResponse(503,'Reporting unavailable. Please try again later.');
   }
 }
 
-async function drainVps(env) {
+async function drainVps(env,batched=false) {
+  // Stay within the existing schedule and bound memory, D1 queries and CPU.
+  for(let pass=0;pass<(batched?4:1);pass++){
+    if(await drainVpsPage(env,batched))return true;
+  }
+  return false;
+}
+async function drainVpsPage(env,batched) {
   let rows;
   try{
     rows=(await env.DB.prepare(
@@ -99,21 +117,36 @@ async function drainVps(env) {
     throw e;
   }
   if(!rows.length)return true;
-  const key=await vpsOutboxKey(env),confirmed=[];
+  const key=await vpsOutboxKey(env),confirmed=[],plans=[];
   for(const {created,id,iv,sealed} of rows){
     try{
       const raw=await crypto.subtle.decrypt(vpsEnvelope(new Uint8Array(iv),created,id),key,new Uint8Array(sealed));
       const plan=JSON.parse(new TextDecoder().decode(raw));
       if(plan.op!=='event'||plan.id!==id)throw new Error('Invalid queued event');
-      // A definitive limiter rejection is terminal too. Never retry a
-      // rejected event in a later bucket to get around the original cap.
-      if(!await deliverVpsEvent(env,plan))console.warn('Queued reporting event rate limited');
-      confirmed.push(env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(created,id));
+      plans.push(plan);
     }catch{
       console.warn('Reporting queue replay incomplete');
       break;
     }
   }
-  if(confirmed.length)await env.DB.batch(confirmed);
+  // The new receiver acknowledges a batch only after every ID has
+  // durable storage or a definitive limiter rejection. A lost reply
+  // leaves the original rows in D1, safe to replay with the same IDs.
+  if(batched && plans.length && encoder.encode(JSON.stringify(plans)).length<900000){
+    const ack=await vpsCall(env,{op:'events',plans});
+    if(ack?.ids?.length!==plans.length||plans.some((p,i)=>ack.ids[i]!==p.id))
+      throw Error('Incomplete replay acknowledgement');
+    if(ack.limitedCount)console.warn('Queued reporting event rate limited',ack.limitedCount);
+    for(const row of rows.slice(0,plans.length))confirmed.push(row);
+  }else{
+    for(const [index,plan] of plans.entries()){
+      try{
+        if(!await deliverVpsEvent(env,plan))console.warn('Queued reporting event rate limited');
+        confirmed.push(rows[index]);
+      }catch{break;}
+    }
+  }
+  if(confirmed.length)await env.DB.batch(confirmed.map(row=>
+    env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
   return confirmed.length===rows.length && !await env.DB.prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
 }

@@ -84,6 +84,7 @@ export class Store {
       db.close();
     }
     this.inbox=connect(path);
+    this.inbox.exec('PRAGMA cache_size=-8192');
     if(this.state().fingerprint!==hash(this.key))throw Error('Incorrect inbox key');
     if(this.state().phase!=='capture') this.open();
     this.error=null;
@@ -93,6 +94,8 @@ export class Store {
     const path=this.dir+'/reports.sqlite';
     if(!existsSync(path))throw Error('Missing reports database');
     this.db=connect(path);
+    this.db.exec('PRAGMA cache_size=-65536');
+    this.meter?.attach();
     this.db.exec("SELECT * FROM json_each('[]'); SELECT * FROM json_tree('[]')");
     if(this.state().phase!=='capture' && !this.db.prepare("SELECT 1 FROM _cc_base").get())throw Error('Missing baseline');
   }
@@ -143,6 +146,9 @@ export class Store {
   enqueue({id,items,limit,pulse=null}){
     requireValid(uuid.test(id));
     validItems(items);
+    if(pulse!==null)requireValid(Array.isArray(pulse)&&pulse.length===4&&
+      Number.isSafeInteger(pulse[0])&&pulse[0]>=0&&pulse.slice(1).every(
+        value=>typeof value==='string'&&value.length<=128));
     requireValid(Array.isArray(limit)&&limit.length===3&&Number.isSafeInteger(limit[0]) &&
       /^[a-z-]{1,24}$/.test(limit[1])&&/^[0-9a-f]{32}$/.test(limit[2]));
     return atomic(this.inbox,()=>{

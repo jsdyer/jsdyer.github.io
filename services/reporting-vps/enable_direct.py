@@ -16,7 +16,7 @@ INTAKE = 'https://intake.coolcode.ca'
 PREVIEW = 'https://coolcode-preview-counter.jeffdyer.workers.dev/total'
 VISITOR = 'https://coolcode-visitor-api.jeffdyer.workers.dev/event'
 TOTAL = (PREVIEW, INTAKE + '/total', 1)
-VERSION = ('page-count.mjs?v=4', 'page-count.mjs?v=5', 1)
+VERSION = ('page-count.mjs?v=4', 'page-count.mjs?v=6', 1)
 # The shared service module still serves reports, polls and Admin. Replace
 # only the bridge's import and pin the bridge's outbound connections.
 CHANGES = {
@@ -25,20 +25,26 @@ CHANGES = {
     ],
     'metrics/bridge.html': [
         ('<title>CoolCode aggregate counter</title>',
-         f'''<meta http-equiv="Content-Security-Policy" content="connect-src 'self' {INTAKE}/event"><title>CoolCode aggregate counter</title>''', 1),
-        ('bridge.mjs?v=20261230-tool-visits', 'bridge.mjs?v=direct-1', 1),
+         f'''<meta http-equiv="Content-Security-Policy" content="connect-src 'self' {INTAKE}/event https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup"><title>CoolCode aggregate counter</title>''', 1),
+        ('bridge.mjs?v=20261230-tool-visits', 'bridge.mjs?v=direct-2', 1),
     ],
-    'assets/page-count.mjs': [TOTAL],
+    'assets/page-count.mjs': [],
     'v2/assets/retro.js': [VERSION],
     'admin/count-check.mjs': [VERSION],
     'scripts/audit_pageviews.py': [(VISITOR, INTAKE + '/event', 1)],
     'tests/count-check.test.mjs': [TOTAL],
     'tests/report_browser.py': [TOTAL],
-    'tests/retro_browser.py': [(PREVIEW, INTAKE + '/total', 2), VERSION],
+    'tests/retro_browser.py': [VERSION],
 }
 
 
 def prepare(root, verified=False):
+    # Both files intentionally reference the old counter for outages. Do
+    # not blindly replace it or attempt to rewrite a pre-failover reader.
+    for filename in ('assets/page-count.mjs', 'tests/retro_browser.py'):
+        source = (root / filename).read_text(encoding='utf-8')
+        if PREVIEW not in source or INTAKE + '/total' not in source:
+            raise ValueError('Use the current primary and backup counter release.')
     staged = {}
     for filename, edits in CHANGES.items():
         path = root / filename

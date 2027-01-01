@@ -6616,9 +6616,9 @@ async function vpsMaintenance(db,now,secret,phase){
 }
 async function vpsScheduled(env,db,now,minute){
   if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
-  if(!await drainVps(env))throw Error('Reporting queue still pending');
   const reach=ownerHex(await crypto.subtle.digest('SHA-256',encoder.encode(env.TOOL_REACH_KEY)));
   const health=await vpsCall(env,{op:'ping',reach});
+  if(!await drainVps(env,health?.batchEvents===true))throw Error('Reporting queue still pending');
   if(!health.ready)return;
   const review=await vpsCall(env,{op:'review',phase:'start'});
   if(!review.complete){
@@ -6697,20 +6697,31 @@ async function vpsOutboxKey(env) {
 function vpsEnvelope(iv,created,id) {
   return {name:'AES-GCM',iv,additionalData:encoder.encode('v1|'+created+'|'+id)};
 }
+// Single, account-independent admission budget for this reporting queue.
+// The claim and insert share a transactional D1 batch. A denied claim
+// cannot reuse the previous ticket, even with the same browser UUID.
+const outageBudgetSchema=`CREATE TABLE IF NOT EXISTS vps_outage_days (
+  day TEXT PRIMARY KEY, admissions INTEGER NOT NULL, ticket TEXT NOT NULL) WITHOUT ROWID`;
+const outageAdmissions=1000;
 async function queueVpsEvent(env,plan) {
   const created=Date.now(),iv=crypto.getRandomValues(new Uint8Array(12));
   const sealed=await crypto.subtle.encrypt(vpsEnvelope(iv,created,plan.id),await vpsOutboxKey(env),
     encoder.encode(JSON.stringify(plan)));
-  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),
-    env.DB.prepare('INSERT INTO vps_event_outbox(created,id,iv,sealed) VALUES(?,?,?,?)')
-      .bind(created,plan.id,iv.buffer,sealed)]);
-  if(writes[1]?.success!==true)throw new Error('Reporting queue unavailable');
+  const day=new Date(created).toISOString().slice(0,10),ticket=crypto.randomUUID();
+  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),env.DB.prepare(outageBudgetSchema),
+    env.DB.prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
+      admissions=admissions+1,ticket=excluded.ticket WHERE admissions<?`).bind(day,ticket,outageAdmissions),
+    env.DB.prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
+      WHERE day=? AND ticket=? RETURNING 1 AS saved`).bind(created,plan.id,iv.buffer,sealed,day,ticket)]);
+  if(writes[3]?.results?.[0]?.saved!==1)throw Error('Reporting queue unavailable');
 }
-async function vpsEvent(request,env,input) {
-  const {result,items,limit}=await vpsPlan(request,env,input);
+async function vpsEvent(request,env,input,originalId=null) {
+  const {result,items,limit,pulse}=await vpsPlan(request,env,input);
   if(!items.length)return result;
-  const plan={op:'event',id:crypto.randomUUID(),items,limit};
-  for(let attempt=0;attempt<2;attempt++){
+  const plan={op:'event',id:originalId||crypto.randomUUID(),items,limit,pulse};
+  // A browser backup follows two failed attempts. Give the signed route
+  // one chance before recording encrypted work. Legacy clients still get two.
+  for(let attempt=0;attempt<(originalId?1:2);attempt++){
     try{
       return await deliverVpsEvent(env,plan)?result:errorResponse(429,'Please try again later.');
     }catch{}
@@ -6718,14 +6729,21 @@ async function vpsEvent(request,env,input) {
   try{
     await queueVpsEvent(env,plan);
     console.warn('Reporting event queued for retry');
-    return result;
+    return originalId?{...result,status:202}:result;
   }catch{
     console.error('Reporting delivery and queue unavailable');
     return errorResponse(503,'Reporting unavailable. Please try again later.');
   }
 }
 
-async function drainVps(env) {
+async function drainVps(env,batched=false) {
+  // Stay within the existing schedule and bound memory, D1 queries and CPU.
+  for(let pass=0;pass<(batched?4:1);pass++){
+    if(await drainVpsPage(env,batched))return true;
+  }
+  return false;
+}
+async function drainVpsPage(env,batched) {
   let rows;
   try{
     rows=(await env.DB.prepare(
@@ -6735,22 +6753,37 @@ async function drainVps(env) {
     throw e;
   }
   if(!rows.length)return true;
-  const key=await vpsOutboxKey(env),confirmed=[];
+  const key=await vpsOutboxKey(env),confirmed=[],plans=[];
   for(const {created,id,iv,sealed} of rows){
     try{
       const raw=await crypto.subtle.decrypt(vpsEnvelope(new Uint8Array(iv),created,id),key,new Uint8Array(sealed));
       const plan=JSON.parse(new TextDecoder().decode(raw));
       if(plan.op!=='event'||plan.id!==id)throw new Error('Invalid queued event');
-      // A definitive limiter rejection is terminal too. Never retry a
-      // rejected event in a later bucket to get around the original cap.
-      if(!await deliverVpsEvent(env,plan))console.warn('Queued reporting event rate limited');
-      confirmed.push(env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(created,id));
+      plans.push(plan);
     }catch{
       console.warn('Reporting queue replay incomplete');
       break;
     }
   }
-  if(confirmed.length)await env.DB.batch(confirmed);
+  // The new receiver acknowledges a batch only after every ID has
+  // durable storage or a definitive limiter rejection. A lost reply
+  // leaves the original rows in D1, safe to replay with the same IDs.
+  if(batched && plans.length && encoder.encode(JSON.stringify(plans)).length<900000){
+    const ack=await vpsCall(env,{op:'events',plans});
+    if(ack?.ids?.length!==plans.length||plans.some((p,i)=>ack.ids[i]!==p.id))
+      throw Error('Incomplete replay acknowledgement');
+    if(ack.limitedCount)console.warn('Queued reporting event rate limited',ack.limitedCount);
+    for(const row of rows.slice(0,plans.length))confirmed.push(row);
+  }else{
+    for(const [index,plan] of plans.entries()){
+      try{
+        if(!await deliverVpsEvent(env,plan))console.warn('Queued reporting event rate limited');
+        confirmed.push(rows[index]);
+      }catch{break;}
+    }
+  }
+  if(confirmed.length)await env.DB.batch(confirmed.map(row=>
+    env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
   return confirmed.length===rows.length && !await env.DB.prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
 }
 
@@ -7995,7 +8028,7 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/event','/report','/poll'].includes(path);
+  const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
@@ -8092,6 +8125,15 @@ async function handle(request,env,ctx) {
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
+  if(path==='/event-backup'){
+    // Never downgrade an ambiguous direct delivery to a fresh event.
+    const id=/^text\/plain;\s*cc=([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.exec(request.headers.get('Content-Type')||'')?.[1];
+    if(!id||url.search)return errorResponse(400,'Invalid delivery.');
+    if(!env.REPORTING_VPS||!env.TOOL_REACH_KEY)return errorResponse(503,'Reporting unavailable.');
+    const retry=vpsEvent(request,env,input,id.toLowerCase());
+    ctx?.waitUntil?.(retry.then(()=>{},()=>{}));
+    return retry;
+  }
   if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
   return storeEvent(request,env,ctx,input,isReport);
 }

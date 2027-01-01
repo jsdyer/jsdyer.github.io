@@ -1,0 +1,151 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
+import {tmpdir} from 'node:os';
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
+import {d1,workload} from './sqlite.mjs';
+import {Store} from './store.mjs';
+
+const date='2027-01-01';
+const empty={statements:0,rowsReturned:0,rowsChanged:0,errors:0};
+function fixture(t){
+  t.mock.timers.enable({apis:['Date'],now:Date.parse(date+'T23:59:50Z')});
+  const dir=mkdtempSync(tmpdir()+'/workload-');
+  const store={dir,inbox:new DatabaseSync(':memory:'),db:new DatabaseSync(':memory:')};
+  const path=dir+'/workload.json';
+  let meter;
+  function start(){
+    meter?.close();
+    return meter=workload(store);
+  }
+  t.after(()=>{
+    meter?.close();
+    store.inbox.close();
+    store.db.close();
+    rmSync(dir,{recursive:true,force:true});
+  });
+  return {store,path,start,days(){meter.flush();return JSON.parse(readFileSync(path)).days;}};
+}
+
+test('live SQL activity records actual result rows, never stale change counts or sensitive values',async t=>{
+  const {store,path,start,days}=fixture(t);
+  const prepare=DatabaseSync.prototype.prepare;
+  store.db.exec('CREATE TABLE events(id INTEGER PRIMARY KEY,code TEXT);INSERT INTO events VALUES(1,NULL)');
+  const meter=start(),api=d1(store.db);
+  const insert=api.prepare('INSERT OR IGNORE INTO events(id,code) VALUES(?,?) RETURNING id');
+  const returned=await api.batch([
+    insert.bind(2,'private-detail'),insert.bind(2,'ignored'),
+    api.prepare('CREATE TABLE IF NOT EXISTS events(id INTEGER)'),
+    api.prepare('SELECT COUNT(*) AS n FROM events')
+  ]);
+  assert.deepEqual(returned.map(x=>x.results),[[{id:2}],[],[],[{n:2}]]);
+  assert.equal(await api.prepare('SELECT id FROM events ORDER BY id').first('id'),1);
+  assert.equal(await api.prepare('SELECT id FROM events WHERE 0').first(),null);
+  assert.deepEqual(await api.prepare('SELECT id FROM events ORDER BY id').raw({columnNames:true}),[['id'],[1],[2]]);
+  assert.equal(store.db.prepare('SELECT 1').get()['1'],1);
+  store.inbox.exec('CREATE TABLE cache(id INTEGER PRIMARY KEY)');
+  const put=store.inbox.prepare('INSERT INTO cache VALUES(?)');
+  put.run(123);
+  put.run(456);
+  store.inbox.exec('DELETE FROM cache');
+  assert.throws(()=>store.db.prepare('SELECT * FROM sensitive_missing_table'));
+  assert.throws(()=>store.db.prepare('INSERT INTO events(id) VALUES(2)').run(),/UNIQUE/);
+  const actual=days()[date];
+  assert.deepEqual(actual.reports,{statements:8,rowsReturned:6,rowsChanged:1,errors:2});
+  assert.deepEqual(actual.inbox,{statements:2,rowsReturned:0,rowsChanged:4,errors:0});
+  assert.deepEqual(days()[date],actual,'the counters do not count themselves');
+  assert.equal(statSync(path).mode&0o777,0o600);
+  assert.doesNotMatch(readFileSync(path,'utf8'),/sensitive|events|private-detail|ignored|INSERT|UNIQUE/);
+  assert.equal(DatabaseSync.prototype.prepare,prepare);
+  meter.flush();
+  assert.deepEqual(days()[date],actual);
+});
+
+test('workload counts trigger effects and rolled-back work without changing transaction outcomes',async t=>{
+  const {store,start,days}=fixture(t);
+  start();
+  const api=d1(store.db);
+  store.db.exec(`CREATE TABLE events(id INTEGER PRIMARY KEY);
+    CREATE TABLE audit(id INTEGER);
+    CREATE TRIGGER stamp AFTER INSERT ON events BEGIN INSERT INTO audit VALUES(new.id); END;`);
+  const put=api.prepare('INSERT INTO events VALUES(?)');
+  await assert.rejects(api.batch([put.bind(1),put.bind(1)]),/UNIQUE/);
+  assert.equal(store.db.isTransaction,false);
+  assert.equal(store.db.prepare('SELECT * FROM audit').get(),undefined);
+  assert.deepEqual(days()[date].reports,{statements:2,rowsReturned:0,rowsChanged:2,errors:1});
+});
+
+test('fresh capture, UTC rollover, retention and process restart preserve independent daily counters',t=>{
+  const {store,start,days}=fixture(t);
+  const db=store.db;
+  store.db=null;
+  const meter=start();
+  store.inbox.prepare('SELECT 1').get();
+  store.db=db;
+  meter.attach();
+  meter.attach();
+  db.exec('CREATE TABLE events(id INTEGER)');
+  const add=db.prepare('INSERT INTO events VALUES(1)');
+  add.run();
+  t.mock.timers.tick(10000);
+  add.run();
+  add.run();
+  const old=days()[date];
+  assert.deepEqual(old.inbox,{...empty,statements:1,rowsReturned:1});
+  assert.deepEqual(old.reports,{...empty,statements:1,rowsChanged:1});
+  start();
+  db.prepare('INSERT INTO events VALUES(2)').run();
+  assert.deepEqual(days()['2027-01-02'].reports,{...empty,statements:3,rowsChanged:3});
+  assert.deepEqual(days()[date],old);
+  t.mock.timers.tick(89*86400000);
+  assert.deepEqual(Object.keys(days()),['2027-01-02','2027-04-01']);
+});
+
+test('failed counter publication and corrupt counters cannot block SQLite or overwrite an unreadable file',t=>{
+  const {store,path,start,days}=fixture(t);
+  const warning=t.mock.method(console,'warn',()=>{});
+  const meter=start();
+  mkdirSync(path+'.new');
+  const sql=store.db.prepare('SELECT 123 AS n');
+  assert.equal(sql.get().n,123);
+  meter.flush();
+  assert.equal(warning.mock.callCount(),1);
+  rmSync(path+'.new',{recursive:true});
+  assert.deepEqual(days()[date].reports,{...empty,statements:1,rowsReturned:1});
+  meter.close();
+  writeFileSync(path,'malformed');
+  const next=workload(store);
+  store.db.exec('CREATE TABLE accepted(n INTEGER)');
+  assert.equal(store.db.prepare('INSERT INTO accepted VALUES(1)').run().changes,1);
+  next.close();
+  assert.equal(readFileSync(path,'utf8'),'malformed');
+});
+
+test('a live seed, replayed ID and read-only RobotWatch queries share the meter without double counting',async t=>{
+  const dir=mkdtempSync(tmpdir()+'/workload-');
+  const store=new Store(dir,'c'.repeat(64),true);
+  store.meter=workload(store);
+  t.after(()=>{store.meter.close();store.close();rmSync(dir,{recursive:true,force:true});});
+  const ready=dir+'/ready.sqlite',seed=new DatabaseSync(ready);
+  seed.exec('CREATE TABLE counts(day,tool,experiment,variant,type,total);CREATE TABLE count_minutes(minute)');
+  seed.close();
+  const sha256=createHash('sha256').update(readFileSync(ready)).digest('hex');
+  writeFileSync(ready+'.checked.json',JSON.stringify({version:1,tables:75,verified:true,sha256}));
+  const event={limit:[1,'event','1'.repeat(32)],id:randomUUID(),
+    items:[['INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1)',
+      [date,'atip','','','pageview']]]};
+  assert.equal(store.enqueue(event).duplicate,false);
+  await store.pump();
+  assert.equal(store.enqueue(event).duplicate,true);
+  await store.pump();
+  await store.batch([['SELECT * FROM count_minutes',[]]],true);
+  await assert.rejects(store.batch([['SELECT * FROM counts',[]]],true));
+  assert.equal(store.total(),1);
+  assert.equal(store.state().applied,1);
+  store.meter.flush();
+  const days=Object.values(JSON.parse(readFileSync(dir+'/workload.json')).days);
+  // One seed baseline, one receipt, one pageview and one baseline increment.
+  assert.equal(days.reduce((n,day)=>n+day.reports.rowsChanged,0),4);
+  assert.equal(days.reduce((n,day)=>n+day.reports.errors,0),1);
+});

@@ -114,9 +114,9 @@ async function vpsMaintenance(db,now,secret,phase){
 }
 async function vpsScheduled(env,db,now,minute){
   if(!env.TOOL_REACH_KEY)throw Error('Statistics not configured');
-  if(!await drainVps(env))throw Error('Reporting queue still pending');
   const reach=ownerHex(await crypto.subtle.digest('SHA-256',encoder.encode(env.TOOL_REACH_KEY)));
   const health=await vpsCall(env,{op:'ping',reach});
+  if(!await drainVps(env,health?.batchEvents===true))throw Error('Reporting queue still pending');
   if(!health.ready)return;
   const review=await vpsCall(env,{op:'review',phase:'start'});
   if(!review.complete){

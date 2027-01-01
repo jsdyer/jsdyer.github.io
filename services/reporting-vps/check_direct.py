@@ -33,7 +33,7 @@ def check():
                and type(result['views']) is int and result['views'] >= data['seedRaw'] and
                0 <= result['opens']['views'] <= result['filtered']['views'] <= result['views'],
                'Wait for a reviewed counter and retry.')
-    print('Direct event validation and public counter passed. No test view recorded. Browser release still separate.')
+    print('Direct event validation and public counter passed. No test view recorded. Check the published browser routes separately.')
 
 
 if __name__ == '__main__':

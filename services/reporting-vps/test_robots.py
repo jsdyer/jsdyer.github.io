@@ -90,10 +90,15 @@ class PrivateAnalytics(unittest.TestCase):
         self.assertNotIn('AS64497',result)
         self.assertEqual(robots.action_estimates(self.db,self.start,self.start+60),{'a':(4,2)})
 
-    def test_archive_is_direct_only_and_sparse_sources_are_explicit(self):
+    def test_pulse_archive_and_sparse_sources_are_explicit(self):
         result = self.render(True)
         self.assertIn('Raw views 21 | eligible tool opens 12',result)
         self.assertIn('Googlebot 9',result)
+        self.assertIn('730 days',result)
+        history = SimpleNamespace(history='2027-01-01', minutes=None, through=None)
+        self.assertEqual(robots.window(history,self.start+730*1440),(self.start,self.start+1440))
+        with self.assertRaises(ValueError):
+            robots.window(history,self.start+731*1440)
         self.assertIn('No retained pageview rows',result)
         self.assertNotIn('first actions',result)
         self.assertNotIn('return markers',result)

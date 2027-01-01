@@ -193,7 +193,7 @@ test('real Worker, encrypted outage retry, seed, local browser deduplication, Ad
   assert.equal((await direct()).status,204);
   assert.equal((await direct()).status,204);
   assert.equal(store.total(),13);
-  for(const table of ['_cc_pulse','_cc_pulse_minutes'])assert.equal(store.db.prepare('SELECT sum(views) v FROM '+table).get().v,1);
+  for(const table of ['_cc_pulse','_cc_pulse_minutes'])assert.equal(store.db.prepare('SELECT sum(views) v FROM '+table).get().v,13);
   t.mock.timers.tick(15*60000);
   calls=0;
   await worker.scheduled({cron:'*/15 * * * *'},env);
@@ -238,4 +238,89 @@ test('diagnostic uses only scratch databases, including with a WAL and a blocked
   assert.equal(store.total(),1);
   assert.equal(store.pending(),1);
   assert.deepEqual(readFileSync(store.dir+'/status.json'),status);
+});
+
+test('one-minute outage, lost direct and batch acknowledgements, replay after restart and queue budget',async t=>{
+  const store=create(t);
+  seed(store);
+  await store.pump();
+  const edge=new DatabaseSync(':memory:');
+  edge.exec(schema);
+  t.after(()=>edge.close());
+  const env={DB:d1(edge),TOOL_REACH_KEY:'fixture-secret',REPORTING_VPS:endpoint+'#'+keys.visitor};
+  const start=Date.parse('2027-01-01T12:14:00Z');
+  t.mock.timers.enable({apis:['Date'],now:start});
+  writeFileSync(store.dir+'/reach',env.TOOL_REACH_KEY);
+  writeFileSync(store.dir+'/reach.sha256',sha(env.TOOL_REACH_KEY));
+  const old=globalThis.caches;
+  t.after(()=>{if(old===undefined)delete globalThis.caches;else globalThis.caches=old;});
+  const browser=publicRoutes(store,store.dir,env.REPORTING_VPS,vpsPlan,preview);
+  const page=JSON.stringify({tool:'atip',type:'pageview',nav:'navigate'});
+  const headers={'x-cc-peer':'104.16.1.1','cf-connecting-ip':'192.0.2.20','cf-ipcountry':'CA','x-cc-asn':'64500','x-cc-verified':'false',origin,'user-agent':'Mozilla/5.0 Chrome/127.0'};
+  const h=id=>({...headers,'content-type':'text/plain;cc='+id});
+  const direct=id=>browser('/event','POST',h(id),page);
+  const backup=async(id,overrides={},bindings=env)=>{
+    const req=new Request(origin+'/event-backup',{method:'POST',headers:{...h(id),...overrides},body:page});
+    req.cf={country:'CA',asn:64500};
+    return (await worker.fetch(req,bindings)).status;
+  };
+  let live=false,loseAck=false,badAck=false;
+  const receive=receiver(store,keys,scheduler(store,vpsMaintenance,store.dir));
+  let batches=0;
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if(url!==endpoint||!live)return new Response(null,{status:503});
+    const payload=JSON.parse(init.body);
+    const ack=await receive(new Headers(init.headers),init.body);
+    if(payload.op==='events'){
+      batches++;
+      if(loseAck)throw Error('lost batch acknowledgement');
+      if(badAck)return Response.json({ids:ack.ids.slice(1)});
+    }
+    return Response.json(ack,{status:ack.limited?429:200});
+  });
+  const lost=randomUUID(),fresh=randomUUID();
+  assert.equal((await direct(lost)).status,204);
+  assert.equal(store.total(),1);
+  assert.equal(await backup('bad'),400);
+  assert.equal(await backup(fresh,{origin:'https://example.org'}),403);
+  assert.equal(await backup(fresh,{}, {...env,REPORTING_VPS:null}),503);
+  assert.equal(await backup(fresh,{'sec-gpc':'1'}),204);
+  assert.equal(edge.prepare("SELECT 1 FROM sqlite_schema WHERE name='vps_event_outbox'").get(),undefined);
+  for(const id of [lost,fresh,...Array.from({length:16},()=>randomUUID())]){
+    assert.equal(await backup(id),202);
+  }
+  const queued=()=>edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n;
+  assert.equal(queued(),18);
+  const ciphertext=edge.prepare('SELECT sealed FROM vps_event_outbox LIMIT 1').get().sealed;
+  assert.ok(!Buffer.from(ciphertext).includes('pageview'));
+  assert.equal(store.total(),1);
+  assert.equal(edge.prepare('SELECT count(*) n FROM counts').get().n,0);
+  assert.equal(await drainVps(env),false);
+  assert.equal(queued(),18);
+  edge.exec('UPDATE vps_outage_days SET admissions=1000');
+  assert.equal(await backup(randomUUID()),503);
+  assert.equal(queued(),18);
+  t.mock.timers.tick(60000);
+  live=loseAck=true;
+  await assert.rejects(drainVps(env,true),/lost batch/);
+  assert.equal(queued(),18);
+  loseAck=false;
+  badAck=true;
+  await assert.rejects(drainVps(env,true),/Incomplete replay/);
+  assert.equal(queued(),18);
+  badAck=false;
+  await worker.scheduled({cron:'*/15 * * * *'},env);
+  assert.equal(queued(),0);
+  assert.equal(batches,4);
+  assert.equal(store.total(),18);
+  assert.equal(store.pending(),0);
+  assert.equal(store.state().applied,18);
+  assert.equal(store.db.prepare('SELECT count(*) n FROM _cc_receipts').get().n,18);
+  assert.equal(store.db.prepare('SELECT sum(views) n FROM _cc_pulse WHERE second=?').get(start/1000).n,18);
+  assert.equal((await direct(fresh)).status,204);
+  assert.equal(await backup(lost),204);
+  assert.equal(store.total(),18);
+  assert.equal(queued(),0);
+  const restart=new Store(store.backup(),secret);
+  try{assert.equal(restart.total(),18);assert.equal(restart.ready(),true);}finally{restart.close();}
 });

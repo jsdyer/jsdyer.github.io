@@ -1961,7 +1961,7 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/event','/report','/poll'].includes(path);
+  const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
@@ -2058,6 +2058,15 @@ async function handle(request,env,ctx) {
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
   const input=await body(request,isReport?10000:1000);
+  if(path==='/event-backup'){
+    // Never downgrade an ambiguous direct delivery to a fresh event.
+    const id=/^text\/plain;\s*cc=([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.exec(request.headers.get('Content-Type')||'')?.[1];
+    if(!id||url.search)return errorResponse(400,'Invalid delivery.');
+    if(!env.REPORTING_VPS||!env.TOOL_REACH_KEY)return errorResponse(503,'Reporting unavailable.');
+    const retry=vpsEvent(request,env,input,id.toLowerCase());
+    ctx?.waitUntil?.(retry.then(()=>{},()=>{}));
+    return retry;
+  }
   if(!isReport && env.REPORTING_VPS)return vpsEvent(request,env,input);
   return storeEvent(request,env,ctx,input,isReport);
 }
