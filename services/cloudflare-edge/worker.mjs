@@ -7,6 +7,7 @@ import {archiveBehaviour,archiveOwner,publicBehaviour} from './behaviour.mjs';
 import {archiveOwnerPatterns,archivePatterns,publicPatterns} from './patterns.mjs';
 import {publicHttpCases} from './http-cases.mjs';
 import {archiveResources} from './resource.mjs';
+import {archivePorts} from './ports.mjs';
 
 // A single SQLite-backed timer. Arm the next tick before doing network
 // work, including on retries. No requests to any of the tools go through it.
@@ -61,6 +62,11 @@ export class ArchiveClock extends DurableObject {
       await archiveResources(this.env,this.ctx.storage,now);
     } catch {
       console.error('Private resource history deferred.');
+    }
+    try {
+      if(await archivePorts(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
+    } catch {
+      console.error('Host suffix archive deferred.');
     }
     try {
       await archiveStudies(this.env,this.ctx.storage,now);

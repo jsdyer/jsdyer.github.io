@@ -67,9 +67,30 @@ Only the private inspection planner uses `GET /private/inspection-hints` on the 
 
 For initial setup or rotation, generate a new dedicated key of 32 random bytes encoded as 64 lowercase hex characters. Set the private coolcode-admin Actions secret `INSPECTION_HINT_KEY` to that string. Set the Worker secret `INSPECTION_HINT_DIGEST` to the lowercase hex SHA-256 digest of the ASCII string without a trailing newline. Use secret input channels and keep both values out of logs. Preserve existing bindings, the Durable Object class and schedules during content updates. Check that unauthenticated GET returns 404 and that the private inspection workflow in preview mode reports a ready feed without reserving calls. A missing, truncated or unavailable feed falls back to the regular inspection sample.
 
+## Probe Watch
+
+[Read the charts and data notes](https://github.com/jsdyer/robotwatch#probe-watch). Collection uses passive Cloudflare analytics only. The HTTP archive works without browser events or JavaScript. It does not put a Worker on incoming CoolCode page requests.
+
+* Apply the idempotent `edge_port_days` statement in [schema.sql](schema.sql) to the existing ARCHIVE database before the content update. Use the existing zone analytics token, bindings and alarm. No visitor service or VPS upgrade is needed.
+* From 2027-01-01 UTC, [probes.mjs](probes.mjs) reduces the existing HTTP groups to one of 20 path patterns per matching request. Keep its ordered rules and version in sync with the Robot Watch validator and chart. The input includes all response codes. An interrupted interval leaves a gap. Only completed five-minute intervals enter the totals. The open interval and private counts travel in the existing compressed `edge_days` checkpoint. The delayed feed draws only from the sealed and checked public projection in `edge_trails`. This adds no per-visit queries or writes.
+* [ports.mjs](ports.mjs) separately reads one closed UTC date per normal daily cycle, including a bounded catch-up and retries. It groups HTTP Host suffixes by minute on the apex and www, omitting 80 and 443. It rejects capped responses. Only numeric counts and suffix totals survive in one private D1 row per day. After five consecutive dates in a fixed block starting December 26, a single update saves a releasable summary. Only the last day has this field. Its public release follows the normal delay. Never infer a destination socket or sender from Host text.
+* The delayed trails feed reads block summaries by date. If either optional series is absent or invalid, preserve the other studies and leave a gap. Never reclassify historical data under changed rules without marking the method change. The GitHub Robot Watch archive also includes separately recovered December dates. Leave those in place during refreshes.
+
+Check the alarm and the last few rows after upgrading. Empty windows are expected while a block is still in progress.
+
+```sql
+SELECT day, sampled, requests, peak_distinct, published IS NOT NULL AS sealed
+FROM edge_port_days ORDER BY day DESC LIMIT 6;
+SELECT day, until_ms, limited FROM edge_days ORDER BY day DESC LIMIT 2;
+```
+
+```sh
+node --test tests/cloudflare-probes.test.mjs tests/cloudflare-ports.test.mjs
+```
+
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, inspection-hints.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, trails.mjs, studies.mjs, behaviour.mjs, patterns.mjs, sequences.mjs, http-cases.mjs, salmon-reference.mjs and directory-reference.mjs in that folder, plus admin/http-case-model.mjs, metrics/referral-site.mjs and metrics/referral-suffixes.mjs at their original paths. Upload all the listed files as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, inspection-hints.mjs, browser.mjs, labels.mjs, signals.mjs, resource.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, probes.mjs, ports.mjs, trails.mjs, studies.mjs, behaviour.mjs, patterns.mjs, sequences.mjs, http-cases.mjs, salmon-reference.mjs and directory-reference.mjs in that folder, plus admin/http-case-model.mjs, metrics/referral-site.mjs and metrics/referral-suffixes.mjs at their original paths. Upload all the listed files as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
 For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
 

@@ -1,4 +1,5 @@
 import {advanceSweeps,releaseSweeps} from './sweeps.mjs';
+import {advanceProbes,FIRST_PROBE_DAY,releaseProbes} from './probes.mjs';
 import {refreshBrowser} from './browser.mjs';
 import {feeds,signalQuery,reduceSignal,publishSignals} from './signals.mjs';
 import {advance, release, FIRST, DAY, iso, dayOf} from './history.mjs';
@@ -151,6 +152,14 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const labels=full?[]:null;
   const r=advance(previous,from,until,rows,!full,labels);
   if(full) {
+    if(key>=FIRST_PROBE_DAY) {
+      try { r.probes=advanceProbes(r.probes,from,until,rows,labels); }
+      catch {
+        // Leave the old cursor behind. The next valid slice will skip the
+        // incomplete slot without discarding earlier complete observations.
+        console.warn('Request pattern timing unavailable for this interval.');
+      }
+    }
     try {
       if(rows.some(row=>!row.dimensions.datetimeMinute))throw Error('No minute');
       r.sweepState=advanceSweeps(r.sweepState,from,until,rows,labels);
@@ -201,12 +210,15 @@ export async function collect(env, now=Date.now(), source=analytics) {
   const summary=JSON.stringify({until,requests:r.requests,sampled:r.sampled,cuts});
   changes.push(db.prepare(saveDay).bind(key,until,+r.limited,packed,done?JSON.stringify(publishSignals(r,release(r))):null,summary,
     current?.until_ms??0,current?.limited??0,current?.packed??null));
-  if(done && r.sweepState) {
+  if(done && (r.sweepState || r.probes?.slots?.length)) {
     // A single companion write on UTC close, guarded by the same winning
     // report as the main cursor. The working occupancy maps are not public.
     const state=r.sweepState;
-    const out=JSON.stringify({day:key,partial:state.partial||state.until!==until,
-      sampled:state.sampled,best:releaseSweeps(state,release(r))});
+    let probes;
+    try { probes=releaseProbes(r.probes); }
+    catch { console.warn('Request pattern release unavailable for this date.'); }
+    const out=JSON.stringify({day:key,partial:!state||state.partial||state.until!==until,
+      sampled:!!state?.sampled,best:releaseSweeps(state,release(r)),probes});
     changes.push(db.prepare(`INSERT INTO edge_trails(day,runs)
       SELECT day,? FROM edge_days WHERE day=? AND until_ms=? AND packed=?
       ON CONFLICT(day) DO UPDATE SET runs=excluded.runs`).bind(out,key,until,packed));

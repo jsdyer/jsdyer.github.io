@@ -30,6 +30,15 @@ CREATE TABLE IF NOT EXISTS edge_trails (
   day TEXT PRIMARY KEY, runs TEXT, replay TEXT
 ) WITHOUT ROWID;
 
+-- Explicit numeric HTTP Host suffixes only. The private daily totals are
+-- [suffix,count] pairs. Only a complete five-day block has a public summary.
+CREATE TABLE IF NOT EXISTS edge_port_days (
+  day TEXT PRIMARY KEY, sampled INTEGER NOT NULL CHECK(sampled IN (0,1)),
+  requests INTEGER NOT NULL CHECK(requests>=0),
+  peak_distinct INTEGER NOT NULL CHECK(peak_distinct BETWEEN 0 AND requests),
+  totals TEXT NOT NULL, published TEXT
+) WITHOUT ROWID;
+
 -- The 60-day transport window never deletes any observations.
 CREATE TABLE IF NOT EXISTS edge_study_editions (
   day TEXT PRIMARY KEY, first_ms INTEGER NOT NULL, checked_ms INTEGER NOT NULL,

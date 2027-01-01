@@ -15331,7 +15331,7 @@
       }
     ],
     "readme": {
-      "note": "Compare Cloudflare requests, JavaScript pageviews and opens kept by the counter on one UTC date. Replay a burst to see its previous five minutes and the peak. The daily CSV includes sampling flags and leaves unpublished figures blank."
+      "note": "See what named crawlers requested and how often they found a missing page. Explore five-minute patterns in Probe Watch, replay the quiet periods around a burst and compare Cloudflare requests with JavaScript pageviews and counter opens. Download the measurements with their coverage and sampling flags."
     },
     "task_label": "How can hundreds of IP addresses appear in a crawler burst?",
     "dataset": {
