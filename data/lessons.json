@@ -1,5 +1,205 @@
 [
   {
+    "id": "empty-zip", "topic": "Reliability", "tool": "Waystation", "when": "12 Nov 2026", "updated": "2027-01-01",
+    "title": "The 138-byte launch-day download",
+    "figures": [["138 bytes", "First source ZIP"], ["0 files", "Inside the folder"], ["41 files", "In the replacement"]],
+    "story": "On the day CoolCode launched, Waystation had a release page, a download button and a source archive called waystation-source.zip. Unzip it and you got one empty folder. We’d run the packaging step from the wrong directory.",
+    "change": "The replacement went out four minutes and 59 seconds later. We packaged the project from its root, unpacked the resulting ZIP and built the program from that copy with dependency downloads switched off. A working build in the original checkout had hidden what a reader would get.",
+    "check": "Download the same file a visitor gets, extract it into a clean folder and try the first instruction in the guide.",
+    "links": [["First release", "https://github.com/jsdyer/jsdyer.github.io/releases/tag/waystation-v0.1.0"], ["Replacement", "https://github.com/jsdyer/jsdyer.github.io/releases/tag/waystation-v0.1.1"], ["Packaging fix", "https://github.com/jsdyer/jsdyer.github.io/commit/f035aedba09de9c9a76216c1ba51eb910fef5670"]],
+    "keywords": "launch first release source code archive GitHub packaging download"
+  },
+  {
+    "id": "post-office-dates", "topic": "Data surprises", "tool": "Postmark Places", "when": "18 Dec 2026", "updated": "2027-01-01",
+    "title": "Did the post office close before it opened?",
+    "figures": [["31,176", "Rows in the worksheet"], ["74", "Closing date comes first"], ["63", "Office IDs involved"]],
+    "story": "The opening and closing columns in a Library and Archives Canada workbook look like the start and end of one period. At Aylmer East Sub no.2 in Quebec, four rows put the closing date first. Could a row describe a closure followed by a reopening?",
+    "change": "We went back to the original worksheet. Three offices each had four such pairs. That pattern would be easy to miss in a tally of bad dates. Postmark Places flags both ends for review and leaves them out of the counts. We still need to establish what the pair means before we can use either date.",
+    "check": "Group questionable dates by record ID. Look at the other rows for that ID before deciding that someone reversed two columns.",
+    "links": [["Inspect Aylmer East", "/postmarkplaces/archive/#mode=offices&office=20501"], ["How we counted", "https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/lessons.md#checking-the-post-office-dates"], ["Source totals", "/postmarkplaces/archive/data/manifest.json"]],
+    "keywords": "Library and Archives Canada LAC RG3 dates postmaster Quebec reopening 20501"
+  },
+  {
+    "id": "airport-crawl", "topic": "Robot visits", "tool": "Flight Weather", "when": "25 Dec 2026", "updated": "2027-01-01",
+    "title": "1,771 airports outside the sitemap",
+    "figures": [["1,850", "Requests observed"], ["1,771", "Different unlisted airports"], ["0 of 489", "Listed airports seen"]],
+    "story": "If a search engine gets a list of pages from us, are those the ones a crawler will visit? In part of Christmas Day, requests carrying the MirendilBot name reached 1,771 of the 2,880 airport pages we’d left out of our sitemap. We saw none for the 489 airports inside it.",
+    "change": "Both groups were reachable by following links. We saved the directory and sitemap together so we could compare the share of each group that appeared in the sample. The pattern can’t tell us how the crawler chose its pages or who sent the requests.",
+    "check": "Keep a dated list of what was available to visit. Count distinct destinations and repeat requests separately.",
+    "links": [["Explore the airport comparison", "/robotwatch/#experiments"], ["See the sampled counts", "/robotwatch/data/studies.json"]],
+    "keywords": "airport crawler bots Christmas sitemap links HTTP MirendilBot robots"
+  },
+  {
+    "id": "halifax-feed", "topic": "Getting data", "tool": "Halifax Next", "when": "25 Nov 2026", "updated": "2027-01-01",
+    "title": "A bus feed that took 8 milliseconds",
+    "figures": [["51–62 ms", "Earlier CPU time"], ["8 ms", "After streaming"], ["8330", "Stop checked live"]],
+    "story": "Halifax’s bus predictions had two hurdles on their way to the screen. The Cloudflare Worker used a redirect setting its runtime didn’t support. The transit server also needed a particular data format in the request’s list of acceptable responses.",
+    "change": "We fixed both issues and let the runtime stream the feed instead of handling each chunk in JavaScript. On the uncached trip requests we measured, processor time fell to 8 milliseconds. That measures work on the server. We separately checked that fresh predictions appeared for stop 8330.",
+    "check": "Check the feed in the deployed runtime, then check a real stop. A timetable can look convincing even when live predictions are missing.",
+    "links": [["Open Halifax Next", "/halifaxnext/"], ["Read the live measurements", "https://github.com/jsdyer/jsdyer.github.io/blob/0a536bf07add3daf7180f9c3eccadbe9232e33e8/docs/seven-practical-tools-2026-11-25.md#worker-deployment-and-verification"]],
+    "keywords": "Cloudflare Worker CPU streaming GTFS transit Halifax Accept header protocol buffer latency"
+  },
+  {
+    "id": "two-blanks", "topic": "Data surprises", "tool": "Salmon Lines", "when": "22 Dec 2026", "updated": "2027-01-01",
+    "title": "Two blanks, two stories about Yorkson Creek",
+    "figures": [["1994", "Surveyed, none observed"], ["1997", "No adult survey"]],
+    "story": "In the Yorkson Creek records for Langley, both years had a blank estimate for adult coho. A chart that turned every blank into a zero would have drawn two identical dots.",
+    "change": "Fisheries and Oceans Canada helped us read the adult presence field. In 1994 someone looked and saw none. In 1997 nobody surveyed the creek for adults. Neither row supplies a population estimate. Salmon Lines keeps the survey notes beside the gaps so readers can tell the two years apart.",
+    "check": "Look for a field that says whether anyone looked. An observation of zero and a missing estimate can coexist in the same record.",
+    "links": [["Compare the survey notes", "/salmonlines/series/47959-26/?year=1994#survey-strips"], ["How the display changed", "https://github.com/jsdyer/salmonlines/commit/cc5a7a706c926a3cc7be53b78ea6bbfd923ded05"]],
+    "keywords": "Yorkson Creek DFO coho fish Langley NuSEDS zero uninspected species missing values"
+  },
+  {
+    "id": "rounding-down", "topic": "Design", "tool": "Business Bench", "when": "17 Dec 2026", "updated": "2027-01-01",
+    "title": "The extra 29 cents that broke our example",
+    "figures": [["$80,472.71", "Modelled rent limit"], ["$80,473", "Old suggestion"], ["$80,472", "Tested suggestion"]],
+    "story": "We gave a fictional B.C. computer services business $200,000 in annual sales and asked what rent it could cover in seven historical scenarios. We then tried the whole-dollar answer Business Bench suggested. It failed one year.",
+    "change": "The exact ceiling sat 29 cents below the suggestion. Ordinary rounding had pushed the recommendation over its own limit. Rounding down to the nearest whole dollar let the example cover costs in all seven modelled years. That result applies to this fictional example.",
+    "check": "Put every suggested number back into the calculator. Try one step above and below it while you’re there.",
+    "links": [["Try Business Bench", "/businessbench/"], ["Audit example", "https://github.com/jsdyer/jsdyer.github.io/blob/7b39eb8c461388239b6b5a7973c33ead626f2539/docs/audits/visitor-paths-2026-12-17.md#L24"], ["See the fix", "https://github.com/jsdyer/businessbench/commit/a3b09e61696be6fb64494322cf644b9654a7d727"]],
+    "keywords": "calculation precision model rounding pricing 5415 lease rent upper bound"
+  },
+  {
+    "id": "trailing-space", "topic": "Getting data", "tool": "Domain Market Almanac", "when": "22–30 Dec 2026", "updated": "2027-01-01",
+    "title": "The space at the end of .bot",
+    "figures": [["749", "Rows in the CSV"], ["748", "Distinct trimmed suffixes"], ["1", "Extra space"]],
+    "story": "Two rows in NameBio’s December 22 download looked like the same domain ending. One had a space after .bot. The two rows held figures for different reporting periods, so keeping only the last one would have thrown away part of the history.",
+    "change": "We showed NameBio the example. The December 30 file had one .bot row. The importer still reads the older format. It trims the suffix, keeps each populated period once and stops if two rows both supply a value for the same period.",
+    "check": "Show invisible characters when comparing keys. Check which columns contain values before removing a duplicate.",
+    "links": [["See .bot", "/domainalmanac/records/tld-bot/"], ["Test both formats", "https://github.com/jsdyer/domainalmanac/commit/4b6e81126b401ab49cb20b0a8ee6f659c050e0ef"]],
+    "keywords": "NameBio TLDStats bot CSV whitespace trailing space duplicate keys domain sales"
+  },
+  {
+    "id": "last-train", "topic": "Reliability", "tool": "Field Notes", "when": "30–31 Dec 2026", "updated": "2027-01-01",
+    "title": "Twelve minutes that mattered at Waterfront",
+    "figures": [["1:40 am", "Original announcement"], ["1:52 am", "Confirmed last train"], ["12 min", "Difference"]],
+    "story": "Imagine reaching Waterfront at 1:45 am on January 1. Had you missed the last SkyTrain to Production Way–University? Two TransLink pages gave different answers. Three of the five destinations disagreed, by one, three and twelve minutes.",
+    "change": "After checking with train operations, TransLink confirmed the holiday schedule and corrected the announcement. We updated the Field Note and kept the original comparison in the CSV. That leaves a record of both versions and the time we checked. The figures are scheduled departures in Pacific time.",
+    "check": "When two official pages disagree, save both versions with the time you saw them. Ask the team that runs the service to settle one concrete example.",
+    "links": [["Read the correction", "/field-notes/translink-new-years-eve-tap-out/#last-trains"], ["Compare all five trains (CSV)", "/field-notes/translink-new-years-eve-tap-out/data.csv"]],
+    "keywords": "Vancouver TransLink SkyTrain Buzzer YVR New Year holiday correction trains transit"
+  },
+  {
+    "id": "archive-revisits", "topic": "Getting data", "tool": "Web History", "when": "23 Dec 2026", "updated": "2027-01-01",
+    "title": "How a 2019 web archive points back to 2017",
+    "figures": [["15", "Archive files"], ["35,754", "Revisit records"], ["30,416", "Pointed back before 2019"]],
+    "story": "The City of Vancouver Archives shared a January 2019 capture of the City’s website. Web archives can avoid storing unchanged content twice by pointing to an earlier capture. We found 17,480 of those pointers went back to just two days in April 2017.",
+    "change": "An archive labelled 2019 can depend on a much older image or stylesheet. Web History lets you take years away from a fictional page to see how that works. The real counts describe references. They can’t tell us how many pages a reader could successfully replay.",
+    "check": "Follow references outside the folder you’re about to keep. Try replaying a page with only the files you plan to save.",
+    "links": [["Try the Vancouver replay", "/webhistory/#vancouver"], ["Inspect the 15 files", "/webhistory/?view=files#vancouver"], ["See the analysis", "https://github.com/jsdyer/webhistory/commit/98687e448bb22ecfe66bd3038056d9fdd6702f81"]],
+    "keywords": "Archive-It Vancouver WARC preservation web archives deduplication"
+  },
+  {
+    "id": "january-first", "topic": "Data surprises", "tool": "Research Ledger", "when": "7–14 Dec 2026", "updated": "2027-01-01",
+    "title": "When a paper gained a birthday",
+    "figures": [["2026", "December 7 copy"], ["Jan 1, 2026", "December 14 copy"]],
+    "story": "Research Ledger had saved two versions of the same publication record. Did our software turn a year into January 1 to draw it on a calendar? Or had the source itself acquired a month and a day?",
+    "change": "Crossref confirmed that the depositor supplied the extra detail. We keep dates at the precision we received and flag a new day when the earlier year and any month still agree. The comparison shows when we first saw the full date. It can’t establish the first day a reader could access the paper.",
+    "check": "Store the original date parts. Keep the publication date, deposit date and the day you downloaded the record separate.",
+    "links": [["How we compare dates", "https://github.com/jsdyer/researchledger/commit/7b349133c54bf39920d7054562f501a3f2beacb3"], ["Read the DOI metadata", "https://api.crossref.org/works/10.25035/jche.04.01.05"], ["Explore Research Ledger", "/researchledger/"]],
+    "keywords": "Crossref DOI research year-only partial date metadata published-online January 1"
+  },
+  {
+    "id": "lobby-download", "topic": "Getting data", "tool": "Lobby Trail", "when": "24 Nov–23 Dec 2026", "updated": "2027-01-01",
+    "title": "We had permission. The download still failed.",
+    "figures": [["403", "First download refused"], ["2 runs", "ZIP checks passed on Dec 22"], ["1 match", "Independent check on Dec 23"]],
+    "story": "Cloudflare’s protection on the federal lobbying registry had caught legitimate downloads, including ours. The Office of the Commissioner of Lobbying added the CoolCode downloader to its list of permitted clients. Trying the same monthly communication reports ZIP again still produced a refusal.",
+    "change": "We reported the failed retest. Two later GitHub jobs downloaded and validated the ZIP on December 22. A separate Python download the next day matched the file from GitHub. That gave us evidence that our regular collection worked again as well as a way to check the result.",
+    "check": "Keep the original test after someone changes an access rule. Run it from the usual network, then verify the file inside the response.",
+    "links": [["Explore Lobby Trail", "/lobbytrail/"], ["Earlier failed run", "https://github.com/jsdyer/lobbytrail/actions/runs/51044431784"], ["Successful retest", "https://github.com/jsdyer/lobbytrail/actions/runs/51122665989"]],
+    "keywords": "Cloudflare blocking 403 API GitHub Actions access rule user agent allowlist lobbying commissioner"
+  },
+  {
+    "id": "tower-ids", "topic": "Data surprises", "tool": "Spectrum Atlas", "when": "23 Dec 2026", "updated": "2027-01-01",
+    "title": "Did Halifax really get 574 new transmitters?",
+    "figures": [["574", "Newly listed groups"], ["454", "Groups no longer listed"], ["440", "Matching pairs"]],
+    "story": "We compared September and December filings for the 3,500–3,650 MHz band within 25 km of Halifax. It looked like a busy autumn for radio sites. Then we set aside the record ID and last change date and compared the other fields.",
+    "change": "We found 440 pairs where everything else matched. ISED explained that when a licensee corrects a filing, it can keep the old ID or choose another. Spectrum Atlas lets readers inspect both sides. Even a perfect match on those fields can’t prove the same equipment was there.",
+    "check": "Check who assigns an ID and whether a correction can replace it. Keep possible matches visible without silently merging them.",
+    "links": [["Compare Halifax filings", "/spectrumatlas/?province=NS&lowKHz=3500000&highKHz=3650000&city=halifax&km=25#changes"], ["Read the matching rules", "https://github.com/jsdyer/spectrumatlas#what-can-a-different-id-mean"]],
+    "keywords": "spectrum ISED radio towers mobile stations licence correction antennas duplicate matching ID"
+  },
+  {
+    "id": "million-prefixes", "topic": "Data surprises", "tool": "Route Archaeologist", "when": "29 Dec 2026", "updated": "2027-01-01",
+    "title": "When did the internet reach a million routes?",
+    "figures": [["1,003,388", "London · July 1"], ["991,945", "Singapore · July 1"], ["989,615", "Seen at both"]],
+    "story": "The first million in our saved RouteViews samples arrived at London’s LINX collector in July 2024. Singapore’s sample reached it in October. Both collectors listen to networks announcing blocks of internet addresses, so why the gap?",
+    "change": "RouteViews helped us compare July 1. A block announced by 40 networks counts as one distinct prefix. Of the prefixes seen only in London, 7,952 came from a single network. Leave just those out and London drops to 995,436. The networks a collector hears from influence when its chart crosses a threshold.",
+    "check": "Compare observations at the same instant. Check which contributors are unique to one location before assigning a worldwide milestone.",
+    "links": [["Compare both collectors", "/routearchaeologist/?view=collectors&date=2024-07-01&target=1000000"], ["See the July calculation", "https://github.com/jsdyer/routearchaeologist/commit/b06187fc3bc3ae4bad54ce2ee94f5523daa234a4"]],
+    "keywords": "RouteViews collectors IPv4 BGP RIB routing internet prefixes networks LINX Singapore"
+  },
+  {
+    "id": "caribbean", "topic": "Design", "tool": "Aid Atlas", "when": "17 Dec 2026", "updated": "2027-01-01",
+    "title": "The Caribbean link opened the whole world",
+    "figures": [["$4.56B", "Worldwide total shown"], ["$10.28M", "Caribbean-only total"], ["22", "Projects in that result"]],
+    "story": "A saved Aid Atlas link asked for the Caribbean in 2025. It opened a working page with a plausible dollar total and a map. The problem was the scope. The region code, 1031, had four digits. Our filter silently fell back to the whole world.",
+    "change": "We added support for six four-digit regions and checked the result on phone and desktop against both CSV downloads. The corrected example covers projects assigned solely to the Caribbean region, in Canadian dollars. Shared payments and projects assigned to individual countries fall outside that total.",
+    "check": "Open a saved link in a fresh browser. Check the selected geography, the total and the exported rows together.",
+    "links": [["See the original comparison", "https://github.com/jsdyer/jsdyer.github.io/blob/7b39eb8c461388239b6b5a7973c33ead626f2539/docs/audits/litmus-2026-12-17.md#L25"], ["Inspect the fix", "https://github.com/jsdyer/aidatlas/commit/5385483e4df1b6d3f2bddf7a7c46079ab7036337"], ["Open Aid Atlas", "/aidatlas/"]],
+    "keywords": "deep link filters saved URLs state IATI aid geography Caribbean CSV"
+  },
+  {
+    "id": "missing-flares", "topic": "Reliability", "tool": "NASA Overhead", "when": "25 Nov 2026", "updated": "2027-01-01",
+    "title": "All green, except for the missing solar flares",
+    "figures": [["19", "Solar flares"], ["1", "Geomagnetic storm"], ["90", "Coronal mass ejections"]],
+    "story": "The update job had a green tick. Inside the saved report, one of the Sun feeds had failed. The mirror returned a 404 and a retired host timed out. A new timestamp at the top of the page made the problem easy to miss.",
+    "change": "NASA had moved the service. We tried the new official address first and kept the mirror as a fallback. In the November 25 capture at 03:49 UTC, all six sources passed. The figures above come from that particular snapshot.",
+    "check": "Open the file the site actually published. Check each feed’s status and observation time even if the job that collected them succeeded.",
+    "links": [["Read the verification notes", "https://github.com/jsdyer/jsdyer.github.io/blob/136b03ff9a24833edb9da8c6ad7c5eeb9a6eb415/docs/schedule-audit-2026-11-24.md#nasa-correction"], ["Inspect the repair", "https://github.com/jsdyer/nasa/commit/8d412bff81a143798f24b1c4e53a2dc2f48898ce"], ["Explore NASA Overhead", "/nasa/"]],
+    "keywords": "NASA DONKI CCMC timeouts GitHub Actions monitoring partial status stale space weather"
+  },
+  {
+    "id": "empty-queue", "topic": "Reliability", "tool": "Refresh watchdog", "when": "10 Dec 2026", "updated": "2027-01-01",
+    "title": "Queued for a day with zero jobs",
+    "figures": [["24 hours", "Minimum unchanged time"], ["0 jobs", "Across all attempts"], ["2 reads", "Confirm the same state"]],
+    "story": "Our recovery service avoids starting a second update while a first one is running. GitHub could leave a run marked queued for days even after a newer run on the same branch had finished. Waiting for the old label to disappear could hold up the next recovery.",
+    "change": "The watchdog checks whether a first attempt has stayed unchanged for at least a day and beyond its expected duration. A newer run must have finished, the old entry must have zero jobs, and a second check must agree. Only then can recovery set that listing aside. Other active work still blocks a duplicate.",
+    "check": "Test the case where the queue and the work disagree. Keep an audit record of anything you skip, and leave the original run intact.",
+    "links": [["Read the recovery rules", "https://github.com/jsdyer/jsdyer.github.io/blob/568cd82e6462fba54370b64eba35861fa4803ad6/services/refresh-watchdog/README.md#L97-L107"], ["See the watchdog change", "https://github.com/jsdyer/jsdyer.github.io/commit/42c44cd5ce4758ba819844f768cc994c399792a2"]],
+    "keywords": "VPS monitoring GitHub Actions stuck queue scheduled refresh duplicate run timeout"
+  },
+  {
+    "id": "halifax-rock", "topic": "Design", "tool": "Fossil Neighbours", "when": "30 Dec 2026", "updated": "2027-01-01",
+    "title": "One Halifax rock layer, two age ranges",
+    "figures": [["15.4 million", "Years in the unit estimate"], ["95.7 million", "Years in the time intervals"]],
+    "story": "At a point in downtown Halifax, two sets of fields in one geologic map record seemed to disagree. One range ran from 485.4 to 470 million years ago. The other stretched from 538.8 to 443.1 million years ago. Which one should decide whether a fossil’s age overlaps?",
+    "change": "Macrostrat explained that the unit estimate takes neighbouring rocks and the order of layers into account. The wider range here covers the full named time intervals. Fossil Neighbours now lets readers compare both. An age overlap alone can’t place a fossil at the site.",
+    "check": "Look up how each range was made. Show which matches depend on the definition you chose.",
+    "links": [["Compare the Halifax Formation", "/fossilneighbours/#ages?site=halifax&unit=2683165"], ["See how the comparison works", "https://github.com/jsdyer/fossilneighbours/commit/80682a97796687ce6dc0957b0a7ef3e50a456757"]],
+    "keywords": "fossils geologic age strata Macrostrat time intervals unit PBDB layer"
+  },
+  {
+    "id": "lost-quotes", "topic": "Getting data", "tool": "Food Licence", "when": "17 Dec 2026", "updated": "2027-01-01",
+    "title": "Nine names lost their quotation marks",
+    "figures": [["8", "Legal names affected"], ["1", "Alias affected"], ["19,471", "Identifiers checked"]],
+    "story": "Our CSV reader had produced a tidy list of food licences. A comparison with the Canadian Food Inspection Agency’s XML turned up a small but real difference. Quotation marks that belonged inside names had vanished.",
+    "change": "The problem was in our reader. We changed how it handles literal and escaped quotes and made it stop on ambiguous input. When we compared the two formats again, all 19,471 identifiers and their legal names and aliases matched.",
+    "check": "If a publisher offers two formats, try both. Match on an ID and compare the text character by character, including punctuation.",
+    "links": [["See the CSV repair", "https://github.com/jsdyer/foodlicence/commit/4640b160b5a6dcf3c7e27022c1fad8e19b9e5d40"], ["Check the audit", "https://github.com/jsdyer/jsdyer.github.io/blob/7b39eb8c461388239b6b5a7973c33ead626f2539/docs/audits/litmus-2026-12-17.md#L29"], ["Try Food Licence", "/foodlicence/"]],
+    "keywords": "CSV CFIA XML importer quotes escaped fields legal name alias Canadian Food Inspection Agency"
+  },
+  {
+    "id": "vancouver-clock", "topic": "Design", "tool": "Atlantic Dial", "when": "18 Nov 2026", "updated": "2027-01-01",
+    "title": "Same radio time, different hour in Vancouver",
+    "figures": [["22:00 UTC", "November 21"], ["2 pm", "Vancouver in 2025"], ["3 pm", "Vancouver in 2026"]],
+    "story": "A listener in Vancouver could see a radio show an hour early if their browser still expected the old winter clock change. We could make the new schedule look right by adding an hour. But what would that do to last year’s archive?",
+    "change": "Atlantic Dial checks which time rule the browser applies. The adjustment only applies where needed, for dates from the March 2026 change onward. The tests convert the same November date in two years. Both local times have to lead back to 22:00 UTC.",
+    "check": "Keep a test on each side of a rule change. Run it against a clock that already knows the new rule as well as one that still needs help.",
+    "links": [["Look at the paired tests", "https://github.com/jsdyer/jsdyer.github.io/commit/6b3c8c23498b3e6412388752597c340e2d0d16a7"], ["Open Atlantic Dial", "/atlanticdial/"]],
+    "keywords": "timezone time zone daylight saving BC Pacific time DST clocks radio schedule"
+  },
+  {
+    "id": "row-fourteen", "topic": "Design", "tool": "Processing Time History", "when": "17 Dec 2026", "updated": "2027-01-01",
+    "title": "The answer was on row 14",
+    "figures": [["12 rows", "Visible at first"], ["Row 14", "Uganda’s last estimate"], ["417 of 450", "Last figure out of view"]],
+    "story": "A link offered the last available processing estimate. The history opened, but the Uganda example showed a dozen rows without a figure. The September 16 estimate sat just two rows below the cutoff.",
+    "change": "We checked all 450 combinations that had historical estimates but no current one. For 417, the most recent figure was below the first dozen rows. The link now reveals the dated row and the current estimate still shows as unavailable.",
+    "check": "Try the link with a long gap at the top of the table. Check that the exact answer you promised is visible when the page opens.",
+    "links": [["Read the audit", "https://github.com/jsdyer/jsdyer.github.io/blob/7b39eb8c461388239b6b5a7973c33ead626f2539/docs/audits/visitor-paths-2026-12-17.md#L26"], ["Inspect the change", "https://github.com/jsdyer/processinghistory/commit/f539e08f619271c22343a822ddbe0573e4d2b0fb"], ["Explore the history", "/processinghistory/"]],
+    "keywords": "processing time Canada IRCC immigration Uganda pagination missing history date UX"
+  },
+  {
     "id": "december-32", "topic": "Data surprises", "tool": "Buoy Bench", "when": "Nov–Dec 2026", "updated": "2027-01-01",
     "title": "The forecast for December 32",
     "figures": [["Dec 31, 8 pm", "Halifax time · AST"], ["Dec 32, 00:00", "UTC in the file"], ["Jan 1, 00:00", "UTC from the offset"]],

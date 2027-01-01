@@ -27,6 +27,14 @@ class ProjectNotebook(unittest.TestCase):
                 self.assertIn(f'href="#{entry["id"]}"', page)
                 self.assertIn(entry["check"].split()[0], page)
 
+    def test_postal_evidence_and_permanent_links(self):
+        rows = {row["id"]: row for row in lessons.load(ROOT)}
+        for key in ("december-32", "permit-dates", "empty-zip", "post-office-dates"):
+            self.assertIn(key, rows)
+        self.assertIn("## Checking the post office dates", (ROOT / "docs/lessons.md").read_text())
+        self.assertTrue(any(url.endswith("#checking-the-post-office-dates")
+                            for _, url in rows["post-office-dates"]["links"]))
+
     def test_validation_and_escaping(self):
         entry = lessons.load(ROOT)[0]
         html = lessons.article(dict(entry, story='A <script> & "quotes"'), 1)

@@ -26,3 +26,23 @@ python3 tests/browser_smoke.py
 ~~~
 
 The hub publishes the page, its feed, search entries, sitemap date and page registration together on the normal main branch Pages deployment. Verify the live page and the new fragment after it succeeds. Search and topic selection run in the browser. There is no background publisher or private log import.
+
+## Checking the post office dates
+
+[Read the lesson](https://coolcode.ca/lessons/#post-office-dates) · [Review the import rules](https://github.com/jsdyer/postmarkplaces/blob/main/scripts/import_archive.py) · [Compare the published totals](https://coolcode.ca/postmarkplaces/archive/data/manifest.json)
+
+On January 1, 2027, we checked the December 18, 2026 Library and Archives Canada workbook for Post Offices and Postmasters (RG3-D-3). Its SHA-256 digest matches the input recorded in Postmark Places. The worksheet named **PO - Open-Close** contains 31,176 data rows. Each has its own row ID. The field **IdNumber** links rows to an office.
+
+We used the same date rules as Postmark Places. Both dates must be readable within the reviewed 1750–2019 range. An empty field, a date with no year or an annotation cannot establish the order. Compare each pair at the precision shared by both fields. If the closing field contains only a year, an opening day in that same year cannot establish a reversal.
+
+| Flagged rows per office | Distinct office IDs | Flagged rows |
+| ---: | ---: | ---: |
+| 1 | 58 | 58 |
+| 2 | 2 | 4 |
+| 3 | 0 | 0 |
+| 4 | 3 | 12 |
+| **Total** | **63** | **74** |
+
+Of the 74 rows where the closing date precedes the opening date, 72 have day precision on both sides. Two have only a year for the closing date. A separate check that accepted any calendar year also picked up a closing year written as 0907. We excluded that value under the published date rules without guessing a replacement year.
+
+The [Aylmer East example](https://coolcode.ca/postmarkplaces/archive/#mode=offices&office=20501) has five rows. Four have the closing date first. The pattern leaves an open question about whether each row describes a single period of operation. The public index marks the dates for review and excludes both endpoints from event counts. No dates were swapped and the source workbook stays private.
