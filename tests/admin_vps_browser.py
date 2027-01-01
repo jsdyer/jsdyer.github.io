@@ -1,6 +1,6 @@
 """Check the private VPS bookmark on local fixtures, with every request intercepted."""
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import expect
 
 
@@ -34,6 +34,38 @@ def check_vps(browser, screenshots=None):
     r['browserErrors']=dict(since=first,ranges={'today':empty,'7':week,'30':month})
     r['botActivity']=dict(views=120,flagged=18,end=now,top=[dict(family='Headless browser',views=16),dict(family='Script',views=2)])
     online=True
+    history_requests=[]
+    def historic_sample(period):
+        if period == '7d':
+            return None
+        if period in ('1h','24h','30d','365d','all'):
+            step,count={'1h':(60000,60),'24h':(900000,96),'30d':(86400000,30),
+                        '365d':(86400000,365),'all':(86400000,400)}[period]
+            start=now//step*step-step*(count-1)
+        else:
+            from datetime import datetime, timezone
+            start=int(datetime.fromisoformat(period).replace(tzinfo=timezone.utc).timestamp()*1000)
+            step,count={10:(900000,96),13:(60000,60),16:(1000,60)}[len(period)]
+        def tally(n,peak,at):
+            return dict(statements=n,exactStatements=n,peak=peak,peakAt=at,
+                        rowsReturned=n//3,rowsChanged=n//5,errors=0)
+        rows=[]
+        for i in range(count):
+            at=start+i*step
+            if i in [5,6,7] or at>now:
+                continue
+            times=step//1000
+            n=10+i*11%13+max(0,18-abs(i-27))*4
+            peak_at=at+min(23000,step-1000)
+            rows.append(dict(start=at,seconds=times,legacy=False,
+                             reports=tally(n*times,n,peak_at),
+                             inbox=tally(3*times,3,peak_at),combined=tally((n+3)*times,n+3,peak_at)))
+        totals=dict(seconds=sum(x['seconds'] for x in rows),legacy=False)
+        for db in ['reports','inbox','combined']:
+            best=max((x[db] for x in rows),key=lambda x:x['peak'],default=dict(peak=None,peakAt=None))
+            totals[db]=tally(sum(x[db]['statements'] for x in rows),best['peak'],best['peakAt'])
+        return dict(version=1,range=period,updated=now,since=start,exactSince=start,
+                    start=start,end=start+step*count,step=step,totals=totals,rows=rows)
     def intercept(route):
         req = route.request
         loc = urlsplit(req.url)
@@ -43,6 +75,13 @@ def check_vps(browser, screenshots=None):
                 path=path/'index.html'
             if path.is_file() and root in path.resolve().parents:
                 return route.fulfill(path=path,**({'content_type':'text/javascript'} if path.suffix=='.mjs' else {}))
+        if req.url.startswith('https://coolcode-visitor-api.jeffdyer.workers.dev/admin/vps?history='):
+            assert req.headers.get('authorization')=='Bearer owner-fixture'
+            period=parse_qs(loc.query)['history'][0]
+            history_requests.append(period)
+            data=historic_sample(period)
+            return route.fulfill(headers={'Access-Control-Allow-Origin':'https://coolcode.ca'},
+              status=200 if data else 503,json=data or {})
         if req.url == 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/vps':
             assert req.headers.get('authorization')=='Bearer owner-fixture'
             requests.append(req.url)
@@ -118,7 +157,48 @@ def check_vps(browser, screenshots=None):
         expect(page.locator('#vp-db')).to_have_value('inbox')
         expect(page.locator('#vp-range')).to_have_value('7')
         expect(page.locator('#vp-error-range')).to_be_hidden()
-        assert len(requests)==1
+        assert len(requests)==1 and not history_requests
+        page.locator('[data-vp-tab="history"]').click()
+        expect(page.locator('.vp-history-cards strong').first).to_have_text('3')
+        assert history_requests==['1h']
+        page.locator('#vp-db').select_option('both')
+        expect(page.locator('.vp-history-cards strong').first).to_have_text('96')
+        assert history_requests==['1h']
+        expect(page.locator('.vp-slot.missing')).to_have_count(3)
+        for width in [1280,390,320]:
+            page.set_viewport_size({'width':width,'height':960})
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            assert page.locator('#vps').evaluate("e=>e.scrollWidth <= e.clientWidth+1")
+            if screenshots:
+                page.locator('#vps').screenshot(path=f'{screenshots}/qps-{width}.png')
+        page.locator('.vp-plot').press('Home')
+        page.locator('.vp-plot').press('ArrowRight')
+        expect(page.locator('.vp-readout')).to_contain_text('09:22 UTC')
+        page.locator('.vp-explore').click()
+        expect(page.locator('.vp-chart-title')).to_contain_text('Each second')
+        assert history_requests[-1]=='2027-01-01T09:22'
+        expect(page.locator('.vp-plot')).to_have_attribute('aria-valuemax','60')
+        page.locator('#vp-history-back').click()
+        expect(page.locator('.vp-chart-title')).to_contain_text('Each minute')
+        page.locator('#vp-history-range').select_option('30d')
+        expect(page.locator('.vp-chart-title')).to_contain_text('Daily')
+        page.locator('.vp-peak').click()
+        expect(page.locator('.vp-chart-title')).to_contain_text('Each second')
+        page.locator('#vp-history-date').fill('2026-12-30')
+        page.locator('#vp-history-time').fill('')
+        page.locator('#vp-history-jump button[type=submit]').click()
+        expect(page.locator('.vp-chart-title')).to_contain_text('Every 15 minutes')
+        page.locator('.vp-explore').click()
+        expect(page.locator('.vp-chart-title')).to_contain_text('Each minute')
+        assert history_requests[-1].startswith('2026-12-30T')
+        page.locator('#vp-history-range').select_option('7d')
+        expect(page.locator('#vp-content')).to_contain_text('history is unavailable')
+        page.locator('#vp-history-range').select_option('365d')
+        expect(page.locator('.vp-chart-title')).to_contain_text('Daily')
+        expect(page.locator('.vp-plot')).to_have_attribute('aria-valuemax','365')
+        page.locator('.vp-data summary').click()
+        expect(page.locator('.vp-data tbody tr')).to_have_count(365)
+        assert page.locator('#vps').evaluate("e=>e.scrollWidth <= e.clientWidth+1")
         page.locator('[data-vp-tab="errors"]').click()
         page.locator('#vp-error-range').select_option('7')
         del r['browserErrors']

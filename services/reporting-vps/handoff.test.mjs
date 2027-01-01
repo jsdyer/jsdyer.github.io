@@ -5,10 +5,10 @@ import {createHash,randomUUID,createHmac} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {readFileSync,writeFileSync,rmSync,mkdtempSync,existsSync} from 'node:fs';
 import {Store} from './store.mjs';
-import {receiver,serve,scheduler} from './server.mjs';
+import {receiver,serve,scheduler,observeIntake} from './server.mjs';
 import {publicRoutes} from './public.mjs';
 import preview from '../preview-counter/worker.mjs';
-import {d1} from './sqlite.mjs';
+import {d1,workload} from './sqlite.mjs';
 
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const schema=['SCHEMA','EMPTY'].map(k=>read('./seed.py').split('\n'+k+' = """')[1].split('"""')[0]).join('\n');
@@ -193,6 +193,16 @@ test('real Worker, encrypted outage retry, seed, local browser deduplication, Ad
   assert.equal((await direct()).status,204);
   assert.equal((await direct()).status,204);
   assert.equal(store.total(),13);
+  assert.equal(store.db.prepare('SELECT sum(views) v FROM _cc_stat_seconds').get().v,13);
+  for(const [type,field] of [['pageview','total'],['opened','opened'],['included','included'],['refreshed','refreshed'],['known','known'],['screened','screened']]){
+    const sum=store.db.prepare("SELECT sum("+field+") v FROM count_minutes WHERE type='pageview'").get().v;
+    assert.equal(store.db.prepare("SELECT sum(views) v FROM _cc_stat_minutes WHERE type=?").get(type).v,sum,type);
+  }
+  for(const [type,field] of [['action-enabled','opens'],['first-action','measured']]){
+    const sum=store.db.prepare("SELECT sum("+field+") v FROM action_reach_minutes").get().v;
+    assert.ok(sum>0);
+    assert.equal(store.db.prepare("SELECT sum(views) v FROM _cc_stat_minutes WHERE type=?").get(type).v,sum,type);
+  }
   for(const table of ['_cc_pulse','_cc_pulse_minutes'])assert.equal(store.db.prepare('SELECT sum(views) v FROM '+table).get().v,13);
   t.mock.timers.tick(15*60000);
   calls=0;
@@ -450,4 +460,58 @@ test('private browser errors aggregate across direct and outage delivery, never 
     store.db.prepare("INSERT INTO _cc_pulse_minutes VALUES(?,'atip','navigate',?,?)").run(minute,bot,n);
   assert.deepEqual(JSON.parse(JSON.stringify(overview(store).botActivity)),
     {views:7,flagged:3,top:[{family:'WebDriver',views:3}],end:Date.now()});
+});
+
+test('minute totals include small counts without importing private dimensions or inferring earlier uptime',async t=>{
+  const store=create(t);
+  seed(store);
+  await store.pump();
+  const db=store.db;
+  db.exec(`DROP TABLE _cc_stat_minutes; DROP TABLE _cc_stat_seconds;
+    INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES
+      (5,'atip','private','a','pageview',2),(5,'atip','private','b','pageview',4);
+    INSERT INTO _cc_pulse VALUES(356,'atip','reload','a',2),(356,'atip','navigate','b',4);
+    INSERT INTO action_reach_minutes(minute,tool,measured) VALUES(5,'atip',1)`);
+  for(let i=0;i<2;i++){
+    const restored=new Store(store.dir,secret);
+    restored.close();
+    assert.deepEqual(db.prepare('SELECT * FROM _cc_stat_minutes ORDER BY type').all().map(x=>({...x})),[
+      {minute:5,tool:'atip',type:'first-action',views:1},{minute:5,tool:'atip',type:'pageview',views:6}]);
+    assert.deepEqual({...db.prepare('SELECT * FROM _cc_stat_seconds').get()},{second:356,views:6});
+  }
+  assert.equal(db.prepare('SELECT count(*) n FROM robot_minute_health').get().n,0);
+  for(let i=60;i<72;i++){
+    store.error=i===65?'paused':null;
+    observeIntake(store,i*10000);
+    observeIntake(store,i*10000+1000);
+  }
+  const read=await store.batch([['SELECT minute FROM robot_minute_health WHERE mask=63',[]]],true);
+  assert.deepEqual(read.results[0].results.map(x=>x.minute),[11]);
+  await assert.rejects(store.batch([['SELECT * FROM _cc_stat_minutes',[]]],true));
+});
+
+test('private history validates a single bounded range and never reaches the D1 binding',async t=>{
+  const store=create(t),receive=receiver(store,keys);
+  store.meter=workload(store);
+  const env={DB:{},REPORTING_VPS:endpoint+'#'+keys.visitor};
+  let calls=0;
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if(url==='https://api.github.com/user')return Response.json({id:911357});
+    assert.equal(url,endpoint);
+    assert.deepEqual(JSON.parse(init.body),{v:1,op:'history',range:'1h'});
+    calls++;
+    return Response.json(await receive(new Headers(init.headers),init.body));
+  });
+  const path=origin+'/admin/vps?history=';
+  const get=range=>worker.fetch(new Request(path+range,{headers:{Authorization:'Bearer fixture-owner'}}),env);
+  assert.equal((await worker.fetch(new Request(path+'1h'),env)).status,401);
+  for(const value of ['bad','24h&history=1h','1h&sql=x'])assert.equal((await get(value)).status,400);
+  assert.equal(calls,0);
+  const raw=JSON.stringify({v:1,op:'history',range:'1h'});
+  await assert.rejects(receive(new Headers(sign(raw,keys.robot)),raw),{status:403});
+  const response=await get('1h');
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('Cache-Control'),/no-store/);
+  assert.equal((await response.json()).range,'1h');
+  assert.equal(calls,1);
 });

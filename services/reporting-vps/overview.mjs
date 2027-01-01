@@ -1,6 +1,7 @@
 // Aggregate-only owner diagnostics. Do not publish status, open another
 // connection, checkpoint a live WAL or scan the pageview history here.
 import {closeSync,constants,fstatSync,openSync,readFileSync,statfsSync,statSync} from 'node:fs';
+import {readWorkloadHistory} from './sqlite.mjs';
 import {join} from 'node:path';
 import {memoryUsage,uptime} from 'node:process';
 
@@ -97,4 +98,9 @@ export function overview(store){
     databases:{reports:database(store.dir,'reports',reports),inbox:database(store.dir,'inbox',store.inbox)},
     workload:store.meter?.snapshot?.()??null
   };
+}
+
+// Called only after the private receiver authenticates the Visitor role.
+export function workloadHistory(store,range){
+  return readWorkloadHistory(store.inbox,range);
 }

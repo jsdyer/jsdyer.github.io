@@ -1964,6 +1964,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/open-reviews' && request.method==='GET' && !url.search && env.REPORTING_VPS)
+    return openReviewFeed(reportingDb(env));
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
     return distributedFeed(reportingDb(env));
   if (path === '/registry' && request.method === 'GET') {
@@ -2004,8 +2006,15 @@ async function handle(request,env,ctx) {
         '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
         '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
     if(path==='/admin/vps'){
-      if(request.method!=='GET'||url.search)return errorResponse(400,'Read the dashboard without parameters.');
-      return {body:await vpsOverview(env)};
+      if(request.method!=='GET')return errorResponse(400,'Read the dashboard with GET.');
+      if(!url.search)return {body:await vpsOverview(env)};
+      const range=url.searchParams.get('history');
+      if(url.searchParams.size!==1||!range||!/^(?:1h|24h|7d|30d|365d|all|\d{4}-\d\d-\d\d(?:T\d\d(?::\d\d)?)?)$/.test(range))
+        return errorResponse(400,'Select a single history range.');
+      if(env.REPORTING_VPS){
+        try{return {body:await vpsCall(env,{op:'history',range})};}catch{}
+      }
+      return errorResponse(503,'The server could not return query history.');
     }
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
@@ -2075,7 +2084,7 @@ async function handle(request,env,ctx) {
   return storeEvent(request,env,ctx,input,isReport);
 }
 
-async function storeEvent(request,env,ctx,input,isReport){
+async function storeEvent(request,env,ctx,input,isReport,eventTime=undefined){
   const db=env.DB,path=isReport?'/report':'/event';
   // Cached 404 scripts can outlive the move to Cloudflare HTTP totals.
   // Acknowledge even obsolete categories before rate accounting. Rejecting
@@ -2095,7 +2104,7 @@ async function storeEvent(request,env,ctx,input,isReport){
   }
   const row=isReport ? reportRecord(input) : eventRecord(input);
   if (!row) return errorResponse(400,isReport?'Check the tool, category and description.':'Invalid event.');
-  const now=new Date();
+  const now=eventTime??new Date();
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   const page=row.type==='pageview'&&env.TOOL_REACH_KEY;
   const detection=page?automationDetection(request,input.automated):null;

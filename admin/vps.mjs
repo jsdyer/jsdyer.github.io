@@ -1,4 +1,5 @@
-// All filtering, charts and tabs reuse a single owner-authorized sample.
+// Only the history tab requests additional owner-authorized samples.
+// Filtering by database and reading chart values stay local.
 const quarter=900000,day=86400000, databases=['reports','inbox'];
 const fields=['statements','rowsReturned','rowsChanged','errors'];
 const names=['SQL statements','Rows returned','Rows changed','SQL errors'];
@@ -62,6 +63,61 @@ function spark(points,index){
   svg.append(path);
   return svg;
 }
+function bars(panel,points,{name,val,label,detail,onSelect,start=points.length-1}){
+  const info=el('div','readout');
+  const max=Math.max(1,...points.map(p=>val(p)??0));
+  const unit=10**Math.floor(Math.log10(max));
+  const ceiling=Math.max(4,Math.ceil(max/unit*2)*unit/2);
+  const top=Math.ceil(ceiling/4)*4;
+  const ticks=el('div','ticks'),plot=el('div','plot'),area=el('div','area');
+  const short=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:1});
+  for(let n=4;n>=0;n--)ticks.append(el('span','',short.format(top*n/4)));
+  const labels=el('div','labels');
+  let active=-1,pinned=false;
+  function show(i){
+    i=Math.min(points.length-1,Math.max(i,0));
+    if(active===i)return;
+    if(active>=0)plot.children[active].classList.remove('current');
+    active=i;
+    plot.children[active].classList.add('current');
+    info.textContent=detail(i);
+    onSelect?.(points[i]);
+    plot.setAttribute('aria-valuenow',i+1);
+    plot.setAttribute('aria-valuetext',info.textContent);
+  }
+  plot.tabIndex=0;
+  plot.setAttribute('role','slider');
+  plot.setAttribute('aria-label',name+' by time');
+  plot.setAttribute('aria-valuemin','1');
+  plot.setAttribute('aria-valuemax',points.length);
+  plot.addEventListener('keydown',e=>{
+    const target={ArrowRight:active+1,ArrowLeft:active-1,ArrowUp:active+1,ArrowDown:active-1,Home:0,End:points.length-1};
+    if(!Object.hasOwn(target,e.key))return;
+    e.preventDefault();
+    pinned=!!onSelect;
+    show(target[e.key]);
+  });
+  points.forEach((p,i)=>{
+    const slot=el('div','slot');
+    if(val(p)!==null){
+      const bar=el('div','column');
+      bar.style.height=val(p)?'max(2px,'+(100*val(p)/top)+'%)':'0';
+      slot.append(bar);
+    }else slot.classList.add('missing');
+    slot.addEventListener('pointerenter',()=>{if(!pinned)show(i);});
+    slot.addEventListener('click',()=>{
+      // Keep the selected bar in place on the way to its drill-down button.
+      pinned=!!onSelect&&!(pinned&&active===i);
+      show(i);
+    });
+    plot.append(slot);
+  });
+  const labelCount=Math.min(points.length,5);
+  for(let i=0;i<labelCount;i++)labels.append(el('span','',label(points[Math.round(i*(points.length-1)/Math.max(1,labelCount-1))])));
+  show(start);
+  area.append(ticks,plot,labels);
+  panel.append(info,area);
+}
 function chart(data,index){
   const {points,daily,step}=data;
   const available=points.filter(p=>p.values[index]!==null);
@@ -74,58 +130,13 @@ function chart(data,index){
     return panel;
   }
   const val=p=>p.values[index];
-  const max=Math.max(1,...available.map(val));
-  const unit=10**Math.floor(Math.log10(max));
-  const ceiling=Math.max(4,Math.ceil(max/unit*2)*unit/2);
-  const top=Math.ceil(ceiling/4)*4;
-  const ticks=el('div','ticks'),plot=el('div','plot'),area=el('div','area');
-  const short=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:1});
-  for(let n=4;n>=0;n--)ticks.append(el('span','',short.format(top*n/4)));
-  const labels=el('div','labels');
   const label=p=>daily?date(p.time).slice(5):clock(p.time);
-  const info=el('div','readout');
   const detail=i=>{
     const p=points[i];
     return (daily?date(p.time):date(p.time)+' · '+clock(p.time)+'–'+clock(p.time+step))+
       ' UTC'+(i===points.length-1?' so far':'')+'   ·   '+(val(p)===null?'No sample':number(val(p))+' '+names[index].toLowerCase());
   };
-  let active=-1;
-  function show(i){
-    i=Math.min(points.length-1,Math.max(i,0));
-    if(active===i)return;
-    if(active>=0)plot.children[active].classList.remove('current');
-    active=i;
-    plot.children[active].classList.add('current');
-    info.textContent=detail(i);
-    plot.setAttribute('aria-valuenow',i+1);
-    plot.setAttribute('aria-valuetext',info.textContent);
-  }
-  plot.tabIndex=0;
-  plot.setAttribute('role','slider');
-  plot.setAttribute('aria-label',names[index]+' by time');
-  plot.setAttribute('aria-valuemin','1');
-  plot.setAttribute('aria-valuemax',points.length);
-  plot.addEventListener('keydown',e=>{
-    const target={ArrowRight:active+1,ArrowLeft:active-1,ArrowUp:active+1,ArrowDown:active-1,Home:0,End:points.length-1};
-    if(!Object.hasOwn(target,e.key))return;
-    e.preventDefault();show(target[e.key]);
-  });
-  points.forEach((p,i)=>{
-    const slot=el('div','slot');
-    if(val(p)!==null){
-      const bar=el('div','column');
-      bar.style.height=val(p)?'max(2px,'+(100*val(p)/top)+'%)':'0';
-      slot.append(bar);
-    }else slot.classList.add('missing');
-    slot.addEventListener('pointerenter',()=>show(i));
-    slot.addEventListener('click',()=>show(i));
-    plot.append(slot);
-  });
-  const labelCount=Math.min(points.length,5);
-  for(let i=0;i<labelCount;i++)labels.append(el('span','',label(points[Math.round(i*(points.length-1)/Math.max(1,labelCount-1))])));
-  show(points.length-1);
-  area.append(ticks,plot,labels);
-  panel.append(info,area);
+  bars(panel,points,{name:names[index],val,label,detail});
   const note=el('div','foot');
   note.append(el('span','',available.length+' of '+points.length+' periods measured'+
     (available.length<points.length?' · Stripes mark gaps':'')+' · Last period in progress'));
@@ -267,6 +278,130 @@ function browserErrors(report,filter){
   box.append(note);
   return box;
 }
+const precise=t=>new Date(t).toISOString().slice(0,19).replace('T',' ');
+const utcMinute=t=>new Date(t).toISOString().slice(0,16);
+const avgFormat=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});
+const avgLabel=n=>!Number.isFinite(n)?'—':n>0&&n<0.01?'<0.01':avgFormat.format(n);
+
+// A combined peak is a single observed second. Adding separate database
+// peaks would overstate the load whenever they happened at different times.
+export function historySeries(history,db){
+  const {start,end,step,rows}=history;
+  const count=Math.ceil((end-start)/step);
+  if(!Number.isSafeInteger(count)||count<0||count>2000||step<1000)throw Error('Invalid history bounds');
+  function stats(row){
+    const metric=row?.[db==='both'?'combined':db];
+    const seconds=row?.seconds??0;
+    const exact=metric?.exactStatements??(!row?.legacy?metric?.statements:null);
+    return {seconds,legacy:!!row?.legacy,statements:metric?.statements??null,
+      rowsReturned:metric?.rowsReturned,rowsChanged:metric?.rowsChanged,errors:metric?.errors,
+      average:seconds&&exact!=null?exact/seconds:null,peak:seconds?metric?.peak??null:null,
+      peakAt:metric?.peakAt??null};
+  }
+  const byStart=new Map(rows.map(r=>[r.start,r]));
+  return {step,totals:stats(history.totals),points:Array.from({length:count},(_,i)=>{
+    const time=start+step*i;
+    return {time,...stats(byStart.get(time))};
+  })};
+}
+
+function historyView(history,db,jump){
+  const {totals,points,step}=historySeries(history,db);
+  const seconds=step===1000;
+  const title=seconds?'SQL statements per second':'Peak SQL statements per second';
+  const unit=seconds?'Each second':step===60000?'Each minute':step===quarter?'Every 15 minutes':
+    step===3600000?'Hourly':step===day?'Daily':number(step/day)+' days per bar';
+  const view=el('div','history');
+  const cards=el('div','history-cards');
+  const card=(label,value,sub)=>{
+    const box=el('div','box');
+    box.append(el('span','',label),el('strong','',value),el('small','muted',sub));
+    cards.append(box);
+  };
+  const {peak,peakAt,average,statements}=totals;
+  card('Peak QPS',number(peak),peakAt==null?'No timed samples':precise(peakAt)+' UTC');
+  card('Average QPS',avgLabel(average),number(totals.seconds)+' seconds measured');
+  card('SQL statements',number(totals.seconds||totals.legacy?statements:null),totals.legacy?'Includes older totals':'Across measured seconds');
+  const panel=el('div','chart');
+  const head=el('div','chart-title');
+  const first=step>=day?date(history.start):precise(history.start).slice(0,16);
+  const last=step>=day?date(history.end-1):date(history.end)===date(history.start)?clock(history.end):precise(history.end).slice(0,16);
+  head.append(el('strong','',title),el('span','muted',unit+' · '+first+(first===last?'':' – '+last)+' UTC'));
+  panel.append(head);
+  view.append(cards,panel);
+  const foot=el('div','foot');
+  if(points.some(p=>p.peak!==null)){
+    let target;
+    const open=action('','explore',()=>jump(target));
+    const onSelect=p=>{
+      open.hidden=seconds||p.peakAt==null;
+      if(open.hidden)return;
+      const minute=utcMinute(p.peakAt);
+      if(step>=day){
+        target=minute.slice(0,10);
+        open.textContent='View day · '+target;
+      }else if(step>=quarter){
+        target=minute.slice(0,13);
+        open.textContent='View hour · '+minute.slice(11,13)+':00';
+      }else{
+        target=minute;
+        open.textContent='View seconds · '+minute.slice(11);
+      }
+    };
+    const label=p=>seconds?precise(p.time).slice(14):step>=day?date(p.time).slice(5):
+      step===3600000?date(p.time).slice(5)+' '+clock(p.time).slice(0,2)+'h':clock(p.time);
+    const detail=i=>{
+      const p=points[i];
+      const when=seconds?precise(p.time):step>=day?date(p.time):date(p.time)+' '+clock(p.time);
+      return when+' UTC · '+(p.peak===null?(p.legacy?'Older total only':'No timed sample'):
+        seconds?number(p.peak)+' statements':
+        'Peak '+number(p.peak)+' QPS · Average '+avgLabel(p.average)+' QPS · '+number(p.seconds)+'s measured');
+    };
+    const start=points.findIndex(p=>peakAt>=p.time&&peakAt<p.time+step);
+    bars(panel,points,{name:title,val:p=>p.peak,label,detail,onSelect:seconds?null:onSelect,start:start<0?points.length-1:start});
+    if(!seconds){
+      const controls=el('div','history-drill');
+      controls.append(open);
+      if(peakAt!=null&&step>60000)controls.append(action('Peak second','peak',()=>jump(utcMinute(peakAt))));
+      foot.append(controls);
+    }
+  }else panel.append(el('p','empty',totals.legacy?
+    'Only totals were saved for this period. No per-second history is available.':'No timed samples for this period.'));
+  if(points.some(p=>p.statements!==null)){
+    const table=el('details','data');
+    table.append(el('summary','','View numbers'));
+    table.addEventListener('toggle',()=>{
+      if(!table.open||table.children.length>1)return;
+      const grid=el('table');
+      const header=grid.createTHead().insertRow();
+      const columns=seconds?['Time · UTC','Statements']:['From · UTC','Peak QPS','Average QPS','Statements','Seconds measured'];
+      for(const name of [...columns,...names.slice(1)])
+        header.append(el('th','',name));
+      const body=grid.createTBody();
+      for(const p of points.slice().reverse()){
+        const row=body.insertRow();
+        row.insertCell().textContent=seconds?precise(p.time).slice(11):step>=day?date(p.time):stamp(p.time).slice(0,-4);
+        if(!seconds){
+          row.insertCell().textContent=number(p.peak);
+          row.insertCell().textContent=avgLabel(p.average);
+        }
+        row.insertCell().textContent=number(p.statements);
+        if(!seconds)row.insertCell().textContent=number(p.seconds);
+        for(const field of fields.slice(1))row.insertCell().textContent=number(p[field]);
+      }
+      table.append(grid,el('small','','Rows returned count query results. Changes can include rolled-back work.'));
+    });
+    foot.append(table);
+  }
+  if(foot.childElementCount)panel.append(foot);
+  const note=el('div','note');
+  note.append(el('span','','QPS counts successful prepared SQL statements the reporting service runs each second, including background work.'),
+    el('span','','Striped periods have no timed samples. Gaps and older totals are excluded from rates.'));
+  if(history.exactSince)note.append(el('span','','Per-second history began '+precise(history.exactSince)+' UTC. Updated '+precise(history.updated)+' UTC.'));
+  view.append(note);
+  return view;
+}
+
 export function initializeVps(session,request,initial=null){
   const panel=document.getElementById('vps-panel');
   if(!panel)return;
@@ -274,12 +409,64 @@ export function initializeVps(session,request,initial=null){
   const filter={tool:''};
   let sample=initial,tab='overview',metric=0,loading=false;
   const output=$('content'),notice=$('status');
+  const period=$('history-range'),calendar=$('history-date'),minute=$('history-time'),back=$('history-back');
+  let history=null,historyRange='1h',historyLoading=false,historyError='';
+  const trail=[];
+  function syncRange(){
+    const custom=historyRange.includes('-');
+    period.value=custom?'custom':historyRange;
+    calendar.value=custom?historyRange.slice(0,10):date(history?.updated??sample?.checked??Date.now());
+    calendar.max=date(Math.max(Date.now(),history?.updated??sample?.checked??0));
+    minute.value=custom&&historyRange.length===16?historyRange.slice(11):'';
+    back.hidden=!trail.length;
+  }
+  async function readHistory(range,push=true){
+    if(historyLoading)return;
+    if(push&&range!==historyRange)trail.push(historyRange);
+    historyRange=range;
+    historyLoading=true;
+    history=null;
+    historyError='';
+    syncRange();
+    render();
+    try{
+      const data=await request('/admin/vps?history='+encodeURIComponent(range),session);
+      if(session.signal.aborted)return;
+      if(data.version!==1||data.range!==range||!Array.isArray(data.rows)||!data.totals)
+        throw Error('History unavailable');
+      historySeries(data,$('db').value);
+      history=data;
+    }catch(error){
+      if(session.signal.aborted)return;
+      if([401,403].includes(error.status))return session.lock();
+      historyError=error.status===400?'Select a valid UTC date and time.':
+        'SQL history is unavailable. Check the VPS update and refresh to try again.';
+    }finally{
+      historyLoading=false;
+      if(!session.signal.aborted&&panel.isConnected&&tab==='history'){
+        syncRange();
+        render();
+      }
+    }
+  }
+  period.onchange=()=>{trail.length=0;void readHistory(period.value,false);};
+  $('history-jump').onsubmit=event=>{
+    event.preventDefault();
+    if(calendar.value)void readHistory(calendar.value+(minute.value?'T'+minute.value:''));
+  };
+  back.onclick=()=>{if(trail.length)void readHistory(trail.pop(),false);};
   function render(refocus=false){
     output.replaceChildren();
     const report=sample?.report,edge=sample?.edge;
     const online=!!report;
     for(const button of tabs)button.setAttribute('aria-pressed',button.dataset.vpTab===tab);
-    for(const key of ['db','range'])$(key).hidden=tab!=='overview'||!online;
+    const historyTab=tab==='history';
+    $('db').hidden=!online||(!historyTab&&tab!=='overview');
+    $('range').hidden=tab!=='overview'||!online;
+    $('history-jump').hidden=period.hidden=!historyTab||!online;
+    period.disabled=historyLoading;
+    for(const field of $('history-jump').elements)field.disabled=historyLoading;
+    $('refresh').disabled=loading||(historyTab&&historyLoading);
     $('error-range').hidden=tab!=='errors'||!report?.browserErrors?.ranges;
     notice.replaceChildren();
     if(!online){
@@ -303,6 +490,15 @@ export function initializeVps(session,request,initial=null){
     if(report.host&&report.asOf-report.host.at>=720000)issues.push('Host status is stale.');
     else if(report.host&&Object.values(report.host.services).includes(false))issues.push('A service is inactive. Open Server for details.');
     if(issues.length)output.append(el('div','warning',issues.join(' ')));
+    if(historyTab){
+      if(history)output.append(historyView(history,$('db').value,readHistory));
+      else{
+        const state=el('p','empty',historyError||'Loading SQL history…');
+        state.setAttribute('role','status');
+        output.append(state);
+      }
+      return;
+    }
     if(tab==='errors'){output.append(browserErrors(report,filter));return;}
     if(tab==='server'){output.append(server(report,edge));return;}
     const db=$('db').value,data=series(report,db,$('range').value);
@@ -333,12 +529,17 @@ export function initializeVps(session,request,initial=null){
       const data=await request('/admin/vps',session);
       if(session.signal.aborted)return;
       sample=data;
-      render();
+      if(tab==='history'&&data?.report)await readHistory(historyRange,false);
+      else{
+        history=null;
+        render();
+      }
     }catch(error){
       if(session.signal.aborted)return;
       if([401,403].includes(error.status))return session.lock();
       sample=null;
-      for(const key of ['db','range','error-range'])$(key).hidden=true;
+      history=null;
+      for(const key of ['db','range','error-range','history-range','history-jump'])$(key).hidden=true;
       output.replaceChildren();
       notice.textContent='Could not check reporting. Refresh to try again.';
     }finally{
@@ -346,7 +547,11 @@ export function initializeVps(session,request,initial=null){
       if(!session.signal.aborted&&panel.isConnected)$('refresh').disabled=false;
     }
   }
-  for(const button of tabs)button.onclick=()=>{tab=button.dataset.vpTab;if(sample)render();};
+  for(const button of tabs)button.onclick=()=>{
+    tab=button.dataset.vpTab;
+    if(tab==='history'&&sample?.report&&!history&&!historyLoading&&!loading)void readHistory(historyRange,false);
+    else if(sample)render();
+  };
   $('refresh').onclick=load;
   $('error-range').onchange=$('range').onchange=$('db').onchange=()=>{if(sample)render();};
   if(sample)render();

@@ -61,12 +61,13 @@ async function vpsPlan(request,env,input) {
       }
     };
   }
+  const eventTime=new Date();
   const recorder={prepare,batch:statements=>Promise.all(statements.map(s=>s.run()))};
   const result=input?.type==='browser-error'?await browserDiagnostic(request,recorder,input):
-    await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false);
+    await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false,eventTime);
   if(items.length && !limit)throw new Error('Missing event limiter');
   const pulse=items.length&&input.type==='pageview'?
-    [Math.floor(Date.now()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;
+    [Math.floor(eventTime.getTime()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;
   return {result,items,limit,pulse};
 }
 

@@ -5,7 +5,7 @@ import {d1} from './sqlite.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const robotTables = new Set(['count_minutes','traffic_screened_minutes','reach_minutes','bot_days',
+const robotTables = new Set(['robot_minute_health','count_minutes','traffic_screened_minutes','reach_minutes','bot_days',
   'detail_minutes','crawler_minutes','traffic_open_minutes','screened_minutes','open_minutes']);
 const robotViews = new Set(['traffic_screened_minutes','traffic_open_minutes']);
 function requireValid(condition) {
@@ -63,6 +63,57 @@ function atomic(db,task){
   try{const result=task();db.exec('COMMIT');return result;}
   catch(err){if(db.isTransaction)db.exec('ROLLBACK');throw err;}
 }
+// Permanent, private totals. Never copy variants, paths, salts, sketches,
+// network/browser labels or individual receipts into these series.
+function startArchive(db){
+  const has=name=>db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?").get(name);
+  db.exec('CREATE TABLE IF NOT EXISTS robot_minute_health(minute INTEGER PRIMARY KEY,mask INTEGER NOT NULL)');
+  if(has('_cc_stat_minutes'))return;
+  atomic(db,()=>{
+    db.exec(`CREATE TABLE _cc_stat_minutes(minute INTEGER,tool TEXT,type TEXT,views INTEGER NOT NULL,
+      PRIMARY KEY(minute,tool,type)) WITHOUT ROWID;
+      CREATE TABLE _cc_stat_seconds(second INTEGER PRIMARY KEY,views INTEGER NOT NULL)`);
+    // Migrate exactly once, using the original clocks. No inferred zeros or
+    // health stamps for minutes before this release.
+    if(has('_cc_pulse'))db.exec('INSERT INTO _cc_stat_seconds SELECT second,sum(views) FROM _cc_pulse GROUP BY second');
+    const fields=new Set(db.prepare('PRAGMA table_info(count_minutes)').all().map(x=>x.name));
+    if(['minute','tool','type','total'].every(c=>fields.has(c))){
+      db.exec(`INSERT INTO _cc_stat_minutes SELECT minute,tool,type,sum(total) FROM count_minutes
+        WHERE type IN ('pageview','impression','click') GROUP BY minute,tool,type`);
+      for(const field of ['screened','included','known','opened','refreshed']){
+        if(fields.has(field))db.exec(`INSERT INTO _cc_stat_minutes SELECT minute,tool,'${field}',sum(${field})
+          FROM count_minutes WHERE type='pageview' GROUP BY minute,tool HAVING sum(${field})>0`);
+      }
+    }
+    if(has('action_reach_minutes'))db.exec(`INSERT INTO _cc_stat_minutes
+      SELECT minute,tool,'action-enabled',opens FROM action_reach_minutes WHERE opens>0;
+      INSERT INTO _cc_stat_minutes
+      SELECT minute,tool,'first-action',measured FROM action_reach_minutes WHERE measured>0`);
+  });
+}
+function archiveEvent(db,items,pulse){
+  if(pulse)db.prepare(`INSERT INTO _cc_stat_seconds VALUES(?,1)
+    ON CONFLICT(second) DO UPDATE SET views=views+1`).run(pulse[0]);
+  let add;
+  for(const [sql,values] of items){
+    const [minute,tool]=values;
+    function increment(type){
+      add??=db.prepare(`INSERT INTO _cc_stat_minutes VALUES(?,?,?,1)
+        ON CONFLICT(minute,tool,type) DO UPDATE SET views=views+1`);
+      add.run(minute,tool,type);
+    }
+    if(/^\s*INSERT INTO count_minutes\s*\(/i.test(sql)){
+      if(!['pageview','impression','click'].includes(values[4]))continue;
+      increment(values[4]);
+      if(values[4]==='pageview' && /total,screened,included,known,opened,refreshed\)/.test(sql)){
+        ['screened','included','known','opened','refreshed'].forEach((type,i)=>{
+          if(values[i+5]===1)increment(type);
+        });
+      }
+    }else if(/^\s*INSERT INTO action_reach_minutes\(minute,tool,opens\)/i.test(sql))increment('action-enabled');
+    else if(/^\s*INSERT INTO action_reach_minutes\(minute,tool,measured,/i.test(sql))increment('first-action');
+  }
+}
 export class Store {
   constructor(dir,secret,init=false){
     requireValid(/^[0-9a-f]{64}$/.test(secret));
@@ -99,6 +150,7 @@ export class Store {
     if(!existsSync(path))throw Error('Missing reports database');
     this.db=connect(path);
     this.db.exec('PRAGMA cache_size=-65536');
+    startArchive(this.db);
     this.meter?.attach();
     this.db.exec("SELECT * FROM json_each('[]'); SELECT * FROM json_tree('[]')");
     if(this.state().phase!=='capture' && !this.db.prepare("SELECT 1 FROM _cc_base").get())throw Error('Missing baseline');
@@ -205,6 +257,7 @@ export class Store {
     try {
       if(this.db.prepare('INSERT OR IGNORE INTO _cc_receipts VALUES(?)').run(id).changes){
         await execute(this.db,items);
+        archiveEvent(this.db,items,pulse);
         if(pulse)this.db.prepare('INSERT INTO _cc_pulse VALUES(?,?,?,?,1) ON CONFLICT(second,tool,nav,bot) DO UPDATE SET views=views+1').run(...pulse);
         if(pulse)this.db.prepare('INSERT INTO _cc_pulse_minutes VALUES(?,?,?,?,1) ON CONFLICT(minute,tool,nav,bot) DO UPDATE SET views=views+1').run(Math.floor(pulse[0]/60),...pulse.slice(1));
         const delta=items.filter(([sql,args])=>/^\s*INSERT INTO counts\s*\(/i.test(sql)&&args[4]==='pageview').length;
@@ -241,6 +294,7 @@ export class Store {
   }
   backup(){
     if(!this.ready())throw Error('Wait for live');
+    this.meter?.flush?.();
     const dir=this.dir+'/backup-'+Date.now();
     mkdirSync(dir,{mode:0o700});
     for(const [file,db] of [['inbox',this.inbox],['reports',this.db]])
@@ -250,5 +304,5 @@ export class Store {
     writeFileSync(dir+'/complete','ok\n');
     return dir;
   }
-  close(){this.db?.close();this.inbox.close();}
+  close(){this.meter?.close?.();this.db?.close();this.inbox.close();}
 }

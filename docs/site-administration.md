@@ -754,3 +754,9 @@ Refresh reports, the Worker error log or the saved collection outcomes to pick u
 Both are site pages in this repository, published by the normal Pages build and counted under Connections and Datasets respectively. They need no standalone repositories, Worker tool IDs or VPS jobs. Run `python scripts/build.py` and the catalogue browser tests after changes.
 
 PlaceFile reads the published Census Lens, Broadband Atlas and Housing Pulse editions on demand. Maintain reviewed geography links by census ID in `places/places.mjs`. SourceWatch uses `source_registry` in the site builder to project public catalogue evidence fields into the static page. The optional GitHub request reads the existing public collection report. Workflow status alone cannot diagnose a publisher outage. Search text stays local.
+
+## Investigating a traffic spike
+
+Open [VPS](https://coolcode.ca/admin/#vps) and choose **SQL history**. Pick a UTC date, then drill into an hour and minute. Use the measured seconds and the peak to describe server workload. Statements include routine local checks. In **Stats & reports**, compare **HTTP requests** with **Pageviews** over the same UTC interval to describe traffic. One page can request many files. A request can also come from a program that never sends a pageview. The two series overlap. Keep their denominators separate.
+
+See [private archive exports](../services/reporting-vps/HISTORY.md) for reproducible UTC extracts and [collection rules](../services/cloudflare-edge/README.md) for sampling and exclusions. The public [Robot Watch](https://coolcode.ca/robotwatch/) publishes delayed aggregate cases. Cite the release date and source alongside the numbers.

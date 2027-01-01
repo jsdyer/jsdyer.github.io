@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {mkdirSync,mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
 import {d1,workload} from './sqlite.mjs';
 import {Store} from './store.mjs';
+import {workloadHistory} from './overview.mjs';
 
 const date='2027-01-01';
 const empty={statements:0,rowsReturned:0,rowsChanged:0,errors:0};
@@ -148,6 +149,17 @@ test('a live seed, replayed ID and read-only RobotWatch queries share the meter 
   // One seed baseline, one receipt, one pageview and one baseline increment.
   assert.equal(days.reduce((n,day)=>n+day.reports.rowsChanged,0),4);
   assert.equal(days.reduce((n,day)=>n+day.reports.errors,0),1);
+  const before=workloadHistory(store,'all');
+  store.db.prepare('SELECT 1').get();
+  const snapshot=store.backup();
+  const restored=new Store(snapshot,'c'.repeat(64));
+  try{
+    const saved=workloadHistory(restored,'all');
+    assert.equal(saved.totals.reports.statements,before.totals.reports.statements+1);
+    assert.equal(saved.totals.reports.rowsChanged,4);
+    assert.equal(saved.totals.reports.errors,1);
+    assert.equal(workloadHistory(restored,'1h').totals.reports.statements,saved.totals.reports.statements);
+  }finally{restored.close();}
 });
 
 test('owner snapshots span quarter and UTC boundaries, omit gaps and survive partial-bin restarts',t=>{
@@ -220,4 +232,158 @@ test('an invalid dashboard sidecar cannot leak fields, disable daily counters or
   assert.doesNotMatch(JSON.stringify(snap),/private/);
   assert.deepEqual(days(),snap.days);
   assert.equal(readFileSync(series,'utf8'),invalid);
+});
+
+
+test('complete second history retains simultaneous peaks and exact gaps across a restart',t=>{
+  const {store,start}=fixture(t),since=Date.now();
+  const first=start();
+  const job=store.db.prepare('SELECT 7');
+  const queue=store.inbox.prepare('SELECT 3 UNION ALL SELECT 4');
+  job.get();job.get();queue.all();
+  first.flush();first.flush();
+  let history=workloadHistory(store,'2027-01-01T23:59');
+  assert.equal(history.step,1000);
+  assert.equal(history.totals.seconds,1);
+  assert.equal(history.totals.combined.rowsReturned,4);
+  assert.equal(history.totals.combined.peak,3);
+  assert.equal(history.totals.combined.peakAt,since);
+  // Restart within the same second. New work accumulates without replay.
+  const next=start();
+  store.db.prepare('SELECT 1').get();
+  t.mock.timers.tick(2000);
+  for(let n=0;n<3;n++)store.inbox.prepare('SELECT 2').get();
+  next.flush();
+  for(const range of ['1h','24h','7d','30d','365d','all',date,date+'T23',date+'T23:59']){
+    const result=workloadHistory(store,range);
+    assert.deepEqual([result.version,result.since,result.exactSince,result.updated],[1,since,since,since+2000]);
+    assert.ok(result.rows.length>0&&result.rows.length<=365);
+    const {inbox,reports,combined,seconds,legacy}=result.totals;
+    assert.deepEqual([inbox.statements,reports.statements,combined.statements],[4,3,7]);
+    assert.deepEqual([inbox.peak,reports.peak,combined.peak],[3,3,4]);
+    assert.deepEqual([inbox.peakAt,reports.peakAt,combined.peakAt],[since+2000,since,since]);
+    assert.equal(combined.exactStatements,7);
+    assert.equal(combined.rowsChanged,0);
+    assert.equal(combined.rowsReturned,8);
+    assert.equal(seconds,3);
+    assert.equal(legacy,false);
+  }
+  history=workloadHistory(store,date+'T23:59');
+  assert.deepEqual(history.rows.map(s=>s.combined.statements),[4,0,3]);
+  next.close();
+  t.mock.timers.tick(4000);
+  const resumed=start();
+  store.inbox.prepare('SELECT 8').get();
+  resumed.flush();
+  history=workloadHistory(store,date+'T23:59');
+  assert.deepEqual(history.rows.map(s=>s.combined.statements),[4,0,3,1]);
+  assert.equal(history.rows.at(-1).start,since+6000);
+  assert.equal(history.totals.seconds,4);
+  assert.equal(history.totals.combined.statements,8,'history reads and writes are unmetered');
+});
+
+test('coarse imports stay coarse, never overwrite exact seconds and outlive temporary files',t=>{
+  const {store,start,path}=fixture(t),since=Date.now(),q=900000;
+  const midnight=Date.parse(date+'T00:00Z'),prior=since+10000-q;
+  const day={since:midnight,inbox:{...empty,statements:1000},reports:{...empty,statements:1234}};
+  writeFileSync(path,JSON.stringify({version:1,days:{[date]:day}}));
+  writeFileSync(store.dir+'/workload-15m.json',JSON.stringify({version:1,buckets:[[prior,50,2,4,1,25,8,6,0]]}));
+  const first=start();
+  store.db.prepare('SELECT 1').get();
+  first.flush();
+  const early=workloadHistory(store,'all');
+  assert.equal(early.since,midnight);
+  assert.equal(early.exactSince,since);
+  assert.equal(early.totals.legacy,true);
+  assert.equal(early.totals.combined.statements,2235);
+  assert.equal(early.totals.combined.exactStatements,1);
+  assert.equal(early.totals.combined.peak,1);
+  const quarters=workloadHistory(store,date);
+  assert.equal(quarters.totals.combined.statements,76);
+  assert.equal(quarters.totals.legacy,true);
+  assert.equal(workloadHistory(store,date+'T23').totals.combined.statements,1);
+  assert.equal(workloadHistory(store,date+'T23:55').rows.length,0);
+  first.close();
+  t.mock.timers.tick(440*86400000);
+  const next=start();
+  store.inbox.prepare('SELECT 8').get();
+  next.flush();
+  assert.equal(workloadHistory(store,'365d').totals.combined.statements,1);
+  const all=workloadHistory(store,'all');
+  assert.ok(all.rows.length<=365);
+  assert.equal(all.totals.combined.statements,2236);
+  assert.equal(all.totals.combined.exactStatements,2);
+  assert.equal(workloadHistory(store,date+'T23:59').totals.combined.statements,1);
+  assert.equal(workloadHistory(store,date).totals.combined.statements,76);
+});
+
+test('UTC history validates ranges and older records never invent a timed peak',t=>{
+  const {store,path,start}=fixture(t);
+  for(const range of ['all-time','2027-02-29','2027-01-01T24','2027-01-01T00:60','0',null,{},'__proto__'])
+    assert.throws(()=>workloadHistory(store,range),{status:400});
+  assert.throws(()=>workloadHistory(store,'24h'),{status:503});
+  writeFileSync(path,JSON.stringify({version:1,days:{'2026-12-31':{since:Date.parse('2026-12-31T05:06:00Z'),
+    inbox:{...empty,statements:1200,secret:'private'},reports:empty}}}));
+  const meter=start();
+  t.mock.timers.tick(11000);
+  store.db.prepare('SELECT 1').get();
+  meter.flush();
+  const history=workloadHistory(store,'7d');
+  assert.equal(history.rows.at(-1).combined.statements,1);
+  const daily=workloadHistory(store,'30d');
+  assert.equal(daily.rows[0].combined.statements,1200);
+  assert.equal(daily.rows[0].combined.peak,null);
+  assert.equal(daily.rows[0].combined.peakAt,null);
+  assert.equal(daily.rows[0].seconds,0);
+  assert.doesNotMatch(JSON.stringify(daily),/secret|private/);
+  assert.equal(daily.totals.combined.statements,1201);
+  assert.equal(daily.totals.combined.peak,1);
+  assert.equal(daily.totals.combined.peakAt,Date.parse('2027-01-02T00:00:01Z'));
+});
+
+test('failed archive transaction is isolated and can be retried without counting itself',t=>{
+  const {store,start}=fixture(t);
+  t.mock.method(console,'warn',()=>{});
+  const meter=start();
+  const q=store.inbox.prepare('SELECT 1');
+  store.inbox.exec(`CREATE TRIGGER reject_archive BEFORE INSERT ON _cc_workload_rollups
+    BEGIN SELECT RAISE(ABORT,'test failure'); END`);
+  q.get();
+  meter.flush();
+  assert.equal(store.inbox.isTransaction,false);
+  assert.equal(workloadHistory(store,'1h').totals.combined.statements,0);
+  q.get();
+  store.inbox.exec('DROP TRIGGER reject_archive');
+  meter.flush();
+  const report=workloadHistory(store,'all');
+  assert.equal(report.totals.combined.statements,2);
+  assert.equal(report.totals.combined.rowsChanged,0);
+  assert.equal(workloadHistory(store,'1h').totals.combined.statements,2);
+  store.inbox.exec('BEGIN');
+  q.get();meter.flush();
+  assert.equal(store.inbox.isTransaction,true);
+  store.inbox.exec('ROLLBACK');
+  meter.flush();
+  assert.equal(workloadHistory(store,'1h').totals.combined.statements,3);
+});
+
+test('coarse files that cannot be read leave exact SQLite history available',t=>{
+  const {store,path,start}=fixture(t);
+  t.mock.method(console,'warn',()=>{});
+  writeFileSync(path,'bad daily file');
+  writeFileSync(store.dir+'/workload-15m.json','bad quarter file');
+  const meter=start();
+  store.db.prepare('SELECT ?').get('private report');
+  meter.flush();
+  assert.equal(readFileSync(path,'utf8'),'bad daily file');
+  assert.equal(readFileSync(store.dir+'/workload-15m.json','utf8'),'bad quarter file');
+  const history=workloadHistory(store,'1h');
+  assert.equal(history.totals.reports.statements,1);
+  assert.equal(history.totals.legacy,false);
+  assert.doesNotMatch(JSON.stringify(history),/private|SELECT/);
+  // A damaged archive record must not expose its contents or affect intake.
+  store.inbox.exec("UPDATE _cc_workload_minutes SET payload=x'00'");
+  assert.throws(()=>workloadHistory(store,'1h'),{status:503});
+  assert.equal(store.db.prepare('SELECT 42 AS n').get().n,42);
+  assert.equal(workloadHistory(store,'all').totals.reports.statements,1);
 });

@@ -5347,7 +5347,7 @@ async function distributedFeed(db){
   return {body:{version:1,cases},headers:{'Cache-Control':'public, max-age=1800'}};
 }
 
-// One check per UTC hour, never a scan or write on a page load. Retain
+// Hourly on D1, every 15 minutes on the VPS. Never review on a page load. Retain
 // only daily counts and the latest lifetime snapshot, not page selections,
 // browser labels, minute series, addresses or network identifiers.
 const counterDaysSchema=`CREATE TABLE IF NOT EXISTS counter_days(
@@ -5370,6 +5370,30 @@ async function privateCounterReview(db){
   const row=await db.prepare(`SELECT eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept,checked
     FROM counter_snapshot WHERE id=1`).first();
   return row?{...row,checked:new Date(row.checked*minuteMs).toISOString()}:null;
+}
+
+// The public archive stores only complete UTC dates closed for another
+// 24 hours. No tool names, timestamps, server load or private SQL counters.
+// Use the immutable review as recorded. Older dates may lack later rules.
+async function openReviewFeed(db){
+  const cutoff=dayOf(new Date(Date.now()-2*dayMs));
+  const {results}=await db.prepare(`SELECT day,eligible,toolShort,toolDistributed,siteShort,siteDistributed
+    FROM counter_days WHERE sealed=1 AND day<=? ORDER BY day DESC LIMIT 366`).bind(cutoff).all();
+  const days=[];
+  const allowed=n=>n===0||n>=10;
+  for(const {day,eligible,toolShort,toolDistributed,siteShort,siteDistributed} of results){
+    const parts=[toolShort,toolDistributed,siteShort,siteDistributed];
+    const short=toolShort+siteShort,distributed=toolDistributed+siteDistributed;
+    const excluded=short+distributed,kept=eligible-excluded;
+    if(!validEdgeDay(day)||day>cutoff||![eligible,...parts,short,distributed,excluded,kept]
+        .every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Invalid counter review');
+    // A released distributed tool case can expose its own total. Publishing
+    // only a combined exclusion must not reveal a small remainder either.
+    if(eligible<10||![excluded,kept,excluded-toolDistributed].every(allowed))continue;
+    const split=parts.every(allowed);
+    days.push({day,eligible,short:split?short:null,distributed:split?distributed:null,kept});
+  }
+  return {body:{version:1,days:days.reverse()},headers:{'Cache-Control':'public, max-age=1800'}};
 }
 
 // D1 knows the approved page key separately from the browser and network
@@ -6717,12 +6741,13 @@ async function vpsPlan(request,env,input) {
       }
     };
   }
+  const eventTime=new Date();
   const recorder={prepare,batch:statements=>Promise.all(statements.map(s=>s.run()))};
   const result=input?.type==='browser-error'?await browserDiagnostic(request,recorder,input):
-    await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false);
+    await storeEvent(request,{DB:recorder,edgeDB:env.DB,TOOL_REACH_KEY:env.TOOL_REACH_KEY},null,input,false,eventTime);
   if(items.length && !limit)throw new Error('Missing event limiter');
   const pulse=items.length&&input.type==='pageview'?
-    [Math.floor(Date.now()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;
+    [Math.floor(eventTime.getTime()/1000),input.tool,navigationKind(input.nav),automationDetection(request,input.automated).family||'unclassified']:null;
   return {result,items,limit,pulse};
 }
 
@@ -8082,6 +8107,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/open-reviews' && request.method==='GET' && !url.search && env.REPORTING_VPS)
+    return openReviewFeed(reportingDb(env));
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)
     return distributedFeed(reportingDb(env));
   if (path === '/registry' && request.method === 'GET') {
@@ -8122,8 +8149,15 @@ async function handle(request,env,ctx) {
         '/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/patterns',
         '/admin/incidents','/admin/stats'].includes(path))db=reportingDb(env);
     if(path==='/admin/vps'){
-      if(request.method!=='GET'||url.search)return errorResponse(400,'Read the dashboard without parameters.');
-      return {body:await vpsOverview(env)};
+      if(request.method!=='GET')return errorResponse(400,'Read the dashboard with GET.');
+      if(!url.search)return {body:await vpsOverview(env)};
+      const range=url.searchParams.get('history');
+      if(url.searchParams.size!==1||!range||!/^(?:1h|24h|7d|30d|365d|all|\d{4}-\d\d-\d\d(?:T\d\d(?::\d\d)?)?)$/.test(range))
+        return errorResponse(400,'Select a single history range.');
+      if(env.REPORTING_VPS){
+        try{return {body:await vpsCall(env,{op:'history',range})};}catch{}
+      }
+      return errorResponse(503,'The server could not return query history.');
     }
     if(path==='/admin/verify-owner'&&request.method==='GET')return {body:{verified:true}};
     if(path==='/admin/visit-days'&&request.method==='GET')return visitDaysReport(db,new Date());
@@ -8193,7 +8227,7 @@ async function handle(request,env,ctx) {
   return storeEvent(request,env,ctx,input,isReport);
 }
 
-async function storeEvent(request,env,ctx,input,isReport){
+async function storeEvent(request,env,ctx,input,isReport,eventTime=undefined){
   const db=env.DB,path=isReport?'/report':'/event';
   // Cached 404 scripts can outlive the move to Cloudflare HTTP totals.
   // Acknowledge even obsolete categories before rate accounting. Rejecting
@@ -8213,7 +8247,7 @@ async function storeEvent(request,env,ctx,input,isReport){
   }
   const row=isReport ? reportRecord(input) : eventRecord(input);
   if (!row) return errorResponse(400,isReport?'Check the tool, category and description.':'Invalid event.');
-  const now=new Date();
+  const now=eventTime??new Date();
   if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   const page=row.type==='pageview'&&env.TOOL_REACH_KEY;
   const detection=page?automationDetection(request,input.automated):null;

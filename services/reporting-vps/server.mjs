@@ -5,7 +5,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import {d1,workload} from './sqlite.mjs';
 import {Store} from './store.mjs';
-import {overview} from './overview.mjs';
+import {overview,workloadHistory} from './overview.mjs';
 import {publicRoutes} from './public.mjs';
 
 function check(condition,status=400){
@@ -57,6 +57,7 @@ export function receiver(store,keys,review){
       return store.batch(data.items,true);
     }
     if(data.op==='overview')return overview(store);
+    if(data.op==='history')return workloadHistory(store,data.range);
     if(data.op==='ping'){
       check(/^[0-9a-f]{64}$/.test(data.reach));
       const file=store.dir+'/reach.sha256';
@@ -89,6 +90,15 @@ export function receiver(store,keys,review){
   };
 }
 
+// Independent of traffic. A quiet minute needs six successful observations.
+// Missing checks, a paused receiver or pending replay leave an explicit gap.
+export function observeIntake(store,now=Date.now()){
+  const slot=Math.floor(now/10000);
+  if(slot===store.lastIntakeSlot||!store.db||!store.ready())return;
+  store.db.prepare(`INSERT INTO robot_minute_health(minute,mask) VALUES(?,?)
+    ON CONFLICT(minute) DO UPDATE SET mask=mask|excluded.mask`).run(Math.floor(slot/6),1<<(slot%6));
+  store.lastIntakeSlot=slot;
+}
 export function serve(store,keys,browser,review){
   let last=Promise.resolve(),waiting=0,ticking=false;
   function serialize(task){
@@ -104,6 +114,7 @@ export function serve(store,keys,browser,review){
     ticking=true;
     serialize(async()=>{
       await store.pump();
+      try{observeIntake(store);}catch{console.error('Missing intake observation');}
       if(review && store.ready() && Date.now()>=nextReview && Date.now()%900000>=120000){
         nextReview=Date.now()+60000;
         await review('timer');
@@ -151,6 +162,10 @@ export function serve(store,keys,browser,review){
   });
   server.maxConnections=256;
   server.on('close',()=>clearInterval(timer));
+  server.shutdown=()=>{
+    clearInterval(timer);
+    server.close(()=>last.then(()=>store.close()));
+  };
   return server;
 }
 async function main(){
@@ -175,6 +190,8 @@ async function main(){
   store.meter=workload(store);
   const {vpsPlan,vpsMaintenance}=await import('./visitor.mjs'),{default:preview}=await import('./preview.mjs');
   const browser=publicRoutes(store,config,value('visitor'),vpsPlan,preview);
-  serve(store,keys,browser,scheduler(store,vpsMaintenance)).listen(18761,'0.0.0.0');
+  const server=serve(store,keys,browser,scheduler(store,vpsMaintenance)).listen(18761,'0.0.0.0');
+  process.once('SIGTERM',server.shutdown);
+  process.once('SIGINT',server.shutdown);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(()=>{console.error('Reporting startup or command failed');process.exitCode=1;});

@@ -1,4 +1,4 @@
-// One check per UTC hour, never a scan or write on a page load. Retain
+// Hourly on D1, every 15 minutes on the VPS. Never review on a page load. Retain
 // only daily counts and the latest lifetime snapshot, not page selections,
 // browser labels, minute series, addresses or network identifiers.
 const counterDaysSchema=`CREATE TABLE IF NOT EXISTS counter_days(
@@ -21,6 +21,30 @@ async function privateCounterReview(db){
   const row=await db.prepare(`SELECT eligible,toolShort,toolDistributed,siteShort,siteDistributed,kept,checked
     FROM counter_snapshot WHERE id=1`).first();
   return row?{...row,checked:new Date(row.checked*minuteMs).toISOString()}:null;
+}
+
+// The public archive stores only complete UTC dates closed for another
+// 24 hours. No tool names, timestamps, server load or private SQL counters.
+// Use the immutable review as recorded. Older dates may lack later rules.
+async function openReviewFeed(db){
+  const cutoff=dayOf(new Date(Date.now()-2*dayMs));
+  const {results}=await db.prepare(`SELECT day,eligible,toolShort,toolDistributed,siteShort,siteDistributed
+    FROM counter_days WHERE sealed=1 AND day<=? ORDER BY day DESC LIMIT 366`).bind(cutoff).all();
+  const days=[];
+  const allowed=n=>n===0||n>=10;
+  for(const {day,eligible,toolShort,toolDistributed,siteShort,siteDistributed} of results){
+    const parts=[toolShort,toolDistributed,siteShort,siteDistributed];
+    const short=toolShort+siteShort,distributed=toolDistributed+siteDistributed;
+    const excluded=short+distributed,kept=eligible-excluded;
+    if(!validEdgeDay(day)||day>cutoff||![eligible,...parts,short,distributed,excluded,kept]
+        .every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Invalid counter review');
+    // A released distributed tool case can expose its own total. Publishing
+    // only a combined exclusion must not reveal a small remainder either.
+    if(eligible<10||![excluded,kept,excluded-toolDistributed].every(allowed))continue;
+    const split=parts.every(allowed);
+    days.push({day,eligible,short:split?short:null,distributed:split?distributed:null,kept});
+  }
+  return {body:{version:1,days:days.reverse()},headers:{'Cache-Control':'public, max-age=1800'}};
 }
 
 // D1 knows the approved page key separately from the browser and network

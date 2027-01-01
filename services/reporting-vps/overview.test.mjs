@@ -66,7 +66,7 @@ test('live summary uses the running baseline and leaves the queue, files and cou
   assert.equal(data.receiverError,false);
   assert.equal(data.reviewError,false);
   assert.deepEqual(data.workload,sample);
-  assert.equal(data.databases.reports.tables,5);
+  assert.equal(data.databases.reports.tables,8);
   for(const name of ['inbox','reports']){
     const path=store.dir+'/'+name+'.sqlite';
     assert.equal(data.databases[name].bytes,statSync(path).size);

@@ -22,7 +22,7 @@ The upgrade reuses all current keys, the inbox, receipts, reports and original b
 
 [Open VPS overview](https://coolcode.ca/admin/#vps) with the usual Admin sign-in. The direct bookmark requests just the private summary, so it can show the Cloudflare queue even during a VPS outage. [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) remains in the full Admin dashboard. Its Worker and D1 figures are independent of the SQLite counters.
 
-Select a database, UTC period and metric to change the graph. Use the arrow keys or open **View numbers** for exact values. The screen makes a fresh request when opened or refreshed. Changing tabs, periods, metrics or databases uses the current sample. The service keeps quarter-hour samples for 48 hours and daily counts for 90 days. The 24-hour chart includes the current partial quarter and 95 preceding quarters. A striped period is missing. Totals include only available observations.
+Select a database, UTC period and metric to change the graph. Use the arrow keys or open **View numbers** for exact values. The screen makes a fresh request when opened or refreshed. The overview uses a short cache covering 48 hours of quarter-hour samples and 90 days of daily counts. **SQL history** asks the VPS for the selected period on demand. Choose a UTC date and drill down to an hour and a minute to see individual seconds. The 24-hour chart includes the current partial quarter and 95 preceding quarters. A striped period is missing. Totals include only available observations.
 
 **Server** shows disk space on the reporting volume, RAM, load, uptime, queue depth, the latest verified local snapshot and service states. Low disk space means under 5% or under 2 GiB free. Rate-limited attempts are counted separately by minute for 90 days. They never contribute to views. Repeated rejected attempts can include the same client.
 
@@ -59,7 +59,15 @@ The default is today's UTC total and the last 15 complete minutes. `--day` chang
 
 ### Daily SQLite activity
 
-The live Node process records only totals in `/var/lib/coolcode-reporting/workload.json` every 30 seconds, with 90 UTC days of history. They start at installation. Other processes such as this CLI are outside the meter. The latest interval can be lost at shutdown and the file is separate from the event databases. A missing measurement means unknown. Check the snapshot age.
+The receiver saves compressed per-second statement totals and longer summaries indefinitely in inbox.sqlite. It flushes every 30 seconds, before snapshots and on orderly shutdown. A crash can lose the last unflushed measurements. The workload.json file supplies the short overview and seeds older summaries once. Other processes such as this CLI are outside the meter. Historical daily and quarter-hour totals do not supply exact peaks. Missing measurements stay unknown.
+
+See [private history and CSV exports](HISTORY.md). The paired backup includes the workload and traffic archives. To check the last hour and current UTC day, run these commands on the host.
+
+```bash
+cd /opt/coolcode-reporting
+python3 -I history.py qps 1h
+python3 -I history.py traffic
+```
 
 | Field | Interpretation |
 | --- | --- |
