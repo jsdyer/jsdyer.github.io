@@ -45,6 +45,7 @@ def check_community_directory(browser, url):
             page.locator('#halifax-municipal-archives').wait_for()
             assert not field.input_value()
             for term, anchor, dest in (
+                ('RouteViews', 'routeviews', '/routearchaeologist/?view=collectors'),
                 ('TPUG', 'tpug', '/decadebox/retrocomputerstore/#market=CAD&model=vic-ca'),
                 ('From Frequencies to Orbit', 'sarc-communicator', '/spectrum-explorer/'),
                 ('Cogswell', 'halifax-aerial-photos', '/halifaxtimelens/records/'),

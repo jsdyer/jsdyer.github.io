@@ -48,6 +48,8 @@ def check_personal(browser, base):
             expect(page.locator('#credit-index')).to_be_in_viewport()
         expect(page.locator('#communicator a[href*="ve7sar.blogspot.com"]')).to_be_visible()
         expect(page.locator('#four-stars a[href="/sciencearcade/four-stars/"]')).to_be_visible()
+        expect(page.locator('#hotspot a[href*="?city=halifax#halifax-session"]')).to_be_visible()
+        expect(page.locator('#routeviews a[href*="?view=collectors"]')).to_be_visible()
         page.locator('.credit-nav a[href="#tips"]').click()
         expect(page.locator('#tips')).to_be_in_viewport()
         assert page.locator('.credits [href*="utm_"], .credits [href^="mailto:"]').count() == 0
