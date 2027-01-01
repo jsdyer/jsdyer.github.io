@@ -61,7 +61,7 @@ function decrypt(key,id,value){
 function atomic(db,task){
   db.exec('BEGIN IMMEDIATE');
   try{const result=task();db.exec('COMMIT');return result;}
-  catch(err){db.exec('ROLLBACK');throw err;}
+  catch(err){if(db.isTransaction)db.exec('ROLLBACK');throw err;}
 }
 export class Store {
   constructor(dir,secret,init=false){
@@ -171,7 +171,7 @@ export class Store {
         this.db.prepare('UPDATE _cc_base SET total=total+?').run(delta);
       }
       this.db.exec('COMMIT');
-    } catch(err){this.db.exec('ROLLBACK');throw err;}
+    } catch(err){if(this.db.isTransaction)this.db.exec('ROLLBACK');throw err;}
     // A crash here replays an already committed receipt without incrementing again.
     atomic(this.inbox,()=>{
       this.inbox.prepare('UPDATE inbox SET payload=NULL WHERE id=?').run(id);

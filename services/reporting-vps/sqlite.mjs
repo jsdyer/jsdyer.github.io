@@ -66,7 +66,9 @@ export function d1(database) {
         database.exec('RELEASE cc_worker_batch');
         return results;
       } catch (error) {
-        database.exec('ROLLBACK TO cc_worker_batch; RELEASE cc_worker_batch');
+        // SQLite can roll back the entire transaction on an I/O failure.
+        // A second rollback would hide the original failure and its code.
+        if (database.isTransaction) database.exec('ROLLBACK TO cc_worker_batch; RELEASE cc_worker_batch');
         throw error;
       }
     }

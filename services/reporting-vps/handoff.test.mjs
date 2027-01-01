@@ -84,6 +84,41 @@ test('durable inbox, promotion, interrupted receipt, rollback, authorization and
   assert.equal(store.total(),1);
   assert.equal(store.ready(),false);
 });
+test('large replay savepoint survives automatic rollbacks on both databases and counts once',async t=>{
+  assert.match(read('./Dockerfile'),/^ENV SQLITE_TMPDIR=\/data$/m);
+  const store=create(t);
+  // Modify enough existing pages inside the receipt savepoint to spill its
+  // statement journal, even on the first delivery after a large seed.
+  store.enqueue({id:randomUUID(),limit:[1,'event','1'.repeat(32)],items:[
+    ['UPDATE spill SET data=zeroblob(3951)',[]],
+    ['INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1)',
+      ['2027-01-01','atip','','','pageview']]
+  ]});
+  seed(store);
+  store.load();
+  store.db.exec(`CREATE TABLE spill(id INTEGER PRIMARY KEY,data BLOB);
+    WITH RECURSIVE seq(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM seq WHERE x<250)
+    INSERT INTO spill SELECT x,zeroblob(3950) FROM seq;
+    CREATE TRIGGER report_error BEFORE INSERT ON counts BEGIN SELECT RAISE(ROLLBACK,'failed report'); END`);
+  await assert.rejects(store.pump(),/failed report/);
+  assert.equal(store.db.isTransaction,false);
+  assert.equal(store.db.prepare('SELECT max(length(data)) n FROM spill').get().n,3950);
+  assert.equal(store.db.prepare('SELECT count(*) n FROM _cc_receipts').get().n,0);
+  assert.equal(store.total(),0);
+  assert.equal(store.pending(),1);
+  store.db.exec('DROP TRIGGER report_error');
+  store.inbox.exec("CREATE TRIGGER inbox_error BEFORE UPDATE ON inbox BEGIN SELECT RAISE(ROLLBACK,'failed acknowledgement'); END");
+  await assert.rejects(store.pump(),/failed acknowledgement/);
+  assert.equal(store.inbox.isTransaction,false);
+  assert.equal(store.total(),1);
+  assert.equal(store.pending(),1);
+  store.inbox.exec('DROP TRIGGER inbox_error');
+  await store.pump();
+  assert.equal(store.db.prepare('SELECT min(length(data)) n FROM spill').get().n,3951);
+  assert.equal(store.total(),1);
+  assert.equal(store.state().applied,1);
+  assert.equal(store.ready(),true);
+});
 test('real Worker, encrypted outage retry, seed, local browser deduplication, Admin and scheduled screening agree',async t=>{
   const store=create(t),receive=receiver(store,keys,scheduler(store,vpsMaintenance,store.dir));
   const edge=new DatabaseSync(':memory:');

@@ -106,6 +106,21 @@ The diagnostic uses read-only SQLite connections for the running databases and t
 * In replay, check the first failing statement or counter comparison. The expected total is the original raw count plus applied pageviews. A sample passing on the copy does not prove that the live queue is drained.
 * Check the actual live phase, pending count and error again before proceeding. Never skip an event, modify the receipt table or adjust the baseline to force a match.
 
+### Recover a blocked first replay with SQLite error 6410
+
+The initial read-only Docker image could load the seed and accept encrypted events, then fail on its first large savepoint. SQLite needed a temporary journal. The initial receiver hid the original I/O error behind a second rollback. The replacement image sets `SQLITE_TMPDIR=/data`, keeps the root filesystem read-only and avoids rolling back twice after SQLite ends a transaction. Keep free space on the data filesystem for journals, the queue, replay, backups and growth.
+
+Use this one-time procedure **only** on the original managed release while the first replay is blocked with zero applied and receipts, and the original seed and inbox are intact. Run the first command on a trusted checkout of this directory to compare with the failing diagnostic above. Proceed only if setting the temporary directory makes the sample pass with matching totals.
+
+```bash
+docker exec -i -e SQLITE_TMPDIR=/data coolcode-reporting node --input-type=module < diagnose.mjs
+python3 -I recover_temp.py
+```
+
+Keep `replay_snapshot.py` beside `recover_temp.py`. These two files use the already installed helpers under `/opt/coolcode-reporting`. The program checks the private seed and makes an online SQLite backup under `/var/backups/coolcode-reporting/replay-*` while the receiver can still accept events. It tests the entire checkpoint queue on separate copies in an isolated container with no network. It then briefly replaces the process, using the same local image with `SQLITE_TMPDIR=/data`, data, keys, loopback port and SELinux level. The old container stays stopped under `coolcode-reporting-before-temp`. Never start it in parallel. The Worker can retry a missed acknowledgement and use its emergency outbox during this brief gap. Check that outbox after the next scheduled review.
+
+On startup failure the helper attempts to restart the previous process on current files. If a later check fails, inspect status and keep the current receiver running. Never copy the trial or checkpoint over the live files. Arrivals after the checkpoint remain in the original inbox. Check for `live`, zero pending, no error, matching raw pageviews, verified receipts and two passing probes. Then follow the verification and paired backup steps below. Future installations and upgrades use the fixed Dockerfile. The one-time repair needs no image pull, credential changes or new D1 copy.
+
 ### Verify the handoff
 
 After the first full review (a positive `lastReviewUtcMs`, `reviewError False` and a recent status), compare the unchanged D1 history with the frozen seed once. This extra bounded read checks for late old-writer commits. It excludes the two public snapshots, expiring event limits and editable exclusions in addition to the seven edge snapshots. If it reports a difference, keep both copies. Compare individual keys against the archived seed offline before applying a reviewed correction. No discrepancy is automatically added to a live total.
