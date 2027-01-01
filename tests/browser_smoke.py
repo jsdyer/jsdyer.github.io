@@ -37,6 +37,7 @@ from result_picker_browser import check_picker
 from featured_browser import check_featured
 from gallery_browser import check_gallery
 from how_canada_browser import check_lessons
+from lessons_browser import check as check_project_notebook
 from interactive_canada_browser import check_interactive_canada
 from christmas_browser import check_christmas
 from christmas_tags_browser import check_christmas_tags
@@ -113,8 +114,7 @@ def main():
             browser = p.chromium.launch(proxy={"server": url, "bypass": "127.0.0.1,localhost"})
             from finder_canada_browser import check as check_canadian_examples
             check_canadian_examples(browser, ROOT / "dist")
-            from lessons_browser import check as check_lessons
-            check_lessons(browser, ROOT / "dist")
+            check_project_notebook(browser, ROOT / "dist")
             plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
             plain.goto(url + "/rackrecipes/")
             plain.wait_for_url(url + "/rack-recipes/")
