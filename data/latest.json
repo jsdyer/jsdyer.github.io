@@ -1,76 +1,141 @@
 {
-  "checked": "2027-01-01T15:29:39Z",
+  "checked": "2027-01-01T20:57:25Z",
   "sources": {
     "voterecord": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2027-01-01T15:29:39Z",
+      "ok": "2027-01-01T20:57:25Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-59966e10756b936c95",
+      "tool": "dockdiary",
+      "when": "2027-01-01T19:49:08Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · St-Dominique / Rachel went from 0 to 13 available bikes",
+      "detail": "Jan 01 at 13:29 EST · 0 bikes, 23 return spaces. Jan 01 at 14:49 EST · 13 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=38b98e717ad09ebd996affd8b8c6e233#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2027-01-01T20:57:25Z"
+    },
+    {
+      "id": "item-a5a128d4e770edfdaa",
+      "tool": "dockdiary",
+      "when": "2027-01-01T17:50:28Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Queens Park Cres / College St went from 0 to 23 available bikes",
+      "detail": "Jan 01 at 11:48 EST · 0 bikes, 23 return spaces. Jan 01 at 12:50 EST · 23 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=e3a75a102dcca872bdeebd03b6182728#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2027-01-01T08:36:20Z"
+    },
+    {
+      "id": "item-95ee7c45ef66c4492a",
+      "tool": "bidwindow",
+      "when": "2027-01-01T17:28:33Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 4 changed deadlines",
+      "detail": "Compared with the 2026-12-31 file, 4 moved later. “Mechanical and Plumbing Systems Operations and Maintenance Services” moved from 2027-01-08 14:00 to 2027-01-22 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-750-47438441#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=9F030-20260208%2FA",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2027-01-01T20:57:25Z"
+    },
+    {
+      "id": "item-5d21a0a0b8338cb3d7",
+      "tool": "hotspotledger",
+      "when": "2027-01-01T16:16:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Canada Goose count of 100",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S421866596",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2027-01-01T20:57:25Z"
+    },
+    {
+      "id": "item-052405baee5fdec977",
+      "tool": "hotspotledger",
+      "when": "2027-01-01T14:58:00Z",
+      "kind": "Bird checklist",
+      "title": "Wascana Lake · Canada Goose count of 600",
+      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=sk&b=west",
+      "source": "https://ebird.org/checklist/S421797288",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2027-01-01T20:57:25Z"
+    },
     {
       "id": "item-6b15bb8181bb5c0616",
       "tool": "nasa",
@@ -98,19 +163,6 @@
       "first": "2027-01-01T15:29:39Z"
     },
     {
-      "id": "item-a5a128d4e770edfdaa",
-      "tool": "dockdiary",
-      "when": "2027-01-01T05:48:06Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Biidaasige Park West went from 18 to 0 available bikes",
-      "detail": "Dec 31 at 23:52 EST · 18 bikes, 0 return spaces. Jan 01 at 00:48 EST · 0 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=63213a2aaecf229afc92c742ef974147#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2027-01-01T08:36:20Z"
-    },
-    {
       "id": "item-04962ae02dbf9cf4f8",
       "tool": "roadpulse",
       "when": "2027-01-01T02:21:37Z",
@@ -129,7 +181,7 @@
       "when": "2027-01-01T00:00:00Z",
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 70-minute traveller wait",
-      "detail": "At 2026-12-31 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 148 saved numeric reports for 2027-01-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-31 19:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 206 saved numeric reports for 2027-01-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-31#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -286,7 +338,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Run start delays for Actions runners",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 4 h 14 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A7tc25rmr251l#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A7tc25rmr251l#detail",
       "source": "https://www.githubstatus.com/incidents/7tc25rmr251l",
       "publisher": "GitHub",
       "weight": 3,
@@ -319,16 +371,42 @@
       "first": "2026-12-31T20:38:19Z"
     },
     {
+      "id": "item-a373d7980534836c94",
+      "tool": "recallradar",
+      "when": "2026-12-31",
+      "kind": "Safety notice updated",
+      "title": "LiquiTube Premium HD Tire Sealant recalled due to lack of child-resistant packaging",
+      "detail": "The notice lists “Labelling and packaging”. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=other#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2027-01-01T20:57:25Z"
+    },
+    {
+      "id": "item-59a36265e6442661af",
+      "tool": "recallradar",
+      "when": "2026-12-31",
+      "kind": "Safety notice updated",
+      "title": "NRA-Metformin 500 mg : Out of Specification (thin tablets)",
+      "detail": "The notice lists “Product quality”. This was one of 2 notices from Drugs and health products with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=other#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/nra-metformin-500-mg-out-specification-thin-tablets",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2027-01-01T20:57:25Z"
+    },
+    {
       "id": "item-14262c78efdc7adbb4",
       "tool": "bidwindow",
       "when": "2026-12-31",
       "kind": "Tender published",
-      "title": "Nutanix-HPE-Servers",
-      "detail": "Shared Services Canada listed this opportunity among 2 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=SSC-26-00035976%3AT#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=BPM027214%2F35976",
+      "title": "Phase 2 EZ897-271078-Summerland Research and Development Centre and Range Environmental Remediation",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 9 notices in the open file with this publication date. The file gives a closing time of 2027-01-21 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=WS6018096001-Doc6045219811#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS6018096001",
       "publisher": "CanadaBuys",
-      "weight": 2,
+      "weight": 3,
       "first": "2026-12-31T20:38:19Z"
     },
     {
@@ -390,7 +468,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Delays in Actions runner group updates",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 4 h 8 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A2cybvqg9d47d#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A2cybvqg9d47d#detail",
       "source": "https://www.githubstatus.com/incidents/2cybvqg9d47d",
       "publisher": "GitHub",
       "weight": 3,
@@ -1599,7 +1677,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Missing Code Scanning/Quality runs on some PRs",
       "detail": "GitHub reported critical impact. Its recorded start and resolution were 13 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3Am2td10j57zfm#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3Am2td10j57zfm#detail",
       "source": "https://www.githubstatus.com/incidents/m2td10j57zfm",
       "publisher": "GitHub",
       "weight": 5,
@@ -2522,7 +2600,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services due to Docker outage",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 43 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3Ad3qyz0m9fr1n#detail",
       "source": "https://www.githubstatus.com/incidents/d3qyz0m9fr1n",
       "publisher": "GitHub",
       "weight": 2,
@@ -2716,7 +2794,7 @@
       "when": "2026-12-16",
       "kind": "Tender published",
       "title": "Blueberry Patch 54-Unit Housing Development",
-      "detail": "Government of the Northwest Territories (GNWT) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2027-02-19 15:00 UTC−05:00.",
+      "detail": "Government of the Northwest Territories (GNWT) listed this opportunity among 27 notices in the open file with this publication date. The file gives a closing time of 2027-02-19 15:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-638-43177924#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=EV9545",
       "publisher": "CanadaBuys",
@@ -3120,7 +3198,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks",
       "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 1 h 47 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A3frb6d8ttxj6#detail",
       "source": "https://www.githubstatus.com/incidents/3frb6d8ttxj6",
       "publisher": "GitHub",
       "weight": 2,
@@ -3640,7 +3718,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Issues, Pull Requests, Actions. Its recorded start and resolution were 16 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A07jlls0lbzmr#detail",
       "source": "https://www.githubstatus.com/incidents/07jlls0lbzmr",
       "publisher": "GitHub",
       "weight": 5,
@@ -3679,7 +3757,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · AMS3 Network Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Amsterdam, AMS3, AMS3. Its recorded start and resolution were 6 h 36 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=digitalocean%3Aincident%3A35b72d67n9qw#detail",
       "source": "https://status.digitalocean.com/incidents/35b72d67n9qw",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -4042,7 +4120,7 @@
       "when": "2026-12-09",
       "kind": "Tender published",
       "title": "Spokesperson Coaching",
-      "detail": "Canadian Nuclear Safety Commission (CNSC) listed this opportunity among 23 notices in the open file with this publication date. The file gives a closing time of 2027-01-18 14:00 UTC−05:00.",
+      "detail": "Canadian Nuclear Safety Commission (CNSC) listed this opportunity among 22 notices in the open file with this publication date. The file gives a closing time of 2027-01-18 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-117-58515846#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=5000093706-A",
       "publisher": "CanadaBuys",
@@ -4342,7 +4420,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with GitHub Actions",
       "detail": "GitHub reported critical impact affecting Actions, Pages. Its recorded start and resolution were 40 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A53t083fsgv4t#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A53t083fsgv4t#detail",
       "source": "https://www.githubstatus.com/incidents/53t083fsgv4t",
       "publisher": "GitHub",
       "weight": 5,
@@ -4589,7 +4667,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · Managed Kubernetes Worker Node Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Global, Cloud Firewall. Its recorded start and resolution were 58 h 54 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
       "source": "https://status.digitalocean.com/incidents/xwt4pl9m092s",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -4849,7 +4927,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 1 h 30 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3Av78mpshn6902#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3Av78mpshn6902#detail",
       "source": "https://www.githubstatus.com/incidents/v78mpshn6902",
       "publisher": "GitHub",
       "weight": 2,
@@ -5018,7 +5096,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Copilot AI Model Providers. Its recorded start and resolution were 28 min apart.",
-      "url": "/statusledger/?capture=2027-01-01T15%3A23%3A43Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
+      "url": "/statusledger/?capture=2027-01-01T20%3A53%3A03Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
       "source": "https://www.githubstatus.com/incidents/1hp0szvgfvx1",
       "publisher": "GitHub",
       "weight": 5,
