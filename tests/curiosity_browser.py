@@ -1,6 +1,8 @@
 """End-to-end checks using only the bundled examples, including keyboard and print."""
 from urllib.parse import urljoin
 from playwright.sync_api import expect
+from try_eclipse_browser import check_eclipse
+from try_midnight_browser import check_midnight
 from try_exposure_browser import check_exposure
 from try_postmark_browser import check_postmark
 from try_confluence_browser import check_confluence
@@ -21,14 +23,14 @@ def check_curiosity(browser, base):
     try:
         page.goto(start)
         fits()
-        assert page.locator('.cab-card img').evaluate_all('images => images.length >= 12 && images.every(i => i.naturalWidth)')
-        keys = ("exchanges", "broadband", "sunlight", "names", "votes", "lake",
+        assert page.locator('.cab-card img').evaluate_all('images => images.length >= 14 && images.every(i => i.naturalWidth)')
+        keys = ("midnight", "eclipse", "exchanges", "broadband", "sunlight", "names", "votes", "lake",
                 "camping", "drill", "postmark", "exposure", "confluence", "spring")
         for key in keys:
             assert page.locator(f'.cab-card[href="/facts/try/{key}/"]').count() == 1
-        for i in range(1, 4):
+        for i, size in enumerate((5, 4, 5), start=1):
             page.locator('[data-picks]').nth(i).click()
-            expect(page.locator('.cab-card:visible')).to_have_count(4)
+            expect(page.locator('.cab-card:visible')).to_have_count(size)
             fits()
         pool = page.locator('.cab-card:visible').evaluate_all('cards => cards.map(c=>c.href)')
         page.click('#cab-shuffle')
@@ -121,6 +123,8 @@ def check_curiosity(browser, base):
     finally:
         plain.close()
 
+    check_midnight(browser, base)
+    check_eclipse(browser, base)
     check_exposure(browser, base)
     check_postmark(browser, base)
     check_confluence(browser, base)

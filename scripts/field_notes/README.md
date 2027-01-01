@@ -192,3 +192,23 @@ The two sources join on date and hour ending in fixed EST. For a full hour the
 numerical MWh value also gives the hourly mean in MW. The generator report only
 covers grid generation. The data cannot isolate how much of the Ontario demand
 change came from local solar panels. The original Québec ranking uses only Québec data.
+
+### Saskatoon and Nutana postmarks
+
+For the January 1, 2027 puzzle, check the scans linked in
+`field-notes/saskatoon-postmarks-1902/data.csv` against the three dates.
+Turn the washout card 180 degrees to read Stratford. Keep the caption-only
+transit evidence on the Isle of Man card separate. Check the office names
+in Postmark Places against LAC IDs 20331 and 11250 (west), 11370 and 20064
+(east). The marks in the puzzle are illustrations. Edit the inline drawing
+and the one in `share.svg` together. Rebuild the social preview with
+Inkscape and run the offline checks from the repository root.
+
+```sh
+(cd field-notes/saskatoon-postmarks-1902 && inkscape share.svg --export-filename=share.png)
+python3 -m unittest discover -s tests -p 'test_saskatoon_postmarks.py'
+```
+
+Before publishing through the catalogue process above, check all three
+choices by keyboard and confirm the office table is readable without
+JavaScript. This historical comparison needs no automated refresh.

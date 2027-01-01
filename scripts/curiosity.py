@@ -15,6 +15,12 @@ class Exhibit:
 
 
 EXHIBITS = {
+    "midnight": Exhibit("marine-midnight", "buoybench", "Fix the clock", "The night December had 32 days",
+        "Two marine forecasts reached midnight with a date that doesn’t exist. Can you recover the real issue times from the local clocks?",
+        "Turn two coastal clocks to UTC and catch a calendar slip."),
+    "eclipse": Exhibit("eclipse-hour", "datadrawer", "Find the shadow", "Five Mondays, one eclipse",
+        "Each curve follows Ontario’s grid-connected solar plants for ten hours. Pick the Monday when the Moon crossed the Sun.",
+        "Can you find the eclipse with all five dates hidden?"),
     "exposure": Exhibit("science-arcade", "nightfinder", "Trip the shutter", "Frame the space station",
         "Try a simulated long exposure over Langley, B.C. Pick a lens and time your shot to catch a streak of light with both ends in the frame.",
         "Can you catch an entire ISS trail in one shot?"),
@@ -60,9 +66,9 @@ def href(key):
 
 SHELF_SIZE = 6
 COLLECTIONS = {
-    "Take a guess": ("confluence", "camping", "lake", "broadband"),
+    "Take a guess": ("eclipse", "confluence", "camping", "lake", "broadband"),
     "Make something": ("exposure", "spring", "sunlight", "names"),
-    "Investigate": ("postmark", "drill", "exchanges", "votes"),
+    "Investigate": ("midnight", "postmark", "drill", "exchanges", "votes"),
 }
 
 
@@ -99,7 +105,7 @@ def related(topic):
 
 
 def publish(root, write, collections):
-    intro = ("Photograph a space station pass, trace Canadian streams, sort historic mail or turn spring observations into music. "
+    intro = ("Fix a marine forecast clock, find an eclipse in five charts, photograph a space station pass or sort historic mail. "
              "Each experiment takes you back to the records behind it.")
     filters = ''.join(f'<button type="button" data-picks="{" ".join(keys)}" aria-pressed="false">{label}</button>'
                       for label, keys in COLLECTIONS.items())

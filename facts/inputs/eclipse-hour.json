@@ -1,0 +1,163 @@
+{
+  "publisher": "Independent Electricity System Operator",
+  "sources": [
+    "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml",
+    "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024.csv",
+    "https://www.ieso.ca/en/Sector-Participants/IESO-News/2024/04/Managing-the-Electricity-Grid-During-the-Solar-Eclipse"
+  ],
+  "hashes": [
+    "16cfd15b7f5b1c01a4d8cb164d138cf7b26a709510af21d579e64f31bef0bd22",
+    "aae5bcedb4c666caf5b98d0ef6603b1b9e355f8407e241d796f6763afce7dee1"
+  ],
+  "units": "MW",
+  "month": "2024-04",
+  "hoursEndingEST": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "mondays": [
+    {
+      "day": 1,
+      "solar": [
+        314,
+        358,
+        405,
+        411,
+        414,
+        383,
+        303,
+        170,
+        55,
+        5
+      ],
+      "demand": [
+        15142,
+        14688,
+        14520,
+        14525,
+        14332,
+        14341,
+        14780,
+        15566,
+        16151,
+        16582
+      ]
+    },
+    {
+      "day": 8,
+      "solar": [
+        253,
+        281,
+        256,
+        310,
+        243,
+        80,
+        231,
+        182,
+        82,
+        9
+      ],
+      "demand": [
+        15386,
+        15293,
+        15143,
+        14981,
+        14986,
+        15930,
+        15219,
+        15366,
+        15454,
+        15946
+      ]
+    },
+    {
+      "day": 15,
+      "solar": [
+        366,
+        420,
+        421,
+        404,
+        350,
+        342,
+        303,
+        190,
+        73,
+        12
+      ],
+      "demand": [
+        14348,
+        14146,
+        14065,
+        13952,
+        13968,
+        14014,
+        14451,
+        14994,
+        15365,
+        15668
+      ]
+    },
+    {
+      "day": 22,
+      "solar": [
+        389,
+        417,
+        428,
+        418,
+        425,
+        419,
+        358,
+        235,
+        98,
+        16
+      ],
+      "demand": [
+        14567,
+        14311,
+        13984,
+        13899,
+        13554,
+        13701,
+        14106,
+        14708,
+        14890,
+        15327
+      ]
+    },
+    {
+      "day": 29,
+      "solar": [
+        214,
+        324,
+        341,
+        313,
+        319,
+        255,
+        183,
+        137,
+        64,
+        12
+      ],
+      "demand": [
+        15487,
+        15207,
+        14875,
+        14969,
+        14830,
+        14752,
+        15234,
+        16031,
+        16166,
+        16253
+      ]
+    }
+  ]
+}

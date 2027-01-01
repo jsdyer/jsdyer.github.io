@@ -541,6 +541,17 @@
       },
       {
         "tool": "postmarkplaces",
+        "example": "archive/",
+        "selection": "#mode=offices&q=Saskatoon&province=SK&category=title",
+        "label": "Which side of the river used the Saskatoon name?",
+        "help": "Compare the opening dates on the two Saskatoon records. See which one became Nutana, then try matching two real postmarks to the riverbanks.",
+        "field_note": {
+          "slug": "saskatoon-postmarks-1902",
+          "label": "Did these two postmarks come from the same riverbank?"
+        }
+      },
+      {
+        "tool": "postmarkplaces",
         "record": "names/langley-prairie",
         "label": "Which office used the Langley Prairie postmark?",
         "help": "Compare the name on the envelope with the cancellation date. On May 16, 1911, one office became Murrayville and another took the Langley Prairie name.",

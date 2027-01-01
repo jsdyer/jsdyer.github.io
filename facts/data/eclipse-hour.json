@@ -1,0 +1,185 @@
+[
+  {
+    "id": "eclipse-hour-monday",
+    "topic": "Ontario’s eclipse hour",
+    "title": "Which April 2024 Monday saw Ontario’s grid solar output rise from Hour 15 to Hour 16?",
+    "browseQuestion": true,
+    "fact": "On eclipse Monday, Ontario’s grid solar output rose 151 MW from Hour 15 to 16. It fell over the same interval on all four other Mondays that April.",
+    "method": "For each Monday subtract the Hour 15 reading from Hour 16. The five days can differ in cloud cover as well as sunlight.",
+    "question": "Which April 2024 Monday saw Ontario’s grid solar output rise from Hour 15 to Hour 16?",
+    "answer": "April 8",
+    "options": [
+      "April 8",
+      "April 1",
+      "April 22",
+      "April 29"
+    ],
+    "evidence": [
+      {
+        "label": "April 1",
+        "value": "-80 MW"
+      },
+      {
+        "label": "April 8",
+        "value": "+151 MW"
+      },
+      {
+        "label": "April 15",
+        "value": "-39 MW"
+      },
+      {
+        "label": "April 22",
+        "value": "-61 MW"
+      },
+      {
+        "label": "April 29",
+        "value": "-72 MW"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/new-charts/eclipse/?view=mondays",
+    "source": "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml",
+    "publisher": "Independent Electricity System Operator",
+    "snapshot": "April 2024 · IESO hourly reports checked January 1, 2027. Hours use fixed EST. Grid solar excludes distribution-connected panels.",
+    "input": "/facts/inputs/eclipse-hour.json"
+  },
+  {
+    "id": "eclipse-hour-clock",
+    "topic": "Ontario’s eclipse hour",
+    "title": "Which IESO hour includes 3:20 p.m. in Niagara Falls on April 8, 2024?",
+    "browseQuestion": true,
+    "fact": "The April 2024 eclipse reached Niagara Falls around 3:20 p.m. EDT. Ontario’s grid operator puts that moment in Hour 15.",
+    "method": "The reports use hour-ending standard time. Subtract one hour from the daylight clock. At 2:20 p.m. EST, the reporting hour ends at 3 p.m. EST.",
+    "question": "Which IESO hour includes 3:20 p.m. in Niagara Falls on April 8, 2024?",
+    "answer": "Hour 15",
+    "options": [
+      "Hour 15",
+      "Hour 14",
+      "Hour 16",
+      "Hour 17"
+    ],
+    "evidence": [
+      {
+        "label": "Local daylight time",
+        "value": "15:20 EDT"
+      },
+      {
+        "label": "Report clock",
+        "value": "14:20 EST"
+      },
+      {
+        "label": "End of Hour 15",
+        "value": "16:00 EDT"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/new-charts/eclipse/?view=solar",
+    "source": "https://www.ieso.ca/en/Sector-Participants/IESO-News/2024/04/Managing-the-Electricity-Grid-During-the-Solar-Eclipse",
+    "publisher": "Independent Electricity System Operator",
+    "snapshot": "April 2024 · IESO hourly reports checked January 1, 2027. Hours use fixed EST. Grid solar excludes distribution-connected panels.",
+    "input": "/facts/inputs/eclipse-hour.json"
+  },
+  {
+    "id": "eclipse-hour-dip",
+    "topic": "Ontario’s eclipse hour",
+    "title": "How far did Ontario’s grid solar output fall from Hour 14 to Hour 15 on eclipse day?",
+    "browseQuestion": true,
+    "fact": "Ontario’s hourly grid solar output dropped from 243 MW to 80 MW on April 8, 2024, then recovered to 231 MW.",
+    "method": "Subtract the two hourly means. This comparison smooths out the deepest part of the eclipse.",
+    "question": "How far did Ontario’s grid solar output fall from Hour 14 to Hour 15 on eclipse day?",
+    "answer": "163 MW",
+    "options": [
+      "163 MW",
+      "80 MW",
+      "151 MW",
+      "944 MW"
+    ],
+    "evidence": [
+      {
+        "label": "Hour 14",
+        "value": "243 MW"
+      },
+      {
+        "label": "Hour 15",
+        "value": "80 MW"
+      },
+      {
+        "label": "Hour 16",
+        "value": "231 MW"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/new-charts/eclipse/?view=solar",
+    "source": "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml",
+    "publisher": "Independent Electricity System Operator",
+    "snapshot": "April 2024 · IESO hourly reports checked January 1, 2027. Hours use fixed EST. Grid solar excludes distribution-connected panels.",
+    "input": "/facts/inputs/eclipse-hour.json"
+  },
+  {
+    "id": "eclipse-hour-demand",
+    "topic": "Ontario’s eclipse hour",
+    "title": "How much did Ontario demand rise from Hour 14 to 15 on April 8, 2024?",
+    "browseQuestion": true,
+    "fact": "Ontario demand rose 944 MW in the hour containing the eclipse. The following hour it fell 711 MW.",
+    "method": "Read Ontario Demand in the IESO file. These are changes between hourly readings. Local solar production and changes in consumption can both affect demand on the grid.",
+    "question": "How much did Ontario demand rise from Hour 14 to 15 on April 8, 2024?",
+    "answer": "944 MW",
+    "options": [
+      "944 MW",
+      "711 MW",
+      "151 MW",
+      "163 MW"
+    ],
+    "evidence": [
+      {
+        "label": "Hour 14",
+        "value": "14,986 MW"
+      },
+      {
+        "label": "Hour 15",
+        "value": "15,930 MW"
+      },
+      {
+        "label": "Hour 16",
+        "value": "15,219 MW"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/new-charts/eclipse/?view=demand",
+    "source": "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024.csv",
+    "publisher": "Independent Electricity System Operator",
+    "snapshot": "April 2024 · IESO hourly reports checked January 1, 2027. Hours use fixed EST. Grid solar excludes distribution-connected panels.",
+    "input": "/facts/inputs/eclipse-hour.json"
+  },
+  {
+    "id": "eclipse-hour-return",
+    "topic": "Ontario’s eclipse hour",
+    "title": "How close was grid solar output in Hour 16 to its Hour 14 level on eclipse day?",
+    "browseQuestion": true,
+    "fact": "By Hour 16 on April 8, Ontario’s grid solar output was within 12 MW of the reading two hours earlier.",
+    "method": "Compare 231 MW with 243 MW. The result measures the gap between two hourly readings, with no estimate of how much power a day without an eclipse would have produced.",
+    "question": "How close was grid solar output in Hour 16 to its Hour 14 level on eclipse day?",
+    "answer": "12 MW lower",
+    "options": [
+      "12 MW lower",
+      "12 MW higher",
+      "151 MW lower",
+      "163 MW lower"
+    ],
+    "evidence": [
+      {
+        "label": "Hour 14",
+        "value": "243 MW"
+      },
+      {
+        "label": "Hour 15",
+        "value": "80 MW"
+      },
+      {
+        "label": "Hour 16",
+        "value": "231 MW"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/new-charts/eclipse/?view=solar",
+    "source": "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml",
+    "publisher": "Independent Electricity System Operator",
+    "snapshot": "April 2024 · IESO hourly reports checked January 1, 2027. Hours use fixed EST. Grid solar excludes distribution-connected panels.",
+    "input": "/facts/inputs/eclipse-hour.json"
+  }
+]

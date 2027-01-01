@@ -1,5 +1,113 @@
 [
   {
+    "slug": "pinball-two-countries",
+    "title": "Can the same pinball machine count in two countries?",
+    "answer": [
+      "Yes. Imagine a collector registers a pinball machine in Seattle. The next owner registers it in Vancouver, B.C. The same serial number now counts in both the U.S. and Canadian totals.",
+      "The Internet Pinball Serial Number Database (IPSND) confirmed how to follow a machine through its records. In this example, the game’s serial number listing shows a Canadian flag because Vancouver was the latest registration. Expand the listing to find the earlier U.S. entry. The map shows both stops.",
+      "Now imagine a truck carrying ten machines across the border. If owners register all ten on both sides, the two countries together tally twenty registrations for ten machines. Adding the country totals can’t tell you how many machines survive or where you can play them today."
+    ],
+    "sources": [
+      [
+        "IPSND serial registrations by country",
+        "https://ipsnd.net/stats.aspx?id=10"
+      ],
+      [
+        "IPSND frequently asked questions about registering a machine again",
+        "https://ipsnd.net/Faq.aspx"
+      ]
+    ],
+    "tools": [
+      "arcadechronicle"
+    ],
+    "group": "How statistics work",
+    "aliases": [
+      "Pinball Years",
+      "double counting",
+      "pinball census"
+    ],
+    "reviewed": "January 1, 2027",
+    "explore": [
+      [
+        "Follow one machine from Seattle to Vancouver in Pinball Years",
+        "/arcadechronicle/pinballyears/#ipsnd"
+      ]
+    ]
+  },
+  {
+    "slug": "yorkson-creek-coho",
+    "title": "Does a blank salmon count mean nobody looked?",
+    "answer": [
+      "Sometimes. At Yorkson Creek in B.C., the coho estimates are blank for both 1994 and 1997. Surveyors looked in 1994 and saw no adults. In 1997 they didn’t check for adult coho.",
+      "The clue is one column over. In the Salmon Lines table for “Unspecified returns”, read the “Adult presence” column. Fisheries and Oceans Canada recorded “None observed” in 1994 and “Not inspected” in 1997. A survey can miss fish, so even the first entry leaves the number that returned unknown.",
+      "Look back one year. The 1993 estimate was 30 fish. Put a zero in the 1994 blank and you get a two-year average of 15. That calculation assumes you know how many fish returned in 1994. Leave the gap visible and you can see where the estimates stop."
+    ],
+    "sources": [
+      [
+        "Fisheries and Oceans Canada’s salmon estimates and data dictionary",
+        "https://open.canada.ca/data/en/dataset/c48669a3-045b-400d-b730-48aafe8c5ee6"
+      ]
+    ],
+    "tools": [
+      "salmonlines"
+    ],
+    "group": "Nature and local history",
+    "aliases": [
+      "missing values",
+      "zero fish",
+      "DFO NuSEDS",
+      "salmon escapement"
+    ],
+    "reviewed": "January 1, 2027",
+    "explore": [
+      [
+        "Inspect the 1994 survey in Salmon Lines",
+        "/salmonlines/series/47959-26/?year=1994#survey-strips"
+      ],
+      [
+        "Compare the same creek in 1997",
+        "/salmonlines/series/47959-26/?year=1997#survey-strips"
+      ]
+    ]
+  },
+  {
+    "slug": "mobi-second-unlock",
+    "title": "Can two 20-minute e-bike rides cost more than one 40-minute ride?",
+    "answer": [
+      "Yes. On Vancouver’s Mobi Pay Per Ride plan, one 40-minute e-bike ride costs $17.60 before tax. If you dock halfway and start a second ride right away, the same 40 minutes cost $19.60.",
+      "The minutes cost $15.60 either way at 39 cents each. Each unlock adds $2. Wait for confirmation that the first ride has ended before you start the next one.",
+      "Already have a Monthly Pass? The unlock fee disappears. At 29 cents per minute, the e-bike charges come to $11.60 either way, before tax and excluding the pass itself.",
+      "Switch to a classic bike in Dock Diary and try the same two trips with that pass. The first 30 minutes of each classic ride are included. Docking halfway now saves you the $2.90 you would have paid for the last ten minutes."
+    ],
+    "sources": [
+      [
+        "Mobi by Rogers rates for e-bikes and classic bikes",
+        "https://www.mobibikes.ca/en/offers-subscription"
+      ],
+      [
+        "Mobi rental and return terms",
+        "https://www.mobibikes.ca/en/terms-and-conditions"
+      ]
+    ],
+    "tools": [
+      "dockdiary"
+    ],
+    "group": "Maps and movement",
+    "aliases": [
+      "Vancouver bike share",
+      "Mobi fares",
+      "ebike unlock fee",
+      "docking halfway"
+    ],
+    "reviewed": "January 1, 2027",
+    "explore": [
+      [
+        "Change the bike or the minutes in Dock Diary",
+        "/dockdiary/#mobi-fares"
+      ]
+    ]
+  },
+  {
     "slug": "buy-canadian-citizenship",
     "title": "Can I buy Canadian citizenship?",
     "answer": [

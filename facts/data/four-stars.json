@@ -1,0 +1,222 @@
+[
+  {
+    "id": "four-stars-sodium",
+    "topic": "Four model stars",
+    "title": "Two stars at 4,000 K. Which is the giant?",
+    "fact": "Between two sodium dips, the model red giant recovers to 87.1% of its local peak. The red dwarf at the same temperature reaches just 44.2% of its own.",
+    "question": "Between the sodium dips at 589.345 nm, which 4,000 K model clears 80% of its own local peak?",
+    "browseQuestion": true,
+    "answer": "Only the giant",
+    "options": [
+      "Only the dwarf",
+      "Only the giant",
+      "Both stars",
+      "Neither star"
+    ],
+    "method": "Read between the two dark lines. Each curve uses its highest sample from 588 to 590.5 nm as 100%. The dwarf’s surface gravity is 1,000 times the giant’s in these models. Its broader sodium lines overlap more.",
+    "publisher": "ChromaStar by Dr. Ian Short, Saint Mary’s University",
+    "source": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+    "record": "https://coolcode.ca/sciencearcade/four-stars/#view=sodium&nm=589.345",
+    "input": "https://coolcode.ca/facts/inputs/four-stars-2027-01-01.json",
+    "snapshot": "2027-01-01 · Synthetic spectra at solar composition and one solar mass",
+    "evidence": [
+      {
+        "label": "Red giant · 589.345 nm",
+        "value": "87.1%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=sodium&nm=589.345"
+      },
+      {
+        "label": "Red dwarf · 589.345 nm",
+        "value": "44.2%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=sodium&nm=589.345"
+      }
+    ]
+  },
+  {
+    "id": "four-stars-hydrogen",
+    "topic": "Four model stars",
+    "title": "The two red stars trade places",
+    "fact": "The model red giant leads between the sodium lines. At the red hydrogen line centre the dwarf leads with 78.0% of its local peak against the giant’s 63.8%.",
+    "question": "Which of the four model stars stays closest to its own local peak at the hydrogen line centre, 656.282 nm?",
+    "browseQuestion": true,
+    "answer": "Red dwarf",
+    "options": [
+      "Red dwarf",
+      "Red giant",
+      "Sun-like",
+      "Vega-like"
+    ],
+    "method": "Compare the four percentages at 656.282 nm. Each star gets its own 100% mark from its highest sample between 654.5 and 658 nm. Switch to the sodium pair to see the two cool stars change order.",
+    "publisher": "ChromaStar by Dr. Ian Short, Saint Mary’s University",
+    "source": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+    "record": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282",
+    "input": "https://coolcode.ca/facts/inputs/four-stars-2027-01-01.json",
+    "snapshot": "2027-01-01 · Synthetic spectra at solar composition and one solar mass",
+    "evidence": [
+      {
+        "label": "Red dwarf · hydrogen",
+        "value": "78.0%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Red giant · hydrogen",
+        "value": "63.8%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Sun-like · hydrogen",
+        "value": "43.8%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Vega-like · hydrogen",
+        "value": "43.8%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Between the sodium lines",
+        "value": "Compare the two cool stars",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=sodium&nm=589.345"
+      }
+    ]
+  },
+  {
+    "id": "four-stars-tie",
+    "topic": "Four model stars",
+    "title": "Two stars tied to one decimal place",
+    "fact": "The Sun-like and Vega-like models both read 43.8% at the hydrogen line centre. Just 0.282 nm away, the readings split to 88.9% and 79.5%.",
+    "question": "Two curves appear tied at 656.282 nm. Which model reaches 88.9% of its local peak at 656.000 nm?",
+    "browseQuestion": true,
+    "answer": "Sun-like",
+    "options": [
+      "Red dwarf",
+      "Red giant",
+      "Sun-like",
+      "Vega-like"
+    ],
+    "method": "The cursor rounds to one decimal place. The figures below keep three decimals at the line centre. Move to 656.000 nm to see the gap widen. Each percentage uses that star’s peak in the hydrogen window.",
+    "publisher": "ChromaStar by Dr. Ian Short, Saint Mary’s University",
+    "source": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+    "record": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.000",
+    "input": "https://coolcode.ca/facts/inputs/four-stars-2027-01-01.json",
+    "snapshot": "2027-01-01 · Synthetic spectra at solar composition and one solar mass",
+    "evidence": [
+      {
+        "label": "Sun-like · 656.282 nm",
+        "value": "43.831%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Vega-like · 656.282 nm",
+        "value": "43.775%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.282"
+      },
+      {
+        "label": "Sun-like · 656.000 nm",
+        "value": "88.9%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.000"
+      },
+      {
+        "label": "Vega-like · 656.000 nm",
+        "value": "79.5%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=hydrogen&nm=656.000"
+      }
+    ]
+  },
+  {
+    "id": "four-stars-colour",
+    "topic": "Four model stars",
+    "title": "What changes when you turn up the heat?",
+    "fact": "For two model stars with the same surface gravity, red light at 700 nm beats violet at 400 nm in the 4,000 K star. Violet wins in the 5,800 K star.",
+    "question": "Compare red (700 nm) with violet (400 nm). Which gives the higher reading at 4,000 K and then at 5,800 K?",
+    "browseQuestion": true,
+    "answer": "Red then violet",
+    "options": [
+      "Both red",
+      "Both violet",
+      "Violet then red",
+      "Red then violet"
+    ],
+    "method": "Choose Visible light. Compare 400 nm and 700 nm within each star’s curve. The dwarf and the Sun-like model have the same surface gravity and composition. This test compares two wavelengths only.",
+    "publisher": "ChromaStar by Dr. Ian Short, Saint Mary’s University",
+    "source": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+    "record": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=400.0",
+    "input": "https://coolcode.ca/facts/inputs/four-stars-2027-01-01.json",
+    "snapshot": "2027-01-01 · Synthetic spectra at solar composition and one solar mass",
+    "evidence": [
+      {
+        "label": "Red dwarf · 400 nm",
+        "value": "42.1%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=400.0"
+      },
+      {
+        "label": "Red dwarf · 700 nm",
+        "value": "100.0%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Sun-like · 400 nm",
+        "value": "96.9%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=400.0"
+      },
+      {
+        "label": "Sun-like · 700 nm",
+        "value": "64.6%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      }
+    ]
+  },
+  {
+    "id": "four-stars-red",
+    "topic": "Four model stars",
+    "title": "Can the lowest curve give off the most red light?",
+    "fact": "At 700 nm the Vega-like model ranks last on the relative scale. Its surface emits about 23 times as much light per cm² there as the red dwarf’s.",
+    "question": "Which of the four model stars emits the most red light per square centimetre at 700 nm?",
+    "browseQuestion": true,
+    "answer": "Vega-like",
+    "options": [
+      "Red dwarf",
+      "Red giant",
+      "Sun-like",
+      "Vega-like"
+    ],
+    "method": "Each star’s 100% mark is its own highest sample from 380 to 750 nm. Use the CSV to compare equal areas. Interpolate between the samples on either side of 700 nm in the last two numeric columns. The surface fluxes below are in millions of erg per second per square centimetre per nm.",
+    "publisher": "ChromaStar by Dr. Ian Short, Saint Mary’s University",
+    "source": "https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html",
+    "record": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0",
+    "input": "https://coolcode.ca/facts/inputs/four-stars-2027-01-01.json",
+    "snapshot": "2027-01-01 · Synthetic spectra at solar composition and one solar mass",
+    "evidence": [
+      {
+        "label": "Vega-like · chart",
+        "value": "25.5%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Red dwarf · chart",
+        "value": "100.0%",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Red dwarf · surface flux",
+        "value": "12.64",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Red giant · surface flux",
+        "value": "12.98",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Sun-like · surface flux",
+        "value": "65.56",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      },
+      {
+        "label": "Vega-like · surface flux",
+        "value": "291.31",
+        "url": "https://coolcode.ca/sciencearcade/four-stars/#view=visible&nm=700.0"
+      }
+    ]
+  }
+]

@@ -166,7 +166,7 @@ To feature subjects on the facts index, edit `SPOTLIGHT` in `scripts/fact_pages.
 
 ## The Curiosity Cabinet
 
-The public index at `/facts/try/` leads to twelve short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
+The public index at `/facts/try/` leads to fourteen short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
 
 The name print leaves years without comparable counts blank, including suppressed and conflicting records. The slider can inspect every year. Previous and next count skip gaps. Nova Scotia publishes annual top 20 lists by sex, so the print gives the number of appearances and the latest listed count. When refreshing this source, check that the top 20 rule still applies and verify the Jeffrey example in `tests/curiosity_browser.py`.
 
@@ -176,6 +176,8 @@ Edit titles, introductions, topic connections and tool routes in `scripts/curios
 
 | Exhibit | What to try | How to interpret the result |
 | --- | --- | --- |
+| [The night December had 32 days](https://coolcode.ca/facts/try/midnight/) | Convert two marine forecasts and test a leap year. | Distinguish archived time fields from February practice cases. |
+| [Five Mondays, one eclipse](https://coolcode.ca/facts/try/eclipse/) | Spot April 8 with the dates hidden. | Compare the next hour with the other Mondays and change the series to demand. |
 | [Frame the space station](https://coolcode.ca/facts/try/exposure/) | Shoot for a trail filling 80% of the height with both ends visible. | Nightfinder models one December 2026 pass over Langley. The background stars are illustrative. |
 | [The postmark that moved overnight](https://coolcode.ca/facts/try/postmark/) | Match the Langley Prairie postmark across May 15 and 16, 1911. | The envelopes illustrate dated office histories. They are reconstructions. |
 | [Will these two streams meet?](https://coolcode.ca/facts/try/confluence/) | Trace Yorkson Creek and Salmon River on their way to the Fraser. | The eight rounds use mapped shared reaches or distinct known outlets. |
@@ -246,3 +248,17 @@ The December 9 collection adds four worked demonstrations and four historical co
 [Counting public records](https://coolcode.ca/facts/public-snapshots/), [Roads, signals and crossings](https://coolcode.ca/facts/travel-records/) and [Nunavut food prices](https://coolcode.ca/facts/nunavut-basket/) use dated editions. Each evidence panel links its pinned tool input. Keep Alberta inspection overlap at province level, retain differences in published and summed figures and never use the historical light descriptions for navigation.
 
 [Five comparisons](https://coolcode.ca/facts/five-comparisons/) uses rain observations, stellar spectra, Canada Day temperatures and two fictional exercises. Run `python3 tests/test_december_fact_sets.py` for the answer checks. To check the pinned data and examples against the linked Git revisions, add `--workspace ..` with sibling checkouts of rainbarrel, plaskettplates, decadebox, hardwarebench, moneyplayground, carecompass, licencestreets, servicepromise, roadpulse, borderpulse, lightkeeper, broadbandatlas and priceatlas. The Margaretsville comparison checks the documented 1.5 km example. Its full road geometry remains in Broadband Atlas. Nunavut evidence links go directly to the original workbooks. Copyright © Government of Nunavut. [Reproduction terms](https://www.gov.nu.ca/en/copyright) apply.
+
+## Four model stars
+
+[Four model stars](https://coolcode.ca/facts/four-stars/) uses the January 1, 2027 [Science Arcade spectra](https://coolcode.ca/sciencearcade/four-stars/) generated with [ChromaStar](https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html) by Dr. Ian Short, Saint Mary’s University. The four models use solar composition and one solar mass. The small input file keeps each window’s peak sample and the original pairs bracketing the chosen wavelengths. Convert both logged columns back to physical units before interpolating. The 700 nm question compares surface flux per unit wavelength before each curve gets its own scale.
+
+Run `python3 facts/miners/four-stars.py --check` and `python3 tests/test_four_stars_facts.py` offline. Add `--checkout ../sciencearcade` to the miner command to check both pinned modules and reconstruct the extract with Node. For another edition, review the model settings, cursor links and quiz choices, revise the date, revision and hashes in the miner and regenerate with the checkout option and no `--check`. Verify the displayed percentages and exported CSV, keep the earlier input available, then publish through the normal catalogue build.
+
+## New Year clocks and electricity curves
+
+Reproduce all ten clock and electricity cards offline with `python3 facts/miners/clock_and_eclipse.py --check`. To check the original records, supply `--buoybench ../buoybench --ieso ../ieso` as well. Fetch the Buoy Bench revision specified by `REV` and save the two IESO downloads at the first two URLs in `facts/inputs/eclipse-hour.json` as `hourly.xml` and `demand.csv`. Omit `--check` only when deliberately refreshing the saved edition. Review hash changes, field names, hour labels and both games before committing. Compare all 50 overlapping hours to the 120-row Data Drawer file at `web/new-charts/eclipse/april.csv`.
+
+The homepage quiz in `scripts/preview_shelves.py` and both games read the same extracts as the facts. The electricity plots use Ontario demand and grid-connected solar. The comparison cannot isolate lost generation on local distribution systems. The clock activity uses the offset in each saved file. February exercises use simulated local times.
+
+Regenerate social images with `python3 scripts/render_story_previews.py` and check the catalogue, unit tests, built sitemap and browser checks described in the repository guide. Push to main for the Pages release and confirm the live exhibits, archived XML links, Field Note and Data Drawer routes. The homepage links to each puzzle below the visual selector. No scheduled collector is required for these pinned historical examples.

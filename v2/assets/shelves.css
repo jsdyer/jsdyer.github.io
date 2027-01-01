@@ -64,3 +64,26 @@
 .drawer-note {min-width:0}
 .drawer-note .drawer-more {margin:1rem 0 1.8rem}
 @media(max-width:760px){.drawer-pair{grid-template-columns:minmax(0,1fr)}}
+
+.quick-puzzles {display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .85rem;margin-top:1rem;font-size:.91rem}
+.quick-puzzles span {color:var(--muted)}
+.quick-puzzles a {font-weight:650}
+.quick-puzzles+.new-exhibits {margin-top:.45rem}
+.solar-guess {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem 2rem;align-items:center;margin:1rem 0 1.5rem;background:#111d3d;color:#fff7e8;border-radius:.9rem;padding:clamp(.9rem,2.5vw,1.8rem)}
+.solar-guess h3 {font:600 clamp(1.45rem,2.8vw,2rem)/1.12 Georgia,serif;color:inherit;margin:.45rem 0}
+.solar-guess p {line-height:1.5;margin:.55rem 0}
+.solar-guess small {color:#ffcb61;font-weight:650}
+.solar-guess summary {cursor:pointer;width:fit-content;color:#ffda87;font-weight:700;padding:.55rem 0}
+.solar-guess .solar-links {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.45rem}
+.solar-guess a,.solar-guess a:visited {color:#8fe6e1;font-weight:600}
+.solar-guess :focus-visible {outline:3px solid #ffda87;outline-offset:3px}
+.solar-guess figure {margin:0;text-align:center}
+.solar-guess svg {max-width:440px;width:100%;height:auto;display:block;margin:auto}
+.solar-guess figcaption {font-size:.85rem;color:#dee0f3}
+@media (max-width:750px) {
+ .solar-guess {grid-template-columns:minmax(0,1fr);gap:.35rem}
+ .solar-guess>div {display:contents}
+ .solar-guess figure {grid-row:4}
+ .solar-guess h3,.solar-guess p {margin:.2rem 0}
+ .solar-guess .solar-links {margin-top:0}
+}

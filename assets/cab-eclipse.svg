@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="176" viewBox="0 0 480 176" fill="none">
+ <defs>
+  <radialGradient id="halo"><stop offset=".28" stop-color="#fffad6"/><stop offset=".36" stop-color="#ffc271"/><stop offset=".48" stop-color="#aa5d4e"/><stop offset="1" stop-color="#172141" stop-opacity="0"/></radialGradient>
+  <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#293870"/><stop offset="1" stop-color="#102246"/></linearGradient>
+  <clipPath id="sun"><circle r="18"/></clipPath>
+  <g id="phase"><circle r="18" fill="#ffc064"/><circle cx="14" cy="3" r="18" fill="#111d3d" clip-path="url(#sun)"/></g>
+  <g id="row" stroke="#7287b5" stroke-width="1.15">
+   <path d="M0 0H138L160 48H-23Z" fill="url(#panel)"/>
+   <path d="M34 0L23 48M69 0V48M104 0l11 48M-7 15h152M-14 30h166"/>
+  </g>
+ </defs>
+ <rect width="480" height="176" fill="#111d3d"/>
+ <circle cx="240" cy="63" r="113" fill="url(#halo)"/>
+ <path d="M-24 100Q240 -46 504 100" stroke="#ffdfab" stroke-dasharray="2 6" opacity=".65"/>
+ <g fill="#fffcde"><circle cx="52" cy="83" r="18" fill="#ffc064"/><circle cx="428" cy="83" r="18" fill="#ffc064"/>
+ <path d="M80 16h2v2h-2zm30 73h2v2h-2zm190 -60h2v2h-2zm91 68h2v2h-2zm-16 -74h2v2h-2zM20 51h2v2h-2zM315 85h2v2h-2zM99 22h2v2h-2z"/>
+ </g>
+ <use href="#phase" transform="translate(131 55)"/>
+ <use href="#phase" transform="translate(349 55) scale(-1 1)"/>
+ <circle cx="240" cy="52" r="34" fill="#111830" stroke="#fff9dd" stroke-width="3"/>
+ <path d="M264 22l4 8 15 3 -13 2 -6 11 -2 -9 -13 -3 12 -3" fill="#fff"/>
+ <path d="M0 121h480v55H0z" fill="#18213d"/>
+ <g transform="translate(11 127)"><use href="#row"/><use href="#row" x="160"/><use href="#row" x="320"/></g>
+ <path d="M0 112L40 108 80 103 120 96 160 90 200 96 240 117 280 92 320 90 360 99 400 104 440 108 480 113" stroke="#ffce6c" stroke-width="2.75" stroke-linejoin="round"/>
+ <circle cx="240" cy="117" r="4" fill="#fff8d5"/>
+</svg>

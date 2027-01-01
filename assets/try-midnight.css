@@ -1,0 +1,31 @@
+#coast-clock { --gold:#ffda84; --mint:#82f0d5; background:#12243b; color:#fff7e9; border-radius:16px; overflow:hidden }
+.cc-board { display:grid; grid-template-columns:1.15fr 1fr }
+.cc-panel,.cc-log>div { padding:clamp(.9rem,2.5vw,2rem) }
+.cc-places,.cc-knob,.cc-label,.cc-practice { display:flex; align-items:center; gap:.65rem; justify-content:space-between }
+#coast-clock button { font-weight:650; background:#1e3953; color:inherit; border:1px solid #66819a; padding:.5rem .9rem; cursor:pointer; min-height:44px; border-radius:8px; line-height:1.2 }
+.cc-places button { flex:1; align-self:stretch }
+#coast-clock :is(button:hover,button[aria-pressed=true],#cc-next) { color:#12243b; background:var(--gold); border-color:var(--gold) }
+#coast-clock :focus-visible { outline:3px solid #fff; outline-offset:3px }
+#coast-clock button:disabled { opacity:.45; cursor:default }
+#coast-clock .cc-local { margin:1rem 0 .75rem; line-height:1.45 }
+.cc-screen { border-radius:10px; background:#08162a; border:1px solid #436180; padding:.6rem 1rem; color:var(--gold); display:flex; align-items:baseline; gap:.25rem .85rem; flex-wrap:wrap; font:600 1rem/1.25 var(--mono) }
+.cc-screen strong { font:600 clamp(2.25rem,5.5vw,3.9rem)/1.13 var(--mono); letter-spacing:-.045em }
+#cc-date { width:100%; font-size:1.1rem }
+.cc-label { margin:.9rem 0 .35rem }
+#cc-delta { font:600 .95rem var(--mono) }
+#coast-clock .cc-knob button { font-size:1.4rem; min-width:44px; padding:.25rem }
+#cc-dial { width:100%; flex:1; min-width:0; accent-color:var(--gold); cursor:pointer; height:38px }
+#cc-result { margin:.6rem 0 0; line-height:1.45 }
+#cc-next { margin-top:.7rem }
+.cc-solved :is(.cc-screen,#cc-result) { color:var(--mint); border-color:var(--mint) }
+.cc-log { background:#1e354f }
+.cc-log img { display:block; width:100%; height:auto }
+.cc-log h2 { font:600 1.45rem/1.2 Georgia,serif; color:inherit; margin:0 }
+.cc-log code { display:block; font:600 clamp(1.4rem,3vw,1.8rem)/1.4 var(--mono); letter-spacing:.09em; margin:.3rem 0; color:var(--gold); background:none }
+.cc-log p { line-height:1.45; margin:.5rem 0 }
+.cc-log a { color:var(--mint) }
+.cc-practice { justify-content:flex-start; padding:1rem clamp(.9rem,2.5vw,2rem); border-top:1px solid #426080; flex-wrap:wrap }
+.cc-practice small { color:#c8deee }
+.cc-notes { margin:1.25rem 0; overflow-wrap:anywhere }
+.cc-notes summary { cursor:pointer; font-weight:650 }
+@media(max-width:780px) { .cc-board {grid-template-columns:1fr} .cc-log img {display:none} .cc-places button {font-size:.95rem} .cc-practice b {width:100%} }

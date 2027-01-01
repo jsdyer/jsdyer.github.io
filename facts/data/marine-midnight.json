@@ -1,0 +1,177 @@
+[
+  {
+    "id": "marine-midnight-date",
+    "topic": "December 32 at sea",
+    "title": "Which date appeared in a Halifax Harbour forecast’s UTC field?",
+    "browseQuestion": true,
+    "fact": "A Halifax Harbour marine forecast said December 32, 2026. Its local issue time converts to midnight UTC on January 1, 2027.",
+    "method": "Read the regular forecast’s issue fields together. The file gives a valid local date and an explicit offset. Adding four hours to 8 p.m. crosses both a month and a year.",
+    "question": "Which date appeared in a Halifax Harbour forecast’s UTC field?",
+    "answer": "December 32",
+    "options": [
+      "December 32",
+      "January 0",
+      "November 31",
+      "February 30"
+    ],
+    "evidence": [
+      {
+        "label": "UTC field",
+        "value": "202612320000",
+        "url": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt"
+      },
+      {
+        "label": "Local field",
+        "value": "Dec 31, 2026 · 20:00 at UTC−4"
+      },
+      {
+        "label": "Converted",
+        "value": "Jan 1, 2027 · 00:00 UTC"
+      }
+    ],
+    "record": "https://coolcode.ca/buoybench/#month-end",
+    "source": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "Buoy Bench archive at 2027-01-01T08:48:12Z. This sample covers the monitored marine areas only. The original files are unchanged.",
+    "input": "/facts/inputs/marine-midnight.json"
+  },
+  {
+    "id": "marine-midnight-georgia",
+    "topic": "December 32 at sea",
+    "title": "What time did the Strait of Georgia’s 9:30 p.m. issue become in UTC?",
+    "browseQuestion": true,
+    "fact": "The Strait of Georgia’s 9:30 p.m. issue on December 31, 2026 converts to 04:30 UTC on January 1 using the file’s own seven-hour offset.",
+    "method": "Subtract the signed offset printed in this file. The time after midnight is correct even though its UTC date says December 32.",
+    "question": "What time did the Strait of Georgia’s 9:30 p.m. issue become in UTC?",
+    "answer": "04:30 the next day",
+    "options": [
+      "04:30 the next day",
+      "02:30 the next day",
+      "05:30 the next day",
+      "14:30 the same day"
+    ],
+    "evidence": [
+      {
+        "label": "Local issue",
+        "value": "2026-12-31 · 21:30"
+      },
+      {
+        "label": "Offset",
+        "value": "UTC−7"
+      },
+      {
+        "label": "UTC field",
+        "value": "202612320430",
+        "url": "https://coolcode.ca/buoybench/data/month-end/2026-12/ce291aad2c748d067805adf065f826075e08cc749cf5d57bdb7791ec2518aaa8.xml.txt"
+      }
+    ],
+    "record": "https://coolcode.ca/buoybench/#month-end",
+    "source": "https://coolcode.ca/buoybench/data/month-end/2026-12/ce291aad2c748d067805adf065f826075e08cc749cf5d57bdb7791ec2518aaa8.xml.txt",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "Buoy Bench archive at 2027-01-01T08:48:12Z. This sample covers the monitored marine areas only. The original files are unchanged.",
+    "input": "/facts/inputs/marine-midnight.json"
+  },
+  {
+    "id": "marine-midnight-gap",
+    "topic": "December 32 at sea",
+    "title": "How far apart were the Halifax and Strait of Georgia issues in real time?",
+    "browseQuestion": true,
+    "fact": "Two December 31 marine forecasts were 90 minutes apart on their local clocks. Their issue times were actually 4½ hours apart.",
+    "method": "Halifax’s local time uses UTC−4 and the Strait of Georgia file uses UTC−7. Subtract the converted times on January 1, 2027.",
+    "question": "How far apart were the Halifax and Strait of Georgia issues in real time?",
+    "answer": "4 hours 30 minutes",
+    "options": [
+      "4 hours 30 minutes",
+      "90 minutes",
+      "3 hours",
+      "7 hours 30 minutes"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax · 20:00",
+        "value": "00:00 UTC",
+        "url": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt"
+      },
+      {
+        "label": "Strait of Georgia · 21:30",
+        "value": "04:30 UTC",
+        "url": "https://coolcode.ca/buoybench/data/month-end/2026-12/ce291aad2c748d067805adf065f826075e08cc749cf5d57bdb7791ec2518aaa8.xml.txt"
+      }
+    ],
+    "record": "https://coolcode.ca/buoybench/#month-end",
+    "source": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "Buoy Bench archive at 2027-01-01T08:48:12Z. This sample covers the monitored marine areas only. The original files are unchanged.",
+    "input": "/facts/inputs/marine-midnight.json"
+  },
+  {
+    "id": "marine-midnight-copies",
+    "topic": "December 32 at sea",
+    "title": "How many different XML files were behind 88 affected download links?",
+    "browseQuestion": true,
+    "fact": "In one December 2026 marine forecast sample, 88 URLs with an impossible date led to 44 distinct XML files.",
+    "method": "Group the saved bytes by SHA-256 digest. Different filenames can carry identical contents. Language versions remain separate when their bytes differ.",
+    "question": "How many different XML files were behind 88 affected download links?",
+    "answer": "44",
+    "options": [
+      "44",
+      "21",
+      "42",
+      "88"
+    ],
+    "evidence": [
+      {
+        "label": "Download URLs",
+        "value": "88"
+      },
+      {
+        "label": "Distinct XML contents",
+        "value": "44"
+      },
+      {
+        "label": "Marine area IDs",
+        "value": "21"
+      }
+    ],
+    "record": "https://coolcode.ca/buoybench/#month-end",
+    "source": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "Buoy Bench archive at 2027-01-01T08:48:12Z. This sample covers the monitored marine areas only. The original files are unchanged.",
+    "input": "/facts/inputs/marine-midnight.json"
+  },
+  {
+    "id": "marine-midnight-areas",
+    "topic": "December 32 at sea",
+    "title": "How many marine areas did the 88 affected links represent?",
+    "browseQuestion": true,
+    "fact": "The December 32 sample covered 21 forecast areas. Counting each URL as a place would have more than quadrupled that total.",
+    "method": "Count each area identifier once across publication times and languages. The archive covered 20 Atlantic areas and the Strait of Georgia. This sample alone gives no national error rate.",
+    "question": "How many marine areas did the 88 affected links represent?",
+    "answer": "21",
+    "options": [
+      "21",
+      "44",
+      "22",
+      "88"
+    ],
+    "evidence": [
+      {
+        "label": "Download URLs",
+        "value": "88"
+      },
+      {
+        "label": "Distinct XML contents",
+        "value": "44"
+      },
+      {
+        "label": "Marine area IDs",
+        "value": "21"
+      }
+    ],
+    "record": "https://coolcode.ca/buoybench/#month-end",
+    "source": "https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "Buoy Bench archive at 2027-01-01T08:48:12Z. This sample covers the monitored marine areas only. The original files are unchanged.",
+    "input": "/facts/inputs/marine-midnight.json"
+  }
+]

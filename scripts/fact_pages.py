@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "marine-midnight": "The local clocks worked. The UTC calendar slipped. Check two coastal forecasts and count how often the same file turned up under different names.",
+    "eclipse-hour": "Can you see the Moon in an electricity report? Compare five Ontario Mondays in April 2024, then follow the drop and recovery in solar power.",
+    "four-stars": "Can a giant and a dwarf have the same temperature? Read the dark lines in four model stars from ChromaStar at Saint Mary’s University in Halifax.",
     "vancouver-web": "Why does a January 2019 web crawl point back to 2017? Follow the dates, find the busiest 12 hours and compare 32 video responses with 8,852 HTML responses.",
     "nova-scotia-ferries": "Compare two Cape Breton crossings, check the unit at Petit Passage and see what changed between a ferry budget and its forecast.",
     "five-comparisons": "Compare a second rain barrel, two stellar spectra, two Canada Day temperatures, a rendering job and a budget with a surprise bill.",
@@ -126,8 +129,11 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("vancouver-web", "five-to-try", "travel-records", "nunavut-basket", "public-snapshots", "data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
+SPOTLIGHT = ("marine-midnight", "four-stars", "eclipse-hour", "vancouver-web", "five-to-try", "travel-records", "nunavut-basket", "public-snapshots", "data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
 TOPIC_STARTERS = {
+    "marine-midnight": "marine-midnight-date",
+    "eclipse-hour": "eclipse-hour-monday",
+    "four-stars": "four-stars-sodium",
     "vancouver-web": "vancouver-april",
     "lightkeepers": "keepers-work",
     "transit-timing": "transit-timing-bridge",
@@ -283,6 +289,16 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "marine-midnight":
+        return ('<p>Data Source: Environment and Climate Change Canada. Contains information licenced under the '
+                '<a href="https://eccc-msc.github.io/open-data/licence/readme_en/">Data Server End-use Licence of ECCC</a>. '
+                'CoolCode independently converted the local times. ECCC does not endorse this project.</p>')
+    if slug == "four-stars":
+        return ('<p>Models generated with <a href="https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html">'
+                'ChromaStar</a> by Dr. Ian Short, Saint Mary’s University. These are synthetic spectra.</p>')
+    if slug == "eclipse-hour":
+        return ('<p>Source: Independent Electricity System Operator (IESO), Ontario. CoolCode compared April 2024 '
+                'hourly generation and Ontario demand. Solar values cover grid-connected plants only.</p>')
     if slug == "five-comparisons":
         return ('<p>Rainfall data from Environment and Climate Change Canada. Contains information licenced under the '
                 '<a href="https://github.com/ECCC-MSC/open-data/blob/master/docs/licence/readme_en.md">Data Server '
@@ -357,7 +373,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    sources = ("nova-scotia-ferries", "five-comparisons", "nunavut-basket", "ballgames", "ip-ranges", "inspections", "offshore",
+    sources = ("marine-midnight", "four-stars", "eclipse-hour", "nova-scotia-ferries", "five-comparisons", "nunavut-basket", "ballgames", "ip-ranges", "inspections", "offshore",
                "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations",
                "recycling", "copy-requests", "gravitational-waves")
     # The same Coast Guard credit covers all three light collections.

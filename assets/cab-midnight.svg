@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="176" viewBox="0 0 480 176" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101b38"/><stop offset=".55" stop-color="#274776"/><stop offset="1" stop-color="#ff9975"/></linearGradient>
+  <linearGradient id="beam"><stop stop-color="#fff1b5" stop-opacity="0"/><stop offset="1" stop-color="#fff1b5" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#267382"/><stop offset="1" stop-color="#0d2642"/></linearGradient>
+  <g id="star" fill="#fff7d8"><path d="M0 -4L.9 -1 4 0 1 1 0 4 -1 1 -4 0 -1 -1Z"/></g>
+  <g id="buoy"><path d="M-5 0L0 -19 5 0M-3 -8h6" stroke="#15203b" stroke-width="2"/><path d="M-9 0H9L6 4H-6Z" fill="#141f39"/><circle cy="-18" r="2" fill="#ff875c"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h480v123H0z"/>
+ <path d="M300 16a14 14 0 1 0 14 20q-19 -1 -14 -20" fill="#ffedbf"/>
+ <use href="#star" x="245" y="48"/><use href="#star" x="433" y="20"/><use href="#star" x="344" y="31"/><use href="#star" x="198" y="20"/><use href="#star" x="25" y="40"/>
+ <path d="M66 16h1m51 -9h1m135 25h1m18 24h1m-62 4h1m171 -43h1m-74 48h1m140 -21h1m-11 17h1m-172 -43h1" stroke="#a9dbee" stroke-width="2" stroke-linecap="round"/>
+ <path fill="url(#beam)" d="M197 31L386 55v5L197 87z"/>
+ <path fill="#374369" d="M0 90l64 11 12 -6 86 16 30 -6 34 9 33 -7 30 6 22 -8 22 1 18 -11 37 21 68 -23 24 3v34H0z"/>
+ <path fill="url(#water)" d="M0 120h480v56H0z"/>
+ <path d="M0 128h86m10 8h114m-191 8h80m133 -13h39m5 5h62m-264 18h103m34 -10h52m83 10h96m-68 10h105m-218 -4h44m-177 6h63" stroke="#58a8b1" opacity=".65" stroke-width="2"/>
+ <path d="M280 121h29m-20 4h28m-24 5h12m-15 8h19m-25 7h8m6 4h13" stroke="#fcce94" stroke-width="2"/>
+ <g fill="#15243d"><path d="M203 111h43l-7 9h-30z"/><path d="M213 103h17v10h-17zm8 -8h4v9h-4z"/><path d="M348 105l30 -5 66 2 36 12v40l-74 -13 -12 -8 -77 -10z"/></g>
+ <path d="M214 106h4m2 0h4" stroke="#ffd991" stroke-width="3"/>
+ <use href="#buoy" x="247" y="153"/>
+ <path fill="#ffecd0" d="M384 63h15l8 44h-32z"/><path fill="#daa38f" d="M394 63h5l8 44h-9z"/><path fill="#d6533a" d="M381 78h21l2 12h-25zM376 51l15 -10 16 10z"/>
+ <path d="M391 42v-9m-12 18h24m-24 12h24m-21 -12v12m18 -12v12" stroke="#11223d" stroke-width="3"/>
+ <path d="M384 53h14v8h-14z" fill="#ffe99e"/><circle cx="391" cy="57" r="12" fill="#ffedb0" opacity=".25"/>
+ <path d="M412 108V87h36v21z" fill="#f3d9b1"/><path d="M422 108V95h7v13m10 -13h5v6h-5" fill="#1c2a42"/><path d="M407 89l11 -12h24l10 12z" fill="#b43935"/>
+ <g transform="translate(48 22) rotate(-6 66 57)">
+  <rect x="5" y="7" width="138" height="113" rx="7" fill="#0d1932" opacity=".6"/>
+  <rect width="138" height="113" rx="7" fill="#ffefd1"/><path d="M0 32V7Q0 0 7 0H131Q138 0 138 7V32" fill="#c84137"/>
+  <path d="M18 -4v15m102 -15v15" stroke="#101f36" stroke-width="7" stroke-linecap="round"/>
+  <text x="70" y="23" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="17" letter-spacing="4" fill="#fffadc">DEC</text>
+  <text x="66" y="98" text-anchor="middle" font-family="serif" font-weight="bold" font-size="81" fill="#14263e">32</text>
+  <path d="M112 113l26 -24h-22z" fill="#d79f78"/>
+ </g>
+</svg>
