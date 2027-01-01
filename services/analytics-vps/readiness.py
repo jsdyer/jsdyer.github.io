@@ -20,6 +20,10 @@ NOTICE = ('Keep D1 active. These checks use D1-derived data. Independent deliver
           'retry deduplication and the final handoff remain unverified.')
 
 
+class MirrorBusy(BlockingIOError):
+    """A writer owns the lock. No SQLite files were inspected."""
+
+
 def _freshness(name):
     """Allow a missed quarter-hour poll plus jitter beyond normal cadence."""
     if name in history.MINUTES:
@@ -138,7 +142,10 @@ def audit(root, now, days=3):
     # immutable=1 prevents creation of WAL/SHM sidecars. It must NEVER be
     # used to ignore a pending journal, including after a crashed sync.
     with (root / 'lock').open('rb') as lock:
-        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise MirrorBusy from exc
         for suffix in ('-wal', '-journal'):
             sidecar = path.with_name(path.name + suffix)
             if sidecar.exists() and sidecar.stat().st_size:
@@ -174,9 +181,16 @@ def main():
         parser.error('Choose a window from 1 through 365')
     try:
         report = audit(STATE, datetime.now(timezone.utc), args.days)
+    except MirrorBusy:
+        # Preserve the existing machine-readable state and exit code.
+        report = {'mirror': 'unavailable', 'independentDelivery': 'unverified', 'notice': NOTICE,
+                  'problems': ['Sync or transfer in progress. Let it finish, then check again.']}
+        if not args.json:
+            print('Mirror check deferred. ' + report['problems'][0])
+            return 2
     except BlockingIOError:
         report = {'mirror': 'unavailable', 'independentDelivery': 'unverified', 'notice': NOTICE,
-                  'problems': ['Wait for the current sync or checkpoint to finish, then retry.']}
+                  'problems': ['SQLite has a pending journal. Leave it intact. Check the service log and retry after a clean sync.']}
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, AttributeError, OverflowError):
         report = {'mirror': 'unavailable', 'independentDelivery': 'unverified', 'notice': NOTICE,
                   'problems': ['Check the local database, permissions and first complete sync.']}

@@ -27,6 +27,7 @@ def summary(data):
 if __name__=='__main__':
     p=Path('/var/lib/coolcode-analytics/status.json')
     if not p.is_file():
-        print('Waiting for first run. Check sudo systemctl status coolcode-analytics.service')
+        print('No completed report yet. The first sync runs in the background and can take several minutes.')
+        print('Check systemctl status coolcode-analytics.service. If activating, let it finish and check again.')
     else:
         print(summary(json.loads(p.read_text())))

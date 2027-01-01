@@ -2,7 +2,7 @@
 
 This service is a read-only D1 replica and an independent SQLite calculation of the public counters. D1 still receives browser events and serves the live Admin and public totals. The replica cannot switch production traffic, write to Cloudflare, open a port or install a public database browser. No changes to the source checker, watchdog, web server or firewall are needed.
 
-**Start here** · [Fresh AlmaLinux setup](#check-the-first-runs) · [Switch checklist](#before-a-production-switch) · [Full backup](#optional-encrypted-full-export) · [Move hosts](#move-an-existing-mirror)
+**Start here** · [Fresh AlmaLinux setup](#check-the-first-runs) · [Already installed](#check-a-running-installation) · [Switch checklist](#before-a-production-switch) · [Full backup](#optional-encrypted-full-export) · [Move hosts](#move-an-existing-mirror)
 
 ## Install on the Hetzner host
 
@@ -15,8 +15,9 @@ cd services/analytics-vps
 bash install.sh --check-only
 sudo bash install.sh ACCOUNT_ID REPORTING_DATABASE_UUID
 sudo systemctl status coolcode-analytics.timer --no-pager
-sudo python3 -I /opt/coolcode-analytics/status.py
 ```
+
+Use the [local checks](#check-a-running-installation) after installation.
 
 Pass the account and database identifiers, not the token, on the command line. The installer asks for the token through a hidden terminal prompt and tests one row from coolcode-reports. Only root and the isolated service have access to the credential. The timer runs at 05, 20, 35 and 50 minutes past each UTC hour. The first run starts in the background. If the source is in savings mode it waits for a fresh normal account budget and tries again automatically. Allow a few minutes for the first import.
 
@@ -48,11 +49,9 @@ For a new AlmaLinux 10 host with systemd, the following downloads a specific rev
 ```bash
 sudo dnf install -y python3 tar ca-certificates gnupg2
 read -rp 'Reviewed hub commit (40 hex digits)  ' rev
-ops="$HOME/coolcode-ops-$rev"
-(
+ops=$(mktemp -d "$HOME/coolcode-ops.XXXXXXXX") && (
   set -euo pipefail
   [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
-  mkdir -m 700 "$ops"
   curl -fsSL "https://codeload.github.com/jsdyer/jsdyer.github.io/tar.gz/$rev" |
     tar -xz -C "$ops" --strip-components=3 --wildcards '*/services/analytics-vps/*'
   bash "$ops/install.sh" --check-only
@@ -60,7 +59,9 @@ ops="$HOME/coolcode-ops-$rev"
 )
 ```
 
-Keep the inventory private. Stop if a check fails or this machine already has a mirror. Create a [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens) with **Account → D1 → Read** restricted to the correct account. Copy the identifiers from the reporting database overview. The hidden prompt inside the installer is the only place to enter the token.
+Each download uses a fresh private directory. An older download can stay in place. The installed service uses `/opt/coolcode-analytics` and keeps its data separately. Keep the inventory private. Stop if a check fails. If the service is already installed, [check it](#check-a-running-installation) without running the installer again.
+
+For a new installation, create a [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens) with **Account → D1 → Read** restricted to the correct account. Copy the identifiers from the reporting database overview. The hidden prompt inside the installer is the only place to enter the token.
 
 ```bash
 read -rp 'Cloudflare account ID  ' acct
@@ -69,13 +70,23 @@ sudo bash "$ops/install.sh" "$acct" "$db" &&
   sudo systemctl status coolcode-analytics.timer --no-pager
 ```
 
-After the background process has completed, run these local checks. Repeat on subsequent days.
+## Check a running installation
+
+The installer starts the first sync immediately in the background. A timer showing `active (waiting)` gives the time of the **next** run. The service can already be working. It publishes its status file only after closing SQLite. On early versions, seeing “Waiting for first run” and “Mirror result unavailable” together during startup is expected.
+
+Run this block as often as needed. It waits for the current pass, reads local results and never starts a sync or queries D1. A single pass has a 12-minute systemd timeout. The initial history transfer may span multiple passes.
 
 ```bash
+while [ "$(systemctl show -p ActiveState --value coolcode-analytics.service)" = activating ]; do
+  sleep 3
+done
+systemctl show coolcode-analytics.service -p ActiveState -p Result -p ExecMainStatus
 sudo python3 -I /opt/coolcode-analytics/status.py
 sudo python3 -I /opt/coolcode-analytics/readiness.py
 ```
 
+- Between scheduled runs, `inactive` with `Result=success` and `ExecMainStatus=0` is normal for this one-shot service. Check the report timestamp and whether it says `ok` or `paused`. A successful service exit alone does not prove the data matches.
+- If the service failed, the timestamp stays old or there is still no report after the service exits, inspect `sudo journalctl -u coolcode-analytics.service -n 30 --no-pager`. Keep credentials and raw logs private. Leave existing checkpoints intact.
 - **Waiting or paused** can be normal during startup, UTC rollover, a busy account or backfill. Check the timestamp and reason. Do not repeatedly start the service to force a catch-up.
 - **hold** (exit 1) means checks remain open. Expect this during the first days. **unavailable** (exit 2) means no clean local check could run, for example during a sync. Do not delete SQLite journals to clear it.
 - **matched** (exit 0) requires fresh checkpoints, historical agreement, no recorded gaps or mismatches and three consecutive matching complete UTC days by default. Use `--days 7` to require a full week. Even a match leaves independent delivery unverified. Neither command changes routing.

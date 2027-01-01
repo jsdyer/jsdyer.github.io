@@ -1,6 +1,8 @@
 """No network, live database or production identifiers."""
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 import fcntl
+import io
 import json
 from pathlib import Path
 import sqlite3
@@ -138,6 +140,23 @@ class AuditTest(unittest.TestCase):
         Path(str(self.path)+'-wal').write_bytes(b'pending changes')
         with self.assertRaises(BlockingIOError):
             self.run_audit()
+
+    def test_first_sync_distinct_from_recovery(self):
+        (self.root/'status.json').unlink()
+        def run(*options):
+            with patch.object(readiness, 'STATE', self.root), patch('sys.argv', ['readiness.py', *options]), \
+                    redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(readiness.main(), 2)
+                return out.getvalue()
+        with (self.root/'lock').open('rb') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.assertIn('in progress', run())
+            self.assertEqual(json.loads(run('--json'))['mirror'], 'unavailable')
+        journal = Path(str(self.path)+'-wal')
+        journal.write_bytes(b'pending')
+        self.assertIn('pending journal', run())
+        self.assertEqual(journal.read_bytes(), b'pending')
+        self.assertFalse((self.root/'status.json').exists())
 
     def test_absent_database_stays_absent(self):
         self.path.unlink()
