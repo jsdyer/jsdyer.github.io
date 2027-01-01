@@ -90,6 +90,24 @@ python3 -I /opt/coolcode-reporting/cutover.py finish
 
 The frozen seed and verification receipt are preserved under `/var/backups/coolcode-reporting`. The receiver checks the digest, creates its working copy, replays the inbox in arrival order, then checks pageviews against the baseline plus accepted pageviews. Expect `live`, `pending 0`, `error=none`. More than one event type can be applied, so `applied` can exceed the raw pageview increase. If the copy fails before promotion, keep capture on, check the error and run `finish` again after fixing it. A verified partial release can resume. Once replaying, inspect status and fix forward. Do not reset the inbox, restart the original writer, remove secrets or reimport a live database.
 
+### If the receiver reports an error after release
+
+Keep Docker running, the Worker routes and credentials unchanged, and the old mirror disabled. Do not repeat `finish` once the seed marker has been released. From a trusted copy of this directory, run the following as root.
+
+```bash
+python3 -I /opt/coolcode-reporting/cutover.py status
+docker exec -i coolcode-reporting node --input-type=module < diagnose.mjs
+python3 -I /opt/coolcode-reporting/cutover.py status
+```
+
+The diagnostic uses read-only SQLite connections for the running databases and the SQLite online backup API to include committed WAL changes. It uses the installed receiver code to test the seed in capture or an existing working copy in replay, and tries up to 50 pending deliveries inside a private temporary directory. It removes that directory on normal exit or a handled failure. It never contacts D1 or acknowledges a live delivery. Its output omits keys, requests, SQL text and bound values. A diagnostic failure exits nonzero. Compare the status before and after, as new arrivals can continue and the two snapshots are taken in sequence.
+
+* If still in capture, check the seed copy, marker and working database initialization first.
+* In replay, check the first failing statement or counter comparison. The expected total is the original raw count plus applied pageviews. A sample passing on the copy does not prove that the live queue is drained.
+* Check the actual live phase, pending count and error again before proceeding. Never skip an event, modify the receipt table or adjust the baseline to force a match.
+
+### Verify the handoff
+
 After the first full review (a positive `lastReviewUtcMs`, `reviewError False` and a recent status), compare the unchanged D1 history with the frozen seed once. This extra bounded read checks for late old-writer commits. It excludes the two public snapshots, expiring event limits and editable exclusions in addition to the seven edge snapshots. If it reports a difference, keep both copies. Compare individual keys against the archived seed offline before applying a reviewed correction. No discrepancy is automatically added to a live total.
 
 ```bash

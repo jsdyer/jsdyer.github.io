@@ -167,3 +167,40 @@ test('real Worker, encrypted outage retry, seed, local browser deduplication, Ad
   assert.equal(store.publish().reviewError,false);
   assert.equal((await (await browser('/total','GET',h,'')).json()).views,13);
 });
+
+test('diagnostic uses only scratch databases, including with a WAL and a blocked delivery',async t=>{
+  const {diagnose}=await import('./diagnose.mjs');
+  const store=create(t),key=store.dir+'/test-key';
+  writeFileSync(key,secret);
+  const run=async ok=>{
+    const lines=[];
+    assert.equal(await diagnose(store.dir,key,row=>lines.push(row)),ok,JSON.stringify(lines));
+    assert.doesNotMatch(JSON.stringify(lines),/private_input|INSERT|SELECT|ddddddddddd|secret_event/);
+    return lines;
+  };
+  const limit=[1,'event','1'.repeat(32)];
+  const items=[['INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1)',
+    ['2027-01-01','private_input','','','pageview']]];
+  store.enqueue({id:randomUUID(),limit,items});
+  seed(store);
+  const marker=store.dir+'/ready.sqlite.checked.json';
+  const original=readFileSync(marker);
+  writeFileSync(marker,'{}');
+  assert.equal((await run(false)).at(-1).reason,'Unverified database');
+  writeFileSync(marker,original);
+  assert.equal((await run(true)).at(-1).actual,1);
+  assert.equal(store.state().phase,'capture');
+  assert.equal(existsSync(store.dir+'/reports.sqlite'),false);
+  assert.equal(store.pending(),1);
+  store.enqueue({id:randomUUID(),limit,items:[['INSERT INTO secret_event VALUES(?)',['private_input']]]});
+  await assert.rejects(store.pump());
+  const status=readFileSync(store.dir+'/status.json');
+  const error=(await run(false)).at(-1);
+  assert.equal(error.reason,'no such table');
+  assert.equal(error.stage,'replay');
+  assert.equal(error.statement.table,'other');
+  assert.equal(store.state().phase,'replaying');
+  assert.equal(store.total(),1);
+  assert.equal(store.pending(),1);
+  assert.deepEqual(readFileSync(store.dir+'/status.json'),status);
+});
