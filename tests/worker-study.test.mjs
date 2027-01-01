@@ -6,6 +6,14 @@ const day='2027-01-01';
 const row=(hm,calls,singapore)=>({bucket:day+' '+hm+':00',calls,singapore});
 const sample=[row('03:15',50,25),row('03:10',50,25),row('04:00',14,10),row('05:00',80,71)];
 const windows={version:1,rows:[[788,60,100,60,65,45,50,null],[824,1,40,25,22,18,29,null],[1180,60,50,20,null,null,null,80]]};
+test('reviewed platform pairs must fully account for the later Care Compass count',()=>{
+  const panel={...structuredClone(windows),mix:Array.from({length:10},()=>[30,20])};
+  panel.rows[2][7]=500;
+  assert.deepEqual(checkedWorkerWindow(panel),panel);
+  for(const mix of [null,panel.mix.slice(1),...[[9,41],[51,0],[30,21],['30',20],[30,20,'x']].map(pair=>[pair,...panel.mix.slice(1)])]){
+    assert.throws(()=>checkedWorkerWindow({...panel,mix}));
+  }
+});
 test('aggregate the correct minutes, no implied zero and no small residuals',()=>{
   const data=workerStudy(day,sample);
   assert.deepEqual(data.hours.slice(2,6),[null,100,14,80]);
@@ -46,6 +54,13 @@ test('the optional route sample releases fixed numeric fields only and enforces 
   const legacy={start:1246,end:1262,post:60,options:55,postSin:21,optionsSin:23,postSG:21,optionsSG:26,views:28};
   const panel={...windows,legacy};
   assert.deepEqual(checkedWorkerWindow({...windows,legacy:{...legacy,secret:'redact'}}),panel);
+  const pulse={first:[200,824,70,50],later:[170,1183,40,40]};
+  assert.deepEqual(checkedWorkerWindow({...panel,pulse:{...pulse,extra:'private'}}),{...panel,pulse});
+  assert.deepEqual(checkedWorkerWindow({...windows,pulse}),{...windows,pulse});
+  for(const first of [null,[200,824,70],[200,824,70,50,'extra'],[200,825,70,50],
+    [200,824,70,67],[200,824,70,80],[79,824,70,50],[200,824,70,7]]){
+    assert.throws(()=>checkedWorkerWindow({...panel,pulse:{...pulse,first}}));
+  }
   for(const bad of [{start:1},{views:2},{optionsSG:52},{optionsSin:65}]){
     assert.throws(()=>checkedWorkerWindow({...panel,legacy:{...legacy,...bad}}));
   }

@@ -100,11 +100,37 @@ export function checkedWorkerWindow(value){
   const [a,b]=rows;
   for(let i=2;i<8;i++)if(a[i]!==null&&b[i]!==null)valid(safe(a[i]-b[i]));
   if(a[3]!==null&&b[3]!==null)valid(safe((a[2]-a[3])-(b[2]-b[3])));
-  if(!Object.hasOwn(value,'legacy'))return {version:1,rows};
+  const packet={version:1,rows};
+  if(Object.hasOwn(value,'mix')){
+    // Chrome major 150–159 in order. Keep only the two reviewed platform
+    // counts per version, tied to the later Care Compass HTTP total.
+    valid(Array.isArray(value.mix)&&value.mix.length===10);
+    let sum=0;
+    packet.mix=value.mix.map(pair=>{
+      valid(Array.isArray(pair)&&pair.length===2&&open(pair[0])&&open(pair[1]));
+      sum+=pair[0]+pair[1];
+      return [pair[0],pair[1]];
+    });
+    valid(sum===rows[2][7]);
+  }
+  if(Object.hasOwn(value,'pulse')){
+    // Site-wide recorded pageviews. The ten-second peak is inside the
+    // minute for these reviewed windows. Neither count is a caller location.
+    const pulse={};
+    for(const [key,index] of [['first',824],['later',1183]]){
+      const point=value.pulse?.[key];
+      valid(Array.isArray(point)&&point.length===4&&point[1]===index);
+      const [hour,minute,views,ten]=point;
+      valid(open(hour)&&open(views)&&open(ten)&&safe(hour-views)&&safe(views-ten));
+      pulse[key]=[hour,minute,views,ten];
+    }
+    packet.pulse=pulse;
+  }
+  if(!Object.hasOwn(value,'legacy'))return packet;
   const {start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}=value.legacy;
   valid(start===1246&&end===1262);
   for(const [group,portion] of [[post,postSin],[post,postSG],[post,views],[options,optionsSin],[options,optionsSG]]){
     valid(open(group)&&open(portion)&&safe(group-portion));
   }
-  return {version:1,rows,legacy:{start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}};
+  return {...packet,legacy:{start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}};
 }
