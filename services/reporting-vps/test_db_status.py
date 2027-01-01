@@ -47,6 +47,16 @@ class DatabaseStatus(unittest.TestCase):
         self.status = self.root / 'status.json'
         self.status.write_text(json.dumps(dict(phase='live', error=None, updated=NOW, secret='PRIVATE')))
 
+    def test_worker_routes_only_complete_minutes(self):
+        self.reports.execute('''CREATE TABLE worker_route_minutes(minute,route,method,status,calls,singapore,
+                              sgSource,siteOrigin,repeats,pageviews)''')
+        self.reports.executemany('INSERT INTO worker_route_minutes VALUES(?,?,?,?,?,?,?,?,?,?)',
+            [(NOW//60000-age, '/event-backup', 'POST', 204, 2, 1, 2, 2, 0, 1) for age in (0, 1, 3, 16)])
+        self.reports.commit()
+        result=status.collect(self.root, NOW)
+        self.assertEqual(result['reports']['workerRoutes'],[dict(route='/event-backup', method='POST',
+            status=204,calls=4,singapore=2,sgSource=4,siteOrigin=4,repeats=0,pageviews=2)])
+
     def test_reading_wal_uses_only_aggregates_and_complete_minutes(self):
         before = [db.execute('PRAGMA data_version').fetchone() for db in (self.inbox, self.reports)]
         result = status.collect(self.root, NOW, check=True)

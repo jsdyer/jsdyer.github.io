@@ -97,7 +97,13 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.equal(calls[0].method, 'GET');
   assert.equal(calls[0].redirect, 'manual');
   assert.deepEqual(Object.fromEntries(calls[0].headers), {authorization: headers.Authorization, origin});
-  assert.equal(queries.length, 4);
+  assert.equal(queries.length, 5);
+  const recent = queries.pop();
+  assert.match(recent.query, /toStartOfMinute/);
+  assert.match(recent.query, /countIf\(scriptName = 'coolcode-visitor-api'\)/);
+  assert.doesNotMatch(recent.query, /clientIp|userAgent|url|databaseId/i);
+  assert.equal(Date.parse(recent.params.end) - Date.parse(recent.params.start), 3600000);
+  assert.equal(Date.parse(recent.params.end), Math.floor(Date.parse(data.end)/60000)*60000 - 120000);
   for (const {query, params} of queries) {
     assert.match(query, /timestamp >= \$start AND timestamp < \$end/);
     assert.equal(params.start, params.db || params.script ? data.start : data.account.start);
@@ -338,4 +344,33 @@ test('no measured activity still yields 24 full hours at an exact boundary', asy
   assert.equal(data.hourly.worker.length,24);
   assert.equal(data.hourly.database.length,24);
   assert.ok(data.hourly.database.every(p=>p.rowsWritten===0));
+});
+
+test('the busiest minutes distinguish the visitor API at SIN from activity across the account', async t => {
+  t.mock.method(Date, 'now', () => Date.parse('2027-01-01T00:03:45Z'));
+  const {env} = setup();
+  const start = Date.parse('2026-12-31T23:01:00Z'), bucket = start / 1000;
+  const original = env.ANALYTICS_SQL.query;
+  const read = async rows => {
+    env.COLLECTOR.fetch = async () => Response.json({verified:true});
+    env.ANALYTICS_SQL.query = input => input.query.includes('coloCode') ? {data:rows} : original(input);
+    return (await companion.fetch(new Request(path,{headers}),env)).json();
+  };
+  const sample = {bucket,coloCode:'SIN',calls:'10',visitor:9,hidden:'private'};
+  const data = await read([sample, {bucket,coloCode:'YVR',calls:4,visitor:'3'},
+    {bucket:bucket+59*60,coloCode:'YVR',calls:2,visitor:2}]);
+  assert.equal(data.pressure.start,start);
+  assert.equal(data.pressure.end,start+3600000);
+  assert.deepEqual(data.pressure.minutes[0],{account:14,visitor:12,singapore:9});
+  assert.deepEqual(data.pressure.minutes[1],{account:0,visitor:0,singapore:0});
+  assert.deepEqual(data.pressure.minutes[59],{account:2,visitor:2,singapore:0});
+  assert.deepEqual(data.pressure.locations,[{code:'SIN',calls:9},{code:'YVR',calls:5}]);
+  assert.doesNotMatch(JSON.stringify(data),/private/);
+  for (const rows of [[],[sample,sample],[{...sample,visitor:11}],[{...sample,visitor:null}],
+      [{...sample,coloCode:'secret'}],[{...sample,bucket:bucket+1}],[{...sample,bucket:bucket+3600}],
+      Array(4097).fill(sample)]) {
+    const report = await read(rows);
+    assert.equal(report.pressure,null);
+    assert.equal(report.worker.requests,6);
+  }
 });

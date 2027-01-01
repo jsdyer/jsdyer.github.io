@@ -223,7 +223,9 @@ export async function collect(env, now=Date.now(), source=analytics) {
       sampled:!!state?.sampled,best:releaseSweeps(state,release(r)),probes,timeGrid});
     changes.push(db.prepare(`INSERT INTO edge_trails(day,runs)
       SELECT day,? FROM edge_days WHERE day=? AND until_ms=? AND packed=?
-      ON CONFLICT(day) DO UPDATE SET runs=excluded.runs`).bind(out,key,until,packed));
+      ON CONFLICT(day) DO UPDATE SET runs=CASE WHEN json_type(edge_trails.runs,'$.workerStudy')='object'
+        THEN json_set(excluded.runs,'$.workerStudy',json_extract(edge_trails.runs,'$.workerStudy'))
+        ELSE excluded.runs END`).bind(out,key,until,packed));
   }
   if(repair)changes.push(db.prepare(`DELETE FROM edge_repairs WHERE day=? AND
     EXISTS(SELECT 1 FROM edge_days WHERE day=? AND limited=0)`).bind(key,key));

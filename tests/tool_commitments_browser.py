@@ -402,7 +402,7 @@ def check_page_views(browser, built):
                 content_type="text/html", body=f'<script defer src="/assets/{include}"></script>'))
             events.clear()
             speculative.goto(origin + "/ix-ledger/")
-            assert not events and not speculative.locator('iframe[src="/metrics/bridge.html"]').count()
+            assert not events and not speculative.locator('iframe[src="/metrics/bridge.html?v=direct-4"]').count()
             with speculative.expect_response("**/event"):
                 speculative.evaluate("""() => {
                     Object.defineProperty(document, 'prerendering', {value:false});
@@ -424,7 +424,7 @@ def check_page_views(browser, built):
                 page.goto(origin + path + "?q=private#example")
             # An accidental duplicate include cannot count the same document twice.
             page.add_script_tag(url=origin + "/assets/page-views.js")
-            assert page.locator('iframe[src="/metrics/bridge.html"]').count() == 1
+            assert page.locator('iframe[src="/metrics/bridge.html?v=direct-4"]').count() == 1
             payload = automated_view(expected)
             if expected == "site":
                 # The news archive keeps the counter assigned before its URL changed.

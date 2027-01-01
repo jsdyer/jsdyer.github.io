@@ -133,8 +133,17 @@ export function serve(store,keys,browser,review){
       res.end(JSON.stringify(value));
     };
     try{
-      check([path,'/event','/total'].includes(req.url),404);
+      check([path,'/event','/total','/poll'].includes(req.url),404);
       if(req.url===path && req.method==='GET')return json(200,{service:'coolcode-reporting',version:1});
+      // Public poll refreshes can wait for an upstream network request. They
+      // never touch SQLite or take a slot in the serialized reporting queue.
+      if(req.url==='/poll'){
+        check(!req.headers['transfer-encoding'] && Number(req.headers['content-length']||0)===0,400);
+        const result=await browser(req.url,req.method,req.headers,'');
+        res.writeHead(result.status,Object.fromEntries(result.headers));
+        res.end(Buffer.from(await result.arrayBuffer()));
+        return;
+      }
       check(waiting<128,503);
       const signed=req.url===path;
       if(signed)check(req.method==='POST'&&req.headers['x-cc-signature']&&req.headers['x-cc-time'],403);

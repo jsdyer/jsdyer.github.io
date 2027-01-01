@@ -2,6 +2,14 @@
 
 Run these commands as root on the VPS. The healthy data path is browser → Cloudflare reverse proxy → Apache → local encrypted inbox → reporting SQLite. The counter reads a reviewed snapshot. Admin, the homepage poll, some tool lookups, scheduled work and older clients still depend on Workers.
 
+## Homepage poll
+
+The public homepage and V1 request `GET https://intake.coolcode.ca/poll`. Once every five minutes at most, a visitor request triggers a single shared refresh of the public tallies and homepage settings from the Visitor Worker. The VPS keeps the response in memory. A restart clears the cache. With sustained traffic and a healthy service that means up to 288 refresh calls per day for one running process. Quiet periods make no calls. The relay forwards no cookies, ballot keys, query strings or visitor headers. Poll refreshes run outside the reporting queue.
+
+A failed refresh can serve the previous snapshot for up to 30 minutes from capture, with its age displayed. Without a usable snapshot the browser falls back to the Worker. Explicit refresh, ballot lookup, edits, withdrawals and admin actions always use the Worker. These extra requests and visitors with older client code are outside the cache estimate. Polls and settings still live in D1.
+
+Run `python3 -I /opt/coolcode-reporting/check_direct.py` after the upgrade to check the public snapshot age and the existing intake and counter. No ballot is cast and no pageview is recorded.
+
 ## Existing live host
 
 Use the pinned GitHub revision from the release message. From a full checkout at that revision run the following commands. For an archive with the four service directories directly under the extraction directory, start in `reporting-vps` instead.
@@ -123,3 +131,9 @@ The first two checks are local. The last reads the Worker queue in Cloudflare D1
 The Server tab shows the previous 60 complete minutes of raw pageviews with direct automation signals. It excludes the minute in progress. A clean signal can still belong to a distributed crawl. The separate quarter-hour local review can screen those opens out of the public total and growth views while preserving the original count. Unavailable page registry data can prevent screening of site opens. Check the latest review time and look for missing data before interpreting a quiet interval.
 
 After changing the receiver, rebuild and upgrade with the matching generated Visitor Worker source. Deploy the Worker for outage delivery and keep the existing authenticated Admin route. No change to the reach key or restart of the D1 mirror is required. See the [service map](../../docs/architecture.md) for optional off-host monitoring and backups.
+
+### Which requests are reaching the Worker?
+
+Run `python3 -I /opt/coolcode-reporting/db_status.py --minutes 60` or use `--minutes 1440 --json` for up to 24 hours of completed UTC minutes. The top groups are from local worker_route_minutes. These optional aggregate counts have no automatic expiry. Only successfully delivered diagnostic samples appear. Check the account total in Cloudflare for billing and the private admin panel for hourly trends. The panel includes the current minute.
+
+OPTIONS means a browser or client asked about cross-origin access. Origin means the expected site header was supplied. The SG and SIN columns overlap and cannot identify who ran a request. A repeated ID identifies a previously received delivery. Legacy /event has no stable browser delivery ID, so identical payloads alone cannot establish a replay. Use /event-backup for current emergency requests. Never stop the fallback to measure the difference.

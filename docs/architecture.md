@@ -8,8 +8,8 @@ Reporting updated 1 January 2027. [December baseline diagram](coolcode-architect
 flowchart TD
     B[Browser] --> C[Cloudflare proxy]
     C -->|Site assets| G[GitHub Pages]
-    C -->|Events and totals| A[Apache HTTPS]
-    B -->|Outage retries, older clients, poll and Admin| V[Visitor Worker]
+    C -->|Events, totals and public poll| A[Apache HTTPS]
+    B -->|Outage retries, older clients, votes and Admin| V[Visitor Worker]
     B -->|Saved counter on outage| Preview[Preview Worker]
     Preview -->|Last review| D
     V -->|Signed events and reports| A
@@ -17,6 +17,7 @@ flowchart TD
     V -->|Encrypted retries during outages| Q[D1 outbox]
     Q -->|Same event ID| V
     A --> S[VPS reporting service]
+    S -->|Public poll refresh on demand| V
     S -->|Events| I[Encrypted SQLite inbox]
     I -->|Apply once| R[Reporting SQLite]
     R -->|Saved totals and reports| S

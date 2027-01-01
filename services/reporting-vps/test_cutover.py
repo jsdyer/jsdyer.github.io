@@ -110,12 +110,14 @@ class HandoffTest(unittest.TestCase):
         event = Response({})
         event.status = 204
         total = Response({'views':3, 'opens':{'views':1}, 'filtered':{'views':2}})
-        for message in (event,total):
+        poll = Response({'active':None,'settings':{},'v2':{},'ageSeconds':0})
+        for message in (event,total,poll):
             message.headers = {'Access-Control-Allow-Origin':'https://coolcode.ca'}
         with patch.object(check_direct.urllib.request, 'build_opener', return_value=self), \
-             patch.object(self, 'open', side_effect=[event,total]) as send:
+             patch.object(self, 'open', side_effect=[event,total,poll]) as send:
             check_direct.check()
-        self.assertEqual(send.call_count, 2)
+        self.assertEqual(send.call_count, 3)
+        self.assertEqual(send.call_args_list[2].args[0].full_url,'https://intake.coolcode.ca/poll')
         for call in send.call_args_list:
             self.assertEqual(call.args[0].get_header('User-agent'),ct.USER_AGENT)
         self.assertEqual(json.loads(send.call_args_list[0].args[0].data),{'type':'missing'})

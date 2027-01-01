@@ -1,0 +1,104 @@
+import {DAY,dayOf,iso} from './history.mjs';
+
+// One row per observed UTC minute. The colo describes where the Worker ran.
+// Do not infer client location or combine these with browser pageview counts.
+export const studyQuery=`SELECT toStartOfMinute(timestamp) AS bucket, count(*) AS calls,
+  countIf(coloCode='SIN') AS singapore FROM events.workersInvocations
+  WHERE timestamp >= $start AND timestamp < $end AND scriptName=$script
+  GROUP BY toStartOfMinute(timestamp) LIMIT 1441`;
+const open=n=>Number.isSafeInteger(n)&&n>=10;
+const safe=n=>n===0||open(n);
+const valid=ok=>{if(!ok)throw Error('Invalid Worker history');};
+export function checkedWorkerStudy(input){
+  valid(input?.version===1);
+  const {hours,singapore,peak}=input;
+  valid([hours,singapore].every(a=>Array.isArray(a)&&a.length===24));
+  for(let h=0;h<24;h++){
+    valid(hours[h]===null||open(hours[h]));
+    valid(singapore[h]===null||(open(singapore[h])&&open(hours[h])&&safe(hours[h]-singapore[h])));
+  }
+  let high=null;
+  if(peak!==null){
+    const {minute,calls,singapore:n}=peak,h=Math.floor(minute/60);
+    valid(Number.isInteger(minute)&&minute>=0&&minute<1440&&open(calls)&&open(hours[h])&&safe(hours[h]-calls));
+    valid(n===null||(open(n)&&safe(calls-n)&&open(singapore[h])&&safe(singapore[h]-n)&&
+      safe(hours[h]-singapore[h]-(calls-n))));
+    high={minute,calls,singapore:n};
+  }
+  return {version:1,hours:[...hours],singapore:[...singapore],peak:high};
+}
+export function workerStudy(day,rows){
+  valid(Array.isArray(rows)&&rows.length>0&&rows.length<=1440);
+  const hours=Array(24).fill(0),singapore=Array(24).fill(0),seen=new Set();
+  let top=null;
+  for(const row of rows){
+    const text=String(row.bucket).replace(' ','T');
+    valid(/^\d{4}-\d\d-\d\dT\d\d:\d\d:00(?:\.000)?Z?$/.test(text)&&text.slice(0,10)===day);
+    const minute=(Date.parse(text.endsWith('Z')?text:text+'Z')-Date.parse(day))/60000;
+    const calls=Number(row.calls),n=Number(row.singapore);
+    valid(Number.isInteger(minute)&&minute>=0&&minute<1440&&!seen.has(minute)&&
+      /^[0-9]+$/.test(String(row.calls))&&/^[0-9]+$/.test(String(row.singapore))&&
+      Number.isSafeInteger(calls)&&calls>0&&Number.isSafeInteger(n)&&n>=0&&n<=calls);
+    seen.add(minute);
+    const h=Math.floor(minute/60);
+    hours[h]+=calls;singapore[h]+=n;
+    if(!top||calls>top.calls||(calls===top.calls&&minute<top.minute))top={minute,calls,singapore:n};
+  }
+  // Withhold a small residual as well as the class that would reveal it.
+  const low=hours.filter(n=>n<10).reduce((a,b)=>a+b,0);
+  if(low>0&&low<10){
+    const other=Math.min(...hours.filter(open));
+    if(Number.isFinite(other))hours[hours.indexOf(other)]=0;
+  }
+  for(let h=0;h<24;h++){
+    if(!open(hours[h]))hours[h]=null;
+    if(!hours[h]||!open(singapore[h])||!safe(hours[h]-singapore[h]))singapore[h]=null;
+  }
+  const h=Math.floor(top.minute/60);
+  let peak=null;
+  if(open(top.calls)&&hours[h]&&safe(hours[h]-top.calls)){
+    const n=top.singapore,rest=top.calls-n;
+    const show=singapore[h]&&open(n)&&safe(rest)&&safe(singapore[h]-n)&&safe(hours[h]-singapore[h]-rest);
+    peak={minute:top.minute,calls:top.calls,singapore:show?n:null};
+  }
+  valid(hours.some(open));
+  return checkedWorkerStudy({version:1,hours,singapore,peak});
+}
+
+export const saveWorkerStudy=`UPDATE edge_trails SET runs=json_set(runs,'$.workerStudy',json(?))
+  WHERE day=? AND json_extract(runs,'$.day')=day AND json_type(runs,'$.workerStudy') IS NULL`;
+// Reuse the existing timer. Closed days only, one small conditional update
+// per day. A missing source or a late HTTP close is eligible for retry.
+export async function archiveWorkerStudy(env,storage,now){
+  if(!env.ANALYTICS_SQL?.query)return;
+  const hour=3600000,today=now-now%DAY,key='worker-study-v1';
+  if(now<today+hour||(await storage.get(key))>now)return;
+  await storage.put(key,now+hour);
+  const {results}=await env.ARCHIVE.prepare(`SELECT day FROM edge_trails WHERE day>=? AND day<?
+    AND json_extract(runs,'$.day')=day AND json_type(runs,'$.workerStudy') IS NULL ORDER BY day DESC`)
+    .bind(dayOf(today-7*DAY),dayOf(today)).all();
+  if(!results.length)return;
+  const day=results[0].day,ms=Date.parse(day);
+  const {data}=await env.ANALYTICS_SQL.query({query:studyQuery,params:{
+    start:iso(ms),end:iso(ms+DAY),script:'coolcode-visitor-api'}});
+  const study=workerStudy(day,data);
+  await env.ARCHIVE.prepare(saveWorkerStudy).bind(JSON.stringify(study),day).run();
+  if(results.length>1)await storage.put(key,now+600000);
+}
+
+// An optional reviewed comparison. Keep only counts meeting the publication
+// threshold. The two geographic fields refer to different populations.
+export function checkedWorkerWindow(value){
+  const windows=[[788,60],[824,1],[1180,60]];
+  valid(value?.version===1&&Array.isArray(value.rows)&&value.rows.length===3);
+  const rows=value.rows.map((row,i)=>{
+    valid(Array.isArray(row)&&row.length===8&&row[0]===windows[i][0]&&row[1]===windows[i][1]);
+    valid(row.slice(2).every(n=>n===null||open(n)));
+    valid(row[3]===null||(open(row[2])&&safe(row[2]-row[3])));
+    return [...row];
+  });
+  const [a,b]=rows;
+  for(let i=2;i<8;i++)if(a[i]!==null&&b[i]!==null)valid(safe(a[i]-b[i]));
+  if(a[3]!==null&&b[3]!==null)valid(safe((a[2]-a[3])-(b[2]-b[3])));
+  return {version:1,rows};
+}

@@ -33,6 +33,15 @@ def check():
                and type(result['views']) is int and result['views'] >= data['seedRaw'] and
                0 <= result['opens']['views'] <= result['filtered']['views'] <= result['views'],
                'Wait for a reviewed counter and retry.')
+    poll = urllib.request.Request(BASE + '/poll', headers={'Origin': origin})
+    with cutover.open_probe(opener, poll, 'Public poll GET') as resp:
+        result = json.loads(resp.read(20000))
+        ensure(resp.status == 200 and resp.headers.get('Access-Control-Allow-Origin') == origin
+               and set(result) == {'active', 'settings', 'v2', 'ageSeconds'}
+               and type(result['ageSeconds']) is int and 0 <= result['ageSeconds'] <= 1800
+               and (result['active'] is None or 'choice' not in result['active']),
+               'Public poll snapshot unavailable. Check the poll route and Worker.')
+        print('Public poll snapshot age', result['ageSeconds'], 'seconds.')
     print('Direct event validation and public counter passed. No test view recorded. Check the published browser routes separately.')
 
 

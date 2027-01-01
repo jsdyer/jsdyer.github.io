@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import pwd
+import re
 import shutil
 import sqlite3
 import stat
@@ -83,6 +84,17 @@ def inspect_db(root, name, day, minute, minutes, check):
                 result.update(browserErrors=number(reports), browserIssues=number(issues), errorSignals=number(signals))
             else:
                 result.update(browserErrors=0, browserIssues=0, errorSignals=0)
+            if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='worker_route_minutes'").fetchone():
+                groups = db.execute('''SELECT route,method,status,sum(calls),sum(singapore),sum(sgSource),
+                    sum(siteOrigin),sum(repeats),sum(pageviews) FROM worker_route_minutes
+                    WHERE minute>=? AND minute<? GROUP BY route,method,status ORDER BY sum(calls) DESC LIMIT 512''',
+                    (minute-minutes, minute))
+                result['workerRoutes'] = [
+                    dict(route=route, method=method, status=number(code), calls=number(calls),
+                         singapore=number(sin), sgSource=number(sg), siteOrigin=number(origin),
+                         repeats=number(repeats), pageviews=number(views))
+                    for route, method, code, calls, sin, sg, origin, repeats, views in groups
+                    if re.fullmatch(r'/[a-z0-9/-]{1,96}', route) and method in ('GET', 'POST', 'OPTIONS', 'OTHER')]
             if check:
                 total = db.execute("SELECT coalesce(sum(total),0) FROM counts WHERE type='pageview'").fetchone()[0]
                 result['rawMatches'] = total == result['raw']
@@ -132,6 +144,15 @@ def show(data):
               f"last {data['minutes']} complete minutes", r['recentRaw'])
         print('Browser errors', data['day'], 'UTC   reports', r['browserErrors'], 'issues', r['browserIssues'],
               'flagged as automated', r['errorSignals'])
+        if r.get('workerRoutes'):
+            print('Visitor Worker samples over the last', data['minutes'], 'complete minutes. Top 15 groups.')
+            print('SIN = data centre, SG = network country. Samples exclude opt-outs and can have gaps.')
+            print('Method   HTTP   Calls   SIN    SG  Origin  Repeats  View payloads   Route')
+            for g in r['workerRoutes'][:15]:
+                print(f"{g['method']:8} {g['status']:3} {g['calls']:7} {g['singapore']:5} {g['sgSource']:5}"
+                      f" {g['siteOrigin']:7} {g['repeats']:8} {g['pageviews']:14}   {g['route']}")
+        else:
+            print('No Visitor Worker sample available for this interval.')
         if 'rawMatches' in r:
             print('Raw counter matches pageview sum', r['rawMatches'])
     print(f"Filesystem   {data['freeBytes']/2**30:.2f} GiB available of {data['totalBytes']/2**30:.2f} GiB")

@@ -103,7 +103,7 @@ Use the raw provider value in the named repository. A pass records a successful 
 
 ## Homepage and polls
 
-Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V1. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.
+Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service. The homepage and V1 share a [public snapshot](../services/reporting-vps/OPERATIONS.md#homepage-poll) for up to five minutes, or up to 30 minutes if refresh fails. **Refresh results** requests live data directly. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.
 
 - **Current poll** shows online votes, responses entered by hand and the combined distribution. Use **Refresh results and settings** for the latest counts. Expand **Results to copy** for a plain-text summary of the saved totals.
 - **Save hand-entered counts** records responses you collected elsewhere. Enter cumulative totals for each answer. For example, change 3 to 5 after two more responses. Set a field to zero to correct a mistaken count. Online votes are counted independently.
@@ -116,7 +116,7 @@ If another tab saves first, copy any drafts before refreshing. If a save times o
 
 Open [Main homepage](https://coolcode.ca/admin/#main-home) with the same owner sign-in used for polls. Choose the opening interactive visual, up to four visual shortcuts and up to four browser tools. The numbered positions set display order. Blank positions are skipped. Leave an entire group blank to hide it. Open the links beside your choices to inspect the destinations.
 
-**Publish homepage settings** saves the selections in the visitor service. Reload [the homepage](https://coolcode.ca/) to see them. No GitHub write permission or site build is needed. Direct exhibit links still open the requested visual. **Load original defaults** prepares the initial selections as a draft. Publish to apply them. **Reload saved homepage settings** discards only the homepage draft after confirmation. Shared announcements, links, polls and V1 cards have separate controls.
+**Publish homepage settings** saves the selections in the visitor service. Allow five minutes for the shared snapshot to refresh, then reload [the homepage](https://coolcode.ca/) to see them. No GitHub write permission or site build is needed. Direct exhibit links still open the requested visual. **Load original defaults** prepares the initial selections as a draft. Publish to apply them. **Reload saved homepage settings** discards only the homepage draft after confirmation. Shared announcements, links, polls and V1 cards have separate controls.
 
 ## V1 homepage and traffic
 
@@ -598,6 +598,20 @@ Use **D1 safeguard** here or in [Data Drawer](https://coolcode.ca/admin/#dd-budg
 Daily restrictions end at 00:00 UTC. They cannot prevent every cutoff. Provider analytics can arrive late and other databases share the allowance. No rule purges historical totals, disables lookup tools, blocks crawler access or changes the plan. The [visitor service guide](../services/cloudflare-visitor/README.md) covers the release and verification steps.
 
 Open [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) and choose **Refresh Cloudflare usage**. The first three meters estimate usage across all sites in the account from 00:00 UTC. Analytics can lag or be sampled. Confirm the quota in Cloudflare before changing plans.
+
+**Workers · 60 complete minutes** shows the recent pace across this account, how much of it came from the visitor API and how many of those calls Cloudflare handled in Singapore (SIN). Each refresh makes one additional fixed Analytics SQL query. The latest two minutes are set aside for reporting delays. The same chart compares the minute peaks across all Workers, the visitor API and the Singapore portion of that API. Select a measure, then **Peak minute**. Missing or capped responses stay unavailable. Sampling and late reporting can still affect these estimates.
+
+The last hour multiplied by 24 is a scenario. For example, 500 invocations in an hour would mean 12,000 over a day at the same pace. Our operating target is under 10,000 across the account. Set `target` in [worker-pressure.mjs](../admin/worker-pressure.mjs) to adjust that goal. It has no effect on actual traffic or Cloudflare's allowance.
+
+**What called the visitor API?** requests a private aggregate from `/admin/vps?routes=1h` or `?routes=24h`. Changing the window loads a fresh sample. Changing the comparison uses the same sample. This includes the current partial minute. The VPS stores one row per minute, route group, HTTP method and response status in `worker_route_minutes`. The panel shows up to the 512 busiest groups. It never receives individual addresses, delivery IDs, raw URLs, headers or event bodies. The visitor Worker updates a single private rolling snapshot in D1 on its existing quarter-hour check. There is no D1 write per diagnostic sample.
+
+- Compare `/event` with `/event-backup` to distinguish requests to the older Worker endpoint from calls to the emergency route. A repeat means the VPS recognized an existing delivery ID. A lost response can lead to a perfectly legitimate retry. Pageview reports count planned pageview writes before deduplication or filtering. A caller can also contact either public endpoint directly.
+- Compare `/poll` reads with writes. A browser may send an OPTIONS permission check before using a route. Requests that receive a 403 still consume an invocation if the Worker produced the rejection.
+- **Singapore data centre** counts requests processed at SIN. **Singapore source country** counts requests whose connecting network Cloudflare located in Singapore. The same call may be in both counts. The source country alone cannot establish where an operator lives or whether a caller is automated. A CoolCode Origin header alone cannot authenticate a client.
+
+These samples miss opt-outs (DNT and GPC), scheduled work, requests without location metadata and some traffic during overloads or VPS outages. They are a separate observation from the delayed Cloudflare estimates. The delayed chart and the route sample cover different windows. Use the dashboard for account usage. Opening the panel also makes private requests of its own.
+
+Deploy the visitor API with the route sample first, then the companion Worker and the admin site. No binding or secret changes are needed. After refreshing the panel check both windows and the peak selector. Run `node --test tests/cloudflare-admin.test.mjs tests/worker-pressure.test.mjs tests/admin-infrastructure.test.mjs` and the admin checks in `tests/report_browser.py` against a local build.
 
 To spot concentrated writes, look below the meters for the busiest full hour in the reporting database. Compare its share of the rolling 24 hours with the other 23 hours combined. The latest full hour wins ties. Partial hours count towards the total and cannot win the peak. If hourly counts are incomplete, inconsistent or zero across complete hours, the comparison stays hidden. It uses the existing response without extra requests or database operations.
 

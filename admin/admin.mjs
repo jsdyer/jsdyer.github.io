@@ -178,7 +178,7 @@ export async function openDashboard(session, initialMetrics) {
   window.addEventListener('hashchange',()=>openSection(location.hash || '#overview'),{signal:session.signal});
   initializeServiceStatus(session.signal, samples);
   initializeCanadaChecks(session.signal);
-  initializeCloudflareUsage(session);
+  initializeCloudflareUsage(session,privateRequest);
   initializeVps(session,privateRequest);
   initializeHomepage(session);
   initializeV2(session,catalog);

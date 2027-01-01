@@ -73,9 +73,12 @@ async function vpsPlan(request,env,input) {
 
 // An ambiguous timeout can follow a commit. Reuse the exact same ID, bucket,
 // and original reporting minute on the immediate retry and cron replay.
-async function deliverVpsEvent(env,plan) {
+async function deliverVpsEvent(env,plan,request=null) {
   const reply=await vpsCall(env,plan);
-  if(reply?.accepted===true && reply.limited!==true && typeof reply.duplicate==='boolean')return true;
+  if(reply?.accepted===true && reply.limited!==true && typeof reply.duplicate==='boolean'){
+    if(request&&reply.duplicate)meterRepeats.add(request);
+    return true;
+  }
   if(reply?.limited===true && reply.accepted!==true)return false;
   throw new Error('Missing reporting receipt');
 }
@@ -114,12 +117,13 @@ async function queueVpsEvent(env,plan) {
 async function vpsEvent(request,env,input,originalId=null) {
   const {result,items,limit,pulse}=await vpsPlan(request,env,input);
   if(!items.length)return result;
+  if(pulse)meterPages.add(request);
   const plan={op:'event',id:originalId||crypto.randomUUID(),items,limit,pulse};
   // A browser backup follows two failed attempts. Give the signed route
   // one chance before recording encrypted work. Legacy clients still get two.
   for(let attempt=0;attempt<(originalId?1:2);attempt++){
     try{
-      return await deliverVpsEvent(env,plan)?result:errorResponse(429,'Please try again later.');
+      return await deliverVpsEvent(env,plan,request)?result:errorResponse(429,'Please try again later.');
     }catch{}
   }
   try{

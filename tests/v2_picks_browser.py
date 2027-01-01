@@ -10,9 +10,10 @@ def check_v2_picks(browser, base):
     try:
         context.route("**/assets/service.mjs", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
-        context.route("https://collector.test/poll", lambda route: route.fulfill(
-            headers={"Access-Control-Allow-Origin": "*"},
-            json={"active": None, "settings": {}, "v2": config}))
+        for endpoint in ("https://intake.coolcode.ca/poll", "https://collector.test/poll"):
+            context.route(endpoint, lambda route: route.fulfill(
+                headers={"Access-Control-Allow-Origin": "*"},
+                json={"active": None, "settings": {}, "v2": config}))
         page = context.new_page()
         page.goto(base + "/")
         expect(page.locator("#visual-choice")).to_have_value("orbit")

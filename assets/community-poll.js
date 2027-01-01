@@ -83,6 +83,22 @@
     if (!response.ok) throw Object.assign(new Error(),{status:response.status});
     return response.json();
   }
+  // The shared copy contains only public settings and tallies. A deliberate
+  // refresh and every private ballot read or edit go to the Worker directly.
+  async function initialResults() {
+    try {
+      const response = await fetch('https://intake.coolcode.ca/poll',{
+        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
+        redirect:'error',signal:AbortSignal.timeout(5000),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data?.active === null || (valid(data?.active) && !data.active.closed &&
+            !Object.hasOwn(data.active,'choice'))) return data;
+      }
+    } catch { /* Use the original route if the VPS is offline or upgrading. */ }
+    return request();
+  }
   function valid(poll) {
     const count = n => Number.isSafeInteger(n) && n >= 0;
     return poll && typeof poll.poll === 'string' && poll.title && Array.isArray(poll.options) &&
@@ -134,7 +150,7 @@
     fields.hidden = false;
     privacy.hidden = false;
   }
-  async function update(choice) {
+  async function update(choice, fresh=false) {
     if (busy) return;
     busy = fields.disabled = reload.disabled = true;
     const writing = choice !== undefined;
@@ -146,7 +162,9 @@
         render(result);
         status.textContent = choice ? 'Your vote is included in the results.' : 'Your vote has been withdrawn.';
       } else {
-        const {active,settings,v2} = await request();
+        const {active,settings,v2,ageSeconds} = await (fresh ? request() : initialResults());
+        const age = ageSeconds >= 300 ? 'Last saved results from '+Math.floor(ageSeconds/60)+' minutes ago. Refresh for current results.' :
+          Number.isFinite(ageSeconds) ? 'Results can be up to five minutes old.' : '';
         if (v2 && document.getElementById('v2-picks')) {
           window.coolCodeV2Settings = v2;
           window.dispatchEvent(new CustomEvent('coolcode:v2-settings',{detail:v2}));
@@ -157,7 +175,7 @@
           rows.replaceChildren();
           total.textContent = '';
           fields.hidden = privacy.hidden = true;
-          status.textContent = 'Voting is closed. Check back for the next question.';
+          status.textContent = ('Voting is closed. '+age).trim();
           return;
         }
         if (!valid(active)) throw new Error();
@@ -165,7 +183,7 @@
         const result = token ? await request({poll:active.poll,token}) : active;
         if (result.poll !== active.poll) throw new Error();
         render(result);
-        status.textContent = '';
+        status.textContent = token ? '' : age;
       }
       if (temporary) privacy.textContent = 'Your vote counts, but this browser cannot save the key. You can edit it only while this page stays open.';
     } catch (error) {
@@ -183,7 +201,7 @@
     if (answer && current) update(answer.value);
   };
   undo.onclick = () => update(null);
-  reload.onclick = () => update();
+  reload.onclick = () => update(undefined,true);
   addEventListener('pageshow',event => { if (event.persisted) update(); });
   update();
 })();

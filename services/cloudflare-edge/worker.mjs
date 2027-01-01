@@ -1,3 +1,4 @@
+import {archiveWorkerStudy} from './worker-study.mjs';
 import {inspectionHints} from './inspection-hints.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import {collect,observe,publicHistory,analytics,recoverBrowser} from './collector.mjs';
@@ -62,6 +63,11 @@ export class ArchiveClock extends DurableObject {
       await archiveResources(this.env,this.ctx.storage,now);
     } catch {
       console.error('Private resource history deferred.');
+    }
+    try {
+      await archiveWorkerStudy(this.env,this.ctx.storage,now);
+    } catch {
+      console.error('Worker timing summary deferred.');
     }
     try {
       if(await archivePorts(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);

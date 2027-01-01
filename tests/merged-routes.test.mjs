@@ -78,7 +78,7 @@ function open(path, {redirect = false, privacy = {}, embedded=false} = {}) {
   counter.runInContext(context);
   assert.ok(frames.length <= 1, 'duplicate counter iframe for ' + path);
   for (const frame of frames) {
-    assert.equal(frame.src, '/metrics/bridge.html');
+    assert.equal(frame.src, '/metrics/bridge.html?v=direct-4');
     assert.equal(frame.referrerPolicy, 'no-referrer');
     frame.contentWindow = {countToolEvent(event) { events.push({...event}); }};
     frame.ready();

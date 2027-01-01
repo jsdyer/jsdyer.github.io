@@ -83,7 +83,13 @@ def check_admin_traffic(browser, url):
             if inbox_down and route.request.url.endswith("/admin/reports"):
                 route.fulfill(status=503, headers=headers)
                 return
-            if "/admin/stats?" in route.request.url:
+            if "/admin/vps?routes=" in route.request.url:
+                hours = 24 if route.request.url.endswith("=24h") else 1
+                end = 1479556800000
+                payload = {"version":1, "start":end-hours*3600000, "first":end-1800000, "end":end,
+                           "rows":[{"route":"/event-backup","method":"POST","status":204,
+                                    "calls":hours*21,"singapore":12,"sgSource":10,"siteOrigin":17,"repeats":3,"pageviews":8}]}
+            elif "/admin/stats?" in route.request.url:
                 from traffic_browser import metrics_fixture
                 if traffic_state == "down":
                     route.fulfill(status=503, headers=headers)
@@ -162,6 +168,10 @@ def check_admin_traffic(browser, url):
                 payload["accountWorkers"] = {"start": payload["account"]["start"], "end": payload["end"],
                                              "invocations": 17003}
                 start = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
+                end = 1479556800000
+                payload["pressure"] = {"start":end-3600000,"end":end,
+                    "minutes":[{"account":7,"visitor":6,"singapore":5} for _ in range(60)],
+                    "locations":[{"code":"SIN","calls":300},{"code":"YVR","calls":60}]}
                 payload["hourly"] = {"worker": [], "database": []}
                 for i in range(24):
                     times = {"start": (start + timedelta(hours=i)).isoformat(),
@@ -193,7 +203,23 @@ def check_admin_traffic(browser, url):
         expect(daily).to_contain_text("1,200,000 of 5,000,000")
         expect(daily.get_by_role("meter", name="D1 rows written against daily limit")).to_have_attribute("value", "68002")
         expect(daily.get_by_role("meter", name="D1 rows read against daily limit")).to_have_attribute("max", "5000000")
-        chart = page.locator("#cloudflare-results .infra-chart").first
+        pressure = page.locator("#cloudflare-results .worker-hour")
+        expect(pressure).to_contain_text("10,080 per day")
+        expect(pressure).to_contain_text("83.3% of visitor API calls")
+        pressure.get_by_label("Calls by minute metric").select_option(label="Singapore · visitor API")
+        pressure.get_by_role("button",name="Peak minute · 5").click()
+        expect(pressure.locator(".infra-readout")).to_contain_text("Singapore · visitor API · 5")
+        routes = page.locator("#cloudflare-results .worker-routes")
+        expect(routes).to_contain_text("21 sampled calls")
+        routes.get_by_label("Compare").select_option("repeats")
+        expect(routes.locator("tbody td").last).to_have_text("3")
+        routes.get_by_label("Window").select_option("24h")
+        expect(routes).to_contain_text("504 sampled calls")
+        for width in (320,390,1280):
+            page.set_viewport_size({"width":width,"height":844})
+            for block in (pressure,routes):
+                assert block.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+        chart = page.locator("#cloudflare-results .infra-grid .infra-chart").first
         assert chart.locator(".infra-bars button").count() == 24
         chart.locator("select").select_option(label="ok")
         chart.get_by_role("button", name="Full-hour peak · 10", exact=True).click()

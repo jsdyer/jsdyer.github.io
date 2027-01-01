@@ -19,6 +19,7 @@ From the **new** release's `reporting-vps` directory, run
 python3 -I /opt/coolcode-reporting/cutover.py status
 bash upgrade.sh intake.coolcode.ca
 python3 -I /opt/coolcode-reporting/cutover.py probe
+python3 -I /opt/coolcode-reporting/check_direct.py
 python3 -I /opt/coolcode-reporting/cutover.py status
 ```
 
@@ -29,6 +30,15 @@ before stopping the old receiver. It keeps a root-only copy under
 `/var/backups/coolcode-reporting/upgrade-*`. Only complete directories with a
 `complete` marker are usable. Repeating the same release checks the installation
 without replacing the receiver.
+
+The public poll release adds a read-only `/poll` route on `intake.coolcode.ca`.
+The installer upgrades only an exact copy of the previous managed route file,
+checks Apache syntax, gracefully reloads Apache and verifies reporting HTTPS.
+If verification fails, it restores the original file. Custom files are left
+untouched for manual review. The poll route needs outbound HTTPS to the
+public Visitor Worker. It uses no new credentials or timers. A previous
+container without this route can return 404, which sends browsers to the
+original poll service until the upgrade completes.
 
 The new process must serve loopback and HTTPS health, pass both signed probes
 and publish a fresh live status. On failure, the script restarts the prior

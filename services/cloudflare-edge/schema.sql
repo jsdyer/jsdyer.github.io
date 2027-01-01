@@ -90,3 +90,8 @@ CREATE TABLE IF NOT EXISTS edge_pattern_cases (
 CREATE TABLE IF NOT EXISTS edge_pattern_private (
   day TEXT PRIMARY KEY, captured_ms INTEGER NOT NULL, summary TEXT NOT NULL
 ) WITHOUT ROWID;
+
+-- Reviewed sample windows held until their associated UTC day is public.
+CREATE TABLE IF NOT EXISTS edge_worker_windows (
+  day TEXT PRIMARY KEY, packet TEXT NOT NULL
+) WITHOUT ROWID;

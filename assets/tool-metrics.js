@@ -78,7 +78,7 @@
       queue = [];
       for (const event of pending) send(event);
     });
-    frame.src = '/metrics/bridge.html';
+    frame.src = '/metrics/bridge.html?v=direct-4';
     document.body.appendChild(frame);
     send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
     deliver = problem => send({type:'browser-error', tool, ...problem});

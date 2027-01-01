@@ -140,3 +140,30 @@
   #github-traffic .stats-toolbar {grid-template-columns:minmax(0,1fr)}
   #github-traffic :is(th,td) {padding:.5rem .25rem}
 }
+
+.worker-hour {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));
+  gap:.8rem; margin:1rem 0;
+}
+.worker-hour .infra-efficiency {grid-column:auto}
+.worker-hour .infra-chart {--infra-color:#56459d}
+.worker-hour .infra-bars {gap:1px}
+.worker-routes {margin:1.25rem 0; min-width:0; overflow-wrap:anywhere}
+.worker-routes select {display:block; margin-top:.25rem; width:100%}
+.worker-routes label {margin:0; min-width:0}
+.worker-routes p,.worker-routes small {display:block; font-size:.88rem; color:#375950}
+.worker-routes p {margin:.6rem 0; max-width:90ch}
+.worker-routes table {display:table; font-variant-numeric:tabular-nums; margin:.5rem 0}
+.worker-routes caption {text-align:left; padding:.5rem 0; font-weight:650}
+.worker-routes thead {background:#e3efe9}
+.worker-routes tr :not(:first-child):is(th,td) {text-align:right}
+.worker-routes tbody {font-size:.95rem}
+.worker-routes th small {font-size:.8rem; font-weight:500}
+@media (max-width:32rem) {
+  .worker-hour .infra-bars {gap:0}
+  .worker-routes .stats-toolbar {display:block}
+  .worker-routes label+label {margin-top:.6rem}
+  .worker-routes :is(th,td) {padding:.4rem .16rem; font-size:.82rem}
+  .worker-routes table {table-layout:fixed}
+  .worker-routes th:first-child {width:46%}
+}

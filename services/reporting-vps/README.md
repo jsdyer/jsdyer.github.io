@@ -4,7 +4,7 @@
 
 The one-time handoff uses the existing D1 Read credential. No D1 edit token, blocking SQL export, three-day wait or permanent mirror is required. The original D1 database and comparison mirror are preserved. The mirror alone lacks some working tables. Start the receiver empty, then transfer the frozen reporting tables into a separate database.
 
-**Browser routing** — this revision sends browser events and public counter reads to the VPS through the Cloudflare proxy. Preserve the signed `REPORTING_VPS` bindings for the Visitor Worker and RobotWatch collector. For a replacement host, restore the live databases and configuration instead of repeating the initial D1 transfer. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
+**Browser routing** — this revision sends browser events, public counter reads and [public homepage poll reads](OPERATIONS.md#homepage-poll) to the VPS through the Cloudflare proxy. Votes and ballot edits stay on the Visitor Worker. Preserve the signed `REPORTING_VPS` bindings for the Visitor Worker and RobotWatch collector. For a replacement host, restore the live databases and configuration instead of repeating the initial D1 transfer. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
 
 ## 0. Save the keys yourself
 

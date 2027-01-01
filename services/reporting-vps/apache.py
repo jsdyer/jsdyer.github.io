@@ -90,7 +90,7 @@ def route(host, path, methods, limit, public=False):
 """
 
 
-def configuration(host):
+def configuration(host, *, poll=True):
     host = hostname(host)
     data = '# CoolCode direct reporting. Managed by reporting-vps/apache.py.'
     data += route(host, PATH, 'GET|POST', 1048576)
@@ -98,6 +98,8 @@ def configuration(host):
         # This file is included only inside the dedicated TLS virtual host.
         data += route(host, '/event', 'POST|OPTIONS', 1024, public=True)
         data += route(host, '/total', 'GET|OPTIONS', 1024, public=True)
+        if poll:
+            data += route(host, '/poll', 'GET|OPTIONS', 1024, public=True)
     return data.encode('ascii')
 
 
@@ -151,6 +153,26 @@ def verify_https(host):
             time.sleep(1)
 
 
+def replace_managed(target, expected, data):
+    # The root-owned directory is locked by main. An exact byte match and an
+    # inode check guard both upgrade and rollback against local changes.
+    info = target.lstat()
+    if not stat.S_ISREG(info.st_mode) or target.read_bytes() != expected:
+        raise Refused('The managed routes changed. Inspect Apache before continuing.')
+    with tempfile.NamedTemporaryFile(dir=target.parent, prefix='.cc-routes-', delete=False) as tmp:
+        path = Path(tmp.name)
+        try:
+            tmp.write(data)
+            tmp.flush()
+            os.fchmod(tmp.fileno(), 0o644)
+            os.fsync(tmp.fileno())
+            if not os.path.samestat(info, target.lstat()) or target.read_bytes() != expected:
+                raise Refused('The managed routes changed. Inspect Apache before continuing.')
+            os.replace(path, target)
+        finally:
+            path.unlink(missing_ok=True)
+
+
 def install(host):
     target = ROUTES if host == INTAKE else DROP
     data = configuration(host)
@@ -160,8 +182,23 @@ def install(host):
     if target.is_symlink():
         raise Refused('Refusing to replace a symlink.')
     if target.exists():
-        if not target.is_file() or target.read_bytes() != data:
-            raise Refused('Existing configuration differs. The original has been left in place.')
+        if not target.is_file():
+            raise Refused('Expected a regular Apache configuration file.')
+        original = target.read_bytes()
+        if original != data:
+            if host != INTAKE or original != configuration(host, poll=False):
+                raise Refused('Existing configuration differs. The original has been left in place.')
+            replace_managed(target, original, data)
+            try:
+                check_httpd()
+                reload_httpd()
+                verify_https(host)
+            except BaseException:
+                replace_managed(target, data, original)
+                check_httpd()
+                reload_httpd()
+                raise
+            return 'Managed public poll route added, reporting verified'
         verify_https(host)
         return 'Existing configuration verified'
     probe(host, vacant=True)

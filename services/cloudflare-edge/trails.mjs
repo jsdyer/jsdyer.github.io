@@ -1,3 +1,4 @@
+import {checkedWorkerStudy,checkedWorkerWindow} from './worker-study.mjs';
 import {checkedTimeGrid} from './time-grid.mjs';
 import {DAY,dayOf,FIRST} from './history.mjs';
 import {releaseSweeps} from './sweeps.mjs';
@@ -47,10 +48,22 @@ export async function publicTrails(db,now) {
     delete packet.probes;
     delete packet.allowance;
     delete packet.timeGrid;
+    delete packet.workerStudy;
+    delete packet.workerWindow;
+    if(row.day==='2027-01-01'){
+      try{
+        const item=await db.prepare('SELECT packet FROM edge_worker_windows WHERE day=?').bind(row.day).first();
+        if(item)packet.workerWindow=checkedWorkerWindow(JSON.parse(item.packet));
+      }catch{console.warn('Withholding unavailable Worker comparison.');}
+    }
     const usage=allowance(row);
     if(usage)packet.allowance=usage;
     const replay=await airportReplay(packet,row.replay);
     const saved=row.runs?JSON.parse(row.runs):null;
+    if(saved?.day===row.day && saved.workerStudy){
+      try {packet.workerStudy=checkedWorkerStudy(saved.workerStudy);}
+      catch {console.warn('Withholding invalid Worker timing summary.');}
+    }
     if(saved?.day===row.day && saved.timeGrid) {
       try { packet.timeGrid=checkedTimeGrid(saved.timeGrid,packet); }
       catch { console.warn('Withholding invalid hourly summary.'); }

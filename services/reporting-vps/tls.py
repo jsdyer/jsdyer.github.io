@@ -154,7 +154,8 @@ def install():
     apache.run(SYSTEMCTL, 'is-active', '--quiet', 'httpd.service')
     apache.check_httpd()
     defaults, main = survey()
-    if ROUTES.is_symlink() or (ROUTES.exists() and ROUTES.read_bytes() != apache.configuration(INTAKE)):
+    if ROUTES.is_symlink() or (ROUTES.exists() and ROUTES.read_bytes() not in (
+            apache.configuration(INTAKE), apache.configuration(INTAKE, poll=False))):
         raise Refused('Review the existing route file before enabling the vhost.')
     webroot(ROOT)
     for directory, permitted in ((ROOT, '.well-known'), (ROOT / '.well-known', 'acme-challenge')):

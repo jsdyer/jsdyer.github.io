@@ -6,13 +6,13 @@ function vpsConfig(env) {
     throw Error('Invalid reporting configuration');
   return {url,key};
 }
-async function vpsCall(env,payload) {
+async function vpsCall(env,payload,timeout=0) {
   const {url,key}=vpsConfig(env);
   const raw=JSON.stringify({v:1,...payload});
   const stamp=String(Date.now());
   const signature=ownerHex(await crypto.subtle.sign('HMAC',await cohortKey(key),encoder.encode(stamp+'\n'+raw)));
   const response=await fetch(url,{method:'POST',redirect:'manual',body:raw,
-    signal:AbortSignal.timeout(payload.op==='event'?4500:payload.op==='overview'?6000:20000),
+    signal:AbortSignal.timeout(timeout||(payload.op==='event'?4500:payload.op==='overview'?6000:20000)),
     headers:{'Content-Type':'application/json','X-CC-Time':stamp,'X-CC-Signature':signature}});
   if(response.status===429 && payload.op==='event'){
     const result=await response.json();
@@ -145,8 +145,61 @@ async function vpsScheduled(env,db,now,minute){
     await vpsCall(env,{op:'review',phase:'finish'});
   }
   await publishVpsTotals(env,db);
+  await saveRouteSample(env).catch(()=>console.warn("Route summary unavailable"));
   await checkD1Budget(env,now).catch(()=>console.warn('D1 usage check unavailable'));
   await requestHistory(env.DB,minute);
   await refreshCrawlerLists(env.DB,minute);
   await vpsReferenceData(env);
+}
+
+// A fixed vocabulary keeps unknown paths, credentials and request content out
+// of the sample. Only two aggregate location counters, never an address.
+const routeSchema=`CREATE TABLE IF NOT EXISTS worker_route_minutes(
+  minute INTEGER,route TEXT,method TEXT,status INTEGER,calls INTEGER,singapore INTEGER,
+  sgSource INTEGER,siteOrigin INTEGER,repeats INTEGER,pageviews INTEGER,
+  PRIMARY KEY(minute,route,method,status)) WITHOUT ROWID`;
+const routeIncrement=`INSERT INTO worker_route_minutes VALUES(?,?,?,?,1,?,?,?,?,?)
+  ON CONFLICT(minute,route,method,status) DO UPDATE SET calls=calls+1,
+  singapore=singapore+excluded.singapore,sgSource=sgSource+excluded.sgSource,
+  siteOrigin=siteOrigin+excluded.siteOrigin,repeats=repeats+excluded.repeats,
+  pageviews=pageviews+excluded.pageviews`;
+const meterRepeats=new WeakSet(),meterPages=new WeakSet();
+let routeBusy=0,routeRetryAfter=0;
+function meterRoute(request,env,ctx,started,status){
+  if(!ctx?.waitUntil||!env.REPORTING_VPS||!request.cf?.colo||routeBusy>=8||Date.now()<routeRetryAfter||
+    request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1')return;
+  const path=new URL(request.url).pathname;
+  const route=monitoredRoutes.has(path)||publicCatalogues.has(path)||
+    ['/event','/event-backup','/report','/poll','/registry','/registry/pages','/health',
+      '/public/open-reviews','/public/distributed-cases'].includes(path)?path:
+    path.startsWith('/admin/')?'/admin':path.startsWith('/exports/charityflows/')?'/exports':'/other';
+  const method=['GET','OPTIONS','POST'].includes(request.method)?request.method:'OTHER';
+  const args=[Math.floor(started/60000),route,method,status,Number(request.cf.colo==='SIN'),
+    Number(request.cf.country==='SG'),Number(request.headers.get('Origin')===ORIGIN),
+    Number(meterRepeats.has(request)),Number(meterPages.has(request))];
+  // Never retry diagnostics, wait on them in the response path, or feed them
+  // to the emergency event queue. Back off locally if the VPS stops answering.
+  routeBusy++;
+  ctx.waitUntil(vpsCall(env,{op:'batch',items:[[routeSchema,[]],[routeIncrement,args]]},2200)
+    .catch(()=>{routeRetryAfter=Date.now()+60000;}).finally(()=>{routeBusy--;}));
+}
+async function routeSample(env,range,now=Date.now()){
+  const end=(Math.floor(now/60000)+1)*60000,start=end-(range==='1h'?60:1440)*60000;
+  const {results}=await vpsCall(env,{op:'batch',items:[[routeSchema,[]],
+    [`SELECT route,method,status,SUM(calls) AS calls,SUM(singapore) AS singapore,SUM(sgSource) AS sgSource,
+      SUM(siteOrigin) AS siteOrigin,SUM(repeats) AS repeats,SUM(pageviews) AS pageviews,MIN(minute) AS firstMinute
+      FROM worker_route_minutes WHERE minute>=? AND minute<? GROUP BY route,method,status ORDER BY calls DESC LIMIT 512`,
+    [start/60000,end/60000]]]});
+  const rows=results[1].results;
+  return {version:1,start,end,first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
+    rows:rows.map(({firstMinute,...rest})=>rest)};
+}
+// One rolling owner-only summary on the existing quarter-hour schedule.
+// No D1 work on the HTTP path. Retain the previous timestamp on failure.
+async function saveRouteSample(env){
+  const data=await routeSample(env,'1h');
+  if(!data.rows.length)return;
+  await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS worker_route_status(id INTEGER PRIMARY KEY,sample TEXT)'),
+    env.DB.prepare('INSERT INTO worker_route_status VALUES(1,?) ON CONFLICT(id) DO UPDATE SET sample=excluded.sample')
+      .bind(JSON.stringify(data))]);
 }

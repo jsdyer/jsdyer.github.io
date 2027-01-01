@@ -2008,6 +2008,11 @@ async function handle(request,env,ctx) {
     if(path==='/admin/vps'){
       if(request.method!=='GET')return errorResponse(400,'Read the dashboard with GET.');
       if(!url.search)return {body:await vpsOverview(env)};
+      const routes=url.searchParams.get('routes');
+      if(url.searchParams.size===1&&(routes==='1h'||routes==='24h')){
+        if(env.REPORTING_VPS)try{return {body:await routeSample(env,routes)};}catch{}
+        return errorResponse(503,'Worker route counts are unavailable.');
+      }
       const range=url.searchParams.get('history');
       if(url.searchParams.size!==1||!range||!/^(?:1h|24h|7d|30d|365d|all|\d{4}-\d\d-\d\d(?:T\d\d(?::\d\d)?)?)$/.test(range))
         return errorResponse(400,'Select a single history range.');
@@ -2215,6 +2220,18 @@ export default {
   },
   async fetch(request,env,ctx) {
     const started=Date.now();
+    let status=500;
+    try{
+      const response=await serveVisitor(request,env,ctx);
+      status=response.status;
+      return response;
+    }finally{
+      try{meterRoute(request,env,ctx,started,status);}catch{}
+    }
+  },
+};
+async function serveVisitor(request,env,ctx) {
+    const started=Date.now();
     // A public hint for attribution only. It never affects access, quota or logging eligibility.
     const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
@@ -2278,5 +2295,4 @@ export default {
     }
     if (result.body) headers['Content-Type']='application/json; charset=utf-8';
     return new Response(result.body?JSON.stringify(result.body):null,{status:result.status||200,headers:{...headers,...result.headers}});
-  },
-};
+}

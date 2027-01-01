@@ -377,7 +377,7 @@ def write_layout(stage, root, tools):
 
     # Include the collector alone where adding the full navigation would change
     # the page. Both homepages include their own scripts in their templates.
-    include = '<script defer src="/assets/page-views.js" referrerpolicy="no-referrer"></script>'
+    include = '<script defer src="/assets/page-views.js?v=direct-4" referrerpolicy="no-referrer"></script>'
     local = {t["id"] for t in tools if t.get("hosting") == "local" and t["id"] in routes["tools"]}
     for section in (*COUNT_SECTIONS, *sorted(local)):
         for page in (stage / section).rglob("*.html"):

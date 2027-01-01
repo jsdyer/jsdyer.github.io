@@ -27,7 +27,7 @@ function page(path, {privacy = {}, consent = true, blocked, loading, delayed, em
     readyState:loading ? 'loading' : 'complete', blocked,
     addEventListener(type,cb) {handlers[type] = cb;},
     createElement:() => frame,
-    body:{appendChild(el){assert.equal(el.src,'/metrics/bridge.html'); assert.equal(el.referrerPolicy,'no-referrer');}},
+    body:{appendChild(el){assert.equal(el.src,'/metrics/bridge.html?v=direct-4'); assert.equal(el.referrerPolicy,'no-referrer');}},
     querySelector(selector) {return this.blocked && selector.includes('noindex') ? {} : null;}
   };
   runInNewContext(code, {window, document, navigator:privacy, Error, URL,

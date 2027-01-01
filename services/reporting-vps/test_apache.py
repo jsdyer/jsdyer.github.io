@@ -45,17 +45,43 @@ class Apache(unittest.TestCase):
         self.assertIn(b'<LocationMatch "^/total$">', config)
         self.assertIn(b'(POST|OPTIONS) /event HTTP/', config)
         self.assertIn(b'(GET|OPTIONS) /total HTTP/', config)
-        self.assertEqual(config.count(b'LimitRequestBody 1024'), 2)
-        self.assertNotIn(b'no-store', config.split(b'<LocationMatch "^/total$">')[-1])
-        self.assertEqual(config.count(b'RequestHeader set X-CC-Peer "expr=%{CONN_REMOTE_ADDR}"'), 2)
+        self.assertIn(b'(GET|OPTIONS) /poll HTTP/', config)
+        self.assertNotIn(b'^/poll$', self.data)
+        self.assertEqual(config.count(b'LimitRequestBody 1024'), 3)
+        self.assertNotIn(b'no-store', config.split(b'<LocationMatch "^/total$">')[-1].split(b'</LocationMatch>')[0])
+        self.assertEqual(config.count(b'RequestHeader set X-CC-Peer "expr=%{CONN_REMOTE_ADDR}"'), 3)
         self.assertEqual(config.count(b'RequestHeader unset CF-Connecting-IP'), 1)
-        self.assertEqual(config.count(b'RequestHeader unset Cookie'), 3)
-        self.assertEqual(config.count(b'RequestHeader unset Authorization'), 3)
+        self.assertEqual(config.count(b'RequestHeader unset Cookie'), 4)
+        self.assertEqual(config.count(b'RequestHeader unset Authorization'), 4)
         route = self.path.parent / 'cc.routes'
         with patch.object(apache, 'ROUTES', route):
             apache.install(apache.INTAKE)
             self.assertEqual(route.read_bytes(), config)
             self.assertFalse(self.path.exists())
+
+    def test_upgrade_only_from_known_dedicated_routes(self):
+        host = apache.INTAKE
+        original = apache.configuration(host, poll=False)
+        with patch.object(apache, 'ROUTES', self.path):
+            self.path.write_bytes(original + b'# custom')
+            with self.assertRaises(apache.Refused):
+                apache.install(host)
+            self.assertEqual(self.path.read_bytes(), original + b'# custom')
+            self.path.write_bytes(original)
+            apache.install(host)
+            apache.install(host)
+            self.assertEqual(self.path.read_bytes(), apache.configuration(host))
+            self.assertEqual(sum('reload' in call.args for call in self.run.call_args_list), 1)
+
+    def test_failed_managed_upgrade_restores_original(self):
+        original = apache.configuration(apache.INTAKE, poll=False)
+        with patch.object(apache, 'ROUTES', self.path):
+            self.path.write_bytes(original)
+            self.probe.side_effect = [None] + [apache.Refused('failed verification')]*4
+            with self.assertRaises(apache.Refused):
+                apache.install(apache.INTAKE)
+            self.assertEqual(self.path.read_bytes(), original)
+            self.assertEqual(sum('reload' in call.args for call in self.run.call_args_list), 2)
 
     def test_repeat_install_only_reloads_once(self):
         apache.install(self.host)

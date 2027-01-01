@@ -23,6 +23,40 @@ async function workerActivity(env, start, end) {
   return {start, end, invocations: count(rows[0].invocations)};
 }
 
+// A single grouped query compares the visitor API with the entire account.
+// Leave two minutes for analytics ingestion. Reject a capped or malformed result
+// rather than presenting an incomplete hour as a fall in demand.
+async function pressure(env, now) {
+  const end = Math.floor(now / 60000) * 60000 - 120000, start = end - 3600000;
+  const rows = await readRows(env, `SELECT toUnixTimestamp(toStartOfMinute(timestamp)) AS bucket,
+    coloCode, COUNT(*) AS calls, countIf(scriptName = 'coolcode-visitor-api') AS visitor
+    FROM events.workersInvocations
+    WHERE timestamp >= $start AND timestamp < $end
+    GROUP BY toStartOfMinute(timestamp), coloCode LIMIT 4097`,
+    {start:new Date(start).toISOString(), end:new Date(end).toISOString()});
+  if (!rows.length || rows.length > 4096) return null;
+  const minutes = Array.from({length:60}, () => ({account:0, visitor:0, singapore:0}));
+  const offices = new Map(), seen = new Set();
+  for (const row of rows) {
+    const offset = (count(row.bucket) * 1000 - start) / 60000;
+    const minute = minutes[offset];
+    const office = row.coloCode;
+    if (!minute || typeof office !== 'string' || !/^[A-Z]{3}$/.test(office)) return null;
+    const key = offset + '-' + office;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    const total = count(row.calls), visitor = count(row.visitor);
+    if (!total || visitor > total) return null;
+    minute.account = count(minute.account + total);
+    minute.visitor += visitor;
+    if (office === 'SIN') minute.singapore += visitor;
+    if (visitor) offices.set(office, count((offices.get(office) || 0) + visitor));
+  }
+  const locations = Array.from(offices, ([code,calls]) => ({code,calls}))
+    .sort((a,b) => b.calls - a.calls || a.code.localeCompare(b.code)).slice(0,5);
+  return {start,end,minutes,locations};
+}
+
 const midnightUTC = end => end.slice(0, 10) + 'T00:00:00.000Z';
 
 export async function accountUsage(env, end) {
@@ -173,11 +207,12 @@ export default {
 
     const now = Date.now();
     const start = new Date(now - 86400000).toISOString(), end = new Date(now).toISOString();
-    const [worker, database, account, accountWorkers] = await Promise.allSettled([
+    const [worker, database, account, accountWorkers, recent] = await Promise.allSettled([
       metrics(env, workerQuery, {start, end, script:'coolcode-visitor-api'}, workerTotals),
       metrics(env, databaseQuery, {start, end, db:env.REPORTS_DATABASE_ID}, databaseTotals),
       accountUsage(env, end),
       workerActivity(env, midnightUTC(end), end),
+      pressure(env, now),
     ]);
     const issues = {};
     const groups = {worker, database, account, accountWorkers};
@@ -191,7 +226,7 @@ export default {
     }
     return reply(request, 200, {start, end, ...(Object.keys(issues).length ? {issues} : {}),
       worker: worker.value?.total ?? null, database: database.value?.total ?? null, account: account.value ?? null,
-      accountWorkers: accountWorkers.value ?? null,
+      accountWorkers: accountWorkers.value ?? null, pressure:recent.value ?? null,
       hourly: {worker:worker.value?.series ?? null, database:database.value?.series ?? null}});
   },
 };

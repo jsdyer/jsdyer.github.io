@@ -147,6 +147,7 @@ def check_polls(browser, base):
     manual = dict.fromkeys(options, 0)
     settings = {"announcement": "", "links": []}
     failure = 503
+    traffic = []
 
     def receive(route):
         request = route.request
@@ -155,6 +156,12 @@ def check_polls(browser, base):
         if request.method == "OPTIONS":
             route.fulfill(status=204, headers=headers)
             return
+        host = urlsplit(request.url).hostname
+        traffic.append((host, request.method))
+        if host == "intake.coolcode.ca":
+            assert request.method == "GET" and request.post_data is None
+        else:
+            assert host == "collector.test"
         if failure:
             route.fulfill(status=failure, headers=headers, json={"error": "Test failure"})
             return
@@ -213,6 +220,8 @@ def check_polls(browser, base):
         expect(total).to_have_text("No votes yet")
         featured.locator('input[value="prices"]').check()
         assert not votes
+        assert traffic[:3] == [("intake.coolcode.ca", "GET"), ("collector.test", "GET"),
+                               ("collector.test", "GET")]
 
         failure = 429
         click(featured, "Vote")
@@ -227,9 +236,11 @@ def check_polls(browser, base):
         expect(total).to_have_text("1 vote")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+        traffic.clear()
         visitor.goto(base + "/#poll")
         expect(second.locator(".cc-total")).to_have_text("1 vote")
         expect(second.locator("input:checked")).to_have_count(0)
+        assert traffic == [("intake.coolcode.ca", "GET")]
         second.locator('input[value="permits"]').check()
         click(second, "Vote")
         expect(second.locator(".cc-total")).to_have_text("2 votes")

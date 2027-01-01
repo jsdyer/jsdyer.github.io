@@ -1,3 +1,4 @@
+import {workerPressure,routePanel,target} from './worker-pressure.mjs';
 import {usageGraphs} from './infrastructure.mjs';
 import {ownerFetch} from './session.mjs';
 const endpoint = 'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
@@ -74,6 +75,11 @@ function dailyUsage({account, accountWorkers, end, issues}) {
     list.append(item);
   }
   if (list.childElementCount) box.append(list);
+  if (hasWorkers) {
+    const left = target - accountWorkers.invocations;
+    box.append(element('small', left > 0 ? numbers.format(left) + ' more invocations would reach our ' +
+      numbers.format(target) + ' daily target.' : 'Our ' + numbers.format(target) + ' daily target has been reached. The free allowance is separate.'));
+  }
   if (!hasWorkers) box.append(element('p', datasetIssue('Account-wide Workers', issues?.accountWorkers)));
   if (!hasD1) box.append(element('p', datasetIssue('Account-wide D1', issues?.account)));
   box.append(element('small', utc(start) + ' to ' + utc(end).slice(11) +
@@ -96,7 +102,7 @@ export function usageFailure(status, body) {
   return 'Cloudflare usage is unavailable (HTTP ' + status + '). Check the provider dashboards or Connect live usage below.';
 }
 
-export function initializeCloudflareUsage(session) {
+export function initializeCloudflareUsage(session, privateRequest) {
   const panel = document.getElementById('cloudflare-panel');
   const message = document.getElementById('cloudflare-message');
   const results = document.getElementById('cloudflare-results');
@@ -131,7 +137,7 @@ export function initializeCloudflareUsage(session) {
       if (session.signal.aborted) return;
       if (![start, end].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date)))) throw Error();
       message.textContent = 'Updated ' + utc(end) + ' UTC';
-      results.append(dailyUsage(report), element('h3', 'CoolCode · Last 24 hours'),
+      results.append(dailyUsage(report), workerPressure(report.pressure), routePanel(session,privateRequest), element('h3', 'CoolCode · Last 24 hours'),
         element('p', utc(start) + ' to ' + utc(end) + ' UTC · Visitor API and reporting database only.'),
         usageGraphs(report));
       if (counts(worker, ['requests', 'subrequests']) && Array.isArray(worker.outcomes) &&
