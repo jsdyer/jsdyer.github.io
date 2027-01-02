@@ -4,7 +4,7 @@ Run these commands as root on the VPS. The healthy data path is browser → Clou
 
 ## Homepage poll
 
-The public homepage and V1 request `GET https://intake.coolcode.ca/poll`. Once every five minutes at most, a visitor request triggers a single shared refresh of the public tallies and homepage settings from the Visitor Worker. The VPS keeps the response in memory. A restart clears the cache. With sustained traffic and a healthy service that means up to 288 refresh calls per day for one running process. Quiet periods make no calls. The relay forwards no cookies, ballot keys, query strings or visitor headers. Poll refreshes run outside the reporting queue.
+The public homepage and V1 request `GET https://intake.coolcode.ca/poll`. Once every five minutes at most, a visitor request triggers a single shared refresh of the public tallies and homepage settings from `https://api.coolcode.ca/poll`. The VPS keeps the response in memory. A restart clears the cache. With sustained traffic and a healthy service that means up to 288 refresh calls per day for one running process. Quiet periods make no calls. The relay forwards no cookies, ballot keys, query strings or visitor headers. Poll refreshes run outside the reporting queue.
 
 A failed refresh can serve the previous snapshot for up to 30 minutes from capture, with its age displayed. Without a usable snapshot the browser falls back to the Worker. Explicit refresh, ballot lookup, edits, withdrawals and admin actions always use the Worker. These extra requests and visitors with older client code are outside the cache estimate. Polls and settings still live in D1.
 
@@ -89,7 +89,7 @@ SQLite can cache up to a target of 64 MiB for reports and 8 MiB for the inbox. W
 
 ## An outage
 
-One event gets one random receipt ID. A fresh browser tries the VPS twice. On network failure, timeout, HTTP 408 or 5xx it can try the Visitor Worker once at `/event-backup` with the same ID. Explicit rejections such as 429 stop the retry. The Worker verifies the input and tries signed delivery. If unavailable, it stores an encrypted plan under the existing Visitor key and returns 202 only after confirmation from D1. These records have no separate public count. The reviewed counter can use the last saved Worker snapshot with its original date when the direct read fails.
+One event gets one random receipt ID. A fresh browser tries the VPS twice. On network failure, timeout, HTTP 408 or 5xx it can try the Visitor Worker once at `https://api.coolcode.ca/event-backup` with the same ID. Explicit rejections such as 429 stop the retry. The Worker verifies the input and tries signed delivery. If unavailable, it stores an encrypted plan under the existing Visitor key and returns 202 only after confirmation from D1. These records have no separate public count. The reviewed counter can use the last saved Worker snapshot with its original date when the direct read fails.
 
 The Visitor Worker retries on its existing 15-minute schedule. With the original receiver it processes up to 16 records per run. With the upgraded receiver it can send four batches of 16. Confirmed IDs are removed from D1 after durable local acceptance or definitive rate limiting. A lost acknowledgement can leave the same event in both queues. The persistent receipt prevents double counting. Keep the Visitor and inbox keys intact. Never restart the old mirror to clear this queue.
 
@@ -148,6 +148,10 @@ python3 -I robotwatch.py --minutes 60
 python3 -I robotwatch.py --minutes 1440
 python3 -I robotwatch.py --minutes 60 --through 2027-01-01T23:09Z
 ```
+
+To see how long the [original Worker address](../cloudflare-visitor/README.md#visitor-api-hostnames) stays active, compare the first and last sampled UTC minutes per hostname within the selected window. `worker_host_minutes` stores aggregate counts by minute, hostname group, route, method and status, including a Singapore network subtotal. The groups are `api` for `api.coolcode.ca`, `original` for `coolcode-visitor-api.jeffdyer.workers.dev` and `other` for other observed hosts. There is no automatic expiry. Earlier samples lack a measured hostname. Never assign them to the original host by assumption.
+
+Check POST and OPTIONS separately. Compare legacy `/event` with emergency `/event-backup`. Older containers can still refresh `/poll` on the original address. Samples can miss opt-outs, failed diagnostics and periods before the upgrade. A quiet window cannot prove that a caller stopped. These are additional views of the same Worker traffic. Adding host counts to route counts would double count requests.
 
 The end time is exclusive. A past interval can have Worker samples but no VPS measurements if it predates installation. The hourly pace extrapolates the sampled Worker calls only. Check the Cloudflare account total against the 10,000 daily target.
 

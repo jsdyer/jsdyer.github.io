@@ -73,7 +73,7 @@
     return key;
   }
   async function request(payload) {
-    const {SERVICE} = await import('/assets/service.mjs');
+    const {SERVICE} = await import('/assets/service.mjs?v=api-1');
     const url = new URL('/poll',SERVICE);
     if (url.protocol !== 'https:') throw new Error();
     const response = await fetch(url,{

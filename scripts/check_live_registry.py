@@ -46,7 +46,7 @@ def read(url):
 
 def main():
     wanted = measurement_ids(ROOT, json.loads((ROOT / 'data/tools.json').read_text()))
-    registry = 'https://coolcode-visitor-api.jeffdyer.workers.dev/registry'
+    registry = 'https://api.coolcode.ca/registry'
     try:
         verify_registry(read(registry), wanted)
         pages = read('https://coolcode.ca/assets/site-pages.json')

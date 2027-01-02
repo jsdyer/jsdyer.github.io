@@ -56,7 +56,7 @@ def exercise_ip_exclusions(page, requests):
 
 def check_owner_session(browser):
     base = 'https://coolcode.ca'
-    service = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
+    service = 'https://api.coolcode.ca'
     dist = Path(__file__).resolve().parents[1] / 'dist'
     context = browser.new_context()
     grants = []
@@ -131,11 +131,20 @@ def check_owner_session(browser):
         context.route('**/*', serve)
         page = context.new_page()
         page.goto(base + '/admin/')
+        # A previously saved sign-in preference survives the API host change.
+        # Its old host-only cookie cannot travel to the new API.
+        page.evaluate("localStorage.setItem('coolcode:admin:remember', 'yes')")
+        page.reload()
+        expect(page.locator('#sign-in-status')).to_contain_text('Please sign in again.')
+        expect(page.locator('#unlock')).to_be_enabled()
+        assert not page.evaluate("localStorage.getItem('coolcode:admin:remember')")
+        assert not logins
         page.check('#remember-owner')
         page.fill('#owner-token', token)
         page.click('#unlock')
         expect(page.locator('#dashboard')).to_be_visible()
         saved = next(c for c in context.cookies() if c['name'] == '__Host-cc_owner')
+        assert saved['domain'] == 'api.coolcode.ca'
         assert saved['httpOnly'] and saved['secure'] and saved['expires'] > 0
         assert token not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
         page.reload()

@@ -27,7 +27,7 @@ test('many browser requests share one real Worker response every five minutes, w
   const responses=await Promise.all(Array.from({length:120},read));
   assert.equal(calls.length,1);
   const {url,init}=calls[0];
-  assert.equal(url,'https://coolcode-visitor-api.jeffdyer.workers.dev/poll');
+  assert.equal(url,'https://api.coolcode.ca/poll');
   assert.equal(init.headers.Origin,origin);
   assert.equal(init.credentials,'omit');
   assert.equal(init.redirect,'error');

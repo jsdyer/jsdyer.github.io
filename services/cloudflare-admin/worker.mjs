@@ -1,5 +1,5 @@
 const origin = 'https://coolcode.ca';
-const ownerCheck = 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/verify-owner';
+const ownerCheck = 'https://api.coolcode.ca/admin/verify-owner';
 
 // Roll up outcomes and D1 activity on Cloudflare. Keep the aggregate-only
 // statements available if a dataset does not support time grouping.

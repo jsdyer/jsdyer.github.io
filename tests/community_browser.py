@@ -198,7 +198,7 @@ def check_polls(browser, base):
     other = browser.new_context()
     try:
         for profile in (context, other):
-            profile.route("**/assets/service.mjs", lambda route: route.fulfill(
+            profile.route("**/assets/service.mjs*", lambda route: route.fulfill(
                 content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
             profile.route(re.compile(r"^https://[^/]+/poll(?:[?].*)?$"), receive)
             profile.on("page", lambda p: p.on("pageerror", lambda e: errors.append(str(e))))

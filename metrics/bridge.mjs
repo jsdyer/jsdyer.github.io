@@ -126,7 +126,7 @@ function deliveryId() {
 }
 // The final destination only accepts the original UUID. Older Workers
 // reject this path, so a rollback cannot mint a second receipt.
-const outageEndpoint = 'https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup';
+const outageEndpoint = 'https://api.coolcode.ca/event-backup';
 async function directPost(body,allow=()=>true) {
   const id = deliveryId();
   if (!id) return null;

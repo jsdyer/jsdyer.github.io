@@ -5,7 +5,7 @@ def check_report(browser, url):
     context = browser.new_context()
     try:
         page = context.new_page()
-        page.route("**/assets/service.mjs", lambda route: route.fulfill(
+        page.route("**/assets/service.mjs*", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "' + url.replace('http:', 'https:') + '";'))
         requests = []
 
@@ -41,7 +41,7 @@ def check_report(browser, url):
         page.goto(url + "/report/")
         page.wait_for_function("!document.querySelector('#tool').disabled")
         assert page.locator("#tool option[value=townheritage]").count() == 1
-        page.route("**/assets/service.mjs", lambda route: route.fulfill(
+        page.route("**/assets/service.mjs*", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "";'))
         page.goto(url + "/report/?tool=nightfinder")
         page.get_by_text("Private reporting is currently unavailable", exact=False).wait_for()
@@ -63,7 +63,7 @@ def check_admin_traffic(browser, url):
         page.route("https://api.github.com/repos/jsdyer/coolcode-admin/**",
                    lambda route: route.fulfill(status=404, headers={"Access-Control-Allow-Origin": "*"}))
         # Use a dedicated HTTPS origin so the test never reaches the collector.
-        page.route("**/assets/service.mjs", lambda route: route.fulfill(
+        page.route("**/assets/service.mjs*", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
 
         new_tool = False

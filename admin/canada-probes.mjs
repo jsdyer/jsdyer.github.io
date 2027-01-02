@@ -1,4 +1,4 @@
-import { SERVICE } from '../assets/service.mjs';
+import { SERVICE } from '../assets/service.mjs?v=api-1';
 
 const measurements = 'https://api.globalping.io/v1/measurements';
 export const cities = ['Vancouver', 'Toronto', 'Halifax'];

@@ -51,7 +51,7 @@ def write_site_pages(stage, tools, feature_routes=()):
         pages[key] = dict(path=route, title=HOME.get(route, name), group=group)
         marker = f'<meta name="coolcode-page" content="{key}">'
         if not re.search(r'/assets/(?:tool-metrics|page-views)\.js', html):
-            marker += '\n<script defer src="/assets/page-views.js?v=direct-4" referrerpolicy="no-referrer"></script>'
+            marker += '\n<script defer src="/assets/page-views.js?v=direct-5" referrerpolicy="no-referrer"></script>'
         file.write_text(html.replace("</head>", marker + "\n</head>", 1), encoding="utf-8")
     for name, data in [("site-pages", pages), ("site-page-ids", sorted(pages))]:
         (stage / "assets" / (name + ".json")).write_text(

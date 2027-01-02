@@ -1,6 +1,8 @@
 # Rebuilding the CoolCode VPS
 
-For the January reporting move, use the [direct VPS handoff](../services/reporting-vps/README.md) and [paired SQLite backup](../services/reporting-vps/UPGRADE.md). After direct capture starts, keep the Worker configured for the receiver. Do not use the old comparison timer as a production writer.
+Restore the [paired SQLite backup](../services/reporting-vps/UPGRADE.md), including the inbox and receipts. The [direct VPS handoff](../services/reporting-vps/README.md) records the original migration. Leave the old comparison timer disabled.
+
+Move the reporting origin behind `intake.coolcode.ca` only after testing the replacement. Keep both [Visitor API hostnames](../services/cloudflare-visitor/README.md#visitor-api-hostnames) on the existing Worker. The emergency endpoint at `api.coolcode.ca/event-backup` needs to stay reachable throughout a VPS move. Preserve signing keys. Check both queues after the move and confirm the scheduled Worker can deliver any backlog to the restored receiver.
 
 **Before erasing a host, restore its private state elsewhere and test the replacement.** A spare VPS or an isolated restore VM provides a way back. A snapshot on the only disk scheduled for reformatting cannot do that. Rehearse with outbound jobs and external publication disabled. Never post credentials, private reports, configuration archives or database files to GitHub, issue trackers or chat.
 

@@ -64,7 +64,7 @@ def snapshot(day, limited=False):
 
 def check_edge(browser, width=360, dist=None):
     base = 'https://coolcode.ca'
-    collector = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
+    collector = 'https://api.coolcode.ca'
     dist = dist or Path(__file__).resolve().parents[1] / 'dist'
     context = browser.new_context(viewport={'width': width, 'height': 810})
     logs, errors = [], []

@@ -1,4 +1,4 @@
-import { SERVICE } from '../assets/service.mjs';
+import { SERVICE } from '../assets/service.mjs?v=api-1';
 
 const site = 'https://coolcode.ca';
 const checks = [

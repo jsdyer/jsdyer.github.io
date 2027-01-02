@@ -170,7 +170,7 @@ test('only Repology gets a longer timeout; aborted sources have a distinct safe 
 
 test('public RSS URL validation rejects local addresses, credentials and secret-bearing URLs',async t=>{
   const env=environment();stub(t,()=>{throw new Error('must not fetch');});
-  for(const url of ['https://127.0.0.1/feed','https://[::1]/feed','https://user:pass@news.example.org/feed','https://localhost/feed','https://news.example.org:8443/feed','http://news.example.org/feed','https://news.example.org/feed?token=secret','https://abc.workers.dev/feed'])assert.equal((await run('/api/feedharbour/feed?url='+encodeURIComponent(url),env)).status,400,url);
+  for(const url of ['https://127.0.0.1/feed','https://[::1]/feed','https://user:pass@news.example.org/feed','https://localhost/feed','https://news.example.org:8443/feed','http://news.example.org/feed','https://news.example.org/feed?token=secret','https://abc.workers.dev/feed','https://api.coolcode.ca/feed'])assert.equal((await run('/api/feedharbour/feed?url='+encodeURIComponent(url),env)).status,400,url);
 });
 
 test('feeds validate every redirect and forward no cookies or caller authorization',async t=>{

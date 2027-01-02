@@ -14,7 +14,7 @@ function apiPublicURL(value) {
   if (value.length>2048 || u.protocol!=='https:' || u.username || u.password || u.port || u.hash ||
       /[\\\s]/.test(value) || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host) || host.endsWith('.') ||
       /(^|\.)(localhost|local|internal|lan|home|test|invalid|example|onion)$/.test(host) ||
-      (host==='coolcode.ca' && !coolcodeFeed) || host.endsWith('.workers.dev') ||
+      (host==='coolcode.ca' && !coolcodeFeed) || host==='api.coolcode.ca' || host.endsWith('.workers.dev') ||
       [...u.searchParams.keys()].some(k=>/^(token|key|api[_-]?key|auth|password|secret|access_token)$/i.test(k))) {
     apiThrow(400,'invalid_url','Use a public HTTPS feed without credentials, tokens, custom ports or local addresses.');
   }

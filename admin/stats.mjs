@@ -230,7 +230,7 @@ function pageCheck(pages) {
     check.disabled = true;
     result.textContent = "Checking the collector’s public page list…";
     try {
-      const { SERVICE } = await import("../assets/service.mjs");
+      const { SERVICE } = await import("../assets/service.mjs?v=api-1");
       const response = await fetch(new URL("/registry/pages", SERVICE), {
         credentials:"omit", referrerPolicy:"no-referrer", cache:"no-store", redirect:"error",
         signal:AbortSignal.timeout(8000)
@@ -1203,7 +1203,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
 }
 
 export async function privateRequest(path, session, init = {}) {
-  const { SERVICE } = await import("../assets/service.mjs");
+  const { SERVICE } = await import("../assets/service.mjs?v=api-1");
   const base = new URL(SERVICE);
   if (base.protocol !== "https:") throw new Error("The private reporting service is unavailable.");
   const response = await ownerFetch(session,path,new URL(path, base), {

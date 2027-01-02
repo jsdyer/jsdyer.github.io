@@ -121,6 +121,21 @@ export function intakeSummary(db,now){
         if(r.method==='OPTIONS')visitor.fallbackChecks+=n;
       }
     }
+    if(has.get('worker_host_minutes')){
+      const hosts={};
+      for(const r of db.prepare(`SELECT host,sum(calls) calls,sum(sgSource) sg,
+        sum(CASE WHEN route='/event' AND method='POST' THEN calls ELSE 0 END) posts,
+        sum(CASE WHEN route='/event' AND method='OPTIONS' THEN calls ELSE 0 END) checks,
+        sum(CASE WHEN route='/event-backup' AND method='POST' THEN calls ELSE 0 END) backups,
+        min(minute) first,max(minute) last,max(CASE WHEN route='/event' THEN minute END) lastEvent
+        FROM worker_host_minutes WHERE minute>=? AND minute<? AND host IN ('api','original','other')
+        GROUP BY host`).all(start,end)){
+        hosts[r.host]={calls:count(r.calls),sg:count(r.sg),posts:count(r.posts),checks:count(r.checks),
+          backups:count(r.backups),first:count(r.first)*60000,last:count(r.last)*60000,
+          lastEvent:r.lastEvent==null?null:count(r.lastEvent)*60000};
+      }
+      if(Object.keys(hosts).length)visitor.hosts=hosts;
+    }
     if(has.get('worker_legacy_minutes')){
       const types=db.prepare(`SELECT sum(CASE WHEN kind='pageview' THEN calls ELSE 0 END) AS views,
         sum(CASE WHEN kind='suggestion' THEN calls ELSE 0 END) AS suggestions

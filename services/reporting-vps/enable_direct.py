@@ -25,8 +25,8 @@ CHANGES = {
     ],
     'metrics/bridge.html': [
         ('<title>CoolCode aggregate counter</title>',
-         f'''<meta http-equiv="Content-Security-Policy" content="connect-src 'self' {INTAKE}/event https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup"><title>CoolCode aggregate counter</title>''', 1),
-        ('bridge.mjs?v=20261230-tool-visits', 'bridge.mjs?v=direct-4', 1),
+         f'''<meta http-equiv="Content-Security-Policy" content="connect-src 'self' {INTAKE}/event https://api.coolcode.ca/event-backup"><title>CoolCode aggregate counter</title>''', 1),
+        ('bridge.mjs?v=20261230-tool-visits', 'bridge.mjs?v=direct-5', 1),
     ],
     'assets/page-count.mjs': [],
     'v2/assets/retro.js': [VERSION],

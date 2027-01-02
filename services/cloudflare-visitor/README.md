@@ -38,6 +38,67 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Visitor API hostnames
+
+One production Worker, `coolcode-visitor-api`, serves both addresses. The primary
+address is `https://api.coolcode.ca`. Keep
+`https://coolcode-visitor-api.jeffdyer.workers.dev` enabled for older clients and
+passive RobotWatch observation. Both reach the Worker directly and consume
+the same account allowance. A VPS firewall cannot intercept either request
+before invocation. Keep the original host serving requests without a redirect.
+
+### Configure and verify
+
+1. In Cloudflare, open **Workers & Pages → coolcode-visitor-api → Settings →
+   Domains & Routes**. Confirm the production `workers.dev` address is enabled.
+   If restoring the [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/),
+   check that no other service owns the name, then use **Add → Custom Domain**
+   for `api.coolcode.ca`. Cloudflare provisions DNS and TLS. The entire hostname
+   belongs to this Worker. Leave `intake.coolcode.ca` on the proxied VPS.
+2. Retain the D1 binding, service bindings, signing keys, scheduled trigger and
+   existing protections. Deploy the reviewed Worker and verify the active
+   deployment receipt. The hostname change needs no new application secrets.
+3. Wait for both HTTPS checks below to pass before publishing callers. Each
+   health request should return HTTP 200 with `ok` true. The backup preflight
+   should return 204 and allow the site origin and POST. These probes use
+   Worker requests and skip diagnostic sampling. They create no pageview.
+
+```bash
+(
+  set -eu
+  for host in api.coolcode.ca coolcode-visitor-api.jeffdyer.workers.dev; do
+    printf '\n%s\n' "$host"
+    curl -fsSi -H 'DNT: 1' "https://$host/health"
+    curl -fsSi -X OPTIONS -H 'Origin: https://coolcode.ca' -H 'DNT: 1' \
+      -H 'Access-Control-Request-Method: POST' "https://$host/event-backup"
+  done
+)
+```
+
+4. Publish the [shared API origin](../../assets/service.mjs), Admin origin
+   check, metrics bridge and its content security policy together. Check
+   independent tools, templates, live registry checks and automated callers.
+   Verify the deployed [registry](https://api.coolcode.ca/registry), open
+   Admin and try a live lookup. A saved Admin session on the original hostname
+   may require a fresh sign-in. Keep credentials on their intended origin.
+5. Follow the [VPS upgrade](../reporting-vps/OPERATIONS.md#existing-live-host)
+   to move the poll refresh and install the host comparison. Verify direct
+   intake, the public counter and poll. [Rehearse the outage](../reporting-vps/OPERATIONS.md#rehearse-without-affecting-production)
+   in isolation. A successful preflight alone cannot validate the queue.
+
+Record the UTC publication and host upgrade times separately. Use the
+[RobotWatch comparison](../reporting-vps/OPERATIONS.md#robotwatch-on-the-vps)
+to track remaining traffic on the original hostname. A call to either address
+can still target either event route. Keep historical samples without a measured
+hostname separate. Compare full UTC days with Cloudflare usage for totals.
+
+**If the new domain fails**, restore the previous working client origins and
+matching security policies together. Keep the Worker serving both hosts and
+preserve `/event-backup`, the D1 queue and the same VPS receipts. Check the
+published bridge after rollback. Do not redirect requests containing credentials,
+delete the custom domain while clients depend on it or repeat the D1 handoff.
+See the [service map](../../docs/architecture.md).
+
 ## Remembered owner access
 
 Keep the existing D1 binding and add the service binding `ADMIN_METRICS` to `coolcode-admin-metrics` in production. The metrics service retains its existing `COLLECTOR` binding for its own independent owner check. Code-only uploads preserve both. The saved dashboard uses this private service route for the on-demand Cloudflare report. Tab-only access continues to use the original HTTPS endpoint.
@@ -806,11 +867,11 @@ After editing, regenerate using `python3 scripts/sync_operations.py`. Run the gr
 
 The existing quarter-hour task updates a single rolling public_page_totals row independently of the reviewed counter. The VPS normally updates both every 15 minutes. The Worker copies the latest successful projections to D1 on its existing schedule. See [the counter deployment and verification steps](../preview-counter/README.md). Raw and screened totals keep their original definitions. Unchanged daily aggregates before the saved split are never reread on the public path.
 
-The [private analytics mirror](../analytics-vps/README.md) can replay the reviewed totals on the VPS. This stage changes neither ingestion nor the source for Admin, Robot Watch or the public counters. Avoid running more than one replica against the same account.
+The [private analytics mirror](../analytics-vps/README.md) was used before the handoff. Keep its timer disabled. The live reporting databases and their receipts now belong to the VPS.
 
 ## Reporting outage recovery
 
-The primary browser target is the proxied VPS. The Visitor Worker accepts a final retry on `/event-backup` with the original version-4 event ID. Its encrypted D1 queue and scheduled delivery also serve older Worker clients. Deploy the Worker before the browser and preserve existing secrets, bindings and the quarter-hour schedule. A receiver upgrade enables batch acknowledgement automatically. See [operations and tests](../reporting-vps/OPERATIONS.md).
+The primary browser target is the proxied VPS. The Visitor Worker accepts a final retry on `https://api.coolcode.ca/event-backup` with the original version-4 event ID. Its encrypted D1 queue and scheduled delivery also serve older Worker clients. Deploy the Worker before the browser and preserve existing secrets, bindings and the quarter-hour schedule. A receiver upgrade enables batch acknowledgement automatically. See [operations and tests](../reporting-vps/OPERATIONS.md).
 
 ## Visitor Worker usage
 
@@ -818,4 +879,4 @@ Open the Cloudflare panel in Admin for account usage and the latest hour of Work
 
 Opt-outs, congestion, VPS failures and early cancellations can leave gaps. Use account analytics for totals. Diagnostic writes back off on failure and never enter the encrypted delivery queue. The quarter-hour maintenance job replaces one private summary in D1, worker_route_status, without D1 writes for individual measurements. Keep worker_route_minutes on the VPS. Compare GET and OPTIONS separately and inspect /event (older clients) alongside /event-backup (modern retries). After deploying the generated module, keep both routes enabled, verify the reporting probes, and check the owner panel before drawing conclusions. A snapshot taken during an upgrade may have incomplete coverage.
 
-Expand **What reached the older /event address?** for successful HTTP 204 samples beginning with the later diagnostic release. Only fixed report categories and three format or preflight groups are stored per minute in SQLite, in the same signed background batch. No list of request headers is kept. The additional groups can cover fewer minutes than the original meter. The older endpoint advertises two hours of permission reuse for successful CoolCode preflights. Clients can apply a shorter lifetime or ignore it. The POST checks and the outage path are unchanged. This is an edge-only diagnostic change. No receiver reinstall is needed after the public poll upgrade.
+Expand **What reached the older /event address?** for successful HTTP 204 samples beginning with the later diagnostic release. Only fixed report categories and three format or preflight groups are stored per minute in SQLite, in the same signed background batch. No list of request headers is kept. The additional groups can cover fewer minutes than the original meter. The older endpoint advertises two hours of permission reuse for successful CoolCode preflights. Clients can apply a shorter lifetime or ignore it. The POST checks and the outage path are unchanged. Those groups describe request formats across hosts. For hostname comparisons, use the [VPS RobotWatch report](../reporting-vps/OPERATIONS.md#robotwatch-on-the-vps) after upgrading the receiver. The new `worker_host_minutes` aggregate records the hostname group in the same diagnostic batch. Keep it on the VPS.

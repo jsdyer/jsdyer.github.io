@@ -20,6 +20,14 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   Run `scripts/check_integration.py` before and after the build (`--built`).
   Do not hand-maintain duplicate tool lists or leave the watchdog only in a ZIP.
 
+- Whenever a service, hostname, data flow, dependency or fallback changes,
+  update [the service map](docs/architecture.md), its Mermaid diagrams,
+  [the current SVG](docs/coolcode-architecture-current.svg) and the affected
+  setup, recovery and operations guides in the same GitHub release. Preserve
+  dated snapshots. Check rendered diagrams, links and deployed routes. Verify
+  normal operation and rehearse fallback safely. Identify any remaining manual
+  host steps and distinguish published code from installed versions.
+
 - Tell Jeffrey in the release summary whenever the VPS watchdog needs manual
   action. Include the reason, exact upgrade or permission steps and a verification
   command. Check the installed version before recommending a reinstall when

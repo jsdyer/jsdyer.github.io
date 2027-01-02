@@ -33,7 +33,7 @@ function updateGithub() {
 
 async function enableReports() {
   try {
-    const { SERVICE } = await import('../assets/service.mjs');
+    const { SERVICE } = await import('../assets/service.mjs?v=api-1');
     const api = new URL(SERVICE);
     if (api.protocol !== 'https:' || api.username || api.password) throw new Error('No private endpoint');
     endpoint = new URL(api.href.replace(/\/?$/, '/') + 'report');

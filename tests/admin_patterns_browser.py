@@ -64,7 +64,7 @@ def examples():
 
 def check_patterns(browser, width=360, dist=None):
     site = 'https://coolcode.ca'
-    collector = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
+    collector = 'https://api.coolcode.ca'
     root = dist or Path(__file__).resolve().parents[1] / 'dist'
     ctx = browser.new_context(viewport={'width': width, 'height': 850})
     requests, errors = [], []

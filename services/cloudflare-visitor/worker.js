@@ -574,7 +574,7 @@ function apiPublicURL(value) {
   if (value.length>2048 || u.protocol!=='https:' || u.username || u.password || u.port || u.hash ||
       /[\\\s]/.test(value) || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host) || host.endsWith('.') ||
       /(^|\.)(localhost|local|internal|lan|home|test|invalid|example|onion)$/.test(host) ||
-      (host==='coolcode.ca' && !coolcodeFeed) || host.endsWith('.workers.dev') ||
+      (host==='coolcode.ca' && !coolcodeFeed) || host==='api.coolcode.ca' || host.endsWith('.workers.dev') ||
       [...u.searchParams.keys()].some(k=>/^(token|key|api[_-]?key|auth|password|secret|access_token)$/i.test(k))) {
     apiThrow(400,'invalid_url','Use a public HTTPS feed without credentials, tokens, custom ports or local addresses.');
   }
@@ -6690,12 +6690,21 @@ const routeIncrement=`INSERT INTO worker_route_minutes VALUES(?,?,?,?,1,?,?,?,?,
   singapore=singapore+excluded.singapore,sgSource=sgSource+excluded.sgSource,
   siteOrigin=siteOrigin+excluded.siteOrigin,repeats=repeats+excluded.repeats,
   pageviews=pageviews+excluded.pageviews`;
+// Count both public entry points in the same private VPS batch. Never persist a Host header.
+const hostSchema=`CREATE TABLE IF NOT EXISTS worker_host_minutes(
+  minute INTEGER,host TEXT,route TEXT,method TEXT,status INTEGER,calls INTEGER,sgSource INTEGER,
+  PRIMARY KEY(minute,host,route,method,status)) WITHOUT ROWID`;
+const hostIncrement=`INSERT INTO worker_host_minutes VALUES(?,?,?,?,?,1,?)
+  ON CONFLICT(minute,host,route,method,status) DO UPDATE SET
+  calls=calls+1,sgSource=sgSource+excluded.sgSource`;
 const meterRepeats=new WeakSet(),meterPages=new WeakSet();
 let routeBusy=0,routeRetryAfter=0;
 function meterRoute(request,env,ctx,started,status){
   if(!ctx?.waitUntil||!env.REPORTING_VPS||!request.cf?.colo||routeBusy>=8||Date.now()<routeRetryAfter||
     request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1')return;
-  const path=new URL(request.url).pathname;
+  const {pathname:path,hostname}=new URL(request.url);
+  const host=hostname==='api.coolcode.ca'?'api':
+    hostname==='coolcode-visitor-api.jeffdyer.workers.dev'?'original':'other';
   const route=monitoredRoutes.has(path)||publicCatalogues.has(path)||
     ['/event','/event-backup','/report','/poll','/registry','/registry/pages','/health',
       '/public/open-reviews','/public/distributed-cases'].includes(path)?path:
@@ -6706,7 +6715,8 @@ function meterRoute(request,env,ctx,started,status){
     Number(meterRepeats.has(request)),Number(meterPages.has(request))];
   // Never retry diagnostics, wait on them in the response path, or feed them
   // to the emergency event queue. Back off locally if the VPS stops answering.
-  const items=[[routeSchema,[]],[routeIncrement,args]];
+  const items=[[routeSchema,[]],[routeIncrement,args],
+    [hostSchema,[]],[hostIncrement,[args[0],host,route,method,status,args[5]]]];
   if(route==='/event'&&status===204&&(method==='POST'||method==='OPTIONS')){
     items.push([olderSchema,[]],olderShape(request,args[0],args[4],args[5]));
   }
@@ -6723,9 +6733,15 @@ async function routeSample(env,range,now=Date.now()){
     [start/60000,end/60000]],[olderSchema,[]],
     [`SELECT kind,format,SUM(calls) AS calls,SUM(singapore) AS singapore,SUM(sgSource) AS sgSource
       FROM worker_legacy_minutes WHERE minute>=? AND minute<? GROUP BY kind,format ORDER BY calls DESC`,
-    [start/60000,end/60000]]]});
+    [start/60000,end/60000]],[hostSchema,[]],
+    [`SELECT host,sum(calls) AS calls,sum(CASE WHEN route='/event' THEN calls ELSE 0 END) AS events,
+      sum(CASE WHEN route='/event-backup' THEN calls ELSE 0 END) AS backups,
+      sum(sgSource) AS sgSource,min(minute) AS firstMinute,max(minute) AS lastMinute
+      FROM worker_host_minutes WHERE minute>=? AND minute<? AND host IN ('api','original','other')
+      GROUP BY host ORDER BY host`,[start/60000,end/60000]]]});
   const rows=results[1].results;
-  return {version:1,start,end,legacy:results[3].results,first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
+  return {version:1,start,end,legacy:results[3].results,hosts:results[5].results,
+    first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
     rows:rows.map(({firstMinute,...rest})=>rest)};
 }
 // One rolling owner-only summary on the existing quarter-hour schedule.

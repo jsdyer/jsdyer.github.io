@@ -16,10 +16,10 @@ export function setPreference(value) {
   else localStorage.removeItem(preference);
 }
 async function savedRequest(path, init, token) {
-  const { SERVICE } = await import('../assets/service.mjs');
+  const { SERVICE } = await import('../assets/service.mjs?v=api-1');
   const url = new URL(path, SERVICE);
   if (
-    url.origin !== 'https://coolcode-visitor-api.jeffdyer.workers.dev' ||
+    url.origin !== 'https://api.coolcode.ca' ||
     !url.pathname.startsWith('/admin/')
   )
     throw Error('Unknown dashboard service.');

@@ -275,7 +275,7 @@ def check_inventory(browser, base):
             calls.append(req)
             route.fulfill(json={'message':'hidden detail'} if unavailable else snapshot,
                           status=(403 if width==360 else 404) if unavailable else 200,headers=headers)
-        page.route(re.compile(r'^https://(api\.github\.com|coolcode-visitor-api\.[^/]+)/'),intercept)
+        page.route(re.compile(r'^https://(api\.github\.com|api\.coolcode\.ca)/'),intercept)
         page.goto(base+'/admin/#api-keys')
         assert not calls
         page.evaluate("""async ([saved,report])=>{

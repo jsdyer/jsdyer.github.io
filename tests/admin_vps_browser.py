@@ -41,6 +41,10 @@ def check_vps(browser, screenshots=None):
     local['events']=local['calls']-114
     visitor=dict(minutes=samples,calls=sum(n or 0 for n in samples),legacy=320,checks=120,posts=200,sg=90,sin=106,
                  errors=12,fallbackPosts=3,fallbackChecks=5,types=dict(views=113,suggestions=87))
+    visitor['hosts']=dict(original=dict(calls=330,sg=91,posts=200,checks=120,backups=0,
+                                         first=now-3500000,last=now-120000,lastEvent=now-180000),
+                          api=dict(calls=40,sg=0,posts=0,checks=0,backups=3,
+                                   first=now-3000000,last=now-60000,lastEvent=None))
     r['intake']=dict(end=now,local=local,visitor=visitor)
     online=True
     history_requests=[]
@@ -84,14 +88,14 @@ def check_vps(browser, screenshots=None):
                 path=path/'index.html'
             if path.is_file() and root in path.resolve().parents:
                 return route.fulfill(path=path,**({'content_type':'text/javascript'} if path.suffix=='.mjs' else {}))
-        if req.url.startswith('https://coolcode-visitor-api.jeffdyer.workers.dev/admin/vps?history='):
+        if req.url.startswith('https://api.coolcode.ca/admin/vps?history='):
             assert req.headers.get('authorization')=='Bearer owner-fixture'
             period=parse_qs(loc.query)['history'][0]
             history_requests.append(period)
             data=historic_sample(period)
             return route.fulfill(headers={'Access-Control-Allow-Origin':'https://coolcode.ca'},
               status=200 if data else 503,json=data or {})
-        if req.url == 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/vps':
+        if req.url == 'https://api.coolcode.ca/admin/vps':
             assert req.headers.get('authorization')=='Bearer owner-fixture'
             requests.append(req.url)
             return route.fulfill(headers={'Access-Control-Allow-Origin':'https://coolcode.ca'},
@@ -136,6 +140,9 @@ def check_vps(browser, screenshots=None):
         expect(traffic).to_contain_text('320 of')
         expect(traffic).to_contain_text('Poll refreshes sent to Worker')
         expect(traffic).to_contain_text('Emergency Worker')
+        expect(traffic).to_contain_text('api.coolcode.ca')
+        expect(traffic).to_contain_text('Original · workers.dev')
+        expect(traffic).to_contain_text('Last /event')
         expect(traffic.locator('.vp-chart')).to_have_count(2)
         expect(traffic.locator('.vp-slot.partial')).to_have_count(1)
         slider=traffic.locator('.vp-plot').first

@@ -93,7 +93,7 @@ test('authenticated GET queries the fixed script and database over the same 24 h
   assert.deepEqual(data.database, {readQueries: 4, writeQueries: 1, rowsRead: 7, rowsWritten: 2});
   assert.equal(Date.parse(data.end) - Date.parse(data.start), 86400000);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, 'https://coolcode-visitor-api.jeffdyer.workers.dev/admin/verify-owner');
+  assert.equal(calls[0].url, 'https://api.coolcode.ca/admin/verify-owner');
   assert.equal(calls[0].method, 'GET');
   assert.equal(calls[0].redirect, 'manual');
   assert.deepEqual(Object.fromEntries(calls[0].headers), {authorization: headers.Authorization, origin});

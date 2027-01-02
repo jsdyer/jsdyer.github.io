@@ -12,7 +12,7 @@ def check_outage(browser):
         events = []
         origin = 'https://coolcode.ca'
         primary = 'https://intake.coolcode.ca/event'
-        backup = 'https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup'
+        backup = 'https://api.coolcode.ca/event-backup'
 
         def intercept(route):
             req = route.request

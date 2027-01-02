@@ -99,6 +99,11 @@ test('private RobotWatch separates Worker samples, receiver legs, empty minutes 
     CREATE TABLE _cc_intake_minutes(minute,route,method,status,calls,sgSource);
     CREATE TABLE worker_route_minutes(minute,route,method,status,calls,sgSource,singapore);
     CREATE TABLE worker_legacy_minutes(minute,kind,calls);
+    CREATE TABLE worker_host_minutes(minute,host,route,method,status,calls,sgSource);
+    INSERT INTO worker_host_minutes VALUES(40,'original','/event','OPTIONS',204,8,5),
+      (41,'original','/event','POST',204,10,2),(42,'original','/poll','GET',200,3,1),
+      (42,'api','/event-backup','POST',202,2,2),(100,'api','/event','POST',204,100,0),
+      (42,'private-query','/event','POST',204,100,0);
     INSERT INTO _cc_intake_coverage VALUES(40,63,0,NULL),(42,15,4,2520),(43,63,4,2580),(100,63,18,6001);
     INSERT INTO _cc_intake_minutes VALUES
       (39,'/event','POST',204,700,1),(42,'/event','POST',204,6,3),(43,'/total','GET',200,5,3),
@@ -125,6 +130,10 @@ test('private RobotWatch separates Worker samples, receiver legs, empty minutes 
   assert.equal(local.closed,1);
   assert.equal(visitor.calls,24);
   assert.equal(visitor.legacy,18);
+  assert.deepEqual(visitor.hosts.original,{calls:21,sg:8,posts:10,checks:8,backups:0,
+    first:2400000,last:2520000,lastEvent:2460000});
+  assert.equal(visitor.hosts.api.backups,2);
+  assert.equal(visitor.hosts.api.lastEvent,null);
   assert.equal(visitor.fallbackPosts,2);
   assert.equal(visitor.fallbackChecks,1);
   assert.equal(visitor.sg,7);

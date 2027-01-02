@@ -217,10 +217,31 @@ function intakeView(data){
   charts.append(draw('Public VPS requests',local,number(complete)+' of 60 minutes fully sampled'+peak,
     'Only requests that reached the reporting service. Stripes mark missing counts. Gold marks partial minutes.'),
     draw('Visitor Worker samples',visitor,visitor?.legacy?number(visitor.legacy)+' of '+number(visitor.calls)+
-      ' at the older /event address ('+(100*visitor.legacy/visitor.calls).toFixed(1)+'%)':'No older /event calls sampled.',
+      ' at the older /event route ('+(100*visitor.legacy/visitor.calls).toFixed(1)+'%)':'No older /event calls sampled.',
       'Calls here have already reached Cloudflare. Sampling can miss calls. Stripes mean no sample.'));
   wrap.append(charts,el('p','traffic-method','Each chart uses its own scale. A report can appear at several steps, so keep the totals separate. Privacy opt-outs are excluded from public request samples.'));
   const boxes=el('div','boxes');
+  if(visitor?.hosts){
+    const {hosts}=visitor;
+    const measured=Object.values(hosts).reduce((total,x)=>total+x.calls,0);
+    wrap.append(el('p','traffic-method','Hostname recorded for '+number(measured)+' of '+number(visitor.calls)+
+      ' Worker samples. Both addresses reach the same Worker. Times refer to this hour only.'));
+    for(const [id,label] of [['api','api.coolcode.ca'],['original','Original · workers.dev'],['other','Other hostnames']]){
+      const h=hosts[id];
+      if(!h&&id==='other')continue;
+      const box=block(label,h?[
+        ['All sampled calls',number(h.calls)],['Singapore network',number(h.sg)],
+        ['Reports · POST /event',number(h.posts)],['Checks · OPTIONS /event',number(h.checks)],
+        ['Fallback · POST /event-backup',number(h.backups)]
+      ]:[]);
+      box.append(el('div','note',h?'First sample '+clock(h.first)+' · Last '+clock(h.last)+' UTC'+
+        (h.lastEvent?' · Last /event '+clock(h.lastEvent)+' UTC':' · No /event sampled'):
+        'No samples for this address. Activity is unknown.'));
+      boxes.append(box);
+    }
+  }else if(visitor){
+    wrap.append(el('p','traffic-method','No hostname samples in this hour. Older records only identify the route.'));
+  }
   if(local){
     boxes.append(block('What reached the VPS?',[
       ['Reports · POST /event',number(local.events)],['Permission checks · OPTIONS',number(local.checks)],
@@ -233,7 +254,7 @@ function intakeView(data){
     const rows=[['Reports · POST',number(visitor.posts)],['Permission checks · OPTIONS',number(visitor.checks)],
       ['Singapore network',number(visitor.sg)],['Singapore data centre',number(visitor.sin)]];
     if(visitor.types)rows.push(['Pageview reports',number(visitor.types.views)],['Suggestion reports',number(visitor.types.suggestions)]);
-    const older=block('Older Worker address · /event',rows);
+    const older=block('Older route · /event across hosts',rows);
     older.append(el('div','note','Location counts overlap. Report types cover successful 204 samples. Showing a suggestion can trigger a report without a click.'));
     boxes.append(older);
   }

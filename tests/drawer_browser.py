@@ -21,7 +21,7 @@ def history_fixture():
 
 def check_drawer(browser):
     base = 'https://coolcode.ca'
-    collector = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
+    collector = 'https://api.coolcode.ca'
     dist = Path(__file__).resolve().parents[1] / 'dist'
     context = browser.new_context(viewport={'width': 360, 'height': 800})
     token = 'local-test-only'

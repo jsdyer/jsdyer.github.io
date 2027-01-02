@@ -99,6 +99,22 @@ class RobotWatch(unittest.TestCase):
         self.db.execute('DROP TABLE worker_route_minutes')
         self.assertIn('No Worker route meter', self.render())
 
+    def test_host_samples(self):
+        self.assertIn('no hostname information', self.render())
+        self.db.execute('CREATE TABLE worker_host_minutes(minute,host,route,method,status,calls,sgSource)')
+        self.db.executemany('INSERT INTO worker_host_minutes VALUES(?,?,?,?,?,?,?)', [
+            (self.start,'original','/event','POST',204,5,2),
+            (self.start,'original','/event','OPTIONS',204,4,2),
+            (self.start+59,'original','/poll','GET',200,1,0),
+            (self.start+60,'api','/event','POST',204,99999,0),
+            (self.start,'api','/event-backup','POST',202,2,1),
+            (self.start,'private-host','/private-route','POST',204,99999,0)])
+        text = self.render()
+        for value in ('12 of 20 samples','api.coolcode.ca · calls 2','workers.dev · calls 10',
+                      '/event POST 5 OPTIONS 4','last /event 2027-01-01 00:00 UTC',
+                      'last 2027-01-01 00:59 UTC','/event-backup POST 2 OPTIONS 0'):
+            self.assertIn(value, text)
+
     def test_window(self):
         self.assertEqual(rw.window(60,'2027-01-01T01:00Z',self.start+9000),
                          (self.start, self.start+60))

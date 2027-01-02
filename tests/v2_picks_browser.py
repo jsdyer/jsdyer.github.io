@@ -8,7 +8,7 @@ def check_v2_picks(browser, base):
     config = dict(opening="orbit", shortcuts=["lakes", "missing", "oil"],
                   tools=["nightfinder", "switchboard", "priceatlas", "retired"])
     try:
-        context.route("**/assets/service.mjs", lambda route: route.fulfill(
+        context.route("**/assets/service.mjs*", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
         for endpoint in ("https://intake.coolcode.ca/poll", "https://collector.test/poll"):
             context.route(endpoint, lambda route: route.fulfill(

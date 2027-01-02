@@ -1,35 +1,58 @@
 # CoolCode service map
 
-Reporting updated 1 January 2027. [December baseline diagram](coolcode-architecture.svg) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
+Visitor API routing updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
+
+[Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
 ## Reporting and the public site
 
+**Where does each request go?** A page can make several different requests. Only the ones routed to a Worker count toward Worker requests. The two Visitor API hostnames reach the same script and share the account allowance. Calls made directly to either hostname bypass the VPS on their way in.
+
 ```mermaid
 flowchart TD
-    B[Browser] --> C[Cloudflare proxy]
-    C -->|Site assets| G[GitHub Pages]
-    C -->|Events, totals and public poll| A[Apache HTTPS]
-    B -->|Outage retries, older clients, votes and Admin| V[Visitor Worker]
-    B -->|Saved counter on outage| Preview[Preview Worker]
-    Preview -->|Last review| D
-    V -->|Signed events and reports| A
-    V -->|Settings, issues and cached totals| D[Reports D1]
-    V -->|Encrypted retries during outages| Q[D1 outbox]
-    Q -->|Same event ID| V
-    A --> S[VPS reporting service]
-    S -->|Public poll refresh on demand| V
-    S -->|Private request counts by minute| R
-    S -->|Events| I[Encrypted SQLite inbox]
-    I -->|Apply once| R[Reporting SQLite]
-    R -->|Saved totals and reports| S
-    T[RobotWatch collector] -->|Signed read queries| A
-    T --> H[RobotWatch D1 archive]
-    H -->|Delayed evidence| P[Public cases]
+    G["GitHub Actions"] --> P["GitHub Pages"]
+    B["Browser"] -->|"coolcode.ca via Cloudflare"| P
+    B -->|"Events, counter and public poll"| I["intake.coolcode.ca · Cloudflare proxy"]
+    I --> A["VPS · Apache and reporting service"]
+    A -->|"Apply each delivery ID once"| R["SQLite inbox and reports"]
+    B -->|"Admin, votes and tool APIs"| C["api.coolcode.ca"]
+    L["Older clients and direct calls"] --> O["coolcode-visitor-api.jeffdyer.workers.dev"]
+    C --> V["Visitor Worker · coolcode-visitor-api"]
+    O --> V
+    A -->|"Shared poll refresh"| C
+    V -->|"Signed reports and diagnostics"| I
+    V -->|"Settings, polls and issues"| D["Cloudflare D1"]
 ```
 
-Fresh browser code sends events and reads totals through the Cloudflare proxy at `intake.coolcode.ca` and Apache. Healthy requests bypass Workers. After two transient delivery failures a browser can send the same event ID to the Visitor Worker. If signed delivery also fails, the Worker can hold encrypted changes in D1 and retry every quarter hour. A separate Worker can serve the last reviewed public count during an outage. See [queue limits and the recovery drill](../services/reporting-vps/OPERATIONS.md).
+| Destination | When it is used |
+| --- | --- |
+| `intake.coolcode.ca` | The [browser bridge](../metrics/bridge.mjs) sends events to `/event`. The counter reads `/total` and the homepage reads `/poll`. These reach the VPS directly through the proxy. A [shared poll refresh](../services/reporting-vps/OPERATIONS.md#homepage-poll) can trigger one upstream Worker call every five minutes per process. |
+| `api.coolcode.ca` | The [Visitor API](../assets/service.mjs) uses a Cloudflare Workers Custom Domain. It handles owner access, issue reports, votes, ballot changes, live lookups such as newspaper search and the emergency delivery route. Other Workers, including the public counter backup, keep their own destinations. |
+| `coolcode-visitor-api.jeffdyer.workers.dev` | The original address continues to serve the same Worker, including `/event`, without a redirect or a new blocking rule. Keep it enabled for existing clients and passive RobotWatch observation. |
 
-The [private RobotWatch comparison](../services/reporting-vps/OPERATIONS.md#robotwatch-on-the-vps) separates browser requests at the VPS, internal work, outbound poll refreshes and calls already made to the Worker. Only the VPS-first path can use a local decision to avoid an upstream invocation. A direct call to the older Worker address bypasses that decision. Monitoring adds no blocking rules.
+### Emergency event delivery
+
+```mermaid
+flowchart TD
+    B["Browser · one event ID"] -->|"Up to two attempts"| I["intake.coolcode.ca/event"]
+    I --> R["VPS receiver"]
+    B -->|"After two transient failures"| F["api.coolcode.ca/event-backup"]
+    F -->|"Signed delivery with the same ID"| R
+    F -->|"If delivery fails"| D["Encrypted D1 outbox"]
+    D -->|"Scheduled Worker retry every 15 minutes"| R
+    R --> Q["Encrypted SQLite inbox"]
+    Q -->|"Check receipt before applying"| S["Reporting SQLite"]
+```
+
+The backup route remains available independently of the VPS. The outbox can accept up to 1,000 records per UTC day across both addresses. Delivery can still fail if a browser closes early, a service is unavailable or a quota is exhausted. When a live counter read fails, the separate Preview Worker can serve a saved review. See [queue limits and the recovery drill](../services/reporting-vps/OPERATIONS.md).
+
+### What RobotWatch can see
+
+[Private RobotWatch comparisons](../services/reporting-vps/OPERATIONS.md#robotwatch-on-the-vps) distinguish calls to the original address from calls to the custom domain. Check the host **and** the route. A legacy `/event` call and a modern `/event-backup` retry have different purposes. A cached page, an older VPS poll reader and a client calling the original address directly can all keep it active. The latest sample tells us when a call was last observed. Gaps or silence cannot prove that the calls stopped.
+
+The RobotWatch collector reads signed reports from the VPS and saves evidence in its own D1 archive. Public cases use delayed evidence. The private diagnostics count sampled HTTP requests separately from accepted pageviews. See [how to check both hosts](../services/cloudflare-visitor/README.md#visitor-api-hostnames).
+
+### Reporting history
 
 The historical reporting copy was a one-time transfer. The comparison timer stays disabled. A local review runs on the VPS and a signed scheduled request can also start it. A completed quarter hour is processed once. Public filtered opens come from the latest completed screening, which can lag raw pageviews.
 
@@ -54,7 +77,7 @@ All ten CoolCode-prefixed Workers had corresponding source in GitHub at review t
 
 | Worker | Source | Connections to preserve |
 | --- | --- | --- |
-| coolcode-visitor-api | [Visitor](../services/cloudflare-visitor/worker.js) | coolcode-reports, signed reporting endpoint and Admin Metrics service binding |
+| coolcode-visitor-api | [Visitor](../services/cloudflare-visitor/worker.js) | Both [Visitor API hostnames](../services/cloudflare-visitor/README.md#visitor-api-hostnames), coolcode-reports, signed reporting endpoint, quarter-hour retry schedule and Admin Metrics service binding |
 | coolcode-admin-metrics | [Admin](../services/cloudflare-admin/worker.mjs) | Calls the Visitor API through a service binding |
 | coolcode-preview-counter | [Public counter](../services/preview-counter/worker.mjs) | coolcode-reports snapshots |
 | coolcode-edge-history | [Edge history and modules](../services/cloudflare-edge/) | ArchiveClock Durable Object, Cloudflare analytics and coolcode-reports |
@@ -83,6 +106,8 @@ The four databases draw from the same daily account allowance. Track **rows read
 Use per-database Cloudflare Analytics outside D1. Alert at 80% of either allocation or when usage trends toward exhausting it before UTC midnight. Investigate the most expensive route, cache misses, scheduled work and rejected writes. Defer optional recomputations first. Avoid storing a D1 row for each quota check. Revisit placement when a service regularly exhausts its share. A shared limit cannot guarantee isolation.
 
 ## Direct reporting handoff
+
+This section records the original migration. Routine hostname changes and VPS upgrades leave the writer and comparison timer alone.
 
 The [January capacity audit](capacity-audit.md) explains the change. Use the [pinned release handoff instructions](../services/reporting-vps/README.md) for setup, verification and restore. A published receiver does not mean DNS, secrets or browser routes have changed.
 

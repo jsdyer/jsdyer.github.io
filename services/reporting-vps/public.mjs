@@ -51,7 +51,7 @@ export function pollReader(get=fetch,now=Date.now,observe){
   async function refresh(){
     let res;
     try{
-      res=await get('https://coolcode-visitor-api.jeffdyer.workers.dev/poll',{
+      res=await get('https://api.coolcode.ca/poll',{
         method:'GET',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(3000),
         headers:{Origin:origin,Accept:'application/json','User-Agent':'CoolCodePublicPoll/1.0 (+https://coolcode.ca/)'}});
     }finally{

@@ -5,6 +5,12 @@ with the four sibling service directories `reporting-vps`, `analytics-vps`,
 `cloudflare-visitor` and `preview-counter`. The Node image includes the generated
 visitor and counter code. Rebuild it when that code changes.
 
+The [Visitor API hostname change](../cloudflare-visitor/README.md#visitor-api-hostnames)
+also changes the upstream poll URL embedded in the reporting image. An older
+container can keep refreshing via `workers.dev` after the website switches.
+Record the upgrade time in UTC when comparing calls to the two addresses.
+Keep the Apache hostname, reporting keys and databases in place.
+
 ## Upgrade a running receiver
 
 Use this procedure only for releases compatible with the current database

@@ -2,6 +2,8 @@
 
 Open [the owner dashboard](https://coolcode.ca/admin/) and enter the owner’s GitHub token once. The collector verifies the owner with GitHub before the dashboard opens. Reports load automatically. By default the token stays in tab memory until you lock the dashboard, reload or leave the page.
 
+The [Visitor API](../services/cloudflare-visitor/README.md#visitor-api-hostnames) now uses `api.coolcode.ca`. Saved sessions use a host-specific cookie. If a previous session used `workers.dev`, sign in again through the owner dashboard. Never copy a cookie between hosts.
+
 On a private computer, tick **Keep me signed in for 30 days** when unlocking. Returning to Admin restores access across reloads, tabs and browser restarts. The 30 days run from sign-in. The browser must keep site data and allow partitioned cookies. A GitHub token that expires or is revoked stops working sooner. Use **Lock admin** to revoke this browser’s session and lock its other open dashboard tabs. If offline, reconnect and finish signing out. Revoke the token on GitHub if you lose the device.
 
 Local storage holds only a preference. A secure, HttpOnly, partitioned cookie holds a random key. D1 holds its digest and the encrypted authorization, authenticated with the expiry time. Each private request checks the GitHub owner ID again. Sign-out deletes the row. Expired rows cannot authenticate and are removed on access or the next saved sign-in. Dashboard operations use fixed destinations and the browser never receives the saved token back.

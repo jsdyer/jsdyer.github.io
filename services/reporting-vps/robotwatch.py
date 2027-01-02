@@ -154,6 +154,35 @@ def legacy_detail(db, start, end):
         print('No older POST details sampled.')
 
 
+def by_host(db, start, end, total):
+    print('\nWorker addresses · included in the route samples above')
+    if not exists(db, 'worker_host_minutes'):
+        print('Earlier records have no hostname information.')
+        return
+    rows = db.execute('''SELECT host,sum(calls),sum(sgSource),min(minute),max(minute),
+        sum(CASE WHEN route='/event' AND method='POST' THEN calls ELSE 0 END),
+        sum(CASE WHEN route='/event' AND method='OPTIONS' THEN calls ELSE 0 END),
+        sum(CASE WHEN route='/event-backup' AND method='POST' THEN calls ELSE 0 END),
+        sum(CASE WHEN route='/event-backup' AND method='OPTIONS' THEN calls ELSE 0 END),
+        max(CASE WHEN route='/event' THEN minute END)
+        FROM worker_host_minutes WHERE minute>=? AND minute<? AND host IN ('original','api','other')
+        GROUP BY host''', (start, end))
+    hosts = {host: values for host, *values in rows}
+    measured = sum(number(v[0]) for v in hosts.values())
+    print(f'Hostname recorded for {measured:,} of {total:,} samples. Missing samples remain unknown.')
+    for host, label in [('api', 'api.coolcode.ca'), ('original', 'coolcode-visitor-api.jeffdyer.workers.dev'),
+                        ('other', 'Other hostnames')]:
+        if host not in hosts:
+            if host != 'other':
+                print(label + ' · no samples in this window')
+            continue
+        calls, sg, first, last, posts, checks, backups, pre, latest = hosts[host]
+        print(f'{label} · calls {number(calls):,} · SG {number(sg):,} · first {stamp(number(first))} · last {stamp(number(last))} UTC')
+        when = stamp(number(latest)) + ' UTC' if latest is not None else 'no sample'
+        print(f'  /event POST {number(posts):,} OPTIONS {number(checks):,} · last /event {when}')
+        print(f'  /event-backup POST {number(backups):,} OPTIONS {number(pre):,}')
+
+
 def worker(db, start, end):
     print('\nVisitor Worker · sampled calls already reaching Cloudflare')
     if not exists(db, 'worker_route_minutes'):
@@ -180,6 +209,7 @@ def worker(db, start, end):
               f'({older/total:.1%})')
         legacy_detail(db, start, end)
     print('OPTIONS can check permission without sending a report. Emergency reports use POST /event-backup.')
+    by_host(db, start, end, total)
     pace = total * DAY / (end - start)
     print(f'If these samples repeated for 24 h  {pace:,.0f} calls · account target {BUDGET:,}/day')
     print('This excludes other Workers and missed samples. A VPS firewall is downstream of these calls.')

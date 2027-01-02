@@ -1,6 +1,6 @@
 import {initializePageChecks} from './page-checks.mjs';
 import {sampleDetail} from './report-time.mjs';
-import { SERVICE } from '../assets/service.mjs';
+import { SERVICE } from '../assets/service.mjs?v=api-1';
 
 const feed = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json';
 const runs = 'https://github.com/jsdyer/jsdyer.github.io/actions/runs/';

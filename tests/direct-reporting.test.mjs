@@ -25,14 +25,14 @@ assert.match(run(),/No files written/);
 assert.equal(read('metrics/bridge.mjs'),original);
 run('--verified');
 assert.match(run('--verified'),/Updated 0 site files/);
-const backup='https://coolcode-visitor-api.jeffdyer.workers.dev/event-backup';
+const backup='https://api.coolcode.ca/event-backup';
 const intake='https://intake.coolcode.ca';
 const url=path=>pathToFileURL(join(root,path)).href;
 
 test('activation pins bridge and anonymous totals, leaving unrelated routes intact',async t=>{
   assert.equal(read('assets/service.mjs'),service);
-  assert.ok(read('metrics/bridge.html').includes("connect-src 'self' "+intake+"/event"));
-  assert.ok(read('metrics/bridge.html').includes(intake+'/event '+backup));
+  assert.equal((await import(url('assets/service.mjs'))).SERVICE,'https://api.coolcode.ca');
+  assert.ok(read('metrics/bridge.html').includes(`content="connect-src 'self' ${intake}/event ${backup}"`));
   assert.ok(!read('metrics/bridge.mjs').includes('assets/service.mjs'));
   assert.ok(read('assets/page-count.mjs').includes('coolcode-preview-counter.jeffdyer.workers.dev/total'));
   for(const file of ['v2/assets/retro.js','admin/count-check.mjs'])

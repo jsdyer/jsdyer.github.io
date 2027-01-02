@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 from traffic_browser import metrics_fixture
 
 ORIGIN = 'https://coolcode.ca'
-SERVICE = 'https://coolcode-visitor-api.jeffdyer.workers.dev'
+SERVICE = 'https://api.coolcode.ca'
 DIRECT = 'https://api.github.com/repos/jsdyer/coolcode-admin/contents/reports/search-console.json?ref=main'
 SAVED = SERVICE + '/admin/saved/search-console'
 INSPECTION = DIRECT.replace('search-console.json','url-inspection.json.gz')
