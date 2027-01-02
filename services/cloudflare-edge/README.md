@@ -324,3 +324,29 @@ The optional legacy portion of the January 1 study compares successful POST and 
 The optional pulse comparison uses the same two hours. On the VPS run `python3 -I /opt/coolcode-reporting/robots.py --minutes 60 --through 2027-01-01T14:08Z` and repeat with `--through 2027-01-01T20:40Z` while minute detail is retained. Confirm the raw and per-second totals agree for each window and check the full ten-second peak fits inside the busiest minute. Store only the reviewed arrays `first` and `later` with the raw sitewide hour total, peak minute index since UTC midnight, peak minute views and peak ten-second views. Withhold small counts and differences. No address, action, country or company can be assigned to a Worker invocation from these totals.
 
 The optional mix field uses the same zone, SG filter and successful Care Compass GETs as the final comparison hour. Group by browser label in memory. Use ten pairs in Chrome major order 150 through 159, with Windows then Macintosh counts. Retain only the aggregate pairs. Require at least ten requests in every cell and an exact match with the independently measured path total. User agents are self-declared. Do not link these counts to Worker callers or to an operator.
+
+### Older reporting address test
+
+An old page can load a new reporting script. The old launcher loads `/metrics/bridge.html`, which in turn loads a JavaScript module. The [last release before the switch](https://github.com/jsdyer/jsdyer.github.io/blob/f47517d814f4a26a3745bff7d2ad9974b95ecefa/metrics/bridge.mjs) took its reporting address from `assets/service.mjs`. The [direct release](https://github.com/jsdyer/jsdyer.github.io/actions/runs/53120696220) moved normal reports to the VPS. The current browser fallback uses `/event-backup`. A saved older module or an already open tab can continue to use the older address. The old POST had no stable delivery ID. The receiver deduplicates transport retries of a single delivery, but a separate submission to that older address receives a fresh ID.
+
+To reproduce the browser comparison, use the repository root and the same Python environment as the browser checks. The download fetches source only. The test checks its hash, extracts the historical `post` function and uses two loopback origins. It exercises synthetic pageview and suggestion reports. It makes no calls to production reporting services.
+
+```bash
+python3 -m pip install -r tests/browser-requirements.txt
+python3 -m playwright install chromium
+rev=f47517d814f4a26a3745bff7d2ad9974b95ecefa
+lab=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/$rev/metrics/bridge.mjs" -o "$lab/bridge.mjs"
+python3 tests/legacy_sender_lab.py "$lab/bridge.mjs"
+```
+
+With Chromium 143.0.7499.0, a fresh load and a second page reusing the cached script each sent two plain-text POSTs without OPTIONS. We verified one script download across both runs. A control with JSON content type triggered an OPTIONS check followed by a POST. The test isolates the sender. It cannot identify how any live request was made, reproduce the behaviour of every browser or prove that any two reports came from the same source. See [CORS request rules](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
+
+### Reviewing the January 1 follow-up
+
+The two optional fields below go into the existing reviewed January 1 packet. Validate in `checkedWorkerWindow` and Robot Watch before importing. Update the private row conditionally on the previous packet. Preserve all previous fields and apply the usual two-date public release gate. Release only the fixed numeric aggregates. Store no bodies, addresses, raw headers, URLs or client identifiers in the case. All intervals are UTC with an exclusive end.
+
+* `followup` covers 22:09–23:09. Run `python3 -I /opt/coolcode-reporting/robotwatch.py --minutes 60 --through 2027-01-01T23:09Z` for the HTTP sample denominator and typed reports. Verify both methods with `worker_route_minutes` for the older `/event` address and HTTP 204, including the `sgSource` subtotal per method. Pageviews and suggestions must account for the entire POST count. In zone analytics use Singapore network, eyeball GETs, exact host coolcode.ca, status 200. Count HTML and JavaScript responses separately. Count HTML with a Chrome/150 through Chrome/159 major label in memory. These estimates are independent of Worker samples. Browser caches can save file downloads.
+* `checks` covers the rolling 22:47–23:47 snapshot, including two partial boundary minutes. Retain the original aggregate before the next scheduled refresh. Cross-check with `worker_legacy_minutes` grouped by kind and format. Use this projection only when the sample consists entirely of plain-text pageview and suggestion POSTs and permission checks in the other-header category. The category means the requested header list was present and differed from Content-Type alone. It does not identify the headers. SG denotes the network country. SIN denotes the processing location. Avoid adding overlapping windows, equating checks with reports or drawing conclusions about particular callers.
+
+Run `node --test tests/worker-study.test.mjs` and the Singapore tests in Robot Watch. Verify the case stays absent before its release date. A sample can omit traffic due to privacy preferences and interrupted collection. There is no routine per-request D1 work for this comparison.

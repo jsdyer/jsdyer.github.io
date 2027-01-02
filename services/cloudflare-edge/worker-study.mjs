@@ -126,6 +126,23 @@ export function checkedWorkerWindow(value){
     }
     packet.pulse=pulse;
   }
+  // Keep this hour separate from the overlapping header sample below.
+  // The Worker records request types. The proxy measures file responses.
+  if(Object.hasOwn(value,'followup')){
+    const {start,end,samples,post,options,postSG,optionsSG,views,suggestions,html,scripts,chrome}=value.followup;
+    valid(start===1329&&end===1389);
+    valid([samples,post,options,postSG,optionsSG,views,suggestions,html,scripts,chrome].every(open));
+    valid(post===views+suggestions&&safe(samples-post-options));
+    valid(safe(post-postSG)&&safe(options-optionsSG)&&safe(html-chrome));
+    packet.followup={start,end,samples,post,options,postSG,optionsSG,views,suggestions,html,scripts,chrome};
+  }
+  if(Object.hasOwn(value,'checks')){
+    const {start,end,plain,otherHeader,viewsSG,suggestionsSG,otherHeaderSG}=value.checks;
+    valid(start===1367&&end===1427);
+    valid([plain,otherHeader,viewsSG,suggestionsSG,otherHeaderSG].every(open));
+    valid(safe(plain-viewsSG-suggestionsSG)&&safe(otherHeader-otherHeaderSG));
+    packet.checks={start,end,plain,otherHeader,viewsSG,suggestionsSG,otherHeaderSG};
+  }
   if(!Object.hasOwn(value,'legacy'))return packet;
   const {start,end,post,options,postSin,optionsSin,postSG,optionsSG,views}=value.legacy;
   valid(start===1246&&end===1262);

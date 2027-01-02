@@ -27,16 +27,34 @@ test('aggregate the correct minutes, no implied zero and no small residuals',()=
   const bad=structuredClone(windows);bad.rows[1][4]=62;
   assert.throws(()=>checkedWorkerWindow(bad));
 });
-test('the existing close gate applies to both optional study panels',async()=>{
+const followup={start:1329,end:1389,samples:200,post:100,options:60,postSG:50,optionsSG:30,
+  views:55,suggestions:45,html:700,scripts:30,chrome:600};
+const checks={start:1367,end:1427,plain:80,otherHeader:60,viewsSG:25,suggestionsSG:25,otherHeaderSG:30};
+test('two later windows validate independently and expose only fixed aggregates',()=>{
+  const panel={...windows,followup,checks};
+  assert.deepEqual(checkedWorkerWindow({...windows,followup:{...followup,secret:'hidden'},
+    checks:{...checks,headers:'hidden'}}),panel);
+  for(const patch of [{start:1328},{end:1390},{samples:165},{post:99},{optionsSG:61},{postSG:95},
+    {views:25},{chrome:699},{scripts:0},{html:Infinity},{suggestions:'45'},{options:120}]){
+    assert.throws(()=>checkedWorkerWindow({...windows,followup:{...followup,...patch}}));
+  }
+  for(const patch of [{start:1368},{end:1426},{plain:54},{viewsSG:9},{otherHeaderSG:55},
+    {suggestionsSG:80},{otherHeaderSG:true},{otherHeader:Number.MAX_SAFE_INTEGER+1}]){
+    assert.throws(()=>checkedWorkerWindow({...windows,checks:{...checks,...patch}}));
+  }
+  assert.deepEqual(checkedWorkerWindow({...windows,checks}),{...windows,checks});
+  assert.deepEqual(checkedWorkerWindow({...windows,followup}),{...windows,followup});
+});
+test('the existing close gate applies to all optional study panels',async()=>{
   const study=workerStudy(day,sample);
   const db={prepare:sql=>({bind:(lo,hi)=>({
     all:async()=>({results:sql.includes('edge_trails')&&lo<=day&&hi>=day?
       [{day,published:JSON.stringify({day,bots:[],workerWindow:{invalid:true}}),runs:JSON.stringify({day,workerStudy:study,best:[]})}]:[]}),
-    first:async()=>({packet:JSON.stringify(windows)})})})};
+    first:async()=>({packet:JSON.stringify({...windows,followup,checks})})})})};
   assert.equal((await publicTrails(db,Date.parse('2027-01-02T23:59Z'))).days.length,0);
   const packet=(await publicTrails(db,Date.parse('2027-01-03T00:00Z'))).days[0];
   assert.deepEqual(packet.workerStudy,study);
-  assert.deepEqual(packet.workerWindow,windows);
+  assert.deepEqual(packet.workerWindow,{...windows,followup,checks});
 });
 test('the collector only asks for closed days, throttles attempts and updates one missing panel',async()=>{
   const storage=new Map();storage.put=storage.set;
