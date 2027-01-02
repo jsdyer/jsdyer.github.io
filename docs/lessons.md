@@ -51,12 +51,14 @@ The [Aylmer East example](https://coolcode.ca/postmarkplaces/archive/#mode=offic
 
 We compared the 72 pairs with exact days to the **PostMaster** worksheet. Within the same **IdNumber**, we looked for an **AppointmentDate** equal to the opening day and a **VacancyDate** equal to the closing day. Each flagged row counts once, even if several entries match. The two matches can come from different entries.
 
-| Exact match at the same office | Flagged rows |
-| --- | ---: |
-| Opening and closing | 16 |
-| Opening only | 44 |
-| Closing only | 5 |
-| Neither | 7 |
-| **Total** | **72** |
+| Exact match at the same office | Original workbook | Public index |
+| --- | ---: | ---: |
+| Opening and closing | 16 | 16 |
+| Opening only | 44 | 43 |
+| Closing only | 5 | 5 |
+| Neither | 7 | 8 |
+| **Total** | **72** | **72** |
 
-That gives 60 opening matches and 21 closing matches. For Aylmer East (office 20501), row 24632 lists a closing on July 26, 1966 and an opening on October 27, 1966. The first day matches a vacancy and the second matches the next appointment. Both dates match in three of the four flagged pairs for that office. These are comparisons within the same extract. A change of postmaster alone cannot establish that service stopped or explain how the two columns were paired.
+The workbook gives 60 opening matches and 21 closing matches. The [public index of 63 offices under review](https://coolcode.ca/postmarkplaces/archive/#mode=offices&category=flagged) shows 59 of those 60 opening matches and all 21 closing matches. One matching personnel entry has a vacancy date earlier than its appointment date. Postmark Places withholds both personnel dates, moving one pair from “Opening only” to “Neither” in this comparison.
+
+For Aylmer East (office 20501), row 24632 lists a closing on July 26, 1966 and an opening on October 27, 1966. The first day matches a vacancy and the second matches the next appointment. Both dates match in three of the four flagged pairs for that office. These are comparisons within the same extract. A change of postmaster alone cannot establish that service stopped or explain how the two columns were paired.
