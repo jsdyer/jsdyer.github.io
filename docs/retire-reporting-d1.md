@@ -4,12 +4,19 @@ The [architecture diagram](architecture.md) shows the live layout. The reporting
 
 ## Production handoff on January 2, 2027
 
-The operations transfer is complete. For an existing installation use [VPS operations](../services/reporting-vps/OPERATIONS.md). For a replacement use [restore a complete snapshot](../services/reporting-vps/UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps). The one-time procedure below documents how the handoff worked.
+**Complete.** The original `coolcode-reports` database was deleted on January 2 at 11:46 UTC. Its audit commands require the former source and cannot run against the emergency store. For an existing installation use [VPS operations](../services/reporting-vps/OPERATIONS.md). For a replacement use [restore a complete snapshot](../services/reporting-vps/UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps). The one-time procedure below documents how the handoff worked.
 
 - The reporting seed and the VPS each contained 4,353 old limiter records when the January 2 D1 source had none. The 00:13 UTC spike of 4,441 writes is consistent with that cleanup. [D1 counts deletions and index changes](https://developers.cloudflare.com/d1/platform/pricing/). Other writes included HTTP summaries, unusual-request counts and application state. A row-write count cannot identify a number of visits.
 - At 11:20 UTC the VPS held 4,142 pageviews for January 2. The original D1 source held zero for that date. The last old edge tick was 11:22:28. The frozen copy covered 1,133 rows in 52 tables. Preparation read 3,088 D1 rows and the independent audit read 1,677. Neither wrote to D1. The 54-table destination also provisions empty event limit and emergency admission tables. The active emergency admission ledger lives on the separate outage database.
 - Visitor, Edge History and the RobotWatch collector switched to VPS mode at 11:29 UTC. At 11:30 the original bindings were removed. The two API hosts, six published edge feeds, direct counter and poll all responded successfully. The outage snapshot advanced to 11:30 UTC. A check of all 12 Workers found no remaining old database bindings.
 - After activation, `operations.sqlite-wal` can hold committed data. A second attempt to prepare the import stopped safely when it encountered SQLite sidecars. Leave both the WAL and shared memory files in place. Use a verified online snapshot for recovery.
+
+### Final verification
+
+- The live check at 11:39 UTC reported 64,081 raw views, matching the pageview sum. The three SQLite checks passed with no pending deliveries locally or on Cloudflare. The HTTP collector advanced to 11:38:51 and its summary covered through 11:30. The latest Worker sample ended at 11:32.
+- The verified local snapshot included the three databases. A separate online operations backup passed its checksum and integrity check. The final comparisons read 73,242 rows for history and 1,677 for operations, with zero writes. These were one-time reads. The optional [off-host backup](../services/remote-backup/README.md) was tested with synthetic records. The production checks establish local recovery copies only.
+- The scheduled emergency counter advanced again at 11:45 UTC. After removal, the fallback still returned that snapshot with 64,139 raw views and 3,076 reviewed opens. Both API hostnames, the poll, the direct counter, emergency preflight and six public HTTP feeds passed. Anonymous VPS Admin requests returned HTTP 401.
+- Cloudflare now holds `coolcode-outage`, `coolcode-robotwatch`, `coolcode-provider-health` and `coolcode-beacons`. A historical usage figure can still include the earlier part of January 2. Counter updates every 15 minutes and any emergency retries use `coolcode-outage`.
 
 ### Coverage of the final checks
 

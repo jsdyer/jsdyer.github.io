@@ -4,7 +4,7 @@ Reference lookups, Thai statistics, Visitor API, referral reports and bot networ
 
 [Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
-**Live since 2 January 2027 at 11:29:33 UTC.** The Visitor API, Edge History and RobotWatch collector use `STORAGE_MODE=vps`. The original `coolcode-reports` database was disconnected at 11:30 UTC. Keep the verified private copies on the VPS and back them up off-host. [Migration and recovery checks](retire-reporting-d1.md) cover the historical copy, audits and backup requirements.
+**Live since 2 January 2027 at 11:29:33 UTC.** The Visitor API, Edge History and RobotWatch collector use `STORAGE_MODE=vps`. The original `coolcode-reports` database was disconnected at 11:30 and deleted at 11:46 UTC after both audits passed. Keep the verified private copies on the VPS and back them up off-host. [Migration and recovery checks](retire-reporting-d1.md) cover the historical copy, audits and backup requirements.
 
 ## Reporting and the public site
 
@@ -54,8 +54,11 @@ flowchart TD
 | 11:29:33 | All three Workers switched to the VPS. Visitor and Edge use the signed operations bridge. RobotWatch reads completed HTTP days with its separate key. |
 | 11:30 | The preview counter advanced using the snapshots in `coolcode-outage`. |
 | 11:30:17 | A check of all 12 Worker configurations found no remaining bindings to `coolcode-reports`. Visitor’s old `DB`, Edge’s `ARCHIVE` and the collector’s `REPORTS` were detached. The collector keeps its own `ARCHIVE` on `coolcode-robotwatch`. |
+| 11:39 | All three SQLite databases passed integrity checks. Both queues were empty. The private snapshot and separate operations backup verified on the VPS. |
+| 11:45 | The scheduled job advanced both emergency snapshots after the original bindings were removed. |
+| 11:46 | Cloudflare deleted only `coolcode-reports`. The inventory then contained the four active D1 databases listed below. |
 
-After detachment both Visitor API hostnames and all six public Edge feeds passed checks. Keep the frozen database out of the live request path. Reconnecting a writer to an older copy would split new records between stores.
+Both Visitor API hosts and all six public Edge feeds passed checks again after deletion. The public fallback returned the 11:45 snapshot. For recovery use a [complete VPS snapshot](../services/reporting-vps/UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps). The frozen imports are historical evidence and lack subsequent live activity.
 
 ### Emergency event delivery
 
