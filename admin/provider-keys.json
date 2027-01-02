@@ -60,5 +60,9 @@
   ["gateclock", "Swedavia WaitTime", "SWEDAVIA_WAITTIME_KEY", 14, "mobility"],
   ["jobadcompare", "O*NET", "ONET_API_KEY", 14, "reference"],
   ["arcadechronicle", "RetroAchievements", "RETROACHIEVEMENTS_API_KEY", 14, "reference"],
+  ["courtclock", "CanLII collections", "CANLII_API_KEY", 14, "reference"],
+  ["commonslens", "Freesound CC0", "FREESOUND_API_KEY", 14, "reference"],
+  ["namesforget", "Geoapify town search", "GEOAPIFY_API_KEY", 14, "reference"],
+  ["datadrawer", "Bank of Thailand statistics", "BOT_STATS_TOKEN", 42, "github"],
   ["marketshadows", "OpenFIGI", "OPENFIGI_API_KEY", 14, "reference"]
 ]

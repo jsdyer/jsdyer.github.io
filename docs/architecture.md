@@ -1,6 +1,6 @@
 # CoolCode service map
 
-Visitor API, referral reports and bot network checks updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
+Reference lookups, Thai statistics, Visitor API, referral reports and bot network checks updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
 
 [Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
@@ -135,6 +135,24 @@ See [VPS overview](https://coolcode.ca/admin/#vps) for the two delivery queues, 
 
 The scheduler, source recovery, vessel collector, RobotWatch collector and analytics mirror do different work. The VPS is a shared failure point for the jobs installed there. The source inventory describes deployable software. Run the [host inventory](../services/analytics-vps/inventory.sh) to find what is actually installed.
 
+## Optional reference lookups and scheduled statistics
+
+```mermaid
+flowchart TD
+    B["Court Clock · Commons Lens · Names That Time Forgot"] -->|"Visitor requests a lookup"| R["Reference Worker"]
+    R -->|"Budget, status, selected cached fields"| D["D1 · coolcode-provider-health"]
+    R -->|"Directory, sound search or town"| P["CanLII · Freesound · Geoapify"]
+    B -->|"Play a selected recording"| F["Freesound preview CDN"]
+    S["Data Drawer · GitHub Actions"] -->|"Daily statistics check"| T["Bank of Thailand"]
+    S -->|"Published quarters and access status"| G["Data Drawer · Pages"]
+    R -->|"Public status only"| A["Hourly monitor → Admin API keys"]
+    G -->|"Public status only"| A
+```
+
+Court Clock requests the national collection directory. Area and name filters stay local. Commons Lens sends a search term and requests audio only on playback. Names That Time Forgot sends a town name and uses the selected point in the local official names index. All three use the [Reference Worker](../services/provider-apis/README.md). The existing survey, Wikimedia search and atlas still work if their optional provider fails.
+
+[Data Drawer](https://coolcode.ca/datadrawer/?drawer=thaidebt#explore) keeps the most recent validated household ratios and dates the reviewed table separately from authenticated API success. If the daily request fails, inspect [the receipt](https://coolcode.ca/datadrawer/api-health.json) and the [collector](https://github.com/jsdyer/datadrawer/actions/workflows/pages.yml). No new timer or VPS credentials are required.
+
 ## Worker source and state
 
 All ten CoolCode-prefixed Workers had corresponding source in GitHub at review time. Match deployed code before rebuilding. A Pages deployment does not reinstall Workers. Keep binding definitions, routes, domains, compatibility settings, schedules, migrations, resource identifiers and an inventory of secrets in a separate private recovery record. Compare it after every infrastructure change.
@@ -148,7 +166,7 @@ All ten CoolCode-prefixed Workers had corresponding source in GitHub at review t
 | coolcode-robotwatch-collector | [Collector](https://github.com/jsdyer/robotwatch/blob/main/worker/collector.mjs) | Reads traffic through the VPS reporting endpoint, keeps edge evidence in coolcode-reports and updates coolcode-robotwatch |
 | coolcode-robotwatch | [Feed](https://github.com/jsdyer/robotwatch/blob/main/worker/feed.mjs) | coolcode-robotwatch and release delay |
 | coolcode-mobility-api | [Mobility](../services/provider-apis/mobility.mjs) | coolcode-provider-health and upstream providers |
-| coolcode-reference-api | [Verified deployed revision](https://github.com/jsdyer/jsdyer.github.io/blob/425e0d8432739a882a10ce12570139b804ef2aa9/services/provider-apis/reference.mjs) | coolcode-provider-health and upstream providers. At review, this Worker matched an older revision. Review the diff before any upgrade. |
+| coolcode-reference-api | [Reference module](../services/provider-apis/reference.mjs) | Preserve API_BUDGET, RATE_LIMITER, six provider secrets, six-hour probes and disabled request logs. [Deployment and recovery](../services/provider-apis/README.md) |
 | coolcode-beacons | [Beacons](../services/beacons/worker.mjs) | coolcode-beacons saved lighthouse designs |
 | coolcode-thatone | [Relay](https://github.com/jsdyer/thatone/blob/main/relay/worker.mjs) | Room Durable Objects |
 

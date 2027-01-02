@@ -59,7 +59,8 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
 | collectorcatalogue | mintmarks | - | Collector Catalogue and Mint Marks share optional Numista searches, temporary detail previews and the existing Mint Marks quota. Only a chosen reference link enters the local inventory. Brick Timeline compares selected LEGO sets and reads optional CSV or gzip files locally. |
-| commonslens | - | Wikimedia Commons | Media search |
+| commonslens | - | Wikimedia Commons, Reference Worker (Freesound) | Search Commons or request CC0 audio. Playback contacts the Freesound CDN on demand. |
+| courtclock | - | Reference Worker (CanLII) | The optional court directory is filtered locally, separate from the Statistics Canada survey. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare open data catalogues in the browser. US Data.gov search uses the Worker. The Singapore selection uses a daily metadata snapshot. |
 | decadebox | - | - | Looks up the day in a saved Canadian edition and runs a dial-up transfer estimate locally. |
@@ -121,7 +122,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | movebench | - | - | Published spending tables |
 | museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
-| namesforget | - | BC Geographical Names | The national index refreshes independently. BC Place Names Explorer requests provincial records for a selected name or point. |
+| namesforget | - | BC Geographical Names, Reference Worker (Geoapify) | A town search can supply a centre for the local index. BC Place Names Explorer requests provincial records separately. |
 | nightfinder | - | Open-Meteo, Fireball Ledger, Satellite Pass, NOAA | Optional forecast. Observatory Atlas uses reviewed programs and station codes. Check current viewing conditions and booking with the operator. Explain the Light — Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | observatory | - | - | Reads Radar Scope’s published daily archive on CoolCode. A bundled dated copy covers outages. The simulations run in the browser. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |

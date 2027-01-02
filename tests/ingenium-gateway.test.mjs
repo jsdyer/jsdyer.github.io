@@ -28,6 +28,9 @@ test('Invalid requests never contact Ingenium; missing configuration is explicit
   assert.equal(calls,0);
 });
 test('Projected object metadata, attribution and no caching or query storage',async t=>{
+  // A busy test runner may take longer than the full pacing interval.
+  let clock=Date.UTC(2027,0,2,12);
+  t.mock.method(Date,'now',()=>clock);
   const env=environment(), query={query:'radio receiver',page:2};
   const source={total:'25',offset:'20',limit:'20',docs:[{id:'2001.0307.002',objCatalogueNumber:'2001.0307',objName:'Receiver, radio',objManufacturer_Name:['Maker','Partner'],objModel:'Model A',objManufacturer_City:'Kitchener',objManufactured_DateFrom:1925,objManufactured_DateTo:1927,objManufactured_DateQualifier:'circa',docWebImage:'https://example.org/image',extra:'omit'}]};
   let outgoing;
@@ -55,7 +58,10 @@ test('Projected object metadata, attribution and no caching or query storage',as
   assert.equal(reply.data.records[0].to,1927);
   assert.ok(!JSON.stringify(reply).includes('example.org'));
   assert.ok(!JSON.stringify(reply).includes(env.INGENIUM_API_TOKEN));
+  clock+=999;
   assert.equal((await run(env,query)).status,429);
+  clock+=1;
+  assert.equal((await run(env,query)).status,200);
   assert.equal(env.sql.prepare('SELECT COUNT(*) AS n FROM gateway_cache').get().n,0);
   const metadata=JSON.stringify(env.sql.prepare('SELECT * FROM gateway_budget').all());
   for(const value of [query.query,source.docs[0].objCatalogueNumber,env.INGENIUM_API_TOKEN]) assert.equal(metadata.includes(value),false);

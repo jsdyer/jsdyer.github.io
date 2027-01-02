@@ -115,6 +115,11 @@ function guidance(row,s){
   if(s==='rejected'&&row.key==='CINII_APP_ID')return 'Check the CiNii Research application ID. Store only the ID, without appid= or the request URL.';
   if(s==='rejected'&&row.key==='BCCH_API_TOKEN')return 'Check the BDE token in My Account and its expiry date. Extend a valid token or renew an expired one and update the GitHub secret.';
   if(s==='rejected'&&row.key==='TCMB_EVDS_API_KEY')return 'Check the EVDS3 API key in your profile. Save the key alone. BankRate Lab adds the request header.';
+  if(s==='rejected'&&row.key==='CANLII_API_KEY')return 'Check CanLII caseBrowse access in the Reference Worker. Save the API key alone. The survey remains available independently.';
+  if(s==='rejected'&&row.key==='FREESOUND_API_KEY')return 'Check the Freesound API key in the Reference Worker. Use the API key from the same application. The Worker adds the Token prefix.';
+  if(s==='rejected'&&row.key==='GEOAPIFY_API_KEY')return 'Check the Geoapify geocoding key and its permitted origins in the Reference Worker. Requests come from the Worker.';
+  if(s==='rejected'&&row.key==='BOT_STATS_TOKEN')return 'Check the Statistics Plan token in datadrawer. Interest Rates and Exchange Rates use separate subscriptions.';
+  if(s==='upstream'&&row.key==='BOT_STATS_TOKEN'&&Date.parse(row.checkedAt)>=Date.parse('2026-12-31T03:00:00Z')&&Date.parse(row.checkedAt)<Date.parse('2027-01-04T01:00:00Z'))return 'This check fell inside the Bank of Thailand maintenance window ending 4 January 2027 at 01:00 UTC. Check the next run before replacing the token. The saved table remains available.';
   if(s==='rejected'&&row.key==='BOT_RATES_TOKEN')return 'Check the Interest Rates Plan token in bankrates. The Exchange Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='BOT_FX_TOKEN')return 'Check the Exchange Rates Plan token in fxreceipt. The Interest Rates Plan uses a separate token.';
   if(s==='rejected'&&row.key==='IATI_API_KEY')return 'Confirm the IATI Datastore subscription is active and use one subscription key from the API Gateway.';

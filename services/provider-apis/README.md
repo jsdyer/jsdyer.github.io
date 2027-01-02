@@ -21,7 +21,7 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 
 1. Bind a dedicated D1 database as `API_BUDGET` to both Workers. They use disjoint provider names and create the three tables on first use. No personal data or API secrets belong in this database.
 2. For an extra per-location request limit, bind a rate limiter as `RATE_LIMITER` on each Worker. Use 20 requests per 60 seconds. It takes the Cloudflare connection address as an ephemeral limiter key. The code never writes addresses to D1. The database enforces separate global provider budgets even without this optional binding.
-3. Deploy the matching module with its bindings intact. Enable workers.dev, set its scheduled trigger and keep subrequest traces and request logging off. RetroAchievements requires authentication in the upstream query. A captured subrequest could expose the credential. Keep sensitive values out of source, logs, public receipts and UI errors.
+3. Deploy the matching module with its bindings intact. Enable workers.dev, set its scheduled trigger and keep subrequest traces and request logging off. RetroAchievements, CanLII and Geoapify require authentication in the upstream query. A captured subrequest could expose the credential. Keep sensitive values out of source, logs, public receipts and UI errors.
 4. Open the Worker’s **Settings → Variables and Secrets** and add one **Secret** per product in the table below. Save raw values, without adding quotes or header prefixes. Deploy. A matching primary and secondary pair uses just one active value under the same name. Rotate by replacing that value, testing, then retiring the older one as appropriate.
 5. Verify the Worker hosts in `admin/provider-health.mjs` and `scripts/provider_health.py` if the account subdomain changes. Run one real lookup per configured service, then inspect `/api-health.json` and the [admin dashboard](https://coolcode.ca/admin/#verification). The first scheduled check may take up to six hours. A cache hit never proves that a rotated key works.
 
@@ -38,12 +38,15 @@ Edit `src/common.mjs` for shared request, storage or error handling. Edit `src/r
 | Reference | `OPENFIGI_API_KEY` | Ticker Check in Market Shadows, optional for public lookups | `/figi?ticker=IBM&exchange=US&currency=USD` |
 | Reference | `ONET_API_KEY` | Skill Overlap in Job Ad Compare, once the CoolCode URL is registered | `/skills?code=15-1254.00` |
 | Reference | `RETROACHIEVEMENTS_API_KEY` | Achievement Atlas in Arcade Chronicle, use a Web API key | `/achievements?console=1` |
+| Reference | `CANLII_API_KEY` | Court Clock · collection directory | `/courts` |
+| Reference | `FREESOUND_API_KEY` | Commons Lens · CC0 sounds | `/sounds?q=harbour` |
+| Reference | `GEOAPIFY_API_KEY` | Names That Time Forgot · town centre | `/places?q=Halifax` |
 
 Deutsche Bahn requires FaSta access and an allowed station number. Schiphol requires the Public Flight API with OAuth client credentials. Keep the two raw fields of each application together. Each pair makes one provider check, with two matching health records. Schiphol access tokens live only in Worker memory. Flight lookups bypass result storage and a valid empty match cannot resolve a previous rejection. The scheduled diagnostic uses a fixed public schedule query without a traveller's flight number. Check the private renewal report from Admin → API keys for review dates and rotation notices.
 
 Only configure active products. Additional subscriptions need separately reviewed routes before enabling them. A key for another product from the same provider can be rejected.
 
-Browser requests use GET with no credentials or custom headers. The only allowed browser origin is `https://coolcode.ca`. Configured O*NET lookups require this Origin even for a command-line test. Origin filtering protects browser access. It is not caller authentication. Global quotas and fixed parameter allowlists constrain every upstream request.
+Browser requests use GET with no credentials or custom headers. The only allowed browser origin is `https://coolcode.ca`. Configured O*NET, CanLII, Freesound and Geoapify lookups require this Origin even for a command-line test. Origin filtering protects browser access. It is not caller authentication. Global quotas and fixed parameter allowlists constrain every upstream request.
 
 A successful response contains `fetchedAt` in UTC, `results` and a `truncated` flag. The fetch time is when CoolCode obtained the response. An observation’s timestamp is separate. A failed response has a fixed `error.code` and a non-success HTTP status. Visitors retain the local examples and manual alternatives.
 
@@ -73,6 +76,17 @@ Scheduled checks bypass the response cache and exercise one fixed sample for eac
 | OpenFIGI | 10 | 1,200 | 1 hour |
 | O*NET | 4 | 500 | 6 hours |
 | RetroAchievements | 2 | 45 | 24 hours |
+| CanLII | 5 | 300 | No storage |
+| Freesound | 15 | 800 | No storage |
+| Geoapify | 24 | 1,000 | 1 hour |
+
+## Court collections, audio and town centres
+
+- [Court Clock](https://coolcode.ca/courtclock/) requests [CanLII collection metadata](https://github.com/canlii/API_documentation/blob/master/EN.md) without a query. The browser filters by area, name or ID. Survey choices stay local. The directory contains no individual judgments. The shared minimum spacing is 1.05 seconds.
+- [Commons Lens](https://coolcode.ca/commonslens/?collection=freesound&q=harbour) uses [Freesound search](https://freesound.org/docs/api/resources_apiv2.html) with a server-side CC0 filter and a second licence check. Free API use is [noncommercial](https://freesound.org/docs/api/terms_of_use.html). Keep attribution and the original record. The browser contacts the preview CDN when someone presses Play. No download endpoint or original file is proxied. Use the API key for token authentication.
+- [Names That Time Forgot](https://coolcode.ca/namesforget/) uses [Geoapify forward geocoding](https://apidocs.geoapify.com/docs/geocoding/forward-geocoding/) for Canadian towns. Only a city, region and rounded point are used. Both town selection and the resulting nearby view need the linked Geoapify and OpenStreetMap credits. The shared minimum spacing is 260 ms.
+
+Deploy only the rebuilt `reference.mjs` as `worker.js` through the existing script content endpoint. Compare the current source to the last reviewed version, verify bindings and the cron before and after, and check all six lookups with the CoolCode origin. To recover, replace only the module with the preceding reviewed version. Retain the health database. During an outage, use the original survey, Wikimedia search and national name index. The separate [Bank of Thailand Statistics collector](https://github.com/jsdyer/datadrawer#readme) uses GitHub Actions and the Data Drawer health file. A saved table cannot clear an API failure.
 
 ## Swiss trip updates
 

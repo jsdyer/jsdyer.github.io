@@ -58,7 +58,7 @@ async function call(worker,env,path,status=200,init) {
 }
 async function health(worker,env,key) {
   const data=await call(worker,env,ep);
-  assert.equal(data.length,worker===mobility?8:3);
+  assert.equal(data.length,worker===mobility?8:6);
   for(const r of data) assert.deepEqual(Object.keys(r),['key','status','checkedAt','lastSuccessAt']);
   return data.find(x=>x.key===key);
 }
@@ -359,5 +359,71 @@ test('Swiss rejected, throttled, stale, malformed and wrong-host results leave s
     assert.equal((await call(mobility,c.env,'/swiss',status==='quota'?503:502)).error.code,status);
     assert.equal((await health(mobility,c.env,swissKey)).status,status);
     assert.equal(c.calls.length,1);
+  }
+});
+
+const courtKey='CANLII_API_KEY', soundKey='FREESOUND_API_KEY', townKey='GEOAPIFY_API_KEY';
+const soundWork={id:125,name:'Wave',duration:5.3,username:'Field scientist',
+  license:'http://creativecommons.org/publicdomain/zero/1.0/',previews:{'preview-hq-mp3':'https://cdn.freesound.org/previews/0/125_72-hq.mp3'}};
+const town={city:'Montréal',country_code:'ca',result_type:'city',state_code:'QC',lat:45.504321,lon:-73.57};
+test('court directory takes no search text, keeps only publisher metadata and stores no rows',async t=>{
+  const c=context(t,courtKey);
+  c.respond=url=>{
+    assert.equal(url.origin+url.pathname,'https://api.canlii.org/v1/caseBrowse/en/');
+    assert.equal(url.searchParams.get('api_key'),secret);
+    return {caseDatabases:[{name:'Court',jurisdiction:'on',databaseId:'onca',extra:secret}]};
+  };
+  await call(reference,c.env,'/courts?q=foo',400);
+  const body=await call(reference,c.env,'/courts');
+  assert.deepEqual(body.results,[{id:'onca',name:'Court',jurisdiction:'on'}]);
+  assert.equal(c.env.API_BUDGET.db.prepare('SELECT COUNT(*) AS n FROM provider_cache').get().n,0);
+  await call(reference,c.env,'/courts',429);
+  assert.equal((await health(reference,c.env,courtKey)).status,'ok');
+});
+test('audio search has a CC0 filter, no arbitrary links, and no auth in the URL',async t=>{
+  const c=context(t,soundKey);
+  c.respond=(url,init)=>{
+    assert.equal(url.origin+url.pathname,'https://freesound.org/apiv2/search/');
+    assert.equal(url.searchParams.get('filter'),'license:"Creative Commons 0"');
+    assert.equal(init.headers.Authorization,'Token '+secret);
+    assert.ok(!url.href.includes(secret));
+    return {count:3,next:secret,results:[soundWork,{...soundWork,id:489,previews:{'preview-lq-mp3':'https://example.com/other.mp3'}}]};
+  };
+  const res=await call(reference,c.env,'/sounds?q=wind');
+  assert.equal(res.results[0].preview,soundWork.previews['preview-hq-mp3']);
+  assert.equal(res.results[0].url,'https://freesound.org/people/Field%20scientist/sounds/125/');
+  assert.equal(res.results[1].preview,null);
+  assert.equal(res.truncated,true);
+  c.respond=()=>({count:1,results:[{...soundWork,license:'https://creativecommons.org/licenses/by/4.0/'}]});
+  await call(reference,c.env,'/sounds?q=harbour',502);
+  assert.equal((await health(reference,c.env,soundKey)).status,'invalid');
+});
+test('town lookup limits results to Canadian cities, excludes addresses, caches rounded points',async t=>{
+  const c=context(t,townKey);
+  c.respond=url=>{
+    assert.equal(url.searchParams.get('filter'),'countrycode:ca');
+    assert.equal(url.searchParams.get('type'),'city');
+    assert.equal(url.searchParams.get('text'),'Montréal');
+    return {results:[{...town,address_line1:secret},{...town,result_type:'street'}]};
+  };
+  const a=await call(reference,c.env,'/places?q=Montre%CC%81al');
+  assert.deepEqual(a.results,[{group:'qc',name:'Montréal, Quebec',lat:45.50432,lon:-73.57}]);
+  await call(reference,c.env,'/places?q=Montr%C3%A9al');
+  assert.equal(c.calls.length,1);
+});
+test('no unsupported parameters, cross-origin queries, email or street numbers sent',async t=>{
+  const c=context(t,townKey,soundKey,courtKey);
+  for (const path of ['/places?q=123+Main','/places?q=abc%40example.com','/sounds?q='+('a'.repeat(56)),'/sounds?q=bell&filter=anything','/places','/sounds?q=a&q=b','/courts?url=x'])
+    await call(reference,c.env,path,400);
+  for (const path of ['/places?q=Ottawa','/sounds?q=bell','/courts']) await call(reference,c.env,path,403,{headers:{}});
+  assert.equal(c.calls.length,0);
+});
+test('all three new probes flag rejection, quota, outages and malformed responses',async t=>{
+  for (const [status,expected] of [[403,'rejected'],[429,'quota'],[503,'upstream'],[200,'invalid']]){
+    const c=context(t,townKey,soundKey,courtKey);
+    c.respond=()=>Response.json({other:secret},{status});
+    await reference.scheduled({},c.env);
+    for(const key of [townKey,soundKey,courtKey])assert.equal((await health(reference,c.env,key)).status,expected);
+    assert.equal(c.calls.length,3);
   }
 });

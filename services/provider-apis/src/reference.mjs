@@ -65,6 +65,18 @@ async function achievements({consoleId},secret,probe) {
 }
 
 const routes={
+  '/courts': {
+    key:'CANLII_API_KEY',restricted:true,day:300,minute:5,noStore:true,spacing:1050,
+    params:[],validate:()=>({}),test:()=>({}),load:courts
+  },
+  '/sounds': {
+    key:'FREESOUND_API_KEY',restricted:true,day:800,minute:15,noStore:true,
+    queryLimit:680,params:['q'],validate:({q})=>searchTerms(q),test:()=>({q:'rain'}),load:sounds
+  },
+  '/places': {
+    key:'GEOAPIFY_API_KEY',restricted:true,day:1000,minute:24,ttl:3600,spacing:260,
+    queryLimit:680,params:['q'],validate:({q})=>searchTerms(q,true),test:()=>({q:'Halifax'}),load:places
+  },
   '/figi': {
     key:'OPENFIGI_API_KEY', optional:true, day:1200, minute:10, ttl:3600,
     params:['ticker','exchange','currency'],

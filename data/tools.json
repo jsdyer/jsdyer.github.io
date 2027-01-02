@@ -4350,7 +4350,7 @@
   {
     "id": "namesforget",
     "title": "Names That Time Forgot",
-    "description": "Search Canadian place names and nearby features. Check BC naming decisions and compare official and other recorded names.",
+    "description": "Find Canadian place names around a town or mapped feature. Check BC naming decisions and compare official and other recorded names.",
     "category": "places",
     "tags": [
       "geography",
@@ -4361,7 +4361,8 @@
       "place names",
       "history",
       "maps",
-      "nearby"
+      "nearby",
+      "towns"
     ],
     "icon": "map-pin",
     "url": "/namesforget/",
@@ -4370,7 +4371,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Natural Resources Canada supplies land and underwater names. BC Place Names Explorer requests provincial records for a name or location you choose.",
+      "detail": "Natural Resources Canada supplies official names. Optional Geoapify town lookup sets an approximate centre. BC Place Names Explorer requests provincial records on demand.",
       "probes": [
         {
           "url": "https://coolcode.ca/namesforget/data/manifest.json",
@@ -4391,7 +4392,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Try Fort Langley. Choose a result to explore nearby Canadian names or send its published coordinates to BC Place Names Explorer. Review the point before requesting provincial records. Reference points can differ from entrances and boundaries."
+      "note": "Choose Find names around a town and try Halifax. Select an approximate centre, then switch from 10 km to 1 km to see which official names are closest. For a BC record, check its published point before requesting a provincial naming decision."
     },
     "sync_manifest": true,
     "task_label": "Canadian Geographic Names Lookup",
@@ -17880,7 +17881,9 @@
       "Wikimedia",
       "attribution",
       "places",
-      "coordinates"
+      "coordinates",
+      "Freesound",
+      "CC0"
     ],
     "icon": "scan-search",
     "url": "/commonslens/",
@@ -17889,11 +17892,11 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "Search Wikimedia Commons on demand and retain each work’s creator, original record and reported licence."
+      "detail": "Search Wikimedia Commons or find CC0 recordings on Freesound, then save credits with source links."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose **Pictures of this place** to find geotagged media around a town or coordinates, or search **Halifax waterfront**, then open **Inspect & credit** on a work to find its original record and reported licence. Licence and creator filters narrow the returned page, not the whole catalogue; inspect later pages or loosen a filter if a page has no matches. **Shortlist** keeps selections only in this tab. Save receipt JSON before closing; an imported receipt is processed locally. Always verify the original record before reusing a work."
+      "note": "Choose **Pictures of this place** for geotagged Wikimedia Commons media, or try **Freesound · CC0** and search for **harbour**. Press **Play preview** to listen. Use **Inspect & credit** to check a work and note changes. Combine photos and sounds in your shortlist, then save credits or a receipt before closing the tab. Filters apply only to the results shown. Check each original record before reuse."
     },
     "task_label": "Reusable Image and Audio Search"
   },
@@ -31007,7 +31010,10 @@
       "eclipse",
       "Ontario electricity",
       "solar power",
-      "IESO"
+      "IESO",
+      "Thailand",
+      "household debt",
+      "disposable income"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -36714,7 +36720,10 @@
       "offences",
       "Statistics Canada",
       "elapsed time",
-      "court cases"
+      "court cases",
+      "CanLII",
+      "court directory",
+      "tribunals"
     ],
     "icon": "gavel",
     "url": "/courtclock/",
@@ -36723,7 +36732,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s adult criminal court survey reports elapsed time from first appearance to final decision. Reporting coverage varies.",
+      "detail": "Statistics Canada reports time from first appearance to final decision. An optional CanLII directory lists current courts and tribunals separately.",
       "probes": [
         {
           "label": "Source checked",
@@ -36744,7 +36753,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution."
+      "note": "Select Canada and 2024/2025. The median was 183 days, yet 56,281 of 232,067 completed cases took more than a year. Quebec was missing from that release. Switch to Nova Scotia and choose a different offence to compare the shape of the distribution. Choose **Find a court**, load the CanLII directory and enter **NSCA** to identify the Nova Scotia Court of Appeal."
     },
     "task_label": "Adult Criminal Case Duration by Jurisdiction and Offence"
   },

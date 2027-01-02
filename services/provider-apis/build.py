@@ -10,6 +10,8 @@ def build(name):
     parts = ["common.mjs"]
     if name == "mobility":
         parts.extend(["db.mjs", "schiphol.mjs", "swiss.mjs"])
+    if name == "reference":
+        parts.append("discovery.mjs")
     parts.append(name + ".mjs")
     return header + "\n".join((HERE / "src" / part).read_text() for part in parts)
 

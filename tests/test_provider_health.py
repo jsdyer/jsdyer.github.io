@@ -41,12 +41,24 @@ class ProviderTests(unittest.TestCase):
 
     def test_dedicated_destinations(self):
         self.assertEqual(len(set(s[2] for s in h.MANIFEST)),len(h.MANIFEST))
-        self.assertEqual(len(h.MANIFEST),62)
+        self.assertEqual(len(h.MANIFEST),66)
         paths=[]
         rows=h.observe(fetch=lambda path:paths.append(path),now=self.now)
-        self.assertEqual(len(set(paths)),23)
+        self.assertEqual(len(set(paths)),24)
         self.assertEqual(len(paths),len(set(paths)))
         self.assertTrue(all(r['status']=='unreadable' for r in rows))
+
+    def test_reference_searches_and_statistics_use_separate_receipts(self):
+        for slug,key in [('courtclock','CANLII_API_KEY'),('commonslens','FREESOUND_API_KEY'),
+                         ('namesforget','GEOAPIFY_API_KEY'),('datadrawer','BOT_STATS_TOKEN')]:
+            spec=next(r for r in h.MANIFEST if r[2]==key)
+            expected=(42,'github') if slug=='datadrawer' else (14,'reference')
+            self.assertEqual((spec[0],spec[3],spec[4]),(slug,*expected))
+            self.assertEqual(self.sample('rejected',spec=spec)['blocked'],'rejected')
+            self.assertEqual(self.sample('upstream',spec=spec)['blocked'],'upstream')
+            self.assertEqual(self.sample('ok',-expected[0]-1,spec=spec)['status'],'stale')
+            self.assertIsNone(self.sample('pending',spec=spec)['lastSuccessAt'])
+            self.assertEqual(self.sample('ok',spec=spec)['status'],'ok')
 
     def test_application_clients_have_independent_clocks_and_paired_checks(self):
         for service,slug,hours in [('MONTEVIDEO_BEACHES','beachsheet',42),

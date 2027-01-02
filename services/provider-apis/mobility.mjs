@@ -189,7 +189,7 @@ async function handle(request,env) {
   const site = request.headers.get('Origin');
   if (site!==null && site!==origin) fail('denied');
   if (request.method!=='GET') fail('method');
-  requireInput(url.search.length<=180);
+  requireInput(url.search.length<=(routes[url.pathname]?.queryLimit || 180));
   if (url.pathname==='/api-health.json') {
     requireInput(!url.search);
     return reply(await diagnostics(env));

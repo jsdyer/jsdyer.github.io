@@ -151,6 +151,7 @@ def check_api_keys(browser, base):
             'BOT_RATES_TOKEN':('bankrates','Check the Interest Rates Plan token'),
             'BCCH_API_TOKEN':('bankrates','BDE token in My Account'),
             'TCMB_EVDS_API_KEY':('bankrates','EVDS3 API key'),
+            'BOT_STATS_TOKEN':('datadrawer','Statistics Plan token'),
             'BOT_FX_TOKEN':('fxreceipt','Check the Exchange Rates Plan token'),
             'IATI_API_KEY':('aidatlas','IATI Datastore subscription'),
             'SOLAR_SYSTEM_API_KEY':('sciencearcade','adds the Bearer prefix'),
@@ -172,6 +173,18 @@ def check_api_keys(browser, base):
             expect(article.get_by_text('Secret settings')).to_have_attribute('href',f'https://github.com/jsdyer/{repo}/settings/secrets/actions')
             expect(article.get_by_text('Collector runs')).to_have_attribute('href',f'https://github.com/jsdyer/{repo}/actions/workflows/pages.yml')
             expect(article.get_by_text('Status file')).to_have_attribute('href',f'https://coolcode.ca/{repo}/api-health.json')
+        assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        reference={'CANLII_API_KEY':'CanLII caseBrowse','FREESOUND_API_KEY':'Freesound API key','GEOAPIFY_API_KEY':'Geoapify geocoding'}
+        payload=[dict(r,checkedAt=ago(.0005),status='rejected') if r['key'] in reference
+                 else dict(r,checkedAt=ago(.0005),lastSuccessAt=ago(.0005)) for r in valid]
+        page.click('#api-latest')
+        expect(page.locator('#api-latest')).to_be_enabled()
+        expect(row).to_have_count(3)
+        for name,remedy in reference.items():
+            article=row.filter(has_text=name)
+            expect(article).to_have_attribute('data-level','urgent')
+            expect(article).to_contain_text(remedy)
+            expect(article.get_by_text('Worker settings')).to_have_attribute('href','https://dash.cloudflare.com/?to=/:account/workers/services/view/coolcode-reference-api/production/settings')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         payload=[dict(r,checkedAt=ago(0),lastSuccessAt=ago(0)) for r in valid]
         page.click('#api-latest')
@@ -234,7 +247,7 @@ def check_api_keys(browser, base):
             else:
                 expect(failed_row.get_by_text('Secret settings')).to_have_attribute('href','https://github.com/jsdyer/transitreceipt/settings/secrets/actions')
         assert page.locator('#api-keys').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
-        assert len(requests)==8*paths and not errors,(len(requests),errors)
+        assert len(requests)==9*paths and not errors,(len(requests),errors)
         for req in requests:
             assert req.method=='GET' and not {'authorization','cookie','referer'}.intersection(req.all_headers())
         context.close()

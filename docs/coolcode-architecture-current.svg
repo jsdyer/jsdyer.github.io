@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2674" width="1200" height="2674" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2944" width="1200" height="2944" role="img" aria-labelledby="title desc">
 <title id="title">CoolCode service map · 2 January 2027</title>
 <desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. The private sharing report reads sampled referral paths and Postmark Places office arrivals separately from D1. AI arrivals and actions exclude known owner traffic. The AI country sample includes it.</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
 <style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
-<rect width="1200" height="2674" rx="20" fill="#f7f7f1"/>
+<rect width="1200" height="2944" rx="20" fill="#f7f7f1"/>
 <path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
 <text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
 <text x="1155" y="36" class="tag teal" text-anchor="end">02 JAN 2027</text>
@@ -312,7 +312,38 @@
 <text x="834" y="2233" class="note muted" text-anchor="start">when supplied, plus traffic spikes.</text>
 </g>
 </g>
-<g transform="translate(0 1094)">
+<g id="provider-paths" transform="translate(0 101)">
+<text x="44" y="2398" class="sec">Reference lookups and daily statistics</text>
+<rect x="44" y="2415" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89"/>
+<text x="62" y="2444" class="name">Visitor’s choice</text>
+<text x="62" y="2469" class="note muted">Court directory, sound search</text>
+<text x="62" y="2489" class="note muted">or a Canadian town</text>
+<path d="M390 2458h33" class="line"/>
+<rect x="430" y="2415" width="340" height="88" rx="12" fill="#fcecd9" stroke="#778d89"/>
+<text x="448" y="2444" class="name">Reference Worker</text>
+<text x="448" y="2469" class="note muted">Fixed requests and D1 limits</text>
+<text x="448" y="2489" class="note muted">Probe every six hours</text>
+<path d="M776 2458h33" class="line"/>
+<rect x="816" y="2415" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89"/>
+<text x="834" y="2444" class="name">Public metadata</text>
+<text x="834" y="2469" class="note muted">CanLII, Freesound, Geoapify</text>
+<text x="834" y="2489" class="note muted">Audio loads on play</text>
+<rect x="44" y="2516" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89"/>
+<text x="62" y="2545" class="name">Bank of Thailand</text>
+<text x="62" y="2570" class="note muted">Two quarterly debt ratios</text>
+<text x="62" y="2590" class="note muted">Checked daily</text>
+<path d="M390 2559h33" class="line"/>
+<rect x="430" y="2516" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#778d89"/>
+<text x="448" y="2545" class="name">Data Drawer · GitHub Actions</text>
+<text x="448" y="2570" class="note muted">Keep verified observations</text>
+<text x="448" y="2590" class="note muted">Publish access status separately</text>
+<path d="M776 2559h33" class="line"/>
+<rect x="816" y="2516" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89"/>
+<text x="834" y="2545" class="name">Admin · API keys</text>
+<text x="834" y="2570" class="note muted">Checks both paths hourly</text>
+<text x="834" y="2590" class="note muted">Shows failures and last success</text>
+</g>
+<g transform="translate(0 1364)">
 <rect x="44" y="1392" width="1112" height="143" fill="#163e3b" rx="12"/>
 <text x="68" y="1426" class="tag teal" text-anchor="start">BEFORE REPLACING A VPS</text>
 <text x="68" y="1461" class="sec light" text-anchor="start">GitHub preserves the code. A tested off-host backup preserves state.</text>
