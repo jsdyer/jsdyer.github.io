@@ -95,3 +95,12 @@ CREATE TABLE IF NOT EXISTS edge_pattern_private (
 CREATE TABLE IF NOT EXISTS edge_worker_windows (
   day TEXT PRIMARY KEY, packet TEXT NOT NULL
 ) WITHOUT ROWID;
+
+-- Private only. No query strings, raw request logs, visitor or session keys.
+CREATE TABLE IF NOT EXISTS edge_sharing_days (
+  day TEXT PRIMARY KEY, until_ms INTEGER NOT NULL, summary TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS sharing_records (
+  day TEXT NOT NULL, code TEXT NOT NULL, domain TEXT, office INTEGER,
+  views INTEGER NOT NULL, PRIMARY KEY(day,code)
+) WITHOUT ROWID;

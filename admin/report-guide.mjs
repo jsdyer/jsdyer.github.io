@@ -95,7 +95,7 @@ export function reportGuide(section) {
     ['Network (ASN)','An autonomous system number identifies a network, such as an internet provider or a hosting company. It can serve many customers.'],
     ['User agent','The software name a browser or program reports. We check the full text for signs of automation, keep a recognised product and major version such as Googlebot/2 when available and discard the text. These names can be imitated.'],
     ['Crawler network check','We compare the connection with the address list published for the claimed crawler name when available. A match supports the claim but cannot establish who sent the request or why. Cloudflare’s separate bot signal can recognise automation without confirming the name.'],
-    ['Referrer','The last site the browser shared before a page opened. We count by day across CoolCode, so a site name can’t explain a particular tool or minute.']
+    ['Referrer','The last site the browser reported before a page opened. Referrers pairs the sitewide counter with a separate Cloudflare sample of public paths by domain. The counts cannot be linked to individual visitors.']
   ]) {
     add(entries,'dt',name);
     add(entries,'dd',detail);

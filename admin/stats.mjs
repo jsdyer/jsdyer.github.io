@@ -13,6 +13,7 @@ import {renderNetworks, renderRequests, inspectSpikes} from './traffic-detail.mj
 import {renderSignals} from './signals.mjs';
 import {reportGuide, reportNavigation, reports as views} from './report-guide.mjs';
 import {renderReferrals} from './referrals.mjs';
+import {readSharing} from './sharing-model.mjs';
 import {filters, filterHelp as filterNotes, filterLabel, isBreakdown, matchesFilter, modeOf} from './traffic-filter.mjs';
 import {rankingExport} from './traffic-export.mjs';
 import {dailyPanel, intervalPanel} from './traffic-patterns.mjs';
@@ -827,7 +828,8 @@ function renderExperiments(target, rows, cards, tools) {
 // response until a new snapshot is requested. No joins to filtered or hourly rows.
 function referralPanel(root,session,initial) {
   const aiFilters={};
-  const panel = section(root,"Referrers");
+  const panel = section(root,"Where are we being shared?");
+  panel.firstElementChild.id="sharing";
   panel.classList.add("source-window");
   const period = choice(periods.filter(([id])=>id!=="custom"&&!id.endsWith("h")));
   period.value = "7";
@@ -835,7 +837,7 @@ function referralPanel(root,session,initial) {
   const toolbar = el("div",undefined,"stats-toolbar");
   toolbar.append(field("Referrer period",period),reload);
   const note = status(), output = el("div");
-  const scope=el("p","Original sitewide referrers · Includes bots and refreshes. The traffic filter does not apply here. AI referrals have a separate filter below.");
+  const scope=el("p","Includes bots and refreshes. The traffic filter does not apply here.");
   const edge=el("a","Cloudflare HTTP totals");
   edge.href="#edge-requests";
   const context=el("p","The counter keeps sitewide referrers separately from tool opens. ");
@@ -844,21 +846,37 @@ function referralPanel(root,session,initial) {
   context.append("Open ",performance," for Cloudflare’s separate sample of sources by tool. ",edge," have no referrers. The firewall report can show some for security events only.");
   const compare=el("a","Compare Google, DuckDuckGo and Bing referrals with filtered opens and tool actions.");
   compare.href="#search-referrals";
-  panel.append(scope,context,compare,toolbar,note,output);
-  let serial=0;
+  panel.append(toolbar,note,output,scope,context,compare);
+  let serial=0, data, update,started=false;
+  function showSharing() {
+    if(!data||started||panel.hidden||session.signal.aborted)return;
+    started=true;
+    const ticket=serial;
+    readSharing(data.from,data.through,path=>privateRequest(path,session)).then(archive=>{
+      if(!session.signal.aborted && ticket===serial)update(archive);
+    }).catch(error=>{
+      if(session.signal.aborted || ticket!==serial)return;
+      if(error.status===401 || error.status===403)return session.lock();
+      update(null);
+    });
+  }
   async function read(saved) {
     const ticket=++serial;
+    data=update=null;
+    started=false;
     output.replaceChildren();
     note.textContent="Loading referring sites…";
     reload.disabled=true;
     try {
-      const data=saved || await getMetrics(session,period.value,"all");
+      const next=saved || await getMetrics(session,period.value,"all");
       if(session.signal.aborted || ticket!==serial)return;
-      if(modeOf(data)!=="all" || data.hours) throw Error("Daily report required.");
+      if(modeOf(next)!=="all" || next.hours) throw Error("Daily report required.");
+      data=next;
       note.textContent=(data.from===data.through ? data.through : data.from+" to "+data.through)+
         " UTC · Read "+new Date().toISOString().slice(11,16)+" UTC";
+      update=renderReferrals(output,data);
       output.append(aiPanel(data,false,aiFilters));
-      renderReferrals(output,data);
+      showSharing();
     } catch(error) {
       if(session.signal.aborted || ticket!==serial)return;
       if(error.status===401 || error.status===403)return session.lock();
@@ -868,8 +886,9 @@ function referralPanel(root,session,initial) {
     }
   }
   period.onchange=reload.onclick=()=>read();
+  panel.hidden=true;
   read(initial);
-  return panel;
+  return {panel,showSharing};
 }
 
 export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}, bindTraffic) {
@@ -878,7 +897,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const tools = new Map([...unlisted, ...catalog.filter(t => t.access === "browser")].map(t => [t.id, t]));
   const markView=reportNavigation(root);
   const dailyView=dailyReports(root,session,privateRequest,catalog);
-  const referrals=referralPanel(root,session,initialMetrics);
+  const {panel:referrals,showSharing}=referralPanel(root,session,initialMetrics);
   const archive=section(root,"Incident archive");
   const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
   const savedRankings=rankingHistory(tools,session,privateRequest);
@@ -932,11 +951,12 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   // after sign-in. Moving between reports does not discard selections.
   let view="statistics";
   function selectView(id=view) {
-    view=views.has(id)?id:"statistics";
+    view=id==="sharing"?"referrers":views.has(id)?id:"statistics";
     markView(view);
     const overview=view==="statistics";
     extra.hidden=!overview;
     referrals.hidden=view!=="referrers";
+    if(!referrals.hidden)showSharing();
     guide.hidden=view!=="counting";
     archive.hidden=view!=="incidents";
     if(!archive.hidden)loadArchive();

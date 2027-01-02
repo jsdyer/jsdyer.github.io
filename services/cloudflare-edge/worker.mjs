@@ -1,3 +1,4 @@
+import {archiveSharing} from './sharing.mjs';
 import {archiveWorkerStudy} from './worker-study.mjs';
 import {inspectionHints} from './inspection-hints.mjs';
 import { DurableObject } from 'cloudflare:workers';
@@ -58,6 +59,11 @@ export class ArchiveClock extends DurableObject {
       await recoverBrowser(this.env,this.ctx.storage,now);
     } catch {
       console.error('Closed browser summary deferred.');
+    }
+    try {
+      await archiveSharing(this.env,this.ctx.storage,now);
+    } catch {
+      console.error('Private sharing history deferred.');
     }
     try {
       await archiveResources(this.env,this.ctx.storage,now);

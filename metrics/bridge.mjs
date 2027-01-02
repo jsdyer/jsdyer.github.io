@@ -75,6 +75,27 @@ function permitted(parent) {
   } catch { return false; }
 }
 
+// Read only the original landing. The archive replaces its hash as a reader
+// searches and opens other offices. Skip browsers without the original URL.
+// The December 18 LAC index contains every public office ID from 1 to 29404.
+async function reportOffice(parent,domain,sent) {
+  if(!domain || domain==='coolcode.ca' || referralDomain(domain)!==domain)return;
+  const landing=new URL(parent.performance.getEntriesByType('navigation')[0].name);
+  if(landing.origin!=='https://coolcode.ca' ||
+     !['/postmarkplaces/archive/','/postmarkplaces/archive/index.html'].includes(landing.pathname))return;
+  const ids=new URLSearchParams(landing.hash.slice(1)).getAll('office');
+  if(ids.length!==1 || !/^[1-9]\d{0,4}$/.test(ids[0]) || Number(ids[0])>29404)return;
+  const eligible=()=>permitted(parent) && !parent.document.prerendering &&
+    parent.navigator.webdriver!==true && parent.localStorage.getItem('coolcode:exclude-browser')!=='1';
+  if(!eligible() || !(await sent)?.ok || !eligible())return;
+  // One separate count. No referrer URL, other hash values, query, or retry ID.
+  await fetch('https://api.coolcode.ca/share-office',{
+    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+    keepalive:true,headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({domain,office:Number(ids[0])})
+  });
+}
+
 // Optional flags on the existing pageview. No browser key, prior date,
 // previous tool, expiry or path leaves the tab.
 const visitKey='coolcode:last-tool-day',journeyKey='coolcode:tool-visit';
@@ -383,6 +404,8 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
         /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
     const sent=post(data);
+    if(data.type==='pageview' && data.tool==='postmarkplaces' && data.nav==='navigate' && !data.automated)
+      reportOffice(parent,data.via,sent).catch(()=>{});
     if(data.type==='pageview'&&data.page==='9be80506c7b5b08a'&&!data.automated)oldWebPage=sent;
     if(data.type==='pageview' && !excludedTools.has(data.tool) && !data.automated &&
         (data.nav==='navigate'||data.nav==='history')) {

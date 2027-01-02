@@ -179,11 +179,6 @@
 .referral-key span { display:block }
 .referral-key strong { font-size:1.25rem; color:var(--tint); margin-right:.45rem }
 .referral-key small { font-size:.88rem }
-.referral-list { list-style:none; margin:0; padding:0; max-height:20rem; overflow:auto }
-.referral-list li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:.8rem; border-bottom:1px solid #d3e4df; padding:.48rem 0; font-variant-numeric:tabular-nums }
-.referral-list span { overflow-wrap:anywhere }
-.referral-bar { height:.6rem; background:#dceae6; border-radius:.2rem; overflow:hidden }
-.referral-bar span { display:block; min-width:1px; height:100%; background:#006f59 }
 .referral-report details { margin-top:1rem }
 @media(max-width:620px){
  .referral-report { padding:.7rem }
@@ -191,8 +186,6 @@
  .referral-key div { display:flex; align-items:baseline; gap:.4rem }
  .referral-key span { flex:1 }
  .referral-key strong { font-size:1rem; margin-right:0 }
- .referral-list li { grid-template-columns:minmax(0,1fr) auto; gap:.15rem .45rem; font-size:.9rem }
- .referral-bar { grid-column:1/-1; grid-row:2 }
 }
 
 /* Keep the product total visible while inspecting its component counts. */

@@ -1,4 +1,6 @@
-// The owner only receives day, category, reduced public domain and count.
+import {sharingList} from './sharing.mjs';
+
+// The original daily counter only includes the site, category and count.
 const labels = {
   external:'From other sites', internal:'Within CoolCode', reload:'Refreshes',
   history:'Back or forward', unknown:'Unknown source'
@@ -50,30 +52,26 @@ function el(tag,text,cls){
 
 export function renderReferrals(root,m) {
   const box=el('section',undefined,'referral-report');
-  box.append(el('h4','Which sites sent traffic to CoolCode?'),
-    el('p','A referrer is the previous site reported by the browser. A bot can report a referrer too.'));
   root.append(box);
-  if(m.hours){
-    box.append(el('p','Choose Today or a range of days. We only count referrers by day (UTC).'));
-    return;
-  }
   const all=sourceSummary(m);
-  if(!all) {
-    box.append(el('p','Referrer totals are unavailable for this report. Pageview counts are separate.'));
-    return;
-  }
   const day=el('select'), label=el('label','Filter by date (UTC) ');
   label.append(day);
   day.add(new Option('All selected days',''));
-  for(const row of all.dates)day.add(new Option(row.day+(row.measured?'':' · no data'),row.day));
-  const body=el('div');
-  body.setAttribute('aria-live','polite');
+  const dates=new Set(all?.dates.map(d=>d.day));
+  for(let t=Date.parse(m.through);t>=Date.parse(m.from)&&dates.size<366;t-=86400000)dates.add(new Date(t).toISOString().slice(0,10));
+  for(const date of [...dates].sort().reverse())day.add(new Option(date,date));
+  const body=el('div'),list=el('div');
   if(m.days!==1)box.append(label);
-  box.append(body);
+  box.append(el('p','Expand a domain for source and landing links. Counter views and Cloudflare estimates can overlap.'),list,body);
+  const update=sharingList(list,m);
+  let report;
   const info=el('details');
   info.append(el('summary','What can a referrer tell me?'),
     el('p','If someone goes from Google to GitHub to CoolCode, the browser may report github.com. A Google referrer alone can’t tell you if someone clicked a search result.'),
-    el('p','We keep daily totals for all of CoolCode. We leave out full links, search terms, visitor IDs and which tool opened. Each page load counts once at most. Refreshes and back or forward visits get their own category when the browser identifies them.'),
+    el('p','The counter groups sitewide pageviews by the previous site. The percentage is its share of external views. Cloudflare separately estimates browser loads by referring site and landing path. Sampling, blocked scripts, automation and refreshes can affect both. A dash means no named data in that series.'),
+    el('p','A source needs three reports on a UTC day to appear by name. The Cloudflare sample also shows smaller counts for known public CoolCode project links on GitHub. Only available public paths are shown. We remove queries and may withhold sensitive paths. Facebook often supplies the domain alone. A referring URL can be a feed, and does not establish which post someone clicked.'),
+    el('p','The comparison uses the last three to seven consecutive complete UTC days. New means no named loads in that baseline. A spike needs at least six estimated loads and three times the daily average. Unnamed days count as zero. Missing days break the baseline.'),
+    el('p','Links with a # fragment normally show only the landing page. A separate count can identify Postmark Places offices with at least three opens for the same site and record on a UTC day. Older fragments cannot be reconstructed.'),
     el('p','We group sites beyond the first 256 distinct referring sites each day under “Other external sites”.'));
   const experiment=el('a','Test a referral from GitHub');
   experiment.href='https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/referrer-test.md';
@@ -83,8 +81,13 @@ export function renderReferrals(root,m) {
   box.append(info);
   function draw() {
     const v=day.value?sourceSummary(m,day.value):all;
-    const {views,measured,totals,sites,other}=v;
+    update(v,report,day.value);
     body.replaceChildren();
+    if(!v){
+      body.append(el('p','The sitewide counter is unavailable for these dates.'));
+      return;
+    }
+    const {views,measured,totals,other}=v;
     if(!views){
       body.append(el('p','No recorded pageviews for these dates.'));
       return;
@@ -96,24 +99,7 @@ export function renderReferrals(root,m) {
     if(gap)coverage.append(el('small','Some reports arrive without source data, including reports from older scripts. We leave these out of the breakdown. Neither group proves someone typed the address.'));
     body.append(coverage);
     if(!measured)return;
-    body.append(el('h5',number(totals.external)+(totals.external===1?' view':' views')+' from other sites'));
-    const rows=other?[...sites,['Other external sites',other]]:sites;
-    if(rows.length){
-      const list=el('ol',undefined,'referral-list');
-      list.setAttribute('aria-label','Referring sites, views and share of views from other sites');
-      for(const [domain,count] of rows){
-        const row=el('li');
-        const bar=el('span',undefined,'referral-bar');
-        const fill=el('span');
-        fill.style.width=(100*count/totals.external)+'%';
-        bar.append(fill);
-        bar.setAttribute('aria-hidden','true');
-        row.append(el('span',domain),bar,el('strong',number(count)+' · '+share(count,totals.external)));
-        list.append(row);
-      }
-      body.append(list,
-        el('p','Each percentage is a share of views from other sites. We only name a site on days it sends at least 3 views (UTC). Smaller daily counts go into “Other external sites”.','referral-note'));
-    }else body.append(el('p','No browser reported an outside site for these views.','referral-note'));
+    if(other)body.append(el('p','Other external sites · '+number(other)+' counter views · '+share(other,totals.external)+' of external views.','referral-note'));
     body.append(el('h5','How the '+number(measured)+' measured '+(measured===1?'pageview':'pageviews')+' started'));
     const stack=el('div',undefined,'referral-stack'), key=el('div',undefined,'referral-key');
     stack.setAttribute('aria-hidden','true');
@@ -130,4 +116,5 @@ export function renderReferrals(root,m) {
   }
   day.addEventListener('change',draw);
   draw();
+  return archive=>{report=archive;draw();};
 }

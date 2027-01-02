@@ -1,6 +1,6 @@
 # CoolCode service map
 
-Visitor API routing updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
+Visitor API routing and private referral reports updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
 
 [Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
@@ -15,19 +15,19 @@ flowchart TD
     B -->|"Events, counter and public poll"| I["intake.coolcode.ca · Cloudflare proxy"]
     I --> A["VPS · Apache and reporting service"]
     A -->|"Apply each delivery ID once"| R["SQLite inbox and reports"]
-    B -->|"Admin, votes and tool APIs"| C["api.coolcode.ca"]
+    B -->|"Admin, votes, office arrivals and tool APIs"| C["api.coolcode.ca"]
     L["Older clients and direct calls"] --> O["coolcode-visitor-api.jeffdyer.workers.dev"]
     C --> V["Visitor Worker · coolcode-visitor-api"]
     O --> V
     A -->|"Shared poll refresh"| C
     V -->|"Signed reports and diagnostics"| I
-    V -->|"Settings, polls and issues"| D["Cloudflare D1"]
+    V -->|"Settings, polls, issues and sharing"| D["Cloudflare D1"]
 ```
 
 | Destination | When it is used |
 | --- | --- |
 | `intake.coolcode.ca` | The [browser bridge](../metrics/bridge.mjs) sends events to `/event`. The counter reads `/total` and the homepage reads `/poll`. These reach the VPS directly through the proxy. A [shared poll refresh](../services/reporting-vps/OPERATIONS.md#homepage-poll) can trigger one upstream Worker call every five minutes per process. |
-| `api.coolcode.ca` | The [Visitor API](../assets/service.mjs) uses a Cloudflare Workers Custom Domain. It handles owner access, issue reports, votes, ballot changes, live lookups such as newspaper search and the emergency delivery route. Other Workers, including the public counter backup, keep their own destinations. |
+| `api.coolcode.ca` | The [Visitor API](../assets/service.mjs) uses a Cloudflare Workers Custom Domain. It handles owner access, issue reports, votes, ballot changes, live lookups such as newspaper search, [private referral reports](#private-referral-reports) and the emergency delivery route. Other Workers, including the public counter backup, keep their own destinations. |
 | `coolcode-visitor-api.jeffdyer.workers.dev` | The original address continues to serve the same Worker, including `/event`, without a redirect or a new blocking rule. Keep it enabled for existing clients and passive RobotWatch observation. |
 
 ### Emergency event delivery
@@ -45,6 +45,26 @@ flowchart TD
 ```
 
 The backup route remains available independently of the VPS. The outbox can accept up to 1,000 records per UTC day across both addresses. Delivery can still fail if a browser closes early, a service is unavailable or a quota is exhausted. When a live counter read fails, the separate Preview Worker can serve a saved review. See [queue limits and the recovery drill](../services/reporting-vps/OPERATIONS.md).
+
+### Private referral reports
+
+Expand a domain in [Admin → Referrers → Where are we being shared?](https://coolcode.ca/admin/#sharing) to see which public pages received traffic and when it rose. The report separates two kinds of evidence.
+
+```mermaid
+flowchart TD
+    R["Cloudflare browser samples"] -->|"Analytics SQL"| C["coolcode-edge-history · ArchiveClock"]
+    C -->|"Filter paths and group loads"| E["D1 · edge_sharing_days"]
+    B["Postmark Places · external arrival"] -->|"POST /share-office"| V["Visitor API · validate domain and office ID"]
+    V -->|"Group by UTC date"| O["D1 · sharing_records"]
+    E --> A["Visitor API · owner GET /admin/sharing"]
+    O --> A
+    A --> D["Admin · expand a domain for destinations and spikes"]
+```
+
+- **Page loads.** Every 30 minutes, [ArchiveClock](../services/cloudflare-edge/sharing.mjs) reads Cloudflare real user monitoring (RUM) through the existing account Analytics SQL binding. It leaves ten minutes for new samples to arrive. The [path checks](../services/cloudflare-edge/sharing-paths.mjs) keep a referring page and landing path from the same sampled group when safe. A domain alone cannot identify a post. The collector backfills these estimates while samples remain available. Dates without coverage stay blank.
+- **Office records.** A browser keeps the `#office` fragment locally. On a new external arrival at the archive, the [bridge](../metrics/bridge.mjs) checks the original navigation and respects opt-outs. After a successful pageview response it can send one `text/plain` POST to `api.coolcode.ca/share-office` containing only the referring domain and public office ID. The [Visitor Worker](../services/cloudflare-visitor/share-record.js) reveals that pair after three eligible arrivals in one UTC day. Opening another office within the page adds no arrival. Earlier fragments cannot be recovered.
+
+Both tables live in the existing `coolcode-reports` database. The Visitor Worker checks owner access before reading them. The office count has no event receipt ID or retry queue. Neither table feeds public RobotWatch cases. Keep the estimates, office counts and original sitewide VPS pageviews separate even when the domain and day match.
 
 ### What RobotWatch can see
 
@@ -65,6 +85,7 @@ The historical reporting copy was a one-time transfer. The comparison timer stay
 | Optional VPS collection | [Source recovery](../services/source-recovery/README.md) fetches selected sources directly. A separate sender with GitHub App credentials hands approved evidence to the receiving workflows. | A local queue and cooldown state must survive a rebuild. Check the sender and receiving workflow before repeating a dispatch. |
 | Live tools | Some lookups use Workers or third-party APIs. [Harbour Now](https://github.com/jsdyer/harbournow/blob/main/docs/VPS.md) has its own HTTPS proxy, container, vessel feed and SQLite volume. | Test the live observation time. A loaded map or a successful Pages build says nothing about the vessel feed. |
 | Traffic and Admin | The VPS records traffic, reviews bursts and serves reports. The Visitor Worker authenticates Admin and forwards reporting queries. Edge HTTP history remains in D1. | A tool can load while reporting fails. A request seen at the proxy, a successful event write, a filtered open and a meaningful action are different things. Keep original counts and applied deductions separately. |
+| Private referral reports | The edge Worker archives sampled paths. The Visitor Worker counts office arrivals and reads both D1 tables for Admin. | Check the archive cutoff and D1 budget before interpreting a quiet day. A lost office POST leaves the original pageview intact. |
 | RobotWatch | Cloudflare collects evidence and publishes a delayed feed. GitHub archives and builds the public site. | A fresh page can show old evidence. Check the collector heartbeat, archive dates, release delay and the latest successful publication. Preserve historical cases. |
 
 See [VPS overview](https://coolcode.ca/admin/#vps) for the two delivery queues, service health and SQLite activity. [Cloudflare usage](https://coolcode.ca/admin/#cloudflare) still covers account quotas. The [operations guide](../services/reporting-vps/OPERATIONS.md) explains the local host timer, measurements, backup and outage checks.
@@ -77,10 +98,10 @@ All ten CoolCode-prefixed Workers had corresponding source in GitHub at review t
 
 | Worker | Source | Connections to preserve |
 | --- | --- | --- |
-| coolcode-visitor-api | [Visitor](../services/cloudflare-visitor/worker.js) | Both [Visitor API hostnames](../services/cloudflare-visitor/README.md#visitor-api-hostnames), coolcode-reports, signed reporting endpoint, quarter-hour retry schedule and Admin Metrics service binding |
+| coolcode-visitor-api | [Visitor](../services/cloudflare-visitor/worker.js) | Both [Visitor API hostnames](../services/cloudflare-visitor/README.md#visitor-api-hostnames), coolcode-reports including both private referral tables, signed reporting endpoint, quarter-hour retry schedule and Admin Metrics service binding |
 | coolcode-admin-metrics | [Admin](../services/cloudflare-admin/worker.mjs) | Calls the Visitor API through a service binding |
 | coolcode-preview-counter | [Public counter](../services/preview-counter/worker.mjs) | coolcode-reports snapshots |
-| coolcode-edge-history | [Edge history and modules](../services/cloudflare-edge/) | ArchiveClock Durable Object, Cloudflare analytics and coolcode-reports |
+| coolcode-edge-history | [Edge history and modules](../services/cloudflare-edge/) | ArchiveClock Durable Object, Cloudflare analytics, account Analytics SQL binding and `edge_sharing_days` in coolcode-reports |
 | coolcode-robotwatch-collector | [Collector](https://github.com/jsdyer/robotwatch/blob/main/worker/collector.mjs) | Reads traffic through the VPS reporting endpoint, keeps edge evidence in coolcode-reports and updates coolcode-robotwatch |
 | coolcode-robotwatch | [Feed](https://github.com/jsdyer/robotwatch/blob/main/worker/feed.mjs) | coolcode-robotwatch and release delay |
 | coolcode-mobility-api | [Mobility](../services/provider-apis/mobility.mjs) | coolcode-provider-health and upstream providers |
@@ -96,7 +117,7 @@ The four databases draw from the same daily account allowance. Track **rows read
 
 | Database | Daily reads | Daily writes | Growth risk and first response |
 | --- | ---: | ---: | --- |
-| coolcode-reports | 100,000 | 2,000 | Track edge HTTP history, API lookups, user settings, small snapshots and emergency queue operations. Detailed reporting runs on the VPS. |
+| coolcode-reports | 100,000 | 2,000 | Track HTTP history, private referral totals, API lookups, user settings, snapshots and emergency queue operations. The VPS handles the main traffic reports. |
 | coolcode-robotwatch | 60,000 | 1,000 | Timed probes and retention create a baseline. Uncached archive requests and more cases can raise it. Serve delayed public snapshots, retain the heartbeat, and monitor edge queries separately from local traffic reads. |
 | coolcode-provider-health | 40,000 | 700 | A cold lookup can update several records. Per-provider caps allow combined usage to grow. Cache only safe public results before D1, combine duplicate lookups and set a global budget across both API Workers. Preserve private and no-store behaviour. |
 | coolcode-beacons | 15,000 | 300 | Local editing and ordinary homepage views do not touch this database. Shared views look up an ID. Saves, edits, deletes and even some rejected attempts write limiter state. Throttle before D1 and preserve existing owners' access. The storage cap alone cannot bound daily work. |

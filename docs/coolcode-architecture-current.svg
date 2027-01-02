@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2000" width="1200" height="2000" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2371" width="1200" height="2371" role="img" aria-labelledby="title desc">
 <title id="title">CoolCode service map · 2 January 2027</title>
-<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames.</desc>
+<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The private sharing report reads sampled referral paths and Postmark Places office arrivals separately from D1.</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
 <style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
-<rect width="1200" height="2000" rx="20" fill="#f7f7f1"/>
+<rect width="1200" height="2371" rx="20" fill="#f7f7f1"/>
 <path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
 <text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
 <text x="1155" y="36" class="tag teal" text-anchor="end">02 JAN 2027</text>
@@ -102,7 +102,7 @@
 <g id="part03"><rect x="42" y="836" width="35" height="28" rx="6" fill="#164d44"/>
 <text x="50" y="857" class="tag light" text-anchor="start">03</text>
 <text x="92" y="857" class="sec" text-anchor="start">Everyday traffic</text>
-<text x="1156" y="857" class="note muted" text-anchor="end">Healthy reporting uses the Cloudflare proxy and skips the Worker.</text>
+<text x="1156" y="857" class="note muted" text-anchor="end">Ordinary pageviews go through the proxy to the VPS.</text>
 </g>
 <rect x="44" y="877" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
 <text x="62" y="906" class="name" text-anchor="start">Browser</text>
@@ -144,8 +144,8 @@
 <path d="M770 1166H787V1191H809" class="line"/>
 <rect x="816" y="1046" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="834" y="1075" class="name" text-anchor="start">Cloudflare D1</text>
-<text x="834" y="1100" class="note muted" text-anchor="start">Settings, issues, polls and</text>
-<text x="834" y="1120" class="note muted" text-anchor="start">the emergency queue.</text>
+<text x="834" y="1100" class="note muted" text-anchor="start">Settings, issues, polls, private</text>
+<text x="834" y="1120" class="note muted" text-anchor="start">reports and the emergency queue.</text>
 <rect x="816" y="1147" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
 <text x="834" y="1176" class="name" text-anchor="start">Reporting VPS</text>
 <text x="834" y="1201" class="note muted" text-anchor="start">Signed delivery, private reports</text>
@@ -218,7 +218,55 @@
 <text x="834" y="1716" class="name" text-anchor="start">GitHub and Pages</text>
 <text x="834" y="1741" class="note muted" text-anchor="start">Build and publish the cases.</text>
 <text x="834" y="1761" class="note muted" text-anchor="start">Keep the earlier evidence.</text>
-<g transform="translate(0 420)">
+<path d="M44 1796H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="part07"><rect x="42" y="1815" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="1836" class="tag light" text-anchor="start">07</text>
+<text x="92" y="1836" class="sec" text-anchor="start">Where are we being shared?</text>
+<text x="1156" y="1836" class="note muted" text-anchor="end">Owner only. Keep sampled loads and office counts separate.</text>
+<rect x="44" y="1856" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="62" y="1885" class="name" text-anchor="start">Cloudflare browser samples</text>
+<text x="62" y="1910" class="note muted" text-anchor="start">Analytics SQL groups the source</text>
+<text x="62" y="1930" class="note muted" text-anchor="start">and destination of each load.</text>
+<path d="M390 1900h33" class="line"/>
+<rect x="430" y="1856" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="448" y="1885" class="name" text-anchor="start">coolcode-edge-history</text>
+<text x="448" y="1910" class="note muted" text-anchor="start">ArchiveClock checks every 30 min</text>
+<text x="448" y="1930" class="note muted" text-anchor="start">with a 10 min delay. It filters URLs.</text>
+<path d="M776 1900h33" class="line"/>
+<rect x="816" y="1856" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="834" y="1885" class="name" text-anchor="start">D1 · edge_sharing_days</text>
+<text x="834" y="1910" class="note muted" text-anchor="start">Approved paths or domain only.</text>
+<text x="834" y="1930" class="note muted" text-anchor="start">Earlier samples can fill gaps.</text>
+<rect x="44" y="1957" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
+<text x="62" y="1986" class="name" text-anchor="start">Postmark Places</text>
+<text x="62" y="2011" class="note muted" text-anchor="start">An external link opens an office.</text>
+<text x="62" y="2031" class="note muted" text-anchor="start">The bridge respects opt-outs.</text>
+<path d="M390 2001h33" class="line"/>
+<rect x="430" y="1957" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="448" y="1986" class="name" text-anchor="start">api.coolcode.ca/share-office</text>
+<text x="448" y="2011" class="note muted" text-anchor="start">The Visitor Worker checks the</text>
+<text x="448" y="2031" class="note muted" text-anchor="start">domain and public office ID.</text>
+<path d="M776 2001h33" class="line"/>
+<rect x="816" y="1957" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="834" y="1986" class="name" text-anchor="start">D1 · sharing_records</text>
+<text x="834" y="2011" class="note muted" text-anchor="start">Show a pair at three arrivals</text>
+<text x="834" y="2031" class="note muted" text-anchor="start">in one UTC day. No backfill.</text>
+<rect x="44" y="2058" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
+<text x="62" y="2087" class="name" text-anchor="start">Admin · Referrers</text>
+<text x="62" y="2112" class="note muted" text-anchor="start">The owner opens a private report.</text>
+<text x="62" y="2132" class="note muted" text-anchor="start">Both tables use coolcode-reports.</text>
+<path d="M390 2102h33" class="line"/>
+<rect x="430" y="2058" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="448" y="2087" class="name" text-anchor="start">GET /admin/sharing</text>
+<text x="448" y="2112" class="note muted" text-anchor="start">The Visitor Worker checks access</text>
+<text x="448" y="2132" class="note muted" text-anchor="start">and reads the two D1 tables.</text>
+<path d="M776 2102h33" class="line"/>
+<rect x="816" y="2058" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
+<text x="834" y="2087" class="name" text-anchor="start">Expand a domain</text>
+<text x="834" y="2112" class="note muted" text-anchor="start">See source and landing pages</text>
+<text x="834" y="2132" class="note muted" text-anchor="start">when supplied, plus traffic spikes.</text>
+</g>
+<g transform="translate(0 791)">
 <rect x="44" y="1392" width="1112" height="143" fill="#163e3b" rx="12"/>
 <text x="68" y="1426" class="tag teal" text-anchor="start">BEFORE REPLACING A VPS</text>
 <text x="68" y="1461" class="sec light" text-anchor="start">GitHub preserves the code. A tested off-host backup preserves state.</text>

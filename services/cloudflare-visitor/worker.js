@@ -3484,6 +3484,7 @@ async function allowed(db, request, now, kind, existingSalt=undefined) {
   if(kind==='label-check') return takeLimit(db,ms,kind,client,3600000,3);
   if(kind==='ingenium-search') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
+  if(kind==='share-office') return takeLimit(db,ms,kind,client,300000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='news-counts') return takeLimit(db,ms,kind,client,300000,5);
   if(kind==='crux-history') return takeLimit(db,ms,kind,client,300000,20);
@@ -4801,6 +4802,124 @@ async function edgePeriod(db,startMinute,endMinute) {
     // independent browser reports usable.
     return null;
   }
+}
+
+// This is an owner-only projection of the independent browser sample. The
+// server never asks for a visitor, URL, click ID or arbitrary SQL from Admin.
+function sharingProjection({day,until_ms,summary}) {
+  const {from,total,other,rows}=JSON.parse(summary);
+  const start=Date.parse(day);
+  if(!validEdgeDay(day)||Date.parse(from)<start||!Number.isFinite(Date.parse(from))||
+     Date.parse(from)>=until_ms||until_ms>start+dayMs||!Number.isSafeInteger(until_ms)||
+     !Number.isSafeInteger(total)||!Number.isSafeInteger(other)||other<0||!Array.isArray(rows))throw Error('Invalid coverage');
+  let sum=other;
+  const sites=new Map();
+  const clean=rows.map(({domain,url,status,path,views})=>{
+    if(!domain||domain==='coolcode.ca'||referralDomain(domain)!==domain||
+       !Number.isSafeInteger(views)||views<1||
+       typeof path!=='string'||path.length>250||path&&(!/^\/[a-z0-9/._-]*$/i.test(path)||path.includes('//')||path.includes('..'))||
+       !['domain','path','withheld'].includes(status))throw Error('Bad route');
+    if(status==='path'){
+      const u=new URL(url);
+      if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||u.search||u.hash||
+         u.href!==url||url.length>510||u.pathname==='/'||!/^\/[a-z0-9/._-]+$/i.test(u.pathname)||
+         referralDomain(u.hostname)!==domain)throw Error('Invalid link');
+    }else if(url!=='')throw Error('Missing link');
+    sum+=views;
+    sites.set(domain,(sites.get(domain)||0)+views);
+    return {domain,url,status,path,views};
+  });
+  if(sum!==total||clean.some(r=>sites.get(r.domain)<3&&
+      !(r.domain==='github.com'&&/^https:\/\/github\.com\/jsdyer\/[a-z0-9-]+\/?$/.test(r.url))))throw Error('Invalid totals');
+  return {day,from,until:new Date(until_ms).toISOString(),total,other,rows:clean,sites,signals:[],records:[]};
+}
+
+function sharingSignals(date,days) {
+  const prior=[];
+  for(let n=1;n<=7;n++){
+    const start=Date.parse(date.day)-n*dayMs;
+    const d=days.get(dayOf(new Date(start)));
+    if(!d||d.missing||Date.parse(d.from)!==start||Date.parse(d.until)!==start+dayMs)break;
+    prior.push(d);
+  }
+  if(prior.length<3)return [];
+  const out=[];
+  for(const [domain,views] of date.sites){
+    if(views<3)continue;
+    const total=prior.reduce((sum,d)=>sum+(d.sites.get(domain)||0),0);
+    const info={domain,views,baseline:total/prior.length,days:prior.length};
+    // A new site can also be a spike. Compare the current count as-is,
+    // without projecting an unfinished day to midnight.
+    if(!total)out.push({...info,kind:'new'});
+    if(views>=6&&views*prior.length>=total*3)out.push({...info,kind:'spike'});
+  }
+  return out;
+}
+
+async function sharingHistory(db,url) {
+  const p=url.searchParams,start=p.get('start'),end=p.get('end');
+  if(p.size!==2||!validEdgeDay(start)||!validEdgeDay(end)||start>end||
+     end>dayOf(new Date(Date.now()))||Date.parse(end)-Date.parse(start)>=93*dayMs)
+    return errorResponse(400,'Choose up to 93 UTC days through today.');
+  const before=dayOf(new Date(Date.parse(start)-7*dayMs));
+  const [origin,series,officeQuery]=await Promise.all([
+    db.prepare('SELECT MIN(day) AS first FROM edge_sharing_days').first(),
+    db.prepare('SELECT day,until_ms,summary FROM edge_sharing_days WHERE day BETWEEN ? AND ? ORDER BY day').bind(before,end).all(),
+    db.prepare('SELECT day,domain,office,views FROM sharing_records WHERE day BETWEEN ? AND ? AND views>=3 ORDER BY day,views DESC').bind(start,end).all()
+  ]);
+  const all=new Map(series.results.map(r=>[r.day,sharingProjection(r)]));
+  for(const {day,domain,office,views} of officeQuery.results){
+    if(!validEdgeDay(day)||!domain||domain==='coolcode.ca'||referralDomain(domain)!==domain||
+        !Number.isInteger(office)||office<1||office>29404||!Number.isSafeInteger(views)||views<3)continue;
+    if(!all.has(day))all.set(day,{day,missing:true,from:new Date(day).toISOString(),
+      until:new Date(Math.min(Date.now(),Date.parse(day)+dayMs)).toISOString(),
+      total:0,other:0,rows:[],records:[],signals:[]});
+    all.get(day).records.push({domain,path:'/postmarkplaces/archive/#office='+office,views});
+  }
+  const days=[];
+  for(const d of all.values()){
+    if(d.day<start)continue;
+    const {sites,...projection}=d;
+    if(!d.missing)projection.signals=sharingSignals(d,all);
+    days.push(projection);
+  }
+  return {body:{start,end,first:origin?.first??null,days:days.sort((a,b)=>a.day.localeCompare(b.day))}};
+}
+
+// Separate from sampled page loads. Never take an arbitrary fragment, page,
+// referrer path or visitor ID. The 2026-12-18 LAC index has IDs 1 through 29404.
+async function shareOffice(request,env){
+  const skip={status:204};
+  if(request.method!=='POST')return errorResponse(405,'Use POST.');
+  if(request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1'||
+     automationDetection(request).family!==null)return skip;
+  if(!/^text\/plain(?:;|$)/i.test(request.headers.get('Content-Type')||''))
+    return errorResponse(415,'Use text/plain.');
+  const input=await body(request,300);
+  const {office,domain}=input;
+  if(new URL(request.url).search||!onlyKeys(input,['office','domain'])||
+     !Number.isSafeInteger(office)||office<1||office>29404||
+     !domain||domain==='coolcode.ca'||referralDomain(domain)!==domain)
+    return errorResponse(400,'Invalid record.');
+  const db=env.DB, secret=env.TOOL_REACH_KEY, now=new Date();
+  if(!secret)return skip;
+  const status=await d1Status(db,now);
+  if((status && status.mode!=='normal')||await excludedTraffic(db,request,secret))return skip;
+  if(!await allowed(db,request,now,'share-office'))return errorResponse(429,'Please try again later.');
+  const day=dayOf(now);
+  const key=await crypto.subtle.sign('HMAC',await cohortKey(secret),
+    encoder.encode('share-office-v1|'+day+'|'+domain+'|'+office));
+  // Admit at most 256 pairs each UTC day. Old pairs continue to count. Only
+  // the third view reveals the pair. No join key with other tables or days.
+  await db.prepare(`INSERT INTO sharing_records(day,code,domain,office,views)
+    SELECT ?1,?2,NULL,NULL,1 WHERE
+      EXISTS(SELECT 1 FROM sharing_records WHERE day=?1 AND code=?2)
+      OR NOT EXISTS(SELECT 1 FROM sharing_records WHERE day=?1 LIMIT 1 OFFSET 255)
+    ON CONFLICT(day,code) DO UPDATE SET
+      domain=CASE WHEN views=2 THEN ?3 ELSE domain END,
+      office=CASE WHEN views=2 THEN ?4 ELSE office END, views=views+1`)
+    .bind(day,ownerHex(key.slice(0,16)),domain,office).run();
+  return skip;
 }
 
 // An optional, owner-only comparison. Split off partial UTC days and query
@@ -8203,8 +8322,8 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/event','/event-backup','/report','/poll'].includes(path);
-  const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const publicPath=['/share-office','/event','/event-backup','/report','/poll'].includes(path);
+  const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/sharing','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/open-reviews' && request.method==='GET' && !url.search && env.REPORTING_VPS)
     return openReviewFeed(reportingDb(env));
@@ -8275,6 +8394,7 @@ async function handle(request,env,ctx) {
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
     if (path==='/admin/tool-activity'&&request.method==='GET') return toolActivityReport(db,url,new Date());
     if (path==='/admin/old-web'&&request.method==='GET') return oldWebReport(db,url,new Date());
+    if (path==='/admin/sharing'&&request.method==='GET') return sharingHistory(db,url);
     if (path==='/admin/edge'&&request.method==='GET') return edgeHistory(db,url);
     if (path==='/admin/behaviour'&&request.method==='GET') return behaviourHistory(db,url);
     if (path==='/admin/patterns'&&request.method==='GET') return patternHistory(db,url);
@@ -8317,6 +8437,7 @@ async function handle(request,env,ctx) {
     return {status:204};
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
+  if(path==='/share-office')return shareOffice(request,env);
   const input=await body(request,isReport?10000:1000);
   if(path==='/event-backup'){
     // Never downgrade an ambiguous direct delivery to a fresh event.

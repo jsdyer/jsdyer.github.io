@@ -32,7 +32,7 @@ const url=path=>pathToFileURL(join(root,path)).href;
 test('activation pins bridge and anonymous totals, leaving unrelated routes intact',async t=>{
   assert.equal(read('assets/service.mjs'),service);
   assert.equal((await import(url('assets/service.mjs'))).SERVICE,'https://api.coolcode.ca');
-  assert.ok(read('metrics/bridge.html').includes(`content="connect-src 'self' ${intake}/event ${backup}"`));
+  assert.ok(read('metrics/bridge.html').includes(`content="connect-src 'self' ${intake}/event ${backup} https://api.coolcode.ca/share-office"`));
   assert.ok(!read('metrics/bridge.mjs').includes('assets/service.mjs'));
   assert.ok(read('assets/page-count.mjs').includes('coolcode-preview-counter.jeffdyer.workers.dev/total'));
   for(const file of ['v2/assets/retro.js','admin/count-check.mjs'])

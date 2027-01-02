@@ -1,0 +1,65 @@
+#sharing { font-size:1.32rem; margin-top:0; scroll-margin-top:1rem }
+.source-window .referral-report { margin:.55rem 0 1rem }
+.source-window .stats-toolbar label { margin:0 }
+.source-window .status { margin:.5rem 0; font-size:.9rem }
+.sharing-tools { display:flex; flex-wrap:wrap; gap:.55rem 1rem; align-items:end; margin:.7rem 0 }
+.sharing-tools label { flex:1 1 17rem; margin:0; min-width:0; font-size:.9rem }
+.sharing-tools input { width:100%; font-weight:400 }
+.sharing-filters { display:flex; flex-wrap:wrap; gap:.4rem; padding:.12rem 0 }
+.sharing-filters button { background:#fff; color:#155646; padding:.42rem .58rem; font-size:.85rem; border-radius:1.6rem; font-weight:650 }
+.sharing-filters button[aria-pressed=true] { color:#fff; background:#155646 }
+.sharing-status { color:#325951; font-size:.92rem; font-weight:650; font-variant-numeric:tabular-nums }
+.sharing-results { margin:1rem 0; background:#fff; border:1px solid #bbd7cf; border-radius:.5rem; font-variant-numeric:tabular-nums }
+.sharing-results > p { padding:.5rem .7rem }
+.sharing-results button { margin:.65rem; font-size:.9rem }
+.sharing-results ol { list-style:none; margin:0; padding:0 }
+.sharing-results details { margin:0 }
+.sharing-site { border-top:1px solid #cdded9 }
+.sharing-site > summary,.sharing-header { display:grid; grid-template-columns:minmax(0,1fr) minmax(8.5rem,26%) minmax(5.8rem,18%); gap:.5rem; padding:.72rem .8rem; text-align:right; align-items:center }
+.sharing-header { background:#e3f1eb; color:#2c5147; font-weight:650; font-size:.87rem; border-radius:.5rem .5rem 0 0 }
+.sharing-header span:first-child,.sharing-name { text-align:left }
+.sharing-site > summary { list-style:none; position:relative }
+.sharing-site > summary::-webkit-details-marker { display:none }
+.sharing-site > summary::after { content:''; position:absolute; left:0; bottom:0; width:var(--bar,0%); border-bottom:3px solid #238570 }
+.sharing-site > summary:hover,.sharing-site[open] > summary { background:#eff8f4 }
+.sharing-name { color:#135949; padding-left:1.2rem; position:relative }
+.sharing-name::before { content:''; position:absolute; width:.43rem; height:.43rem; top:.46rem; left:0; border:solid #236c5a; border-width:0 2px 2px 0; transform:rotate(-45deg) }
+.sharing-site[open] .sharing-name::before { transform:rotate(45deg); top:.36rem }
+.sharing-est { color:#244c7a }
+.sharing-flag { display:inline-block; font-size:.76rem; font-weight:750; background:#e0eefb; color:#244c7a; padding:.05rem .42rem; border-radius:.3rem; margin-left:.42rem; vertical-align:.05rem }
+.sharing-flag.spike { background:#ffead6; color:#883d08 }
+.sharing-detail { padding:.35rem .85rem; border-left:3px solid #8dc2b4; font-size:.9rem }
+.sharing-detail p { color:#475953; font-size:.87rem }
+.sharing-alerts { font-weight:650; font-size:.84rem; color:#794016; background:#fff5e8; border-radius:.3rem; padding:.46rem .65rem; margin:.35rem 0; max-height:10rem; overflow:auto }
+.sharing-route { display:grid; grid-template-columns:1fr 1fr minmax(8rem,18%); gap:.7rem; padding:.55rem 0; border-top:1px solid #d9e6e2 }
+.sharing-head { font-weight:650; color:#3c564f; border:0 }
+.sharing-records .sharing-route { grid-template-columns:1fr minmax(8rem,18%) }
+.sharing-route > :last-child { text-align:right }
+.sharing-route strong { display:block; font-size:1rem }
+.sharing-route a { font-weight:580 }
+.sharing-unknown { color:#51665f }
+.sharing-route summary { color:#195849; text-decoration:underline; text-underline-offset:.15em }
+.sharing-dates { display:grid; gap:.25rem; font-size:.83rem; max-height:10rem; overflow:auto }
+@media(max-width:44rem){
+  .sharing-header { display:none }
+  .sharing-results li:first-child .sharing-site { border-top:0 }
+  .sharing-site > summary { padding:.7rem .52rem; grid-template-columns:1fr 1fr; gap:.3rem; font-size:.9rem }
+  .sharing-name { grid-column:1/-1; font-size:.98rem }
+  .sharing-count { text-align:left }
+  .sharing-count::before,.sharing-est::before { display:block; font-size:.75rem; font-weight:500 }
+  .sharing-count::before { content:'Counter · share' }
+  .sharing-est::before { content:'Est. loads' }
+  .sharing-detail { padding:.3rem .56rem }
+  .sharing-route,.sharing-records .sharing-route { grid-template-columns:minmax(0,1fr); gap:.27rem }
+  .sharing-route.sharing-head { display:none }
+  .sharing-route > :last-child { text-align:left }
+  .sharing-route > div::before { display:block; font-size:.8rem; font-weight:650; color:#3c564f }
+  .sharing-route > div:first-child::before { content:'Referring URL' }
+  .sharing-route > div:nth-last-child(2)::before { content:'Landed on' }
+  .sharing-records .sharing-route > div:first-child::before { content:'Record opened' }
+  .sharing-route > div:last-child::before { content:'Est. loads · UTC' }
+  .sharing-records .sharing-route > div:last-child::before { content:'Opens · UTC' }
+  .sharing-route strong { display:inline; margin-right:.5rem }
+  .sharing-route details { display:inline-block; vertical-align:top }
+  .sharing-filters button { font-size:.81rem; padding:.4rem .5rem }
+}
