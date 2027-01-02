@@ -826,7 +826,7 @@ function renderExperiments(target, rows, cards, tools) {
 
 // Referrers have their own clock and denominator. Reuse the signed-in seven-day
 // response until a new snapshot is requested. No joins to filtered or hourly rows.
-function referralPanel(root,session,initial) {
+function referralPanel(root,session,initial,tools) {
   const aiFilters={};
   const panel = section(root,"Where are we being shared?");
   panel.firstElementChild.id="sharing";
@@ -835,9 +835,10 @@ function referralPanel(root,session,initial) {
   period.value = "7";
   const reload = button("Refresh referrers");
   const toolbar = el("div",undefined,"stats-toolbar");
+  toolbar.id="sharing-ai";
   toolbar.append(field("Referrer period",period),reload);
   const note = status(), output = el("div");
-  const scope=el("p","Includes bots and refreshes. The traffic filter does not apply here.");
+  const scope=el("p","Sitewide totals can include bots and refreshes. The traffic filter does not apply here.");
   const edge=el("a","Cloudflare HTTP totals");
   edge.href="#edge-requests";
   const context=el("p","The counter keeps sitewide referrers separately from tool opens. ");
@@ -874,7 +875,7 @@ function referralPanel(root,session,initial) {
       data=next;
       note.textContent=(data.from===data.through ? data.through : data.from+" to "+data.through)+
         " UTC · Read "+new Date().toISOString().slice(11,16)+" UTC";
-      update=renderReferrals(output,data);
+      update=renderReferrals(output,data,tools);
       output.append(aiPanel(data,false,aiFilters));
       showSharing();
     } catch(error) {
@@ -897,7 +898,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const tools = new Map([...unlisted, ...catalog.filter(t => t.access === "browser")].map(t => [t.id, t]));
   const markView=reportNavigation(root);
   const dailyView=dailyReports(root,session,privateRequest,catalog);
-  const {panel:referrals,showSharing}=referralPanel(root,session,initialMetrics);
+  const {panel:referrals,showSharing}=referralPanel(root,session,initialMetrics,tools);
   const archive=section(root,"Incident archive");
   const loadArchive=initializeIncidents(archive,session,privateRequest,tools);
   const savedRankings=rankingHistory(tools,session,privateRequest);
@@ -951,7 +952,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   // after sign-in. Moving between reports does not discard selections.
   let view="statistics";
   function selectView(id=view) {
-    view=id==="sharing"?"referrers":views.has(id)?id:"statistics";
+    view=(id==="sharing"||id==="sharing-ai")?"referrers":views.has(id)?id:"statistics";
     markView(view);
     const overview=view==="statistics";
     extra.hidden=!overview;
@@ -976,7 +977,14 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       if(networks)networks.open=true;
     }
   }
-  root.addEventListener("reportnavigate",event=>selectView(event.detail));
+  root.addEventListener("reportnavigate",event=>{
+    if(event.detail==="sharing-ai"||event.detail==="sharing"){
+      const ai=event.detail==="sharing-ai";
+      referrals.dataset.ai=ai?'1':'0';
+      referrals.querySelector(ai?'.sharing-filters [data-ai]':'.sharing-filters button')?.click();
+    }
+    selectView(event.detail);
+  });
   selectView();
 
   let serial = 0;

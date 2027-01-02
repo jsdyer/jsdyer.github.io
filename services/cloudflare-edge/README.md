@@ -51,6 +51,16 @@ On an existing install apply the two additive `CREATE TABLE IF NOT EXISTS` state
 
 For a read-only check run `SELECT day, until_ms, json_extract(summary,'$.total') AS loads FROM edge_sharing_days ORDER BY day DESC LIMIT 30`. If a date is missing, check RUM availability, the Analytics SQL binding and the existing clock. The next eligible alarm retries missing windows. Never clear a good day or fill a missing path from the unrelated counter. See [how to read the report](../../docs/site-administration.md#where-are-we-being-shared).
 
+#### AI referral history
+
+Before publishing the two Workers, also apply the additive table definitions for `edge_ai_sample_days` and `sharing_ai_counts` in schema.sql. The Edge Worker writes the first table. The Visitor Worker writes the second. Run `node --test tests/ai-sample.test.mjs tests/sharing-history.test.mjs` from the repository root to verify collection and recovery.
+
+The same clock runs `archiveAiSample` with its own recovery cursor and retry time. No new bindings or timers are needed. Each snapshot covers sitewide browser observations from the start of that UTC day through the cutoff, with the first partial day starting on December 25, 2026. Check stored coverage with `SELECT day, until_ms, json_array_length(summary,'$.rows') AS sample_groups FROM edge_ai_sample_days ORDER BY day DESC LIMIT 30`. If a query fails or hits its limit after splitting, the prior cutoff remains in place. The next eligible alarm will retry.
+
+This owner-only series counts browser navigations where Cloudflare reported a known assistant host and did not flag a bot. It groups that host into the same eight service categories as the browser bridge. Each row pairs a country code with an approved public landing path from the same Cloudflare group. Unknown countries use `XX`. Withheld paths are empty. The query omits referring paths, link parameters and identifiers. A single estimated load is visible for a fixed assistant category, without changing the thresholds for the ordinary domain report.
+
+These estimates can include owner traffic. They cannot identify a prompt, a visitor, a tag-only arrival or a later action. An empty list means Cloudflare recorded site activity but no qualifying assistant loads. Missing dates have no usable sample. Keep this series separate from both the domain totals and the owner-excluded action counts, which can cover the same arrivals.
+
 #### Recovering a missed browser close
 
 If a browser query fails during the final HTTP window, the HTTP cursor can still reach midnight. The existing clock revisits up to seven closed UTC dates, starting at 00:15 UTC. It checks one date at a time, spaces catch-up checks ten minutes apart and retries an unavailable date after an hour. A completed date needs no additional analytics queries or D1 writes. For a capped query the recovery pass can split each affected dataset into at most four disjoint intervals. It combines matching provider groups before calculating daily totals, privacy thresholds and timing percentiles. If any interval remains incomplete, the last usable browser reading stays in place.

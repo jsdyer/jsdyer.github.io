@@ -56,10 +56,11 @@ async function sharingHistory(db,url) {
      end>dayOf(new Date(Date.now()))||Date.parse(end)-Date.parse(start)>=93*dayMs)
     return errorResponse(400,'Choose up to 93 UTC days through today.');
   const before=dayOf(new Date(Date.parse(start)-7*dayMs));
-  const [origin,series,officeQuery]=await Promise.all([
+  const [origin,series,officeQuery,assistants]=await Promise.all([
     db.prepare('SELECT MIN(day) AS first FROM edge_sharing_days').first(),
     db.prepare('SELECT day,until_ms,summary FROM edge_sharing_days WHERE day BETWEEN ? AND ? ORDER BY day').bind(before,end).all(),
-    db.prepare('SELECT day,domain,office,views FROM sharing_records WHERE day BETWEEN ? AND ? AND views>=3 ORDER BY day,views DESC').bind(start,end).all()
+    db.prepare('SELECT day,domain,office,views FROM sharing_records WHERE day BETWEEN ? AND ? AND views>=3 ORDER BY day,views DESC').bind(start,end).all(),
+    aiSharingRange(db,start,end).catch(()=>null)
   ]);
   const all=new Map(series.results.map(r=>[r.day,sharingProjection(r)]));
   for(const {day,domain,office,views} of officeQuery.results){
@@ -70,6 +71,12 @@ async function sharingHistory(db,url) {
       total:0,other:0,rows:[],records:[],signals:[]});
     all.get(day).records.push({domain,path:'/postmarkplaces/archive/#office='+office,views});
   }
+  if(assistants)for(const [day,values] of assistants.dates){
+    if(!all.has(day))all.set(day,{day,missing:true,from:new Date(day).toISOString(),
+      until:new Date(Math.min(Date.now(),Date.parse(day)+dayMs)).toISOString(),
+      total:0,other:0,rows:[],records:[],signals:[]});
+    Object.assign(all.get(day),values);
+  }
   const days=[];
   for(const d of all.values()){
     if(d.day<start)continue;
@@ -77,5 +84,6 @@ async function sharingHistory(db,url) {
     if(!d.missing)projection.signals=sharingSignals(d,all);
     days.push(projection);
   }
-  return {body:{start,end,first:origin?.first??null,days:days.sort((a,b)=>a.day.localeCompare(b.day))}};
+  const first=[origin?.first,assistants?.first,...(assistants?.dates.keys()||[])].filter(Boolean).sort()[0]??null;
+  return {body:{start,end,first,aiFirst:assistants?.first??null,aiUnavailable:!assistants,days:days.sort((a,b)=>a.day.localeCompare(b.day))}};
 }

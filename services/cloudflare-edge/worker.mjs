@@ -1,4 +1,4 @@
-import {archiveSharing} from './sharing.mjs';
+import {archiveSharing,archiveAiSample} from './sharing.mjs';
 import {archiveWorkerStudy} from './worker-study.mjs';
 import {inspectionHints} from './inspection-hints.mjs';
 import { DurableObject } from 'cloudflare:workers';
@@ -64,6 +64,11 @@ export class ArchiveClock extends DurableObject {
       await archiveSharing(this.env,this.ctx.storage,now);
     } catch {
       console.error('Private sharing history deferred.');
+    }
+    try {
+      await archiveAiSample(this.env,this.ctx.storage,now);
+    } catch {
+      console.error('Private AI sample deferred.');
     }
     try {
       await archiveResources(this.env,this.ctx.storage,now);

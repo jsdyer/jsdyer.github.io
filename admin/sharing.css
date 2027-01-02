@@ -63,3 +63,43 @@
   .sharing-route details { display:inline-block; vertical-align:top }
   .sharing-filters button { font-size:.81rem; padding:.4rem .5rem }
 }
+/* The owner-filtered series and the overlapping Cloudflare sample always
+   carry different labels and colours, even when stacked on a phone. */
+.sharing-flag.assistant { background:#e6f4ec; color:#14553d }
+.share-overview { background:#eef8f4; border-left:4px solid #24796b; padding:.8rem; font-size:.92rem; color:#214f46 }
+.share-overview strong { font-size:1.1rem; display:block; margin-bottom:.22rem }
+.share-overview p,.share-ai p { margin:.4rem 0; line-height:1.45; font-size:.85rem }
+.share-ai { padding:.45rem 0; overflow-wrap:anywhere }
+.share-ai h5 { margin:.55rem 0; font-size:1rem }
+.share-signals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.4rem; margin:.4rem 0 }
+.share-signals > div { display:grid; gap:.15rem; padding:.44rem .6rem; background:#f0f6f3; border-top:3px solid #6d9b8d; color:#254d41; font-size:.82rem }
+.share-signals strong { font-size:1.2rem }
+.share-signals > div:first-child { color:white; background:#145c4c; border-color:#145c4c }
+.share-places,.share-tools { max-height:19rem; overflow:auto }
+.share-pair,.share-tool { display:grid; gap:.3rem .8rem; align-items:baseline; padding:.45rem 0; border-top:1px solid #d9e6e2 }
+.share-pair { grid-template-columns:minmax(0,24%) minmax(0,1fr) minmax(7.8rem,18%) }
+.share-tool { grid-template-columns:minmax(0,1fr) minmax(4rem,10%) minmax(11rem,29%) }
+.share-pair > :last-child,.share-tool > :not(:first-child) { text-align:right }
+.share-pair [data-unit] > span { display:block; color:#445968; font-size:.82rem }
+.share-labels { color:#38534c; font-weight:650; font-size:.83rem; border-top:0 }
+.share-pair.share-labels { position:sticky; top:0; background:white }
+.share-pair summary { color:#175746; text-decoration:underline }
+.share-ai .share-sample { margin:.7rem 0; padding:.52rem .75rem; background:#f0f5fa; border-left:3px solid #6b93be }
+.share-sample .share-labels { background:#f0f5fa }
+.share-sample > summary { color:#1e4674; font-weight:650 }
+.share-sample .share-pair { border-color:#c8d7e5 }
+@media(max-width:44rem){
+  .share-ai-mode .sharing-count::before { content:'Opens excluding yours' }
+  .share-ai-mode .sharing-est::before { content:'Sample incl. yours' }
+  .share-signals { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .share-labels { display:none }
+  .share-pair,.share-tool { grid-template-columns:minmax(0,1fr); gap:.14rem }
+  .share-pair > :last-child,.share-tool > :not(:first-child) { text-align:left }
+  .share-pair > :first-child,.share-tool > :first-child { font-weight:700 }
+  .share-pair [data-unit]::before,.share-tool > :not(:first-child)::before { content:attr(data-unit) " · "; color:#38534c; font-size:.83rem }
+  .share-tool > :nth-child(2)::before { content:'Opens · ' }
+  .share-tool > :last-child::before { content:'Actions / eligible · ' }
+  .share-pair [data-unit] > span,.share-pair details { margin-left:.45rem; display:inline-block }
+  .share-ai .share-sample { padding:.4rem .5rem }
+}
+.share-sample-count { border-top:1px solid #b5d1cc; padding-top:.45rem; margin-top:.6rem; color:#244c7a; font-weight:650 }

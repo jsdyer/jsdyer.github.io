@@ -25,9 +25,28 @@ export function publicLink(value,domain='') {
   } catch { return ''; }
 }
 
+// Service labels group both tag-only and actual referring visits. Never
+// reassign all traffic from google.com or microsoft.com to an assistant.
+const aiDomains={
+  chatgpt:'chatgpt.com',claude:'claude.ai',perplexity:'perplexity.ai',
+  gemini:'gemini.google.com',copilot:'copilot.microsoft.com',grok:'grok.com',
+  deepseek:'chat.deepseek.com',mistral:'chat.mistral.ai'
+};
+const serviceByDomain=new Map(Object.entries(aiDomains).map(([service,domain])=>[domain,service]));
+
+function validateAssistant(row,sample){
+  check(typeof row?.service==='string' && Object.hasOwn(aiDomains,row.service) &&
+    typeof row.country==='string' && /^[A-Z]{2}$/.test(row.country) &&
+    (row.path==='' || (publicLink(row.path) && !row.path.includes('#') && row.path.length<=250)));
+  if(sample)return check(count(row.views) && row.views>0);
+  check(typeof row.tool==='string' && row.tool.length<=64 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.tool) &&
+    ['ref','tag','both'].includes(row.signal) && count(row.opens) && row.opens>0 &&
+    count(row.eligible) && count(row.actions) && row.actions<=row.eligible && row.eligible<=row.opens);
+}
+
 export function readSharingDays(report,start,end) {
   check(report?.start===start && report.end===end && Array.isArray(report.days) &&
-    (report.first===null||validDate(report.first)));
+    (report.first===null||validDate(report.first)) && (report.aiFirst==null||validDate(report.aiFirst)));
   const seen=new Set();
   return report.days.map(d=>{
     check(validDate(d?.day) && d.day>=start && d.day<=end && !seen.has(d.day));
@@ -58,7 +77,12 @@ export function readSharingDays(report,start,end) {
     for(const r of d.records??[]) {
       check(validDomain(r?.domain) && publicLink(r.path) && r.path.includes('#office=') && count(r.views) && r.views>=3);
     }
-    return {...d,partial:until<since+dayMs || Date.parse(d.from)>since};
+    check(Array.isArray(d.ai??[]) && Array.isArray(d.aiSample??[]));
+    for(const row of d.ai??[])validateAssistant(row,false);
+    for(const row of d.aiSample??[])validateAssistant(row,true);
+    const samplePartial=(d.aiSampleFrom?Date.parse(d.aiSampleFrom):Date.parse(d.from))>since ||
+      (d.aiSampleUntil?Date.parse(d.aiSampleUntil):until)<since+dayMs;
+    return {...d,samplePartial,firstAi:report.aiFirst===d.day,partial:until<since+dayMs || Date.parse(d.from)>since};
   });
 }
 
@@ -67,23 +91,60 @@ export function readSharingDays(report,start,end) {
 export async function readSharing(start,end,read) {
   check(validDate(start)&&validDate(end)&&start<=end&&Date.parse(end)-Date.parse(start)<366*dayMs);
   const days=[];
-  let first=null;
+  let first=null,aiFirst=null,aiUnavailable=false;
   while(end>=start){
     const from=dayString(Math.max(Date.parse(start),Date.parse(end)-92*dayMs));
     const report=await read('/admin/sharing?'+new URLSearchParams({start:from,end}));
     days.push(...readSharingDays(report,from,end));
     first=report.first;
+    aiFirst=report.aiFirst??aiFirst;
+    aiUnavailable||=report.aiUnavailable===true;
     if(!first||first>=from)break;
     end=dayString(Date.parse(from)-dayMs);
   }
-  return {first,days:days.sort((a,b)=>b.day.localeCompare(a.day))};
+  return {first,aiFirst,aiUnavailable,days:days.sort((a,b)=>b.day.localeCompare(a.day))};
+}
+
+// The filtered opens, measured actions and unfiltered historical sample
+// have different coverage. Group each on its own, including small counts.
+function newAssistant(service){
+  return {service,opens:0,eligible:0,actions:0,ref:0,tag:0,both:0,views:0,
+    tools:new Map(),landings:new Map(),sample:new Map()};
+}
+function increment(row,source){
+  for(const metric of ['opens','eligible','actions'])row[metric]+=source[metric];
+}
+function addAssistant(ai,row,day,sample){
+  const key=JSON.stringify([row.country,row.path]);
+  const places=sample?ai.sample:ai.landings;
+  if(!places.has(key))places.set(key,{country:row.country,path:row.path,views:0,days:[]});
+  const place=places.get(key), views=sample?row.views:row.opens;
+  place.views+=views;
+  const last=place.days.at(-1);
+  if(last?.day===day.day)last.views+=views;
+  else place.days.push({day:day.day,views,partial:sample?day.samplePartial:day.firstAi});
+  if(sample){
+    ai.views+=views;
+    return;
+  }
+  ai[row.signal]+=row.opens;
+  increment(ai,row);
+  if(!ai.tools.has(row.tool))ai.tools.set(row.tool,{id:row.tool,opens:0,eligible:0,actions:0});
+  increment(ai.tools.get(row.tool),row);
+}
+function rankAssistant(ai){
+  if(!ai)return null;
+  const places=m=>[...m.values()].sort((a,b)=>b.views-a.views||
+    a.country.localeCompare(b.country)||a.path.localeCompare(b.path));
+  return {...ai,landings:places(ai.landings),sample:places(ai.sample),
+    tools:[...ai.tools.values()].sort((a,b)=>b.opens-a.opens||a.id.localeCompare(b.id))};
 }
 
 export function groupSharing(sites,days) {
   const domains=new Map();
   function item(domain) {
     if(!domains.has(domain))domains.set(domain,{
-      domain,views:null,loads:0,routes:new Map(),records:new Map(),signals:[]
+      domain,ai:serviceByDomain.has(domain)?newAssistant(serviceByDomain.get(domain)):null,views:null,loads:0,routes:new Map(),records:new Map(),signals:[]
     });
     return domains.get(domain);
   }
@@ -100,10 +161,12 @@ export function groupSharing(sites,days) {
         route.days.push({day:d.day,views:r.views,partial:d.partial});
       }
     }
+    for(const row of d.ai??[])addAssistant(item(aiDomains[row.service]).ai,row,d,false);
+    for(const row of d.aiSample??[])addAssistant(item(aiDomains[row.service]).ai,row,d,true);
     for(const signal of d.signals)item(signal.domain).signals.push({...signal,day:d.day,partial:d.partial});
   }
   const ranked=map=>Array.from(map.values()).sort((a,b)=>b.views-a.views||a.path.localeCompare(b.path));
-  return Array.from(domains.values(),group=>({...group,
+  return Array.from(domains.values(),group=>({...group,ai:rankAssistant(group.ai),
     routes:ranked(group.routes),records:ranked(group.records)
   })).sort((a,b)=>b.views-a.views||b.loads-a.loads||a.domain.localeCompare(b.domain));
 }

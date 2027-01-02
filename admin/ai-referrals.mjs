@@ -1,5 +1,5 @@
 // An independent breakdown of incoming pageviews. No joins to tools or visitors.
-const providers={chatgpt:'ChatGPT',claude:'Claude',perplexity:'Perplexity',gemini:'Gemini',
+export const providers={chatgpt:'ChatGPT',claude:'Claude',perplexity:'Perplexity',gemini:'Gemini',
   copilot:'Microsoft Copilot',grok:'Grok',deepseek:'DeepSeek',mistral:'Le Chat'};
 const signals=['ref','tag','both'];
 const modes={opens:'Filtered opens',automated:'Detected automation',all:'All arrivals'};
@@ -48,7 +48,11 @@ function select(name,options){
 export function aiPanel(m,drawer=false,filters={}){
   const box=el('section',null,'ai-panel');
   box.id=drawer?'dd-ai-referrals-report':'ai-referrals-report';
-  box.append(el('h4','AI referrals'),el('p',m.from+' – '+m.through+' UTC · Sitewide arrivals · Each page load counts once.'));
+  const intro=el('p',m.from+' – '+m.through+' UTC · These sitewide counts include your own visits, even under Filtered opens. ');
+  const link=el('a','See AI assistants without my traffic');
+  link.href='#sharing-ai';
+  intro.append(link,'.');
+  box.append(el('h4','AI referrals'),intro);
   const packet=m.aiSources,check=aiBreakdown(packet);
   if(!check||!check.days.length){
     box.append(el('p',check?'No AI measurement for these dates. Earlier pageviews cannot be reconstructed.':'AI referral data is unavailable. Refresh or try again later.'));

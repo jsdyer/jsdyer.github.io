@@ -56,7 +56,8 @@ export function classifyLanding(requestPath) {
 // domain alone is still useful when a host or path cannot be shown safely.
 const publicPrefix=/^(?:www|www2|m|blog|news|forum|forums|docs|support|community|en|fr|archive)$/;
 const publicSection=/^(?:about|articles?|archive|blog|community|docs|en|events?|forum|forums|fr|guides?|help|history|learn|links?|news|newsletter|pages?|p|posts?|press|projects?|publications?|reference|releases?|resources?|reviews?|stories|t|tech|tools?|topics?|wiki|20\d{2})$/;
-const privateSite=new Set(['chatgpt.com','claude.ai','outlook.com','gmail.com','dropbox.com',
+const privateSite=new Set(['chatgpt.com','claude.ai','perplexity.ai','grok.com','deepseek.com',
+  'mistral.ai','outlook.com','gmail.com','dropbox.com',
   'notion.so','slack.com','discord.com','messenger.com','t.co','bit.ly','tinyurl.com']);
 
 function sourcePath(host,domain,path) {

@@ -50,7 +50,7 @@ function el(tag,text,cls){
   return e;
 }
 
-export function renderReferrals(root,m) {
+export function renderReferrals(root,m,tools) {
   const box=el('section',undefined,'referral-report');
   root.append(box);
   const all=sourceSummary(m);
@@ -63,13 +63,15 @@ export function renderReferrals(root,m) {
   const body=el('div'),list=el('div');
   if(m.days!==1)box.append(label);
   box.append(el('p','Expand a domain for source and landing links. Counter views and Cloudflare estimates can overlap.'),list,body);
-  const update=sharingList(list,m);
+  const update=sharingList(list,m,tools);
   let report;
   const info=el('details');
   info.append(el('summary','What can a referrer tell me?'),
     el('p','If someone goes from Google to GitHub to CoolCode, the browser may report github.com. A Google referrer alone can’t tell you if someone clicked a search result.'),
     el('p','The counter groups sitewide pageviews by the previous site. The percentage is its share of external views. Cloudflare separately estimates browser loads by referring site and landing path. Sampling, blocked scripts, automation and refreshes can affect both. A dash means no named data in that series.'),
     el('p','A source needs three reports on a UTC day to appear by name. The Cloudflare sample also shows smaller counts for known public CoolCode project links on GitHub. Only available public paths are shown. We remove queries and may withhold sensitive paths. Facebook often supplies the domain alone. A referring URL can be a feed, and does not establish which post someone clicked.'),
+    el('p','AI assistants shows a separate count of opens. It skips owner sign-in browsers, marked browsers, active address rules and detected automation. The referrer and UTM tag can agree or appear separately. A copied link can retain its tag. A referral cannot show what someone asked an assistant.'),
+    el('p','AI country and page estimates from Cloudflare can include small sources and your own visits. They overlap the general sample. Earlier country, tool and referrer totals cannot be matched to your settings or to later actions.'),
     el('p','The comparison uses the last three to seven consecutive complete UTC days. New means no named loads in that baseline. A spike needs at least six estimated loads and three times the daily average. Unnamed days count as zero. Missing days break the baseline.'),
     el('p','Links with a # fragment normally show only the landing page. A separate count can identify Postmark Places offices with at least three opens for the same site and record on a UTC day. Older fragments cannot be reconstructed.'),
     el('p','We group sites beyond the first 256 distinct referring sites each day under “Other external sites”.'));

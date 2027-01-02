@@ -3484,7 +3484,7 @@ async function allowed(db, request, now, kind, existingSalt=undefined) {
   if(kind==='label-check') return takeLimit(db,ms,kind,client,3600000,3);
   if(kind==='ingenium-search') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
-  if(kind==='share-office') return takeLimit(db,ms,kind,client,300000,12);
+  if(kind==='share-office'||kind==='share-ai') return takeLimit(db,ms,kind,client,300000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='news-counts') return takeLimit(db,ms,kind,client,300000,5);
   if(kind==='crux-history') return takeLimit(db,ms,kind,client,300000,20);
@@ -4184,6 +4184,60 @@ function referralDomain(host) {
   if(/^[0-9]+$/.test(label)||/^[0-9a-f]{16,}$/.test(label))return '';
   return parts.slice(suffix-1).join('.');
 }
+
+const safeAiLanding=(()=>{
+const browserTools=new Set(["abuse-kit", "abusepulse", "accessreceipt", "accountcheck", "achievementatlas", "addresschronicle", "adreceipt", "afterthevote", "aidatlas", "aircheckdiary", "airpair", "algorithmwatch", "analogbench", "anycastcompass", "apiarchaeology", "applianceplate", "arcadechronicle", "archive-shelf", "arrivalclock", "arttimeline", "asn-canada", "atip", "atipdecisions", "atipmetrics", "atippopularity", "atlanticdial", "atlas-canada", "auroratrace", "backbonecompare", "backgrounddose", "backupledger", "ballothistory", "ballparkdiary", "bankfamily", "bankrates", "basketmath", "bbsatlas", "bcplacenames", "beachsheet", "benchmarkwalk", "benefitcalendar", "bidwindow", "bikecounts", "billclock", "blinklog", "blockedorgone", "bookgraveyard", "boomerang-meter", "borderpulse", "brandtrail", "breachledger", "bricktimeline", "bridgeledger", "briefings", "broadbandatlas", "browserreceipt", "browserwars", "budgetmirror", "buildingreport", "buoybench", "burstboard", "businessbench", "businesssurvival", "calendarrepair", "cameracabinet", "campcalendar", "campusshift", "canadaanalytics", "canadaboard", "canadapulse", "canadian78s", "cancon-atlas", "canopycensus", "carbench", "cardchronicle", "cardreceipt", "carecompass", "carehomeatlas", "cashortap", "ccts-ledger", "census-lens", "certtrail", "channelbooks", "channelqueue", "chargegaps", "charityflows", "charttimemachine", "chartwatch", "chirproom", "chordsteps", "cinematrail", "circuitbench", "citycheques", "cityglow", "civiclookup", "civicrevision", "claimqueue", "clamcounter", "clamground", "clockchanges", "clockdrift", "cloud-ledger", "coalbelow", "collectorcatalogue", "collisionledger", "colocheck", "committeereceipt", "commonslens", "composediff", "consolechronicle", "consultationwatch", "contaminatedplaces", "contractpatterns", "cordcutbench", "corporateghosts", "courtclock", "cratershelf", "crossingcam", "crossingrecord", "crownlosses", "crtcfile", "datadrawer", "datasetdiff", "datasetexplorer", "dawnchorus", "daybudget", "decadebox", "defencebench", "dentalreach", "dependencyxray", "depotfinder", "deviceledger", "diagrambench", "dialback", "dincompare", "directorydays", "disasterdiary", "disclosureatlas", "dispatchledger", "distropilot", "dnslens", "dockdiary", "doctorcompass", "documenttrail", "domain-biography", "domainalmanac", "domainsales", "donairafterdark", "donationradar", "dotcomledger", "drawledger", "drifttracks", "drivecohort", "droughtclock", "dutycheck", "eclipseatlas", "edge-map", "eidesk", "elevatordiary", "enforcementledger", "ephemeraatlas", "erhours", "eventradar", "evidencelab", "evreceipts", "expensereceipt", "explainthelight", "exploitgraveyard", "exportneighbours", "federal-property-atlas", "federalcompetitions", "fedifootprint", "feedharbour", "ferrycountss", "ferryrecord", "ferrywindow", "filingdelta", "fineprintledger", "fireballledger", "firefootprints", "fireorigin", "firstonline", "flightweather", "flockwatch", "flybyfiles", "foodaccessatlas", "foodlabledger", "foodlicence", "forcescount", "forecastreceipt", "forgottenplaces", "formatshift", "fossilneighbours", "fraudpulse", "freenet-echo", "fsaprofile", "fuelwindow", "fxreceipt", "gamblingregulatorwatch", "gateclock", "gc-domain-graveyard", "gc-subdomain-watch", "gearautopsy", "ghostlinks", "glacierledger", "govdatagaps", "governmentmemory", "govgrade", "govtrackercensus", "granttrail", "grid-dark", "gridpulse", "gridreceipt", "halifaxnext", "halifaxtimelens", "hansardlines", "harbournow", "hardwarebench", "harvestcompare", "hauntatlas", "headerautopsy", "headlinevault", "heatbench", "herringshore", "hiddenwater", "highwayframe", "holidayclock", "hosted-where", "hotspotledger", "householdrewind", "housing-pulse", "iceweeks", "illusionlab", "importtrail", "inflation-basket", "insolvencyatlas", "inspectiontrail", "internetbills", "internetgraveyard", "ipsnapshot", "ispreportcard", "ix-ledger", "jobadcompare", "junkdrawer", "labelcompare", "labnextdoor", "lakeprofiles", "langleychanges", "langleytrades", "lanwatch", "lastmilepercentile", "lastpayphone", "lastrefill", "launchledger", "lawdelta", "libraryperks", "libraryworkbench", "licencestreets", "lightkeeper", "lmiatrail", "lobbytrail", "lockprofile", "logbook", "lostcode", "magneticnorth", "maidoutcomes", "mailhistory", "mailpath", "mainstreetcensus", "malwarelineage", "manualshelf", "mapeditions", "maplegarage", "maplehosting", "maplelabel", "maplephish", "marinenames", "marketshadows", "marketweekend", "masspeaks", "mealreceipt", "measurebench", "measuredhere", "mediaechoes", "meetbytime", "megawattqueue", "memberledger", "mergerdiary", "metermath", "metroeconomy", "midwayatlas", "millshift", "mimecabinet", "ministersays", "mintmarks", "missionmedia", "moneyplayground", "movebench", "municipalballot", "museumatlas", "museumdrawer", "mushroomcalendar", "namesforget", "namewaves", "nasa", "nightfinder", "noticegarage", "noticeguide", "observatory", "observatoryatlas", "obsiledger", "occurrenceatlas", "oceanobservatory", "offshorerecords", "oicdiary", "oldnews-oddities", "onionpulse", "opendatagraveyard", "openingdiary", "openseed", "orbitalcensus", "otherworldnames", "outagescope", "overflowatlas", "packagepulse", "packet-detour", "packetpocket", "pantryprices", "paperchequetrail", "parcelbench", "parkencounters", "parkingledger", "parkingtimeline", "parkready", "parkvisits", "patchsignal", "patentattic", "paygrid", "paymentrail", "payments", "pdfsigning", "petitionpulse", "petnamewaves", "phishintel", "photolab", "pickupday", "pinballyears", "pipeda-findings", "pipepulse", "plancost", "planehere", "planetpapers", "plantatlas", "plaskettplates", "plateflip", "platesolvelab", "pluginera", "plumediary", "podcastroute", "pollutantledger", "populationledger", "portwindow", "postmarkplaces", "powerreturn", "prairiegrain", "prefixdiary", "premiumshift", "presencedays", "priceatlas", "printproof", "prizepaths", "processinghistory", "programshelf", "projectimpact", "protocol-cabinet", "publicartatlas", "publicservicepulse", "puzzlepress", "pwncheck-kanon", "quakeecho", "queryconfessional", "queryplan", "rack-recipes", "rackexpiry", "radarscenes", "radarscope", "radioid", "radonregions", "railcrossings", "rainbarrel", "rangeledger", "rebateroutes", "recallradar", "recipemath", "recreationatlas", "registrarwatch", "registrationcheck", "releasereceipt", "remandwatch", "removalrecord", "renewalbench", "renewalboard", "rentaldesk", "repairreceipt", "researchgrants", "researchledger", "respiratoryseasons", "restroomreach", "retrocomputerstore", "returnledger", "rfctrail", "rinkweather", "riverpulse", "roadplanhistory", "roadpulse", "robotwatch", "routearchaeologist", "routemirror", "rpkiguard", "salestax", "salmonlines", "sameflight", "sanctionsledger", "saraatlas", "satpasses", "scamtrace", "scanreceipt", "schoolcompass", "schoolhouseledger", "schoolorbus", "sciencearcade", "scorecard", "screencredits", "screenplaces", "screenradar", "screensaver", "seabusclock", "selfhostfinder", "servicepromise", "sessionharbour", "setlistatlas", "sharewareshelf", "shelternights", "shieldcheck", "shipcheck", "shipwrecks", "shopfrontdiary", "shortagediary", "sightlines", "signalrelics", "signalwalk", "skilloverlap", "skinparade", "skyarchive", "skygeometry", "sliptoline", "slowweb", "snowcourses", "soldfor", "sparecycles", "spectrum-explorer", "spectrumatlas", "spillledger", "splittab", "springclock", "stampshelf", "starlisten", "stationkit", "statusledger", "stayregister", "steelquota", "stillplayable", "stormtracks", "strangeskies", "streamatlas", "streaminghistory", "streetnamesakes", "streetworkdiary", "strikewatch", "subscriptionaudit", "sunledger", "sunletter", "sunshineledger", "surplus-crown", "switchboard", "takedown-watcher", "tape-index", "tapechange", "tariffbench", "tariffxray", "telecompulse", "tenancyclock", "terminalpulse", "testedshelf", "tfsaroom", "thatone", "tickercheck", "tide-and-dark", "tidedial", "tidereceipt", "timefold", "tldtimeline", "torontofireplates", "torrentlens", "townheritage", "toxic-ground", "toxicitytrends", "trackerxray", "tradelicence", "trademarktrail", "trailglass", "transferwindow", "transitreceipt", "translationdesk", "translink", "trawldeck", "tripbrief", "tuitiontrail", "unexplainedfiles", "unreleased", "usenetatlas", "vacancywindow", "violationsheet", "voterecord", "wagewindow", "waitatlas", "warningreplay", "waternotice", "waterrights", "watershedjourney", "waystation", "weatherarchive", "weatherwindow", "webhistory", "welllayers", "whalegrid", "whichbin", "wikitrails", "winterroadcalendar", "wordtimeline", "wordweave", "workplacesafety", "wrongdoings", "yesterdaysgroceries"]);
+const sections = new Set([
+  'about','api','ask','connections','crawl-study','datasets','directory','explore',
+  'facts','feed','field-notes','latest','lessons','link','news','places','results',
+  'site-map','sources','thanks','topics','updates','v1','v2'
+]);
+const excluded = new Set(['admin','site','noticeguide','pwncheck-kanon']);
+const editorialExceptions=new Set([
+  '/billclock/results/private-members-bills-44th-parliament/',
+  '/dnslens/email-dns-check/',
+  '/priceatlas/cart-flip/',
+  '/headlinevault/search/bank-fraud-1900/',
+  '/headlinevault/search/canadian-railways-1900/',
+  '/headlinevault/search/halifax-explosion-1917/',
+  '/headlinevault/search/wireless-telegraph-1900/'
+]);
+const sensitive = /^(?:accounts?|admin|api|auth|authorize|callback|cart|checkout|confirm|dashboard|download|email|go|inbox|invites?|keys?|log-?in|log-?out|mail|messages?|oauth2?|orders?|out|passwords?|payments?|preferences|private|profiles?|recover|redirect|reset|search|secrets?|sessions?|settings|sign-?in|sign-?up|sso|tokens?|unlock|unsubscribe|url|users?|verify)(?:[._-]|$)/i;
+
+function cleanPath(value) {
+  // Do not decode or resolve segments. Both operations can turn a seemingly
+  // simple route into another path or into an external network reference.
+  if(typeof value!=='string'||value.length>2048)return '';
+  const p=value.split(/[?#]/,1)[0];
+  if(p.length>240||!/^\/[a-zA-Z0-9._/-]*$/.test(p)||p.includes('//')||p.includes('..'))return '';
+  return p;
+}
+
+function slug(part) {
+  return part.length<=90 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part) &&
+    !sensitive.test(part) && !/\d{11}|[a-z0-9]{23}|[0-9a-f]{12}|(?:^|-)(?:token|secret|apikey|oauth|session|password)(?:-|$)/.test(part) &&
+    !part.split('-').some(word=>word.length>=13&&/\d/.test(word));
+}
+
+function classifyLanding(requestPath) {
+  const path=cleanPath(requestPath).replace(/\/index\.html$/, '/');
+  if(path==='/')return '/';
+  const [root,...rest]=path.slice(1).replace(/\/$/,'').split('/');
+  if(excluded.has(root)||(!browserTools.has(root)&&!sections.has(root)))return '';
+  if(!rest.length)return '/'+root+'/';
+  if(rest.length>3||root==='api')return '';
+  if(editorialExceptions.has(path))return path;
+
+  // A small number of public record types use a fixed-format identifier.
+  if(/^\/(?:lakeprofiles\/stocking|transitreceipt\/feeds)\/[a-f0-9]{16}\/$/.test(path))return path;
+  if(/^\/blockedorgone\/domains\/(?:archive\.org|twitter\.com|www\.instagram\.com|www\.wikipedia\.org)\/$/.test(path))return path;
+  if(path.endsWith('.html'))rest[rest.length-1]=rest.at(-1).slice(0,-5);
+  if(!rest.every(slug))return '';
+  return path.endsWith('/')||path.endsWith('.html')?path:path+'/';
+}
+
+return classifyLanding;
+})();
 
 
 // Independent, sitewide daily aggregates. No page ID, minute, or network
@@ -4912,10 +4966,11 @@ async function sharingHistory(db,url) {
      end>dayOf(new Date(Date.now()))||Date.parse(end)-Date.parse(start)>=93*dayMs)
     return errorResponse(400,'Choose up to 93 UTC days through today.');
   const before=dayOf(new Date(Date.parse(start)-7*dayMs));
-  const [origin,series,officeQuery]=await Promise.all([
+  const [origin,series,officeQuery,assistants]=await Promise.all([
     db.prepare('SELECT MIN(day) AS first FROM edge_sharing_days').first(),
     db.prepare('SELECT day,until_ms,summary FROM edge_sharing_days WHERE day BETWEEN ? AND ? ORDER BY day').bind(before,end).all(),
-    db.prepare('SELECT day,domain,office,views FROM sharing_records WHERE day BETWEEN ? AND ? AND views>=3 ORDER BY day,views DESC').bind(start,end).all()
+    db.prepare('SELECT day,domain,office,views FROM sharing_records WHERE day BETWEEN ? AND ? AND views>=3 ORDER BY day,views DESC').bind(start,end).all(),
+    aiSharingRange(db,start,end).catch(()=>null)
   ]);
   const all=new Map(series.results.map(r=>[r.day,sharingProjection(r)]));
   for(const {day,domain,office,views} of officeQuery.results){
@@ -4926,6 +4981,12 @@ async function sharingHistory(db,url) {
       total:0,other:0,rows:[],records:[],signals:[]});
     all.get(day).records.push({domain,path:'/postmarkplaces/archive/#office='+office,views});
   }
+  if(assistants)for(const [day,values] of assistants.dates){
+    if(!all.has(day))all.set(day,{day,missing:true,from:new Date(day).toISOString(),
+      until:new Date(Math.min(Date.now(),Date.parse(day)+dayMs)).toISOString(),
+      total:0,other:0,rows:[],records:[],signals:[]});
+    Object.assign(all.get(day),values);
+  }
   const days=[];
   for(const d of all.values()){
     if(d.day<start)continue;
@@ -4933,7 +4994,8 @@ async function sharingHistory(db,url) {
     if(!d.missing)projection.signals=sharingSignals(d,all);
     days.push(projection);
   }
-  return {body:{start,end,first:origin?.first??null,days:days.sort((a,b)=>a.day.localeCompare(b.day))}};
+  const first=[origin?.first,assistants?.first,...(assistants?.dates.keys()||[])].filter(Boolean).sort()[0]??null;
+  return {body:{start,end,first,aiFirst:assistants?.first??null,aiUnavailable:!assistants,days:days.sort((a,b)=>a.day.localeCompare(b.day))}};
 }
 
 // Separate from sampled page loads. Never take an arbitrary fragment, page,
@@ -4970,6 +5032,109 @@ async function shareOffice(request,env){
       office=CASE WHEN views=2 THEN ?4 ELSE office END, views=views+1`)
     .bind(day,ownerHex(key.slice(0,16)),domain,office).run();
   return skip;
+}
+
+// A row is shared by every arrival in the same daily source and landing group.
+// No user ID, conversation address, search term or individual event is stored.
+function aiLandingValid(value) {
+  return typeof value==='string' && (value==='' || safeAiLanding(value)===value);
+}
+function aiToolValid(tool) {
+  return known.has(tool) && !['noticeguide','pwncheck-kanon','admin'].includes(tool);
+}
+function aiChannelValid(signal) {
+  return ['ref','tag','both'].includes(signal);
+}
+function aiCountry(value) {
+  return typeof value==='string' && /^[A-Z]{2}$/.test(value) ? value : 'XX';
+}
+async function aiGroupMac(key,label) {
+  return ownerHex(await crypto.subtle.sign('HMAC',key,encoder.encode('ai-group-v1|'+label))).slice(0,32);
+}
+// An action receipt identifies a bucket, never a browser. Every member gets
+// the same receipt in a minute. Only the daily bucket is written to storage.
+async function aiReceipt(key,code,minute) {
+  const base=code+minute.toString(16).padStart(8,'0');
+  return base+await aiGroupMac(key,'action|'+base);
+}
+async function shareAi(request,env) {
+  const skip={status:204};
+  if(request.method!=='POST')return errorResponse(405,'Use POST.');
+  if(automationDetection(request).family!==null)return skip;
+  if(!/^text\/plain(?:;|$)/i.test(request.headers.get('Content-Type')||''))
+    return errorResponse(415,'Use text/plain.');
+  const input=await body(request,512);
+  const {service,signal,tool,path,eligible,action}=input;
+  const receipt=Object.hasOwn(input,'action');
+  if(new URL(request.url).search || (receipt?
+    (!onlyKeys(input,['action'])||typeof action!=='string'||!/^[a-f0-9]{72}$/.test(action)):
+    (!onlyKeys(input,['service','signal','tool','path','eligible'])||!aiDomains.has(service)||
+     !aiChannelValid(signal)||!aiToolValid(tool)||!aiLandingValid(path)||typeof eligible!=='boolean')))
+    return errorResponse(400,'Invalid assistant count.');
+  const db=env.DB,secret=env.TOOL_REACH_KEY,now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
+  if(!secret||!exactAddress(request.headers.get('CF-Connecting-IP')))return skip;
+  const key=await cohortKey(secret);
+  const at=receipt?parseInt(action.slice(32,40),16):minute;
+  if(receipt&&(at>minute||at<minute-30||action!==await aiReceipt(key,action.slice(0,32),at)))return skip;
+  const status=await d1Status(db,now);
+  if((status&&status.mode!=='normal')||await excludedTraffic(db,request,secret))return skip;
+  if(!await allowed(db,request,now,'share-ai'))return errorResponse(429,'Please try again later.');
+  const day=dayOf(new Date(at*minuteMs));
+  if(receipt){
+    // An action just after midnight belongs to the opening day.
+    await db.prepare('UPDATE sharing_ai_counts SET actions=actions+1 WHERE day=? AND code=? AND actions<eligible')
+      .bind(day,action.slice(0,32)).run();
+    return skip;
+  }
+  const country=aiCountry(request.cf?.country);
+  const code=await aiGroupMac(key,JSON.stringify([day,service,signal,tool,path,country]));
+  const saved=await db.prepare(`INSERT INTO sharing_ai_counts(day,code,service,signal,tool,path,country,opens,eligible,actions)
+    SELECT ?1,?2,?3,?4,?5,?6,?7,1,?8,0 WHERE
+      EXISTS(SELECT 1 FROM sharing_ai_counts WHERE day=?1 AND code=?2)
+      OR NOT EXISTS(SELECT 1 FROM sharing_ai_counts WHERE day=?1 LIMIT 1 OFFSET 511)
+    ON CONFLICT(day,code) DO UPDATE SET opens=opens+1,eligible=eligible+excluded.eligible RETURNING opens`)
+    .bind(day,code,service,signal,tool,path,country,Number(eligible)).first();
+  if(!saved||!eligible)return skip;
+  return {status:204,headers:{'X-CoolCode-AI':await aiReceipt(key,code,minute)}};
+}
+
+async function aiSharingRange(db,start,end) {
+  const [first,counts,samples]=await Promise.all([
+    db.prepare('SELECT MIN(day) AS first FROM sharing_ai_counts').first(),
+    db.prepare('SELECT day,service,signal,tool,path,country,opens,eligible,actions FROM sharing_ai_counts WHERE day BETWEEN ? AND ? ORDER BY day,opens DESC').bind(start,end).all(),
+    db.prepare('SELECT day,until_ms,summary FROM edge_ai_sample_days WHERE day BETWEEN ? AND ? ORDER BY day').bind(start,end).all()
+  ]);
+  const dates=new Map();
+  function entry(day) {
+    if(!validEdgeDay(day)||day<start||day>end)throw Error('Invalid assistant date');
+    if(!dates.has(day))dates.set(day,{ai:[]});
+    return dates.get(day);
+  }
+  function valid(service,path,country) {
+    // The catalogue can change. Keep the old total even if a public path
+    // no longer passes the current display rules.
+    return aiDomains.has(service)&&typeof path==='string'&&aiCountry(country)===country;
+  }
+  for(const {day,service,signal,tool,path,country,opens,eligible,actions} of counts.results) {
+    if(!valid(service,path,country)||!aiChannelValid(signal)||
+       typeof tool!=='string'||tool.length>64||!experimentName.test(tool)||
+       ![opens,eligible,actions].every(Number.isSafeInteger)||opens<1||actions<0||actions>eligible||eligible>opens)
+      throw Error('Invalid assistant group');
+    entry(day).ai.push({service,signal,tool,path:aiLandingValid(path)?path:'',country,opens,eligible,actions});
+  }
+  for(const {day,until_ms,summary} of samples.results) {
+    const {from,rows}=JSON.parse(summary),lo=Date.parse(day),at=Date.parse(from);
+    if(!Number.isFinite(at)||at<lo||at>=until_ms||!Number.isSafeInteger(until_ms)||until_ms>lo+dayMs)
+      throw Error('Invalid assistant sample');
+    const d=entry(day);
+    d.aiSampleFrom=new Date(at).toISOString();
+    d.aiSampleUntil=new Date(until_ms).toISOString();
+    d.aiSample=rows.map(({service,path,country,views})=>{
+      if(!valid(service,path,country)||!Number.isSafeInteger(views)||views<1)throw Error('Invalid assistant row');
+      return {service,path:aiLandingValid(path)?path:'',country,views};
+    });
+  }
+  return {first:first?.first??null,dates};
 }
 
 // An optional, owner-only comparison. Split off partial UTC days and query
@@ -8460,7 +8625,7 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/share-office','/event','/event-backup','/report','/poll'].includes(path);
+  const publicPath=['/share-ai','/share-office','/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/sharing','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/bot-claims' && request.method==='GET' && !url.search && env.REPORTING_VPS)
@@ -8577,6 +8742,7 @@ async function handle(request,env,ctx) {
     return {status:204};
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
+  if(path==='/share-ai')return shareAi(request,env);
   if(path==='/share-office')return shareOffice(request,env);
   const input=await body(request,isReport?10000:1000);
   if(path==='/event-backup'){
@@ -8767,6 +8933,7 @@ async function serveVisitor(request,env,ctx) {
       // goes through the same origin, schema and rate checks.
       headers['Access-Control-Max-Age']=lookupPath==='/event'?'7200':'600';
       headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
+      if(lookupPath==='/share-ai')headers['Access-Control-Expose-Headers']='X-CoolCode-AI';
     }
     let result;
     try { result=await handle(request,env,ctx); }

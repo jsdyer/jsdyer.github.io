@@ -75,6 +75,64 @@ function permitted(parent) {
   } catch { return false; }
 }
 
+// Do not assume an unmarked browser if a privacy setting cannot be read.
+function canShare(parent) {
+  try {
+    return permitted(parent) && !parent.document.prerendering &&
+      parent.navigator.webdriver!==true && parent.localStorage.getItem('coolcode:exclude-browser')!=='1';
+  } catch { return false; }
+}
+
+function sendAi(payload) {
+  return fetch('https://api.coolcode.ca/share-ai',{
+    method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+    keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)
+  });
+}
+
+function canShareAi(parent) {
+  try {
+    return canShare(parent) &&
+      parent.localStorage.getItem('coolcode:exclude-ai')!=='1' &&
+      parent.localStorage.getItem('coolcode:admin:remember')!=='yes';
+  } catch { return false; }
+}
+
+// An optional report independent of the all-traffic counter. Never forward a
+// conversation URL, query, fragment, event details or a changed in-app route.
+function aiArrival(parent,data,sent) {
+  const [service,signal]=(data.ai||'').split(':');
+  if(!assistantNames.has(service)||!['tag','ref','both'].includes(signal)||
+     data.automated||!canShareAi(parent))return;
+  const {tool}=data, eligible=data.actions===true;
+  if(tool==='admin'||tool==='noticeguide'||tool==='pwncheck-kanon')return;
+  const expires=Date.now()+30*60*1000;
+  const token=(async()=>{
+    const landing=new URL(parent.performance.getEntriesByType('navigation')[0].name);
+    if(landing.origin!=='https://coolcode.ca'||/^\/(admin|noticeguide|pwncheck-kanon)(?:\/|$)/i.test(landing.pathname))return;
+    if(!(await sent)?.ok || !canShareAi(parent))return;
+    const {safeAiLanding}=await import('./ai-landing.mjs');
+    const path=safeAiLanding(landing.pathname);
+    if(!canShareAi(parent))return;
+    const response=await sendAi({service,signal,tool,path,eligible});
+    if(eligible && response?.ok)return response.headers.get('X-CoolCode-AI');
+  })().catch(()=>null);
+  if(!eligible)return;
+
+  // Both action observers already identify the first committed use. Keep
+  // only the group receipt in memory if that use precedes its delivery.
+  let used=false;
+  const allowed=()=>Date.now()<expires && canShareAi(parent);
+  return ()=>{
+    if(used||!allowed())return;
+    used=true;
+    token.then(action=>{
+      if(typeof action==='string' && /^[A-Za-z0-9_-]{32,128}$/.test(action) && allowed())
+        return sendAi({action});
+    }).catch(()=>{});
+  };
+}
+
 // Read only the original landing. The archive replaces its hash as a reader
 // searches and opens other offices. Skip browsers without the original URL.
 // The December 18 LAC index contains every public office ID from 1 to 29404.
@@ -85,9 +143,7 @@ async function reportOffice(parent,domain,sent) {
      !['/postmarkplaces/archive/','/postmarkplaces/archive/index.html'].includes(landing.pathname))return;
   const ids=new URLSearchParams(landing.hash.slice(1)).getAll('office');
   if(ids.length!==1 || !/^[1-9]\d{0,4}$/.test(ids[0]) || Number(ids[0])>29404)return;
-  const eligible=()=>permitted(parent) && !parent.document.prerendering &&
-    parent.navigator.webdriver!==true && parent.localStorage.getItem('coolcode:exclude-browser')!=='1';
-  if(!eligible() || !(await sent)?.ok || !eligible())return;
+  if(!canShare(parent) || !(await sent)?.ok || !canShare(parent))return;
   // One separate count. No referrer URL, other hash values, query, or retry ID.
   await fetch('https://api.coolcode.ca/share-office',{
     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
@@ -234,7 +290,7 @@ function toolAction(event,tool) {
 
 // Two independent one-shot observers. A first press can precede an action
 // or be the only interaction. Neither report carries a visit ID.
-function watchTool(parent,tool,nav,sent,type) {
+function watchTool(parent,tool,nav,sent,type,aiAction) {
   const controller=new AbortController();
   const options={capture:true,passive:true,signal:controller.signal};
   const lifetime=30*60*1000, expires=Date.now()+lifetime;
@@ -248,7 +304,10 @@ function watchTool(parent,tool,nav,sent,type) {
       parent.document.visibilityState==='visible' && !parent.document.prerendering;
   }
   function deliver(response) {
-    if(response?.ok && eligible())return post({type,tool,nav,...(type==='tool-action'?referralGroup(response):{})});
+    if(response?.ok && eligible()){
+      if(type==='tool-action')aiAction?.();
+      return post({type,tool,nav,...(type==='tool-action'?referralGroup(response):{})});
+    }
   }
   function seen(e) {
     if(!e.isTrusted || parent.document.visibilityState!=='visible')return;
@@ -299,7 +358,7 @@ export function hasActionControl(doc,tool) {
   }
   return false;
 }
-function watchActivity(parent,tool,nav,sent) {
+function watchActivity(parent,tool,nav,sent,aiAction) {
   const group=groups.get(tool);
   const expires=Date.now()+30*60*1000;
   const eligible=()=>Date.now()<expires&&permitted(parent)&&parent.navigator.webdriver!==true;
@@ -309,8 +368,10 @@ function watchActivity(parent,tool,nav,sent) {
   ]).then(([tracker,rules,registry])=>{
     if(!eligible()||!registry?.[tool]?.features)return;
     const send=payload=>sent.then(response=>{
-      if(response?.ok&&eligible()&&parent.document.visibilityState==='visible'&&!parent.document.prerendering)
+      if(response?.ok&&eligible()&&parent.document.visibilityState==='visible'&&!parent.document.prerendering){
+        if(payload.used)aiAction?.();
         return post({type:'tool-activity',tool,nav,...payload,...(payload.used?referralGroup(response):{})});
+      }
     }).catch(()=>{});
     const stop=tracker.observe(parent,tool,registry[tool].features,rules[group],send,eligible);
     sent.then(response=>{if(!response?.ok)stop();}).catch(stop);
@@ -404,6 +465,8 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
     if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
         /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
     const sent=post(data);
+    const aiAction=data.type==='pageview' && data.nav==='navigate' && data.ai
+      ? aiArrival(parent,data,sent) : undefined;
     if(data.type==='pageview' && data.tool==='postmarkplaces' && data.nav==='navigate' && !data.automated)
       reportOffice(parent,data.via,sent).catch(()=>{});
     if(data.type==='pageview'&&data.page==='9be80506c7b5b08a'&&!data.automated)oldWebPage=sent;
@@ -411,8 +474,8 @@ if (SERVICE && location.origin === 'https://coolcode.ca' && permitted(window.par
         (data.nav==='navigate'||data.nav==='history')) {
       questionPage={sent,tool:data.tool,nav:data.nav};
       watchTool(parent,data.tool,data.nav,sent,'engaged');
-      if(data.activity)watchActivity(parent,data.tool,data.nav,sent);
-      else if(data.actions)watchTool(parent,data.tool,data.nav,sent,'tool-action');
+      if(data.activity)watchActivity(parent,data.tool,data.nav,sent,aiAction);
+      else if(data.actions)watchTool(parent,data.tool,data.nav,sent,'tool-action',aiAction);
     }
     // Only the visitor who opened the experiment can see this local readout.
     if(data.type==='pageview' && data.tool==='site')try {

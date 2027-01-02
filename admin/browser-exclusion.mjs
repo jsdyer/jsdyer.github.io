@@ -5,6 +5,15 @@ export function initializeBrowserExclusion(signal) {
   const box = document.getElementById('exclude-browser');
   const status = document.getElementById('exclude-browser-status');
 
+  try {
+    if (localStorage.getItem('coolcode:exclude-ai') === '1') {
+      const note = document.createElement('p');
+      note.className = 'desk-note';
+      note.textContent = 'Signing in excludes this browser from new AI discovery counts, even after sign-out. The setting below controls Growth separately.';
+      status.before(note);
+    }
+  } catch { /* The status below also explains unavailable storage. */ }
+
   function refresh(requested) {
     try {
       box.checked = localStorage.getItem(key) === '1';

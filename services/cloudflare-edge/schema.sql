@@ -100,7 +100,17 @@ CREATE TABLE IF NOT EXISTS edge_worker_windows (
 CREATE TABLE IF NOT EXISTS edge_sharing_days (
   day TEXT PRIMARY KEY, until_ms INTEGER NOT NULL, summary TEXT NOT NULL
 ) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS edge_ai_sample_days (
+  day TEXT PRIMARY KEY, until_ms INTEGER NOT NULL, summary TEXT NOT NULL
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS sharing_records (
   day TEXT NOT NULL, code TEXT NOT NULL, domain TEXT, office INTEGER,
   views INTEGER NOT NULL, PRIMARY KEY(day,code)
+) WITHOUT ROWID;
+-- Separate from the provider sample. A code identifies a daily aggregate only.
+CREATE TABLE IF NOT EXISTS sharing_ai_counts (
+  day TEXT NOT NULL, code TEXT NOT NULL, service TEXT NOT NULL, signal TEXT NOT NULL,
+  tool TEXT NOT NULL, path TEXT NOT NULL, country TEXT NOT NULL,
+  opens INTEGER NOT NULL, eligible INTEGER NOT NULL, actions INTEGER NOT NULL,
+  PRIMARY KEY(day,code)
 ) WITHOUT ROWID;

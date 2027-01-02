@@ -106,8 +106,13 @@ window.addEventListener('storage', (event) => {
 });
 // A direct VPS bookmark must work during a reporting outage. Only
 // mount the owner panel after the Worker has independently checked access.
+function excludeOwnerFromAI() {
+  // A local opt-out, never a credential. Retain after sign-out on this browser.
+  try { localStorage.setItem('coolcode:exclude-ai', '1'); } catch {}
+}
 async function showVps(session) {
   const initial = await privateRequest('/admin/vps', session);
+  excludeOwnerFromAI();
   const {initializeVps} = await import('./vps.mjs');
   if (current !== session) return;
   const panel = document.getElementById('dashboard-layout').content.querySelector('#vps').cloneNode(true);
@@ -153,6 +158,7 @@ async function showVps(session) {
 async function showReports(session) {
     // The collector checks the GitHub identity before returning any statistics.
     const metrics = await getMetrics(session, 7);
+    excludeOwnerFromAI();
     const { openDashboard } = await import('./admin.mjs');
     if (current !== session) return;
     dashboard.replaceChildren(

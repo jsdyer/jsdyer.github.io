@@ -98,7 +98,7 @@ function reportFinder(signal) {
     '#statistics':'traffic visitors views opens activity ips stats feedback inbox spikes',
     '#growth':'daily chart traffic burst trends meaningful actions action ips',
     '#my-traffic':'mark this browser as mine hide my traffic visits device ip address rules',
-    '#sharing':'referrers sources domains referrals facebook links landing pages records spike URLs',
+    '#sharing':'referrers sources domains referrals facebook links landing pages records spike URLs AI assistants country countries ChatGPT Claude Gemini Copilot DeepSeek Grok Perplexity Mistral Le Chat tool actions',
     '#search-referrals':'referrer google duckduckgo bing reconciliation traffic clicks gsc returning browsers second tools visits',
     '#cloudflare':'d1 database rows read writes quota limits safeguard low usage reserve budget',
     '#vps':'sqlite qps queries per second peak query history server database rows returned changed storage disk queue backup apache docker watchdog memory uptime browser errors diagnostics javascript exceptions bot signals',

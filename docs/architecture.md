@@ -48,7 +48,7 @@ The backup route remains available independently of the VPS. The outbox can acce
 
 ### Private referral reports
 
-Expand a domain in [Admin → Referrers → Where are we being shared?](https://coolcode.ca/admin/#sharing) to see which public pages received traffic and when it rose. The report separates two kinds of evidence.
+Expand a domain in [Admin → Referrers → Where are we being shared?](https://coolcode.ca/admin/#sharing) to see which public pages received traffic and when it rose. Keep overlapping sources separate.
 
 ```mermaid
 flowchart TD
@@ -56,6 +56,11 @@ flowchart TD
     C -->|"Filter paths and group loads"| E["D1 · edge_sharing_days"]
     B["Postmark Places · external arrival"] -->|"POST /share-office"| V["Visitor API · validate domain and office ID"]
     V -->|"Group by UTC date"| O["D1 · sharing_records"]
+    C -->|"Assistant, country and public path"| H["D1 · edge_ai_sample_days"]
+    L["AI arrival or first action"] -->|"POST /share-ai"| F["Visitor API · exclude owner and detected automation"]
+    F --> J["D1 · sharing_ai_counts"]
+    J --> A
+    H --> A
     E --> A["Visitor API · owner GET /admin/sharing"]
     O --> A
     A --> D["Admin · expand a domain for destinations and spikes"]
@@ -64,7 +69,9 @@ flowchart TD
 - **Page loads.** Every 30 minutes, [ArchiveClock](../services/cloudflare-edge/sharing.mjs) reads Cloudflare real user monitoring (RUM) through the existing account Analytics SQL binding. It leaves ten minutes for new samples to arrive. The [path checks](../services/cloudflare-edge/sharing-paths.mjs) keep a referring page and landing path from the same sampled group when safe. A domain alone cannot identify a post. The collector backfills these estimates while samples remain available. Dates without coverage stay blank.
 - **Office records.** A browser keeps the `#office` fragment locally. On a new external arrival at the archive, the [bridge](../metrics/bridge.mjs) checks the original navigation and respects opt-outs. After a successful pageview response it can send one `text/plain` POST to `api.coolcode.ca/share-office` containing only the referring domain and public office ID. The [Visitor Worker](../services/cloudflare-visitor/share-record.js) reveals that pair after three eligible arrivals in one UTC day. Opening another office within the page adds no arrival. Earlier fragments cannot be recovered.
 
-Both tables live in the existing `coolcode-reports` database. The Visitor Worker checks owner access before reading them. The office count has no event receipt ID or retry queue. Neither table feeds public RobotWatch cases. Keep the estimates, office counts and original sitewide VPS pageviews separate even when the domain and day match.
+- **AI assistants.** The [private report](https://coolcode.ca/admin/#sharing-ai) shows a separate RUM estimate for known assistant domains. The [AI endpoint](../services/cloudflare-visitor/share-ai.js) records eligible new arrivals by assistant, referrer or source tag, country, tool and approved public path. The browser checks an original landing locally and can return a short-lived group receipt after one qualifying action. Admin sign-in marks that browser for exclusion. ArchiveClock can restore sampled dates while the source retains them. Owner filtering and actions only apply to new observations.
+
+All four tables live in the existing `coolcode-reports` database. The Visitor Worker checks owner access before reading them. The office count has no event receipt ID or retry queue. These tables have no public RobotWatch projection. Keep the estimates, office counts and original sitewide VPS pageviews separate even when the domain and day match.
 
 ### What RobotWatch can see
 
@@ -137,7 +144,7 @@ All ten CoolCode-prefixed Workers had corresponding source in GitHub at review t
 | coolcode-visitor-api | [Visitor](../services/cloudflare-visitor/worker.js) | Both [Visitor API hostnames](../services/cloudflare-visitor/README.md#visitor-api-hostnames), coolcode-reports including both private referral tables, signed reporting endpoint, quarter-hour retry schedule and Admin Metrics service binding |
 | coolcode-admin-metrics | [Admin](../services/cloudflare-admin/worker.mjs) | Calls the Visitor API through a service binding |
 | coolcode-preview-counter | [Public counter](../services/preview-counter/worker.mjs) | coolcode-reports snapshots |
-| coolcode-edge-history | [Edge history and modules](../services/cloudflare-edge/) | ArchiveClock Durable Object, Cloudflare analytics, account Analytics SQL binding and `edge_sharing_days` in coolcode-reports |
+| coolcode-edge-history | [Edge history and modules](../services/cloudflare-edge/) | ArchiveClock Durable Object, Cloudflare analytics, account Analytics SQL binding and the sharing and AI sample tables in coolcode-reports |
 | coolcode-robotwatch-collector | [Collector](https://github.com/jsdyer/robotwatch/blob/main/worker/collector.mjs) | Reads traffic through the VPS reporting endpoint, keeps edge evidence in coolcode-reports and updates coolcode-robotwatch |
 | coolcode-robotwatch | [Feed](https://github.com/jsdyer/robotwatch/blob/main/worker/feed.mjs) | coolcode-robotwatch and release delay |
 | coolcode-mobility-api | [Mobility](../services/provider-apis/mobility.mjs) | coolcode-provider-health and upstream providers |

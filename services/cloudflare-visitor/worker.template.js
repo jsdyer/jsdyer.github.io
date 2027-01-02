@@ -290,7 +290,7 @@ async function allowed(db, request, now, kind, existingSalt=undefined) {
   if(kind==='label-check') return takeLimit(db,ms,kind,client,3600000,3);
   if(kind==='ingenium-search') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
-  if(kind==='share-office') return takeLimit(db,ms,kind,client,300000,12);
+  if(kind==='share-office'||kind==='share-ai') return takeLimit(db,ms,kind,client,300000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='news-counts') return takeLimit(db,ms,kind,client,300000,5);
   if(kind==='crux-history') return takeLimit(db,ms,kind,client,300000,20);
@@ -1962,7 +1962,7 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/share-office','/event','/event-backup','/report','/poll'].includes(path);
+  const publicPath=['/share-ai','/share-office','/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/sharing','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path==='/public/bot-claims' && request.method==='GET' && !url.search && env.REPORTING_VPS)
@@ -2079,6 +2079,7 @@ async function handle(request,env,ctx) {
     return {status:204};
   const mime=(request.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
   if (!(isReport ? ['application/json'] : ['application/json','text/plain']).includes(mime)) return errorResponse(415,'Unsupported content type.');
+  if(path==='/share-ai')return shareAi(request,env);
   if(path==='/share-office')return shareOffice(request,env);
   const input=await body(request,isReport?10000:1000);
   if(path==='/event-backup'){
@@ -2269,6 +2270,7 @@ async function serveVisitor(request,env,ctx) {
       // goes through the same origin, schema and rate checks.
       headers['Access-Control-Max-Age']=lookupPath==='/event'?'7200':'600';
       headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At, X-CoolCode-Referral';
+      if(lookupPath==='/share-ai')headers['Access-Control-Expose-Headers']='X-CoolCode-AI';
     }
     let result;
     try { result=await handle(request,env,ctx); }
