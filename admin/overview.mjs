@@ -56,10 +56,10 @@ export function describe(key,data,now=Date.now()) {
       examples(unresolved.map(g=>g.route+' · '+explainLookup(g.rows[0]).title)) :
       total?'All listed routes answered later. A different search may have succeeded.':'No failures recorded in this period.';
     const stats=recordingStatus(data);
-    const attention=stats?.missed || stats?.overdue;
+    const attention=stats?.missed || stats?.overdue || stats?.unavailable;
     const messages=[data.truncated?'Partial log. Try a shorter period.':'',
       stats?.missed?count(stats.missed,'failed statistics operation')+'. See recording history.':'',
-      stats?.overdue?'Check archive schedule. '+stats.summary:''].filter(Boolean);
+      stats?.unavailable?stats.summary:stats?.overdue?'Check archive schedule. '+stats.summary:''].filter(Boolean);
     return result(open.length?'urgent':attention||data.truncated?'review':'quiet',
       attention&&!open.length?'Check statistics':label,
       attention&&!total?'No recorded lookup failures.':detail,(total?summary+' ':'')+note,messages.join(' '));

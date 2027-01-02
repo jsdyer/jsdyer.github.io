@@ -1,3 +1,4 @@
+import {archiveDb} from './archive-db.mjs';
 import {archiveSharing,archiveAiSample} from './sharing.mjs';
 import {archiveWorkerStudy} from './worker-study.mjs';
 import {inspectionHints} from './inspection-hints.mjs';
@@ -24,11 +25,22 @@ export class ArchiveClock extends DurableObject {
   async alarm() {
     const now=Date.now();
     await this.ctx.storage.setAlarm(now+120000);
+    // Preserve all cursors and retry times while the final archive copy is checked.
+    if(this.env.STORAGE_MODE==='paused')return;
+    const {ANALYTICS_SQL,ZONE,ZONE_ANALYTICS_TOKEN}=this.env;
+    let db;
+    try {
+      db=archiveDb(this.env);
+    } catch {
+      console.error('Check the HTTP archive configuration.');
+      return;
+    }
+    const env={ANALYTICS_SQL,ZONE,ZONE_ANALYTICS_TOKEN,ARCHIVE:db};
     let result='idle';
-    const observed=async(env,from,end,full)=>{
-      if(!full && result==='idle')result=env.ZONE_ANALYTICS_TOKEN?'limited':'no_secret';
+    const observed=async(source,from,end,full)=>{
+      if(!full && result==='idle')result=source.ZONE_ANALYTICS_TOKEN?'limited':'no_secret';
       try {
-        const rows=await analytics(env,from,end,full);
+        const rows=await analytics(source,from,end,full);
         if(full)result='zone';
         return rows;
       } catch(error) {
@@ -42,71 +54,78 @@ export class ArchiveClock extends DurableObject {
     try {
       // Catch up after an outage or a field upgrade without waiting a full
       // interval per window. Leave the original timer in place on errors.
-      if (await collect(this.env,now,observed)) await this.ctx.storage.setAlarm(Date.now()+20000);
+      if (await collect(env,now,observed)) await this.ctx.storage.setAlarm(Date.now()+20000);
     } catch {
       if(['zone','limited','no_secret','idle'].includes(result))result='commit_failed';
       // Fail closed. Never put a query result or raw request into logs.
       console.error('HTTP history has not advanced. Retrying at the next tick.');
     }
     try {
-      if(await observe(this.env,now)) await this.ctx.storage.setAlarm(Date.now()+20000);
+      if(await observe(env,now)) await this.ctx.storage.setAlarm(Date.now()+20000);
     } catch {
       console.error('HTTP detail archive will retry at the next tick.');
     }
-    await this.env.ARCHIVE.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
-      .bind(now,result).run();
     try {
-      await recoverBrowser(this.env,this.ctx.storage,now);
+      await db.prepare('INSERT OR REPLACE INTO edge_clock(id,tick_ms,result) VALUES(1,?,?)')
+        .bind(now,result).run();
+    } catch {
+      // The next wake-up is already armed. Keep the retry windows for
+      // optional jobs intact during an outage.
+      console.error('HTTP archive heartbeat deferred.');
+      return;
+    }
+    try {
+      await recoverBrowser(env,this.ctx.storage,now);
     } catch {
       console.error('Closed browser summary deferred.');
     }
     try {
-      await archiveSharing(this.env,this.ctx.storage,now);
+      await archiveSharing(env,this.ctx.storage,now);
     } catch {
       console.error('Private sharing history deferred.');
     }
     try {
-      await archiveAiSample(this.env,this.ctx.storage,now);
+      await archiveAiSample(env,this.ctx.storage,now);
     } catch {
       console.error('Private AI sample deferred.');
     }
     try {
-      await archiveResources(this.env,this.ctx.storage,now);
+      await archiveResources(env,this.ctx.storage,now);
     } catch {
       console.error('Private resource history deferred.');
     }
     try {
-      await archiveWorkerStudy(this.env,this.ctx.storage,now);
+      await archiveWorkerStudy(env,this.ctx.storage,now);
     } catch {
       console.error('Worker timing summary deferred.');
     }
     try {
-      if(await archivePorts(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
+      if(await archivePorts(env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
     } catch {
       console.error('Host suffix archive deferred.');
     }
     try {
-      await archiveStudies(this.env,this.ctx.storage,now);
+      await archiveStudies(env,this.ctx.storage,now);
     } catch {
       console.error('Crawler study deferred.');
     }
     try {
-      await archiveBehaviour(this.env,this.ctx.storage,now);
+      await archiveBehaviour(env,this.ctx.storage,now);
     } catch {
       console.error('Crawler behaviour deferred.');
     }
     try {
-      if(await archiveOwner(this.env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
+      if(await archiveOwner(env,this.ctx.storage,now))await this.ctx.storage.setAlarm(Date.now()+20000);
     } catch {
       console.error('Owner crawler summary deferred.');
     }
     try {
-      await archiveOwnerPatterns(this.env.ARCHIVE,now);
+      await archiveOwnerPatterns(db,now);
     } catch {
       console.error('Owner pattern summary deferred.');
     }
     try {
-      await archivePatterns(this.env.ARCHIVE,this.ctx.storage,now);
+      await archivePatterns(db,this.ctx.storage,now);
     } catch {
       console.error('Pattern summary deferred.');
     }
@@ -129,7 +148,13 @@ export default {
       u.pathname==='/public/behaviour'?publicBehaviour:
       u.pathname==='/public/studies'?publicStudies:
       u.pathname==='/public/trails'?publicTrails:publicHistory;
-    return Response.json(await read(env.ARCHIVE,Date.now()),
-      {headers:{'Cache-Control':'public, max-age=600','X-Content-Type-Options':'nosniff'}});
+    try {
+      return Response.json(await read(archiveDb(env,true),Date.now()),
+        {headers:{'Cache-Control':'public, max-age=600','X-Content-Type-Options':'nosniff'}});
+    } catch {
+      // Never publish an empty report for a failed read or consult the frozen source.
+      return Response.json({error:'Archive temporarily unavailable'},{status:503,
+        headers:{'Cache-Control':'no-store','Retry-After':'120','X-Content-Type-Options':'nosniff'}});
+    }
   }
 };

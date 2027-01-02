@@ -63,7 +63,7 @@ These estimates can include owner traffic. They cannot identify a prompt, a visi
 
 #### Recovering a missed browser close
 
-If a browser query fails during the final HTTP window, the HTTP cursor can still reach midnight. The existing clock revisits up to seven closed UTC dates, starting at 00:15 UTC. It checks one date at a time, spaces catch-up checks ten minutes apart and retries an unavailable date after an hour. A completed date needs no additional analytics queries or D1 writes. For a capped query the recovery pass can split each affected dataset into at most four disjoint intervals. It combines matching provider groups before calculating daily totals, privacy thresholds and timing percentiles. If any interval remains incomplete, the last usable browser reading stays in place.
+If a browser query fails during the final HTTP window, the HTTP cursor can still reach midnight. The existing clock revisits up to seven closed UTC dates, starting at 00:15 UTC. It checks one date at a time, spaces catch-up checks ten minutes apart and retries an unavailable date after an hour. A completed date needs no additional analytics queries or archive writes. For a capped query the recovery pass can split each affected dataset into at most four disjoint intervals. It combines matching provider groups before calculating daily totals, privacy thresholds and timing percentiles. If any interval remains incomplete, the last usable browser reading stays in place.
 
 After a deployment, compare the private browser's `until` with the HTTP cutoff on the last closed dates. The repair changes only `edge_days.packed` when the entire previous record still matches. The HTTP totals, signal cursors, public projection and comparison summary stay intact. Alarm storage keeps only seven dates and their next check times. No schema or binding changes are required.
 
@@ -73,15 +73,17 @@ On December 25, 2026 at 21:18 UTC, enabled Smart Tiered Cache and one zone cache
 
 ## Private resource history
 
+The D1 data here continue to describe the original Cloudflare reporting database. A day without a reporting D1 measurement stays unknown. Worker invocations can still be available independently. See [VPS operations](../reporting-vps/OPERATIONS.md) for local SQLite measurements.
+
 After 01:00 UTC the same clock archives one closed UTC date at a time. `edge_resource_days` retains D1 batches, read and write queries, rows read and rows written for the reporting database, plus invocations and outbound subrequests for the visitor Worker. These counts include maintenance and administration. Keep them separate from account quotas and page opens. This private table supplies three rounded ratios to the delayed Robot Watch feed. The optional `allowance` object uses tenths of a percent of the daily Free references for reporting D1 rows read (5 million), rows written (100,000) and visitor Worker invocations (100,000). A null reading stays unknown. Analytics can exceed the reference. Never interpret them as a bill, account-wide usage or work attributed to a particular caller. The allowance panel omits database IDs, raw counts and subrequest totals.
 
 ### Hourly activity and bandwidth
 
 `time-grid.mjs` checks the 24 UTC hours against the complete daily HTTP report and saves one versioned summary inside the existing `edge_trails.runs` JSON. The normal release delay still applies. No extra per-visit writes or new tables are needed. Keep the residual checks on HTTP counts, named requests and checks. A hidden cell stays blank. Daily response bytes include cached responses, and do not measure transfer from GitHub. The separate hourly check count starts with the first complete date under this collector, January 2, 2027 UTC.
 
-For recovery from an existing closed archive, call `await backfillTimeGrid(env.ARCHIVE, 'YYYY-MM-DD')` from a private maintenance session for one date at a time. Never expose a route for this function. It requires a sealed report and existing trails, validates the projection and updates just the missing grid if the inputs are unchanged. Recheck the date on “retry”. December 26–31, 2026 were recovered this way. Run `node --test tests/cloudflare-time-grid.test.mjs tests/cloudflare-allowance.test.mjs` from the repository root.
+For recovery from an existing closed archive, call `await backfillTimeGrid(archiveDb(env), 'YYYY-MM-DD')` from a private maintenance session for one date at a time. Never expose a route for this function. It requires a sealed report and existing trails, validates the projection and updates just the missing grid if the inputs are unchanged. Recheck the date on “retry”. December 26–31, 2026 were recovered this way. Run `node --test tests/cloudflare-time-grid.test.mjs tests/cloudflare-allowance.test.mjs` from the repository root.
 
-The collector considers the last seven closed dates. Backfill steps are ten minutes apart. Missing groups remain NULL and are retried after six hours within that window. A completely unavailable day has no row. A normal date costs one D1 row write. An incomplete date can receive one more write to fill its missing group. Completed observations never expire or get overwritten.
+The collector considers the last seven closed dates. Backfill steps are ten minutes apart. Missing groups remain NULL and are retried after six hours within that window. A completely unavailable day has no row. A complete measurement takes one archive row. An incomplete date can receive one more write to fill its missing group. Completed observations never expire or get overwritten.
 
 The SQL binding lists up to 64 distinct database IDs for the day in memory. Only a match to the SHA-256 digest of the reporting database’s lowercase UUID permits a query for database totals. No IDs are saved. If the reporting database changes, verify the replacement and update `reportsDigest` in `resource.mjs` and the synthetic digest fixture in the resource test.
 
@@ -95,9 +97,9 @@ For initial setup or rotation, generate a new dedicated key of 32 random bytes e
 
 [Read the charts and data notes](https://github.com/jsdyer/robotwatch#probe-watch). Collection uses passive Cloudflare analytics only. The HTTP archive works without browser events or JavaScript. It does not put a Worker on incoming CoolCode page requests.
 
-* Apply the idempotent `edge_port_days` statement in [schema.sql](schema.sql) to the existing ARCHIVE database before the content update. Use the existing zone analytics token, bindings and alarm. No visitor service or VPS upgrade is needed.
+* Apply the idempotent `edge_port_days` statement in [schema.sql](schema.sql) to the active archive database before the content update. Use the existing zone analytics token, bindings and alarm. No visitor service or VPS upgrade is needed.
 * From 2027-01-01 UTC, [probes.mjs](probes.mjs) reduces the existing HTTP groups to one of 20 path patterns per matching request. Keep its ordered rules and version in sync with the Robot Watch validator and chart. The input includes all response codes. An interrupted interval leaves a gap. Only completed five-minute intervals enter the totals. The open interval and private counts travel in the existing compressed `edge_days` checkpoint. The delayed feed draws only from the sealed and checked public projection in `edge_trails`. This adds no per-visit queries or writes.
-* [ports.mjs](ports.mjs) separately reads one closed UTC date per normal daily cycle, including a bounded catch-up and retries. It groups HTTP Host suffixes by minute on the apex and www, omitting 80 and 443. It rejects capped responses. Only numeric counts and suffix totals survive in one private D1 row per day. After five consecutive dates in a fixed block starting December 26, a single update saves a releasable summary. Only the last day has this field. Its public release follows the normal delay. Never infer a destination socket or sender from Host text.
+* [ports.mjs](ports.mjs) separately reads one closed UTC date per normal daily cycle, including a bounded catch-up and retries. It groups HTTP Host suffixes by minute on the apex and www, omitting 80 and 443. It rejects capped responses. Only numeric counts and suffix totals survive in one private archive row per day. After five consecutive dates in a fixed block starting December 26, a single update saves a releasable summary. Only the last day has this field. Its public release follows the normal delay. Never infer a destination socket or sender from Host text.
 * The delayed trails feed reads block summaries by date. If either optional series is absent or invalid, preserve the other studies and leave a gap. Never reclassify historical data under changed rules without marking the method change. The GitHub Robot Watch archive also includes separately recovered December dates. Leave those in place during refreshes.
 
 Check the alarm and the last few rows after upgrading. Empty windows are expected while a block is still in progress.
@@ -114,14 +116,48 @@ node --test tests/cloudflare-probes.test.mjs tests/cloudflare-ports.test.mjs
 
 ## Deployment and recovery
 
-The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include collector.mjs, history.mjs, inspection-hints.mjs, browser.mjs, sharing.mjs, sharing-paths.mjs, labels.mjs, signals.mjs, resource.mjs, worker-study.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, probes.mjs, ports.mjs, trails.mjs, time-grid.mjs, studies.mjs, behaviour.mjs, patterns.mjs, sequences.mjs, http-cases.mjs, salmon-reference.mjs and directory-reference.mjs in that folder, plus admin/http-case-model.mjs, metrics/referral-site.mjs and metrics/referral-suffixes.mjs at their original paths. Upload all the listed files as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
+The Worker is coolcode-edge-history. Use services/cloudflare-edge/worker.mjs as the entry module and include archive-db.mjs, collector.mjs, history.mjs, inspection-hints.mjs, browser.mjs, sharing.mjs, sharing-paths.mjs, labels.mjs, signals.mjs, resource.mjs, worker-study.mjs, inventory.mjs, airport-order.mjs, airport-listed.mjs, sweeps.mjs, probes.mjs, ports.mjs, trails.mjs, time-grid.mjs, studies.mjs, behaviour.mjs, patterns.mjs, sequences.mjs, http-cases.mjs, salmon-reference.mjs and directory-reference.mjs in that folder, plus admin/http-case-model.mjs, metrics/referral-site.mjs and metrics/referral-suffixes.mjs at their original paths. Upload all the listed files as ES modules with paths relative to the site repository root. Use compatibility date 2026-11-19. Keep existing secrets on any settings update. Use a content-only upload on subsequent code updates. Check the downloaded modules against the checkout.
 
 For a database created before the comparison was added, check `PRAGMA table_info(edge_days)` before deploying. Only if the `summary` column is missing, run `ALTER TABLE edge_days ADD COLUMN summary TEXT` once. The next main collection updates the open date and recovers available hourly boundaries. Existing rows stay intact. A row without a current summary is unavailable for comparisons and remains readable in the HTTP archive.
 
-1. Apply schema.sql to coolcode-reports before deploying. For an existing installation, apply the additive `CREATE TABLE IF NOT EXISTS edge_resource_days`, `edge_trails`, `edge_study_editions`, `edge_study_days` and `edge_study_sources` statements once. Bind that D1 database as ARCHIVE. The visitor Worker already reads the same D1 as DB. Its owner-only GET /admin/edge returns compressed HTTP records. Run its normal deployment and receipt checks after changing its source.
+1. The active archive holds the tables in [schema.sql](schema.sql). The edge collector and the Visitor Worker’s owner-only `GET /admin/edge` must use the same archive. For the handoff, preserve the original D1 binding `ARCHIVE` and follow the steps below. Use a verified copy of the existing data. Creating empty tables would lose the saved checkpoints.
 2. Set the analytics binding ANALYTICS_SQL and the plain-text variable ZONE to the Cloudflare zone ID for coolcode.ca. Set ZONE_ANALYTICS_TOKEN as a Worker secret with Analytics Read for that zone only. It is never sent to the browser. To rotate, replace this secret in Worker settings and verify a zone heartbeat before retiring the previous credential.
 3. On creation only, register ArchiveClock as a new SQLite Durable Object class with migration tag edge-clock-1. Bind CLOCK to that class on the same Worker. No cron slot is required. Enable the workers.dev URL, with previews off. GET https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers to arm the singleton timer. The scheduled Robot Watch importer also checks the timer. The public GET only returns the redacted projection.
-4. Inspect the latest heartbeat and cursor privately in D1. A healthy zone collection reports zone. A limited or no_secret result means the SQL fallback is in use. Check permissions for permission or http_403. Check the source query and bindings for fields or sql_failed. Never repair by clearing an existing day. Repeated alarms resume at the stored boundary.
+4. Retain the private inspection settings and all analytics bindings. The Cloudflare Analytics SQL and GraphQL queries stay on Cloudflare. The database switch changes where the collector stores results and where the six public feeds read them.
+
+### Move the HTTP archive to the reporting VPS
+
+This switch affects `coolcode-reports` only. Keep `coolcode-robotwatch`, `coolcode-provider-health` and `coolcode-beacons` in place. Use the same handoff window as the [reporting service](../reporting-vps/OPERATIONS.md). Never rerun the browser migration.
+
+| Plain-text `STORAGE_MODE` | Scheduled archive work | Public feeds |
+| --- | --- | --- |
+| Unset or `d1` | Existing D1 binding `ARCHIVE` | D1 |
+| `paused` | Re-arm the same alarm. All collection and stored cursors wait. | Read sealed D1 snapshots |
+| `vps` | Signed operations against `operations.sqlite` | Read sealed VPS snapshots |
+
+1. Stage the updated Worker modules with the current D1 binding. The owner sets **REPORTING_VPS** privately on **coolcode-edge-history** using the existing Visitor Reporting value, including the URL and key. The format is `https://intake.coolcode.ca/coolcode-intake/v1#<64 lowercase hex characters>`. Keep the value out of Git, shell history and support transcripts. The RobotWatch reader key cannot write this archive. Setting the secret alone leaves the old clock active.
+2. Set `STORAGE_MODE=paused` for the final copy. Let in-flight activity finish. Check that the D1 heartbeat and HTTP cursor stop moving over a full two-minute alarm interval. Retain the Durable Object namespace and its state. Coordinate the freeze of the other writers before verifying the final copy. Include all `edge_*` rows, both private sharing tables, the case evidence and partial checkpoints. Keep the pause short because upstream history has limited retention.
+3. Once the VPS has the verified `operations.sqlite` and its receipt, activate `STORAGE_MODE=vps` with the corresponding Visitor and RobotWatch readers. This sends signed operations to the existing reporting endpoint. A missing secret, an invalid mode or a failed VPS request cannot switch a VPS writer back to D1. The HTTP checkpoint and its dependent changes commit together. Large sharing backfills can span multiple requests, each preserving complete days and enforcing later cutoffs.
+4. Check the [public crawler feed](https://coolcode-edge-history.jeffdyer.workers.dev/public/crawlers), the delayed RobotWatch import and the private HTTP history. Compare two VPS readings about 130 seconds apart. Expect a moving heartbeat, an HTTP cutoff about eight to ten minutes behind UTC when caught up and no advance in the old D1 clock. Catch-up alarms can run 20 seconds apart. Preserve the frozen source for verification.
+5. During an outage the next alarm checks the last committed cursor again. Failed public reads return an uncached 503. Keep the prior published history and repair connectivity or restore the latest verified VPS backup. After the first VPS write, reverting to D1 or switching back to the staging mode would expose stale data. Reconcile any newer rows before a deliberate reversal.
+
+Run this read-only check as root on the VPS. It prints only aggregate times and clock state.
+
+```sh
+python3 -I - <<'PYTHON'
+import sqlite3
+db = sqlite3.connect('file:/var/lib/coolcode-reporting/operations.sqlite?mode=ro', uri=True)
+db.execute('PRAGMA query_only=ON')
+db.execute('PRAGMA trusted_schema=OFF')
+for sql in ("SELECT datetime(tick_ms/1000,'unixepoch'),result FROM edge_clock",
+            "SELECT day,datetime(until_ms/1000,'unixepoch'),limited FROM edge_days ORDER BY day DESC LIMIT 2"):
+    for row in db.execute(sql):
+        print(*row)
+db.close()
+PYTHON
+```
+
+A healthy zone collection reports `zone`. A `limited` or `no_secret` result means Cloudflare Analytics SQL supplied the fallback data. Check token permissions for `permission` or `http_403`. Check the source query and bindings for `fields` or `sql_failed`. Never clear an existing day to repair it. These additional queries work against the active archive.
 
 ```sql
 SELECT day,datetime(through_ms/1000,'unixepoch'),status FROM edge_signal_state ORDER BY day DESC LIMIT 5;
@@ -132,7 +168,7 @@ SELECT day,datetime(until_ms/1000,'unixepoch'),limited,length(packed),
 FROM edge_days ORDER BY day DESC LIMIT 5;
 ```
 
-Monitor database size against the plan limit. Before capacity is reached, export and verify older summaries privately and migrate to a larger store. No scheduled purge exists. Retain the release projection for the Robot Watch import horizon. Keep private data out of public repositories.
+Monitor VPS disk headroom, WAL growth and off-host backups of the operations database. No scheduled purge exists. Retain the release projection for the Robot Watch import horizon. Keep private data out of public repositories.
 
 ## Changes and checks
 
@@ -141,7 +177,7 @@ Run these commands at the site root. Regenerate after changing the catalogue, mi
 ```sh
 python3 services/cloudflare-edge/generate_inventory.py
 python3 services/cloudflare-edge/generate_inventory.py --check
-node --test tests/cloudflare-edge.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
+node --test tests/cloudflare-edge.test.mjs tests/cloudflare-edge-vps.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-resource.test.mjs tests/admin-edge.test.mjs
 node --test tests/cloudflare-search-crawl.test.mjs tests/search-crawl-model.test.mjs
 python3 scripts/check_integration.py
 python3 scripts/build.py
@@ -208,12 +244,12 @@ SELECT day, length(packed), finished FROM edge_study_sources ORDER BY day DESC L
 * The study uses the two site hosts and the same named crawlers as the field experiments. These are reported names. HTTP status totals include every method. Redirects cover 301, 302, 303, 307 and 308. Successful downloads are GET requests with status 200. Group them by path ending for HTML (including a trailing slash), JSON (including GeoJSON and JSONL), CSV (including TSV), XML (including RSS and Atom) and other. Transfer includes headers. Independent queries can differ due to sampling.
 * For Flight Weather, Gambling Regulator Watch and Lake Profiles the fixed directory references contain the December 25, 2026 airport, operator and fish stocking records. The directory paths use their public slugs. The reference marks the matching sitemap subset and assigns a position to each page. Validate every match by exact path. Store only position, reported family, UTC minute and count for successful requests. Estimated repeats subtract observed distinct records from weighted hits. Sampling can inflate this difference. Overlap is the distinct intersection with yesterday under the same name. A gap flag requires at least 100 distinct unlisted records and zero listed. There is no assumption about intent or the page that supplied a link.
 * Feed checks count GETs and HEADs at /latest/feed.xml, /news/feed.xml and /field-notes/feed.xml regardless of status. Multiple requests in the same minute count toward volume but give a single timing observation. Median gaps in minutes require ten active minutes. The hour bins include zeroes and withheld cells.
-* Suppress names and positive groups below ten and check remainders within partitions. A missing day, a withheld count and a measured zero have different meanings. Public handlers only read the public projection. The /public/behaviour endpoint waits a full day after UTC close. The 60-day feed is a transport window. Robot Watch keeps every validated release in Git via the existing six-hour job. There is no automatic deletion from D1. Monitor capacity and export private records before approaching storage limits.
+* Suppress names and positive groups below ten and check remainders within partitions. A missing day, a withheld count and a measured zero have different meanings. Public handlers only read the public projection. The /public/behaviour endpoint waits a full day after UTC close. The 60-day feed is a transport window. Robot Watch keeps every validated release in Git via the existing six-hour job. There is no automatic deletion from the archive. Monitor capacity and export private records before approaching storage limits.
 * The December 25 case is separate. The private evidence contains counts and ordinals across nine directories for two names, including the small groups. The reviewed public comparison uses the end minute of each group of at least ten first-seen records. It contains no visitor identifiers. Keep its exact digest in both behaviour.mjs and the Robot Watch comparison validator. The case also requires the delayed MirendilBot HTTP release. Never commit an early copy or use the private supporting evidence as the public payload.
 
 #### Refresh and release
 
-1. Apply the additive definitions from edge_behaviour_days through edge_pattern_cases at the end of schema.sql to the existing ARCHIVE database. Upload the existing Worker module graph plus behaviour.mjs, patterns.mjs, sequences.mjs and directory-reference.mjs, keeping the module paths and all five bindings, including the existing secret and ArchiveClock namespace. Do not add a zone route or a new timer.
+1. Apply the additive definitions from edge_behaviour_days through edge_pattern_cases at the end of schema.sql to the active archive database. Upload the existing Worker module graph plus behaviour.mjs, patterns.mjs, sequences.mjs and directory-reference.mjs, keeping the module paths and the current bindings, including the secrets and ArchiveClock namespace. Do not add a zone route or a new timer.
 2. In the hub run `node --test tests/cloudflare-behaviour.test.mjs tests/cloudflare-studies.test.mjs tests/cloudflare-edge.test.mjs` and the integration checks above. In Robot Watch run `python3 scripts/behaviour.py --check-only` and use its normal Pages workflow. Deploy both readers after the feed is reachable. To change the groups or add a tool, introduce a reference version with its own denominators in the collector, validator and readers. Preserve the current positions and earlier editions. Never regenerate a historical reference from today's sitemap.
 3. Check the baseline and the most recent checkpoint. A growing private row with a null public column means collection is still running. An empty public response is expected during the hold. A completed day with missing public data after the hold needs a check of the six-hour import. Recover old days beyond the feed window only from validated, delayed published columns.
 
@@ -273,7 +309,7 @@ Starting partway through December 27 UTC, the behaviour query groups by second. 
 
 Use contiguous coverage only. The previous sealed date can supply overnight context, including pending pair windows. Matches are computed when observations resume or windows close. Keep the first date partial and exclude earlier dates from these four rules’ monitored totals. Public matches may additionally name MJ12bot and AhrefsBot for these four checks only. Older rules retain their existing lists. Confirm all modules including `sequences.mjs` are present when deploying the collector.
 
-Treat gaps as missing evidence. Counts can be weighted. A match documents a pattern under a reported name. Neither an operator nor a cause can be inferred. The launch dates are partial. Where available, a one-time reduced supplement covers earlier disjoint checks and record totals from the initial investigations. It stays in D1. The detectors use no additional GraphQL queries and never send supplementary records to the public endpoint.
+Treat gaps as missing evidence. Counts can be weighted. A match documents a pattern under a reported name. Neither an operator nor a cause can be inferred. The launch dates are partial. Where available, a one-time reduced supplement covers earlier disjoint checks and record totals from the initial investigations. It stays in the private archive. The detectors use no additional GraphQL queries and never send supplementary records to the public endpoint.
 
 #### Comparing directories, tool demand, timing and internal checks
 
@@ -298,7 +334,7 @@ The collector evaluates the fifteen rules at each checkpoint. For example, a nam
 
 `firstSeen` and `lastSeen` give the exclusive coverage boundaries of the first and latest saved checks that qualified. These times describe the checks. They cannot establish when requests arrived or how long the crawler was active. On backfill the first available checkpoint may be the end of the day. An interrupted write retries from the latest available checkpoint, so a brief match between saved checks can be missed. The collector checks today and the preceding eight dates for changes and keeps every saved date indefinitely.
 
-Apply the additive `edge_pattern_private` statement from `schema.sql` to coolcode-reports before updating either Worker. Follow the [visitor service release checks](../cloudflare-visitor/README.md) to update the reader first. Use the existing content-only deployment procedure for coolcode-edge-history next. Confirm that an unauthenticated request to `/admin/patterns` is refused. After a clock tick compare the saved boundaries in D1. A first checkpoint with no processed interval can take an additional tick.
+Apply the additive `edge_pattern_private` statement from `schema.sql` to the active archive before updating either Worker. Follow the [visitor service release checks](../cloudflare-visitor/README.md) to update the reader first. Use the existing content-only deployment procedure for coolcode-edge-history next. Confirm that an unauthenticated request to `/admin/patterns` is refused. After a clock tick compare the saved boundaries in the active archive. A first checkpoint with no processed interval can take an additional tick.
 
 ```sql
 SELECT b.day, b.captured_ms = p.captured_ms AS current_capture,
@@ -311,7 +347,7 @@ ORDER BY b.day DESC LIMIT 7;
 
 #### Release checks
 
-1. Apply the additive edge_pattern_days and edge_pattern_cases statements in schema.sql to coolcode-reports. Preserve all existing tables. Deploy via the content-only procedure above and confirm the downloaded modules, bindings and active version. No new trigger, credential, VPS permission or zone route is needed.
+1. Apply the additive edge_pattern_days and edge_pattern_cases statements in schema.sql to the active archive. Preserve all existing tables. Deploy via the content-only procedure above and confirm the downloaded modules, bindings and active version. No new trigger, credential, VPS permission or zone route is needed.
 2. For a reviewed case, create a separate projection from private evidence. Use groups of at least ten, combine small timing batches and suppress small counts or use broad ranges. Store the compact reviewed JSON in edge_pattern_cases with its ID and final date. Pin the exact SHA-256 of that serialization in patterns.mjs, the visitor template and Robot Watch scripts/patterns.py. Add a case renderer, date gate, search entry, public link and Observatory link with tests. Never commit pre-release observations. A detector match alone cannot create an editorial case.
 3. Run `node --test tests/cloudflare-patterns.test.mjs tests/cloudflare-behaviour.test.mjs`, the hub integration tests and `python3 scripts/patterns.py --check-only` in Robot Watch. Verify empty, released and altered packets. Test the scheduled import before and after the hold using a temporary copy outside Git. Confirm newly released case links in the sitemap and the Observatory date filter. The existing Robot Watch job preserves eligible results in Git and rejects conflicting history.
 

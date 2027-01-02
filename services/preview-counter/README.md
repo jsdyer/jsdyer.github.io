@@ -12,7 +12,7 @@ The original SQL views combine historical aggregates with the screened fields on
 
 ## Publication and verification
 
-Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs tests/cloudflare-growth.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy the compatible visitor Worker first. Verify both the initial public_page_totals and counter_snapshot rows, then deploy `worker.mjs` as a content-only update to the existing counter before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-reports and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
+Run `node --test tests/preview-counter.test.mjs tests/count-check.test.mjs tests/cloudflare-growth.test.mjs`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the root. Deploy the compatible visitor Worker first. Verify both the initial public_page_totals and counter_snapshot rows, then deploy `worker.mjs` as a content-only update to the existing counter before deploying Pages. Keep its D1 binding `COUNTS` to coolcode-outage and compatibility date 2026-01-01. Keep workers.dev enabled, preview URLs and observability disabled. No secrets, triggers or custom domain routes are required. Verify the deployed module hash and bindings. Publishing Pages alone cannot update this Worker.
 
 Verify the response fields, CORS and cache headers with `curl -i https://coolcode-preview-counter.jeffdyer.workers.dev/total`. Check the two saved rows first. The scheduled job writes public_page_totals on the existing quarter-hour clock. A cold start reads the original counts and legacy screened rows once. Thereafter the running prefix covers closed days. Each update reads from the previous UTC split forward, including missed days. The split advances on the first tick at least five minutes after midnight. Repeated or out-of-order ticks cannot double-count or regress the snapshot. Public opens keep their separate review timestamp and last successful value under budget pressure. The public Worker only reads, including on a cache miss.
 
@@ -77,7 +77,7 @@ before opting it in. Keep the two isolated tools independent.
 
 The original all-time sum includes every accepted `pageview` row, including eligible
 unlisted tools and historical IDs. It has no catalogue filter. To reproduce
-the breakdown privately, run this read-only query on the reports database.
+the breakdown privately, run this read-only query on the VPS in `reports.sqlite`.
 
 ```sql
 SELECT type, tool, MIN(day) AS first_day, MAX(day) AS last_day, SUM(total) AS events

@@ -54,6 +54,7 @@ export function receiver(store,keys,review){
     check(data?.v===1);
     if(data.op==='probe')return store.probe(role,data.id);
     if(role==='robot'){
+      if(data.op==='edge-summary')return store.edgeSummary(data.day);
       check(data.op==='robot',403);
       return store.batch(data.items,true);
     }
@@ -70,6 +71,7 @@ export function receiver(store,keys,review){
       check(['start','finish'].includes(data.phase));
       return review(data.phase);
     }
+    if(data.op==='operations')return store.operationsBatch(data.items);
     if(data.op==='batch')return store.batch(data.items);
     const batch=data.op==='events';
     check(batch||data.op==='event');

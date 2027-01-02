@@ -189,7 +189,9 @@ def check_admin_traffic(browser, url):
         assert not page.locator("#cloudflare-results meter").count()
         assert "10" in page.get_by_role("table", name="Visitor API", exact=True).inner_text()
         page.get_by_role("button", name="Refresh Cloudflare usage").click()
-        page.get_by_role("table", name="D1 reporting database").wait_for()
+        page.get_by_role("table", name="Selected D1 database", exact=True).wait_for()
+        expect(page.locator("#cloudflare-results")).not_to_contain_text("coolcode-outage")
+        expect(page.locator("#cloudflare-results")).to_contain_text("of all writes to the selected D1 database")
         daily = page.locator("#cloudflare-results section").first
         expect(daily).to_contain_text("All Workers and D1 databases in this account")
         expect(daily).to_contain_text("≈17,003 of 100,000")

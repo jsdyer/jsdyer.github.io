@@ -10,6 +10,7 @@ test('distinguishes collector handoff from a query failure in existing and updat
   const detail = usageFailure(503, {code:'analytics_unavailable', issues:{worker:'query_retryable', database:'database_id_missing'}});
   assert.match(detail, /Try refreshing/);
   assert.match(detail, /REPORTS_DATABASE_ID/);
+  assert.doesNotMatch(detail, /coolcode-reports|coolcode-outage/);
 });
 
 test('only displays recognized diagnostics', () => {

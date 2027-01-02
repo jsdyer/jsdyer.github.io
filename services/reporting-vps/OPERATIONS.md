@@ -2,11 +2,44 @@
 
 Run these commands as root on the VPS. The healthy data path is browser → Cloudflare reverse proxy → Apache → local encrypted inbox → reporting SQLite. The counter reads a reviewed snapshot. Admin, the homepage poll, some tool lookups, scheduled work and older clients still depend on Workers.
 
+## Retiring coolcode-reports
+
+Follow the [database retirement runbook](../../docs/retire-reporting-d1.md) for staging and activation. Installing the receiver alone leaves the Workers on their configured storage. Keep intake live, preserve the current keys and leave the old mirror disabled. Do not repeat `cutover.py finish`.
+
+1. Stage the independent emergency store. Confirm which queue is active and reconcile old admissions. With the updated CLI, `python3 -I /opt/coolcode-reporting/outbox_status.py --legacy` checks `coolcode-reports` before retirement. The default command checks `coolcode-outage`. Neither command moves queued work.
+2. Pause Visitor and [Edge](../cloudflare-edge/README.md#move-the-http-archive-to-the-reporting-vps) application writes before the final copy. Direct reporting and emergency acceptance continue. A paused Visitor skips scheduled queue drains and snapshot refreshes. Expect temporary 503s on Admin, voting and most application routes.
+3. Verify the imported `operations.sqlite` and its `operations.sqlite.checked.json` receipt before activating `vps`. Keep both alongside `reports.sqlite` and `inbox.sqlite` under `/var/lib/coolcode-reporting`. A missing file or invalid receipt prevents the operations store from opening. Do not create an empty replacement.
+4. After activation, check a signed application read, the advancing HTTP archive, RobotWatch collection, the owner dashboard and a full quarter-hour retry cycle. Keep the frozen original private. The upgraded backup includes the operations file and receipt when installed. Verify both in the private snapshot before copying it off-host.
+
+Visitor and Edge use the signed `operations` request for application records and HTTP history. RobotWatch uses `edge-summary` for completed HTTP days. Its own archive, provider health and beacons retain their separate D1 databases. Visitor uses `OUTAGE` on `coolcode-outage` only for encrypted retries, daily admissions and two counter snapshots. Preview reads those snapshots with `COUNTS`.
+
+### Check the imported database
+
+Once the verified import is in place, this optional check reads the local file in read-only mode. Run it outside the busiest period. The ordinary reports and inbox check alone cannot verify the operations import.
+
+```bash
+python3 -I - <<'PYTHON'
+from pathlib import Path
+import json, sqlite3
+path = Path('/var/lib/coolcode-reporting/operations.sqlite')
+marker = json.loads(Path(str(path) + '.checked.json').read_text())
+if marker.get('version') != 1 or marker.get('verified') is not True:
+    raise SystemExit('Missing import verification')
+db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+try:
+    db.execute('PRAGMA trusted_schema=OFF')
+    print('Operations quick check', db.execute('PRAGMA quick_check').fetchone()[0])
+    print('Latest HTTP day', db.execute('SELECT max(day) FROM edge_days').fetchone()[0])
+finally:
+    db.close()
+PYTHON
+```
+
 ## Homepage poll
 
 The public homepage and V1 request `GET https://intake.coolcode.ca/poll`. Once every five minutes at most, a visitor request triggers a single shared refresh of the public tallies and homepage settings from `https://api.coolcode.ca/poll`. The VPS keeps the response in memory. A restart clears the cache. With sustained traffic and a healthy service that means up to 288 refresh calls per day for one running process. Quiet periods make no calls. The relay forwards no cookies, ballot keys, query strings or visitor headers. Poll refreshes run outside the reporting queue.
 
-A failed refresh can serve the previous snapshot for up to 30 minutes from capture, with its age displayed. Without a usable snapshot the browser falls back to the Worker. Explicit refresh, ballot lookup, edits, withdrawals and admin actions always use the Worker. These extra requests and visitors with older client code are outside the cache estimate. Polls and settings still live in D1.
+A failed refresh can serve the previous snapshot for up to 30 minutes from capture, with its age displayed. Without a usable snapshot the browser falls back to the Worker. Explicit refresh, ballot lookup, edits, withdrawals and admin actions always use the Worker. These extra requests and visitors with older client code are outside the cache estimate. After the switch polls and settings live in `operations.sqlite`. This shared VPS dependency means a Worker poll retry can also fail during a host outage.
 
 Run `python3 -I /opt/coolcode-reporting/check_direct.py` after the upgrade to check the public snapshot age and the existing intake and counter. No ballot is cast and no pageview is recorded.
 
@@ -63,7 +96,7 @@ du -sh /var/lib/coolcode-reporting /var/backups/coolcode-reporting
 
 Expect `live`, a fresh heartbeat, no receiver or review error and a queue that returns to zero. A duplicate counts an attempted redelivery that SQLite already knows about. Applied receipts include actions and other events. Only pageviews increment the raw view total. Check again after a minute if pending rises. A restart can leave the review timestamp empty until the next quarter hour. Keep logs private.
 
-The default is today's UTC total and the last 15 complete minutes. `--day` changes the daily totals. The rolling window always ends at the current minute. `--check` adds SQLite quick checks and reconciles raw pageviews against the baseline plus changes. Run it occasionally, especially after a restart. A large read can hold a WAL snapshot open and delay reclamation. Keep both WAL files intact.
+The default is today's UTC total and the last 15 complete minutes. `--day` changes the daily totals. The rolling window always ends at the current minute. `--check` adds SQLite quick checks and reconciles raw pageviews against the baseline plus changes. Run it occasionally, especially after a restart. A large read can hold a WAL snapshot open and delay reclamation. Keep all SQLite WAL files intact.
 
 ### Daily SQLite activity
 
@@ -93,7 +126,7 @@ One event gets one random receipt ID. A fresh browser tries the VPS twice. On ne
 
 The Visitor Worker retries on its existing 15-minute schedule. With the original receiver it processes up to 16 records per run. With the upgraded receiver it can send four batches of 16. Confirmed IDs are removed from D1 after durable local acceptance or definitive rate limiting. A lost acknowledgement can leave the same event in both queues. The persistent receipt prevents double counting. Keep the Visitor and inbox keys intact. Never restart the old mirror to clear this queue.
 
-Check the remote queue **on demand** with the existing mirror D1 Read credential. This uses one or two aggregate queries. Avoid putting the remote command under watch.
+Check the remote queue **on demand** with the installed D1 Read credential. Verify access to `coolcode-outage` after activation. If the VPS itself is offline, the local command must wait until it is reachable. This uses one or two aggregate queries. Avoid putting the remote command under watch.
 
 ```bash
 python3 -I /opt/coolcode-reporting/outbox_status.py

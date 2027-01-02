@@ -10,7 +10,7 @@ const checks = [
   }},
   {id: 'sitemap', name: 'Search sitemap', url: site + '/sitemap.xml', valid: body =>
     body.includes('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') && body.includes('<loc>https://coolcode.ca/sitemap-pages.xml</loc>')},
-  {id: 'health', name: 'Visitor API and D1', url: SERVICE + '/health', valid: body => JSON.parse(body)?.ok === true},
+  {id: 'health', name: 'Visitor API health', url: SERVICE + '/health', valid: body => JSON.parse(body)?.ok === true},
 ];
 
 // These examples are public constants. The scheduled runner sends no user input.

@@ -125,7 +125,11 @@ numeric ownership for the new host. Run from the matching `reporting-vps` direct
     fi
   done
   install -d -m 0700 -o "$account" -g "$account" "$data"
-  for file in inbox.sqlite reports.sqlite ready.sqlite.checked.json reach.sha256; do
+  files=(inbox.sqlite reports.sqlite ready.sqlite.checked.json reach.sha256)
+  if test -f "$snapshot/operations.sqlite" || test -f "$snapshot/operations.sqlite.checked.json"; then
+    files+=(operations.sqlite operations.sqlite.checked.json)
+  fi
+  for file in "${files[@]}"; do
     if test "$file" = reach.sha256 && test ! -f "$snapshot/$file"; then continue; fi
     install -m 0600 -o "$account" -g "$account" "$snapshot/$file" "$data/$file"
   done
@@ -134,6 +138,8 @@ numeric ownership for the new host. Run from the matching `reporting-vps` direct
   python3 -I /opt/coolcode-reporting/cutover.py status
 )
 ```
+
+After the operations switch a complete restore requires both `operations.sqlite` and `operations.sqlite.checked.json`. Check for both files in the verified archive before running this block. A pre-switch archive alone cannot restore polls, Admin or edge history.
 
 Public probes must resolve to the intended VPS. Verify routing separately
 when moving DNS. Keep the old host and backup until fresh traffic and counts

@@ -230,7 +230,7 @@
 </details></details></section>
 <section id="services"><details id="service-panel"><summary>Service status <small>Run a browser check, compare regions or inspect hourly samples</small></summary>
 <h3>From this browser</h3>
-<p>Elapsed time includes the network request and reading the response. The visitor API checks that D1 can query the expected tables.</p>
+<p>Elapsed time includes the network request and reading the response. The Visitor API normally checks access to its storage tables. During a migration pause it can report availability without checking storage.</p>
 <button type="button" id="run-service-checks">Check again</button><p id="service-message" role="status"></p><div id="service-results"></div>
 <h3>Hourly checks</h3><p>GitHub Actions checks site infrastructure, Explore pages and selected lookups while Admin is closed. A page check reads the published HTML. It cannot confirm every interaction or the freshness of a saved dataset.</p>
 <div id="scheduled-checks"></div>
@@ -701,7 +701,7 @@
 <h2>Infrastructure and history</h2>
 <section id="cloudflare"><details id="cloudflare-panel"><summary>Cloudflare usage <small>Daily Workers and D1 limits for the account and CoolCode’s last 24 hours</small></summary>
 <div id="cloudflare-budget"></div>
-<p>One Worker request can write several database rows, for example a daily count and a minute count. All sites in this account share separate daily allowances for <a href="https://developers.cloudflare.com/workers/platform/limits/#daily-requests">Worker requests</a> and <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 rows</a>.</p>
+<p>For SQLite activity, see the <a href="#vps">VPS overview</a>. All sites in this account share separate daily allowances for <a href="https://developers.cloudflare.com/workers/platform/limits/#daily-requests">Worker requests</a> and <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 rows</a>.</p>
 <p>We estimate requests by counting how often Workers run. Check <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Requests Today in the Workers dashboard</a> for Cloudflare’s quota reading. For site files and bandwidth, see <a href="#edge-requests">HTTP requests</a>. For browser visits, use <a href="#statistics">Stats &amp; reports</a> or <a href="#data-drawer">Data Drawer</a>.</p>
 <button id="refresh-cloudflare" type="button">Refresh Cloudflare usage</button>
 <p role="status" id="cloudflare-message"></p><div id="cloudflare-results"></div>

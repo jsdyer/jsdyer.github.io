@@ -1707,7 +1707,7 @@ async function inspectionDrill(db) {
   return result;
 }
 
-async function outcomeReport(db,url,now) {
+async function outcomeReport(db,url,now,archive=db) {
   const days=Number(url.searchParams.get('days') ?? 7);
   if (![1,7,30].includes(days)) return errorResponse(400,'Choose 1, 7 or 30 days.');
   const query=db.prepare(`WITH recent AS (
@@ -1727,13 +1727,18 @@ async function outcomeReport(db,url,now) {
   const result=await db.batch([...outcomeMaintenance(db,now),db.prepare(testSchema),db.prepare(recordingSchema),
     db.prepare(`SELECT day,stage,failures,last_at FROM recording_health
       WHERE day BETWEEN ? AND ? AND failures>0 ORDER BY last_at DESC,stage`).bind(outcomeStart(now,days),dayOf(now)),
-    db.prepare("SELECT MAX(last_at) last_at FROM recording_health WHERE stage='Archive heartbeat' AND day>=?")
-      .bind(outcomeStart(now,30)),query,
+    query,
     db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC'),totals]);
-  const [recording,heartbeat,failures,tests,daily]=result.slice(-5).map(x=>x.results);
+  const [recording,failures,tests,daily]=result.slice(-4).map(x=>x.results);
+  // Lookup failures belong to D1, but only the active archive writes its heartbeat.
+  // A failed read must not suppress the lookup report or revive a pre-cutover date.
+  const health=await archive.prepare("SELECT MAX(last_at) last_at FROM recording_health WHERE stage='Archive heartbeat' AND day>=?")
+    .bind(outcomeStart(now,30)).first().catch(()=>null);
+  const heartbeat={archive_at:health?.last_at??null,archive_source:archive===db?'d1':'vps',
+    archive_unavailable:!health};
   const partial=daily.length>6000;
   return {body:{generated_at:now.toISOString(),days,tests,rows:failures.slice(0,250),truncated:failures.length>250,
-    recording,archive_at:heartbeat[0].last_at,daily:partial?[]:daily,daily_truncated:partial}};
+    recording,...heartbeat,daily:partial?[]:daily,daily_truncated:partial}};
 }
 
 const edgeLaunchDay='2026-12-25';
@@ -1983,7 +1988,10 @@ async function handle(request,env,ctx) {
   }
   if (path === '/health' && request.method === 'GET') {
     // Compile against the expected tables without reading any visitor records.
-    await db.prepare('SELECT counts.day, limits.bucket, reports.id, salts.day FROM counts, limits, reports, salts LIMIT 0').all();
+    if(env.STORAGE_MODE==='vps'){
+      await db.prepare('SELECT limits.bucket, reports.id, salts.day FROM limits, reports, salts LIMIT 0').all();
+      await reportingDb(env).prepare('SELECT counts.day FROM counts LIMIT 0').all();
+    }else if(env.STORAGE_MODE!=='paused')await db.prepare('SELECT counts.day, limits.bucket, reports.id, salts.day FROM counts, limits, reports, salts LIMIT 0').all();
     return {body: {ok: true}};
   }
   const savedPath=path==='/admin/session'||path.startsWith('/admin/saved/');
@@ -2033,7 +2041,7 @@ async function handle(request,env,ctx) {
       const result=await inspectionDrill(db);
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
-    if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date(),reportingDb(env));
     if (path==='/admin/tool-activity'&&request.method==='GET') return toolActivityReport(db,url,new Date());
     if (path==='/admin/old-web'&&request.method==='GET') return oldWebReport(db,url,new Date());
     if (path==='/admin/sharing'&&request.method==='GET') return sharingHistory(db,url);
@@ -2194,6 +2202,8 @@ async function storeEvent(request,env,ctx,input,isReport,eventTime=undefined){
 
 export default {
   async scheduled(event,env) {
+    env=storageContext(env);
+    if(env.STORAGE_MODE==='paused')return;
     const db=reportingDb(env),now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
     if(env.REPORTING_VPS && event?.cron)return vpsScheduled(env,db,now,minute);
     if(!event?.cron)return archiveTraffic(db,minute);
@@ -2228,6 +2238,7 @@ export default {
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
+    try{env=storageContext(env);}catch{return new Response(null,{status:503});}
     const started=Date.now();
     let status=500;
     try{
@@ -2244,6 +2255,9 @@ async function serveVisitor(request,env,ctx) {
     // A public hint for attribution only. It never affects access, quota or logging eligibility.
     const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
+    if(env.STORAGE_MODE==='paused'&&request.method!=='OPTIONS'&&
+       !['/health','/event','/event-backup','/registry','/registry/pages','/public/bot-claims','/public/open-reviews','/public/distributed-cases'].includes(lookupPath))
+      return new Response(null,{status:503,headers:{'Cache-Control':'no-store','Retry-After':'60','Access-Control-Allow-Origin':ORIGIN}});
     if (lookupPath.startsWith('/exports/charityflows/')) return charityExport(request,env);
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
@@ -2286,7 +2300,7 @@ async function serveVisitor(request,env,ctx) {
     if(ctx?.waitUntil && route==='/event' && code>=500 && request.method==='POST' &&
         request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1')
       ctx.waitUntil(recordingFailure(env.DB,'Event storage',new Date()));
-    if(ctx?.waitUntil && env.TOOL_REACH_KEY && code>=400 && request.method!=='OPTIONS' &&
+    if(ctx?.waitUntil && env.STORAGE_MODE!=='paused' && env.TOOL_REACH_KEY && code>=400 && request.method!=='OPTIONS' &&
        request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1' &&
        !route.startsWith('/admin') && !monitoredRoutes.has(route)) {
       const kind=unusualRequest(route,code);

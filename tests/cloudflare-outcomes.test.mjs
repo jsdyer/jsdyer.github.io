@@ -230,3 +230,20 @@ test('recording failures have independent windows and heartbeat without changing
   assert.deepEqual(weekly.rows,[]);
   assert.deepEqual(weekly.daily,[]);
 });
+
+test('VPS archive heartbeat supersedes frozen D1 without hiding local lookup failures during outages',async t=>{
+  const {db,sql}=storage(t),vps=storage(t),now=new Date('2027-01-02T12:00:00Z');
+  const read=async archive=>(await outcomeReport(db,url('/admin/errors'),now,archive)).body;
+  await read(db);
+  sql.exec("INSERT INTO recording_health VALUES('2027-01-01','Archive heartbeat',0,'2027-01-01T09:00:00.000Z'),('2027-01-02','Lookup logging',3,'2027-01-02T11:30:00.000Z')");
+  const offline=await read(vps.db);
+  assert.equal(offline.archive_at,null);
+  assert.equal(offline.archive_unavailable,true);
+  assert.equal(offline.recording[0].failures,3);
+  vps.sql.exec("CREATE TABLE recording_health(day TEXT,stage TEXT,failures INTEGER,last_at TEXT); INSERT INTO recording_health VALUES('2027-01-02','Archive heartbeat',0,'2027-01-02T11:52:00.000Z')");
+  const fresh=await read(vps.db);
+  assert.equal(fresh.archive_source,'vps');
+  assert.equal(fresh.archive_at,'2027-01-02T11:52:00.000Z');
+  assert.equal(fresh.archive_unavailable,false);
+  assert.equal((await read(db)).archive_at,'2027-01-01T09:00:00.000Z');
+});

@@ -16,7 +16,7 @@ function value(input) {
   throw new TypeError('Unsupported SQLite parameter');
 }
 
-export function d1(database) {
+export function d1(database, metadata=false) {
   const statements = new WeakMap();
   function execute(statement, mode, option) {
     const bound = statements.get(statement);
@@ -41,6 +41,12 @@ export function d1(database) {
       // Drain RETURNING too. The Worker uses the result of conditional
       // inserts and updates to decide which other work is eligible.
       const results = sql.all(...bound.args).map(row => ({...row}));
+      if (metadata) {
+        // changes() is sticky after reads and DDL. Only expose it for DML.
+        const changes = /^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(bound.query)
+          ? database.prepare('SELECT changes() n').get().n : 0;
+        return {success: true, results, meta:{changes}};
+      }
       return {success: true, results};
     } finally {
       sql.close?.();

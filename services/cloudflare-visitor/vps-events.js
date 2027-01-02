@@ -107,10 +107,10 @@ async function queueVpsEvent(env,plan) {
   const sealed=await crypto.subtle.encrypt(vpsEnvelope(iv,created,plan.id),await vpsOutboxKey(env),
     encoder.encode(JSON.stringify(plan)));
   const day=new Date(created).toISOString().slice(0,10),ticket=crypto.randomUUID();
-  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),env.DB.prepare(outageBudgetSchema),
-    env.DB.prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
+  const writes=await outageDb(env).batch([outageDb(env).prepare(vpsOutboxSchema),outageDb(env).prepare(outageBudgetSchema),
+    outageDb(env).prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
       admissions=admissions+1,ticket=excluded.ticket WHERE admissions<?`).bind(day,ticket,outageAdmissions),
-    env.DB.prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
+    outageDb(env).prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
       WHERE day=? AND ticket=? RETURNING 1 AS saved`).bind(created,plan.id,iv.buffer,sealed,day,ticket)]);
   if(writes[3]?.results?.[0]?.saved!==1)throw Error('Reporting queue unavailable');
 }
@@ -146,7 +146,7 @@ async function drainVps(env,batched=false) {
 async function drainVpsPage(env,batched) {
   let rows;
   try{
-    rows=(await env.DB.prepare(
+    rows=(await outageDb(env).prepare(
       'SELECT created,id,iv,sealed FROM vps_event_outbox ORDER BY created,id LIMIT 16').all()).results;
   }catch(e){
     if(/no such table: (?:main\.)?vps_event_outbox\b/i.test(String(e)))return true;
@@ -182,7 +182,7 @@ async function drainVpsPage(env,batched) {
       }catch{break;}
     }
   }
-  if(confirmed.length)await env.DB.batch(confirmed.map(row=>
-    env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
-  return confirmed.length===rows.length && !await env.DB.prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
+  if(confirmed.length)await outageDb(env).batch(confirmed.map(row=>
+    outageDb(env).prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
+  return confirmed.length===rows.length && !await outageDb(env).prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
 }

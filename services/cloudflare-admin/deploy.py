@@ -36,7 +36,7 @@ def main():
     account = input('Cloudflare account ID: ').strip()
     if not re.fullmatch('[a-fA-F0-9]{32}', account):
         raise ValueError('Expected a 32-character Cloudflare account ID.')
-    database = str(UUID(input('UUID of the coolcode-reports D1 database: ').strip()))
+    database = str(UUID(input('D1 database UUID to monitor (coolcode-outage after migration): ').strip()))
     token = getpass('Cloudflare token with Workers Scripts Write on this account: ').strip()
     if not token:
         raise ValueError('A Cloudflare deployment token is required.')

@@ -228,7 +228,7 @@ function efficiencyPanel({rates,peak,writePeak}) {
   if (writePeak) {
     const paragraph = el('p');
     paragraph.append(el('strong','Most rows written in a full hour · '+writePeak.label),
-      ' '+value(writePeak.rowsWritten)+' rows ('+shareText(writePeak.share)+' of all writes to the reporting database). '+
+      ' '+value(writePeak.rowsWritten)+' rows ('+shareText(writePeak.share)+' of all writes to the selected D1 database). '+
       'The other 23 hours accounted for '+value(writePeak.remaining)+(writePeak.remaining===1?' row.':' rows.'));
     box.append(paragraph);
   }

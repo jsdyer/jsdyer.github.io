@@ -27,7 +27,7 @@ async function vpsCall(env,payload,timeout=0) {
 async function vpsOverview(env){
   async function outbox(){
     try{
-      const row=await env.DB.prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
+      const row=await outageDb(env).prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
       if(Number.isSafeInteger(row?.pending)&&row.pending>=0&&
         (!row.pending||Number.isSafeInteger(row.oldest)))return {pending:row.pending,oldest:row.oldest};
     }catch(e){
@@ -94,11 +94,11 @@ async function publishVpsTotals(env,db){
     const row=rows[i].results[0];
     if(!row)continue;
     const names=fields.split(',');
-    writes.push(env.DB.prepare('INSERT INTO '+table+'('+fields+') VALUES('+names.map(()=>'?').join(',')+
+    writes.push(outageDb(env).prepare('INSERT INTO '+table+'('+fields+') VALUES('+names.map(()=>'?').join(',')+
       ') ON CONFLICT(id) DO UPDATE SET '+names.slice(1).map(k=>k+'=excluded.'+k).join(',')+
       ' WHERE excluded.'+stamp+'>'+table+'.'+stamp).bind(...names.map(k=>row[k])));
   }
-  if(writes.length)await env.DB.batch(writes);
+  if(writes.length)await outageDb(env).batch(writes);
 }
 
 // These edge-owned lists are small and contain no raw visitor addresses.

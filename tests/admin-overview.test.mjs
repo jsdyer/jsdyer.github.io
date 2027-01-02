@@ -95,3 +95,11 @@ test('statistics failures and missed schedules surface even with no failed looku
   assert.equal(describe('worker',worker).label,'Check statistics');
   assert.match(describe('worker',worker).warning,/2 failed statistics operations/);
 });
+
+test('an unreachable archive is not reported as a missed schedule',()=>{
+  const data={generated_at:at,days:7,rows:[],recording:[],archive_at:null,archive_source:'vps',archive_unavailable:true};
+  const status=describe('worker',data);
+  assert.equal(status.level,'review');
+  assert.match(status.warning,/VPS archive status unavailable/);
+  assert.doesNotMatch(status.warning,/schedule/);
+});

@@ -29,7 +29,12 @@ def verify(directory):
     marker = json.loads((directory / cutover.MARKER).read_bytes())
     ensure(marker['version'] == 1 and marker['verified'] is True, 'Invalid seed marker.')
     fingerprint = sha256(bytes.fromhex((CONFIG / 'inbox').read_text().strip())).hexdigest()
-    for filename in ('inbox.sqlite', 'reports.sqlite'):
+    operations = (directory / 'operations.sqlite').exists()
+    ensure(operations == (directory / 'operations.sqlite.checked.json').exists(), 'Partial operations backup.')
+    if operations:
+        imported = json.loads((directory / 'operations.sqlite.checked.json').read_bytes())
+        ensure(imported['verified'] is True and imported['version'] == 1, 'Operations import marker invalid.')
+    for filename in ['inbox.sqlite', 'reports.sqlite'] + (['operations.sqlite'] if operations else []):
         uri = (directory / filename).as_uri() + '?mode=ro&immutable=1'
         with closing(sqlite3.connect(uri, uri=True)) as db:
             db.execute('PRAGMA trusted_schema=OFF')
@@ -39,6 +44,8 @@ def verify(directory):
                        'Inbox backup does not match these credentials or is not live.')
                 ensure(not db.execute('SELECT 1 FROM inbox WHERE payload IS NOT NULL LIMIT 1').fetchone(),
                        'Backup contains unapplied deliveries.')
+            elif filename == 'operations.sqlite':
+                db.execute('SELECT 1 FROM edge_days, reports, limits, salts, crawler_lists LIMIT 0')
             else:
                 ensure(db.execute('SELECT count(*) FROM _cc_base').fetchone() == (1,), 'Missing baseline.')
     reach = CONFIG / 'runtime' / 'reach'
@@ -55,11 +62,12 @@ def archive(source):
         ensure(os.fstat(fd).st_uid == uid, 'Unexpected snapshot owner.')
         with cutover.locked_archive(create=True):
             dest = Path(tempfile.mkdtemp(prefix='upgrade-', dir=ARCHIVE))
-            for filename in ('complete', 'inbox.sqlite', 'reports.sqlite', cutover.MARKER, 'reach.sha256'):
+            for filename in ('complete', 'inbox.sqlite', 'reports.sqlite', cutover.MARKER, 'reach.sha256',
+                             'operations.sqlite', 'operations.sqlite.checked.json'):
                 try:
                     item = os.open(filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
                 except FileNotFoundError:
-                    if filename == 'reach.sha256':
+                    if filename == 'reach.sha256' or (filename.startswith('operations.') and not (DATA / 'operations.sqlite.checked.json').exists()):
                         continue
                     raise
                 with os.fdopen(item, 'rb') as src:

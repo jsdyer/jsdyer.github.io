@@ -40,8 +40,8 @@ function guard(robot) {
     return C.SQLITE_OK;
   };
 }
-async function execute(db,items,robot=false) {
-  const binding=d1(db);
+async function execute(db,items,robot=false,metadata=false) {
+  const binding=d1(db,metadata);
   db.setAuthorizer(guard(robot));
   try {return await binding.batch(items.map(([sql,args])=>binding.prepare(sql).bind(...args)));}
   finally {db.setAuthorizer(null);}
@@ -287,6 +287,38 @@ export class Store {
     }finally{this.publish();}
   }
   ready(){return this.state().phase==='live'&&!this.error&&!this.pending();}
+  operationsDb(){
+    if(!this.ready())throw Object.assign(Error('Catching up'),{status:503});
+    if(this.operations)return this.operations;
+    const path=this.dir+'/operations.sqlite';
+    const unavailable=()=>Object.assign(Error('Operations import missing or invalid'),{status:503});
+    if(!existsSync(path)||!existsSync(path+'.checked.json'))throw unavailable();
+    const marker=JSON.parse(readFileSync(path+'.checked.json','utf8'));
+    if(marker.version!==1||marker.verified!==true||!/^[0-9a-f]{64}$/.test(marker.source))throw unavailable();
+    // Open only after the verified import has been published. Never create
+    // an empty parallel database if the operations volume goes missing.
+    const db=new DatabaseSync('file:'+path+'?mode=rw',{enableDoubleQuotedStringLiterals:false});
+    try{
+      db.exec('PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=2500');
+      db.prepare('SELECT 1 FROM edge_days, reports, limits, salts, crawler_lists LIMIT 0').all();
+      db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA cache_size=-16384');
+    }catch(e){db.close();throw e;}
+    this.operations=db;
+    return db;
+  }
+  async operationsBatch(items){
+    validItems(items);
+    return {results:await execute(this.operationsDb(),items,false,true)};
+  }
+  edgeSummary(day){
+    // Collector access stays limited to complete edge editions. No caller SQL.
+    requireValid(typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day));
+    const stamp=Date.parse(day+'T00:00:00Z');
+    requireValid(Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===day&&stamp+86400000<=Date.now());
+    return {result:this.operationsDb().prepare(
+      'SELECT packed,published FROM edge_days WHERE day=? AND until_ms=? AND limited=0'
+    ).get(day,stamp+86400000)??null};
+  }
   async batch(items,robot=false){
     if(!this.ready())throw Object.assign(Error('Catching up'),{status:503});
     validItems(items,robot);
@@ -299,10 +331,14 @@ export class Store {
     mkdirSync(dir,{mode:0o700});
     for(const [file,db] of [['inbox',this.inbox],['reports',this.db]])
       db.prepare('VACUUM INTO ?').run(dir+'/'+file+'.sqlite');
+    if(existsSync(this.dir+'/operations.sqlite.checked.json')||existsSync(this.dir+'/operations.sqlite')){
+      this.operationsDb().prepare('VACUUM INTO ?').run(dir+'/operations.sqlite');
+      copyFileSync(this.dir+'/operations.sqlite.checked.json',dir+'/operations.sqlite.checked.json');
+    }
     copyFileSync(this.dir+'/ready.sqlite.checked.json',dir+'/ready.sqlite.checked.json');
     if(existsSync(this.dir+'/reach.sha256'))copyFileSync(this.dir+'/reach.sha256',dir+'/reach.sha256');
     writeFileSync(dir+'/complete','ok\n');
     return dir;
   }
-  close(){this.meter?.close?.();this.db?.close();this.inbox.close();}
+  close(){this.meter?.close?.();this.operations?.close();this.db?.close();this.inbox.close();}
 }

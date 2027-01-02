@@ -515,3 +515,90 @@ test('private history validates a single bounded range and never reaches the D1 
   assert.equal((await response.json()).range,'1h');
   assert.equal(calls,1);
 });
+
+test('signed operations stay separate from reporting and allow RobotWatch only completed summaries',async t=>{
+  const store=create(t);
+  seed(store);
+  await store.pump();
+  assert.ok(store.ready());
+  const file=store.dir+'/operations.sqlite';
+  const request=receiver(store,keys);
+  function call(role,body){
+    const raw=JSON.stringify({v:1,...body});
+    return request(new Headers(sign(raw,keys[role])),raw);
+  }
+  const batch={op:'operations',items:[["INSERT INTO reports(id) VALUES(?)",['one']],['SELECT id FROM reports',[]]]};
+  await assert.rejects(call('visitor',batch),/missing or invalid/);
+  assert.equal(existsSync(file),false);
+  const db=new DatabaseSync(file);
+  db.exec(`CREATE TABLE edge_days(day TEXT,until_ms INTEGER,limited INTEGER,packed TEXT,published TEXT);
+    CREATE TABLE reports(id TEXT PRIMARY KEY); CREATE TABLE limits(n); CREATE TABLE salts(n); CREATE TABLE crawler_lists(n);
+    INSERT INTO edge_days VALUES ('2026-12-30',1798675200000,0,'packed','public');`);
+  db.prepare("UPDATE edge_days SET until_ms=?").run(Date.parse('2026-12-31T00:00:00Z'));
+  db.close();
+  await assert.rejects(call('visitor',batch),/missing or invalid/);
+  writeFileSync(file+'.checked.json',JSON.stringify({version:1,verified:true,source:'b'.repeat(64)}));
+  const reply=await call('visitor',batch);
+  assert.deepEqual(reply.results.map(r=>r.meta.changes),[1,0]);
+  assert.equal(reply.results[1].results[0].id,'one');
+  await assert.rejects(call('robot',batch));
+  await assert.rejects(call('visitor',{op:'operations',items:[['SELECT * FROM _cc_base',[]]]}));
+  await assert.rejects(call('visitor',{op:'operations',items:[['SELECT * FROM counts',[]]]}));
+  await assert.rejects(call('robot',{op:'edge-summary',day:'2026-02-31'}));
+  const summary=await call('robot',{op:'edge-summary',day:'2026-12-30'});
+  assert.equal(summary.result.packed,'packed');
+  await call('visitor',{op:'operations',items:[['UPDATE edge_days SET limited=1',[]]]});
+  assert.equal((await call('robot',{op:'edge-summary',day:'2026-12-30'})).result,null);
+  assert.ok(existsSync(store.backup()+'/operations.sqlite'));
+});
+
+test('VPS-only operations, read-only fence, isolated fallback and queue drain never touch old DB',async t=>{
+  const store=create(t);
+  seed(store);
+  await store.pump();
+  const file=store.dir+'/operations.sqlite';
+  const db=new DatabaseSync(file);
+  db.exec(schema);
+  db.exec('CREATE TABLE IF NOT EXISTS reports(id TEXT);CREATE TABLE IF NOT EXISTS edge_days(n);');
+  db.close();
+  writeFileSync(file+'.checked.json',JSON.stringify({version:1,verified:true,source:'b'.repeat(64)}));
+  let stale=0;
+  const edge=new DatabaseSync(':memory:');
+  t.after(()=>edge.close());
+  const env={REPORTING_VPS:endpoint+'#'+keys.visitor,TOOL_REACH_KEY:'fixture-only',
+    DB:new Proxy({},{get(){stale++;throw Error('Old database');}}),OUTAGE:d1(edge),STORAGE_MODE:'vps'};
+  const handle=receiver(store,keys);
+  let outage=false;
+  t.mock.method(globalThis,'fetch',async (to,init)=>{
+    assert.equal(to,endpoint);
+    if(outage)throw Error('offline');
+    return Response.json(await handle(new Headers(init.headers),init.body));
+  });
+  const jobs=[];
+  const send=async(path,opts={},context=env)=>{
+    const request=new Request('https://api.coolcode.ca'+path,opts);
+    request.cf={colo:'YVR',country:'CA',asn:64500};
+    const res=await worker.fetch(request,context,{waitUntil:promise=>jobs.push(promise)});
+    await Promise.all(jobs.splice(0));
+    return res.status;
+  };
+  assert.equal(await send('/health'),200);
+  assert.equal(await send('/missing'),404);
+  assert.equal(store.operations.prepare('SELECT sum(views) n FROM unusual_days').get().n,1);
+  assert.equal(await send('/health',{}, {...env,OUTAGE:undefined}),503);
+  assert.equal(await send('/report',{method:'POST'},{...env,STORAGE_MODE:'paused'}),503);
+  assert.equal(await send('/event',{method:'OPTIONS',headers:{origin}},{...env,STORAGE_MODE:'paused'}),204);
+  const id=randomUUID();
+  const opts={method:'POST',headers:{origin,'Content-Type':'text/plain;cc='+id,'CF-Connecting-IP':'192.0.2.10'},
+    body:JSON.stringify({type:'pageview',nav:'navigate',tool:'atip'})};
+  outage=true;
+  assert.equal(await send('/event-backup',opts),202);
+  assert.deepEqual(edge.prepare("SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name").all().map(r=>r.name),
+    ['vps_event_outbox','vps_outage_days']);
+  outage=false;
+  assert.equal(await drainVps(env,true),true);
+  assert.equal(edge.prepare('SELECT count(*) n FROM vps_event_outbox').get().n,0);
+  await store.pump();
+  assert.equal(store.total(),1);
+  assert.equal(stale,0);
+});

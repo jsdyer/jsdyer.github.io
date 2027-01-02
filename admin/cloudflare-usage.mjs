@@ -34,7 +34,7 @@ function metrics(caption, rows) {
 function datasetIssue(label, code) {
   const reasons = {
     analytics_binding_missing: 'Check the ANALYTICS_SQL binding on the companion Worker.',
-    database_id_missing: 'Set REPORTS_DATABASE_ID to the reporting database UUID on the companion.',
+    database_id_missing: 'Set REPORTS_DATABASE_ID on the metrics Worker to the UUID of the D1 database you want to monitor.',
     query_failed: 'Cloudflare declined the analytics query. Check the companion version and the dataset in Cloudflare.',
     query_retryable: 'Try refreshing the panel again in a moment.',
     invalid_result: 'The analytics response did not contain the expected counts.'
@@ -138,7 +138,7 @@ export function initializeCloudflareUsage(session, privateRequest) {
       if (![start, end].every(date => typeof date === 'string' && Number.isFinite(Date.parse(date)))) throw Error();
       message.textContent = 'Updated ' + utc(end) + ' UTC';
       results.append(dailyUsage(report), workerPressure(report.pressure), routePanel(session,privateRequest), element('h3', 'CoolCode · Last 24 hours'),
-        element('p', utc(start) + ' to ' + utc(end) + ' UTC · Visitor API and reporting database only.'),
+        element('p', utc(start) + ' to ' + utc(end) + ' UTC · Visitor API and the D1 database selected on the metrics Worker.'),
         usageGraphs(report));
       if (counts(worker, ['requests', 'subrequests']) && Array.isArray(worker.outcomes) &&
           worker.outcomes.every(outcome => typeof outcome?.status === 'string' && counts(outcome, ['requests']))) {
@@ -149,9 +149,9 @@ export function initializeCloudflareUsage(session, privateRequest) {
       } else results.append(element('p', datasetIssue('Worker', issues?.worker)));
       const dbFields = ['readQueries', 'writeQueries', 'rowsRead', 'rowsWritten'];
       if (counts(database, dbFields)) {
-        results.append(metrics('D1 reporting database', [['Read queries', database.readQueries],
+        results.append(metrics('Selected D1 database', [['Read queries', database.readQueries],
           ['Write queries', database.writeQueries], ['Rows read', database.rowsRead], ['Rows written', database.rowsWritten]]));
-        results.append(element('p', 'One query can read many rows. These counts include admin and service checks.'));
+        results.append(element('p', 'One query can read many rows. These figures cover only the selected D1 database. The account totals above include all D1 databases.'));
       } else results.append(element('p', datasetIssue('D1', issues?.database)));
     } catch {
       if (!session.signal.aborted) message.textContent = 'Could not retrieve Cloudflare usage. Check the provider dashboards or Connect live usage below.';

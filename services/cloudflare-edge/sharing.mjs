@@ -133,7 +133,8 @@ async function collectDays(env,lo,hi,{query,pack,table}) {
       ON CONFLICT(day) DO UPDATE SET until_ms=excluded.until_ms,summary=excluded.summary
       WHERE excluded.until_ms>${table}.until_ms`).bind(day,until,summary));
   }
-  await env.ARCHIVE.batch(writes);
+  if(env.ARCHIVE.saveDays)await env.ARCHIVE.saveDays(writes);
+  else await env.ARCHIVE.batch(writes);
 }
 
 // Independent due and retry times so either report can recover on its own.

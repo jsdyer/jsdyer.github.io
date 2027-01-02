@@ -6859,6 +6859,63 @@ async function privateGrowth(db,request,url,now,secret,byTool){
   return {body:{...result.body,mine:{current,retro:!!anyPast.results.length}}};
 }
 
+// Legacy installs retain their explicit DB binding until cutover. The VPS
+// path can never substitute OUTAGE for a general-purpose SQL connection.
+const operationContexts=new WeakMap();
+function operationsDb(env,paused=false){
+  const refs=new WeakMap();
+  function prepare(sql,args=[]){
+    const statement={
+      bind(...params){return prepare(sql,params);},
+      async all(){return (await batch([statement]))[0];},
+      async run(){return statement.all();},
+      async first(column){
+        const row=(await statement.all()).results[0];
+        if(!row)return null;
+        if(column===undefined)return row;
+        if(!Object.hasOwn(row,column))throw Error('No such column');
+        return row[column];
+      }
+    };
+    refs.set(statement,[sql,args]);
+    return statement;
+  }
+  async function batch(statements){
+    if(!statements.length)return [];
+    const items=statements.map(statement=>{
+      const item=refs.get(statement);
+      if(!item||item[1].some(a=>a!==null&&typeof a!=='string'&&typeof a!=='boolean'&&!Number.isFinite(a)))
+        throw Error('Unsupported operations statement');
+      return item;
+    });
+    // While the old database is fenced, the reporting database has its
+    // own last known copies of these two reference tables. No new D1 writes.
+    const references=items.every(([sql])=>/^(SELECT (?:fetched,prefixes FROM crawler_lists|digest,expires FROM owner_traffic_exclusions)|CREATE TABLE IF NOT EXISTS owner_traffic_exclusions)\b/i.test(sql.trim()));
+    if(paused&&!references)throw Error('Operations switch in progress');
+    const reply=await vpsCall(env,{op:paused?'batch':'operations',items},references?1200:0);
+    if(reply?.results?.length!==items.length||reply.results.some(r=>!Array.isArray(r.results)))
+      throw Error('Incomplete operations batch');
+    return reply.results;
+  }
+  return {prepare,batch};
+}
+function storageContext(env){
+  if(!env.STORAGE_MODE||env.STORAGE_MODE==='d1')return env;
+  if(!['vps','paused'].includes(env.STORAGE_MODE)||!env.REPORTING_VPS||!env.OUTAGE)
+    throw Error('Incomplete operations configuration');
+  if(!operationContexts.has(env)){
+    const context=Object.create(env);
+    Object.defineProperty(context,'DB',{value:operationsDb(env,env.STORAGE_MODE==='paused')});
+    operationContexts.set(env,context);
+  }
+  return operationContexts.get(env);
+}
+function outageDb(env){
+  if(env.OUTAGE)return env.OUTAGE;
+  if(!env.STORAGE_MODE||env.STORAGE_MODE==='d1')return env.DB;
+  throw Error('Missing isolated outage store');
+}
+
 // This switch is deliberately all-or-nothing. An invalid secret is an error,
 // never a reason to increment the old database after an ambiguous response.
 function vpsConfig(env) {
@@ -6888,7 +6945,7 @@ async function vpsCall(env,payload,timeout=0) {
 async function vpsOverview(env){
   async function outbox(){
     try{
-      const row=await env.DB.prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
+      const row=await outageDb(env).prepare('SELECT count(*) AS pending,min(created) AS oldest FROM vps_event_outbox').first();
       if(Number.isSafeInteger(row?.pending)&&row.pending>=0&&
         (!row.pending||Number.isSafeInteger(row.oldest)))return {pending:row.pending,oldest:row.oldest};
     }catch(e){
@@ -6955,11 +7012,11 @@ async function publishVpsTotals(env,db){
     const row=rows[i].results[0];
     if(!row)continue;
     const names=fields.split(',');
-    writes.push(env.DB.prepare('INSERT INTO '+table+'('+fields+') VALUES('+names.map(()=>'?').join(',')+
+    writes.push(outageDb(env).prepare('INSERT INTO '+table+'('+fields+') VALUES('+names.map(()=>'?').join(',')+
       ') ON CONFLICT(id) DO UPDATE SET '+names.slice(1).map(k=>k+'=excluded.'+k).join(',')+
       ' WHERE excluded.'+stamp+'>'+table+'.'+stamp).bind(...names.map(k=>row[k])));
   }
-  if(writes.length)await env.DB.batch(writes);
+  if(writes.length)await outageDb(env).batch(writes);
 }
 
 // These edge-owned lists are small and contain no raw visitor addresses.
@@ -7304,10 +7361,10 @@ async function queueVpsEvent(env,plan) {
   const sealed=await crypto.subtle.encrypt(vpsEnvelope(iv,created,plan.id),await vpsOutboxKey(env),
     encoder.encode(JSON.stringify(plan)));
   const day=new Date(created).toISOString().slice(0,10),ticket=crypto.randomUUID();
-  const writes=await env.DB.batch([env.DB.prepare(vpsOutboxSchema),env.DB.prepare(outageBudgetSchema),
-    env.DB.prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
+  const writes=await outageDb(env).batch([outageDb(env).prepare(vpsOutboxSchema),outageDb(env).prepare(outageBudgetSchema),
+    outageDb(env).prepare(`INSERT INTO vps_outage_days VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET
       admissions=admissions+1,ticket=excluded.ticket WHERE admissions<?`).bind(day,ticket,outageAdmissions),
-    env.DB.prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
+    outageDb(env).prepare(`INSERT INTO vps_event_outbox SELECT ?,?,?,? FROM vps_outage_days
       WHERE day=? AND ticket=? RETURNING 1 AS saved`).bind(created,plan.id,iv.buffer,sealed,day,ticket)]);
   if(writes[3]?.results?.[0]?.saved!==1)throw Error('Reporting queue unavailable');
 }
@@ -7343,7 +7400,7 @@ async function drainVps(env,batched=false) {
 async function drainVpsPage(env,batched) {
   let rows;
   try{
-    rows=(await env.DB.prepare(
+    rows=(await outageDb(env).prepare(
       'SELECT created,id,iv,sealed FROM vps_event_outbox ORDER BY created,id LIMIT 16').all()).results;
   }catch(e){
     if(/no such table: (?:main\.)?vps_event_outbox\b/i.test(String(e)))return true;
@@ -7379,9 +7436,9 @@ async function drainVpsPage(env,batched) {
       }catch{break;}
     }
   }
-  if(confirmed.length)await env.DB.batch(confirmed.map(row=>
-    env.DB.prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
-  return confirmed.length===rows.length && !await env.DB.prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
+  if(confirmed.length)await outageDb(env).batch(confirmed.map(row=>
+    outageDb(env).prepare('DELETE FROM vps_event_outbox WHERE created=? AND id=?').bind(row.created,row.id)));
+  return confirmed.length===rows.length && !await outageDb(env).prepare('SELECT 1 FROM vps_event_outbox LIMIT 1').first();
 }
 
 // These events never enter countEvent, reach, referral or pageview tables.
@@ -8304,7 +8361,7 @@ async function inspectionDrill(db) {
   return result;
 }
 
-async function outcomeReport(db,url,now) {
+async function outcomeReport(db,url,now,archive=db) {
   const days=Number(url.searchParams.get('days') ?? 7);
   if (![1,7,30].includes(days)) return errorResponse(400,'Choose 1, 7 or 30 days.');
   const query=db.prepare(`WITH recent AS (
@@ -8324,13 +8381,18 @@ async function outcomeReport(db,url,now) {
   const result=await db.batch([...outcomeMaintenance(db,now),db.prepare(testSchema),db.prepare(recordingSchema),
     db.prepare(`SELECT day,stage,failures,last_at FROM recording_health
       WHERE day BETWEEN ? AND ? AND failures>0 ORDER BY last_at DESC,stage`).bind(outcomeStart(now,days),dayOf(now)),
-    db.prepare("SELECT MAX(last_at) last_at FROM recording_health WHERE stage='Archive heartbeat' AND day>=?")
-      .bind(outcomeStart(now,30)),query,
+    query,
     db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC'),totals]);
-  const [recording,heartbeat,failures,tests,daily]=result.slice(-5).map(x=>x.results);
+  const [recording,failures,tests,daily]=result.slice(-4).map(x=>x.results);
+  // Lookup failures belong to D1, but only the active archive writes its heartbeat.
+  // A failed read must not suppress the lookup report or revive a pre-cutover date.
+  const health=await archive.prepare("SELECT MAX(last_at) last_at FROM recording_health WHERE stage='Archive heartbeat' AND day>=?")
+    .bind(outcomeStart(now,30)).first().catch(()=>null);
+  const heartbeat={archive_at:health?.last_at??null,archive_source:archive===db?'d1':'vps',
+    archive_unavailable:!health};
   const partial=daily.length>6000;
   return {body:{generated_at:now.toISOString(),days,tests,rows:failures.slice(0,250),truncated:failures.length>250,
-    recording,archive_at:heartbeat[0].last_at,daily:partial?[]:daily,daily_truncated:partial}};
+    recording,...heartbeat,daily:partial?[]:daily,daily_truncated:partial}};
 }
 
 const edgeLaunchDay='2026-12-25';
@@ -8646,7 +8708,10 @@ async function handle(request,env,ctx) {
   }
   if (path === '/health' && request.method === 'GET') {
     // Compile against the expected tables without reading any visitor records.
-    await db.prepare('SELECT counts.day, limits.bucket, reports.id, salts.day FROM counts, limits, reports, salts LIMIT 0').all();
+    if(env.STORAGE_MODE==='vps'){
+      await db.prepare('SELECT limits.bucket, reports.id, salts.day FROM limits, reports, salts LIMIT 0').all();
+      await reportingDb(env).prepare('SELECT counts.day FROM counts LIMIT 0').all();
+    }else if(env.STORAGE_MODE!=='paused')await db.prepare('SELECT counts.day, limits.bucket, reports.id, salts.day FROM counts, limits, reports, salts LIMIT 0').all();
     return {body: {ok: true}};
   }
   const savedPath=path==='/admin/session'||path.startsWith('/admin/saved/');
@@ -8696,7 +8761,7 @@ async function handle(request,env,ctx) {
       const result=await inspectionDrill(db);
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};
     }
-    if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
+    if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date(),reportingDb(env));
     if (path==='/admin/tool-activity'&&request.method==='GET') return toolActivityReport(db,url,new Date());
     if (path==='/admin/old-web'&&request.method==='GET') return oldWebReport(db,url,new Date());
     if (path==='/admin/sharing'&&request.method==='GET') return sharingHistory(db,url);
@@ -8857,6 +8922,8 @@ async function storeEvent(request,env,ctx,input,isReport,eventTime=undefined){
 
 export default {
   async scheduled(event,env) {
+    env=storageContext(env);
+    if(env.STORAGE_MODE==='paused')return;
     const db=reportingDb(env),now=new Date(),minute=Math.floor(now.getTime()/minuteMs);
     if(env.REPORTING_VPS && event?.cron)return vpsScheduled(env,db,now,minute);
     if(!event?.cron)return archiveTraffic(db,minute);
@@ -8891,6 +8958,7 @@ export default {
     await recordHealth(db,'Archive heartbeat',now);
   },
   async fetch(request,env,ctx) {
+    try{env=storageContext(env);}catch{return new Response(null,{status:503});}
     const started=Date.now();
     let status=500;
     try{
@@ -8907,6 +8975,9 @@ async function serveVisitor(request,env,ctx) {
     // A public hint for attribution only. It never affects access, quota or logging eligibility.
     const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
+    if(env.STORAGE_MODE==='paused'&&request.method!=='OPTIONS'&&
+       !['/health','/event','/event-backup','/registry','/registry/pages','/public/bot-claims','/public/open-reviews','/public/distributed-cases'].includes(lookupPath))
+      return new Response(null,{status:503,headers:{'Cache-Control':'no-store','Retry-After':'60','Access-Control-Allow-Origin':ORIGIN}});
     if (lookupPath.startsWith('/exports/charityflows/')) return charityExport(request,env);
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
@@ -8949,7 +9020,7 @@ async function serveVisitor(request,env,ctx) {
     if(ctx?.waitUntil && route==='/event' && code>=500 && request.method==='POST' &&
         request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1')
       ctx.waitUntil(recordingFailure(env.DB,'Event storage',new Date()));
-    if(ctx?.waitUntil && env.TOOL_REACH_KEY && code>=400 && request.method!=='OPTIONS' &&
+    if(ctx?.waitUntil && env.STORAGE_MODE!=='paused' && env.TOOL_REACH_KEY && code>=400 && request.method!=='OPTIONS' &&
        request.headers.get('Sec-GPC')!=='1' && request.headers.get('DNT')!=='1' &&
        !route.startsWith('/admin') && !monitoredRoutes.has(route)) {
       const kind=unusualRequest(route,code);

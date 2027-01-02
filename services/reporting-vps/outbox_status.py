@@ -20,16 +20,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seed
 
 
-def collect(request, now):
+def collect(request, now, isolated=False):
     query = seed.Reader(request)
     day = now.date().isoformat()
     # These tables are created on demand. Verify the reporting schema before
     # interpreting a missing queue as unused. Never request IDs or ciphertext.
     [tables] = query("""SELECT count(*) FILTER (WHERE name='counts') AS reporting,
+        count(*) FILTER (WHERE name IN ('public_page_totals','counter_snapshot')) AS snapshots,
         count(*) FILTER (WHERE name='vps_event_outbox') AS outbox,
         count(*) FILTER (WHERE name='vps_outage_days') AS budget
         FROM sqlite_master WHERE type='table'""")
-    seed.ensure(tables['reporting'] == 1 and tables['outbox'] in (0, 1)
+    identity = (tables['reporting'] == 0 and tables['snapshots'] == 2) if isolated else tables['reporting'] == 1
+    seed.ensure(identity and tables['outbox'] in (0, 1)
                 and tables['budget'] in (0, 1) and tables['budget'] <= tables['outbox'],
                 'Check the D1 reporting database and outage tables.')
     pending, age, admissions = 0, None, 0
@@ -56,11 +58,15 @@ def collect(request, now):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--legacy', action='store_true', help='Inspect the original reporting database before retirement')
     args = parser.parse_args()
     seed.ensure(os.geteuid() == 0, 'Run as root with the installed D1 Read credential.')
     seed.private(seed.CONFIG)
-    request = seed.mirror.reader(json.loads(seed.CONFIG.read_text()))
-    data = collect(request, datetime.now(timezone.utc))
+    config = json.loads(seed.CONFIG.read_text())
+    if not args.legacy:
+        config['database'] = 'd6413950-af48-46f6-b528-a6807a313eb0'
+    request = seed.mirror.reader(config)
+    data = collect(request, datetime.now(timezone.utc), not args.legacy)
     if args.json:
         print(json.dumps(data))
         return

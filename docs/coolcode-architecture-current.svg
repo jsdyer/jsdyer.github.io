@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2944" width="1200" height="2944" role="img" aria-labelledby="title desc">
-<title id="title">CoolCode service map · 2 January 2027</title>
-<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. The private sharing report reads sampled referral paths and Postmark Places office arrivals separately from D1. AI arrivals and actions exclude known owner traffic. The AI country sample includes it.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3124" width="1200" height="3124" role="img" aria-labelledby="title desc">
+<title id="title">CoolCode target service map · 2 January 2027</title>
+<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. After the verified switch, operations.sqlite holds the HTTP archive, settings and private sharing reports. The coolcode-outage D1 database keeps the encrypted queue, admission count and public snapshots. AI arrivals and actions exclude known owner traffic. The AI country sample includes it. Reference lookups use CanLII, Freesound and Geoapify. GitHub Actions checks the Bank of Thailand daily.</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
 <style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
-<rect width="1200" height="2944" rx="20" fill="#f7f7f1"/>
+<rect width="1200" height="3124" rx="20" fill="#f7f7f1"/>
 <path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
 <text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
 <text x="1155" y="36" class="tag teal" text-anchor="end">02 JAN 2027</text>
-<text x="44" y="86" class="title light" text-anchor="start">What runs where</text>
-<text x="44" y="114" class="note light">Follow each request from left to right. The two Visitor API addresses share one Cloudflare Worker.</text>
+<text x="44" y="86" class="title light" text-anchor="start">What runs where after the switch</text>
+<text x="44" y="114" class="note light">Target layout · Activate after the frozen D1 copy and VPS checks pass. Both Visitor addresses share one Worker.</text>
 <rect x="44" y="157" width="22" height="16" rx="4" fill="#e9ecfb" stroke="#6360ad"/>
 <text x="78" y="171" class="note" text-anchor="start">GitHub</text>
 <rect x="237" y="157" width="22" height="16" rx="4" fill="#fcecd9" stroke="#b56310"/>
@@ -143,13 +143,13 @@
 <path d="M770 1115H787V1090H809" class="line"/>
 <path d="M770 1166H787V1191H809" class="line"/>
 <rect x="816" y="1046" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
-<text x="834" y="1075" class="name" text-anchor="start">Cloudflare D1</text>
-<text x="834" y="1100" class="note muted" text-anchor="start">Settings, issues, polls, private</text>
-<text x="834" y="1120" class="note muted" text-anchor="start">reports and the emergency queue.</text>
+<text x="834" y="1075" class="name" text-anchor="start">D1 · coolcode-outage</text>
+<text x="834" y="1100" class="note muted" text-anchor="start">Encrypted queue, admission count</text>
+<text x="834" y="1120" class="note muted" text-anchor="start">and two counter snapshots.</text>
 <rect x="816" y="1147" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
-<text x="834" y="1176" class="name" text-anchor="start">Reporting VPS</text>
-<text x="834" y="1201" class="note muted" text-anchor="start">Signed delivery, private reports</text>
-<text x="834" y="1221" class="note muted" text-anchor="start">and samples by hostname.</text>
+<text x="834" y="1176" class="name" text-anchor="start">Reporting VPS · SQLite</text>
+<text x="834" y="1201" class="note muted" text-anchor="start">Signed reports, polls, settings,</text>
+<text x="834" y="1221" class="note muted" text-anchor="start">issues and tool API records.</text>
 <path d="M44 1256H1156" stroke="#c1d0cc" stroke-width="1.5"/>
 <g id="part05"><rect x="42" y="1275" width="35" height="28" rx="6" fill="#164d44"/>
 <text x="50" y="1296" class="tag light" text-anchor="start">05</text>
@@ -164,7 +164,7 @@
 <rect x="430" y="1316" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="448" y="1345" class="name" text-anchor="start">Visitor Worker</text>
 <text x="448" y="1370" class="note muted" text-anchor="start">Tries signed delivery. If needed,</text>
-<text x="448" y="1390" class="note muted" text-anchor="start">queues encrypted data in D1.</text>
+<text x="448" y="1390" class="note muted" text-anchor="start">queues encrypted data via OUTAGE.</text>
 <path d="M776 1360h33" class="line"/>
 <rect x="816" y="1316" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
 <text x="834" y="1345" class="name" text-anchor="start">VPS recovery</text>
@@ -177,8 +177,8 @@
 <path d="M390 1461h33" class="line"/>
 <rect x="430" y="1417" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="448" y="1446" class="name" text-anchor="start">Preview Worker</text>
-<text x="448" y="1471" class="note muted" text-anchor="start">Reads the saved counter</text>
-<text x="448" y="1491" class="note muted" text-anchor="start">snapshot from D1.</text>
+<text x="448" y="1471" class="note muted" text-anchor="start">Reads the latest snapshots</text>
+<text x="448" y="1491" class="note muted" text-anchor="start">through COUNTS.</text>
 <path d="M776 1461h33" class="line"/>
 <rect x="816" y="1417" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
 <text x="834" y="1446" class="name" text-anchor="start">Counter display</text>
@@ -221,8 +221,8 @@
 <g transform="translate(0 101)">
 <rect x="44" y="1687" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="62" y="1716" class="name" text-anchor="start">RobotWatch collector</text>
-<text x="62" y="1741" class="note muted" text-anchor="start">Reads signed VPS reports and</text>
-<text x="62" y="1761" class="note muted" text-anchor="start">Cloudflare traffic summaries.</text>
+<text x="62" y="1741" class="note muted" text-anchor="start">Reads VPS traffic and sealed</text>
+<text x="62" y="1761" class="note muted" text-anchor="start">HTTP days via edge-summary.</text>
 <path d="M390 1731h33" class="line"/>
 <rect x="430" y="1687" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="448" y="1716" class="name" text-anchor="start">RobotWatch archive</text>
@@ -264,8 +264,8 @@
 <text x="448" y="1910" class="note muted" text-anchor="start">ArchiveClock checks every 30 min</text>
 <text x="448" y="1930" class="note muted" text-anchor="start">with a 10 min delay. It filters URLs.</text>
 <path d="M776 1900h33" class="line"/>
-<rect x="816" y="1856" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
-<text x="834" y="1885" class="name" text-anchor="start">D1 · edge_sharing_days</text>
+<rect x="816" y="1856" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
+<text x="834" y="1885" class="name" text-anchor="start">VPS · edge_sharing_days</text>
 <text x="834" y="1910" class="note muted" text-anchor="start">Approved paths or domain only.</text>
 <text x="834" y="1930" class="note muted" text-anchor="start">AI sample in edge_ai_sample_days.</text>
 <rect x="44" y="1957" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
@@ -278,8 +278,8 @@
 <text x="448" y="2011" class="note muted" text-anchor="start">The Visitor Worker checks the</text>
 <text x="448" y="2031" class="note muted" text-anchor="start">domain and public office ID.</text>
 <path d="M776 2001h33" class="line"/>
-<rect x="816" y="1957" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
-<text x="834" y="1986" class="name" text-anchor="start">D1 · sharing_records</text>
+<rect x="816" y="1957" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
+<text x="834" y="1986" class="name" text-anchor="start">VPS · sharing_records</text>
 <text x="834" y="2011" class="note muted" text-anchor="start">Show a pair at three arrivals</text>
 <text x="834" y="2031" class="note muted" text-anchor="start">in one UTC day. No backfill.</text>
 <rect x="44" y="2058" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
@@ -292,19 +292,19 @@
 <text x="448" y="2112" class="note muted" text-anchor="start">Filter owner rules and automation.</text>
 <text x="448" y="2132" class="note muted" text-anchor="start">Group by source and destination.</text>
 <path d="M776 2102h33" class="line"/>
-<rect x="816" y="2058" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
-<text x="834" y="2087" class="name" text-anchor="start">D1 · sharing_ai_counts</text>
+<rect x="816" y="2058" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
+<text x="834" y="2087" class="name" text-anchor="start">VPS · sharing_ai_counts</text>
 <text x="834" y="2112" class="note muted" text-anchor="start">Tool, country and public path.</text>
 <text x="834" y="2132" class="note muted" text-anchor="start">Opens, eligibility and actions.</text>
 <rect x="44" y="2159" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
 <text x="62" y="2188" class="name" text-anchor="start">Admin · Referrers</text>
 <text x="62" y="2213" class="note muted" text-anchor="start">The owner opens a private report.</text>
-<text x="62" y="2233" class="note muted" text-anchor="start">All four use coolcode-reports.</text>
+<text x="62" y="2233" class="note muted" text-anchor="start">All four use operations.sqlite.</text>
 <path d="M390 2203h33" class="line"/>
 <rect x="430" y="2159" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="448" y="2188" class="name" text-anchor="start">GET /admin/sharing</text>
 <text x="448" y="2213" class="note muted" text-anchor="start">The Visitor Worker checks access</text>
-<text x="448" y="2233" class="note muted" text-anchor="start">and reads the four D1 tables.</text>
+<text x="448" y="2233" class="note muted" text-anchor="start">and reads the four VPS tables.</text>
 <path d="M776 2203h33" class="line"/>
 <rect x="816" y="2159" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89" stroke-width="1.5"/>
 <text x="834" y="2188" class="name" text-anchor="start">Expand a domain</text>
@@ -312,8 +312,31 @@
 <text x="834" y="2233" class="note muted" text-anchor="start">when supplied, plus traffic spikes.</text>
 </g>
 </g>
-<g id="provider-paths" transform="translate(0 101)">
-<text x="44" y="2398" class="sec">Reference lookups and daily statistics</text>
+<path d="M44 2470H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="part08"><rect x="42" y="2489" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="2510" class="tag light">08</text>
+<text x="92" y="2510" class="sec">HTTP history for RobotWatch</text>
+<text x="1156" y="2510" class="note muted" text-anchor="end">The collector keeps its own coolcode-robotwatch D1 database.</text>
+<rect x="44" y="2530" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="62" y="2559" class="name">Edge Worker · ArchiveClock</text>
+<text x="62" y="2584" class="note muted">Collects Cloudflare HTTP data.</text>
+<text x="62" y="2604" class="note muted">Holds its place during the copy.</text>
+<path d="M390 2574h33" class="line"/>
+<rect x="430" y="2530" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
+<text x="448" y="2559" class="name">VPS · operations.sqlite</text>
+<text x="448" y="2584" class="note muted">Signed requests store the archive</text>
+<text x="448" y="2604" class="note muted">and its checkpoints together.</text>
+<path d="M776 2574h33" class="line"/>
+<rect x="816" y="2530" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="834" y="2559" class="name">RobotWatch collector</text>
+<text x="834" y="2584" class="note muted">Reads completed days through</text>
+<text x="834" y="2604" class="note muted">the signed edge-summary request.</text>
+</g>
+<path d="M44 2639H1156" stroke="#c1d0cc" stroke-width="1.5"/>
+<g id="provider-paths" transform="translate(0 281)">
+<rect x="42" y="2377" width="35" height="28" rx="6" fill="#164d44"/>
+<text x="50" y="2398" class="tag light">09</text>
+<text x="92" y="2398" class="sec">Reference lookups and daily statistics</text>
 <rect x="44" y="2415" width="340" height="88" rx="12" fill="#ffffff" stroke="#778d89"/>
 <text x="62" y="2444" class="name">Visitor’s choice</text>
 <text x="62" y="2469" class="note muted">Court directory, sound search</text>
@@ -343,7 +366,7 @@
 <text x="834" y="2570" class="note muted">Checks both paths hourly</text>
 <text x="834" y="2590" class="note muted">Shows failures and last success</text>
 </g>
-<g transform="translate(0 1364)">
+<g transform="translate(0 1544)">
 <rect x="44" y="1392" width="1112" height="143" fill="#163e3b" rx="12"/>
 <text x="68" y="1426" class="tag teal" text-anchor="start">BEFORE REPLACING A VPS</text>
 <text x="68" y="1461" class="sec light" text-anchor="start">GitHub preserves the code. A tested off-host backup preserves state.</text>

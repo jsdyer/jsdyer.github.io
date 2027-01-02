@@ -40,9 +40,12 @@ export function validateErrors(data, days) {
 export function recordingStatus(data) {
   if(!data.recording)return null; // Older Workers do not report this check.
   const missed=data.recording.reduce((n,r)=>n+r.failures,0);
+  const place=data.archive_source==='vps'?'VPS':'D1';
+  if(data.archive_unavailable)return {missed,overdue:false,unavailable:true,
+    summary:place+' archive status unavailable. The last run could not be checked.'};
   const age=Date.parse(data.generated_at)-Date.parse(data.archive_at);
   const overdue=!data.archive_at || age>45*60000 || age< -300000;
-  const summary=data.archive_at?'Last completed archive run · '+time(data.archive_at):'No completed archive run recorded yet.';
+  const summary=data.archive_at?'Last completed archive run · '+place+' · '+time(data.archive_at):'No completed archive run recorded yet.';
   return {missed,overdue,summary};
 }
 
@@ -51,10 +54,11 @@ function recordingHistory(box,data) {
   if(!state)return;
   const {missed,overdue,summary}=state;
   const details=node('details');
-  details.open=Boolean(overdue || missed);
+  details.open=Boolean(overdue || missed || state.unavailable);
   const label=overdue?'Check the archive schedule':summary;
   details.append(node('summary',label+(missed?' · '+number(missed)+' failed statistics operations':'')));
-  if(overdue)details.append(node('p',summary+' Check the 15-minute Visitor API schedule in Cloudflare.'));
+  if(overdue)details.append(node('p',summary+(data.archive_source==='vps'
+    ?' Check the last review under VPS overview.':' Check the 15-minute Visitor API schedule in Cloudflare.')));
   details.append(node('p','Counts below cover failed statistics operations recorded separately from failed searches. One visit can affect several operations. A later archive run cannot recreate lost visitor data.','muted'));
   if(missed){
     const list=node('ul');
