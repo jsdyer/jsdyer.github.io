@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 
 const source=readFileSync(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
-const {default:worker,routeSample}=await import('data:text/javascript;base64,'+
-  Buffer.from(source+'\nexport {routeSample};').toString('base64'));
+const {default:worker,routeSample,sealBotClaims,botClaimFeed}=await import('data:text/javascript;base64,'+
+  Buffer.from(source+'\nexport {routeSample,sealBotClaims,botClaimFeed};').toString('base64'));
 const api='api.coolcode.ca',original='coolcode-visitor-api.jeffdyer.workers.dev';
 const agent='Mozilla/5.0 (compatible; Claude-User/1.0; +https://example.invalid/private-contact)';
 const prefixes='["192.0.2.0/24","2001:db8:4::/48"]';
@@ -33,7 +33,7 @@ function receiver(t){
     for(const {endpoint,body} of wire){
       assert.equal(endpoint,url);
       assert.equal(JSON.parse(body).op,'batch');
-      assert.doesNotMatch(body,/Claude-User|private-|192\.0\.2\.|198\.51\.100\.|2001:db8|\.env|\/robots\.txt/i);
+      assert.doesNotMatch(body,/Claude-User\/1|private-|192\.0\.2\.|198\.51\.100\.|2001:db8|\.env|\/robots\.txt/i);
     }
   });
   function lookups(){
@@ -56,7 +56,7 @@ test('claims use the edge peer and a cached VPS list, retaining only grouped cou
   const {db,list,env,lookups,invoke}=receiver(t);
   list();
   assert.equal((await invoke('/private-folder/.env?private-key=1',{method:'HEAD'})).status,404);
-  db.exec('UPDATE worker_claim_minutes SET minute=minute-2');
+  db.exec('UPDATE worker_bot_minutes SET minute=minute-2');
   await invoke('/.env.private-suffix',{method:'HEAD',ua:'cLaUdE-uSeR/1.0',peer:'::ffff:192.0.2.5'});
   await invoke('/robots.txt?private-key=2',{host:original,peer:'2001:db8:4::8'});
   await invoke('/private-folder/.env/other',{host:original,peer:'198.51.100.3',
@@ -74,8 +74,8 @@ test('claims use the edge peer and a cached VPS list, retaining only grouped cou
     ['original','GET','other',404,'outside',1],
     ['other','OTHER','other',404,'outside',1]
   ].sort());
-  assert.deepEqual(db.prepare('PRAGMA table_info(worker_claim_minutes)').all().map(r=>r.name).sort(),
-    ['calls','host','method','minute','network','status','target']);
+  assert.deepEqual(db.prepare('PRAGMA table_info(worker_bot_minutes)').all().map(r=>r.name).sort(),
+    ['bot','calls','host','method','minute','network','status','target']);
   assert.deepEqual((await routeSample(env,'1h',Date.now()+7200000)).claims,[]);
 });
 
@@ -83,7 +83,7 @@ test('only the exact product token qualifies and privacy opt-outs precede even t
   const {env,wire,lookups,invoke}=receiver(t);
   for(const headers of [{'Sec-GPC':'1'},{DNT:'1'}])await invoke('/robots.txt',{headers});
   assert.equal(wire.length,0);
-  const others=['ClaudeBot/1.0','Claude-SearchBot/1.0','OtherClaude-User/1','Claude-Users/1',
+  const others=['OtherClaude-User/1','Claude-Users/1',
     'Claude-User-Preview/1','Mozilla/5.0 (+https://example.invalid/Claude-User/1.0)'];
   for(const ua of others)await invoke('/robots.txt',{ua});
   assert.equal(lookups().length,0);
@@ -127,4 +127,56 @@ test('a claimed name does not change public errors, dashboard access or emergenc
   assert.deepEqual(report.legacy,[]);
   assert.equal(report.hosts[0].calls,6);
   assert.equal(report.claims.reduce((n,row)=>n+row.calls,0),3);
+});
+
+test('a list cannot be reused across bot products and ambiguous claims produce no verdict',async t=>{
+  const {env,db,lookups,invoke}=receiver(t);
+  for(const key of ['google','bing','gpt','search']){
+    db.prepare('INSERT INTO crawler_lists VALUES(?,?,?)').run(key,minute(),
+      ['bing','search'].includes(key)?'["198.51.100.0/24"]':prefixes);
+  }
+  for(const ua of ['Googlebot/2.1','bingbot/2.0','GPTBot/1.2','OAI-SearchBot/1.2',
+    'Googlebot-Image/1.0','Googlebot/2.1 Bingbot/2.0'])await invoke('/',{ua});
+  assert.equal(lookups().length,4);
+  const {claims}=await routeSample(env,'1h');
+  assert.deepEqual(claims.map(r=>[r.bot,r.network]).sort(),[
+    ['Googlebot','match'],['Bingbot','outside'],['GPTBot','match'],['OAI-SearchBot','outside'],
+    ['Googlebot-Image','match']].sort());
+});
+
+test('immutable cases combine both schemas once, respect closed days and protect small residuals',async t=>{
+  const {env,db,invoke}=receiver(t);
+  const m=Date.parse('2027-01-02T00:00:00Z')/60000;
+  await sealBotClaims(env,m);
+  const insert=(name,count,target='other',network='outside',date=m)=>
+    db.prepare('INSERT INTO worker_bot_minutes VALUES(?,?,?, ?,?,?,?,?)')
+      .run(date,name,'api','GET',target,404,network,count);
+  db.prepare('INSERT INTO worker_claim_minutes VALUES(?,?,?,?,?,?,?)')
+    .run(m,'original','HEAD','settings',404,'outside',7);
+  insert('Claude-User',3,'settings');
+  insert('Googlebot',9);
+  insert('Bingbot',11,'settings');
+  insert('Bingbot',9);
+  insert('GPTBot',100,'settings','unavailable');
+  insert('OAI-SearchBot',100,'settings','match');
+  insert('Applebot',11,'other','outside',m+1440);
+  assert.equal((await routeSample(env,'1h',m*60000)).claims.filter(r=>r.bot==='Claude-User').length,2);
+  const read=async date=>(await botClaimFeed(env,date)).body.days;
+  await sealBotClaims(env,m+2879);
+  assert.deepEqual(await read(m+2879),[]);
+  await sealBotClaims(env,m+2880);
+  insert('Googlebot',10,'settings');
+  await sealBotClaims(env,m+2881);
+  assert.deepEqual(await read(m+2879),[]);
+  assert.deepEqual(await read(m+2881),[{day:'2027-01-02',cases:[
+    {source:'worker',bot:'Bingbot',outside:20,settings:null},
+    {source:'worker',bot:'Claude-User',outside:10,settings:10}]}]);
+  await sealBotClaims(env,m+4320);
+  assert.deepEqual((await read(m+4320))[0].cases,[{source:'worker',bot:'Applebot',outside:11,settings:0}]);
+  const response=await invoke('/public/bot-claims',{headers:{DNT:'1'}});
+  assert.equal(response.status,200);
+  assert.equal(JSON.parse(response.body).version,1);
+  assert.equal((await invoke('/public/bot-claims?all=yes')).status,404);
+  db.prepare('UPDATE worker_bot_days SET cases=?').run('[{"bot":"Unknown","outside":50}]');
+  await assert.rejects(read(m+4320),/Unexpected bot aggregate/);
 });

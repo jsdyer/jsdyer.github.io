@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2472" width="1200" height="2472" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2573" width="1200" height="2573" role="img" aria-labelledby="title desc">
 <title id="title">CoolCode service map · 2 January 2027</title>
-<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. A private Claude-User check compares source addresses in memory with cached Anthropic crawler networks and stores only grouped counts in reporting SQLite. The private sharing report reads sampled referral paths and Postmark Places office arrivals separately from D1.</desc>
+<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. The private sharing report reads sampled referral paths and Postmark Places office arrivals separately from D1.</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
 <style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
-<rect width="1200" height="2472" rx="20" fill="#f7f7f1"/>
+<rect width="1200" height="2573" rx="20" fill="#f7f7f1"/>
 <path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
 <text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
 <text x="1155" y="36" class="tag teal" text-anchor="end">02 JAN 2027</text>
@@ -187,7 +187,7 @@
 <path d="M44 1526H1156" stroke="#c1d0cc" stroke-width="1.5"/>
 <g id="part06"><rect x="42" y="1545" width="35" height="28" rx="6" fill="#164d44"/>
 <text x="50" y="1566" class="tag light" text-anchor="start">06</text>
-<text x="92" y="1566" class="sec" text-anchor="start">RobotWatch and recovery</text>
+<text x="92" y="1566" class="sec" text-anchor="start">RobotWatch evidence</text>
 <text x="1156" y="1566" class="note muted" text-anchor="end">A Worker request, a pageview and a filtered open measure different things.</text>
 </g>
 <rect x="44" y="1586" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
@@ -206,18 +206,18 @@
 <text x="834" y="1660" class="note muted" text-anchor="start">Missing samples leave gaps.</text>
 <rect x="44" y="1687" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
 <text x="62" y="1716" class="name">Cached public networks</text>
-<text x="62" y="1741" class="note muted">A scheduled job copies Anthropic’s</text>
-<text x="62" y="1761" class="note muted">crawler list to the VPS.</text>
+<text x="62" y="1741" class="note muted">A scheduled job copies public</text>
+<text x="62" y="1761" class="note muted">crawler lists to the VPS.</text>
 <path d="M390 1731h33" class="line"/>
 <rect x="430" y="1687" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
-<text x="448" y="1716" class="name">Claude-User samples</text>
+<text x="448" y="1716" class="name">Supported bot names</text>
 <text x="448" y="1741" class="note muted">The Visitor Worker checks the</text>
 <text x="448" y="1761" class="note muted">source address in memory.</text>
 <path d="M776 1731h33" class="line"/>
 <rect x="816" y="1687" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
 <text x="834" y="1716" class="name">Private SQLite counts</text>
 <text x="834" y="1741" class="note muted">Match, outside or unavailable.</text>
-<text x="834" y="1761" class="note muted">Only the owner sees the summary.</text>
+<text x="834" y="1761" class="note muted">Compare bots and API hosts.</text>
 <g transform="translate(0 101)">
 <rect x="44" y="1687" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="62" y="1716" class="name" text-anchor="start">RobotWatch collector</text>
@@ -231,8 +231,24 @@
 <path d="M776 1731h33" class="line"/>
 <rect x="816" y="1687" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5"/>
 <text x="834" y="1716" class="name" text-anchor="start">GitHub and Pages</text>
-<text x="834" y="1741" class="note muted" text-anchor="start">Build and publish the cases.</text>
-<text x="834" y="1761" class="note muted" text-anchor="start">Keep the earlier evidence.</text>
+<text x="834" y="1741" class="note muted" text-anchor="start">Keep browser cases separate.</text>
+<text x="834" y="1761" class="note muted" text-anchor="start">Also chart daily TLS coverage.</text>
+<rect x="44" y="1788" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
+<text x="62" y="1817" class="name">Daily Worker summaries</text>
+<text x="62" y="1842" class="note muted">At least 10 calls outside the list</text>
+<text x="62" y="1862" class="note muted">for one bot on one UTC day.</text>
+<path d="M390 1832h33" class="line"/>
+<rect x="430" y="1788" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
+<text x="448" y="1817" class="name">GET /public/bot-claims</text>
+<text x="448" y="1842" class="note muted">Worker cases only. Wait at least</text>
+<text x="448" y="1862" class="note muted">24 hours after the UTC day ends.</text>
+<path d="M776 1832h33" class="line"/>
+<rect x="816" y="1788" width="340" height="88" rx="12" fill="#e9ecfb" stroke="#6360ad" stroke-width="1.5"/>
+<text x="834" y="1817" class="name">RobotWatch Pages build</text>
+<text x="834" y="1842" class="note muted">Archive and publish Worker cases</text>
+<text x="834" y="1862" class="note muted">separately from browser views.</text>
+</g>
+<g transform="translate(0 202)">
 <path d="M44 1796H1156" stroke="#c1d0cc" stroke-width="1.5"/>
 <g id="part07"><rect x="42" y="1815" width="35" height="28" rx="6" fill="#164d44"/>
 <text x="50" y="1836" class="tag light" text-anchor="start">07</text>
@@ -282,7 +298,7 @@
 <text x="834" y="2132" class="note muted" text-anchor="start">when supplied, plus traffic spikes.</text>
 </g>
 </g>
-<g transform="translate(0 892)">
+<g transform="translate(0 993)">
 <rect x="44" y="1392" width="1112" height="143" fill="#163e3b" rx="12"/>
 <text x="68" y="1426" class="tag teal" text-anchor="start">BEFORE REPLACING A VPS</text>
 <text x="68" y="1461" class="sec light" text-anchor="start">GitHub preserves the code. A tested off-host backup preserves state.</text>

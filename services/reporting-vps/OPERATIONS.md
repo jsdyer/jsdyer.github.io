@@ -169,35 +169,45 @@ The service batches counters into `_cc_intake_minutes` and `_cc_intake_coverage`
 
 The time of a VPS sample is when the reply finishes or the connection closes. All six ten-second intervals must be observed for a fully measured minute. An interruption can leave a partial minute or a gap. Unflushed observations may be lost on a crash. The meter buffers at most five minute buckets during database errors. These limits affect diagnostics separately from the durable event inbox. A complete heartbeat describes receiver coverage only. It cannot prove all clients delivered their reports.
 
-#### Private Claude-User comparison
+<a id="private-claude-user-comparison"></a>
 
-The [Visitor Worker](../cloudflare-visitor/README.md#private-claude-user-comparison) compares requests carrying this label on both hosts. Use this read-only VPS command to inspect the last 24 hours of completed UTC minutes. It makes no Cloudflare calls and requires no install or restart.
+#### Private bot network comparison
+
+[Admin → Cloudflare usage](https://coolcode.ca/admin/#cloudflare) shows **Bot network checks** by claimed name and receiving hostname. The [Visitor Worker](../cloudflare-visitor/README.md#private-bot-network-comparison) records grouped samples in `worker_bot_minutes`. It creates the table automatically. Preserve `worker_claim_minutes` for earlier Claude-User samples. Newly recorded Claude-User calls use only the new table.
+
+Run this read-only command as root for the last 24 hours of completed UTC minutes. It reads whichever tables exist and combines their counts. It requires no install, restart or Cloudflare calls.
 
 ```bash
 python3 -I - <<'PY'
 import sqlite3, time
 db = sqlite3.connect('file:/var/lib/coolcode-reporting/reports.sqlite?mode=ro', uri=True)
-db.executescript('PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;')
-if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='worker_claim_minutes'").fetchone():
-    raise SystemExit('No comparison table yet. Check the Worker release and next snapshot.')
+db.executescript('PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY; BEGIN;')
+tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+parts = []
+for table, bot in [('worker_bot_minutes', 'bot'), ('worker_claim_minutes', "'Claude-User'")]:
+    if table in tables:
+        parts.append(f'''SELECT minute, {bot} AS bot, host, method, target, status, network, calls
+                         FROM {table} WHERE minute >= :start AND minute < :end''')
+if not parts:
+    raise SystemExit('No comparison tables yet. Check the Worker release and next snapshot.')
 end = int(time.time() // 60)
-rows = db.execute("""SELECT host, method, target, status, network, sum(calls),
-    datetime(max(minute)*60,'unixepoch') FROM worker_claim_minutes
-    WHERE minute>=? AND minute<? GROUP BY host,method,target,status,network
-    ORDER BY max(minute) DESC""", (end-1440, end)).fetchall()
-print('Host Method Target HTTP Network Calls Last UTC minute' if rows else 'No samples in this window.')
+sql = f'''SELECT bot, host, method, target, status, network, sum(calls),
+    datetime(max(minute)*60,'unixepoch') FROM ({" UNION ALL ".join(parts)})
+    GROUP BY bot,host,method,target,status,network ORDER BY max(minute) DESC'''
+rows = db.execute(sql, {'start':end-1440, 'end':end}).fetchall()
+print('Bot Host Method Target HTTP Network Calls Last UTC minute' if rows else 'No samples in this window.')
 for row in rows:
     print(*row)
 db.close()
 PY
 ```
 
-Each row groups a host (`api`, `original` or `other`), method (`HEAD`, `GET` or `OTHER`), target (`settings`, `robots` or `other`), HTTP status and network result. `settings` means a request for a configuration file. A HEAD request asks for metadata. It does not establish that anyone obtained a file. Count these samples as a subset of Worker traffic.
+Each row groups a bot name, receiving host (`api`, `original` or `other`), method (`HEAD`, `GET` or `OTHER`), target (`settings`, `robots` or `other`), HTTP status and network result. `settings` means a request for a configuration file. A HEAD request asks for metadata. It does not establish that anyone obtained a file. Count these samples as a subset of Worker traffic.
 
 | Network result | Interpretation |
 | --- | --- |
-| `match` | The source falls within a published Anthropic crawler range. Several products can share a network. |
+| `match` | The source falls within a published network range for the claimed bot. Several products can share a network. |
 | `outside` | The available list did not cover this source. That discrepancy alone cannot prove impersonation. |
 | `unavailable` | A usable address or current list was missing. Keep these separate when calculating a match rate. |
 
-The sample excludes opt-outs and can miss calls during interruptions. The table starts with the diagnostic release. There is no way to reconstruct earlier comparisons from the saved route counts.
+The sample excludes opt-outs and can miss calls during interruptions. Only Claude-User was measured before the wider rollout. Earlier route totals cannot reconstruct missing comparisons. The [public RobotWatch cases](../../docs/architecture.md#public-robotwatch-cases) use delayed daily summaries. The public threshold is applied separately to Worker calls and browser pageviews.

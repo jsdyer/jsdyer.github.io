@@ -4456,6 +4456,7 @@ const crawlerSources=new Map(Object.entries({
   puser:'https://www.perplexity.ai/perplexity-user.json',
   cc:'https://index.commoncrawl.org/ccbot.json',
   duck:'https://duckduckgo.com/duckduckbot.json',
+  duckassist:'https://duckduckgo.com/duckassistbot.json',
   amazon:'https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json'
 }));
 const crawlerLists=new Map(Object.entries({
@@ -4474,6 +4475,53 @@ function crawlerList(family,product) {
   }
   if(family==='DuckDuckGo'&&name==='DuckDuckBot')return 'duck';
   return crawlerLists.get(family);
+}
+
+// Worker requests use literal product names. A display family can group
+// multiple products with different network lists or no published list.
+// Google distinguishes common crawlers from special-case crawlers:
+// https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+// https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+const workerClaimSources=new Map(Object.entries({
+  'OAI-SearchBot':'search','OAI-AdsBot':'ads',GPTBot:'gpt','ChatGPT-User':'chatgpt',
+  Amazonbot:'amazon','Amzn-SearchBot':'amznsearch','Amzn-User':'amznuser',
+  ClaudeBot:'claude','Claude-SearchBot':'claude','Claude-User':'claude',
+  PerplexityBot:'perplexity','Perplexity-User':'puser',
+  Applebot:'apple',Bingbot:'bing',CCBot:'cc',DuckDuckBot:'duck',DuckAssistBot:'duckassist',
+  Googlebot:'google','Googlebot-Image':'google','Googlebot-Video':'google',
+  GoogleOther:'google','GoogleOther-Image':'google','GoogleOther-Video':'google',
+  'Google-InspectionTool':'google','Google-CloudVertexBot':'google',
+  'AdsBot-Google':'special','AdsBot-Google-Mobile':'special','Mediapartners-Google':'special',
+  'Storebot-Google':'special','Google-Safety':'special'
+}));
+const workerClaimNames=new Map([...workerClaimSources.keys()].map(bot=>[bot.toLowerCase(),bot]));
+function workerClaim(agent) {
+  // Reject oversized declarations intact. A truncated suffix could contain
+  // a second claim. Ignore contact URLs before splitting comment fields.
+  if(typeof agent!=='string'||!agent||agent.length>2048||/[\r\n\0]/.test(agent))return null;
+  const tokens=agent.replace(/\/\/\S+|mailto:\S+/gi,'@').split(/[\t (),;]+/);
+  let bot,likeGooglebot=false;
+  for(const [i,token] of tokens.entries()){
+    const slash=token.indexOf('/');
+    const name=slash<0?token:token.slice(0,slash);
+    const product=workerClaimNames.get(name.toLowerCase());
+    if(!product){
+      // An additional unsupported crawler must not inherit another product's list.
+      if(/(?:bot|crawler|spider)$|^(?:BingPreview|MicrosoftPreview|Google-Extended|Applebot-Extended)$/i.test(name))return null;
+      continue;
+    }
+    if(slash>=0&&!/^\d+(?:\.\d+)*$/.test(token.slice(slash+1)))return null;
+    if(i>0&&tokens[i-1].toLowerCase()==='like'){
+      if(product!=='Googlebot')return null;
+      likeGooglebot=true;
+      continue;
+    }
+    if(bot&&bot!==product)return null;
+    bot=product;
+  }
+  // A compatibility comparison in an Applebot declaration is not a second identity.
+  if(!bot||(likeGooglebot&&bot!=='Applebot'))return null;
+  return {bot,source:workerClaimSources.get(bot)};
 }
 const crawlerSchema=[
   `CREATE TABLE IF NOT EXISTS crawler_minutes (minute INTEGER NOT NULL,tool TEXT NOT NULL,
@@ -4543,7 +4591,8 @@ const crawlerReference='https://coolcode.ca/robotwatch/reference/ccbot.json';
 const crawlerProviderNames=new Map(Object.entries({
   google:'Google common crawlers',special:'Google special crawlers',search:'OAI-SearchBot',
   chatgpt:'ChatGPT-User',ads:'OAI-AdsBot',gpt:'GPTBot',claude:'Anthropic crawlers',apple:'Applebot',
-  bing:'Bingbot',duck:'DuckDuckBot',cc:'Common Crawl',perplexity:'PerplexityBot',puser:'Perplexity-User',
+  bing:'Bingbot',duck:'DuckDuckBot',duckassist:'DuckAssistBot',cc:'Common Crawl',
+  perplexity:'PerplexityBot',puser:'Perplexity-User',
   amazon:'Amazonbot',amznsearch:'Amzn-SearchBot',amznuser:'Amzn-User'
 }));
 async function sourceHealth(db,minute) {
@@ -6792,6 +6841,7 @@ async function vpsScheduled(env,db,now,minute){
     await vpsCall(env,{op:'review',phase:'finish'});
   }
   await publishVpsTotals(env,db);
+  await sealBotClaims(env,minute).catch(()=>console.warn("Bot case archive unavailable"));
   await saveRouteSample(env).catch(()=>console.warn("Route summary unavailable"));
   await checkD1Budget(env,now).catch(()=>console.warn('D1 usage check unavailable'));
   await requestHistory(env.DB,minute);
@@ -6817,35 +6867,88 @@ const hostSchema=`CREATE TABLE IF NOT EXISTS worker_host_minutes(
 const hostIncrement=`INSERT INTO worker_host_minutes VALUES(?,?,?,?,?,1,?)
   ON CONFLICT(minute,host,route,method,status) DO UPDATE SET
   calls=calls+1,sgSource=sgSource+excluded.sgSource`;
-// One fixed product experiment. No addresses, user-agent strings or URLs
-// cross the bridge for this comparison. Cache only the public reference row.
+// Preserve the original Claude-User minutes. New samples have exactly one
+// canonical product. Only an aggregate leaves the edge, never the peer or UA.
 const claimSchema=`CREATE TABLE IF NOT EXISTS worker_claim_minutes(
   minute INTEGER,host TEXT,method TEXT,target TEXT,status INTEGER,network TEXT,calls INTEGER,
   PRIMARY KEY(minute,host,method,target,status,network)) WITHOUT ROWID`;
-const claimIncrement=`INSERT INTO worker_claim_minutes VALUES(?,?,?,?,?,?,1)
-  ON CONFLICT(minute,host,method,target,status,network) DO UPDATE SET calls=calls+1`;
+const botClaimSchema=`CREATE TABLE IF NOT EXISTS worker_bot_minutes(
+  minute INTEGER,bot TEXT,host TEXT,method TEXT,target TEXT,status INTEGER,network TEXT,calls INTEGER,
+  PRIMARY KEY(minute,bot,host,method,target,status,network)) WITHOUT ROWID`;
+const claimIncrement=`INSERT INTO worker_bot_minutes VALUES(?,?,?,?,?,?,?,1)
+  ON CONFLICT(minute,bot,host,method,target,status,network) DO UPDATE SET calls=calls+1`;
+const claimWindow=`(SELECT 'Claude-User' AS bot,host,method,target,status,network,calls
+    FROM worker_claim_minutes WHERE minute>=? AND minute<?
+  UNION ALL SELECT bot,host,method,target,status,network,calls
+    FROM worker_bot_minutes WHERE minute>=? AND minute<?)`;
 const claimLists=new WeakMap();
-async function claimList(env,minute){
-  const prior=claimLists.get(env);
+async function claimList(env,minute,source){
+  if(!claimLists.has(env))claimLists.set(env,new Map());
+  const lists=claimLists.get(env),prior=lists.get(source);
   if(prior&&prior.at<=minute&&minute<prior.until)return prior.row;
   // Never share a live fetch between Worker requests. A cold concurrent
   // lookup stays unknown. A failed refresh backs off for the current minute.
-  claimLists.set(env,{at:minute,until:minute+1,row:null});
+  lists.set(source,{at:minute,until:minute+1,row:null});
   const {results}=await vpsCall(env,{op:'batch',items:[
-    ['SELECT fetched,prefixes FROM crawler_lists WHERE source=?',['claude']]
+    ['SELECT fetched,prefixes FROM crawler_lists WHERE source=?',[source]]
   ]},1200);
   const row=results[0].results[0];
-  if(row)claimLists.set(env,{at:minute,until:minute+5,row});
+  if(row)lists.set(source,{at:minute,until:minute+5,row});
   return row;
 }
 async function recordWorkerSample(env,request,items,minute,host,path,status){
-  if(/(?:^|[\s(;])Claude-User(?=$|[\s);/])/i.test(request.headers.get('User-Agent')||'')){
+  const claim=workerClaim(request.headers.get('User-Agent'));
+  if(claim){
     const method=['HEAD','GET'].includes(request.method)?request.method:'OTHER';
     const target=/\/\.env(?:\.[^/]*)?$/i.test(path)?'settings':path==='/robots.txt'?'robots':'other';
-    const network=await crawlerVerdict(null,request,'claude',minute,()=>claimList(env,minute));
-    items.push([claimSchema,[]],[claimIncrement,[minute,host,method,target,status,network]]);
+    const network=await crawlerVerdict(null,request,claim.source,minute,()=>claimList(env,minute,claim.source));
+    items.push([botClaimSchema,[]],[claimIncrement,[minute,claim.bot,host,method,target,status,network]]);
   }
   return vpsCall(env,{op:'batch',items},2200);
+}
+
+// A whole intervening UTC day, then one immutable result per date. The
+// private empty marker advances the cursor. It is not evidence of zero traffic.
+const botFirstDay=Date.parse('2027-01-02T00:00:00Z')/86400000;
+const botDay=n=>new Date(n*86400000).toISOString().slice(0,10);
+const workerBotDaySchema='CREATE TABLE IF NOT EXISTS worker_bot_days(day TEXT PRIMARY KEY,cases TEXT NOT NULL) WITHOUT ROWID';
+function safeBotCase({bot,outside,settings}){
+  if(!workerClaimSources.has(bot)||!Number.isSafeInteger(outside)||outside<10)throw Error('Unexpected bot aggregate');
+  const show=Number.isSafeInteger(settings)&&settings>=0&&settings<=outside&&
+    (settings===0||settings>=10)&&(outside===settings||outside-settings>=10);
+  return {source:'worker',bot,outside,settings:show?settings:null};
+}
+async function sealBotClaims(env,minute){
+  const limit=Math.floor(minute/1440)-2;
+  const {results}=await vpsCall(env,{op:'batch',items:[[claimSchema,[]],[botClaimSchema,[]],[workerBotDaySchema,[]],
+    ['SELECT max(day) AS last FROM worker_bot_days',[]]]});
+  const last=results[3].results[0].last;
+  const start=last?Date.parse(last+'T00:00:00Z')/86400000+1:botFirstDay;
+  const items=[];
+  for(let n=start;n<=limit&&n<start+7;n++){
+    const a=n*1440,b=a+1440;
+    items.push([`SELECT bot,sum(calls) AS outside,sum(CASE WHEN target='settings' THEN calls ELSE 0 END) AS settings
+      FROM ${claimWindow} WHERE network='outside' GROUP BY bot HAVING sum(calls)>=10 ORDER BY bot`,[a,b,a,b]]);
+  }
+  if(!items.length)return;
+  const batch=await vpsCall(env,{op:'batch',items});
+  await vpsCall(env,{op:'batch',items:batch.results.map(({results:rows},i)=>[
+    'INSERT OR IGNORE INTO worker_bot_days(day,cases) VALUES(?,?)',
+    [botDay(start+i),JSON.stringify(rows.map(safeBotCase))]])});
+}
+async function botClaimFeed(env,minute=Math.floor(Date.now()/60000)){
+  const limit=Math.floor(minute/1440)-2,days=[];
+  if(limit>=botFirstDay){
+    const {results}=await vpsCall(env,{op:'batch',items:[
+      ['SELECT day,cases FROM worker_bot_days WHERE day>=? AND day<=? ORDER BY day DESC LIMIT 60',
+        [botDay(botFirstDay),botDay(limit)]]]});
+    for(const {day,cases} of results[0].results){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||botDay(Date.parse(day)/86400000)!==day)throw Error('Invalid date');
+      const clean=JSON.parse(cases).map(safeBotCase);
+      if(clean.length)days.push({day,cases:clean});
+    }
+  }
+  return {body:{version:1,days},headers:{'Cache-Control':'public, max-age=900'}};
 }
 const meterRepeats=new WeakSet(),meterPages=new WeakSet();
 let routeBusy=0,routeRetryAfter=0;
@@ -6857,7 +6960,7 @@ function meterRoute(request,env,ctx,started,status){
     hostname==='coolcode-visitor-api.jeffdyer.workers.dev'?'original':'other';
   const route=monitoredRoutes.has(path)||publicCatalogues.has(path)||
     ['/event','/event-backup','/report','/poll','/registry','/registry/pages','/health',
-      '/public/open-reviews','/public/distributed-cases'].includes(path)?path:
+      '/public/open-reviews','/public/distributed-cases','/public/bot-claims'].includes(path)?path:
     path.startsWith('/admin/')?'/admin':path.startsWith('/exports/charityflows/')?'/exports':'/other';
   const method=['GET','OPTIONS','POST'].includes(request.method)?request.method:'OTHER';
   const args=[Math.floor(started/60000),route,method,status,Number(request.cf.colo==='SIN'),
@@ -6889,11 +6992,12 @@ async function routeSample(env,range,now=Date.now()){
       sum(sgSource) AS sgSource,min(minute) AS firstMinute,max(minute) AS lastMinute
       FROM worker_host_minutes WHERE minute>=? AND minute<? AND host IN ('api','original','other')
       GROUP BY host ORDER BY host`,[start/60000,end/60000]],[claimSchema,[]],
-    [`SELECT host,method,target,status,network,sum(calls) AS calls FROM worker_claim_minutes
-      WHERE minute>=? AND minute<? GROUP BY host,method,target,status,network ORDER BY calls DESC`,
-    [start/60000,end/60000]]]});
+    [botClaimSchema,[]],
+    [`SELECT bot,host,method,target,status,network,sum(calls) AS calls FROM ${claimWindow}
+      GROUP BY bot,host,method,target,status,network ORDER BY calls DESC LIMIT 512`,
+    [start/60000,end/60000,start/60000,end/60000]]]});
   const rows=results[1].results;
-  return {version:1,start,end,legacy:results[3].results,hosts:results[5].results,claims:results[7].results,
+  return {version:1,start,end,legacy:results[3].results,hosts:results[5].results,claims:results[8].results,
     first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
     rows:rows.map(({firstMinute,...rest})=>rest)};
 }
@@ -8359,6 +8463,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/share-office','/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/sharing','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/bot-claims' && request.method==='GET' && !url.search && env.REPORTING_VPS)
+    return botClaimFeed(env);
   if (path==='/public/open-reviews' && request.method==='GET' && !url.search && env.REPORTING_VPS)
     return openReviewFeed(reportingDb(env));
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)

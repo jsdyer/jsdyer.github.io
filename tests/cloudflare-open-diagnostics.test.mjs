@@ -261,13 +261,15 @@ test('crawler checks stay separate from counting and persist as anonymous incide
       prefixes:broken?[]:[{ipv4Prefix:url.endsWith('/searchbot.json')?'192.0.2.0/24':'198.51.100.0/24'}]});
   });
   await tick();
-  assert.equal(new Set(calls).size,16);
-  assert.equal(sql.prepare('SELECT count(*) AS n FROM crawler_lists').get().n,16);
+  const feeds=17;
+  assert.equal(new Set(calls).size,feeds);
+  assert.ok(calls.includes('https://duckduckgo.com/duckassistbot.json'));
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM crawler_lists').get().n,feeds);
   for(let i=0;i<10;i++)assert.equal(await send({},ua),204);
   await send({},{'User-Agent':'GPTBot/2.0'});
   await send({},{'User-Agent':'Bytespider'});
   await send();
-  assert.equal(calls.length,16);
+  assert.equal(calls.length,feeds);
   t.mock.timers.tick(4*60000);
   await tick();
   const all=await read('all');
@@ -289,13 +291,13 @@ test('crawler checks stay separate from counting and persist as anonymous incide
   assert.equal(sql.prepare('SELECT min(fetched) AS original FROM crawler_lists').get().original,minute);
   assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='search'").get().outcome,'HTTP 302');
   assert.equal(sql.prepare("SELECT outcome FROM crawler_refresh WHERE source='gpt'").get().outcome,'invalid list');
-  assert.equal(calls.length,33);
+  assert.equal(calls.length,2*feeds+1); // Common Crawl also tried its public reference.
   broken=false;
   await tick();
-  assert.equal(calls.length,49);
-  assert.equal(sql.prepare("SELECT count(*) n FROM crawler_refresh WHERE outcome='ok'").get().n,16);
+  assert.equal(calls.length,3*feeds+1);
+  assert.equal(sql.prepare("SELECT count(*) n FROM crawler_refresh WHERE outcome='ok'").get().n,feeds);
   await tick();
-  assert.equal(calls.length,49);
+  assert.equal(calls.length,3*feeds+1);
   t.mock.timers.tick(42*3600000);
   assert.equal((await read('all','hours=48')).crawlerChecks.length,0);
   assert.deepEqual((await read('all','days=7')).crawlerChecks,all.crawlerChecks);
@@ -326,7 +328,8 @@ test('drawer retains daily per-tool evidence across low-volume days, including p
   await tick(); await tick();
   const selected=await read('all','days=7');
   assert.equal(Date.parse(selected.crawlerToolsBegan), (current-2)*60000);
-  assert.equal(selected.crawlerSources.filter(t=>t.ready).length,16);
+  assert.equal(selected.crawlerSources.filter(t=>t.ready).length,17);
+  assert.ok(selected.crawlerSources.some(t=>t.name==='DuckAssistBot'&&t.ready));
   assert.deepEqual({...selected.toolEvidence.find(t=>t.tool==='atip')},{tool:'atip',recorded:5,screened:5,flagged:2,known:4,opens:1,reloads:1,interactions:1,activeDays:1,busiestDay:1});
   assert.deepEqual({...selected.crawlerTools.find(t=>t.tool==='planetpapers')},{tool:'planetpapers',family:'Bingbot',status:'unchecked',views:2,days:1});
   assert.equal(selected.crawlerTools.length,3);

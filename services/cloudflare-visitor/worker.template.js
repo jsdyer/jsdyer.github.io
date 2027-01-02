@@ -1965,6 +1965,8 @@ async function handle(request,env,ctx) {
   const publicPath=['/share-office','/event','/event-backup','/report','/poll'].includes(path);
   const adminPath=['/admin/vps','/admin/visit-days','/admin/verify-owner','/admin/d1-budget','/admin/ip-exclusions','/admin/growth-tools','/admin/growth','/admin/search-referrals','/admin/ranking-history','/admin/tool-activity','/admin/old-web','/admin/sharing','/admin/edge','/admin/behaviour','/admin/patterns','/admin/incidents','/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
+  if (path==='/public/bot-claims' && request.method==='GET' && !url.search && env.REPORTING_VPS)
+    return botClaimFeed(env);
   if (path==='/public/open-reviews' && request.method==='GET' && !url.search && env.REPORTING_VPS)
     return openReviewFeed(reportingDb(env));
   if (path==='/public/distributed-cases' && request.method==='GET' && !url.search)

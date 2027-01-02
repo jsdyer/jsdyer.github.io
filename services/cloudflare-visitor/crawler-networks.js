@@ -16,6 +16,7 @@ const crawlerSources=new Map(Object.entries({
   puser:'https://www.perplexity.ai/perplexity-user.json',
   cc:'https://index.commoncrawl.org/ccbot.json',
   duck:'https://duckduckgo.com/duckduckbot.json',
+  duckassist:'https://duckduckgo.com/duckassistbot.json',
   amazon:'https://amzndevresources.com/amazonbot/amazonbot-ip-addresses.json'
 }));
 const crawlerLists=new Map(Object.entries({
@@ -34,6 +35,53 @@ function crawlerList(family,product) {
   }
   if(family==='DuckDuckGo'&&name==='DuckDuckBot')return 'duck';
   return crawlerLists.get(family);
+}
+
+// Worker requests use literal product names. A display family can group
+// multiple products with different network lists or no published list.
+// Google distinguishes common crawlers from special-case crawlers:
+// https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+// https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+const workerClaimSources=new Map(Object.entries({
+  'OAI-SearchBot':'search','OAI-AdsBot':'ads',GPTBot:'gpt','ChatGPT-User':'chatgpt',
+  Amazonbot:'amazon','Amzn-SearchBot':'amznsearch','Amzn-User':'amznuser',
+  ClaudeBot:'claude','Claude-SearchBot':'claude','Claude-User':'claude',
+  PerplexityBot:'perplexity','Perplexity-User':'puser',
+  Applebot:'apple',Bingbot:'bing',CCBot:'cc',DuckDuckBot:'duck',DuckAssistBot:'duckassist',
+  Googlebot:'google','Googlebot-Image':'google','Googlebot-Video':'google',
+  GoogleOther:'google','GoogleOther-Image':'google','GoogleOther-Video':'google',
+  'Google-InspectionTool':'google','Google-CloudVertexBot':'google',
+  'AdsBot-Google':'special','AdsBot-Google-Mobile':'special','Mediapartners-Google':'special',
+  'Storebot-Google':'special','Google-Safety':'special'
+}));
+const workerClaimNames=new Map([...workerClaimSources.keys()].map(bot=>[bot.toLowerCase(),bot]));
+function workerClaim(agent) {
+  // Reject oversized declarations intact. A truncated suffix could contain
+  // a second claim. Ignore contact URLs before splitting comment fields.
+  if(typeof agent!=='string'||!agent||agent.length>2048||/[\r\n\0]/.test(agent))return null;
+  const tokens=agent.replace(/\/\/\S+|mailto:\S+/gi,'@').split(/[\t (),;]+/);
+  let bot,likeGooglebot=false;
+  for(const [i,token] of tokens.entries()){
+    const slash=token.indexOf('/');
+    const name=slash<0?token:token.slice(0,slash);
+    const product=workerClaimNames.get(name.toLowerCase());
+    if(!product){
+      // An additional unsupported crawler must not inherit another product's list.
+      if(/(?:bot|crawler|spider)$|^(?:BingPreview|MicrosoftPreview|Google-Extended|Applebot-Extended)$/i.test(name))return null;
+      continue;
+    }
+    if(slash>=0&&!/^\d+(?:\.\d+)*$/.test(token.slice(slash+1)))return null;
+    if(i>0&&tokens[i-1].toLowerCase()==='like'){
+      if(product!=='Googlebot')return null;
+      likeGooglebot=true;
+      continue;
+    }
+    if(bot&&bot!==product)return null;
+    bot=product;
+  }
+  // A compatibility comparison in an Applebot declaration is not a second identity.
+  if(!bot||(likeGooglebot&&bot!=='Applebot'))return null;
+  return {bot,source:workerClaimSources.get(bot)};
 }
 const crawlerSchema=[
   `CREATE TABLE IF NOT EXISTS crawler_minutes (minute INTEGER NOT NULL,tool TEXT NOT NULL,
@@ -103,7 +151,8 @@ const crawlerReference='https://coolcode.ca/robotwatch/reference/ccbot.json';
 const crawlerProviderNames=new Map(Object.entries({
   google:'Google common crawlers',special:'Google special crawlers',search:'OAI-SearchBot',
   chatgpt:'ChatGPT-User',ads:'OAI-AdsBot',gpt:'GPTBot',claude:'Anthropic crawlers',apple:'Applebot',
-  bing:'Bingbot',duck:'DuckDuckBot',cc:'Common Crawl',perplexity:'PerplexityBot',puser:'Perplexity-User',
+  bing:'Bingbot',duck:'DuckDuckBot',duckassist:'DuckAssistBot',cc:'Common Crawl',
+  perplexity:'PerplexityBot',puser:'Perplexity-User',
   amazon:'Amazonbot',amznsearch:'Amzn-SearchBot',amznuser:'Amzn-User'
 }));
 async function sourceHealth(db,minute) {

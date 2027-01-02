@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {pressureModel, routeModel,target} from '../admin/worker-pressure.mjs';
 
 const start = Date.UTC(2027,0,1), end = start + 3600000;
@@ -75,4 +76,60 @@ test('missing or invalid Claude-User rows leave the original route report intact
     {target:['settings']},{calls:0},{calls:'3'},{calls:23},{status:99},{status:600},{status:'404'}]) {
     assert.deepEqual(routeModel({...routes,claims:[{...claim,...invalid}]},'1h'),expected);
   }
+});
+
+test('compare the same network check on different hosts and bot labels without keeping the request',()=>{
+  const claims = [
+    {...claim,bot:'Googlebot',calls:2,network:'outside',raw:'/private',address:'private'},
+    {...claim,bot:'Googlebot',calls:3,method:'GET',network:'outside'},
+    {...claim,bot:'Googlebot',calls:4,network:'unavailable'},
+    {...claim,bot:'Googlebot',calls:1,host:'original'},
+    {...claim,bot:'Claude-User',calls:3,network:'outside'},
+    {...claim,calls:6},
+    {...claim,bot:'Bingbot',host:'other',calls:2,network:'unavailable'}
+  ];
+  const model = routeModel({...routes,claims},'1h');
+  assert.deepEqual(model.claims.network,{match:7,outside:8,unavailable:6});
+  assert.deepEqual(model.claims.host,{api:18,original:1,other:2});
+  assert.deepEqual(model.claimGroups,[
+    {bot:'Googlebot',host:'api',match:0,outside:5,unavailable:4},
+    {bot:'Claude-User',host:'api',match:6,outside:3,unavailable:0},
+    {bot:'Googlebot',host:'original',match:1,outside:0,unavailable:0},
+    {bot:'Bingbot',host:'other',match:0,outside:0,unavailable:2}
+  ]);
+  assert.equal(model.claims.calls,21);
+  assert.doesNotMatch(JSON.stringify(model),/private/);
+  assert.deepEqual(routeModel({...routes,claims:[...claims].reverse()},'1h'),model);
+});
+
+test('old snapshots mean Claude-User only when the bot property is absent',()=>{
+  const before = routeModel({...routes,claims:[claim]},'1h');
+  const after = routeModel({...routes,claims:[{...claim,bot:'Claude-User'}]},'1h');
+  assert.deepEqual(before,after);
+  assert.equal(before.claimGroups[0].bot,'Claude-User');
+  const plain = routeModel(routes,'1h');
+  for (const bot of [undefined,null,'',false,['Googlebot'],'Googlebot/2.1','__proto__','constructor','Other Google']) {
+    assert.deepEqual(routeModel({...routes,claims:[claim,{...claim,bot}]},'1h'),plain);
+  }
+  assert.deepEqual(routeModel({...routes,claims:[claim,{...claim,bot:'Claude-User'}]},'1h'),plain);
+});
+
+test('all supported Worker products stay separate even when sharing a published list',async()=>{
+  const src = readFileSync(new URL('../services/cloudflare-visitor/crawler-networks.js',import.meta.url),'utf8');
+  const {workerClaimSources} = await import('data:text/javascript;base64,'+
+    Buffer.from(src+'\nexport {workerClaimSources};').toString('base64'));
+  const claims = [...workerClaimSources.keys()].map(bot=>({...claim,bot,calls:1}));
+  const sample = routeModel({...routes,claims,rows:[{...event,calls:claims.length}]},'1h');
+  assert.equal(sample.claimGroups.length,claims.length);
+  assert.equal(sample.claims.network.match,claims.length);
+  assert.equal(sample.claims.settingsHead,claims.length);
+});
+
+test('a capped list of Worker checks remains visibly partial even when routes fit',()=>{
+  const claims = Array.from({length:513},(_,i)=>({...claim,bot:'CCBot',calls:1,
+    method:i<500?'GET':'HEAD',status:100+i%500}));
+  const data = {...routes,rows:[{...event,calls:513}]};
+  assert.equal(routeModel({...data,claims:claims.slice(0,511)},'1h').claimsAtLimit,false);
+  assert.equal(routeModel({...data,claims:claims.slice(0,512)},'1h').claimsAtLimit,true);
+  assert.deepEqual(routeModel({...data,claims},'1h'),routeModel(data,'1h'));
 });

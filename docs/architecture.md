@@ -1,6 +1,6 @@
 # CoolCode service map
 
-Visitor API routing and private referral reports updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
+Visitor API, referral reports and bot network checks updated 2 January 2027 · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
 
 [Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
@@ -74,18 +74,39 @@ The RobotWatch collector reads signed reports from the VPS and saves evidence in
 
 #### Private network comparison
 
-Requests to either Visitor API address can claim to be `Claude-User`. The Worker compares the source address in memory with a cached copy of [Anthropic’s published crawler networks](https://claude.com/crawling/bots.json). The existing signed connection carries the public list to the Worker and grouped counts back to the VPS.
+Both Visitor API addresses receive requests that claim bot names. The Worker checks 30 supported product labels against [17 published network lists](../services/cloudflare-visitor/README.md#crawler-network-checks). It compares the connecting address in memory. Only the fixed categories and counts enter the private report.
 
 ```mermaid
 flowchart TD
     E["Scheduled crawler list refresh"] -->|"Existing mirror"| L["VPS · cached public networks"]
     L -->|"Signed read"| W["Visitor Worker · in-memory check"]
-    H["Both API hosts"] -->|"Claude-User samples"| W
-    W -->|"Grouped counts only"| V["VPS · worker_claim_minutes"]
-    V -->|"Existing snapshot"| O["Owner report"]
+    H["Both API hosts"] -->|"Supported bot labels"| W
+    W -->|"Grouped counts only"| V["VPS · worker_bot_minutes"]
+    V --> S["Private route summary"]
+    C["Earlier Claude-User samples"] --> S
+    S --> O["Admin · Bot network checks"]
 ```
 
-The [comparison results](../services/reporting-vps/OPERATIONS.md#private-claude-user-comparison) distinguish a network match, an address outside the list and an unavailable check. A match supports the network claim. The caller’s identity and intent remain unknown. The comparison runs in the background and leaves request handling, emergency delivery and the public feed unchanged.
+The [owner report](../services/reporting-vps/OPERATIONS.md#private-bot-network-comparison) shows calls inside and outside each list alongside unavailable checks. A network match alone cannot establish who sent a request or why. Neither a mismatch nor an unavailable check blocks a request. The emergency path remains unchanged.
+
+#### Public RobotWatch cases
+
+RobotWatch treats Worker requests and browser pageviews as separate sources. A single page load can produce many HTTP requests. Adding the two totals would be misleading.
+
+```mermaid
+flowchart TD
+    S["VPS · sealed daily Worker summaries"] --> W["Visitor API · GET /public/bot-claims"]
+    W --> G["RobotWatch · GitHub Pages workflow"]
+    B["Public browser archive · network counts"] --> G
+    G -->|"Apply the threshold per source"| A["Archive qualifying cases"]
+    A --> P["Publish on RobotWatch"]
+    T["www and api HTTPS certificates"] -->|"First daily observation"| G
+    G -->|"Separate certificate calendar"| P
+```
+
+An eligible case requires at least ten observations outside the published list **for the same source, bot and UTC date**. A day can appear no earlier than midnight UTC two dates later. For example, January 2 becomes eligible on January 4 at 00:00 UTC. The [public feed](https://api.coolcode.ca/public/bot-claims) serves sealed Worker cases only. The build reads browser evidence separately from [RobotWatch’s existing public archive](https://github.com/jsdyer/robotwatch/blob/main/web/data/archive.json). These cases omit small counts and private request details. A missing case cannot establish that there was no activity.
+
+The [experiment calendar](https://github.com/jsdyer/robotwatch#experiment-calendar) tracks the first daily TLS observation for the existing www and api hosts for 90 UTC dates. The GitHub job checks only which certificate names cover each connection. It sends no HTTP request for this test. It records the category, never addresses or full certificates. This measures what the runner saw, with no change to DNS, certificates, routes or firewall rules. The Pages display trails by two UTC dates.
 
 ### Reporting history
 
