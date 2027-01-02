@@ -386,7 +386,11 @@ async function apiHandle(request,env,ctx) {
     await db.prepare('DELETE FROM gateway_budget WHERE expiry<=?').bind(captured).run();
     // <=256 records; ordinary responses <=500 KB, package evidence <=1 MB.
     // Popular projects such as PHP exceed 500 KB after lossless field selection.
-    if(plan.ttl>0 && encoder.encode(payload).byteLength<=(plan.group==='repology'?1000000:500000)) await db.batch([
+    // On the signed transport the JSON payload becomes a quoted SQL parameter.
+    // Reserve over 4 KiB for the fixed statements and parameters in the 1 MiB request.
+    // A cache miss is preferable to losing a successful package lookup.
+    if(plan.ttl>0 && encoder.encode(payload).byteLength<=(plan.group==='repology'?1000000:500000) &&
+       (env.STORAGE_MODE!=='vps'||encoder.encode(JSON.stringify(payload)).byteLength<=1044480)) await db.batch([
       db.prepare('DELETE FROM gateway_cache WHERE expiry<=?').bind(captured),
       db.prepare('DELETE FROM gateway_budget WHERE expiry<=?').bind(captured),
       db.prepare('INSERT INTO gateway_cache(id,payload,expiry,touched) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,expiry=excluded.expiry,touched=excluded.touched').bind(id,payload,captured+plan.ttl*1000,captured),

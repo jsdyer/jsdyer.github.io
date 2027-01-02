@@ -73,9 +73,9 @@ On December 25, 2026 at 21:18 UTC, enabled Smart Tiered Cache and one zone cache
 
 ## Private resource history
 
-The D1 data here continue to describe the original Cloudflare reporting database. A day without a reporting D1 measurement stays unknown. Worker invocations can still be available independently. See [VPS operations](../reporting-vps/OPERATIONS.md) for local SQLite measurements.
+Through **January 2, 2027 UTC**, D1 readings cover `coolcode-reports`. Starting **January 3, 2027 UTC**, they cover `coolcode-outage` for emergency deliveries and counter snapshots. Each closed day uses one source, including on retries. Keep the two series separate when comparing peaks. A missing reading stays unknown even if the other database reported activity. Worker invocations can still be available independently. See [VPS operations](../reporting-vps/OPERATIONS.md) for local SQLite measurements.
 
-After 01:00 UTC the same clock archives one closed UTC date at a time. `edge_resource_days` retains D1 batches, read and write queries, rows read and rows written for the reporting database, plus invocations and outbound subrequests for the visitor Worker. These counts include maintenance and administration. Keep them separate from account quotas and page opens. This private table supplies three rounded ratios to the delayed Robot Watch feed. The optional `allowance` object uses tenths of a percent of the daily Free references for reporting D1 rows read (5 million), rows written (100,000) and visitor Worker invocations (100,000). A null reading stays unknown. Analytics can exceed the reference. Never interpret them as a bill, account-wide usage or work attributed to a particular caller. The allowance panel omits database IDs, raw counts and subrequest totals.
+After 01:00 UTC the same clock archives one closed UTC date at a time. `edge_resource_days` retains D1 batches, read and write queries, rows read and rows written for the selected database, plus invocations and outbound subrequests for the visitor Worker. These counts include maintenance and administration. Keep them separate from account quotas and page opens. This private table supplies three rounded ratios to the delayed Robot Watch feed. The optional `allowance` object uses tenths of a percent of the daily Free references for D1 rows read (5 million), rows written (100,000) and visitor Worker invocations (100,000). A null reading stays unknown. Analytics can exceed the reference. Never interpret them as a bill, account-wide usage or work attributed to a particular caller. The allowance panel omits database IDs, raw counts and subrequest totals.
 
 ### Hourly activity and bandwidth
 
@@ -85,7 +85,7 @@ For recovery from an existing closed archive, call `await backfillTimeGrid(archi
 
 The collector considers the last seven closed dates. Backfill steps are ten minutes apart. Missing groups remain NULL and are retried after six hours within that window. A completely unavailable day has no row. A complete measurement takes one archive row. An incomplete date can receive one more write to fill its missing group. Completed observations never expire or get overwritten.
 
-The SQL binding lists up to 64 distinct database IDs for the day in memory. Only a match to the SHA-256 digest of the reporting database’s lowercase UUID permits a query for database totals. No IDs are saved. If the reporting database changes, verify the replacement and update `reportsDigest` in `resource.mjs` and the synthetic digest fixture in the resource test.
+The SQL binding lists up to 64 distinct database IDs for the day in memory. Only a match to the SHA-256 digest of the selected database’s lowercase UUID permits a query for database totals. No IDs are saved. For another change, add the verified digest with a new UTC boundary in `resource.mjs`. Preserve earlier mappings for catch-up. Update the synthetic fixture in `tests/cloudflare-resource.test.mjs` and the RobotWatch allowance labels and CSV source together.
 
 ## Googlebot rechecks
 

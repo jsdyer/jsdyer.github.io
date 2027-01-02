@@ -57,7 +57,7 @@ python3 -I /opt/coolcode-reporting/check_direct.py
 python3 -I /opt/coolcode-reporting/db_status.py --check
 ```
 
-The upgrade reuses all current keys, the inbox, receipts, reports and original baseline. It verifies a paired local backup before replacing the container. If the new container fails its checks the installer attempts to start the previous image with the current data. See [upgrade and backup](UPGRADE.md). Check available disk first, including room for the Docker layers and two copies of both databases. Keep an encrypted backup on another host. The original mirror, seed, `finish` and `recover_temp.py` are not part of an upgrade.
+The upgrade reuses all current keys, the inbox, receipts, reports and original baseline. It verifies a paired local backup before replacing the container. If the new container fails its checks the installer attempts to start the previous image with the current data. See [upgrade and backup](UPGRADE.md). Check available disk first, including room for the Docker layers and two copies of all installed databases. Keep an encrypted backup on another host. The original mirror, seed, `finish` and `recover_temp.py` are not part of an upgrade.
 
 ## Owner dashboard
 
@@ -95,6 +95,8 @@ du -sh /var/lib/coolcode-reporting /var/backups/coolcode-reporting
 ```
 
 Expect `live`, a fresh heartbeat, no receiver or review error and a queue that returns to zero. A duplicate counts an attempted redelivery that SQLite already knows about. Applied receipts include actions and other events. Only pageviews increment the raw view total. Check again after a minute if pending rises. A restart can leave the review timestamp empty until the next quarter hour. Keep logs private.
+
+After the operations import, `--check` also checks the integrity of `operations.sqlite`. The current storage and table figures in Admin include this database when the upgraded receiver reports it. If only the import receipt is available, the table count is labeled as the count at import. The SQL activity graphs and QPS history still measure the reports and inbox connections only.
 
 The default is today's UTC total and the last 15 complete minutes. `--day` changes the daily totals. The rolling window always ends at the current minute. `--check` adds SQLite quick checks and reconciles raw pageviews against the baseline plus changes. Run it occasionally, especially after a restart. A large read can hold a WAL snapshot open and delay reclamation. Keep all SQLite WAL files intact.
 

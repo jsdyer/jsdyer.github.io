@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect the two live reporting databases locally. No secrets or network access."""
+"""Inspect the local reporting databases, including operations when installed. No secrets or network access."""
 import argparse
 from contextlib import closing
 from datetime import date, datetime, timezone
@@ -15,7 +15,8 @@ import sys
 import time
 
 DATA = Path('/var/lib/coolcode-reporting')
-DATABASES = ('reports', 'inbox')
+METERED = ('reports', 'inbox')
+DATABASES = (*METERED, 'operations')
 METRICS = ('statements', 'rowsReturned', 'rowsChanged', 'errors')
 
 
@@ -49,8 +50,8 @@ def workload(root, day, now):
     row = snapshot['days'].get(day)
     if row is None:
         return None
-    usage = {name: {k: number(row[name][k]) for k in METRICS} for name in DATABASES}
-    usage['combined'] = {k: sum(usage[name][k] for name in DATABASES) for k in METRICS}
+    usage = {name: {k: number(row[name][k]) for k in METRICS} for name in METERED}
+    usage['combined'] = {k: sum(usage[name][k] for name in METERED) for k in METRICS}
     return dict(since=utc(row['since']), ageSeconds=max(0, (now-number(snapshot['updated']))//1000), **usage)
 
 
@@ -70,6 +71,8 @@ def inspect_db(root, name, day, minute, minutes, check):
         db.executescript('PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; BEGIN;')
         size = db.execute('PRAGMA page_size').fetchone()[0]
         result['reusableBytes'] = size * db.execute('PRAGMA freelist_count').fetchone()[0]
+        result['tables'] = number(db.execute(
+            "SELECT count(*) FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'").fetchone()[0])
         if name == 'reports':
             result['raw'] = number(db.execute('SELECT total FROM _cc_base').fetchone()[0])
             result['dayRaw'] = number(db.execute(
@@ -98,7 +101,7 @@ def inspect_db(root, name, day, minute, minutes, check):
             if check:
                 total = db.execute("SELECT coalesce(sum(total),0) FROM counts WHERE type='pageview'").fetchone()[0]
                 result['rawMatches'] = total == result['raw']
-        else:
+        elif name == 'inbox':
             last, applied, duplicates = db.execute('SELECT lastDelivery,applied,duplicates FROM state').fetchone()
             result.update(lastDelivery=utc(last), applied=number(applied), duplicates=number(duplicates),
                           pending=db.execute('SELECT count(*) FROM inbox WHERE payload IS NOT NULL').fetchone()[0])
@@ -118,10 +121,17 @@ def collect(root, now, day=None, minutes=15, check=False):
     result = dict(utc=utc(now), day=day, minutes=minutes, phase=phase, heartbeatSeconds=age,
                   lastReview=utc(status.get('lastReview', 0)), reviewError=bool(status.get('reviewError')),
                   receiverError=status['error'] is not None, freeBytes=usage.free, totalBytes=usage.total,
-                  workload=workload(root, day, now))
+                  workload=workload(root, day, now), workloadDatabases=list(METERED))
     ok = phase == 'live' and -5 <= age <= 30 and not result['receiverError'] and not result['reviewError']
     for name in DATABASES:
         if name == 'reports' and phase == 'capture':
+            continue
+        if name == 'operations' and not os.path.lexists(root / 'operations.sqlite'):
+            # Older deployments lack both files. A receipt alone means the
+            # expected live database disappeared. Never create a replacement.
+            if os.path.lexists(root / 'operations.sqlite.checked.json'):
+                result[name] = dict(unavailable=True)
+                ok = False
             continue
         data = inspect_db(root, name, day, now//60000, minutes, check)
         result[name] = data
@@ -159,16 +169,20 @@ def show(data):
     for name in DATABASES:
         if name in data:
             db = data[name]
+            if db.get('unavailable'):
+                print(name, 'missing database file for verified import')
+                continue
             print(f"{name:10} file {db['fileBytes']/2**20:.2f} MiB   WAL {db['walBytes']/2**20:.2f} MiB   "
-                  f"reusable {db['reusableBytes']/2**20:.2f} MiB",
+                  f"reusable {db['reusableBytes']/2**20:.2f} MiB   tables {db['tables']}",
                   ' quick_check ' + ('OK' if db['quickCheck'] else 'FAILED') if 'quickCheck' in db else '')
     usage = data['workload']
     if not usage:
         print('Receiver workload unavailable for', data['day'], 'UTC')
         return
     print('Receiver workload', data['day'], 'UTC   since', usage['since'], f"snapshot age {usage['ageSeconds']}s")
+    print('Combined SQL activity covers reports and inbox only.')
     print('             Statements    Rows returned    Rows changed     Errors')
-    for name in (*DATABASES, 'combined'):
+    for name in (*METERED, 'combined'):
         row = usage[name]
         print(f"{name:10}{row['statements']:13,}{row['rowsReturned']:17,}{row['rowsChanged']:16,}{row['errors']:11,}")
     print('Returned rows exclude unseen scans. Changes can include rolled-back work. D1 billing counts differ.')
@@ -178,7 +192,7 @@ def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--day', type=date.fromisoformat, help='UTC day for pageviews and workload (default today)')
     parser.add_argument('--minutes', type=int, default=15, help='Most recent complete minutes, 1 to 1440')
-    parser.add_argument('--check', action='store_true', help='Scan both databases with quick_check and verify raw total')
+    parser.add_argument('--check', action='store_true', help='Run quick_check on each database present and verify the raw pageview total')
     parser.add_argument('--json', action='store_true', help='Output machine-readable aggregates')
     args = parser.parse_args()
     if not 1 <= args.minutes <= 1440:

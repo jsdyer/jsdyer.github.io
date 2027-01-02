@@ -72,6 +72,61 @@ class DatabaseStatus(unittest.TestCase):
         self.assertNotIn('PRIVATE', json.dumps(result))
         self.assertEqual(before, [db.execute('PRAGMA data_version').fetchone() for db in (self.inbox, self.reports)])
 
+    def test_operations_counts_real_tables_and_wal_without_changing_the_database(self):
+        file = self.root / 'operations.sqlite'
+        db = sqlite3.connect(file, isolation_level=None)
+        self.addCleanup(db.close)
+        db.executescript("""
+            PRAGMA journal_mode=WAL;
+            CREATE TABLE private_names(id INTEGER PRIMARY KEY AUTOINCREMENT, n INTEGER);
+            CREATE VIEW private_view AS SELECT * FROM private_names;
+            INSERT INTO private_names(n) VALUES (1);
+        """)
+        before = db.execute('PRAGMA data_version').fetchone()
+        data = status.collect(self.root, NOW, check=True)
+        ops = data['operations']
+        self.assertTrue(data['healthy'])
+        self.assertTrue(ops['quickCheck'])
+        self.assertEqual(ops['tables'], 1)
+        self.assertEqual(ops['fileBytes'], file.stat().st_size)
+        self.assertEqual(ops['walBytes'], (self.root / 'operations.sqlite-wal').stat().st_size)
+        self.assertGreater(ops['walBytes'], 0)
+        self.assertEqual(before, db.execute('PRAGMA data_version').fetchone())
+        with redirect_stdout(StringIO()) as output:
+            status.show(data)
+        self.assertRegex(output.getvalue(), r'operations +file .*WAL .*tables 1.*quick_check OK')
+        self.assertNotIn('private_names', json.dumps(data) + output.getvalue())
+        # Simulate a failed quick_check for this file only, without relying
+        # on differences in how SQLite versions diagnose corrupt pages.
+        connect = sqlite3.connect
+
+        class FailedCheck(sqlite3.Connection):
+            def execute(self, sql, *args):
+                if sql == 'PRAGMA quick_check(1)':
+                    return super().execute("SELECT 'failure in private_names'")
+                return super().execute(sql, *args)
+
+        def open_db(path, **kw):
+            if 'operations.sqlite' in path:
+                kw['factory'] = FailedCheck
+            return connect(path, **kw)
+
+        with patch.object(status.sqlite3, 'connect', side_effect=open_db):
+            failure = status.collect(self.root, NOW, check=True)
+        self.assertFalse(failure['healthy'])
+        self.assertFalse(failure['operations']['quickCheck'])
+        self.assertNotIn('private_names', json.dumps(failure))
+
+    def test_missing_operations_file_is_optional_only_before_import(self):
+        before = status.collect(self.root, NOW)
+        self.assertNotIn('operations', before)
+        self.assertTrue(before['healthy'])
+        (self.root / 'operations.sqlite.checked.json').write_text('{}')
+        result = status.collect(self.root, NOW)
+        self.assertFalse(result['healthy'])
+        self.assertEqual(result['operations'], dict(unavailable=True))
+        self.assertFalse((self.root / 'operations.sqlite').exists())
+
     def test_usage_by_day(self):
         reports = dict(statements=25, rowsReturned=14, rowsChanged=7, errors=1, secret='PRIVATE')
         inbox = dict(statements=24, rowsReturned=8, rowsChanged=15, errors=0)
@@ -90,6 +145,8 @@ class DatabaseStatus(unittest.TestCase):
         with redirect_stdout(StringIO()) as output:
             status.show(result)
         self.assertIn('Rows returned', output.getvalue())
+        self.assertEqual(result['workloadDatabases'], ['reports', 'inbox'])
+        self.assertIn('reports and inbox only', output.getvalue())
         self.assertNotIn('PRIVATE', output.getvalue() + json.dumps(result))
 
     def test_stale_capture_error_and_drift(self):

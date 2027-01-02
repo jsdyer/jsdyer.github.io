@@ -250,14 +250,22 @@ test('diagnostic uses only scratch databases, including with a WAL and a blocked
   assert.deepEqual(readFileSync(store.dir+'/status.json'),status);
 });
 
-test('one-minute outage, lost direct and batch acknowledgements, replay after restart and queue budget',async t=>{
+test('isolated one-minute outage, lost acknowledgements, replay after restart and queue budget',async t=>{
   const store=create(t);
   seed(store);
   await store.pump();
   const edge=new DatabaseSync(':memory:');
-  edge.exec(schema);
+  // The production outage store starts with just the two public snapshots.
+  // Omit the old DB binding entirely, even for the scheduled replay.
+  edge.exec(schema.split('\n').filter(line=>/^CREATE TABLE (public_page_totals|counter_snapshot)\(/.test(line)).join('\n'));
+  const file=store.dir+'/operations.sqlite';
+  const ops=new DatabaseSync(file);
+  ops.exec(schema);
+  ops.exec('CREATE TABLE IF NOT EXISTS reports(id TEXT);CREATE TABLE IF NOT EXISTS edge_days(n);');
+  ops.close();
+  writeFileSync(file+'.checked.json',JSON.stringify({version:1,verified:true,source:'b'.repeat(64)}));
   t.after(()=>edge.close());
-  const env={DB:d1(edge),TOOL_REACH_KEY:'fixture-secret',REPORTING_VPS:endpoint+'#'+keys.visitor};
+  const env={STORAGE_MODE:'vps',OUTAGE:d1(edge),TOOL_REACH_KEY:'fixture-secret',REPORTING_VPS:endpoint+'#'+keys.visitor};
   const start=Date.parse('2027-01-01T12:14:00Z');
   t.mock.timers.enable({apis:['Date'],now:start});
   writeFileSync(store.dir+'/reach',env.TOOL_REACH_KEY);
@@ -309,7 +317,7 @@ test('one-minute outage, lost direct and batch acknowledgements, replay after re
   const ciphertext=edge.prepare('SELECT sealed FROM vps_event_outbox LIMIT 1').get().sealed;
   assert.ok(!Buffer.from(ciphertext).includes('pageview'));
   assert.equal(store.total(),1);
-  assert.equal(edge.prepare('SELECT count(*) n FROM counts').get().n,0);
+  assert.equal(edge.prepare("SELECT count(*) n FROM sqlite_schema WHERE name='counts'").get().n,0);
   assert.equal(await drainVps(env),false);
   assert.equal(queued(),volume);
   assert.equal(edge.prepare('SELECT admissions FROM vps_outage_days').get().admissions,volume);
@@ -333,6 +341,9 @@ test('one-minute outage, lost direct and batch acknowledgements, replay after re
   await worker.scheduled({cron:'*/15 * * * *'},env);
   assert.equal(queued(),0);
   assert.equal(batches,2+Math.ceil(volume/16));
+  assert.deepEqual(edge.prepare("SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name").all().map(x=>x.name),
+    ['counter_snapshot','public_page_totals','vps_event_outbox','vps_outage_days']);
+  assert.equal(edge.prepare('SELECT views FROM public_page_totals WHERE id=1').get().views,volume);
   assert.equal(store.total(),volume);
   assert.equal(store.pending(),0);
   assert.equal(store.state().applied,volume);

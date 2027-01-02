@@ -38,6 +38,7 @@ test('capture exposes queue and process metrics without payloads, paths, errors 
   assert.equal(data.reviewError,true);
   assert.deepEqual(data.databases.reports,{bytes:0,walBytes:0,tables:0});
   assert.equal(data.databases.inbox.tables,5);
+  assert.equal(Object.hasOwn(data.databases,'operations'),false);
   assert.ok(data.disk.total>0&&data.disk.free>=0&&data.disk.free<=data.disk.total);
   assert.ok(data.process.rss>0&&data.process.uptime>=0);
   assert.doesNotMatch(JSON.stringify(data),/private|fingerprint|payload|secret|[a-f0-9]{32}/);
@@ -141,4 +142,36 @@ test('private RobotWatch separates Worker samples, receiver legs, empty minutes 
   assert.deepEqual(visitor.types,{views:6,suggestions:4});
   assert.deepEqual(visitor.minutes.slice(0,4),[8,13,3,null]);
   assert.doesNotMatch(JSON.stringify(data),/private-query|coolcode-intake|@poll/);
+});
+
+test('operations file reports current WAL and table count without disclosing the import marker or schema',t=>{
+  const store=fixture(t),path=store.dir+'/operations.sqlite';
+  const db=new DatabaseSync(path);
+  db.exec('CREATE TABLE private_names(id INTEGER PRIMARY KEY AUTOINCREMENT)');
+  db.close();
+  store.operationsDb=()=>assert.fail('overview must not activate a file');
+  assert.equal(overview(store).databases.operations,null);
+  writeFileSync(path+'.checked.json',JSON.stringify({version:1,verified:true,source:'b'.repeat(64),tables:1}));
+  const before=overview(store);
+  assert.deepEqual(before.databases.operations,{bytes:statSync(path).size,walBytes:0,tables:1,atImport:true});
+  assert.equal(store.operations,undefined);
+  store.operations=new DatabaseSync(path);
+  store.operations.exec('PRAGMA journal_mode=WAL; CREATE TABLE private_labels(n); CREATE VIEW private_view AS SELECT n FROM private_labels; PRAGMA query_only=ON');
+  const data=overview(store);
+  assert.deepEqual(data.databases.operations,{bytes:statSync(path).size,walBytes:statSync(path+'-wal').size,tables:2});
+  assert.ok(data.databases.operations.walBytes>0);
+  assert.equal(data.workload,null);
+  assert.doesNotMatch(JSON.stringify(data),/private|[a-f0-9]{64}/);
+});
+
+test('damaged operations metadata leaves delivery counts visible and never creates a missing file',t=>{
+  const store=fixture(t),path=store.dir+'/operations.sqlite';
+  writeFileSync(path+'.checked.json','PRIVATE');
+  assert.equal(overview(store).databases.operations,null);
+  assert.equal(statSync(path,{throwIfNoEntry:false}),undefined);
+  writeFileSync(path,'');
+  const data=overview(store);
+  assert.equal(data.databases.operations,null);
+  assert.equal(data.pending,1);
+  assert.doesNotMatch(JSON.stringify(data),/PRIVATE/);
 });

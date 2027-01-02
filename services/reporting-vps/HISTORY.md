@@ -22,7 +22,7 @@ Dates before installation may have aggregate data only. Replace the example date
 
 ## What the SQL meter counts
 
-Queries per second (QPS) counts successful prepared statement executions on the live receiver's two SQLite connections. One visit can cause many statements. Health checks and other background work count too. Direct SQL scripts, separate admin shell processes and the meter's own archive operations are excluded from the statement count. Errors count preparation and execution failures separately. Returned rows exclude unseen scans. SQLite's change counter includes triggers, direct changes and work later rolled back. These figures use different units from D1 billing.
+Queries per second (QPS) counts successful prepared statement executions on the live receiver's `reports.sqlite` and `inbox.sqlite` connections. The separate `operations.sqlite` connection contributes to current storage figures only. One visit can cause many statements. Health checks and other background work count too. Direct SQL scripts, separate admin shell processes and the meter's own archive operations are excluded from the statement count. Errors count preparation and execution failures separately. Returned rows exclude unseen scans. SQLite's change counter includes triggers, direct changes and work later rolled back. These figures use different units from D1 billing.
 
 The combined peak is the highest simultaneous total across both databases. The average divides timed statements by observed seconds. Peaks and averages exclude older aggregate measurements. The latest bin is usually partial. Compare the saved time and seconds observed with the requested interval.
 

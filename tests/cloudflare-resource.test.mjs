@@ -10,14 +10,19 @@ const now = Date.parse('2026-12-25T02:00:00Z');
 const hour = 3600000, minute = 60000, day = 24 * hour;
 const expected = 'abcd1111-1111-1111-1111-111111111111';
 const other = 'abcd2222-2222-2222-2222-222222222222';
+const outage = 'abcd3333-3333-3333-3333-333333333333';
 
 function setup(t) {
-  // No real UUID needed. Only our synthetic reporting database can match.
+  // No real UUIDs or data are needed.
   const digest = crypto.subtle.digest.bind(crypto.subtle);
-  t.mock.method(crypto.subtle, 'digest', (algorithm, bytes) =>
-    algorithm === 'SHA-256' && new TextDecoder().decode(bytes) === expected
-      ? Buffer.from('f135a58873f3dc84cafcc43d30c0e0e8fa6b9ebc5884aa704def84a1c643f7e7', 'hex')
-      : digest(algorithm, bytes));
+  const fixtures = new Map([
+    [expected, 'f135a58873f3dc84cafcc43d30c0e0e8fa6b9ebc5884aa704def84a1c643f7e7'],
+    [outage, '708a161f0fb5ab0a8b2424db7ff20b19135e41990d8ae1fee73c217fddb65444'],
+  ]);
+  t.mock.method(crypto.subtle, 'digest', (algorithm, bytes) => {
+    const value = algorithm === 'SHA-256' && fixtures.get(new TextDecoder().decode(bytes));
+    return value ? Buffer.from(value, 'hex') : digest(algorithm, bytes);
+  });
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(schema);
   t.after(() => sqlite.close());
@@ -85,6 +90,33 @@ test('one private reading per closed UTC day, seven-day catchup and no public pr
   assert.equal(rows().length, 8);
   assert.equal(changes(), 8);
   assert.equal(rows()[0].day, '2026-12-25');
+});
+
+test('closed UTC days select one D1 source even when catching up across the handoff', async t => {
+  const {sample, queries, tick, rows} = setup(t);
+  const fourth = Date.parse('2027-01-04T02:00Z');
+  sample.ids = [{databaseId: expected}, {databaseId: outage}];
+  await tick(fourth);
+  sample.ids.reverse();
+  await tick(fourth + 10 * minute);
+  assert.deepEqual(queries.filter(q => q.key === 'db').map(q => [q.params.start, q.params.db]), [
+    ['2027-01-03T00:00:00.000Z', outage],
+    ['2027-01-02T00:00:00.000Z', expected],
+  ]);
+  assert.deepEqual(rows().map(row => row.day), ['2027-01-03','2027-01-02']);
+});
+
+test('old D1 activity cannot fill a missing emergency reading or suppress Worker measurements', async t => {
+  const {sample, queries, tick, rows} = setup(t);
+  const fourth = Date.parse('2027-01-04T02:00Z');
+  await tick(fourth);
+  assert.equal(rows()[0].rows_read, null);
+  assert.equal(rows()[0].invocations, 29);
+  assert.deepEqual(queries.map(q => q.key), ['ids', 'worker']);
+  sample.ids.push({databaseId:outage});
+  await tick(fourth + 6 * hour);
+  assert.equal(queries.at(-1).params.db, outage);
+  assert.equal(rows()[0].rows_read, 10);
 });
 
 test('a different database cannot supply totals, and only missing data is retried', async t => {

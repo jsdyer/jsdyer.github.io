@@ -592,3 +592,17 @@ test('Podcast Route refreshes saved references without persisting any provider r
   }
   assert.equal(hits.length,4);
 });
+
+test('an escaped package result exceeding the VPS packet limit bypasses only the cache',async t=>{
+  const {apiHandle}=await import('data:text/javascript;base64,'+Buffer.from(source+'\nexport {apiHandle};').toString('base64'));
+  const env={...environment(),STORAGE_MODE:'vps'};
+  t.after(()=>env.sql.close());
+  const rows=Array.from({length:215},(_,i)=>({repo:'repo'+i,version:'1',summary:'"'.repeat(1800)}));
+  stub(t,async()=>Response.json(rows));
+  const result=await apiHandle(request('/api/distropilot/project?name=php'),env,{});
+  assert.deepEqual(result.body.data,rows);
+  const payload=JSON.stringify(result.body);
+  assert.ok(Buffer.byteLength(payload)<1000000 && Buffer.byteLength(JSON.stringify(payload))>1048576);
+  assert.equal(env.sql.prepare('SELECT count(*) n FROM gateway_cache').get().n,0);
+  assert.equal(env.sql.prepare("SELECT hits FROM gateway_budget WHERE id LIKE 'repology:%'").get().hits,1);
+});

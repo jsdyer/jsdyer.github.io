@@ -1,6 +1,6 @@
 // Aggregate-only owner diagnostics. Do not publish status, open another
 // connection, checkpoint a live WAL or scan the pageview history here.
-import {closeSync,constants,fstatSync,openSync,readFileSync,statfsSync,statSync} from 'node:fs';
+import {closeSync,constants,fstatSync,lstatSync,openSync,readFileSync,statfsSync,statSync} from 'node:fs';
 import {readWorkloadHistory} from './sqlite.mjs';
 import {join} from 'node:path';
 import {memoryUsage,uptime} from 'node:process';
@@ -17,15 +17,35 @@ function count(n){
   return n;
 }
 
-// Read only the small numeric host summary. The container has no host
-// service sockets, backup directories, credentials for systemd or host logs.
-function hostHealth(dir){
+function readSmall(path,limit){
   let fd;
   try{
-    fd=openSync(join(dir,'host-health.json'),constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
+    fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
     const stat=fstatSync(fd);
-    if(!stat.isFile()||stat.size>2048)return null;
-    const data=JSON.parse(readFileSync(fd,'utf8'));
+    if(!stat.isFile()||stat.size>limit)throw Error('Invalid summary');
+    return JSON.parse(readFileSync(fd,'utf8'));
+  }finally{if(fd!==undefined)closeSync(fd);}
+}
+
+// Opening the operations connection can activate WAL before handoff.
+// Use the running handle or show only the verified import's table count.
+function operationsStorage(store){
+  const path=join(store.dir,'operations.sqlite');
+  const file=lstatSync(path,{throwIfNoEntry:false});
+  const marker=lstatSync(path+'.checked.json',{throwIfNoEntry:false});
+  if(!file&&!marker&&!store.operations)return undefined;
+  if(!file?.isFile()||!marker?.isFile())return null;
+  if(store.operations)return database(store.dir,'operations',store.operations);
+  const receipt=readSmall(path+'.checked.json',4096);
+  if(receipt?.version!==1||receipt.verified!==true||!/^[0-9a-f]{64}$/.test(receipt.source))return null;
+  return {bytes:file.size,walBytes:lstatSync(path+'-wal',{throwIfNoEntry:false})?.size??0,
+    tables:count(receipt.tables),atImport:true};
+}
+
+// The container has no host service sockets, backup directories or logs.
+function hostHealth(dir){
+  try{
+    const data=readSmall(join(dir,'host-health.json'),2048);
     const services={};
     for(const key of ['apache','docker','watchdog','sources']){
       const value=data.services?.[key];
@@ -36,7 +56,6 @@ function hostHealth(dir){
       ramTotal:count(data.ramTotal),ramFree:count(data.ramFree),
       backup:data.backup===null?null:count(data.backup),services};
   }catch{return null;}
-  finally{if(fd!==undefined)closeSync(fd);}
 }
 
 // Only read the last hour of minute aggregates. The current minute is
@@ -181,6 +200,9 @@ export function overview(store){
   const reports=phase==='capture'?null:store.db;
   const now=Date.now();
   const {blocks,bavail,bsize}=statfsSync(store.dir);
+  const databases={reports:database(store.dir,'reports',reports),inbox:database(store.dir,'inbox',store.inbox)};
+  const operations=optional(operationsStorage,store);
+  if(operations!==undefined)databases.operations=operations;
   return {
     host:hostHealth(store.dir),throttledToday:store.throttledToday(),
     botActivity:optional(botActivity,reports,now),browserErrors:optional(browserErrors,reports,now),
@@ -192,7 +214,7 @@ export function overview(store){
     reviewError:!!store.reviewError,receiverError:!!store.error,
     disk:{total:blocks*bsize,free:bavail*bsize},
     process:{uptime:Math.floor(uptime()),rss:memoryUsage.rss()},
-    databases:{reports:database(store.dir,'reports',reports),inbox:database(store.dir,'inbox',store.inbox)},
+    databases,
     workload:store.meter?.snapshot?.()??null
   };
 }

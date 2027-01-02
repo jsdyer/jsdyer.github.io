@@ -46,6 +46,7 @@ def check_vps(browser, screenshots=None):
                           api=dict(calls=40,sg=0,posts=0,checks=0,backups=3,
                                    first=now-3000000,last=now-60000,lastEvent=None))
     r['intake']=dict(end=now,local=local,visitor=visitor)
+    r['databases']['operations']=dict(bytes=10*2**20,walBytes=2**20,tables=48)
     online=True
     history_requests=[]
     def historic_sample(period):
@@ -111,6 +112,9 @@ def check_vps(browser, screenshots=None):
         expect(page.locator('#vp-status')).to_contain_text('Reporting online',timeout=8000)
         expect(page.locator('.vp-warning')).to_contain_text('Low disk')
         expect(page.locator('.vp-cards')).to_contain_text('100,239')
+        expect(page.locator('.vp-card strong').nth(3)).to_have_text('29.3 MiB')
+        expect(page.locator('.vp-card strong').nth(4)).to_have_text('128')
+        expect(page.locator('#vp-content')).to_contain_text('Combined SQL activity covers Reports and Inbox only.')
         for width in [1280,390,320]:
             page.set_viewport_size({'width':width,'height':1050})
             page.locator('#vp-range').select_option('24')
@@ -127,6 +131,10 @@ def check_vps(browser, screenshots=None):
         expect(page.locator('.vp-cards')).to_contain_text('13,005')
         page.locator('[data-vp-tab="server"]').click()
         expect(page.locator('.vp-boxes')).to_contain_text('Watchdog timer')
+        operations=page.locator('.vp-box').filter(has_text='Operations · SQLite')
+        expect(operations).to_contain_text('Write-ahead log')
+        expect(operations).to_contain_text('11.0 MiB')
+        expect(operations).to_contain_text('48')
         expect(page.locator('.vp-bots')).to_contain_text('18 of 120 pageviews flagged')
         expect(page.locator('.vp-bots')).to_contain_text('Ending 2027-01-01 10:20 UTC')
         expect(page.locator('.vp-bots')).to_contain_text('Headless browser 16 · Script 2')
@@ -202,6 +210,7 @@ def check_vps(browser, screenshots=None):
         assert history_requests==['1h']
         page.locator('#vp-db').select_option('both')
         expect(page.locator('.vp-history-cards strong').first).to_have_text('96')
+        expect(page.locator('#vp-content')).to_contain_text('Combined SQL history covers Reports and Inbox only.')
         assert history_requests==['1h']
         expect(page.locator('.vp-slot.missing')).to_have_count(3)
         for width in [1280,390,320]:

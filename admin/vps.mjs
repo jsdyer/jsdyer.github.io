@@ -5,7 +5,7 @@ const fields=['statements','rowsReturned','rowsChanged','errors'];
 const names=['SQL statements','Rows returned','Rows changed','SQL errors'];
 const format=new Intl.NumberFormat('en-CA');
 const number=n=>Number.isFinite(n)?format.format(n):'—';
-const size=n=>n>=2**30?(n/2**30).toFixed(1)+' GiB':n>=2**20?(n/2**20).toFixed(1)+' MiB':Math.ceil(n/1024)+' KiB';
+const size=n=>!Number.isFinite(n)||n<0?'—':n>=2**30?(n/2**30).toFixed(1)+' GiB':n>=2**20?(n/2**20).toFixed(1)+' MiB':Math.ceil(n/1024)+' KiB';
 const date=t=>new Date(t).toISOString().slice(0,10);
 const clock=t=>new Date(t).toISOString().slice(11,16);
 const stamp=t=>t?date(t)+' '+clock(t)+' UTC':'—';
@@ -25,8 +25,17 @@ function action(name,cls,fn){
   return btn;
 }
 function sum(row,db,field){
-  const values=selected(db).map(name=>row?.[name]?.[field]);
+  const values=(Array.isArray(db)?db:selected(db)).map(name=>row?.[name]?.[field]);
   return values.every(n=>Number.isSafeInteger(n)&&n>=0)?values.reduce((a,b)=>a+b,0):null;
+}
+// Query meters cover only reports and inbox. Operations adds current
+// storage and tables without changing version 1 workload history.
+export function storageTotals(files,db){
+  const operations=db==='both'&&Object.hasOwn(files,'operations');
+  const names=operations?[...databases,'operations']:selected(db);
+  const bytes=sum(files,names,'bytes'),logs=sum(files,names,'walBytes');
+  return {bytes:bytes===null||logs===null?null:bytes+logs,tables:sum(files,names,'tables'),
+    operations,atImport:operations&&files.operations?.atImport===true};
 }
 export function series(report,db,range){
   const w=report.workload,now=report.asOf;
@@ -289,7 +298,12 @@ function server(report,edge){
   });
   wrap.append(block('Services',[...services,['Host check',stamp(host?.at)],['Last local backup',stamp(host?.backup)]]));
   wrap.append(block('Deliveries',[['Waiting on VPS',number(report.pending)],['Waiting on Cloudflare',number(edge?.pending)],['Oldest on Cloudflare',stamp(edge?.oldest)],['Applied',number(report.applied)],['Retries ignored',number(report.duplicates)],['Rate-limited today · UTC',number(report.throttledToday)]]));
-  wrap.append(block('Reporting',[['Raw pageviews',number(report.raw)],['Last delivery',stamp(report.lastDelivery)],['Last review',stamp(report.lastReview)],['Reports file',size(report.databases.reports.bytes)],['Inbox file',size(report.databases.inbox.bytes)],['Write-ahead logs',size(sum(report.databases,'both','walBytes'))]]));
+  wrap.append(block('Reporting',[['Raw pageviews',number(report.raw)],['Last delivery',stamp(report.lastDelivery)],['Last review',stamp(report.lastReview)],['Reports file',size(report.databases.reports.bytes)],['Inbox file',size(report.databases.inbox.bytes)],['Reports + Inbox logs',size(sum(report.databases,'both','walBytes'))]]));
+  const ops=report.databases.operations;
+  if(ops)wrap.append(block('Operations · SQLite',[
+    ['Database file',size(ops.bytes)],['Write-ahead log',size(ops.walBytes)],
+    [ops.atImport?'Tables at import':'Tables',number(ops.tables)],['Total storage',size(ops.bytes+ops.walBytes)]
+  ]));
   const bots=report.botActivity;
   if(bots){
     const card=el('div','box'),header=el('div','chart-title'),body=el('div','row');
@@ -419,6 +433,7 @@ function historyView(history,db,jump){
   const unit=seconds?'Each second':step===60000?'Each minute':step===quarter?'Every 15 minutes':
     step===3600000?'Hourly':step===day?'Daily':number(step/day)+' days per bar';
   const view=el('div','history');
+  if(db==='both')view.append(el('div','note','Combined SQL history covers Reports and Inbox only.'));
   const cards=el('div','history-cards');
   const card=(label,value,sub)=>{
     const box=el('div','box');
@@ -591,6 +606,7 @@ export function initializeVps(session,request,initial=null){
       el('span','right','Updated '+clock(sample.checked)+' UTC'));
     const issues=[];
     if(low)issues.push('Low disk space. '+size(report.disk.free)+' free of '+size(report.disk.total)+'.');
+    if(report.databases.operations===null)issues.push('Operations storage unavailable. Check the VPS import.');
     if(report.receiverError)issues.push('Check the reporting inbox.');
     if(report.reviewError||report.asOf-(report.lastReview||report.asOf)>1800000)issues.push('Check the scheduled review.');
     if(edge?.pending&&edge.oldest<sample.checked-1800000)issues.push('Cloudflare has been holding events for over 30 minutes.');
@@ -611,14 +627,19 @@ export function initializeVps(session,request,initial=null){
     if(tab==='server'){output.append(server(report,edge));return;}
     const db=$('db').value,data=series(report,db,$('range').value);
     const cards=el('div','cards');
-    const values=[...data.totals.slice(0,3),sum(report.databases,db,'bytes')+sum(report.databases,db,'walBytes'),sum(report.databases,db,'tables')];
+    const storage=storageTotals(report.databases,db);
+    if(storage.operations){
+      const scope=report.databases.operations?' Storage and tables also include Operations.':'';
+      output.append(el('div','note','Combined SQL activity covers Reports and Inbox only.'+scope));
+    }
+    const values=[...data.totals.slice(0,3),storage.bytes,storage.tables];
     for(const [i,title] of [...names.slice(0,3),'Storage now','Tables'].entries()){
       const card=i<3?action('','card',()=>{metric=i;render(true);}):el('div','card');
       card.append(el('span','',title),el('strong','',i===3?size(values[i]):number(values[i])));
       if(i<3){
         card.setAttribute('aria-pressed',metric===i);
         card.append(spark(data.points,i));
-      }else card.append(el('small','',i===3?'Includes logs':'Current count'));
+      }else card.append(el('small','',i===3?'Includes logs':storage.atImport?'Operations at import':'Current count'));
       cards.append(card);
     }
     output.append(cards,chart(data,metric));

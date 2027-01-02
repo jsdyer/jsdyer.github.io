@@ -3,6 +3,10 @@ import {DAY, dayOf, iso} from './history.mjs';
 // Use the existing account-scoped Analytics SQL binding. Match a database
 // locally, before asking for any of its metrics. No ID goes into storage.
 const reportsDigest = 'f135a58873f3dc84cafcc43d30c0e0e8fa6b9ebc5884aa704def84a1c643f7e7';
+const outageDigest = '708a161f0fb5ab0a8b2424db7ff20b19135e41990d8ae1fee73c217fddb65444';
+// Keep January 2 on the reporting series even if both stores were used.
+// The boundary belongs to the UTC day measured, including during catch-up.
+const firstOutageDay = '2027-01-03T00:00:00.000Z';
 const within = 'WHERE timestamp >= $start AND timestamp < $end';
 const identifiers = `SELECT databaseId FROM events.d1BackendRequest
   ${within} GROUP BY databaseId LIMIT 64`;
@@ -12,7 +16,8 @@ const database = `SELECT COUNT(*) AS batches, SUM(readQueries) AS readQueries,
 const visitor = `SELECT COUNT(*) AS invocations, SUM(subrequests) AS subrequests
   FROM events.workersInvocations ${within} AND scriptName = $script`;
 
-async function reportsId(sql, params) {
+async function resourceId(sql, params) {
+  const wanted = params.start < firstOutageDay ? reportsDigest : outageDigest;
   const {data} = await sql.query({query: identifiers, params});
   if (!Array.isArray(data) || data.length > 64) return null;
   for (const row of data) {
@@ -20,7 +25,7 @@ async function reportsId(sql, params) {
     if (typeof id !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) continue;
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id.toLowerCase()));
     const digest = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
-    if (digest === reportsDigest) return id;
+    if (digest === wanted) return id;
   }
   return null;
 }
@@ -41,7 +46,7 @@ async function totals(sql, query, params, fields) {
 }
 
 async function reporting(sql, params) {
-  const db = await reportsId(sql, params);
+  const db = await resourceId(sql, params);
   if (!db) return null;
   return totals(sql, database, {...params, db},
     ['batches', 'readQueries', 'writeQueries', 'rowsRead', 'rowsWritten']);
