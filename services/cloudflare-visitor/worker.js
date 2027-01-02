@@ -4625,7 +4625,7 @@ function crawlerMatch(address,prefixes) {
   }
   return match?'match':'outside';
 }
-async function crawlerVerdict(db,request,key,minute) {
+async function crawlerVerdict(db,request,key,minute,readList=null) {
   if(!key)return 'unsupported';
   // Never consult the POST body, forwarded-for chain, reverse DNS or a
   // caller-selected URL. A Workers subrequest need not carry the client IP.
@@ -4636,7 +4636,8 @@ async function crawlerVerdict(db,request,key,minute) {
   if(address.width===128&&address.bits>>32n===65535n)address={bits:address.bits&4294967295n,width:32};
   if(address.width===32&&address.bits>=4026531840n)return 'unavailable';
   try{
-    const row=await db.prepare('SELECT fetched,prefixes FROM crawler_lists WHERE source=?').bind(key).first();
+    const row=readList?await readList():
+      await db.prepare('SELECT fetched,prefixes FROM crawler_lists WHERE source=?').bind(key).first();
     if(!row||!Number.isSafeInteger(row.fetched)||minute<row.fetched||minute-row.fetched>=crawlerExpiry)return 'unavailable';
     return crawlerMatch(address,JSON.parse(row.prefixes));
   }catch{return 'unavailable'}
@@ -6816,6 +6817,36 @@ const hostSchema=`CREATE TABLE IF NOT EXISTS worker_host_minutes(
 const hostIncrement=`INSERT INTO worker_host_minutes VALUES(?,?,?,?,?,1,?)
   ON CONFLICT(minute,host,route,method,status) DO UPDATE SET
   calls=calls+1,sgSource=sgSource+excluded.sgSource`;
+// One fixed product experiment. No addresses, user-agent strings or URLs
+// cross the bridge for this comparison. Cache only the public reference row.
+const claimSchema=`CREATE TABLE IF NOT EXISTS worker_claim_minutes(
+  minute INTEGER,host TEXT,method TEXT,target TEXT,status INTEGER,network TEXT,calls INTEGER,
+  PRIMARY KEY(minute,host,method,target,status,network)) WITHOUT ROWID`;
+const claimIncrement=`INSERT INTO worker_claim_minutes VALUES(?,?,?,?,?,?,1)
+  ON CONFLICT(minute,host,method,target,status,network) DO UPDATE SET calls=calls+1`;
+const claimLists=new WeakMap();
+async function claimList(env,minute){
+  const prior=claimLists.get(env);
+  if(prior&&prior.at<=minute&&minute<prior.until)return prior.row;
+  // Never share a live fetch between Worker requests. A cold concurrent
+  // lookup stays unknown. A failed refresh backs off for the current minute.
+  claimLists.set(env,{at:minute,until:minute+1,row:null});
+  const {results}=await vpsCall(env,{op:'batch',items:[
+    ['SELECT fetched,prefixes FROM crawler_lists WHERE source=?',['claude']]
+  ]},1200);
+  const row=results[0].results[0];
+  if(row)claimLists.set(env,{at:minute,until:minute+5,row});
+  return row;
+}
+async function recordWorkerSample(env,request,items,minute,host,path,status){
+  if(/(?:^|[\s(;])Claude-User(?=$|[\s);/])/i.test(request.headers.get('User-Agent')||'')){
+    const method=['HEAD','GET'].includes(request.method)?request.method:'OTHER';
+    const target=/\/\.env(?:\.[^/]*)?$/i.test(path)?'settings':path==='/robots.txt'?'robots':'other';
+    const network=await crawlerVerdict(null,request,'claude',minute,()=>claimList(env,minute));
+    items.push([claimSchema,[]],[claimIncrement,[minute,host,method,target,status,network]]);
+  }
+  return vpsCall(env,{op:'batch',items},2200);
+}
 const meterRepeats=new WeakSet(),meterPages=new WeakSet();
 let routeBusy=0,routeRetryAfter=0;
 function meterRoute(request,env,ctx,started,status){
@@ -6840,7 +6871,7 @@ function meterRoute(request,env,ctx,started,status){
     items.push([olderSchema,[]],olderShape(request,args[0],args[4],args[5]));
   }
   routeBusy++;
-  ctx.waitUntil(vpsCall(env,{op:'batch',items},2200)
+  ctx.waitUntil(recordWorkerSample(env,request,items,args[0],host,path,status)
     .catch(()=>{routeRetryAfter=Date.now()+60000;}).finally(()=>{routeBusy--;}));
 }
 async function routeSample(env,range,now=Date.now()){
@@ -6857,9 +6888,12 @@ async function routeSample(env,range,now=Date.now()){
       sum(CASE WHEN route='/event-backup' THEN calls ELSE 0 END) AS backups,
       sum(sgSource) AS sgSource,min(minute) AS firstMinute,max(minute) AS lastMinute
       FROM worker_host_minutes WHERE minute>=? AND minute<? AND host IN ('api','original','other')
-      GROUP BY host ORDER BY host`,[start/60000,end/60000]]]});
+      GROUP BY host ORDER BY host`,[start/60000,end/60000]],[claimSchema,[]],
+    [`SELECT host,method,target,status,network,sum(calls) AS calls FROM worker_claim_minutes
+      WHERE minute>=? AND minute<? GROUP BY host,method,target,status,network ORDER BY calls DESC`,
+    [start/60000,end/60000]]]});
   const rows=results[1].results;
-  return {version:1,start,end,legacy:results[3].results,hosts:results[5].results,
+  return {version:1,start,end,legacy:results[3].results,hosts:results[5].results,claims:results[7].results,
     first:rows.length?Math.min(...rows.map(r=>r.firstMinute))*60000:null,
     rows:rows.map(({firstMinute,...rest})=>rest)};
 }

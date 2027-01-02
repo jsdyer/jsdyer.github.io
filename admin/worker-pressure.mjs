@@ -98,7 +98,58 @@ export function routeModel(data,range) {
   }
   if (!count(calls)) return null;
   const legacy = olderCalls(data.legacy);
-  return {rows:[...data.rows].sort((a,b)=>b.calls-a.calls), calls, options, errors,...(legacy.length?{legacy}:{})};
+  // A truncated top-routes list may omit some of the sampled calls.
+  const claims = claimCounts(data.claims, data.rows.length === 512 ? Number.MAX_SAFE_INTEGER : calls);
+  return {rows:[...data.rows].sort((a,b)=>b.calls-a.calls), calls, options, errors,
+    ...(legacy.length?{legacy}:{}), ...(claims?{claims}:{})};
+}
+
+// Only fixed categories and counts from the optional private experiment
+// reach the reader. An incomplete result must not look like zero matches.
+function claimCounts(rows, limit) {
+  if (!Array.isArray(rows) || !rows.length || rows.length > limit) return null;
+  const result = {calls:0, missing:0, settingsHead:0, network:{match:0,outside:0,unavailable:0},
+    host:{api:0,original:0,other:0}, method:{HEAD:0,GET:0,OTHER:0}, target:{settings:0,robots:0,other:0}};
+  const seen = new Set();
+  for (const row of rows) {
+    if (!row || !count(row.calls) || !row.calls || !count(row.status) ||
+        row.status < 100 || row.status > 599 || row.calls > limit - result.calls) return null;
+    for (const key of ['network','host','method','target']) {
+      if (typeof row[key] !== 'string' || !Object.hasOwn(result[key],row[key])) return null;
+      result[key][row[key]] += row.calls;
+    }
+    const group = [row.host,row.method,row.target,row.status,row.network].join(' ');
+    if (seen.has(group)) return null;
+    seen.add(group);
+    result.calls += row.calls;
+    if (row.status === 404) result.missing += row.calls;
+    if (row.target === 'settings' && row.method === 'HEAD') result.settingsHead += row.calls;
+  }
+  return result;
+}
+
+function claimPanel(sample) {
+  const panel = el('section',undefined,'infra-efficiency');
+  panel.setAttribute('aria-label','Claude-User network check');
+  panel.append(el('h4','Claude-User · '+n(sample.calls)+' sampled '+(sample.calls===1?'call':'calls')),
+    el('small','Visitor API Worker only. For calls labelled Claude-User, we check the connecting address against Anthropic’s published network ranges.'));
+  const list = el('dl');
+  for (const [label,value,detail] of [
+    ['On the list',sample.network.match,'Address in a published range'],
+    ['Outside the list',sample.network.outside,'Checked, no matching range'],
+    ['Check unavailable',sample.network.unavailable,'Could not check the address or list']
+  ]) {
+    const item = el('div');
+    item.append(el('dt',label),el('dd',n(value)),el('small',detail));
+    list.append(item);
+  }
+  panel.append(list,
+    el('small','api.coolcode.ca '+n(sample.host.api)+' · Original workers.dev '+n(sample.host.original)+
+      ' · Other hosts '+n(sample.host.other)),
+    el('small','Calls to .env paths '+n(sample.target.settings)+' ('+n(sample.settingsHead)+' HEAD) · robots.txt '+
+      n(sample.target.robots)+' · Other paths '+n(sample.target.other)+' · HTTP 404 '+n(sample.missing)),
+    el('p','Anyone can use this label. A network match alone cannot identify the sender. This check blocks no requests.'));
+  return panel;
 }
 
 const formats = new Map([['plain','plain text'],['json','JSON'],['other','other format'],
@@ -184,6 +235,7 @@ export function routePanel(session,privateRequest) {
     }
     body.append(el('small','OPTIONS can be a browser permission check. A single report can trigger multiple calls.' +
       (report.rows.length === 512 ? ' Limited to the busiest 512 groups.' : '')));
+    if (report.claims) body.append(claimPanel(report.claims));
     if (report.legacy?.length) {
       const info=el('details');
       info.append(el('summary','What reached the older /event address?'),

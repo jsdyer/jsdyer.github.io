@@ -168,3 +168,36 @@ The meter only observes. It does not change firewall rules, delivery or retries.
 The service batches counters into `_cc_intake_minutes` and `_cc_intake_coverage` in reporting SQLite about every ten seconds. These private aggregates have no automatic expiry. They store fixed route and method groups, response codes, counts, a Singapore network subtotal for known public routes from trusted proxies, and the busiest public second in each minute. They omit IPs, raw paths, queries, header text, bodies and identifiers. Inbound requests with DNT or GPC enabled are skipped. The meter cannot see static Pages traffic, requests stopped before Node or network port scans.
 
 The time of a VPS sample is when the reply finishes or the connection closes. All six ten-second intervals must be observed for a fully measured minute. An interruption can leave a partial minute or a gap. Unflushed observations may be lost on a crash. The meter buffers at most five minute buckets during database errors. These limits affect diagnostics separately from the durable event inbox. A complete heartbeat describes receiver coverage only. It cannot prove all clients delivered their reports.
+
+#### Private Claude-User comparison
+
+The [Visitor Worker](../cloudflare-visitor/README.md#private-claude-user-comparison) compares requests carrying this label on both hosts. Use this read-only VPS command to inspect the last 24 hours of completed UTC minutes. It makes no Cloudflare calls and requires no install or restart.
+
+```bash
+python3 -I - <<'PY'
+import sqlite3, time
+db = sqlite3.connect('file:/var/lib/coolcode-reporting/reports.sqlite?mode=ro', uri=True)
+db.executescript('PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;')
+if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='worker_claim_minutes'").fetchone():
+    raise SystemExit('No comparison table yet. Check the Worker release and next snapshot.')
+end = int(time.time() // 60)
+rows = db.execute("""SELECT host, method, target, status, network, sum(calls),
+    datetime(max(minute)*60,'unixepoch') FROM worker_claim_minutes
+    WHERE minute>=? AND minute<? GROUP BY host,method,target,status,network
+    ORDER BY max(minute) DESC""", (end-1440, end)).fetchall()
+print('Host Method Target HTTP Network Calls Last UTC minute' if rows else 'No samples in this window.')
+for row in rows:
+    print(*row)
+db.close()
+PY
+```
+
+Each row groups a host (`api`, `original` or `other`), method (`HEAD`, `GET` or `OTHER`), target (`settings`, `robots` or `other`), HTTP status and network result. `settings` means a request for a configuration file. A HEAD request asks for metadata. It does not establish that anyone obtained a file. Count these samples as a subset of Worker traffic.
+
+| Network result | Interpretation |
+| --- | --- |
+| `match` | The source falls within a published Anthropic crawler range. Several products can share a network. |
+| `outside` | The available list did not cover this source. That discrepancy alone cannot prove impersonation. |
+| `unavailable` | A usable address or current list was missing. Keep these separate when calculating a match rate. |
+
+The sample excludes opt-outs and can miss calls during interruptions. The table starts with the diagnostic release. There is no way to reconstruct earlier comparisons from the saved route counts.

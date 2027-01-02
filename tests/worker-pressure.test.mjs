@@ -51,3 +51,28 @@ test('optional older route evidence exposes approved labels only',()=>{
     assert.equal(routeModel({...sample,legacy:[{...legacy[0],...bad}]},'1h').legacy,undefined);
   }
 });
+
+const claim = {host:'api',method:'HEAD',target:'settings',status:404,network:'match',calls:8};
+test('Claude-User counts are window totals with separate network results and no request data',()=>{
+  const claims = [{...claim,raw:'private'},
+    {...claim,host:'original',method:'GET',target:'robots',status:200,network:'outside',calls:5},
+    {...claim,host:'other',method:'OTHER',target:'other',network:'unavailable',calls:2},
+    {...claim,method:'GET',status:403,calls:1}];
+  const expected = {calls:16,missing:10,settingsHead:8,network:{match:9,outside:5,unavailable:2},
+    host:{api:9,original:5,other:2},method:{HEAD:8,GET:6,OTHER:2},target:{settings:9,robots:5,other:2}};
+  assert.deepEqual(routeModel({...routes,claims},'1h').claims,expected);
+  assert.deepEqual(routeModel({...routes,end:start+86400000,claims},'24h').claims,expected);
+  const unchecked = routeModel({...routes,claims:[{...claim,network:'unavailable'}]},'1h');
+  assert.deepEqual(unchecked.claims.network,{match:0,outside:0,unavailable:8});
+});
+
+test('missing or invalid Claude-User rows leave the original route report intact',()=>{
+  const expected = routeModel(routes,'1h');
+  for (const claims of [undefined,null,{},[],[null],[claim,claim],[claim,{...claim,status:503,calls:15}]]) {
+    assert.deepEqual(routeModel({...routes,claims},'1h'),expected);
+  }
+  for (const invalid of [{host:'untrusted'},{method:'POST'},{target:'/private'},{network:'__proto__'},
+    {target:['settings']},{calls:0},{calls:'3'},{calls:23},{status:99},{status:600},{status:'404'}]) {
+    assert.deepEqual(routeModel({...routes,claims:[{...claim,...invalid}]},'1h'),expected);
+  }
+});

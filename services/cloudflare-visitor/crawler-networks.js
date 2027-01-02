@@ -185,7 +185,7 @@ function crawlerMatch(address,prefixes) {
   }
   return match?'match':'outside';
 }
-async function crawlerVerdict(db,request,key,minute) {
+async function crawlerVerdict(db,request,key,minute,readList=null) {
   if(!key)return 'unsupported';
   // Never consult the POST body, forwarded-for chain, reverse DNS or a
   // caller-selected URL. A Workers subrequest need not carry the client IP.
@@ -196,7 +196,8 @@ async function crawlerVerdict(db,request,key,minute) {
   if(address.width===128&&address.bits>>32n===65535n)address={bits:address.bits&4294967295n,width:32};
   if(address.width===32&&address.bits>=4026531840n)return 'unavailable';
   try{
-    const row=await db.prepare('SELECT fetched,prefixes FROM crawler_lists WHERE source=?').bind(key).first();
+    const row=readList?await readList():
+      await db.prepare('SELECT fetched,prefixes FROM crawler_lists WHERE source=?').bind(key).first();
     if(!row||!Number.isSafeInteger(row.fetched)||minute<row.fetched||minute-row.fetched>=crawlerExpiry)return 'unavailable';
     return crawlerMatch(address,JSON.parse(row.prefixes));
   }catch{return 'unavailable'}

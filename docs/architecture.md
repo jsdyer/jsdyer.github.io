@@ -72,6 +72,21 @@ Both tables live in the existing `coolcode-reports` database. The Visitor Worker
 
 The RobotWatch collector reads signed reports from the VPS and saves evidence in its own D1 archive. Public cases use delayed evidence. The private diagnostics count sampled HTTP requests separately from accepted pageviews. See [how to check both hosts](../services/cloudflare-visitor/README.md#visitor-api-hostnames).
 
+#### Private network comparison
+
+Requests to either Visitor API address can claim to be `Claude-User`. The Worker compares the source address in memory with a cached copy of [Anthropic’s published crawler networks](https://claude.com/crawling/bots.json). The existing signed connection carries the public list to the Worker and grouped counts back to the VPS.
+
+```mermaid
+flowchart TD
+    E["Scheduled crawler list refresh"] -->|"Existing mirror"| L["VPS · cached public networks"]
+    L -->|"Signed read"| W["Visitor Worker · in-memory check"]
+    H["Both API hosts"] -->|"Claude-User samples"| W
+    W -->|"Grouped counts only"| V["VPS · worker_claim_minutes"]
+    V -->|"Existing snapshot"| O["Owner report"]
+```
+
+The [comparison results](../services/reporting-vps/OPERATIONS.md#private-claude-user-comparison) distinguish a network match, an address outside the list and an unavailable check. A match supports the network claim. The caller’s identity and intent remain unknown. The comparison runs in the background and leaves request handling, emergency delivery and the public feed unchanged.
+
 ### Reporting history
 
 The historical reporting copy was a one-time transfer. The comparison timer stays disabled. A local review runs on the VPS and a signed scheduled request can also start it. A completed quarter hour is processed once. Public filtered opens come from the latest completed screening, which can lag raw pageviews.
