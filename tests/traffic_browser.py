@@ -333,7 +333,7 @@ def check_periods(page):
     sources = page.locator(".referral-report")
     expect(sources).to_be_visible()
     expect(sources).to_contain_text("github.com")
-    expect(page.locator(".source-window")).to_contain_text("Includes bots and refreshes")
+    expect(page.locator(".source-window")).to_contain_text("Sitewide totals can include bots and refreshes")
     expect(page.locator(".source-window")).to_contain_text("The traffic filter does not apply here")
     expect(page.locator(".source-window a[href='#edge-requests']")).to_be_visible()
     page.get_by_label("Referrer period").select_option("1")
