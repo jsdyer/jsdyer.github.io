@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3124" width="1200" height="3124" role="img" aria-labelledby="title desc">
-<title id="title">CoolCode target service map · 2 January 2027</title>
-<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. After the verified switch, operations.sqlite holds the HTTP archive, settings and private sharing reports. The coolcode-outage D1 database keeps the encrypted queue, admission count and public snapshots. AI arrivals and actions exclude known owner traffic. The AI country sample includes it. Reference lookups use CanLII, Freesound and Geoapify. GitHub Actions checks the Bank of Thailand daily.</desc>
+<title id="title">CoolCode service map · 2 January 2027</title>
+<desc id="desc">GitHub Pages serves the public website through Cloudflare. The proxy sends reporting requests for intake.coolcode.ca directly to the VPS. Both api.coolcode.ca and coolcode-visitor-api.jeffdyer.workers.dev reach one Visitor Worker. Emergency retries preserve the delivery ID through the D1 outbox and VPS inbox. RobotWatch compares samples from the two hostnames. The Worker compares declared bot names with cached public network lists in memory. RobotWatch publishes delayed Worker and browser cases separately when at least ten calls or views fall outside a list for one bot in one UTC day. Visitor, Edge History and the RobotWatch collector use the VPS. The operations.sqlite file holds the HTTP archive, settings and private sharing reports. All Workers were disconnected from the old coolcode-reports database. The coolcode-outage D1 database keeps the encrypted queue, admission count and public snapshots. AI arrivals and actions exclude known owner traffic. The AI country sample includes it. Reference lookups use CanLII, Freesound and Geoapify. GitHub Actions checks the Bank of Thailand daily.</desc>
 <defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#59716f"/></marker>
 <style>text{font-family:Arial,"DejaVu Sans",sans-serif;fill:#183835}.title{font-size:38px;font-weight:bold}.sec{font-size:25px;font-weight:700}.name{font-size:19px;font-weight:700}.note{font-size:15.5px}.tag{font-family:monospace;font-weight:bold;font-size:14px;letter-spacing:1.3px}.line{fill:none;stroke:#59716f;stroke-width:2.4;marker-end:url(#arr)}.muted{fill:#4a6564}.light{fill:#fffcf5}.teal{fill:#80e2c5}</style></defs>
 <rect width="1200" height="3124" rx="20" fill="#f7f7f1"/>
 <path fill="#143936" d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V135H0Z"/>
 <text x="44" y="36" class="tag teal" text-anchor="start">COOLCODE.CA    /    SERVICE MAP</text>
 <text x="1155" y="36" class="tag teal" text-anchor="end">02 JAN 2027</text>
-<text x="44" y="86" class="title light" text-anchor="start">What runs where after the switch</text>
-<text x="44" y="114" class="note light">Target layout · Activate after the frozen D1 copy and VPS checks pass. Both Visitor addresses share one Worker.</text>
+<text x="44" y="86" class="title light" text-anchor="start">What runs where</text>
+<text x="44" y="114" class="note light">Live 2 Jan 2027 · 11:29:33 UTC. Reporting runs on the VPS. All Workers have disconnected from coolcode-reports.</text>
 <rect x="44" y="157" width="22" height="16" rx="4" fill="#e9ecfb" stroke="#6360ad"/>
 <text x="78" y="171" class="note" text-anchor="start">GitHub</text>
 <rect x="237" y="157" width="22" height="16" rx="4" fill="#fcecd9" stroke="#b56310"/>
@@ -320,7 +320,7 @@
 <rect x="44" y="2530" width="340" height="88" rx="12" fill="#fcecd9" stroke="#b56310" stroke-width="1.5"/>
 <text x="62" y="2559" class="name">Edge Worker · ArchiveClock</text>
 <text x="62" y="2584" class="note muted">Collects Cloudflare HTTP data.</text>
-<text x="62" y="2604" class="note muted">Holds its place during the copy.</text>
+<text x="62" y="2604" class="note muted">Resumes from its saved position.</text>
 <path d="M390 2574h33" class="line"/>
 <rect x="430" y="2530" width="340" height="88" rx="12" fill="#dbf3ec" stroke="#117960" stroke-width="1.5"/>
 <text x="448" y="2559" class="name">VPS · operations.sqlite</text>

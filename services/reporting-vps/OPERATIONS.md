@@ -4,6 +4,8 @@ Run these commands as root on the VPS. The healthy data path is browser → Clou
 
 ## Retiring coolcode-reports
 
+**Production moved on 2 January 2027.** These four steps describe the original transition. For routine checks use `python3 -I /opt/coolcode-reporting/db_status.py --check` and the [outage queue check](#an-outage). To move servers, [restore the complete snapshot](UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps). Do not repeat the original import, remove SQLite sidecars or enable the comparison timer.
+
 Follow the [database retirement runbook](../../docs/retire-reporting-d1.md) for staging and activation. Installing the receiver alone leaves the Workers on their configured storage. Keep intake live, preserve the current keys and leave the old mirror disabled. Do not repeat `cutover.py finish`.
 
 1. Stage the independent emergency store. Confirm which queue is active and reconcile old admissions. With the updated CLI, `python3 -I /opt/coolcode-reporting/outbox_status.py --legacy` checks `coolcode-reports` before retirement. The default command checks `coolcode-outage`. Neither command moves queued work.

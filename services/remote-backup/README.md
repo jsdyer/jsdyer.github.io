@@ -15,7 +15,27 @@ Do not expose a new public port or use a general-purpose root SSH key.
 
 Run from the same checked-out release's `services/remote-backup` directory on
 each host. Test on a Linux machine with OpenSSL 3 using `python3 -IB test_remote.py`.
-It uses throwaway local fixtures and never contacts either host.
+Run the test in a checkout containing the adjacent `reporting-vps` and
+`analytics-vps` directories. It uses throwaway local fixtures and never
+contacts either host. The test decrypts a copy and verifies that settings
+saved after migration survive independently of the original import.
+
+**Already using this add-on?** The publisher installed before the January
+database move exports only two databases. From this release’s
+`services/remote-backup` directory, run the following once as root on the VPS.
+The SSH setup, existing keys and pull client can stay in place.
+
+```bash
+(
+  set -eu
+  test -f /etc/coolcode-export/recipient.pem
+  test -f /opt/coolcode-reporting/retire.py
+  python3 -IB test_remote.py
+  install -o root -g root -m 0600 remote.py /etc/coolcode-export/remote.py
+)
+```
+
+Then repeat steps 4–6. Older exports retain their original contents.
 
 ## 1. Create the recovery key yourself on a trusted workstation
 
@@ -113,9 +133,21 @@ only the final command with its absolute path and matching revision.
 )
 ```
 
-The publisher verifies the matched reports and inbox, checks the seed marker
-and key fingerprints, then streams the snapshot, reporting credentials,
-original seed and revision into OpenSSL CMS with AES-256-GCM and RSA-OAEP.
+The publisher checks the SQLite files, import receipts and key fingerprints.
+After activation it requires both `operations.sqlite` and
+`operations.sqlite.checked.json` alongside `reports.sqlite` and `inbox.sqlite`.
+It refuses incomplete or pre-switch snapshots on an upgraded host. Use a fresh
+`maintenance.py archive` snapshot. The separate `retire.py backup` output covers
+only operations.
+
+The publisher streams the snapshot, reporting credentials, original seed,
+matching frozen operations baseline when available and revision into OpenSSL
+CMS with AES-256-GCM and RSA-OAEP. The operations receipt identifies the
+frozen baseline. The running database contains subsequent changes and has
+its own integrity check. A missing historical baseline produces a warning
+and allows publication of the live restore point. Preserve a separate verified
+copy of that baseline for the [migration audit](../../docs/retire-reporting-d1.md).
+A damaged or mismatched baseline stops publication.
 It replaces the previous **staged ciphertext** only after encryption succeeds.
 It keeps the original private local backups. Save the printed SHA-256 separately.
 The archive excludes unrelated services, Cloudflare account credentials, DNS,
@@ -168,15 +200,43 @@ does not prove who created the archive. Stop on any mismatch or unexpected paths
   openssl cms -decrypt -binary -inform DER -in "$file" -out "$work/backup.tar" \
     -recip recipient.pem -inkey recovery.key
   tar -tf "$work/backup.tar"
+  for name in complete reports.sqlite inbox.sqlite ready.sqlite.checked.json \
+              operations.sqlite operations.sqlite.checked.json; do
+    tar -tf "$work/backup.tar" "reporting-snapshot/$name" >/dev/null
+  done
 )
 ```
 
 Expect only `RELEASE`, `reporting-snapshot/`, `config/` and `audit/` contents.
-The decrypted archive contains secrets. Extract it privately and transfer the
-files over your trusted channel to an **empty isolated restore host**. Put
-`config/` at `/etc/coolcode-reporting`, `reporting-snapshot/` at
-`/root/reporting-snapshot` and both `audit/` files in root-only
-`/var/backups/coolcode-reporting/`. Use the revision in `RELEASE`. Follow
+The checks above require a post-switch restore point. An older archive
+cannot restore current polls, Admin settings or HTTP history.
+
+The decrypted archive contains secrets. Extract it privately and transfer
+the files over a trusted channel to an **empty isolated restore host**.
+Keep directory permissions at `0700` and file permissions at `0600`,
+owned by root until the restore procedure assigns service ownership.
+
+| Archive directory | Restore location | Contents |
+| --- | --- | --- |
+| `config/` | `/etc/coolcode-reporting/` | Matching configuration and runtime credentials |
+| `reporting-snapshot/` | `/root/reporting-snapshot/` | Live restore point including all three databases and their receipts |
+| `audit/` | `/var/backups/coolcode-reporting/` | Original reporting seed and receipt, plus `operations/frozen-*/` when present |
+
+Keep the baseline in its original subdirectory. Using its file in place
+of the live operations snapshot would discard later records. On the isolated
+host, verify the matching frozen baseline when present from the checked-out
+`services/reporting-vps` directory. This uses no Cloudflare calls.
+
+```bash
+(
+  set -eu
+  set -- /var/backups/coolcode-reporting/operations/frozen-*
+  test "$#" -eq 1 && test -d "$1" || exit 1
+  python3 -I retire.py verify --archive "$1"
+)
+```
+
+Use the revision in `RELEASE`. Follow
 [the existing restore procedure](../reporting-vps/UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps),
 including `maintenance.py verify`. Keep the test host off live routes. Never
 overwrite a running installation or repeat the D1 handoff.

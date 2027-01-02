@@ -338,9 +338,10 @@ def prepare(query, refresh=False):
     if refresh:
         previous = pristine(root)
     else:
-        seed.clean(dest)
         ensure(not os.path.lexists(dest) and not os.path.lexists(cutover.DATA / MARKER),
-               'Operations already installed. Use audit. Never refresh after activation.')
+               'Operations already installed. Keep the database and its WAL and SHM files. '
+               'Do not repeat prepare or refresh on a live server.')
+        seed.clean(dest)
         previous = None
     names = inventory(query)
     room = space(root, 2 * 1024**2)

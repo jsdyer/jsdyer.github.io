@@ -1,6 +1,21 @@
 # Retire the original reporting D1 database
 
-The [architecture diagram](architecture.md) shows the target layout. The reporting VPS already owns pageviews, timing, bot reviews, delivery receipts and the inbox. The second transfer moves application records and HTTP history. It leaves the original reporting seed and live counters alone. Never re-enable the old mirror or repeat the original cutover.
+The [architecture diagram](architecture.md) shows the live layout. The reporting VPS already owns pageviews, timing, bot reviews, delivery receipts and the inbox. The second transfer moves application records and HTTP history. It leaves the original reporting seed and live counters alone. Never re-enable the old mirror or repeat the original cutover.
+
+## Production handoff on January 2, 2027
+
+The operations transfer is complete. For an existing installation use [VPS operations](../services/reporting-vps/OPERATIONS.md). For a replacement use [restore a complete snapshot](../services/reporting-vps/UPGRADE.md#restore-a-complete-snapshot-on-an-empty-vps). The one-time procedure below documents how the handoff worked.
+
+- The reporting seed and the VPS each contained 4,353 old limiter records when the January 2 D1 source had none. The 00:13 UTC spike of 4,441 writes is consistent with that cleanup. [D1 counts deletions and index changes](https://developers.cloudflare.com/d1/platform/pricing/). Other writes included HTTP summaries, unusual-request counts and application state. A row-write count cannot identify a number of visits.
+- At 11:20 UTC the VPS held 4,142 pageviews for January 2. The original D1 source held zero for that date. The last old edge tick was 11:22:28. The frozen copy covered 1,133 rows in 52 tables. Preparation read 3,088 D1 rows and the independent audit read 1,677. Neither wrote to D1. The 54-table destination also provisions empty event limit and emergency admission tables. The active emergency admission ledger lives on the separate outage database.
+- Visitor, Edge History and the RobotWatch collector switched to VPS mode at 11:29 UTC. At 11:30 the original bindings were removed. The two API hosts, six published edge feeds, direct counter and poll all responded successfully. The outage snapshot advanced to 11:30 UTC. A check of all 12 Workers found no remaining old database bindings.
+- After activation, `operations.sqlite-wal` can hold committed data. A second attempt to prepare the import stopped safely when it encountered SQLite sidecars. Leave both the WAL and shared memory files in place. Use a verified online snapshot for recovery.
+
+### Coverage of the final checks
+
+The source inventory had 118 tables. The original reporting audit covers 64 history tables. The operations audit checks 52 other tables against their frozen contents, including mutable snapshots omitted from the first audit. The two remaining tables were Cloudflare’s internal `_cf_KV` and the empty, obsolete five-minute `event_limits` table. The old database had no emergency queue or admissions table. Check that conclusion against the source if applying this runbook to a different deployment.
+
+An isolated one-minute outage test exercised the independent emergency store with the old database absent. It queued 1,000 deliveries, simulated lost acknowledgements and a receiver restart, and finished with 1,000 applied receipts, 1,000 test views and an empty queue. This tested recovery on synthetic traffic. The live VPS stayed online during the drill.
 
 ## Prepare without interrupting visitors
 

@@ -1,12 +1,12 @@
 # CoolCode reporting on the VPS
 
-**Already live?** See [database commands, outage recovery and checks](OPERATIONS.md) and [compatible upgrades](UPGRADE.md). The initial transfer below runs once.
+**Already live?** See [database commands, outage recovery and checks](OPERATIONS.md) and [compatible upgrades](UPGRADE.md). Production already completed both transfers. Keep the mirror disabled. Restore the reports, inbox and operations databases with their receipts when moving hosts. The initial migration instructions below are historical. See the [January 2 handoff](../../docs/retire-reporting-d1.md).
 
 The [service map](../../docs/architecture.md) shows the separate destinations. Keep Apache on `intake.coolcode.ca`. The [Visitor API hostnames](../cloudflare-visitor/README.md#visitor-api-hostnames) terminate at Cloudflare so `api.coolcode.ca/event-backup` can receive emergency retries even when Apache is down.
 
-The one-time handoff uses the existing D1 Read credential. No D1 edit token, blocking SQL export, three-day wait or permanent mirror is required. The original D1 database and comparison mirror are preserved. The mirror alone lacks some working tables. Start the receiver empty, then transfer the frozen reporting tables into a separate database.
+The one-time handoff uses the existing D1 Read credential. No D1 edit token, blocking SQL export, three-day wait or permanent mirror is required. The first stage preserved the original D1 database and comparison mirror for verification. The mirror alone lacks some working tables. Start the receiver empty, then transfer the frozen reporting tables into a separate database.
 
-**Browser routing** — this revision sends browser events, public counter reads and [public homepage poll reads](OPERATIONS.md#homepage-poll) to the VPS through the Cloudflare proxy. Votes and ballot edits stay on the Visitor Worker. Preserve the signed `REPORTING_VPS` bindings for the Visitor Worker and RobotWatch collector. For a replacement host, restore the live databases and configuration instead of repeating the initial D1 transfer. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
+**Browser routing** — this revision sends browser events, public counter reads and [public homepage poll reads](OPERATIONS.md#homepage-poll) to the VPS through the Cloudflare proxy. Votes and ballot edits stay on the Visitor Worker. Preserve the signed `REPORTING_VPS` bindings for the Visitor Worker, Edge History and RobotWatch collector. For a replacement host, restore the live databases and configuration instead of repeating the initial D1 transfer. See the [account audit](../../docs/capacity-audit.md) and [upgrades and recovery](UPGRADE.md).
 
 ## 0. Save the keys yourself
 

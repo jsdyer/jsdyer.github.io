@@ -203,6 +203,9 @@ class RetireTest(unittest.TestCase):
         first = r.prepare(self.query)
         wal = self.data / (r.FILE + '-wal')
         wal.touch()
+        with self.assertRaisesRegex(r.Refused, 'already installed.*WAL and SHM'):
+            r.prepare(self.query)
+        self.assertTrue(wal.is_file())
         with self.assertRaisesRegex(r.Refused, 'sidecars'):
             r.prepare(self.query, refresh=True)
         wal.unlink()

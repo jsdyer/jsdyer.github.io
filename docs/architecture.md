@@ -1,10 +1,10 @@
 # CoolCode service map
 
-Reference lookups, Thai statistics, Visitor API, referral reports and bot network checks updated 2 January 2027 · Reporting database transition planned · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
+Reference lookups, Thai statistics, Visitor API, referral reports and bot network checks updated 2 January 2027 · Reporting on the VPS · [Current diagram](coolcode-architecture-current.svg) · [31 December 2026 snapshot](coolcode-architecture.svg)
 
 [Visitor API rollout and checks](../services/cloudflare-visitor/README.md#visitor-api-hostnames) · [Reporting on the VPS](../services/reporting-vps/README.md) · [Rebuild a VPS](vps-rebuild.md) · [Copy the site](copying-coolcode.md) · [Live dependencies by tool](live-dependency-inventory.md)
 
-**Target layout.** Follow [Retiring the reporting D1 database](retire-reporting-d1.md) for the rollout and verification steps. Publishing this map does not activate the switch. During the transition, check both Workers’ `STORAGE_MODE` and bindings before diagnosing a missing record.
+**Live since 2 January 2027 at 11:29:33 UTC.** The Visitor API, Edge History and RobotWatch collector use `STORAGE_MODE=vps`. The original `coolcode-reports` database was disconnected at 11:30 UTC. Keep the verified private copies on the VPS and back them up off-host. [Migration and recovery checks](retire-reporting-d1.md) cover the historical copy, audits and backup requirements.
 
 ## Reporting and the public site
 
@@ -32,9 +32,9 @@ flowchart TD
 | `api.coolcode.ca` | The [Visitor API](../assets/service.mjs) uses a Cloudflare Workers Custom Domain. It handles owner access, issue reports, votes, ballot changes, live lookups such as newspaper search, [private referral reports](#private-referral-reports) and the emergency delivery route. Other Workers, including the public counter backup, keep their own destinations. |
 | `coolcode-visitor-api.jeffdyer.workers.dev` | The original address continues to serve the same Worker, including `/event`, without a redirect or a new blocking rule. Keep it enabled for existing clients and passive RobotWatch observation. |
 
-### Where the records live after the switch
+### Where the records live
 
-The existing `reports.sqlite` and `inbox.sqlite` keep their traffic and delivery history. A separate `operations.sqlite` on the same VPS takes over the remaining application and HTTP archive work. Arrows below point from clients to the data they use. The VPS authenticates each signed request. SQLite has no public database port.
+The VPS keeps traffic history in `reports.sqlite`, delivery records in `inbox.sqlite` and application data and HTTP history in `operations.sqlite`. Arrows below point from clients to the data they use. The VPS authenticates each signed request. SQLite has no public database port.
 
 ```mermaid
 flowchart TD
@@ -47,9 +47,15 @@ flowchart TD
     P["Preview counter"] -->|"Read via COUNTS"| Q
 ```
 
-1. Stage the independent outage store and check both public snapshots and the old queue. Keep both Visitor addresses, the retry schedule and the existing ArchiveClock Durable Object.
-2. Set Visitor and Edge to `paused` for the final copy. Allow in-flight writes to finish. Direct intake and emergency receipts continue. Scheduled retries and snapshot refreshes wait for resume. Most Visitor APIs, including Admin and voting, temporarily return 503. The edge alarm holds its checkpoint and existing public feeds can still read the old archive.
-3. Verify the frozen `coolcode-reports` copy and the VPS import receipt before enabling `vps`. Check a signed read, archive progress, RobotWatch collection, snapshot timestamps and both queues. Remove obsolete bindings only after verification. Retain the frozen copy privately. Never switch a live writer back to stale data.
+**What changed on 2 January 2027**
+
+| UTC | Verified change |
+| --- | --- |
+| 11:29:33 | All three Workers switched to the VPS. Visitor and Edge use the signed operations bridge. RobotWatch reads completed HTTP days with its separate key. |
+| 11:30 | The preview counter advanced using the snapshots in `coolcode-outage`. |
+| 11:30:17 | A check of all 12 Worker configurations found no remaining bindings to `coolcode-reports`. Visitor’s old `DB`, Edge’s `ARCHIVE` and the collector’s `REPORTS` were detached. The collector keeps its own `ARCHIVE` on `coolcode-robotwatch`. |
+
+After detachment both Visitor API hostnames and all six public Edge feeds passed checks. Keep the frozen database out of the live request path. Reconnecting a writer to an older copy would split new records between stores.
 
 ### Emergency event delivery
 
@@ -92,7 +98,7 @@ flowchart TD
 
 - **AI assistants.** The [private report](https://coolcode.ca/admin/#sharing-ai) shows a separate RUM estimate for known assistant domains. The [AI endpoint](../services/cloudflare-visitor/share-ai.js) records eligible new arrivals by assistant, referrer or source tag, country, tool and approved public path. The browser checks an original landing locally and can return a short-lived group receipt after one qualifying action. Admin sign-in marks that browser for exclusion. ArchiveClock can restore sampled dates while the source retains them. Owner filtering and actions only apply to new observations.
 
-The switch moves all four tables from `coolcode-reports` to `operations.sqlite`. The Visitor Worker checks owner access before reading them. The office count has no event receipt ID or retry queue. These tables have no public RobotWatch projection. Keep the estimates, office counts and original sitewide VPS pageviews separate even when the domain and day match.
+All four tables now live in `operations.sqlite`. The Visitor Worker checks owner access before reading them. The office count has no event receipt ID or retry queue. These tables have no public RobotWatch projection. Keep the estimates, office counts and original sitewide VPS pageviews separate even when the domain and day match.
 
 ### What RobotWatch can see
 
@@ -197,7 +203,7 @@ GitHub preserves source, workflows and published snapshots. Separately protect t
 
 On 31 December 2026 a partial-day dashboard showed 4.84 million account reads and 97,540 writes. Of those writes, about 96,820 were in `coolcode-reports`. A later check on 2 January showed about 8,700 writes there even after event intake moved. Database totals alone cannot identify which requests caused the writes.
 
-After the switch the four active databases share the same daily account allowance. A frozen `coolcode-reports` may still appear in the inventory. Track **rows read and rows written** in UTC, including index changes and cleanup. A single query can scan many rows. See [D1 billing units](https://developers.cloudflare.com/d1/platform/pricing/). The following are **planning targets after migration** for a combined 5% ceiling. They are not deployed limits. Check a full UTC day after migration and exclude one-time transfer and verification reads from steady-state estimates.
+The four active D1 databases share the same daily account allowance. The final audits of `coolcode-reports` also contributed reads on January 2. Track **rows read and rows written** in UTC, including index changes and cleanup. A single query can scan many rows. See [D1 billing units](https://developers.cloudflare.com/d1/platform/pricing/). The following are **daily planning targets** for a combined 5% ceiling. They are not deployed limits. Check a full UTC day after migration and exclude one-time transfer and verification reads from steady-state estimates.
 
 | Database | Daily reads | Daily writes | Growth risk and first response |
 | --- | ---: | ---: | --- |
@@ -245,7 +251,7 @@ flowchart TD
 ```
 
 1. Start with [public monitoring](../services/homelab/README.md). It needs no account or API key. It stores 30 days of local history and tests real responses. A normal HTTP success does not prove that new reports are arriving. Check the latest review in Admin too.
-2. Set up [encrypted off-site recovery](../services/remote-backup/README.md) with keys you generate. Publish a verified pair on the VPS, pull it from the second computer and restore a copy in isolation. Publishing and pulling are separate manual operations. The recovery point is the last successfully pulled snapshot. No automatic failover is configured.
+2. Set up [encrypted off-site recovery](../services/remote-backup/README.md) with keys you generate. Publish the snapshot on the VPS and pull it from the second computer. Verify that the downloaded archive includes all three SQLite databases and the operations receipt before restoring a copy in isolation. An older two-database export cannot recover polls, settings or HTTP history. Publishing and pulling are separate manual operations. The recovery point is the last successfully pulled snapshot. No automatic failover is configured.
 3. If both the VPS and home go quiet, an outside observer helps. [Healthchecks.io](https://healthchecks.io/docs/) can watch for a missing signal after a successful scheduled job. Use a distinct private ping URL per job. Start with the watchdog and backup verification once scheduled. Do not include logs, database details or visitor information. External notifications require separate setup.
 
 ### What to watch

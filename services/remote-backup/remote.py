@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import grp
 from hashlib import sha256
 import io
+import json
 import os
 from pathlib import Path
 import re
@@ -66,6 +67,65 @@ def pack(entries, revision, when, recipient, spool, group):
     print('Published', when, 'SHA256', checksum)
 
 
+def snapshot_entries(snapshot, c, maintenance):
+    c.seed.private(snapshot, directory=True)
+    complete = snapshot / 'complete'
+    c.ensure(complete.read_bytes() == b'ok\n', 'Incomplete snapshot.')
+    # An older maintenance module accepts a two-file snapshot. Check
+    # both the selected snapshot and the installed state before publishing.
+    ops = ['operations.sqlite', 'operations.sqlite.checked.json']
+    includes_ops = any(os.path.lexists(folder / name)
+                       for folder in (c.DATA, snapshot) for name in ops)
+    if includes_ops:
+        c.ensure(all((snapshot / name).is_file() for name in ops),
+                 'A complete operations snapshot and receipt are required.')
+        for name in ops:
+            c.seed.private(snapshot / name)
+        c.seed.clean(snapshot / ops[0])
+    maintenance.verify(snapshot)
+    marker = (snapshot / c.MARKER).read_bytes()
+    matches = [p for p in c.ARCHIVE.glob('seed-*.sqlite.checked.json') if p.read_bytes() == marker]
+    c.ensure(len(matches) == 1, 'Cannot match the frozen seed to the snapshot.')
+    seed = matches[0].with_suffix('').with_suffix('')
+    c.ensure(c.checked(seed) == marker, 'Frozen seed verification failed.')
+    names = ['complete', c.MARKER, 'reports.sqlite', 'inbox.sqlite']
+    if includes_ops:
+        names.extend(ops)
+    keys = ['inbox', 'visitor', 'robot']
+    for key in keys:
+        c.ensure((c.CONFIG / key).read_bytes() == (c.CONFIG / 'runtime' / key).read_bytes(),
+                 'Credential mismatch.')
+    if (snapshot / 'reach.sha256').exists():
+        names.append('reach.sha256')
+        keys.append('reach')
+    entries = [(snapshot / name, 'reporting-snapshot/' + name) for name in names]
+    entries += [(p, 'audit/' + p.name) for p in (seed, matches[0])]
+    if includes_ops:
+        import retire
+        receipt = retire.read_marker()
+        c.ensure(json.loads((snapshot / retire.MARKER).read_bytes()) == receipt,
+                 'The operations snapshot belongs to a different import.')
+        # The receipt hashes the immutable import. Never compare it to
+        # the live snapshot, which includes changes since activation.
+        root = c.ARCHIVE / 'operations'
+        baseline = root / receipt['baseline']
+        if os.path.lexists(baseline):
+            c.seed.private(root, directory=True)
+            c.ensure(retire.verify(baseline) == receipt, 'Wrong operations baseline.')
+            c.seed.clean(baseline / retire.FILE)
+            entries.extend((baseline / name, f'audit/operations/{baseline.name}/{name}')
+                           for name in ops)
+        else:
+            print('Missing frozen operations baseline. Preserve a separate verified audit copy.',
+                  file=sys.stderr)
+    for name in keys:
+        if name != 'reach':
+            entries.append((c.CONFIG / name, 'config/' + name))
+        entries.append((c.CONFIG / 'runtime' / name, 'config/runtime/' + name))
+    when = datetime.fromtimestamp(complete.stat().st_mtime, timezone.utc).strftime(STAMP)
+    return entries, when
+
+
 def publish(snapshot, revision):
     if os.geteuid() or not re.fullmatch('[0-9a-f]{40}', revision):
         raise ValueError('Run as root with the installed reporting release commit.')
@@ -80,30 +140,7 @@ def publish(snapshot, revision):
     c.ensure(snapshot.parent == c.ARCHIVE and snapshot.name.startswith('upgrade-'),
              'Supply a private upgrade snapshot from maintenance.py archive.')
     with c.locked_archive():
-        c.seed.private(snapshot, directory=True)
-        complete = snapshot / 'complete'
-        c.ensure(complete.read_bytes() == b'ok\n', 'Incomplete snapshot.')
-        maintenance.verify(snapshot)
-        marker = (snapshot / c.MARKER).read_bytes()
-        matches = [p for p in c.ARCHIVE.glob('seed-*.sqlite.checked.json') if p.read_bytes() == marker]
-        c.ensure(len(matches) == 1, 'Cannot match the frozen seed to the snapshot.')
-        seed = matches[0].with_suffix('').with_suffix('')
-        c.ensure(c.checked(seed) == marker, 'Frozen seed verification failed.')
-        names = ['complete', c.MARKER, 'reports.sqlite', 'inbox.sqlite']
-        keys = ['inbox', 'visitor', 'robot']
-        for key in keys:
-            c.ensure((c.CONFIG / key).read_bytes() == (c.CONFIG / 'runtime' / key).read_bytes(),
-                     'Credential mismatch.')
-        if (snapshot / 'reach.sha256').exists():
-            names.append('reach.sha256')
-            keys.append('reach')
-        entries = [(snapshot / name, 'reporting-snapshot/' + name) for name in names]
-        entries += [(p, 'audit/' + p.name) for p in (seed, matches[0])]
-        for name in keys:
-            if name != 'reach':
-                entries.append((c.CONFIG / name, 'config/' + name))
-            entries.append((c.CONFIG / 'runtime' / name, 'config/runtime/' + name))
-        when = datetime.fromtimestamp(complete.stat().st_mtime, timezone.utc).strftime(STAMP)
+        entries, when = snapshot_entries(snapshot, c, maintenance)
         pack(entries, revision, when, PUBLIC_KEY, SPOOL, group)
 
 

@@ -66,7 +66,11 @@ Keep an encrypted off-host copy of the complete snapshot, the full
 matching release revision. Also preserve the original seed and marker in
 `/var/backups/coolcode-reporting` for audits. Keep credentials out of Git and
 shell history. A database copy alone cannot recover the encrypted inbox or
-the Worker signing keys. The commands below make a local archive only.
+the Worker signing keys. Preserve the frozen operations import with its
+receipt in `/var/backups/coolcode-reporting/operations/frozen-*` too.
+The commands below make a local archive only. The [optional encrypted
+publisher](../remote-backup/README.md) can send all three databases to
+a second Linux machine.
 
 ```bash
 (
@@ -109,6 +113,9 @@ numeric ownership for the new host. Run from the matching `reporting-vps` direct
   test -f "$config/inbox"
   test -f "$config/visitor"
   test -f "$config/robot"
+  # A two-database backup predates the move of Admin, polls and HTTP history.
+  test -f "$snapshot/operations.sqlite"
+  test -f "$snapshot/operations.sqlite.checked.json"
   python3 -I maintenance.py verify "$snapshot"
   groupadd --system "$account"
   useradd --system --gid "$account" --home-dir "$data" --no-create-home --shell /sbin/nologin "$account"
@@ -125,10 +132,8 @@ numeric ownership for the new host. Run from the matching `reporting-vps` direct
     fi
   done
   install -d -m 0700 -o "$account" -g "$account" "$data"
-  files=(inbox.sqlite reports.sqlite ready.sqlite.checked.json reach.sha256)
-  if test -f "$snapshot/operations.sqlite" || test -f "$snapshot/operations.sqlite.checked.json"; then
-    files+=(operations.sqlite operations.sqlite.checked.json)
-  fi
+  files=(inbox.sqlite reports.sqlite ready.sqlite.checked.json reach.sha256
+         operations.sqlite operations.sqlite.checked.json)
   for file in "${files[@]}"; do
     if test "$file" = reach.sha256 && test ! -f "$snapshot/$file"; then continue; fi
     install -m 0600 -o "$account" -g "$account" "$snapshot/$file" "$data/$file"
@@ -136,6 +141,7 @@ numeric ownership for the new host. Run from the matching `reporting-vps` direct
   bash install.sh intake.coolcode.ca
   python3 -I /opt/coolcode-reporting/cutover.py probe
   python3 -I /opt/coolcode-reporting/cutover.py status
+  python3 -I /opt/coolcode-reporting/db_status.py --check
 )
 ```
 
